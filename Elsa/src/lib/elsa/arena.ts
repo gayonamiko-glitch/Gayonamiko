@@ -34,7 +34,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-ELSA';
-export const OTAK_VERSI = 'V301-ELSA · arah v1.8 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v1 · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
+export const OTAK_VERSI = 'V301-ELSA · arah v1.8 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -530,7 +530,10 @@ async function nilaiKemarin(cs: Candle[], cs60: Candle[]) {
 
 async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>) {
   const hari = dayOf(cs[cs.length - 1].t);
-  const vonis = arahVonis(cs);
+  // OTAK SUMBER HIDUP — matriks sumber ikut bersaksi di dewan arah saat rencana
+  // hari ini diputuskan (dipakai, bukan pajangan mati)
+  const sbHari = await getSumberData().catch(() => null);
+  const vonis = arahVonis(cs, undefined, sbHari?.kesaksian ?? undefined);
   // ============ GERBANG SELARAS (hukum anti-kontradiksi, lahir dari kekeliaruan
   // yang ditangkap pemilik: rencana SELL terkunci tampil damai di samping vonis
   // hidup BUY tanpa satu kata pun) ============
@@ -593,7 +596,9 @@ async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
 // (ATR kini, vonis kini, MC seed zaman), bukan angka sisa slot lama.
 async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, hari: string, opsi: { zaman: number; trigger: string; entryHidup?: number }) {
   toko.slotTerakhirCoba = { hari, zaman: opsi.zaman };
-  const vonis = arahVonis(cs);
+  // OTAK SUMBER HIDUP — kesaksian sumber ikut dewan saat rencana zaman-N dikunci
+  const sbSlot = await getSumberData().catch(() => null);
+  const vonis = arahVonis(cs, undefined, sbSlot?.kesaksian ?? undefined);
   const kl = klVonis(cs);
   const f = faktorKomposit(cs, btc, t24?.perubahan24jPct ?? 0);
   const rezim = klasifikasiRezim(cs);
@@ -976,7 +981,15 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   await nilaiKemarin(cs, cs60);
   await kunciHari(cs, btc, cs6h, t24);
   const hari = dayOf(cs[cs.length - 1].t);
-  const vonis = arahVonis(cs);
+  // OTAK SUMBER HIDUP — diambil SEBELUM vonis supaya kesaksiannya duduk di dewan
+  // arah (AR-E9): matriks yang dulu "berdiam tanpa ruh" kini dipakai memutuskan.
+  let sumber: SumberData | null = null;
+  try {
+    sumber = await getSumberData();
+  } catch {
+    sumber = null;
+  }
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
@@ -1075,13 +1088,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   } catch {
     aliran = null;
   }
-  // OTAK SUMBER — matriks sumber informasi (unlock, supply, tickers lintas venue, DEX)
-  let sumber: SumberData | null = null;
-  try {
-    sumber = await getSumberData();
-  } catch {
-    sumber = null;
-  }
+  // (OTAK SUMBER sudah diambil sebelum vonis — kesaksian ikut dewan AR-E9)
   // OTAK PETA WAKTU — time traveler roadmap: ke mana, kapan (tanggal), lalu di tiap
   // waypoint LANJUT/JATUH_CURAM/ISTIRAHAT — permintaan pemilik: "di 0.05 harus tau
   // akan ke 0.1 pada tanggal sekian; di 0.1 harus tau turun curam atau naik"
@@ -1127,6 +1134,14 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   // DOMINO: penalti keyakinan dari pelajaran konteks (sama dengan aturan kunciSlot)
   if (dominoHidup.sikap === 'KONFLIK' && dominoHidup.poin > 0) potong('PELAJARAN-KONTEKS', dominoHidup.poin, `${dominoHidup.konsultasi.asal} — melawan vonis hidup (efek domino ujian)`);
   if (dominoHidup.sikap === 'MENOLAK' && dominoHidup.poin > 0) potong('PELAJARAN-KONTEKS', dominoHidup.poin, `${dominoHidup.konsultasi.asal} — pengalaman bilang jaga modal (efek domino ujian)`);
+  // OTAK SUMBER HIDUP — sumber melawan vonis / terbelah = penalti nyata (matriks DIPAKAI)
+  if (sumber) {
+    const netNaikSb = sumber.kesaksian.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+    const netTurunSb = sumber.kesaksian.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+    if (vonis.arah === 'NAIK' && netTurunSb >= 8 && netTurunSb > netNaikSb) potong('SUMBER', 4, `sumber hidup dominan TURUN (${(Math.round(netTurunSb * 10) / 10).toFixed(1)} vs NAIK ${(Math.round(netNaikSb * 10) / 10).toFixed(1)}) — overhang unlock / tekanan rantai melawan BUY`);
+    if (vonis.arah === 'TURUN' && netNaikSb >= 8 && netNaikSb > netTurunSb) potong('SUMBER', 4, `sumber hidup dominan NAIK (${(Math.round(netNaikSb * 10) / 10).toFixed(1)} vs TURUN ${(Math.round(netTurunSb * 10) / 10).toFixed(1)}) melawan SELL`);
+    if (sumber.bentrokan.some((b) => b.topik === 'ARAH-TERBELAH')) potong('SUMBER-BENTROK', 3, 'dewan sumber terbelah arah — keyakinan dipangkas, tidak ada sumber dibungkam');
+  }
   const pilihan: Pilihan = {
     hari, simbol: SIMBOL_LABEL, arah: vonis.vonis, keyakinan: Math.round(vonis.kepastian), rank: 1,
     labelArah: labelArahOf(vonis.vonis as 'BUY' | 'SELL'), garis,
@@ -1150,6 +1165,9 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       sumber
         ? `MATRIKS SUMBER (${sumber.sumberHidup} HIDUP + ${sumber.sumberTerwakili} terwakili, ${sumber.sumberTerkunci} terkunci/mati diakui jujur): unlock berikutnya ${sumber.unlock?.berikutnya ? `${sumber.unlock.berikutnya.tanggal} — ${sumber.unlock.berikutnya.hariDariSekarang} hari lagi, ${sumber.unlock.berikutnya.token.toLocaleString('id-ID')} ELSA (${sumber.unlock.berikutnya.pctVsBeredar.toFixed(1)}% dari beredar, ~$${Math.round(sumber.unlock.berikutnya.usd).toLocaleString('id-ID')}, ${sumber.unlock.berikutnya.rincian.map((r) => `${r.alokasi} ${r.tipe}`).join(' + ')})` : '—'} · venue pemimpin volume ${sumber.venueMemimpin ?? '—'} · dislokasi harga lintas venue ${sumber.dislokasiHargaPct !== null ? `${sumber.dislokasiHargaPct.toFixed(2)}%` : '—'} · DEX tekanan beli ${sumber.deksTekananBeliPct !== null ? `${sumber.deksTekananBeliPct.toFixed(0)}%` : '—'} · FDV/mcap ${sumber.supply?.rasioFdvMcap !== null && sumber.supply?.rasioFdvMcap !== undefined ? `${sumber.supply.rasioFdvMcap.toFixed(1)}×` : '—'}`
         : 'MATRIKS SUMBER: otak sumber belum terbaca — dilarang mengaku info lengkap',
+      sumber
+        ? `MATRIKS SUMBER HIDUP DIPAKAI: ${sumber.kesaksian.length} kesaksian masuk dewan AR-E9 (${sumber.kesaksian.map((k) => `${k.dari} ${k.vote}`).join(', ') || 'bisu'}) · denyut ${sumber.denyut.map((d) => `${d.label} ${d.status} ${d.latencyMs ?? '—'}ms`).join(' · ')} · bentrokan ${sumber.bentrokan.length ? sumber.bentrokan.map((b) => b.topik).join(', ') : 'tidak ada'}`
+        : 'MATRIKS SUMBER HIDUP: tidak terbaca — dewan arah jalan dari candle saja',
       `DOMINO UJIAN→HIDUP: ujian ELSA 100 menempa pelajaran konteks → neuron dipakai keputusan hidup — hari ini fp ${dominoHidup.konsultasi.ada ? dominoHidup.konsultasi.versi : 'tanpa-cocok'}: ${dominoHidup.konsultasi.ada ? `${dominoHidup.konsultasi.asal} → sikap ${dominoHidup.sikap}${dominoHidup.poin ? `, penalti ${dominoHidup.poin} poin` : ''}${aktif?.domino?.tindakan === 'ADOPSI_RENCANA' ? ', rencana slot aktif diadopsi dari pengalaman terbukti' : ''}` : 'otak berdiri sendiri (tidak ada pengalaman serupa)'} — buku kasus v4 tidak pernah menyentuh hidup`,
     ],
     rezim: rezim.rezim,
@@ -1248,6 +1266,22 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     if (pilihan.arah === 'SELL' && modal.akumulasiKlasifikasi === 'AKUMULASI_SENYAP_AKTIF') {
       potong('AKUMULASI-SENYAP', 4, 'SELL melawan akumulasi tersembunyi di spot');
       pilihan.debat.serangan.push({ dari: 'AKUMULASI-SENYAP', teks: `deteksi absorpsi spot aktif (skor ${modal.akumulasiSkor}/100) — orang besar sedang menampung diam-diam di spot; SELL melawan akumulasi tersembunyi` });
+    }
+  }
+  // OTAK SUMBER HIDUP — serangan bila kesaksian sumber melawan arah + bukti E9 tercatat
+  if (sumber) {
+    const e9 = vonis.bukti.find((b) => b.id === 'AR-E9');
+    if (e9) sumber.votoMasukVonis = { aktif: true, teks: `AR-E9 Matriks Sumber MASUK dewan bukti arah (bobot ${e9.bobot}) — vote ${e9.vote}, kekuatan ${(e9.kekuatan * 100).toFixed(0)}%: ${e9.cara}` };
+    const netNaikSb2 = sumber.kesaksian.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+    const netTurunSb2 = sumber.kesaksian.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+    if (vonis.arah === 'NAIK' && netTurunSb2 >= 8 && netTurunSb2 > netNaikSb2) {
+      pilihan.debat.serangan.push({ dari: 'SUMBER', teks: `matriks sumber hidup melawan BUY (kesaksian TURUN ${(Math.round(netTurunSb2 * 10) / 10).toFixed(1)} vs NAIK ${(Math.round(netNaikSb2 * 10) / 10).toFixed(1)}): ${sumber.kesaksian.filter((k) => k.vote === 'TURUN').map((k) => k.dari).join(', ')} — overhang unlock & tekanan on-chain dibaca nyata` });
+    }
+    if (vonis.arah === 'TURUN' && netNaikSb2 >= 8 && netNaikSb2 > netTurunSb2) {
+      pilihan.debat.serangan.push({ dari: 'SUMBER', teks: `matriks sumber hidup melawan SELL (kesaksian NAIK ${(Math.round(netNaikSb2 * 10) / 10).toFixed(1)} vs TURUN ${(Math.round(netTurunSb2 * 10) / 10).toFixed(1)}): ${sumber.kesaksian.filter((k) => k.vote === 'NAIK').map((k) => k.dari).join(', ')}` });
+    }
+    if (sumber.bentrokan.some((b) => b.topik === 'ARAH-TERBELAH')) {
+      pilihan.debat.serangan.push({ dari: 'SUMBER-BENTROK', teks: 'sumber hidup saling menyangkal arah — dewan sumber tidak sepakat; semua kesaksian dibaca, keyakinan dipangkas (otak menolak menelan sumber mentah-mentah)' });
     }
   }
   // OTAK ALIRAN — serangan/bertahan berbasis model kaskade teruji + hukum kasus

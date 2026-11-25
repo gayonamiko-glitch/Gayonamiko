@@ -3258,6 +3258,91 @@ function TabSumber({ s }: { s: SumberData }) {
   const katOrder: SumberData['matriks'][number]['kategori'][] = ['DERIVATIF', 'ON-CHAIN', 'HARGA-VOLUME', 'GELAP'];
   return (
     <div className="space-y-4">
+      {/* ===== RUH MATRIKS v2 — denyut: setiap sumber diperiksa hidup/mati tiap ronda ===== */}
+      <Kartu className="border-amber-400/30 bg-amber-500/5">
+        <JudulKecil warna="text-amber-300">denyut matriks — setiap sumber diperiksa hidup/mati tiap ronda (jantung sendiri tiap 5 menit, walau panel tak dibuka)</JudulKecil>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {s.denyut.map((d) => (
+            <div key={d.id} className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="flex items-center gap-2">
+                <span className="relative flex h-2.5 w-2.5">
+                  {d.status === 'HIDUP' && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />}
+                  <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${d.status === 'HIDUP' ? 'bg-emerald-400' : 'bg-rose-500'}`} />
+                </span>
+                <span className="text-[12px] font-bold text-neutral-100">{d.label}</span>
+                <span className={`ml-auto text-[10px] font-black ${d.status === 'HIDUP' ? 'text-emerald-300' : 'text-rose-300'}`}>{d.status}</span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[10px] text-neutral-400">
+                <span>latensi {d.latencyMs !== null ? `${d.latencyMs} ms` : '—'}</span>
+                <span>umur data {d.umurDetik !== null ? (d.umurDetik < 90 ? `${d.umurDetik} dtk` : `${Math.round(d.umurDetik / 60)} mnt`) : '—'}</span>
+                {d.gagalBerturut > 0 && <span className="text-rose-300">gagal ×{d.gagalBerturut} berturut</span>}
+              </div>
+              <div className="mt-1.5 flex h-3.5 items-end gap-[3px]">
+                {d.riwayat.slice(-18).map((r, i) => (
+                  <span key={i} title={`${r.at} — ${r.ok ? 'hidup' : 'mati'} (${r.ms} ms)`} className={`w-1.5 rounded-sm ${r.ok ? 'bg-emerald-500/70' : 'bg-rose-600/80'}`} style={{ height: `${Math.max(3, Math.min(14, Math.round((r.ms / 4000) * 12 + 3)))}px` }} />
+                ))}
+                {d.riwayat.length === 0 && <span className="text-[9px] text-neutral-500">riwayat denyut kosong — ronda berikutnya mulai merekam</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">batang = riwayat 18 ronda pemeriksaan terakhir (tinggi ≈ latensi; hijau = hidup, merah = gagal). Ingatan denyut disimpan di db/elsa/sumber_denyut.json — tidak hilang walau server restart.</p>
+      </Kartu>
+
+      {/* ===== RUH MATRIKS v2 — suara + kesaksian ===== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-teal-300">suara sumber — apa yang masing-masing LIHAT sekarang tentang ELSA</JudulKecil>
+          <div className="space-y-2">
+            {s.suara.length ? s.suara.map((v, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-black text-amber-200">{v.dari}</span>
+                  <span className="ml-auto text-[9px] text-neutral-500">{v.at.slice(11, 19)} UTC</span>
+                </div>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-neutral-300">&ldquo;{v.teks}&rdquo;</p>
+              </div>
+            )) : <p className="text-[12px] text-neutral-400">semua sumber bisu kali ini (rate-limit / jaringan) — jantung mencoba lagi otomatis tiap 5 menit.</p>}
+          </div>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-fuchsia-300">kesaksian → dewan verdict — sumber ikut MEMUTUSKAN arah, bukan hanya dipandang</JudulKecil>
+          <div className="space-y-2">
+            {s.kesaksian.length ? s.kesaksian.map((k, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-black text-neutral-100">{k.dari}</span>
+                  <span className={`rounded px-1.5 py-0.5 text-[9px] font-black ${k.vote === 'NAIK' ? 'bg-emerald-500/20 text-emerald-300' : k.vote === 'TURUN' ? 'bg-rose-500/20 text-rose-300' : 'bg-white/10 text-neutral-300'}`}>{k.vote}</span>
+                  <span className="ml-auto text-[10px] text-neutral-400">kekuatan {k.kekuatan}</span>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-neutral-400">{k.cara}</p>
+              </div>
+            )) : <p className="text-[12px] text-neutral-400">belum ada kesaksian — sumber hidup belum bersuara kali ini.</p>}
+          </div>
+          {s.votoMasukVonis.aktif && <p className="mt-2 rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/5 p-2 text-[11px] leading-relaxed text-fuchsia-200">{s.votoMasukVonis.teks}</p>}
+          <p className="mt-1 text-[10px] leading-relaxed text-neutral-500">kesaksian agregat menjadi bukti AR-E9 &ldquo;Matriks Sumber&rdquo; (bobot 0.08) di dewan arahVonis — bila sumber melawan vonis, keyakinan dipangkas nyata; bila sumber saling menyangkal, semua dibaca tanpa ada yang dibungkam.</p>
+        </Kartu>
+      </div>
+
+      {/* ===== RUH MATRIKS v2 — bentrokan validasi silang ===== */}
+      {s.bentrokan.length > 0 && (
+        <Kartu className="border-rose-400/30 bg-rose-500/5">
+          <JudulKecil warna="text-rose-300">bentrokan antar sumber — validasi silang: bila sumber saling menyangkal, otak menolak menelan mentah-mentah</JudulKecil>
+          <div className="space-y-2">
+            {s.bentrokan.map((b, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded bg-rose-500/20 px-1.5 py-0.5 text-[9px] font-black text-rose-300">{b.topik}</span>
+                  <span className="text-[10px] text-neutral-400">{b.sumber.join('  vs  ')}</span>
+                  {b.selisihPct !== null && <span className="ml-auto text-[10px] font-black text-amber-300">selisih {b.selisihPct}%</span>}
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">{b.putusan}</p>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
+
       {/* ===== banner unlock — cliff & vesting ===== */}
       <Kartu className={u && u.hariDariSekarang <= 14 ? 'border-rose-400/40 bg-rose-500/5' : ''}>
         <JudulKecil warna="text-rose-300">jadwal unlock (cliff + vesting) — tekanan jual terjadwal yang bisa dibaca di muka</JudulKecil>

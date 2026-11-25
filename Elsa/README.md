@@ -52,7 +52,7 @@ Database memakai SQLite lokal (`db/custom.db`) — tidak butuh server database e
 | `upgrade.ts` | Upgrade neuron: pengetahuan baru ditempa jadi neuron yang dipakai |
 | `warisan.ts` | Warisan: pengetahuan lintas generasi otak |
 | `selarasa.ts` | Selarasa: konsistensi verdict vs seluruh field (anti-verdict-kosong) |
-| `sumber.ts` | Sumber: audit kelengkapan sumber data per keputusan |
+| `sumber.ts` | Matriks sumber HIDUP: denyut per sumber (probe mandiri), suara, kesaksian → dewan verdict (AR-E9), bentrokan validasi silang |
 | `bybit.ts` | Klien data pasar (Bybit: kline, orderbook, dsb.) |
 | `modal.ts` | Manajemen modal pengguna (dompet tiap user) |
 | `doctrine-data.ts` | Doktrin: kumpulan hukum pengambilan keputusan |
@@ -78,6 +78,7 @@ Database memakai SQLite lokal (`db/custom.db`) — tidak butuh server database e
 | `db/elsa/ujian/` | `soal_set.json`, `sesi.json`, `riwayat_ronde.json`, `hasil_terakhir.json`, `pelajaran.json` (pengetahuan dua-tier) |
 | `db/elsa/ujian-mandiri/` | `daftar.json` (daftar soal lengkap), `denyut.json`, `riwayat.json` |
 | `db/elsa/guru/` | `pemahaman.json`, `berita.json` |
+| `db/elsa/sumber_denyut.json` | Ingatan denyut matriks sumber (riwayat hidup/mati tiap sumber, tahan restart) |
 | `db/elsa/upgrade/` | `neuron.json` (hasil penempaan) |
 | `db/elsa/dompet.json`, `toko.json` | Dompet virtual & toko |
 | `db/aliran/` | Model & statistik EVAA / PIEVERSE / AGT / ELSA |

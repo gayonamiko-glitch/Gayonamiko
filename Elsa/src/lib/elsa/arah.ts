@@ -1,11 +1,14 @@
 // ============================================================
 // MICAPROFITA-ELSA · SAKTI-ARAH — mesin kepastian arah berbasis
 // bukti (port setia dari src/lib/exam/arah-brain.ts v1.8 situs
-// sumber). Dewan bukti 8 dimensi + ketua dewan bersertifikat.
-// Vonis wajib biner: BUY atau SELL.
+// sumber). Dewan bukti 8 dimensi candle + E9 MATRIKS SUMBER HIDUP
+// (kesaksian CoinGecko/CMC/DEXScreener/GeckoTerminal/Bybit masuk
+// nyata — matriks sumber DIPAKAI memutuskan, bukan pajangan mati)
+// + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
+import type { SumberKesaksian } from './sumber';
 
 export const ARAH_BRAIN_VERSI = '1.8';
 const TARGET_DISIPLIN = 2.2;
@@ -217,6 +220,22 @@ function e8PerubahanKondisi(kl: ReturnType<typeof klVonis>, f: ReturnType<typeof
   return { id: 'AR-E8', label: 'Perubahan Kondisi', vote: 'NETRAL', kekuatan: 0.2, bobot: 0.12, cara: 'kondisi pasar berlanjut tanpa transisi fase yang terbaca' };
 }
 
+// E9 — MATRIKS SUMBER HIDUP: kesaksian lintas sumber (tren venue,
+// overhang unlock, tekanan beli on-chain, kedalaman kolam, jangkar
+// venue eksekusi) diagregasi jadi SATU bukti dewan. Sumber melawan
+// harga → kekuatan besar; sumber netral → suara tipis.
+function e9SumberMatriks(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 4 ? 'NAIK' : net < -4 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net) / 24, 0, 0.75);
+  return {
+    id: 'AR-E9', label: 'Matriks Sumber', vote, kekuatan, bobot: 0.08,
+    cara: `matriks sumber hidup bersuara (${ks.length} sumber): ${ks.map((k) => `${k.dari}=${k.vote}(${k.kekuatan})`).join(' · ')} — netto ${net > 0 ? '+' : ''}${Math.round(net * 10) / 10}; sumber ikut memutuskan (dipakai, bukan pajangan)`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -230,7 +249,7 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -241,6 +260,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
     e2Likuiditas(kl), e1Struktur(cs, f), e3Volume(cs, f), e7Tekanan(cs, f),
     e4Momentum(f), e8PerubahanKondisi(kl, f, kv), e6SentiangResistensi(f), e5Volatilitas(cs, f),
   ];
+  // E9 — sumber hidup ikut duduk di dewan (hanya saat dipanggil dengan kesaksian;
+  // ujian mundur/riwayat sengaja murni candle — anti bocor data masa depan)
+  if (sumberVoto && sumberVoto.length) bukti.push(e9SumberMatriks(sumberVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;
