@@ -103,8 +103,32 @@ type ModalFull = {
   portal?: { skenario: { sisi: 'long' | 'short'; dPct: number; triggerHarga: number; prob24j: number; prob72j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string }[]; bencanaTurun: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string } | null; bencanaNaik: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string } | null; sigma24jPct: number; metode: string };
   akumulasi?: { band: { harga: number; usdSenyap: number; whaleUsd: number; nJam: number; venue: string; deltaPct: number; verdict: 'SENYAP' | 'AGRESIF' | 'SEDAKAN' }[]; verdict: string; skor: number; ket: string; perVenue: { bybit: number; gate: number; upbit: number }; whaleTampung: { at: string; price: number; usd: number; band: number }[]; metode: string };
   vonis: { vonis: string; skor: number; alasan: string[]; implikasi: string; at: string };
+  jiwa?: JiwaModalData | null;
   acara: { at: string; kind: string; text: string }[];
   memoriOI: { at: number; oi: number; price: number }[];
+};
+
+// JIWA OTAK MODAL — neuron keyakinan pondasi dana (janji yang bisa dibuktikan salah)
+type JiwaKeyakinan = {
+  id: string; at: string; jenis: string; arah: 'NAIK' | 'TURUN'; asal: 'VONIS' | 'PORTAL';
+  hargaAwal: number; targetPct: number; stopPct: number; hargaTarget: number; hargaStop: number;
+  deadlineAt: string; keyakinan: number;
+  komponen: { skor: number; konsistensi: number; akurasiAturan: number; kesegaran: number; buktiNyata: number };
+  dasar: string; aturan: string[];
+  status: 'TERBUKA' | 'DITEPATI' | 'GAGAL' | 'MELEWAT';
+  dijawabAt?: string; hargaAkhir?: number; cerita?: string;
+};
+type JiwaModalData = {
+  at: string; denyutKe: number;
+  keyakinanTerbuka: JiwaKeyakinan[];
+  keyakinanSelesai: JiwaKeyakinan[];
+  kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number };
+  kepahaman: { kunci: string; judul: string; n: number; benar: number; akurasi: number }[];
+  modulasi: { jenis: string; skorSebelum: number; skorSesudah: number; akurasiAturan: number | null; nAturan: number; efek: 'DORONG' | 'DISKON' | 'BIASA'; ket: string } | null;
+  kesaksian: { dari: string; vote: 'NAIK' | 'TURUN' | 'NETRAL'; kekuatan: number; cara: string }[];
+  diary: { at: string; teks: string }[];
+  vitamin: { aktif: boolean; teks: string };
+  jujur: string[];
 };
 
 const VONIS_LABEL: Record<string, string> = {
@@ -700,6 +724,157 @@ export default function HalamanArena() {
                         {m.vonis.alasan.map((a, i) => <li key={i}>· {a}</li>)}
                       </ul>
                     </Kartu>
+
+                    {/* JIWA OTAK MODAL — neuron keyakinan: pondasi dana punya otak
+                        (keluhan pemilik: "fundamen modal gak ada ruh, gak ada neuron,
+                        bodoh karena gak ada otak") */}
+                    {m.jiwa && (() => {
+                      const j = m.jiwa;
+                      const toneStatus = (s: JiwaKeyakinan['status']) => s === 'DITEPATI' ? 'hijau' : s === 'GAGAL' ? 'merah' : s === 'MELEWAT' ? 'amber' : 'ungu';
+                      return (
+                        <>
+                          <div className="grid gap-4 lg:grid-cols-2">
+                            <Kartu className="border-violet-400/30">
+                              <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <JudulKecil warna="text-violet-300">jiwa otak modal — neuron keyakinan (janji yang bisa dibuktikan salah)</JudulKecil>
+                                <Badge tone="ungu">denyut ke-{j.denyutKe}</Badge>
+                                <Badge tone="netral">{j.keyakinanTerbuka.length} terbuka</Badge>
+                              </div>
+                              <p className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-2 font-mono text-[11px] leading-snug text-violet-100">
+                                formula keyakinan: K = clamp(0,30 + 0,22·|skor−50|/50 + 0,18·konsistensi + 0,15·akurasi-aturan + 0,08·kesegaran + 0,07·bukti-nyata, 0, 0,95)
+                              </p>
+                              <p className="mt-1 text-[11px] text-neutral-400">tiap vonis non-netral &amp; magnet portal ditulis sebagai keyakinan TERBUKA — target &amp; stop dari σ24j candle nyata, deadline 24 jam, lalu DIJAWAB pasar. keyakinan yang tak bisa dibuktikan salah = bukan keyakinan.</p>
+                              {j.keyakinanTerbuka.length ? (
+                                <div className="mt-2 space-y-2">
+                                  {j.keyakinanTerbuka.slice(0, 6).map((b) => (
+                                    <div key={b.id} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="font-mono text-[12px] font-bold text-neutral-100">{b.id}</span>
+                                        <Badge tone={toneStatus(b.status)}>{b.asal === 'PORTAL' ? 'magnet' : 'vonis'}</Badge>
+                                        <span className="text-[12px] font-semibold text-neutral-200">{b.jenis}</span>
+                                        <span className={`text-[12px] font-bold ${b.arah === 'NAIK' ? 'text-emerald-300' : 'text-rose-300'}`}>{b.arah === 'NAIK' ? '▲ NAIK' : '▼ TURUN'}</span>
+                                        <Badge tone="amber">K {b.keyakinan.toFixed(2)}</Badge>
+                                        <span className="ml-auto text-[10px] text-neutral-500">deadline {new Date(b.deadlineAt).toLocaleTimeString('id-ID')}</span>
+                                      </div>
+                                      <div className="mt-1 grid grid-cols-3 gap-2 text-center">
+                                        <div><div className="font-mono text-[11px] text-neutral-300">{b.hargaAwal.toFixed(5)}</div><div className="text-[9px] text-neutral-500">harga awal</div></div>
+                                        <div><div className="font-mono text-[11px] text-emerald-300">{b.hargaTarget.toFixed(5)}</div><div className="text-[9px] text-neutral-500">target {b.asal === 'PORTAL' ? 'magnet' : `+${b.targetPct}%`}</div></div>
+                                        <div><div className="font-mono text-[11px] text-rose-300">{b.asal === 'PORTAL' ? '—' : b.hargaStop.toFixed(5)}</div><div className="text-[9px] text-neutral-500">{b.asal === 'PORTAL' ? 'magnet tunggal' : `stop −${b.stopPct}%`}</div></div>
+                                      </div>
+                                      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/5"><div className="h-full bg-violet-400/80" style={{ width: `${Math.round(b.keyakinan * 100)}%` }} /></div>
+                                      <p className="mt-1 text-[10px] leading-snug text-neutral-500">{b.dasar}</p>
+                                      <p className="text-[10px] text-neutral-500">komponen K: skor {b.komponen.skor.toFixed(2)} · konsistensi {b.komponen.konsistensi.toFixed(2)} · akurasi-aturan {b.komponen.akurasiAturan.toFixed(2)} · kesegaran {b.komponen.kesegaran.toFixed(2)} · bukti {b.komponen.buktiNyata.toFixed(2)}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="mt-2 text-sm text-neutral-400">tak ada keyakinan terbuka — vonis netral / semua sudah dijawab pasar. otak tak memalsukan janji demi kelihatan sibuk.</p>
+                              )}
+                            </Kartu>
+                            <Kartu>
+                              <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <JudulKecil warna="text-amber-300">akuntabilitas — janji lama dinilai candle nyata</JudulKecil>
+                                <Badge tone={j.kalibrasi.nTerjawab === 0 ? 'netral' : j.kalibrasi.akurasi >= 0.6 ? 'hijau' : j.kalibrasi.akurasi >= 0.4 ? 'amber' : 'merah'}>
+                                  {j.kalibrasi.nTerjawab} terjawab · {j.kalibrasi.nBenar} benar · akurasi {(j.kalibrasi.akurasi * 100).toFixed(0)}%
+                                </Badge>
+                              </div>
+                              <p className="text-[11px] text-neutral-400">kalibrasi mandiri: tiap denyut, keyakinan terbuka dicek candle perp 1 jam — DITEPATI (target duluan), GAGAL (stop duluan), MELEWAT (kedaluwarsa = dihitung SALAH konservatif). dulu vonis dibuang tanpa nilai; kini semua janji diberi rapor.</p>
+                              {j.keyakinanSelesai.length ? (
+                                <div className="mt-2 space-y-2">
+                                  {j.keyakinanSelesai.slice(0, 7).map((b) => (
+                                    <div key={b.id} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="font-mono text-[12px] font-bold text-neutral-100">{b.id}</span>
+                                        <Badge tone={toneStatus(b.status)}>{b.status}</Badge>
+                                        <span className="text-[11px] text-neutral-300">{b.jenis}</span>
+                                        <span className="ml-auto font-mono text-[10px] text-neutral-500">{b.hargaAwal.toFixed(5)} → {b.hargaAkhir?.toFixed(5)}</span>
+                                      </div>
+                                      {b.cerita && <p className="mt-1 text-[10px] leading-snug text-neutral-400">{b.cerita}</p>}
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="mt-2 text-sm text-neutral-400">belum ada janji selesai dijawab — neuron baru lahir; dari sekarang setiap vonis &amp; magnet dicatat dan dihakimi pasar.</p>
+                              )}
+                            </Kartu>
+                          </div>
+                          <div className="grid gap-4 lg:grid-cols-2">
+                            <Kartu>
+                              <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <JudulKecil warna="text-emerald-300">kepahaman tertambang — vonis yang belajar dari rekam jejak</JudulKecil>
+                                <Badge tone="netral">{j.kepahaman.length} aturan</Badge>
+                              </div>
+                              {j.modulasi && (
+                                <div className={`mb-2 rounded-lg border p-2 ${j.modulasi.efek === 'DORONG' ? 'border-emerald-500/40 bg-emerald-500/5' : j.modulasi.efek === 'DISKON' ? 'border-rose-500/40 bg-rose-500/5' : 'border-white/10 bg-black/20'}`}>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <Badge tone={j.modulasi.efek === 'DORONG' ? 'hijau' : j.modulasi.efek === 'DISKON' ? 'merah' : 'netral'}>modulasi {j.modulasi.efek}</Badge>
+                                    <span className="font-mono text-[12px] font-bold text-neutral-100">skor {j.modulasi.skorSebelum} → {j.modulasi.skorSesudah}</span>
+                                    <span className="text-[10px] text-neutral-500">{j.modulasi.jenis} · rekam jejak {j.modulasi.nAturan} sampel</span>
+                                  </div>
+                                  <p className="mt-1 text-[11px] leading-snug text-neutral-300">{j.modulasi.ket}</p>
+                                </div>
+                              )}
+                              <p className="text-[11px] text-neutral-400">aturan yang hadir saat keyakinan menang dapat BENAR, saat kalah dicatat SALAH — akurasi tiap aturan menyusun kepahaman; vonis baru dikalibrasi aturan yang sama (dewasa ≥4 sampel). otak yang tak belajar dari kesalahan sendiri = bodoh, dan itu yang dulu terjadi.</p>
+                              {j.kepahaman.length ? (
+                                <div className="mt-2 space-y-1.5">
+                                  {j.kepahaman.slice(0, 10).map((k) => (
+                                    <div key={k.kunci} className="flex items-center gap-2">
+                                      <div className="w-44 shrink-0">
+                                        <div className="truncate font-mono text-[10px] text-neutral-300">{k.kunci}</div>
+                                        <div className="truncate text-[9px] text-neutral-500">{k.judul}</div>
+                                      </div>
+                                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5">
+                                        <div className={`h-full ${k.akurasi >= 0.6 ? 'bg-emerald-400/80' : k.akurasi >= 0.4 ? 'bg-amber-400/80' : 'bg-rose-400/80'}`} style={{ width: `${Math.round(k.akurasi * 100)}%` }} />
+                                      </div>
+                                      <span className="w-20 shrink-0 text-right font-mono text-[10px] text-neutral-400">{(k.akurasi * 100).toFixed(0)}% · n{k.n}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="mt-2 text-sm text-neutral-400">gudang kepahaman masih kosong — isi terisi otomatis begitu keyakinan pertama dijawab pasar.</p>
+                              )}
+                            </Kartu>
+                            <Kartu className="border-cyan-400/30">
+                              <div className="mb-2 flex flex-wrap items-center gap-2">
+                                <JudulKecil warna="text-cyan-300">suara ke dewan arah AR-E11 — pondasi modal ikut memutuskan</JudulKecil>
+                                <Badge tone={j.vitamin.aktif ? 'hijau' : 'netral'}>{j.vitamin.aktif ? 'vitamin aktif' : 'menunggu'}</Badge>
+                              </div>
+                              <p className="text-[11px] text-cyan-100">{j.vitamin.teks}</p>
+                              {j.kesaksian.length > 0 && (
+                                <div className="mt-2 space-y-1.5">
+                                  {j.kesaksian.map((k, i) => (
+                                    <div key={i} className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 p-2">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="font-mono text-[11px] font-bold text-cyan-200">{k.dari.replace('OTAK-MODAL:', '')}</span>
+                                        <span className={`text-[11px] font-bold ${k.vote === 'NAIK' ? 'text-emerald-300' : k.vote === 'TURUN' ? 'text-rose-300' : 'text-neutral-300'}`}>{k.vote}</span>
+                                        <span className="font-mono text-[10px] text-neutral-400">kekuatan {k.kekuatan.toFixed(2)} · bobot dewan 0,09</span>
+                                      </div>
+                                      <p className="mt-1 text-[10px] leading-snug text-neutral-300">{k.cara}</p>
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                              {j.diary.length > 0 && (
+                                <div className="mt-2">
+                                  <div className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">diary otak (terbaru dulu)</div>
+                                  <ul className="mt-1 space-y-1">
+                                    {j.diary.slice(0, 6).map((d, i) => (
+                                      <li key={i} className="text-[10px] leading-snug text-neutral-400"><span className="font-mono text-neutral-500">{new Date(d.at).toLocaleTimeString('id-ID')}</span> — {d.teks}</li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+                              <details className="mt-2">
+                                <summary className="cursor-pointer text-[10px] text-neutral-500">hukum jujur jiwa modal</summary>
+                                <ul className="mt-1 space-y-1">
+                                  {j.jujur.map((t, i) => <li key={i} className="text-[10px] text-neutral-500">· {t}</li>)}
+                                </ul>
+                              </details>
+                            </Kartu>
+                          </div>
+                        </>
+                      );
+                    })()}
 
                     {/* DAFTAR ORANG PASANG POSISI + WHALE TOP-20 (permintaan pemilik) */}
                     <div className="grid gap-4 lg:grid-cols-2">

@@ -21,6 +21,10 @@
 // ============================================================
 import { Candle } from './indicators';
 import fs from 'fs';
+// JIWA OTAK MODAL (keluhan pemilik: "fundamen modal gak ada ruh, gak ada
+// neuron, bodoh karena gak ada otak") — neuron keyakinan + kalibrasi
+// mandiri + kepahaman tertambang + modulasi vonis + kesaksian AR-E11
+import { denyutModal, hitungModulasiVonis, type ModalJiwa } from './modal-jiwa';
 
 const BASE = 'https://api.bybit.com';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -32,7 +36,7 @@ const FILE_TAPE = '/home/z/my-project/db/elsa_tape.json';
 
 // ---------------- tipe ----------------
 export type SnapOI = { at: number; oi: number; price: number; funding: number };
-export type AcaraModal = { at: string; kind: 'VONIS' | 'WHALE' | 'LIKUIDASI'; text: string };
+export type AcaraModal = { at: string; kind: 'VONIS' | 'WHALE' | 'LIKUIDASI' | 'OTAK'; text: string };
 
 export type ModalData = {
   at: string;
@@ -92,6 +96,7 @@ export type ModalData = {
   akumulasi: AkumulasiData;
   sidikWhale: SidikWhale;
   vonis: { vonis: string; skor: number; alasan: string[]; implikasi: string; at: string };
+  jiwa: ModalJiwa | null;
   acara: AcaraModal[];
   memoriOI: { at: number; oi: number; price: number }[];
 };
@@ -1504,13 +1509,23 @@ export async function getModalPayload(): Promise<ModalData> {
   const liqReal = [...liqMap.values()].sort((a, b) => b.at - a.at).slice(0, 24);
 
   // vonis
-  const vonis = hitungVonis({
+  const vonisMentah = hitungVonis({
     squeeze, bias: whale.bias, perpNet: whale.perpNet, spotNet: whale.spotNet,
     perpTotal: whale.perpTotal, spotTotal: whale.spotTotal, oiD24j: d24OI,
     fundingSekarang: tl.fundingRate, lsBuy: lsTerakhir ? lsTerakhir.buy : null,
     harga: hargaPerp, high24h: tl.high24h, perubahan24jPct: tl.price24hPcnt, drivePct: drive.pct,
     rasioLongKerumunan: orangRasioLong, orangLong, orangShort, dTopLong, dTopShort,
   });
+  // JIWA OTAK MODAL — ORGAN 4: modulasi vonis pakai rekam jejak. Vonis jenis
+  // yang terbukti SERING SALAH didiskon, yang SERING MENEPAT didorong. Ini
+  // yang membuat vonis makin pintar setiap hari (bukan mesin yang bodoh
+  // mengulang kebodohan yang sama). Akurasi muda (<4 sampel) tidak mengubah.
+  const modulasi = hitungModulasiVonis(vonisMentah.vonis, vonisMentah.skor);
+  const vonis = {
+    ...vonisMentah,
+    skor: modulasi.skorSesudah,
+    alasan: [...vonisMentah.alasan, `OTAK-MODAL (rekam jejak): ${modulasi.ket}`],
+  };
 
   // ledger: catat perubahan vonis + kaskade + cluster whale
   const acaraBaru: AcaraModal[] = [];
@@ -1519,11 +1534,40 @@ export async function getModalPayload(): Promise<ModalData> {
   if (!vonisTerakhir || !vonisTerakhir.text.startsWith(vonis.vonis)) {
     acaraBaru.push({ at: new Date().toISOString(), kind: 'VONIS', text: `${vonis.vonis} (skor ${vonis.skor}) — ${vonis.implikasi}` });
   }
+  if (modulasi.efek !== 'BIASA') {
+    acaraBaru.push({ at: new Date().toISOString(), kind: 'OTAK', text: `modulasi rekam jejak ${modulasi.jenis}: ${modulasi.ket}` });
+  }
   acaraBaru.push(...deteksiKaskade(histOI));
   for (const c of whale.cluster.slice(0, 3)) {
     acaraBaru.push({ at: c.at, kind: 'WHALE', text: `cluster whale ${c.mkt.toUpperCase()} ${c.side} ×${c.jumlah} print ≈ ${fmtUsd(c.usd)}` });
   }
   const acara = catatAcara(acaraBaru);
+
+  // JIWA OTAK MODAL — denyut penuh per ronde data segar: keyakinan lama
+  // dijawab candle perp nyata, keyakinan baru dilahirkan (vonis + magnet
+  // portal), kepahaman tertambang, kesaksian disiapkan utk dewan AR-E11.
+  // Gagal jiwa ≠ gagal modal (jujur: dicatat, bukan ditelan).
+  let jiwa: ModalJiwa | null = null;
+  try {
+    jiwa = await denyutModal({
+      vonis: { vonis: vonis.vonis, skor: vonis.skor, alasan: vonis.alasan, implikasi: vonis.implikasi, modulasi },
+      harga: hargaPerp, sigma24jPct,
+      portalTurun: portal.bencanaTurun ? { dPct: portal.bencanaTurun.dPct, triggerHarga: portal.bencanaTurun.triggerHarga, prob24j: portal.bencanaTurun.prob24j } : null,
+      portalNaik: portal.bencanaNaik ? { dPct: portal.bencanaNaik.dPct, triggerHarga: portal.bencanaNaik.triggerHarga, prob24j: portal.bencanaNaik.prob24j } : null,
+      candles: perp1h,
+      bukti: {
+        nPrint: whale.print.length, nCluster: whale.cluster.length, oiD24j: d24OI,
+        dTopLong, dTopShort, funding: tl.fundingRate,
+        perpNet: whale.perpNet, spotNet: whale.spotNet, basisPct,
+        orangRasioLong, squeezeSkor: squeeze.skor,
+        akumulasiKlasifikasi: akumulasi.verdict,
+        sumberHidup: sensus.venues.filter((v) => v.listed).length,
+      },
+    });
+  } catch (e) {
+    console.error('[OTAK-MODAL] denyutModal gagal:', e instanceof Error ? e.message : e);
+    jiwa = null;
+  }
 
   const data: ModalData = {
     at: new Date().toISOString(),
@@ -1566,7 +1610,7 @@ export async function getModalPayload(): Promise<ModalData> {
     lsRasio: { buyRatio: lsTerakhir ? lsTerakhir.buy : null, sellRatio: lsTerakhir ? lsTerakhir.sell : null, sejarah: ar.map((x) => ({ at: x.at, buy: x.buy, sell: x.sell })) },
     volume: { perp24jUsd: Math.round(perp24jUsd), spot24jUsd: Math.round(spot24jUsd), bagianFuturesPct: Math.round(bagianFuturesPct * 1000) / 1000 },
     taker: { perpBuyPct: Math.round(perpBuyPct * 1000) / 1000, spotBuyPct: Math.round(spotBuyPct * 1000) / 1000 },
-    drive, squeeze, likuidasi, whale, vonis,
+    drive, squeeze, likuidasi, whale, vonis, jiwa,
     sensus, leverage, portal, akumulasi, sidikWhale: sidik,
     acara,
     memoriOI: histOI.slice(-288).map((s) => ({ at: s.at, oi: s.oi, price: s.price })),
@@ -1588,6 +1632,11 @@ export type ModalRingkas = {
   portalTurun: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number; estAkun: number | null } | null;
   portalNaik: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number; estAkun: number | null } | null;
   sidikJumlah: number;
+  otak: {
+    kalibrasiN: number; kalibrasiBenar: number; kalibrasiAkurasi: number;
+    keyakinanTerbukaN: number; aturanDewasa: number;
+    modulasi: { efek: 'DORONG' | 'DISKON' | 'BIASA'; skorSebelum: number; skorSesudah: number; ket: string } | null;
+  } | null;
 };
 export async function getModalRingkas(): Promise<ModalRingkas> {
   const d = await getModalPayload();
@@ -1610,5 +1659,11 @@ export async function getModalRingkas(): Promise<ModalRingkas> {
     portalTurun: d.portal.bencanaTurun ? { dPct: d.portal.bencanaTurun.dPct, triggerHarga: d.portal.bencanaTurun.triggerHarga, prob24j: d.portal.bencanaTurun.prob24j, korbanUsd: d.portal.bencanaTurun.korbanUsd, hargaAkhir: d.portal.bencanaTurun.hargaAkhir, estAkun: d.portal.bencanaTurun.estAkunKorban } : null,
     portalNaik: d.portal.bencanaNaik ? { dPct: d.portal.bencanaNaik.dPct, triggerHarga: d.portal.bencanaNaik.triggerHarga, prob24j: d.portal.bencanaNaik.prob24j, korbanUsd: d.portal.bencanaNaik.korbanUsd, hargaAkhir: d.portal.bencanaNaik.hargaAkhir, estAkun: d.portal.bencanaNaik.estAkunKorban } : null,
     sidikJumlah: d.sidikWhale.akun.length,
+    otak: d.jiwa ? {
+      kalibrasiN: d.jiwa.kalibrasi.nTerjawab, kalibrasiBenar: d.jiwa.kalibrasi.nBenar, kalibrasiAkurasi: d.jiwa.kalibrasi.akurasi,
+      keyakinanTerbukaN: d.jiwa.keyakinanTerbuka.length,
+      aturanDewasa: d.jiwa.kepahaman.filter((k) => k.n >= 4).length,
+      modulasi: d.jiwa.modulasi ? { efek: d.jiwa.modulasi.efek, skorSebelum: d.jiwa.modulasi.skorSebelum, skorSesudah: d.jiwa.modulasi.skorSesudah, ket: d.jiwa.modulasi.ket } : null,
+    } : null,
   };
 }

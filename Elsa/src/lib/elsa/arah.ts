@@ -6,13 +6,15 @@
 // nyata — matriks sumber DIPAKAI memutuskan, bukan pajangan mati)
 // + E10 RADAR PAUS HIDUP (kesaksian neuron paus: penempatan bersih,
 // pola hedged, duel paus-vs-paus — asupan vitamin ke otak)
+// + E11 JIWA OTAK MODAL (kesaksian keyakinan terbuka: vonis + magnet
+// portal dengan rekam jejak akurasi — pondasi modal ikut memutuskan)
 // + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.9';
+export const ARAH_BRAIN_VERSI = '1.10';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -255,6 +257,23 @@ function e10PausRadar(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+// E11 — JIWA OTAK MODAL: kesaksian keyakinan terbuka dari pondasi modal
+// (vonis jebakan/pump + magnet portal waktu — semuanya punya rekam jejak
+// akurasi dan bisa dibuktikan salah). Keluhan pemilik: "fundamen modal gak
+// ada ruh, gak ada neuron, bodoh karena gak ada otak" — kini modal duduk
+// di kursi ke-11 dewan, membawa keyakinan yang bisa DINILAI kebenarannya.
+function e11ModalOtak(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.3 ? 'NAIK' : net < -0.3 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net) / 1.5, 0, 0.8);
+  return {
+    id: 'AR-E11', label: 'Otak Modal', vote, kekuatan, bobot: 0.09,
+    cara: `pondasi modal bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari.replace('OTAK-MODAL:', '')}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — netto ${net >= 0 ? '+' : ''}${Math.round(net * 100) / 100}; keyakinan modal punya rekam jejak akurasi & bisa dibuktikan salah (dipakai, bukan mayat)`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -268,7 +287,7 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -285,6 +304,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E10 — radar paus hidup ikut duduk di dewan (kesaksian neuron paus;
   // ujian/riwayat tetap murni candle — anti bocor data masa depan)
   if (pausVoto && pausVoto.length) bukti.push(e10PausRadar(pausVoto));
+  // E11 — jiwa otak modal ikut duduk di dewan (keyakinan terbuka vonis+magnet
+  // portal dengan rekam jejak akurasi; ujian/riwayat tetap murni candle)
+  if (modalVoto && modalVoto.length) bukti.push(e11ModalOtak(modalVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;
