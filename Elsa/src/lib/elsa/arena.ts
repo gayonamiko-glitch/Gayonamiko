@@ -34,7 +34,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-ELSA';
-export const OTAK_VERSI = 'V301-ELSA · arah v1.8 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
+export const OTAK_VERSI = 'V301-ELSA · arah v1.9 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v1 (radar paus HIDUP: neuron siluet paus diingat lintas denyut + formula keyakinan + duel paus-vs-paus dijawab candle 1j nyata + kalibrasi mandiri keandalan komponen + kesaksian masuk dewan arah E10) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -989,7 +989,17 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   } catch {
     sumber = null;
   }
-  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined);
+  // RADAR PAUS HIDUP — diambil SEBELUM vonis supaya kesaksian neuron paus
+  // (penempatan bersih + pola + duel paus-vs-paus) duduk di dewan arah AR-E10:
+  // keluhan pemilik "radar paus masih mayat, tak punya ruh dan tak ada neuron"
+  // — kini paus duduk di kursi ke-10 dan ikut memutuskan.
+  let paus: PausData | null = null;
+  try {
+    paus = await getPausData(); // denyut jiwa jalan di dalamnya (neuron.json)
+  } catch {
+    paus = null;
+  }
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
@@ -1106,14 +1116,8 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   } catch {
     ujianElsa = null;
   }
-  // RADAR PAUS — forensik cetakan paus: SPOT atau FUTURES? LONG atau SHORT?
-  // + audit dana gila-gilaan (100jt USD? mungkinkah di pasar sekecil ini?)
-  let paus: PausData | null = null;
-  try {
-    paus = await getPausData();
-  } catch {
-    paus = null;
-  }
+  // RADAR PAUS — data sudah diambil sebelum vonis (kesaksian ikut dewan AR-E10);
+  // payload memakai objek yang sama — tanpa fetch ganda
   // OTAK DOMPET — dompet simulasi $1000 nyata-rasa: all-in tiap rencana, dampak
   // orderbook nyata, buku akuntansi penuh, top-up otomatis saat habis
   let dompet: DompetData | null = null;
@@ -1142,6 +1146,18 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     if (vonis.arah === 'TURUN' && netNaikSb >= 8 && netNaikSb > netTurunSb) potong('SUMBER', 4, `sumber hidup dominan NAIK (${(Math.round(netNaikSb * 10) / 10).toFixed(1)} vs TURUN ${(Math.round(netTurunSb * 10) / 10).toFixed(1)}) melawan SELL`);
     if (sumber.bentrokan.some((b) => b.topik === 'ARAH-TERBELAH')) potong('SUMBER-BENTROK', 3, 'dewan sumber terbelah arah — keyakinan dipangkas, tidak ada sumber dibungkam');
   }
+  // RADAR PAUS HIDUP — paus melawan vonis / duel aktif melawan arah = penalti nyata (vitamin DIPAKAI)
+  if (paus?.jiwa) {
+    const netNaikP = paus.jiwa.kesaksian.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+    const netTurunP = paus.jiwa.kesaksian.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+    if (vonis.arah === 'NAIK' && netTurunP >= 1.0 && netTurunP > netNaikP) potong('RADAR-PAUS', 4, `kesaksian paus dominan TURUN (${(Math.round(netTurunP * 100) / 100).toFixed(2)} vs NAIK ${(Math.round(netNaikP * 100) / 100).toFixed(2)}) — penempatan/pola/duel paus melawan BUY`);
+    if (vonis.arah === 'TURUN' && netNaikP >= 1.0 && netNaikP > netTurunP) potong('RADAR-PAUS', 4, `kesaksian paus dominan NAIK (${(Math.round(netNaikP * 100) / 100).toFixed(2)} vs TURUN ${(Math.round(netTurunP * 100) / 100).toFixed(2)}) — paus duduk di sisi NAIK, melawan SELL`);
+    const duelMelawan = paus.jiwa.duelAktif.find((d) => d.prediksiArah !== 'SERAH' && d.keyakinanDuel >= 0.45 && ((d.prediksiArah === 'NAIK') !== (vonis.arah === 'NAIK')));
+    if (duelMelawan) {
+      const pemenang = duelMelawan.pDari >= 0.5 ? duelMelawan.dari : duelMelawan.lawan;
+      potong('DUEL-PAUS', 3, `duel ${duelMelawan.dari} vs ${duelMelawan.lawan} memprediksi ${duelMelawan.prediksiArah} — ${pemenang} dipahami menang (p=${Math.round(duelMelawan.pDari * 100)}%, keyakinan ${Math.round(duelMelawan.keyakinanDuel * 100)}%) melawan ${vonis.vonis}`);
+    }
+  }
   const pilihan: Pilihan = {
     hari, simbol: SIMBOL_LABEL, arah: vonis.vonis, keyakinan: Math.round(vonis.kepastian), rank: 1,
     labelArah: labelArahOf(vonis.vonis as 'BUY' | 'SELL'), garis,
@@ -1168,6 +1184,9 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       sumber
         ? `MATRIKS SUMBER HIDUP DIPAKAI: ${sumber.kesaksian.length} kesaksian masuk dewan AR-E9 (${sumber.kesaksian.map((k) => `${k.dari} ${k.vote}`).join(', ') || 'bisu'}) · denyut ${sumber.denyut.map((d) => `${d.label} ${d.status} ${d.latencyMs ?? '—'}ms`).join(' · ')} · bentrokan ${sumber.bentrokan.length ? sumber.bentrokan.map((b) => b.topik).join(', ') : 'tidak ada'}`
         : 'MATRIKS SUMBER HIDUP: tidak terbaca — dewan arah jalan dari candle saja',
+      paus?.jiwa
+        ? `RADAR PAUS HIDUP DIPAKAI: ${paus.jiwa.neurons.length} neuron siluet paus (denyut ke-${paus.jiwa.denyutKe}) · duel aktif ${paus.jiwa.duelAktif.length}${paus.jiwa.duelAktif.length ? ` (${paus.jiwa.duelAktif.map((d) => `${d.id}→${d.prediksiArah} p=${Math.round(d.pDari * 100)}%`).join(', ')})` : ''} · formula keyakinan: ${paus.jiwa.kalibrasi.nTerjawab} duel terjawab, akurasi ${Math.round(paus.jiwa.kalibrasi.akurasi * 100)}% · kesaksian ${paus.jiwa.kesaksian.map((k) => `${k.dari.replace('RADAR-PAUS:', '')}=${k.vote}`).join(', ')} → dewan AR-E10 (bobot 0.10)`
+        : 'RADAR PAUS HIDUP: jiwa belum berdenyut kali ini — dewan berjalan tanpa suara paus',
       `DOMINO UJIAN→HIDUP: ujian ELSA 100 menempa pelajaran konteks → neuron dipakai keputusan hidup — hari ini fp ${dominoHidup.konsultasi.ada ? dominoHidup.konsultasi.versi : 'tanpa-cocok'}: ${dominoHidup.konsultasi.ada ? `${dominoHidup.konsultasi.asal} → sikap ${dominoHidup.sikap}${dominoHidup.poin ? `, penalti ${dominoHidup.poin} poin` : ''}${aktif?.domino?.tindakan === 'ADOPSI_RENCANA' ? ', rencana slot aktif diadopsi dari pengalaman terbukti' : ''}` : 'otak berdiri sendiri (tidak ada pengalaman serupa)'} — buku kasus v4 tidak pernah menyentuh hidup`,
     ],
     rezim: rezim.rezim,

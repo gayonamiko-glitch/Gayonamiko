@@ -400,20 +400,26 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   });
 
   const cetakan = num(paus?.jejak?.cetakanPausJumlah) ?? 0;
-  const aktPaus = clamp01(cetakan / 12);
+  const jiwaPaus = rec(paus?.jiwa);
+  const nNeuron = arr(jiwaPaus?.neurons)?.length ?? 0;
+  const nDuelAktif = arr(jiwaPaus?.duelAktif)?.length ?? 0;
+  const aktPaus = clamp01(Math.max(cetakan / 12, nNeuron / 8, nDuelAktif > 0 ? 0.6 : 0));
   tambah({
     id: 'paus', nama: 'RADAR PAUS', lapisan: 'FUNDAMEN',
-    tugas: 'forensik cetakan paus: spot/futures × long/short + audit dana gila-gilaan',
+    tugas: 'forensik cetakan paus + JIWA: neuron siluet, formula keyakinan, duel paus-vs-paus, kalibrasi mandiri, kesaksian dewan AR-E10',
     aktifasi: aktPaus, status: statusDari(aktPaus, false, !paus),
     metrik: [
       { label: 'cetakan paus', nilai: `${cetakan}`, tonus: cetakan > 0 ? 'cyan' : 'netral' },
-      { label: 'nilai cetakan', nilai: fmtUsd(num(paus?.jejak?.cetakanPausUsd)), tonus: 'netral' },
+      { label: 'neuron hidup', nilai: `${nNeuron}`, tonus: nNeuron > 0 ? 'cyan' : 'netral' },
+      { label: 'duel aktif', nilai: `${nDuelAktif}`, tonus: nDuelAktif > 0 ? 'ungu' : 'netral' },
       { label: 'sisi penempatan', nilai: str(paus?.net?.sisiPenempatan) ?? '—', tonus: str(paus?.net?.sisiPenempatan) === 'LONG' ? 'hijau' : str(paus?.net?.sisiPenempatan) === 'SHORT' ? 'merah' : 'netral' },
       { label: 'pola', nilai: str(paus?.pola?.nama) ?? '—', tonus: 'netral' },
     ],
-    keluaran: arr(paus?.auditDana)?.length
-      ? `audit dana: ${arr(paus?.auditDana).map((x) => str(rec(x)?.vonis) ?? '?').join(' · ')}`
-      : `net spot ${fmtUsd(num(paus?.net?.netSpotUsd))} · long baru ${fmtUsd(num(paus?.net?.longBaruUsd))} · short baru ${fmtUsd(num(paus?.net?.shortBaruUsd))}`,
+    keluaran: jiwaPaus
+      ? `${nNeuron} neuron paus · ${nDuelAktif} duel aktif${nDuelAktif ? ` (${arr(jiwaPaus.duelAktif).map((d) => `${str(rec(d)?.id)}→${str(rec(d)?.prediksiArah)}`).join(', ')})` : ''} · formula ${num(jiwaPaus.kalibrasi?.nTerjawab) ?? 0} duel terjawab (akurasi ${Math.round((num(jiwaPaus.kalibrasi?.akurasi) ?? 0) * 100)}%) · kesaksian ke dewan AR-E10`
+      : arr(paus?.auditDana)?.length
+        ? `audit dana: ${arr(paus?.auditDana).map((x) => str(rec(x)?.vonis) ?? '?').join(' · ')}`
+        : `net spot ${fmtUsd(num(paus?.net?.netSpotUsd))} · long baru ${fmtUsd(num(paus?.net?.longBaruUsd))} · short baru ${fmtUsd(num(paus?.net?.shortBaruUsd))}`,
     terakhir: null, sumber: ['paus'],
   });
 

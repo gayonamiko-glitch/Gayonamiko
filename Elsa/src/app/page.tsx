@@ -1803,6 +1803,154 @@ function TabPaus({ p }: { p: PausData }) {
         </div>
       </Kartu>
 
+      {p.jiwa ? (
+        <>
+          {/* OTAK PAUS — neuron hidup (ruh radar: keluhan pemilik "mayat, tak ada neuron") */}
+          <Kartu className="border-violet-500/40 bg-violet-500/5">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-violet-300">otak paus hidup — {p.jiwa.neurons.length} neuron siluet · denyut ke-{p.jiwa.denyutKe}</JudulKecil>
+              <Badge tone="ungu">duel aktif {p.jiwa.duelAktif.length}</Badge>
+              <Badge tone={p.jiwa.kalibrasi.nTerjawab > 0 ? (p.jiwa.kalibrasi.akurasi >= 0.6 ? 'hijau' : p.jiwa.kalibrasi.akurasi >= 0.4 ? 'amber' : 'merah') : 'netral'}>formula keyakinan: {p.jiwa.kalibrasi.nTerjawab} duel terjawab · akurasi {Math.round(p.jiwa.kalibrasi.akurasi * 100)}%</Badge>
+              <Badge tone={p.jiwa.vitamin.aktif ? 'hijau' : 'netral'}>{p.jiwa.vitamin.aktif ? 'vitamin dikirim ke dewan AR-E10' : 'suara paus netral kali ini — tetap berdenyut'}</Badge>
+            </div>
+            <p className="mb-3 text-sm text-neutral-300">
+              Radar paus kini <b>HIDUP</b>: tiap cetakan besar diakui sebagai <b>neuron</b> (siluet perilaku: venue × sisi taker × kelas nilai) yang <b>diingat lintas denyut</b> — DNA-nya tumbuh (venue dominan, niat dominan, jam aktif). Dari neuron lahir <b>formula keyakinan</b>: tenaga tempur dihitung dari kapital nyata yang ditempatkan, lalu paus lawan diadu — <b>&quot;paus ini akan kalah dimakan paus itu&quot;</b> kini dijawab dan tiap jawaban <b>kalibrasi mandiri</b> menyetel ulang keandalan komponen formula.
+            </p>
+            <div className="overflow-x-auto rounded-lg border border-white/10">
+              <table className="w-full min-w-[860px] text-left text-[11.5px]">
+                <thead className="bg-white/5 text-neutral-300">
+                  <tr><th className="px-2 py-1.5">paus</th><th>sifat</th><th>keyakinan</th><th>tenaga</th><th>net 24j</th><th>denyut</th><th>siluet DNA</th><th>terakhir</th></tr>
+                </thead>
+                <tbody className="font-mono">
+                  {p.jiwa.neurons.slice(0, 12).map((n) => {
+                    const sifatTone: 'hijau' | 'merah' | 'amber' | 'netral' | 'ungu' = n.sifat === 'AKUMULATOR SPOT' || n.sifat === 'PENGUASA LONG' ? 'hijau' : n.sifat === 'DISTRIBUTOR SPOT' || n.sifat === 'PENGUASA SHORT' ? 'merah' : n.sifat === 'PENJAGA HEDGED' ? 'amber' : 'ungu';
+                    return (
+                      <tr key={n.nama} className={`border-t border-white/5 ${n.tidur ? 'opacity-40' : ''}`}>
+                        <td className="px-2 py-1 text-neutral-100">{n.nama}{n.tidur ? ' (tidur)' : ''}</td>
+                        <td><Badge tone={sifatTone}>{n.sifat}</Badge></td>
+                        <td className="text-violet-300">{Math.round(n.keyakinan * 100)}%</td>
+                        <td>
+                          <div className="h-1.5 w-24 rounded bg-black/50"><div className="h-1.5 rounded bg-violet-400" style={{ width: `${Math.round(n.tenaga * 100)}%` }} /></div>
+                          <span className="text-[10px] text-neutral-500">{n.tenaga.toFixed(2)}</span>
+                        </td>
+                        <td className={n.net24jUsd >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{usd(n.net24jUsd)}</td>
+                        <td className="text-neutral-400">{n.denyut}×</td>
+                        <td className="max-w-[220px] truncate text-neutral-500" title={`${n.siluet} · niat ${n.dna.niatDominan} · jam ${n.dna.jamAktif.join(',')}`}>{n.dna.venueDominan}/{n.dna.kelasDominan} · {n.dna.niatDominan} · {n.dna.jamAktif.join(',')}</td>
+                        <td className="text-neutral-400">{n.terakhir.slice(5, 16).replace('T', ' ')}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[11px] text-neutral-500">kelas nilai: K &lt;$5rb · P $5–50rb · R $50–500rb · S &gt;$500rb. Identitas = SILUET PERILAKU (venue × sisi × kelas × rentang jam), bukan alamat dompet — tanpa kunci on-chain nama asli tak terbaca (jujur). Paus &quot;tidur&quot; = tak terlihat &gt;48 jam; memorinya tetap disimpan. Jantung jiwa berdenyut tiap 3 menit, walau tak ada yang membuka panel.</p>
+          </Kartu>
+
+          {/* DUEL PAUS VS PAUS — "paus ini akan kalah dimakan paus itu" */}
+          <Kartu className={p.jiwa.duelAktif.length ? 'border-amber-500/40 bg-amber-500/5' : ''}>
+            <JudulKecil warna="text-amber-300">duel paus-vs-paus — &quot;paus ini akan kalah dimakan paus itu&quot;</JudulKecil>
+            <p className="mb-3 text-sm text-neutral-300">
+              Formula keyakinan menghitung <b>tenaga tempur</b> tiap paus — net 24j · porsi futures · dukungan funding · percepatan jejak · keandalan pola — lalu p(menang) = sigmoid(3,4 × selisih tenaga). Tiap duel <b>dijawab candle 1j nyata</b> (ambang 0,85×ATR 1j, batas 24 jam): MENANG/KALAH/SERAH dicatat apa adanya, dan hasilnya menyetel keandalan komponen formula — inilah akumulasi kepahaman yang tumbuh dari medan, bukan dari keinginan.
+            </p>
+            {p.jiwa.duelAktif.length ? (
+              <div className="space-y-2">
+                {p.jiwa.duelAktif.map((d) => {
+                  const pemenang = d.pDari >= 0.5 ? d.dari : d.lawan;
+                  return (
+                    <div key={d.id} className="rounded-lg border border-white/10 bg-black/30 p-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[12px] font-bold text-amber-200">{d.dari}</span>
+                        <span className="text-[11px] text-neutral-500">tenaga {d.tenagaDari.toFixed(2)}</span>
+                        <Badge tone="netral">vs</Badge>
+                        <span className="font-mono text-[12px] font-bold text-amber-200">{d.lawan}</span>
+                        <span className="text-[11px] text-neutral-500">tenaga {d.tenagaLawan.toFixed(2)}</span>
+                        <Badge tone={d.prediksiArah === 'NAIK' ? 'hijau' : d.prediksiArah === 'TURUN' ? 'merah' : 'netral'}>prediksi {d.prediksiArah} · {pemenang} menang (p={Math.round(d.pDari * 100)}%)</Badge>
+                        <Badge tone="ungu">keyakinan {Math.round(d.keyakinanDuel * 100)}%</Badge>
+                        <Badge tone="netral">mulai {d.mulaiAt.slice(5, 16).replace('T', ' ')} @ {fmtHarga(d.mulaiHarga)}</Badge>
+                      </div>
+                      <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[10.5px] text-neutral-400 sm:grid-cols-5">
+                        {Object.entries(d.komponen).map(([k, v]) => (
+                          <div key={k}><span className="text-neutral-300">{k}</span>: {v[0].toFixed(2)} vs {v[1].toFixed(2)}</div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-sm text-neutral-400">Belum ada duel aktif: belum ada pasangan paus berlawanan arah dengan tenaga ≥ 0,25 — radar menunggu siluet berikutnya menempatkan kapital. Jujur lebih baik daripada mengarang duel.</p>
+            )}
+            <div className="mt-3 rounded-lg border border-white/10 bg-black/30 p-3">
+              <JudulKecil warna="text-violet-300">akumulasi kepahaman — kalibrasi mandiri dari {p.jiwa.kalibrasi.nTerjawab} duel terjawab</JudulKecil>
+              <p className="text-[12px] text-neutral-300">
+                akurasi formula: <b>{Math.round(p.jiwa.kalibrasi.akurasi * 100)}%</b> ({p.jiwa.kalibrasi.nBenar} menang dari {p.jiwa.kalibrasi.nTerjawab} terjawab) — keandalan komponen (1,00 = netral): {Object.entries(p.jiwa.kalibrasi.keandalan).map(([k, v]) => `${k} ${v.toFixed(2)}`).join(' · ')} · komponen yang terbukti menyesatkan diturunkan otomatis, yang menepat dinaikkan.
+              </p>
+            </div>
+            {p.jiwa.duelSelesai.length ? (
+              <div className="mt-2 max-h-[220px] overflow-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[640px] text-left text-[11px]">
+                  <thead className="sticky top-0 bg-neutral-900/95 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">duel</th><th>prediksi</th><th>hasil</th><th>cerita jawaban</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {p.jiwa.duelSelesai.map((d) => (
+                      <tr key={d.id + (d.selesaiAt ?? '')} className="border-t border-white/5">
+                        <td className="px-2 py-1 text-neutral-300">{d.id}</td>
+                        <td className={d.prediksiArah === 'NAIK' ? 'text-emerald-300' : 'text-rose-300'}>{d.prediksiArah}</td>
+                        <td><Badge tone={d.status === 'MENANG' ? 'hijau' : d.status === 'KALAH' ? 'merah' : 'netral'}>{d.status}</Badge></td>
+                        <td className="max-w-[420px] text-neutral-500">{d.hasilCerita ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : null}
+          </Kartu>
+
+          {/* VITAMIN UNTUK OTAK + PREDIKSI NASIB */}
+          <Kartu className="border-emerald-500/40 bg-emerald-500/5">
+            <JudulKecil warna="text-emerald-300">vitamin untuk otak + prediksi nasib — radar paus ikut memutuskan</JudulKecil>
+            <p className="mb-2 text-sm text-neutral-200">{p.jiwa.vitamin.teks}</p>
+            <ul className="mb-2 space-y-1 text-[11.5px] text-neutral-300">
+              {p.jiwa.kesaksian.map((k, i) => (
+                <li key={i}>· <b className={k.vote === 'NAIK' ? 'text-emerald-300' : k.vote === 'TURUN' ? 'text-rose-300' : 'text-neutral-400'}>{k.dari.replace('RADAR-PAUS:', '')}={k.vote}</b> (kekuatan {Math.round(k.kekuatan * 100) / 100}) — {k.cara}</li>
+              ))}
+            </ul>
+            {p.jiwa.prediksiNasib.length ? (
+              <div className="space-y-2">
+                {p.jiwa.prediksiNasib.map((n) => (
+                  <div key={n.id} className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="flex flex-wrap items-center gap-2"><span className="text-[12px] font-bold text-emerald-200">{n.judul}</span><Badge tone="ungu">keyakinan {Math.round(n.keyakinan * 100)}%</Badge></div>
+                    <p className="mt-1 text-[12px] text-neutral-300">{n.teks}</p>
+                    <p className="mt-1 text-[10.5px] text-neutral-500">dasar: {n.dasar}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[12px] text-neutral-400">belum ada prediksi nasib yang layak — kondisi (distributor/akumulator aktif, funding sesak) belum terpenuhi; jujur lebih baik daripada mengarang.</p>
+            )}
+            <ul className="mt-2 space-y-0.5 text-[10.5px] text-neutral-500">
+              {p.jiwa.jujur.map((j, i) => <li key={i}>· {j}</li>)}
+            </ul>
+          </Kartu>
+
+          {/* DIARY JIWA */}
+          {p.jiwa.diary.length ? (
+            <Kartu>
+              <JudulKecil warna="text-neutral-300">diary jiwa paus — radar yang ingat apa yang ia pelajari</JudulKecil>
+              <div className="max-h-[200px] space-y-1 overflow-auto text-[11px] text-neutral-400">
+                {p.jiwa.diary.map((d, i) => <div key={i}><span className="text-neutral-600">{d.at.slice(5, 16).replace('T', ' ')}</span> — {d.teks}</div>)}
+              </div>
+            </Kartu>
+          ) : null}
+        </>
+      ) : (
+        <Kartu>
+          <JudulKecil warna="text-neutral-400">jiwa radar paus</JudulKecil>
+          <p className="text-sm text-neutral-400">Jiwa belum menyala kali ini (denyut pertama atau jaringan gagal) — neuron menunggu cetakan besar pertama untuk lahir. Radar tetap membaca tape; denyut berikutnya (jantung jiwa tiap 3 menit) akan menghidupkannya.</p>
+        </Kartu>
+      )}
+
       {p.pola ? (
         <Kartu className={p.pola.tone === 'merah' ? 'border-rose-500/50 bg-rose-500/10' : p.pola.tone === 'hijau' ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-amber-500/50 bg-amber-500/10'}>
           <div className="mb-1 flex flex-wrap items-center gap-2">

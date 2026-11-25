@@ -36,7 +36,8 @@ Database memakai SQLite lokal (`db/custom.db`) — tidak butuh server database e
 | --- | --- |
 | `arah.ts` | Arah-brain: engine verdict utama (TOLAK/BUY/SELL) berbasis kepastian arah |
 | `kompleks.ts` | Kompleks-brain: vonis struktur pasar kompleks (klVonis) |
-| `paus.ts` | Radar paus: deteksi akun besar/whale & jejak mereka |
+| `paus.ts` | Radar paus: forensik cetakan whale nyata (SPOT/FUTURES × LONG/SHORT) + audit dana gila-gilaan |
+| `paus-jiwa.ts` | **Jiwa radar paus** — radar yang HIDUP, bukan mayat: neuron siluet paus diberi nama & diingat lintas denyut (`db/elsa/paus/neuron.json`), formula keyakinan (K = 0,30 + 0,14·ln(1+denyut) + 0,35·konsistensi + 0,20·kesegaran), tenaga tempur 5 komponen, **duel paus-vs-paus** ("paus ini akan kalah dimakan paus itu", p = sigmoid(3,4×Δtenaga)) dijawab candle 1j nyata (ambang 0,85×ATR 1j, batas 24 jam), kalibrasi mandiri keandalan komponen dari hasil medan, kesaksian NET/POLA/DUEL → dewan arah **AR-E10** (bobot 0,10), jantung denyut tiap 3 menit |
 | `aliran.ts` | Aliran-brain: model aliran dana & kandidat (ELSA/EVAA/PIEVERSE/AGT) |
 | `prareg.ts` | Prareg: ledger keputusan dengan hash SHA-256 (jejak anti-revisi) |
 | `indicators.ts` | Indikator teknikal (EMA, RSI, MACD, dsb.) |

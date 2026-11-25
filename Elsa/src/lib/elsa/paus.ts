@@ -13,7 +13,17 @@
 // Hukum jujur: sisi taker = fakta; buka/tutup posisi = inferensi dari
 // ΔOI per jam (Bybit OI-history kosong untuk ELSA — diakui terbuka);
 // identitas dompet tak terbaca tanpa kunci on-chain (Etherscan/Arkham).
+// V2 — JIWA (keluhan pemilik: "radar paus masih mayat, tak punya ruh
+// dan tak ada neuron"): radar kini HIDUP — neuron siluet paus diingat
+// lintas denyut (db/elsa/paus/neuron.json), formula keyakinan tumbuh
+// dari bukti, DUEL paus-vs-paus diprediksi ("paus ini akan kalah dimakan
+// paus itu"), tiap duel dijawab candle nyata, komponen formula dikalibrasi
+// mandiri dari hasil medan, dan kesaksiannya dikirim ke dewan AR-E10
+// arahVonis — radar paus ikut memutuskan, bukan pajangan mati.
 // ============================================================
+import { denyutPaus, type PausJiwa } from './paus-jiwa';
+
+export type { PausJiwa } from './paus-jiwa';
 
 const BYBIT = 'https://api.bybit.com/v5/market';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -25,6 +35,7 @@ const AMBANG_KALI_MEDIAN = 15; // atau ≥ 15× ukuran trade tipikal di jendela 
 
 // ---------------- tipe ----------------
 export type CetakanPaus = {
+  t: number; // epoch ms — bahan memori neuron jiwa
   waktu: string; venue: 'SPOT' | 'FUTURES';
   sisi: 'TAKER_BELI' | 'TAKER_JUAL';
   usd: number; harga: number; ukuran: number;
@@ -47,6 +58,7 @@ export type PausData = {
   cetakan: CetakanPaus[];
   niatJam: JamNiat[];
   pola: { nama: string; tone: 'merah' | 'hijau' | 'amber'; vonis: string; bukti: string[] } | null;
+  jiwa?: PausJiwa | null; // JIWA — neuron, duel, kalibrasi, kesaksian (radar hidup)
   net: { jendelaJam: number; spotBeliUsd: number; spotJualUsd: number; netSpotUsd: number; longBaruUsd: number; shortBaruUsd: number; sisiPenempatan: 'LONG' | 'SHORT' | 'SEIMBANG' };
   pasar: { vol24jSpotUsd: number; vol24jFuturesUsd: number; oiUsdBybit: number; oiUsdGate: number; kedalamanBid2pctUsd: number; kedalamanAsk2pctUsd: number; fundingPct: number; sisiBayar: string };
   auditDana: AuditDana[];
@@ -148,7 +160,7 @@ export async function getPausData(): Promise<PausData> {
         else if (dOi < -0.01) { niat = 'TUTUP LONG'; dasar = `taker jual + OI jam itu ${((dOi) * 100).toFixed(1)}% → long menutup; kena squeeze?`; }
         else { niat = 'SHORT AGRESIF'; dasar = `taker jual, OI jam itu ${((dOi) * 100).toFixed(1)}% → buka short / tutup long tak bisa dipilah`; }
       }
-      return { waktu: jamLabel(t.time), venue, sisi: beli ? 'TAKER_BELI' : 'TAKER_JUAL', usd, harga: t.price, ukuran: t.size, niat, dasarNiat: dasar };
+      return { t: t.time, waktu: jamLabel(t.time), venue, sisi: (beli ? 'TAKER_BELI' : 'TAKER_JUAL') as 'TAKER_BELI' | 'TAKER_JUAL', usd, harga: t.price, ukuran: t.size, niat, dasarNiat: dasar };
     }).sort((a, b) => b.usd - a.usd).slice(0, 24);
     const spanMs = now - Math.min(...trades.map((t) => t.time));
     return { cetakan, ambang, menit: Math.max(1, Math.round(spanMs / 60_000)) };
@@ -299,6 +311,14 @@ export async function getPausData(): Promise<PausData> {
     jejak: { cetakanPausJumlah: cetakan.length, cetakanPausUsd: Math.round(cetakanPausUsd), netSpotUsd: Math.round(netSpotUsd), takerFutures24jUsd: Math.round(takerFut24), liq24j },
     vonis, jujur,
   };
+  // JIWA — satu denyut penuh per ronde data segar: neuron dikenali,
+  // keyakinan dihitung, duel dijawab & dibentuk, kalibrasi diperbarui,
+  // kesaksian disiapkan untuk dewan AR-E10. Gagal jiwa ≠ gagal radar.
+  try {
+    data.jiwa = await denyutPaus(data);
+  } catch {
+    data.jiwa = null;
+  }
   cachePaus = { at: Date.now(), data };
   return data;
 }

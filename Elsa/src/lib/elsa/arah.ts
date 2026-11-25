@@ -4,13 +4,15 @@
 // sumber). Dewan bukti 8 dimensi candle + E9 MATRIKS SUMBER HIDUP
 // (kesaksian CoinGecko/CMC/DEXScreener/GeckoTerminal/Bybit masuk
 // nyata — matriks sumber DIPAKAI memutuskan, bukan pajangan mati)
+// + E10 RADAR PAUS HIDUP (kesaksian neuron paus: penempatan bersih,
+// pola hedged, duel paus-vs-paus — asupan vitamin ke otak)
 // + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.8';
+export const ARAH_BRAIN_VERSI = '1.9';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -236,6 +238,23 @@ function e9SumberMatriks(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+// E10 — RADAR PAUS HIDUP: kesaksian neuron paus (penempatan bersih
+// NET, pola hedged/serangan/akumulasi POLA, duel paus-vs-paus DUEL)
+// diagregasi jadi SATU bukti dewan. Ini asupan vitamin keluhan
+// pemilik: "radar paus tak boleh mayat — harusnya jadi pemicu
+// kecerdasan". Kapital paus yang ditempatkan nyata → suara nyata.
+function e10PausRadar(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.35 ? 'NAIK' : net < -0.35 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net) / 1.6, 0, 0.8);
+  return {
+    id: 'AR-E10', label: 'Radar Paus', vote, kekuatan, bobot: 0.10,
+    cara: `radar paus hidup bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari.replace('RADAR-PAUS:', '')}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — netto ${net >= 0 ? '+' : ''}${Math.round(net * 100) / 100}; kapital paus nyata ikut memutuskan (dipakai, bukan mayat)`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -249,7 +268,7 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -263,6 +282,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E9 — sumber hidup ikut duduk di dewan (hanya saat dipanggil dengan kesaksian;
   // ujian mundur/riwayat sengaja murni candle — anti bocor data masa depan)
   if (sumberVoto && sumberVoto.length) bukti.push(e9SumberMatriks(sumberVoto));
+  // E10 — radar paus hidup ikut duduk di dewan (kesaksian neuron paus;
+  // ujian/riwayat tetap murni candle — anti bocor data masa depan)
+  if (pausVoto && pausVoto.length) bukti.push(e10PausRadar(pausVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;

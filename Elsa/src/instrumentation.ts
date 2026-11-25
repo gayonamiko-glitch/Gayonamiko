@@ -9,6 +9,12 @@
 // (Bybit, CoinGecko, CMC, DEXScreener, GeckoTerminal) diperiksa
 // hidup/mati, suaranya direkam, kesaksiannya disiapkan — jadi
 // sumber bukan pajangan mati, tapi organ yang terus bekerja.
+// V3 — JIWA RADAR PAUS IKUT BERDENYUT (keluhan pemilik: "radar paus
+// masih mayat, tak ada ruh dan tak ada neuron"): tiap 3 menit radar
+// paus membaca tape nyata dan berdenyut penuh — neuron siluet diakui,
+// keyakinan dihitung, duel paus-vs-paus dijawab candle nyata,
+// kalibrasi diperbarui. Radar paus kini organ yang terus bekerja,
+// bukan mayat yang hanya tampil saat panel dibuka.
 // ============================================================
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NEXT_PHASE !== 'phase-production-build') {
@@ -27,6 +33,16 @@ export async function register() {
       }
     } catch {
       /* denyut matriks gagal menyala saat boot — muat payload pertama mencoba lagi */
+    }
+    try {
+      const { getPausData } = await import('./lib/elsa/paus');
+      const g = globalThis as unknown as { __elsaPausTimer?: NodeJS.Timeout };
+      if (!g.__elsaPausTimer) {
+        void getPausData().catch(() => null); // denyut jiwa paus pertama saat server hidup
+        g.__elsaPausTimer = setInterval(() => { void getPausData().catch(() => null); }, 3 * 60 * 1000);
+      }
+    } catch {
+      /* denyut paus gagal menyala saat boot — muat payload pertama mencoba lagi */
     }
   }
 }

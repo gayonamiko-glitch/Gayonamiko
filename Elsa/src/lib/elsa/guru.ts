@@ -201,6 +201,23 @@ function ringkasKonteks(p: AnyRec): string {
       });
       L.push(`AUDIT DANA GILA-GILAAN: ${a.join(' · ')}`);
     }
+    // jiwa radar paus — neuron, duel keyakinan, kalibrasi (radar HIDUP, bukan mayat)
+    const jiwa = rec(paus.jiwa);
+    if (jiwa) {
+      const neurons = arr(jiwa.neurons) ?? [];
+      const duels = arr(jiwa.duelAktif) ?? [];
+      const kal = rec(jiwa.kalibrasi);
+      const top = neurons.slice(0, 4).map((n) => {
+        const r = rec(n);
+        return `${str(r?.nama)} (${str(r?.sifat)}, tenaga ${num(r?.tenaga)?.toFixed(2)}, keyakinan ${Math.round((num(r?.keyakinan) ?? 0) * 100)}%)`;
+      });
+      const duelTeks = duels.map((d) => {
+        const r = rec(d);
+        return `${str(r?.dari)} vs ${str(r?.lawan)} → prediksi ${str(r?.prediksiArah)} (p=${Math.round((num(r?.pDari) ?? 0.5) * 100)}%, keyakinan ${Math.round((num(r?.keyakinanDuel) ?? 0) * 100)}%)`;
+      });
+      L.push(`JIWA PAUS (formula keyakinan): ${neurons.length} neuron siluet diingat · ${duels.length} duel aktif${duelTeks.length ? ` — ${duelTeks.join(' · ')}` : ''} · formula terjawab ${num(kal?.nTerjawab) ?? 0} duel (akurasi ${Math.round((num(kal?.akurasi) ?? 0) * 100)}%) · kesaksian NET/POLA/DUEL dikirim ke dewan arah AR-E10 (bobot 0.10) — radar paus ikut memutuskan, bukan mayat`);
+      if (top.length) L.push(`NEURON PAUS TERATAS: ${top.join(' · ')}`);
+    }
   }
 
   // sumber + unlock
