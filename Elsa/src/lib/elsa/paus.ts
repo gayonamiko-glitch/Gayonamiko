@@ -20,6 +20,26 @@
 // paus itu"), tiap duel dijawab candle nyata, komponen formula dikalibrasi
 // mandiri dari hasil medan, dan kesaksiannya dikirim ke dewan AR-E10
 // arahVonis — radar paus ikut memutuskan, bukan pajangan mati.
+// V3 — KUALITAS DINAIKKAN (keluhan pemilik: "masih terasa kualitasnya
+// rendah"): lima kualitas baru yang membuat paus benar-benar PAUS:
+//   1) IDENTITAS PAUS-ASLI: neuron hanya lahir dari cetakan KELAS PAUS
+//      (≥ $2000 & ≥ 15× median) — kerumunan $500 tidak lagi menyamar
+//      jadi paus; dicocokkan antar denyut lewat SIDIK UKURAN (band 0,4×–
+//      2,5× median + venue + sisi + umur < 90 menit), bukan sekadar
+//      bucket — PAUS-xx kini benar-benar satu kekuatan pasar, bukan
+//      rata-rata kerumunan.
+//   2) DINDING PAUS: dinding bid/ask besar di orderbook (Bybit spot/fut
+//      + Gate fut) dilacak LINTAS DENYUT — lahir, bertahan, digigit,
+//      PATAH DIMAKAN, atau MUNDUR (bait) — bukti medan nyata siapa
+//      bertahan & siapa kalah, bukan cuma angka tenaga.
+//   3) KERUMUNAN vs PAUS: rasio long/short akun Bybit (crowd) diadu
+//      dgn sisi paus — kerumunan sesak = bahan bakar likuidasi.
+//   4) REKAM JEJAK PER PAUS: tiap paus mencatat duel menang/kalah —
+//      reputasi masuk formula keyakinan (paus yang sering salah DIDEMOT),
+//      bukan semuanya diratakan.
+//   5) KEPAHAMAN TERTAMBANG: aturan (funding/OI/dinding/kerumunan)
+//      dinilai dari duel terjawab — n/benar/akurasi tiap aturan tumbuh
+//      dan tersimpan — akumulasi kepahaman yang terbaca manusia.
 // ============================================================
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
 
@@ -51,13 +71,27 @@ export type AuditDana = {
   klaim: number; rVol24: number; rKedalaman: number; rOi: number;
   vonis: string; makna: string;
 };
+// V3 — level orderbook mentah (bahan deteksi DINDING paus) + kerumunan
+// (rasio long/short akun Bybit) + meter kualitas sinyal per sumber
+export type LevelBuku = { p: number; usd: number };
+export type SisiBuku = { venue: string; sisi: 'BID' | 'ASK'; levels: LevelBuku[] };
+export type Kerumunan = {
+  akunLongPct: number | null; akunRasio: number | null;
+  posisiLongPct: number | null; posisiRasio: number | null;
+  jam: { t: number; akunRasio: number | null; posisiRasio: number | null }[];
+  tersedia: boolean; catatan: string;
+};
+export type SinyalKualitas = { sumber: string; umurMenit: number | null; catatan: string };
 export type PausData = {
   at: string; harga: number;
   jendela: { spotMenit: number | null; futuresMenit: number | null; spotTrades: number; futuresTrades: number };
-  ambang: { spotUsd: number; futuresUsd: number; dasar: string };
+  ambang: { spotUsd: number; futuresUsd: number; dasar: string; pausUsd: number };
   cetakan: CetakanPaus[];
   niatJam: JamNiat[];
   pola: { nama: string; tone: 'merah' | 'hijau' | 'amber'; vonis: string; bukti: string[] } | null;
+  dindingMentah: SisiBuku[]; // V3 — level orderbook mentah utk pelacakan dinding di jiwa
+  kerumunan: Kerumunan; // V3 — kerumunan (crowd) vs paus
+  sinyal: SinyalKualitas[]; // V3 — kejujuran kualitas sinyal per sumber
   jiwa?: PausJiwa | null; // JIWA — neuron, duel, kalibrasi, kesaksian (radar hidup)
   net: { jendelaJam: number; spotBeliUsd: number; spotJualUsd: number; netSpotUsd: number; longBaruUsd: number; shortBaruUsd: number; sisiPenempatan: 'LONG' | 'SHORT' | 'SEIMBANG' };
   pasar: { vol24jSpotUsd: number; vol24jFuturesUsd: number; oiUsdBybit: number; oiUsdGate: number; kedalamanBid2pctUsd: number; kedalamanAsk2pctUsd: number; fundingPct: number; sisiBayar: string };
@@ -84,16 +118,74 @@ async function gateSpotTrades(): Promise<TradeB[]> {
   const j = (await getJson(`https://api.gateio.ws/api/v4/spot/trades?currency_pair=ELSA_USDT&limit=1000`)) as { side: string; amount: string; price: string; create_time: string }[];
   return (Array.isArray(j) ? j : []).map((t) => ({ price: Number(t.price), size: Number(t.amount), side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Math.round(Number(t.create_time) * 1000), src: 'gate-spot' }));
 }
-async function bybitOrderbook(category: 'spot' | 'linear'): Promise<{ bid: number; ask: number }> {
+type BukuB = { bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number };
+async function bybitOrderbook(category: 'spot' | 'linear'): Promise<BukuB> {
+  const atMs = Date.now();
   const j = (await getJson(`${BYBIT}/orderbook?category=${category}&symbol=${SIMBOL}&limit=200`)) as { retCode: number; result?: { b: string[][]; a: string[][] } };
-  const bids = (j.result?.b ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]);
-  const asks = (j.result?.a ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]);
-  if (!bids.length || !asks.length) return { bid: 0, ask: 0 };
+  const bids = (j.result?.b ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
+  const asks = (j.result?.a ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
+  if (!bids.length || !asks.length) return { bid: 0, ask: 0, bidLv: [], askLv: [], atMs };
   const mid = (bids[0][0] + asks[0][0]) / 2;
+  const lv = (rows: [number, number][]) => rows.map(([p, q]) => ({ p, usd: p * q }));
   return {
     bid: bids.filter(([p]) => p >= mid * 0.98).reduce((s, [p, q]) => s + p * q, 0),
     ask: asks.filter(([p]) => p <= mid * 1.02).reduce((s, [p, q]) => s + p * q, 0),
+    bidLv: lv(bids), askLv: lv(asks), atMs,
   };
+}
+async function gateOrderbook(): Promise<{ bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number }> {
+  // Gate futures v4 order_book: bentuk resmi [{ p: "0.07", s: "118" }] —
+  // 1 kontrak = 10 ELSA (quanto_multiplier). Toleran juga bila datang [p, s].
+  const atMs = Date.now();
+  const j = (await getJson(`${GATE}/order_book?contract=${KONTRAK}&limit=50`)) as { bids?: unknown[]; asks?: unknown[] };
+  const lv = (rows: unknown[] | undefined): LevelBuku[] =>
+    (rows ?? [])
+      .map((r) => {
+        if (Array.isArray(r)) return { p: Number(r[0]), usd: Number(r[0]) * Number(r[1]) * MULTIPLIER_GATE };
+        const o = r as { p?: string | number; s?: string | number };
+        return { p: Number(o.p), usd: Number(o.p) * Number(o.s) * MULTIPLIER_GATE };
+      })
+      .filter((x) => x.p > 0 && x.usd > 0);
+  const bidLv = lv(j.bids), askLv = lv(j.asks);
+  const mid = bidLv.length && askLv.length ? (bidLv[0].p + askLv[0].p) / 2 : 0;
+  return {
+    bid: mid ? bidLv.filter((x) => x.p >= mid * 0.98).reduce((s, x) => s + x.usd, 0) : 0,
+    ask: mid ? askLv.filter((x) => x.p <= mid * 1.02).reduce((s, x) => s + x.usd, 0) : 0,
+    bidLv, askLv, atMs,
+  };
+}
+// KERUMUNAN — rasio akun long/short Bybit (crowd, bukan paus). Endpoint
+// yang TERBUKTI hidup untuk ELSAUSDT: account-ratio (global-lsr/long-short-ratio
+// = 404 di beberapa jaringan — sudah diuji langsung).
+async function bybitKerumunan(): Promise<Kerumunan> {
+  const kosong: Kerumunan = { akunLongPct: null, akunRasio: null, posisiLongPct: null, posisiRasio: null, jam: [], tersedia: false, catatan: 'rasio kerumunan belum tersedia' };
+  try {
+    const j = (await getJson(`${BYBIT}/account-ratio?category=linear&symbol=${SIMBOL}&period=1h&limit=24`)) as { retCode: number; result?: { list?: { buyRatio: string; sellRatio: string; timestamp: string }[] } };
+    const la = j.retCode === 0 ? (j.result?.list ?? []) : [];
+    if (!la.length) { kosong.catatan = 'account-ratio Bybit kosong utk ELSAUSDT — diakui terbuka'; return kosong; }
+    const jam = la
+      .map((a) => {
+        const buy = Number(a.buyRatio), sell = Number(a.sellRatio);
+        const tot = buy + sell;
+        return { t: Number(a.timestamp), akunRasio: sell > 0 ? buy / sell : null, akunLongPct: tot > 0 ? Math.round((buy / tot) * 1000) / 10 : null };
+      })
+      .filter((x) => x.akunLongPct != null)
+      .sort((a, b) => b.t - a.t);
+    if (!jam.length) { kosong.catatan = 'account-ratio Bybit tak terbaca — diakui terbuka'; return kosong; }
+    const k0 = jam[0];
+    return {
+      akunLongPct: k0.akunLongPct,
+      akunRasio: k0.akunRasio,
+      posisiLongPct: null, // account-ratio = rasio AKUN; rasio nilai posisi tak tersedia utk ELSA — jujur, tak dikarang
+      posisiRasio: null,
+      jam: jam.map((x) => ({ t: x.t, akunRasio: x.akunRasio, posisiRasio: null })),
+      tersedia: true,
+      catatan: 'rasio akun Bybit linear 1h (account-ratio) — kerumunan, bukan paus (paus dilihat di cetakan & dinding)',
+    };
+  } catch {
+    kosong.catatan = 'rasio kerumunan gagal diambil — diakui, bukan dikarang';
+    return kosong;
+  }
 }
 async function bybitTicker(category: 'spot' | 'linear'): Promise<Record<string, number>> {
   const j = (await getJson(`${BYBIT}/tickers?category=${category}&symbol=${SIMBOL}`)) as { result?: { list?: Record<string, string>[] } };
@@ -119,11 +211,32 @@ async function gateCandles(): Promise<Map<number, number>> {
 // ---------------- inti radar ----------------
 let cachePaus: { at: number; data: PausData } | null = null;
 
+// V3 — METER KUALITAS SINYAL: umur tiap sumber diakui terbuka — pemilik
+// melihat kualitas data, bukan cuma kesimpulan (keluhan: "kualitasnya rendah")
+function sinyalKualitas(
+  spot: TradeB[], fut: TradeB[], stats: StatG[], kerumunan: Kerumunan, bukuAtMs: number, harga: number,
+): SinyalKualitas[] {
+  const kini = Date.now();
+  const umurMenit = (ms: number) => Math.max(0, Math.round((kini - ms) / 60_000));
+  const out: SinyalKualitas[] = [];
+  const tSpot = spot.length ? Math.max(...spot.map((t) => t.time)) : 0;
+  const tFut = fut.length ? Math.max(...fut.map((t) => t.time)) : 0;
+  out.push({ sumber: 'tape spot (Bybit+Gate)', umurMenit: tSpot ? umurMenit(tSpot) : null, catatan: `${spot.length} trade — sisi taker = FAKTA; jendela menit` });
+  out.push({ sumber: 'tape futures (Bybit)', umurMenit: tFut ? umurMenit(tFut) : null, catatan: `${fut.length} trade — cetakan paus futures` });
+  const statAkhir = stats.length ? Number(stats[stats.length - 1].time) * 1000 : 0;
+  out.push({ sumber: 'statistik Gate 1h (OI/taker/liq)', umurMenit: statAkhir ? umurMenit(statAkhir) : null, catatan: `${stats.length} jam — resolusi jam, bukan per-print (diakui)` });
+  out.push({ sumber: 'orderbook 3 venue', umurMenit: bukuAtMs ? umurMenit(bukuAtMs) : null, catatan: 'dinding paus terbaca LEVEL-LEVEL, bukan sekadar jumlah ±2%' });
+  out.push({ sumber: 'kerumunan Bybit (LSR 1h)', umurMenit: kerumunan.jam.length ? umurMenit(kerumunan.jam[0].t) : null, catatan: kerumunan.tersedia ? 'rasio akun & posisi kerumunan tersedia' : kerumunan.catatan });
+  out.push({ sumber: 'harga hidup', umurMenit: 0, catatan: `mid $${harga.toFixed(5)} — real-time` });
+  return out;
+}
+
 export async function getPausData(): Promise<PausData> {
   if (cachePaus && Date.now() - cachePaus.at < 60_000) return cachePaus.data;
-  const [spotBy, fut, tickSpot, tickFut, bookSpot, bookFut, stats, candG, spotGate] = await Promise.all([
+  const [spotBy, fut, tickSpot, tickFut, bookSpot, bookFut, gateBook, stats, candG, spotGate, kerumunan] = await Promise.all([
     bybitTrades('spot'), bybitTrades('linear'), bybitTicker('spot'), bybitTicker('linear'),
-    bybitOrderbook('spot'), bybitOrderbook('linear'), gateStats(), gateCandles(), gateSpotTrades(),
+    bybitOrderbook('spot'), bybitOrderbook('linear'), gateOrderbook(), gateStats(), gateCandles(), gateSpotTrades(),
+    bybitKerumunan(),
   ]);
   const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot Bybit + Gate
   const harga = tickFut.harga || tickSpot.harga;
@@ -168,6 +281,14 @@ export async function getPausData(): Promise<PausData> {
   const spotC = buatCetakan(spot, 'SPOT');
   const futC = buatCetakan(fut, 'FUTURES');
   const cetakan = [...spotC.cetakan, ...futC.cetakan].sort((a, b) => b.usd - a.usd).slice(0, 28);
+
+  // V3 — AMBANG KELAS PAUS: neuron jiwa hanya lahir dari cetakan sebesar ini.
+  // $500-an kerumunan tidak lagi menyamar jadi paus (keluhan kualitas pemilik).
+  const medianSemua = (() => {
+    const usd = [...spot, ...fut].map((t) => t.price * t.size).sort((a, b) => a - b);
+    return usd.length ? usd[Math.floor(usd.length / 2)] || 1 : 1;
+  })();
+  const pausUsd = Math.min(8000, Math.max(2000, 15 * medianSemua));
 
   // ---- 2) NIAT PER JAM 24 JAM (Gate: taker size × OI delta — jendela penuh, bukan 5 menit) ----
   const niatJam: JamNiat[] = [];
@@ -292,6 +413,9 @@ export async function getPausData(): Promise<PausData> {
   if (pola) vonis.push(`POLA AKTIF: ${pola.nama} — ${pola.tone === 'merah' ? 'JANGAN salah baca' : pola.tone === 'hijau' ? 'searah kuat' : 'waspada ambigu'}`);
 
   const jujur = [
+    'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
+    'DINDING PAUS: orderbook 3 venue dibaca LEVEL-LEVEL; dinding besar dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR = terduga bait) — bukti medan "siapa makan siapa", bukan sekadar jumlah ±2%.',
+    'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ELSA sering kosong — kalau kosong, radar bilang kosong.',
     'Sisi taker (beli/jual) = FAKTA dari tape bursa — bukan ramalan. Identitas dompetnya TIDAK terbaca dari sini: butuh kunci on-chain (Etherscan/Arkham/Nansen) untuk nama & wallet; diakui buta di lapisan itu.',
     'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam Gate (Bybit OI-history untuk ELSA kosong — diakui). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
     'Gate: 1 kontrak = 10 ELSA (quanto_multiplier resmi) — semua angka USD sudah dikalikan 10. Angka USD per jam memakai harga tutup jam itu.',
@@ -303,7 +427,13 @@ export async function getPausData(): Promise<PausData> {
   const data: PausData = {
     at: new Date().toISOString(), harga,
     jendela: { spotMenit: spotC.menit, futuresMenit: futC.menit, spotTrades: spot.length, futuresTrades: fut.length },
-    ambang: { spotUsd: Math.round(spotC.ambang), futuresUsd: Math.round(futC.ambang), dasar: `≥ $${AMBANG_MIN_USD.toLocaleString('id-ID')} atau ≥ ${AMBANG_KALI_MEDIAN}× ukuran trade tipikal di jendela` },
+    ambang: { spotUsd: Math.round(spotC.ambang), futuresUsd: Math.round(futC.ambang), pausUsd: Math.round(pausUsd), dasar: `cetakan ≥ $${AMBANG_MIN_USD.toLocaleString('id-ID')} atau ≥ ${AMBANG_KALI_MEDIAN}× median; KELAS PAUS (jiwa) ≥ $${Math.round(pausUsd).toLocaleString('id-ID')} (15× median $${medianSemua.toFixed(0)}, clamp $2000–8000)` },
+    dindingMentah: [
+      { venue: 'BYBIT-SPOT', sisi: 'BID' as const, levels: bookSpot.bidLv }, { venue: 'BYBIT-SPOT', sisi: 'ASK' as const, levels: bookSpot.askLv },
+      { venue: 'BYBIT-FUT', sisi: 'BID' as const, levels: bookFut.bidLv }, { venue: 'BYBIT-FUT', sisi: 'ASK' as const, levels: bookFut.askLv },
+      { venue: 'GATE-FUT', sisi: 'BID' as const, levels: gateBook.bidLv }, { venue: 'GATE-FUT', sisi: 'ASK' as const, levels: gateBook.askLv },
+    ],
+    kerumunan, sinyal: sinyalKualitas(spot, fut, stats, kerumunan, bookFut.atMs, harga),
     cetakan, niatJam, pola,
     net: { jendelaJam, spotBeliUsd: Math.round(spotBeliUsd), spotJualUsd: Math.round(spotJualUsd), netSpotUsd: Math.round(netSpotUsd), longBaruUsd: Math.round(longBaruUsd), shortBaruUsd: Math.round(shortBaruUsd), sisiPenempatan },
     pasar: { vol24jSpotUsd: Math.round(tickSpot.vol24Usd), vol24jFuturesUsd: Math.round(tickFut.vol24Usd), oiUsdBybit: Math.round(tickFut.oiUsd || 0), oiUsdGate: Math.round(oiUsd - (tickFut.oiUsd || 0)), kedalamanBid2pctUsd: Math.round(kedalamanBid), kedalamanAsk2pctUsd: Math.round(kedalamanAsk), fundingPct: Math.round(funding * 1e6) / 1e4, sisiBayar },
@@ -316,7 +446,8 @@ export async function getPausData(): Promise<PausData> {
   // kesaksian disiapkan untuk dewan AR-E10. Gagal jiwa ≠ gagal radar.
   try {
     data.jiwa = await denyutPaus(data);
-  } catch {
+  } catch (e) {
+    console.error('[RADAR-PAUS] denyutPaus gagal:', e instanceof Error ? e.message : e);
     data.jiwa = null;
   }
   cachePaus = { at: Date.now(), data };

@@ -1805,29 +1805,36 @@ function TabPaus({ p }: { p: PausData }) {
 
       {p.jiwa ? (
         <>
-          {/* OTAK PAUS — neuron hidup (ruh radar: keluhan pemilik "mayat, tak ada neuron") */}
+          {/* OTAK PAUS — neuron hidup v2 (keluhan pemilik: kualitas rendah → PAUS-ASLI lewat sidik ukuran) */}
           <Kartu className="border-violet-500/40 bg-violet-500/5">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <JudulKecil warna="text-violet-300">otak paus hidup — {p.jiwa.neurons.length} neuron siluet · denyut ke-{p.jiwa.denyutKe}</JudulKecil>
+              <JudulKecil warna="text-violet-300">otak paus hidup v2 — {p.jiwa.neurons.length} paus teridentifikasi · denyut ke-{p.jiwa.denyutKe}</JudulKecil>
               <Badge tone="ungu">duel aktif {p.jiwa.duelAktif.length}</Badge>
+              <Badge tone={(p.jiwa.dinding?.aktif?.length ?? 0) > 0 ? 'amber' : 'netral'}>dinding orderbook aktif {p.jiwa.dinding?.aktif?.length ?? 0}</Badge>
+              <Badge tone="ungu">kepahaman {p.jiwa.kepahaman?.length ?? 0} aturan</Badge>
               <Badge tone={p.jiwa.kalibrasi.nTerjawab > 0 ? (p.jiwa.kalibrasi.akurasi >= 0.6 ? 'hijau' : p.jiwa.kalibrasi.akurasi >= 0.4 ? 'amber' : 'merah') : 'netral'}>formula keyakinan: {p.jiwa.kalibrasi.nTerjawab} duel terjawab · akurasi {Math.round(p.jiwa.kalibrasi.akurasi * 100)}%</Badge>
               <Badge tone={p.jiwa.vitamin.aktif ? 'hijau' : 'netral'}>{p.jiwa.vitamin.aktif ? 'vitamin dikirim ke dewan AR-E10' : 'suara paus netral kali ini — tetap berdenyut'}</Badge>
             </div>
             <p className="mb-3 text-sm text-neutral-300">
-              Radar paus kini <b>HIDUP</b>: tiap cetakan besar diakui sebagai <b>neuron</b> (siluet perilaku: venue × sisi taker × kelas nilai) yang <b>diingat lintas denyut</b> — DNA-nya tumbuh (venue dominan, niat dominan, jam aktif). Dari neuron lahir <b>formula keyakinan</b>: tenaga tempur dihitung dari kapital nyata yang ditempatkan, lalu paus lawan diadu — <b>&quot;paus ini akan kalah dimakan paus itu&quot;</b> kini dijawab dan tiap jawaban <b>kalibrasi mandiri</b> menyetel ulang keandalan komponen formula.
+              Kualitas v2 — paus benar-benar PAUS, bukan kerumunan: neuron hanya lahir dari cetakan <b>KELAS PAUS</b> (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat <b>SIDIK UKURAN</b> (0,4×–2,5× median ukurannya) — cetakan $500-an tidak lagi menyamar jadi paus. Tiap paus punya <b>REKAM JEJAK</b> duel (W/L) yang masuk formula keyakinan — paus yang sering salah DIDEMOT. Dari medan lahir <b>kepahaman tertambang</b>: rapor n/benar/akurasi per aturan (funding, OI, dinding, kerumunan).
             </p>
             <div className="overflow-x-auto rounded-lg border border-white/10">
-              <table className="w-full min-w-[860px] text-left text-[11.5px]">
+              <table className="w-full min-w-[960px] text-left text-[11.5px]">
                 <thead className="bg-white/5 text-neutral-300">
-                  <tr><th className="px-2 py-1.5">paus</th><th>sifat</th><th>keyakinan</th><th>tenaga</th><th>net 24j</th><th>denyut</th><th>siluet DNA</th><th>terakhir</th></tr>
+                  <tr><th className="px-2 py-1.5">paus</th><th>sifat</th><th>rekam jejak</th><th>ukuran khas</th><th>keyakinan</th><th>tenaga</th><th>net 24j</th><th>denyut</th><th>siluet DNA</th><th>terakhir</th></tr>
                 </thead>
                 <tbody className="font-mono">
                   {p.jiwa.neurons.slice(0, 12).map((n) => {
                     const sifatTone: 'hijau' | 'merah' | 'amber' | 'netral' | 'ungu' = n.sifat === 'AKUMULATOR SPOT' || n.sifat === 'PENGUASA LONG' ? 'hijau' : n.sifat === 'DISTRIBUTOR SPOT' || n.sifat === 'PENGUASA SHORT' ? 'merah' : n.sifat === 'PENJAGA HEDGED' ? 'amber' : 'ungu';
+                    const rekam = n.benar + n.salah;
                     return (
                       <tr key={n.nama} className={`border-t border-white/5 ${n.tidur ? 'opacity-40' : ''}`}>
                         <td className="px-2 py-1 text-neutral-100">{n.nama}{n.tidur ? ' (tidur)' : ''}</td>
                         <td><Badge tone={sifatTone}>{n.sifat}</Badge></td>
+                        <td>
+                          {rekam ? <Badge tone={n.benar > n.salah ? 'hijau' : n.salah > n.benar ? 'merah' : 'netral'}>{n.benar}W / {n.salah}L</Badge> : <span className="text-neutral-600">—</span>}
+                        </td>
+                        <td className="text-neutral-400">~{usd(n.ukuranMedian)}</td>
                         <td className="text-violet-300">{Math.round(n.keyakinan * 100)}%</td>
                         <td>
                           <div className="h-1.5 w-24 rounded bg-black/50"><div className="h-1.5 rounded bg-violet-400" style={{ width: `${Math.round(n.tenaga * 100)}%` }} /></div>
@@ -1843,7 +1850,7 @@ function TabPaus({ p }: { p: PausData }) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-[11px] text-neutral-500">kelas nilai: K &lt;$5rb · P $5–50rb · R $50–500rb · S &gt;$500rb. Identitas = SILUET PERILAKU (venue × sisi × kelas × rentang jam), bukan alamat dompet — tanpa kunci on-chain nama asli tak terbaca (jujur). Paus &quot;tidur&quot; = tak terlihat &gt;48 jam; memorinya tetap disimpan. Jantung jiwa berdenyut tiap 3 menit, walau tak ada yang membuka panel.</p>
+            <p className="mt-2 text-[11px] text-neutral-500">kelas nilai: K &lt;$5rb · P $5–50rb · R $50–500rb · S &gt;$500rb — tapi neuron v2 HANYA dari cetakan kelas paus (ambang ditampilkan di baris ambang di bawah). Identitas = SIDIK PERILAKU (venue × sisi × ukuran khas × rentang jam), bukan alamat dompet — tanpa kunci on-chain nama asli tak terbaca (jujur). Paus &quot;tidur&quot; = tak terlihat &gt;48 jam; rekam jejaknya tetap disimpan. Jantung jiwa berdenyut tiap 3 menit, walau tak ada yang membuka panel.</p>
           </Kartu>
 
           {/* DUEL PAUS VS PAUS — "paus ini akan kalah dimakan paus itu" */}
@@ -1868,6 +1875,9 @@ function TabPaus({ p }: { p: PausData }) {
                         <Badge tone="ungu">keyakinan {Math.round(d.keyakinanDuel * 100)}%</Badge>
                         <Badge tone="netral">mulai {d.mulaiAt.slice(5, 16).replace('T', ' ')} @ {fmtHarga(d.mulaiHarga)}</Badge>
                       </div>
+                      {d.bukti?.length ? (
+                        <div className="mt-2 text-[11px] text-sky-200/90">· bukti medan: {d.bukti.map((b, i) => <span key={i}>{i > 0 ? ' · ' : ''}{b}</span>)}</div>
+                      ) : null}
                       <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-[10.5px] text-neutral-400 sm:grid-cols-5">
                         {Object.entries(d.komponen).map(([k, v]) => (
                           <div key={k}><span className="text-neutral-300">{k}</span>: {v[0].toFixed(2)} vs {v[1].toFixed(2)}</div>
@@ -1905,6 +1915,143 @@ function TabPaus({ p }: { p: PausData }) {
                 </table>
               </div>
             ) : null}
+          </Kartu>
+
+          {/* DINDING PAUS — bukti medan orderbook nyata (v2) */}
+          <Kartu className={(p.jiwa.dinding?.aktif?.length ?? 0) ? 'border-sky-500/40 bg-sky-500/5' : ''}>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-sky-300">dinding paus — pertahanan orderbook nyata dilacak lintas denyut</JudulKecil>
+              <Badge tone={(p.jiwa.dinding?.aktif?.length ?? 0) ? 'amber' : 'netral'}>{p.jiwa.dinding?.aktif?.length ?? 0} dinding aktif</Badge>
+              <Badge tone={(p.jiwa.dinding?.selesai ?? []).some((w) => w.status === 'PATAH') ? 'merah' : 'netral'}>{(p.jiwa.dinding?.selesai ?? []).filter((w) => w.status === 'PATAH').length} patah tercatat</Badge>
+              <Badge tone="netral">{(p.jiwa.dinding?.selesai ?? []).filter((w) => w.status === 'MUNDUR').length} mundur (bait terduga)</Badge>
+            </div>
+            <p className="mb-3 text-sm text-neutral-300">
+              Dinding = level orderbook besar (≥ 10× level tipikal, min $1000) di Bybit spot/futures + Gate futures — bukan jumlah kabur ±2%, tapi level PERSIS dengan harga PERSIS. Dilacak tiap denyut 3 menit: <b>DIGIGIT</b> (ukurannya dimakan penyerang), <b>PATAH DIMAKAN</b> (harga tembus — paus penjaga KALAH dimakan penyerang), <b>MUNDUR</b> (dicabut tanpa kontak — terduga bait/spoof). Inilah bukti medan &quot;paus kalah dimakan paus&quot; dari orderbook, bukan cuma angka tenaga.
+            </p>
+            {(p.jiwa.dinding?.aktif?.length ?? 0) ? (
+              <div className="overflow-x-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[760px] text-left text-[11px]">
+                  <thead className="bg-white/5 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">dinding</th><th>venue</th><th>sisi</th><th>harga</th><th>nilai</th><th>puncak</th><th>digigit</th><th>umur</th><th>status</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {(p.jiwa.dinding?.aktif ?? []).slice(0, 10).map((w) => (
+                      <tr key={w.id} className="border-t border-white/5">
+                        <td className="px-2 py-1 text-neutral-200">{w.id}</td>
+                        <td className="text-neutral-400">{w.venue}</td>
+                        <td className={w.sisi === 'BID' ? 'text-emerald-300' : 'text-rose-300'}>{w.sisi}</td>
+                        <td className="text-neutral-100">{fmtHarga(w.harga)}</td>
+                        <td className={w.sisi === 'BID' ? 'text-emerald-300' : 'text-rose-300'}>{usd(Math.round(w.usd))}</td>
+                        <td className="text-neutral-400">{usd(Math.round(w.puncakUsd))}</td>
+                        <td className={w.makanUsd > 300 ? 'text-amber-300' : 'text-neutral-500'}>{w.makanUsd > 0 ? usd(Math.round(w.makanUsd)) : '—'}</td>
+                        <td className="text-neutral-400">{Math.max(1, Math.round((Date.now() - Date.parse(w.lahir)) / 60000))}m</td>
+                        <td><Badge tone={w.status === 'HIDUP' ? 'hijau' : w.status === 'GIGIT' ? 'amber' : 'merah'}>{w.status}</Badge></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-sm text-neutral-400">Belum ada dinding besar di buku 3 venue (atau belum 2 denyut terlihat) — radar tidak mengarang dinding yang tak ada.</p>
+            )}
+            {(p.jiwa.dinding?.selesai ?? []).filter((w) => w.status === 'PATAH' || w.status === 'MUNDUR').length ? (
+              <div className="mt-2 space-y-1 text-[11px]">
+                {(p.jiwa.dinding?.selesai ?? []).filter((w) => w.status === 'PATAH' || w.status === 'MUNDUR').slice(0, 6).map((w) => (
+                  <div key={w.id + (w.selesaiAt ?? '')}>
+                    · <b className={w.status === 'PATAH' ? 'text-rose-300' : 'text-amber-300'}>{w.id} {w.status}</b> {w.venue} {w.sisi} @ {fmtHarga(w.harga)} (puncak {usd(Math.round(w.puncakUsd))}) — {w.cerita ?? ''}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </Kartu>
+
+          {/* KERUMUNAN vs PAUS — bahan bakar likuidasi (v2) */}
+          <Kartu className="border-cyan-500/40 bg-cyan-500/5">
+            <JudulKecil warna="text-cyan-300">kerumunan vs paus — siapa sesak, siapa jadi makanan</JudulKecil>
+            {!p.kerumunan.tersedia ? (
+              <p className="text-sm text-neutral-400">Bybit tidak menyediakan rasio long/short akun untuk ELSAUSDT — radar jujur: peta kerumunan kosong untuk koin ini, dan TIDAK dikarang. Bahan bakar likuidasi masih dibaca dari funding + likuidasi 24 jam + sisi paus di atas.</p>
+            ) : (
+              <>
+                <div className="mb-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <p className="mb-1 text-[11px] text-neutral-400">kerumunan akun long: <b className="text-cyan-200">{p.kerumunan.akunLongPct ?? '—'}%</b></p>
+                    <div className="h-2 w-full rounded bg-black/50">
+                      <div className={`h-2 rounded ${((p.kerumunan.akunLongPct ?? 50) >= 58 || (p.kerumunan.akunLongPct ?? 50) <= 42) ? 'bg-cyan-400' : 'bg-cyan-700'}`} style={{ width: `${Math.min(100, Math.max(0, p.kerumunan.akunLongPct ?? 50))}%` }} />
+                    </div>
+                    <p className="mt-1 text-[10.5px] text-neutral-500">≥58% = long sesak (bahan bakar squeeze turun) · ≤42% = short sesak (bahan bakar squeeze naik)</p>
+                  </div>
+                  <div>
+                    <p className="mb-1 text-[11px] text-neutral-400">kerumunan posisi long: <b className="text-cyan-200">{p.kerumunan.posisiLongPct ?? '—'}%</b></p>
+                    <div className="h-2 w-full rounded bg-black/50">
+                      <div className="h-2 rounded bg-cyan-600" style={{ width: `${Math.min(100, Math.max(0, p.kerumunan.posisiLongPct ?? 50))}%` }} />
+                    </div>
+                    <p className="mt-1 text-[10.5px] text-neutral-500">rasio nilai posisi (bukan akun) Bybit 1h terakhir</p>
+                  </div>
+                </div>
+                {p.kerumunan.akunLongPct != null && ((p.kerumunan.akunLongPct >= 58 && p.net.sisiPenempatan === 'SHORT') || (p.kerumunan.akunLongPct <= 42 && p.net.sisiPenempatan === 'LONG')) ? (
+                  <p className="rounded-lg border border-cyan-500/40 bg-black/30 p-2 text-[12px] text-cyan-100">
+                    <b>PAUS MELAWAN ARUS:</b> kerumunan sesak {p.kerumunan.akunLongPct >= 58 ? 'LONG' : 'SHORT'} ({p.kerumunan.akunLongPct}%) tapi paus menempatkan di sisi {p.net.sisiPenempatan} — ini kombinasi &quot;paus berdiri di sisi lawan kerumunan&quot; yang jadi bahan bakar squeeze paling klasik.
+                  </p>
+                ) : (
+                  <p className="text-[11.5px] text-neutral-400">paus menempatkan sisi {p.net.sisiPenempatan}; kerumunan tidak ekstrem ({p.kerumunan.akunLongPct}%) — tanpa bahan bakar sesak ekstrem, tanpa klaim berlebih.</p>
+                )}
+              </>
+            )}
+          </Kartu>
+
+          {/* KEPAHAMAN TERTAMBANG — rapor aturan (v2) */}
+          <Kartu className="border-violet-500/40">
+            <JudulKecil warna="text-violet-300">kepahaman tertambang — rapor tiap aturan dari medan</JudulKecil>
+            <p className="mb-2 text-sm text-neutral-300">
+              Tiap duel dijawab candle nyata → aturan yang HADIR saat duel dinilai: prediksi MENANG = benar, KALAH = salah. Akurasi tiap aturan tumbuh lintas denyut dan tersimpan — inilah akumulasi kepahaman yang terbaca manusia, bukan sekadar angka keandalan.
+            </p>
+            {(p.jiwa.kepahaman?.length ?? 0) ? (
+              <div className="overflow-x-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[640px] text-left text-[11px]">
+                  <thead className="bg-white/5 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">aturan</th><th>artinya</th><th>n duel</th><th>benar</th><th>akurasi</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {(p.jiwa.kepahaman ?? []).map((l) => (
+                      <tr key={l.kunci} className="border-t border-white/5">
+                        <td className="px-2 py-1 text-neutral-200">{l.kunci}</td>
+                        <td className="max-w-[360px] text-neutral-500">{l.judul}</td>
+                        <td className="text-neutral-300">{l.n}</td>
+                        <td className="text-emerald-300">{l.benar}</td>
+                        <td>
+                          <div className="h-1.5 w-20 rounded bg-black/50"><div className={`h-1.5 rounded ${l.akurasi >= 0.6 ? 'bg-emerald-400' : l.akurasi >= 0.45 ? 'bg-amber-400' : 'bg-rose-400'}`} style={{ width: `${Math.round(l.akurasi * 100)}%` }} /></div>
+                          <span className="text-[10px] text-neutral-500">{Math.round(l.akurasi * 100)}%</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-sm text-neutral-400">Belum ada duel terjawab — rapor aturan mulai tumbuh begitu duel pertama selesai dijawab candle nyata. Jujur: kepahaman tak bisa dipaksakan lahir.</p>
+            )}
+          </Kartu>
+
+          {/* KUALITAS SINYAL — umur tiap sumber diakui (v2) */}
+          <Kartu>
+            <JudulKecil warna="text-neutral-300">kualitas sinyal — umur tiap sumber, diakui terbuka</JudulKecil>
+            <div className="overflow-x-auto rounded-lg border border-white/10">
+              <table className="w-full min-w-[620px] text-left text-[11px]">
+                <thead className="bg-white/5 text-neutral-300">
+                  <tr><th className="px-2 py-1.5">sumber</th><th>umur data</th><th>catatan</th></tr>
+                </thead>
+                <tbody className="font-mono">
+                  {p.sinyal.map((s, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="px-2 py-1 text-neutral-200">{s.sumber}</td>
+                      <td className={s.umurMenit == null ? 'text-neutral-600' : s.umurMenit <= 5 ? 'text-emerald-300' : s.umurMenit <= 65 ? 'text-amber-300' : 'text-rose-300'}>{s.umurMenit == null ? 'kosong' : `${s.umurMenit} menit`}</td>
+                      <td className="text-neutral-500">{s.catatan}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1 text-[10.5px] text-neutral-500">keluhan &quot;kualitas rendah&quot; dijawab juga dengan kejujuran: kesimpulan paus hanya sekuat sumber di bawahnya — umur data per sumber tampil apa adanya (hijau ≤ 5 menit · amber ≤ 65 menit · merah lebih tua / kosong diakui).</p>
           </Kartu>
 
           {/* VITAMIN UNTUK OTAK + PREDIKSI NASIB */}

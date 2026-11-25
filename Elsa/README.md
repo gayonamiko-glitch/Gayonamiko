@@ -36,8 +36,8 @@ Database memakai SQLite lokal (`db/custom.db`) — tidak butuh server database e
 | --- | --- |
 | `arah.ts` | Arah-brain: engine verdict utama (TOLAK/BUY/SELL) berbasis kepastian arah |
 | `kompleks.ts` | Kompleks-brain: vonis struktur pasar kompleks (klVonis) |
-| `paus.ts` | Radar paus: forensik cetakan whale nyata (SPOT/FUTURES × LONG/SHORT) + audit dana gila-gilaan |
-| `paus-jiwa.ts` | **Jiwa radar paus** — radar yang HIDUP, bukan mayat: neuron siluet paus diberi nama & diingat lintas denyut (`db/elsa/paus/neuron.json`), formula keyakinan (K = 0,30 + 0,14·ln(1+denyut) + 0,35·konsistensi + 0,20·kesegaran), tenaga tempur 5 komponen, **duel paus-vs-paus** ("paus ini akan kalah dimakan paus itu", p = sigmoid(3,4×Δtenaga)) dijawab candle 1j nyata (ambang 0,85×ATR 1j, batas 24 jam), kalibrasi mandiri keandalan komponen dari hasil medan, kesaksian NET/POLA/DUEL → dewan arah **AR-E10** (bobot 0,10), jantung denyut tiap 3 menit |
+| `paus.ts` | Radar paus: forensik cetakan whale nyata (SPOT/FUTURES × LONG/SHORT) + audit dana gila-gilaan + level orderbook mentah 3 venue (bahan dinding) + kerumunan (account-ratio Bybit) + meter kualitas sinyal |
+| `paus-jiwa.ts` | **Jiwa radar paus v2** — kualitas ditingkatkan: identitas **PAUS-ASLI** (hanya cetakan kelas paus ≥ 15× median, dicocokkan antar denyut lewat sidik ukuran — kerumunan kecil tak lagi menyamar jadi paus), **rekam jejak W/L per paus** masuk formula keyakinan (paus sering salah didemot), **DINDING orderbook 3 venue** dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR-bait — bukti medan nyata), **kepahaman tertambang** (rapor n/benar/akurasi per aturan: tenaga/funding/OI/dinding/kerumunan), **kerumunan vs paus** (bahan bakar likuidasi + paus lawan arus), duel paus-vs-paus dijawab candle 1j nyata dengan bukti medan, kesaksian NET/POLA/DUEL/KERUMUNAN/DINDING → dewan **AR-E10** (bobot 0,10) |
 | `aliran.ts` | Aliran-brain: model aliran dana & kandidat (ELSA/EVAA/PIEVERSE/AGT) |
 | `prareg.ts` | Prareg: ledger keputusan dengan hash SHA-256 (jejak anti-revisi) |
 | `indicators.ts` | Indikator teknikal (EMA, RSI, MACD, dsb.) |
