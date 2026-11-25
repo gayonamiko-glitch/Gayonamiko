@@ -59,7 +59,7 @@ export type ModalData = {
     topLongSize: number | null; topShortSize: number | null; topLsrSize: number | null;
     topLongAkun: number | null; topShortAkun: number | null;
     dTopLong: number | null; dTopShort: number | null; // Δ% ukuran top-20 dalam ~3 jam
-    klasifikasi: 'PUMP_JUJUR' | 'JEBAKAN' | 'WAR_POSISI' | 'MENGUMPULKAN' | 'NETRAL';
+    klasifikasi: 'PUMP_JUJUR' | 'JEBAKAN' | 'WAR_POSISI' | 'MENGUMPULKAN' | 'DIAM';
     cara: string; sumber: string;
   };
   liqReal: { at: number; longUsd: number; shortUsd: number; harga: number }[];
@@ -95,7 +95,7 @@ export type ModalData = {
   portal: PortalData;
   akumulasi: AkumulasiData;
   sidikWhale: SidikWhale;
-  vonis: { vonis: string; skor: number; alasan: string[]; implikasi: string; at: string };
+  vonis: { vonis: string; pedang: 'BUNUH_SHORT' | 'BUNUH_LONG'; skor: number; alasan: string[]; implikasi: string; at: string };
   jiwa: ModalJiwa | null;
   acara: AcaraModal[];
   memoriOI: { at: number; oi: number; price: number }[];
@@ -598,12 +598,12 @@ function korbanLikuidasi(harga: number, mmr: number, levMax: number, bands: { ja
 function klasifikasiWhaleTop(args: {
   hargaNaikPct: number; dTopLong: number | null; dTopShort: number | null;
   rasioLongKerumunan: number | null; topLsrSize: number | null; funding: number;
-}): { klasifikasi: 'PUMP_JUJUR' | 'JEBAKAN' | 'WAR_POSISI' | 'MENGUMPULKAN' | 'NETRAL'; cara: string } {
+}): { klasifikasi: 'PUMP_JUJUR' | 'JEBAKAN' | 'WAR_POSISI' | 'MENGUMPULKAN' | 'DIAM'; cara: string } {
   const dL = args.dTopLong;
   const dS = args.dTopShort;
   const p = args.hargaNaikPct;
   if (dL === null || dS === null) {
-    return { klasifikasi: 'NETRAL', cara: 'riwayat posisi top-20 belum cukup (butuh ≥2 titik 15 menit dari Gate) — klasifikasi menyusul' };
+    return { klasifikasi: 'DIAM', cara: 'riwayat posisi top-20 belum cukup (butuh ≥2 titik 15 menit dari Gate) — klasifikasi menyusul' };
   }
   const kerumunan = args.rasioLongKerumunan;
   const catKerumunan = kerumunan !== null ? ` · kerumunan ${Math.round(kerumunan * 100)}% long` : '';
@@ -622,7 +622,7 @@ function klasifikasiWhaleTop(args: {
   if (p < -1 && dS >= 5 && dL <= 0) {
     return { klasifikasi: 'JEBAKAN', cara: `harga turun ${p.toFixed(1)}% dan top-20 menambah short +${dS.toFixed(1)}%${catKerumunan} — bearish terkonfirmasi posisi besar (hindari BUY menahan pisau jatuh)` };
   }
-  return { klasifikasi: 'NETRAL', cara: `top-20 relatif diam 3 jam (long ${dL >= 0 ? '+' : ''}${dL.toFixed(1)}%, short ${dS >= 0 ? '+' : ''}${dS.toFixed(1)}%)${catKerumunan} — tanpa perubahan posisi besar yang terbaca` };
+  return { klasifikasi: 'DIAM', cara: `top-20 relatif diam 3 jam (long ${dL >= 0 ? '+' : ''}${dL.toFixed(1)}%, short ${dS >= 0 ? '+' : ''}${dS.toFixed(1)}%)${catKerumunan} — tanpa perubahan posisi besar yang terbaca` };
 }
 
 // ---------------- PENGGERAK MODAL ----------------
@@ -693,7 +693,20 @@ function hitungSqueeze(args: {
   return { skor, aktif: skor >= 55, ket };
 }
 
-// ---------------- VONIS JEBAKAN vs PUMP ----------------
+// ---------------- VONIS JEBAKAN vs PUMP — HUKUM DUA PEDANG ----------------
+// Keluhan pemilik 2026-11-25: "kenetralan justru bikin kita bodoh — pasar
+// hanya punya DUA pedang: membunuh short atau membunuh long, bukan berdiam
+// di tempat." Vonis NETRAL DIHAPUS SELAMANYA: tak ada pedang ketiga. Bila
+// tak ada pola besar yang menyala, otak WAJIB memilih pedang mana yang
+// jatuh lebih dulu dari NERACA BUKTI (bobot per sumber, terbuka) — komitmen
+// dengan keyakinan lebih rendah (skor rendah), bukan diam. Diam = otak
+// malas yang tumbuh lalu memakan otak lain.
+type Pedang = 'BUNUH_SHORT' | 'BUNUH_LONG';
+const PEDANG_NARASI: Record<Pedang, string> = {
+  BUNUH_SHORT: 'BUNUH SHORT — harga bergerak menyapu posisi short (arah naik)',
+  BUNUH_LONG: 'BUNUH LONG — harga bergerak menyapu posisi long (arah turun)',
+};
+
 function hitungVonis(args: {
   squeeze: { skor: number; aktif: boolean }; bias: number; perpNet: number; spotNet: number;
   perpTotal: number; spotTotal: number; oiD24j: number | null; fundingSekarang: number;
@@ -702,64 +715,113 @@ function hitungVonis(args: {
   dTopLong: number | null; dTopShort: number | null;
 }) {
   const alasan: string[] = [];
-  let vonis = 'NETRAL';
-  let skor = 30;
-  let implikasi = 'modal tidak memberi tekanan arah yang jelas — patuh pada sinyal teknis';
+  let vonis: string;
+  let pedang: Pedang;
+  let skor: number;
+  let implikasi: string;
 
   const perpSisi = Math.abs(args.perpNet) / Math.max(args.perpTotal, 1);
   const spotSisi = Math.abs(args.spotNet) / Math.max(args.spotTotal, 1);
 
   if (args.squeeze.aktif) {
-    vonis = 'SHORT_SQUEEZE';
+    vonis = 'SHORT_SQUEEZE'; pedang = 'BUNUH_SHORT';
     skor = Math.min(92, 50 + args.squeeze.skor / 2);
     alasan.push('naik karena kejaran menutup short (OI turun saat harga naik) — bensinnya penutupan, bukan dana segar');
     implikasi = 'rally squeeze bisa cepat & curam tapi rapuh — hindari kejar-top; tunggu OI berbalik naik sebelum percaya BUY baru';
   } else if (args.bias >= 0.2 && args.spotNet > 0 && (args.oiD24j === null || args.oiD24j > 0) && args.fundingSekarang < 0.0008) {
-    vonis = 'PUMP_NYATA';
+    vonis = 'PUMP_NYATA'; pedang = 'BUNUH_SHORT';
     skor = Math.min(90, 48 + args.bias * 60 + spotSisi * 25);
     alasan.push(`whale akumulasi terbaca di DUA pasar (spot net ${fmtUsd(args.spotNet)} + perp net ${fmtUsd(args.perpNet)})`);
     alasan.push(`OI ${(args.oiD24j === null ? 'tercatat' : args.oiD24j.toFixed(1) + '% 24j')} tumbuh & funding belum panas`);
     implikasi = 'dana segar masuk dua pasar — pondasi BUY kuat; pegang selama OI & spot netflow positif';
   } else if (args.fundingSekarang >= 0.0006 && (args.lsBuy === null || args.lsBuy >= 0.58) && args.harga >= args.high24h * 0.97 && args.spotNet <= 0) {
-    vonis = 'JEBAKAN_BULL';
+    vonis = 'JEBAKAN_BULL'; pedang = 'BUNUH_LONG';
     skor = Math.min(88, 45 + (args.fundingSekarang - 0.0006) * 80000 + (args.lsBuy ?? 0.5) * 30);
     alasan.push('kerumunan long padat (funding mahal + L/S condong long) di dekat puncak 24 jam');
     alasan.push(`whale justru melepas di spot (net ${fmtUsd(args.spotNet)}) — harga digerakkan perp saja`);
     implikasi = 'pola klasik jebakan bull: arah BUY tanpa dukungan spot → rawan di-pump lalu dibanting; kurangi ukuran / tunda entry';
   } else if (args.dTopShort !== null && args.dTopShort >= 6 && (args.rasioLongKerumunan ?? 0.5) >= 0.58 && args.perubahan24jPct > 2) {
-    vonis = 'JEBAKAN_BULL';
+    vonis = 'JEBAKAN_BULL'; pedang = 'BUNUH_LONG';
     skor = Math.min(86, 44 + args.dTopShort * 1.6 + (args.rasioLongKerumunan ?? 0.6) * 40);
     alasan.push(`whale top-20 menambah SHORT +${args.dTopShort.toFixed(1)}% (Gate, 3 jam) sementara kerumunan long ${(args.rasioLongKerumunan! * 100).toFixed(0)}% (${args.orangLong ?? '?'} orang) — pump tanpa dukungan posisi besar`);
     implikasi = 'pump digerakkan kerumunan kecil sementara akun besar memasang short — profil jebakan bull; hindari kejar-top';
   } else if (args.dTopLong !== null && args.dTopLong >= 6 && (args.rasioLongKerumunan ?? 1) <= 0.45 && args.oiD24j !== null && args.oiD24j > 0) {
-    vonis = 'PUMP_NYATA';
+    vonis = 'PUMP_NYATA'; pedang = 'BUNUH_SHORT';
     skor = Math.min(88, 46 + args.dTopLong * 1.5);
     alasan.push(`whale top-20 menambah LONG +${args.dTopLong.toFixed(1)}% (Gate, 3 jam) sementara kerumunan belum mengejar (long ${(args.rasioLongKerumunan! * 100).toFixed(0)}%) & OI 24j +${args.oiD24j.toFixed(1)}%`);
     implikasi = 'posisi besar bergerak sebelum kerumunan — pola akumulasi whale utk pump; BUY teknis punya pondasi dana';
   } else if (args.bias >= 0.35 && args.perpNet > 0 && args.oiD24j !== null && args.oiD24j > 0 && args.fundingSekarang < 0.0008) {
-    vonis = 'PUMP_NYATA';
+    vonis = 'PUMP_NYATA'; pedang = 'BUNUH_SHORT';
     skor = Math.min(88, 46 + args.bias * 40 + Math.min(20, args.oiD24j * 0.5));
     alasan.push(`whale akumulasi PERP bersih ${fmtUsd(args.perpNet)} (tape 30 menit, bias ${args.bias.toFixed(2)}) + OI 24j +${args.oiD24j.toFixed(1)}% — posisi baru nyata, bukan penutupan`);
     alasan.push(`funding masih dingin (${(args.fundingSekarang * 100).toFixed(4)}%) — akumulasi belum digegarkan kerumunan`);
     implikasi = 'akumulasi via derivatif dengan posisi baru nyata (OI naik) — pondasi BUY terbaca; pantau OI: bila berbalik turun saat harga naik, itu penutupan (bensin habis)';
   } else if (args.bias <= -0.25 && args.perpNet < 0 && perpSisi >= 0.55 && args.perubahan24jPct < 2) {
-    vonis = 'JEBAKAN_BEAR';
+    vonis = 'JEBAKAN_BEAR'; pedang = 'BUNUH_LONG';
     skor = Math.min(86, 45 + Math.abs(args.bias) * 60 + perpSisi * 25);
     alasan.push(`whale menimbun posisi short di perp (net ${fmtUsd(args.perpNet)}) saat harga belum naik`);
     implikasi = 'posisi short besar terpasang diam — kalau candle mulai melemah, drop bisa eksplosif dari likuidasi long di bawah';
   } else if (args.spotNet > args.spotTotal * 0.4 && args.fundingSekarang < 0.0004 && args.harga < args.high24h * 0.95) {
-    vonis = 'AKUMULASI';
+    vonis = 'AKUMULASI'; pedang = 'BUNUH_SHORT';
     skor = Math.min(84, 42 + spotSisi * 40);
     alasan.push(`whale menampung di spot (net ${fmtUsd(args.spotNet)}) jauh dari puncak & funding dingin`);
     implikasi = 'pola siap-pump: whale mengisi diam-diam — sinyal BUY teknis makin beralasan bila muncul';
   } else if (args.spotNet < 0 && args.perpNet < 0 && args.perubahan24jPct > 3) {
-    vonis = 'DISTRIBUSI';
+    vonis = 'DISTRIBUSI'; pedang = 'BUNUH_LONG';
     skor = Math.min(86, 44 + spotSisi * 20 + perpSisi * 20);
     alasan.push('harga masih naik tapi whale melepas di dua pasar — klasik penguras saat pump');
     implikasi = 'jangan terkecoh harga naik — pondasi modalnya sedang keluar';
+  } else {
+    // NERACA DUA PEDANG — wajib memilih, dilarang diam. Setiap sumber yang
+    // hidup menimbang sisi mana yang lebih dekat pedangnya.
+    const sisiNaik: string[] = []; const sisiTurun: string[] = [];
+    let wNaik = 0; let wTurun = 0;
+    const tambahNaik = (w: number, s: string) => { wNaik += w; sisiNaik.push(s); };
+    const tambahTurun = (w: number, s: string) => { wTurun += w; sisiTurun.push(s); };
+    // 1) uang whale (bias gabungan spot+perp dari tape 30 menit)
+    if (args.bias > 0.1) tambahNaik(Math.min(1.6, args.bias * 1.6), `whale bias +${args.bias.toFixed(2)} — uang besar condong masuk`);
+    if (args.bias < -0.1) tambahTurun(Math.min(1.6, -args.bias * 1.6), `whale bias ${args.bias.toFixed(2)} — uang besar condong keluar`);
+    // 2) dana segar spot
+    if (args.spotNet > 0) tambahNaik(0.7, `spot net ${fmtUsd(args.spotNet)} — dana segar menopang`);
+    if (args.spotNet < 0) tambahTurun(0.7, `spot net ${fmtUsd(args.spotNet)} — dana keluar dari spot`);
+    // 3) tape perp
+    if (args.perpNet > 0) tambahNaik(0.4, `perp net ${fmtUsd(args.perpNet)}`);
+    if (args.perpNet < 0) tambahTurun(0.4, `perp net ${fmtUsd(args.perpNet)}`);
+    // 4) funding — sisi yang MEMBAYAR = sisi sesak = korban berikutnya
+    if (args.fundingSekarang >= 0.0006) tambahTurun(0.6, `funding panas ${(args.fundingSekarang * 100).toFixed(4)}% — long sesak, korban long tersedia`);
+    else if (args.fundingSekarang < 0) tambahNaik(0.6, `funding ${(args.fundingSekarang * 100).toFixed(4)}% — short membayar, bensin squeeze`);
+    // 5) kerumunan (jumlah akun nyata) — sisi penuh sesak dilikuidasi dulu
+    if (args.lsBuy !== null && args.lsBuy >= 0.58) tambahTurun(0.5, `kerumunan ${(args.lsBuy * 100).toFixed(0)}% long — akun sesak satu arah`);
+    if (args.lsBuy !== null && args.lsBuy <= 0.42) tambahNaik(0.5, `kerumunan hanya ${(args.lsBuy * 100).toFixed(0)}% long — sisi short yang penuh`);
+    // 6) posisi top-20 whale (Gate, 3 jam)
+    if (args.dTopLong !== null && args.dTopLong >= 3) tambahNaik(0.5, `top-20 tambah long +${args.dTopLong.toFixed(1)}% (3 jam)`);
+    if (args.dTopShort !== null && args.dTopShort >= 3) tambahTurun(0.5, `top-20 tambah short +${args.dTopShort.toFixed(1)}% (3 jam)`);
+    // 7) OI vs harga — rally tanpa OI baru = rally tanpa bensin
+    if (args.oiD24j !== null && args.oiD24j > 0 && args.perubahan24jPct > 0) tambahNaik(0.4, `OI +${args.oiD24j.toFixed(1)}% saat harga naik — posisi baru nyata`);
+    if (args.oiD24j !== null && args.oiD24j < 0 && args.perubahan24jPct > 0) tambahTurun(0.5, `OI ${args.oiD24j.toFixed(1)}% saat harga naik — rally tanpa bensin baru`);
+    // 8) harga nempel puncak 24 jam = stop long menumpuk di bawah
+    if (args.harga >= args.high24h * 0.97) tambahTurun(0.3, `harga nempel puncak 24j (${((args.harga / args.high24h - 1) * 100).toFixed(1)}%) — stop long menumpuk di bawah`);
+
+    pedang = wNaik >= wTurun ? 'BUNUH_SHORT' : 'BUNUH_LONG';
+    const margin = Math.abs(wNaik - wTurun);
+    if (margin < 0.15) {
+      // neraca nyaris seri — pemutus: momentum 24 jam berlanjut (pasar tak pernah diam)
+      pedang = args.perubahan24jPct < 0 ? 'BUNUH_LONG' : 'BUNUH_SHORT';
+      alasan.push(`neraca nyaris seri (${wNaik.toFixed(2)} vs ${wTurun.toFixed(2)}) — pemutus: momentum 24 jam ${args.perubahan24jPct >= 0 ? '+' : ''}${args.perubahan24jPct.toFixed(1)}% berlanjut, bukan diam`);
+    }
+    vonis = pedang;
+    skor = Math.round(Math.min(52, 34 + margin * 9)); // komitmen yakin-rendah: skor rendah, arah tetap SATU
+    alasan.push(`HUKUM DUA PEDANG: pasar hanya punya dua pedang — tidak ada pedang ketiga "diam". Neraca bukti: naik ${wNaik.toFixed(2)} vs turun ${wTurun.toFixed(2)} → pedang jatuh ${pedang === 'BUNUH_SHORT' ? 'ke SHORT' : 'ke LONG'}${margin < 0.5 ? ' (bukti tipis — skor rendah, ukuran disiplin)' : ''}`);
+    for (const s of sisiNaik.slice(0, 3)) alasan.push(`sisi naik: ${s}`);
+    for (const s of sisiTurun.slice(0, 3)) alasan.push(`sisi turun: ${s}`);
+    if (!sisiNaik.length && !sisiTurun.length) alasan.push('bukti dua sisi absen datanya (sumber mati) — pedang dipilih dari momentum 24 jam; otak tetap berdiri di SATU pedang, tidak bersembunyi di netral');
+    implikasi = pedang === 'BUNUH_SHORT'
+      ? 'tanpa pola besar menyala, neraca bukti memilih pedang bunuh-SHORT (naik menyapu short) — komitmen yakin-rendah; bila dana whale berbalik keluar, pedang berpindah dan dijawab ulang denyut berikutnya'
+      : 'tanpa pola besar menyala, neraca bukti memilih pedang bunuh-LONG (turun menyapu long) — komitmen yakin-rendah; bila dana whale masuk segar, pedang berpindah dan dijawab ulang denyut berikutnya';
   }
-  if (vonis !== 'NETRAL') alasan.push(`porsi futures dari volume 24j: ${(args.drivePct * 0 + (args.drivePct)).toFixed(0)}%`);
-  return { vonis, skor: Math.round(skor), alasan, implikasi, at: new Date().toISOString() };
+  alasan.push(`porsi futures dari volume 24j: ${args.drivePct.toFixed(0)}%`);
+  alasan.push(`pedang: ${PEDANG_NARASI[pedang]} — hukum dua pedang: membunuh short atau membunuh long, bukan berdiam di tempat`);
+  return { vonis, pedang, skor: Math.round(skor), alasan, implikasi, at: new Date().toISOString() };
 }
 
 function fmtUsd(v: number): string {
@@ -793,7 +855,7 @@ function radarWhale(perpT: Trade[], spotT: Trade[]) {
   const perpTotal = perpBuy + perpSell;
   const spotTotal = spotBuy + spotSell;
   const bias = perpTotal + spotTotal > 0 ? (perpNet + 1.5 * spotNet) / (perpTotal + 1.5 * spotTotal) : 0;
-  const biasLabel = bias >= 0.25 ? 'AKUMULASI' : bias <= -0.25 ? 'DISTRIBUSI' : 'NETRAL';
+  const biasLabel = bias >= 0.25 ? 'AKUMULASI' : bias <= -0.25 ? 'DISTRIBUSI' : 'SEIMBANG';
   const konfirmasiSpot = spotTotal > 0 ? spotNet / spotTotal : 0;
   // print terbesar (gabungan, teratas 12)
   const print = [
@@ -1621,7 +1683,7 @@ export async function getModalPayload(): Promise<ModalData> {
 
 // ringkas untuk hook ke payload arena (otak arah)
 export type ModalRingkas = {
-  vonis: string; skor: number; drivePct: number; driveLabel: string;
+  vonis: string; pedang: 'BUNUH_SHORT' | 'BUNUH_LONG'; skor: number; drivePct: number; driveLabel: string;
   squeezeSkor: number; squeezeAktif: boolean; whaleBias: string;
   perpNet: number; spotNet: number; basisPct: number; ket: string; at: string;
   orangLong: number | null; orangShort: number | null; orangRasioLong: number | null;
@@ -1634,14 +1696,14 @@ export type ModalRingkas = {
   sidikJumlah: number;
   otak: {
     kalibrasiN: number; kalibrasiBenar: number; kalibrasiAkurasi: number;
-    keyakinanTerbukaN: number; aturanDewasa: number;
+    keyakinanTerbukaN: number; aturanSiap: number;
     modulasi: { efek: 'DORONG' | 'DISKON' | 'BIASA'; skorSebelum: number; skorSesudah: number; ket: string } | null;
   } | null;
 };
 export async function getModalRingkas(): Promise<ModalRingkas> {
   const d = await getModalPayload();
   return {
-    vonis: d.vonis.vonis, skor: d.vonis.skor, drivePct: d.drive.pct, driveLabel: d.drive.label,
+    vonis: d.vonis.vonis, pedang: d.vonis.pedang, skor: d.vonis.skor, drivePct: d.drive.pct, driveLabel: d.drive.label,
     squeezeSkor: d.squeeze.skor, squeezeAktif: d.squeeze.aktif, whaleBias: d.whale.biasLabel,
     perpNet: d.whale.perpNet, spotNet: d.whale.spotNet, basisPct: d.harga.basisPct,
     ket: d.vonis.implikasi, at: d.vonis.at,
@@ -1662,7 +1724,7 @@ export async function getModalRingkas(): Promise<ModalRingkas> {
     otak: d.jiwa ? {
       kalibrasiN: d.jiwa.kalibrasi.nTerjawab, kalibrasiBenar: d.jiwa.kalibrasi.nBenar, kalibrasiAkurasi: d.jiwa.kalibrasi.akurasi,
       keyakinanTerbukaN: d.jiwa.keyakinanTerbuka.length,
-      aturanDewasa: d.jiwa.kepahaman.filter((k) => k.n >= 4).length,
+      aturanSiap: d.jiwa.kepahaman.filter((k) => k.n >= 4).length,
       modulasi: d.jiwa.modulasi ? { efek: d.jiwa.modulasi.efek, skorSebelum: d.jiwa.modulasi.skorSebelum, skorSesudah: d.jiwa.modulasi.skorSesudah, ket: d.jiwa.modulasi.ket } : null,
     } : null,
   };

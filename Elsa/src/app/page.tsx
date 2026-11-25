@@ -104,7 +104,7 @@ type ModalFull = {
   leverage?: { longDominan: number | null; shortDominan: number | null; dominanTier: number; nKaskade: number; kaskade: { at: number; dP: number; dOI: number; lev: number; sisi: 'long' | 'short' }[]; metode: string };
   portal?: { skenario: { sisi: 'long' | 'short'; dPct: number; triggerHarga: number; prob24j: number; prob72j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string }[]; bencanaTurun: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string } | null; bencanaNaik: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; estAkunKorban: number | null; tierMati: number[]; hargaAkhir: number; dAkhirPct: number; dominoKe: number; narasi: string } | null; sigma24jPct: number; metode: string };
   akumulasi?: { band: { harga: number; usdSenyap: number; whaleUsd: number; nJam: number; venue: string; deltaPct: number; verdict: 'SENYAP' | 'AGRESIF' | 'SEDAKAN' }[]; verdict: string; skor: number; ket: string; perVenue: { bybit: number; gate: number; upbit: number }; whaleTampung: { at: string; price: number; usd: number; band: number }[]; metode: string };
-  vonis: { vonis: string; skor: number; alasan: string[]; implikasi: string; at: string };
+  vonis: { vonis: string; pedang?: 'BUNUH_SHORT' | 'BUNUH_LONG'; skor: number; alasan: string[]; implikasi: string; at: string };
   jiwa?: JiwaModalData | null;
   acara: { at: string; kind: string; text: string }[];
   memoriOI: { at: number; oi: number; price: number }[];
@@ -140,11 +140,13 @@ const VONIS_LABEL: Record<string, string> = {
   JEBAKAN_BEAR: 'JEBAKAN BEAR',
   AKUMULASI: 'AKUMULASI WHALE',
   DISTRIBUSI: 'DISTRIBUSI WHALE',
-  NETRAL: 'NETRAL',
+  BUNUH_SHORT: 'PEDANG: BUNUH SHORT',
+  BUNUH_LONG: 'PEDANG: BUNUH LONG',
+  NETRAL: 'NETRAL (sudah dihapus — legacy)',
 };
 const VONIS_TONE: Record<string, 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral'> = {
-  PUMP_NYATA: 'hijau', AKUMULASI: 'hijau', SHORT_SQUEEZE: 'ungu',
-  JEBAKAN_BULL: 'merah', JEBAKAN_BEAR: 'merah', DISTRIBUSI: 'merah', NETRAL: 'netral',
+  PUMP_NYATA: 'hijau', AKUMULASI: 'hijau', SHORT_SQUEEZE: 'ungu', BUNUH_SHORT: 'hijau',
+  JEBAKAN_BULL: 'merah', JEBAKAN_BEAR: 'merah', DISTRIBUSI: 'merah', BUNUH_LONG: 'merah', NETRAL: 'netral',
 };
 const fmtUsd = (v: number): string => {
   const a = Math.abs(v);
@@ -395,7 +397,7 @@ export default function HalamanArena() {
                       )}
                       {data.modal && (
                         <div className="mt-3 flex flex-wrap gap-2 text-[11px]">
-                          <Badge tone={data.modal.vonis === 'PUMP_NYATA' || data.modal.vonis === 'AKUMULASI' ? 'hijau' : data.modal.vonis === 'NETRAL' ? 'netral' : 'merah'}>pondasi dana: {VONIS_LABEL[data.modal.vonis] ?? data.modal.vonis}</Badge>
+                          <Badge tone={data.modal.vonis === 'PUMP_NYATA' || data.modal.vonis === 'AKUMULASI' || data.modal.vonis === 'BUNUH_SHORT' ? 'hijau' : data.modal.vonis === 'NETRAL' ? 'netral' : 'merah'}>pondasi dana: {VONIS_LABEL[data.modal.vonis] ?? data.modal.vonis}</Badge>
                           <Badge tone="amber">futures {data.modal.drivePct.toFixed(0)}% · {data.modal.driveLabel}</Badge>
                           {data.modal.squeezeAktif && <Badge tone="ungu">squeeze aktif</Badge>}
                         </div>
@@ -709,15 +711,20 @@ export default function HalamanArena() {
                 ];
                 return (
                   <div className="space-y-4">
-                    {/* banner vonis jebakan vs pump */}
+                    {/* banner vonis jebakan vs pump — HUKUM DUA PEDANG (keluhan pemilik
+                        2026-11-25: "pasar hanya punya dua pedang — bunuh short atau bunuh
+                        long, bukan berdiam di tempat"): vonis dilarang netral */}
                     <Kartu className={
-                      m.vonis.vonis === 'PUMP_NYATA' || m.vonis.vonis === 'AKUMULASI' ? 'border-emerald-400/40 bg-emerald-500/5'
+                      m.vonis.vonis === 'PUMP_NYATA' || m.vonis.vonis === 'AKUMULASI' || m.vonis.vonis === 'BUNUH_SHORT' ? 'border-emerald-400/40 bg-emerald-500/5'
                         : m.vonis.vonis === 'SHORT_SQUEEZE' ? 'border-violet-400/40 bg-violet-500/5'
                           : m.vonis.vonis === 'NETRAL' ? '' : 'border-rose-400/40 bg-rose-500/5'
                     }>
                       <div className="flex flex-wrap items-center gap-3">
                         <Badge tone={VONIS_TONE[m.vonis.vonis] ?? 'netral'}>otak modal · vonis</Badge>
                         <span className="text-2xl font-black tracking-tight">{VONIS_LABEL[m.vonis.vonis] ?? m.vonis.vonis}</span>
+                        {m.vonis.pedang && (
+                          <Badge tone={m.vonis.pedang === 'BUNUH_SHORT' ? 'hijau' : 'merah'}>pedang: {m.vonis.pedang === 'BUNUH_SHORT' ? 'BUNUH SHORT (naik menyapu short)' : 'BUNUH LONG (turun menyapu long)'}</Badge>
+                        )}
                         <Badge tone="amber">skor {m.vonis.skor}/100</Badge>
                         <span className="ml-auto text-[11px] text-neutral-500">{new Date(m.vonis.at).toLocaleTimeString('id-ID')}</span>
                       </div>
@@ -745,7 +752,7 @@ export default function HalamanArena() {
                               <p className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-2 font-mono text-[11px] leading-snug text-violet-100">
                                 formula keyakinan: K = clamp(0,30 + 0,22·|skor−50|/50 + 0,18·konsistensi + 0,15·akurasi-aturan + 0,08·kesegaran + 0,07·bukti-nyata, 0, 0,95)
                               </p>
-                              <p className="mt-1 text-[11px] text-neutral-400">tiap vonis non-netral &amp; magnet portal ditulis sebagai keyakinan TERBUKA — target &amp; stop dari σ24j candle nyata, deadline 24 jam, lalu DIJAWAB pasar. keyakinan yang tak bisa dibuktikan salah = bukan keyakinan.</p>
+                              <p className="mt-1 text-[11px] text-neutral-400">tiap vonis (hukum dua pedang: SELALU ada arah — dilarang diam) &amp; magnet portal ditulis sebagai keyakinan TERBUKA — target &amp; stop dari σ24j candle nyata, deadline 24 jam, lalu DIJAWAB pasar. keyakinan yang tak bisa dibuktikan salah = bukan keyakinan.</p>
                               {j.keyakinanTerbuka.length ? (
                                 <div className="mt-2 space-y-2">
                                   {j.keyakinanTerbuka.slice(0, 6).map((b) => (
@@ -770,7 +777,7 @@ export default function HalamanArena() {
                                   ))}
                                 </div>
                               ) : (
-                                <p className="mt-2 text-sm text-neutral-400">tak ada keyakinan terbuka — vonis netral / semua sudah dijawab pasar. otak tak memalsukan janji demi kelihatan sibuk.</p>
+                                <p className="mt-2 text-sm text-neutral-400">tak ada keyakinan terbuka — semua sudah dijawab pasar; keyakinan berikut lahir saat pedang berganti. otak tak memalsukan janji demi kelihatan sibuk.</p>
                               )}
                             </Kartu>
                             <Kartu>
@@ -816,7 +823,7 @@ export default function HalamanArena() {
                                   <p className="mt-1 text-[11px] leading-snug text-neutral-300">{j.modulasi.ket}</p>
                                 </div>
                               )}
-                              <p className="text-[11px] text-neutral-400">aturan yang hadir saat keyakinan menang dapat BENAR, saat kalah dicatat SALAH — akurasi tiap aturan menyusun kepahaman; vonis baru dikalibrasi aturan yang sama (dewasa ≥4 sampel). otak yang tak belajar dari kesalahan sendiri = bodoh, dan itu yang dulu terjadi.</p>
+                              <p className="text-[11px] text-neutral-400">aturan yang hadir saat keyakinan menang dapat BENAR, saat kalah dicatat SALAH — akurasi tiap aturan menyusun kepahaman; vonis baru dikalibrasi aturan yang sama (modulasi menyala ≥4 sampel terjawab). otak yang tak belajar dari kesalahan sendiri = bodoh, dan itu yang dulu terjadi.</p>
                               {j.kepahaman.length ? (
                                 <div className="mt-2 space-y-1.5">
                                   {j.kepahaman.slice(0, 10).map((k) => (

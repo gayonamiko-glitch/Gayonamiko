@@ -9,9 +9,9 @@
 //   apakah magnet benar tersentuh; sidik whale W1..Wn lahir lalu
 //   hilang; vonis jenis X tidak pernah belajar dari X sebelumnya.
 // v1 memasang LIMA organ + satu tambalan akuntabilitas:
-//   1. NEURON KEYAKINAN — tiap vonis non-NETRAL (berubah jenis, atau
-//      refresh tiap 4 jam) ditulis sebagai keyakinan TERBUKA dengan
-//      formula terbuka:
+//   1. NEURON KEYAKINAN — tiap vonis (hukum dua pedang: SELALU ada arah,
+//      dilarang diam) yang berubah jenis, atau refresh tiap 4 jam, ditulis
+//      sebagai keyakinan TERBUKA dengan formula terbuka:
 //        K = clamp(0,30 + 0,22·|skor−50|/50 + 0,18·konsistensi
 //                  + 0,15·akurasiAturan + 0,08·kesegaran
 //                  + 0,07·buktiNyata, 0, 0,95)
@@ -48,7 +48,7 @@ const JAM = 3_600_000;
 const CAP_TERBUKA = 12;
 const CAP_SELESAI = 60;
 const CAP_DIARY = 40;
-const DEWASA_MODULASI = 4; // akurasi baru boleh mengubah vonis setelah ≥4 sampel
+const MODULASI_MIN = 4; // akurasi baru boleh mengubah vonis setelah ≥4 sampel
 
 export type KeyakinanModal = {
   id: string; at: string; jenis: string; arah: 'NAIK' | 'TURUN';
@@ -100,6 +100,8 @@ export const KEPAHAMAN_DEFS: Record<string, string> = {
   'VONIS:JEBAKAN_BEAR': 'whale menimbun short di perp saat harga belum naik — drop eksplosif menunggu pemicu',
   'VONIS:AKUMULASI': 'whale menampung di spot jauh dari puncak, funding dingin — pola siap-pump',
   'VONIS:DISTRIBUSI': 'harga masih naik tapi whale melepas di dua pasar — penguras saat pump',
+  'VONIS:BUNUH_SHORT': 'hukum dua pedang: tanpa pola besar, neraca bukti memilih pedang bunuh-SHORT (naik menyapu short) — komitmen yakin-rendah yang tetap diadili pasar',
+  'VONIS:BUNUH_LONG': 'hukum dua pedang: tanpa pola besar, neraca bukti memilih pedang bunuh-LONG (turun menyapu long) — komitmen yakin-rendah yang tetap diadili pasar',
   'FUNDING-PANAS': 'funding ≥ 0,06%/interval menandai sisi sesak yang rawan dibanting',
   'KERUMUNAN-SESAK': 'rasio long akun ≥ 58% (kerumunan satu arah) menandai bahan bakar likuidasi',
   'WHALE-ANTI-KERUMUNAN': 'top-20 whale berlawanan arah kerumunan (Δtop ≥ 6% dalam 3 jam) — pemain besar menang',
@@ -115,8 +117,8 @@ export const KEPAHAMAN_DEFS: Record<string, string> = {
 };
 
 const ARAH_VONIS: Record<string, 'NAIK' | 'TURUN'> = {
-  PUMP_NYATA: 'NAIK', AKUMULASI: 'NAIK', SHORT_SQUEEZE: 'NAIK',
-  JEBAKAN_BULL: 'TURUN', JEBAKAN_BEAR: 'TURUN', DISTRIBUSI: 'TURUN',
+  PUMP_NYATA: 'NAIK', AKUMULASI: 'NAIK', SHORT_SQUEEZE: 'NAIK', BUNUH_SHORT: 'NAIK',
+  JEBAKAN_BULL: 'TURUN', JEBAKAN_BEAR: 'TURUN', DISTRIBUSI: 'TURUN', BUNUH_LONG: 'TURUN',
 };
 
 // ---------------- ingatan jiwa (bertahan restart) ----------------
@@ -156,7 +158,7 @@ function catat(st: ModalState, teks: string): void {
 export function bacaAkurasiAturan(jenis: string): { akurasi: number | null; n: number } {
   const st = bacaState();
   const kp = st.kepahaman[`VONIS:${jenis}`];
-  if (!kp || kp.n < DEWASA_MODULASI || kp.n === 0) return { akurasi: null, n: kp?.n ?? 0 };
+  if (!kp || kp.n < MODULASI_MIN || kp.n === 0) return { akurasi: null, n: kp?.n ?? 0 };
   return { akurasi: kp.benar / kp.n, n: kp.n };
 }
 
@@ -164,8 +166,8 @@ export function bacaAkurasiAturan(jenis: string): { akurasi: number | null; n: n
 // Dipanggil modal.ts SEBELUM payload terbentuk; hasilnya ikut payload.
 export function hitungModulasiVonis(jenis: string, skorSebelum: number): ModulasiVonis {
   const { akurasi, n } = bacaAkurasiAturan(jenis);
-  if (akurasi === null || n < DEWASA_MODULASI) {
-    return { jenis, skorSebelum, skorSesudah: skorSebelum, akurasiAturan: akurasi, nAturan: n, efek: 'BIASA', ket: `rekam jejak ${jenis} belum dewasa (${n} sampel, butuh ${DEWASA_MODULASI}) — skor tidak diubah; otak tak berani mengklaim pintar tanpa bukti` };
+  if (akurasi === null || n < MODULASI_MIN) {
+    return { jenis, skorSebelum, skorSesudah: skorSebelum, akurasiAturan: akurasi, nAturan: n, efek: 'BIASA', ket: `rekam jejak ${jenis}: ${n} sampel terjawab (modulasi menyala di ${MODULASI_MIN}) — skor ${skorSebelum} berdiri apa adanya; sampel ke-${n + 1} langsung menyetir skor. HUKUM: pasar hanya punya dua pedang — otak wajib berdiri di SATU pedang, tidak bersembunyi di netral` };
   }
   let delta = 0;
   let efek: ModulasiVonis['efek'] = 'BIASA';
@@ -176,7 +178,7 @@ export function hitungModulasiVonis(jenis: string, skorSebelum: number): Modulas
     ? `rekam jejak ${jenis}: ${n} keyakinan lama, akurasi ${(akurasi * 100).toFixed(0)}% — aturan ini SERING MENEPAT, skor didorong ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} (otak modal pakai pengalamannya)`
     : efek === 'DISKON'
       ? `rekam jejak ${jenis}: ${n} keyakinan lama, akurasi ${(akurasi * 100).toFixed(0)}% — aturan ini SERING SALAH, skor didiskon ${delta.toFixed(1)} (otak menurunkan percaya diri pada aturan yang terbukti menipu)`
-      : `rekam jejak ${jenis}: akurasi ${(akurasi * 100).toFixed(0)}% dari ${n} sampel — netral, skor utuh`;
+      : `rekam jejak ${jenis}: akurasi ${(akurasi * 100).toFixed(0)}% dari ${n} sampel — seimbang, skor utuh`;
   return { jenis, skorSebelum, skorSesudah, akurasiAturan: akurasi, nAturan: n, efek, ket };
 }
 
@@ -327,7 +329,7 @@ export async function denyutModal(m: MasukanJiwa): Promise<ModalJiwa> {
       dari: `OTAK-MODAL:${b.id}`,
       vote: b.arah === 'NAIK' ? 'NAIK' : 'TURUN',
       kekuatan: Math.round(b.keyakinan * (0.45 + 0.55 * reputasi) * 1000) / 1000,
-      cara: `${b.asal === 'PORTAL' ? 'magnet portal' : 'vonis'} ${b.jenis} ${b.arah} @${b.hargaAwal.toFixed(5)} → target ${b.arah === 'NAIK' ? '+' : '−'}${b.targetPct}% 24j, K=${b.keyakinan}, rekam jejak ${rep.akurasi !== null ? `${(rep.akurasi * 100).toFixed(0)}% (${rep.n} sampel)` : 'belum dewasa'} — keyakinan terbuka yang bisa DIBUKTIKAN salah (modal punya neuron, bukan mesin)`,
+      cara: `${b.asal === 'PORTAL' ? 'magnet portal' : 'vonis'} ${b.jenis} ${b.arah} @${b.hargaAwal.toFixed(5)} → target ${b.arah === 'NAIK' ? '+' : '−'}${b.targetPct}% 24j, K=${b.keyakinan}, rekam jejak ${rep.akurasi !== null ? `${(rep.akurasi * 100).toFixed(0)}% (${rep.n} sampel)` : `${rep.n} sampel terjawab`} — keyakinan terbuka yang bisa DIBUKTIKAN salah (modal punya neuron, bukan mesin)`,
     });
   }
 
@@ -336,7 +338,7 @@ export async function denyutModal(m: MasukanJiwa): Promise<ModalJiwa> {
     aktif: kesaksian.length > 0,
     teks: kesaksian.length
       ? `${kesaksian.length} keyakinan modal bersuara (${kesaksian.map((k) => `${k.dari.replace('OTAK-MODAL:', '')}=${k.vote}`).join(', ')}) dikirim ke dewan bukti AR-E11 arahVonis (bobot 0,09) · ${st.terbuka.length} keyakinan terbuka diawasi · ${kepahaman.length} aturan kepahaman diberi rapor — pondasi modal ikut memutuskan arah, bukan mayat`
-      : 'tak ada keyakinan terbuka saat ini (vonis NETRAL / semua sudah dijawab) — otak modal tetap berdenyut dan jujur menunggu, TIDAK memalsukan janji',
+      : 'tak ada keyakinan terbuka saat ini (semua sudah dijawab — keyakinan berikut lahir saat pedang berganti jenis) — otak modal tetap berdenyut dan jujur menunggu, TIDAK memalsukan janji',
   };
 
   const jiwa: ModalJiwa = {
@@ -351,8 +353,9 @@ export async function denyutModal(m: MasukanJiwa): Promise<ModalJiwa> {
     vitamin,
     jujur: [
       ...jujur,
+      'HUKUM DUA PEDANG (perintah pemilik 2026-11-25): pasar hanya punya dua pedang — bunuh short atau bunuh long; vonis dilarang diam, komitmen wajib walau bukti tipis (skor rendah menandai yakin-rendah, BUKAN izin netral)',
       'MELEWAT dihitung SALAH (konservatif) — janji gerak yang tak terwujud dianggap kegagalan, bukan dihapus',
-      'modulasi vonis hanya aktif setelah rekam jejak dewasa (≥4 sampel per jenis) — akurasi muda tak boleh mengubah vonis',
+      'modulasi vonis menyala setelah ≥4 sampel terjawab per jenis — akurasi muda tak boleh menyetir skor, tapi tak boleh menghalangi komitmen pedang',
       'target/stop keyakinan dari σ24j candle nyata — bukan angka yang dipilih agar selalu menang',
       'satu candle menyentuh target & stop sekaligus dihitung GAGAL (konservatif — tak memberi diri sendiri angka bagus)',
     ],

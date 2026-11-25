@@ -596,6 +596,41 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
   }
 }
 
+// ---------------- HUKUM DUA PEDANG — audit komitmen arah (keluhan pemilik
+// 2026-11-25: "kenetralan justru bikin kita bodoh — pasar hanya punya dua
+// pedang: membunuh short atau membunuh long, bukan berdiam di tempat.
+// netral itu otak malas yang dibiarkan lalu memakan otak lain") ----------------
+// Audit tiap sesi: jawaban OTAK wajib berkomitmen arah (BUY/SELL). TOLAK
+// dibolehkan hanya bila alasannya menamai pedang terdekat (BUY/SELL) atau
+// jebakan dua sisi — TOLAK untuk jaga modal itu keputusan, TOLAK karena ragu
+// itu otak malas. Pelanggaran dicatat terbuka di hasil — ujian mengadili
+// bahasa bodohnya sistem sendiri, bukan hanya arahnya.
+export type AuditDuaPedang = { ok: boolean; nJawaban: number; nBuySell: number; nTolak: number; pelanggaran: string[]; ringkas: string };
+function auditDuaPedang(hasil: HasilSoal[]): AuditDuaPedang {
+  const pelanggaran: string[] = [];
+  let nBuySell = 0;
+  let nTolak = 0;
+  for (const h of hasil) {
+    if (h.keputusan === 'BUY' || h.keputusan === 'SELL') { nBuySell++; continue; }
+    nTolak++;
+    const alasanAdaPedang = /\b(BUY|SELL)\b|jebakan|jaga modal/.test(h.catatan);
+    if (h.sumber === 'OTAK' && !alasanAdaPedang) {
+      pelanggaran.push(`soal ${h.id} (${h.hari}): jawaban OTAK ${h.keputusan} tanpa menamai pedang/jebakan — oknum ragu`);
+    }
+    if (!alasanAdaPedang) {
+      pelanggaran.push(`soal ${h.id} (${h.hari}): ${h.keputusan} dari ${h.sumber} tak menyebut pedang terdekat maupun jebakan — bahasa oknum`);
+    }
+  }
+  return {
+    ok: pelanggaran.length === 0,
+    nJawaban: hasil.length, nBuySell, nTolak,
+    pelanggaran: pelanggaran.slice(0, 20),
+    ringkas: pelanggaran.length
+      ? `${pelanggaran.length} pelanggaran bahasa oknum — semua dicatat terbuka; hukum dua pedang: komitmen wajib`
+      : `${hasil.length} jawaban: ${nBuySell} berkomitmen pedang (BUY/SELL) + ${nTolak} TOLAK yang semua menamai pedang/jebakan — hukum dua pedang utuh, tak ada otak malas`,
+  };
+}
+
 // ---------------- mesin ujian: ujian → tempa → ulang hingga nol kesalahan ----------------
 // RUH UJIAN (keluhan pemilik 2026-11-25): tiap tarikan napas ujian = SESI yang
 // dicatat lengkap (pemicu, durasi, ronde, pelajaran baru) — ujian yang ingat
@@ -663,6 +698,8 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   // hasil yang sudah diselamatkan buku kasus). LULUS menguatkan, GAGAL
   // melemahkan — formula terbawa ke sesi berikutnya DAN ke keputusan hidup.
   const neuron = evolusiNeuron(hasilRonde1 ?? [], pemicu);
+  // HUKUM DUA PEDANG — audit komitmen arah tiap jawaban sesi ini (terbuka di hasil)
+  const auditPedang = auditDuaPedang(final);
   const lulus = final.filter((h) => h.status === 'LULUS').length;
   const viaDistribusi: Record<string, number> = {};
   const sumberDistribusi: Record<string, number> = {};
@@ -701,6 +738,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
       soalJumlah: soalSet.length, soalTumbuh: tumbuh.riwayat.length, horizonMatang: final.filter((h) => h.horizonPenuh).length,
     },
     hasil: final,
+    hukumDuaPedang: auditPedang,
     neuron: ringkasNeuron(neuron),
     jujur: CATATAN_JUJUR,
   });
@@ -721,6 +759,7 @@ const CATATAN_JUJUR = [
   'Angka "lulus tanpa buku kasus" ditampilkan terpisah: itu porsi yang dijawab murni otak + pengalaman konteks lintas-hari — ukuran kecerdasan yang bisa dipakai di hari yang belum terlihat.',
   'HUKUM TUMBUH (perintah pemilik 2026-11-25: "setiap harinya juga bertambah karena ini pun sedang berlangsung"): ujian tidak pernah tamat — setiap candle harian yang tutup otomatis menambah SATU SOAL BARU (100 → 101 → 102 → …); soal lama tak diubah, penghakiman soal muda mematang sendiri saat horizon 5 candle lengkap, dan daftar di panel tampil KUMPLIT selalu.',
   'SINAPS HIDUP (perintah pemilik 2026-11-25: "ujian Elsa 100 itu harusnya neuron yang hidup — formula terus berkembang karena pasar terus dipelajari"): tiap jawaban yang lahir dari pengalaman (KASUS/PELAJARAN) adalah tembakan sinaps; penghakiman medan yang nyata mengadilinya — LULUS memperkuat bobot, GAGAL melemahkan. Agregasi pelajaran di ujian DAN di keputusan hidup memakai bobot itu, jadi formula yang menjawab hari ini bukan lagi formula minggu lalu — formulaVersi naik hanya saat bobot benar-benar berubah, tiap kenaikan tercatat beserta sebabnya di log evolusi (bukan klaim).',
+  'HUKUM DUA PEDANG (perintah pemilik 2026-11-25: "pasar hanya punya dua pedang — membunuh short atau membunuh long, bukan berdiam di tempat; netral = otak malas"): tiap sesi diaudit — jawaban wajib berkomitmen (BUY/SELL); TOLAK hanya sah bila alasannya menamai pedang terdekat atau jebakan dua sisi (jaga modal itu keputusan, ragu itu oknum). Audit terbuka di hukumDuaPedang di hasil.',
 ];
 
 let cacheLoader: { at: number; data: UjianElsaData } | null = null;

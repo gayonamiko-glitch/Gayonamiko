@@ -1282,7 +1282,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   const riwayatPertumbuhan = entri.map((e, i) => ({ day: e.hari, net: e.netPct, eq: entri.slice(0, i + 1).reduce((s, x) => s * (1 + x.netPct / 100), 1) }));
   if (modal) {
     // peningkatan formula arah: konflik modal ↔ vonis teknis memangkas keyakinan + serangan tim merah
-    if (pilihan.arah === 'BUY' && (modal.vonis === 'JEBAKAN_BULL' || modal.vonis === 'DISTRIBUSI' || (modal.squeezeAktif && modal.squeezeSkor >= 60))) {
+    if (pilihan.arah === 'BUY' && (modal.vonis === 'JEBAKAN_BULL' || modal.vonis === 'DISTRIBUSI' || modal.vonis === 'BUNUH_LONG' || (modal.squeezeAktif && modal.squeezeSkor >= 60))) {
       potong('MODAL', 6, `otak modal ${modal.vonis} (skor ${modal.skor}) melawan arah BUY`);
       pilihan.debat.serangan.push({
         dari: 'MODAL',
@@ -1290,12 +1290,16 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
           ? `otak modal: jebakan bull — kerumunan long di funding mahal dekat puncak & whale melepas spot; pondasi BUY lemah (porsi futures ${modal.drivePct.toFixed(0)}%)`
           : modal.vonis === 'DISTRIBUSI'
             ? 'otak modal: harga naik tapi whale melepas di dua pasar — distribusi menyamar sebagai pump'
-            : `otak modal: rally short-squeeze (skor ${modal.squeezeSkor}) — bensinnya penutupan short, bukan dana segar; rally rapuh`,
+            : modal.vonis === 'BUNUH_LONG'
+              ? `otak modal (hukum dua pedang): neraca bukti memilih pedang BUNUH LONG (skor ${modal.skor}, yakin-rendah tetap komit) — harga condong turun menyapu long; BUY dilawan pedang`
+              : `otak modal: rally short-squeeze (skor ${modal.squeezeSkor}) — bensinnya penutupan short, bukan dana segar; rally rapuh`,
       });
     }
-    if (pilihan.arah === 'SELL' && (modal.vonis === 'PUMP_NYATA' || modal.vonis === 'AKUMULASI')) {
+    if (pilihan.arah === 'SELL' && (modal.vonis === 'PUMP_NYATA' || modal.vonis === 'AKUMULASI' || modal.vonis === 'BUNUH_SHORT')) {
       potong('MODAL', 6, `otak modal ${modal.vonis} (skor ${modal.skor}) melawan arah SELL`);
-      pilihan.debat.serangan.push({ dari: 'MODAL', teks: `otak modal: whale akumulasi nyata (spot net ${(modal.spotNet / 1e3).toFixed(1)} rb USD) — SELL melawan dana segar` });
+      pilihan.debat.serangan.push({ dari: 'MODAL', teks: modal.vonis === 'BUNUH_SHORT'
+        ? `otak modal (hukum dua pedang): neraca bukti memilih pedang BUNUH SHORT (skor ${modal.skor}, yakin-rendah tetap komit) — harga condong naik menyapu short; SELL dilawan pedang`
+        : `otak modal: whale akumulasi nyata (spot net ${(modal.spotNet / 1e3).toFixed(1)} rb USD) — SELL melawan dana segar` });
     }
     // kerumunan mepet satu sisi (jumlah orang nyata Gate.io) — sisi penuh sesak dilikuidasi lebih dulu
     if (modal.orangRasioLong !== null && modal.orangLong !== null && modal.orangShort !== null) {
@@ -1338,7 +1342,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   }
   // OTAK LINTASAN HIDUP — prediksi urutan magnet melawan vonis = penalti nyata
   // (E12 DIPAKAI, bukan pajangan): pola yang tertarik sisi berlawanan arah vonis
-  // dengan keyakinan dewasa memangkas keyakinan rencana + masuk tim merah.
+  // dengan rekam jejak pola yang menguatkan memangkas keyakinan rencana + masuk tim merah.
   if (lintasan?.pola && lintasan.keyakinanTerbuka.length) {
     const kTop = [...lintasan.keyakinanTerbuka].sort((a, b) => b.keyakinan - a.keyakinan)[0];
     const arahPertamaLawan = kTop && ((kTop.arahPertama === 'NAIK') !== (vonis.arah === 'NAIK'));

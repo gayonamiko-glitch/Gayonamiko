@@ -54,7 +54,7 @@ const JAM = 3_600_000;
 const CAP_TERBUKA = 6;
 const CAP_SELESAI = 60;
 const CAP_DIARY = 40;
-const DEWASA_POLA = 4; // akurasi pola baru boleh memodulasi setelah ≥4 sampel
+const POLA_MIN = 4; // akurasi pola baru boleh memodulasi setelah ≥4 sampel
 
 export type SisiMagnet = 'ATAS' | 'BAWAH';
 
@@ -511,7 +511,7 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
       dari: `OTAK-LINTASAN:${b.id}`,
       vote: b.arahPertama === 'NAIK' ? 'NAIK' : 'TURUN',
       kekuatan: Math.round(b.keyakinan * (0.45 + 0.55 * reputasi) * 1000) / 1000,
-      cara: `${b.pola} — urutan: ${b.m1.sisi} $${b.m1.harga.toPrecision(5)} (T ${b.m1.tarikan}) ditarik DULU sebelum ${b.lawan ? `lawan $${b.lawan.harga.toPrecision(5)}` : '—'}, lalu ${b.lanjutan ? `${b.lanjutan.tipe} $${b.lanjutan.harga.toPrecision(5)}` : 'ISTIRAHAT'} 24j, K=${b.keyakinan}, rekam jejak pola ${rep.akurasi !== null ? `${(rep.akurasi * 100).toFixed(0)}% (${rep.n} sampel)` : 'belum dewasa'} — prediksi urutan+lanjutan yang bisa DIBUKTIKAN salah (bukan "hmm naik turun ya")`,
+      cara: `${b.pola} — urutan: ${b.m1.sisi} $${b.m1.harga.toPrecision(5)} (T ${b.m1.tarikan}) ditarik DULU sebelum ${b.lawan ? `lawan $${b.lawan.harga.toPrecision(5)}` : '—'}, lalu ${b.lanjutan ? `${b.lanjutan.tipe} $${b.lanjutan.harga.toPrecision(5)}` : 'ISTIRAHAT'} 24j, K=${b.keyakinan}, rekam jejak pola ${rep.akurasi !== null ? `${(rep.akurasi * 100).toFixed(0)}% (${rep.n} sampel)` : `${rep.n} sampel terjawab`} — prediksi urutan+lanjutan yang bisa DIBUKTIKAN salah (bukan "hmm naik turun ya")`,
     });
   }
 
@@ -640,7 +640,7 @@ function kepahamanList(st: LintasanState): LintasanJiwa['kepahaman'] {
 
 export function bacaAkurasiPola(st: LintasanState, pola: string): { akurasi: number | null; n: number } {
   const kp = st.kepahaman[`POLA:${pola}`];
-  if (!kp || kp.n < DEWASA_POLA || kp.n === 0) return { akurasi: null, n: kp?.n ?? 0 };
+  if (!kp || kp.n < POLA_MIN || kp.n === 0) return { akurasi: null, n: kp?.n ?? 0 };
   return { akurasi: kp.benar / kp.n, n: kp.n };
 }
 
@@ -652,7 +652,7 @@ export function bacaLintasanJiwa(): LintasanJiwa | null {
     const urutKey = [...st.terbuka].sort((a, b) => b.keyakinan - a.keyakinan).slice(0, 2);
     const kesaksian: KesaksianLintasan[] = urutKey.map((b) => {
       const kp = st.kepahaman[`POLA:${b.pola}`];
-      const rep = kp && kp.n >= DEWASA_POLA ? kp.benar / kp.n : null;
+      const rep = kp && kp.n >= POLA_MIN ? kp.benar / kp.n : null;
       const reputasi = rep !== null ? Math.max(0.2, Math.min(0.9, rep)) : 0.6;
       return {
         dari: `OTAK-LINTASAN:${b.id}`,
