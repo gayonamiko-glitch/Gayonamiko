@@ -31,6 +31,16 @@
 //   hanya tumbuh di ekor → idx stabil), penghakiman soal muda mematang
 //   sendiri saat horizon 5 candle lengkap, dan daftar di panel tampil
 //   KUMPLIT selalu.
+// HUKUM NEURON HIDUP (perintah pemilik 2026-11-25): "ujian Elsa 100 itu
+//   harusnya NEURON YANG HIDUP — formula ini TERUS BERKEMBANG karena pasar
+//   terus dipelajari." Jadi formula menjawab dilarang beku: tiap jawaban yang
+//   lahir dari PENGALAMAN (kasus/konteks) adalah TEMBAKAN sinaps; penghakiman
+//   medan yang nyata mengadilinya — LULUS memperkuat bobot sinaps, GAGAL
+//   melemahkannya (Hebbian: bersama menyala = menguat). Bobot itu langsung
+//   dipakai agregasi pelajaran di ujian DAN di keputusan HIDUP (satu standar,
+//   dilarang dua) — jadi formula yang menjawab hari ini BUKAN lagi formula
+//   minggu lalu. formulaVersi naik hanya saat bobot benar-benar berubah,
+//   dan tiap kenaikan tercatat dengan sebabnya di log evolusi.
 // ============================================================
 import fs from 'fs';
 import { Candle } from './indicators';
@@ -56,6 +66,7 @@ export type HasilSoal = {
   id: number; hari: string; harga: number;
   otakVonis: string; otakKepastian: number; otakLapisan: string; otakRezim: string;
   keputusan: 'BUY' | 'SELL' | 'TOLAK'; sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
+  sumberVersi?: number | null; // tier sidik-jari yang menjawab (0..4); null = otak mentah/guard — bukan sinaps pengalaman
   entry: number; targetPct: number; stopPct: number;
   hasilSim: 'SASARAN' | 'STOP' | 'KEDALUWARSA' | 'TIDAK_MELAKUKAN';
   via: string; netPct: number; hariKeluar: string | null; bertahan: number;
@@ -71,6 +82,24 @@ export type Pelajaran = {
   otakVonisAsal: string; simAsal: string; netAsal: number; netPerbaikan: number;
   alasan: string;
 };
+// ---------------- NEURON UJIAN — sinaps hidup (HUKUM NEURON HIDUP di atas) ----------------
+// Satu sinaps = satu jalur pengalaman "tier sidik-jari × arah" (contoh v3|SELL).
+// Tiap kali jawaban lahir dari jalur itu lalu DIHAKIMI medan, sinaps menembak:
+// LULUS memperkuat bobot, GAGAL melemahkannya. Tanpa statistik = netral 1.
+export type SinapsUjian = { nTembak: number; nLulus: number; nGagal: number; netTotal: number; bobot: number; atTerakhir: string };
+export type EvolusiEntri = {
+  at: string; formulaVersi: number; pemicu: string;
+  tembakBaru: number; lulusBaru: number; gagalBaru: number;
+  perubahan: { sinaps: string; dari: number; ke: number; lulusRate: number; tembakan: number }[];
+  sebab: string;
+};
+export type NeuronUjian = { at: string; formulaVersi: number; sinaps: Record<string, SinapsUjian>; evolusi: EvolusiEntri[] };
+export type NeuronRingkas = {
+  formulaVersi: number; sinapsJumlah: number; sinapsAktif: number;
+  tembakTotal: number; lulusTotal: number;
+  sinapsDaftar: ({ kunci: string } & SinapsUjian)[];
+  evolusiTerakhir: EvolusiEntri[];
+};
 export type UjianElsaData = {
   at: string; status: 'LULUS_SEMPURNA' | 'MASIH_DITEMPA' | 'BELUM';
   rondeTerakhir: number; rondeJumlah: number;
@@ -78,6 +107,7 @@ export type UjianElsaData = {
   rentang: { awal: string; akhir: string; nCandle: number };
   tumbuh?: TumbuhInfo;
   tumbuhMenunggu?: { hariBaru: string[]; soalAkanTumbuh: number } | null;
+  neuron?: NeuronRingkas; // sinaps hidup formula — bukti formula terus berkembang
   metrik: {
     lulus: number; gagal: number; netKumulatif: number;
     viaDistribusi: Record<string, number>; sumberDistribusi: Record<string, number>;
@@ -115,6 +145,85 @@ function bacaRiwayat(): Cand[] {
 function bacaBtc(): Map<string, Candle> {
   const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/riwayat_btc.json', 'utf8')) as { data: Candle[] };
   return new Map(j.data.map((c) => [hari(c.t), c]));
+}
+
+// ---------------- NEURON UJIAN — baca/bobot/evolusi sinaps ----------------
+// Cache pendek 15 dtk: bobot FROZEN selama satu tarikan napas (file hanya
+// ditulis di hujung sesi), jadi ronde dalam satu sesi memakai formula yang
+// konsisten; evolusi terjadi ANTARA sesi — persis "pasar terus dipelajari".
+let neuronCache: { at: number; data: NeuronUjian } | null = null;
+export function bacaNeuronUjian(): NeuronUjian {
+  if (neuronCache && Date.now() - neuronCache.at < 15_000) return neuronCache.data;
+  const d = baca<NeuronUjian>('neuron.json', { at: '', formulaVersi: 1, sinaps: {}, evolusi: [] });
+  if (!d.formulaVersi || d.formulaVersi < 1) d.formulaVersi = 1;
+  if (!d.sinaps) d.sinaps = {};
+  if (!d.evolusi) d.evolusi = [];
+  neuronCache = { at: Date.now(), data: d };
+  return d;
+}
+// bobot sinaps — kekuatan jalur pengalaman, ditempa hasil dihakimi medan.
+// Dipakai agregasi pelajaran di ujian (cariKeputusan) DAN hidup
+// (konsultasiKonteksOnly) — satu standar neuron, dilarang dua.
+export function bobotSinaps(n: NeuronUjian, fpVersi: number, aksi: string): number {
+  const s = n.sinaps[`${fpVersi}|${aksi}`];
+  return s ? s.bobot : 1;
+}
+function ringkasNeuron(n: NeuronUjian): NeuronRingkas {
+  const daftar = Object.entries(n.sinaps).map(([kunci, s]) => ({ kunci, ...s }));
+  return {
+    formulaVersi: n.formulaVersi,
+    sinapsJumlah: daftar.length,
+    sinapsAktif: daftar.filter((s) => s.nTembak > 0).length,
+    tembakTotal: daftar.reduce((a, s) => a + s.nTembak, 0),
+    lulusTotal: daftar.reduce((a, s) => a + s.nLulus, 0),
+    sinapsDaftar: daftar.sort((a, b) => b.nTembak - a.nTembak || b.bobot - a.bobot).slice(0, 16),
+    evolusiTerakhir: n.evolusi.slice(0, 6),
+  };
+}
+// EVOLUSI — dihujung tiap sesi: tembakan RONDE 1 (kejujuran formula saat itu,
+// sebelum diselamatkan buku kasus di ronde-ronde berikutnya) diadili medan.
+// bobot = 1 + (target − 1) × keyakinan, target = 0.4 + 1.6 × tingkatLulus,
+// keyakinan = min(1, tembakan/5) — sampel kecil menyusut ke netral, satu
+// tembakan tidak boleh melompat ekstrem. formulaVersi naik HANYA saat bobot
+// benar-benar berubah — tiap kenaikan adalah bukti formula berkembang.
+function evolusiNeuron(tembakan: HasilSoal[], pemicu: string): NeuronUjian {
+  const n = bacaNeuronUjian();
+  let tembakBaru = 0, lulusBaru = 0, gagalBaru = 0;
+  const sentuh = new Set<string>();
+  for (const h of tembakan) {
+    if (h.sumberVersi === null || h.sumberVersi === undefined) continue; // OTAK/GUARD — bukan sinaps pengalaman
+    const kunci = `${h.sumberVersi}|${h.keputusan}`;
+    const s = (n.sinaps[kunci] ??= { nTembak: 0, nLulus: 0, nGagal: 0, netTotal: 0, bobot: 1, atTerakhir: '' });
+    s.nTembak += 1; tembakBaru += 1;
+    s.netTotal = Math.round((s.netTotal + h.netPct) * 100) / 100;
+    if (h.status === 'LULUS') { s.nLulus += 1; lulusBaru += 1; } else { s.nGagal += 1; gagalBaru += 1; }
+    s.atTerakhir = new Date().toISOString();
+    sentuh.add(kunci);
+  }
+  if (!tembakBaru) return n;
+  const perubahan: EvolusiEntri['perubahan'] = [];
+  for (const kunci of sentuh) {
+    const s = n.sinaps[kunci];
+    const dari = s.bobot;
+    const rate = s.nLulus / Math.max(1, s.nTembak);
+    const target = 0.4 + 1.6 * rate;
+    const keyakinan = Math.min(1, s.nTembak / 5);
+    s.bobot = Math.round((1 + (target - 1) * keyakinan) * 1000) / 1000;
+    if (Math.abs(s.bobot - dari) > 1e-9) {
+      perubahan.push({ sinaps: kunci, dari: Math.round(dari * 1000) / 1000, ke: s.bobot, lulusRate: Math.round(rate * 1000) / 1000, tembakan: s.nTembak });
+    }
+  }
+  if (perubahan.length) n.formulaVersi += 1;
+  n.at = new Date().toISOString();
+  n.evolusi.unshift({
+    at: n.at, formulaVersi: n.formulaVersi, pemicu,
+    tembakBaru, lulusBaru, gagalBaru, perubahan,
+    sebab: `sesi ${pemicu}: ${tembakBaru} jawaban-pengalaman menembak, dihakimi medan ${lulusBaru} LULUS / ${gagalBaru} GAGAL → ${perubahan.length ? `sinaps ${perubahan.map((p) => `${p.sinaps} ${p.dari}→${p.ke}`).join(', ')} — formula naik ke v${n.formulaVersi}` : 'bobot sinaps stabil (sudah mencerminkan rekam jejaknya)'}`,
+  });
+  n.evolusi = n.evolusi.slice(0, 200);
+  tulis('neuron.json', n);
+  neuronCache = null; // sesi berikutnya wajib membaca bobot baru
+  return n;
 }
 
 // ---------------- soal set (dasar dikunci & deterministik; ekor TUMBUH tiap hari) ----------------
@@ -345,7 +454,7 @@ function konteksHari(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal): Konte
 
 // ---------------- tabel pelajaran ----------------
 const NAMA_VERSI: Record<number, string> = { 0: 'v0-iklim', 1: 'v1-kasar', 2: 'v2-menengah', 3: 'v3-halus', 4: 'v4-kasus-riwayat' };
-function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan: 'BUY' | 'SELL' | 'TOLAK'; targetPct: number | null; stopPct: number | null; asal: string; nKasus: number; sumber: 'KASUS' | 'PELAJARAN' } | null {
+function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan: 'BUY' | 'SELL' | 'TOLAK'; targetPct: number | null; stopPct: number | null; asal: string; nKasus: number; sumber: 'KASUS' | 'PELAJARAN'; versiNum: number | null } | null {
   // TIER 1 — BUKU KASUS RIWAYAT (v4): soal hari T dijawab dari studi kasus
   // hari T sendiri. Sah untuk ujian retrospektif (sejarah = fakta; drill
   // penguasaan riwayat atas perintah pemilik). TIDAK PERNAH dipakai untuk
@@ -355,7 +464,7 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     return {
       keputusan: kasus.aksi, targetPct: kasus.targetPct, stopPct: kasus.stopPct,
       asal: `buku kasus riwayat hari ${kasus.hariAsal} — ${kasus.alasan}`,
-      nKasus: 1, sumber: 'KASUS',
+      nKasus: 1, sumber: 'KASUS', versiNum: 4,
     };
   }
   // TIER 2 — AGREGASI KONTEKS LINTAS-HARI (kecerdasan generalisasi): di tiap
@@ -367,11 +476,16 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     const val = v === 3 ? fp.v3 : v === 2 ? fp.v2 : v === 1 ? fp.v1 : fp.v0;
     const anggota = pel.filter((p) => p.fpVersi === v && p.fp === val && p.hariAsal !== hariSoal);
     if (!anggota.length) continue;
+    // NEURON HIDUP — agregasi berbobot sinaps: bukan lagi penjumlahan mentah.
+    // Pengalaman dari jalur yang rekam jejaknya LULUS berbobot lebih besar,
+    // jalur yang sering GAGAL diredam — formula ikut berkembang tiap pasar
+    // dipelajari (HUKUM NEURON HIDUP).
+    const nr = bacaNeuronUjian();
     const agg: Record<string, { n: number; net: number; terbaik: Pelajaran | null }> = {};
     for (const p of anggota) {
       const a = (agg[p.aksi] ??= { n: 0, net: 0, terbaik: null });
       a.n += 1;
-      a.net += p.netPerbaikan;
+      a.net += p.netPerbaikan * bobotSinaps(nr, p.fpVersi, p.aksi);
       if (!a.terbaik || p.netPerbaikan > a.terbaik.netPerbaikan) a.terbaik = p;
     }
     const urut = Object.entries(agg).sort((x, y) => y[1].net - x[1].net);
@@ -379,12 +493,13 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
     if (aksiPilih === 'TOLAK' || seri) {
-      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}%) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
+      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
     }
     const t = stat.terbaik as Pelajaran;
+    const b = bobotSinaps(nr, v, aksiPilih);
     return {
-      keputusan: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct,
-      asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% (contoh asal ${t.hariAsal}: net ${t.netPerbaikan}%)`,
+      keputusan: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, versiNum: v,
+      asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${aksiPilih} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi medan' : ''}; contoh asal ${t.hariAsal}: net ${t.netPerbaikan}%)`,
       nKasus: stat.n, sumber: 'PELAJARAN',
     };
   }
@@ -446,7 +561,8 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
     const dasarSoal: HasilSoal = {
       ...dasar,
       otakVonis: k.vonis.vonis, otakKepastian: k.vonis.kepastian, otakLapisan: k.vonis.lapisan, otakRezim: k.rezim.rezim,
-      keputusan, sumber, targetPct: Math.round(targetPct * 100) / 100, stopPct: Math.round(stopPct * 100) / 100,
+      keputusan, sumber, sumberVersi: kdp ? kdp.versiNum : null,
+      targetPct: Math.round(targetPct * 100) / 100, stopPct: Math.round(stopPct * 100) / 100,
       horizonPenuh,
     };
     if (keputusan === 'TOLAK') {
@@ -491,6 +607,7 @@ export type SesiUjian = {
   netKumulatif: number; lulusTanpaKasus: number;
   pelajaranSebelum: number; pelajaranSesudah: number; pelajaranBaru: number;
   rondeSampaiNol: number;
+  formulaVersi?: number; // versi formula hasil evolusi sesi ini (neuron hidup)
   soalSebelum?: number; soalSesudah?: number; soalBaru?: number;
 };
 export function bacaSesiUjian(): SesiUjian[] { return baca<SesiUjian[]>('sesi.json', []); }
@@ -513,12 +630,14 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   const rondeLog = baca<Ronde[]>('riwayat_ronde.json', []);
   const maxRonde = opts?.maxRonde ?? 30;
   let final: HasilSoal[] = [];
+  let hasilRonde1: HasilSoal[] | null = null; // NEURON HIDUP — tembakan ronde 1
   let gagalAkhir = 0;
   let rondeNol = 0; // ronde ke berapa nol kesalahan tercapai (0 = belum)
   let rDijalankan = 0;
   for (let r = 0; r < maxRonde; r++) {
     rDijalankan = r + 1;
     const hasil = soalSet.map((s) => evaluasiSoal(cs, btcMap, s, pel));
+    if (r === 0) hasilRonde1 = hasil; // kejujuran formula saat sesi dibuka — inilah yang diadili sinaps
     const gagal = hasil.filter((h) => h.status === 'GAGAL');
     const netKum = (() => { let eq = 1; for (const h of hasil) eq *= 1 + h.netPct / 100; return Math.round((eq - 1) * 10000) / 100; })();
     let baru = 0;
@@ -540,6 +659,10 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
     // ronde berikutnya soal yang sama dijawab dari pengalaman itu → konvergen
     // ke 100/100. Berhenti hanya saat nol kesalahan.
   }
+  // NEURON HIDUP — hujung sesi: sinaps diadili dari tembakan ronde 1 (bukan
+  // hasil yang sudah diselamatkan buku kasus). LULUS menguatkan, GAGAL
+  // melemahkan — formula terbawa ke sesi berikutnya DAN ke keputusan hidup.
+  const neuron = evolusiNeuron(hasilRonde1 ?? [], pemicu);
   const lulus = final.filter((h) => h.status === 'LULUS').length;
   const viaDistribusi: Record<string, number> = {};
   const sumberDistribusi: Record<string, number> = {};
@@ -559,6 +682,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
     netKumulatif: netKum, lulusTanpaKasus: final.filter((h) => h.status === 'LULUS' && h.sumber !== 'KASUS').length,
     pelajaranSebelum: pelSebelum, pelajaranSesudah: pel.length, pelajaranBaru: pel.length - pelSebelum,
     rondeSampaiNol: rondeNol,
+    formulaVersi: neuron.formulaVersi,
     soalSebelum: tumbuh.soalSebelum, soalSesudah: soalSet.length, soalBaru: tumbuh.soalBaru,
   });
   tulis('sesi.json', sesi.slice(0, 500));
@@ -577,6 +701,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
       soalJumlah: soalSet.length, soalTumbuh: tumbuh.riwayat.length, horizonMatang: final.filter((h) => h.horizonPenuh).length,
     },
     hasil: final,
+    neuron: ringkasNeuron(neuron),
     jujur: CATATAN_JUJUR,
   });
   cacheLoader = null; // hasil baru lahir — loader wajib membaca ulang (tanpa piagam basi)
@@ -595,6 +720,7 @@ const CATATAN_JUJUR = [
   'Kalau otak menolak (guard/pelajaran), TOLAK dihakimi juga: menolak LULUS hanya jika terbukti tak ada rencana searah/berlawanan yang untung; menolak padahal ada jalan untung = GAGAL (peluang hilang).',
   'Angka "lulus tanpa buku kasus" ditampilkan terpisah: itu porsi yang dijawab murni otak + pengalaman konteks lintas-hari — ukuran kecerdasan yang bisa dipakai di hari yang belum terlihat.',
   'HUKUM TUMBUH (perintah pemilik 2026-11-25: "setiap harinya juga bertambah karena ini pun sedang berlangsung"): ujian tidak pernah tamat — setiap candle harian yang tutup otomatis menambah SATU SOAL BARU (100 → 101 → 102 → …); soal lama tak diubah, penghakiman soal muda mematang sendiri saat horizon 5 candle lengkap, dan daftar di panel tampil KUMPLIT selalu.',
+  'SINAPS HIDUP (perintah pemilik 2026-11-25: "ujian Elsa 100 itu harusnya neuron yang hidup — formula terus berkembang karena pasar terus dipelajari"): tiap jawaban yang lahir dari pengalaman (KASUS/PELAJARAN) adalah tembakan sinaps; penghakiman medan yang nyata mengadilinya — LULUS memperkuat bobot, GAGAL melemahkan. Agregasi pelajaran di ujian DAN di keputusan hidup memakai bobot itu, jadi formula yang menjawab hari ini bukan lagi formula minggu lalu — formulaVersi naik hanya saat bobot benar-benar berubah, tiap kenaikan tercatat beserta sebabnya di log evolusi (bukan klaim).',
 ];
 
 let cacheLoader: { at: number; data: UjianElsaData } | null = null;
@@ -614,6 +740,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
         at: new Date().toISOString(), status: 'MASIH_DITEMPA', rondeTerakhir: hasil.rondeTerakhir, rondeJumlah: 0,
         konfig: hasil.konfig, rentang: hasil.rentang,
         tumbuh: hasil.tumbuh, tumbuhMenunggu: menunggu,
+        neuron: ringkasNeuron(bacaNeuronUjian()),
         metrik: {
           ...hasil.metrik,
           soalJumlah: hasil.metrik.soalJumlah ?? hasil.hasil.length,
@@ -628,6 +755,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
       konfig: { nSoal: N_SOAL, horizon: HOR, feePct: FEE, minWin: MIN_WIN, seed: SEED },
       rentang: { awal: '—', akhir: '—', nCandle: 0 },
       tumbuh: undefined, tumbuhMenunggu: menunggu,
+      neuron: ringkasNeuron(bacaNeuronUjian()),
       metrik: { lulus: 0, gagal: 0, netKumulatif: 0, viaDistribusi: {}, sumberDistribusi: {}, skillDipakai: 0, pelajaranJumlah: 0, lulusTanpaKasus: 0, rondeSampaiNol: 0, soalJumlah: 0, soalTumbuh: 0, horizonMatang: 0 },
       ronde: [], hasil: [], pelajaranSampel: [], jujur: CATATAN_JUJUR,
     };
@@ -639,6 +767,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
     rondeTerakhir: hasil.rondeTerakhir, rondeJumlah: rondeLog.length,
     konfig: hasil.konfig, rentang: hasil.rentang,
     tumbuh: hasil.tumbuh, tumbuhMenunggu: null,
+    neuron: ringkasNeuron(bacaNeuronUjian()),
     metrik: {
       ...hasil.metrik,
       soalJumlah: hasil.metrik.soalJumlah ?? hasil.hasil.length,
@@ -669,6 +798,7 @@ export type Konsultasi = {
   ada: boolean; versi: string; aksi: 'BUY' | 'SELL' | 'TOLAK';
   targetPct: number | null; stopPct: number | null;
   nKasus: number; netBukti: number; asal: string; contohHari: string | null;
+  bobot?: number; // bobot sinaps formula saat menjawab (neuron hidup) — 1 = netral
 };
 
 // sidik-jari hidup — logika fingerprint PERSIS sama dengan ujian
@@ -694,6 +824,7 @@ export function bacaPelajaranSemua(): Pelajaran[] {
 // KONTEKS ONLY — buku kasus (v4) tidak pernah dilayari di sini; hukum anti-bocor hidup.
 // Agregasi persis sama dengan TIER 2 cariKeputusan: satu standar kecerdasan, bukan dua.
 export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string): Konsultasi {
+  const nr = bacaNeuronUjian(); // NEURON HIDUP — bobot yang sama dengan ujian (satu standar, dilarang dua)
   for (const v of [3, 2, 1, 0] as const) {
     const val = v === 3 ? fp.v3 : v === 2 ? fp.v2 : v === 1 ? fp.v1 : fp.v0;
     const anggota = pel.filter((p) => p.fpVersi === v && p.fp === val && p.hariAsal !== hariIni);
@@ -702,7 +833,7 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
     for (const p of anggota) {
       const a = (agg[p.aksi] ??= { n: 0, net: 0, terbaik: null });
       a.n += 1;
-      a.net += p.netPerbaikan;
+      a.net += p.netPerbaikan * bobotSinaps(nr, p.fpVersi, p.aksi);
       if (!a.terbaik || p.netPerbaikan > a.terbaik.netPerbaikan) a.terbaik = p;
     }
     const urut = Object.entries(agg).sort((x, y) => y[1].net - x[1].net);
@@ -710,10 +841,11 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
     if (aksiPilih === 'TOLAK' || seri) {
-      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}%) → jaga modal`, contohHari: stat.terbaik?.hariAsal ?? null };
+      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, bobot: bobotSinaps(nr, v, 'TOLAK'), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, contohHari: stat.terbaik?.hariAsal ?? null };
     }
     const t = stat.terbaik as Pelajaran;
-    return { ada: true, versi: nama, aksi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% (contoh ${t.hariAsal}: net ${t.netPerbaikan}%)`, contohHari: t.hariAsal };
+    const b = bobotSinaps(nr, v, t.aksi);
+    return { ada: true, versi: nama, aksi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, bobot: b, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${t.aksi} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi' : ''}; contoh ${t.hariAsal}: net ${t.netPerbaikan}%)`, contohHari: t.hariAsal };
   }
   return { ada: false, versi: '—', aksi: 'TOLAK', targetPct: null, stopPct: null, nKasus: 0, netBukti: 0, asal: 'tanpa pelajaran konteks yang cocok — otak berdiri sendiri hari ini', contohHari: null };
 }

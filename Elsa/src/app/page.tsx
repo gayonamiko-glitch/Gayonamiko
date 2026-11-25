@@ -2903,6 +2903,65 @@ function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () 
         )}
       </Kartu>
 
+      <Kartu>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-fuchsia-300">neuron formula — sinaps hidup yang terus berkembang (pasar terus dipelajari)</JudulKecil>
+          <Badge tone="ungu">formula v{u.neuron?.formulaVersi ?? 1}</Badge>
+          <Badge tone="netral">{u.neuron?.sinapsAktif ?? 0} sinaps menembak dari {u.neuron?.sinapsJumlah ?? 0} jalur</Badge>
+          <Badge tone="netral">{u.neuron?.tembakTotal ?? 0} tembakan · {u.neuron?.lulusTotal ?? 0} LULUS dihakimi medan</Badge>
+        </div>
+        <p className="mb-3 text-sm text-neutral-300">
+          Ini yang membuat ujian {total} soal <b>neuron yang hidup</b>, bukan piagam: tiap jawaban yang lahir dari pengalaman (kasus/konteks) adalah <b>tembakan sinaps</b> — lalu medan mengadilinya dengan candle nyata. <b>LULUS memperkuat sinaps, GAGAL melemahkannya</b> (Hebbian: bersama-sama menyala = menguat). Bobot sinaps langsung dipakai agregasi pelajaran <b>di ujian dan di keputusan hidup</b> — satu standar — jadi <b>formula yang menjawab hari ini bukan lagi formula minggu lalu</b>. Versi formula naik hanya saat bobot benar-benar berubah, dan tiap kenaikan tercatat dengan sebab nyatanya: itu bukti formula benar-benar berkembang setiap pasar dipelajari, bukan klaim.
+        </p>
+        {(u.neuron?.sinapsDaftar?.length ?? 0) > 0 && u.neuron ? (
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div>
+              <div className="mb-1 text-[11px] uppercase tracking-widest text-neutral-500">papan sinaps — kekuatan tiap jalur pengalaman (tier × arah)</div>
+              <div className="max-h-[240px] overflow-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[420px] text-left text-[11.5px]">
+                  <thead className="sticky top-0 bg-neutral-900/95 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">sinaps</th><th>tembakan</th><th>L/G</th><th>tingkat lulus</th><th>net</th><th>bobot</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {u.neuron.sinapsDaftar.map((s) => {
+                      const rate = s.nTembak ? (s.nLulus / s.nTembak) * 100 : 0;
+                      return (
+                        <tr key={s.kunci} className="border-t border-white/5">
+                          <td className="px-2 py-1 text-neutral-300">{s.kunci}</td>
+                          <td className="text-neutral-400">{s.nTembak}</td>
+                          <td className="text-neutral-400">{s.nLulus}/{s.nGagal}</td>
+                          <td className={rate >= 60 ? 'text-emerald-300' : rate >= 40 ? 'text-amber-300' : 'text-rose-300'}>{rate.toFixed(0)}%</td>
+                          <td className={s.netTotal >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{pct(s.netTotal, 1)}</td>
+                          <td className={s.bobot > 1 ? 'text-emerald-300' : s.bobot < 1 ? 'text-rose-300' : 'text-neutral-400'}>×{s.bobot}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1 text-[10px] leading-snug text-neutral-500">bobot = 1 + (0.4 + 1.6×tingkat lulus − 1) × min(1, tembakan/5) — sampel kecil menyusut ke netral; tanpa rekam jejak = ×1. Sinaps v4 = buku kasus (hanya drill ujian); sinaps v0–v3 ikut menguat/melemahkan keputusan HIDUP juga.</p>
+            </div>
+            <div>
+              <div className="mb-1 text-[11px] uppercase tracking-widest text-neutral-500">log evolusi formula — tiap perubahan punya sebab nyata</div>
+              <div className="max-h-[240px] space-y-1.5 overflow-auto">
+                {u.neuron.evolusiTerakhir.map((e, i) => (
+                  <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11.5px]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone={e.perubahan.length ? 'ungu' : 'netral'}>formula v{e.formulaVersi}</Badge>
+                      <span className="font-mono text-[10px] text-neutral-500">{e.pemicu} · {new Date(e.at).toLocaleString('id-ID')}</span>
+                      <span className="text-[10px] text-neutral-500">{e.tembakBaru} tembakan ({e.lulusBaru}L/{e.gagalBaru}G)</span>
+                    </div>
+                    <p className="mt-1 leading-snug text-neutral-400">{e.sebab}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
+          <p className="text-[12px] text-neutral-400">Sinaps belum pernah menembak — sesi ujian berikutnya (jantung tiap denyut penuh / tombol ujian ulang) akan melahirkan tembakan pertama; bobot mulai berkembang dari hasil dihakimi medan, dan versi formula mulai mencatat perjalanannya.</p>
+        )}
+      </Kartu>
+
       <div className="grid gap-4 lg:grid-cols-2">
         <Kartu>
           <JudulKecil warna="text-cyan-300">riwayat ronde — ujian → tempa → ulang</JudulKecil>
