@@ -8,13 +8,16 @@
 // pola hedged, duel paus-vs-paus — asupan vitamin ke otak)
 // + E11 JIWA OTAK MODAL (kesaksian keyakinan terbuka: vonis + magnet
 // portal dengan rekam jejak akurasi — pondasi modal ikut memutuskan)
+// + E12 OTAK LINTASAN (kesaksian prediksi URUTAN magnet & POLA
+// lintasan dengan rekam jejak pola — jawaban "mana magnet ditarik
+// dulu, lalu naik/turun" ikut memutuskan)
 // + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.10';
+export const ARAH_BRAIN_VERSI = '1.11';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -274,6 +277,26 @@ function e11ModalOtak(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+// E12 — OTAK LINTASAN: kesaksian prediksi URUTAN magnet (mana yang
+// DITARIK dulu — formula tarikan lintas dua sisi) dan POLA lintasan
+// (sapu-naik-lalu-antuk / sisir-berantai / sapu-turun-rebound /
+// jatuh-berantai / gantung-dua-sisi) dengan rekam jejak akurasi per
+// pola. Keluhan pemilik: "masih bertanya 'hmm naik turun ya' — kita
+// masih bayi; paham itu bisa membaca SUATU POLA". Kini prediksi
+// urutan + bentuk lintasan duduk di kursi ke-12 dan bisa dibuktikan
+// salah oleh candle 1j.
+function e12Lintasan(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.3 ? 'NAIK' : net < -0.3 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net) / 1.5, 0, 0.8);
+  return {
+    id: 'AR-E12', label: 'Otak Lintasan', vote, kekuatan, bobot: 0.09,
+    cara: `otak lintasan bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari.replace('OTAK-LINTASAN:', '')}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — netto ${net >= 0 ? '+' : ''}${Math.round(net * 100) / 100}; prediksi urutan magnet + pola lintasan punya rekam jejak pola & bisa dibuktikan salah (membaca pola, bukan bertanya naik-turun)`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -287,7 +310,7 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -307,6 +330,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E11 — jiwa otak modal ikut duduk di dewan (keyakinan terbuka vonis+magnet
   // portal dengan rekam jejak akurasi; ujian/riwayat tetap murni candle)
   if (modalVoto && modalVoto.length) bukti.push(e11ModalOtak(modalVoto));
+  // E12 — otak lintasan ikut duduk di dewan (prediksi urutan magnet & pola
+  // lintasan dengan rekam jejak; ujian/riwayat tetap murni candle)
+  if (lintasanVoto && lintasanVoto.length) bukti.push(e12Lintasan(lintasanVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;

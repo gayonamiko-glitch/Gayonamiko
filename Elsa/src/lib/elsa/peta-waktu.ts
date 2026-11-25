@@ -212,9 +212,11 @@ function hitungBensin(modal: ModalData | null, sumber: SumberData | null, aliran
 }
 
 // ---------------- magnet: kumpulkan level penting ----------------
-type Magnet = { harga: number; jenis: KakiWaktu['jenisMagnet']; usd: number; narasi: string; sumberBensin: string[] };
+// DIEXPORT (lintasan-v1): otak lintasan memakai kumpulan magnet yang SAMA
+// (satu kebenaran) untuk mengurutkan mana yang DITARIK dulu — bukan salin logika.
+export type Magnet = { harga: number; jenis: KakiWaktu['jenisMagnet']; usd: number; narasi: string; sumberBensin: string[] };
 
-function kumpulkanMagnet(modal: ModalData | null, cs: Candle[], harga: number): { atas: Magnet[]; bawah: Magnet[] } {
+export function kumpulkanMagnet(modal: ModalData | null, cs: Candle[], harga: number): { atas: Magnet[]; bawah: Magnet[] } {
   const atas: Magnet[] = [];
   const bawah: Magnet[] = [];
   if (modal?.likuidasi) {
@@ -248,7 +250,7 @@ function kumpulkanMagnet(modal: ModalData | null, cs: Candle[], harga: number): 
   return { atas: atas.sort((a, b) => a.harga - b.harga), bawah: bawah.sort((a, b) => b.harga - a.harga) };
 }
 
-function dedupMagnets(list: Magnet[], harga: number, jarakMinPct = 1.8): Magnet[] {
+export function dedupMagnets(list: Magnet[], harga: number, jarakMinPct = 1.8): Magnet[] {
   const out: Magnet[] = [];
   for (const m of list.sort((a, b) => Math.abs(a.harga / harga - 1) - Math.abs(b.harga / harga - 1))) {
     if (!out.some((o) => Math.abs(o.harga / m.harga - 1) * 100 < jarakMinPct)) out.push(m);

@@ -10,6 +10,7 @@ import { DOCTRINE } from '@/lib/elsa/doctrine-data';
 import type { AliranData } from '@/lib/elsa/aliran';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
+import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
 import type { DenyutData, Detak } from '@/lib/elsa/denyut';
@@ -62,6 +63,7 @@ type Payload = Record<string, unknown> & {
   sumber?: SumberData | null;
   paus?: PausData | null;
   petaWaktu?: PetaWaktuData | null;
+  lintasan?: LintasanJiwa | null;
   ujianElsa?: UjianElsaData | null;
   domino?: {
     hari: string;
@@ -614,7 +616,7 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: KEPASTIAN ARAH ============ */}
-              {tab === 'peta' && data.petaWaktu && <TabPeta p={data.petaWaktu} />}
+              {tab === 'peta' && data.petaWaktu && <TabPeta p={data.petaWaktu} l={data.lintasan ?? null} />}
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
@@ -3992,7 +3994,7 @@ function TabSumber({ s }: { s: SumberData }) {
 // kapan (tanggal kedatangan), sesudahnya (LANJUT/JATUH_CURAM/ISTIRAHAT)
 // + uji mundur pada sejarah nyata ELSA (kasus 0.05 → 0.1 ada di tabel).
 // ============================================================
-function TabPeta({ p }: { p: PetaWaktuData }) {
+function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
   const hariIni = new Date().toISOString().slice(0, 10);
   const labelMagnet: Record<string, string> = {
     'likuidasi-short': 'likuidasi short', 'likuidasi-long': 'likuidasi long',
@@ -4002,6 +4004,9 @@ function TabPeta({ p }: { p: PetaWaktuData }) {
   const toneTitik = (n: string) => (n === 'LANJUT' ? { b: 'border-emerald-400/40', t: 'text-emerald-300', i: '▸ LANJUT NAIK' } : n === 'JATUH_CURAM' ? { b: 'border-rose-400/40', t: 'text-rose-300', i: '▾ JATUH CURAM' } : { b: 'border-amber-400/40', t: 'text-amber-300', i: '◆ ISTIRAHAT' });
   return (
     <div className="space-y-4">
+      {/* ===== OTAK LINTASAN — urutan magnet & pola (lintasan-v1) ===== */}
+      {l && <PanelLintasan l={l} />}
+
       {/* ===== arah yang sedang digerakan ===== */}
       <Kartu className={p.arahDominan === 'NAIK' ? 'border-emerald-400/40' : p.arahDominan === 'TURUN' ? 'border-rose-400/40' : 'border-amber-400/40'}>
         <JudulKecil warna={p.arahDominan === 'NAIK' ? 'text-emerald-300' : p.arahDominan === 'TURUN' ? 'text-rose-300' : 'text-amber-300'}>arah yang sedang digerakan (bukan sekadar &quot;akan naik ke sekian&quot;)</JudulKecil>
@@ -4189,5 +4194,153 @@ function TabPeta({ p }: { p: PetaWaktuData }) {
         <p className="mt-3 text-[11px] text-neutral-500">diperbarui {new Date(p.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 60 detik · selaras dengan vonis diawasi SL-15 otak selaras.</p>
       </Kartu>
     </div>
+  );
+}
+
+// ============================================================
+// PANEL OTAK LINTASAN (lintasan-v1) — jawaban keluhan pemilik:
+// "magnet ada kesekian, tapi mana DULU yang akan ditarik? lalu naik
+// atau turun? harusnya TAHU, bukan masih bertanya 'hmm naik turun ya'."
+// Menampilkan: urutan tarikan (formula terbuka), pola lintasan bernama
+// (dua kaki), prediksi terbuka + rekam jejak kalibrasi + kepahaman pola.
+// ============================================================
+function PanelLintasan({ l }: { l: LintasanJiwa }) {
+  const statusBadge = (s: string) =>
+    s === 'DITEPATI' ? { tone: 'hijau' as const, t: s } :
+    s === 'GAGAL' ? { tone: 'merah' as const, t: s } :
+    s === 'URUT_SALAH' ? { tone: 'merah' as const, t: 'URUTAN SALAH' } :
+    s === 'MELEWAT' ? { tone: 'amber' as const, t: 'MELEWAT' } : { tone: 'ungu' as const, t: s };
+  const labelLanjut = (t: string) => (t === 'LANJUT_KE' ? 'LANJUT ke' : t === 'ANTUK_KE' ? 'ANTUK ke' : 'REBOUND ke');
+  return (
+    <Kartu className="border-cyan-400/40">
+      <JudulKecil warna="text-cyan-300">
+        otak lintasan — mana magnet DITARIK DULU, lalu harga jadi apa (bukan lagi &quot;hmm naik turun ya&quot;)
+      </JudulKecil>
+      <p className="mt-1 text-[12px] text-neutral-300">{l.vitamin.teks}</p>
+
+      {/* urutan tarikan */}
+      <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+        <div className="flex flex-wrap items-baseline gap-3">
+          <span className="text-[12px] font-semibold text-neutral-100">URUTAN TARIKAN — tarikan atas <strong className="text-emerald-300">{l.tarikanAtas}</strong> vs bawah <strong className="text-rose-300">{l.tarikanBawah}</strong></span>
+          <span className="ml-auto text-[10px] text-neutral-500">T = 100×(0.26 kerapatan + 0.22 gravitasi + 0.16 bensin + 0.12 sisi sesak + 0.10 OI + 0.08 whale + 0.06 usia dinding)</span>
+        </div>
+        <div className="mt-2 space-y-2">
+          {l.urutan.map((m, i) => (
+            <div key={i} className={`rounded-lg border p-2.5 ${i === 0 ? (m.sisi === 'ATAS' ? 'border-emerald-400/50 bg-emerald-500/5' : 'border-rose-400/50 bg-rose-500/5') : 'border-white/10 bg-black/20'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-black ${i === 0 ? 'bg-cyan-400 text-black' : 'bg-white/10 text-neutral-300'}`}>M{i + 1}</span>
+                <span className="font-mono text-[14px] font-bold text-neutral-100">${fmtHarga(m.harga)}</span>
+                <Badge tone={m.sisi === 'ATAS' ? 'hijau' : 'merah'}>{m.sisi}</Badge>
+                <span className="text-[11px] text-neutral-400">{m.jenis} · korban {m.usd >= 1000 ? `$${(m.usd / 1000).toFixed(0)}rb` : '$0'}</span>
+                <span className="ml-auto font-mono text-[13px] font-black text-cyan-300">T {m.tarikan}</span>
+              </div>
+              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-400/80" style={{ width: `${Math.min(100, m.tarikan)}%` }} /></div>
+              {i === 0 && (
+                <ul className="mt-1.5 space-y-0.5 text-[10px] leading-snug text-neutral-400">
+                  {m.bukti.map((b, j) => <li key={j}>▸ {b}</li>)}
+                </ul>
+              )}
+            </div>
+          ))}
+          {l.urutan.length === 0 && <p className="text-[12px] text-neutral-400">belum ada magnet terbaca — peta likuidasi menyusul.</p>}
+        </div>
+      </div>
+
+      {/* pola lintasan */}
+      {l.pola && (
+        <div className={`mt-3 rounded-xl border p-3 ${l.pola.arahPertama === 'NAIK' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-rose-400/30 bg-rose-500/5'}`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <strong className={`text-[14px] ${l.pola.arahPertama === 'NAIK' ? 'text-emerald-300' : 'text-rose-300'}`}>POLA: {l.pola.pola}</strong>
+            <Badge tone="netral">margin tarikan {l.pola.marginTarikan > 0 ? '+' : ''}{l.pola.marginTarikan} poin</Badge>
+          </div>
+          <p className="mt-1 text-[12px] text-neutral-200">{l.pola.judul}</p>
+          <ol className="mt-2 space-y-1 text-[12px] leading-relaxed text-neutral-300">
+            {l.pola.rantai.map((r, j) => <li key={j} className="flex items-start gap-1.5"><span className="text-cyan-400">{j + 1}.</span><span>{r}</span></li>)}
+          </ol>
+          {l.pola.lanjutan && (
+            <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] text-neutral-300">
+              <strong className="text-amber-300">{labelLanjut(l.pola.lanjutan.tipe)} ${fmtHarga(l.pola.lanjutan.harga)}</strong> — {l.pola.lanjutan.label}
+              <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">{l.pola.lanjutan.dasar.map((d, j) => <li key={j}>▸ {d}</li>)}</ul>
+            </div>
+          )}
+          <p className="mt-2 text-[11px] text-neutral-500">kenapa bukan pola lain: {l.pola.alasanTidakLain}</p>
+        </div>
+      )}
+
+      {/* prediksi terbuka + kalibrasi */}
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[12px] font-semibold text-neutral-100">prediksi terbuka ({l.keyakinanTerbuka.length}) · kalibrasi {l.kalibrasi.nBenar}/{l.kalibrasi.nTerjawab} = {Math.round(l.kalibrasi.akurasi * 100)}%</div>
+          <div className="mt-2 space-y-2">
+            {l.keyakinanTerbuka.map((b) => (
+              <div key={b.id} className="rounded-lg border border-cyan-400/20 bg-black/30 p-2.5">
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span className="font-mono text-cyan-300">{b.id}</span>
+                  <strong className="text-neutral-100">{b.pola}</strong>
+                  <span className="text-neutral-400">K={b.keyakinan}</span>
+                  <span className="ml-auto text-neutral-500">deadline {new Date(b.deadlineAt).toLocaleTimeString('id-ID')}</span>
+                </div>
+                <p className="mt-1 text-[11px] text-neutral-300">{b.dasar}</p>
+                <div className="mt-1 flex flex-wrap gap-1 text-[9px] font-mono text-neutral-500">
+                  {Object.entries(b.komponen).map(([k, v]) => <span key={k} className="rounded bg-white/5 px-1 py-0.5">{k}={v}</span>)}
+                </div>
+                <p className="mt-1 text-[10px] text-neutral-500">diadili candle 1j: kaki-1 urutan (M1 sebelum lawan), kaki-2 lanjutan — URUT_SALAH/MELEWAT dihitung salah</p>
+              </div>
+            ))}
+            {l.keyakinanTerbuka.length === 0 && <p className="text-[11px] text-neutral-400">tak ada prediksi terbuka — tarikan tipis/magnet kosong; otak jujur menunggu, tidak memaksakan pola.</p>}
+          </div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[12px] font-semibold text-neutral-100">kepahaman pola &amp; aturan (n/benar/akurasi)</div>
+          <div className="mt-2 space-y-1">
+            {l.kepahaman.slice(0, 8).map((k) => (
+              <div key={k.kunci} className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/20 p-2">
+                <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${k.akurasi >= 0.6 ? 'bg-emerald-400/20 text-emerald-300' : k.akurasi <= 0.4 ? 'bg-rose-400/20 text-rose-300' : 'bg-white/10 text-neutral-300'}`}>{k.benar}/{k.n} = {Math.round(k.akurasi * 100)}%</span>
+                <span className="text-[10px] leading-snug text-neutral-400">{k.judul}</span>
+              </div>
+            ))}
+            {l.kepahaman.length === 0 && <p className="text-[11px] text-neutral-400">belum ada pola yang diadili candle — rapor terisi otomatis tiap prediksi selesai.</p>}
+          </div>
+        </div>
+      </div>
+
+      {/* selesai + diary */}
+      {l.keyakinanSelesai.length > 0 && (
+        <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[12px] font-semibold text-neutral-100">riwayat prediksi dijawab candle 1j (12 terakhir)</div>
+          <div className="mt-2 space-y-1.5">
+            {l.keyakinanSelesai.map((b) => {
+              const sb = statusBadge(b.status);
+              return (
+                <div key={b.id} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="font-mono text-neutral-400">{b.id}</span>
+                    <strong className="text-neutral-100">{b.pola}</strong>
+                    <Badge tone={sb.tone}>{sb.t}</Badge>
+                    <span className="ml-auto text-[10px] text-neutral-500">{b.dijawabAt ? new Date(b.dijawabAt).toLocaleString('id-ID') : '—'}</span>
+                  </div>
+                  {b.cerita && <p className="mt-0.5 text-[10px] leading-snug text-neutral-400">{b.cerita}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {l.diary.length > 0 && (
+        <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[12px] font-semibold text-neutral-100">diary otak lintasan (terbaru dulu)</div>
+          <ul className="mt-1.5 space-y-1">
+            {l.diary.slice(0, 6).map((d, i) => (
+              <li key={i} className="text-[10px] leading-snug text-neutral-400"><span className="font-mono text-neutral-500">{new Date(d.at).toLocaleTimeString('id-ID')}</span> — {d.teks}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <ul className="mt-3 space-y-1 text-[11px] text-neutral-400">
+        {l.jujur.map((j, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{j}</span></li>)}
+      </ul>
+      <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
+    </Kartu>
   );
 }

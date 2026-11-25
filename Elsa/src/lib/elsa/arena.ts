@@ -20,7 +20,8 @@ import { getModalRingkas, getModalPayload } from './modal';
 import { getAliranData, type AliranData } from './aliran';
 import { getSumberData, type SumberData } from './sumber';
 import { auditSelaras } from './selarasa';
-import { getPetaWaktu, type PetaWaktuData } from './peta-waktu';
+import { getPetaWaktu, kumpulkanMagnet, dedupMagnets, type PetaWaktuData } from './peta-waktu';
+import { denyutLintasan, bacaLintasanJiwa, type LintasanJiwa } from './lintasan';
 import { getUjianElsa, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
@@ -34,7 +35,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-ELSA';
-export const OTAK_VERSI = 'V301-ELSA · arah v1.10 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
+export const OTAK_VERSI = 'V301-ELSA · arah v1.11 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -1014,7 +1015,16 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     console.error('[OTAK-MODAL] getModalPayload gagal:', e instanceof Error ? e.message : e);
     modalJiwaFull = null;
   }
-  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined);
+  // OTAK LINTASAN — ingatan tersimpan dibaca SEBELUM vonis supaya prediksi
+  // URUTAN magnet + POLA lintasan (dengan rekam jejak pola) duduk di dewan
+  // arah AR-E12: keluhan pemilik "masih bertanya 'hmm naik turun ya' — kita
+  // masih bayi; paham bisa membaca SUATU POLA" — kini lintasan duduk di
+  // kursi ke-12. Denyut penuh (jawab + lahir) berjalan setelah peta-waktu.
+  let lintasanAwal: LintasanJiwa | null = null;
+  try {
+    lintasanAwal = bacaLintasanJiwa();
+  } catch { lintasanAwal = null; }
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
@@ -1117,12 +1127,36 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   // OTAK PETA WAKTU — time traveler roadmap: ke mana, kapan (tanggal), lalu di tiap
   // waypoint LANJUT/JATUH_CURAM/ISTIRAHAT — permintaan pemilik: "di 0.05 harus tau
   // akan ke 0.1 pada tanggal sekian; di 0.1 harus tau turun curam atau naik"
+  // OTAK LINTASAN (lintasan-v1) — denyut penuh di sini: jawab prediksi terbuka
+  // pakai candle 1j, timbang TARIKAN semua magnet dua sisi, lahirkan pola baru
   let petaWaktu: PetaWaktuData | null = null;
+  let lintasan: LintasanJiwa | null = null;
   try {
     const modalFull = await getModalPayload(); // cache 60 dtk — tidak menambah beban jaringan
     petaWaktu = await getPetaWaktu(cs, modalFull, sumber, aliran, vonis.arah, vonis.kepastian);
-  } catch {
-    petaWaktu = null;
+    // magnet yang SAMA dipakai peta-waktu kini ditimbang otak lintasan (satu kebenaran)
+    const hargaNow = cs[cs.length - 1].c;
+    const magnetsRaw = kumpulkanMagnet(modalFull, cs, hargaNow);
+    const dedupAtas = dedupMagnets(magnetsRaw.atas, hargaNow).slice(0, 4);
+    const dedupBawah = dedupMagnets(magnetsRaw.bawah, hargaNow).slice(0, 3);
+    lintasan = await denyutLintasan({
+      harga: hargaNow,
+      magnets: { atas: dedupAtas, bawah: dedupBawah },
+      bensinNaik: petaWaktu.bensinNaik.skor, bensinTurun: petaWaktu.bensinTurun.skor,
+      modal: modalFull ? { likuidasi: modalFull.likuidasi ?? null, funding: modalFull.funding ?? { sekarang: 0 }, whaleTop: modalFull.whaleTop ?? { klasifikasi: '' }, whale: modalFull.whale ?? { spotNet: 0 } } : null,
+      oiD24j: modalFull?.oi.delta24j ?? null,
+      hargaDelta24j: modalFull?.oi.hargaDelta24j ?? null,
+      orangRasioLong: modalFull?.orang.rasioLong ?? null,
+      squeezeSkor: modalFull?.squeeze.skor ?? 0,
+      squeezeAktif: modalFull?.squeeze.aktif ?? false,
+      akumulasiKlasifikasi: modalFull?.akumulasi.verdict ?? null,
+      korbanKaskade: aliran?.vonis.korban ?? null,
+      ema21: (() => { const e = ema(cs.map((c) => c.c), 21); return e[e.length - 1]; })(),
+      candles1d: cs,
+    });
+  } catch (e) {
+    lintasan = lintasan ?? null;
+    console.error('[OTAK-LINTASAN] denyut gagal:', e instanceof Error ? e.message : e);
   }
   // OTAK UJIAN ELSA — ujian 100 soal dari kemunculan hingga kini (ronde, pelajaran, hasil per soal)
   let ujianElsa: UjianElsaData | null = null;
@@ -1302,6 +1336,20 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       pilihan.debat.serangan.push({ dari: 'AKUMULASI-SENYAP', teks: `deteksi absorpsi spot aktif (skor ${modal.akumulasiSkor}/100) — orang besar sedang menampung diam-diam di spot; SELL melawan akumulasi tersembunyi` });
     }
   }
+  // OTAK LINTASAN HIDUP — prediksi urutan magnet melawan vonis = penalti nyata
+  // (E12 DIPAKAI, bukan pajangan): pola yang tertarik sisi berlawanan arah vonis
+  // dengan keyakinan dewasa memangkas keyakinan rencana + masuk tim merah.
+  if (lintasan?.pola && lintasan.keyakinanTerbuka.length) {
+    const kTop = [...lintasan.keyakinanTerbuka].sort((a, b) => b.keyakinan - a.keyakinan)[0];
+    const arahPertamaLawan = kTop && ((kTop.arahPertama === 'NAIK') !== (vonis.arah === 'NAIK'));
+    if (arahPertamaLawan && kTop.keyakinan >= 0.45) {
+      potong('LINTASAN', 4, `otak lintasan ${kTop.pola}: magnet ${kTop.m1.sisi} $${kTop.m1.harga.toPrecision(5)} paling dulu DITARIK (T ${kTop.m1.tarikan}, K ${kTop.keyakinan}) melawan ${vonis.vonis}`);
+      pilihan.debat.serangan.push({ dari: 'LINTASAN', teks: `otak lintasan membaca pola ${kTop.pola}: harga TERTARIK dulu ke ${kTop.m1.sisi.toLowerCase()} $${kTop.m1.harga.toPrecision(5)}${kTop.lanjutan ? `, lalu ${kTop.lanjutan.tipe} $${kTop.lanjutan.harga.toPrecision(5)}` : ''} — urutan tarikan ${vonis.vonis} melawan rantai magnet (K=${kTop.keyakinan})` });
+    }
+    if (!arahPertamaLawan && kTop && kTop.keyakinan >= 0.5) {
+      pilihan.debat.bertahan.push({ dari: 'LINTASAN', teks: `otak lintasan menopang ${vonis.vonis}: pola ${kTop.pola} — ${kTop.m1.sisi.toLowerCase()} $${kTop.m1.harga.toPrecision(5)} ditarik dulu (T ${kTop.m1.tarikan}) searah vonis${kTop.lanjutan ? `, lalu ${kTop.lanjutan.tipe} $${kTop.lanjutan.harga.toPrecision(5)}` : ''} (K=${kTop.keyakinan}, urutan bisa dibuktikan salah candle 1j)` });
+    }
+  }
   // OTAK SUMBER HIDUP — serangan bila kesaksian sumber melawan arah + bukti E9 tercatat
   if (sumber) {
     const e9 = vonis.bukti.find((b) => b.id === 'AR-E9');
@@ -1398,6 +1446,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     sumber,
     paus,
     petaWaktu,
+    lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
     domino: {
