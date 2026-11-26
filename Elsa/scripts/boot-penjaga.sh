@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# ============================================================
+# MICAPROFITA-ELSA · boot-penjaga.sh — PENJAGA IKUT BANGKIT
+# WASIAT pasal 3/5/7 — akar masalah terbukti (2026-11-26):
+#   platform bangkit hanya menyalakan `next dev` telanjang
+#   (bun run dev) → watchdog & supervisor dev.sh TIDAK ikut
+#   hidup → nadi mati 118 mnt, 10 organ BAHAYA, pasal 3 dilanggar.
+# Fix: dipanggil dari package.json "dev" SEBELUM next dev:
+#   1. watchdog.sh dinyalakan SEGERA (toleran masa boot: 3 gagal
+#      beruntun dulu sebelum pulih)
+#   2. supervisor dev.sh dinyalakan SETELAH HTTP 200 (async,
+#      tidak menunda boot server; mode IKAT — tidak bikin
+#      server kedua)
+# IDEMPOTEN: pgrep dulu — penjaga yang sudah hidup tidak
+# digandakan. Selalu exit 0 — boot server tidak boleh gagal
+# gara-gara penjaga.
+# Log bukti: db/elsa/penjaga/boot.jsonl
+# ============================================================
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+PORT="${PORT:-3000}"
+URL="http://127.0.0.1:${PORT}/api/elsa"
+LOG="$ROOT/db/elsa/penjaga/boot.jsonl"
+mkdir -p "$(dirname "$LOG")"
+
+log() { printf '{"at":"%s","peristiwa":"%s","detail":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$(echo "$2" | tr '"' "'")" >> "$LOG"; }
+
+# ---------- 1. watchdog: nyalakan segera bila belum hidup ----------
+if pgrep -f 'bash .*scripts/watchdog\.sh' >/dev/null 2>&1; then
+  log "WATCHDOG-SKIP" "sudah hidup (pgrep) — tidak digandakan"
+else
+  nohup bash "$ROOT/scripts/watchdog.sh" >> /tmp/elsa-watchdog.out 2>&1 &
+  log "WATCHDOG-DINYALAKAN" "penjaga independen bangkit bersama server (pasal 7D)"
+fi
+
+# ---------- 2. dev.sh supervisor: async, setelah HTTP 200 ----------
+(
+  # buang pidfile stale (proses lama sudah mati) supaya dev.sh
+  # langsung IKAT ke server yang benar
+  if [ -f "$ROOT/db/elsa/dev-sh/dev.pid" ]; then
+    PIDLAMA=$(cat "$ROOT/db/elsa/dev-sh/dev.pid" 2>/dev/null || echo 0)
+    kill -0 "$PIDLAMA" 2>/dev/null || rm -f "$ROOT/db/elsa/dev-sh/dev.pid"
+  fi
+  KODE=000; N=0
+  while [ "$N" -lt 40 ]; do
+    KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$URL" 2>/dev/null || echo 000)
+    [ "$KODE" = "200" ] && break
+    sleep 3; N=$((N+1))
+  done
+  if [ "$KODE" = "200" ]; then
+    if pgrep -f 'bash .*dev\.sh$' >/dev/null 2>&1; then
+      log "DEVSH-SKIP" "supervisor sudah hidup — tidak digandakan"
+    else
+      nohup bash "$ROOT/dev.sh" >> /tmp/elsa-devsh.out 2>&1 &
+      log "DEVSH-DINYALAKAN" "supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"
+    fi
+  else
+    log "DEVSH-TUNDA" "HTTP tak respons 200 setelah 120 dtk — supervisor tidak dinyalakan; watchdog yang memulihkan"
+  fi
+) > /dev/null 2>&1 &
+
+# ---------- selalu sukses: boot server tidak boleh terbentur ----------
+exit 0

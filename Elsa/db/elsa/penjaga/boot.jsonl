@@ -1,0 +1,4 @@
+{"at":"2026-11-26T13:06:12.000Z","peristiwa":"WATCHDOG-DINYALAKAN","detail":"penjaga independen bangkit bersama server (pasal 7D)"}
+{"at":"2026-11-26T13:06:16.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-26T13:06:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-26T13:06:54.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
