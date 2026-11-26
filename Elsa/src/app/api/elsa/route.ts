@@ -3,11 +3,13 @@ import { getArenaPayload, setSellOn, invalideCachePayload, jalankanUpgradePenuh 
 import { jalankanUjian } from '@/lib/elsa/ujian';
 import { dompetReset, dompetTutupPaksa, dompetUjiDampak } from '@/lib/elsa/dompet';
 import { denyutPaksa } from '@/lib/elsa/denyut';
+import { nyalakanJantungV6 } from '@/lib/elsa/nyalakan-v6';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
+    nyalakanJantungV6(); // penyala cadangan — idempoten (jantung V6 hidup walau proses boot sebelum pembaruan)
     const payload = await getArenaPayload();
     return NextResponse.json(payload);
   } catch (e) {

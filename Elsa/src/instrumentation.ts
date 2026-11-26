@@ -30,6 +30,14 @@
 //   • otak kasus menyapu ledakan nyata tiap 10 menit: setiap ledakan jadi
 //     berkas kasus (fase + sinyal tersedia + keputusan sistem + pelajaran)
 //     dan diperdengarkan ke guru + dewan vonis — "ini gambar kasus!!"
+// V6 — LIMA JANTUNG BARU (keluhan pemilik 2026-11-26: "pertumbuhan, nadi
+//   gudang, briefing guru gak miliki neuron… amigdala mati" + "neuron
+//   saling mencerdaskan bukannya saling cuek" + "ruang guru fokus ELSA"):
+//   • BUS PERSILANGAN 15 mnt — neuron bertukar kiriman + reaksi wajib
+//   • BRIEFING GURU 20 mnt — briefing ELSA hidup dari semua neuron
+//   • OTAK PERTUMBUHAN 15 mnt — snapshot/delta/direktif tumbuh
+//   • NADI & GUDANG 5 mnt — gali gudang + pantau semua jantung + alarm
+//   • GURU LATAR 30 mnt — guru berpikir mandiri walau tak ada pembaca
 // ============================================================
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NEXT_PHASE !== 'phase-production-build') {
@@ -80,6 +88,52 @@ export async function register() {
       }
     } catch {
       /* otak kasus gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    // V6 — BUS PERSILANGAN (keluhan pemilik 2026-11-26: "neuron saling
+    // mencerdaskan bukannya malah saling cuek!"): tiap 15 menit neuron
+    // bertukar kiriman bertanda tangan + reaksi wajib penerima.
+    try {
+      const { mulaiPersilangan } = await import('./lib/elsa/persilangan');
+      mulaiPersilangan();
+    } catch {
+      /* bus persilangan gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    // V6 — BRIEFING GURU HIDUP (keluhan: "briefing guru gak miliki neuron"):
+    // tiap 20 menit briefing ELSA ditulis dari semua neuron, tanpa halaman dibuka.
+    try {
+      const { mulaiBriefing } = await import('./lib/elsa/briefing');
+      mulaiBriefing();
+    } catch {
+      /* briefing gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    // V6 — OTAK PERTUMBUHAN (keluhan: "pertumbuhan gak miliki neuron"):
+    // tiap 15 menit snapshot 6 dimensi + delta jujur + direktif tumbuh.
+    try {
+      const { mulaiPertumbuhan } = await import('./lib/elsa/pertumbuhan');
+      mulaiPertumbuhan();
+    } catch {
+      /* pertumbuhan gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    // V6 — NADI & GUDANG HIDUP (keluhan: "nadi gudang gak miliki neuron…
+    // amigdala mereka mati"): tiap 5 menit seluruh gudang digali, semua
+    // jantung dipantau, amigdala tidur di-ALARM-kan.
+    try {
+      const { mulaiNadi } = await import('./lib/elsa/nadi');
+      mulaiNadi();
+    } catch {
+      /* nadi gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    // V6 — GURU BERPIKIR MANDIRI DI LATAR (dulu hanya saat halaman dibuka —
+    // artinya guru mati ketika tak ada yang membuka panel): tiap 30 menit.
+    try {
+      const { denyutGuruLatar } = await import('./lib/elsa/guru');
+      const g = globalThis as unknown as { __elsaGuruLatarTimer?: NodeJS.Timeout };
+      if (!g.__elsaGuruLatarTimer) {
+        setTimeout(() => { void denyutGuruLatar(); }, 45_000); // denyut pertama
+        g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 30 * 60 * 1000);
+      }
+    } catch {
+      /* guru latar gagal menyala saat boot — denyut berikutnya mencoba */
     }
   }
 }

@@ -15,6 +15,9 @@
 import fs from 'fs';
 import { getArenaPayload } from './arena';
 import { statusNeuron } from './guru';
+import { bacaPersilanganPayload } from './persilangan';
+import { bacaBriefingPayload } from './briefing';
+import { bacaPertumbuhanPayload } from './pertumbuhan';
 
 type AnyRec = Record<string, unknown>;
 const num = (v: unknown): number | null =>
@@ -498,7 +501,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   const aktGuru = pemahamanSegar ? 0.85 : beritaSegar ? 0.6 : 0.3;
   tambah({
     id: 'guru', nama: 'GURU (RUH)', lapisan: 'AKSI',
-    tugas: 'jiwa ruang guru: LLM + berita segar internet + asal-usul ELSA — berpikir mandiri tanpa ditanya',
+    tugas: 'jiwa ruang guru: LLM + berita segar internet (FOKUS MUTLAK ELSA) + asal-usul ELSA — berpikir mandiri tanpa ditanya, denyut latar 30 menit',
     aktifasi: aktGuru, status: pemahamanSegar ? 'AKTIF' : 'MENYALA',
     metrik: [
       { label: 'neuron', nilai: 'HIDUP', tonus: 'hijau' },
@@ -508,6 +511,62 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
     ],
     keluaran: gur.catatan,
     terakhir: gur.pemahamanAt ?? gur.beritaAt, sumber: ['neuron guru (LLM + web_search)'],
+  });
+
+  // ---------- ORGAN BARU (keluhan pemilik 2026-11-26: "mereka gak miliki
+  // neuron… harusnya hidup dan terus berkembang" + "neuron saling
+  // mencerdaskan bukannya malah saling cuek") ----------
+  const per = bacaPersilanganPayload();
+  const perTerakhir = per.rondeTerakhir;
+  const aktPer = clamp01(Math.min(1, per.statistik.totalKirim / 24));
+  tambah({
+    id: 'persilangan', nama: 'BUS PERSILANGAN', lapisan: 'MEMORI',
+    tugas: 'bus "saling mencerdaskan": tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi WAJIB penerima (guru & dompet benar-benar membacanya)',
+    aktifasi: aktPer, status: statusDari(aktPer),
+    metrik: [
+      { label: 'ronde bus', nilai: `${per.denyutKe}`, tonus: 'cyan' },
+      { label: 'kiriman terarsip', nilai: `${per.statistik.totalKirim}`, tonus: 'netral' },
+      { label: 'neuron pengirim→penerima', nilai: `${per.statistik.neuronPengirim}→${per.statistik.neuronPenerima}`, tonus: 'ungu' },
+      { label: 'ronde terakhir', nilai: perTerakhir ? `${perTerakhir.kirim.length} kiriman` : '—', tonus: perTerakhir && perTerakhir.kirim.length ? 'hijau' : 'amber' },
+    ],
+    keluaran: perTerakhir ? perTerakhir.cerita : 'bus belum berdenyut — ronde pertama ≤15 menit',
+    terakhir: per.atTerakhir, sumber: ['persilangan/bus.json', 'semua neuron pengirim'],
+  });
+
+  const brf = bacaBriefingPayload();
+  const brfTerkini = brf.terkini;
+  const brfSegar = brf.statistik.umurMenit !== null && brf.statistik.umurMenit <= 40;
+  const aktBrf = brfSegar ? 0.9 : brf.terkini ? 0.5 : 0.15;
+  tambah({
+    id: 'briefing', nama: 'BRIEFING GURU', lapisan: 'AKSI',
+    tugas: 'briefing HIDUP tiap 20 mnt — FOKUS MUTLAK ELSA: medan, vonis+sikap guru (dihitung dari konflik data nyata), radar, modal hidup, kasus, pertumbuhan, perintah',
+    aktifasi: aktBrf, status: statusDari(aktBrf),
+    metrik: [
+      { label: 'fokus', nilai: brfTerkini?.fokus ?? 'ELSA/USDT', tonus: 'cyan' },
+      { label: 'sikap guru', nilai: brfTerkini?.sikap ?? '—', tonus: brfTerkini?.sikap === 'SEPAKAT' ? 'hijau' : brfTerkini?.sikap === 'MELAWAN' ? 'merah' : 'amber' },
+      { label: 'umur briefing', nilai: brf.statistik.umurMenit !== null ? `${brf.statistik.umurMenit} mnt` : '—', tonus: brfSegar ? 'hijau' : 'amber' },
+      { label: 'riwayat', nilai: `${brf.statistik.jumlah}`, tonus: 'netral' },
+    ],
+    keluaran: brfTerkini ? brfTerkini.judul : 'briefing belum lahir — jantung briefing menyusul ≤20 menit',
+    terakhir: brfTerkini?.at ?? null, sumber: ['briefing/terkini.json', 'semua neuron ELSA'],
+  });
+
+  const perN = bacaPertumbuhanPayload();
+  const perT = perN.neuron?.terkini ?? null;
+  const perSegarN = perN.statistik.umurMenit !== null && perN.statistik.umurMenit <= 40;
+  const aktPertN = perSegarN ? clamp01(0.5 + (perT?.agi ?? 0) / 60) : 0.25;
+  tambah({
+    id: 'pertumbuhan-neuron', nama: 'NEURON PERTUMBUHAN', lapisan: 'MEMORI',
+    tugas: 'pertumbuhan punya NEURON: snapshot 6 dimensi tiap 15 mnt + delta jujur (naik vs turun) + 3 direktif tumbuh dari kelemahan nyata — diary tersimpan',
+    aktifasi: aktPertN, status: statusDari(aktPertN),
+    metrik: [
+      { label: 'AGI otak pertumbuhan', nilai: perT ? `${perT.agi.toFixed(2)}%` : '—', tonus: 'cyan' },
+      { label: 'snapshot ke', nilai: `${perT?.detakKe ?? 0}`, tonus: 'netral' },
+      { label: 'dimensi terlemah', nilai: perN.statistik.dimensiTerlemah ?? '—', tonus: 'amber' },
+      { label: 'direktif teratas', nilai: perT?.direktif[0]?.label?.slice(0, 38) ?? '—', tonus: 'ungu' },
+    ],
+    keluaran: perT ? perT.cerita : 'otak pertumbuhan belum berdenyut — snapshot pertama ≤15 menit',
+    terakhir: perT?.at ?? null, sumber: ['pertumbuhan/neuron.json', 'buku cuan', 'ujian', 'dompet'],
   });
 
   const vonisV = str(p.vonis ? rec(p.vonis)?.vonis : arah);
@@ -558,6 +617,17 @@ function saluranSemua(): Saluran[] {
     { dari: 'modal', ke: 'peta', bobot: 0.7 },
     { dari: 'aliran', ke: 'peta', bobot: 0.7 },
     { dari: 'paus', ke: 'modal', bobot: 0.6 },
+    // V6 — kabel bus persilangan: neuron saling mencerdaskan (bukan saling cuek)
+    { dari: 'ignisi', ke: 'persilangan', bobot: 0.9 },
+    { dari: 'paus', ke: 'persilangan', bobot: 0.85 },
+    { dari: 'ujianelsa', ke: 'persilangan', bobot: 0.7 },
+    { dari: 'sumber', ke: 'persilangan', bobot: 0.6 },
+    { dari: 'persilangan', ke: 'dompet', bobot: 0.9 },
+    { dari: 'persilangan', ke: 'guru', bobot: 0.85 },
+    { dari: 'persilangan', ke: 'pertumbuhan-neuron', bobot: 0.6 },
+    { dari: 'briefing', ke: 'guru', bobot: 0.9 },
+    { dari: 'pertumbuhan-neuron', ke: 'briefing', bobot: 0.6 },
+    { dari: 'dompet', ke: 'pertumbuhan-neuron', bobot: 0.7 },
   ];
 }
 
@@ -636,6 +706,32 @@ async function kumpulkanDenyut(organIds: Set<string>): Promise<DenyutItem[]> {
   if (fP && typeof fP.at === 'string' && typeof fP.teks === 'string') {
     out.push({ at: fP.at, organ: 'guru', jenis: 'GURU', teks: `guru berpikir mandiri: "${fP.teks.replace(/\n/g, ' ').slice(0, 120)}…"` });
   }
+
+  // 8) bus persilangan — pertukaran neuron nyata (saling mencerdaskan)
+  try {
+    const per = bacaPersilanganPayload();
+    for (const rd of per.ronde.slice(0, 3)) {
+      for (const k of rd.kirim.slice(0, 2)) {
+        out.push({ at: rd.at, organ: 'persilangan', jenis: 'PERSILANGAN', teks: `[${k.dari}→${k.ke}] ${k.jenis}: ${k.isi.slice(0, 90)}… reaksi: ${k.reaksi.slice(0, 60)}…` });
+      }
+    }
+  } catch { /* bus belum hidup */ }
+
+  // 9) briefing guru hidup — tiap briefing tercatat
+  try {
+    const brf = bacaBriefingPayload();
+    for (const b of brf.riwayat.slice(0, 2)) {
+      out.push({ at: b.at, organ: 'briefing', jenis: 'BRIEFING', teks: `${b.judul} — ${b.perintah.slice(0, 90)}` });
+    }
+  } catch { /* briefing belum lahir */ }
+
+  // 10) otak pertumbuhan — snapshot diary
+  try {
+    const perN = bacaPertumbuhanPayload();
+    for (const sn of perN.riwayat.slice(0, 2)) {
+      out.push({ at: sn.at, organ: 'pertumbuhan-neuron', jenis: 'PERTUMBUHAN', teks: sn.cerita.slice(0, 150) });
+    }
+  } catch { /* pertumbuhan belum lahir */ }
 
   // dedupe + urutkan terbaru dulu + hanya organ yang dikenal
   const lihat = new Set<string>();

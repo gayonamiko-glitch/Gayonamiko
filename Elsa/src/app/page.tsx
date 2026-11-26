@@ -1524,12 +1524,14 @@ export default function HalamanArena() {
                       <p className="mt-2 text-[11px] text-neutral-500">Setiap rencana dinilai satu-unit after-fee 0.4% — model bukti, bukan simulasi ukuran nyata.</p>
                     </Kartu>
                   </div>
+                  <PertumbuhanHidup />
                 </div>
               )}
 
-              {/* ============ TAB: BRIEFING GURU ============ */}
+              {/* ============ TAB: BRIEFING GURU (HIDUP + statis) ============ */}
               {tab === 'briefing' && meta && p && v && (
                 <div className="space-y-4">
+                  <BriefingHidup />
                   <Kartu className="border-amber-400/30">
                     <JudulKecil>briefing guru — {meta.hari}</JudulKecil>
                     <div className="space-y-3 text-sm leading-relaxed text-neutral-300">
@@ -1578,9 +1580,10 @@ export default function HalamanArena() {
               {/* ============ TAB: UJIAN & UPGRADE (RANTAI DOMINO HIDUP) ============ */}
               {tab === 'upgrade' && data.genome && <TabUpgrade d={data} />}
 
-              {/* ============ TAB: OTAK & INGATAN ============ */}
+              {/* ============ TAB: OTAK & INGATAN (hidup: persilangan + ingatan) ============ */}
               {tab === 'otak' && data.ingatan && data.ledger && (
                 <div className="space-y-4">
+                  <PersilanganHidup />
                   <div className="grid gap-4 md:grid-cols-3">
                     <Kartu><JudulKecil>baris ingatan</JudulKecil><div className="text-2xl font-black">{data.ingatan.total}</div></Kartu>
                     <Kartu><JudulKecil>entri ledger SHA-256</JudulKecil><div className="text-2xl font-black">{data.ledger.jumlah}</div><div className={`text-[11px] ${data.ledger.verifikasi.ok ? 'text-emerald-400' : 'text-rose-400'}`}>rantai {data.ledger.verifikasi.ok ? 'TERVERIFIKASI utuh' : `RUSAK di indeks ${data.ledger.verifikasi.jumlah}`}</div></Kartu>
@@ -1625,9 +1628,10 @@ export default function HalamanArena() {
               {/* ============ TAB: ARSITEKTUR KOGNITIF (HIDUP) ============ */}
               {tab === 'mozaik' && <MozaikHidup />}
 
-              {/* ============ TAB: NADI & GUDANG ============ */}
+              {/* ============ TAB: NADI & GUDANG (HIDUP) ============ */}
               {tab === 'nadi' && meta && (
                 <div className="space-y-4">
+                  <NadiHidup />
                   <div className="grid gap-4 md:grid-cols-3">
                     <Kartu><JudulKecil>nadi data</JudulKecil><div className="text-sm text-neutral-300">{meta.candle} candle harian Bybit spot</div><div className="text-[11px] text-neutral-500">cache memori 90 detik · refresh manual tersedia</div></Kartu>
                     <Kartu><JudulKecil>gudang</JudulKecil><div className="text-sm text-neutral-300">ledger, buku cuan, events, ingatan, genome</div><div className="text-[11px] text-neutral-500">persisten di db/elsa (JSON append-safe)</div></Kartu>
@@ -3928,6 +3932,10 @@ const SINAPS_POS: Record<string, { x: number; y: number }> = {
   sumber: { x: 560, y: 560 },
   paus: { x: 810, y: 560 },
   peta: { x: 1030, y: 560 },
+  // V6 — organ baru: bus persilangan, briefing hidup, neuron pertumbuhan
+  persilangan: { x: 310, y: 490 },
+  briefing: { x: 560, y: 490 },
+  'pertumbuhan-neuron': { x: 1030, y: 70 },
 };
 const SINAPS_STATUS_HEX: Record<string, string> = {
   AKTIF: '#10b981', MENYALA: '#f59e0b', IDLE: '#525252', BLOKIR: '#f43f5e', MATI: '#262626',
@@ -3943,6 +3951,274 @@ const LAPISAN_WARNA: Record<string, string> = {
   SENSORIK: 'text-cyan-300', KOGNISI: 'text-amber-300', MEMORI: 'text-violet-300',
   FUNDAMEN: 'text-lime-300', AKSI: 'text-emerald-300',
 };
+
+// ============================================================
+// V6 — EMPAT ORGAN BARU TAMPILAN (keluhan pemilik 2026-11-26:
+// "pertumbuhan, nadi gudang, briefing guru gak miliki neuron…
+// amigdala mereka mati" + "neuron saling mencerdaskan bukannya
+// saling cuek" + "dompet harus terus bermain"). Semua komponen ini
+// hidup: fetch API organ masing-masing otomatis, menampilkan denyut
+// nyata dari gudang, dan punya tombol denyut paksa.
+// ============================================================
+type JantungPantau = { id: string; nama: string; file: string; jedaTargetMenit: number; detakKe: number; atTerakhir: string | null; umurMenit: number | null; hidup: boolean; alarm: string | null; aksiTeks: string };
+type BerkasGudang = { file: string; ukuranB: number; umurTulisMenit: number | null; makanSiapa: string; berdenyut: boolean };
+type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string };
+type NadiPayload = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
+type BriefingBaris = { bagian: string; teks: string };
+type Briefing = { at: string; hari: string; fokus: string; judul: string; sikap: string; alasanSikap: string; baris: BriefingBaris[]; perintah: string; sumber: string[] };
+type BriefingPayload = { terkini: Briefing | null; riwayat: Briefing[]; statistik: { jumlah: number; sikapTerakhir: string; umurMenit: number | null } };
+type DimensiG = { id: string; label: string; nilai: number; bukti: string };
+type DirektifG = { id: string; label: string; mengapa: string; ukur: string; potensiPp: number };
+type SnapshotG = { at: string; detakKe: number; agi: number; dimensi: DimensiG[]; delta: { id: string; label: string; pp: number }[]; naik: string[]; turun: string[]; direktif: DirektifG[]; cerita: string };
+type PertumbuhanPayload = { neuron: { detakKe: number; atTerakhir: string | null; terkini: SnapshotG | null } | null; riwayat: SnapshotG[]; statistik: { umurMenit: number | null; dimensiTerlemah: string | null } };
+type KirimanP = { id: string; dari: string; ke: string; jenis: string; isi: string; angka: string[]; reaksi: string };
+type PersilanganPayload = { denyutKe: number; atTerakhir: string | null; rondeTerakhir: { ke: number; at: string; kirim: KirimanP[]; cerita: string } | null; ronde: { ke: number; at: string; kirim: KirimanP[]; cerita: string }[]; statistik: { totalKirim: number; neuronPengirim: number; neuronPenerima: number } };
+
+function umurTeks(menit: number | null): string {
+  if (menit === null) return '—';
+  if (menit < 1) return 'baru saja';
+  if (menit < 60) return `${menit} mnt`;
+  return `${Math.floor(menit / 60)}j ${menit % 60}m`;
+}
+
+// ---------- TAB NADI & GUDANG: papan denyut SEMUA jantung + gudang ----------
+function NadiHidup() {
+  const [nadi, setNadi] = useState<NadiPayload | null>(null);
+  const [busy, setBusy] = useState(false);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/nadi', { cache: 'no-store' });
+      setNadi(await r.json() as NadiPayload);
+    } catch { /* denyut berikutnya */ }
+  }, []);
+  useEffect(() => {
+    muat();
+    const iv = setInterval(muat, 30_000);
+    return () => clearInterval(iv);
+  }, [muat]);
+  const t = nadi?.terkini;
+  const paksa = async () => {
+    setBusy(true);
+    try { await fetch('/api/elsa/nadi', { method: 'POST', body: JSON.stringify({ action: 'denyutPaksa' }) }); await muat(); } finally { setBusy(false); }
+  };
+  return (
+    <>
+      <Kartu>
+        <JudulKecil warna="text-lime-300">nadi hidup — galian ke-{t?.detakKe ?? nadi?.detakKe ?? 0} · {t?.jantung.filter((j) => j.hidup).length ?? '…'}/{t?.jantung.length ?? '…'} jantung hidup</JudulKecil>
+        <p className="mb-2 text-[12px] text-neutral-300">{t?.cerita ?? 'nadi menggali gudang tiap 5 menit — galian pertama menyusul…'}</p>
+        <div className="grid gap-2 md:grid-cols-2">
+          {(t?.jantung ?? []).map((j) => (
+            <div key={j.id} className={`rounded-lg border p-2 ${j.hidup ? 'border-white/10 bg-black/30' : 'border-rose-500/40 bg-rose-500/10'}`}>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5">
+                  <span className={`inline-block h-2 w-2 rounded-full ${j.hidup ? 'bg-emerald-400 animate-pulse' : 'bg-rose-500'}`} />
+                  <span className="text-[12px] font-semibold text-neutral-100">{j.nama}</span>
+                </div>
+                <span className="text-[10px] text-neutral-400">detak #{j.detakKe} · {umurTeks(j.umurMenit)} lalu</span>
+              </div>
+              <div className="mt-1 line-clamp-2 text-[11px] text-neutral-400">{j.aksiTeks}</div>
+              {j.alarm && <div className="mt-1 text-[10px] font-semibold text-rose-300">{j.alarm}</div>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <button onClick={paksa} disabled={busy} className="rounded-md border border-lime-400/30 bg-lime-500/10 px-2 py-1 text-[11px] text-lime-200 hover:bg-lime-500/20 disabled:opacity-50">{busy ? 'menggali…' : 'gali sekarang'}</button>
+          <span className="text-[10px] text-neutral-500">nadi bekerja sendiri tiap 5 menit — tanpa menunggu halaman dibuka (keluhan pemilik: &quot;nadi gudang gak miliki neuron, amigdala mati&quot;)</span>
+        </div>
+      </Kartu>
+      <Kartu>
+        <JudulKecil warna="text-lime-300">gudang nyata — {t?.gudang.filter((g) => g.berdenyut).length ?? '…'}/{t?.gudang.length ?? '…'} berkas berdenyut 24 jam</JudulKecil>
+        <div className="max-h-72 overflow-y-auto pr-1 [scrollbar-width:thin]">
+          <table className="w-full min-w-[520px] text-left text-[11px]">
+            <thead className="text-neutral-500"><tr><th className="py-1">berkas</th><th>ukuran</th><th>tulis terakhir</th><th>diberi makan ke</th></tr></thead>
+            <tbody className="font-mono">
+              {(t?.gudang ?? []).map((g) => (
+                <tr key={g.file} className={`border-t border-white/5 ${g.berdenyut ? '' : 'text-neutral-600'}`}>
+                  <td className="py-1">db/{g.file}</td>
+                  <td>{g.ukuranB > 0 ? `${(g.ukuranB / 1024).toFixed(1)} kb` : '—'}</td>
+                  <td>{g.umurTulisMenit === null ? 'belum pernah' : umurTeks(g.umurTulisMenit)}</td>
+                  <td className="font-sans text-neutral-400">{g.makanSiapa}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">berkas yang tak pernah ditulis = organ yang tak pernah hidup — dilabeli apa adanya, bukan dipakaikan status hidup.</p>
+      </Kartu>
+    </>
+  );
+}
+
+// ---------- TAB BRIEFING GURU: briefing HIDUP fokus ELSA ----------
+function BriefingHidup() {
+  const [brf, setBrf] = useState<BriefingPayload | null>(null);
+  const [busy, setBusy] = useState(false);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/briefing', { cache: 'no-store' });
+      setBrf(await r.json() as BriefingPayload);
+    } catch { /* denyut berikutnya */ }
+  }, []);
+  useEffect(() => {
+    muat();
+    const iv = setInterval(muat, 60_000);
+    return () => clearInterval(iv);
+  }, [muat]);
+  const t = brf?.terkini;
+  const sikapTone = t?.sikap === 'SEPAKAT' ? 'hijau' : t?.sikap === 'MELAWAN' ? 'merah' : 'amber';
+  const paksa = async () => {
+    setBusy(true);
+    try { await fetch('/api/elsa/briefing', { method: 'POST', body: JSON.stringify({ action: 'denyut' }) }); await muat(); } finally { setBusy(false); }
+  };
+  return (
+    <>
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">briefing HIDUP — fokus {t?.fokus ?? 'ELSA/USDT'} · ditulis otomatis tiap 20 menit</JudulKecil>
+        {t ? (
+          <div className="space-y-2 text-sm text-neutral-200">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone={sikapTone}>sikap guru: {t.sikap}</Badge>
+              <span className="text-[11px] text-neutral-400">{umurTeks(brf?.statistik.umurMenit ?? null)} lalu · {t.hari}</span>
+            </div>
+            <p className="text-[12px] text-neutral-300">{t.alasanSikap}</p>
+            {t.baris.map((b, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">{b.bagian}</div>
+                <p className="mt-0.5 text-[12px] leading-relaxed text-neutral-200">{b.teks}</p>
+              </div>
+            ))}
+            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">perintah hari ini</div>
+              <p className="mt-0.5 text-[12px] text-emerald-100">{t.perintah}</p>
+            </div>
+          </div>
+        ) : (
+          <p className="text-[12px] text-neutral-400">briefing belum lahir — jantung briefing menulis pertama ≤20 menit (atau tekan tombol di bawah).</p>
+        )}
+        <div className="mt-2 flex items-center gap-2">
+          <button onClick={paksa} disabled={busy} className="rounded-md border border-amber-400/30 bg-amber-500/10 px-2 py-1 text-[11px] text-amber-200 hover:bg-amber-500/20 disabled:opacity-50">{busy ? 'guru menulis…' : 'berlaga sekarang'}</button>
+          <span className="text-[10px] text-neutral-500">briefing membaca SEMUA neuron ELSA (radar, modal, kasus, ujian, dompet, pertumbuhan) — bukan teks statis; riwayat {brf?.statistik.jumlah ?? 0} briefing</span>
+        </div>
+      </Kartu>
+      {(brf?.riwayat.length ?? 0) > 1 && (
+        <Kartu>
+          <JudulKecil>waktu briefing sebelumnya</JudulKecil>
+          <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
+            {brf?.riwayat.slice(1, 9).map((b, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+                <div className="text-neutral-500">{new Date(b.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · sikap {b.sikap}</div>
+                <div className="text-neutral-300">{b.judul}</div>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
+    </>
+  );
+}
+
+// ---------- TAB PERTUMBUHAN: diary + delta jujur + direktif ----------
+function PertumbuhanHidup() {
+  const [per, setPer] = useState<PertumbuhanPayload | null>(null);
+  const [busy, setBusy] = useState(false);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/pertumbuhan', { cache: 'no-store' });
+      setPer(await r.json() as PertumbuhanPayload);
+    } catch { /* denyut berikutnya */ }
+  }, []);
+  useEffect(() => {
+    muat();
+    const iv = setInterval(muat, 60_000);
+    return () => clearInterval(iv);
+  }, [muat]);
+  const t = per?.neuron?.terkini ?? null;
+  const paksa = async () => {
+    setBusy(true);
+    try { await fetch('/api/elsa/pertumbuhan', { method: 'POST', body: JSON.stringify({ action: 'denyut' }) }); await muat(); } finally { setBusy(false); }
+  };
+  return (
+    <Kartu>
+      <JudulKecil warna="text-violet-300">neuron pertumbuhan — snapshot ke-{t?.detakKe ?? 0} · AGI otak {t?.agi.toFixed(2) ?? '—'}%</JudulKecil>
+      {t ? (
+        <div className="space-y-2">
+          <p className="text-[12px] text-neutral-300">{t.cerita}</p>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {t.dimensi.map((d) => (
+              <div key={d.id} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-neutral-200">{d.label}</span>
+                  <span className="font-mono text-cyan-300">{(d.nilai * 100).toFixed(0)}%</span>
+                </div>
+                <div className="text-[10px] text-neutral-500">{d.bukti}</div>
+              </div>
+            ))}
+          </div>
+          <div className="grid gap-2 md:grid-cols-3">
+            {t.direktif.map((d) => (
+              <div key={d.id} className="rounded-lg border border-violet-400/30 bg-violet-500/10 p-2">
+                <div className="text-[11px] font-bold text-violet-200">{d.label} <span className="text-violet-300">+{d.potensiPp} pp</span></div>
+                <div className="text-[10px] text-neutral-300">{d.mengapa}</div>
+                <div className="text-[10px] text-neutral-500">ukur: {d.ukur}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-[12px] text-neutral-400">otak pertumbuhan belum berdenyut — snapshot pertama ≤15 menit.</p>
+      )}
+      <div className="mt-2 flex items-center gap-2">
+        <button onClick={paksa} disabled={busy} className="rounded-md border border-violet-400/30 bg-violet-500/10 px-2 py-1 text-[11px] text-violet-200 hover:bg-violet-500/20 disabled:opacity-50">{busy ? 'menimbang diri…' : 'timbang sekarang'}</button>
+        <span className="text-[10px] text-neutral-500">delta jujur: naik {t?.naik.length ?? 0} · turun {t?.turun.length ?? 0} — yang memundur DIAKUI, bukan disembunyikan (diary {per?.riwayat.length ?? 0} snapshot)</span>
+      </div>
+    </Kartu>
+  );
+}
+
+// ---------- TAB OTAK & INGATAN: bus persilangan (saling mencerdaskan) ----------
+function PersilanganHidup() {
+  const [per, setPer] = useState<PersilanganPayload | null>(null);
+  const [busy, setBusy] = useState(false);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/persilangan', { cache: 'no-store' });
+      setPer(await r.json() as PersilanganPayload);
+    } catch { /* denyut berikutnya */ }
+  }, []);
+  useEffect(() => {
+    muat();
+    const iv = setInterval(muat, 60_000);
+    return () => clearInterval(iv);
+  }, [muat]);
+  const t = per?.rondeTerakhir ?? null;
+  const paksa = async () => {
+    setBusy(true);
+    try { await fetch('/api/elsa/persilangan', { method: 'POST', body: JSON.stringify({ action: 'denyut' }) }); await muat(); } finally { setBusy(false); }
+  };
+  return (
+    <Kartu>
+      <JudulKecil warna="text-cyan-300">persilangan neuron — bus &quot;saling mencerdaskan&quot; ronde ke-{per?.denyutKe ?? 0}</JudulKecil>
+      <p className="mb-2 text-[12px] text-neutral-300">{t?.cerita ?? 'bus akan mengantar kiriman neuron ronde pertama ≤15 menit…'}</p>
+      <div className="max-h-80 space-y-1.5 overflow-y-auto pr-1 [scrollbar-width:thin]">
+        {(t?.kirim ?? []).map((k) => (
+          <div key={k.id} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 font-bold text-cyan-300">{k.dari} → {k.ke}</span>
+              <span className="rounded bg-white/10 px-1.5 py-0.5 text-neutral-300">{k.jenis}</span>
+            </div>
+            <p className="mt-1 text-neutral-200">{k.isi}</p>
+            <p className="mt-0.5 text-emerald-300">reaksi wajib penerima: {k.reaksi}</p>
+          </div>
+        ))}
+        {t && t.kirim.length === 0 && <p className="text-[12px] text-neutral-500">ronde ini sepi — tak ada neuron dengan data segar; bus jujur, tidak mengarang kiriman.</p>}
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <button onClick={paksa} disabled={busy} className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-[11px] text-cyan-200 hover:bg-cyan-500/20 disabled:opacity-50">{busy ? 'mengantar…' : 'antar sekarang'}</button>
+        <span className="text-[10px] text-neutral-500">{per?.statistik.totalKirim ?? 0} kiriman terarsip · {per?.statistik.neuronPengirim ?? 0} pengirim → {per?.statistik.neuronPenerima ?? 0} penerima · guru &amp; jantung dompet MEMBACA kiriman ini beneran (modulasi K pedang)</span>
+      </div>
+    </Kartu>
+  );
+}
 
 function MozaikHidup() {
   const [sin, setSin] = useState<SinapsPayload | null>(null);

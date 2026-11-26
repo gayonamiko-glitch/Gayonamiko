@@ -30,16 +30,26 @@
 //      jurnal: harga, uPnl, jarak TP/SL, keputusan + alasannya.
 //      Tidak ada satu pun denyut yang tak terlihat — modal yang
 //      beraktivitas adalah satu-satunya cara menemukan kecacatan.
-// ANTI-CHURN (bukan kanker berbalik jadi buang fee): jeda 20 menit
-// sesudah rugi, 5 menit sesudah menang, maks 6 keputusan mandiri/
-// hari — rencana arena aktif TETAP prioritas (anti-dobel: satu
-// dompet satu posisi).
+// V2 — HUKUM MAIN TERUS (keluhan pemilik 2026-11-26): "harusnya ini
+//      di dalam situasi apapun sebisa mungkin harus bisa terus bermain
+//      bahkan jikalau dana habispun tak masalah, karena masih bisa
+//      suntik dana lagi — kalau takut pasar, keuangan ini mati, kaya
+//      mayat!!"
+//      • PEDANG MANDIRI: kalau modal-jiwa tak menawarkan pedang, jantung
+//        MEMANDU sendiri dari pembacaan langsung ELSA (momentum candle 1j,
+//        radar ignisi, magnet lintasan, bus persilangan) dengan formula K
+//        terbuka — "tak ada pedang" bukan lagi alasan diam default.
+//      • CAP naik 6→12 keputusan/hari + BYPASS K≥0.62: keyakinan tinggi
+//        TETAP boleh bermain melewati cap (dengan catatan jujur).
+//      • Jeda anti-churn dipangkas: rugi 20→10 mnt, menang 5→3 mnt —
+//        wait adalah kanker, tapi fee tetap dihitung jujur.
 // ============================================================
 import fs from 'fs';
 import crypto from 'crypto';
 import { SIMBOL, getCandles } from './bybit';
 import { catatOtonomi } from './otonomi';
 import { pedangTerlarang, posisiMelawanIgnisi, bacaIgnisi } from './ignisi';
+import { modulasiPedangDariBus } from './persilangan';
 import {
   dompetBuka, dompetTutup,
   dompetAdopsiAktif, dompetBacaToko, dompetHargaKeluar,
@@ -57,9 +67,10 @@ const CAP_JURNAL = 900;
 const CAP_KEPUTUSAN = 60;
 const CAP_PELAJARAN = 60;
 const AMBANG_K = 0.5;
-const JEDA_SESUDAH_RUGI_MS = 20 * 60_000;
-const JEDA_SESUDAH_MENANG_MS = 5 * 60_000;
-const MAKS_KEPUTUSAN_HARIAN = 6;
+const BYPASS_K = 0.62; // cap tercapai tapi K ≥ ini → tetap boleh main (main terus, bukan mayat)
+const JEDA_SESUDAH_RUGI_MS = 10 * 60_000;
+const JEDA_SESUDAH_MENANG_MS = 3 * 60_000;
+const MAKS_KEPUTUSAN_HARIAN = 12;
 const TUNGGU_ULANG_MS = 15 * 60_000;
 
 // ---------------- tipe ----------------
@@ -286,6 +297,87 @@ function sinyalTerkuat(harga: number): SinyalJantung | null {
   } catch { return null; }
 }
 
+// ---------------- PEDANG MANDIRI (HUKUM MAIN TERUS) ----------------
+// Modal-jiwa kosong BUKAN alasan diam lagi (keluhan pemilik: "wait adalah
+// kanker… kalau takut pasar keuangan ini mati kaya mayat"). Jantung memandu
+// pedang sendiri dari pembacaan LANGSUNG ELSA, formula K terbuka dan
+// terbukti salah:
+//   K = 0.50
+//     + momentum 6j searah        (0..0.10)  — candle 1j nyata Bybit
+//     + posisi vs SMA12 searah    (0..0.06)
+//     + radar ignisi searah       (0..0.14)  — MENYALA/PARABOLIK penuh, MERANGKAK separuh
+//     + magnet lintasan searah    (0..0.08)  — tarikan terdekat menuju arah
+//     + bus persilangan           (−0.15..+0.08) — kiriman paus/kasus/lintasan
+// Syarat: ≥3 suara searah (momentum, SMA, ignisi, magnet) — pedang hanya
+// diangkat bila MAYORITAS mata sepakat; 2-2 dan setengah hati = gugur.
+// ID 'SELF-n' — dicatat jujur sebagai keputusan mandiri jantung.
+async function sinyalMandiri(harga: number): Promise<SinyalJantung | null> {
+  try {
+    const cs = await getCandles(SIMBOL, '60', 96);
+    if (cs.length < 20) return null;
+    const ter = cs[cs.length - 1];
+    const mom6 = ((ter.c - cs[cs.length - 7].c) / cs[cs.length - 7].c) * 100;
+    const win12 = cs.slice(-12);
+    const sma12 = win12.reduce((s, c) => s + c.c, 0) / win12.length;
+    const diAtasSma = ter.c > sma12;
+    const ign = bacaIgnisi();
+    const wIg = (() => {
+      if (!ign || ign.negara === 'TENANG') return { arah: null as string | null, w: 0 };
+      const penuh = ign.negara === 'MENYALA' || ign.negara === 'PARABOLIK';
+      return { arah: ign.arah, w: penuh ? 0.14 : 0.07 };
+    })();
+    // magnet lintasan terdekat yang masih hidup
+    let magnet: { arah: 'NAIK' | 'TURUN'; w: number; teks: string } | null = null;
+    try {
+      const lin = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/lintasan/neuron.json', 'utf8')) as {
+        terbuka?: { pola?: string; arahPertama?: string; m1?: { harga?: number; tarikan?: number }; keyakinan?: number }[];
+      };
+      const t0 = (lin.terbuka ?? [])[0];
+      const mh = t0?.m1?.harga;
+      if (t0 && mh && (t0.arahPertama === 'NAIK' || t0.arahPertama === 'TURUN')) {
+        const jarak = Math.abs(mh - harga) / harga * 100;
+        if (jarak <= 6.5) {
+          magnet = {
+            arah: t0.arahPertama as 'NAIK' | 'TURUN',
+            w: Math.min(0.08, 0.03 + (t0.keyakinan ?? 0.5) * 0.06),
+            teks: `magnet ${t0.pola ?? '—'} ${mh.toPrecision(6)} (jarak ${jarak.toFixed(2)}%)`,
+          };
+        }
+      }
+    } catch { /* lintasan belum terbaca — suara magnet hilang, jujur */ }
+    // suara mayoritas
+    const suara: { nama: string; arah: 'NAIK' | 'TURUN' | null }[] = [
+      { nama: `mom6j ${mom6 >= 0 ? '+' : ''}${mom6.toFixed(2)}%`, arah: mom6 > 0.15 ? 'NAIK' : mom6 < -0.15 ? 'TURUN' : null },
+      { nama: `SMA12 ${diAtasSma ? 'di atas' : 'di bawah'}`, arah: diAtasSma ? 'NAIK' : 'TURUN' },
+      { nama: wIg.arah ? `ignisi ${ign?.negara} ${wIg.arah}` : 'ignisi TENANG', arah: (wIg.arah as 'NAIK' | 'TURUN' | null) },
+      { nama: magnet ? `magnet ${magnet.arah}` : 'magnet jauh', arah: magnet?.arah ?? null },
+    ];
+    const nNaik = suara.filter((x) => x.arah === 'NAIK').length;
+    const nTurun = suara.filter((x) => x.arah === 'TURUN').length;
+    const arah: 'NAIK' | 'TURUN' | null = nNaik >= 3 ? 'NAIK' : nTurun >= 3 ? 'TURUN' : null;
+    if (!arah) return null;
+    let K = 0.5;
+    const rincian: string[] = [];
+    const searah = (a: 'NAIK' | 'TURUN' | null) => a === arah;
+    if (searah(mom6 > 0.15 ? 'NAIK' : mom6 < -0.15 ? 'TURUN' : null)) { const w = Math.min(0.10, Math.abs(mom6) / 3); K += w; rincian.push(`momentum +${w.toFixed(2)}`); }
+    if (searah(diAtasSma ? 'NAIK' : 'TURUN')) { K += 0.06; rincian.push('SMA +0.06'); }
+    if (searah(wIg.arah as 'NAIK' | 'TURUN' | null) && wIg.w > 0) { K += wIg.w; rincian.push(`ignisi +${wIg.w.toFixed(2)}`); }
+    if (magnet && searah(magnet.arah)) { K += magnet.w; rincian.push(`${magnet.teks} +${magnet.w.toFixed(2)}`); }
+    // (modulasi bus persilangan dihitung SEKALI di jalur umum denyutInti —
+    //  pedang mandiri tidak boleh memakainya dua kali)
+    K = Math.max(0.2, Math.min(0.9, K));
+    const suaraTeks = suara.map((x) => `${x.nama}${x.arah ? '→' + x.arah : ''}`).join(' · ');
+    return {
+      id: `SELF-${arah === 'NAIK' ? 'L' : 'S'}${Date.now().toString(36).slice(-4).toUpperCase()}`,
+      jenis: 'PEDANG-MANDIRI',
+      arah,
+      K: Math.round(K * 1000) / 1000,
+      asal: 'VONIS',
+      dasar: `pedang mandiri jantung (suara ${arah === 'NAIK' ? nNaik : nTurun}/4 searah): ${suaraTeks} — K=0.50+${rincian.join('+') || 'tanpa tambahan'}=${K.toFixed(2)}`,
+    };
+  } catch { return null; }
+}
+
 // ---------------- satu denyut penuh ----------------
 let berdenyut = false;
 async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: number } | null> {
@@ -420,25 +512,20 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
         return { aksi: 'TUNGGU', teks, harga: harga ?? undefined };
       }
     }
-    // batas harian keputusan mandiri
-    const keputusanHariIni = bacaJson<KeputusanJantung[]>(FILE_KEPUTUSAN, []).filter((k) => k.at.slice(0, 10) === hariKini);
-    if (keputusanHariIni.length >= MAKS_KEPUTUSAN_HARIAN) {
-      const teks = `batas ${MAKS_KEPUTUSAN_HARIAN} keputusan mandiri hari ini tercapai (aktif ≠ buang fee) — dompet tetap berjaga tiap denyut; buka kembali esok atau saat arena mengunci`;
-      st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
-      jurnal(st, 'TUNGGU', teks, harga ?? undefined, null);
-      return { aksi: 'TUNGGU', teks, harga: harga ?? undefined };
-    }
-    // sinyal: keyakinan modal-jiwa terkuat — VONIS (pedang komitmen) atau PORTAL
-    // magnet dekat (K ≥ 0,55, jarak 1–4,5%) — hukum dua pedang: dilarang diam tanpa alasan
+    // sinyal dulu — lalu harga, lalu cap: urutan baru HUKUM MAIN TERUS
     if (!harga) {
       const teks = 'harga hidup gagal terbaca — dilarang membuka posisi tanpa buku pesanan nyata; denyut berikutnya mencoba lagi';
       st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
       jurnal(st, 'TUNGGU', teks, undefined, null);
       return { aksi: 'TUNGGU', teks };
     }
-    const sinyal = sinyalTerkuat(harga);
+    // sinyal dua pintu: modal-jiwa terkuat DULU; kalau kosong → PEDANG MANDIRI
+    // (keluhan pemilik: "harusnya dalam situasi apapun harus bisa terus bermain")
+    const sinyalJiwa = sinyalTerkuat(harga);
+    const sinyal = sinyalJiwa ?? (await sinyalMandiri(harga));
+    const asalPedang = sinyalJiwa ? (sinyalJiwa.asal === 'PORTAL' ? 'magnet portal modal-jiwa' : 'vonis modal-jiwa') : 'PEDANG MANDIRI jantung';
     if (!sinyal) {
-      const teks = 'TAK ADA PEDANG BERKEYAKINAN TERBUKA (modal-jiwa kosong / magnet jauh) — jantung jujur menunggu: mengarang sinyal dilarang; arena tetap satu-satunya penyala rencana terkunci';
+      const teks = 'TAK ADA PEDANG BAHKAN DARI PEDANG MANDIRI — suara mata (momentum/SMA/ignisi/magnet) bimbang <3/4 searah: ini SATU-SATUNYA alasan diam yang sah, tercatat & diuji ulang denyut berikutnya (mengarang sinyal tetap dilarang)';
       st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
       jurnal(st, 'TUNGGU', teks, harga, null);
       return { aksi: 'TUNGGU', teks, harga };
@@ -460,6 +547,7 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
     // ANTI-DOBEL SINYAL — pedang yang sama (id keyakinan) yang statusnya masih
     // TERBUKA tidak boleh diangkat dua kali (lapisan kedua di samping dedupe
     // hash dompet.ts): satu sinyal satu posisi, walau cache lintas-graph basi
+    const keputusanHariIni = bacaJson<KeputusanJantung[]>(FILE_KEPUTUSAN, []).filter((k) => k.at.slice(0, 10) === hariKini);
     const pedangSudah = keputusanHariIni.some((k) => k.id === sinyal.id && k.status === 'TERBUKA');
     if (pedangSudah) {
       const teks = `pedang ${sinyal.id} ${sinyal.jenis} SUDAH terangkat (posisi hidup dijaga pengawal 60 dtk) — anti-dobel sinyal: dilarang menumpangi posisi kedua atas sinyal yang sama`;
@@ -467,12 +555,35 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
       jurnal(st, 'JAGA', teks, harga, null);
       return { aksi: 'JAGA', teks, harga };
     }
-    const modulasi = diskonNeuron(neuron, sinyal.arah === 'NAIK' ? 'BUY' : 'SELL', sinyal.K);
+    // modulasi: rekam jejak dompet (diskonNeuron) + bus persilangan (kiriman
+    // paus/lintasan/kasus bertanda tangan) — neuron saling mencerdaskan BENERAN
+    const diskon = diskonNeuron(neuron, sinyal.arah === 'NAIK' ? 'BUY' : 'SELL', sinyal.K);
+    const busMod = modulasiPedangDariBus(sinyal.arah === 'NAIK' ? 'BUY' : 'SELL');
+    const modulasi = {
+      K: Math.max(0.2, Math.min(0.95, diskon.K + busMod.delta)),
+      teks: `${diskon.teks}${busMod.delta !== 0 ? ` · ${busMod.catatan} (${busMod.delta >= 0 ? '+' : ''}${busMod.delta})` : ''}`,
+    };
+    // BATAS HARIAN + BYPASS — hukum main terus: cap 12 bukan tembok mati;
+    // K ≥ BYPASS_K (0.62) tetap boleh main dengan catatan jujur (bukan mayat)
+    const capTercapai = keputusanHariIni.length >= MAKS_KEPUTUSAN_HARIAN;
+    if (capTercapai && modulasi.K < BYPASS_K) {
+      const teks = `batas ${MAKS_KEPUTUSAN_HARIAN} keputusan hari ini tercapai & K ${modulasi.K.toFixed(2)} < bypass ${BYPASS_K} — dompet tetap berjaga tiap denyut; pedang keyakinan rendah menunggu esok (aktif ≠ buang fee)`;
+      st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
+      jurnal(st, 'TUNGGU', teks, harga, null);
+      return { aksi: 'TUNGGU', teks, harga };
+    }
     if (modulasi.K < AMBANG_K) {
       const teks = `pedang ${sinyal.arah} (${sinyal.id} K=${sinyal.K.toFixed(2)}) GUGUR ambang ${AMBANG_K} — ${modulasi.teks}; dilarang masuk setengah hati`;
       st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
       jurnal(st, 'TUNGGU', teks, harga ?? undefined, null);
       return { aksi: 'TUNGGU', teks, harga: harga ?? undefined };
+    }
+    if (capTercapai) {
+      catatOtonomi({
+        mesin: 'DOMPET', pemicu: 'BYPASS-CAP', mandiri: true,
+        hasil: `keputusan ke-${keputusanHariIni.length + 1} hari ini (≥ cap ${MAKS_KEPUTUSAN_HARIAN}) tetap diangkat: K ${modulasi.K.toFixed(2)} ≥ bypass ${BYPASS_K} — hukum main terus`,
+        bukti: `${sinyal.id} ${sinyal.jenis} ${sinyal.arah} · ${modulasi.teks.slice(0, 150)}`,
+      });
     }
     // target/stop: σ24j nyata (hukum modal-jiwa: 0,7σ clamp 1,2–4,0%);
     // sinyal PORTAL: target = harga magnet sesungguhnya, stop di-UKUR ke setup
@@ -490,7 +601,7 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
     const target = arah === 'BUY' ? harga * (1 + targetPct / 100) : harga * (1 - targetPct / 100);
     const stop = arah === 'BUY' ? harga * (1 - stopPct / 100) : harga * (1 + stopPct / 100);
     const hash = crypto.createHash('sha256').update(`jantung-dompet|${hariKini}|${sinyal.id}|${Date.now()}`).digest('hex');
-    const label = `KEPUTUSAN JANTUNG DOMPET ${sinyal.id} (keyakinan ${Math.round(modulasi.K * 100)}% rezim JANTUNG-INTRADAY — σ24j ${sigma.toFixed(2)}%, pedang ${sinyal.arah} dari ${sinyal.asal === 'PORTAL' ? `magnet ${sinyal.jenis} @${sinyal.targetMagnet?.toPrecision(6)}` : `vonis ${sinyal.jenis}`}; ${modulasi.teks})`;
+    const label = `KEPUTUSAN JANTUNG DOMPET ${sinyal.id} (keyakinan ${Math.round(modulasi.K * 100)}% rezim JANTUNG-INTRADAY — σ24j ${sigma.toFixed(2)}%, pedang ${sinyal.arah} dari ${asalPedang}; ${modulasi.teks})`;
     await dompetBuka({
       hari: hariKini, arah,
       entry: harga, target, stop,
@@ -500,7 +611,7 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
       hash, nomor: 0, asal: 'JANTUNG', label,
     });
     const keputusan: KeputusanJantung = {
-      at: new Date().toISOString(), id: sinyal.id, arah, sinyal: `${sinyal.asal === 'PORTAL' ? 'magnet' : 'vonis'} ${sinyal.jenis} — ${sinyal.dasar}`,
+      at: new Date().toISOString(), id: sinyal.id, arah, sinyal: `${asalPedang} — ${sinyal.dasar}`,
       K: Math.round(modulasi.K * 1000) / 1000, KSebelumNeuron: sinyal.K,
       targetPct: Math.round(targetPct * 100) / 100, stopPct: Math.round(stopPct * 100) / 100,
       status: 'TERBUKA', refHash: hash,
@@ -508,7 +619,7 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
     const daftarK = bacaJson<KeputusanJantung[]>(FILE_KEPUTUSAN, []);
     daftarK.unshift(keputusan);
     tulisJson(FILE_KEPUTUSAN, daftarK.slice(0, CAP_KEPUTUSAN));
-    const teks = `PEDANG DIANGKAT: ${arah} ALL-IN (hukum dua pedang — dilarang diam) dari ${sinyal.asal === 'PORTAL' ? 'magnet' : 'vonis'} ${sinyal.id} ${sinyal.jenis} K=${modulasi.K.toFixed(2)} — target ${target.toPrecision(6)} (${targetPct.toFixed(2)}%) / stop ${stop.toPrecision(6)} (${stopPct.toFixed(2)}% ${sinyal.asal === 'PORTAL' ? 'diukur ke setup' : 'σ24j'}); ${modulasi.teks}`;
+    const teks = `PEDANG DIANGKAT: ${arah} ALL-IN (hukum main terus — dilarang diam) dari ${asalPedang} ${sinyal.id} ${sinyal.jenis} K=${modulasi.K.toFixed(2)} — target ${target.toPrecision(6)} (${targetPct.toFixed(2)}%) / stop ${stop.toPrecision(6)} (${stopPct.toFixed(2)}% ${sinyal.asal === 'PORTAL' ? 'diukur ke setup' : 'σ24j'}); ${modulasi.teks}`;
     st.aksiTerakhir = 'BUKA'; st.aksiTeks = teks;
     st.atKeputusanTerakhir = keputusan.at;
     st.jagaTanda = null;
@@ -587,12 +698,14 @@ export function bacaJantungDompet(): DompetJantungData {
     } : null,
     hukum: [
       `PENGAWAL 60 DETIK: TP/SL posisi diadili langsung dari buku pesanan tiap denyut — sentuhan tidak bisa lolos di antara siklus arena lagi`,
-      `HUKUM DUA PEDANG (perintah pemilik: "wait adalah kanker"): dompet kosong + tak ada rencana arena aktif → jantung mengambil pedang dari keyakinan modal-jiwa terkuat — vonis K ≥ 0,5 atau magnet portal dekat (K ≥ 0,55, jarak 1–4,5%) — dilarang mengarang sinyal, dilarang diam tanpa alasan tercatat`,
-      `HUKUM IGNISI (luka 2026-11-26 03:00): radar anti-kecolongan merampas pedang yang melawan ledakan — SHORT dilarang saat ignisi NAIK menyala; posisi melawan radar → stop ditarik SEKARANG; posisi searah gelombang → target MENJALAR mengikuti velocity pasar (TP kecepetan tidak membuang gelombang lagi)`,
+      `HUKUM MAIN TERUS (perintah pemilik 2026-11-26: "dalam situasi apapun harus bisa terus bermain, dana habis pun tak masalah — masih bisa suntik dana lagi; takut pasar = mati kaya mayat"): modal-jiwa kosong BUKAN alasan diam — jantung memandu PEDANG MANDIRI dari momentum 6j + SMA12 + radar ignisi + magnet lintasan (suara ≥3/4 searah, formula K terbuka di dasar keputusan)`,
+      `CAP 12 + BYPASS: maks ${MAKS_KEPUTUSAN_HARIAN} keputusan/hari, tapi K ≥ ${BYPASS_K} tetap boleh main melewati cap (dengan catatan otonomi) — aktif ≠ buang fee, tapi diam tanpa alasan = kanker`,
+      `HUKUM IGNISI (luka 2026-11-26 03:00): radar anti-kecolongan merampas pedang yang melawan ledakan — SHORT dilarang saat ignisi NAIK menyala; posisi melawan radar → stop ditarik SEKARANG; posisi searah gelombang → target MENJALAR mengikuti velocity pasar`,
+      `PERSILANGAN: kiriman paus/lintasan/kasus (bus saling mencerdaskan) memodulasi keyakinan pedang (+/−0.03..0.15) — neuron saling mencerdaskan, bukan saling cuek`,
       `ANTI-DOBEL: satu dompet satu posisi — rencana arena aktif hari ini diadopsi secepat kilat, bukan ditumpangi posisi sendiri`,
       `NEURON DOMPET: tiap tutup ditambang jadi pelajaran (rezim × arah × sumber) — arah yang sering salah didiskon keyakinannya di keputusan berikutnya`,
-      `ANTI-CHURN: jeda ${JEDA_SESUDAH_RUGI_MS / 60000} menit sesudah rugi, ${JEDA_SESUDAH_MENANG_MS / 60000} menit sesudah menang, maks ${MAKS_KEPUTUSAN_HARIAN} keputusan mandiri/hari — aktif ≠ buang fee`,
-      `DIARY: tiap denyut dicatat (harga, uPnl, jarak TP/SL, keputusan + alasan) — modal yang beraktivitas adalah satu-satunya cara menemukan kecacatan kita`,
+      `ANTI-CHURN: jeda ${JEDA_SESUDAH_RUGI_MS / 60000} menit sesudah rugi, ${JEDA_SESUDAH_MENANG_MS / 60000} menit sesudah menang — fee tetap dihitung jujur di buku`,
+      `TOP-UP: dompet habis saat hendak buka → $1000 disetor ulang OTOMATIS (tanpa takut — catatan akuntansi SETORAN lengkap)`,
     ],
   };
 }
