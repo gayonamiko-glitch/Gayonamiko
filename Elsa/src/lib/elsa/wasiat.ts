@@ -51,6 +51,16 @@ function baca<T>(file: string, def: T): T {
   } catch { /* jujur mulai baru */ }
   return def;
 }
+// JSONL (tiap baris JSON sendiri) — dipakai log dev.sh/watchdog; baris rusak dilewati jujur
+function bacaJsonl(file: string): Record<string, unknown>[] {
+  try {
+    const p = `${DB}/elsa/${file}`;
+    if (!fs.existsSync(p)) return [];
+    return fs.readFileSync(p, 'utf8').split('\n').filter((l) => l.trim()).map((l) => {
+      try { return JSON.parse(l) as Record<string, unknown>; } catch { return null; }
+    }).filter((x): x is Record<string, unknown> => x !== null);
+  } catch { return []; }
+}
 function tulis(file: string, data: unknown): void {
   try {
     const p = `${DB}/elsa/${file}`;
@@ -72,10 +82,11 @@ function jam(iso: unknown): string | null {
   if (!Number.isFinite(t)) return null;
   return new Date(t).toISOString().slice(5, 16).replace('T', ' ') + ' UTC';
 }
-// ambil ISO string terbaru di file JSON apa pun (scan dangkal) — bukti umur denyut
+// ambil ISO string terbaru di file JSON apa pun (scan dangkal) — bukti umur denyut.
+// Array bisa terbaru-di-awal ATAU terbaru-di-akhir — cek DUA ujung, jangan dipoles.
 function isoTerbaru(x: unknown, dalam = 0, out: { at: string | null } = { at: null }): string | null {
   if (dalam > 3) return out.at;
-  if (Array.isArray(x)) { for (const it of x.slice(-8)) isoTerbaru(it, dalam + 1, out); return out.at; }
+  if (Array.isArray(x)) { for (const it of [...x.slice(0, 8), ...x.slice(-8)]) isoTerbaru(it, dalam + 1, out); return out.at; }
   if (x && typeof x === 'object') { for (const v of Object.values(x as Record<string, unknown>)) isoTerbaru(v, dalam + 1, out); return out.at; }
   if (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(x)) {
     if (!out.at || Date.parse(x) > Date.parse(out.at)) out.at = x;
@@ -222,7 +233,7 @@ export function denyutWasiat(): WasiatData {
 
   // --- pasal 5: dev.sh — process survival & OOM prevention
   const devShAda = fs.existsSync(`${ROOT}/dev.sh`);
-  const logDevSh = baca<string[]>(FILE_DEVSH_LOG, []);
+  const logDevSh = bacaJsonl(FILE_DEVSH_LOG);
   const umurDevSh = umurMenit(isoTerbaru(logDevSh));
   const ramTotal = os.totalmem(); const ramBebas = os.freemem();
   const ramPakaiPct = Math.round(((ramTotal - ramBebas) / ramTotal) * 100);
