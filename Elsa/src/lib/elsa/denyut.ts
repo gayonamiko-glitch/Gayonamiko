@@ -31,6 +31,7 @@ import fs from 'fs';
 import { Candle } from './indicators';
 import { SIMBOL, BTC, getCandles } from './bybit';
 import type { BarisUjianMandiri } from './arena'; // type-only: tanpa sirkul runtime
+import { catatOtonomi } from './otonomi';
 
 const DIR_DENYUT = '/home/z/my-project/db/elsa/ujian-mandiri';
 const FILE_STATE = `${DIR_DENYUT}/denyut.json`;
@@ -216,6 +217,13 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
     };
     riwayat.unshift(detak);
     tulisUp(FILE_RIWAYAT, riwayat.slice(0, CAP_RIWAYAT));
+    // OTAK OTONOMI — denyut jantung juga masuk buku nyala mandiri:
+    // bukti terpusat bahwa mesin-mesin ini menyalakan dirinya sendiri
+    catatOtonomi({
+      mesin: 'JANTUNG', pemicu, mandiri: pemicu !== 'PEMILIK',
+      hasil: `denyut ke-${detak.detakKe} — ujian mandiri ${u.n} hari dihakimi ulang (akurasi ${(u.akurasi * 100).toFixed(1)}%, net ${u.netTotal.toFixed(1)}%)`,
+      bukti: `pemicu ${pemicu} · memori ${memoriKini} candle${tumbuh > 0 ? ` (+${tumbuh} baru)` : ''} · domino: ujian ELSA 100 + upgrade dinyalakan otomatis sesudah ini`,
+    });
     st.detakKe = detak.detakKe;
     st.atTerakhir = detak.at;
     st.pemicuTerakhir = pemicu;
@@ -226,6 +234,8 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
     // DOMINO — tiap denyut penuh juga memperdengarkan ujian ELSA 100 (drill
     // "per 100 terus dilakukan berulang kali") + upgrade bila pelajaran baru
     // lahir. Fire-and-forget: jantung tidak boleh macet menunggu kaki.
+    // INILAH PENYALA SAAT INI: ujian & upgrade tidak punya tombol — jantung
+    // yang menyalakan keduanya di sini, setiap denyut, tanpa tangan manusia.
     void (async () => {
       try {
         const { jalankanUjian } = await import('./ujian');

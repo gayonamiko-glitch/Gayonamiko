@@ -48,6 +48,7 @@ import { arahVonis } from './arah';
 import { klasifikasiRezim, faktorKomposit } from './arena';
 import { divRsi, garch11, monteCarlo, atrPctOf } from './warisan';
 import { sha256Hex } from './prareg';
+import { catatOtonomi } from './otonomi';
 
 // ---------------- konstanta ujian ----------------
 const DIR_UJIAN = '/home/z/my-project/db/elsa/ujian';
@@ -723,6 +724,15 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
     soalSebelum: tumbuh.soalSebelum, soalSesudah: soalSet.length, soalBaru: tumbuh.soalBaru,
   });
   tulis('sesi.json', sesi.slice(0, 500));
+  // OTAK OTONOMI — nyala mesin ujian WAJIB tercatat, siapa pun pemikunya.
+  // Dulu tarikan tanpa pelajaran baru tak meninggalkan jejak terlihat → pemilik
+  // menyangka mesin mati dan butuh tombol. Kini setiap tarikan menulis buku:
+  // mesin yang hidup MEMBUKTIKAN dirinya hidup, tanpa tombol penyala.
+  catatOtonomi({
+    mesin: 'UJIAN100', pemicu, mandiri: pemicu !== 'PANEL' && pemicu !== 'PEMILIK',
+    hasil: `${lulus}/${soalSet.length} ${status === 'LULUS_SEMPURNA' ? 'nol kesalahan' : 'masih ditempa'}`,
+    bukti: `ronde ${rDijalankan} · pelajaran +${pel.length - pelSebelum} (total ${pel.length}) · formula v${neuron.formulaVersi} · ${(Date.now() - t0) / 1000 < 60 ? `${((Date.now() - t0) / 1000).toFixed(1)} dtk` : `${((Date.now() - t0) / 60000).toFixed(1)} mnt`}`,
+  });
   tulis('hasil_terakhir.json', {
     at: new Date().toISOString(), status,
     rondeTerakhir: rondeLog.length ? rondeLog[rondeLog.length - 1].ronde : 0,

@@ -22,22 +22,33 @@ export async function POST(req: Request) {
       setSellOn(body.sellOn);
     }
     if (body.action === 'runUjianElsa') {
-      // ujian ulang 100 soal — pelajaran sudah ditempa: biasanya langsung 100/100;
-      // kalau muncul kegagalan baru, otak menempa pelajaran baru lalu diulang lagi.
-      // PEMILIK = pemicu manual; jantung denyut memakai pemicu JANTUNG (satu
-      // tarikan napas bersama — lock di jalankanUjian mencegah dobel berlaga)
-      await jalankanUjian({ maxRonde: 60, pemicu: 'PEMILIK' });
-      // DOMINO UJIAN→UPGRADE — ruh ujian: begitu ujian tuntas, neuron konteks
-      // langsung difus + divalidasi + knob diterbitkan (bukan piagam)
-      try {
-        await jalankanUpgradePenuh(false);
-      } catch { /* upgrade menyusul — dilarang menggagalkan hasil ujian */ }
-      invalideCachePayload();
+      // HUKUM OTONOMI (keluhan pemilik 2026-11-26: "klik justru tak ada efek
+      // apapun — oknum pemalas"): penyala sah mesin ini ADALAH JANTUNG denyut
+      // (instrumentation.ts + denyut.ts domino tiap 30 menit/candle baru), bukan
+      // tombol di panel — tombol sudah DIHAPUS dari UI. Endpoint ini tinggal
+      // jalur darurat pemilik & lanjutan-otomatis saat status MASIH_DITEMPA:
+      // dinyalakan TANPA MENUNGGU (fire-and-forget) supaya respons tak menggantung
+      // ber-menit sampai HTTP mati diam; hasil nyata muncul di buku otonomi +
+      // daftar sesi pada GET berikutnya (panel menyegarkan tiap 90 detik).
+      void (async () => {
+        try {
+          await jalankanUjian({ maxRonde: 60, pemicu: 'PEMILIK' });
+          // DOMINO UJIAN→UPGRADE — ruh ujian: begitu ujian tuntas, neuron konteks
+          // langsung difus + divalidasi + knob diterbitkan (bukan piagam)
+          await jalankanUpgradePenuh(false);
+        } catch { /* denyut berikutnya mencoba lagi */ }
+        invalideCachePayload();
+      })();
     }
     if (body.action === 'jalankanUpgrade') {
-      // mesin upgrade hidup: pelajaran → neuron → validasi → knob (paksa = bangun ulang)
-      await jalankanUpgradePenuh(body.paksa === true);
-      invalideCachePayload();
+      // mesin upgrade hidup — penyalanya jantung (tiap denyut); jalur darurat
+      // ini juga fire-and-forget: cek mandiri/refusi tercatat di buku otonomi
+      void (async () => {
+        try {
+          await jalankanUpgradePenuh(body.paksa === true);
+        } catch { /* denyut berikutnya mencoba lagi */ }
+        invalideCachePayload();
+      })();
     }
     // PERINTAH PEMILIK — jantung ujian mandiri berlaga SEKARANG (tanpa menunggu jadwal)
     if (body.action === 'denyutPaksa') {

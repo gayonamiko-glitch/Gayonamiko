@@ -14,6 +14,7 @@ import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
 import type { DenyutData, Detak } from '@/lib/elsa/denyut';
+import type { OtonomiData, EntriOtonomi } from '@/lib/elsa/otonomi';
 import type { BarisUjianMandiri } from '@/lib/elsa/arena';
 import type { PausData } from '@/lib/elsa/paus';
 import type { DompetData } from '@/lib/elsa/dompet';
@@ -65,6 +66,7 @@ type Payload = Record<string, unknown> & {
   petaWaktu?: PetaWaktuData | null;
   lintasan?: LintasanJiwa | null;
   ujianElsa?: UjianElsaData | null;
+  otonomi?: OtonomiData | null;
   domino?: {
     hari: string;
     fp: { v0: string; v1: string; v2: string; v3: string };
@@ -1459,7 +1461,7 @@ export default function HalamanArena() {
               {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} />}
 
               {/* ============ TAB: UJIAN ELSA 100 — dari kemunculan hingga kini ============ */}
-              {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} />}
+              {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />}
 
               {/* ============ TAB: PERTUMBUHAN ============ */}
               {tab === 'tumbuh' && data.pertumbuhan && (
@@ -1558,7 +1560,7 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: UJIAN & UPGRADE (RANTAI DOMINO HIDUP) ============ */}
-              {tab === 'upgrade' && data.genome && <TabUpgrade d={data} onUlang={muat} berjalan={berjalan} />}
+              {tab === 'upgrade' && data.genome && <TabUpgrade d={data} />}
 
               {/* ============ TAB: OTAK & INGATAN ============ */}
               {tab === 'otak' && data.ingatan && data.ledger && (
@@ -2420,6 +2422,98 @@ const PEJICU_LABEL: Record<string, string> = {
 const pemicuTone = (p: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' =>
   p === 'CANDLE_BARU' ? 'hijau' : p === 'JADWAL' ? 'ungu' : p === 'PERTAMA' ? 'amber' : p === 'PEMILIK' ? 'merah' : 'netral';
 
+// OTAK OTONOMI — papan bukti nyala mandiri (hukum pemilik 2026-11-26:
+// "dua tombol itu pertanda mereka tidak berjalan memiliki ruh… saat diklik
+// tak ada efek apapun — kecolongan bisa datang dari sini"). Dulu upgrade
+// diam saat tak ada pelajaran baru dan ujian-ulang menggantung sampai HTTP
+// mati — keduanya tampak seperti mesin mati yang butuh tangan manusia.
+// Kini: TANPA TOMBOL. Jantung menyalakan kedua mesin tiap denyut (30 menit/
+// candle baru/domino), dan SETIAP nyala — termasuk cek "belum perlu refusi" —
+// tertulis di buku ini. Kalau jantung mati, papan ini JUJUR membeku dan
+// kesaksian jantung (d.ujianDenyut.atTerakhir) memperlihatkan umurnya.
+const MESIN_LABEL: Record<string, string> = { JANTUNG: 'jantung denyut', UJIAN100: 'ujian ELSA 100', UPGRADE: 'upgrade neuron' };
+const mesinTone = (m: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' =>
+  m === 'UJIAN100' ? 'amber' : m === 'UPGRADE' ? 'ungu' : m === 'JANTUNG' ? 'hijau' : 'netral';
+
+function PapanOtonomi({ otonomi, denyut }: { otonomi: OtonomiData | null; denyut: DenyutData | null }) {
+  const r = otonomi?.ringkas;
+  const uji = r?.ujianTerakhir ?? null;
+  const upCek = r?.upgradeCekTerakhir ?? null;
+  const upBaru = r?.upgradeBaruTerakhir ?? null;
+  const detakLamaMenit = denyut?.atTerakhir ? Math.round((Date.now() - Date.parse(denyut.atTerakhir)) / 60000) : null;
+  const jantungHidup = detakLamaMenit !== null && detakLamaMenit <= 35; // jadwal denyut penuh 30 menit + toleransi
+  return (
+    <Kartu>
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <JudulKecil warna="text-cyan-300">papan otonomi — bukti nyala mandiri, tanpa tombol</JudulKecil>
+        <Badge tone={jantungHidup ? 'hijau' : 'merah'}>
+          {jantungHidup ? `jantung hidup · denyut ke-${denyut?.detakKe ?? '—'} · ${detakLamaMenit ?? '—'} mnt lalu` : `jantung TERHENTI ${detakLamaMenit === null ? '(tak pernah menyala)' : `${detakLamaMenit} mnt tidak berdenyut`} — diperlihatkan apa adanya, bukan disembunyikan`}
+        </Badge>
+        <Badge tone="netral">{r?.mandiri24j ?? 0} nyala mandiri 24 jam terakhir</Badge>
+        <Badge tone="netral">{r?.total ?? 0} entri buku</Badge>
+      </div>
+      <p className="mb-3 text-[12px] leading-snug text-neutral-300">
+        Di tab ini <b>dulu ada dua tombol manual</b> (&ldquo;jalankan upgrade&rdquo; &amp; &ldquo;ujian ulang&rdquo;) — diklik pun sering <b>tak ada efek apapun</b>: upgrade diam saat belum ada pelajaran baru, ujian ulang menggantung sampai koneksi mati. Itu <b>oknum pemalas</b> yang mengajari kita bergantung pada tangan sendiri. Kini tombol dihapus seluruhnya: <b>jantung denyut yang menyalakan kedua mesin</b> — tiap candle harian tutup, tiap 30 menit, dan sesudah tiap ujian tuntas — dan setiap nyala dicatat di buku di bawah, <b>termasuk cek yang kesimpulannya &ldquo;belum perlu refusi&rdquo;</b> (yang dulu diam tanpa jejak). Pasar kejam &amp; bergerak tiap detik — otak yang harus diklik manusia adalah otak yang mati.
+      </p>
+      <div className="grid gap-2 text-[12px] sm:grid-cols-3">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+          <div className="text-[10px] uppercase tracking-widest text-neutral-500">ujian ELSA 100 — nyala terakhir</div>
+          {uji ? (
+            <>
+              <div className="mt-1 text-neutral-200">{uji.hasil}</div>
+              <div className="text-[11px] text-neutral-500">{new Date(uji.at).toLocaleString('id-ID')} · pemicu {PEJICU_LABEL[uji.pemicu] ?? uji.pemicu}</div>
+              <div className="mt-1 text-[11px] text-neutral-400">{uji.bukti}</div>
+            </>
+          ) : <div className="mt-1 text-[11px] text-neutral-500">belum ada nyala tercatat — denyut jantung berikutnya akan mengisi</div>}
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+          <div className="text-[10px] uppercase tracking-widest text-neutral-500">upgrade — cek mandiri terakhir</div>
+          {upCek ? (
+            <>
+              <div className="mt-1 text-neutral-200">{upCek.hasil}</div>
+              <div className="text-[11px] text-neutral-500">{new Date(upCek.at).toLocaleString('id-ID')} · pemicu {PEJICU_LABEL[upCek.pemicu] ?? upCek.pemicu}</div>
+              <div className="mt-1 text-[11px] text-neutral-400">{upBaru ? `terakhir diterbitkan: ${upBaru.hasil} — ${new Date(upBaru.at).toLocaleString('id-ID')}` : upCek.bukti}</div>
+            </>
+          ) : <div className="mt-1 text-[11px] text-neutral-500">belum ada cek tercatat — denyut jantung berikutnya akan mengisi</div>}
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+          <div className="text-[10px] uppercase tracking-widest text-neutral-500">jantung — denyut terakhir</div>
+          {r?.jantungTerakhir ? (
+            <>
+              <div className="mt-1 text-neutral-200">{r.jantungTerakhir.hasil}</div>
+              <div className="text-[11px] text-neutral-500">{new Date(r.jantungTerakhir.at).toLocaleString('id-ID')} · pemicu {PEJICU_LABEL[r.jantungTerakhir.pemicu] ?? r.jantungTerakhir.pemicu}</div>
+              <div className="mt-1 text-[11px] text-neutral-400">{r.jantungTerakhir.bukti}</div>
+            </>
+          ) : <div className="mt-1 text-[11px] text-neutral-500">belum ada denyut tercatat</div>}
+        </div>
+      </div>
+      {(otonomi?.entri.length ?? 0) > 0 && (
+        <div className="mt-3 max-h-[230px] overflow-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[520px] text-left text-[11.5px]">
+            <thead className="sticky top-0 bg-neutral-900/95 text-neutral-300">
+              <tr><th className="px-2 py-1.5">waktu</th><th>mesin</th><th>pemicu</th><th>hasil</th><th>bukti</th></tr>
+            </thead>
+            <tbody className="font-mono">
+              {otonomi!.entri.map((e, i) => (
+                <tr key={`${e.at}-${i}`} className="border-t border-white/5">
+                  <td className="px-2 py-1 text-neutral-500">{new Date(e.at).toLocaleString('id-ID')}</td>
+                  <td><Badge tone={mesinTone(e.mesin)}>{MESIN_LABEL[e.mesin] ?? e.mesin}</Badge></td>
+                  <td className="text-neutral-400">{PEJICU_LABEL[e.pemicu] ?? e.pemicu}</td>
+                  <td className="text-neutral-200">{e.hasil}</td>
+                  <td className="text-[10.5px] text-neutral-500">{e.bukti}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="mt-2 text-[11px] text-neutral-400">
+        Buku ini satu-satunya bukti yang kita percaya: bukan kata &ldquo;hidup&rdquo;, tapi <b>jejak nyala bertanggal</b>. Entri mandiri = menyala tanpa satu pun sentuhan manusia (candle baru / jadwal 30 menit / domino ujian). Kalau baris baru berhenti muncul &gt;35 menit, papan menyeret jantung sebagai TERHENTI — kecolongan tidak diberi tempat bersembunyi.
+      </p>
+    </Kartu>
+  );
+}
+
 function TabUjianMandiri({ u, denyut }: { u: NonNullable<Payload['ujian']>; denyut: DenyutData | null }) {
   const [saring, setSaring] = useState<'SEMUA' | 'BENAR' | 'MELESET'>('SEMUA');
   const [detakSemua, setDetakSemua] = useState<Detak[]>([]);
@@ -2613,8 +2707,7 @@ function TabUjianMandiri({ u, denyut }: { u: NonNullable<Payload['ujian']>; deny
   );
 }
 
-function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void; berjalan: boolean }) {
-  const [sedang, setSedang] = useState(false);
+function TabUpgrade({ d }: { d: Payload }) {
   const u = d.ujianElsa ?? null;
   const up = d.upgrade ?? null;
   const dom = d.domino ?? null;
@@ -2623,30 +2716,21 @@ function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void;
   const nKasus = up ? up.pelajaranJumlah - nKonteks : 0;
   const sikapTone = (s: string) => (s === 'SESELARAS' ? 'hijau' : s === 'KONFLIK' || s === 'MENOLAK' ? 'merah' : 'netral') as 'hijau' | 'merah' | 'netral';
   const aksiTone = (s: string) => (s === 'BUY' ? 'hijau' : s === 'SELL' ? 'merah' : 'amber') as 'hijau' | 'merah' | 'amber';
-  const upgradeJalan = async (paksa = false) => {
-    setSedang(true);
-    try {
-      await fetch('/api/elsa', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'jalankanUpgrade', paksa }) });
-      onUlang();
-    } finally {
-      setSedang(false);
-    }
-  };
   const nodeKelas = 'rounded-lg border border-white/10 bg-black/30 p-3';
+  const upCek = d.otonomi?.ringkas.upgradeCekTerakhir ?? null;
   return (
     <div className="space-y-4">
       <Kartu>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <JudulKecil warna="text-violet-300">rantai domino hidup — ujian menempa → neuron → keputusan hidup → hasil mengadili kembali</JudulKecil>
-          <Badge tone={up ? (up.segar ? 'hijau' : 'amber') : 'netral'}>{up ? (up.segar ? 'neuron segar' : 'neuron BASI — pelajaran baru belum difus') : 'neuron belum dibangun'}</Badge>
+          <Badge tone={up ? (up.segar ? 'hijau' : 'amber') : 'netral'}>{up ? (up.segar ? 'neuron segar' : 'neuron BASI — refusi otomatis menyusul di denyut berikutnya') : 'neuron belum dibangun — denyut jantung berikutnya membangunnya'}</Badge>
           {d.ujianDenyut && (
             <Badge tone={d.ujianDenyut.status === 'BERLAGA' ? 'amber' : 'ungu'}>
               jantung ujian: {d.ujianDenyut.status === 'BERLAGA' ? 'BERLAGA…' : `AKTIF · detak ke-${d.ujianDenyut.detakKe}`}
             </Badge>
           )}
-          <button onClick={() => upgradeJalan(false)} disabled={sedang || berjalan} className="ml-auto rounded-md border border-violet-400/40 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-300 hover:bg-violet-500/20 disabled:opacity-50">
-            {sedang ? 'memfus neuron…' : 'jalankan upgrade'}
-          </button>
+          <Badge tone="ungu">OTONOMI — tanpa tombol, jantung menyalakan sendiri</Badge>
+          {upCek && <span className="text-[11px] text-neutral-400">cek terakhir: {upCek.hasil} · {new Date(upCek.at).toLocaleString('id-ID')}</span>}
         </div>
         <p className="mb-3 text-sm text-neutral-300">
           Ujian & upgrade kini punya ruh: tiap pelajaran konteks hasil ujian ELSA 100 <b>difus jadi neuron index</b> yang <b>dipakai keputusan hidup</b> (penalti keyakinan saat konflik, adopsi target/stop terbukti saat searah), dan tiap hasil hidup <b>kembali dicatat sebagai bukti domino</b>. Generasi otak sekarang: <b>G{gen}</b>{up?.neuron ? ` — neuron dibangun dari ${up.neuron.sourceJumlah} pelajaran` : ''}.
@@ -2672,7 +2756,7 @@ function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void;
                 <div className="text-[11px] text-neutral-400">soal dijawab konteks (tanpa kasus)</div>
                 <div className="mt-1 text-[11px] text-neutral-400">lulus {up.neuron.validasi.lulus} · net {pct(up.neuron.validasi.netPct, 1)}</div>
               </>
-            ) : <div className="text-[11px] text-neutral-400">neuron belum dibangun — tekan jalankan upgrade</div>}
+            ) : <div className="text-[11px] text-neutral-400">neuron belum dibangun — denyut jantung berikutnya membangunnya sendiri (tanpa tombol)</div>}
           </div>
           <div className={nodeKelas}>
             <div className="text-[10px] uppercase tracking-widest text-neutral-500">4 · dikonsumsi hidup</div>
@@ -2695,6 +2779,8 @@ function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void;
           Garis pemisah yang tetap absolut: <b>buku kasus riwayat (v4) tidak pernah menyentuh keputusan hidup</b> — yang dikonsumsi hidup hanya pengalaman konteks lintas-hari (v0 iklim → v3 halus) yang sengaja ditempa ujian untuk hari yang belum terlihat. Drill riwayat dan kecerdasan generalisasi berjalan berdampingan tanpa bocor.
         </p>
       </Kartu>
+
+      <PapanOtonomi otonomi={d.otonomi ?? null} denyut={d.ujianDenyut ?? null} />
 
       {dom && (
         <Kartu>
@@ -2771,7 +2857,7 @@ function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void;
               </tbody>
             </table>
           </div>
-        ) : <p className="text-sm text-neutral-400">Neuron belum dibangun — tekan &ldquo;jalankan upgrade&rdquo; di atas: pelajaran ujian akan difus, divalidasi 100-soal tanpa buku kasus, lalu diterbitkan jadi knob hidup.</p>}
+        ) : <p className="text-sm text-neutral-400">Neuron belum dibangun — denyut jantung berikutnya membangunnya sendiri: pelajaran ujian difus, divalidasi 100-soal tanpa buku kasus, lalu diterbitkan jadi knob hidup. Tanpa tombol, tanpa menunggu manusia.</p>}
         <p className="mt-2 text-[11px] text-neutral-400">Tiap baris = pengalaman lintas-hari hasil penempaan ujian ELSA 100: saat keputusan hidup berada di konteks yang sama, baris ini menyerang (konflik → penalti) atau membela (searah → bertahan + adopsi target/stop terbukti) vonis otak.</p>
       </Kartu>
 
@@ -2820,8 +2906,7 @@ function TabUpgrade({ d, onUlang, berjalan }: { d: Payload; onUlang: () => void;
   );
 }
 
-function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () => void; berjalan: boolean }) {
-  const [sedang, setSedang] = useState(false);
+function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaData; onUlang: () => void; berjalan: boolean; otonomi: OtonomiData | null; denyut: DenyutData | null }) {
   const [hanyaGagal, setHanyaGagal] = useState(false);
   const [buka, setBuka] = useState<number[]>([]); // ruh soal yang dibuka (soul per-soal)
   const autoRef = useRef(false); // hukum pemilik: TANPA MENUNGGU — kalau belum tuntas, langsung diujikan sendiri
@@ -2834,13 +2919,14 @@ function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () 
   const baris = hanyaGagal ? u.hasil.filter((h) => h.status === 'GAGAL') : u.hasil;
   const baseline = u.ronde[0];
   const ujianUlang = async () => {
-    setSedang(true);
+    // BUKAN TOMBOL — fungsi ini hanya dijalankan otomatis: oleh efek-lanjut
+    // di bawah (status MASIH_DITEMPA) dan oleh jantung denyut via POST
+    // fire-and-forget (API merespons seketika; hasil nyata tampil di buku
+    // otonomi + daftar sesi pada GET berikutnya — tanpa gantung, tanpa mati diam)
     try {
       await fetch('/api/elsa', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'runUjianElsa' }) });
       onUlang();
-    } finally {
-      setSedang(false);
-    }
+    } catch { /* denyut berikutnya mencoba lagi */ }
   };
   // HUKUM PEMILIK (v3): "Malah nunggu dan apa-apaan — 11/100 itu berarti gak cerdas.
   // Harus langsung diujikan." Kalau status bukan TUNTAS, ujian DILANJUTKAN otomatis
@@ -2860,9 +2946,11 @@ function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () 
           <Badge tone={statusTone}>{statusTeks}</Badge>
           {u.tumbuh && u.tumbuh.soalBaru > 0 && <Badge tone="ungu">+{u.tumbuh.soalBaru} soal baru sesi ini</Badge>}
           {u.tumbuhMenunggu && u.tumbuhMenunggu.soalAkanTumbuh > 0 && <Badge tone="amber">{u.tumbuhMenunggu.soalAkanTumbuh} soal baru sedang ditempa…</Badge>}
-          <button onClick={ujianUlang} disabled={sedang || berjalan} className="ml-auto rounded-md border border-amber-400/40 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 disabled:opacity-50">
-            {sedang ? 'menguji…' : 'ujian ulang'}
-          </button>
+          <Badge tone="ungu">OTONOMI — tanpa tombol, jantung memperdengarkan sendiri</Badge>
+          {(() => {
+            const nyala = otonomi?.ringkas.ujianTerakhir ?? null;
+            return nyala ? <span className="text-[11px] text-neutral-400">nyala mandiri terakhir: {nyala.hasil} · {new Date(nyala.at).toLocaleString('id-ID')}</span> : null;
+          })()}
         </div>
         <p className="mb-3 text-sm text-neutral-300">
           Ujian dibangun dari hari-hari <b>riwayat nyata</b> ELSA ({u.rentang.nCandle} candle harian sejak listing {u.rentang.awal} hingga {u.rentang.akhir}). Tiap soal: otak hanya boleh melihat data ≤ hari soal, lalu memvonis & menjahit rencana. TP/SL-nya <b>dihakimi candle nyata sesudahnya</b> (horizon {u.konfig.horizon} hari); LULUS hanya jika net &gt; 0 after-fee {u.konfig.feePct}%. Kalau satu saja gagal → pengalaman ditempa → <b>ujian diulang TANPA BERHENTI sampai nol kesalahan</b>. Dan hukum tumbuhnya: <b>setiap candle harian yang tutup = satu soal baru</b> — daftar ini terus bertambah (100 dasar → kini {total} soal) karena ujian <b>sedang berlangsung</b>, tidak pernah tamat selagi pasar tidak pernah tamat.
@@ -2875,7 +2963,12 @@ function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () 
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-2xl font-black text-cyan-300">{u.metrik.lulusTanpaKasus}/{total}</div><div className="text-[11px] text-neutral-400">lulus TANPA buku kasus — murni otak + pengalaman konteks (kecerdasan untuk hari yang belum terlihat)</div></div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-2xl font-black text-neutral-200">{baseline ? baseline.lulus : '—'}</div><div className="text-[11px] text-neutral-400">baseline otak mentah (ronde pertama tanpa pengalaman)</div></div>
         </div>
+        <p className="mt-2 text-[11px] text-neutral-400">
+          PENYALA UJIAN INI = <b>JANTUNG DENYUT</b>, bukan tombol: berlaga sendiri tiap candle harian tutup, tiap 30 menit (jadwal drill), dan sesudah tiap denyut penuh — bukti nyala bertanggal terpampang di <b>papan otonomi</b> di bawah. Panel yang meminta diklik adalah panel yang mati; ujian ini menolak jadi panel mati.
+        </p>
       </Kartu>
+
+      <PapanOtonomi otonomi={otonomi} denyut={denyut} />
 
       <Kartu>
         <div className="mb-2 flex flex-wrap items-center gap-2">
@@ -2965,7 +3058,7 @@ function TabUjianElsa({ u, onUlang, berjalan }: { u: UjianElsaData; onUlang: () 
             </div>
           </div>
         ) : (
-          <p className="text-[12px] text-neutral-400">Sinaps belum pernah menembak — sesi ujian berikutnya (jantung tiap denyut penuh / tombol ujian ulang) akan melahirkan tembakan pertama; bobot mulai berkembang dari hasil dihakimi medan, dan versi formula mulai mencatat perjalanannya.</p>
+          <p className="text-[12px] text-neutral-400">Sinaps belum pernah menembak — denyut jantung berikutnya (tiap 30 menit / candle baru tutup) akan melahirkan tembakan pertama, tanpa tombol dan tanpa menunggu panel dibuka; bobot mulai berkembang dari hasil dihakimi medan, dan versi formula mulai mencatat perjalanannya.</p>
         )}
       </Kartu>
 

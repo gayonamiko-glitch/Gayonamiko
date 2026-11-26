@@ -25,6 +25,7 @@ import { denyutLintasan, bacaLintasanJiwa, type LintasanJiwa } from './lintasan'
 import { getUjianElsa, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
+import { catatOtonomi, bacaOtonomi } from './otonomi';
 import { getPausData, type PausData } from './paus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
@@ -1453,6 +1454,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
+    otonomi: bacaOtonomi(),
     domino: {
       hari,
       fp: dominoHidup.fp,
@@ -1483,11 +1485,15 @@ export function setSellOn(v: boolean) {
 
 // ============================================================
 // MESIN UPGRADE PENUH — satu pintu domino ujian → upgrade (ruh ujian).
-// Dipanggil otomatis setelah ujian ELSA 100 tuntas (route runUjianElsa)
-// dan tombol "jalankan upgrade" di tab Ujian & Upgrade.
+// DIPANGGIL OLEH JANTUNG (otomatis: tiap denyut penuh + domino ujian
+// tuntas) — TANPA TOMBOL PENYALA (hukum pemilik 2026-11-26: dua mesin
+// tidak boleh menunggu tangan manusia; tombol manual = oknum pemalas).
 // Pelajaran konteks difus jadi neuron index, divalidasi 100-soal
 // tanpa buku kasus, lalu knob hidup diterbitkan — generasi genome
 // NAIK HANYA bila neuron benar-benar baru dibangun (bukan piagam).
+// OTAK OTONOMI: SETIAP panggilan tercatat di buku otonomi — termasuk
+// cek mandiri yang kesimpulannya "belum perlu refusi" (bukan diam
+// saja seperti dulu; nyala yang tak terlihat = mesin tampak mati).
 // ============================================================
 export async function jalankanUpgradePenuh(paksa = false): Promise<UpgradeData> {
   const hasil = await bangunNeuron(paksa);
@@ -1498,6 +1504,18 @@ export async function jalankanUpgradePenuh(paksa = false): Promise<UpgradeData> 
     toko.genome.logs.push({ at: new Date().toISOString(), text: teks });
     toko.events.unshift({ day: new Date().toISOString().slice(0, 10), kind: 'UPGRADE', text: teks, at: new Date().toISOString() });
     simpan();
+    catatOtonomi({
+      mesin: 'UPGRADE', pemicu: 'JANTUNG', mandiri: true,
+      hasil: `neuron baru diterbitkan G${toko.genome.generation}`,
+      bukti: `${n.sourceJumlah} pelajaran difus · validasi ${n.validasi.dijawabKonteks}/${n.validasi.soal} (lulus ${n.validasi.lulus}, net ${n.validasi.netPct}%) · knob: bobot ${n.knob.bobotKonteks}, penalti maks ${n.knob.penaltiKonflikMaks}, adopsi ${n.knob.adopsiRencana ? 'AKTIF' : 'MATI'}`,
+    });
+  } else {
+    const data = bacaUpgradeData();
+    catatOtonomi({
+      mesin: 'UPGRADE', pemicu: 'JANTUNG', mandiri: true,
+      hasil: `cek mandiri: ${data.pelajaranJumlah} pelajaran — neuron ${data.segar ? 'segar' : 'perlu refusi'}, ${data.segar ? 'tanpa refusi (bukan diam: pemeriksaan tercatat)' : 'refusi menyusul'}`,
+      bukti: `neuron G-dibangun ${data.neuron?.at ?? '—'} · sourceJumlah ${data.neuron?.sourceJumlah ?? 0} = pelajaran kini ${data.pelajaranJumlah} · mesin hidup, memeriksa dirinya sendiri tiap denyut`,
+    });
   }
   return bacaUpgradeData();
 }
