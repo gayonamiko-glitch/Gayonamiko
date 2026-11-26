@@ -424,7 +424,7 @@ async function denyutInti(): Promise<IgnisiData> {
   const laranganLong = (negaraBaru === 'MENYALA' || negaraBaru === 'PARABOLIK' || negaraBaru === 'KONVERSI') && arah === 'TURUN';
 
   const cerita = (() => {
-    if (negaraBaru === 'TENANG') return `radar segah: ${nAktif} lapisan tidur; baseline volume ${Math.round(volMean).toLocaleString('en-US')} ELSA/menit — whale belum tampil, radar tetap MENJAGA (bukan tidur)`;
+    if (negaraBaru === 'TENANG') return `radar segah: ${nAktif}/8 lapisan menyala, ${8 - nAktif} tidur; baseline volume ${Math.round(volMean).toLocaleString('en-US')} ELSA/menit — whale belum tampil, radar tetap MENJAGA (bukan tidur)`;
     if (negaraBaru === 'MERANGKAK') return `pasar MERANGKAK arah ${arah}: ${aktifArr.map((x) => x.nama).join(', ')} — kaki whale pecah-potongan terlihat SEBELUM ledakan; jantung dompet & vonis diperingatkan SEKARANG`;
     if (negaraBaru === 'MENYALA') return `IGNISI MENYALA arah ${arah} (keyakinan ${keyakinan}%): ${aktifArr.map((x) => x.nama).join(', ')} — lapisan ${tr2label(lapisan)}; DILARANG membuka posisi melawan arah ini, posisi melawan wajib tarik stop`;
     if (negaraBaru === 'PARABOLIK') return `PARABOLIK arah ${arah}: harga ${jarakEmaMenitPct >= 0 ? '+' : ''}${jarakEmaMenitPct.toFixed(1)}% di atas EMA menit — luka 2026-11-26 03:00 TAK BOLEH terulang: dilarang SHORT saat ini tanpa kecuali`;
