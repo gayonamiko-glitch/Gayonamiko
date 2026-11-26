@@ -24,7 +24,10 @@ export type MesinOtonomi =
   | 'JANTUNG' | 'UJIAN100' | 'UPGRADE' | 'PAHAM' | 'DOMPET'
   // V6 — organ persilangan/briefing/pertumbuhan/nadi (keluhan pemilik:
   // "mereka gak miliki neuron" — kini tiap organ punya denyut tercatat)
-  | 'PERSILANGAN' | 'BRIEFING' | 'PERTUMBUHAN' | 'NADI';
+  | 'PERSILANGAN' | 'BRIEFING' | 'PERTUMBUHAN' | 'NADI'
+  // V7 — naluri predator radar paus + lapisan kotor matriks sumber
+  // (keluhan: "radar paus jiwanya mati total… matriks sumber terlalu bersih")
+  | 'RADAR-PREDATOR' | 'SUMBER-KOTOR';
 export type EntriOtonomi = {
   at: string; mesin: MesinOtonomi; pemicu: string; mandiri: boolean;
   hasil: string; bukti: string;

@@ -32,7 +32,9 @@
 //   kunci/berbayar — buta diakui) · TIDAK_TERDAFTAR (venue tidak
 //   listing ELSA) · MATI.
 // ============================================================
+import fs from 'fs';
 import { ticker24h, SIMBOL, fmtHarga } from './bybit';
+import { denyutKotor, type KotorData } from './sumber-kotor';
 
 const KONTRAK_BASE = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 
@@ -101,6 +103,7 @@ export type SumberData = {
   kesaksian: SumberKesaksian[]; // voto tiap sumber → dewan AR-E9
   bentrokan: BentrokanSumber[]; // validasi silang antar sumber
   votoMasukVonis: { aktif: boolean; teks: string }; // bukti sumber dipakai verdict
+  kotor: KotorData | null; // LAPISAN KOTOR: wash/spoof/pindah-kandang — data "rapi" dibongkar
 };
 
 // ---------------- cache 5 menit ----------------
@@ -497,10 +500,56 @@ export async function getSumberData(): Promise<SumberData> {
   if (gt && gt.length) suara.push({ dari: 'GeckoTerminal', at: now, teks: `kedalaman ${gt.length} pool terbesar total $${fmtId(Math.round(gt.reduce((s, x) => s + x.likuidasiUsd, 0)))}; pool terdalam ${gt[0].nama} $${fmtId(Math.round(gt[0].likuidasiUsd))}` });
   // ===== RUH: kesaksian → dewan bukti AR-E9 =====
   const bahan: BahanKesaksian = { cg, cmc, ds, gt, bt: bt ? { lastPrice: bt.lastPrice, perubahan24jPct: bt.perubahan24jPct } : null, dislokasi, deksTekanan: deksTekananBeliPct, kesaksian: [] };
-  const kesaksian = hitungKesaksian(bahan);
-  bahan.kesaksian = kesaksian;
+  const kesaksianMentah = hitungKesaksian(bahan);
+  bahan.kesaksian = kesaksianMentah;
+  // ===== LAPISAN KOTOR — aliran kotor berlapis memetakan tipu daya + meracuni kepercayaan =====
+  // (keluhan pemilik: "matriks sumber terlalu kaku & bersih — harus memetakan
+  // aliran yang saling silang (wash trading, spoofing, transfer antar exchange)
+  // secara hidup; jiwanya mati, ia malah menenangkan kita dengan data terlihat logis")
+  let kotor: KotorData | null = null;
+  try {
+    const spoof24j = (() => {
+      try {
+        const st = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/paus/neuron.json', 'utf8')) as { dindingAktif?: { status?: string; selesaiAt?: string }[]; dindingSelesai?: { status?: string; selesaiAt?: string }[] };
+        const batas = Date.now() - 24 * 3_600_000;
+        return [...(st.dindingAktif ?? []), ...(st.dindingSelesai ?? [])].filter((d) => d.status === 'MUNDUR' && (!d.selesaiAt || Date.parse(d.selesaiAt) >= batas)).length;
+      } catch { return 0; }
+    })();
+    // ingatan spoof disuntik sebelum denyut kotor (modulnya membaca file sendiri)
+    const { tanamSpoof24j } = await import('./sumber-kotor');
+    tanamSpoof24j(spoof24j);
+    kotor = await denyutKotor({
+      tickers: tickers.map((t) => ({ venue: t.venue, vol24Usd: t.vol24Usd, sharePct: t.sharePct, deviasiPct: t.deviasiPct, trust: t.trust, anomali: t.anomali })),
+      dexPairs: dexPairs.map((p) => ({ dex: p.dex, pasangan: p.pasangan, likuidasiUsd: p.likuidasiUsd, vol24Usd: p.vol24Usd, beli: p.beli, jual: p.jual, harga: p.harga })),
+      hargaJangkar: bt?.lastPrice ?? null,
+      dislokasiPct: dislokasi,
+    });
+  } catch { kotor = null; /* lapisan kotor gagal — diakui, denyut berikutnya mencoba */ }
+  // RACUN — sumber yang tercemar temuan kotor kehilangan kekuatan suaranya di dewan
+  const kesaksian = kotor?.racunKesaksian.length
+    ? kesaksianMentah.map((k) => {
+      const rac = kotor?.racunKesaksian.find((r) => r.dari === k.dari);
+      return rac
+        ? { ...k, kekuatan: Math.round(k.kekuatan * (1 - rac.potongan) * 10) / 10, cara: `${k.cara} — KEPERCAYAAN DIPOTONG ${(rac.potongan * 100).toFixed(0)}% (lapisan kotor: ${rac.alasan})` }
+        : k;
+    })
+    : kesaksianMentah;
+  if (kesaksian.some((k) => k.cara.includes('KEPERCAYAAN DIPOTONG'))) {
+    bahan.kesaksian = kesaksian; // dewan menerima versi terpotong, bukan mentah
+  }
   // ===== RUH: bentrokan validasi silang =====
   const bentrokan = hitungBentrokan(bahan, supply);
+  // temuan kotor paling berat masuk bentrokan — data rapi yang diragukan TIDAK ditelan
+  if (kotor?.temuan.length) {
+    const terberat = [...kotor.temuan].sort((a, b) => b.kecurigaan - a.kecurigaan).slice(0, 2);
+    for (const t of terberat) {
+      bentrokan.push({
+        topik: `KOTORAN:${t.jenis}`, sumber: [t.venue, 'matriks-kotor'],
+        selisihPct: null,
+        putusan: `${t.bukti.join(' · ')} — racun: ${t.racun}. Kecurigaan ${(t.kecurigaan * 100).toFixed(0)}% (statistik berbukti, bukan vonis identitas — label dompet on-chain tetap buta)`,
+      });
+    }
+  }
   const matriks = bangunMatriks({ cg: !!cg, cmc: !!cmc, ds: !!ds, gt: !!gt });
   const catatanJujur: string[] = [];
   if (cmc?.unlock.berikutnya) {
@@ -513,6 +562,7 @@ export async function getSumberData(): Promise<SumberData> {
     catatanJujur.push('jadwal unlock belum terbaca kali ini — cliff & vesting tetap risiko yang tidak boleh dilupakan');
   }
   if (dislokasi !== null) catatanJujur.push(`dislokasi harga lintas venue ${dislokasi.toFixed(2)}% (termahal vs termurah) — venue dengan harga tertinggi memancing jual, terendah memancing beli; arah biasanya ditentukan venue bervolume terbesar (${venueMemimpin ?? '—'})`);
+  if (kotor) catatanJujur.push(`LAPISAN KOTOR (skor ${kotor.skor}/100): ${kotor.temuan.length} aliran silang terbaca (wash-churn/spoofing/pindah-kandang/harga-ditali) — sumber tercemar dipotong kepercayaannya SEBELUM masuk dewan; data yang "terlihat logis" justru diuji lebih dulu`);
   catatanJujur.push('titik buta yang diakui: distribusi holder on-chain (Etherscan Base), label dompet (Arkham/Nansen), graf dompet (Bubblemaps), dan pasar OTC — semua butuh kunci berbayar / tanpa sumber publik');
   const denyut = [
     bangunDenyut(store, 'bybit', 'Bybit v5 (venue eksekusi)'),
@@ -536,6 +586,7 @@ export async function getSumberData(): Promise<SumberData> {
     hargaBybit: bt?.lastPrice ?? null,
     ubah24jBybit: bt?.perubahan24jPct ?? null,
     denyut, suara, kesaksian, bentrokan,
+    kotor,
     votoMasukVonis: { aktif: kesaksian.length > 0, teks: kesaksian.length ? `kesaksian ${kesaksian.length} sumber hidup dikirim ke dewan bukti AR-E9 arahVonis (bobot 0.08) — sumber ikut memutuskan, bukan pajangan` : 'tidak ada sumber bersuara kali ini — dewan arah berjalan dari candle saja' },
   };
   cache = { at: Date.now(), data };

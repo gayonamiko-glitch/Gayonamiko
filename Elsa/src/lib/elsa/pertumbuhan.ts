@@ -50,6 +50,18 @@ function tulis(fp: string, v: unknown): void {
 
 export type Dimensi = { id: string; label: string; nilai: number; bukti: string };
 export type Direktif = { id: string; label: string; mengapa: string; ukur: string; potensiPp: number };
+// V2 — KESADARAN TUMBUH SEHAT (keluhan pemilik: "tab Pertumbuhan pure
+// formalitas… tidak memiliki 'kesadaran pertumbuhan yang sehat'; harusnya bisa
+// membedakan pertumbuhan ORGANIK (dari edge yang benar) dengan pertumbuhan
+// PAKSA (overleverage, FOMO, atau sekadar beruntung)") — tiap dimensi yang
+// naik DIADILI: apakah naiknya didukung bukti edge, atau dipinjam dari
+// keberuntungan/leverage/suntikan baru/menumpuk mentah.
+export type VerdictDimensi = 'ORGANIK' | 'PAKSA' | 'UNTUNG' | 'MENTAH' | 'MUNDUR' | 'STAGNAN';
+export type Kesadaran = {
+  verdict: 'ORGANIK' | 'SEMU' | 'PAKSA' | 'CAMPUR';
+  pengakuan: string;
+  perDimensi: { id: string; label: string; verdict: VerdictDimensi; alasan: string }[];
+};
 export type Snapshot = {
   at: string;
   detakKe: number;
@@ -59,11 +71,102 @@ export type Snapshot = {
   naik: string[]; // yang tumbuh sejak snapshot lalu
   turun: string[]; // yang memundur — diakui terbuka
   direktif: Direktif[];
+  kesadaran: Kesadaran; // V2 — beda tumbuh organik vs paksa/untung
   cerita: string;
 };
-export type NeuronPertumbuhan = { v: 1; detakKe: number; atTerakhir: string | null; terkini: Snapshot | null };
+export type NeuronPertumbuhan = { v: 1; detakKe: number; atTerakhir: string | null; terkini: Snapshot | null; rawsLalu?: Raws };
 
 function bacaToko(): Rec | null { return baca<Rec>('/home/z/my-project/db/elsa/toko.json'); }
+
+// raw evidence untuk audit kesadaran (angka mentah, bukan skor)
+type Raws = { pnlPct: number; ekuitas: number; setoran: number; topupKe: number; adaPosisi: boolean; nRencana: number; menang: number; eks: number; nPelajaranKasus: number; nKirim: number };
+function raws(): Raws {
+  const dom = baca<Rec>('/home/z/my-project/db/elsa/dompet.json');
+  const ek = n(dom?.saldo) ?? 0;
+  const setoran = n(dom?.totalSetoran) ?? 1000;
+  const toko = bacaToko();
+  const buku = xs(toko?.bukuCuan) ?? [];
+  const nonBatal = buku.map(r).filter((x): x is Rec => !!x && s(x.hasil) !== 'BATAL');
+  const menang = nonBatal.filter((x) => (n(x.netPct) ?? 0) > 0).length;
+  const kasus = baca<Rec>('/home/z/my-project/db/elsa/kasus/kasus.json');
+  const nPelajaran = ((xs(kasus?.kasus) ?? []).map(r).reduce((acc, k) => acc + (xs(k?.pelajaran)?.length ?? 0), 0)) || 0;
+  const bus = baca<Rec>('/home/z/my-project/db/elsa/persilangan/bus.json');
+  const nKirim = ((xs(bus?.ronde) ?? []).map(r).reduce((acc, x) => acc + (xs(x?.kirim)?.length ?? 0), 0)) || 0;
+  return {
+    pnlPct: ((ek - setoran) / Math.max(setoran, 1)) * 100,
+    ekuitas: ek, setoran, topupKe: n(dom?.topupKe) ?? 1,
+    adaPosisi: !!dom?.posisi,
+    nRencana: nonBatal.length, menang, eks: nonBatal.length ? nonBatal.reduce((acc, x) => acc + (n(x.netPct) ?? 0), 0) / nonBatal.length : 0,
+    nPelajaranKasus: nPelajaran, nKirim,
+  };
+}
+
+// KESADARAN TUMBUH SEHAT — dimensi yang naik diadili: organik atau dipinjam?
+function auditKesadaran(
+  dim: Dimensi[], delta: { id: string; label: string; pp: number }[],
+  raw: Raws, lama: Snapshot | null, lamaRaw: Raws | null,
+): Kesadaran {
+  const perDimensi: Kesadaran['perDimensi'] = [];
+  const naik = new Map(delta.filter((d) => d.pp > 0.001).map((d) => [d.id, d.pp]));
+  const turun = new Map(delta.filter((d) => d.pp < -0.001).map((d) => [d.id, d.pp]));
+  const d = (id: string) => naik.get(id) ?? 0;
+  // LABA — dimensi paling sering bohong: naik tapi dari mana?
+  if (naik.has('laba')) {
+    const adaEdge = (naik.has('akurasi') && (naik.get('akurasi') ?? 0) > 0) || (naik.has('ekspektansi') && (naik.get('ekspektansi') ?? 0) > 0);
+    const edgeTurun = (turun.has('akurasi') || turun.has('ekspektansi'));
+    const suntikanBaru = lamaRaw && raw.topupKe > lamaRaw.topupKe;
+    if (suntikanBaru && raw.pnlPct - (lamaRaw?.pnlPct ?? raw.pnlPct) <= 1) {
+      perDimensi.push({ id: 'laba', label: 'Laba modal hidup', verdict: 'PAKSA', alasan: `laba naik +${d('laba').toFixed(1)}pp TAPI setoran ikut naik (top-up ke-${raw.topupKe}) — ini pertumbuhan dari SUNTIKAN, bukan dari edge; akun hidup di angka karena ditambal, bukan karena benar` });
+    } else if (edgeTurun || !adaEdge) {
+      perDimensi.push({ id: 'laba', label: 'Laba modal hidup', verdict: 'UNTUNG', alasan: `laba naik +${d('laba').toFixed(1)}pp sementara akurasi/ekspektansi TIDAK naik${edgeTurun ? ' (bahkan turun)' : ''} — dipinjam dari keberuntungan; bila keberuntungan meminta utang dibayar, laba tinggal cerita. Ini pembenaran akun "hidup secara angka, sekarat secara sistem" yang tab ini wajib bisikkan` });
+    } else if (raw.nRencana < 8) {
+      perDimensi.push({ id: 'laba', label: 'Laba modal hidup', verdict: 'MENTAH', alasan: `hanya ${raw.nRencana} rencana diadili (n<8) — statistik belum berhak disebut tumbuh; angka bisa ke mana pun dengan sampel setipis ini` });
+    } else {
+      perDimensi.push({ id: 'laba', label: 'Laba modal hidup', verdict: 'ORGANIK', alasan: `laba naik bersama akurasi/ekspektansi naik pada ${raw.nRencana} rencana — edge dan laba bergerak bersama, ini tumbuh yang sehat` });
+    }
+  }
+  // AKURASI — naiknya karena benar atau karena diangkat angkanya?
+  if (naik.has('akurasi') && raw.nRencana < 8) {
+    perDimensi.push({ id: 'akurasi', label: 'Akurasi rencana', verdict: 'MENTAH', alasan: `akurasi naik pada sampel ${raw.nRencana} rencana (n<8) — belum layak dipuji; tumbuh paksa bila dipamerkan` });
+  }
+  // INGATAN — menumpuk mentah atau menjadi pola?
+  if (naik.has('ingatan')) {
+    const pelajaranStagnan = lamaRaw !== null && raw.nPelajaranKasus <= lamaRaw.nPelajaranKasus;
+    if (pelajaranStagnan) {
+      perDimensi.push({ id: 'ingatan', label: 'Ingatan & neuron hidup', verdict: 'MENTAH', alasan: `ingatan naik +${d('ingatan').toFixed(1)}pp TAPI pelajaran kasus tidak bertambah (${raw.nPelajaranKasus} pola) — hanya MENUMPUK episode mentah; ingatan yang menumpuk bukan kepahaman, ia berat dibawa dan tidak dipakai saat keputusan` });
+    } else {
+      perDimensi.push({ id: 'ingatan', label: 'Ingatan & neuron hidup', verdict: 'ORGANIK', alasan: `ingatan naik dan pelajaran kasus bertambah (${raw.nPelajaranKasus} pola, ${raw.nKirim} kiriman) — episode dikompresi jadi pola yang bisa dipakai` });
+    }
+  }
+  // UJIAN — naik karena belajar atau karena soal diulang?
+  if (naik.has('ujian-100') && !naik.has('ujian-mandiri') && !naik.has('akurasi')) {
+    perDimensi.push({ id: 'ujian-100', label: 'Ujian ELSA 100', verdict: 'MENTAH', alasan: 'ujian 100 naik tanpa akurasi rencana/ujian mandiri ikut naik — lulus ujian kertas, medan belum membayar bukti' });
+  }
+  // dimensi turun dinyatakan apa adanya
+  for (const [id] of turun) {
+    const dm = dim.find((x) => x.id === id);
+    if (dm && !perDimensi.some((x) => x.id === id)) perDimensi.push({ id, label: dm.label, verdict: 'MUNDUR', alasan: `memundur ${turun.get(id)?.toFixed(2)}pp — diakui, bukan disembunyikan; pertumbuhan yang sehat tidak takut angka merah` });
+  }
+  // verdict utama AGI
+  const inti = ['akurasi', 'ekspektansi', 'ujian-mandiri'];
+  const intiNaik = inti.filter((id) => naik.has(id)).length;
+  const intiTurun = inti.filter((id) => turun.has(id)).length;
+  const adaPaksa = perDimensi.some((x) => x.verdict === 'PAKSA' || x.verdict === 'UNTUNG');
+  const adaMentah = perDimensi.some((x) => x.verdict === 'MENTAH');
+  let verdict: Kesadaran['verdict'];
+  if (intiNaik >= 2 && !adaPaksa) verdict = 'ORGANIK';
+  else if (adaPaksa && intiNaik === 0) verdict = 'SEMU';
+  else if (adaPaksa) verdict = 'PAKSA';
+  else verdict = 'CAMPUR';
+  const pengakuan = verdict === 'ORGANIK'
+    ? `tumbuh ORGANIK: inti keputusan (${intiNaik}/3 dimensi) naik bersama — edge yang benar yang membuahkan angka${adaMentah ? ', dengan catatan jujur: sebagian masih mentah (sampel kecil) — jangan dipamer sebelum matang' : ''}`
+    : verdict === 'SEMU'
+      ? `tumbuh SEMU dinyatakan TERBUKA: angka AGI naik dari dimensi pajangan (laba/ingatan), sementara inti keputusan (akurasi/ekspektansi/ujian mandiri) ${intiTurun > 0 ? `justru turun ${intiTurun} dimensi` : 'tidak bergerak'} — tab ini MENOLAK jadi pembenaran akun yang "hidup di angka, sekarat di sistem"; yang tumbuh malam ini adalah panggung, bukan otak`
+      : verdict === 'PAKSA'
+        ? `tumbuhan PAKSA terdeteksi: sebagian naik datang dari ${perDimensi.find((x) => x.verdict === 'PAKSA') ? 'suntikan/top-up atau keberuntungan' : 'bukti yang tak mengikuti'} — overleverage/FOMO menyamar jadi pertumbuhan; dipaksa sehat membutuhkan edge, bukan penambalan modal`
+        : `tumbuhan CAMPUR: ${intiNaik} inti naik, ${intiTurun} inti turun${adaMentah ? ', sebagian masih mentah' : ''} — tidak boleh dipuji penuh, tidak boleh dibuang; yang penting ARUSNYA diawali dari mana`;
+  return { verdict, pengakuan, perDimensi };
+}
 
 function ukur(): { dimensi: Dimensi[]; agi: number; buktiLain: Record<string, number> } {
   const dim: Dimensi[] = [];
@@ -193,8 +296,12 @@ export async function denyutPertumbuhan(): Promise<Snapshot | null> {
   if (berjalan) return null;
   berjalan = true;
   try {
-    const lama = baca<NeuronPertumbuhan>(FILE_NEURON)?.terkini ?? null;
+    const lamaNeuron = baca<NeuronPertumbuhan>(FILE_NEURON);
+    const lama = lamaNeuron?.terkini ?? null;
     const { dimensi, agi } = ukur();
+    const raw = raws();
+    // raws denyut LALU (tersimpan di neuron) — deteksi suntikan & pelajaran-stagnan lintas denyut
+    const lamaRaw: Raws | null = lamaNeuron?.rawsLalu ?? null;
     const delta = lama
       ? dimensi.map((d) => {
         const l = lama.dimensi.find((x) => x.id === d.id);
@@ -204,23 +311,24 @@ export async function denyutPertumbuhan(): Promise<Snapshot | null> {
     const naik = delta.filter((d) => d.pp > 0.001).map((d) => `${d.label} +${d.pp.toFixed(2)} pp`);
     const turun = delta.filter((d) => d.pp < -0.001).map((d) => `${d.label} ${d.pp.toFixed(2)} pp`);
     const direktif = direktifDari(dimensi, lama);
+    const kesadaran = auditKesadaran(dimensi, delta, raw, lama, lamaRaw);
     const cerita = lama
-      ? `denyut ke-${(baca<NeuronPertumbuhan>(FILE_NEURON)?.detakKe ?? 0) + 1}: AGI ${(lama.agi).toFixed(2)}% → ${agi.toFixed(2)}% (${agi >= lama.agi ? 'TUMBUH' : 'MEMUNDUR — diakui, bukan disembunyikan'}) · naik: ${naik.join(', ') || '—'} · turun: ${turun.join(', ') || '—'} · direktif teratas: ${direktif[0]?.label ?? '—'}`
-      : `snapshot pertama otak pertumbuhan: AGI ${agi.toFixed(2)}% dari ${dimensi.length} dimensi berbobot — dari sinilah tumbuhnya diukur`;
+      ? `denyut ke-${(baca<NeuronPertumbuhan>(FILE_NEURON)?.detakKe ?? 0) + 1}: AGI ${(lama.agi).toFixed(2)}% → ${agi.toFixed(2)}% (${agi >= lama.agi ? 'TUMBUH' : 'MEMUNDUR — diakui, bukan disembunyikan'}) · naik: ${naik.join(', ') || '—'} · turun: ${turun.join(', ') || '—'} · direktif teratas: ${direktif[0]?.label ?? '—'} · KESADARAN: ${kesadaran.verdict} — ${kesadaran.pengakuan}`
+      : `snapshot pertama otak pertumbuhan: AGI ${agi.toFixed(2)}% dari ${dimensi.length} dimensi berbobot — dari sinilah tumbuhnya diukur · KESADARAN: ${kesadaran.verdict} — ${kesadaran.pengakuan}`;
     const snap: Snapshot = {
       at: new Date().toISOString(),
       detakKe: (baca<NeuronPertumbuhan>(FILE_NEURON)?.detakKe ?? 0) + 1,
-      agi, dimensi, delta, naik, turun, direktif, cerita,
+      agi, dimensi, delta, naik, turun, direktif, kesadaran, cerita,
     };
-    const neuron: NeuronPertumbuhan = { v: 1, detakKe: snap.detakKe, atTerakhir: snap.at, terkini: snap };
+    const neuron: NeuronPertumbuhan = { v: 1, detakKe: snap.detakKe, atTerakhir: snap.at, terkini: snap, rawsLalu: raw };
     tulis(FILE_NEURON, neuron);
     const riwayat = baca<Snapshot[]>(FILE_RIWAYAT) ?? [];
     riwayat.unshift(snap);
     tulis(FILE_RIWAYAT, riwayat.slice(0, CAP_RIWAYAT));
     catatOtonomi({
       mesin: 'PERTUMBUHAN', pemicu: 'JANTUNG', mandiri: true,
-      hasil: `snapshot ke-${snap.detakKe}: AGI ${agi.toFixed(2)}% (${agi >= (lama?.agi ?? agi) ? 'tumbuh/stabil' : 'memundur'}) — ${naik.length} naik, ${turun.length} turun`,
-      bukti: `${dimensi.map((d) => `${d.id} ${(d.nilai * 100).toFixed(0)}%`).join(' · ')}`,
+      hasil: `snapshot ke-${snap.detakKe}: AGI ${agi.toFixed(2)}% (${agi >= (lama?.agi ?? agi) ? 'tumbuh/stabil' : 'memundur'}) — ${naik.length} naik, ${turun.length} turun · kesadaran ${kesadaran.verdict}`,
+      bukti: `${dimensi.map((d) => `${d.id} ${(d.nilai * 100).toFixed(0)}%`).join(' · ')}${kesadaran.verdict !== 'ORGANIK' ? ` · pengakuan: ${kesadaran.pengakuan.slice(0, 90)}` : ''}`,
     });
     return snap;
   } finally {

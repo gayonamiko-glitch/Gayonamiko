@@ -28,6 +28,15 @@ const CAP_RIWAYAT = 60;
 
 export type BriefingBaris = { bagian: string; teks: string };
 export type SikapGuru = 'SEPAKAT' | 'MELAWAN' | 'BERBEDA-PENDAPAT-SEBAGIAN' | 'BUTUH-BUKTI';
+// V2 — LUKA SESI LALU (keluhan pemilik: "Briefing Guru terlalu umum dan 'baik
+// hati'. Seharusnya setiap briefing selalu menyakitkan sedikit: menunjuk
+// LANGSUNG kesalahan berpikir yang baru saja terjadi di sesi sebelumnya, bukan
+// hanya memberi motivasi atau ringkasan market. Guru yang hidup harus berani
+// membuat muridnya tidak nyaman dulu, baru kemudian membangun ulang") — tiap
+// denyut briefing memadankan briefing lama dengan apa yang BENAR-BENAR terjadi:
+// saran lama diadili harga, sikap guru sendiri diadili (ego guru ikut dirusak
+// bila salah), trade dompet yang kalah didiagnosis kesalahan berpikirnya.
+export type LukaSesi = { judul: string; kesalahan: string; bukti: string; koreksi: string };
 export type Briefing = {
   at: string;
   hari: string;
@@ -37,6 +46,8 @@ export type Briefing = {
   alasanSikap: string;
   baris: BriefingBaris[];
   perintah: string;
+  luka: LukaSesi[]; // V2 — luka sesi lalu (menyakitkan, berbukti)
+  harga: number | null; // jangkar adu luka vs harga kini
   sumber: string[];
 };
 
@@ -72,6 +83,111 @@ function bacaGuruPemahaman(): { teks: string; umurMenit: number } | null {
   } catch { return null; }
 }
 
+// ---------------- LUKA SESI LALU — guru mengadili sesi sebelumnya ----------------
+// Semua dari bukti NYATA: briefing lama (perintah/sikap/keyakinan), harga hidup
+// kini, buku dompet (TUTUP sejak briefing lama). Tidak ada motivasi kosong.
+function galiLukaSesi(
+  lama: Briefing | null,
+  hargaKini: number | null,
+  arahKini: string,
+  keyakinanKini: number | null,
+): LukaSesi[] {
+  const luka: LukaSesi[] = [];
+  if (!lama) return luka;
+  const pct = lama.harga && hargaKini ? (hargaKini / lama.harga - 1) * 100 : null;
+  const pctT = pct === null ? '—' : `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+  // 1) saran lama diadili harga — guru tidak boleh lolos dari saran buruknya sendiri
+  const saranBuy = lama.perintah.includes('BUY');
+  const saranSell = lama.perintah.includes('SELL') || lama.perintah.includes('JAGA POSISI: SHORT') || lama.perintah.includes('SHORT');
+  if (pct !== null && saranBuy && pct <= -1.2) {
+    luka.push({
+      judul: `saran sesi lalu BERADA DI SISI YANG KENA: briefing ${new Date(lama.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })} bicara ${lama.perintah.slice(0, 44)}… — harga bergerak ${pctT} sejak itu`,
+      kesalahan: 'kesalahan berpikir: keyakinan diperlakukan sebagai kepastian — guru berdiri di belakang arah tanpa menuntut bukti tahan-arah (velocity/absorpsi) diperiksa dulu',
+      bukti: `harga sesi lalu $${lama.harga?.toFixed(6) ?? '—'} → kini $${hargaKini?.toFixed(6) ?? '—'} (${pctT})`,
+      koreksi: 'mulai sesi ini: keyakinan <65% WAJIB disertai garis SL rencana yang terbaca sebelum guru berkomentar; guru menyakitkan dulu, membangun kemudian',
+    });
+  } else if (pct !== null && saranSell && pct >= 1.2) {
+    luka.push({
+      judul: `saran sesi lalu BERADA DI SISI YANG KENA: briefing lalu memihak turunnya — harga justru ${pctT} sejak itu`,
+      kesalahan: 'kesalahan berpikir: melawan gelombang squeeze dengan keyakinan rendah tetap dinyatakan tegas — guru tak melihat bensin penutupan short yang sedang kering',
+      bukti: `harga sesi lalu $${lama.harga?.toFixed(6) ?? '—'} → kini $${hargaKini?.toFixed(6) ?? '—'} (${pctT})`,
+      koreksi: 'mulai sesi ini: melawan gelombang hanya boleh dibicarakan bila OI turun + kerumunan sisi sesak berkurang — bukan dari perasaan',
+    });
+  }
+  // 2) ego guru sendiri ikut diadili — guru yang MELAWAN dan ternyata salah
+  if (lama.sikap === 'MELAWAN' && pct !== null) {
+    melawanBuyDanNaik: {
+      if (lama.alasanSikap.includes('JEBAKAN') || lama.alasanSikap.includes('DISTRIBUSI')) {
+        if (pct >= 1.2) {
+          luka.push({
+            judul: `EGO GURU IKUT DIADILI: guru MELAWAN otak (menuduh ${lama.alasanSikap.slice(0, 40)}…) — harga justru naik ${pctT}`,
+            kesalahan: 'kesalahan berpikir guru sendiri: tuduhan jebakan dipakai tanpa menunggu konfirmasi distribusi (volume jual nyata + dinding ASK patah) — melawan penting, melawan tanpa bukti cukup = bumerang',
+            bukti: `sikap lama: MELAWAN — ${lama.alasanSikap.slice(0, 80)} · harga kini ${pctT}`,
+            koreksi: 'guru TETAP berhak melawan sesi berikutnya bila bukti sama — tapi wajib menunggu satu bukti patah (dinding/OI) sebelum menuduh; ego guru bukan hukum',
+          });
+          break melawanBuyDanNaik;
+        }
+      }
+      if (lama.alasanSikap.includes('squeeze') || lama.alasanSikap.includes('likuidasi')) {
+        if (pct <= -1.2) {
+          luka.push({
+            judul: `EGO GURU IKUT DIADILI: guru melawan SELL (menuduh squeeze aktif) — harga justru turun ${pctT}`,
+            kesalahan: 'kesalahan berpikir guru sendiri: label "squeeze" dipakai dari satu skor — padahal squeeze butuh bensin (kerumunan sesak + OI turun) yang belum cukup',
+            bukti: `sikap lama: MELAWAN — ${lama.alasanSikap.slice(0, 80)} · harga kini ${pctT}`,
+            koreksi: 'guru menuntut bensin nyata sebelum melawan: kerumunan sesak ≥58% DAN OI turun 2 jam — tanpa itu, sikap kembali BUTUH-BUKTI',
+          });
+        }
+      }
+    }
+  }
+  // 3) arah otak balik arah tanpa guru menahannya — perubahan arah tanpa bukti baru
+  const arahLama = (lama.baris.find((b) => b.bagian === 'VONIS OTAK & SIKAP GURU')?.teks ?? '').slice(0, 6);
+  const otakLama = arahLama.startsWith('otak:') ? arahLama.slice(6).trim().split(' ')[0] : null;
+  if (otakLama && (otakLama === 'BUY' || otakLama === 'SELL') && arahKini === (otakLama === 'BUY' ? 'SELL' : 'BUY')) {
+    luka.push({
+      judul: `OTAK BALIK ARAH SEJAK SESI LALU: ${otakLama} → ${arahKini} — guru sebelumnya tidak menuntut daftar bukti yang MENGGUGAT arah lama`,
+      kesalahan: 'kesalahan berpikir: perubahan arah diterima seperti cuaca — padahal ganti arah = dua komisi + dua biaya psikologis; harus selalu ada nama bukti barunya',
+      bukti: `sesi lalu otak: ${otakLama} (keyakinan ${(lama.judul.match(/\d+%/) ?? ['—'])[0]}) · sesi ini: ${arahKini} (keyakinan ${keyakinanKini ?? '—'}%)`,
+      koreksi: 'mulai sesi ini: setiap ganti arah wajib menyebut SATU bukti baru yang menggugat (dinding patah/ignisi melawan/unlock didekat) — tanpa itu, dianggap serakah atas dua sisi',
+    });
+  }
+  // 4) dompet kalah sejak briefing lama — didiagnosis kesalahan berpikirnya, bukan diberi hiburan
+  try {
+    const dom = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/dompet.json', 'utf8')) as { buku?: { at?: string; jenis?: string; arah?: string; netPct?: number; alasan?: string }[] };
+    const sejak = dom.buku?.filter((b) => b.jenis === 'TUTUP' && b.at && b.at > lama.at) ?? [];
+    const kalah = sejak.filter((b) => (b.netPct ?? 0) < 0);
+    if (kalah.length) {
+      const arahKalah = kalah.map((b) => b.arah ?? '—');
+      const duaSama = arahKalah.length >= 2 && arahKalah.every((a) => a === arahKalah[0]);
+      const jualKepanikan = kalah.some((b) => (b.alasan ?? '').toLowerCase().includes('squeeze'));
+      luka.push({
+        judul: `DOMPET MENANGGUNG LUKA BUKAN SESI INI: ${kalah.length} tutup kalah sejak briefing lalu (${kalah.map((b) => `${b.arah} ${(b.netPct ?? 0).toFixed(2)}%`).join(', ')})`,
+        kesalahan: duaSama
+          ? `kesalahan berpikir: kalah BERUNTUN arah ${arahKalah[0]} dan tetap kembali dengan pola sama — bila medan terbukti menolak arah itu dua kali, masuk lagi disebut FOMO balas dendam, bukan disiplin`
+          : jualKepanikan
+            ? 'kesalahan berpikir: keluar karena ketakutan squeeze, bukan karena garis SL tercapai — ketakutan menggantikan garis; inilah cara pasar memungut biaya dari penakut'
+            : 'kesalahan berpikir: masuk pada keyakinan yang belum diuji guard paling ketat — guard yang manis pada sinyal lemah adalah akar rugi berulang',
+        bukti: kalah.map((b) => `${b.at?.slice(11, 19) ?? '—'} UTC ${b.arah} ${(b.netPct ?? 0).toFixed(2)}% — ${(b.alasan ?? '').slice(0, 70)}…`).join(' · '),
+        koreksi: duaSama
+          ? 'koreksi: arah yang kalah 2x beruntun WAJIB menunggu keyakinan +8pp di atas rata kalahnya sebelum boleh dipasang lagi'
+          : jualKepanikan
+            ? 'koreksi: keluar HANYA dari garis (TP/SL) atau dari dua bukti berlawanan — ketakutan tidak duduk di kursi keputusan'
+            : 'koreksi: sebelum entry berikutnya, guard paling ketat dari audit selaras dijalankan dulu — lebih baik lewat pedang daripada lewat luka',
+      });
+    }
+  } catch { /* dompet tak terbaca — luka ini menyusul */ }
+  // 5) tidak ada luka = TIDAK berhak nyaman — kelemahan terlemah tetap ditunjuk
+  if (!luka.length) {
+    luka.push({
+      judul: 'tidak ada luka baru sejak briefing lalu — DAN INI BUKAN PUNGAN',
+      kesalahan: 'kesalahan berpikir yang paling berbahaya saat sedang untung: menikmati angka tanpa memeriksa dari mana angkanya datang (organik atau pinjaman keberuntungan)',
+      bukti: `harga sejak briefing lalu ${pct === null ? 'tak terbaca' : pctT} · tidak ada tutup kalah di dompet dalam jendela ini`,
+      koreksi: 'koreksi sesi ini: baca KESADARAN di tab Pertumbuhan — bila verdict-nya bukan ORGANIK, angka yang naik itu utang yang belum jatuh tempo',
+    });
+  }
+  return luka;
+}
+
 // ---------------- satu denyut briefing ----------------
 let berlagar = false;
 export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
@@ -86,6 +202,18 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
     const kasusArr = xs(p.kasus) ?? [], pert = r(p.pertumbuhan);
     const baris: BriefingBaris[] = [];
 
+    // 0) LUKA SESI LALU — selalu pertama, sebelum ada yang menyenangkan:
+    // guru mengadili saran/sikap/arahnya sendiri di sesi lalu dan dompet yang
+    // kalah — "setiap briefing harus menyakitkan sedikit" (perintah pemilik).
+    const hargaKini = n(meta?.harga);
+    const arahKini = s(pil?.arah) ?? '—';
+    const keyakinanKini = n(pil?.keyakinan);
+    const luka = galiLukaSesi(lama, hargaKini, arahKini, keyakinanKini);
+    baris.push({
+      bagian: 'LUKA SESI LALU (guru mengadili sesi sebelumnya — ini bagian menyakitkan)',
+      teks: luka.map((l) => `\u2022 ${l.judul}. Kesalahan: ${l.kesalahan}. Bukti: ${l.bukti}. Koreksi: ${l.koreksi}`).join('\n  '),
+    });
+
     // 1) MEDAN ELSA
     const harga = n(meta?.harga), c24 = n(meta?.perubahan24j);
     const rezim = s(meta?.rezimKet) ?? (r(meta?.rezim) ? s(r(meta?.rezim)?.ket) : null) ?? '—';
@@ -95,8 +223,8 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
     });
 
     // 2) VONIS OTAK + SIKAP GURU (dihitung dari konflik data nyata)
-    const arah = s(pil?.arah) ?? '—';
-    const key = n(pil?.keyakinan);
+    const arah = arahKini;
+    const key = keyakinanKini;
     const guard = s(pil?.guard) ?? '—';
     const garis = r(pil?.garis);
     const vonisModal = s(modal?.vonis);
@@ -130,16 +258,21 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
       teks: `otak: ${arah} (keyakinan ${key ?? '—'}%, guard ${guard}) ${garisTeks}. SIKAP GURU: ${sikap} — ${alasan.join(' · ')}.`,
     });
 
-    // 3) RADAR (paus + ignisi — mata anti-kecolongan)
+    // 3) RADAR (paus + ignisi + PREDATOR — mata anti-kecolongan + hidung naluri)
     const jejak = r(paus?.jejak), net = r(paus?.net);
     const negaraIg = s(ignisi?.negara) ?? '—', arahIg = s(ignisi?.arah) ?? '—', keyIg = n(ignisi?.keyakinan);
     const lapisIg = n(ignisi?.nLapisanAktif);
+    const prd = r(paus?.predator);
+    const rekamPrd = r(prd?.rekam);
+    const prdTeks = prd
+      ? `naluri predator: fase ${s(prd.fase) ?? '—'} · bau ${n(prd.bau) ?? 0}/100 ${s(prd.arah) ?? '—'} (sergap ${n(rekamPrd?.nTepat) ?? 0}T/${n(rekamPrd?.nGagal) ?? 0}G)${s(prd.fase) === 'SERGAP' || s(prd.fase) === 'MENGEJAR' ? ' — pergerakan besar sedang DIBENTUK, pedang searah dipelihara, pedang melawan dipegang' : ''}`
+      : 'predator belum bernapas denyut ini';
     const pausTeks = jejak
       ? `${n(jejak.cetakanPausJumlah) ?? 0} cetakan paus (≈$${((n(jejak.cetakanPausUsd) ?? 0) / 1000).toFixed(0)}rb) · penempatan ${s(net?.sisiPenempatan) ?? '—'} · net spot ${((n(net?.netSpotUsd) ?? 0) / 1000).toFixed(1)}rb`
       : 'radar paus belum terbaca denyut ini';
     baris.push({
-      bagian: 'RADAR ELSA (PAUS + IGNISI)',
-      teks: `${pausTeks}. Radar ignisi: ${negaraIg} arah ${arahIg} (keyakinan ${keyIg ?? 0}%, ${lapisIg ?? 0}/8 lapisan)${negaraIg !== 'TENANG' && negaraIg !== '—' ? ' — pedang melawan radar DIRAMPAS, gelombang searah DIPELIHARA (hukum luka 03:00)' : ' — pasar tenang, pedang bebas dari hukuman radar'}.`,
+      bagian: 'RADAR ELSA (PAUS + IGNISI + PREDATOR)',
+      teks: `${pausTeks}. ${prdTeks}. Radar ignisi: ${negaraIg} arah ${arahIg} (keyakinan ${keyIg ?? 0}%, ${lapisIg ?? 0}/8 lapisan)${negaraIg !== 'TENANG' && negaraIg !== '—' ? ' — pedang melawan radar DIRAMPAS, gelombang searah DIPELIHARA (hukum luka 03:00)' : ' — pasar tenang, pedang bebas dari hukuman radar'}.`,
     });
 
     // 4) MODAL HIDUP (dompet $1000)
@@ -161,11 +294,19 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
         : 'belum ada berkas kasus — otak kasus menyapu ledakan ELSA tiap 10 menit.',
     });
 
-    // 6) PERTUMBUHAN OTAK
+    // 6) PERTUMBUHAN OTAK (+ KESADARAN TUMBUH SEHAT — organik vs paksa)
     const kurikulum0 = r((xs(pert?.kurikulum) ?? [])[0]);
+    // kesadaran dibaca LANGSUNG dari otak pertumbuhan (neuron.json) — payload
+    // arena memakai AGI lama; kesadaran hidup di denyut pertumbuhan sendiri
+    const kesadaran = (() => {
+      try {
+        const nr = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/pertumbuhan/neuron.json', 'utf8')) as { terkini?: { kesadaran?: { verdict?: string; pengakuan?: string } } };
+        return nr.terkini?.kesadaran ?? null;
+      } catch { return null; }
+    })();
     baris.push({
       bagian: 'PERTUMBUHAN OTAK',
-      teks: `ujian ELSA 100: ${s(ujianElsa?.status) ?? '—'} (lulus ${n(r(ujianElsa?.metrik)?.lulus) ?? 0}/100, pelajaran ${n(r(ujianElsa?.metrik)?.pelajaranJumlah) ?? 0} tertanam) · AGI ${n(pert?.agiPct) ?? '—'}% (P ${n(pert?.P) ?? '—'} · G ${n(pert?.G) ?? '—'} · A ${n(pert?.A) ?? '—'}) · kurikulum teratas: ${s(kurikulum0?.label) ?? '—'} (+${n(kurikulum0?.dAgiPp) ?? '—'} pp potensi).`,
+      teks: `ujian ELSA 100: ${s(ujianElsa?.status) ?? '—'} (lulus ${n(r(ujianElsa?.metrik)?.lulus) ?? 0}/100, pelajaran ${n(r(ujianElsa?.metrik)?.pelajaranJumlah) ?? 0} tertanam) · AGI ${n(pert?.agiPct) ?? '—'}% (P ${n(pert?.P) ?? '—'} · G ${n(pert?.G) ?? '—'} · A ${n(pert?.A) ?? '—'}) · kurikulum teratas: ${s(kurikulum0?.label) ?? '—'} (+${n(kurikulum0?.dAgiPp) ?? '—'} pp potensi)${kesadaran ? ` · KESADARAN TUMBUH: ${s(kesadaran.verdict) ?? '—'} — ${(s(kesadaran.pengakuan) ?? '').slice(0, 140)}` : ''}.`,
     });
 
     // 7) GURU MANDIRI (pemahaman LLM terbaru)
@@ -188,12 +329,14 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
       at: new Date().toISOString(),
       hari: s(meta?.hari) ?? new Date().toISOString().slice(0, 10),
       fokus: 'ELSA/USDT',
-      judul: `Briefing ELSA — ${arah} ${key ?? '—'}% · sikap guru ${sikap}`,
+      judul: `Briefing ELSA — ${arah} ${key ?? '—'}% · sikap guru ${sikap} · luka sesi lalu ${luka.length}`,
       sikap,
       alasanSikap: alasan.join(' · '),
       baris,
       perintah,
-      sumber: ['ARENA ELSA', 'RADAR PAUS+IGNISI', 'DOMPET HIDUP', 'OTAK KASUS', 'UJIAN ELSA 100', 'GURU MANDIRI'],
+      luka,
+      harga: hargaKini,
+      sumber: ['ARENA ELSA', 'RADAR PAUS+IGNISI+PREDATOR', 'DOMPET HIDUP', 'OTAK KASUS', 'UJIAN ELSA 100', 'GURU MANDIRI'],
     };
     tulisJson(FILE_TERKINI, briefing);
     const riwayat = bacaJson<Briefing[]>(FILE_RIWAYAT, []);
@@ -201,8 +344,8 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
     tulisJson(FILE_RIWAYAT, riwayat.slice(0, CAP_RIWAYAT));
     catatOtonomi({
       mesin: 'BRIEFING', pemicu: paksa ? 'PEMILIK' : 'JANTUNG', mandiri: !paksa,
-      hasil: `briefing ELSA ditulis — ${briefing.judul}`,
-      bukti: `${baris.length} bagian · sikap ${sikap}: ${briefing.alasanSikap.slice(0, 120)}`,
+      hasil: `briefing ELSA ditulis — ${briefing.judul} · ${luka.length} luka sesi lalu ditunjuk langsung`,
+      bukti: `${baris.length} bagian · sikap ${sikap}: ${briefing.alasanSikap.slice(0, 110)} · luka teratas: ${luka[0]?.judul.slice(0, 80) ?? '—'}`,
     });
     return briefing;
   } catch {

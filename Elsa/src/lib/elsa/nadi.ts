@@ -86,6 +86,9 @@ const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey:
   { id: 'persilangan', nama: 'Bus Persilangan', file: 'elsa/persilangan/bus.json', jeda: 20, detakKey: 'denyutKe', atKey: 'atTerakhir' },
   { id: 'briefing', nama: 'Briefing Guru', file: 'elsa/briefing/terkini.json', jeda: 25, detakKey: null, atKey: 'at' },
   { id: 'pertumbuhan', nama: 'Otak Pertumbuhan', file: 'elsa/pertumbuhan/neuron.json', jeda: 20, detakKey: 'detakKe', atKey: 'atTerakhir' },
+  // V7 — naluri predator radar paus + lapisan kotor matriks sumber (amigdala baru)
+  { id: 'paus-predator', nama: 'Naluri Predator Radar Paus', file: 'elsa/paus/predator.json', jeda: 6, detakKey: 'denyutKe', atKey: 'at' },
+  { id: 'sumber-kotor', nama: 'Lapisan Kotor Matriks Sumber', file: 'elsa/sumber_kotor.json', jeda: 10, detakKey: 'denyutKe', atKey: 'at' },
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
@@ -114,6 +117,8 @@ const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/dompet-jantung/neuron.json', makan: 'Neuron dompet (pelajaran tutup)' },
   { file: 'elsa/ujian-mandiri/denyut.json', makan: 'Jantung ujian mandiri' },
   { file: 'elsa/sumber_denyut.json', makan: 'Denyut matriks sumber' },
+  { file: 'elsa/paus/predator.json', makan: 'Naluri predator · Dewan AR-E10 · Briefing' },
+  { file: 'elsa/sumber_kotor.json', makan: 'Lapisan kotor · Dewan AR-E9 (racun kesaksian)' },
 ];
 
 function ambilPath(a: Record<string, unknown>, path: string): unknown {

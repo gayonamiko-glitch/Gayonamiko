@@ -43,8 +43,10 @@
 // ============================================================
 import fs from 'fs';
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
+import { denyutPredator, type PredatorData } from './paus-predator';
 
 export type { PausJiwa } from './paus-jiwa';
+export type { PredatorData } from './paus-predator';
 
 const BYBIT = 'https://api.bybit.com/v5/market';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -147,6 +149,7 @@ export type PausData = {
   auditDana: AuditDana[];
   jejak: { cetakanPausJumlah: number; cetakanPausUsd: number; netSpotUsd: number; takerFutures24jUsd: number; liq24j: { longUsd: number; shortUsd: number } };
   senyap: SenyapData; // V4 — lapisan deteksi paus masuk tanpa diketahui
+  predator?: PredatorData | null; // V5 — NALURI PREDATOR: pergerakan besar sedang DIBENTUK (bau/fase/sergap)
   vonis: string[];
   jujur: string[];
 };
@@ -814,6 +817,43 @@ export async function getPausData(): Promise<PausData> {
   } catch (e) {
     console.error('[RADAR-PAUS] denyutPaus gagal:', e instanceof Error ? e.message : e);
     data.jiwa = null;
+  }
+  // V5 — NALURI PREDATOR (keluhan pemilik: "radar paus jiwanya mati total —
+  // harusnya mendeteksi pergerakan besar yang SEDANG MEMBENTUK, mencium bau
+  // akumulasi/distribusi yang masih gelap, punya naluri predator, bukan papan
+  // informasi dingin"): hidung mengendus arus gelap (senyap/dinding-bait/
+  // penempatan net/funding-vs-kerumunan) tiap denyut, bau mengendap & menguap
+  // seperti bau hewan, fase DUDUK→MENCium→MENGEJAR→SERGAP→BAU_HILANG, tiap
+  // sergap DIADILI harga hidup dan rekam jejaknya mengubah ambang sergap
+  // sendiri. Kesaksiannya masuk kursi AR-E10 bersama jiwa — pergerakan yang
+  // sedang dibentuk ikut memutuskan SEBELUM terlalu jelas.
+  try {
+    const dMundur24j = (() => {
+      try {
+        const st = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/paus/neuron.json', 'utf8')) as { dindingAktif?: { status?: string; selesaiAt?: string }[]; dindingSelesai?: { status?: string; selesaiAt?: string }[] };
+        const batas = Date.now() - 24 * 3_600_000;
+        const n = [...(st.dindingAktif ?? []), ...(st.dindingSelesai ?? [])]
+          .filter((d) => d.status === 'MUNDUR' && (!d.selesaiAt || Date.parse(d.selesaiAt) >= batas)).length;
+        return n;
+      } catch { return 0; }
+    })();
+    const predator = await denyutPredator({
+      harga, senyapSkor: senyap.skor,
+      senyapTemuan: senyap.temuan.map((t) => ({ jenis: t.jenis, arah: t.arah, kekuatan: t.kekuatan, judul: t.judul, usd: t.usd })),
+      netSpotUsd, longBaruUsd, shortBaruUsd, sisiPenempatan,
+      fundingPct: Math.round(funding * 1e6) / 1e4,
+      kerumunanLongPct: kerumunan.akunLongPct,
+      dindingMundur24j: dMundur24j, cetakanPausUsd,
+    });
+    data.predator = predator;
+    // kesaksian predator masuk dewan (duduk di kursi AR-E10 bersama jiwa)
+    if (data.jiwa && predator.kesaksian.length) data.jiwa.kesaksian = [...data.jiwa.kesaksian, ...predator.kesaksian];
+    if (predator.fase === 'SERGAP' || predator.fase === 'MENGEJAR') {
+      vonis.push(`NALURI PREDATOR (${predator.fase}, bau ${predator.bau}/100 ${predator.arah}): ${predator.mangsa ?? '—'}${predator.sergapPlan ? ` · sergap: zona ${predator.sergapPlan.zona}, pemicu: ${predator.sergapPlan.pemicu}` : ''} · rekam ${predator.rekam.nTepat}T/${predator.rekam.nGagal}G (${(predator.rekam.akurasi * 100).toFixed(0)}%)`);
+    }
+  } catch (e) {
+    console.error('[RADAR-PAUS] predator gagal:', e instanceof Error ? e.message : e);
+    data.predator = null;
   }
   cachePaus = { at: Date.now(), data };
   return data;
