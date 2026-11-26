@@ -12,6 +12,7 @@
 // Sumber data live: Gate.io contract_stats + candlesticks ELSA_USDT.
 // ============================================================
 import fs from 'fs';
+import { adiliVonisAliran, catatVonisAliran, koreksiKeyakinanAliran, perbaruiProfilJam, bacaPaham } from './paham';
 
 const DIR_MODEL = '/home/z/my-project/db/aliran';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -180,6 +181,10 @@ export type AliranData = {
   };
   hukum: { nama: string; n: number; rate: number; ket: string }[];
   catatanJujur: string[];
+  paham: {
+    nVonis: number; diadili: number; benarArah: number | null; benarKorban: number | null; benarKorbanN: number;
+    koreksiDasar: string | null; catatan: string[];
+  };
 };
 export async function getAliranData(): Promise<AliranData> {
   const { model, laporan, hukum } = muatPaket();
@@ -207,6 +212,20 @@ export async function getAliranData(): Promise<AliranData> {
   const thrAlarm = absK[Math.floor(absK.length * 0.88)] ?? 1;
   const alarm = Math.abs(sK) >= thrAlarm;
   const alarmLevel = alarm ? (Math.abs(sK) >= absK[Math.floor(absK.length * 0.96)] ? 'EKSTREM' : 'AKTIF') : 'bisa-diam';
+
+  // OTAK PAHAM — amigdala yang menyala (keluhan pemilik 2026-11-26: "tab aliran
+  // & ujian 500 masih tak miliki neuron… dia tidak benar-benar pahami koin yang
+  // dituju — bisa jadi tumor"). Kini: vonis lama diadili candle+likuidasi nyata
+  // ELSA dulu, lalu vonis kini dicatat ke rekam jejak — tidak ada vonis dibuang.
+  adiliVonisAliran(bars);
+  const mom24Reg = bars[i - 24].c > 0 ? b.c / bars[i - 24].c - 1 : 0;
+  const atrWin: number[] = [];
+  for (let k = 24; k < n; k += 8) { const q = bars[k]; atrWin.push((q.h - q.l) / Math.max(q.c, 1e-9)); }
+  const atrNow = rata([0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const q = bars[Math.max(0, i - k)]; return (q.h - q.l) / Math.max(q.c, 1e-9); }));
+  const atrS = [...atrWin].sort((p, q) => p - q);
+  const medianAtr = atrS.length ? atrS[Math.floor((atrS.length - 1) / 2)] : atrNow;
+  const regime = `${mom24Reg >= 0.01 ? 'TREN_NAIK' : mom24Reg <= -0.01 ? 'TREN_TURUN' : 'DATAR'}|${atrNow >= medianAtr * 1.5 ? 'VOL_TINGGI' : 'VOL_RENDAH'}`;
+  catatVonisAliran({ at: new Date().toISOString(), barT: b.t, arah, korban, alarm, alarmLevel, harga: b.c, skorArah: Math.round(sA * 100) / 100, skorKorban: Math.round(sK * 100) / 100, regime });
   // likuidasi 6j & 24j terakhir
   let lLiq = 0, sLiq = 0, lLiq24 = 0, sLiq24 = 0;
   for (let k = Math.max(0, i - 5); k <= i; k++) { lLiq += bars[k].liqLong; sLiq += bars[k].liqShort; }
@@ -220,6 +239,7 @@ export async function getAliranData(): Promise<AliranData> {
   if (hukumRujuk.length === 0 && dominan === 'SHORT') { const h = hukum.find((h) => h.nama.startsWith('banjir likuidasi SHORT')); if (h) hukumRujuk.push({ nama: h.nama, rate: h.rate, n: h.n }); }
   if (hukumRujuk.length === 0 && dominan === 'LONG') { const h = hukum.find((h) => h.nama.startsWith('banjir likuidasi LONG')); if (h) hukumRujuk.push({ nama: h.nama, rate: h.rate, n: h.n }); }
 
+  // NOTE: likuidasi 24j (lLiq24/sLiq24) dihitung di bawah sebelum dipakai profil jam
   const alasan: string[] = [];
   const totU = b.longU + b.shortU;
   const ls4 = bars[i - 4].longU + bars[i - 4].shortU;
@@ -235,12 +255,20 @@ export async function getAliranData(): Promise<AliranData> {
   else alasan.push(`MODEL KASKADE: tanpa sisi yang menonjol — pasar bisa diam (skor ${sK.toFixed(2)})`);
   alasan.push(`MODEL ARAH: ${arah} (skor ${sA.toFixed(2)} — teruji sentuh-pertama hanya ~51% buta; pakai sebagai bias, bukan kepastian)`);
 
+  // profil jam otak paham — dari stats jam yang sudah dihitung di atas
+  perbaruiProfilJam({ nJam: n, funding: bars.map((x) => x.funding), liq24jLongUsd: lLiq24, liq24jShortUsd: sLiq24, jamNaik: bars.filter((x) => x.c > x.o).length });
+
   const uj = laporan as { kalib?: { sentuh?: { acc: number }; korban?: { acc: number }; nKor?: number }; ronde?: { ronde: number; sentuh: number; tutup: number; korban: number; nKor: number; alarmRate: number; alarmPresisi: number; alarmArah: number; nKask?: number }[]; rerata?: { sentuh: number; korban: number; alarmArah: number; alarmPresisi: number }; elsaButa?: { sentuh: number; korban: number; nKor: number }; walkforwardElsa?: { sentuh: number; korban: number; nKor: number; alarmPresisi: number; alarmArah: number } };
   const rondeOk = (uj.ronde ?? []).filter((r) => r.nKor > 0);
+  // koreksi keyakinan dari neuron paham — pengalaman ELSA sendiri mengalir balik
+  const koreksi = koreksiKeyakinanAliran();
+  const pahamData = bacaPaham();
+  if (koreksi) alasan.push(`NEURON PAHAM: ${koreksi.dasar}`);
+  alasan.push(`NEURON PAHAM: rekam jejak ELSA — ${pahamData.rekam.diadili}/${pahamData.rekam.nVonis} vonis diadili candle+likuidasi nyata${pahamData.rekam.benarArah !== null ? ` · arah benar ${(pahamData.rekam.benarArah * 100).toFixed(0)}%` : ''}${pahamData.rekam.benarKorban !== null ? ` · sisi korban benar ${(pahamData.rekam.benarKorban * 100).toFixed(0)}% (${pahamData.rekam.benarKorbanN} kasus ber-sisi)` : ''} · regime vonis kini: ${regime}`);
   const catatanJujur = [
     'Ujian buta (soal segar yang belum pernah dilihat model, 10 ronde × 500 soal): rerata tersaji di scoreboard — angka TIDAK dipoles.',
     'Protokol tutup-vs-tutup GAGAL (36-40%) — dicatat sebagai pelajaran, tidak dipakai vonis.',
-    'Kekuatan sejati formula: SISI KASKADE (66-71% buta di koin pelajaran) + HUKUM KASUS (banjir → arah 73-75%, n≈1200 episode) + ARAH PASCA-ALARM (82-92%).',
+    `TUMOR DIBEDAH (keluhan pemilik): model dasar memang dilatih koin lama EVAA/PIEVERSE/AGT sebagai guru masa lalu — tapi lapisan hidup OTAK PAHAM kini menguasai ELSA sendiri: ${pahamData.rekam.diadili} vonis sudah diadili candle+likuidasi nyata ELSA, kepahaman per regime medan tumbuh tiap denyut, dan koreksinya menempel pada keyakinan di atas.`,
     'Di luar episode kaskade, arah 6 jam mikro-koin sebagian besar noise — formula menolak mengklaim bisa membaca yang tidak bisa dibaca.',
   ];
   return {
@@ -264,7 +292,7 @@ export async function getAliranData(): Promise<AliranData> {
       alarm, alarmLevel,
       hukumRujuk,
       alasan,
-      keyakinan: Math.round(Math.abs(pA - 0.5) * 200),
+      keyakinan: Math.max(0, Math.min(100, Math.round(Math.abs(pA - 0.5) * 200) + (koreksi?.delta ?? 0))),
     },
     ujian: {
       kalibrasi: { sentuh: uj.kalib?.sentuh?.acc ?? 0, korban: uj.kalib?.korban?.acc ?? 0, nKor: uj.kalib?.nKor ?? 0 },
@@ -285,6 +313,11 @@ export async function getAliranData(): Promise<AliranData> {
     },
     hukum,
     catatanJujur,
+    paham: {
+      nVonis: pahamData.rekam.nVonis, diadili: pahamData.rekam.diadili,
+      benarArah: pahamData.rekam.benarArah, benarKorban: pahamData.rekam.benarKorban, benarKorbanN: pahamData.rekam.benarKorbanN,
+      koreksiDasar: koreksi?.dasar ?? null, catatan: pahamData.catatan,
+    },
   };
 }
 // pembantu kecil

@@ -8,6 +8,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DOCTRINE } from '@/lib/elsa/doctrine-data';
 import type { AliranData } from '@/lib/elsa/aliran';
+import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -61,6 +62,7 @@ type Payload = Record<string, unknown> & {
   chart?: { t: string; o: number; h: number; l: number; c: number; v: number }[];
   modal?: { vonis: string; skor: number; drivePct: number; driveLabel: string; squeezeSkor: number; squeezeAktif: boolean; whaleBias: string; perpNet: number; spotNet: number; basisPct: number; ket: string; at: string; orangLong: number | null; orangShort: number | null; orangRasioLong: number | null; whaleTopKlasifikasi: string; whaleTopCara: string; dTopLong: number | null; dTopShort: number | null; akumulasiKlasifikasi: string; akumulasiSkor: number; sidikJumlah: number; leverageDominan: { long: number | null; short: number | null; dominanTier: number; nKaskade: number }; sensus: { venuePerp: number; venueSpot: number; totalOiUsd: number | null; totalVolUsd: number | null; estUniverseAkun: number | null; akunGateHold: number | null }; portalTurun: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number } | null; portalNaik: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number } | null } | null;
   aliran?: AliranData | null;
+  paham?: PahamData | null;
   sumber?: SumberData | null;
   paus?: PausData | null;
   petaWaktu?: PetaWaktuData | null;
@@ -1439,7 +1441,7 @@ export default function HalamanArena() {
                   <p className="text-sm text-neutral-300">Otak aliran menyaring derivatif ELSA (Gate.io: orang, whale, OI, likuidasi)…</p>
                 </div>
               )}
-              {tab === 'aliran' && data.aliran && <TabAliran a={data.aliran} />}
+              {tab === 'aliran' && data.aliran && <TabAliran a={data.aliran} paham={data.paham ?? null} />}
 
               {/* ============ TAB: RADAR PAUS ============ */}
               {tab === 'paus' && !data.paus && (
@@ -1458,7 +1460,7 @@ export default function HalamanArena() {
               {tab === 'sumber' && data.sumber && <TabSumber s={data.sumber} />}
 
               {/* ============ TAB: UJIAN MANDIRI — organ hidup berdenyut ============ */}
-              {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} />}
+              {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} paham={data.paham ?? null} />}
 
               {/* ============ TAB: UJIAN ELSA 100 — dari kemunculan hingga kini ============ */}
               {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />}
@@ -2431,9 +2433,9 @@ const pemicuTone = (p: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' 
 // candle baru/domino), dan SETIAP nyala — termasuk cek "belum perlu refusi" —
 // tertulis di buku ini. Kalau jantung mati, papan ini JUJUR membeku dan
 // kesaksian jantung (d.ujianDenyut.atTerakhir) memperlihatkan umurnya.
-const MESIN_LABEL: Record<string, string> = { JANTUNG: 'jantung denyut', UJIAN100: 'ujian ELSA 100', UPGRADE: 'upgrade neuron' };
+const MESIN_LABEL: Record<string, string> = { JANTUNG: 'jantung denyut', UJIAN100: 'ujian ELSA 100', UPGRADE: 'upgrade neuron', PAHAM: 'neuron paham' };
 const mesinTone = (m: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' =>
-  m === 'UJIAN100' ? 'amber' : m === 'UPGRADE' ? 'ungu' : m === 'JANTUNG' ? 'hijau' : 'netral';
+  m === 'UJIAN100' ? 'amber' : m === 'UPGRADE' ? 'ungu' : m === 'PAHAM' ? 'hijau' : m === 'JANTUNG' ? 'hijau' : 'netral';
 
 function PapanOtonomi({ otonomi, denyut }: { otonomi: OtonomiData | null; denyut: DenyutData | null }) {
   const r = otonomi?.ringkas;
@@ -2514,7 +2516,7 @@ function PapanOtonomi({ otonomi, denyut }: { otonomi: OtonomiData | null; denyut
   );
 }
 
-function TabUjianMandiri({ u, denyut }: { u: NonNullable<Payload['ujian']>; denyut: DenyutData | null }) {
+function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']>; denyut: DenyutData | null; paham: PahamData | null }) {
   const [saring, setSaring] = useState<'SEMUA' | 'BENAR' | 'MELESET'>('SEMUA');
   const [detakSemua, setDetakSemua] = useState<Detak[]>([]);
   const [sesiSemua, setSesiSemua] = useState<SesiUjian[]>([]);
@@ -2579,6 +2581,9 @@ function TabUjianMandiri({ u, denyut }: { u: NonNullable<Payload['ujian']>; deny
           {(denyut?.catatan ?? []).map((c, i) => <li key={i}>· {c}</li>)}
         </ul>
       </Kartu>
+
+      {/* ===== OTAK PAHAM — neuron kepahaman ELSA dari setiap hari diadili ===== */}
+      <PapanPaham p={paham} tab="ujian" />
 
       <Kartu>
         <JudulKecil>ujian mandiri walk-forward — otak dibekukan di tiap titik riwayat ELSA nyata</JudulKecil>
@@ -3190,7 +3195,160 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaD
   );
 }
 
-function TabAliran({ a }: { a: AliranData }) {
+// ============================================================
+// OTAK PAHAM — papan neuron pemahaman koin ELSA (keluhan pemilik
+// 2026-11-26: "tab aliran & ujian 500 dan ujian mandiri masih tak
+// miliki neuron — seakan amigdala yang gak aktif; dia tidak
+// benar-benar pahami pasar koin yang ditentukan, harusnya kuasai;
+// bisa jadi tumor kalau tidak diarahkan ke koin yang dituju").
+// Papan ini menampilkan NYATA: rekam jejak vonis yang diadili
+// candle+likuidasi ELSA, kepahaman per regime medan yang ditambang
+// tiap denyut, profil medan koin yang diukur dari data ELSA sendiri,
+// dan pelajaran hidup yang mengalir balik ke keyakinan.
+// ============================================================
+function PapanPaham({ p, tab }: { p: PahamData | null; tab: 'aliran' | 'ujian' }) {
+  if (!p) {
+    return (
+      <Kartu>
+        <JudulKecil warna="text-lime-300">otak paham ELSA — neuron pemahaman koin</JudulKecil>
+        <p className="text-sm text-neutral-400">neuron paham belum terbaca pada payload ini — denyut jantung berikutnya menghidupkannya sendiri (tanpa tombol, tanpa menunggu halaman dibuka).</p>
+      </Kartu>
+    );
+  }
+  const r = p.rekam;
+  const ph = p.profil.harian;
+  const pj = p.profil.jam;
+  const arahTone = (h: string | null): 'hijau' | 'merah' | 'netral' => h === 'BENAR' ? 'hijau' : h === 'SALAH' ? 'merah' : 'netral';
+  return (
+    <Kartu className="border-lime-400/30">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <JudulKecil warna="text-lime-300">otak paham ELSA — neuron pemahaman koin (amigdala yang menyala)</JudulKecil>
+        <Badge tone="hijau">denyut ke-{p.denyutKe}</Badge>
+        <Badge tone="netral">{r.nVonis} vonis dicatat</Badge>
+        <Badge tone={r.diadili > 0 ? 'ungu' : 'netral'}>{r.diadili} diadili candle+likuidasi nyata</Badge>
+        {r.benarArah !== null && <Badge tone={r.benarArah >= 0.55 ? 'hijau' : r.benarArah >= 0.45 ? 'amber' : 'merah'}>arah benar {(r.benarArah * 100).toFixed(0)}%</Badge>}
+        {r.benarKorban !== null && <Badge tone={r.benarKorban >= 0.55 ? 'hijau' : r.benarKorban >= 0.45 ? 'amber' : 'merah'}>korban benar {(r.benarKorban * 100).toFixed(0)}% (n={r.benarKorbanN})</Badge>}
+        <Badge tone="netral">{p.regime.length} regime medan dipetakan</Badge>
+        <Badge tone="amber">{p.pelajaran.length} pelajaran hidup</Badge>
+      </div>
+      <p className="mb-2 text-[12px] leading-snug text-neutral-300">
+        {tab === 'aliran'
+          ? <>Tab ini dulu cuma model statis warisan koin lama (EVAA · PIEVERSE · AGT) — tiap vonis dihitung lalu <b>dibuang tanpa dicek candle nyata</b>: amigdala mati, koin yang dituju tak pernah dikuasai, dan itu <b>tumor</b> bagi sistem. Kini neuron paham mencatat setiap vonis, mengadilinya 6 jam kemudian dengan candle + likuidasi NYATA ELSA, dan rekam jejaknya <b>mengoreksi keyakinan vonis berikutnya</b> — pengalaman koin ini sendiri yang bicara, bukan warisan koin lama.</>
+          : <>Ujian mandiri dulu hanya mengadili hari dan mencatatnya — <b>tidak ada kepahaman yang tertambang</b>, jadi ia punya ingatan tapi tak punya neuron. Kini setiap denyut jantung menambang seluruh hari yang diadili menjadi <b>kepahaman per regime medan ELSA</b> (momentum × volatilitas, diukur dari candle ELSA sendiri) + profil medan koin + pelajaran yang tampil di sini dan mengalir balik ke keyakinan aliran.</>}
+      </p>
+      <ul className="mb-3 space-y-1 text-[11.5px] text-neutral-400">
+        {p.catatan.map((s, i) => <li key={i}>· {s}</li>)}
+      </ul>
+
+      {/* rekam jejak inti */}
+      <div className="grid gap-2 text-center sm:grid-cols-4">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-xl font-black text-lime-300">{r.diadili}/{r.nVonis}</div><div className="text-[11px] text-neutral-400">vonis diadili / dicatat — tidak ada vonis dibuang</div></div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className={`text-xl font-black ${r.benarArah === null ? 'text-neutral-500' : r.benarArah >= 0.55 ? 'text-emerald-300' : 'text-amber-300'}`}>{r.benarArah === null ? '—' : `${(r.benarArah * 100).toFixed(0)}%`}</div><div className="text-[11px] text-neutral-400">arah 6 jam benar (diadili candle nyata ELSA)</div></div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className={`text-xl font-black ${r.benarKorban === null ? 'text-neutral-500' : r.benarKorban >= 0.55 ? 'text-emerald-300' : 'text-amber-300'}`}>{r.benarKorban === null ? '—' : `${(r.benarKorban * 100).toFixed(0)}%`}</div><div className="text-[11px] text-neutral-400">sisi korban benar (diadili likuidasi nyata, n={r.benarKorbanN})</div></div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-xl font-black text-violet-300">{p.regime.length}</div><div className="text-[11px] text-neutral-400">regime medan ELSA dipetakan dari hari diadili</div></div>
+      </div>
+
+      {/* profil medan — pengukuran koin yang dituju */}
+      <div className="mt-3 grid gap-3 lg:grid-cols-2">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+          <div className="text-[10px] uppercase tracking-widest text-neutral-500">profil medan ELSA — harian (diukur, bukan klaim)</div>
+          {ph.at ? (
+            <ul className="mt-1 space-y-0.5 text-[12px] text-neutral-300">
+              <li>· {ph.nHari} hari memori tumbuh — median geseran harian <b>{ph.medianPct?.toFixed(1)}%</b>, p90 <b>{ph.p90Pct?.toFixed(1)}%</b></li>
+              <li>· hari naik <b>{ph.naikPct?.toFixed(0)}%</b> vs hari turun <b>{ph.turunPct?.toFixed(0)}%</b> — dua pedang selalu bergarap, tidak ada hari yang diam selamanya</li>
+              <li>· hari terburuk <b className="text-rose-300">{ph.terburuk?.hari} ({ph.terburuk?.pct}%)</b> · hari terbaik <b className="text-emerald-300">{ph.terbaik?.hari} ({ph.terbaik?.pct}%)</b></li>
+              <li className="text-[10.5px] text-neutral-500">{ph.metode}</li>
+            </ul>
+          ) : <p className="mt-1 text-[12px] text-neutral-500">belum diukur — denyut jantung berikutnya mengukur dari candle ELSA sendiri</p>}
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+          <div className="text-[10px] uppercase tracking-widest text-neutral-500">profil medan ELSA — jam kontrak (Gate.io, diukur)</div>
+          {pj.at ? (
+            <ul className="mt-1 space-y-0.5 text-[12px] text-neutral-300">
+              <li>· {pj.nJam} jam tutup terakhir — jam naik <b>{pj.jamNaikPct?.toFixed(0)}%</b></li>
+              <li>· funding median <b>{pj.fundingMedian !== null ? `${(pj.fundingMedian * 100).toFixed(4)}%` : '—'}</b> · jam funding negatif <b>{pj.fundingNegatifPct?.toFixed(0)}%</b> (bensin squeeze)</li>
+              <li>· likuidasi 24j terakhir: long <b className="text-rose-300">${pj.liq24jLongUsd?.toLocaleString('id-ID')}</b> vs short <b className="text-emerald-300">${pj.liq24jShortUsd?.toLocaleString('id-ID')}</b></li>
+              <li className="text-[10.5px] text-neutral-500">{pj.metode}</li>
+            </ul>
+          ) : <p className="mt-1 text-[12px] text-neutral-500">belum diukur — bernapasnya otak aliran (tiap denyut 30 menit) akan mengukurnya</p>}
+        </div>
+      </div>
+
+      {/* rekam jejak vonis terakhir */}
+      {r.terakhir.length > 0 ? (
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[680px] text-left text-[12px]">
+            <thead className="text-neutral-400"><tr><th className="py-1">waktu vonis</th><th>arah</th><th>korban</th><th>alarm</th><th>harga</th><th>regime medan</th><th>adil arah</th><th>adil korban</th><th>net 6j</th></tr></thead>
+            <tbody>
+              {r.terakhir.map((v, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="py-1 text-neutral-400">{new Date(v.at).toLocaleString('id-ID', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
+                  <td className={v.arah === 'NAIK' ? 'text-emerald-300' : 'text-rose-300'}>{v.arah}</td>
+                  <td className={v.korban === 'SHORT' ? 'text-emerald-300' : v.korban === 'LONG' ? 'text-rose-300' : 'text-neutral-500'}>{v.korban ?? '—'}</td>
+                  <td className="text-neutral-400">{v.alarmLevel}</td>
+                  <td className="text-neutral-300">${fmtHarga(v.harga)}</td>
+                  <td className="text-neutral-500">{v.regime}</td>
+                  <td><Badge tone={arahTone(v.hasilArah)}>{v.hasilArah ?? 'menunggu medan'}</Badge></td>
+                  <td><Badge tone={arahTone(v.hasilKorban === 'BENAR' ? 'BENAR' : v.hasilKorban === 'SALAH' ? 'SALAH' : null)}>{v.hasilKorban ?? 'menunggu'}</Badge></td>
+                  <td className={v.net6jPct === null ? 'text-neutral-500' : v.net6jPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{v.net6jPct === null ? '—' : `${v.net6jPct >= 0 ? '+' : ''}${v.net6jPct.toFixed(1)}%`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p className="mt-3 text-[12px] text-neutral-500">Belum ada vonis yang diadili — candle + likuidasi nyata mulai menghakimi 6 jam setelah vonis pertama dicatat. Papan ini terisi sendiri tiap denyut, tanpa tombol.</p>
+      )}
+
+      {/* kepahaman per regime */}
+      {p.regime.length > 0 && (
+        <div className="mt-3">
+          <JudulKecil warna="text-violet-300">kepahaman per regime medan — di medan mana formula sehat / rapuh di ELSA</JudulKecil>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left text-[12px]">
+              <thead className="text-neutral-400"><tr><th className="py-1">regime (momentum sebelumnya × volatilitas)</th><th>n hari diadili</th><th>vonis benar</th><th>net rerata</th><th>bacaan</th></tr></thead>
+              <tbody>
+                {p.regime.map((g, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="py-1 text-neutral-200">{g.kunci}</td>
+                    <td className="text-neutral-400">{g.n}</td>
+                    <td className={g.rate >= 0.6 ? 'text-emerald-300' : g.rate >= 0.4 ? 'text-amber-300' : 'text-rose-300'}>{(g.rate * 100).toFixed(0)}%</td>
+                    <td className={g.netPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{g.netPct >= 0 ? '+' : ''}{g.netPct.toFixed(1)}%</td>
+                    <td className="text-neutral-500">{g.n < 4 ? 'sampel menunggu medan bicara' : g.rate >= 0.67 ? 'tanah sehat — kepastian boleh berdiri tegak' : g.rate <= 0.34 ? 'titik rapuh — keyakinan besar dijaga curiga' : 'medan campuran'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* pelajaran hidup */}
+      {p.pelajaran.length > 0 && (
+        <div className="mt-3">
+          <JudulKecil warna="text-amber-300">pelajaran hidup — kepahaman tertambang yang mengalir balik</JudulKecil>
+          <div className="mt-1 space-y-1.5">
+            {p.pelajaran.map((l, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[12px]">
+                <span className="text-neutral-200">{l.teks}</span>
+                <div className="text-[10.5px] text-neutral-500">{new Date(l.at).toLocaleString('id-ID')} · asal {l.asal} · {l.bukti}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* kalibrasi balik */}
+      {r.koreksi && (
+        <p className="mt-3 rounded-lg border border-lime-400/30 bg-lime-500/5 p-2 text-[12px] text-lime-200">
+          EFEK DOMINO TERUKUR: {r.koreksi.dasar}
+        </p>
+      )}
+    </Kartu>
+  );
+}
+
+function TabAliran({ a, paham }: { a: AliranData; paham: PahamData | null }) {
   const pL = a.orang.total > 0 ? (a.orang.long / a.orang.total) * 100 : 50;
   const pS = 100 - pL;
   const totTop = a.whaleTop.topLong + a.whaleTop.topShort;
@@ -3301,6 +3459,9 @@ function TabAliran({ a }: { a: AliranData }) {
         </Kartu>
       </div>
 
+      {/* ===== OTAK PAHAM — neuron pemahaman koin (jawaban keluhan "tak punya neuron, tak kuasai koin yang dituju") ===== */}
+      <PapanPaham p={paham} tab="aliran" />
+
       {/* ===== hukum kasus penuh ===== */}
       <Kartu>
         <JudulKecil>hukum kasus lengkap — apa yang benar-benar bisa dibaca dari derivatif</JudulKecil>
@@ -3325,8 +3486,9 @@ function TabAliran({ a }: { a: AliranData }) {
       {/* ===== scoreboard ujian 500 ===== */}
       <Kartu className="border-amber-400/30">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <JudulKecil warna="text-amber-300">scoreboard ujian 500-soal — dilatih dari tragedi EVAA · PIEVERSE · AGT</JudulKecil>
+          <JudulKecil warna="text-amber-300">scoreboard ujian 500-soal — guru masa lalu: tragedi EVAA · PIEVERSE · AGT (warisan statis)</JudulKecil>
           <Badge tone="amber">{totalSoal.toLocaleString('id-ID')} soal nyata dinilai</Badge>
+          <Badge tone="hijau">lapisan hidup ELSA: rekam jejak vonis diadili di papan otak paham di atas</Badge>
         </div>
         <div className="grid gap-2 text-center sm:grid-cols-4">
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className={`text-xl font-black ${a.ujian.rerata.korban >= 0.6 ? 'text-emerald-300' : 'text-amber-300'}`}>{(a.ujian.rerata.korban * 100).toFixed(1)}%</div><div className="text-[11px] text-neutral-400">SISI KASKADE — 10 ronde × 500 soal segar (buta)</div></div>

@@ -32,6 +32,7 @@ import { Candle } from './indicators';
 import { SIMBOL, BTC, getCandles } from './bybit';
 import type { BarisUjianMandiri } from './arena'; // type-only: tanpa sirkul runtime
 import { catatOtonomi } from './otonomi';
+import { belajarDariUjianMandiri, tandaiDenyutPaham } from './paham';
 
 const DIR_DENYUT = '/home/z/my-project/db/elsa/ujian-mandiri';
 const FILE_STATE = `${DIR_DENYUT}/denyut.json`;
@@ -176,6 +177,13 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
     // terus tumbuh), jadi daftar hari diadili mencakup seluruh riwayat
     const cs = await getCandles(SIMBOL, 'D', 400);
     const u = ujianMandiri(cs);
+    // NEURON PAHAM — kepahaman ELSA ditambang dari SEMUA hari yang diadili:
+    // regime medan (momentum × volatilitas dari candle ELSA sendiri) + profil
+    // medan + pelajaran. Ini yang membuat ujian mandiri punya NEURON, bukan
+    // cuma daftar: tiap denyut ia paham koinnya lebih dalam (keluhan pemilik
+    // 2026-11-26: "ujian mandiri masih tak miliki neuron… harusnya kuasai
+    // pahami koin yang dituju"). Gagal tambang tak boleh mematikan jantung.
+    try { belajarDariUjianMandiri(u.semua, cs); } catch { /* tambang berikutnya */ }
     // DAFTAR TUMBUH — semua hari yang pernah diadili disimpan kumplit dan
     // bertambah satu baris setiap hari candle tutup (hukum pemilik: list
     // terpampang kumplit, setiap harinya bertambah — ujian sedang berlangsung)
@@ -231,12 +239,20 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
     st.status = 'AKTIF';
     st.atCek = detak.at;
     tulisUp(FILE_STATE, st);
+    tandaiDenyutPaham(detak.detakKe);
     // DOMINO — tiap denyut penuh juga memperdengarkan ujian ELSA 100 (drill
     // "per 100 terus dilakukan berulang kali") + upgrade bila pelajaran baru
     // lahir. Fire-and-forget: jantung tidak boleh macet menunggu kaki.
     // INILAH PENYALA SAAT INI: ujian & upgrade tidak punya tombol — jantung
     // yang menyalakan keduanya di sini, setiap denyut, tanpa tangan manusia.
     void (async () => {
+      try {
+        // OTAK ALIRAN + PAHAM ikut bernapas tanpa halaman dibuka: vonis baru
+        // dicatat, vonis lama diadili candle+likuidasi nyata ELSA, koreksi
+        // keyakinan diterbitkan (senantiasa di apih, bukan nunggu panel)
+        const { getAliranData } = await import('./aliran');
+        await getAliranData();
+      } catch { /* berlaga berikutnya mencoba lagi */ }
       try {
         const { jalankanUjian } = await import('./ujian');
         await jalankanUjian({ maxRonde: 60, pemicu: 'JANTUNG' });
