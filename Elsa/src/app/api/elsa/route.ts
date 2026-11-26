@@ -69,6 +69,13 @@ export async function POST(req: Request) {
       await dompetReset();
       invalideCachePayload();
     }
+    // JANTUNG DOMPET — perintah pemilik: denyut modal hidup SEKARANG
+    // (kalau modal didiamkan kita tak pernah tahu dimana kecacatan kita)
+    if (body.action === 'dompetDenyutPaksa') {
+      const { denyutDompetPaksa } = await import('@/lib/elsa/dompet-jantung');
+      await denyutDompetPaksa();
+      invalideCachePayload();
+    }
     const payload = await getArenaPayload();
     return NextResponse.json(payload);
   } catch (e) {

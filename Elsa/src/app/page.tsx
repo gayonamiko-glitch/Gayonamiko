@@ -1804,6 +1804,88 @@ function TabDompet({ d, onAksi, berjalan }: { d: DompetData; onAksi: () => void;
         <p className="mt-2 text-[11px] text-neutral-500">Jujur: dana tidak benar-benar masuk pasar — tapi VWAP, slippage, dampak harga-sendiri, fee taker 0.1% & funding diukur dari orderbook/regulasi Bybit yang sebenarnya pada saat eksekusi. Ini yang membuat $1000 tidak terasa kayak angin.</p>
       </Kartu>
 
+      {/* ==== JANTUNG DOMPET — denyut 60 detik: modal yang BERAKTIVITAS ==== */}
+      {d.jantung && (() => {
+        const j = d.jantung;
+        const AKSI_TONE: Record<string, 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral'> = {
+          JAGA: 'netral', TUTUP: 'amber', ADOPSI: 'ungu', BUKA: 'ungu', TUNGGU: 'netral', IDLE: 'netral', 'BERJAGA-JAGA': 'merah',
+        };
+        const STATUS_K: Record<string, 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral'> = {
+          TERBUKA: 'ungu', MENANG: 'hijau', KALAH: 'merah', BATAL: 'netral', MELEWAT: 'netral',
+        };
+        return (
+          <Kartu className={j.aksiTerakhir === 'BERJAGA-JAGA' ? 'border-rose-500/40 bg-rose-500/[0.04]' : ''}>
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-emerald-300">jantung dompet — modal beraktivitas tiap {j.jedaDetik} detik (dulu seakan terhenti; wait adalah kanker)</JudulKecil>
+              <Badge tone={j.status === 'AKTIF' ? 'hijau' : 'amber'}>{j.status} · denyut ke-{j.detakKe}</Badge>
+              <Badge tone={AKSI_TONE[j.aksiTerakhir] ?? 'netral'}>{j.aksiTerakhir}</Badge>
+              {j.atTerakhir && <span className="text-[10px] text-neutral-500">detak terakhir {jam(j.atTerakhir)} UTC · berikutnya {j.atBerikutnya ? jam(j.atBerikutnya) : '—'}</span>}
+              <button onClick={() => aksi('dompetDenyutPaksa')} disabled={busy !== null || berjalan} className="ml-auto rounded-md border border-emerald-400/50 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-40">
+                {busy === 'dompetDenyutPaksa' ? 'berdenyut…' : 'Denyut Sekarang'}
+              </button>
+            </div>
+            <p className="rounded-lg border border-white/10 bg-black/30 p-2 text-[12px] text-neutral-200">{j.aksiTeks}</p>
+            {j.keputusan.length > 0 && (
+              <div className="mt-3">
+                <JudulKecil warna="text-violet-300">pedang yang jantung angkat sendiri (hukum dua pedang — dompet kosong + tanpa rencana arena)</JudulKecil>
+                <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                  {j.keputusan.map((k, i) => (
+                    <div key={i} className="rounded-lg border border-violet-500/30 bg-violet-500/[0.06] p-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone={k.arah === 'BUY' ? 'hijau' : 'merah'}>{k.arah} ALL-IN</Badge>
+                        <Badge tone={STATUS_K[k.status] ?? 'netral'}>{k.status}</Badge>
+                        <span className="text-neutral-400">{k.id} · K {k.K.toFixed(2)} (sebelum neuron {k.KSebelumNeuron.toFixed(2)}) · target/stop ±{k.targetPct}%</span>
+                        {k.netPct !== null && k.netPct !== undefined && <span className={`ml-auto font-mono ${pnlTone(k.netPct)}`}>{k.netPct >= 0 ? '+' : ''}{k.netPct.toFixed(2)}%</span>}
+                      </div>
+                      <p className="mt-1 text-neutral-400">{k.sinyal}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <div className="mt-3 grid gap-3 lg:grid-cols-2">
+              <div>
+                <JudulKecil warna="text-amber-300">diary denyut — tiap aktivitas dicatat (modal didiamkan = kecacatan tak terlihat)</JudulKecil>
+                <div className="max-h-64 space-y-1 overflow-y-auto pr-1">
+                  {j.jurnal.length === 0 && <p className="text-[11px] text-neutral-500">jurnal baru lahir — denyut berikutnya menulis.</p>}
+                  {j.jurnal.map((b, i) => (
+                    <div key={i} className="text-[11px]">
+                      <span className="text-neutral-600">{b.at.slice(5, 16).replace('T', ' ')}</span>{' '}
+                      <Badge tone={AKSI_TONE[b.aksi] ?? 'netral'}>{b.aksi}</Badge>{' '}
+                      <span className="text-neutral-300">{b.teks}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <JudulKecil warna="text-emerald-300">neuron dompet — riwayat eksekusi jadi diskon/dorong keyakinan</JudulKecil>
+                {j.neuron ? (
+                  <div className="space-y-1 text-[11px]">
+                    <p className="text-neutral-300">
+                      win rate keseluruhan <b>{j.neuron.winRate === null ? '—' : `${Math.round(j.neuron.winRate * 100)}%`}</b> ({j.neuron.nTutup} tutup) · fee taker total <b className="text-rose-300">${j.neuron.feeTotal.toFixed(2)}</b> — biaya hidup diukur, bukan dikira
+                    </p>
+                    {Object.entries(j.neuron.perArah).map(([k, v]) => (
+                      <p key={k} className="text-neutral-400">· {k}: {v.n} kali, {Math.round((v.win / Math.max(v.n, 1)) * 100)}% menang, net {v.sumNet >= 0 ? '+' : ''}{v.sumNet}%</p>
+                    ))}
+                    {Object.entries(j.neuron.perSumber).map(([k, v]) => (
+                      <p key={k} className="text-neutral-400">· sumber {k}: {v.n} kali, {Math.round((v.win / Math.max(v.n, 1)) * 100)}% menang, net {v.sumNet >= 0 ? '+' : ''}{v.sumNet}%</p>
+                    ))}
+                    {j.neuron.pelajaran.slice(0, 4).map((p, i) => (
+                      <p key={i} className="text-neutral-500"><span className="text-neutral-600">{p.at.slice(5, 16).replace('T', ' ')}</span> — {p.pelajaran}</p>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-neutral-500">neuron dompet masih kosong — pelajaran lahir dari tutup pertama.</p>
+                )}
+              </div>
+            </div>
+            <ul className="mt-3 space-y-1 text-[11px] text-neutral-500">
+              {j.hukum.map((h, i) => <li key={i}>· {h}</li>)}
+            </ul>
+          </Kartu>
+        );
+      })()}
+
       {/* ==== POSISI AKTIF ==== */}
       {d.posisi ? (
         <Kartu>
@@ -1988,6 +2070,63 @@ function TabPaus({ p }: { p: PausData }) {
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-lg font-black text-neutral-200">{usd(p.pasar.kedalamanBid2pctUsd)} / {usd(p.pasar.kedalamanAsk2pctUsd)}</div><div className="text-[11px] text-neutral-400">kedalaman ±2% (bid / ask) — seminim itu</div></div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-lg font-black text-cyan-300">{p.pasar.fundingPct.toFixed(4)}%</div><div className="text-[11px] text-neutral-400">funding — {p.pasar.sisiBayar}</div></div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-lg font-black text-violet-300">{usd(p.jejak.takerFutures24jUsd)}</div><div className="text-[11px] text-neutral-400">arus taker futures 24j (semua peserta)</div></div>
+        </div>
+      </Kartu>
+
+      {/* ==== LAPISAN SENYAP (V4) — kecolongan "whale masuk tanpa diketahui" ditutup ==== */}
+      <Kartu className={p.senyap.skor >= 40 ? 'border-rose-500/40 bg-rose-500/[0.05]' : ''}>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-rose-300">deteksi senyap — paus masuk TANPA diketahui: arus berubah sambil harga diam</JudulKecil>
+          <Badge tone={p.senyap.skor >= 40 ? 'merah' : p.senyap.skor >= 15 ? 'amber' : 'netral'}>skor senyap {p.senyap.skor}/100</Badge>
+          <Badge tone={p.senyap.arahDominan === 'NAIK' ? 'hijau' : p.senyap.arahDominan === 'TURUN' ? 'merah' : 'netral'}>condong {p.senyap.arahDominan}</Badge>
+          <Badge tone="ungu">pita kontinu {p.senyap.pita.total} cetakan ({p.senyap.pita.rentangJam === null ? '—' : `${p.senyap.pita.rentangJam} jam`}) · +{p.senyap.pita.baruDenyutIni} baru denyut ini</Badge>
+        </div>
+        <p className="mb-2 text-sm text-neutral-200">{p.senyap.vonis}</p>
+        <p className="mb-3 text-[11px] text-neutral-400">Tiga kecolongan radar lama yang kini ditutup: (1) cetakan paus bisa HILANG antara denyut 3 menit — kini disimpan permanen di pita kontinu; (2) paus membelah order jadi potongan kecil (TWAP/iceberg) yang tak pernah menyentuh ambang — kini klaster seragam, absorpsi, divergensi CVD & OI senyap dibaca; (3) radar lama buta di venue lain — kini BingX/Toobit/MEXC disweep tiap denyut.</p>
+        <div className="grid gap-3 lg:grid-cols-2">
+          <div>
+            <JudulKecil warna="text-amber-300">temuan senyap ({p.senyap.temuan.length})</JudulKecil>
+            {p.senyap.temuan.length === 0 ? (
+              <p className="text-[11px] text-neutral-500">belum ada temuan — ketiadaan bukti dilaporkan apa adanya, pita kontinu tetap merekam.</p>
+            ) : (
+              <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
+                {p.senyap.temuan.map((t, i) => (
+                  <div key={i} className="rounded-lg border border-amber-500/25 bg-amber-500/[0.05] p-2 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge tone={t.jenis === 'VENUE_SENYAP' ? 'ungu' : t.arah === 'NAIK' ? 'hijau' : t.arah === 'TURUN' ? 'merah' : 'netral'}>{t.jenis}</Badge>
+                      <span className="text-neutral-500">kekuatan {Math.round(t.kekuatan * 100)}%{t.usd !== null ? ` · $${Math.round(t.usd).toLocaleString('id-ID')}` : ''}</span>
+                    </div>
+                    <p className="mt-1 text-neutral-200">{t.judul}</p>
+                    {t.bukti.length > 0 && <p className="mt-0.5 font-mono text-[10px] text-neutral-500">{t.bukti.slice(0, 4).join(' | ')}</p>}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+          <div>
+            <JudulKecil warna="text-violet-300">venue di luar radar lama — tempat paus bisa masuk diam-diam</JudulKecil>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[320px] text-left text-[11px]">
+                <thead className="text-neutral-500"><tr><th className="py-1">venue</th><th>vol 24j</th><th>harga</th><th>vs Bybit</th></tr></thead>
+                <tbody>
+                  {p.senyap.venueLain.length === 0 && (
+                    <tr><td colSpan={4} className="py-2 text-neutral-500">sweep venue gagal denyut ini — diakui jujur, mencoba lagi di denyut berikutnya</td></tr>
+                  )}
+                  {p.senyap.venueLain.map((v, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1 text-neutral-200">{v.venue}{!v.tersedia && <span className="text-rose-300"> (tak terjangkau)</span>}</td>
+                      <td className="font-mono text-amber-300/80">{v.vol24jUsd > 0 ? usd(v.vol24jUsd) : '—'}</td>
+                      <td className="font-mono text-neutral-300">{v.harga > 0 ? fmtHarga(v.harga) : '—'}</td>
+                      <td className={`font-mono ${(v.selisihPct ?? 0) > 0.5 ? 'text-emerald-300' : (v.selisihPct ?? 0) < -0.5 ? 'text-rose-300' : 'text-neutral-400'}`}>{v.selisihPct === null ? '—' : `${v.selisihPct >= 0 ? '+' : ''}${v.selisihPct.toFixed(2)}%`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul className="mt-2 space-y-1 text-[10px] text-neutral-500">
+              {p.senyap.jujur.map((jx, i) => <li key={i}>· {jx}</li>)}
+            </ul>
+          </div>
         </div>
       </Kartu>
 
@@ -2433,9 +2572,9 @@ const pemicuTone = (p: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' 
 // candle baru/domino), dan SETIAP nyala — termasuk cek "belum perlu refusi" —
 // tertulis di buku ini. Kalau jantung mati, papan ini JUJUR membeku dan
 // kesaksian jantung (d.ujianDenyut.atTerakhir) memperlihatkan umurnya.
-const MESIN_LABEL: Record<string, string> = { JANTUNG: 'jantung denyut', UJIAN100: 'ujian ELSA 100', UPGRADE: 'upgrade neuron', PAHAM: 'neuron paham' };
+const MESIN_LABEL: Record<string, string> = { JANTUNG: 'jantung denyut', UJIAN100: 'ujian ELSA 100', UPGRADE: 'upgrade neuron', PAHAM: 'neuron paham', DOMPET: 'jantung dompet' };
 const mesinTone = (m: string): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' =>
-  m === 'UJIAN100' ? 'amber' : m === 'UPGRADE' ? 'ungu' : m === 'PAHAM' ? 'hijau' : m === 'JANTUNG' ? 'hijau' : 'netral';
+  m === 'UJIAN100' ? 'amber' : m === 'UPGRADE' ? 'ungu' : m === 'PAHAM' ? 'hijau' : m === 'JANTUNG' ? 'hijau' : m === 'DOMPET' ? 'ungu' : 'netral';
 
 function PapanOtonomi({ otonomi, denyut }: { otonomi: OtonomiData | null; denyut: DenyutData | null }) {
   const r = otonomi?.ringkas;

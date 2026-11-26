@@ -15,6 +15,13 @@
 // keyakinan dihitung, duel paus-vs-paus dijawab candle nyata,
 // kalibrasi diperbarui. Radar paus kini organ yang terus bekerja,
 // bukan mayat yang hanya tampil saat panel dibuka.
+// V4 — JANTUNG DOMPET IKUT BERDENYUT (keluhan pemilik 2026-11-26: "tab modal
+// 1000$ seakan terhenti tak melakukan aktivitas… kalau modal didiamkan kita
+// tak akan pernah tau dimana kecacatan kita; banyak wait adalah kanker"):
+// tiap 60 detik dompet $1000 berdenyut sendiri — TP/SL diadili langsung dari
+// buku pesanan, rencana arena hari ini diadopsi secepat kilat, dan saat tak
+// ada rencana aktif jantung mengambil pedang dari keyakinan modal-jiwa
+// (hukum dua pedang — dilarang diam tanpa alasan tercatat).
 // ============================================================
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NEXT_PHASE !== 'phase-production-build') {
@@ -43,6 +50,12 @@ export async function register() {
       }
     } catch {
       /* denyut paus gagal menyala saat boot — muat payload pertama mencoba lagi */
+    }
+    try {
+      const { denyutDompetSekarang } = await import('./lib/elsa/dompet-jantung');
+      denyutDompetSekarang(); // jantung dompet menyala + denyut kickstart
+    } catch {
+      /* jantung dompet gagal menyala saat boot — muat payload pertama mencoba lagi */
     }
   }
 }

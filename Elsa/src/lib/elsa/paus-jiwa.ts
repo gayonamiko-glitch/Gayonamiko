@@ -801,6 +801,23 @@ function kesaksianPaus(st: PausState, data: PausData): KesaksianPaus[] {
   } else {
     out.push({ dari: 'RADAR-PAUS:DINDING', vote: 'NETRAL', kekuatan: 0.1, cara: 'tak ada dinding penjaga dalam 1% dari harga — medan terbuka' });
   }
+  // V4 SENYAP — paus yang masuk TANPA DIKETAHUI (TWAP/absorpsi/CVD/OI/venue luar)
+  // kini duduk di kursi dewan: inilah kecolongan "whale bisa masuk tanpa
+  // diketahui" yang dulu lolos — arusnya terbaca meski harga diam
+  const senyap = data.senyap;
+  if (senyap && senyap.skor >= 45 && senyap.arahDominan !== 'NETRAL') {
+    const top = senyap.temuan.filter((t) => t.arah === senyap.arahDominan).slice(0, 2);
+    out.push({
+      dari: 'RADAR-PAUS:SENYAP',
+      vote: senyap.arahDominan,
+      kekuatan: Math.min(0.6, (senyap.skor / 100) * 0.7),
+      cara: `paus senyap skor ${senyap.skor}/100 condong ${senyap.arahDominan} — ${top.map((t) => t.judul).join(' · ') || senyap.vonis.slice(0, 120)}; arus berubah sambil harga diam = masuk tanpa diketahui yang kini TERBACA dan ikut memutuskan`,
+    });
+  } else if (senyap && senyap.skor >= 20) {
+    out.push({ dari: 'RADAR-PAUS:SENYAP', vote: 'NETRAL', kekuatan: 0.12, cara: `indikasi senyap lemah (skor ${senyap.skor}/100, ${senyap.temuan.length} temuan) — menunggu konfirmasi antar denyut sebelum menekan dewan; tidak menggelembungkan` });
+  } else {
+    out.push({ dari: 'RADAR-PAUS:SENYAP', vote: 'NETRAL', kekuatan: 0.1, cara: `tak ada jejak paus senyap layak (skor ${senyap?.skor ?? 0}/100) — pita kontinu tetap merekam; ketiadaan bukti dilaporkan apa adanya` });
+  }
   return out;
 }
 
@@ -811,6 +828,7 @@ const JUJUR_JIWA = [
   'KEPAHAMAN TERTAMBANG: tiap duel dijawab candle 1j NYATA; aturan (funding/OI/dinding/kerumunan/tenaga) diberi rapor n/benar/akurasi yang tumbuh & tersimpan — akumulasi kepahaman yang terbaca manusia, salah pun diakui.',
   'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit adalah CROWD (individu kecil) — dipakai sebagai peta bahan bakar likuidasi, bukan sebagai jejak paus. Untuk ELSA LSR sering kosong — kalau kosong, radar bilang kosong.',
   'Prediksi nasib (amunisi distributor / serapan akumulator / korban likuidasi) = ESTIMASI LAJU dari jendela teramati + orderbook sekarang — bukan janji; jendela recent-trade terbatas (menit), forensik jam dari Gate.',
+  'V4 SENYAP: "whale masuk tanpa diketahui" kini dikejar — pita kontinu menyimpan cetakan lintas denyut (tak bisa hilang lagi), TWAP/absorpsi/CVD/OI membaca paus yang membelah order sambil harga diam, dan venue luar (BingX/Toobit/MEXC) disweep tiap denyut. Skor = kepadatan bukti, bukan kepastian; tape detail venue luar belum terbaca (diakui).',
 ];
 
 // ---------------- denyut jiwa: satu napas penuh ----------------

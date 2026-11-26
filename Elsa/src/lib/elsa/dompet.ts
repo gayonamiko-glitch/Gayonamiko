@@ -30,6 +30,7 @@
 // ============================================================
 import fs from 'fs';
 import { SIMBOL, ticker24h } from './bybit';
+import type { DompetJantungData } from './dompet-jantung';
 
 const DIR_DB = process.env.ELSA_DB_DIR ?? '/home/z/my-project/db/elsa'; // env override khusus uji sandbox
 const FILE_STATE = `${DIR_DB}/dompet.json`;
@@ -68,6 +69,7 @@ export type DompetPosisi = {
   serangan: string[]; // peringatan tim merah yang sudah diangkat saat buka
   buktiKunci: string[];
   adopsi: boolean; // true = rencana yang diadopsi saat dompet baru lahir
+  asal: 'ARENA' | 'JANTUNG'; // JANTUNG = keputusan mandiri jantung dompet (dilarang ditutup hasil arena)
 };
 
 export type EntriBuku = {
@@ -141,6 +143,7 @@ export type DompetData = {
   kurva: { at: string; ekuitas: number }[];
   analisis: DompetToko['analisis'];
   ujiDampak: { spot: UjiDampak; perp: UjiDampak } | null;
+  jantung?: DompetJantungData | null; // JANTUNG DOMPET — denyut & keputusan modal hidup
   metrik: {
     nBuka: number; nTutup: number; menang: number; kalah: number;
     winRate: number | null; pnlTotal: number;
@@ -413,13 +416,17 @@ export async function dompetBuka(a: {
   hash: string;
   nomor: number;
   adopsi?: boolean;
+  asal?: 'ARENA' | 'JANTUNG'; // JANTUNG = keputusan mandiri jantung dompet (label buku jujur)
+  label?: string; // teks alasan khusus utk asal JANTUNG
 }): Promise<void> {
   const t = toko();
   const markInfo = await hargaKini().catch(() => null);
   const mark = markInfo?.last ?? null;
   // dedupe: satu rencana arena hanya boleh dieksekusi sekali
   if (t.buku.some((b) => b.jenis === 'BUKA' && b.ref?.includes(a.hash.slice(0, 12)))) return;
-  const refHash = `arena#${a.nomor} ${a.hash.slice(0, 12)}`;
+  const jantung = a.asal === 'JANTUNG';
+  const refHash = jantung ? `jantung#K ${a.hash.slice(0, 12)}` : `arena#${a.nomor} ${a.hash.slice(0, 12)}`;
+  const labelTeks = jantung && a.label ? a.label : `Rencana arena #${a.nomor} ${a.arah} keyakinan ${a.keyakinan}% rezim ${a.rezim}`;
   if (t.posisi) {
     catat(t, 'CATATAN', `Rencana baru ${a.arah} (ledger #${a.nomor}) terkunci tapi dompet masih memegang posisi ${t.posisi.arah} — HUKUM anti-dobel: satu dompet satu posisi; rencana baru tidak dieksekusi dompet.`, mark, { ref: refHash });
     tulisToko(t);
@@ -453,11 +460,12 @@ export async function dompetBuka(a: {
       keyakinan: a.keyakinan, rezim: a.rezim, komposit: a.komposit,
       serangan: a.serangan, buktiKunci: a.buktiKunci,
       adopsi: !!a.adopsi,
+      asal: jantung ? 'JANTUNG' : 'ARENA',
     };
     t.saldo = 0;
     t.posisi = posisi;
     sampelSlip(t, 'beli', Math.abs(j.slippagePct));
-    catat(t, 'BUKA', `ALL-IN BUY → LONG ${venue.toUpperCase()}: $${posisi.notionalAwal} menyapu ${j.levelTerpakai} level ask — VWAP ${posisi.entryVwap.toPrecision(6)} (slippage ${posisi.slippageMasukPct.toFixed(3)}%, dampak sendiri +${posisi.dampakSendiriPct.toFixed(3)}%, fee $${posisi.feeMasuk.toFixed(2)}). qty ${posisi.qty} ELSA. Rencana arena #${a.nomor} ${a.arah} keyakinan ${a.keyakinan}% rezim ${a.rezim} · target ${a.target.toPrecision(6)} / stop ${a.stop.toPrecision(6)}${adopsiTeks}${j.estimasiDeep ? ' · buku tampil habis, sisanya estimasi menembus lebih dalam' : ''}. "1000$ ini gak terasa kayak angin": tiap dolar mengalami geometri likuiditas yang sama.`, mark, {
+    catat(t, 'BUKA', `ALL-IN BUY → LONG ${venue.toUpperCase()}: $${posisi.notionalAwal} menyapu ${j.levelTerpakai} level ask — VWAP ${posisi.entryVwap.toPrecision(6)} (slippage ${posisi.slippageMasukPct.toFixed(3)}%, dampak sendiri +${posisi.dampakSendiriPct.toFixed(3)}%, fee $${posisi.feeMasuk.toFixed(2)}). qty ${posisi.qty} ELSA. ${labelTeks} · target ${a.target.toPrecision(6)} / stop ${a.stop.toPrecision(6)}${adopsiTeks}${j.estimasiDeep ? ' · buku tampil habis, sisanya estimasi menembus lebih dalam' : ''}. "1000$ ini gak terasa kayak angin": tiap dolar mengalami geometri likuiditas yang sama.`, mark, {
       arah: 'LONG', harga: posisi.entryVwap, qty: posisi.qty, notional: posisi.notionalAwal,
       fee: posisi.feeMasuk, slippagePct: posisi.slippageMasukPct, dampakPct: posisi.dampakSendiriPct, ref: refHash,
     });
@@ -481,11 +489,12 @@ export async function dompetBuka(a: {
       keyakinan: a.keyakinan, rezim: a.rezim, komposit: a.komposit,
       serangan: a.serangan, buktiKunci: a.buktiKunci,
       adopsi: !!a.adopsi,
+      asal: jantung ? 'JANTUNG' : 'ARENA',
     };
     t.saldo = 0; // margin terkunci di posisi
     t.posisi = posisi;
     sampelSlip(t, 'jual', Math.abs(j.slippagePct));
-    catat(t, 'BUKA', `ALL-IN SELL → SHORT ${venue.toUpperCase()} 1x: margin $${posisi.notionalAwal} — menjual menyapu ${j.levelTerpakai} level bid — VWAP ${posisi.entryVwap.toPrecision(6)} (slippage ${posisi.slippageMasukPct.toFixed(3)}%, dampak sendiri −${posisi.dampakSendiriPct.toFixed(3)}%, fee $${posisi.feeMasuk.toFixed(2)}). qty ${posisi.qty} ELSA. Funding nyata dikenai saat tutup. Rencana arena #${a.nomor} ${a.arah} keyakinan ${a.keyakinan}% rezim ${a.rezim} · target ${a.target.toPrecision(6)} / stop ${a.stop.toPrecision(6)}${adopsiTeks}${j.estimasiDeep ? ' · buku tampil habis, sisanya estimasi menembus lebih dalam' : ''}.`, mark, {
+    catat(t, 'BUKA', `ALL-IN SELL → SHORT ${venue.toUpperCase()} 1x: margin $${posisi.notionalAwal} — menjual menyapu ${j.levelTerpakai} level bid — VWAP ${posisi.entryVwap.toPrecision(6)} (slippage ${posisi.slippageMasukPct.toFixed(3)}%, dampak sendiri −${posisi.dampakSendiriPct.toFixed(3)}%, fee $${posisi.feeMasuk.toFixed(2)}). qty ${posisi.qty} ELSA. Funding nyata dikenai saat tutup. ${labelTeks} · target ${a.target.toPrecision(6)} / stop ${a.stop.toPrecision(6)}${adopsiTeks}${j.estimasiDeep ? ' · buku tampil habis, sisanya estimasi menembus lebih dalam' : ''}.`, mark, {
       arah: 'SHORT', harga: posisi.entryVwap, qty: posisi.qty, notional: posisi.notionalAwal,
       fee: posisi.feeMasuk, slippagePct: posisi.slippageMasukPct, dampakPct: -posisi.dampakSendiriPct, ref: refHash,
     });
@@ -504,6 +513,7 @@ export async function dompetTutup(a: {
   hash?: string;
   segar?: boolean; // true = tutup baru terjadi (boleh ukur buku hidup)
   paksa?: boolean;
+  dariJantung?: boolean; // true = penutupnya jantung dompet sendiri (TP/SL 60 dtk)
 }): Promise<void> {
   const t = toko();
   const p = t.posisi;
@@ -516,6 +526,15 @@ export async function dompetTutup(a: {
   }
   const buku = await ambilOrderbook(p.venue);
   const mid = (buku.asks[0].harga + buku.bids[0].harga) / 2;
+  // HUKUM KEPEMILIKAN POSISI — hasil arena dilarang menutup posisi milik
+  // JANTUNG DOMPET (lahir dari sinyal jantung sendiri, TP/SL-nya dijaga jantung
+  // ≤60 dtk): dulu posisi jantung tercoreng “REPAIR ORPHAN” 1 detik setelah
+  // dibuka — kecolongan silang antar mesin; kini tiap mesin menutup miliknya.
+  if (p.asal === 'JANTUNG' && !a.dariJantung && !a.paksa) {
+    catat(t, 'CATATAN', `Hasil arena (${a.hasilLabel} hari ${a.hari} via ${a.via.slice(0, 80)}) DITOLAK menutup posisi JANTUNG DOMPET ${p.arah} — posisi itu lahir dari sinyal jantung sendiri (TP ${p.target.toPrecision(6)} / SL ${p.stop.toPrecision(6)} dijaga ≤60 dtk); dilarang menutup dengan hasil arena yang bukan miliknya.`, mark, { ref: 'jantung#K' });
+    tulisToko(t);
+    return;
+  }
   // UKUR-LANGSUNG bila tutup segar (<15 menit) atau paksa/batal (terjadi sekarang);
   // kalau tutup historis → ESTIMASI-SAMPEL dari median slippage terukur, jujur dilabeli.
   const hidup = !!a.segar || !!a.paksa || a.hasilLabel === 'BATAL';
@@ -774,4 +793,28 @@ export async function getDompetPayload(): Promise<DompetData> {
       'SHORT (knob sellOn) dieksekusi di perp linear 1x dan dikenai funding nyata Bybit saat tutup',
     ],
   };
+}
+
+// ---------------- PINTU UNTUK JANTUNG DOMPET (dompet-jantung.ts) ----------------
+// adopsiRencanaAktif diekspor sebagai fungsi publik: jantung mengeksekusi
+// rencana arena hari ini dalam ≤60 detik setelah terkunci — tanpa menunggu
+// halaman dibuka (keluhan pemilik: "modal seakan terhenti").
+export async function dompetAdopsiAktif(): Promise<void> {
+  await adopsiRencanaAktif();
+}
+
+// baca keadaan dompet untuk jantung (tanpa efek samping selain memuat toko)
+export function dompetBacaToko(): { saldo: number; posisi: DompetPosisi | null; buku: EntriBuku[] } {
+  const t = toko();
+  return { saldo: t.saldo, posisi: t.posisi, buku: t.buku };
+}
+
+// harga keluar hidup (bid terbaik utk LONG keluar, ask terbaik utk SHORT beli-balik)
+export async function dompetHargaKeluar(venue: 'spot' | 'perp'): Promise<{ bid: number; ask: number } | null> {
+  try {
+    const b = await ambilOrderbook(venue);
+    return { bid: b.bids[0].harga, ask: b.asks[0].harga };
+  } catch {
+    return null;
+  }
 }

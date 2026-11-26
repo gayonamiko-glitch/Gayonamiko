@@ -41,6 +41,7 @@
 //      dinilai dari duel terjawab — n/benar/akurasi tiap aturan tumbuh
 //      dan tersimpan — akumulasi kepahaman yang terbaca manusia.
 // ============================================================
+import fs from 'fs';
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
 
 export type { PausJiwa } from './paus-jiwa';
@@ -82,6 +83,54 @@ export type Kerumunan = {
   tersedia: boolean; catatan: string;
 };
 export type SinyalKualitas = { sumber: string; umurMenit: number | null; catatan: string };
+// ============================================================
+// V4 — LAPISAN SENYAP (keluhan pemilik 2026-11-26: "saya melihat adanya
+// kecolongan di radar paus… suatu waktu whale bisa saja masuk tanpa
+// diketahui!!"). Tiga kecolongan NYATA ditemukan dan ditutup:
+//   1) CETAKAN HILANG ANTARA DENYUT — recent-trade cuma jendela menit;
+//      cetakan paus bisa tersapu trade baru sebelum denyut 3 menit berikut
+//      → Kini PITA KONTINU: tiap denyut, cetakan kelas paus disimpan
+//      permanen (db/elsa/paus/tape.json, dedupe antar denyut, cap 3000) —
+//      paus yang masuk saat tidak ada yang menonton TERTANGKAP dan tidak
+//      hilang lagi.
+//   2) PAUS MASUK TANPA CETAKAN BESAR — paus membelah order jadi potongan
+//      kecil (TWAP/iceberg) yang tak pernah menyentuh ambang cetakan, atau
+//      menyerap buku diam-diam → Kini 4 deteksi: TWAP_BELAH (klaster ≥5
+//      cetakan seragam ±12% dalam 120 menit, total kelas paus), ABSORPSI
+//      (volume ≥2,5× median jam sambil harga bergerak ≤0,9%), CVD_DIVERGEN
+//      (arus taker vs harga 6 jam berlawanan), OI_SENYAP (OI naik ≥1,5%/
+//      jam ≥2 jam berturut sambil harga datar) — ciri "masuk tanpa
+//      diketahui": ARUS berubah, HARGA tidak.
+//   3) VENUE BUTA — radar lama hanya menonton Bybit+Gate; ELSA juga
+//      diperdagangkan di BingX/Toobit/MEXC (volume 24j senyap besar,
+//      terukur: BingX ~$1,9jt/hari) → Kini sweep 3 venue itu tiap denyut:
+//      volume share + premium/discount vs Bybit. Tempat paus bisa masuk
+//      diam-diam kini TERLIHAT, dan ketiadaan datanya diakui jujur.
+// Semua temuan jadi SENYAP-SKOR 0–100 + kesaksian RADAR-PAUS:SENYAP ke
+// dewan AR-E10 — paus senyap ikut memutuskan arah, bukan pajangan.
+// ============================================================
+export type TemuanSenyap = {
+  jenis: 'ABSORPSI_JAM' | 'CVD_DIVERGEN' | 'OI_SENYAP' | 'TWAP_BELAH' | 'DINDING_ISI_ULANG' | 'VENUE_SENYAP';
+  arah: 'NAIK' | 'TURUN' | 'NETRAL';
+  kekuatan: number; // 0..1
+  usd: number | null;
+  judul: string;
+  bukti: string[];
+};
+export type VenueSenyap = {
+  venue: string; vol24jUsd: number; harga: number;
+  selisihPct: number | null; volSharePct: number; tersedia: boolean; catatan?: string;
+};
+export type SenyapData = {
+  at: string;
+  skor: number; // 0..100 — kepadatan bukti paus masuk tanpa diketahui
+  arahDominan: 'NAIK' | 'TURUN' | 'NETRAL';
+  vonis: string;
+  temuan: TemuanSenyap[];
+  pita: { total: number; rentangJam: number | null; baruDenyutIni: number; klusterTwap: number; catatan: string };
+  venueLain: VenueSenyap[];
+  jujur: string[];
+};
 export type PausData = {
   at: string; harga: number;
   jendela: { spotMenit: number | null; futuresMenit: number | null; spotTrades: number; futuresTrades: number };
@@ -97,6 +146,7 @@ export type PausData = {
   pasar: { vol24jSpotUsd: number; vol24jFuturesUsd: number; oiUsdBybit: number; oiUsdGate: number; kedalamanBid2pctUsd: number; kedalamanAsk2pctUsd: number; fundingPct: number; sisiBayar: string };
   auditDana: AuditDana[];
   jejak: { cetakanPausJumlah: number; cetakanPausUsd: number; netSpotUsd: number; takerFutures24jUsd: number; liq24j: { longUsd: number; shortUsd: number } };
+  senyap: SenyapData; // V4 — lapisan deteksi paus masuk tanpa diketahui
   vonis: string[];
   jujur: string[];
 };
@@ -208,6 +258,286 @@ async function gateCandles(): Promise<Map<number, number>> {
   return m;
 }
 
+// ---------------- V4 LAPISAN SENYAP — kecolongan ditutup ----------------
+const jamLabel = (t: number) => new Date(t).toISOString().slice(11, 16).replace(':', '.');
+
+// 1) PITA KONTINU — cetakan kelas paus disimpan permanen lintas denyut
+type TapeEntri = { t: number; venue: string; sisi: 'TAKER_BELI' | 'TAKER_JUAL'; usd: number; harga: number; size: number };
+type TapeFile = { v: 1; cetakan: TapeEntri[] };
+const FILE_TAPE = '/home/z/my-project/db/elsa/paus/tape.json';
+const CAP_TAPE = 3000;
+function bacaTape(): TapeEntri[] {
+  try {
+    const j = JSON.parse(fs.readFileSync(FILE_TAPE, 'utf8')) as TapeFile;
+    if (j && Array.isArray(j.cetakan)) return j.cetakan;
+  } catch { /* tape baru */ }
+  return [];
+}
+function tulisTape(cetakan: TapeEntri[]): void {
+  try {
+    fs.mkdirSync('/home/z/my-project/db/elsa/paus', { recursive: true });
+    fs.writeFileSync(FILE_TAPE, JSON.stringify({ v: 1, cetakan } as TapeFile));
+  } catch { /* gagal simpan — denyut berikutnya menambah lagi */ }
+}
+function tambahTape(trades: TradeB[], venue: string, ambang: number): { tape: TapeEntri[]; baru: number } {
+  const tape = bacaTape();
+  const ada = new Set(tape.map((x) => `${x.venue}|${x.t}|${x.harga}|${x.size}|${x.sisi}`));
+  let baru = 0;
+  for (const t of trades) {
+    const usd = t.price * t.size;
+    if (usd < ambang) continue;
+    const k = `${venue}|${t.time}|${t.price}|${t.size}|${t.side === 'Buy' ? 'TAKER_BELI' : 'TAKER_JUAL'}`;
+    if (ada.has(k)) continue;
+    ada.add(k);
+    tape.push({ t: t.time, venue, sisi: (t.side === 'Buy' ? 'TAKER_BELI' : 'TAKER_JUAL') as 'TAKER_BELI' | 'TAKER_JUAL', usd: Math.round(usd), harga: t.price, size: t.size });
+    baru += 1;
+  }
+  const bersih = tape.sort((a, b) => b.t - a.t).slice(0, CAP_TAPE);
+  if (baru > 0) tulisTape(bersih);
+  return { tape: bersih, baru };
+}
+
+// 2) TWAP/ICEBERG — paus membelah order jadi potongan seragam di bawah ambang
+function deteksiTwap(tape: TapeEntri[], pausUsd: number, medianSemua: number): TemuanSenyap[] {
+  const kini = Date.now();
+  const batas = kini - 120 * 60_000;
+  const temuan: TemuanSenyap[] = [];
+  const venues = [...new Set(tape.map((x) => x.venue))];
+  for (const venue of venues) {
+    for (const sisi of ['TAKER_BELI', 'TAKER_JUAL'] as const) {
+      const arr = tape.filter((x) => x.venue === venue && x.sisi === sisi && x.t >= batas);
+      if (arr.length < 5) continue;
+      const pakai = new Set<number>();
+      for (let i = 0; i < arr.length; i++) {
+        if (pakai.has(i)) continue;
+        const seed = arr[i].size;
+        const kluster: TapeEntri[] = [];
+        for (let j = i; j < arr.length; j++) {
+          if (pakai.has(j)) continue;
+          if (Math.abs(arr[j].size - seed) / Math.max(seed, 1e-9) <= 0.12) { kluster.push(arr[j]); pakai.add(j); }
+        }
+        if (kluster.length >= 5) {
+          const total = kluster.reduce((s, x) => s + x.usd, 0);
+          const ukuranMed = kluster.map((x) => x.usd).sort((a, b) => a - b)[Math.floor(kluster.length / 2)];
+          if (total >= Math.min(pausUsd, 2500) && ukuranMed >= Math.max(3 * medianSemua, 200)) {
+            temuan.push({
+              jenis: 'TWAP_BELAH', arah: sisi === 'TAKER_BELI' ? 'NAIK' : 'TURUN',
+              kekuatan: Math.min(1, total / Math.max(pausUsd * 1.5, 4000)),
+              usd: Math.round(total),
+              judul: `order dibelah ${kluster.length}× ukuran seragam (TWAP/iceberg) di ${venue} ${sisi === 'TAKER_BELI' ? 'beli' : 'jual'} — paus masuk SENYAP di bawah ambang cetakan, total $${Math.round(total).toLocaleString('id-ID')}`,
+              bukti: kluster.slice(0, 6).map((x) => `${jamLabel(x.t)} ${venue} $${Math.round(x.usd)} @${x.harga.toPrecision(6)}`),
+            });
+          }
+        }
+        if (temuan.length >= 4) return temuan;
+      }
+    }
+  }
+  return temuan;
+}
+
+// 3) ABSORPSI + CVD-DIVERGEN + OI-SENYAP dari statistik Gate per jam —
+//    ciri "masuk tanpa diketahui": arus berubah, harga TIDAK bergerak
+function deteksiSenyapJam(
+  stats: StatG[], candG: Map<number, number>, harga: number, kini: number,
+): TemuanSenyap[] {
+  const temuan: TemuanSenyap[] = [];
+  if (stats.length < 8) return temuan;
+  type JamX = { t: number; beli: number; jual: number; vol: number; dPct: number | null; dOiPct: number };
+  const jam: JamX[] = [];
+  for (let i = 1; i < stats.length; i++) {
+    const t = Number(stats[i].time) * 1000;
+    const tPrev = Number(stats[i - 1].time) * 1000;
+    const hj = candG.get(Number(stats[i].time)) || harga;
+    const hjPrev = candG.get(Number(stats[i - 1].time)) || hj;
+    const beli = Number(stats[i].long_taker_size) * MULTIPLIER_GATE * hj;
+    const jual = Number(stats[i].short_taker_size) * MULTIPLIER_GATE * hj;
+    const oi = Number(stats[i].open_interest), oiPrev = Number(stats[i - 1].open_interest);
+    jam.push({
+      t, beli, jual, vol: beli + jual,
+      dPct: hjPrev > 0 ? (hj - hjPrev) / hjPrev * 100 : null,
+      dOiPct: oiPrev > 0 ? oi / oiPrev - 1 : 0,
+    });
+  }
+  const volUrut = jam.map((j) => j.vol).sort((a, b) => a - b);
+  const medianVol = volUrut[Math.floor(volUrut.length / 2)] || 1;
+  // ABSORPSI — volume besar sambil harga nyaris diam
+  for (const j of jam) {
+    if (j.vol >= 2.5 * medianVol && j.dPct !== null && Math.abs(j.dPct) <= 0.9 && j.vol >= 2500) {
+      const umurMenit = Math.round((kini - j.t) / 60_000);
+      if (umurMenit > 600) continue; // lebih dari 10 jam lama — konteks, bukan sinyal hidup
+      temuan.push({
+        jenis: 'ABSORPSI_JAM', arah: j.beli >= j.jual ? 'NAIK' : 'TURUN',
+        kekuatan: Math.min(1, j.vol / (3.5 * medianVol)),
+        usd: Math.round(j.vol),
+        judul: `ABSORPSI ${jamLabel(j.t)} UTC (${umurMenit} mnt lalu): arus taker $${Math.round(j.vol).toLocaleString('id-ID')} = ${(j.vol / medianVol).toFixed(1)}× median jam, tapi harga cuma bergerak ${j.dPct?.toFixed(2)}% — ${j.beli >= j.jual ? 'beli' : 'jual'} dominan menyerap buku TANPA menaikkan/menurunkan harga: ciri klasik paus masuk diam-diam`,
+        bukti: [`taker beli $${Math.round(j.beli).toLocaleString('id-ID')} vs jual $${Math.round(j.jual).toLocaleString('id-ID')}`, `Δharga jam itu ${(j.dPct ?? 0).toFixed(2)}%`, `median volume/jam $${Math.round(medianVol).toLocaleString('id-ID')}`],
+      });
+      if (temuan.length >= 3) break;
+    }
+  }
+  // CVD-DIVERGEN — 6 jam terakhir: arus taker vs perubahan harga berlawanan
+  const enam = jam.slice(-6);
+  if (enam.length >= 4) {
+    const cvd = enam.reduce((s, j) => s + (j.beli - j.jual), 0);
+    const hargaAwal = candG.get(Math.round(enam[0].t / 3_600_000) * 3_600_000) ?? enam[0].beli / Math.max(enam[0].beli, 1) * harga;
+    const dHarga6 = hargaAwal > 0 ? ((candG.get(Math.round(enam[enam.length - 1].t / 3_600_000) * 3_600_000) || harga) - hargaAwal) / hargaAwal * 100 : 0;
+    if (cvd >= 6000 && dHarga6 <= 0.7) {
+      temuan.push({
+        jenis: 'CVD_DIVERGEN', arah: 'NAIK', kekuatan: Math.min(1, cvd / 25_000), usd: Math.round(cvd),
+        judul: `DIVERGENSI CVD 6 JAM: arus taker bersih +$${Math.round(cvd).toLocaleString('id-ID')} sambil harga hanya ${dHarga6 >= 0 ? '+' : ''}${dHarga6.toFixed(2)}% — akumulasi senyap: uang masuk lebih cepat dari harga`,
+        bukti: enam.map((j) => `${jamLabel(j.t)} net ${j.beli - j.jual >= 0 ? '+' : ''}$${Math.round(j.beli - j.jual)} (Δharga ${j.dPct?.toFixed(2) ?? '—'}%)`),
+      });
+    } else if (cvd <= -6000 && dHarga6 >= -0.7) {
+      temuan.push({
+        jenis: 'CVD_DIVERGEN', arah: 'TURUN', kekuatan: Math.min(1, -cvd / 25_000), usd: Math.round(-cvd),
+        judul: `DIVERGENSI CVD 6 JAM: arus taker bersih -$${Math.round(-cvd).toLocaleString('id-ID')} sambil harga hanya ${dHarga6.toFixed(2)}% — distribusi senyap: supply dilepas pelan tanpa membumrohkan harga`,
+        bukti: enam.map((j) => `${jamLabel(j.t)} net ${j.beli - j.jual >= 0 ? '+' : ''}$${Math.round(j.beli - j.jual)} (Δharga ${j.dPct?.toFixed(2) ?? '—'}%)`),
+      });
+    }
+  }
+  // OI-SENYAP — posisi dibangun bertahap sambil harga diam
+  let run = 0; let runBeli = 0; let runJual = 0; let runD = 0; let runMaks = 0;
+  for (const j of [...jam].reverse()) { // dari terbaru mundur
+    if (j.dOiPct >= 0.015 && j.dPct !== null && Math.abs(j.dPct) <= 1.0) {
+      run += 1; runBeli += j.beli; runJual += j.jual; runD += j.dPct; runMaks = Math.max(runMaks, run);
+    } else break;
+  }
+  if (run >= 2) {
+    temuan.push({
+      jenis: 'OI_SENYAP', arah: runBeli >= runJual ? 'NAIK' : 'TURUN',
+      kekuatan: Math.min(1, run / 4), usd: null,
+      judul: `OI SENYAP ${run} jam berturut: open interest naik ≥1,5%/jam (kini ${((1 + jam[jam.length - 1].dOiPct) * 100 - 100).toFixed(1)}%/jam) sambil harga rata-rata hanya ${(runD / run).toFixed(2)}%/jam — posisi baru dibangun bertahap (${runBeli >= runJual ? 'long' : 'short'} senyap)`,
+      bukti: [`${run} jam: taker beli $${Math.round(runBeli).toLocaleString('id-ID')} vs jual $${Math.round(runJual).toLocaleString('id-ID')}`, 'ΔOI Gate 1h — inferensi buka, diakui resolusi jam'],
+    });
+  }
+  return temuan;
+}
+
+// 4) DINDING ISI ULANG (iceberg di buku pesanan) — dinding digigit lalu
+//    muncul LAGI di harga yang sama: ada stok tersembunyi di bawah tampilan
+type DindingSenyapEntri = { venue: string; sisi: 'BID' | 'ASK'; harga: number; puncak: number; usd: number; t: number; isiUlang: number; terkikis: boolean };
+type DindingSenyapFile = { v: 1; levels: DindingSenyapEntri[] };
+const FILE_DINDING_SENYAP = '/home/z/my-project/db/elsa/paus/dinding-senyap.json';
+function deteksiIsiUlang(dindingMentah: SisiBuku[]): TemuanSenyap[] {
+  const kini = Date.now();
+  let st: DindingSenyapFile;
+  try {
+    st = JSON.parse(fs.readFileSync(FILE_DINDING_SENYAP, 'utf8')) as DindingSenyapFile;
+    if (!st || !Array.isArray(st.levels)) st = { v: 1, levels: [] };
+  } catch { st = { v: 1, levels: [] }; }
+  const temuan: TemuanSenyap[] = [];
+  const lihatKini = new Map<string, { usd: number; venue: string; sisi: 'BID' | 'ASK'; harga: number }>();
+  for (const sisi of dindingMentah) {
+    const puncak4 = [...sisi.levels].sort((a, b) => b.usd - a.usd).slice(0, 4).filter((l) => l.usd >= 800);
+    for (const l of puncak4) {
+      lihatKini.set(`${sisi.venue}|${sisi.sisi}|${l.p}`, { usd: l.usd, venue: sisi.venue, sisi: sisi.sisi, harga: l.p });
+    }
+  }
+  for (const [k, kini2] of lihatKini) {
+    const prev = st.levels.find((x) => `${x.venue}|${x.sisi}|${x.harga}` === k);
+    if (!prev) {
+      st.levels.push({ venue: kini2.venue, sisi: kini2.sisi, harga: kini2.harga, puncak: kini2.usd, usd: kini2.usd, t: kini, isiUlang: 0, terkikis: false });
+      continue;
+    }
+    if (kini2.usd < prev.puncak * 0.4) {
+      prev.terkikis = true; // dinding dimakan
+    } else if (kini2.usd >= prev.puncak * 0.6 && prev.terkikis) {
+      prev.isiUlang += 1;
+      prev.terkikis = false;
+      if (prev.isiUlang >= 2) {
+        temuan.push({
+          jenis: 'DINDING_ISI_ULANG', arah: prev.sisi === 'BID' ? 'NAIK' : 'TURUN',
+          kekuatan: Math.min(1, prev.puncak / 5000), usd: Math.round(prev.puncak),
+          judul: `ICEBERG ${prev.venue} ${prev.sisi} @${prev.harga.toPrecision(6)}: dinding $${Math.round(prev.puncak).toLocaleString('id-ID')} digigit lalu TERISI ULANG ${prev.isiUlang}× — ada stok tersembunyi di bawah tampilan (paus ${prev.sisi === 'BID' ? 'menampung supply' : 'menyediakan supply'} tanpa memindahkan harga)`,
+          bukti: [`puncak dinding $${Math.round(prev.puncak).toLocaleString('id-ID')}`, `kini terisi lagi $${Math.round(kini2.usd).toLocaleString('id-ID')}`, `isi ulang ke-${prev.isiUlang} dalam jendela pantau`],
+        });
+      }
+    }
+    prev.usd = kini2.usd;
+    prev.puncak = Math.max(prev.puncak, kini2.usd);
+    prev.t = kini;
+  }
+  // buang level yang tak terlihat >2 denyut (>30 menit)
+  st.levels = st.levels.filter((x) => kini - x.t < 30 * 60_000).slice(0, 60);
+  try {
+    fs.mkdirSync('/home/z/my-project/db/elsa/paus', { recursive: true });
+    fs.writeFileSync(FILE_DINDING_SENYAP, JSON.stringify(st));
+  } catch { /* abai */ }
+  return temuan.slice(0, 2);
+}
+
+// 5) SWEEP VENUE LAIN — tempat paus bisa masuk diam-diam (di luar Bybit+Gate)
+async function sweepVenueLain(hargaBybit: number): Promise<VenueSenyap[]> {
+  const out: VenueSenyap[] = [];
+  const dorong = (venue: string, fn: () => Promise<VenueSenyap>) =>
+    fn().catch(() => ({ venue, vol24jUsd: 0, harga: 0, selisihPct: null, volSharePct: 0, tersedia: false, catatan: 'venue gagal dijangkau — diakui jujur' }));
+  out.push(await dorong('MEXC spot', async () => {
+    const j = (await getJson('https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT')) as Record<string, string>;
+    const harga = Number(j.lastPrice) || 0;
+    return { venue: 'MEXC spot', vol24jUsd: Number(j.quoteVolume) || 0, harga, selisihPct: harga > 0 && hargaBybit > 0 ? Math.round((harga / hargaBybit - 1) * 10000) / 100 : null, volSharePct: 0, tersedia: true };
+  }));
+  out.push(await dorong('Toobit perp', async () => {
+    const j = (await getJson('https://api.toobit.com/quote/v1/ticker/24hr?symbol=ELSAUSDT')) as { c?: string; qv?: string }[];
+    const r = Array.isArray(j) ? j[0] : null;
+    const harga = Number(r?.c) || 0;
+    return { venue: 'Toobit perp', vol24jUsd: Number(r?.qv) || 0, harga, selisihPct: harga > 0 && hargaBybit > 0 ? Math.round((harga / hargaBybit - 1) * 10000) / 100 : null, volSharePct: 0, tersedia: true };
+  }));
+  out.push(await dorong('BingX perp', async () => {
+    const j = (await getJson('https://open-api.bingx.com/openApi/swap/v2/quote/ticker?symbol=ELSA-USDT')) as { data?: { lastPrice?: string; quoteVolume?: string } };
+    const harga = Number(j.data?.lastPrice) || 0;
+    return { venue: 'BingX perp', vol24jUsd: Number(j.data?.quoteVolume) || 0, harga, selisihPct: harga > 0 && hargaBybit > 0 ? Math.round((harga / hargaBybit - 1) * 10000) / 100 : null, volSharePct: 0, tersedia: true };
+  }));
+  return out;
+}
+
+// rangkai temuan jadi SenyapData (skor + arah dominan + vonis)
+function rangkaiSenyap(
+  temuan: TemuanSenyap[], pita: { tape: TapeEntri[]; baru: number }, venueLain: VenueSenyap[], kini: number,
+): SenyapData {
+  const BOBOT: Record<TemuanSenyap['jenis'], number> = {
+    TWAP_BELAH: 0.35, ABSORPSI_JAM: 0.30, CVD_DIVERGEN: 0.30, OI_SENYAP: 0.25, DINDING_ISI_ULANG: 0.30, VENUE_SENYAP: 0.15,
+  };
+  const naik = temuan.filter((t) => t.arah === 'NAIK').reduce((s, t) => s + t.kekuatan, 0);
+  const turun = temuan.filter((t) => t.arah === 'TURUN').reduce((s, t) => s + t.kekuatan, 0);
+  const rentangJam = pita.tape.length ? Math.round((kini - Math.min(...pita.tape.map((x) => x.t))) / 3_600_000 * 10) / 10 : null;
+  const volVenueLain = venueLain.reduce((s, v) => s + v.vol24jUsd, 0);
+  const volUtama = volVenueLain > 0 ? volVenueLain : 1; // share dihitung terhadap venue-sweep (Bybit/Gate dipisah agar tidak fetch ganda)
+  for (const v of venueLain) v.volSharePct = Math.round((v.vol24jUsd / volUtama) * 1000) / 10;
+  // venue senyap jadi temuan bila share / premium mencolok — DITAMBAH DULU,
+  // baru skor dihitung (dulu skor dihitung sebelum venue masuk → skor buta venue)
+  for (const v of venueLain) {
+    if (v.tersedia && v.vol24jUsd >= 150_000) {
+      temuan.push({
+        jenis: 'VENUE_SENYAP', arah: v.selisihPct !== null ? (v.selisihPct > 0.8 ? 'NAIK' : v.selisihPct < -0.8 ? 'TURUN' : 'NETRAL') : 'NETRAL',
+        kekuatan: Math.min(1, v.vol24jUsd / 900_000), usd: Math.round(v.vol24jUsd),
+        judul: `VENUE DI LUAR RADAR LAMA: ${v.venue} berputar $${Math.round(v.vol24jUsd).toLocaleString('id-ID')}/24j (${v.volSharePct.toFixed(0)}% dari gabungan venue-lain)${v.selisihPct !== null ? ` — harga ${v.selisihPct >= 0 ? '+' : ''}${v.selisihPct.toFixed(2)}% vs Bybit (premium/discount)` : ''} — paus bisa menempatkan di sini tanpa kelihatan di Bybit/Gate; tape detailnya belum terbaca (diakui)`,
+        bukti: [`vol 24j $${Math.round(v.vol24jUsd).toLocaleString('id-ID')}`, `harga ${v.harga ? v.harga.toPrecision(6) : '—'}`],
+      });
+    }
+  }
+  const skor = Math.min(100, Math.round(temuan.reduce((s, t) => s + BOBOT[t.jenis] * t.kekuatan, 0) * 100));
+  const arahDominan: 'NAIK' | 'TURUN' | 'NETRAL' = naik > turun * 1.3 ? 'NAIK' : turun > naik * 1.3 ? 'TURUN' : 'NETRAL';
+  const vonis = skor >= 40
+    ? `PAUS SENYAP TERDETEKSI — skor ${skor}/100, condong ${arahDominan}${arahDominan === 'NETRAL' ? '' : ` (${arahDominan === 'NAIK' ? 'arus masuk lebih cepat dari harga' : 'arus keluar lebih cepat dari harga'})`}: ${temuan.slice(0, 3).map((t) => t.judul.split('—')[0].trim()).join(' · ')}. Ini persis "whale masuk tanpa diketahui" yang dulu lolos radar lama — kini arusnya terbaca meski harga diam.`
+    : skor >= 15
+      ? `ada indikasi senyap lemah (skor ${skor}/100) — ${temuan.length} temuan dicatat, menunggu konfirmasi antar denyut; dilarang menggelembungkan`
+      : `tak ada jejak paus senyap yang layak (skor ${skor}/100) — tape kontinu tetap merekam; ketiadaan bukti dilaporkan apa adanya, bukan dikarang`;
+  return {
+    at: new Date(kini).toISOString(),
+    skor, arahDominan, vonis,
+    temuan: temuan.sort((a, b) => b.kekuatan - a.kekuatan).slice(0, 8),
+    pita: { total: pita.tape.length, rentangJam, baruDenyutIni: pita.baru, klusterTwap: temuan.filter((t) => t.jenis === 'TWAP_BELAH').length, catatan: `pita kontinu menyimpan ${pita.tape.length} cetakan kelas paus lintas denyut (cap 3000) — cetakan tak bisa hilang lagi antara denyut` },
+    venueLain,
+    jujur: [
+      'PITA KONTINU: cetakan kelas paus disimpan lintas denyut (dedupe t|venue|harga|size|sisi) — kecolongan "cetakan hilang saat tidak ada yang menonton" ditutup.',
+      'SENYAP ≠ CETAKAN BESAR: TWAP/absorpsi/CVD/OI mendeteksi paus yang membelah order atau menyerap buku tanpa menggeser harga — ARUS berubah, HARGA tidak; dulu semua pola ini tak terlihat.',
+      'VENUE LAIN: BingX/Toobit/MEXC disweep tiap denyut (volume 24j + premium vs Bybit). Tape detail venue itu belum terbaca (API terbatas) — diakui jujur; volume besar di sana = peringatan kecolongan berikutnya.',
+      'Inferensi buka/tutup tetap dari ΔOI Gate 1h (resolusi jam); skor senyap = kepadatan bukti, bukan kepastian — dilarang memalsukan sinyal dari kebisingan.',
+    ],
+  };
+}
+
 // ---------------- inti radar ----------------
 let cachePaus: { at: number; data: PausData } | null = null;
 
@@ -241,7 +571,6 @@ export async function getPausData(): Promise<PausData> {
   const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot Bybit + Gate
   const harga = tickFut.harga || tickSpot.harga;
   const now = Date.now();
-  const jamLabel = (t: number) => new Date(t).toISOString().slice(11, 16).replace(':', '.');
 
   // ---- 1) CETAKAN PAUS dari jendela trade terakhir (sisi taker = FAKTA) ----
   const buatCetakan = (trades: TradeB[], venue: 'SPOT' | 'FUTURES'): { cetakan: CetakanPaus[]; ambang: number; menit: number | null } => {
@@ -289,6 +618,37 @@ export async function getPausData(): Promise<PausData> {
     return usd.length ? usd[Math.floor(usd.length / 2)] || 1 : 1;
   })();
   const pausUsd = Math.min(8000, Math.max(2000, 15 * medianSemua));
+
+  // ---- 1b) LAPISAN SENYAP (V4) — kecolongan "whale masuk tanpa diketahui"
+  // ditutup: pita kontinu + TWAP/absorpsi/CVD/OI + dinding isi ulang + venue lain.
+  // Gagal sebagian lapisan ≠ gagal radar — tiap bagian berdiri sendiri.
+  let senyap: SenyapData;
+  try {
+    const spotTape = tambahTape(spot, 'spot', spotC.ambang);
+    const futTape = tambahTape(fut, 'futures', futC.ambang);
+    const gabung = [...spotTape.tape, ...futTape.tape].sort((a, b) => b.t - a.t).slice(0, CAP_TAPE);
+    const temuanAwal: TemuanSenyap[] = [
+      ...deteksiTwap(gabung, pausUsd, medianSemua),
+      ...deteksiSenyapJam(stats, candG, harga, now),
+    ];
+    try { temuanAwal.push(...deteksiIsiUlang([
+      { venue: 'BYBIT-SPOT', sisi: 'BID' as const, levels: bookSpot.bidLv }, { venue: 'BYBIT-SPOT', sisi: 'ASK' as const, levels: bookSpot.askLv },
+      { venue: 'BYBIT-FUT', sisi: 'BID' as const, levels: bookFut.bidLv }, { venue: 'BYBIT-FUT', sisi: 'ASK' as const, levels: bookFut.askLv },
+      { venue: 'GATE-FUT', sisi: 'BID' as const, levels: gateBook.bidLv }, { venue: 'GATE-FUT', sisi: 'ASK' as const, levels: gateBook.askLv },
+    ])); } catch { /* isi-ulang menyusul denyut berikutnya */ }
+    let venueLain: VenueSenyap[] = [];
+    try { venueLain = await sweepVenueLain(harga); } catch { /* sweep menyusul — diakui */ }
+    senyap = rangkaiSenyap(temuanAwal, { tape: gabung, baru: spotTape.baru + futTape.baru }, venueLain, now);
+  } catch (e) {
+    senyap = {
+      at: new Date(now).toISOString(), skor: 0, arahDominan: 'NETRAL',
+      vonis: `lapisan senyap gagal dihitung denyut ini (${e instanceof Error ? e.message.slice(0, 80) : 'tak terbaca'}) — diakui jujur, denyut berikutnya mencoba lagi; dilarang melaporkan "aman" tanpa bukti`,
+      temuan: [],
+      pita: { total: 0, rentangJam: null, baruDenyutIni: 0, klusterTwap: 0, catatan: 'pita kontinu gagal ditulis denyut ini — kecolongan diakui terbuka' },
+      venueLain: [],
+      jujur: ['lapisan senyap belum menemui medan — kegagalan dilaporkan, bukan ditelan'],
+    };
+  }
 
   // ---- 2) NIAT PER JAM 24 JAM (Gate: taker size × OI delta — jendela penuh, bukan 5 menit) ----
   const niatJam: JamNiat[] = [];
@@ -411,6 +771,9 @@ export async function getPausData(): Promise<PausData> {
     `Likuidasi 24 jam: long $${liq24j.longUsd.toLocaleString('id-ID')} vs short $${liq24j.shortUsd.toLocaleString('id-ID')} — sisi korban terakhir menunjukkan bahan bakar sisi mana`,
   ];
   if (pola) vonis.push(`POLA AKTIF: ${pola.nama} — ${pola.tone === 'merah' ? 'JANGAN salah baca' : pola.tone === 'hijau' ? 'searah kuat' : 'waspada ambigu'}`);
+  // V4 — temuan senyap masuk vonis utama (bukan pajangan): kecolongan "whale masuk
+  // tanpa diketahui" kini berbicara di baris kesimpulan radar, bukan di tab tersembunyi
+  if (senyap.skor >= 15) vonis.push(`SENYAP (skor ${senyap.skor}/100, condong ${senyap.arahDominan}): ${senyap.vonis}`);
 
   const jujur = [
     'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
@@ -422,6 +785,7 @@ export async function getPausData(): Promise<PausData> {
     'recent-trade hanya menampung jendela terakhir (dilaporkan menitnya); forensik 24 jam penuh memakai agregat per jam Gate — resolusi jam, bukan per-print.',
     'AUDIT DANA mengukur kapasitas NYATA pasar (volume 24j kedua venue, kedalaman ±2%, OI) — klaim dana bukan fakta sampai jejaknya muncul di cetakan, candle, dan OI.',
     'Likuidasi 24 jam ditampilkan untuk konteks korban; radar ini tidak menjamin arah — ia mengekor jejak paus, bukan membaca niat hatinya.',
+    ...senyap.jujur,
   ];
 
   const data: PausData = {
@@ -439,6 +803,7 @@ export async function getPausData(): Promise<PausData> {
     pasar: { vol24jSpotUsd: Math.round(tickSpot.vol24Usd), vol24jFuturesUsd: Math.round(tickFut.vol24Usd), oiUsdBybit: Math.round(tickFut.oiUsd || 0), oiUsdGate: Math.round(oiUsd - (tickFut.oiUsd || 0)), kedalamanBid2pctUsd: Math.round(kedalamanBid), kedalamanAsk2pctUsd: Math.round(kedalamanAsk), fundingPct: Math.round(funding * 1e6) / 1e4, sisiBayar },
     auditDana,
     jejak: { cetakanPausJumlah: cetakan.length, cetakanPausUsd: Math.round(cetakanPausUsd), netSpotUsd: Math.round(netSpotUsd), takerFutures24jUsd: Math.round(takerFut24), liq24j },
+    senyap, // V4 — lapisan deteksi paus masuk tanpa diketahui (kecolongan ditutup)
     vonis, jujur,
   };
   // JIWA — satu denyut penuh per ronde data segar: neuron dikenali,

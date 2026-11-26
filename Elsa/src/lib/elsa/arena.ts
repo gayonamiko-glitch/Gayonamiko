@@ -819,9 +819,11 @@ async function pantauLiveInti(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: 
     // tanpa slot hari ini (slot hari lampau menunggu penilaian rollover nilaiKemarin)
     // REPAIR ORPHAN — dompet memegang posisi tanpa rencana arena aktif (jejak race /
     // kegagalan tulis): dilarang menggantung tanpa pengadilan → tutup di harga hidup.
+    // Posisi milik JANTUNG DOMPET (sinyal mandiri, TP/SL dijaga jantung ≤60 dtk)
+    // TIDAK yatim — punya pengadilan sendiri; dilarang di-coreng "REPAIR ORPHAN".
     try {
       const d = await getDompetPayload();
-      if (d.posisi && d.posisi.hari === hari) {
+      if (d.posisi && d.posisi.hari === hari && (d.posisi as unknown as { asal?: string }).asal !== 'JANTUNG') {
         const keluar = t24?.lastPrice ?? d.posisi.entryVwap;
         await dompetTutup({
           hari, arahArena: d.posisi.arah === 'LONG' ? 'BUY' : 'SELL', hasilLabel: 'BATAL',
@@ -1176,6 +1178,17 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     dompet = await getDompetPayload();
   } catch {
     dompet = null;
+  }
+  // JANTUNG DOMPET — denyut modal hidup (keluhan pemilik: "modal seakan
+  // terhenti tak melakukan aktivitas; wait adalah kanker"): kick denyut
+  // fire-and-forget saat payload dibangun + data denyut/keputusan/neuron
+  // dilampirkan ke payload dompet supaya tab menampilkan aktivitas nyata.
+  try {
+    const jt = await import('./dompet-jantung');
+    jt.denyutDompetSekarang(); // kick fire-and-forget — payload tak menunggu denyut
+    if (dompet) dompet.jantung = jt.bacaJantungDompet();
+  } catch {
+    /* jantung menyusul di payload berikutnya — dilarang menggagalkan payload */
   }
   // OTAK UPGRADE — mesin domino: neuron konteks + knob + umpan balik (ruh ujian)
   const upgradeData = bacaUpgradeData();
