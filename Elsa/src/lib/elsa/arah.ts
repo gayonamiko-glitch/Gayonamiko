@@ -11,13 +11,18 @@
 // + E12 OTAK LINTASAN (kesaksian prediksi URUTAN magnet & POLA
 // lintasan dengan rekam jejak pola — jawaban "mana magnet ditarik
 // dulu, lalu naik/turun" ikut memutuskan)
+// + E13 RADAR ANTI-KECOLONGAN IGNISI (kesaksian radar per-menit:
+// akumulasi senyap/velocity/sapuan/OI/rotasi venue — dewan vonis
+// kini punya MATA pada ledakan intraday yang candle harian buta;
+// luka 2026-11-26 03:00: verdict tetap BUNUH_LONG saat harga
+// melonjak +37% — kecolongan struktural yang kini ditutup)
 // + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.11';
+export const ARAH_BRAIN_VERSI = '1.12';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -297,6 +302,25 @@ function e12Lintasan(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+// E13 — RADAR ANTI-KECOLONGAN (IGNISI): kesaksian radar per-menit.
+// Luka struktural 2026-11-26 03:00: verdict dihitung dari candle harian
+// sehingga ledakan +37% yang lahir-tuntas dalam satu jam TAK PERNAH
+// terlihat dewan — BUNUH_LONG tetap berdiri, dompet SHORT di puncak.
+// Radar ignisi kini duduk di kursi ke-13: saat pasar MERANGKAK/MENYALA/
+// PARABOLIK, suaranya berat (sampai 0.95) dan mampu MEMBALIK arah
+// dewan sebelum luka berulang.
+function e13Ignisi(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.25 ? 'NAIK' : net < -0.25 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net), 0, 0.95);
+  return {
+    id: 'AR-E13', label: 'Radar Ignisi', vote, kekuatan, bobot: 0.16,
+    cara: `radar anti-kecolongan bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — netto ${net >= 0 ? '+' : ''}${Math.round(net * 100) / 100}; data per-menit (akumulasi senyap · velocity · sapuan taker · OI · rotasi venue) menutup kecolongan candle harian — ledakan intraday kini MASUK dewan sebelum pedang diangkat`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -310,7 +334,7 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], ignisiVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -333,6 +357,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E12 — otak lintasan ikut duduk di dewan (prediksi urutan magnet & pola
   // lintasan dengan rekam jejak; ujian/riwayat tetap murni candle)
   if (lintasanVoto && lintasanVoto.length) bukti.push(e12Lintasan(lintasanVoto));
+  // E13 — radar ignisi hidup ikut duduk di dewan (kesaksian per-menit;
+  // ujian/riwayat tetap murni candle — anti bocor data masa depan)
+  if (ignisiVoto && ignisiVoto.length) bukti.push(e13Ignisi(ignisiVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;
@@ -354,10 +381,26 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   let tundaTrigger = false;
   const volZmax3 = volZmax3Of(cs, f);
   const setuju = kl.aksi !== 'SKIP' && (kl.arah === 'NAIK') === skorArah >= 0;
+  // AR-L9 IGNISI-OVERRIDE — hukum anti-kecolongan (luka 2026-11-26 03:00):
+  // radar per-menit MENYALA/PARABOLIK searah NAIK/TURUN dengan suara ≥ 0,6
+  // tapi ketua episode harian memilih arah LAWAN → ketua DILARANG mengangkat
+  // pedang melawan ledakan hidup: arah dibalik, lapisan ditandai AR-L9.
+  // (ujian/riwayat tanpa ignisiVoto — jalur ini tak pernah menyala di ujian,
+  // jadi 100-soal tetap murni candle; di hidup, radar memegang veto.)
+  const ignNet = ignisiVoto && ignisiVoto.length
+    ? ignisiVoto.reduce((s, k) => s + (k.vote === 'NAIK' ? k.kekuatan : k.vote === 'TURUN' ? -k.kekuatan : 0), 0)
+    : 0;
+  const ignVetoAktif = Math.abs(ignNet) >= 0.6;
   if (kl.aksi === 'ENTRY') {
     arah = kl.arah;
     lapisan = `KETUA-EPISODE(${kl.pelajaranAktif.join('+') || 'core'})`;
     kepastian = 84 + (setuju ? clamp(konsensus - 0.5, 0, 0.5) * 24 : -8);
+    if (ignVetoAktif && ((ignNet > 0 && arah === 'TURUN') || (ignNet < 0 && arah === 'NAIK'))) {
+      arah = ignNet > 0 ? 'NAIK' : 'TURUN';
+      lapisan = `KETUA-IGNISI-OVERRIDE(AR-L9) dari ${lapisan}`;
+      kepastian = 68;
+      umpanFlip = true;
+    }
     if (kl.gauntlet.twoSisi && kl.pool.barsSince === 1 && kl.pool.depthAtr <= 1.0 && f.lastVolZ <= -0.8 && volZmax3 <= 1.2) {
       tundaTrigger = true;
       lapisan += '+AR-L7-TUNDA';
@@ -403,6 +446,16 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
       lapisan = 'KETUA-KASKADE-VOID(AR-L3)';
       kepastian = 64 + konsensus * 8;
     }
+  }
+  // VETO UNIVERSAL AR-L9 — di SEMUA lapisan ketua (ENTRY/WAIT/DEWAN-PENUH):
+  // radar ignisi menyala (|suara| ≥ 0,6) → pedang melawan ledakan hidup
+  // DILARANG dibangkitkan; ini yang gagal terjadi 03:00 (BUNUH_LONG saat
+  // harga melonjak +37%) — kecolongan struktural kini ditutup dua arah.
+  if (ignVetoAktif && ((ignNet > 0 && arah === 'TURUN') || (ignNet < 0 && arah === 'NAIK'))) {
+    arah = ignNet > 0 ? 'NAIK' : 'TURUN';
+    lapisan += '+AR-L9-VETO-IGNISI';
+    kepastian = Math.max(kepastian, 66);
+    umpanFlip = true;
   }
   kepastian = Math.round(clamp(kepastian, 5, 97));
   const vonis = arah === 'NAIK' ? 'BUY' : 'SELL';

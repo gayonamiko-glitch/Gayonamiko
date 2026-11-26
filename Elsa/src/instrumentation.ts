@@ -22,6 +22,14 @@
 // buku pesanan, rencana arena hari ini diadopsi secepat kilat, dan saat tak
 // ada rencana aktif jantung mengambil pedang dari keyakinan modal-jiwa
 // (hukum dua pedang — dilarang diam tanpa alasan tercatat).
+// V5 — RADAR ANTI-KECOLONGAN + OTAK KASUS IKUT BERDENYUT (keluhan pemilik
+// 2026-11-26: "kita kejebolan! whale bisa saja masuk tanpa diketahui!!" saat
+// ELSA melonjak 0.0835→0.1166 dalam satu jam tanpa satu pun pola menyala):
+//   • radar ignisi membaca tape/volume/velocity/OI tiap 60 detik — kaki
+//     whale pecah-potongan TAK bisa lolos lagi tanpa lapisan menyala;
+//   • otak kasus menyapu ledakan nyata tiap 10 menit: setiap ledakan jadi
+//     berkas kasus (fase + sinyal tersedia + keputusan sistem + pelajaran)
+//     dan diperdengarkan ke guru + dewan vonis — "ini gambar kasus!!"
 // ============================================================
 export async function register() {
   if (process.env.NEXT_RUNTIME === 'nodejs' && process.env.NEXT_PHASE !== 'phase-production-build') {
@@ -56,6 +64,22 @@ export async function register() {
       denyutDompetSekarang(); // jantung dompet menyala + denyut kickstart
     } catch {
       /* jantung dompet gagal menyala saat boot — muat payload pertama mencoba lagi */
+    }
+    try {
+      const { mulaiRadarIgnisi } = await import('./lib/elsa/ignisi');
+      mulaiRadarIgnisi(); // radar anti-kecolongan — denyut tiap 60 detik
+    } catch {
+      /* radar ignisi gagal menyala saat boot — denyut berikutnya mencoba */
+    }
+    try {
+      const { denyutKasus } = await import('./lib/elsa/kasus');
+      void denyutKasus().catch(() => null); // sapuan kasus pertama saat boot
+      const g = globalThis as unknown as { __elsaKasusTimer?: NodeJS.Timeout };
+      if (!g.__elsaKasusTimer) {
+        g.__elsaKasusTimer = setInterval(() => { void denyutKasus().catch(() => null); }, 10 * 60 * 1000);
+      }
+    } catch {
+      /* otak kasus gagal menyala saat boot — denyut berikutnya mencoba */
     }
   }
 }

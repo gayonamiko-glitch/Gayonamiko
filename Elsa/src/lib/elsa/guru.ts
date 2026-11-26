@@ -142,6 +142,32 @@ function ringkasKonteks(p: AnyRec): string {
   const rezim = str(meta?.rezimKet) ?? (rec(meta?.rezim) ? str(rec(meta?.rezim)?.rezim) : null);
   L.push(`HARGA: ${fmtHarga(harga)} (24j ${fmtPct(c24)}) | rezim: ${rezim ?? '—'} | candle harian ke-${stat.n} sejak TGE 2026-01-20 | waktu: ${jamJakarta()}`);
 
+  // RADAR ANTI-KECOLONGAN (ignisi) — mata per-menit yang menutup kecolongan 03:00
+  const ignisi = rec(p.ignisi);
+  if (ignisi) {
+    const hidup = (arr(ignisi.lapisan) ?? []).filter((x) => rec(x)?.aktif).map((x) => `${str(rec(x)?.nama)} (${str(rec(x)?.angka) ?? '—'})`);
+    L.push(`RADAR IGNISI (anti-kecolongan): negara ${str(ignisi.negara) ?? '—'} arah ${str(ignisi.arah) ?? '—'} · keyakinan ${num(ignisi.keyakinan) ?? 0}% · ${num(ignisi.nLapisanAktif) ?? 0}/8 lapisan hidup${hidup.length ? ` — ${hidup.join(' · ')}` : ''} · larangan SHORT ${ignisi.laranganShort ? 'AKTIF' : 'tidak'} / larangan LONG ${ignisi.laranganLong ? 'AKTIF' : 'tidak'} · ${str(p.rekonsiliasiPaus) ?? ''}`);
+    const transisi = (arr(ignisi.transisi) ?? []).slice(0, 3).map((t) => `${str(rec(t)?.dari)}→${str(rec(t)?.ke)} ${str(rec(t)?.at)?.slice(11, 19) ?? ''}`);
+    if (transisi.length) L.push(`JEJAK RADAR (terbaru dulu): ${transisi.join(' · ')} — latensi deteksi ${num(ignisi.latensiDeteksiMenit) ?? '—'} menit dari tanda pertama ke MENYALA`);
+  }
+
+  // OTAK KASUS — "ini gambar kasus!!": berkas ledakan nyata + pelajaran
+  const kasusArr = (arr(p.kasus) ?? []).slice(0, 2);
+  if (kasusArr.length) {
+    for (const kRaw of kasusArr) {
+      const k = rec(kRaw);
+      if (!k) continue;
+      const pelajaran = (arr(k.pelajaran) ?? []).map((x) => str(rec(x)?.id)).filter(Boolean).join(', ');
+      const lukaCetak = str(rec(k.luka)?.cetak) ?? '';
+      L.push(`KASUS ${str(k.id) ?? '—'} (${str(k.status) ?? '—'}): ${str(k.judul) ?? '—'} — ${lukaCetak}`);
+      L.push(`PELAJARAN KASUS DITANAM: ${pelajaran || '—'} — guru WAJIB mengaitkan vonis hari ini dengan kasus ini (jangan biarkan luka berulang)`);
+      const soal = (arr(k.soal) ?? [])[0];
+      if (soal) L.push(`SOAL KASUS #1: ${str(rec(soal)?.soal) ?? '—'} — jawaban sistem: ${str(rec(soal)?.jawaban) ?? '—'}`);
+    }
+  } else {
+    L.push('KASUS: belum ada berkas kasus — otak kasus menyapu ledakan tiap 10 menit');
+  }
+
   // vonis otak + garis
   if (pil) {
     const g = rec(pil.garis);

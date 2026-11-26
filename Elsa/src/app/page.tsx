@@ -18,6 +18,8 @@ import type { DenyutData, Detak } from '@/lib/elsa/denyut';
 import type { OtonomiData, EntriOtonomi } from '@/lib/elsa/otonomi';
 import type { BarisUjianMandiri } from '@/lib/elsa/arena';
 import type { PausData } from '@/lib/elsa/paus';
+import type { IgnisiData } from '@/lib/elsa/ignisi';
+import type { Kasus } from '@/lib/elsa/kasus';
 import type { DompetData } from '@/lib/elsa/dompet';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
@@ -65,6 +67,9 @@ type Payload = Record<string, unknown> & {
   paham?: PahamData | null;
   sumber?: SumberData | null;
   paus?: PausData | null;
+  ignisi?: IgnisiData | null;
+  kasus?: Kasus[] | null;
+  rekonsiliasiPaus?: string | null;
   petaWaktu?: PetaWaktuData | null;
   lintasan?: LintasanJiwa | null;
   ujianElsa?: UjianElsaData | null;
@@ -163,6 +168,7 @@ const fmtUsd = (v: number): string => {
 const TABS = [
   { id: 'arena', label: 'Arena Hari Ini' },
   { id: 'dompet', label: 'Dompet $1000' },
+  { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
@@ -1451,6 +1457,14 @@ export default function HalamanArena() {
               )}
               {tab === 'paus' && data.paus && <TabPaus p={data.paus} />}
 
+              {/* ============ TAB: RADAR ANTI-KECOLONGAN (IGNISI + KASUS) ============ */}
+              {tab === 'ignisi' && !data.ignisi && (
+                <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
+                  <p className="text-sm text-neutral-300">Radar anti-kecolongan menyala: membaca candle per-menit Gate+Bybit, tape taker, OI futures, rotasi venue… (denyut tiap 60 detik)</p>
+                </div>
+              )}
+              {tab === 'ignisi' && data.ignisi && <TabIgnisi ign={data.ignisi} kasus={data.kasus ?? []} rekonsiliasi={data.rekonsiliasiPaus ?? null} />}
+
               {/* ============ TAB: MATRIKS SUMBER ============ */}
               {tab === 'sumber' && !data.sumber && (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
@@ -2046,6 +2060,204 @@ function TabDompet({ d, onAksi, berjalan }: { d: DompetData; onAksi: () => void;
 const VONIS_KORBAN_TONE: Record<string, 'merah' | 'hijau' | 'netral' | 'ungu'> = { SHORT: 'hijau', LONG: 'merah' };
 
 // ================= TAB: RADAR PAUS — SPOT/FUTURES × LONG/SHORT + AUDIT DANA GILA =================
+// TAB: RADAR ANTI-KECOLONGAN — mata per-menit yang menutup kecolongan
+// "whale bisa saja masuk tanpa diketahui!!" (pemilik, 2026-11-26).
+// Luka nyata 03:00 UTC: ELSA melonjak 0.0835 → 0.1166 (+37%) dalam satu
+// jam — verdict harian buta, dompet SHORT di puncak. Kini: 8 lapisan
+// radar + mesin negara + hukum keras dompet + berkas kasus dengan soal.
+function TabIgnisi({ ign, kasus, rekonsiliasi }: { ign: IgnisiData; kasus: Kasus[]; rekonsiliasi: string | null }) {
+  const negaraTone: Record<string, 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral'> = {
+    PARABOLIK: 'merah', MENYALA: 'merah', KONVERSI: 'amber', MERANGKAK: 'amber', TENANG: 'netral',
+  };
+  const negaraWarna: Record<string, string> = {
+    PARABOLIK: 'text-rose-300', MENYALA: 'text-rose-300', KONVERSI: 'text-amber-300', MERANGKAK: 'text-amber-300', TENANG: 'text-neutral-300',
+  };
+  const arahTone = (a: string): 'hijau' | 'merah' | 'netral' => (a === 'NAIK' ? 'hijau' : a === 'TURUN' ? 'merah' : 'netral');
+  const jam = (iso: string | null) => (iso ? iso.slice(11, 19).replace('T', ' ') : '—');
+  const jatuh = (ms: number) => new Date(ms).toISOString().slice(11, 16);
+  const penilaianTone: Record<string, 'hijau' | 'merah' | 'amber' | 'netral'> = {
+    TEPAT: 'hijau', SALAH: 'merah', TERLAMBAT: 'amber', 'TERLAMBAT-TP-KECEPETAN': 'amber', 'TAK BISA MELIHAT': 'netral',
+  };
+  return (
+    <div className="space-y-4">
+      {/* ==== MESIN NEGARA RADAR ==== */}
+      <Kartu className={ign.negara === 'MENYALA' || ign.negara === 'PARABOLIK' ? 'border-rose-500/50 bg-rose-500/[0.06]' : ign.negara === 'MERANGKAK' || ign.negara === 'KONVERSI' ? 'border-amber-500/40 bg-amber-500/[0.05]' : ''}>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-rose-300">radar anti-kecolongan — whale pecah-potongan TIDAK BISA lolos diam-diam lagi</JudulKecil>
+          <Badge tone={negaraTone[ign.negara] ?? 'netral'}>negara: {ign.negara}</Badge>
+          <Badge tone={arahTone(ign.arah)}>arah {ign.arah}</Badge>
+          <Badge tone="ungu">keyakinan {ign.keyakinan}%</Badge>
+          <Badge tone="netral">{ign.nLapisanAktif}/8 lapisan hidup</Badge>
+          <Badge tone="netral">denyut ke-{ign.denyutKe}</Badge>
+          <Badge tone="netral">{jam(ign.at)} UTC</Badge>
+        </div>
+        <p className="mb-3 text-sm text-neutral-200">{ign.cerita}</p>
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px]">
+          {['TENANG', 'MERANGKAK', 'MENYALA', 'PARABOLIK', 'KONVERSI'].map((n, i, a) => (
+            <React.Fragment key={n}>
+              <span className={`rounded-md border px-2 py-1 font-bold ${ign.negara === n ? 'border-rose-400/60 bg-rose-500/20 text-rose-200' : 'border-white/10 bg-white/[0.02] text-neutral-500'}`}>{n}</span>
+              {i < a.length - 1 && <span className="text-neutral-600">→</span>}
+            </React.Fragment>
+          ))}
+        </div>
+        <div className="grid gap-3 text-center sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-black text-neutral-100">{fmtHarga(ign.harga)}</div><div className="text-[10px] text-neutral-400">harga kini</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-black text-cyan-300">{fmtHarga(ign.hargaAnchor)}</div><div className="text-[10px] text-neutral-400">anchor ignisi</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className={`text-sm font-black ${Math.abs(ign.metrik.velocityPct) >= 1 ? 'text-rose-300' : 'text-neutral-200'}`}>{ign.metrik.velocityPct.toFixed(2)}%/mnt</div><div className="text-[10px] text-neutral-400">velocity 3m</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className={`text-sm font-black ${Math.abs(ign.metrik.volZ) >= 3 ? 'text-amber-300' : 'text-neutral-200'}`}>{ign.metrik.volZ.toFixed(1)}×</div><div className="text-[10px] text-neutral-400">volume vs baseline</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className={`text-sm font-black ${ign.metrik.cvdUsd >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{ign.metrik.cvdUsd >= 0 ? '+' : ''}${ign.metrik.cvdUsd.toLocaleString('id-ID')}</div><div className="text-[10px] text-neutral-400">CVD taker 5m</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-black text-violet-300">{ign.latensiDeteksiMenit === null ? '—' : `${ign.latensiDeteksiMenit} mnt`}</div><div className="text-[10px] text-neutral-400">latensi radar (tanda→MENYALA)</div></div>
+        </div>
+        {(ign.laranganShort || ign.laranganLong) && (
+          <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-200">
+            HUKUM KERAS AKTIF: {ign.laranganShort ? 'SHORT DIRAMPAS RADAR (ignisi NAIK menyala) — ' : ''}{ign.laranganLong ? 'BUY DIRAMPAS RADAR (ignisi TURUN menyala)' : ''} jantung dompet menolak membuka posisi melawan; posisi melawan yang sudah hidup → stop ditarik mendekat SEKARANG.
+          </div>
+        )}
+      </Kartu>
+
+      {/* ==== DELAPAN LAPISAN ==== */}
+      <Kartu>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-amber-300">delapan lapisan anti-kecolongan — semuanya dari data per-menit nyata, bukan cetakan besar saja</JudulKecil>
+          <Badge tone="netral">whale modern memecah pesanan jadi potongan kecil — lapisan L1/L7 khusus menangkap itu</Badge>
+        </div>
+        <div className="space-y-2">
+          {ign.lapisan.map((l) => (
+            <div key={l.id} className={`rounded-lg border p-2 text-[11px] ${l.aktif ? (l.arah === 'NAIK' ? 'border-emerald-500/40 bg-emerald-500/[0.06]' : 'border-rose-500/40 bg-rose-500/[0.06]') : 'border-white/10 bg-white/[0.02]'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={l.aktif ? arahTone(l.arah) : 'netral'}>{l.id} · {l.nama}</Badge>
+                {l.aktif && <Badge tone="ungu">kekuatan {Math.round(l.kekuatan * 100)}%</Badge>}
+                <span className="font-mono text-neutral-500">{l.angka}</span>
+              </div>
+              <p className={`mt-1 ${l.aktif ? 'text-neutral-100' : 'text-neutral-500'}`}>{l.bukti}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 rounded-lg border border-white/10 bg-black/30 p-2">
+          <div className="text-[11px] font-bold text-neutral-300">titik buta — jujur: apa yang TETAP bisa lolos (radar tidak mengaku serba bisa)</div>
+          <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-500">
+            {ign.titikButa.map((b, i) => <li key={i}>· {b}</li>)}
+          </ul>
+          {rekonsiliasi && <p className="mt-2 text-[10px] text-amber-300/80">rekonsiliasi jiwa paus: {rekonsiliasi}</p>}
+        </div>
+      </Kartu>
+
+      {/* ==== JEJAK TRANSISI ==== */}
+      <Kartu>
+        <JudulKecil warna="text-violet-300">jejak mesin negara — setiap transisi bertimestamp (keterlambatan radar DIUKUR, tidak dipoles)</JudulKecil>
+        <div className="max-h-56 space-y-1.5 overflow-y-auto pr-1">
+          {ign.transisi.length === 0 && <p className="text-[11px] text-neutral-500">belum ada transisi — radar baru menyala; jejak pertama akan tercatat saat pasar berubah negara.</p>}
+          {ign.transisi.map((t, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] p-2 text-[11px]">
+              <span className="font-mono text-neutral-400">{jam(t.at)}</span>
+              <Badge tone={negaraTone[t.ke] ?? 'netral'}>{t.dari} → {t.ke}</Badge>
+              <Badge tone={arahTone(t.arah)}>{t.arah}</Badge>
+              <span className="text-neutral-400">keyakinan {t.keyakinan}% · pemicu lapisan {t.lapisanPemicu}</span>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ==== BERKAS KASUS ==== */}
+      <Kartu className="border-amber-400/30">
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-amber-300">berkas kasus — &quot;ini gambar kasus!!&quot;: tiap ledakan nyata direkonstruksi dari data menit, diperiksa kesalahannya, dijadikan pelajaran &amp; soal</JudulKecil>
+          <Badge tone="amber">{kasus.length} kasus terdaftar</Badge>
+        </div>
+        {kasus.length === 0 && <p className="text-[11px] text-neutral-500">otak kasus menyapu ledakan tiap 10 menit — berkas pertama lahir otomatis saat ledakan ≥10%/jam terdeteksi.</p>}
+        <div className="space-y-3">
+          {kasus.map((k) => (
+            <div key={k.id} className="rounded-lg border border-white/10 bg-black/20 p-3">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <Badge tone="amber">{k.id}</Badge>
+                <Badge tone={k.jendela.arah === 'NAIK' ? 'hijau' : 'merah'}>{k.judul}</Badge>
+                <Badge tone="netral">status {k.status}</Badge>
+              </div>
+              <p className="mb-2 text-[11px] text-neutral-300">{k.luka.cetak}</p>
+              <p className="mb-2 text-[10px] text-neutral-500">kalimat pemilik: &quot;{k.kalimatPemilik}&quot;</p>
+              {/* fase */}
+              <div className="mb-2">
+                <div className="text-[10px] font-bold text-neutral-400">fase pasar (rekonstruksi data menit)</div>
+                <div className="mt-1 space-y-1">
+                  {k.fase.map((f, i) => (
+                    <div key={i} className="rounded-md border border-white/10 bg-white/[0.02] p-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone={f.chgPct >= 0 ? 'hijau' : 'merah'}>{f.nama}</Badge>
+                        <span className="font-mono text-neutral-500">{jatuh(f.dariMs)}–{jatuh(f.keMs)} UTC ({f.durasiMenit} mnt)</span>
+                        <span className={`font-bold ${f.chgPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{f.chgPct >= 0 ? '+' : ''}{f.chgPct.toFixed(2)}%</span>
+                        <span className="font-mono text-neutral-500">{fmtHarga(f.hargaDari)} → {fmtHarga(f.hargaKe)}</span>
+                      </div>
+                      <p className="mt-1 text-neutral-300">{f.bukti}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {/* sinyal tersedia */}
+              <div className="mb-2">
+                <div className="text-[10px] font-bold text-neutral-400">sinyal yang TERSEDIA (apa yang bisa ditangkap, dan radar mana yang bisu)</div>
+                <div className="mt-1 space-y-1">
+                  {k.sinyalTersedia.map((s, i) => (
+                    <div key={i} className={`rounded-md border p-2 text-[11px] ${s.kategori === 'RADAR-ANTI-KECOLONGAN' ? 'border-emerald-500/30 bg-emerald-500/[0.04]' : 'border-rose-500/30 bg-rose-500/[0.04]'}`}>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone={s.kategori === 'RADAR-ANTI-KECOLONGAN' ? 'hijau' : 'merah'}>{s.kategori}</Badge>
+                        <span className="font-mono text-neutral-500">{jam(s.at)} UTC{s.menitSebelumLedakan !== null ? ` · ${s.menitSebelumLedakan} mnt dari tuntas` : ''}</span>
+                      </div>
+                      <p className="mt-1 text-neutral-200">{s.sinyal}</p>
+                      <p className="font-mono text-[10px] text-neutral-500">{s.angka}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {/* keputusan sistem */}
+              <div className="mb-2">
+                <div className="text-[10px] font-bold text-neutral-400">apa yang sistem LAKUKAN saat itu (buku dompet nyata)</div>
+                <div className="mt-1 space-y-1">
+                  {k.keputusanSistem.length === 0 && <p className="text-[11px] text-neutral-500">tidak ada keputusan dompet di jendela ini — dicatat apa adanya.</p>}
+                  {k.keputusanSistem.map((d, i) => (
+                    <div key={i} className="rounded-md border border-white/10 bg-white/[0.02] p-2 text-[11px]">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-neutral-500">{jam(d.at)} UTC</span>
+                        <Badge tone="ungu">{d.tindakan}</Badge>
+                        <Badge tone={penilaianTone[d.penilaian] ?? 'netral'}>{d.penilaian}</Badge>
+                        <span className="text-neutral-300">{d.nilai}</span>
+                      </div>
+                      <p className="mt-1 text-neutral-300">{d.catatan}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              {/* pelajaran */}
+              <div className="mb-2">
+                <div className="text-[10px] font-bold text-emerald-300">pelajaran ditanam (neuron kasus)</div>
+                <ul className="mt-1 space-y-1 text-[11px]">
+                  {k.pelajaran.map((p, i) => (
+                    <li key={i} className="rounded-md border border-emerald-500/20 bg-emerald-500/[0.04] p-2 text-neutral-200">
+                      <b className="text-emerald-300">{p.id}</b> — {p.isi} <span className="text-neutral-500">(menanam ke: {p.menanamKe})</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {/* soal */}
+              <div>
+                <div className="text-[10px] font-bold text-violet-300">ujian kasus — sistem menjawab sendiri dari data</div>
+                <div className="mt-1 space-y-1">
+                  {k.soal.map((s, i) => (
+                    <div key={i} className="rounded-md border border-violet-500/25 bg-violet-500/[0.05] p-2 text-[11px]">
+                      <div className="font-bold text-violet-200">{i + 1}. {s.soal}</div>
+                      <div className="mt-1 text-neutral-200">jawaban: {s.jawaban}</div>
+                      <div className="mt-0.5 text-[10px] text-neutral-500">dasar: {s.dasar}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+    </div>
+  );
+}
+
 function TabPaus({ p }: { p: PausData }) {
   const usd = (v: number) => `$${Math.round(v).toLocaleString('id-ID')}`;
   const jt = (v: number) => `$${(v / 1e6).toFixed(2)}jt`;

@@ -120,6 +120,35 @@ function tempelPelajaran(n: NeuronFile, p: Pelajaran) {
 }
 
 // ============================================================
+// (0b) TANAM PELAJARAN KASUS — otak kasus ("ini gambar kasus!!") menanam
+// neuron langsung ke akumulasi kepahaman: setiap pelajaran ledakan nyata
+// jadi Pelajaran berasal KASUS-IGNISI yang tampil di panel paham & dibaca
+// guru. Satu pintu: id stabil KASUS-<id> — diperbarui, bukan menumpuk.
+// ============================================================
+export function tanamPelajaranKasus(daftar: { id: string; isi: string; bukti: string }[]): number {
+  const n = neuron();
+  let berubah = 0;
+  for (const p of daftar) {
+    const ada = n.pelajaran.findIndex((x) => x.id === p.id);
+    if (ada < 0) {
+      tempelPelajaran(n, {
+        id: p.id, at: new Date().toISOString(),
+        asal: 'KASUS-IGNISI',
+        teks: p.isi, bukti: p.bukti,
+      });
+      berubah += 1;
+    } else if (n.pelajaran[ada].teks !== p.isi) {
+      n.pelajaran[ada].teks = p.isi;
+      n.pelajaran[ada].bukti = p.bukti;
+      n.pelajaran[ada].at = new Date().toISOString();
+      berubah += 1;
+    }
+  }
+  if (berubah > 0) tulisNeuron(n);
+  return berubah;
+}
+
+// ============================================================
 // (1) CATAT VONIS ALIRAN — tidak ada vonis yang dibuang lagi
 // ============================================================
 export function catatVonisAliran(v: VonisAliran): void {

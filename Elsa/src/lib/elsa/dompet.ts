@@ -824,6 +824,43 @@ export function dompetBacaToko(): { saldo: number; posisi: DompetPosisi | null; 
   return { saldo: t.saldo, posisi: t.posisi, buku: t.buku };
 }
 
+// HUKUM IGNISI (luka 2026-11-26 03:00) — posisi melawan ledakan:
+// stop WAJIB ditarik mendekat SEKARANG (dari jantung), bukan menunggu
+// SL σ jauh — dan saat harga melonjak searah posisi, target MENJALAR
+// (trailing) mengikuti pasar, bukan TP σ kecepetan yang membuang gelombang.
+function catatPerubahanGaris(t: DompetToko, arahPos: 'LONG' | 'SHORT', teks: string): void {
+  catat(t, 'CATATAN', teks, null, { arah: arahPos, ref: 'HUKUM-IGNISI' });
+}
+
+export function dompetTarikStop(stopBaru: number, alasan: string): boolean {
+  const t = toko();
+  if (!t.posisi) return false;
+  const p = t.posisi;
+  // tarik = stop mendekat harga (LONG: stop naik ke atas; SHORT: stop turun ke bawah)
+  const lebihTegas = p.arah === 'LONG' ? stopBaru > p.stop : stopBaru < p.stop;
+  if (!lebihTegas) return false;
+  const lama = p.stop;
+  p.stop = stopBaru;
+  catatPerubahanGaris(t, p.arah, `STOP DITARIK ${p.arah}: ${lama.toPrecision(6)} → ${stopBaru.toPrecision(6)} — ${alasan}`);
+  tulisToko(t);
+  return true;
+}
+
+export function dompetPerpanjangTarget(targetBaru: number, alasan: string): boolean {
+  const t = toko();
+  if (!t.posisi) return false;
+  const p = t.posisi;
+  // menjalar = target menjauhi entry (LONG: target naik; SHORT: target turun)
+  const lebihJauh = p.arah === 'LONG' ? targetBaru > p.target : targetBaru < p.target;
+  if (!lebihJauh) return false;
+  const lama = p.target;
+  p.target = targetBaru;
+  p.ambisius = p.arah === 'LONG' ? Math.max(p.ambisius, targetBaru * 1.02) : Math.min(p.ambisius, targetBaru * 0.98);
+  catatPerubahanGaris(t, p.arah, `TARGET MENJALAR ${p.arah}: ${lama.toPrecision(6)} → ${targetBaru.toPrecision(6)} — ${alasan}`);
+  tulisToko(t);
+  return true;
+}
+
 // harga keluar hidup (bid terbaik utk LONG keluar, ask terbaik utk SHORT beli-balik)
 export async function dompetHargaKeluar(venue: 'spot' | 'perp'): Promise<{ bid: number; ask: number } | null> {
   try {

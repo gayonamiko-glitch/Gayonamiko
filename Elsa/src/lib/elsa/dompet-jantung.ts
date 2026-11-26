@@ -39,9 +39,11 @@ import fs from 'fs';
 import crypto from 'crypto';
 import { SIMBOL, getCandles } from './bybit';
 import { catatOtonomi } from './otonomi';
+import { pedangTerlarang, posisiMelawanIgnisi, bacaIgnisi } from './ignisi';
 import {
   dompetBuka, dompetTutup,
   dompetAdopsiAktif, dompetBacaToko, dompetHargaKeluar,
+  dompetTarikStop, dompetPerpanjangTarget,
   type DompetPosisi, type EntriBuku,
 } from './dompet';
 
@@ -333,16 +335,48 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
         });
         return { aksi: 'TUTUP', teks, harga: keluar };
       }
-      // belum tersentuh — catat pengawalan (dedupe per bucket uPnl)
+      // belum tersentuh — HUKUM IGNISI (luka 2026-11-26 03:00):
+      // 1) posisi MELAWAN radar menyala → stop ditarik mendekat SEKARANG;
+      // 2) posisi SEARAH ledakan → target MENJALAR (trailing), TP σ kecepetan
+      //    tak membuang gelombang lagi; keduanya dari harga hidup buku pesanan.
+      const ign = bacaIgnisi();
+      let teksIgnisi = '';
+      if (ign && ign.negara !== 'TENANG') {
+        const mw = posisiMelawanIgnisi(p.arah);
+        const palingTegas = mw.melawan && (ign.negara === 'MENYALA' || ign.negara === 'PARABOLIK');
+        if (palingTegas) {
+          const stopBaru = p.arah === 'SHORT' ? Math.min(p.stop, keluar * 1.009) : Math.max(p.stop, keluar * 0.991);
+          if (dompetTarikStop(stopBaru, `RADAR IGNISI ${ign.negara} arah ${ign.arah} (keyakinan ${ign.keyakinan}%) MELAWAN posisi ${p.arah} — luka 03:00: menunggu SL σ jauh = bunuh modal pelan; pengawal 60 dtk kini tarik stop langsung`)) {
+            teksIgnisi = `STOP DITARIK ke ${stopBaru.toPrecision(6)} — radar ignisi ${ign.negara} arah ${ign.arah} melawan posisi ${p.arah}`;
+            jurnal(st, 'JAGA', teksIgnisi, keluar, uPnl);
+            catatOtonomi({
+              mesin: 'DOMPET', pemicu: 'HUKUM-IGNISI', mandiri: true,
+              hasil: teksIgnisi, bukti: `harga keluar ${keluar.toPrecision(6)} · ${mw.alasan}`,
+            });
+          }
+        } else if (!mw.melawan && (ign.negara === 'MENYALA' || ign.negara === 'PARABOLIK') && ((p.arah === 'LONG' && ign.arah === 'NAIK') || (p.arah === 'SHORT' && ign.arah === 'TURUN'))) {
+          // searah ledakan — target menjalar mengikuti kecepatan pasar (pelajaran TP kecepetan 03:00)
+          const vel = Math.max(0.04, Math.min(0.12, (ign.metrik.velocityPct || 0.8) * 2.5 / 100));
+          const targetBaru = p.arah === 'LONG' ? keluar * (1 + vel) : keluar * (1 - vel);
+          if (dompetPerpanjangTarget(targetBaru, `radar ignisi ${ign.negara} arah ${ign.arah} SEARAH posisi — gelombang dipelihara (velocity ${(ign.metrik.velocityPct || 0.8).toFixed(2)}%/mnt → ekstensi ${(vel * 100).toFixed(1)}%), TP σ kecepetan diperbarui mengikuti pasar`)) {
+            teksIgnisi = `TARGET MENJALAR ke ${targetBaru.toPrecision(6)} — posisi ${p.arah} searah ignisi ${ign.negara}; profit tidak dibuang di kecepetan lagi`;
+            jurnal(st, 'JAGA', teksIgnisi, keluar, uPnl);
+            catatOtonomi({
+              mesin: 'DOMPET', pemicu: 'HUKUM-IGNISI', mandiri: true,
+              hasil: teksIgnisi, bukti: `harga keluar ${keluar.toPrecision(6)} · velocity ${(ign.metrik.velocityPct || 0).toFixed(2)}%/mnt`,
+            });
+          }
+        }
+      }
       const jarakT = ((p.target - keluar) / keluar) * 100 * (p.arah === 'SHORT' ? -1 : 1);
       const jarakS = ((p.stop - keluar) / keluar) * 100 * (p.arah === 'SHORT' ? -1 : 1);
       const tanda = `${Math.round(uPnlPct * 2) / 2}`;
       if (st.jagaTanda !== tanda) {
         st.jagaTanda = tanda;
-        jurnal(st, 'JAGA', `pengawal aktif: ${p.arah} uPnl ${uPnl >= 0 ? '+' : ''}${uPnl.toFixed(2)} USD (${uPnlPct.toFixed(2)}%) — jarak TP ${jarakT.toFixed(2)}% / SL ${jarakS.toFixed(2)}%; sentuhan diadili ≤${JEDA_DTIK} detik`, keluar, uPnl);
+        jurnal(st, 'JAGA', `pengawal aktif: ${p.arah} uPnl ${uPnl >= 0 ? '+' : ''}${uPnl.toFixed(2)} USD (${uPnlPct.toFixed(2)}%) — jarak TP ${jarakT.toFixed(2)}% / SL ${jarakS.toFixed(2)}%; sentuhan diadili ≤${JEDA_DTIK} detik${teksIgnisi ? ` · ${teksIgnisi}` : ''}`, keluar, uPnl);
       }
       st.aksiTerakhir = 'JAGA';
-      st.aksiTeks = `JAGA ${p.arah}: uPnl ${uPnl >= 0 ? '+' : ''}${uPnl.toFixed(2)} USD — pengawal TP/SL hidup, sentuhan dieksekusi langsung dari buku pesanan`;
+      st.aksiTeks = `JAGA ${p.arah}: uPnl ${uPnl >= 0 ? '+' : ''}${uPnl.toFixed(2)} USD — pengawal TP/SL hidup${teksIgnisi ? ` · ${teksIgnisi}` : ''}`;
       return { aksi: 'JAGA', teks: st.aksiTeks, harga: keluar };
     }
 
@@ -407,6 +441,20 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
       const teks = 'TAK ADA PEDANG BERKEYAKINAN TERBUKA (modal-jiwa kosong / magnet jauh) — jantung jujur menunggu: mengarang sinyal dilarang; arena tetap satu-satunya penyala rencana terkunci';
       st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
       jurnal(st, 'TUNGGU', teks, harga, null);
+      return { aksi: 'TUNGGU', teks, harga };
+    }
+    // HUKUM IGNISI — radar anti-kecolongan merampas pedang yang melawan ledakan
+    // (luka 2026-11-26 03:56: SHORT dibuka di tubuh melonjak +37%, uPnl -27 USD)
+    const larang = pedangTerlarang(sinyal.arah === 'NAIK' ? 'BUY' : 'SELL');
+    if (larang.terlarang) {
+      const teks = `PEDANG DIRAMPAS RADAR: ${sinyal.arah === 'NAIK' ? 'BUY' : 'SELL'} gugur — ${larang.alasan}`;
+      st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
+      jurnal(st, 'TUNGGU', teks, harga, null);
+      catatOtonomi({
+        mesin: 'DOMPET', pemicu: 'HUKUM-IGNISI', mandiri: true,
+        hasil: 'pedang melawan ignisi tidak diangkat (anti kecolongan 03:00)',
+        bukti: teks.slice(0, 180),
+      });
       return { aksi: 'TUNGGU', teks, harga };
     }
     // ANTI-DOBEL SINYAL — pedang yang sama (id keyakinan) yang statusnya masih
@@ -540,6 +588,7 @@ export function bacaJantungDompet(): DompetJantungData {
     hukum: [
       `PENGAWAL 60 DETIK: TP/SL posisi diadili langsung dari buku pesanan tiap denyut — sentuhan tidak bisa lolos di antara siklus arena lagi`,
       `HUKUM DUA PEDANG (perintah pemilik: "wait adalah kanker"): dompet kosong + tak ada rencana arena aktif → jantung mengambil pedang dari keyakinan modal-jiwa terkuat — vonis K ≥ 0,5 atau magnet portal dekat (K ≥ 0,55, jarak 1–4,5%) — dilarang mengarang sinyal, dilarang diam tanpa alasan tercatat`,
+      `HUKUM IGNISI (luka 2026-11-26 03:00): radar anti-kecolongan merampas pedang yang melawan ledakan — SHORT dilarang saat ignisi NAIK menyala; posisi melawan radar → stop ditarik SEKARANG; posisi searah gelombang → target MENJALAR mengikuti velocity pasar (TP kecepetan tidak membuang gelombang lagi)`,
       `ANTI-DOBEL: satu dompet satu posisi — rencana arena aktif hari ini diadopsi secepat kilat, bukan ditumpangi posisi sendiri`,
       `NEURON DOMPET: tiap tutup ditambang jadi pelajaran (rezim × arah × sumber) — arah yang sering salah didiskon keyakinannya di keputusan berikutnya`,
       `ANTI-CHURN: jeda ${JEDA_SESUDAH_RUGI_MS / 60000} menit sesudah rugi, ${JEDA_SESUDAH_MENANG_MS / 60000} menit sesudah menang, maks ${MAKS_KEPUTUSAN_HARIAN} keputusan mandiri/hari — aktif ≠ buang fee`,

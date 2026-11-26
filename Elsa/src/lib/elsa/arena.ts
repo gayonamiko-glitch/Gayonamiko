@@ -28,6 +28,8 @@ import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tin
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { catatOtonomi, bacaOtonomi } from './otonomi';
 import { getPausData, type PausData } from './paus';
+import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
+import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
 
@@ -387,7 +389,7 @@ export function nilaiRencana(e: { arah: 'BUY' | 'SELL'; entry: number; target: n
 }
 
 // ---------------- pertumbuhan AGI% ----------------
-function hitungPertumbuhan(cs: Candle[]) {
+function hitungPertumbuhan(cs: Candle[], neuronKasus = 0) {
   const entri = toko.bukuCuan;
   const n = entri.length;
   const nonBatal = entri.filter((e) => e.hasil !== 'BATAL');
@@ -395,8 +397,12 @@ function hitungPertumbuhan(cs: Candle[]) {
   const ekspektansi = n ? mean(entri.map((e) => e.r)) : 0;
   const konsistensi = Math.max(0, Math.min(1, 0.5 + ekspektansi / 2));
   const kedalaman = Math.min(1, DOCTRINE.MODULS.reduce((s, m) => s + m.sections.length, 0) / 30); // 30 seksi doktrin
+  // NEURON KASUS (keluhan pemilik: "pertumbuhan gak miliki neuron") — luka nyata
+  // yang dipelajari (berkas kasus × pelajaran tertanam) ikut mengukur G: sistem
+  // yang BELAJAR dari kejebolan benar-benar bertumbuh, bukan hanya ingat candle.
+  const kekasusanKasus = Math.min(1, neuronKasus / 15);
+  const G = Math.round(Math.max(0, Math.min(1, 0.5 + (cs.length / 200) * 0.2 + kedalaman * 0.18 + kekasusanKasus * 0.12)) * 100);
   const P = Math.round(Math.max(0, Math.min(1, akurasi * 0.6 + konsistensi * 0.4)) * 100);
-  const G = Math.round(Math.max(0, Math.min(1, 0.5 + (cs.length / 200) * 0.2 + kedalaman * 0.3)) * 100);
   const A = Math.round(akurasi * 100);
   const agiPct = Math.round((P * 0.4 + G * 0.3 + A * 0.3) / 10 * 100) / 100; // 0..10 skala
   const rank =
@@ -405,6 +411,7 @@ function hitungPertumbuhan(cs: Candle[]) {
     agiPct >= 1 ? { id: 'L1', name: 'EMERGING', desc: 'kecerdasan awal terbaca dari bukti' } :
     { id: 'L0', name: 'PEMULA-TERADILI', desc: 'masih membangun ingatan & bukti' };
   const kurikulum = [
+    { id: 'IGNISI-KALIBRASI', lever: 'P', label: 'Kalibrasi radar anti-kecolongan', why: 'radar ignisi baru menyala — latensi deteksi (tanda→MENYALA) kini diukur tiap ledakan dan harus terus mengecil; setiap kasus menanam neuron', action: 'bandingkan latensi antar kasus di tab Radar Anti-Kecolongan; kalau radar terlambat, turunkan ambang MERANGKAK', dAgiPp: 0.25 },
     { id: 'SIZING', lever: 'G', label: 'Ukuran posisi adaptif (sizing)', why: 'cyborg baru bilang BUY/SELL, belum berapa porsi', action: 'porsi = f(keyakinan, ATR, beta BTC) → tugas ke-8/12', dAgiPp: 0.34 },
     { id: '4H-RADAR', lever: 'A', label: 'Konfirmasi 4 jam lebih dalam', why: 'm4h saat ini skor tipis — radar intraday perlu candle 4h nyata', action: 'gabung candle 4h Bybit ke dewan bukti', dAgiPp: 0.29 },
     { id: 'WYCKOFF', lever: 'P', label: 'Fase Wyckoff eksplisit', why: 'tracker episode sudah membaca pool; fase markup/distribusi belum diberi label', action: 'tambah label fase A-E di panel Kepastian Arah', dAgiPp: 0.22 },
@@ -1028,7 +1035,18 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   try {
     lintasanAwal = bacaLintasanJiwa();
   } catch { lintasanAwal = null; }
-  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined);
+  // RADAR ANTI-KECOLONGAN (ignisi) — denyut radar dibaca SEBELUM vonis supaya
+  // kesaksian per-menitnya duduk di dewan AR-E13 (bobot 0.16 — terbesar di
+  // antara sumber hidup): luka 03:00 — verdict harian buta intraday — kini
+  // ditutup; radar menyala → dewan wajib melihat ledakan sebelum pedang SELL.
+  let ignisi: IgnisiData | null = null;
+  try {
+    ignisi = await denyutIgnisi();
+  } catch (e) {
+    console.error('[RADAR-IGNISI] denyut gagal:', e instanceof Error ? e.message : e);
+    ignisi = bacaIgnisi();
+  }
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined, ignisi ? kesaksianIgnisi() : undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
@@ -1067,7 +1085,8 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     arah: vonis.vonis,
   });
   const ujian = ujianMandiri(cs);
-  const pertumbuhan = hitungPertumbuhan(cs);
+  const kasusHidup = bacaKasus();
+  const pertumbuhan = hitungPertumbuhan(cs, kasusHidup.reduce((s, k) => s + k.pelajaran.length, 0));
   const aktif = toko.aktif;
   // GARIS VONIS (P-6) — TP & SL SELALU dihitung dari harga hidup SEKARANG untuk
   // arah vonis apapun (BUY maupun SELL): sistem wajib TAHU ke mana arah take
@@ -1464,6 +1483,9 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     aliran,
     sumber,
     paus,
+    ignisi,
+    kasus: kasusHidup,
+    rekonsiliasiPaus: rekonsiliasiPaus(),
     petaWaktu,
     lintasan,
     ujianElsa,

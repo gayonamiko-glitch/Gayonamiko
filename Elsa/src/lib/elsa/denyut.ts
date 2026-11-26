@@ -159,6 +159,18 @@ function buatCerita(p: {
   }
   if (p.memoriTumbuh > 0) bagian.push(`memori pasar bertumbuh ${p.memoriTumbuh} candle (kini ${p.nCandle}) — daftar hari diadili +${p.daftarTumbuh} (kini ${p.daftarJumlah}) dan ujian ELSA 100 berlaga ulang: soal baru lahir, pelajaran baru difus ke neuron hidup (efek domino)`);
   else bagian.push(`memori pasar ${p.nCandle} candle, daftar hari diadili ${p.daftarJumlah} — bertambah setiap hari saat candle tutup (ujian sedang berlangsung, tidak pernah tamat)`);
+  // NEURON RADAR & KASUS — nadi kini juga bercerita tentang mata barunya:
+  // radar anti-kecolongan (state per-menit) + berkas kasus yang menanam
+  // pelajaran (keluhan pemilik: "nadi gudang gak miliki neuron").
+  // Dibaca langsung dari file keadaan (hindari import melingkar runtime).
+  try {
+    const ig = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/paus/ignisi.json', 'utf8')) as { data?: { negara: string; arah: string; keyakinan: number; nLapisanAktif: number } };
+    if (ig.data) bagian.push(`radar anti-kecolongan ${ig.data.negara}${ig.data.arah === '—' ? '' : ' arah ' + ig.data.arah} (keyakinan ${ig.data.keyakinan}%, ${ig.data.nLapisanAktif}/8 lapisan) — nadi & radar berdenyut seirama`);
+  } catch { /* radar belum menyala — jangan mengarang */ }
+  try {
+    const kj = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/kasus/kasus.json', 'utf8')) as { kasus?: { id: string; judul: string; pelajaran: unknown[] }[] };
+    if (kj.kasus?.length) bagian.push(`${kj.kasus.length} berkas kasus hidup (${kj.kasus[0].id}: ${kj.kasus[0].judul}) — ${kj.kasus[0].pelajaran.length} pelajaran tertanam sebagai neuron; luka 03:00 tidak akan diam-diam dilupakan`);
+  } catch { /* kasus belum ada — jangan mengarang */ }
   return bagian.join(' · ');
 }
 
