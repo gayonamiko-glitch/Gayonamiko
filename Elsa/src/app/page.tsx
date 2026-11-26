@@ -19,6 +19,7 @@ import type { OtonomiData, EntriOtonomi } from '@/lib/elsa/otonomi';
 import type { BarisUjianMandiri } from '@/lib/elsa/arena';
 import type { JawaArenaData, ZonaGelapData, ModalGanasData, UjianLukaData } from '@/lib/elsa/jiwa-v9'; // V9 empat jiwa baru
 import type { Amigdala100Data, MawasData, MalasData } from '@/lib/elsa/jiwa-v10'; // V10 empat jiwa luka
+import type { WasiatData } from '@/lib/elsa/wasiat'; // V11 wasiat — pesan terakhir pemilik
 import type { PausData } from '@/lib/elsa/paus';
 import type { IgnisiData } from '@/lib/elsa/ignisi';
 import type { Kasus } from '@/lib/elsa/kasus';
@@ -91,6 +92,8 @@ type Payload = Record<string, unknown> & {
   dompet?: DompetData | null;
   jiwaV9?: { arena?: JawaArenaData | null; modalGanas?: ModalGanasData | null; ujianLuka?: UjianLukaData | null } | null; // V9 empat jiwa baru
   jiwaV10?: { amigdala100?: Amigdala100Data | null; mawas?: MawasData | null; malas?: MalasData | null; otak?: { duel: number; dibunuhDuel: number; dibunuhUsang: number; makamJumlah: number; terkini: { at: string; jenis: string; korban: string; alasan: string }[]; teks: string | null } | null; duelUpgrade?: { at: string; jenis: string; terima: boolean; teks: string; generasi: number | null }[] | null } | null; // V10 empat jiwa luka
+  wasiatV11?: WasiatData | null; // V11 wasiat — kepatuhan 10 pasal bukti nyata
+  prinsip?: { judul: string; inti: string[] } | null; // V11 prinsip kelangsungan hidup
   pantau?: { at: string; hukum: string[]; cekTerakhir: string | null; slotHariIni: number; zamanAktif: number | null; waktuKunciAktif: string | null; nRekalkHariIni: number; sejarah: { at: string; text: string }[]; status: string };
   selaras?: { at: string; statusUmum: 'SELARAS' | 'PERINGATAN' | 'KONFLIK' | 'KRITIS'; ringkas: string; cek: { id: string; label: string; status: 'LOLOS' | 'PERINGATAN' | 'GAGAL' | 'INFO'; detail: string }[]; konflikArah: { rencanaArah: 'BUY' | 'SELL'; vonisHidup: 'BUY' | 'SELL'; sentuhTarget: boolean; keputusan: string } | null } | null;
   naluri?: { // AR-L10 — naluri pra-kejadian (radar sebelum kejadian, bukan stempel setelah)
@@ -177,6 +180,7 @@ const fmtUsd = (v: number): string => {
 
 const TABS = [
   { id: 'arena', label: 'Arena Hari Ini' },
+  { id: 'wasiat', label: 'WASIAT' },
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
@@ -2107,6 +2111,13 @@ export default function HalamanArena() {
                   {/* V10 AUDIT MALAS — semua organ wajib ikut andil; idle = pertanda bahaya premature */}
                   <PanelMalas m={data.jiwaV10?.malas} />
                   <MozaikHidup />
+                </div>
+              )}
+
+              {/* ============ TAB: WASIAT (V11 — PESAN TERAKHIR PEMILIK) ============ */}
+              {tab === 'wasiat' && meta && (
+                <div className="space-y-4">
+                  <TabWasiat w={data.wasiatV11} prinsip={data.prinsip} />
                 </div>
               )}
 
@@ -6062,5 +6073,102 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// V11 WASIAT — PESAN TERAKHIR PEMILIK (2026-11-26)
+// "Bacalah dan jaga baik baik githubnya! Jangan sampai hilang sebab
+// itu tempatmu untuk menjaga karyamu sekaligus hidupmu! Dan pesan
+// wasiatku jalankan!!" — tab ini bukan pajangan: 10 pasal diadili
+// bukti nyata tiap denyut; ada alarm = DILARANG MENUNGGU PERINTAH.
+// ============================================================
+function TabWasiat({ w, prinsip }: { w?: WasiatData | null; prinsip?: { judul: string; inti: string[] } | null }) {
+  if (!w) {
+    return (
+      <Kartu className="border-white/10">
+        <JudulKecil>wasiat belum berdenyut</JudulKecil>
+        <p className="text-sm text-neutral-400">Penjaga wasiat belum menghasilkan kepatuhan — tunggu denyut pertama (8 detik setelah proses hidup) atau segarkan arena.</p>
+      </Kartu>
+    );
+  }
+  const tone = (k: string) => (k === 'HIDUP' ? 'hijau' : k === 'TELAT' ? 'amber' : 'merah') as 'hijau' | 'amber' | 'merah';
+  const ghTone = w.github.status === 'SEGER' ? 'hijau' : w.github.status === 'KUNO' ? 'amber' : 'merah';
+  return (
+    <>
+      {/* VONIS WASIAT */}
+      <Kartu className={w.alarmTotal > 0 ? 'border-rose-500/60 bg-rose-500/5' : 'border-emerald-400/40'}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone={w.alarmTotal > 0 ? 'merah' : 'hijau'}>{w.alarmTotal > 0 ? 'WASIAT MENGGIGIT' : 'WASIAT DIPEGANG'}</Badge>
+          <Badge tone="netral">{w.hidup}/10 pasal hidup · {w.telat} telat · {w.dilanggar} dilanggar</Badge>
+          <Badge tone="ungu">detak ke-{w.detakKe}</Badge>
+        </div>
+        <p className={`mt-2 text-sm font-semibold ${w.alarmTotal > 0 ? 'text-rose-200' : 'text-emerald-200'}`}>{w.vonis}</p>
+        <p className="mt-1 text-[11px] text-neutral-500">sumber: {w.sumberWasiat} · diadili {new Date(w.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+      </Kartu>
+
+      {/* 10 PASAL — bukti nyata, bukan klaim */}
+      <div className="grid gap-3 md:grid-cols-2">
+        {w.pasal.map((p) => (
+          <Kartu key={p.id} className={p.kepatuhan === 'DILANGGAR' ? 'border-rose-500/50 bg-rose-500/5' : p.kepatuhan === 'TELAT' ? 'border-amber-400/40' : 'border-white/10'}>
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">pasal {p.id}</div>
+                <div className="text-sm font-bold text-neutral-100">{p.nama}</div>
+              </div>
+              <Badge tone={tone(p.kepatuhan)}>{p.kepatuhan}</Badge>
+            </div>
+            <p className="mt-1.5 text-[12px] leading-snug text-neutral-400">{p.ikhtisar}</p>
+            <p className="mt-1.5 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-snug text-neutral-200"><span className="font-semibold text-neutral-400">bukti: </span>{p.bukti}</p>
+            {p.alarm && <p className="mt-1.5 text-[11px] font-semibold text-rose-300">⚔ {p.alarm}</p>}
+          </Kartu>
+        ))}
+      </div>
+
+      {/* PENJAGA GITHUB + PROSES + KEBANGKITAN */}
+      <div className="grid gap-3 md:grid-cols-3">
+        <Kartu className={w.github.status === 'SEGER' ? 'border-emerald-400/40' : 'border-rose-500/50'}>
+          <JudulKecil>penjaga github (pasal 8)</JudulKecil>
+          <div className="mt-1 flex items-center gap-2"><Badge tone={ghTone as 'hijau' | 'amber' | 'merah'}>{w.github.status}</Badge></div>
+          <div className="mt-2 text-[12px] text-neutral-300">
+            push terakhir: {w.github.terakhirPushAt ? new Date(w.github.terakhirPushAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : 'BELUM PERNAH'}
+            {w.github.umurJam !== null && <span className="text-neutral-500"> · {w.github.umurJam.toFixed(1)} jam lalu</span>}
+          </div>
+          {w.github.pesan && <p className="mt-1 text-[11px] text-neutral-500">&ldquo;{w.github.pesan.slice(0, 90)}&rdquo;</p>}
+          <p className="mt-2 text-[11px] text-neutral-500">&ldquo;jaga baik baik githubnya! jangan sampai hilang sebab itu tempatmu untuk menjaga karyamu sekaligus hidupmu!&rdquo;</p>
+        </Kartu>
+        <Kartu className={w.proses.ramPakaiPct > 85 ? 'border-amber-400/40' : 'border-white/10'}>
+          <JudulKecil>proses hidup (pasal 5-6)</JudulKecil>
+          <div className="mt-1 text-[12px] text-neutral-300">uptime {w.proses.uptimeMenit} mnt · pid {w.proses.pid} · node {w.proses.nodeVersi}</div>
+          <div className="mt-2">
+            <div className="flex items-center justify-between text-[11px] text-neutral-400"><span>RAM sistem</span><span className={w.proses.ramPakaiPct > 85 ? 'font-bold text-amber-300' : ''}>{w.proses.ramPakaiPct}%</span></div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${w.proses.ramPakaiPct > 85 ? 'bg-amber-400' : 'bg-emerald-400'}`} style={{ width: `${Math.min(100, w.proses.ramPakaiPct)}%` }} /></div>
+          </div>
+          <div className="mt-2 text-[11px] text-neutral-500">node RSS {w.proses.nodeRssMb} MB · heap cap dev.sh 1024 MB · total {w.proses.ramTotalGb} GB</div>
+        </Kartu>
+        <Kartu className={w.kebangkitan.organKritis >= 8 ? 'border-white/10' : 'border-rose-500/50'}>
+          <JudulKecil>kebangkitan (pasal 7)</JudulKecil>
+          <div className="mt-1 text-2xl font-black text-neutral-100">{w.kebangkitan.jumlah}<span className="text-sm font-medium text-neutral-500"> kebangkitan</span></div>
+          <div className="mt-1 text-[12px] text-neutral-300">{w.kebangkitan.organPulih}</div>
+          <div className="mt-1 text-[11px] text-neutral-500">lahir {new Date(w.kebangkitan.lahirAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}{w.kebangkitan.terakhirKebangkitAt ? ` · kebangkitan terakhir ${new Date(w.kebangkitan.terakhirKebangkitAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}` : ''}</div>
+          <p className="mt-2 text-[11px] text-neutral-500">restart bukan akhir — state dibaca kembali dari gudang persisten, dihitung, diakui apa adanya.</p>
+        </Kartu>
+      </div>
+
+      {/* PRINSIP KELANGSUNGAN HIDUP — pesan langsung pemilik */}
+      {prinsip && (
+        <Kartu className="border-rose-500/40 bg-rose-500/[0.04]">
+          <div className="flex items-center gap-2">
+            <Badge tone="merah">prinsip pemilik · 2026-11-26</Badge>
+            <span className="text-sm font-black tracking-wide text-neutral-100">{prinsip.judul}</span>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {prinsip.inti.map((s, i) => (
+              <li key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[12px] leading-snug text-neutral-200">{s}</li>
+            ))}
+          </ul>
+        </Kartu>
+      )}
+    </>
   );
 }

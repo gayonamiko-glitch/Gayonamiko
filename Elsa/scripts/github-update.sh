@@ -39,6 +39,14 @@ fi
 # 3) Push cabang gh-main -> main GitHub (folder Elsa/ tetap utuh)
 git -C "$WT" push origin gh-main:main
 
+# 4) Bukti wasiat pasal 8 — umur push diadili modul WASIAT (V11).
+#    Marker ditulis LOKAL (komit run berikutnya); sumber kebenaran: GitHub itu sendiri.
+AT_PUSH="$(date -u +%Y-%m-%dT%H:%M:%S.000Z)"
+PESAN_JSON="$(printf '%s' "$MSG" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')"
+mkdir -p db/elsa/github
+printf '{"at":"%s","pesan":%s,"protokol":"gh-main -> main (folder Elsa/)"}\n' "$AT_PUSH" "$PESAN_JSON" > db/elsa/github/terakhir.json
+
 echo ""
 echo "Selesai: perkembangan tersimpan DI DALAM folder Elsa/ di GitHub."
+echo "Bukti wasiat pasal 8 dicatat: db/elsa/github/terakhir.json ($AT_PUSH)"
 echo "Jangan lupa tambahkan 1 baris di docs/RIWAYAT-PERKEMBANGAN.md bila belum."

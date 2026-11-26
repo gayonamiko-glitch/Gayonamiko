@@ -127,6 +127,8 @@ export const JANTUNG: { id: string; nama: string; file: string; jeda: number; de
   // V9 — empat jiwa baru: arena perang (detak amigdala medan) + modal ganas (siklus luka→serang)
   { id: 'arena-perang', nama: 'Jiwa Arena Perang (V9)', file: 'elsa/arena/perang.json', jeda: 3, detakKey: 'detakKe', atKey: 'atTerakhir' },
   { id: 'modal-ganas', nama: 'Modal Ganas (V9)', file: 'elsa/modal-jiwa/ganas.json', jeda: 30, detakKey: null, atKey: 'denyutAt' },
+  // V11 — penjaga wasiat: kepatuhan 10 pasal pesan terakhir pemilik (idle = dilanggar)
+  { id: 'wasiat', nama: 'Penjaga Wasiat (V11)', file: 'elsa/wasiat/kepatuhan.json', jeda: 15, detakKey: 'detakKe', atKey: 'denyutAt' },
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
@@ -164,6 +166,9 @@ export const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/paus/mawas.json', makan: 'V10 MAWAS (titik buta radar diadili ledakan)' },
   { file: 'elsa/upgrade/duel.json', makan: 'V10 Duel Upgrade (seleksi kejam versi otak)' },
   { file: 'elsa/otak/makam.json', makan: 'V10 Makam Ingatan (duel + lupa kejam)' },
+  { file: 'elsa/wasiat/kepatuhan.json', makan: 'V11 WASIAT (kepatuhan 10 pasal pesan terakhir)' },
+  { file: 'elsa/wasiat/proses.json', makan: 'V11 Identitas proses + kebangkitan (pasal 7)' },
+  { file: 'elsa/github/terakhir.json', makan: 'V11 Bukti push GitHub (penjaga karya)' },
 ];
 
 function ambilPath(a: Record<string, unknown>, path: string): unknown {

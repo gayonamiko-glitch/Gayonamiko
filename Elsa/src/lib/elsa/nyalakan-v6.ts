@@ -13,6 +13,7 @@ import { mulaiPertumbuhan } from './pertumbuhan';
 import { mulaiNadi } from './nadi';
 import { denyutGuruLatar } from './guru';
 import { mulaiAmigdalaUjian } from './ujian-amigdala'; // V8 — amigdala ujian menyeluruh
+import { mulaiWasiat } from './wasiat'; // V11 — penjaga wasiat berdenyut latar (tanpa menunggu)
 
 export function nyalakanJantungV6(): void {
   mulaiPersilangan();
@@ -20,6 +21,7 @@ export function nyalakanJantungV6(): void {
   mulaiPertumbuhan();
   mulaiNadi();
   mulaiAmigdalaUjian(); // V8 — takut sehat + ronde ganas + lulus-kertas merebek (tiap 12 mnt)
+  mulaiWasiat(); // V11 — kepatuhan 10 pasal diukur bukti nyata tiap 15 mnt (pasal 10: tanpa menunggu)
   const g = globalThis as { __elsaGuruLatarTimer?: NodeJS.Timeout };
   if (!g.__elsaGuruLatarTimer) {
     g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 30 * 60 * 1000);
