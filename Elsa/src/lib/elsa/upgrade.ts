@@ -123,6 +123,12 @@ function turunkanKnob(val: { soal: number; dijawabKonteks: number; lulus: number
 }
 
 // DIPANGGIL arena.jalankanUpgradePenuh (satu pintu; genome+events ditulis arena)
+// V10 — tulisNeuron: versi lama bisa direstorap saat versi baru KALAH DUEL
+// (upgrade kejam: yang kalah tidak berhak menempati neuron.json)
+export function tulisNeuron(n: NeuronData | null): void {
+  if (n) tulisUp('neuron.json', n);
+}
+
 export async function bangunNeuron(paksa = false): Promise<{ baru: boolean; neuron: NeuronData }> {
   const pel = bacaPelajaranSemua();
   const lama = bacaNeuron();

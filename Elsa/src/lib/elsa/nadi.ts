@@ -110,7 +110,7 @@ export type GudangKlasifikasi = {
 };
 
 // JANTUNG registry — file state + toleransi telat (menit)
-const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey: string; atKey: string; aksiKey?: string; eventDriven?: boolean }[] = [
+export const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey: string | null; atKey: string; aksiKey?: string; eventDriven?: boolean }[] = [
   { id: 'ujian-mandiri', nama: 'Jantung Ujian Mandiri', file: 'elsa/ujian-mandiri/denyut.json', jeda: 35, detakKey: 'detakKe', atKey: 'atTerakhir', aksiKey: 'pemicuTerakhir' },
   { id: 'dompet-jantung', nama: 'Jantung Dompet $1000', file: 'elsa/dompet-jantung/denyut.json', jeda: 3, detakKey: 'detakKe', atKey: 'atTerakhir', aksiKey: 'aksiTeks' },
   { id: 'ignisi', nama: 'Radar Ignisi (anti-kecolongan)', file: 'elsa/paus/ignisi.json', jeda: 3, detakKey: 'keadaan.denyutKe', atKey: 'at', aksiKey: 'keadaan.negara' },
@@ -130,7 +130,7 @@ const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey:
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
-const GUDANG: { file: string; makan: string }[] = [
+export const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/dompet.json', makan: 'Dompet $1000 · Sinaps DOMPET · Guru' },
   { file: 'elsa/toko.json', makan: 'Arena (buku cuan, events, aktif)' },
   { file: 'elsa/ujian/hasil_terakhir.json', makan: 'Ujian ELSA 100 · Guru · Pertumbuhan' },
@@ -160,6 +160,10 @@ const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/arena/perang.json', makan: 'V9 Jiwa Arena Perang (BPM amigdala medan)' },
   { file: 'elsa/modal-jiwa/ganas.json', makan: 'V9 Modal Ganas (siklus luka→serang)' },
   { file: 'elsa/ujian-mandiri/luka.json', makan: 'V9 Ujian Luka (bekas luka persisten)' },
+  { file: 'elsa/ujian/amigdala100.json', makan: 'V10 Amigdala ELSA 100 (darah dibayar + kontrak metamorfosis)' },
+  { file: 'elsa/paus/mawas.json', makan: 'V10 MAWAS (titik buta radar diadili ledakan)' },
+  { file: 'elsa/upgrade/duel.json', makan: 'V10 Duel Upgrade (seleksi kejam versi otak)' },
+  { file: 'elsa/otak/makam.json', makan: 'V10 Makam Ingatan (duel + lupa kejam)' },
 ];
 
 function ambilPath(a: Record<string, unknown>, path: string): unknown {

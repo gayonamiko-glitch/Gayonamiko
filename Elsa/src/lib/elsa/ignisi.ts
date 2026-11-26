@@ -41,6 +41,7 @@
 // kasus.ts (rekonstruksi), UI (panel radar).
 // ============================================================
 import fs from 'fs';
+import { bacaKnobMawas } from './jiwa-v10'; // V10 MAWAS — knob kecolongan potong kesaksian
 import type { SumberKesaksian } from './sumber';
 import { catatOtonomi } from './otonomi';
 
@@ -505,13 +506,17 @@ export function bacaIgnisi(): IgnisiData | null {
 export function kesaksianIgnisi(): SumberKesaksian[] {
   const d = bacaIgnisi();
   if (!d) return [];
-  if (d.negara === 'TENANG') return [{ dari: 'IGNISI', vote: 'NETRAL', kekuatan: 0.15, cara: `radar segah (${d.nLapisanAktif} lapisan tidur) — tak ada arah dari data menit` }];
+  // V10 MAWAS — rekam titik buta memotong kekuatan kesaksian di dewan arah:
+  // radar yang sering telat melihat ledakan = kesaksian yang dicurigai (bobot × knob 0.72..1.1)
+  const knobMawas = bacaKnobMawas();
+  if (d.negara === 'TENANG') return [{ dari: 'IGNISI', vote: 'NETRAL', kekuatan: 0.15, cara: `radar segah (${d.nLapisanAktif} lapisan tidur) — tak ada arah dari data menit (V10 mawas ×${knobMawas})` }];
   const vote = d.arah === 'NAIK' ? 'NAIK' as const : d.arah === 'TURUN' ? 'TURUN' as const : 'NETRAL' as const;
-  const kekuatan = d.negara === 'PARABOLIK' ? 0.95 : d.negara === 'MENYALA' ? 0.85 : d.negara === 'KONVERSI' ? 0.6 : 0.45;
+  const kekuatanDasar = d.negara === 'PARABOLIK' ? 0.95 : d.negara === 'MENYALA' ? 0.85 : d.negara === 'KONVERSI' ? 0.6 : 0.45;
+  const kekuatan = Math.round(kekuatanDasar * knobMawas * 1000) / 1000;
   const hidup = d.lapisan.filter((x) => x.aktif).map((x) => x.nama).join(', ');
   return [{
     dari: 'IGNISI', vote, kekuatan,
-    cara: `${d.negara} arah ${d.arah} keyakinan ${d.keyakinan}% — ${hidup || '—'} (luka 03:00: verdict harian buta intraday; radar ini menutupnya)`,
+    cara: `${d.negara} arah ${d.arah} keyakinan ${d.keyakinan}% — ${hidup || '—'} (luka 03:00 ditutup radar; V10 MAWAS: kekuatan ×${knobMawas} dari rekam titik buta — kesaksian yang sering telat diadili ledakan nyata DIPOTONG dewan)`,
   }];
 }
 

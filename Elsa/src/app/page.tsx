@@ -18,6 +18,7 @@ import type { DenyutData, Detak } from '@/lib/elsa/denyut';
 import type { OtonomiData, EntriOtonomi } from '@/lib/elsa/otonomi';
 import type { BarisUjianMandiri } from '@/lib/elsa/arena';
 import type { JawaArenaData, ZonaGelapData, ModalGanasData, UjianLukaData } from '@/lib/elsa/jiwa-v9'; // V9 empat jiwa baru
+import type { Amigdala100Data, MawasData, MalasData } from '@/lib/elsa/jiwa-v10'; // V10 empat jiwa luka
 import type { PausData } from '@/lib/elsa/paus';
 import type { IgnisiData } from '@/lib/elsa/ignisi';
 import type { Kasus } from '@/lib/elsa/kasus';
@@ -89,6 +90,7 @@ type Payload = Record<string, unknown> & {
   upgrade?: UpgradeData | null;
   dompet?: DompetData | null;
   jiwaV9?: { arena?: JawaArenaData | null; modalGanas?: ModalGanasData | null; ujianLuka?: UjianLukaData | null } | null; // V9 empat jiwa baru
+  jiwaV10?: { amigdala100?: Amigdala100Data | null; mawas?: MawasData | null; malas?: MalasData | null; otak?: { duel: number; dibunuhDuel: number; dibunuhUsang: number; makamJumlah: number; terkini: { at: string; jenis: string; korban: string; alasan: string }[]; teks: string | null } | null; duelUpgrade?: { at: string; jenis: string; terima: boolean; teks: string; generasi: number | null }[] | null } | null; // V10 empat jiwa luka
   pantau?: { at: string; hukum: string[]; cekTerakhir: string | null; slotHariIni: number; zamanAktif: number | null; waktuKunciAktif: string | null; nRekalkHariIni: number; sejarah: { at: string; text: string }[]; status: string };
   selaras?: { at: string; statusUmum: 'SELARAS' | 'PERINGATAN' | 'KONFLIK' | 'KRITIS'; ringkas: string; cek: { id: string; label: string; status: 'LOLOS' | 'PERINGATAN' | 'GAGAL' | 'INFO'; detail: string }[]; konflikArah: { rencanaArah: 'BUY' | 'SELL'; vonisHidup: 'BUY' | 'SELL'; sentuhTarget: boolean; keputusan: string } | null } | null;
   naluri?: { // AR-L10 — naluri pra-kejadian (radar sebelum kejadian, bukan stempel setelah)
@@ -403,6 +405,177 @@ function PanelUjianLuka({ l }: { l: UjianLukaData | null | undefined }) {
             </ul>
           </div>
         </div>
+      </div>
+    </Kartu>
+  );
+}
+
+
+// ============================================================
+// V10 PANEL EMPAT JIWA LUKA — ujian yang bisa menghambat yang hidup,
+// radar yang diadili ledakannya, upgrade yang di-duel, otak yang
+// berani melupakan, dan arsitektur yang dilarang menonton.
+// ============================================================
+
+// ---- 1) AMIGDALA ELSA 100 — tiap kesalahan berat; gagal = genome dibekukan ----
+function PanelAmigdala100({ a }: { a: Amigdala100Data | null | undefined }) {
+  if (!a) return null;
+  const modeTone = a.mode === 'METAMORFOSIS' ? 'merah' : a.mode === 'BERJALAN' ? 'amber' : 'netral';
+  const modeWarna = a.mode === 'METAMORFOSIS' ? 'text-rose-300' : a.mode === 'BERJALAN' ? 'text-amber-300' : 'text-neutral-300';
+  return (
+    <Kartu className={a.mode === 'METAMORFOSIS' ? 'border-rose-500/50 bg-rose-500/5' : 'border-white/10'}>
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna={modeWarna}>amigdala ujian — kalau gagal di sini, yang hidup ikut berhenti</JudulKecil>
+        <Badge tone={modeTone}>amigdala: {a.mode}</Badge>
+        <Badge tone="merah">darah dibayar di ujian: {a.darahDibayarPct}%</Badge>
+        <Badge tone="netral">{a.nSoalGagal} soal gagal</Badge>
+        <span className="ml-auto font-mono text-[11px] text-neutral-500">detak ke-{a.detakKe}</span>
+      </div>
+      <div className="mt-2 grid gap-3 md:grid-cols-3">
+        <div className="rounded-lg border border-white/10 bg-black/40 p-3">
+          <div className="text-[11px] text-neutral-400">takut sehat — keputusan diuji sampai ke tulang</div>
+          <div className={`text-3xl font-black ${modeWarna}`}>{a.takut}<span className="text-sm">/100</span></div>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${a.mode === 'METAMORFOSIS' ? 'bg-rose-500' : a.mode === 'BERJALAN' ? 'bg-amber-400' : 'bg-neutral-400'}`} style={{ width: `${a.takut}%` }} /></div>
+          <p className="mt-1 text-[11px] leading-snug text-neutral-400">{a.jurangKertasLapangan.teks}</p>
+        </div>
+        <div className="rounded-lg border border-rose-500/30 bg-black/40 p-3 md:col-span-2">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">harga kesalahan — tiap jawaban salah dibayar daging</div>
+          {a.hargaKesalahan.length ? (
+            <ul className="mt-1 space-y-1 text-[11px] leading-snug">
+              {a.hargaKesalahan.map((h) => (
+                <li key={h.soal} className="rounded border border-white/10 bg-black/30 p-1.5">
+                  <b className="text-rose-200">{h.soal}</b> · {h.arah} · via {h.via} · <b className="text-rose-300">net {h.netPct}%</b>
+                  <div className="text-neutral-400">{h.hukuman}</div>
+                </li>
+              ))}
+            </ul>
+          ) : <div className="mt-1 text-[11px] text-emerald-300">belum ada soal gagal — tapi ujian tetap mengikuti pasar: soal tumbuh tiap hari, jangan merasa selesai</div>}
+        </div>
+      </div>
+      <ul className="mt-2 space-y-0.5 text-[11px] leading-snug text-neutral-300">
+        {a.kontrak.map((k, i) => <li key={i}>⛨ {k}</li>)}
+      </ul>
+    </Kartu>
+  );
+}
+
+// ---- 2) MAWAS — radar diadili tiap ledakan nyata ----
+function PanelMawas({ m }: { m: MawasData | null | undefined }) {
+  if (!m) return null;
+  const tone = m.mawasPct >= 70 ? 'hijau' : m.mawasPct >= 40 ? 'amber' : 'merah';
+  const warna = m.mawasPct >= 70 ? 'text-emerald-300' : m.mawasPct >= 40 ? 'text-amber-300' : 'text-rose-300';
+  return (
+    <Kartu className={m.mawasPct < 40 ? 'border-rose-500/50 bg-rose-500/5' : 'border-white/10'}>
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna={warna}>mawas — radar diadili setiap ledakan nyata: menangkap SEBELUM, atau keterlaluan</JudulKecil>
+        <Badge tone={tone}>mawas {m.mawasPct}%</Badge>
+        <Badge tone="netral">ambang ×{m.knob}</Badge>
+        <span className="ml-auto font-mono text-[11px] text-neutral-500">detak ke-{m.detakKe}</span>
+      </div>
+      <div className="mt-2 grid gap-3 md:grid-cols-3">
+        <div className="rounded-lg border border-white/10 bg-black/40 p-3">
+          <div className="text-[11px] text-neutral-400">mata menangkap berapa dari ledakan 72 jam?</div>
+          <div className={`text-3xl font-black ${warna}`}>{m.mawasPct}%</div>
+          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${m.mawasPct >= 70 ? 'bg-emerald-400' : m.mawasPct >= 40 ? 'bg-amber-400' : 'bg-rose-500'}`} style={{ width: `${m.mawasPct}%` }} /></div>
+          <ul className="mt-1 space-y-0.5 text-[11px] leading-snug text-neutral-400">
+            {m.bukti.map((b, i) => <li key={i}>▸ {b}</li>)}
+          </ul>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/40 p-3 md:col-span-2">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">adilan ledakan — pra-kejadian vs keterlambatan</div>
+          <ul className="mt-1 space-y-1 text-[11px] leading-snug">
+            {m.ledakan.map((l, i) => (
+              <li key={i} className={`rounded border p-1.5 ${l.tangkap ? 'border-emerald-400/30 bg-black/30' : 'border-rose-500/40 bg-rose-950/30'}`}>
+                <b className={l.tangkap ? 'text-emerald-200' : 'text-rose-200'}>{l.at} UTC</b> {l.pct >= 0 ? '+' : ''}{l.pct}% — {l.teks}
+              </li>
+            ))}
+          </ul>
+          {m.apaYangAkuLewatkan && <p className="mt-1 rounded border border-amber-400/40 bg-amber-500/5 p-1.5 text-[11px] leading-snug text-amber-200">{m.apaYangAkuLewatkan}</p>}
+        </div>
+      </div>
+      <p className="mt-1 text-[11px] leading-snug text-neutral-300">{m.efekNyata}</p>
+    </Kartu>
+  );
+}
+
+// ---- 3) DUEL UPGRADE — seleksi kejam versi otak ----
+function PanelDuelUpgrade({ d }: { d?: { at: string; jenis: string; terima: boolean; teks: string; generasi: number | null }[] | null }) {
+  if (!d || !d.length) return null;
+  const terkini = d[0];
+  const ok = terkini.terima;
+  return (
+    <Kartu className={ok ? 'border-emerald-400/40' : 'border-rose-500/50 bg-rose-500/5'}>
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna={ok ? 'text-emerald-300' : 'text-rose-300'}>duel upgrade — versi baru wajib membunuh versi lama, atau versi lama tetap hidup</JudulKecil>
+        <Badge tone={ok ? 'hijau' : 'merah'}>{terkini.jenis.replace('_', ' ')}</Badge>
+        {terkini.generasi !== null && <Badge tone="ungu">generasi G{terkini.generasi}</Badge>}
+        <span className="ml-auto font-mono text-[11px] text-neutral-500">{new Date(terkini.at).toLocaleTimeString('id-ID')}</span>
+      </div>
+      <p className={`mt-2 text-[12px] leading-snug ${ok ? 'text-emerald-100' : 'text-rose-100'}`}>{terkini.teks}</p>
+      {d.length > 1 && (
+        <details className="mt-1">
+          <summary className="cursor-pointer text-[11px] text-neutral-400">{d.length - 1} putusan duel sebelumnya</summary>
+          <ul className="mt-1 space-y-1 text-[11px] leading-snug text-neutral-300">
+            {d.slice(1, 6).map((x, i) => <li key={i} className="rounded border border-white/10 bg-black/30 p-1.5"><b className={x.terima ? 'text-emerald-300' : 'text-rose-300'}>{x.jenis.replace('_', ' ')}</b> · {new Date(x.at).toLocaleString('id-ID')} — {x.teks.slice(0, 160)}</li>)}
+          </ul>
+        </details>
+      )}
+    </Kartu>
+  );
+}
+
+// ---- 4) DUEL OTAK — ingatan saling membunuh & lupa kejam ----
+function PanelDuelOtak({ o }: { o?: { duel: number; dibunuhDuel: number; dibunuhUsang: number; makamJumlah: number; terkini: { at: string; jenis: string; korban: string; alasan: string }[]; teks: string | null } | null }) {
+  if (!o) return null;
+  return (
+    <Kartu className="border-white/10">
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna="text-rose-300">duel ingatan — pengalaman lama dipaksa bertarung dengan yang baru; kalah dibunuh, usang dilupakan kejam</JudulKecil>
+        <Badge tone="netral">makam: {o.makamJumlah}</Badge>
+        <Badge tone="merah">duel {o.duel} · dibunuh {o.dibunuhDuel + o.dibunuhUsang}</Badge>
+      </div>
+      {o.teks && <p className="mt-2 text-[12px] leading-snug text-neutral-200">{o.teks}</p>}
+      {o.terkini.length > 0 && (
+        <ul className="mt-2 space-y-1 text-[11px] leading-snug">
+          {o.terkini.map((k, i) => (
+            <li key={i} className="rounded border border-rose-500/30 bg-black/30 p-1.5">
+              <Badge tone={k.jenis === 'DUEL' ? 'merah' : 'amber'}>{k.jenis}</Badge> <b className="text-neutral-100">&ldquo;{k.korban.slice(0, 110)}…&rdquo;</b>
+              <div className="text-neutral-400">{k.alasan}</div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-1 text-[10px] text-neutral-500">heuristik diakui: kalimat berdua arah (ambigu) dibiarkan hidup — otak membunuh hanya yang satu-arah & terbukti mati di medan</p>
+    </Kartu>
+  );
+}
+
+// ---- 5) AUDIT MALAS — organ idle = pertanda bahaya premature ----
+function PanelMalas({ m }: { m: MalasData | null | undefined }) {
+  if (!m) return null;
+  const statusTone = (s: string) => s === 'HIDUP' ? 'hijau' : s === 'MALAS' ? 'amber' : 'merah';
+  return (
+    <Kartu className={m.bahaya > 0 ? 'border-rose-500/50 bg-rose-500/5' : m.malas > 0 ? 'border-amber-400/50' : 'border-emerald-400/40'}>
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna={m.bahaya > 0 ? 'text-rose-300' : 'text-emerald-300'}>audit malas — semua organ WAJIB ikut andil; idle = pertanda bahaya</JudulKecil>
+        <Badge tone="hijau">hidup {m.hidup}</Badge>
+        {m.malas > 0 && <Badge tone="amber">malas {m.malas}</Badge>}
+        {m.bahaya > 0 && <Badge tone="merah">BAHAYA {m.bahaya}</Badge>}
+        <Badge tone="netral">{m.total} organ diaudit</Badge>
+      </div>
+      <p className={`mt-2 text-[12px] leading-snug ${m.bahaya > 0 ? 'text-rose-200' : m.malas > 0 ? 'text-amber-200' : 'text-emerald-200'}`}>{m.verdict}</p>
+      <div className="mt-2 max-h-72 overflow-y-auto rounded-lg border border-white/10 bg-black/30 p-2">
+        <ul className="space-y-1 text-[11px] leading-snug">
+          {[...m.daftar].sort((a, b) => (a.status === 'BAHAYA' ? 0 : a.status === 'MALAS' ? 1 : 2) - (b.status === 'BAHAYA' ? 0 : b.status === 'MALAS' ? 1 : 2)).map((o) => (
+            <li key={o.nama} className="flex flex-wrap items-start gap-1.5">
+              <Badge tone={statusTone(o.status)}>{o.status}</Badge>
+              <div className="min-w-0 flex-1">
+                <b className="text-neutral-100">{o.nama}</b> <span className="text-neutral-500">· {o.peran} · tulis {o.umurTulisMenit === null ? '—' : `${o.umurTulisMenit} mnt`} lalu (batas {o.jedaWajarMenit === 0 ? '—' : `${Math.max(o.jedaWajarMenit * 3, 60)} mnt`})</span>
+                <div className={o.status === 'HIDUP' ? 'text-neutral-500' : o.status === 'MALAS' ? 'text-amber-200' : 'text-rose-200'}>{o.ket}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </Kartu>
   );
@@ -1744,7 +1917,13 @@ export default function HalamanArena() {
                   <p className="text-sm text-neutral-300">Radar anti-kecolongan menyala: membaca candle per-menit Gate+Bybit, tape taker, OI futures, rotasi venue… (denyut tiap 60 detik)</p>
                 </div>
               )}
-              {tab === 'ignisi' && data.ignisi && <TabIgnisi ign={data.ignisi} kasus={data.kasus ?? []} rekonsiliasi={data.rekonsiliasiPaus ?? null} />}
+              {tab === 'ignisi' && data.ignisi && (
+                <div className="space-y-4">
+                  {/* V10 MAWAS — radar diadili setiap ledakan nyata; telat = titik buta tercatat */}
+                  <PanelMawas m={data.jiwaV10?.mawas} />
+                  <TabIgnisi ign={data.ignisi} kasus={data.kasus ?? []} rekonsiliasi={data.rekonsiliasiPaus ?? null} />
+                </div>
+              )}
 
               {/* ============ TAB: MATRIKS SUMBER ============ */}
               {tab === 'sumber' && !data.sumber && (
@@ -1758,7 +1937,13 @@ export default function HalamanArena() {
               {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} paham={data.paham ?? null} luka={data.jiwaV9?.ujianLuka ?? null} />}
 
               {/* ============ TAB: UJIAN ELSA 100 — dari kemunculan hingga kini ============ */}
-              {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />}
+              {tab === 'ujianelsa' && data.ujianElsa && (
+                <div className="space-y-4">
+                  {/* V10 AMIGDALA ELSA 100 — tiap kesalahan berat; genome dibekukan saat ujian berdarah */}
+                  <PanelAmigdala100 a={data.jiwaV10?.amigdala100} />
+                  <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />
+                </div>
+              )}
 
               {/* ============ TAB: PERTUMBUHAN ============ */}
               {tab === 'tumbuh' && data.pertumbuhan && (
@@ -1859,11 +2044,20 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: UJIAN & UPGRADE (RANTAI DOMINO HIDUP) ============ */}
-              {tab === 'upgrade' && data.genome && <TabUpgrade d={data} />}
+              {tab === 'upgrade' && data.genome && (
+                <div className="space-y-4">
+                  {/* V10 DUEL UPGRADE — versi baru wajib menang duel; yang kalah direstorap mati */}
+                  <PanelDuelUpgrade d={data.jiwaV10?.duelUpgrade ?? null} />
+                  <TabUpgrade d={data} />
+                </div>
+              )}
 
               {/* ============ TAB: OTAK & INGATAN (hidup: persilangan + ingatan) ============ */}
-              {tab === 'otak' && data.ingatan && data.ledger && (
+              {tab === 'otak' && data.ingatan && data.ledger && (() => {
+                return (
                 <div className="space-y-4">
+                  {/* V10 DUEL OTAK — ingatan saling membunuh; lupa kejam dengan bukti */}
+                  <PanelDuelOtak o={data.jiwaV10?.otak} />
                   <PersilanganHidup />
                   <div className="grid gap-4 md:grid-cols-3">
                     <Kartu><JudulKecil>baris ingatan</JudulKecil><div className="text-2xl font-black">{data.ingatan.total}</div></Kartu>
@@ -1904,10 +2098,17 @@ export default function HalamanArena() {
                     <p className="mt-2 text-[11px] text-neutral-500">Prediksi yang belum dikunci = prediksi yang bisa dibohongi. Setiap entri memuat prev-hash entri sebelumnya — mengubah satu bit merusak rantai.</p>
                   </Kartu>
                 </div>
-              )}
+                );
+              })()}
 
               {/* ============ TAB: ARSITEKTUR KOGNITIF (HIDUP) ============ */}
-              {tab === 'mozaik' && <MozaikHidup />}
+              {tab === 'mozaik' && meta && (
+                <div className="space-y-4">
+                  {/* V10 AUDIT MALAS — semua organ wajib ikut andil; idle = pertanda bahaya premature */}
+                  <PanelMalas m={data.jiwaV10?.malas} />
+                  <MozaikHidup />
+                </div>
+              )}
 
               {/* ============ TAB: NADI & GUDANG (HIDUP) ============ */}
               {tab === 'nadi' && meta && (
