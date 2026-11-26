@@ -158,22 +158,37 @@ function tulisToko(t: DompetToko) {
   try {
     fs.mkdirSync(DIR_DB, { recursive: true });
     fs.writeFileSync(FILE_STATE, JSON.stringify(t));
+    domTulisAt = Date.now(); // tulisan proses ini = cache tetap sah
   } catch {
     /* abai */
   }
 }
 
+// Cache dompet lintas-MODULE-GRAPH: Next.js (Turbopack) mengompilasi
+// instrumentation.ts dan route API dalam DUA graph terpisah — masing-masing
+// punya salinan modul ini + cache `dom` sendiri. Dulu: graph jantung menahan
+// cache basi (posisi=null) selagi graph API membuka posisi → beat jantung
+// memasang “TAK ADA PEDANG” padahal pedang sudah terangkat, bahkan bisa
+// dobel-buka. Kini toko() MEMBANDINGKAN mtime file vs waktu tulis cache —
+// file yang lebih baru selalu menang: dua graph melihat dompet yang sama.
 let dom: DompetToko | null = null;
+let domTulisAt = 0;
 function toko(): DompetToko {
-  if (dom) return dom;
   try {
     if (fs.existsSync(FILE_STATE)) {
-      dom = JSON.parse(fs.readFileSync(FILE_STATE, 'utf8')) as DompetToko;
-      return dom;
+      const mtime = fs.statSync(FILE_STATE).mtimeMs;
+      if (dom && mtime <= domTulisAt) return dom; // cache masih segar
+      const j = JSON.parse(fs.readFileSync(FILE_STATE, 'utf8')) as DompetToko;
+      if (j && Array.isArray(j.buku)) {
+        dom = j;
+        domTulisAt = Date.now();
+        return dom;
+      }
     }
   } catch {
-    /* file rusak — mulai baru */
+    /* file rusak/terbaca gagal — pakai cache proses ini */
   }
+  if (dom) return dom;
   dom = {
     saldo: MODAL_AWAL,
     posisi: null,

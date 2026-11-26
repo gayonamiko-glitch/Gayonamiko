@@ -409,6 +409,16 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
       jurnal(st, 'TUNGGU', teks, harga, null);
       return { aksi: 'TUNGGU', teks, harga };
     }
+    // ANTI-DOBEL SINYAL — pedang yang sama (id keyakinan) yang statusnya masih
+    // TERBUKA tidak boleh diangkat dua kali (lapisan kedua di samping dedupe
+    // hash dompet.ts): satu sinyal satu posisi, walau cache lintas-graph basi
+    const pedangSudah = keputusanHariIni.some((k) => k.id === sinyal.id && k.status === 'TERBUKA');
+    if (pedangSudah) {
+      const teks = `pedang ${sinyal.id} ${sinyal.jenis} SUDAH terangkat (posisi hidup dijaga pengawal 60 dtk) — anti-dobel sinyal: dilarang menumpangi posisi kedua atas sinyal yang sama`;
+      st.aksiTerakhir = 'JAGA'; st.aksiTeks = teks;
+      jurnal(st, 'JAGA', teks, harga, null);
+      return { aksi: 'JAGA', teks, harga };
+    }
     const modulasi = diskonNeuron(neuron, sinyal.arah === 'NAIK' ? 'BUY' : 'SELL', sinyal.K);
     if (modulasi.K < AMBANG_K) {
       const teks = `pedang ${sinyal.arah} (${sinyal.id} K=${sinyal.K.toFixed(2)}) GUGUR ambang ${AMBANG_K} — ${modulasi.teks}; dilarang masuk setengah hati`;
