@@ -334,6 +334,107 @@ function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', en
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
+// ============================================================
+// AR-L10 NALURI PRA-KEJADIAN (V8) — jawaban diagnosis pemilik:
+//   "Kepastian Arah saat ini sudah kehilangan naluri. Seharusnya ia menjadi
+//    indra yang bisa merasakan pergeseran arah SEBELUM arah itu menjadi jelas
+//    di chart. Tapi sekarang ia hanya mengonfirmasi apa yang sudah terlihat
+//    mata. Amigdalanya mati total, sehingga tidak ada insting 'ini masih
+//    bohong' atau 'ini sudah mulai berbalik'. Ia hanya menjadi stempel setelah
+//    kejadian, bukan radar sebelum kejadian."
+// TIGA KEADAAN INSTING (dihitung dari internal yang mata belum melihat):
+//   BOHONG — gerak harga besar tanpa bahan bakar (volume menipis, close lemah,
+//     struktur melawan, dewan melawan): "ini masih bohong".
+//   BERBALIK — tanda pra-reversal (divergensi momentum 2 lapis, kelelahan
+//     ekspansi, jebakan terdeteksi, retest gagal, umpan pool): "ini sudah mulai
+//     berbalik" — tercium 1-3 candle SEBELUM chart memperlihatkan.
+//   JUJUR — gerak dan bahan bakar satu arah.
+// Insting MEMOTONG kepastian (bukan pajangan): vonis yang berdiri di atas gerak
+// bohong/berbalik dihadiahi keraguan terukur — dan rekam jejak naluri DIADILI
+// candle nyata (naluri.ts) supaya ini radar, bukan stempel.
+// ============================================================
+export type Naluri = {
+  insting: 'JUJUR' | 'BOHONG' | 'BERBALIK';
+  tekananBohong: number; tekananBerbalik: number;
+  arahGerakHarga: 'NAIK' | 'TURUN';
+  komponen: { k: string; v: number; ket: string }[];
+  cara: string;
+};
+export function naluriPra(
+  cs: import('./indicators').Candle[],
+  f: ReturnType<typeof import('./vision').buildCandleVision>,
+  kl: ReturnType<typeof klVonis>,
+  skorArah: number,
+  arah: 'NAIK' | 'TURUN',
+): Naluri {
+  const n = cs.length;
+  const last = cs[n - 1];
+  const gerak = f.mom3Atr >= 0 ? 'NAIK' as const : 'TURUN' as const;
+  const komponen: Naluri['komponen'] = [];
+  let bohong = 0;
+  let berbalik = 0;
+  // --- gerak tanpa bahan bakar (BOHONG) ---
+  if (Math.abs(f.mom3Atr) >= 0.8 && f.lastVolZ <= -0.3) {
+    const v = 0.35;
+    bohong += v;
+    komponen.push({ k: 'gerak-tanpa-bahan-bakar', v, ket: `harga meluncur ${f.mom3Atr.toFixed(2)} ATR tapi volume MENIPIS (z ${f.lastVolZ.toFixed(2)}) — lari tanpa napas; siapa yang menggerakkan kalau bukan penari tipu?` });
+  }
+  const posClose = (last.c - last.l) / Math.max(last.h - last.l, 1e-9);
+  if (gerak === 'NAIK' && f.mom3Atr >= 0.8 && posClose <= 0.45) {
+    bohong += 0.25;
+    komponen.push({ k: 'close-lemah', v: 0.25, ket: `candle naik tapi tutup di ${(posClose * 100).toFixed(0)}% bawah range — puncak dikembalikan; buyer sebenarnya tak sanggup menahan` });
+  }
+  if (gerak === 'TURUN' && f.mom3Atr <= -0.8 && posClose >= 0.55) {
+    bohong += 0.25;
+    komponen.push({ k: 'close-lemah', v: 0.25, ket: `candle turun tapi tutup di ${(posClose * 100).toFixed(0)}% atas range — dasar dibeli balik; seller sebenarnya tak sanggup menekan` });
+  }
+  if (f.ema21SlopeAtr * Math.sign(f.mom3Atr) < 0 && Math.abs(f.ema21SlopeAtr) >= 0.2) {
+    const v = 0.3;
+    bohong += v;
+    komponen.push({ k: 'struktur-melawan', v, ket: `gerak ${gerak.toLowerCase()} tapi slope EMA21 ${f.ema21SlopeAtr.toFixed(2)} ATR arah lawan — gerak harga melawan struktur diam-diam` });
+  }
+  if (skorArah * Math.sign(f.mom3Atr) < 0) {
+    const v = 0.3;
+    bohong += v;
+    komponen.push({ k: 'dewan-melawan', v, ket: `dewan bukti skor ${(skorArah * 100).toFixed(0)} arah lawan gerak harga kini — yang terlihat mata belum diyakini isi dewan` });
+  }
+  // --- tanda pra-reversal (BERBALIK) ---
+  if (Math.sign(f.mom3Atr) !== Math.sign(f.mom12Atr) && Math.abs(f.mom12Atr) >= 0.5) {
+    const v = 0.4;
+    berbalik += v;
+    komponen.push({ k: 'divergensi-2-lapis', v, ket: `momentum 3-candle ${f.mom3Atr.toFixed(2)} vs 12-candle ${f.mom12Atr.toFixed(2)} ATR — lapis cepat sudah BERBALIK sementara struktur belum roboh; ini 1-3 candle sebelum chart memperlihatkan` });
+  }
+  if (Math.abs(f.mom30Atr) >= 2.0 && Math.sign(f.mom3Atr) !== Math.sign(f.mom30Atr)) {
+    const v = 0.35;
+    berbalik += v;
+    komponen.push({ k: 'kelelahan-ekspansi', v, ket: `gerak tua ${f.mom30Atr.toFixed(1)} ATR baru saja kehilangan bensin — impuls ${f.mom3Atr.toFixed(2)} ATR berbalik di puncak ekspansi` });
+  }
+  if (kl.gauntlet.bullTrap || kl.gauntlet.bearTrap || kl.aspek5.bullTrap || kl.aspek5.bearTrap) {
+    const v = 0.3;
+    berbalik += v;
+    komponen.push({ k: 'jebakan-tercium', v, ket: `pola jebakan (bull/bear-trap) terdeteksi — gerak kini bermuka dua` });
+  }
+  if (f.failedRetest) {
+    const v = 0.3;
+    berbalik += v;
+    komponen.push({ k: 'retest-gagal', v, ket: `retest level gagal — struktur menipu sebelum jatuh/naik sesungguhnya` });
+  }
+  if (kl.pool.swept && !kl.pool.reclaimed && kl.pool.barsSince <= 2) {
+    const v = 0.25;
+    berbalik += v;
+    komponen.push({ k: 'umpan-pool', v, ket: `pool ${kl.pool.side.toLowerCase()} baru disapu tanpa reclaim (${kl.pool.barsSince} candle) — umpan likuiditas klasik sebelum arah sesungguhnya` });
+  }
+  const tekananBohong = Math.min(1, bohong);
+  const tekananBerbalik = Math.min(1, berbalik);
+  const insting: Naluri['insting'] = tekananBerbalik >= 0.5 ? 'BERBALIK' : tekananBohong >= 0.45 ? 'BOHONG' : 'JUJUR';
+  const cara = insting === 'BOHONG'
+    ? `INSTING: "ini masih bohong" (tekanan ${(tekananBohong * 100).toFixed(0)}%) — gerak ${gerak.toLowerCase()} kini belum disangga bahan bakarnya${komponen.length ? ': ' + komponen.map((k) => k.k).join(', ') : ''}`
+    : insting === 'BERBALIK'
+      ? `INSTING: "ini sudah mulai berbalik" (tekanan ${(tekananBerbalik * 100).toFixed(0)}%) — tanda pra-reversal tercium SEBELUM jelas di chart${komponen.length ? ': ' + komponen.map((k) => k.k).join(', ') : ''}`
+      : `INSTING: gerak jujur — bahan bakar dan struktur satu arah (bohong ${(tekananBohong * 100).toFixed(0)}%, berbalik ${(tekananBerbalik * 100).toFixed(0)}%)`;
+  return { insting, tekananBohong: Math.round(tekananBohong * 1000) / 1000, tekananBerbalik: Math.round(tekananBerbalik * 1000) / 1000, arahGerakHarga: gerak, komponen, cara };
+}
+
 export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], ignisiVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
@@ -447,6 +548,19 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
       kepastian = 64 + konsensus * 8;
     }
   }
+  // AR-L10 NALURI PRA-KEJADIAN — indra SEBELUM chart jelas (lihat di atas).
+  // Insting MEMOTONG kepastian vonis yang berdiri di atas gerak bohong / yang
+  // melawan tanda berbalik — dan menambah dua poin bila gerak jujur.
+  const naluri = naluriPra(cs, f, kl, skorArah, arah);
+  if (naluri.insting === 'BOHONG' && naluri.arahGerakHarga === arah) {
+    kepastian -= 6 + naluri.tekananBohong * 12;
+    lapisan += '+AR-L10-BOHONG';
+  }
+  if (naluri.insting === 'BERBALIK' && naluri.arahGerakHarga !== arah) {
+    kepastian -= 8 + naluri.tekananBerbalik * 10;
+    lapisan += '+AR-L10-BERBALIK';
+  }
+  if (naluri.insting === 'JUJUR') kepastian += 2;
   // VETO UNIVERSAL AR-L9 — di SEMUA lapisan ketua (ENTRY/WAIT/DEWAN-PENUH):
   // radar ignisi menyala (|suara| ≥ 0,6) → pedang melawan ledakan hidup
   // DILARANG dibangkitkan; ini yang gagal terjadi 03:00 (BUNUH_LONG saat
@@ -481,6 +595,7 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   ];
   return {
     versi, vonis, arah, kepastian, skorArah, bukti, buktiKunci: searah, eksekusi, lapisan, konsensus, alasan,
+    naluri, // AR-L10 — insting pra-kejadian (radar sebelum kejadian, bukan stempel setelahnya)
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, aspek5: kl.aspek5, poolLevel: kl.pool.level, poolSide: kl.pool.side, poolSwept: kl.pool.swept, alasan: kl.alasan, grab: kl.grab, pd: kl.pd, gauntlet: kl.gauntlet },
   };
 }

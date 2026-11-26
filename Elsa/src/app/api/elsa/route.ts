@@ -78,6 +78,12 @@ export async function POST(req: Request) {
       await denyutDompetPaksa();
       invalideCachePayload();
     }
+    // AMIGDALA UJIAN — denyut paksa: takut sehat + ronde ganas diadili SEKARANG
+    if (body.action === 'amigdalaPaksa') {
+      const { denyutAmigdalaUjian } = await import('@/lib/elsa/ujian-amigdala');
+      await denyutAmigdalaUjian();
+      invalideCachePayload();
+    }
     const payload = await getArenaPayload();
     return NextResponse.json(payload);
   } catch (e) {

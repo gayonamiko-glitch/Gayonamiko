@@ -56,6 +56,7 @@ import {
   dompetTarikStop, dompetPerpanjangTarget,
   type DompetPosisi, type EntriBuku,
 } from './dompet';
+import { amigdalaHakDitangguhkan } from './ujian-amigdala';
 
 const DIR_JT = '/home/z/my-project/db/elsa/dompet-jantung';
 const FILE_DENYUT = `${DIR_JT}/denyut.json`;
@@ -487,8 +488,8 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
         return { aksi: 'ADOPSI', teks, harga: harga ?? undefined };
       }
       if (saldoSebelum < 100 && tk2.saldo >= 1000) {
-        // top-up otomatis sudah dicatat dompet.ts — jurnal sekadar menyaksikan
-        st.aksiTerakhir = 'IDLE'; st.aksiTeks = 'dompet sempat habis — top-up $1000 tercatat di buku akuntansi';
+        // top-up otomatis sudah dicatat dompet.ts (LABEL: SUNTIKAN Vn) — jurnal sekadar menyaksikan
+        st.aksiTerakhir = 'IDLE'; st.aksiTeks = `dompet sempat habis — SUNTIKAN V${tk2.topupKe + 1} tercatat di buku akuntansi (hukum pemilik: rugi berapapun tak masalah, habis disuntik lagi — yang mati adalah dompet yang berhenti bermain)`;
         return { aksi: 'IDLE', teks: st.aksiTeks, harga: harga ?? undefined };
       }
       st.aksiTerakhir = 'JAGA'; st.aksiTeks = `rencana arena #${aktif.nomor} ${aktif.arah} hidup — dompet siap adopsi/eksekusi ikut siklusnya (anti-dobel: satu dompet satu posisi)`;
@@ -559,15 +560,22 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
     // paus/lintasan/kasus bertanda tangan) — neuron saling mencerdaskan BENERAN
     const diskon = diskonNeuron(neuron, sinyal.arah === 'NAIK' ? 'BUY' : 'SELL', sinyal.K);
     const busMod = modulasiPedangDariBus(sinyal.arah === 'NAIK' ? 'BUY' : 'SELL');
+    // AMIGDALA UJIAN — saat LULUS-KERTAS (kertas 100% tapi lapangan merugi), hak
+    // istimewa jantung DITANGGUHKAN: bypass 0.62 → 0.78, cap harian 12 → 6. Ini
+    // bagian "hancur dulu baru dibangun ulang" — sistem merobek dirinya lewat
+    // tekanan, bukan menghormati piagam basi.
+    const amig = amigdalaHakDitangguhkan();
+    const bypassK = amig.aktif ? 0.78 : BYPASS_K;
+    const capHarian = amig.aktif ? Math.max(4, MAKS_KEPUTUSAN_HARIAN - 6) : MAKS_KEPUTUSAN_HARIAN;
     const modulasi = {
       K: Math.max(0.2, Math.min(0.95, diskon.K + busMod.delta)),
-      teks: `${diskon.teks}${busMod.delta !== 0 ? ` · ${busMod.catatan} (${busMod.delta >= 0 ? '+' : ''}${busMod.delta})` : ''}`,
+      teks: `${diskon.teks}${busMod.delta !== 0 ? ` · ${busMod.catatan} (${busMod.delta >= 0 ? '+' : ''}${busMod.delta})` : ''}${amig.aktif ? ` · ${amig.teks}` : ''}`,
     };
     // BATAS HARIAN + BYPASS — hukum main terus: cap 12 bukan tembok mati;
-    // K ≥ BYPASS_K (0.62) tetap boleh main dengan catatan jujur (bukan mayat)
-    const capTercapai = keputusanHariIni.length >= MAKS_KEPUTUSAN_HARIAN;
-    if (capTercapai && modulasi.K < BYPASS_K) {
-      const teks = `batas ${MAKS_KEPUTUSAN_HARIAN} keputusan hari ini tercapai & K ${modulasi.K.toFixed(2)} < bypass ${BYPASS_K} — dompet tetap berjaga tiap denyut; pedang keyakinan rendah menunggu esok (aktif ≠ buang fee)`;
+    // K ≥ bypass tetap boleh main dengan catatan jujur (bukan mayat)
+    const capTercapai = keputusanHariIni.length >= capHarian;
+    if (capTercapai && modulasi.K < bypassK) {
+      const teks = `batas ${capHarian} keputusan hari ini tercapai & K ${modulasi.K.toFixed(2)} < bypass ${bypassK}${amig.aktif ? ' (AMIGDALA UJIAN: ambang diperketat — lulus-kertas)' : ''} — dompet tetap berjaga tiap denyut; pedang keyakinan rendah menunggu esok (aktif ≠ buang fee)`;
       st.aksiTerakhir = 'TUNGGU'; st.aksiTeks = teks;
       jurnal(st, 'TUNGGU', teks, harga, null);
       return { aksi: 'TUNGGU', teks, harga };
@@ -581,7 +589,7 @@ async function denyutInti(): Promise<{ aksi: AksiJantung; teks: string; harga?: 
     if (capTercapai) {
       catatOtonomi({
         mesin: 'DOMPET', pemicu: 'BYPASS-CAP', mandiri: true,
-        hasil: `keputusan ke-${keputusanHariIni.length + 1} hari ini (≥ cap ${MAKS_KEPUTUSAN_HARIAN}) tetap diangkat: K ${modulasi.K.toFixed(2)} ≥ bypass ${BYPASS_K} — hukum main terus`,
+        hasil: `keputusan ke-${keputusanHariIni.length + 1} hari ini (≥ cap ${capHarian}) tetap diangkat: K ${modulasi.K.toFixed(2)} ≥ bypass ${bypassK} — hukum main terus`,
         bukti: `${sinyal.id} ${sinyal.jenis} ${sinyal.arah} · ${modulasi.teks.slice(0, 150)}`,
       });
     }

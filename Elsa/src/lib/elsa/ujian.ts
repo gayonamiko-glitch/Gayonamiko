@@ -49,6 +49,7 @@ import { klasifikasiRezim, faktorKomposit } from './arena';
 import { divRsi, garch11, monteCarlo, atrPctOf } from './warisan';
 import { sha256Hex } from './prareg';
 import { catatOtonomi } from './otonomi';
+import { bacaAmigdalaUjian } from './ujian-amigdala'; // V8 AMIGDALA UJIAN — takut sehat + ronde ganas
 
 // ---------------- konstanta ujian ----------------
 const DIR_UJIAN = '/home/z/my-project/db/elsa/ujian';
@@ -109,6 +110,7 @@ export type UjianElsaData = {
   tumbuh?: TumbuhInfo;
   tumbuhMenunggu?: { hariBaru: string[]; soalAkanTumbuh: number } | null;
   neuron?: NeuronRingkas; // sinaps hidup formula — bukti formula terus berkembang
+  amigdala?: import('./ujian-amigdala').AmigdalaUjian | null; // V8 AMIGDALA UJIAN — takut sehat + ronde ganas + lulus-kertas merebek
   metrik: {
     lulus: number; gagal: number; netKumulatif: number;
     viaDistribusi: Record<string, number>; sumberDistribusi: Record<string, number>;
@@ -785,11 +787,13 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
   if (basi) {
     const menunggu = (() => { try { return hitungTumbuhMenunggu(bacaRiwayat()); } catch { return null; } })();
     if (hasil) {
+      cacheLoader = null;
       return {
         at: new Date().toISOString(), status: 'MASIH_DITEMPA', rondeTerakhir: hasil.rondeTerakhir, rondeJumlah: 0,
         konfig: hasil.konfig, rentang: hasil.rentang,
         tumbuh: hasil.tumbuh, tumbuhMenunggu: menunggu,
         neuron: ringkasNeuron(bacaNeuronUjian()),
+        amigdala: bacaAmigdalaUjian(),
         metrik: {
           ...hasil.metrik,
           soalJumlah: hasil.metrik.soalJumlah ?? hasil.hasil.length,
@@ -805,6 +809,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
       rentang: { awal: '—', akhir: '—', nCandle: 0 },
       tumbuh: undefined, tumbuhMenunggu: menunggu,
       neuron: ringkasNeuron(bacaNeuronUjian()),
+      amigdala: bacaAmigdalaUjian(),
       metrik: { lulus: 0, gagal: 0, netKumulatif: 0, viaDistribusi: {}, sumberDistribusi: {}, skillDipakai: 0, pelajaranJumlah: 0, lulusTanpaKasus: 0, rondeSampaiNol: 0, soalJumlah: 0, soalTumbuh: 0, horizonMatang: 0 },
       ronde: [], hasil: [], pelajaranSampel: [], jujur: CATATAN_JUJUR,
     };
@@ -817,6 +822,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
     konfig: hasil.konfig, rentang: hasil.rentang,
     tumbuh: hasil.tumbuh, tumbuhMenunggu: null,
     neuron: ringkasNeuron(bacaNeuronUjian()),
+    amigdala: bacaAmigdalaUjian(), // V8 — amigdala ujian menyala: takut sehat + ronde ganas
     metrik: {
       ...hasil.metrik,
       soalJumlah: hasil.metrik.soalJumlah ?? hasil.hasil.length,

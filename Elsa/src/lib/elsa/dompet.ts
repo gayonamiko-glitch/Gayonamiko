@@ -407,12 +407,18 @@ export async function dompetUjiDampak(usd = MODAL_AWAL): Promise<{ spot: UjiDamp
   return hasil;
 }
 
-// ---------------- top-up ----------------
+// ---------------- top-up (SUNTIKAN V2/V3/V… — hukum pemilik) ----------------
+// "jadi rugi berapa banyakpun gak masalah — modal itu kalau habis bisa suntik lagi
+//  dengan label suntikan v2, habis lagi suntikan v3" — setiap suntikan diberi LABEL
+//  GENERASI supaya dompet tahu ia hidup dari suntikan ke-berapa, dan tiap suntikan
+//  DIANGGAP UANG NYATA: dampak entry ke orderbook nyata diukur (biar kelak di pasar
+//  nyata kita sudah benar-benar paham).
 function topUp(t: DompetToko, mark: number | null, alasan: string) {
   t.saldo += MODAL_AWAL;
   t.totalSetoran += MODAL_AWAL;
   t.topupKe += 1;
-  catat(t, 'SETORAN', alasan, mark, { notional: MODAL_AWAL });
+  const v = t.topupKe + 1; // V1 = setoran awal $1000, jadi suntikan pertama = V2
+  catat(t, 'SETORAN', `${alasan} — LABEL: SUNTIKAN V${v} (+$1000, total suntikan ${t.topupKe}×) · uang ini DIANGGAP NYATA: tiap entry berdampak di orderbook, biar kelak di pasar nyata kita benar-benar paham`, mark, { notional: MODAL_AWAL });
 }
 
 // ---------------- BUKA posisi (all-in) ----------------
@@ -448,7 +454,7 @@ export async function dompetBuka(a: {
     return;
   }
   while (t.saldo < AMBANG_TOPUP) {
-    topUp(t, mark, `DOMPET HABIS saat hendak all-in ${a.arah} — setor ulang $1000 otomatis (top-up ke-${t.topupKe}); hukum pemilik: "jikalau kelak habis maka akan ditambah 1000$ lagi"`);
+    topUp(t, mark, `DOMPET HABIS saat hendak all-in ${a.arah} — setor ulang $1000 otomatis (top-up ke-${t.topupKe}); hukum pemilik: "jikalau kelak habis maka akan ditambah 1000$ lagi" — rugi berapapun tak masalah, yang mati adalah dompet yang berhenti bermain`);
   }
   const venue = a.arah === 'BUY' ? 'spot' : 'perp';
   const buku = await ambilOrderbook(venue);

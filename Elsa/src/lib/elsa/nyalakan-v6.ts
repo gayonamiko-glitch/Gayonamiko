@@ -12,12 +12,14 @@ import { mulaiBriefing } from './briefing';
 import { mulaiPertumbuhan } from './pertumbuhan';
 import { mulaiNadi } from './nadi';
 import { denyutGuruLatar } from './guru';
+import { mulaiAmigdalaUjian } from './ujian-amigdala'; // V8 — amigdala ujian menyeluruh
 
 export function nyalakanJantungV6(): void {
   mulaiPersilangan();
   mulaiBriefing();
   mulaiPertumbuhan();
   mulaiNadi();
+  mulaiAmigdalaUjian(); // V8 — takut sehat + ronde ganas + lulus-kertas merebek (tiap 12 mnt)
   const g = globalThis as { __elsaGuruLatarTimer?: NodeJS.Timeout };
   if (!g.__elsaGuruLatarTimer) {
     g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 30 * 60 * 1000);

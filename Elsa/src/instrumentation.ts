@@ -135,5 +135,16 @@ export async function register() {
     } catch {
       /* guru latar gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V8 — AMIGDALA UJIAN MENYELURUH (keluhan pemilik 2026-11-26: "ujian
+    // menyeluruh jiwanya mati dari dalam… lulus ujian tapi tetap bodoh di
+    // lapangan"): takut sehat diukur dari luka lapangan, LULUS-KERTAS merebek
+    // hak istimewa, 20 soal terburuk diadili ulang di fee 0,9%+slip 0,5% —
+    // hancur dulu, dibangun ulang lewat bukti selamat di tekanan. Tiap 12 menit.
+    try {
+      const { mulaiAmigdalaUjian } = await import('./lib/elsa/ujian-amigdala');
+      mulaiAmigdalaUjian();
+    } catch {
+      /* amigdala ujian gagal menyala saat boot — denyut berikutnya mencoba */
+    }
   }
 }

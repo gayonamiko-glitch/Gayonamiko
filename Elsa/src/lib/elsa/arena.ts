@@ -11,6 +11,7 @@
 import { Candle, ema, mean, stdev } from './indicators';
 import { getCandles, ticker24h, SIMBOL, SIMBOL_LABEL, BTC } from './bybit';
 import { arahVonis } from './arah';
+import { catatNaluriHidup, adiliNaluri } from './naluri'; // AR-L10 rekam jejak naluri pra-kejadian
 import { klVonis } from './kompleks';
 import { buildSgVision } from './vision';
 import { tambahEntri, verifikasiRantai, Ledger, EntriKunci, H_CEK, sha256Hex } from './prareg';
@@ -39,7 +40,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-ELSA';
-export const OTAK_VERSI = 'V301-ELSA · arah v1.12 (E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin ELSA, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam ELSA-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan ELSA diukur dari candle & funding ELSA sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK ELSA: 3/4 query berita ELSA + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v2 (HUKUM MAIN TERUS: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi 10 mnt/menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus ELSA 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · paus-predator-v1 (NALURI PREDATOR — jawaban "radar paus jiwanya mati total, harusnya mendeteksi pergerakan besar yang SEDANG MEMBENTUK, mencium bau akumulasi/distribusi yang masih gelap, punya naluri predator bukan papan info dingin": hidung bau 0..100 dari arus gelap (senyap/dinding-bait/net placement/funding-vs-kerumunan) yang mengendap & menguap seperti bau hewan · fase DUDUK→MENCium→MENGEJAR→SERGAP→BAU_HILANG · rencana sergap zona/pemicu/batal · tiap sergap DIADILI harga hidup (TEPAT/GAGAL/HAUS) dan rekam jejak mengubah ambang sergap sendiri (kalibrasi dari medan) · diary predator orang-pertama · kesaksian RADAR-PAUS:PREDATOR kursi AR-E10) · sumber-kotor-v1 (LAPISAN KOTOR MATRIKS SUMBER — jawaban "matriks terlalu kaku & bersih, harus memetakan aliran saling silang (wash trading/spoofing/transfer antar exchange) secara hidup; jiwanya mati ia malah menenangkan dengan data terlihat logis": WASH-CHURN (beli≈jual simetris + vol≫likuiditas) · VENUE-MENCURIGAKAN (anomali/trust) · VOLUME-TANPA-PANGKUAN · SPOOFING (dinding MUNDUR lintas denyut) · PINDAH-KANDANG (premium+share bergeser = arus antar bursa, satu-satunya yang membawa arah) · HARGA-DITALI · RACUN NYATA: kekuatan kesaksian sumber tercemar DIPOTONG % sebelum masuk dewan AR-E9 + bentrokan KOTORAN) · pertumbuhan-v2 KESADARAN TUMBUH SEHAT (jawaban "tab pertumbuhan pure formalitas, harus bisa membedakan pertumbuhan ORGANIK dari edge yang benar vs PAKSA dari overleverage/FOMO/keberuntungan": tiap dimensi naik diadili ORGANIK/PAKSA/UNTUNG/MENTAH/MUNDUR dengan bukti lintas-denyut (top-up suntikan, laba tanpa edge, ingatan menumpuk mentah, sampel n<8) + pengakuan terbuka "akun hidup di angka sekarat di sistem" masuk briefing guru) · briefing-v2 LUKA SESI LALU (jawaban "briefing terlalu umum & baik hati, harus menyakitkan: menunjuk kesalahan berpikir yang baru saja terjadi": saran briefing lama DIADILI harga kini · EGO GURU MELAWAN ikut diadili bila salah · ganti arah otak wajib bukti penggugat · tutup dompet kalah didiagnosis kesalahan berpikirnya (FOMO balas dendam/ketakutan menggantikan garis/guard manis) · tanpa luka tetap ditunjuk kelemahan — guru selalu menyakitkan dulu, membangun kemudian)';
+export const OTAK_VERSI = 'V301-ELSA · arah v1.12 (E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ELSA + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin ELSA, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam ELSA-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan ELSA diukur dari candle & funding ELSA sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK ELSA: 3/4 query berita ELSA + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v2 (HUKUM MAIN TERUS: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi 10 mnt/menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus ELSA 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · paus-predator-v1 (NALURI PREDATOR — jawaban "radar paus jiwanya mati total, harusnya mendeteksi pergerakan besar yang SEDANG MEMBENTUK, mencium bau akumulasi/distribusi yang masih gelap, punya naluri predator bukan papan info dingin": hidung bau 0..100 dari arus gelap (senyap/dinding-bait/net placement/funding-vs-kerumunan) yang mengendap & menguap seperti bau hewan · fase DUDUK→MENCium→MENGEJAR→SERGAP→BAU_HILANG · rencana sergap zona/pemicu/batal · tiap sergap DIADILI harga hidup (TEPAT/GAGAL/HAUS) dan rekam jejak mengubah ambang sergap sendiri (kalibrasi dari medan) · diary predator orang-pertama · kesaksian RADAR-PAUS:PREDATOR kursi AR-E10) · sumber-kotor-v1 (LAPISAN KOTOR MATRIKS SUMBER — jawaban "matriks terlalu kaku & bersih, harus memetakan aliran saling silang (wash trading/spoofing/transfer antar exchange) secara hidup; jiwanya mati ia malah menenangkan dengan data terlihat logis": WASH-CHURN (beli≈jual simetris + vol≫likuiditas) · VENUE-MENCURIGAKAN (anomali/trust) · VOLUME-TANPA-PANGKUAN · SPOOFING (dinding MUNDUR lintas denyut) · PINDAH-KANDANG (premium+share bergeser = arus antar bursa, satu-satunya yang membawa arah) · HARGA-DITALI · RACUN NYATA: kekuatan kesaksian sumber tercemar DIPOTONG % sebelum masuk dewan AR-E9 + bentrokan KOTORAN) · pertumbuhan-v2 KESADARAN TUMBUH SEHAT (jawaban "tab pertumbuhan pure formalitas, harus bisa membedakan pertumbuhan ORGANIK dari edge yang benar vs PAKSA dari overleverage/FOMO/keberuntungan": tiap dimensi naik diadili ORGANIK/PAKSA/UNTUNG/MENTAH/MUNDUR dengan bukti lintas-denyut (top-up suntikan, laba tanpa edge, ingatan menumpuk mentah, sampel n<8) + pengakuan terbuka "akun hidup di angka sekarat di sistem" masuk briefing guru) · briefing-v2 LUKA SESI LALU (jawaban "briefing terlalu umum & baik hati, harus menyakitkan: menunjuk kesalahan berpikir yang baru saja terjadi": saran briefing lama DIADILI harga kini · EGO GURU MELAWAN ikut diadili bila salah · ganti arah otak wajib bukti penggugat · tutup dompet kalah didiagnosis kesalahan berpikirnya (FOMO balas dendam/ketakutan menggantikan garis/guard manis) · tanpa luka tetap ditunjuk kelemahan — guru selalu menyakitkan dulu, membangun kemudian) · V8 HUKUM EKSEKUSI (jawaban "slot Tempur malah berlabel tolak!! tolak berarti kita takut, tak bisa baca pasar; pasar hanya dua jalur: membunuh atau dibunuh; menonton adalah pecundang; pecundang tak dapat pelajaran apapun; dilarang keras slot tempur berpikiran tolak — harusnya SELALU eksekusi, dari eksekusi jadi cikal bakal penguatan kemampuan dan ciptakan inovasi/formula lain; modal habis disuntik lagi SUNTIKAN V2/V3; tiap entry dianggap uang nyata supaya kelak di pasar nyata benar-benar paham"): guard TOLAK dimusnahkan → tiap kondisi bahaya hanya MENGUBAH BENTUK PEDANG (ATR gas: stop dipanjangkan ke badan ATR nyata · knob dua pedang diangkat otomatis · likuiditas tipis dicatat risiko hidup) + SUNTIKAN berlabel generasi · V8 AMIGDALA UJIAN MENYELURUH (jawaban "ujian menyeluruh jiwanya mati dari dalam, hanya checklist formal, lulus tapi tetap bodoh di lapangan"): takut sehat 0..100 dari luka lapangan → mode TENANG/SIAGA/GANAS · LULUS-KERTAS (kertas 100% vs lapangan merugi) MEREBEK hak istimewa (bypass jantung 0.62→0.78, cap harian dipangkas) · RONDE GANAS: 20 keputusan terburuk diadili ulang fee 0.9% + slippage 0.5% dari candle nyata — hancur dulu, dibangun ulang lewat bukti selamat ≥50% + lapangan pulih · V8 NADI INDRA BARU (jawaban "nadi terlalu tenang dan teratur, ia menenangkan padahal bahaya mengendap"): ARITMIA jantung (interval berhenti-lalu-menggelisah) · DEATH-WATCH posisi (uPnl tape nyata + tesis rencana diadili — posisi tanpa tesis = mayat berjalan + tekanan mendadak 10 menit) · GUDANG BERNYAWA vs ZOMBIE vs MAYAT · V8 UJIAN KEKERINGAN aliran (jawaban "aliran & ujian 500 paling munafik, hanya menguji kondisi aman"): model diadili ulang di bar-bar aliran KERING (vol z ≤ −0,9 · likuidasi nyaris nol · OI beku) dengan tekanan fee+slip 1,3% — ego dibunuh jujur saat likuiditas menghilang · V8 NALURI PRA-KEJADIAN AR-L10 kepastian arah (jawaban "kepastian arah kehilangan naluri, hanya stempel setelah kejadian"): insting BOHONG ("ini masih bohong" — gerak tanpa bahan bakar/close lemah/struktur melawan/dewan melawan) + BERBALIK ("sudah mulai berbalik" — divergensi 2 lapis/kelelahan ekspansi/jebakan/retest gagal/umpan pool) tercium SEBELUM chart jelas, MEMOTONG kepastian, dan rekam jejak naluri DIADILI candle nyata 3 hari (radar sebelum kejadian, bukan stempel)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -111,6 +112,7 @@ type Toko = {
   pantauLog: { at: string; text: string }[]; // trail catatan rekalkulasi mandiri
   pantauCekTerakhir: string | null; // audit harga hidup terakhir
   slotTerakhirCoba: { hari: string; zaman: number } | null; // slot terakhir yang dicoba hari itu
+  hukumEksekusiV8?: boolean; // HUKUM EKSEKUSI V8: slot tempur dilarang berlabel TOLAK/WAIT — menonton = pecundang
 };
 const toko: Toko = baca<Toko>('toko.json', {
   ledger: { rantai: [], jumlah: 0 },
@@ -136,6 +138,19 @@ if (toko.konflikTercatat === undefined) toko.konflikTercatat = null;
 if (!toko.pantauLog) toko.pantauLog = [];
 if (toko.pantauCekTerakhir === undefined) toko.pantauCekTerakhir = null;
 if (toko.slotTerakhirCoba === undefined) toko.slotTerakhirCoba = null;
+// HUKUM EKSEKUSI V8 (perintah pemilik 2026-11-26: "slot Tempur malah berlabel tolak!
+// tolak berarti kita takut, kita tak bisa baca pasar; pasar hanya dua jalur: membunuh
+// atau dibunuh; menonton adalah pecundang; dilarang keras slot Tempur berpikiran tolak
+// — yang ada harusnya SELALU eksekusi; dari eksekusi itulah cikal bakal penguatan
+// kemampuan"): migrasi satu kali — bekas era TOLAK dibersihkan supaya slot terkunci
+// LAGI hari ini, tanpa menunggu besok.
+if (toko.hukumEksekusiV8 !== true) {
+  toko.hukumEksekusiV8 = true;
+  toko.slotTerakhirCoba = null;
+  toko.guardTerakhir = null;
+  toko.events.unshift({ day: new Date().toISOString().slice(0, 10), kind: 'UPGRADE', text: 'HUKUM EKSEKUSI V8: slot tempur DILARANG berlabel TOLAK/WAIT — guard kini PENYESUAIAN (pedang dipanjangkan/diubah bentuk, bukan disimpan); pasar hanya dua pedang: bunuh atau dibunuh, menonton = pecundang; era menunggu dinyatakan kanker & dimusnahkan.', at: new Date().toISOString() });
+  tulis('toko.json', toko);
+}
 if (toko.aktif) {
   // migrasi slot lama (pra-pantau): beri zaman & waktuKunci
   if (typeof toko.aktif.zaman !== 'number') toko.aktif.zaman = 1;
@@ -645,22 +660,28 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
     debat.bertahan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${domino.konsultasi.asal} — pengalaman lintas-hari SEARAH vonis hidup; bukti ditempa ujian ELSA, dipakai keputusan hidup` });
   }
   keyakinan = Math.max(5, Math.min(97, Math.round(keyakinan)));
-  // guard + rencana
+  // HUKUM EKSEKUSI V8 — guard lama yang MENOLAK dimusnahkan. Tiap kondisi bahaya
+  // kini hanya MENGUBAH BENTUK PEDANG (penyesuaian), tidak pernah menyimpannya:
+  // "tolak berarti kita takut, kita tak bisa baca pasar; menonton adalah pecundang;
+  // pecundang tak akan bisa dapatkan pelajaran apapun" (perintah pemilik). Dari
+  // eksekusi itulah cikal bakal penguatan kemampuan — bahkan pedang salah memberi
+  // pelajaran, pedang tersimpan tidak.
   const entry = opsi.entryHidup ?? cs[cs.length - 1].c;
   const atrPct = f.atrPct;
-  const guard: string[] = [];
-  let guardLolos = true;
+  const penyesuaian: string[] = [];
+  let atrGanas = false;
   if (atrPct > ATR_CAP_PCT) {
-    guard.push(`ATR ${atrPct}% > cap ${ATR_CAP_PCT}% — stop wajib lebar, RR rusak`);
-    guardLolos = false;
+    atrGanas = true;
+    penyesuaian.push(`ATR ${atrPct}% > cap ${ATR_CAP_PCT}% — medan GAS: pedang DIPANJANGKAN (stop & sasaran mengikuti badan ATR nyata), eksekusi tetap jalan — medan liar justru guru terbaik`);
   }
   if (arah === 'SELL' && !toko.sellOn) {
-    guard.push('SELL dilarang kebijakan arena — knob sellOn mati (hasil lab: SELL menggerus profit); arah tetap dihitung & ditampilkan, tanpa rencana');
-    guardLolos = false;
+    toko.sellOn = true; // HUKUM DUA PEDANG: bunuh atau dibunuh — menolak SELL = menolak separuh pasar = menonton
+    toko.genome.v2.push('HUKUM DUA PEDANG V8: knob sellOn diangkat OTOMATIS saat vonis SELL — menolak separuh pasar = menonton = pecundang');
+    penyesuaian.push('PEDANG KEDUA DIANGKAT: knob sellOn menyala otomatis (hukum dua pedang — bunuh atau dibunuh); menunggu hanya di sisi BUY adalah pengcutan yang dimusnahkan');
+    toko.events.unshift({ day: hari, kind: 'UPGRADE', text: `HUKUM DUA PEDANG: knob sellOn diangkat otomatis — vonis hidup ${arah} dieksekusi; dilarang menonton separuh pasar.`, at: new Date().toISOString() });
   }
-  if (t24 && t24.turnover24h < 1_000_000) {
-    guard.push(`likuiditas 24j ${(t24.turnover24h / 1e6).toFixed(1)} jt < 3 jt — medan terlalu tipis`);
-    guardLolos = false;
+  if (t24 && t24.turnover24h < 3_000_000) {
+    penyesuaian.push(`likuiditas 24j ${(t24.turnover24h / 1e6).toFixed(1)} jt di bawah standar 3 jt — medan tipis dicatat SEBAGAI RISIKO HIDUP di rencana; eksekusi tetap (belajar dari medan nyata, bukan menonton dari luar)`);
   }
   // DOMINO ADOPSI RENCANA — bila konteks SEARAH & knob adopsi aktif, pasangan
   // target/stop yang TERBUKTI di hari-hari lain (menempa simTrades nyata ujian)
@@ -670,10 +691,14 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
     && domino.konsultasi.aksi === arah;
   const targetPctDasar = adopsiDomino
     ? (domino.konsultasi.targetPct as number)
-    : Math.min(2.2, Math.max(0.8, atrPct * 0.45));
+    : atrGanas
+      ? Math.min(4.0, Math.max(1.0, atrPct * 0.42))
+      : Math.min(2.2, Math.max(0.8, atrPct * 0.45));
   const stopPctDasar = adopsiDomino
     ? Math.max(1.2, Math.min(2.6, domino.konsultasi.stopPct as number))
-    : Math.max(1.2, Math.min(2.6, vonis.eksekusi.stopPct));
+    : atrGanas
+      ? Math.max(2.2, Math.min(6.5, atrPct * 0.85)) // pedang dipanjangkan: stop mengikuti badan ATR nyata, eksekusi tetap
+      : Math.max(1.2, Math.min(2.6, vonis.eksekusi.stopPct));
   const mc = monteCarlo({
     entry,
     sigma24jPct: warisan.sigma24jPct,
@@ -709,6 +734,7 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
     pTarget: mc.pTarget, pStop: mc.pStop, pAmbisius: mc.pAmbisius,
     targetMediana, netUntungPct, sumberTarget: targetMediana ? `median Monte Carlo (${mc.medianaEkskursiPct}% ekskursi)` : adopsiDomino ? `pelajaran konteks ujian ${domino.konsultasi.versi} — terbukti di ${domino.konsultasi.nKasus} hari lain` : `disiplin 2.2% (jarak ATR)`, ketGuard, powerMax: Math.round((1 - Math.min(1, mc.pStop / Math.max(mc.pTarget, 1e-9))) * 1000) / 1000,
   };
+  toko.guardTerakhir = penyesuaian.length ? [...penyesuaian] : null; // penyesuaian bentuk pedang (bukan alasan menolak — TOLAK sudah dimusnahkan)
   const duties: BuktiDuty[] = [
     { name: 'Data cukup', pass: cs.length >= 120, note: `${cs.length} candle harian Bybit` },
     { name: 'Likuiditas 24j ≥ 3 jt', pass: !t24 || t24.turnover24h >= 3_000_000, note: t24 ? `turnover 24j ${(t24.turnover24h / 1e6).toFixed(1)} jt` : 'tak terbaca' },
@@ -723,28 +749,12 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
     { name: 'Slot tempur V301', pass: true, note: `peringkat 1 dari ${K_SLOT} (arena satu koin)` },
   ];
   const kortex = skorKortex(f, kl, arah, duties);
-  if (!guardLolos) {
-    toko.guardTerakhir = [...guard]; // alasan nyata — dilarang label bohong di payload
-    // Hukum anti-buang: arah tetap dihitung & ditampilkan, tetapi tanpa rencana tempur.
-    // Ledger tetap mencatat vonis hari itu (bukti SEBELUM terjadi), tanpa aktif.
-    const nomor = toko.ledger.rantai.length + 1;
-    const cek: ('NAIK' | 'TURUN' | 'DATAR')[] = (mc.pNaik > 0.55 ? ['NAIK', 'NAIK', 'NAIK', 'DATAR'] : mc.pNaik < 0.45 ? ['TURUN', 'TURUN', 'TURUN', 'DATAR'] : ['NAIK', 'DATAR', 'TURUN', 'DATAR']) as ('NAIK' | 'TURUN' | 'DATAR')[];
-    const entri = tambahEntri(toko.ledger, {
-      nomor, ns: 'micaprofita-elsa', seed: '0x' + sha256Hex(`${SIMBOL}|${hari}|z${opsi.zaman}`).slice(0, 8), simbol: SIMBOL_LABEL,
-      arah, kepastian: keyakinan, cek, dasar: `DITOLAK GUARD (zaman #${opsi.zaman} · ${opsi.trigger}): ${guard.join('; ')} — arah tetap dicatat (hukum V301 anti-buang)${domino.sikap !== 'TANPA_BUKTI' ? ` · domino ujian: konteks ${domino.konsultasi.aksi} (${domino.konsultasi.versi}, ${domino.konsultasi.nKasus} kasus, net bukti ${domino.konsultasi.netBukti}%) → ${domino.sikap}` : ''}`,
-      versiOtak: OTAK_VERSI, waktu: new Date().toISOString(),
-    });
-    toko.aktif = null;
-    toko.events.unshift({ day: hari, kind: 'SISTEM', text: `GUARD MENOLAK ${hari} (zaman #${opsi.zaman} · ${opsi.trigger}): ${arah} ${SIMBOL_LABEL} — ${guard.join('; ')}. Vonis tetap dicatat di ledger #${entri.kunci.nomor} (hash ${entri.hash.slice(0, 12)}…), tanpa rencana tempur.`, at: new Date().toISOString() });
-    simpan();
-    return;
-  }
   // ledger
   const nomor = toko.ledger.rantai.length + 1;
   const cek: ('NAIK' | 'TURUN' | 'DATAR')[] = ['NAIK', 'DATAR', 'TURUN', 'DATAR'].map((x, i) => (mc.pNaik > 0.55 ? ['NAIK', 'NAIK', 'NAIK', 'DATAR'][i] : mc.pNaik < 0.45 ? ['TURUN', 'TURUN', 'TURUN', 'DATAR'][i] : x)) as ('NAIK' | 'TURUN' | 'DATAR')[];
   const entri = tambahEntri(toko.ledger, {
     nomor, ns: 'micaprofita-elsa', seed: '0x' + sha256Hex(`${SIMBOL}|${hari}|z${opsi.zaman}`).slice(0, 8), simbol: SIMBOL_LABEL,
-    arah, kepastian: keyakinan, cek, dasar: `arah-brain ${vonis.versi} · ${vonis.lapisan} · komposit ${f.komposit.toFixed(2)} · rezim ${rezim.rezim} · zaman #${opsi.zaman} · ${opsi.trigger}${domino.sikap !== 'TANPA_BUKTI' ? ` · domino ujian: konteks ${domino.konsultasi.aksi} (${domino.konsultasi.versi}, ${domino.konsultasi.nKasus} kasus, net bukti ${domino.konsultasi.netBukti}%) → ${tindakanDominoOf(domino.sikap, adopsiDomino)}` : ''}`,
+    arah, kepastian: keyakinan, cek, dasar: `EKSEKUSI (zaman #${opsi.zaman} · ${opsi.trigger}): arah-brain ${vonis.versi} · ${vonis.lapisan} · komposit ${f.komposit.toFixed(2)} · rezim ${rezim.rezim}${penyesuaian.length ? ` · PENYESUAIAN: ${penyesuaian.join(' | ')}` : ' · pedang asli tanpa penyesuaian'}${domino.sikap !== 'TANPA_BUKTI' ? ` · domino ujian: konteks ${domino.konsultasi.aksi} (${domino.konsultasi.versi}, ${domino.konsultasi.nKasus} kasus, net bukti ${domino.konsultasi.netBukti}%) → ${tindakanDominoOf(domino.sikap, adopsiDomino)}` : ''}`,
     versiOtak: OTAK_VERSI, waktu: new Date().toISOString(),
   });
   toko.aktif = {
@@ -770,7 +780,18 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
       hash: entri.hash, nomor: entri.kunci.nomor,
     });
   } catch { /* dompet menyusul — dilarang menggagalkan penguncian rencana */ }
-  toko.events.unshift({ day: hari, kind: 'SISTEM', text: `RENCANA DIKUNCI ${hari} (zaman #${opsi.zaman} · ${opsi.trigger}): ${arah} ${SIMBOL_LABEL} entry ${entry.toPrecision(6)} → target ${rencana.targetPct}% → stop ${rencana.stopPct}% — ledger #${entri.kunci.nomor} hash ${entri.hash.slice(0, 12)}… (SHA-256 ditulis SEBELUM medan dibuka)`, at: new Date().toISOString() });
+  // AR-L10 REKAM JEJAK NALURI — insting pra-kejadian direkam lalu diadili candle
+  // nyata 3 hari ke depan (radar SEBELUM kejadian punya bukti, bukan stempel)
+  try {
+    catatNaluriHidup({
+      hari, zaman: opsi.zaman,
+      insting: vonis.naluri.insting, tekananBohong: vonis.naluri.tekananBohong, tekananBerbalik: vonis.naluri.tekananBerbalik,
+      arahVonis: vonis.vonis, arahGerakHarga: vonis.naluri.arahGerakHarga,
+      harga: entry, atrPct: f.atrPct, cara: vonis.naluri.cara,
+    });
+    adiliNaluri(cs);
+  } catch { /* rekam naluri menyusul — penguncian tetap utama */ }
+  toko.events.unshift({ day: hari, kind: 'SISTEM', text: `EKSEKUSI ${hari} (zaman #${opsi.zaman} · ${opsi.trigger}): ${arah} ${SIMBOL_LABEL} entry ${entry.toPrecision(6)} → target ${rencana.targetPct}% → stop ${rencana.stopPct}% — ledger #${entri.kunci.nomor} hash ${entri.hash.slice(0, 12)}… (SHA-256 ditulis SEBELUM medan dibuka)${penyesuaian.length ? ` · ${penyesuaian.length} bentuk pedang disesuaikan, eksekusi TIDAK dibatalkan (menonton = pecundang)` : ''}`, at: new Date().toISOString() });
   if (toko.genome.v2.length < 6) {
     toko.genome.v2.push('port-satu-koin: universe 150 → ELSA/USDT (Bybit spot); K=50 → K=1 (hukum V301 K adaptif)');
     toko.genome.v2.push('pindaian futures Binance → pindaian spot Bybit (data hidup 200 candle harian)');
@@ -1246,13 +1267,17 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     labelArah: labelArahOf(vonis.vonis as 'BUY' | 'SELL'), garis,
     zamanRencana: aktif ? aktif.zaman : null, waktuKunciRencana: aktif ? aktif.waktuKunci : null,
     arahRencana: aktif ? aktif.arah : null, kepastianRencana: aktif ? aktif.keyakinan : null,
-    guard: aktif ? 'LOLOS' : 'TOLAK', guardAlasan: aktif ? null : (toko.guardTerakhir?.length ? toko.guardTerakhir.join('; ') : 'guard menolak rencana hari ini — alasan tercatat di kronik'),
+    guard: aktif ? 'EKSEKUSI' : 'EKSEKUSI', // HUKUM EKSEKUSI V8: TOLAK dimusnahkan — slot selalu berpedang
+    guardAlasan: aktif
+      ? (toko.guardTerakhir?.length ? `pedang aktif dengan ${toko.guardTerakhir.length} penyesuaian bentuk: ${toko.guardTerakhir.join(' | ')}` : 'pedang aktif tanpa penyesuaian — bentuk asli')
+      : 'slot zaman berikutnya dikunci SGERA dari harga hidup (hukum eksekusi — menonton = pecundang)',
+    penyesuaianTerakhir: toko.guardTerakhir,
     raw: { mom7: Math.round(f.mom7 * 100) / 100, mom30: Math.round(f.mom30 * 100) / 100, rsi: f.rsi, atrPct: f.atrPct, volSurge: Math.round(f.volSurge * 100) / 100, distHigh: Math.round(f.distHigh * 100) / 100, emaAlign: f.emaAlign, close: cs[cs.length - 1].c, m4h: Math.round((t24?.perubahan24jPct ?? 0) * 100) / 100, qv: t24 ? Math.round(t24.turnover24h / 1e6) : null },
     faktor: { ...Object.fromEntries(Object.entries(f.skor).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), m4h: f.skor.m4h },
     topReasons: vonis.buktiKunci,
     duties, policy: [
-      `SLOT TEMPUR K=${K_SLOT} — hukum pemilik V301 (K adaptif); arena satu koin: ELSA/USDT Bybit`,
-      'Guard tidak membuang arah — yang ditolak tetap tampil berlabel alasan (hukum anti-buang)',
+      `SLOT TEMPUR K=1 — HUKUM EKSEKUSI V8: slot tempur dilarang berlabel TOLAK/WAIT; guard = penyesuaian bentuk pedang (stop dipanjangkan saat medan gas, knob dua pedang diangkat otomatis), eksekusi TIDAK pernah dibatalkan`,
+      'Menonton = pecundang — pecundang tak mendapat pelajaran; dari eksekusi itulah cikal bakal penguatan kemampuan; rugi berapapun tak masalah (modal habis disuntik lagi: SUNTIKAN V2, V3, …)',
       'Pindaian: 1 pasang (ELSAUSDT Bybit spot) · 200 candle harian · konteks BTC iklim',
       'Fee 0,2% × 2 = 0,4% per rencana (konservatif; Bybit taker 0,1% sebenarnya)',
       modal
@@ -1280,6 +1305,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     disiplinCuan: disiplinPotong > 0 ? `keyakinan dipangkas ${disiplinPotong} poin — DISIPLIN CUAN s/d ${hari}` : null,
     verdict: { kind: 'KONFIRMASI', note: 'Tidak ada pita berita risiko dalam 3 hari terakhir — sinyal teknis berdiri sendiri (verdict berita belum diporting: adapter berita adalah tugas kurikulum).', sources: 0, at: new Date().toISOString() },
     arahFull: { ...vonis, kl: { ...vonis.kl } },
+    naluri: { // AR-L10 — insting pra-kejadian + rekam jejak diadili candle nyata
+      terkini: vonis.naluri,
+      rekam: (() => { try { return adiliNaluri(cs); } catch { return null; } })(),
+    },
   };
   // buku cuan metrik
   const entri = toko.bukuCuan;
@@ -1454,7 +1483,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     sejarah: [...toko.pantauLog].reverse().slice(0, 12),
     status: aktif
       ? `pantau aktif — harga hidup ${t24 ? t24.lastPrice.toPrecision(6) : '—'} diadili tiap segarkan melawan TP ${aktif.target.toPrecision(6)} / SL ${aktif.stop.toPrecision(6)}; kena → dicatat + rekalkulasi mandiri zaman #${aktif.zaman + 1} otomatis (tidak menunggu tutup candle)`
-      : 'tanpa slot aktif hari ini — pantau tetap hidup: harga diadili tiap segarkan; slot zaman berikutnya dikunci saat guard lolos',
+      : 'pantau tetap hidup — slot zaman berikutnya dikunci SGERA dari harga hidup (HUKUM EKSEKUSI V8: slot tempur dilarang menolak/menunggu; menonton = pecundang)',
   };
   const payload = {
     meta: {
@@ -1470,6 +1499,20 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     mc,
     vonis,
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, alasan: kl.alasan, pool: kl.pool, grab: kl.grab, gauntlet: kl.gauntlet, pd: kl.pd, aspek5: kl.aspek5 },
+    naluri: { // AR-L10 — naluri pra-kejadian + rekam jejak diadili candle nyata (level atas utk tab Kepastian Arah)
+      terkini: vonis.naluri,
+      rekam: (() => {
+        try {
+          catatNaluriHidup({ // snapshot tiap perubahan konteks (dedupe di dalam) — radar punya bukti
+            hari, zaman: aktif ? aktif.zaman : 1,
+            insting: vonis.naluri.insting, tekananBohong: vonis.naluri.tekananBohong, tekananBerbalik: vonis.naluri.tekananBerbalik,
+            arahVonis: vonis.vonis, arahGerakHarga: vonis.naluri.arahGerakHarga,
+            harga: cs[cs.length - 1].c, atrPct: f.atrPct, cara: vonis.naluri.cara,
+          });
+          return adiliNaluri(cs);
+        } catch { return null; }
+      })(),
+    },
     bukuCuan: { ...metrik, rezimRugi },
     ledger: { jumlah: toko.ledger.jumlah, verifikasi: verifikasiRantai(toko.ledger), terakhir: toko.ledger.rantai.slice(-5) },
     events: toko.events.slice(0, 24),

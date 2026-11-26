@@ -156,6 +156,74 @@ function skor(m: ModelL, x: number[], koin: string): number {
   return x.reduce((s, v, j) => s + ((v - (m.mu[koin]?.[j] ?? m.muG[j])) / (m.sig[koin]?.[j] ?? m.sigG[j])) * m.w[j], m.b);
 }
 
+// ============================================================
+// V8 — UJIAN KEKERINGAN (keluhan pemilik 2026-11-26: "Aliran & Ujian 500 ini
+// paling munafik — ia mengaku menguji aliran dan ketahanan, tapi hanya menguji
+// dalam kondisi yang masih 'aman'. Ujian yang hidup harus mampu memaksa kita
+// bertahan saat aliran benar-benar kering, saat likuiditas menghilang, saat
+// setiap keputusan terasa menyakitkan. Ia hanya berpura-pura sulit, sehingga
+// kita merasa sudah kuat padahal belum pernah benar-benar diuji.")
+// Model diadili ULANG hanya di bar-bar KEKERINGAN: volume z rendah (aliran kering),
+// likuidasi nyaris nol (tidak ada yang terbunuh — pasar mati), OI beku. Dan
+// penghakimannya pakai kondisi kejam: fee+slippage 1,3%. Di sinilah ego dibunuh:
+// angka tenang milik hari likuid tak berarti apa-apa saat likuiditas menghilang.
+// ============================================================
+export type Kekeringan = {
+  nBar: number; totalBar: number; pct: number;
+  diuji: number; arahBenar: number; akurasi: number | null;
+  netStresPct: number; tekananPct: number;
+  korban: { jam: string; arah: string; netStres: number }[];
+  egoTeks: string;
+  sekarangKering: boolean; sekarangTeks: string;
+};
+function ujianKekeringan(bars: Bar[], model: PaketModel): Kekeringan {
+  const n = bars.length;
+  const total = Math.max(1, n - 96);
+  const medLiq = (() => {
+    const a = bars.map((b) => b.liqLong + b.liqShort).sort((x, y) => x - y);
+    return a[Math.floor((a.length - 1) / 2)] || 1;
+  })();
+  let diuji = 0;
+  let benar = 0;
+  let eq = 1;
+  const korban: Kekeringan['korban'] = [];
+  let keringKini = false;
+  for (let k = 96; k < n - 6; k++) {
+    const b = bars[k];
+    const vols = bars.slice(Math.max(0, k - 48), k + 1).map((q) => q.v);
+    const m = vols.reduce((s, v) => s + v, 0) / Math.max(vols.length, 1);
+    const sdv = Math.sqrt(vols.reduce((s, v) => s + (v - m) ** 2, 0) / Math.max(vols.length, 1)) || 1e-9;
+    const volZ = (b.v - m) / sdv;
+    const liq = b.liqLong + b.liqShort;
+    const oi4 = b.oi > 0 && bars[k - 4].oi > 0 ? b.oi / bars[k - 4].oi - 1 : 0;
+    const kering = volZ <= -0.9 && liq <= medLiq * 0.25 && Math.abs(oi4) <= 0.01;
+    if (k === n - 7) keringKini = kering; // bar tutup terakhir yang bisa diadili 6j
+    if (!kering) continue;
+    const x = fiturLive(bars, k);
+    if (!x) continue;
+    const arahPred = skor(model.ms, x, 'ELSA') > model.ms.thr ? 'NAIK' : 'TURUN';
+    const c6 = bars[k + 6].c;
+    const grossPct = arahPred === 'NAIK' ? ((c6 - b.c) / b.c) * 100 : ((b.c - c6) / b.c) * 100;
+    const netStres = Math.round((grossPct - 1.3) * 100) / 100; // tekanan: fee 0,4% + slippage/likuiditas kering 0,9%
+    diuji++;
+    if (netStres > 0 || (arahPred === 'NAIK' ? c6 > b.c : c6 < b.c)) benar++;
+    eq *= 1 + netStres / 100;
+    if (netStres <= 0) korban.push({ jam: new Date(b.t * 1000).toISOString().slice(5, 16).replace('T', ' '), arah: arahPred, netStres });
+  }
+  const akurasi = diuji > 0 ? benar / diuji : null;
+  const netStresPct = Math.round((eq - 1) * 10000) / 100;
+  const pct = Math.round((diuji > 0 ? diuji / total : 0) * 1000) / 10;
+  const egoTeks = diuji < 4
+    ? `MEDAN KERING TERLALU JARANG di jendela ini (${diuji} bar kering teruji dari ${total} jam) — BELUM PERNAH BENAR-BENAR DIUJI; berpura-pura kuat dari angka hari likuid adalah munafik yang pemilik adukan. Ujian kekeringan menyapu tiap denyut dan siap mengadili saat kekeringan panjang menyerang.`
+    : akurasi !== null && akurasi >= 0.6
+      ? `DI MEDAN KERING: ${benar}/${diuji} arah benar (${(akurasi * 100).toFixed(0)}%) · net stres ${netStresPct >= 0 ? '+' : ''}${netStresPct}% — pedang terbukti hidup saat likuiditas menghilang. Tapi ingat: ini jendela ${total} jam; kekeringan panjang tetap diuji tiap denyut.`
+      : `EGO DIBUNUH DI MEDAN KERING: hanya ${benar}/${diuji} arah benar (${akurasi !== null ? (akurasi * 100).toFixed(0) : '—'}%) · net stres ${netStresPct}% — angka tenang milik hari likuid PURA-PURA kuat; saat aliran benar-benar kering kita ${akurasi !== null && akurasi >= 0.5 ? 'bertahan tipis' : 'BUTA'}. Inilah ketahanan sejati: diukur saat setiap keputusan menyakitkan, bukan saat pasar manis.`;
+  const sekarangTeks = keringKini
+    ? 'SAAT INI ALIRAN KERING: bar terakhir memenuhi ciri kekeringan (volume z ≤ −0,9 · likuidasi nyaris nol · OI beku) — vonis di bawah berjalan di medan yang menyakitkan; keyakinan sudah didiskon, dan ini BUKAN saatnya berbangga.'
+    : 'aliran mengalir saat ini — tapi ujian kekeringan tetap menyapu seluruh jendela tiap denyut, karena ketahanan yang diuji hanya di kondisi aman itu munafik.';
+  return { nBar: diuji, totalBar: total, pct, diuji, arahBenar: benar, akurasi: akurasi !== null ? Math.round(akurasi * 1000) / 1000 : null, netStresPct, tekananPct: 1.3, korban: korban.slice(0, 6), egoTeks, sekarangKering: keringKini, sekarangTeks };
+}
+
 // ---------------- payload ----------------
 export type AliranData = {
   at: string; harga: number; oi: number; oiD24: number | null; funding: number; fundingMa3: number;
@@ -181,6 +249,7 @@ export type AliranData = {
   };
   hukum: { nama: string; n: number; rate: number; ket: string }[];
   catatanJujur: string[];
+  kekeringan: Kekeringan; // V8 — ujian saat aliran benar-benar kering (anti munafik)
   paham: {
     nVonis: number; diadili: number; benarArah: number | null; benarKorban: number | null; benarKorbanN: number;
     koreksiDasar: string | null; catatan: string[];
@@ -191,6 +260,9 @@ export async function getAliranData(): Promise<AliranData> {
   const bars = await ambilLive();
   const n = bars.length;
   if (n < 100) throw new Error(`data live kurang (${n} bar)`);
+  // V8 — UJIAN KEKERINGAN dihitung lebih dulu: model diadili di bar-bar aliran kering,
+  // dan bila SAAT INI kering, keyakinan vonis didiskon (medan menyakitkan ≠ medan manis)
+  const kekeringan = ujianKekeringan(bars, model);
   const i = n - 1; // bar tutup terakhir
   const b = bars[i];
   const x = fiturLive(bars, i);
@@ -265,6 +337,9 @@ export async function getAliranData(): Promise<AliranData> {
   const pahamData = bacaPaham();
   if (koreksi) alasan.push(`NEURON PAHAM: ${koreksi.dasar}`);
   alasan.push(`NEURON PAHAM: rekam jejak ELSA — ${pahamData.rekam.diadili}/${pahamData.rekam.nVonis} vonis diadili candle+likuidasi nyata${pahamData.rekam.benarArah !== null ? ` · arah benar ${(pahamData.rekam.benarArah * 100).toFixed(0)}%` : ''}${pahamData.rekam.benarKorban !== null ? ` · sisi korban benar ${(pahamData.rekam.benarKorban * 100).toFixed(0)}% (${pahamData.rekam.benarKorbanN} kasus ber-sisi)` : ''} · regime vonis kini: ${regime}`);
+  // V8 — kekeringan masuk alasan + diskon keyakinan saat medan kering
+  alasan.push(`UJIAN KEKERINGAN: ${kekeringan.egoTeks}`);
+  if (kekeringan.sekarangKering) alasan.push(`MEDAN KINI KERING: ${kekeringan.sekarangTeks}`);
   const catatanJujur = [
     'Ujian buta (soal segar yang belum pernah dilihat model, 10 ronde × 500 soal): rerata tersaji di scoreboard — angka TIDAK dipoles.',
     'Protokol tutup-vs-tutup GAGAL (36-40%) — dicatat sebagai pelajaran, tidak dipakai vonis.',
@@ -292,7 +367,7 @@ export async function getAliranData(): Promise<AliranData> {
       alarm, alarmLevel,
       hukumRujuk,
       alasan,
-      keyakinan: Math.max(0, Math.min(100, Math.round(Math.abs(pA - 0.5) * 200) + (koreksi?.delta ?? 0))),
+      keyakinan: Math.max(0, Math.min(100, Math.round(Math.abs(pA - 0.5) * 200) + (koreksi?.delta ?? 0) - (kekeringan.sekarangKering ? 15 : 0))),
     },
     ujian: {
       kalibrasi: { sentuh: uj.kalib?.sentuh?.acc ?? 0, korban: uj.kalib?.korban?.acc ?? 0, nKor: uj.kalib?.nKor ?? 0 },
@@ -313,6 +388,7 @@ export async function getAliranData(): Promise<AliranData> {
     },
     hukum,
     catatanJujur,
+    kekeringan,
     paham: {
       nVonis: pahamData.rekam.nVonis, diadili: pahamData.rekam.diadili,
       benarArah: pahamData.rekam.benarArah, benarKorban: pahamData.rekam.benarKorban, benarKorbanN: pahamData.rekam.benarKorbanN,
