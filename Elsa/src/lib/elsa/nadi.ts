@@ -124,6 +124,9 @@ const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey:
   // V7 — naluri predator radar paus + lapisan kotor matriks sumber (amigdala baru)
   { id: 'paus-predator', nama: 'Naluri Predator Radar Paus', file: 'elsa/paus/predator.json', jeda: 6, detakKey: 'denyutKe', atKey: 'at' },
   { id: 'sumber-kotor', nama: 'Lapisan Kotor Matriks Sumber', file: 'elsa/sumber_kotor.json', jeda: 10, detakKey: 'denyutKe', atKey: 'at' },
+  // V9 — empat jiwa baru: arena perang (detak amigdala medan) + modal ganas (siklus luka→serang)
+  { id: 'arena-perang', nama: 'Jiwa Arena Perang (V9)', file: 'elsa/arena/perang.json', jeda: 3, detakKey: 'detakKe', atKey: 'atTerakhir' },
+  { id: 'modal-ganas', nama: 'Modal Ganas (V9)', file: 'elsa/modal-jiwa/ganas.json', jeda: 30, detakKey: null, atKey: 'denyutAt' },
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
@@ -154,6 +157,9 @@ const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/sumber_denyut.json', makan: 'Denyut matriks sumber' },
   { file: 'elsa/paus/predator.json', makan: 'Naluri predator · Dewan AR-E10 · Briefing' },
   { file: 'elsa/sumber_kotor.json', makan: 'Lapisan kotor · Dewan AR-E9 (racun kesaksian)' },
+  { file: 'elsa/arena/perang.json', makan: 'V9 Jiwa Arena Perang (BPM amigdala medan)' },
+  { file: 'elsa/modal-jiwa/ganas.json', makan: 'V9 Modal Ganas (siklus luka→serang)' },
+  { file: 'elsa/ujian-mandiri/luka.json', makan: 'V9 Ujian Luka (bekas luka persisten)' },
 ];
 
 function ambilPath(a: Record<string, unknown>, path: string): unknown {

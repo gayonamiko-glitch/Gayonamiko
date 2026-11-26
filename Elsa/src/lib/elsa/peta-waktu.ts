@@ -20,9 +20,11 @@
 // apa adanya, tidak dihaluskan.
 // ============================================================
 import { Candle, ema, mean } from './indicators';
+import { getCandles, SIMBOL } from './bybit';
 import type { ModalData } from './modal';
 import type { SumberData } from './sumber';
 import type { AliranData } from './aliran';
+import { hitungZonaGelap, type ZonaGelapData } from './jiwa-v9'; // V9 — zona gelap peta
 
 // ---------------- tipe publik ----------------
 export type KomponenBensin = { k: string; v: number; sumber: string };
@@ -76,6 +78,7 @@ export type PetaWaktuData = {
   titikTurun: TitikWaktu | null;
   unlockGate: { tanggal: string; hariDariSekarang: number; token: number; usd: number; pctVsBeredar: number; efek: string } | null;
   ujiMundur: { baris: BarisUjiMundur[]; n: number; tepat: number; dekat: number; meleset: number; rerataSelisihHari: number | null; ket: string };
+  gelap: ZonaGelapData | null; // V9 — zona waktu yang masih gelap + deteksi digiring
   metode: string;
   kejujuran: string[];
 };
@@ -399,6 +402,25 @@ export async function getPetaWaktu(
         ? `arah yang sedang digerakan: TURUN (bensin ${bensin.turun.skor} vs ${bensin.naik.skor}) — sisi LONG yang paling dulu berisiko dilikuidasi`
         : `arah RAGU (bensin naik ${bensin.naik.skor} vs turun ${bensin.turun.skor}) — dua jalur sama-sama layak; jalur utama mengikuti vonis teknis ${vonisArah}`;
 
+  // ---- V9 ZONA GELAP — jawaban "peta terlalu rapi & terlihat pintar; kita
+  // merasa menguasai waktu padahal sedang digiring". Jam gelap ELSA dari
+  // candle 1j nyata (kasus 03:00!), lubang model, dan pemeriksaan giring:
+  // jalur yang juga dibaca kerumunan diberi label TERLIHAT, bukan disembunyikan.
+  let gelap: ZonaGelapData | null = null;
+  const umFinal = ujiMundur(cs); // dihitung SEKALI — dipakai zona gelap & payload
+  try {
+    const cs60 = await getCandles(SIMBOL, '60', 240); // 10 hari candle 1j — sampel jam-of-day
+    gelap = hitungZonaGelap({
+      cs60, csD: cs, arahDominan,
+      orangRasioLong: modal?.orang.rasioLong ?? null,
+      funding: modal?.funding.sekarang ?? null,
+      korbanKaskade: aliran?.vonis.korban ?? null,
+      unlock: unlock ? { tanggal: unlock.tanggal, hariDariSekarang: unlock.hariDariSekarang, pctVsBeredar: unlock.pctVsBeredar } : null,
+      ujiMundur: { n: umFinal.n, tepat: umFinal.tepat, dekat: umFinal.dekat, meleset: umFinal.meleset, tidakTerjangkau: umFinal.baris.filter((b) => b.hasil === 'TIDAK_TERJANGKAU').length },
+      atrPct: atr,
+    });
+  } catch { /* zona gelap menyusul — jangan mematikan peta */ }
+
   const data: PetaWaktuData = {
     at: new Date().toISOString(),
     harga: Math.round(harga * 1e7) / 1e7,
@@ -407,7 +429,8 @@ export async function getPetaWaktu(
     kecepatan,
     kaki, titik, kakiTurun, titikTurun,
     unlockGate,
-    ujiMundur: ujiMundur(cs),
+    ujiMundur: umFinal,
+    gelap,
     metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
