@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# ============================================================
+# ANJING PENJAGA MANDIRI — watchdog independen (WASIAT pasal 7.D)
+# "Bangun pengawasan independen di luar proses utama yang mampu:
+#  memantau heartbeat, mendeteksi proses mati, mendeteksi layanan
+#  tak responsif, menjalankan pemulihan otomatis, mencatat penyebab
+#  kegagalan, memastikan layanan benar-benar pulih."
+# Watchdog TIDAK bergantung pada proses utama yang diawasi:
+#  - proses sendiri, PID sendiri, log sendiri
+#  - memeriksa dua lapis: aplikasi (HTTP) DAN penjaga jiwa (supervisor)
+#  - memulihkan keduanya bila ada yang tumbang
+# ============================================================
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+DIR="$ROOT/db/aiot/watchdog"
+mkdir -p "$DIR"
+LOGJ="$DIR/log.jsonl"
+STATE="$DIR/state.json"
+PIDF="$DIR/pid"
+SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
+
+INTERVAL=45          # detik antar pemeriksaan jantung
+TOLERANSI=3          # gagal beruntun sebelum tindakan pemulihan
+TENANG=10            # tiap N detak sukses dicatat 1 bukti (jangan spam)
+
+ts() { date '+%Y-%m-%dT%H:%M:%S%:z'; }
+esc() { printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\\\"/g' | tr '\n\r' '  '; }
+jlog() {
+  printf '{"at":"%s","jenis":"%s","pesan":"%s"}\n' "$(ts)" "$1" "$(esc "$2")" >> "$LOGJ"
+  echo "[$(date '+%m-%d %H:%M:%S')] [$1] $2" >> "$DIR/watchdog.log"
+}
+write_state() {
+  printf '{"at":"%s","status":"%s","gagalBeruntun":%s,"detak":%s,"pulihkanTotal":%s}\n' \
+    "$(ts)" "$1" "$GAGAL" "$DETAK" "$PULIHKAN_TOTAL" > "$STATE"
+}
+sup_alive() {
+  [ -f "$SUP_PIDF" ] || return 1
+  local p; p="$(cat "$SUP_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+}
+sup_nyalakan() {
+  jlog "SUP" "penjaga jiwa mati — menyalakan ulang secara independen"
+  ( cd "$ROOT" && nohup bash scripts/dev-survival.sh >/dev/null 2>&1 & )
+  sleep 2
+  sup_alive && { jlog "SUP-PULIH" "penjaga jiwa hidup kembali"; return 0; }
+  jlog "SUP-GAGAL" "penjaga jiwa tak mau menyala — akan dicoba lagi siklus depan"
+  return 1
+}
+app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
+api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
+pulihkan_app() {
+  # pastikan supervisor dulu (ia yang paham diagnosis) — bukan restart buta
+  sup_alive || sup_nyalakan
+  local n=0
+  while [ $n -lt 90 ]; do
+    sleep 5; n=$((n + 5))
+    app_alive && { jlog "PULIH" "aplikasi hidup kembali dalam ${n}dtk (via penjaga jiwa)"; return 0; }
+  done
+  # supervisor tak sanggup dalam 90dtk — watchdog bertindak langsung (jalur kedua)
+  jlog "LANGSUNG" "supervisor belum berhasil — watchdog menyalakan dev server langsung"
+  ( cd "$ROOT" && NODE_OPTIONS="--max-old-space-size=1536" nohup bun run dev >> dev.log 2>&1 & )
+  local m=0
+  while [ $m -lt 60 ]; do
+    sleep 5; m=$((m + 5))
+    app_alive && { jlog "PULIH" "aplikasi hidup kembali dalam ${m}dtk (jalur langsung watchdog)"; return 0; }
+  done
+  jlog "GAGAL-PULIH" "dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"
+  return 1
+}
+
+echo $$ > "$PIDF"
+GAGAL=0; DETAK=0; PULIHKAN_TOTAL=0
+jlog "LAHIR" "anjing penjaga menyala — independen, interval ${INTERVAL}s, toleransi ${TOLERANSI}x gagal"
+write_state "HIDUP"
+while true; do
+  sleep "$INTERVAL"
+  DETAK=$((DETAK + 1))
+  if app_alive && api_alive; then
+    if [ "$GAGAL" -gt 0 ]; then
+      jlog "SEMBUH" "jantung kembali berdenyut setelah $GAGAL detak gagal"
+    fi
+    GAGAL=0
+    if [ $((DETAK % TENANG)) -eq 0 ]; then
+      jlog "DETAK" "jantung hidup (detak ke-$DETAK) — aplikasi & API menjawab"
+    fi
+    sup_alive || sup_nyalakan
+  else
+    GAGAL=$((GAGAL + 1))
+    if [ "$GAGAL" -ge "$TOLERANSI" ]; then
+      if app_alive; then
+        jlog "SETENGAH" "halaman hidup tapi API tak menjawab ($GAGAL detak) — menunggu siklus berikut, bukan restart buta"
+      else
+        jlog "TUMBANG" "layanan tak responsif $GAGAL detak beruntun — memulihkan"
+        pulihkan_app && PULIHKAN_TOTAL=$((PULIHKAN_TOTAL + 1))
+        GAGAL=0
+      fi
+    fi
+  fi
+  write_state "HIDUP"
+done
