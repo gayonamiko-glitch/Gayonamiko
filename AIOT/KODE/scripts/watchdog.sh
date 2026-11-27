@@ -19,6 +19,7 @@ STATE="$DIR/state.json"
 PIDF="$DIR/pid"
 SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
 OTO_PIDF="$ROOT/db/aiot/otonom/pid"
+MEN_PIDF="$ROOT/db/aiot/menit/pid"
 
 INTERVAL=45          # detik antar pemeriksaan jantung
 TOLERANSI=3          # gagal beruntun sebelum tindakan pemulihan
@@ -61,6 +62,20 @@ oto_nyalakan() {
   jlog "OTO-GAGAL" "denyut otonom tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+menit_alive() {
+  [ -f "$MEN_PIDF" ] || return 1
+  local p; p="$(cat "$MEN_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+}
+menit_nyalakan() {
+  # mandat pemilik: cron per menit wajib AKTIF — bukan klaim, bukti denyutKe naik
+  jlog "MEN" "cron per menit mati — menyalakan ulang secara independen"
+  ( cd "$ROOT" && nohup bash scripts/detak-menit.sh >/dev/null 2>&1 & )
+  sleep 2
+  menit_alive && { jlog "MEN-PULIH" "cron per menit hidup kembali"; return 0; }
+  jlog "MEN-GAGAL" "cron per menit tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 pulihkan_app() {
@@ -100,6 +115,7 @@ while true; do
     fi
     sup_alive || sup_nyalakan
     oto_alive || oto_nyalakan   # denyut mandiri ikut diawasi — tanpa henti
+    menit_alive || menit_nyalakan   # cron per menit wajib aktif — mandat pemilik 2026-11-27
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
