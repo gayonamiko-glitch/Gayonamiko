@@ -23,7 +23,7 @@ STATE="$DIR/state.json"
 TEMUAN="$DIR/temuan.jsonl"
 BUKTI="$ROOT/db/aiot/watchdog/cron-bukti.jsonl"
 
-INTERVAL="${DENYUT_INTERVAL:-120}"   # detik antar denyut (mandiri ketat)
+INTERVAL="${DENYUT_INTERVAL:-60}"    # detik antar denyut — denyut PER MENIT (mandat pemilik 2026-11-27: cron tiap menit harus nyata)
 EXPIRED_UJI=1800                     # ujian dianggap basi setelah 1800dtk (30mnt)
 
 exec 9>"$DIR/.lock"
