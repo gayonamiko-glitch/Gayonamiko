@@ -53,6 +53,9 @@ except Exception as e:
 PYEOF
 )
   PNL=$(echo "$RINGKAS" | grep -o 'pnl=[^|]*' | cut -d= -f2)
+  # ikatan tepi platform: port 81 (Caddy platform) → otak (3000) — dipantau tiap detak
+  IKATAN=$(curl -s -o /dev/null -w '%{http_code}' -I --max-time 8 http://127.0.0.1:81/api/mantra 2>/dev/null || echo 000)
+  if [ "$IKATAN" = "200" ]; then IKATAN_TXT="ikatan-tepi(platform:81→otak): HIDUP"; else IKATAN_TXT="ikatan-tepi(platform:81→otak): PUTUS($IKATAN)"; fi
   PESAN="[$T] detak#$detak $RINGKAS"
   # --- pemantau HASIL: profit/loss sejak detak lalu (reaksi tanpa menunggu) ---
   if [ -n "$PNL" ] && [ "$PNL" != "None" ] && [ -n "$PNL_LAMA" ] && [ "$PNL_LAMA" != "None" ]; then
@@ -72,7 +75,7 @@ PYEOF
     fi
   fi
   [ -n "$PNL" ] && [ "$PNL" != "None" ] && { echo "$PNL" > "$HASIL"; PNL_LAMA="$PNL"; }
-  echo "$PESAN" >> "$LOG"
+  echo "$PESAN | $IKATAN_TXT" >> "$LOG"
   # --- cek infrastruktur: kesegaran cache candle koin fokus ---
   if [ $((detak % 10)) -eq 0 ]; then
     CACHE=/home/z/my-project/db/mantra_cache_MANTRAUSDT_60_96.json

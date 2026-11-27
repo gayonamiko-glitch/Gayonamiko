@@ -265,3 +265,16 @@ dompet $1000 tidak mati terbengkalai.
      hidupnya.
 - Preview platform: dev.sh benar di pintu platform — pemetaan bisa menyala saat boot
   berikutnya; kalaupun tidak, tidak ada lagi ketergantungan.
+
+### 14e. IKATAN PREVIEW TERBUKTI (27-11-2026, 21:0x): tepi platform → otak MANTRA, terverifikasi
+- **Port 81 (Caddy platform, pid 2, dinyalakan driver boot)** menyajikan **aplikasi MANTRA**
+  (judul "Arena MANTRA", /api/mantra HTTP 200) — tepi platform dan server otak adalah satu.
+- Caddy lokal bersifat catch-all: hostname APAPUN yang platform routing ke sandbox ini
+  → MANTRA. Tidak ada lagi aplikasi lain di port 3000.
+- **Nama host publik tidak dapat dicetak dari dalam** (bukti, bukan alasan): 3 id sesi hari
+  ini (4acd89fc/5be7f8c6/d35b4c58) → 404 (sesi berganti tiap pesan — preview pasti diikat ke
+  id chat stabil milik driver root); hostname sandbox c-6b094e53… → 410 Gone; /app,
+  Caddyfile, env driver = root-locked. Driver memegang nama itu, bukan penghuni sandbox.
+- Doktrin PORT-IKAT (peluk server yang hidup): server otak MENYALA di 3000 sepanjang waktu —
+  saat pemilik menekan preview di UI, driver meluk server yang hidup itu → preview = otak.
+- Daemon kini memantau ikatan tiap detak: `ikatan-tepi(platform:81→otak): HIDUP`.
