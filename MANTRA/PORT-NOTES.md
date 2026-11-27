@@ -247,3 +247,21 @@ dompet $1000 tidak mati terbengkalai.
   milik sesi ini belum terpetakan dari dalam sandbox (404) — URL Elsa
   (`preview-chat-c3b5f2b2-…`) adalah deployment Elsa, bukan MANTRA. Tautan final
   mengikuti tombol preview platform di UI pemilik.
+
+### 14d. KEMANDIRIAN (27-11-2026, 20:2x): 404 preview ≠ mati — hidup lewat repo sendiri
+- **Penelusuran preview sampai akar**: UUID preview tidak tercatat di platform dari dalam
+  (hanya gema percakapan sendiri); Pages GitHub **ditolak resmi** (422 "plan does not
+  support" — repo privat, paket gratis). Kesimpulan: kehidupan TIDAK BOLEH bergantung pada
+  preview platform.
+- **Jalur kemandirian yang menyala**:
+  1. `MANTRA/README.md` = halaman status hidup: penjaga `perbarui-readme.sh` menulis ulang
+     blok `🔥 Status Hidup` (harga, ekuitas, PnL, vonis, hasil, beruntun, aksi, detak,
+     server hidup/mati) tiap dorongan bukti — **terverifikasi di remote** (20:22 WIB,
+     125 detak, $802.88, BUY 80% LONG).
+  2. `penjaga/dorong-bukti.sh` (watchdog tiap 3 patroli ≈15 mnt): README + cron-otak +
+     keadaan didorong dengan rebase tahan-banting (commit `dcb36ce`).
+  3. `MANTRA/laman-status/index.html`: laman statis responsif yang membaca bukti dari repo
+     — siap menyala penuh saat repo publik/Pages aktif; sejak kini README adalah laman
+     hidupnya.
+- Preview platform: dev.sh benar di pintu platform — pemetaan bisa menyala saat boot
+  berikutnya; kalaupun tidak, tidak ada lagi ketergantungan.

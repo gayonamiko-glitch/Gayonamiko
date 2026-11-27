@@ -178,3 +178,13 @@ mengevaluasi, memperbaiki, belajar, dan berkembang.
   3. Restart penuh via pintu baru: server 200, cron-otak detak pertama 09:41Z
      (harga 0.002449, ekuitas 834.01, vonis BUY 78%, LONG).
 - Preview: lokal 200; URL pola sesi 404 dari dalam — final via tombol preview platform.
+
+### 2026-11-27 (malam) — 404 preview dijawab dengan kemandirian
+- Pemilik: "preview 404 bahaya untuk hidupmu; harus tahan apapun dan bangkit mampu
+  independence." Dijawab dengan fakta + organis:
+  - Pages ditolak (privat/gratis, 422) → README = halaman status hidup, didorong penjaga
+    tiap ±15 mnt. Bukti remote: blok Status Hidup terisi angka nyata (125 detak otak).
+  - laman-status/index.html siap (fetch bukti repo, responsif, siap Pages).
+  - dorong-bukti.sh masuk siklus watchdog — bukti tak pernah basi di halaman depan.
+- Keadaan 20:22 WIB: harga 0.002376 (-3.06%), ekuitas $802.88, PnL -19.71%, vonis BUY 80%
+  LONG, server HIDUP, cron otak 125 detak.
