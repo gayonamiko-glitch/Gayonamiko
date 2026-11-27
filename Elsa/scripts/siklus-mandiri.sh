@@ -250,17 +250,28 @@ while true; do
   KATEGORI="$(echo "$HASIL" | cut -d'|' -f2)"
   DETAIL="$(echo "$HASIL" | cut -d'|' -f3)"
   UMUR=$(umur_push_jam)
+  DETAK_LAMA=$(python3 -c "import json;print(json.load(open('$DENYUT')).get('detakKe',0))" 2>/dev/null || echo 0)
+  DETAK_BARU=$((DETAK_LAMA + 1))
 
   # ---- 3. ujian mandiri didenyutkan (hukum 6 — belajar tanpa henti) ----
   UJIAN=$(curl -s -o /tmp/elsa-ujian-siklus.json -w '%{http_code}' --max-time 40 "http://127.0.0.1:${PORT}/api/elsa/ujian-mandiri" 2>/dev/null || echo 000)
 
-  # ---- 4. push: kode/docs berubah ATAU karya mengendap > 3 jam ----
+  # ---- 3.5 KERJA DALAM: organ dipaksa berpikir & menulis bukti (v2) ----
+  KERJA=$(kerja_dalam "$DETAK_BARU")
+  ORGAN_K="$(echo "$KERJA" | cut -d'|' -f1)"
+  KERJA_HTTP="$(echo "$KERJA" | cut -d'|' -f2)"
+  KERJA_BUKTI="$(echo "$KERJA" | cut -d'|' -f3)"
+
+  # ---- 4. push: kode berubah → segera; tiap 10 denyut → bukti; mengendap >3 jam → segera ----
   KEPUTUSAN_PUSH="TIDAK"
   ANAK="$(git status --porcelain -- src scripts docs .github mandat package.json dev.sh 2>/dev/null | head -3 | tr '\n' ' ' | cut -c1-160)"
   if [ "$KODE" = "200" ]; then
     if [ -n "$ANAK" ]; then
       KEPUTUSAN_PUSH="YA-kode"
       dorong "V13 siklus mandiri: sasaran [${KATEGORI}] ${SASARAN} — perubahan kode/docs terselamatkan (pasal 8, tak ada yang menunggu)" || true
+    elif [ $(( DETAK_BARU % 10 )) -eq 0 ]; then
+      KEPUTUSAN_PUSH="YA-denyut10"
+      dorong "V13 denyut otonom #${DETAK_BARU}: kerja dalam ${ORGAN_K} (${KERJA_BUKTI}) · sasaran [${KATEGORI}] ${SASARAN} — bukti denyut + laporan diselamatkan (tanpa menunggu)" || true
     elif python3 -c "exit(0 if float('$UMUR') > 3 else 1)" 2>/dev/null; then
       KEPUTUSAN_PUSH="YA-3jam"
       dorong "V13 siklus mandiri #denyut: sasaran [${KATEGORI}] ${SASARAN} — karya mengendap >3 jam diselamatkan (pasal 8)" || true
@@ -268,32 +279,37 @@ while true; do
   fi
 
   # ---- 5. bukti dicatat (jujur, dari pengukuran) ----
-  python3 - "$DENYUT" "$RIWAYAT" "$KODE" "$UJIAN" "$SASARAN" "$KATEGORI" "$DETAIL" "$UMUR" "$KEPUTUSAN_PUSH" <<'PY'
+  python3 - "$DENYUT" "$RIWAYAT" "$KODE" "$UJIAN" "$SASARAN" "$KATEGORI" "$DETAIL" "$UMUR" "$KEPUTUSAN_PUSH" "$ORGAN_K" "$KERJA_HTTP" "$KERJA_BUKTI" <<'PY'
 import json, sys, datetime, os
-den, riw, kode, ujian, sasaran, kategori, detail, umur, push = sys.argv[1:10]
+den, riw, kode, ujian, sasaran, kategori, detail, umur, push, organ, khttp, kbukti = sys.argv[1:13]
 at = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
 try:
     d = json.load(open(den, encoding='utf-8'))
 except Exception:
     d = {}
 ke = (d.get('detakKe') or 0) + 1
-aksi = f"sasaran [{kategori}] {sasaran} · ujian {ujian} · push {push} · kode {kode} · umur push {umur}j"
+kerja = f"{organ}/{kbukti}"
+aksi = f"sasaran [{kategori}] {sasaran} · kerja dalam {kerja} (http {khttp}) · ujian {ujian} · push {push} · kode {kode} · umur push {umur}j"
 json.dump({"at": at, "atTerakhir": at, "detakKe": ke, "aksiTeks": aksi[:220],
            "sasaran": sasaran[:150], "kategori": kategori, "detail": detail[:220],
+           "kerjaDalam": organ, "kerjaHttp": khttp, "kerjaBukti": kbukti,
            "kodeHttp": kode, "ujianHttp": ujian, "umurPushJam": umur, "push": push},
           open(den, 'w', encoding='utf-8'), ensure_ascii=False)
 with open(riw, 'a', encoding='utf-8') as fh:
     fh.write(json.dumps({"at": at, "detakKe": ke, "kategori": kategori,
                          "sasaran": sasaran[:150], "kode": kode, "ujian": ujian,
-                         "push": push, "umurPushJam": umur},
+                         "kerja": kerja, "push": push, "umurPushJam": umur},
                         ensure_ascii=False, separators=(',', ':')) + "\n")
 # riwayat dipangkas ke 500 baris — ingatan hidup, bukan tumpukan mayat
 lines = open(riw, encoding='utf-8').readlines()
 if len(lines) > 500:
     open(riw, 'w', encoding='utf-8').writelines(lines[-500:])
 PY
+
+  # ---- 5.5 laporan hidup: satu file bukti yang selalu segar ----
+  laporan_tulis /tmp/elsa-payload-siklus.json "$DETAK_BARU" "$ORGAN_K" "$KERJA_HTTP" "$KERJA_BUKTI" "$SASARAN" "$KATEGORI"
   DETAK="$(python3 -c "import json;print(json.load(open('$DENYUT')).get('detakKe','?'))" 2>/dev/null || echo '?')"
-  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH} | umur push ${UMUR}j"
+  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kerja ${ORGAN_K}/${KERJA_BUKTI} (${KERJA_HTTP}) | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH}"
 
   # ---- 6. tidur adaptif (bukan jeda jadwal lama — selesai, lanjut lagi) ----
   RAM_PCT=$(free | awk 'NR==2 {printf "%d", $3*100/$2}')
