@@ -47,7 +47,7 @@ mkdir -p "$DIR" "$(dirname "$DENYUT")"
 
 log() { printf '[siklus %s] %s\n' "$(date -u +%H:%M:%S)" "$1" >> "$OUT"; }
 
-trap 'log "TERM/INT diterima — siklus berhenti rapi (watchdog/boot-penjaga yang menghidupkan lagi)"' TERM INT
+trap 'log "TERM/INT diterima — siklus berhenti rapi (watchdog/boot-penjaga yang menghidupkan lagi)"; exit 0' TERM INT
 
 # ---- undur(): HTTP dengan hukum 5 — 409/429 hormati Retry-After ----
 undur() { # $1=url $2=outfile → echo kode
