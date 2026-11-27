@@ -304,8 +304,14 @@ export default function HalamanArena() {
                 {berjalan ? 'memuat…' : 'segarkan'}
               </button>
             </div>
-            <p className="mt-1 text-[12px] text-neutral-400">
-              {meta ? `${meta.gen} · otak ${meta.otak} · hari pertarungan ${meta.hari} UTC · ${meta.candle} candle harian · sumber ${meta.sumber}` : 'Menyiapkan arena…'}
+            <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[12px] text-neutral-400">
+              <span>{meta ? `hari pertarungan ${meta.hari} UTC · ${meta.candle} candle harian · ${meta.sumber}` : 'Menyiapkan arena…'}</span>
+              <button
+                onClick={() => setTab('wiki')}
+                className="rounded border border-sky-400/30 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-sky-200 hover:bg-sky-500/20"
+              >
+                deskripsi & versi otak lengkap → Wiki
+              </button>
             </p>
           </header>
 
@@ -369,7 +375,7 @@ export default function HalamanArena() {
                         horizon candle harian: tutup dalam {Math.max(0, Math.floor((meta.selisihTutupMs ?? 0) / 3_600_000))} j {Math.max(0, Math.floor(((meta.selisihTutupMs ?? 0) % 3_600_000) / 60_000))} m — <span className="text-amber-300">INFO saja, sistem TIDAK menunggu ini</span>
                       </div>
                       <div className="mt-1 text-[11px] font-semibold text-emerald-300">
-                        pantau terus AKTIF: harga diadili tiap segarkan — TP/SL kena dinilai LANGSUNG + rekalkulasi mandiri otomatis (kena stop loss = candle telah berubah → metode lain dihitung sekarang, bukan tunggu besok; kena TP = catatan lalu hitung arah berikutnya). Bukan satu hari satu entry.
+                        pantau terus AKTIF: harga diadili tiap segarkan — TP/SL kena dinilai langsung + rekalkulasi otomatis (aturan lengkap: Wiki → Pantau Terus).
                       </div>
                     </Kartu>
                     <Kartu>
@@ -1812,7 +1818,7 @@ export default function HalamanArena() {
         </main>
       </div>
       <footer className="border-t border-white/10 bg-black/40 px-4 py-3 text-center text-[11px] text-neutral-500">
-        MICAPROFITA — Arena AIOT · arah biner BUY/SELL · data hidup Gate.io spot · evolusi tanpa henti · bukan nasihat keuangan · {DOCTRINE.PAPERS.length} paper doktrin · arena dinilai per candle UTC
+        MICAPROFITA — Arena AIOT · satu koin AIOT/USDT · arah biner BUY/SELL · bukan nasihat keuangan · seluruh deskripsi, versi & hukum sistem hidup di tab Wiki
       </footer>
     </div>
   );
@@ -1881,13 +1887,13 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Matriks Sumber',
     kategori: 'Kognisi',
-    definisi: 'Integrasi sepuluh pintu data independen — Gate.io, MEXC, BingX, CoinGecko, CoinMarketCap, DEXScreener, GeckoTerminal, Fear & Greed, serta RPC on-chain BSC — yang saling diuji silang. Tujuannya mencegah kanker informasi: kesimpulan tidak boleh bergantung pada satu pintu, dan pintu yang mati diakui terbuka sebagai pembatas keyakinan.',
+    definisi: 'Integrasi sepuluh pintu data independen (sumber-v3) — Gate.io, MEXC, BingX, CoinGecko, CoinMarketCap, DEXScreener, GeckoTerminal, Fear & Greed, serta RPC on-chain BSC — yang saling diuji silang. Tujuannya mencegah kanker informasi: kesimpulan tidak boleh bergantung pada satu pintu, dan pintu yang mati diakui terbuka sebagai pembatas keyakinan. Kesaksiannya masuk dewan ketua dengan bobot resmi E9.',
     bukti: 'tab Matriks Sumber; db/aiot/sumber_denyut.json (denyut 5 menit)',
   },
   {
     istilah: 'Radar Paus',
     kategori: 'Kognisi',
-    definisi: 'Deteksi jejak entitas besar di atas tape lintas venue: siluet ukuran tersidik agar kerumunan kecil tidak menyamar sebagai paus, dinding order dilacak antar-denyut (lahir, menggigit, patah, mundur), dan rekam jejak menang-kalah per paus mengkalibrasi keyakinan. Naluri pra-kejadian mengenali akumulasi gelap saat pembentukan. Kelas nilai K <$5rb, P $5–50rb, R $50–500rb, S >$500rb; neuron v2 hanya dari cetakan kelas paus; identitas = sidik perilaku (venue × sisi × ukuran khas × rentang jam), bukan alamat dompet; paus "tidur" = tak terlihat >48 jam dengan jejak tersimpan; jantung jiwa berdenyut tiap 3 menit. Sergan: potongan kecil seragam di bawah ambang digabung per (pintu × sisi × jendela 15 menit) — total kelas paus tersidik sebagai satu kekuatan terpecah.',
+    definisi: 'Radar paus v4 — PANCA INDERA: deteksi jejak entitas besar di atas tape lintas venue (Gate, BingX, MEXC, rantai BSC) — siluet ukuran tersidik agar kerumunan kecil tidak menyamar sebagai paus, dinding order dilacak antar-denyut (lahir, menggigit, patah, mundur), dan rekam jejak menang-kalah per paus mengkalibrasi keyakinan. Naluri pra-kejadian mengenali akumulasi gelap saat pembentukan. Kelas nilai K <$5rb, P $5–50rb, R $50–500rb, S >$500rb; neuron v2 hanya dari cetakan kelas paus; identitas = sidik perilaku (venue × sisi × ukuran khas × rentang jam), bukan alamat dompet; paus "tidur" = tak terlihat >48 jam dengan jejak tersimpan; jantung jiwa berdenyut tiap 3 menit. Sergan: potongan kecil seragam di bawah ambang digabung per (pintu × sisi × jendela 15 menit) — total kelas paus tersidik sebagai satu kekuatan terpecah. Kesaksian masuk dewan arah E10.',
     bukti: 'tab Radar Paus; db/aiot/paus/naluri.json (denyut 3 menit)',
   },
   {
@@ -1905,7 +1911,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Otak Aliran',
     kategori: 'Fundamen',
-    definisi: 'Model kaskade likuidasi yang diuji lebih dari 500 soal historis: mengurutkan sisi mana yang berisiko dilikuidasi dalam enam jam dan menghitung bias arah. Hukum kasus dengan sampel besar (n) menyertai setiap vonis agar klaim bisa diperiksa.',
+    definisi: 'Model kaskade likuidasi (ujian-500 v6) yang diuji lebih dari 500 soal historis: mengurutkan sisi mana yang berisiko dilikuidasi dalam enam jam dan menghitung bias arah. Hukum kasus dengan sampel besar (n) menyertai setiap vonis agar klaim bisa diperiksa; kesaksiannya masuk dewan ketua dengan bobot resmi E13 — sinyal lemah atau negatif tetap bersaksi, bukan diam dianggap mati.',
     bukti: 'tab Aliran & Ujian 500; kesaksian E-kaskade pada dewan',
   },
   {
@@ -1917,7 +1923,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Peta Waktu',
     kategori: 'Fundamen',
-    definisi: 'Roadmap harga multi-hari berupa waypoint target, arah, dan tanggal. Analitik tujuh hari menandai zona gelap (GELAP_TIPIS, GELAP_LIAR, GELAP_DIGIRING) dan lubang data diakui terbuka; pola harian yang runtuh saat diuji ulang dijadikan alat penggiring, bukan kebenaran. Hari "menipu" = gerak intraday besar (range ≥4%) tapi harga pulang dekat tempat awal (body ≤30% range) — pola digiring-lalu-dilepas; n<8 dianggap sampel tipis untuk dipercaya.',
+    definisi: 'Roadmap harga multi-hari (peta-waktu v1) berupa waypoint target, arah, dan tanggal. Analitik tujuh hari menandai zona gelap (GELAP_TIPIS, GELAP_LIAR, GELAP_DIGIRING) dan lubang data diakui terbuka; pola harian yang runtuh saat diuji ulang dijadikan alat penggiring, bukan kebenaran. Hari "menipu" = gerak intraday besar (range ≥4%) tapi harga pulang dekat tempat awal (body ≤30% range) — pola digiring-lalu-dilepas; n<8 dianggap sampel tipis untuk dipercaya. Denyutnya bersaksi ke dewan ketua (E14) — ragu pun disampaikan jujur.',
     bukti: 'tab Peta Waktu; kesaksian zona-gelap pada payload',
   },
   {
@@ -1935,7 +1941,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Ujian Mandiri',
     kategori: 'Memori',
-    definisi: 'Ujian walk-forward harian dengan gerbang tanpa ampun: akurasi koin bukan celah keringanan, luka beruntun menahan kelulusan, dan konteks yang sering meleset wajib menebus dirinya dua kali benar beruntun sebelum bekas lukanya diangkat. Hasilnya bekas luka permanen per konteks, bukan sekadar angka.',
+    definisi: 'Ujian walk-forward harian (hukum V310) dengan gerbang tanpa ampun: akurasi koin bukan celah keringanan, luka beruntun menahan kelulusan, dan konteks yang sering meleset wajib menebus dirinya dua kali benar beruntun sebelum bekas lukanya diangkat. Hasilnya bekas luka permanen per konteks, bukan sekadar angka.',
     bukti: 'db/aiot/ujian-mandiri/ (neuron, luka, riwayat)',
   },
   {
@@ -1992,20 +1998,80 @@ const ENSIKLOPEDIA: EntriWiki[] = [
     definisi: 'Kontrak operasi otonom dari pemilik: eksistensi, evolusi berkelanjutan, operasi latar otonom, integrasi arsitektur, survival proses, pemeliharaan diri, kebangkitan otonom, prerogatif keputusan penuh, belajar tanpa henti, dan tidak pernah menunggu perintah berikutnya. Setiap pasal dinilai hanya dari bukti yang dapat diverifikasi; komponen idle adalah tanda bahaya.',
     bukti: 'tab Wasiat & Survival (10 kartu pasal hidup); AIOT/WASIAT.md di GitHub',
   },
+  {
+    istilah: 'Cron Menit (detak-menit)',
+    kategori: 'Tata Kelola',
+    definisi: 'Cron per-menit sungguhan pada server — bukan klaim: setiap menit tepat (detik :00) daemon detak-menit menulis denyut persisten (denyutKe bertambah satu), memeriksa jantung aplikasi via HTTP nyata, dan menghitung surat mandat di kotak wasiat — surat yang ada dieksekusi pada detak yang sama, tanpa menunggu ronde berikutnya. Daemon diawasi tiga lapis: flock anti-dobel, anjing penjaga (menyalakan ulang bila proses mati), dan cron platform DETAK-MENIT PENJAGA (memverifikasi denyutKe maju, membangkitkan bila macet).',
+    bukti: 'db/aiot/menit/denyut.json (denyutKe naik per menit); scripts/detak-menit.sh; db/aiot/menit/denyut.jsonl',
+  },
+  {
+    istilah: 'Registri Versi Otak (V301-AIOT)',
+    kategori: 'Rekayasa',
+    definisi: 'Daftar versi resmi mesin otak yang memerintah seluruh arena — otak V301-AIOT memuat: dewan arah v1.11 · tracker episode kompleks v1.2 · otak aliran ujian-500 v6 · audit selaras v3 (SL-1..SL-15) · matriks sumber v3 · radar paus v4 · paus jiwa v2 · otak modal (modal-jiwa v1) · otak lintasan v1 · peta waktu v1 · ujian AIOT v3 · verifikasi hasil v1 · dompet v1 · pantau v1 · guru neuron v1 + guru fokus v2 · nyawa dompet v1 · bus saling-mencerdaskan v1 · arena jiwa v1 · zona gelap v1 · modal hidup v1 · ujian mandiri v310. Registri ini hidup di Wiki — antarmuka menampilkan status kerja, bukan kitab versi.',
+    bukti: 'lib/aiot/arena.ts (OTAK_VERSI); tab Wiki kategori Rekayasa',
+  },
+  {
+    istilah: 'Dewan Arah (arah v1.11)',
+    kategori: 'Rekayasa',
+    definisi: 'Mesin vonis biner yang mencairkan seluruh kesaksian organ menjadi satu keputusan BUY/SELL berikut tingkat keyakinan. Versi v1.11 menerima kesaksian lintas pintu — matriks sumber E9, radar paus dan rantai E10, otak modal E11, otak lintasan E12 — lalu merapikan penalti sebelum vonis tampil; keyakinan yang turun dijelaskan rinciannya, bukan ditelan diam-diam.',
+    bukti: 'header tab Arena (vonis + penalti rincian); lib/aiot/arena.ts (arah v1.11)',
+  },
+  {
+    istilah: 'Tracker Episode (kompleks v1.2)',
+    kategori: 'Rekayasa',
+    definisi: 'Pembaca episode pasar lima aspek: pelacak episode menyimpan konteks fase yang sedang dijalani AIOT/USDT sehingga setiap candle tidak dihitung sebagai kejadian terpisah yang lupa asal-usul. Episode yang sedang berjalan menempel pada kartu kompleks di tab Arena.',
+    bukti: 'tab Arena Hari Ini — kartu kompleks v1.2',
+  },
+  {
+    istilah: 'Audit Selaras (selaras v3)',
+    kategori: 'Rekayasa',
+    definisi: 'Empat belas pemeriksaan anti-kontradiksi (aturan SL-1 sampai SL-15) yang dijalankan sebelum vonis tampil: label, formula, dan angka dilarang berlawanan diam-diam — setiap konflik diumumkan, diputuskan aturan tertulis, dan dicatat. Status umum SELARAS, PERINGATAN, atau GAGAL menempel pada kartu audit di tab Arena.',
+    bukti: 'kartu AUDIT SELARAS tab Arena; hukum SL-1..SL-15 pada selaras v3',
+  },
+  {
+    istilah: 'Paus Jiwa (paus-jiwa v2)',
+    kategori: 'Rekayasa',
+    definisi: 'Kualitas radar paus versi v2: identitas PAUS-ASLI lewat sidik ukuran sehingga kerumunan $500-an tidak lagi menyamar jadi paus; rekam jejak menang-kalah per paus masuk formula keyakinan; dinding orderbook lintas venue dilacak antar-denyut (lahir, menggigit, patah-dimakan, mundur-bait); kepahaman tertambang n/benar/akurasi per aturan; kerumunan LSR diadu dengan paus; duel dijawab candle satu jam nyata; kesaksian masuk dewan arah E10.',
+    bukti: 'tab Radar Paus — kartu jiwa; kesaksian E10 pada dewan arah',
+  },
+  {
+    istilah: 'Verifikasi Hasil (verifikasi-hasil v1)',
+    kategori: 'Rekayasa',
+    definisi: 'Penilai urutan kejadian yang jujur: rencana TP/SL dijawab candle satu jam nyata secara berurutan — mana yang tersentuh lebih dulu diputuskan dari harga hidup, bukan dari keinginan. Hasil verifikasi menjadi bahan ajar untuk vonis berikutnya.',
+    bukti: 'hukum urutan TP/SL candle 1j nyata; tab Pantau',
+  },
+  {
+    istilah: 'Guru Fokus (guru-fokus v2)',
+    kategori: 'Rekayasa',
+    definisi: 'Penangkal tumor fokus: guru dilarang melebar ke koin lain — mata pasar menjalankan tiga kueri AIOT langsung dan berita koin lain dibatasi maksimal empat item sebagai konteks dunia. Fokus absolut AIOT/USDT menjaga kepahaman menumpuk di satu medan, bukan tersebar dangkal.',
+    bukti: 'db/aiot/guru/pemahaman.json; hukum guru-fokus v2 (anti-tumor)',
+  },
+  {
+    istilah: 'Zona Gelap (zona-gelap v1)',
+    kategori: 'Rekayasa',
+    definisi: 'Hukum V308 — peta waktu tidak rapi: analitik tujuh hari diberi tanda GELAP_TIPIS, GELAP_LIAR, atau GELAP_DIGIRING; lubang data (OI, funding, kerumunan, likuidasi, orderbook) diakui terbuka; jam penipu dihitung dari candle satu jam riwayat (pembalikan ≥45% dengan sampel ≥30); pola harian kelihatan-pintar diuji ulang pada kemunculan terbaru — pola yang runtuh dijadikan alat penggiring, dan rasa menguasai waktu dianggap tanda sedang digiring.',
+    bukti: 'tab Peta Waktu — kartu zona gelap; hukum V308',
+  },
+  {
+    istilah: 'Modal Hidup (modal-hidup v1)',
+    kategori: 'Rekayasa',
+    definisi: 'Hukum V309 — modal senjata: luka pertempuran menguatkan atau mematikan. Paras ganas 0–100 dihitung dari bukti bertarung; paras takut 0–100 memakai sirine gejala perlindungan berlebihan (stop rapat di bawah 0,55×ATR, pembatalan berulang, keyakinan kendur, hari bolong, susut tanpa agresi); diagnosa akhir jujur: MODAL SENJATA, HIDUP-BERLATIH, SETENGAH MATI, atau PENGEPUT — modal takut didiagnosa apa adanya, bukan dipuji bijak.',
+    bukti: 'db/aiot/modal-hidup; hukum V309 pada tab Fundamen Modal',
+  },
 ];
 
 function TabWiki() {
   const [cari, setCari] = useState('');
-  const kategoriUrut = ['Medan', 'Kognisi', 'Fundamen', 'Memori', 'Aksi', 'Integrasi', 'Tata Kelola'];
+  const kategoriUrut = ['Medan', 'Kognisi', 'Fundamen', 'Memori', 'Aksi', 'Integrasi', 'Tata Kelola', 'Rekayasa'];
   const q = cari.trim().toLowerCase();
   const entri = ENSIKLOPEDIA.filter((e) => !q || e.istilah.toLowerCase().includes(q) || e.definisi.toLowerCase().includes(q) || e.kategori.toLowerCase().includes(q));
 
   return (
     <div className="space-y-4">
       <Kartu>
-        <JudulKecil warna="text-sky-300">Ensiklopedia Sistem — referensi enciklopedis</JudulKecil>
+        <JudulKecil warna="text-sky-300">Wiki — deskripsi resmi sistem AIOT</JudulKecil>
         <p className="mb-3 text-[12px] leading-relaxed text-neutral-400">
-          Setiap istilah pada arsitektur kognitif AIOT dijelaskan dengan gaya ensiklopedia: definisi dahulu, fungsi dalam sistem, lalu bukti hidup yang dapat diverifikasi. Referensi ini dijadikan rujukan resmi agar label pada antarmuka tetap ringkas — penjelasan lengkap hidup di sini.
+          Wiki INI deskripsi: seluruh penjelasan istilah, modul, versi otak, dan hukum hidup di sini — tidak ada dua tempat. Antarmuka hanya menampilkan status kerja yang ringkas; setiap label yang butuh penjelasan merujuk ke halaman ini dengan gaya ensiklopedia (definisi dahulu, fungsi, lalu bukti hidup yang dapat diverifikasi).
         </p>
         <input
           value={cari}
