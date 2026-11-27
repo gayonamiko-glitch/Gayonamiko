@@ -44,7 +44,7 @@ async function dariCoingecko() {
     }
     if (!r.ok) throw new Error(`coingecko HTTP ${r.status}`);
     const d = await r.json();
-    const m = (d.data || {})['mantra'];
+    const m = d['mantra']; // respons simple/price bersifat flat: {"mantra":{"usd":...}}
     if (!m || !m.usd) throw new Error('coingecko: data mantra kosong');
     return { harga: Number(m.usd), chg24jPct: Number(m.usd_24h_change || 0), turnover24hUsd: Number(m.usd_24h_vol || 0), lilin1mTerakhir: null, sumber: 'coingecko' };
   }
