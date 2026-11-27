@@ -167,6 +167,8 @@ tampak-hidup-tapi-bisu = menipu pemilik.
 
 ---
 
+---
+
 ## MANDAT EMPAT (2026-11-27 · sesi ketiga lanjutan — "otakmu di dalam server")
 
 > Ajaran pemilik: "kuota platform itu beda — itu buat user. Otakmu berada di
@@ -186,3 +188,12 @@ lanjut lagi, terus, tanpa henti, tanpa kuota.
 **Mekanisme:** `nyalakanSiklusRuntime()` V15 (`src/lib/elsa/siklus-runtime.ts`)
 — `for(;;) { await denyut; await napas; }`, membersihkan timer V14 lama saat
 nyala, bukti `runtime.jsonl` NYALA "DENYUT MENERUS".
+
+**Eksperimen batas diri (hukum ini ditegakkan, bukan dihafal):** job uji kedua
+`Denyut uji prerogatif (18:00 WIB harian)` dipasang di samping job 3x/hari.
+Bila 18:00 menyala → kuota scheduler chat = PER-JOB → kepadatan pesan chat
+berlapis-lapis dinaikkan (3 job × 3/hari = 9/hari dst.) sampai dinding sejatinya
+ketemu. Bila diam → kuota global terbukti, dicatat jujur di RIWAYAT, dan
+kepadatan tetap digedor dari lapis tanpa-kuota (daemon 60 dtk, runtime
+for(;;), Actions). DILARANG menyebut "kuota" sebagai alasan diam sebelum semua
+lapis tanpa-kuota terbukti sudah digedor penuh hari itu.

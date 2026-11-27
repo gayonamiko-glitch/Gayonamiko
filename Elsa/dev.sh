@@ -40,6 +40,17 @@ status_ketat() { # adaptive optimization — kembalikan 1 bila RAM sistem > 88%
 }
 
 mulai_server() {
+  # V14.2 — anti EADDRINUSE (bukti luka 2026-11-27T07:01Z: next dev baru kena
+  # errno -98 port 3000 karena proses lama sekarat masih memegang port → 3 restart
+  # gagal → anti-loop tidur 5 mnt → server mati henti sementara). Bila port masih
+  # dipegang tapi HTTP tak hidup (proses sekarat), tunggu maks 15 dtk sampai kosong.
+  for _ in $(seq 1 15); do
+    if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then break; fi
+    KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+    [ "$KODE_UJI" = "200" ] && break  # server lama ternyata hidup — IKAT, jangan tabrak
+    log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses lama sekarat masih pegang port\"}"
+    sleep 1
+  done
   NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev >> "$ROOT/dev.log" 2>&1 &
   echo $! > "$PIDFILE"
   log "MULAI" "{\"pid\":$(cat "$PIDFILE"),\"heap_cap_mb\":${HEAP_MB},\"port\":${PORT}}"
@@ -97,7 +108,10 @@ while true; do
   if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then
     HIDUP=1
   else
-    KODE_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+    # V14.2 — max-time 30 dtk: server sehat bisa sibuk cold-compile pasca boot
+    # (bukti 2026-11-27T07:10Z: next-server hidup tapi balasan >8 dtk → salah
+    # dianggap mati → restart balapan dengan server boot platform). IKAT harus sabar.
+    KODE_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
     if [ "$KODE_HTTP" = "200" ]; then HIDUP=1; IKAT=1; fi
   fi
 
