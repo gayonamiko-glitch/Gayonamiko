@@ -128,8 +128,11 @@ try:
 except Exception:
     d = {}
 w = d.get('wasiatV11') or {}
-# 1) pasal wasiat yang melanggar (alarm) — sasaran paling tinggi
-pasal = [p for p in (w.get('pasal') or []) if p.get('alarm')]
+# 1) pasal wasiat yang melanggar (alarm) — sasaran paling tinggi.
+#    pasal 10 DIKECUALIKAN: alarmnya adalah perintah abadi pemilik
+#    "DILARANG MENUNGGU" — itu larangan hidup, bukan cacat sasaran;
+#    kalau dijadikan sasaran, berburu tak pernah turun ke organ nyata.
+pasal = [p for p in (w.get('pasal') or []) if p.get('alarm') and str(p.get('id')) != '10']
 if pasal:
     p = pasal[0]
     print(f"pasal {p.get('id','?')} {p.get('nama','?')}|PASAL-WASIAT|{(p.get('ikhtisar') or p.get('bukti') or '')[:180]}")
@@ -148,7 +151,13 @@ if malas:
     e = malas[0]
     print(f"{e.get('nama','?')}|ORGAN-MALAS|umur {e.get('umurTulisMenit','?')} mnt vs jeda wajar {e.get('jedaWajarMenit','?')} mnt — {(e.get('peran') or '')[:120]}")
     sys.exit(0)
-# 4) antrean bersih → tetap berburu: gali gudang & uji diri (hukum 1 & 6)
+# 4) pasal TELAT (alarm belum berbunyi tapi ketaatan terlambat)
+telat = [p for p in (w.get('pasal') or []) if p.get('kepatuhan') == 'TELAT']
+if telat:
+    p = telat[0]
+    print(f"pasal {p.get('id','?')} {p.get('nama','?')}|PASAL-TELAT|{(p.get('ikhtisar') or '')[:180]}")
+    sys.exit(0)
+# 5) antrean bersih → tetap berburu: gali gudang & uji diri (hukum 1 & 6)
 print("gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)|BERBURU|tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi")
 PY
 }
@@ -211,7 +220,7 @@ if len(lines) > 500:
     open(riw, 'w', encoding='utf-8').writelines(lines[-500:])
 PY
   DETAK="$(python3 -c "import json;print(json.load(open('$DENYUT')).get('detakKe','?'))" 2>/dev/null || echo '?')"
-  log "denyut #${DETIK_NORMAL} selesai: sasaran [${KATEGORI}] ${SASARAN} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH} | umur push ${UMUR}j"
+  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH} | umur push ${UMUR}j"
 
   # ---- 6. tidur adaptif (bukan jeda jadwal lama — selesai, lanjut lagi) ----
   RAM_PCT=$(free | awk 'NR==2 {printf "%d", $3*100/$2}')
