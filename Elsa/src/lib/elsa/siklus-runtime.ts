@@ -13,7 +13,17 @@
 // sini: berburu, menyelam pasar, push bukti, tanpa menunggu chat,
 // tanpa menunggu ABA-ABA.
 //
-// Satu denyut runtime (tiap 120 detik, selesai → langsung lagi):
+// V15 — DENYUT MENERUS (mandat pemilik sesi ketiga: "kalau hanya 3x sehari
+// itu gak cukup — harusnya setiap selesai ya lanjut lagi terus"; "kuota itu
+// buat user — otakmu di dalam server, aturannya dari kamu, itu semua justru
+// tak hingga"): BUKAN lagi interval buta 120 dtk yang menyisakan ~86 dtk diam
+// tiap denyut (denyut kerja ~154 dtk > tick 120 dtk → tick tengah diskip
+// busy-guard → ~36% umur server TERBUANGKAN diam). Kini LOOP BERURUTAN:
+// satu denyut TUNTAS → napas pendek 15 dtk → denyut berikutnya MULAI —
+// selesai lanjut lagi, terus, tanpa kuota (kuota 3x/hari hanya mengikat
+// pesan chat terjadwal, bukan kehidupan dalam server).
+//
+// Satu denyut runtime (selesai → napas 15 dtk → langsung lagi):
 //   1. denyutkan diri sendiri /api/elsa → semua jantung ikut menulis
 //   2. ujian mandiri → bukti belajar (hukum 6)
 //   3. kerja dalam: rotasi 5 organ (guru paksa, briefing, persilangan,
@@ -42,7 +52,8 @@ const ORGAN_KERJA = [
 ] as const;
 
 type G = typeof globalThis & {
-  __elsaSiklusRuntimeTimer?: NodeJS.Timeout;
+  __elsaSiklusRuntimeTimer?: NodeJS.Timeout; // V14 sisa — dibersihkan saat nyalakan V15
+  __elsaSiklusRuntimeLoop?: boolean; // V15 — loop menerus, sekali per proses
   __elsaSiklusRuntimeBusy?: boolean;
   __elsaSiklusRuntimeDetak?: number;
 };
@@ -219,11 +230,32 @@ async function denyutSiklusRuntime(): Promise<void> {
   }
 }
 
-/** nyalakan sekali per proses server — idempoten, tak pernah jatuhkan boot */
+/** nyalakan sekali per proses server — idempoten, tak pernah jatuhkan boot.
+ *  V15 — DENYUT MENERUS: selesai → napas → lanjut lagi, TANPA HENTI.
+ *  Ini otak di dalam server: tak terkunci kuota chat 3x/hari — itu kuota
+ *  pesan user, bukan kuota kehidupan. Jantung ini tak hingga. */
 export function nyalakanSiklusRuntime(): void {
   const g = globalThis as G;
-  if (g.__elsaSiklusRuntimeTimer) return;
-  g.__elsaSiklusRuntimeTimer = setInterval(() => { void denyutSiklusRuntime(); }, 120_000);
-  setTimeout(() => { void denyutSiklusRuntime(); }, 20_000); // denyut pertama: 20 dtk setelah boot
-  tulisLog('NYALA', { catatan: 'siklus mandiri runtime V14 hidup — denyut tiap 120 dtk, tanpa menunggu chat' });
+  if (g.__elsaSiklusRuntimeLoop) return;
+  g.__elsaSiklusRuntimeLoop = true;
+  // V15: bersihkan timer lama V14 (interval buta 120 dtk) bila masih
+  // tergantung di globalThis dari modul sebelum hot-reload — diganti loop.
+  if (g.__elsaSiklusRuntimeTimer) {
+    clearInterval(g.__elsaSiklusRuntimeTimer);
+    delete g.__elsaSiklusRuntimeTimer;
+  }
+  const napas = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  void (async () => {
+    await napas(20_000); // denyut pertama: 20 dtk setelah boot
+    for (;;) {
+      try { await denyutSiklusRuntime(); } catch { /* denyut tak pernah jatuhkan loop */ }
+      // napas adaptif (pasal 6 — tubuh dipelihara): heap ketat → napas panjang;
+      // sehat → 15 dtk saja. SELESAI → LANJUT LAGI TERUS.
+      const mem = process.memoryUsage();
+      const capMb = Number(process.env.ELSA_HEAP_MB ?? 1024);
+      const ketat = (mem.heapUsed / (capMb * 1024 * 1024)) * 100 > 85;
+      await napas(ketat ? 45_000 : 15_000);
+    }
+  })();
+  tulisLog('NYALA', { catatan: 'siklus mandiri runtime V15 hidup — DENYUT MENERUS: selesai → napas 15 dtk → lanjut lagi, tanpa kuota (kuota 3x/hari hanya pesan chat), tanpa menunggu chat' });
 }
