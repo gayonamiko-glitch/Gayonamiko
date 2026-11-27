@@ -8,6 +8,11 @@
 # ============================================================
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# kunci tunggal sinkronisasi — denyut otonom & cron tidak boleh push barengan
+exec 9>"$ROOT/db/aiot/.lahan.lock"
+flock -w 120 9 || { echo "kunci lahan sibuk >120dtk — sinkron dilewati beat ini" >&2; exit 1; }
+
 TOKEN="$(sed -n 's|^https://[^:]*:\([^@]*\)@.*|\1|p' "$ROOT/.git/credentials" 2>/dev/null | head -1)"
 if [ -z "$TOKEN" ]; then
   echo "token tidak ditemukan di $ROOT/.git/credentials — kanal lahan mati" >&2

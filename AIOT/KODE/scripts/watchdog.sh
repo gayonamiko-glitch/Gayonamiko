@@ -18,6 +18,7 @@ LOGJ="$DIR/log.jsonl"
 STATE="$DIR/state.json"
 PIDF="$DIR/pid"
 SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
+OTO_PIDF="$ROOT/db/aiot/otonom/pid"
 
 INTERVAL=45          # detik antar pemeriksaan jantung
 TOLERANSI=3          # gagal beruntun sebelum tindakan pemulihan
@@ -38,12 +39,26 @@ sup_alive() {
   local p; p="$(cat "$SUP_PIDF" 2>/dev/null)"
   [ -n "$p" ] && kill -0 "$p" 2>/dev/null
 }
+oto_alive() {
+  [ -f "$OTO_PIDF" ] || return 1
+  local p; p="$(cat "$OTO_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+}
 sup_nyalakan() {
   jlog "SUP" "penjaga jiwa mati — menyalakan ulang secara independen"
   ( cd "$ROOT" && nohup bash scripts/dev-survival.sh >/dev/null 2>&1 & )
   sleep 2
   sup_alive && { jlog "SUP-PULIH" "penjaga jiwa hidup kembali"; return 0; }
   jlog "SUP-GAGAL" "penjaga jiwa tak mau menyala — akan dicoba lagi siklus depan"
+  return 1
+}
+oto_nyalakan() {
+  # mandat pemilik: denyut otonom tak boleh mati — chat selesai bukan berhenti
+  jlog "OTO" "denyut otonom mati — menyalakan ulang secara independen (mandiri tanpa aba-aba)"
+  ( cd "$ROOT" && nohup bash scripts/denyut-otonom.sh >/dev/null 2>&1 & )
+  sleep 2
+  oto_alive && { jlog "OTO-PULIH" "denyut otonom hidup kembali"; return 0; }
+  jlog "OTO-GAGAL" "denyut otonom tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
@@ -84,6 +99,7 @@ while true; do
       jlog "DETAK" "jantung hidup (detak ke-$DETAK) — aplikasi & API menjawab"
     fi
     sup_alive || sup_nyalakan
+    oto_alive || oto_nyalakan   # denyut mandiri ikut diawasi — tanpa henti
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then

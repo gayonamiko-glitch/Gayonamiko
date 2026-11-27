@@ -1,0 +1,5 @@
+{"at":"2026-11-27T06:54:19+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at":"2026-11-27T06:54:19+00:00","kode":"SURAT-MENUNGGU-EKSEKUSI","pesan":"kotak.jsonl memuat surat TERBACA yang belum DIEKSEKUSI — cron/agen pengembangan wajib mengeksekusi"}
+{"at":"2026-11-27T07:04:20+00:00","kode":"SURAT-MENUNGGU-EKSEKUSI","pesan":"kotak.jsonl memuat surat TERBACA yang belum DIEKSEKUSI — cron/agen pengembangan wajib mengeksekusi"}
+{"at":"2026-11-27T07:15:19+00:00","kode":"SURAT-MENUNGGU-EKSEKUSI","pesan":"kotak.jsonl memuat surat TERBACA yang belum DIEKSEKUSI — cron/agen pengembangan wajib mengeksekusi"}
+{"at":"2026-11-27T07:17:21+00:00","kode":"SURAT-MENUNGGU-EKSEKUSI","pesan":"kotak.jsonl memuat surat TERBACA yang belum DIEKSEKUSI — cron/agen pengembangan wajib mengeksekusi"}

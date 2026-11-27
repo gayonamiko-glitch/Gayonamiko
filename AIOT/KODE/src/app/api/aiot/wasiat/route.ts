@@ -274,6 +274,11 @@ export async function GET() {
   // dulu dibaca sebagai _list sehingga verdict menampilkan '?' padahal berita ada.
   const beritaDaftar = (berita?.berita ?? berita?._list) as unknown[] | undefined;
   const beritaJumlah = Array.isArray(beritaDaftar) ? beritaDaftar.length : undefined;
+  // penyakit tak boleh tersembunyi: kegagalan denyut guru terekam di
+  // db/aiot/guru/gagal.jsonl (V4 instrumentation — tidak lagi ditelan senyap)
+  const ekorGagalGuru = ekorJsonl(path.join(DB, 'guru', 'gagal.jsonl'), 50);
+  const gagalGuruJumlah = ekorGagalGuru.length;
+  const gagalGuruTerakhir = gagalGuruJumlah ? (ekorGagalGuru[gagalGuruJumlah - 1] as { at?: string } | undefined)?.at : undefined;
   tambah(
     9,
     'belajar',
@@ -283,6 +288,7 @@ export async function GET() {
       `guru memahami pasar terakhir ${fmtDur(umurDetik(atGuru))} lalu`,
       `berita dikuasai: ${beritaJumlah ?? '?'}`,
       `pelajaran kumulatif: ${jumlahPel ?? '?'}`,
+      `guru gagal denyut tercatat: ${gagalGuruJumlah}x${gagalGuruTerakhir ? ` (terakhir ${gagalGuruTerakhir})` : ''}`,
     ],
     atGuru ?? null,
   );

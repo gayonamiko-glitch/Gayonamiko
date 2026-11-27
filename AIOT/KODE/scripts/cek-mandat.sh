@@ -16,6 +16,11 @@ LOG="$ROOT/db/aiot/mandat/denyut.log"
 NOW="$(date '+%Y-%m-%dT%H:%M:%S+00:00')"
 mkdir -p "$ROOT/db/aiot/mandat" "$(dirname "$BUKTI")"
 
+# kunci tunggal: denyut otonom, penjaga 5mnt & cron bisa menyapa bersamaan —
+# dobel-eksekusi git = penyakit; yang kedua menunggu, bukan menabrak
+exec 9>"$ROOT/db/aiot/mandat/.lock"
+flock -w 120 9 || { catar MANDAT-SIBUK "kunci mandat ditunggu >120dtk — dilewati beat ini (surat aman)"; exit 1; }
+
 catar() { # jenis pesan
   printf '{"at":"%s","jenis":"%s","pesan":"%s"}\n' "$NOW" "$1" "$(printf '%s' "$2" | sed 's/\\/\\\\/g; s/"/\\\\"/g')" >> "$BUKTI"
 }

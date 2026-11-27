@@ -49,11 +49,41 @@ export async function register() {
       // manual begini… harusnya mandiri! Pasar itu kejam!"): guru berpikir
       // SENDIRI tiap 20 menit — memanen berita segar & menulis pemahaman
       // hari ini, tanpa panel dibuka, tanpa tombol, tanpa suruhan.
+      // V4 — KEGAGALAN GURU TIDAK DITELAN SENYAP (mandat pemilik 2026-11-27:
+      // "aliran yang terhenti dan tidak saling terhubung justru bisa jadi
+      // penyakit"): denyut yang gagal dicatat jujur ke db/aiot/guru/gagal.jsonl
+      // lalu guru mencoba lagi cepat (2→4→…→10 mnt) — guru diam berjam-jam
+      // tanpa jejak adalah penyakit, bukan takdir.
       const { denyutNeuron } = await import('./lib/aiot/guru');
-      const g = globalThis as unknown as { __aiotGuruTimer?: NodeJS.Timeout };
+      const fs = await import('node:fs');
+      const g = globalThis as unknown as { __aiotGuruTimer?: NodeJS.Timeout; __aiotGuruGagal?: number; __aiotGuruJalan?: boolean };
+      const catatGagal = (e: unknown) => {
+        try {
+          fs.appendFileSync(
+            '/home/z/my-project/db/aiot/guru/gagal.jsonl',
+            JSON.stringify({ at: new Date().toISOString(), pesan: (e instanceof Error ? e.message : String(e)).slice(0, 240) }) + '\n',
+          );
+        } catch { /* catatan gagal tak boleh menjatuhkan server */ }
+      };
+      const denyutGuru = async () => {
+        if (g.__aiotGuruJalan) return; // satu denyut dalam penerbangan — dobel = penyakit
+        g.__aiotGuruJalan = true;
+        try {
+          await denyutNeuron();
+          g.__aiotGuruGagal = 0; // sembuh — hitungan gagal dikosongkan
+        } catch (e) {
+          g.__aiotGuruGagal = (g.__aiotGuruGagal ?? 0) + 1;
+          catatGagal(e);
+          const menit = Math.min(2 * (g.__aiotGuruGagal ?? 1), 10);
+          const ulang = setTimeout(() => { void denyutGuru(); }, menit * 60 * 1000);
+          ulang.unref?.();
+        } finally {
+          g.__aiotGuruJalan = false;
+        }
+      };
       if (!g.__aiotGuruTimer) {
-        void denyutNeuron().catch(() => null); // denyut jiwa guru pertama saat server hidup
-        g.__aiotGuruTimer = setInterval(() => { void denyutNeuron().catch(() => null); }, 20 * 60 * 1000);
+        void denyutGuru(); // denyut jiwa guru pertama saat server hidup
+        g.__aiotGuruTimer = setInterval(() => { void denyutGuru(); }, 20 * 60 * 1000);
       }
     } catch {
       /* denyut guru gagal menyala saat boot — muat payload pertama mencoba lagi */

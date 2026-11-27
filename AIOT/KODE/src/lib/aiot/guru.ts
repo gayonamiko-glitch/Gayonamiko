@@ -432,10 +432,25 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
     if (aiotLangsung) nAiot += 1; else nPasar += 1;
     if (nAiot + nPasar >= MAS_AIOT + MAS_PASAR) break;
   }
-  cacheBerita = { at: now, berita: gabung };
-  tulisJson(`${DIR_GURU}/berita.json`, cacheBerita);
-  const catatan = gabung.length ? `${gabung.length} berita dipanen (${gabung.filter((b) => b.kata === 'AIOT').length} soal AIOT langsung)` : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
-  return { berita: gabung, at: new Date(now).toISOString(), catatan };
+  // PENYIMPANAN BERITA TIDAK BOLES (mandat pemilik 2026-11-27: aliran yang
+  // terhenti justru jadi penyakit): panen kosong TIDAK PERNAH menimpa
+  // pengetahuan lama — sumber internet sesaat bermasalah bukan alasan
+  // melupakan berita yang sudah dikuasai; umur berita lama tetap jujur.
+  if (gabung.length) {
+    cacheBerita = { at: now, berita: gabung };
+    tulisJson(`${DIR_GURU}/berita.json`, cacheBerita);
+  } else {
+    const lama = bacaJson(`${DIR_GURU}/berita.json`) as { at?: number; berita?: Berita[] } | null;
+    if (lama && Array.isArray(lama.berita) && lama.berita.length) {
+      cacheBerita = { at: Number(lama.at) || now, berita: lama.berita };
+    }
+  }
+  const catatan = gabung.length
+    ? `${gabung.length} berita dipanen (${gabung.filter((b) => b.kata === 'AIOT').length} soal AIOT langsung)`
+    : cacheBerita && cacheBerita.berita.length
+      ? `TIDAK ADA berita baru berhasil dipanen (sumber internet bermasalah sesaat) — pengetahuan lama ${cacheBerita.berita.length} berita DIPEGANG, tidak dilupakan`
+      : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
+  return { berita: cacheBerita ? cacheBerita.berita : gabung, at: cacheBerita ? new Date(cacheBerita.at).toISOString() : new Date(now).toISOString(), catatan };
 }
 
 // ---------------- LLM dasar ----------------
