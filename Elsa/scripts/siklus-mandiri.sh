@@ -263,6 +263,25 @@ while true; do
   KERJA_HTTP="$(echo "$KERJA" | cut -d'|' -f2)"
   KERJA_BUKTI="$(echo "$KERJA" | cut -d'|' -f3)"
 
+  # ---- 3.6 PENYELAM PASAR: gali perdalam formulakan tiap denyut ----
+  #      Mandat pemilik: "dituntut terus pahami pasar dan buktikan pasar
+  #      budakmu dan gunakan" — tiap denyut menyelam payload hidup,
+  #      menghitung ekuitas/PnL/MC edge dengan angka nyata, menulis
+  #      formulasi-pasar.json + .md + kejar-cuan.json (bukan sekadar detak).
+  bash scripts/penyelam.sh >>"$OUT" 2>&1 || true
+  SELAM="$(python3 -c "
+import json
+try:
+    f=json.load(open('db/elsa/mandiri/formulasi-pasar.json'))
+    p=f.get('posisi',{}); pu=f.get('formulasi',{})
+    print(f\"{p.get('pnlMengambangUsd','?')}USD|{p.get('ekuitasHidupUsd','?')}|{pu.get('putusan','?')}\")
+except Exception:
+    print('?|?|?')
+" 2>/dev/null || echo '?|?|?')"
+  PNL_S="$(echo "$SELAM" | cut -d'|' -f1)"
+  EKUI_S="$(echo "$SELAM" | cut -d'|' -f2)"
+  PUTUSAN_S="$(echo "$SELAM" | cut -d'|' -f3)"
+
   # ---- 4. push: kode berubah → segera; tiap 10 denyut → bukti; mengendap >3 jam → segera ----
   KEPUTUSAN_PUSH="TIDAK"
   ANAK="$(git status --porcelain -- src scripts docs .github mandat package.json dev.sh 2>/dev/null | head -3 | tr '\n' ' ' | cut -c1-160)"
@@ -272,7 +291,7 @@ while true; do
       dorong "V13 siklus mandiri: sasaran [${KATEGORI}] ${SASARAN} — perubahan kode/docs terselamatkan (pasal 8, tak ada yang menunggu)" || true
     elif [ $(( DETAK_BARU % 10 )) -eq 0 ]; then
       KEPUTUSAN_PUSH="YA-denyut10"
-      dorong "V13 denyut otonom #${DETAK_BARU}: kerja dalam ${ORGAN_K} (${KERJA_BUKTI}) · sasaran [${KATEGORI}] ${SASARAN} — bukti denyut + laporan diselamatkan (tanpa menunggu)" || true
+      dorong "V13 denyut otonom #${DETAK_BARU}: kerja dalam ${ORGAN_K} (${KERJA_BUKTI}) · pasar digali: ekuitas $${EKUI_S} (${PNL_S}) putusan ${PUTUSAN_S} · sasaran [${KATEGORI}] ${SASARAN} — bukti denyut + formulasi pasar diselamatkan (tanpa menunggu)" || true
     elif python3 -c "exit(0 if float('$UMUR') > 3 else 1)" 2>/dev/null; then
       KEPUTUSAN_PUSH="YA-3jam"
       dorong "V13 siklus mandiri #denyut: sasaran [${KATEGORI}] ${SASARAN} — karya mengendap >3 jam diselamatkan (pasal 8)" || true
@@ -310,7 +329,7 @@ PY
   # ---- 5.5 laporan hidup: satu file bukti yang selalu segar ----
   laporan_tulis /tmp/elsa-payload-siklus.json "$DETAK_BARU" "$ORGAN_K" "$KERJA_HTTP" "$KERJA_BUKTI" "$SASARAN" "$KATEGORI"
   DETAK="$(python3 -c "import json;print(json.load(open('$DENYUT')).get('detakKe','?'))" 2>/dev/null || echo '?')"
-  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kerja ${ORGAN_K}/${KERJA_BUKTI} (${KERJA_HTTP}) | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH}"
+  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kerja ${ORGAN_K}/${KERJA_BUKTI} (${KERJA_HTTP}) | pasar $${EKUI_S} ${PNL_S} ${PUTUSAN_S} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH}"
 
   # ---- 6. tidur adaptif (bukan jeda jadwal lama — selesai, lanjut lagi) ----
   RAM_PCT=$(free | awk 'NR==2 {printf "%d", $3*100/$2}')
