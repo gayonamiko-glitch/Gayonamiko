@@ -579,3 +579,10 @@
 {"at":"2026-11-27T16:27:56.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
 {"at":"2026-11-27T16:27:56.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa 200 in 2.6s (compile: 4ms, render: 2.6s)  GET /api/elsa 200 in 2.6s (compile: 22ms, render: 2.6s)  GET /api/elsa 200 in 23ms (compile: 1806µs, render: 22ms)  POST /api/elsa/guru 200 in 8.7s (compile: 23ms, render: 8.6s)  GET /api/elsa 200 in 34"}}
 {"at":"2026-11-27T16:27:56.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-11-27T16:37:59.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-27T16:38:17.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-11-27T16:39:33.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T16:40:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-27T16:42:03.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-27T16:42:03.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa 200 in 2.7s (compile: 3ms, render: 2.7s)  GET /api/elsa 200 in 2.6s (compile: 10ms, render: 2.6s)  GET /api/elsa 200 in 66ms (compile: 6ms, render: 60ms)  POST /api/elsa/guru 200 in 9.2s (compile: 1176µs, render: 9.2s)  GET /api/elsa 200 in 20m"}}
+{"at":"2026-11-27T16:42:03.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
