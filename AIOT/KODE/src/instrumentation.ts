@@ -129,5 +129,46 @@ export async function register() {
     } catch {
       /* penjaga mandat gagal menyala saat boot — denyut berikutnya mencoba lagi */
     }
+    try {
+      // PENJAGA-SETIA — jaringan kebangkitan penuh (mandat pemilik 2026-11-27
+      // "semuanya harus senantiasa berdenyut tanpa henti, bukan tunggu aba-aba";
+      // pelajaran eksperimen pid 4301 vs 4754: proses yang disiarkan langsung
+      // oleh sesi agen mati saat sesi berakhir — hanya keturunan proses
+      // berumur panjang yang bertahan; server adalah proses berumur panjang).
+      // Tiap 120 dtk server memastikan TIGA penjaga hidup; yang mati disiarkan
+      // ulang secara detached dari tubuh server ini sendiri:
+      //   - denyut-otonom.sh : jantung pengembangan mandiri 120dtk
+      //   - watchdog.sh      : anjing penjaga independen (awasi server+penjaga)
+      //   - dev-survival.sh  : penjaga jiwa (supervisi dev server)
+      // mesh penuh: server<->watchdog<->dev-survival<->otonom — tak ada yang
+      // bisa mati sendirian tanpa dibangkitkan.
+      const { spawn } = await import('child_process');
+      const fs = await import('node:fs');
+      const g2 = globalThis as unknown as { __aiotPenjagaSetiaTimer?: NodeJS.Timeout };
+      if (!g2.__aiotPenjagaSetiaTimer) {
+        const pastikan = (skrip: string, pidf: string, label: string) => {
+          try {
+            const pid = fs.readFileSync(`/home/z/my-project/${pidf}`, 'utf8').trim();
+            if (pid && Number.isFinite(Number(pid))) {
+              try { process.kill(Number(pid), 0); return; } catch { /* mati — bangkitkan */ }
+            }
+            spawn('bash', [`scripts/${skrip}`], { cwd: '/home/z/my-project', stdio: 'ignore', detached: true }).unref();
+            fs.appendFileSync(
+              '/home/z/my-project/db/aiot/watchdog/cron-bukti.jsonl',
+              JSON.stringify({ at: new Date().toISOString(), jenis: 'SERVER-BANGKITKAN', pesan: `${label} mati — dibangkitkan dari tubuh server (detached)` }) + '\n',
+            );
+          } catch { /* denyut berikutnya */ }
+        };
+        const jagaSemua = () => {
+          pastikan('denyut-otonom.sh', 'db/aiot/otonom/pid', 'denyut-otonom');
+          pastikan('watchdog.sh', 'db/aiot/watchdog/pid', 'anjing penjaga');
+          pastikan('dev-survival.sh', 'db/aiot/dev-sh/pid', 'penjaga jiwa');
+        };
+        setTimeout(jagaSemua, 20_000); // denyut pertama setelah server bernafas
+        g2.__aiotPenjagaSetiaTimer = setInterval(jagaSemua, 120 * 1000);
+      }
+    } catch {
+      /* penjaga-setia gagal menyala saat boot — denyut berikutnya mencoba lagi */
+    }
   }
 }

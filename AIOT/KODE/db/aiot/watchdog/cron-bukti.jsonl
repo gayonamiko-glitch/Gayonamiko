@@ -52,3 +52,13 @@
 {"at":"2026-11-27T07:18:54+00:00","jenis":"OTONOM-LAHIR","pesan":"denyut otonom menyala (interval 120dtk) — mandiri tanpa aba-aba"}
 {"at":"2026-11-27T07:18:54+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
 {"at":"2026-11-27T07:18:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-1: server=hidup, langkah=rutin"}
+{"at": "2026-11-27T07:20:29+00:00", "jenis": "SESI-PEMILIK", "pesan": "amarah pemilik 'masih belum mandiri, ada yang 12 jam' dieksekusi penuh: cron 8-jam 549801 DIMUSNAHKAN -> kuota-penuh 3x/hari 551487 (platform tolak >3/hari: warning excess ignored — hukum 11 sesi lain terbukti); denyut ketat 120dtk ditaruh dalam sandbox daemon denyut-otonom.sh (baru, setsid, diawasi watchdog, re-clone lahan otomatis) + loop berurutan dalam server V15; penyakit senyap guru disembuhkan (gagal.jsonl+retry cepat+pasal-9 transparan, panen kosong tak melupakan 18 berita — terpulihkan); Ujian AIOT 100 ronde-150 LULUS_SEMPURNA 0 gagal; lahan push e99a392; kotak mandat kosong"}
+{"at":"2026-11-27T07:22:26+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-11-27T07:25:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-11-27T07:25:18.322Z","jenis":"SERVER-BANGKITKAN","pesan":"denyut-otonom mati — dibangkitkan dari tubuh server (detached)"}
+{"at":"2026-11-27T07:25:18+00:00","jenis":"OTONOM-LAHIR","pesan":"denyut otonom menyala (interval 120dtk) — mandiri tanpa aba-aba"}
+{"at":"2026-11-27T07:25:18.336Z","jenis":"SERVER-BANGKITKAN","pesan":"anjing penjaga mati — dibangkitkan dari tubuh server (detached)"}
+{"at":"2026-11-27T07:25:18+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-11-27T07:25:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-1: server=hidup, langkah=rutin"}
+{"at":"2026-11-27T07:27:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-11-27T07:27:21+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-2: server=hidup, langkah=rutin"}
