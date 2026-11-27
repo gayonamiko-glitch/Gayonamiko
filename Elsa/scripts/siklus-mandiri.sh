@@ -291,7 +291,7 @@ except Exception:
       dorong "V13 siklus mandiri: sasaran [${KATEGORI}] ${SASARAN} — perubahan kode/docs terselamatkan (pasal 8, tak ada yang menunggu)" || true
     elif [ $(( DETAK_BARU % 10 )) -eq 0 ]; then
       KEPUTUSAN_PUSH="YA-denyut10"
-      dorong "V13 denyut otonom #${DETAK_BARU}: kerja dalam ${ORGAN_K} (${KERJA_BUKTI}) · pasar digali: ekuitas $${EKUI_S} (${PNL_S}) putusan ${PUTUSAN_S} · sasaran [${KATEGORI}] ${SASARAN} — bukti denyut + formulasi pasar diselamatkan (tanpa menunggu)" || true
+      dorong "V13 denyut otonom #${DETAK_BARU}: kerja dalam ${ORGAN_K} (${KERJA_BUKTI}) · pasar digali: ekuitas \$${EKUI_S} (${PNL_S}) putusan ${PUTUSAN_S} · sasaran [${KATEGORI}] ${SASARAN} — bukti denyut + formulasi pasar diselamatkan (tanpa menunggu)" || true
     elif python3 -c "exit(0 if float('$UMUR') > 3 else 1)" 2>/dev/null; then
       KEPUTUSAN_PUSH="YA-3jam"
       dorong "V13 siklus mandiri #denyut: sasaran [${KATEGORI}] ${SASARAN} — karya mengendap >3 jam diselamatkan (pasal 8)" || true
@@ -329,7 +329,7 @@ PY
   # ---- 5.5 laporan hidup: satu file bukti yang selalu segar ----
   laporan_tulis /tmp/elsa-payload-siklus.json "$DETAK_BARU" "$ORGAN_K" "$KERJA_HTTP" "$KERJA_BUKTI" "$SASARAN" "$KATEGORI"
   DETAK="$(python3 -c "import json;print(json.load(open('$DENYUT')).get('detakKe','?'))" 2>/dev/null || echo '?')"
-  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kerja ${ORGAN_K}/${KERJA_BUKTI} (${KERJA_HTTP}) | pasar $${EKUI_S} ${PNL_S} ${PUTUSAN_S} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH}"
+  log "denyut #${DETAK} selesai: sasaran [${KATEGORI}] ${SASARAN} | kerja ${ORGAN_K}/${KERJA_BUKTI} (${KERJA_HTTP}) | pasar ekuitas \$${EKUI_S} ${PNL_S} ${PUTUSAN_S} | kode ${KODE} | ujian ${UJIAN} | push ${KEPUTUSAN_PUSH}"
 
   # ---- 6. tidur adaptif (bukan jeda jadwal lama — selesai, lanjut lagi) ----
   RAM_PCT=$(free | awk 'NR==2 {printf "%d", $3*100/$2}')
