@@ -377,6 +377,11 @@ describe('NALURI — AMIGDALA ORGAN (jiwa yang hidup)', () => {
     expect(malas.bahayaPremature).toBe(true);
     expect(malas.malas[0].lamaDiam).toContain('jam');
     expect(malas.perintah[0]).toContain('WAJIB andil');
+    const seger = deteksiIdle({ organ: [
+      { id: 'a', nama: 'mata', lapisan: 'SENSORIK', status: 'IDLE', denyut24j: 0, terakhir: new Date(Date.now() - 3_600_000).toISOString() },
+    ] });
+    expect(seger.vonis).toBe('SEMUA_BERTARUNG');
+    expect(seger.andilPct).toBe(100);
     const mayat = deteksiIdle({ organ: [
       { id: 'x', nama: 'kaki', lapisan: 'AKSI', status: 'MATI', denyut24j: 0, terakhir: null },
       { id: 'y', nama: 'paru', lapisan: 'FUNDAMEN', status: 'BLOKIR', denyut24j: 0, terakhir: null },

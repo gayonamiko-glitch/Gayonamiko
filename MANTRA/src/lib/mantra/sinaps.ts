@@ -244,7 +244,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
     keluaran: garis
       ? `garis hidup: entry ${fmtHarga(num(garis.entry))} → TP ${fmtHarga(num(garis.target))} (${fmtPct(num(garis.targetPct))}) / SL ${fmtHarga(num(garis.stop))} (${fmtPct(num(garis.stopPct))})`
       : 'garis vonis belum terbentuk',
-    terakhir: null, sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian'],
+    terakhir: str(rec(p.arenaJiwa)?.at) ?? null, sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian', 'arenaJiwa.at'],
   });
 
   const pTarget = num(mc?.pTarget), pStop = num(mc?.pStop);
@@ -336,11 +336,11 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   });
 
   const agiPct = num(pert?.agiPct);
-  const aktPert = agiPct !== null ? clamp01(agiPct / 40) : 0;
+  const aktPert = agiPct !== null ? clamp01(Math.max(agiPct / 40, 0.5)) : 0; // organ yang BEKERJA tiap build payload minimal MENYALA — tidak boleh tampak mati padahal menghitung
   tambah({
     id: 'pertumbuhan', nama: 'PERTUMBUHAN', lapisan: 'MEMORI',
     tugas: 'AGI% P/G/A + kurikulum — otak naik derap tiap vonis teradili',
-    aktifasi: aktPert, status: statusDari(aktPert),
+    aktifasi: aktPert, status: statusDari(aktPert, false, !pert),
     metrik: [
       { label: 'AGI%', nilai: `${agiPct?.toFixed(1) ?? '—'}%`, tonus: 'cyan' },
       { label: 'P/G/A', nilai: `${num(pert?.P)?.toFixed(2) ?? '—'}/${num(pert?.G)?.toFixed(2) ?? '—'}/${num(pert?.A)?.toFixed(2) ?? '—'}`, tonus: 'netral' },
@@ -348,7 +348,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
       { label: 'adaptasi v2', nilai: `${arr(rec(p.genome)?.v2)?.length ?? 0} baris`, tonus: 'netral' },
     ],
     keluaran: `rank: ${str(rec(pert?.rank)?.name) ?? '—'} · kurikulum aktif: ${str(rec(arr(pert?.kurikulum)?.[0])?.label) ?? '—'}`,
-    terakhir: null, sumber: ['pertumbuhan', 'genome'],
+    terakhir: str(rec(p.arenaJiwa)?.at) ?? null, sumber: ['pertumbuhan', 'genome', 'arenaJiwa.at'],
   });
 
   // ---------- LAPISAN FUNDAMEN (pemberi makan ketua) ----------

@@ -467,6 +467,7 @@ export function deteksiKematianDini(inp: {
 // (perintah pemilik 26-11-2026 malam): "hari ini bisa hancur" atau "hari ini
 // harus menang mutlak" — bukan ruang tampilan harian yang dingin dan formal.
 export type DenyutArena = {
+  at: string; // detak nyata: kapan arena jiwa terakhir mengadili medan
   vonis: 'HARI_INI_BISA_HANCUR' | 'HARI_INI_HARUS_MENANG_MUTLAK' | 'MEDAN_TERBUKA';
   tekananDarah: number; // 0..100 — berat medan hari ini
   teks: string;
@@ -521,7 +522,7 @@ export function denyutArena(inp: {
     : vonis === 'HARI_INI_HARUS_MENANG_MUTLAK'
       ? `DENYUT ARENA ${td}/100: darahmu sudah tumpah ${inp.lukaBeruntun} kali beruntun — hari ini BUKAN rutinitas: hari ini harus menang mutlak, dan caranya satu: eksekusi disiplin sampai tuntas`
       : `DENYUT ARENA ${td}/100: medan terbuka, tekanan sehat — pertarungan yang layak dieksekusi penuh; luka kecil adalah biaya keberanian, bukan alasan mundur`;
-  return { vonis, tekananDarah: td, teks, misi, lukaKalauStopUsd: lukaKalauStop };
+  return { at: new Date().toISOString(), vonis, tekananDarah: td, teks, misi, lukaKalauStopUsd: lukaKalauStop };
 }
 
 // ---------------- 9) ZONA GELAP — Peta Waktu menunjukkan yang TIDAK bisa dilihat ----------------
@@ -821,7 +822,8 @@ export function deteksiIdle(inp: {
   const perintah: string[] = [];
   let bertarung = 0;
   for (const o of inp.organ) {
-    const hidup = (o.status === 'AKTIF' || o.status === 'MENYALA') && o.denyut24j > 0;
+    const segar = !!o.terakhir && (Date.now() - new Date(o.terakhir).getTime()) < 86_400_000;
+    const hidup = ((o.status === 'AKTIF' || o.status === 'MENYALA') && o.denyut24j > 0) || segar;
     if (hidup) { bertarung += 1; continue; }
     const lamaDiam = o.terakhir
       ? `${Math.max(1, Math.floor((Date.now() - new Date(o.terakhir).getTime()) / 3_600_000))} jam diam`
