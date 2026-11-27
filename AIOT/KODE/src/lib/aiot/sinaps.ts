@@ -410,15 +410,21 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   const korban = rec(aliran?.vonis)?.korban;
   const skorKorban = num(rec(aliran?.vonis)?.skorKorban);
   const alarm = str(rec(aliran?.vonis)?.alarmLevel);
-  const aktAliran = skorKorban !== null ? clamp01(skorKorban / 100) : 0;
+  // AKTIFASI JUJUR (mandat pemilik 2026-11-27: organ yang MENGHITUNG vonis
+  // adalah organ yang bekerja — sinyal pasar lemah/negatif bukan alasan diadili
+  // IDLE; hukum yang sama sudah dijatuhkan pada ketua). Tanpa data aliran
+  // sama sekali tetap 0 — jujur mati, jujur hidup.
+  const aktAliran = aliran && rec(aliran.vonis)
+    ? clamp01(0.45 + (skorKorban !== null ? (Math.min(Math.abs(skorKorban), 3) / 3) * 0.25 : 0) + (alarm === 'EKSTREM' ? 0.3 : alarm === 'AKTIF' ? 0.15 : 0))
+    : 0;
   tambah({
     id: 'aliran', nama: 'OTAK ALIRAN', lapisan: 'FUNDAMEN',
     tugas: 'model kaskade likuidasi teruji 500-soal — sisi korban 6j, bias arah, hukum kasus',
-    aktifasi: aktAliran, status: statusDari(aktAliran, alarm === 'RED', !aliran),
+    aktifasi: aktAliran, status: statusDari(aktAliran, alarm === 'EKSTREM', !aliran),
     metrik: [
       { label: 'sisi korban', nilai: str(korban) ?? '—', tonus: korban === 'LONG' ? 'merah' : korban === 'SHORT' ? 'ungu' : 'netral' },
       { label: 'skor korban', nilai: `${skorKorban ?? '—'}`, tonus: 'netral' },
-      { label: 'alarm', nilai: alarm ?? '—', tonus: alarm === 'RED' ? 'merah' : alarm === 'AMBER' ? 'amber' : 'hijau' },
+      { label: 'alarm', nilai: alarm ?? '—', tonus: alarm === 'EKSTREM' ? 'merah' : alarm === 'AKTIF' ? 'amber' : 'hijau' },
       { label: 'bias arah', nilai: `${str(rec(aliran?.vonis)?.arah) ?? '—'} (p ${fmtPct(num(rec(aliran?.vonis)?.pArah), false)})`, tonus: 'netral' },
     ],
     keluaran: `likuidasi 6j: long ${fmtUsd(num(rec(aliran?.liq6j)?.longUsd))} vs short ${fmtUsd(num(rec(aliran?.liq6j)?.shortUsd))} · orang ${num(aliran?.orang?.long) ?? '—'} vs ${num(aliran?.orang?.short) ?? '—'}`,
@@ -469,7 +475,12 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
 
   const kaki = arr(peta?.kaki) ?? [];
   const margin = num(peta?.marginArah);
-  const aktPeta = margin !== null ? clamp01(margin / 100) : 0;
+  // AKTIFASI JUJUR PETA WAKTU (mandat pemilik 2026-11-27) — peta yang membangun
+  // kaki & mengkalibrasi bensin adalah peta yang bekerja; margin RAGU (pasar dua
+  // jalur) bukan kesalahan organ. Tanpa data peta sama sekali tetap 0.
+  const aktPeta = peta && kaki.length
+    ? clamp01(0.42 + (margin !== null ? (Math.min(Math.abs(margin), 40) / 40) * 0.3 : 0))
+    : 0;
   tambah({
     id: 'peta', nama: 'PETA WAKTU', lapisan: 'FUNDAMEN',
     tugas: 'time traveler: harga target + arah + tanggal — jalur & jatuh curam tiap waypoint',
@@ -679,6 +690,20 @@ async function kumpulkanDenyut(organIds: Set<string>): Promise<DenyutItem[]> {
   const fP = bacaJson(`${DIR_GURU}/pemahaman.json`);
   if (fP && typeof fP.at === 'string' && typeof fP.teks === 'string') {
     out.push({ at: fP.at, organ: 'guru', jenis: 'GURU', teks: `guru berpikir mandiri: "${fP.teks.replace(/\n/g, ' ').slice(0, 120)}…"` });
+  }
+
+  // 8) otak aliran — bukti kaskade nyata (mandat pemilik: semuanya ikut andil;
+  // aliran yang tidak bersaksi dari bus = aliran terputus = penyakit, pasal 4)
+  const alD = bacaJson(`${DIR_DB_SINAPS}/aliran/denyut.json`);
+  if (alD && typeof alD.at === 'string') {
+    out.push({ at: alD.at, organ: 'aliran', jenis: 'KASKADE', teks: `otak aliran denyut ke-${num(alD.denyutKe) ?? '?'}: sisi korban ${str(alD.korban) ?? 'diam'} (skor ${num(alD.skorKorban) ?? 0}), alarm ${str(alD.alarmLevel) ?? '—'}` });
+  }
+
+  // 9) peta waktu — bukti jalur nyata (mandat pemilik: peta ikut andil; RAGU
+  // tetap bersaksi, bukan diam)
+  const peD = bacaJson(`${DIR_DB_SINAPS}/peta/denyut.json`);
+  if (peD && typeof peD.at === 'string') {
+    out.push({ at: peD.at, organ: 'peta', jenis: 'WAYPOINT', teks: `peta waktu denyut ke-${num(peD.denyutKe) ?? '?'}: arah dominan ${str(peD.arahDominan) ?? '—'} (margin ${num(peD.marginArah) ?? 0}), ${num(peD.kakiJumlah) ?? 0} kaki dibangun` });
   }
 
   // dedupe + urutkan terbaru dulu + hanya organ yang dikenal

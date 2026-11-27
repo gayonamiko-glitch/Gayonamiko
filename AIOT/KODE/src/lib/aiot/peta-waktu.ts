@@ -453,6 +453,27 @@ export async function getPetaWaktu(
       `HUKUM V308: peta ini TIDAK rapi — ${zonaGelap.zonaGelapJumlah} hari masuk zona gelap (tipis/liar/digiring), ${zonaGelap.lubang.length} lubang data diakui terbuka, ${zonaGelap.jamPenipu.length} jam terbukti penipu di candle 1j riwayat — rasa "sudah menguasai waktu" justru tanda sedang digiring`,
     ],
   };
+  // DENYUT PERSISTEN PETA WAKTU (mandat pemilik 2026-11-27: organ yang
+  // membangun jalur & mengkalibrasi bensin adalah organ yang hidup — bukti
+  // kerja ditulis tiap peta dihitung; RAGU bukan kesalahan organ, dan peta
+  // yang tak pernah bersaksi dari bus = aliran terputus = penyakit, pasal 4.)
+  try {
+    const dir = '/home/z/my-project/db/aiot/peta';
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const file = `${dir}/denyut.json`;
+    let lama: { denyutKe?: number } = {};
+    try { lama = JSON.parse(fs.readFileSync(file, 'utf8')) as { denyutKe?: number }; } catch { /* denyut pertama */ }
+    fs.writeFileSync(file, JSON.stringify({
+      at: data.at,
+      denyutKe: (lama.denyutKe ?? 0) + 1,
+      harga: data.harga,
+      arahDominan, marginArah: margin,
+      bensinNaikSkor: bensin.naik.skor, bensinTurunSkor: bensin.turun.skor,
+      pctPerHariNaik: kecepatan.pctPerHariNaik,
+      kakiJumlah: kaki.length,
+      sumber: 'getPetaWaktu',
+    }));
+  } catch { /* denyut berikutnya menyimpan lagi */ }
   cache = { at: Date.now(), data };
   return data;
 }
