@@ -1,9 +1,9 @@
 {
- "at": "2026-11-27T13:14:52Z",
+ "at": "2026-11-27T13:23:30Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.0846,
-  "ubah24jPct": -16.37,
+  "harga": 0.08514,
+  "ubah24jPct": -16.08,
   "oi": 539102,
   "oiD24Pct": -13.83,
   "fundingPct": 0.0009,
@@ -22,7 +22,7 @@
   "pStopPct": 79.2,
   "edgeMC": 3.5,
   "takut": 27.0,
-  "organHidup": 63,
+  "organHidup": 61,
   "organBahaya": 0
  },
  "posisi": {
@@ -31,24 +31,24 @@
   "qty": 15271.2,
   "entry": 0.085586,
   "tp": 0.08151359999999999,
-  "hargaKini": 0.0846,
-  "pnlMengambangUsd": 15.06,
-  "roePct": 1.15,
-  "ekuitasHidupUsd": 1322.06,
-  "sisaMenujuTpPct": 3.65,
+  "hargaKini": 0.08514,
+  "pnlMengambangUsd": 6.81,
+  "roePct": 0.52,
+  "ekuitasHidupUsd": 1313.81,
+  "sisaMenujuTpPct": 4.26,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08460 (-16.37% 24j). Vonis SELL/TURUN kepastian 48. OI 539102 (-13.83% 24j), funding 0.0009%, loncih long 49% vs whale top-share 50% (delta -0.32%). Monte Carlo pTarget 83% vs pStop 79% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $1322.06 (+32.2% dari bibit $1000). Posisi SHORT PnL $+15.06 ROE +1.15% — status SELARAS. Jarak ke TP: sisa 3.65% harga. Tonggak berikut: $1500 (perlu +13.5%).",
+  "bacaan": "Harga 0.08514 (-16.08% 24j). Vonis SELL/TURUN kepastian 48. OI 539102 (-13.83% 24j), funding 0.0009%, loncih long 49% vs whale top-share 50% (delta -0.32%). Monte Carlo pTarget 83% vs pStop 79% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $1313.81 (+31.4% dari bibit $1000). Posisi SHORT PnL $+6.81 ROE +0.52% — status SELARAS. Jarak ke TP: sisa 4.26% harga. Tonggak berikut: $1500 (perlu +14.2%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 1322.06,
+  "ekuitas": 1313.81,
   "tonggakBerikut": 1500,
-  "persenKeTonggak": 13.46,
-  "cuanTotalPct": 32.21,
+  "persenKeTonggak": 14.17,
+  "cuanTotalPct": 31.38,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
