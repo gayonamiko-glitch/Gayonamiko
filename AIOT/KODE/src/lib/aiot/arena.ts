@@ -529,6 +529,27 @@ function hitungPertumbuhan(cs: Candle[]) {
   ];
   const kesadaran = hitungKesadaranTumbuh();
   tulisKesadaranTumbuh(kesadaran); // ingatan kotor utk audit menyeluruh & bus saling-mencerdaskan
+  // DENYUT PERSISTEN PERTUMBUHAN (mandat pemilik 2026-11-27: "pertumbuhan dan
+  // dewan ketua harusnya aktif juga — jangan sampai ada yang mati satu pun"):
+  // organ pertumbuhan kini menulis bukti denyut nyata tiap ia bekerja — aliran
+  // yang terhenti dan tidak saling terhubung adalah penyakit (pasal 4 wasiat).
+  try {
+    const dir = `${DIR_DB}/pertumbuhan`;
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const file = `${dir}/denyut.json`;
+    let d: { denyutKe?: number } = {};
+    try { d = JSON.parse(fs.readFileSync(file, 'utf8')) as { denyutKe?: number }; } catch { /* denyut pertama */ }
+    const baris = {
+      at: new Date().toISOString(),
+      denyutKe: (d.denyutKe ?? 0) + 1,
+      agiPct, P, G, A,
+      rank: rank.id,
+      kurikulumTop: kurikulum[0]?.label ?? null,
+      akurasi: Math.round(akurasi * 1000) / 1000,
+      sumber: 'hitungPertumbuhan',
+    };
+    fs.writeFileSync(file, JSON.stringify(baris));
+  } catch { /* denyut berikutnya menyimpan lagi */ }
   return { agiPct, P, G, A, rank, kurikulum, akurasi, ekspektansi, konsistensi, kesadaran };
 }
 
@@ -1663,6 +1684,29 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     doktrin: { modul: DOCTRINE.MODULS.map((m) => ({ id: m.id, label: m.label, short: m.short, tagline: (m as { tagline?: string }).tagline ?? '', sections: (m.sections as unknown[]).length })), totalSeksi: DOCTRINE.MODULS.reduce((s, m) => s + m.sections.length, 0), papers: DOCTRINE.PAPERS.length },
     chart: cs.slice(-90).map((c) => ({ t: dayOf(c.t), o: c.o, h: c.h, l: c.l, c: c.c, v: c.v })),
   };
+  // DENYUT PERSISTEN DEWAN KETUA (mandat pemilik 2026-11-27): ketua dewan arah
+  // selalu menjatuhkan vonis biner SELL/NAIK — tidak ada jalan tengah — dan kini
+  // setiap vonis meninggalkan bukti denyut nyata di disk; organ yang tidak
+  // meninggalkan jejak adalah organ yang berpura-pura hidup (pasal 1 wasiat).
+  try {
+    const dir = `${DIR_DB}/ketua`;
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const file = `${dir}/denyut.json`;
+    let d: { denyutKe?: number; riwayat?: { at: string; vonis: string; keyakinan: number }[] } = {};
+    try { d = JSON.parse(fs.readFileSync(file, 'utf8')) as typeof d; } catch { /* denyut pertama */ }
+    const riwayat = [...(d.riwayat ?? []), { at: new Date().toISOString(), vonis: String(pilihan.arah), keyakinan: pilihan.keyakinan }].slice(-24);
+    const baris = {
+      at: riwayat[riwayat.length - 1]?.at ?? new Date().toISOString(),
+      denyutKe: (d.denyutKe ?? 0) + 1,
+      vonisTerakhir: pilihan.arah,
+      keyakinanTerakhir: pilihan.keyakinan,
+      guard: pilihan.guard,
+      garis: garis ? { entry: garis.entry, target: garis.target, stop: garis.stop } : null,
+      riwayat,
+      sumber: 'getArenaPayload',
+    };
+    fs.writeFileSync(file, JSON.stringify(baris));
+  } catch { /* denyut berikutnya menyimpan lagi */ }
   memPayload = { at: Date.now(), payload };
   return payload as unknown as Record<string, unknown>;
 }

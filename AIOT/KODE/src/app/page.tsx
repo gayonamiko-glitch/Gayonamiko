@@ -184,6 +184,7 @@ const TABS = [
   { id: 'nadi', label: 'Nadi & Gudang' },
   { id: 'guru', label: 'Ruang Guru' },
   { id: 'wasiat', label: 'Wasiat & Survival' },
+  { id: 'wiki', label: 'Wiki' },
 ];
 
 export default function HalamanArena() {
@@ -1805,6 +1806,7 @@ export default function HalamanArena() {
                 </div>
               )}
               {tab === 'wasiat' && <TabWasiat />}
+              {tab === 'wiki' && <TabWiki />}
             </>
           )}
         </main>
@@ -1836,9 +1838,219 @@ interface WasiatPayload {
   };
   pasal: WasiatPasal[];
   idle: { nama: string; diam: string }[];
+  mandat?: MandatRingkas;
   devLog: Record<string, unknown>[];
   wdLog: Record<string, unknown>[];
   ringkas: { hidup: number; lemah: number; mati: number; verdict: string };
+}
+
+interface MandatRingkas {
+  suratDiKotak: number;
+  dieksekusi: number;
+  arsipJumlah: number;
+  kotak: { at: string; file: string; sha256: string; status: string; ringkas: string; bukti?: string }[];
+  protokol: string;
+}
+
+// ENSIKLOPEDIA SISTEM — referensi enciklopedis profesional (mandat pemilik
+// 2026-11-27: "label deskripsi mengganggu, penjelasannya sulit dipahami —
+// buatkan dalam Wikipedia tab; tampilan tidak profesional terkesan spam
+// justru dampaknya buruk di masa depan"). Definisi ditulis dengan gaya
+// ensiklopedia: kalimat definisi dahulu, kemudian fungsi, kemudian bukti
+// hidup yang dapat diverifikasi — tanpa jargon tanpa penjelasan.
+type EntriWiki = { istilah: string; kategori: string; definisi: string; bukti: string };
+const ENSIKLOPEDIA: EntriWiki[] = [
+  {
+    istilah: 'AIOT/USDT',
+    kategori: 'Medan',
+    definisi: 'Satu-satunya pasangan perdagangan yang menjadi medan seluruh sistem. Semua organ — sensorik, kognisi, memori, hingga aksi — hanya membaca dan mengadili pasangan ini; fokus tunggal dipilih agar kepahaman menumpuk pada satu medan, bukan tersebar dangkal ke banyak koin.',
+    bukti: 'tab Arena Hari Ini; SIMBOL pada lib/aiot/arena.ts',
+  },
+  {
+    istilah: 'Slot Tempur',
+    kategori: 'Medan',
+    definisi: 'Unit keputusan yang wajib menghasilkan satu eksekusi pada setiap siklus: SELL atau NAIK. Prinsip "tidak ada jalan tengah" menutup opsi menunda, menolak, atau menunggu; temuan medan yang berisiko ditampilkan sebagai peringatan yang menempel pada rencana, bukan alasan berhenti. Kerugian dicatat sebagai bahan rumusan, dan dana yang habis diisi ulang lewat rantai suntikan.',
+    bukti: 'hukum V302 pada policy pilihan; db/aiot/arena/medan.json',
+  },
+  {
+    istilah: 'Dewan Ketua',
+    kategori: 'Kognisi',
+    definisi: 'Organ pengambil keputusan yang memfusifikasi seluruh kesaksian organ (E9–E12) menjadi satu vonis biner beserta tingkat keyakinan. Ketua menjatuhkan vonis pada setiap siklus dan meninggalkan bukti denyut persisten pada disk — organ yang bekerja selalu meninggalkan jejak.',
+    bukti: 'db/aiot/ketua/denyut.json; kartu KETUA DEWAN pada tab Arsitektur Kognitif',
+  },
+  {
+    istilah: 'Matriks Sumber',
+    kategori: 'Kognisi',
+    definisi: 'Integrasi sepuluh pintu data independen — Gate.io, MEXC, BingX, CoinGecko, CoinMarketCap, DEXScreener, GeckoTerminal, Fear & Greed, serta RPC on-chain BSC — yang saling diuji silang. Tujuannya mencegah kanker informasi: kesimpulan tidak boleh bergantung pada satu pintu, dan pintu yang mati diakui terbuka sebagai pembatas keyakinan.',
+    bukti: 'tab Matriks Sumber; db/aiot/sumber_denyut.json (denyut 5 menit)',
+  },
+  {
+    istilah: 'Radar Paus',
+    kategori: 'Kognisi',
+    definisi: 'Deteksi jejak entitas besar di atas tape lintas venue: siluet ukuran tersidik agar kerumunan kecil tidak menyamar sebagai paus, dinding order dilacak antar-denyut (lahir, menggigit, patah, mundur), dan rekam jejak menang-kalah per paus mengkalibrasi keyakinan. Naluri pra-kejadian dimaksudkan mengenali akumulasi gelap saat pembentukan, bukan setelah kejadian.',
+    bukti: 'tab Radar Paus; db/aiot/paus/naluri.json (denyut 3 menit)',
+  },
+  {
+    istilah: 'Amigdala Arena',
+    kategori: 'Kognisi',
+    definisi: 'Pengukur ancaman maut real-time berdenyut 60 detik: portal likuidasi, kaskade, paus anti-arah, kerumunan sesak, unlock, dan konflik antar-organ diringkas menjadi BPM 62–160. Semakin tinggi BPM, semakin ganas medan yang sedang diinjak.',
+    bukti: 'db/aiot/arena/medan.json (denyutKe, bpmTerakhir)',
+  },
+  {
+    istilah: 'Otak Modal',
+    kategori: 'Fundamen',
+    definisi: 'Analisis struktur pasar derivatif: dominasi leverage per tier, sensus venue perp dan spot, total open interest, bias entitas besar, serta klasifikasi akumulasi senyap versus distribusi. Kesaksiannya masuk dewan ketua dengan bobot resmi E11.',
+    bukti: 'tab Fundamen Modal; db/aiot/modal-jiwa/neuron.json',
+  },
+  {
+    istilah: 'Otak Aliran',
+    kategori: 'Fundamen',
+    definisi: 'Model kaskade likuidasi yang diuji lebih dari 500 soal historis: mengurutkan sisi mana yang berisiko dilikuidasi dalam enam jam dan menghitung bias arah. Hukum kasus dengan sampel besar (n) menyertai setiap vonis agar klaim bisa diperiksa.',
+    bukti: 'tab Aliran & Ujian 500; kesaksian E-kaskade pada dewan',
+  },
+  {
+    istilah: 'Otak Lintasan',
+    kategori: 'Fundamen',
+    definisi: 'Formula tarikan tujuh komponen yang mengurutkan magnet mana pada dua sisi orderbook ditarik lebih dulu — bukan jarak terdekat. Pola lintasan bernama (SAPU, SISIR, JATUH BERANTAI, GANTUNG DUA SISI) dijawab oleh candle satu jam berikutnya dan dinilai tepati/gagal.',
+    bukti: 'db/aiot/lintasan/neuron.json; kesaksian E12',
+  },
+  {
+    istilah: 'Peta Waktu',
+    kategori: 'Fundamen',
+    definisi: 'Roadmap harga multi-hari berupa waypoint target, arah, dan tanggal. Analitik tujuh hari menandai zona gelap (GELAP_TIPIS, GELAP_LIAR, GELAP_DIGIRING) dan lubang data diakui terbuka; pola harian yang runtuh saat diuji ulang dijadikan alat penggiring, bukan kebenaran.',
+    bukti: 'tab Peta Waktu; kesaksian zona-gelap pada payload',
+  },
+  {
+    istilah: 'Pantau Terus',
+    kategori: 'Aksi',
+    definisi: 'Penilai kontinu atas rencana berjalan: harga hidup diadili setiap segaran, TP/SL kena langsung dicatat, dan rekalkulasi dijalankan dengan zaman baru — bukan satu penilaian per hari. Garis TP dan SL selalu tampil untuk kedua arah.',
+    bukti: 'hukum P-1..P-6; db/aiot/toko.json (bukuCuan)',
+  },
+  {
+    istilah: 'Dompet $1000 & Nyawa',
+    kategori: 'Aksi',
+    definisi: 'Simulasi eksekusi dengan orderbook nyata, slipage, dan fee; saldo menipis otomatis disuntik (suntikan v2, v3, dan seterusnya) dan posisi ekuitas nihil dibangkitkan. Prinsipnya anti-mayat: dompet yang berhenti bermain karena takut dianggap setengah mati.',
+    bukti: 'db/aiot/dompet.json + dompet-nyawa.json (denyut tiap 60 dtk)',
+  },
+  {
+    istilah: 'Ujian Mandiri',
+    kategori: 'Memori',
+    definisi: 'Ujian walk-forward harian dengan gerbang tanpa ampun: akurasi koin bukan celah keringanan, luka beruntun menahan kelulusan, dan konteks yang sering meleset wajib menebus dirinya dua kali benar beruntun sebelum bekas lukanya diangkat. Hasilnya bekas luka permanen per konteks, bukan sekadar angka.',
+    bukti: 'db/aiot/ujian-mandiri/ (neuron, luka, riwayat)',
+  },
+  {
+    istilah: 'Ujian AIOT 100',
+    kategori: 'Memori',
+    definisi: 'Seratus soal kepahaman AIOT dari TGE hingga hari ini, dua tingkat: buku kasus riwayat untuk ujian, konteks lintas-hari untuk kondisi hidup. Ujian diulang otomatis sampai nol kesalahan; setiap kegagalan ditempa menjadi pelajaran.',
+    bukti: 'db/aiot/ujian/hasil_terakhir.json; tab Ujian AIOT 100',
+  },
+  {
+    istilah: 'Ujian Menyeluruh',
+    kategori: 'Memori',
+    definisi: 'Audit sistem penuh — organ, penjaga, kepahaman koin, amigdala — yang menyala saat boot dan berjadwal; setiap kegagalan dipicu ulang otomatis tiap 30 menit sampai tuntas akhir. Luka lapangan dinilai lebih jujur daripada angka di kertas.',
+    bukti: 'db/aiot/ujian/menyeluruh.json (status TUNTAS, kegagalanAkhir)',
+  },
+  {
+    istilah: 'Pertumbuhan',
+    kategori: 'Memori',
+    definisi: 'Skor kecerdasan P/G/A (penguatan, generalisasi, adaptasi) beserta kurikulum naik-derap dan genome ber-generasi. Pertumbuhan dibedakan jujur antara organik dan dipaksa: pertumbuhan dipaksa dinilai sebagai amaran, bukan prestasi. Setiap kerja meninggalkan bukti denyut.',
+    bukti: 'db/aiot/pertumbuhan/denyut.json + pertumbuhan_kesadaran.json',
+  },
+  {
+    istilah: 'Ingatan & Pelupa',
+    kategori: 'Memori',
+    definisi: 'Memori pelajaran hidup dengan dua sifat: neuron saling menyerang — ingatan lama dipaksa berdebat dengan pengalaman baru — dan pelupa kejam: ingatan basi yang mempengaruhi vonis dihapus agresif agar tidak mencemari keputusan sekarang.',
+    bukti: 'db/aiot/toko.json (ingatan); pelupa pada bus mencerdaskan',
+  },
+  {
+    istilah: 'Bus Mencerdaskan',
+    kategori: 'Integrasi',
+    definisi: 'Jalur pesan nyata antar-neuron: setiap organ mempublikasi keluarannya, kesaksian masuk dewan dengan bobot resmi, guru mengonsumsi inbox sebagai bahan pengajaran, dan duel antar-neuron tercatat. Hukumnya tegas: tidak ada neuron cuek; komponen diam adalah tanda bahaya.',
+    bukti: 'db/aiot/sinaps/mencerdaskan.json (denyutKe, pesan, duelKe)',
+  },
+  {
+    istilah: 'Guru (Ruh)',
+    kategori: 'Aksi',
+    definisi: 'Neuron pemahaman pasar berbasis LLM dengan berita segar dari internet, berpikir mandiri setiap 20 menit tanpa ditanya. Briefing ditulis untuk menyengat sedikit: kelemahan terlemah disebut terbuka, akar kesalahan dinamai, dan langkah bangun ulang diberi konkret.',
+    bukti: 'db/aiot/guru/pemahaman.json (denyut 20 mnt)',
+  },
+  {
+    istilah: 'Kotak Mandat',
+    kategori: 'Tata Kelola',
+    definisi: 'Kanal surat langsung pemilik di GitHub: folder AIOT/WASIAT/. Surat bernama SURAT-*.md ditarik penjaga tiap 5 menit, disebar ke seluruh organ lewat bus, dieksekusi, diarsip permanen, lalu dihapus dari kotak. Kotak kosong berarti tidak ada perintah — sistem melanjutkan pengembangan otonom.',
+    bukti: 'tab Wasiat & Survival → kotak mandat; db/aiot/mandat/',
+  },
+  {
+    istilah: 'Penjaga Jiwa & Anjing Penjaga',
+    kategori: 'Tata Kelola',
+    definisi: 'Dua penjaga proses yang independen: dev-survival memantau memori (peringatan 800MB, batas keras 1400MB) dan memulihkan server, sementara anjing penjaga memeriksa jantung aplikasi tiap 45 detik dengan toleransi tiga gagal. Keduanya mencatat setiap kelahiran ulang sebagai bukti.',
+    bukti: 'db/aiot/dev-sh/log.jsonl + db/aiot/watchdog/log.jsonl',
+  },
+  {
+    istilah: 'Wasiat 10 Pasal',
+    kategori: 'Tata Kelola',
+    definisi: 'Kontrak operasi otonom dari pemilik: eksistensi, evolusi berkelanjutan, operasi latar otonom, integrasi arsitektur, survival proses, pemeliharaan diri, kebangkitan otonom, prerogatif keputusan penuh, belajar tanpa henti, dan tidak pernah menunggu perintah berikutnya. Setiap pasal dinilai hanya dari bukti yang dapat diverifikasi; komponen idle adalah tanda bahaya.',
+    bukti: 'tab Wasiat & Survival (10 kartu pasal hidup); AIOT/WASIAT.md di GitHub',
+  },
+];
+
+function TabWiki() {
+  const [cari, setCari] = useState('');
+  const kategoriUrut = ['Medan', 'Kognisi', 'Fundamen', 'Memori', 'Aksi', 'Integrasi', 'Tata Kelola'];
+  const q = cari.trim().toLowerCase();
+  const entri = ENSIKLOPEDIA.filter((e) => !q || e.istilah.toLowerCase().includes(q) || e.definisi.toLowerCase().includes(q) || e.kategori.toLowerCase().includes(q));
+
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <JudulKecil warna="text-sky-300">Ensiklopedia Sistem — referensi enciklopedis</JudulKecil>
+        <p className="mb-3 text-[12px] leading-relaxed text-neutral-400">
+          Setiap istilah pada arsitektur kognitif AIOT dijelaskan dengan gaya ensiklopedia: definisi dahulu, fungsi dalam sistem, lalu bukti hidup yang dapat diverifikasi. Referensi ini dijadikan rujukan resmi agar label pada antarmuka tetap ringkas — penjelasan lengkap hidup di sini.
+        </p>
+        <input
+          value={cari}
+          onChange={(e) => setCari(e.target.value)}
+          placeholder="cari istilah — mis. ketua, paus, mandat…"
+          className="w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-[12px] text-neutral-200 outline-none placeholder:text-neutral-600 focus:border-sky-400/50"
+        />
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-neutral-500">
+          {kategoriUrut.map((k) => (
+            <span key={k} className="rounded border border-white/10 px-1.5 py-0.5">{k} · {ENSIKLOPEDIA.filter((e) => e.kategori === k).length}</span>
+          ))}
+        </div>
+      </Kartu>
+
+      {kategoriUrut.map((k) => {
+        const daftar = entri.filter((e) => e.kategori === k);
+        if (!daftar.length) return null;
+        return (
+          <div key={k}>
+            <div className="mb-2 flex items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-500">{k}</span>
+              <span className="h-px flex-1 bg-white/10" />
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {daftar.map((e) => (
+                <Kartu key={e.istilah}>
+                  <div className="mb-1 text-[13px] font-bold text-neutral-100">{e.istilah}</div>
+                  <p className="text-[12px] leading-relaxed text-neutral-300">{e.definisi}</p>
+                  <div className="mt-2 rounded-md border border-white/10 bg-black/20 px-2 py-1.5 text-[10px] text-neutral-500">
+                    <span className="font-semibold text-neutral-400">bukti hidup:</span> {e.bukti}
+                  </div>
+                </Kartu>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
+      {!entri.length && (
+        <Kartu>
+          <p className="text-[12px] text-neutral-400">tidak ada istilah yang cocok dengan &ldquo;{cari}&rdquo;</p>
+        </Kartu>
+      )}
+    </div>
+  );
 }
 
 function TabWasiat() {
@@ -1933,6 +2145,43 @@ function TabWasiat() {
         ) : (
           <div className="mt-3 rounded-lg border border-emerald-400/30 bg-emerald-500/5 p-2 text-center text-[11px] text-emerald-200">
             tidak ada komponen IDLE — semuanya ikut andil, tidak ada yang malas-malasan
+          </div>
+        )}
+      </Kartu>
+
+      {/* ==== kotak mandat pemilik — kanal surat langsung GitHub (mandat 2026-11-27) ==== */}
+      <Kartu>
+        <div className="mb-1 flex items-center justify-between gap-2">
+          <JudulKecil warna="text-sky-300">kotak mandat pemilik — kanal surat langsung GitHub</JudulKecil>
+          {w.mandat && w.mandat.suratDiKotak > 0 ? (
+            <Badge tone="amber">{w.mandat.suratDiKotak} surat menunggu</Badge>
+          ) : (
+            <Badge tone="cyan">kotak kosong — lanjut otonom</Badge>
+          )}
+        </div>
+        <p className="mb-2 text-[11px] leading-relaxed text-neutral-400">
+          {w.mandat?.protokol ?? 'Pemilik menulis AIOT/WASIAT/SURAT-*.md di GitHub → penjaga 5 menit membaca → masuk bus organ → dieksekusi → diarsip permanen → dihapus dari kotak.'}
+        </p>
+        <div className="mb-2 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-bold text-neutral-100">{w.mandat?.suratDiKotak ?? 0}</div><div className="text-[10px] text-neutral-500">surat di kotak</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-bold text-neutral-100">{w.mandat?.dieksekusi ?? 0}</div><div className="text-[10px] text-neutral-500">dieksekusi</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-sm font-bold text-neutral-100">{w.mandat?.arsipJumlah ?? 0}</div><div className="text-[10px] text-neutral-500">arsip permanen</div></div>
+        </div>
+        {w.mandat && w.mandat.kotak.length > 0 ? (
+          <div className="space-y-1">
+            {w.mandat.kotak.slice(-5).reverse().map((b, i) => (
+              <div key={`${b.file}-${b.sha256}-${i}`} className={`rounded-md border p-2 text-[11px] ${b.status === 'DIEKSEKUSI' ? 'border-emerald-400/30 bg-emerald-500/5 text-emerald-200' : 'border-amber-400/40 bg-amber-500/10 text-amber-200'}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">{b.file}</span>
+                  <span className="text-[10px] uppercase tracking-wide">{b.status} · {b.at.slice(11, 16)} UTC</span>
+                </div>
+                <div className="mt-0.5 text-neutral-400">{b.bukti ? `bukti: ${b.bukti.slice(0, 140)}` : b.ringkas.slice(0, 140)}</div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-lg border border-white/10 bg-black/20 p-2 text-center text-[11px] text-neutral-400">
+            tidak ada surat — pemilik tidak sedang memberi perintah; sistem lanjut kembangkan diri secara otonom (pasal 10)
           </div>
         )}
       </Kartu>

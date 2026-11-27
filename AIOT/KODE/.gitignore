@@ -61,3 +61,6 @@ server.log
 
 # Lahan GitHub AIOT (clone sparse — folder karya di repo Gayonamiko)
 /AIOT/
+
+# lahan GitHub = clone git terpisah, tak milik repo utama
+AIOT/

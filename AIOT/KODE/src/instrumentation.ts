@@ -79,5 +79,25 @@ export async function register() {
     } catch {
       /* organ menyeluruh gagal menyala saat boot — kick jantung & jadwal mencoba lagi */
     }
+    try {
+      // PENJAGA MANDAT (mandat pemilik 2026-11-27): kotak surat GitHub
+      // AIOT/WASIAT/ diperiksa tiap 5 menit — surat pemilik dibaca otomatis
+      // TANPA chat, dieksekusi, diarsip permanen, lalu dihapus dari kotak
+      // (kotak kosong = lanjut kembangkan otonom, pasal 10). Script penjaga
+      // jujur: surat yang belum dieksekusi tidak pernah dihapus.
+      const { spawn } = await import('child_process');
+      const g = globalThis as unknown as { __aiotMandatTimer?: NodeJS.Timeout };
+      if (!g.__aiotMandatTimer) {
+        const jalankan = () => {
+          try {
+            spawn('bash', ['scripts/cek-mandat.sh'], { cwd: '/home/z/my-project', stdio: 'ignore', detached: true }).unref();
+          } catch { /* denyut berikutnya */ }
+        };
+        setTimeout(jalankan, 15_000); // denyut pertama setelah server bernafas
+        g.__aiotMandatTimer = setInterval(jalankan, 5 * 60 * 1000);
+      }
+    } catch {
+      /* penjaga mandat gagal menyala saat boot — denyut berikutnya mencoba lagi */
+    }
   }
 }

@@ -51,6 +51,7 @@
 // ============================================================
 import fs from 'fs';
 import crypto from 'crypto';
+import { daftarSurat, ringkasKotak } from './mandat'; // kotak mandat pemilik (kanal GitHub)
 
 const DIR_SINAPS = '/home/z/my-project/db/aiot/sinaps';
 const FILE_STATE = `${DIR_SINAPS}/mencerdaskan.json`;
@@ -390,6 +391,35 @@ function idPesan(p: Pesanan, isi: string): string {
   return crypto.createHash('sha256').update(`${p.dari}|${p.ke}|${p.jenis}|${isi}`).digest('hex').slice(0, 16);
 }
 
+// MANDAT PEMILIK (2026-11-27): surat dari kotak AIOT/WASIAT/ di GitHub masuk
+// bus — seluruh organ tahu perintah pemilik TANPA chat; aliran yang tidak
+// saling terhubung adalah penyakit (pasal 4 wasiat). Kotak kosong = pesan
+// jujur bahwa sistem lanjut kembangkan otonom.
+function pesanMandat(): Pesanan[] {
+  const out: Pesanan[] = [];
+  try {
+    const k = ringkasKotak();
+    const efektif = new Map<string, string>();
+    for (const b of k.kotak) efektif.set(`${b.file}#${b.sha256}`, b.status);
+    const suratBaru = daftarSurat().filter((s) => (efektif.get(`${s.file}#${s.sha256}`) ?? null) === 'TERBACA');
+    for (const s of suratBaru) {
+      out.push({
+        dari: 'mandat', ke: 'semua', jenis: 'MANDAT', prioritas: 'TINGGI',
+        isi: `SURAT MANDAT PEMILIK dari GitHub (${s.file}): ${(s.isi.replace(/\s+/g, ' ').trim()).slice(0, 220)} — WAJIB dieksekusi, lalu diarsip dan dihapus dari kotak; bukti eksekusi dicatat sebelum kotak dibersihkan.`,
+      });
+    }
+    if (!out.length) {
+      out.push({
+        dari: 'mandat', ke: 'guru', jenis: 'PELAJARAN', prioritas: 'RENDAH',
+        isi: `kotak mandat GitHub: ${k.suratDiKotak.length} surat menunggu, ${k.dieksekusi.length} sudah dieksekusi, arsip permanen ${k.arsipJumlah} — kotak kosong berarti pemilik tidak sedang memberi perintah; sistem lanjut kembangkan otonom (pasal 10).`,
+      });
+    }
+  } catch {
+    out.push({ dari: 'mandat', ke: 'guru', jenis: 'PELAJARAN', prioritas: 'RENDAH', isi: 'kotak mandat belum terbaca (lahan GitHub menunggu denyut pertama penjaga mandat)' });
+  }
+  return out;
+}
+
 async function kumpulkanPesanan(): Promise<Pesanan[]> {
   return [
     ...pesanJantung(),
@@ -406,6 +436,7 @@ async function kumpulkanPesanan(): Promise<Pesanan[]> {
     ...pesanLintasan(),
     ...pesanIngatanDanHakim(),
     ...pesanGuru(),
+    ...pesanMandat(),
   ];
 }
 

@@ -10,6 +10,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { ringkasKotak } from '@/lib/aiot/mandat';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -116,6 +117,10 @@ export async function GET() {
   const atGuru = guru?.at as string | undefined;
   const atBus = sinaps?.atTerakhir as string | undefined;
   const atUjianMandiri = (hasil?.at as string | undefined) ?? null;
+  // MANDAT PEMILIK 2026-11-27: ketua & pertumbuhan diawasi juga — organ yang
+  // tidak diawasi adalah organ yang boleh mati diam-diam (IDLE = tanda bahaya).
+  const ketuaDenyut = bacaJson(path.join(DB, 'ketua', 'denyut.json'));
+  const pertDenyut = bacaJson(path.join(DB, 'pertumbuhan', 'denyut.json'));
   const organ: { nama: string; at: string | null; batas: number }[] = [
     { nama: 'Arena (jantung tempur 60s)', at: atArena ?? null, batas: 300 },
     { nama: 'Matriks Sumber (5m)', at: atSumber ?? null, batas: 900 },
@@ -123,6 +128,8 @@ export async function GET() {
     { nama: 'Guru (denyut neuron 20m)', at: atGuru ?? null, batas: 3600 },
     { nama: 'Bus Mencerdaskan (duel neuron)', at: atBus ?? null, batas: 7200 },
     { nama: 'Ujian Mandiri', at: atUjianMandiri, batas: 7200 },
+    { nama: 'Dewan Ketua (vonis biner)', at: (ketuaDenyut?.at as string) ?? null, batas: 3600 },
+    { nama: 'Pertumbuhan (kesadaran P/G/A)', at: (pertDenyut?.at as string) ?? null, batas: 7200 },
   ];
   const idle = organ
     .filter((o) => umurDetik(o.at) === null || (umurDetik(o.at) as number) > o.batas * 3)
@@ -320,6 +327,15 @@ export async function GET() {
     },
     pasal,
     idle,
+    // kotak mandat pemilik — kanal surat langsung GitHub (mandat 2026-11-27)
+    mandat: (() => {
+      try {
+        const k = ringkasKotak();
+        return { suratDiKotak: k.suratDiKotak.length, dieksekusi: k.dieksekusi.length, arsipJumlah: k.arsipJumlah, kotak: k.kotak.slice(-6), protokol: k.protokol };
+      } catch {
+        return { suratDiKotak: 0, dieksekusi: 0, arsipJumlah: 0, kotak: [], protokol: 'kotak mandat belum terbaca' };
+      }
+    })(),
     devLog: devLog.slice(-4),
     wdLog: wdLog.slice(-4),
     ringkas,

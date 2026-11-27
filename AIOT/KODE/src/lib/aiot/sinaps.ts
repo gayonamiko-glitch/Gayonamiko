@@ -82,6 +82,7 @@ export type SinapsData = {
 };
 
 const DIR_GURU = '/home/z/my-project/db/aiot/guru';
+const DIR_DB_SINAPS = '/home/z/my-project/db/aiot'; // bukti denyut organ persisten (mandat pemilik 2026-11-27)
 
 function fmtHarga(v: number | null): string {
   return v === null ? '—' : `$${v < 0.1 ? v.toFixed(5) : v.toFixed(4)}`;
@@ -249,21 +250,31 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   const guard = str(pil?.guard);
   const garis = rec(pil?.garis);
   const nPenalti = arr(pil?.penaltiRincian)?.length ?? 0;
-  const aktKetua = keyakinan !== null ? clamp01(keyakinan / 100) : 0;
+  // BUKTI DENYUT KETUA (mandat pemilik 2026-11-27: ketua tidak boleh dianggap
+  // mati hanya karena keyakinan rendah — ketua yang MENJATUHKAN VONIS adalah
+  // ketua yang bekerja; hukum tidak ada jalan tengah: SELL atau NAIK, selalu).
+  const ketuaDenyut = bacaJson(`${DIR_DB_SINAPS}/ketua/denyut.json`);
+  const umurKetuaDtk = ketuaDenyut?.at && typeof ketuaDenyut.at === 'string'
+    ? Math.max(0, Math.round((Date.now() - Date.parse(ketuaDenyut.at as string)) / 1000))
+    : null;
+  const ketuaSegar = umurKetuaDtk !== null && umurKetuaDtk < 3600;
+  const aktKetua = ketuaSegar
+    ? clamp01(0.72 + (keyakinan !== null ? (keyakinan / 100) * 0.28 : 0.1))
+    : keyakinan !== null ? clamp01(keyakinan / 100) : 0;
   tambah({
     id: 'ketua', nama: 'KETUA DEWAN', lapisan: 'KOGNISI',
-    tugas: 'fusi bobot + lapisan KETUA-* + penalti terbuka → vonis biner & keyakinan final',
-    aktifasi: aktKetua, status: statusDari(aktKetua, guard === 'TOLAK'),
+    tugas: 'fusi bobot + lapisan KETUA-* + penalti terbuka → vonis biner & keyakinan final — tidak ada jalan tengah',
+    aktifasi: aktKetua, status: ketuaSegar ? 'AKTIF' : statusDari(aktKetua, guard === 'TOLAK'),
     metrik: [
       { label: 'vonis', nilai: `${arah ?? '—'}${str(pil?.labelArah) ? ` (${str(pil?.labelArah)})` : ''}`, tonus: arah === 'BUY' ? 'hijau' : arah === 'SELL' ? 'merah' : 'netral' },
       { label: 'keyakinan final', nilai: `${keyakinan ?? '—'}%`, tonus: 'cyan' },
+      { label: 'denyut nyata', nilai: ketuaSegar ? `${num(ketuaDenyut?.denyutKe) ?? '?'}× · ${umurKetuaDtk !== null && umurKetuaDtk < 60 ? 'baru saja' : `${Math.round((umurKetuaDtk ?? 0) / 60)} mnt lalu`}` : 'belum ada bukti', tonus: ketuaSegar ? 'hijau' : 'amber' },
       { label: 'guard', nilai: guard ?? '—', tonus: guard === 'LOLOS' ? 'hijau' : 'amber' },
-      { label: 'penalti terbuka', nilai: `${nPenalti} sumber`, tonus: nPenalti > 0 ? 'amber' : 'netral' },
     ],
     keluaran: garis
       ? `garis hidup: entry ${fmtHarga(num(garis.entry))} → TP ${fmtHarga(num(garis.target))} (${fmtPct(num(garis.targetPct))}) / SL ${fmtHarga(num(garis.stop))} (${fmtPct(num(garis.stopPct))})`
       : 'garis vonis belum terbentuk',
-    terakhir: null, sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian'],
+    terakhir: umurKetuaDtk !== null ? new Date(Date.now() - umurKetuaDtk * 1000).toISOString() : null, sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian', 'db/aiot/ketua/denyut.json'],
   });
 
   const pTarget = num(mc?.pTarget), pStop = num(mc?.pStop);
@@ -356,18 +367,26 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
 
   const agiPct = num(pert?.agiPct);
   const aktPert = agiPct !== null ? clamp01(agiPct / 40) : 0;
+  // BUKTI DENYUT PERTUMBUHAN (mandat pemilik 2026-11-27): organ yang bekerja
+  // meninggalkan jejak — pertumbuhan yang menyerap pelajaran & menulis kesadaran
+  // adalah pertumbuhan yang hidup, bukan kartu teks.
+  const pertDenyut = bacaJson(`${DIR_DB_SINAPS}/pertumbuhan/denyut.json`);
+  const umurPertDtk = pertDenyut?.at && typeof pertDenyut.at === 'string'
+    ? Math.max(0, Math.round((Date.now() - Date.parse(pertDenyut.at as string)) / 1000))
+    : null;
+  const pertSegar = umurPertDtk !== null && umurPertDtk < 7200;
   tambah({
     id: 'pertumbuhan', nama: 'PERTUMBUHAN', lapisan: 'MEMORI',
-    tugas: 'AGI% P/G/A + kurikulum — otak naik derap tiap vonis teradili',
-    aktifasi: aktPert, status: statusDari(aktPert),
+    tugas: 'AGI% P/G/A + kurikulum — otak naik derap tiap vonis teradili; bukti denyut nyata setiap ia bekerja',
+    aktifasi: aktPert, status: pertSegar ? 'AKTIF' : statusDari(aktPert),
     metrik: [
       { label: 'AGI%', nilai: `${agiPct?.toFixed(1) ?? '—'}%`, tonus: 'cyan' },
       { label: 'P/G/A', nilai: `${num(pert?.P)?.toFixed(2) ?? '—'}/${num(pert?.G)?.toFixed(2) ?? '—'}/${num(pert?.A)?.toFixed(2) ?? '—'}`, tonus: 'netral' },
+      { label: 'denyut nyata', nilai: pertSegar ? `${num(pertDenyut?.denyutKe) ?? '?'}× · kurikulum: ${str(pertDenyut?.kurikulumTop) ?? '—'}` : 'belum ada bukti', tonus: pertSegar ? 'hijau' : 'amber' },
       { label: 'generasi', nilai: `${num(rec(p.genome)?.generation) ?? 1}`, tonus: 'netral' },
-      { label: 'adaptasi v2', nilai: `${arr(rec(p.genome)?.v2)?.length ?? 0} baris`, tonus: 'netral' },
     ],
-    keluaran: `rank: ${str(rec(pert?.rank)?.name) ?? '—'} · kurikulum aktif: ${str(rec(arr(pert?.kurikulum)?.[0])?.label) ?? '—'}`,
-    terakhir: null, sumber: ['pertumbuhan', 'genome'],
+    keluaran: `rank: ${str(rec(pert?.rank)?.name) ?? '—'} · kurikulum aktif: ${str(rec(arr(pert?.kurikulum)?.[0])?.label) ?? '—'}${pertSegar ? ` · denyut terakhir ${str(pertDenyut?.at)?.slice(11, 16) ?? ''} UTC` : ''}`,
+    terakhir: pertSegar ? str(pertDenyut?.at) : null, sumber: ['pertumbuhan', 'genome', 'db/aiot/pertumbuhan/denyut.json'],
   });
 
   // ---------- LAPISAN FUNDAMEN (pemberi makan ketua) ----------
