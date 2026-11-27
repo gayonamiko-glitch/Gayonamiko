@@ -1,0 +1,190 @@
+#!/usr/bin/env bash
+# ============================================================
+# GOLDEN ELSA · PANTAU-PERMENIT (V16) — MATA YANG TIDAK PERNAH KEDIP
+# Mandat pemilik 2026-11-27 (ke-enam): "harus ada yang setiap menit
+# untuk pasar — pantau, pelajari, apakah berjalan, hasilnya gimana,
+# kalau ternyata loss atau ternyata ada apa." + "fokus di koin lu,
+# jangan ke koin manapun."
+#
+# TUGAS: tiap 60 DETIK, khusus ELSA/USDT, tanpa kuota, di dalam server:
+#   1. PASAR (Bybit publik, langsung — tanpa lewat platform):
+#      harga, ubah24j, funding, OI, momentum kline 1m, tape paus.
+#   2. POSISI (localhost /api/elsa): PnL mengambang, ROE, ekuitas hidup.
+#   3. PEMBELAJARAN per menit: bandingkan dengan menit lalu →
+#      LOSS-NGECANG / CUAN-NGECANG / GERAK-KERAS / PAUS-LEWAT /
+#      FUNDING-GESER / OI-GESER / MENGAMATI — ditulis ke jsonl.
+#   4. BUKTI: db/elsa/mandiri/pantau-permenit.jsonl (rotasi 1440 menit
+#      = satu hari penuh) + pantau-permenit-status.json (atomik, dibaca
+#      endpoint /api/elsa/permenit).
+# HUKUM: tidak boleh mati (semua gagal ditangkap); satu instansi (flock);
+# tidak mengarang (angka hanya dari API hidup); ELSA/USDT SAJA.
+# ============================================================
+set -u
+cd "$(dirname "$0")/.."
+exec 9>/tmp/elsa-permenit.lock
+flock -n 9 || exit 0
+
+SYMBOL="ELSAUSDT"
+BYBIT="https://api.bybit.com"
+URL_LOKAL="http://127.0.0.1:${PORT:-3000}/api/elsa"
+DB="db/elsa/mandiri"
+F_JSONL="$DB/pantau-permenit.jsonl"
+F_STATUS="$DB/pantau-permenit-status.json"
+mkdir -p "$DB"
+
+# --- state menit lalu (harga, pnl, funding, oi) ---
+S_HARGA=""; S_PNL=""; S_FUND=""; S_OI=""
+
+catat() { # $1=json satu baris
+  printf '%s\n' "$1" >> "$F_JSONL"
+  # rotasi: simpan 1440 menit terakhir (1 hari) — riwayat tidak boleh gemuk
+  local n
+  n=$(wc -l < "$F_JSONL" 2>/dev/null || echo 0)
+  if [ "$n" -gt 1440 ]; then
+    tail -n 1440 "$F_JSONL" > "$F_JSONL.tmp" && mv "$F_JSONL.tmp" "$F_JSONL"
+  fi
+}
+
+pembanding() { # $1 nilai baru, $2 nilai lalu, $3 ambang → +1/-1/0
+  python3 - "$1" "$2" "$3" <<'PY'
+import sys
+try: b, l, t = float(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
+except Exception: print(0); raise SystemExit
+print(1 if b > l + t else (-1 if b < l - t else 0))
+PY
+}
+
+while true; do
+  AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  TAGS=""
+  KODE_LOKAL="000"
+  HARGA=""; D24=""; FUND=""; OI=""; MOM5=""; PAUS=""; IMB=""
+  PNL=""; ROE=""; EKUITAS=""; ARAH=""; ADA=""
+
+  # ---------- 1) PASAR: Bybit publik langsung (spot+linear) ----------
+  T=$(curl -s --max-time 10 "$BYBIT/v5/market/tickers?category=linear&symbol=$SYMBOL" 2>/dev/null || echo '')
+  if [ -n "$T" ]; then
+    read -r HARGA D24 FUND OI <<< "$(printf '%s' "$T" | python3 -c '
+import json,sys
+try:
+  r=json.load(sys.stdin)["result"]["list"][0]
+  print(r.get("lastPrice",""), float(r.get("price24hPcnt",0))*100, float(r.get("fundingRate",0))*100, r.get("openInterest",""))
+except Exception: print("","","","")
+' 2>/dev/null)"
+  fi
+
+  # momentum 5 menit: kline 1m terakhir 6
+  K=$(curl -s --max-time 10 "$BYBIT/v5/market/kline?category=linear&symbol=$SYMBOL&interval=1&limit=6" 2>/dev/null || echo '')
+  if [ -n "$K" ] && [ -n "$HARGA" ]; then
+    MOM5=$(printf '%s' "$K" | python3 -c '
+import json,sys
+try:
+  ls=json.load(sys.stdin)["result"]["list"]  # tertua→terbaru
+  o=float(ls[0][1]); c=float(ls[-1][2])
+  print(round((c-o)/o*100,3) if o else 0)
+except Exception: print(0)
+' 2>/dev/null)
+  fi
+
+  # tape paus: trade publik terakhir 50, total sisi beli vs jual ≥ $2000
+  TR=$(curl -s --max-time 10 "$BYBIT/v5/market/recent-trade?category=linear&symbol=$SYMBOL&limit=50" 2>/dev/null || echo '')
+  if [ -n "$TR" ]; then
+    read -r PAUS IMB <<< "$(printf '%s' "$TR" | python3 -c '
+import json,sys
+try:
+  ls=json.load(sys.stdin)["result"]["list"]
+  beli=jual=0.0; besar=None
+  for t in ls:
+    v=float(t.get("size",0))*float(t.get("price",0) or 0)
+    s=t.get("side","")
+    if v>=2000:
+      besar=f"{s} ${v:,.0f}"; break
+    if s=="Buy": beli+=v
+    elif s=="Sell": jual+=v
+  tot=beli+jual
+  imb=round((beli-jual)/tot*100,1) if tot else 0
+  print(besar or "BIAS-BAJA", imb)
+except Exception: print("BIAS-BAJA",0)
+' 2>/dev/null)"
+  fi
+
+  # ---------- 2) POSISI: localhost /api/elsa (hukum 5: 000/5xx = angin, coba 2x) ----------
+  KODE_LOKAL="000"
+  for _coba in 1 2; do
+    KODE_LOKAL=$(curl -s -o /tmp/permenit-elsa.json -w '%{http_code}' --max-time 90 "$URL_LOKAL" 2>/dev/null)
+    KODE_LOKAL=${KODE_LOKAL:-000}
+    [ "$KODE_LOKAL" = "200" ] && break
+    sleep 5
+  done
+  if [ "$KODE_LOKAL" = "200" ]; then
+    read -r ADA ARAH PNL ROE EKUITAS HLOKAL <<< "$(python3 -c '
+import json
+try:
+  d=json.load(open("/tmp/permenit-elsa.json"))
+  dp=d.get("dompet",{}) or {}
+  ps=dp.get("posisi",{}) or {}
+  ada=bool(ps.get("arah"))
+  print("YA" if ada else "TIDAK", ps.get("arah",""), ps.get("uPnl",""), ps.get("uPnlPct",""), dp.get("ekuitas",""), dp.get("mark",""))
+except Exception: print("TIDAK","","","","","")
+' 2>/dev/null)"
+    # harga cadangan dari dompet.mark bila Bybit publik terganggu
+    [ -z "$HARGA" ] && [ -n "$HLOKAL" ] && HARGA="$HLOKAL"
+  fi
+
+  # ---------- 3) PEMBELAJARAN: bandingkan dengan menit lalu ----------
+  KEJADIAN="MENGAMATI"
+  if [ -n "$PNL" ] && [ -n "$S_PNL" ]; then
+    D_PNL=$(pembanding "$PNL" "$S_PNL" 0.3)
+    [ "$D_PNL" = "1" ] && { KEJADIAN="CUAN-NGECANG+$(python3 -c "print(round($PNL-$S_PNL,2))")"; TAGS="$TAGS CUAN"; }
+    [ "$D_PNL" = "-1" ] && { KEJADIAN="LOSS-NGECANG-$(python3 -c "print(round(abs($PNL-$S_PNL),2))")"; TAGS="$TAGS LOSS"; }
+  fi
+  if [ -n "$HARGA" ] && [ -n "$S_HARGA" ]; then
+    DH=$(pembanding "$HARGA" "$S_HARGA" 0)
+    if [ "$DH" != "0" ]; then
+      PCT=$(python3 -c "print(round(($HARGA-$S_HARGA)/$S_HARGA*100,3))" 2>/dev/null || echo 0)
+      if python3 -c "exit(0 if abs($PCT)>=0.3 else 1)" 2>/dev/null; then
+        KEJADIAN="$KEJADIAN|GERAK-KERAS-${PCT}%"; TAGS="$TAGS KERAS"
+      fi
+      # kejujuran arah: SHORT + harga naik = posisi TENTANG arus
+      if [ "$ARAH" = "SHORT" ] && [ "$DH" = "1" ]; then TAGS="$TAGS SHORT-TENTANG"; fi
+      if [ "$ARAH" = "LONG" ] && [ "$DH" = "-1" ]; then TAGS="$TAGS LONG-TENTANG"; fi
+    fi
+  fi
+  [ -n "$PAUS" ] && [ "$PAUS" != "BIAS-BAJA" ] && { KEJADIAN="$KEJADIAN|PAUS-LEWAT($PAUS)"; TAGS="$TAGS PAUS"; }
+  if [ -n "$FUND" ] && [ -n "$S_FUND" ]; then
+    DF=$(pembanding "$FUND" "$S_FUND" 0.0005)
+    [ "$DF" != "0" ] && { KEJADIAN="$KEJADIAN|FUNDING-GESER"; TAGS="$TAGS FUND"; }
+  fi
+  if [ -n "$OI" ] && [ -n "$S_OI" ]; then
+    DOI=$(pembanding "$OI" "$S_OI" 0)
+    if [ "$DOI" != "0" ] && python3 -c "exit(0 if abs($OI-$S_OI)/max($S_OI,1)*100>=2 else 1)" 2>/dev/null; then
+      KEJADIAN="$KEJADIAN|OI-GESER"; TAGS="$TAGS OI"
+    fi
+  fi
+  [ "$KODE_LOKAL" != "200" ] && { KEJADIAN="$KEJADIAN|SERVER-BISU($KODE_LOKAL)"; TAGS="$TAGS BISU"; }
+  TAGS=$(echo "$TAGS" | xargs); [ -z "$TAGS" ] && TAGS="TENANG"
+
+  # ---------- 4) BUKTI ----------
+  BARIS=$(python3 - "$AT" "$HARGA" "$D24" "$FUND" "$OI" "$MOM5" "$IMB" "$PAUS" "$ADA" "$ARAH" "$PNL" "$ROE" "$EKUITAS" "$KEJADIAN" "$TAGS" "$KODE_LOKAL" 2>/dev/null <<'PY'
+import json,sys
+v=sys.argv
+f=lambda x: (float(x) if x not in ("","None",None) else None)
+row={"at":v[1],"harga":f(v[2]),"ubah24jPct":f(v[3]),"fundingPct":f(v[4]),"oi":f(v[5]),
+     "momen5mPct":f(v[6]),"imbBeliPct":f(v[7]),"paus":v[8],"posisiAda":v[9]=="YA","arah":v[10],
+     "pnlUsd":f(v[11]),"roePct":f(v[12]),"ekuitasUsd":f(v[13]),
+     "kejadian":v[14],"tag":v[15],"serverKode":v[16],"fokus":"ELSA/USDT"}
+print(json.dumps(row,separators=(',',':')))
+PY
+) 
+  if [ -n "$BARIS" ]; then
+    catat "$BARIS"
+    printf '%s\n' "$BARIS" > "$F_STATUS.tmp" && mv "$F_STATUS.tmp" "$F_STATUS"
+  else
+    catat "$(printf '{"at":"%s","kejadian":"PENCATAT-TERSANDUNG","catatan":"python gagal merakit baris — dicatat jujur, menit depan coba lagi"}' "$AT")"
+  fi
+
+  # state untuk menit berikut
+  S_HARGA="$HARGA"; S_PNL="$PNL"; S_FUND="$FUND"; S_OI="$OI"
+
+  sleep 60
+done

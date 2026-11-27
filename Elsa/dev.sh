@@ -139,6 +139,13 @@ while true; do
     nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
     log "SIKLUS-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"daemon tidak ditemukan\"}"
   fi
+  # V16 — PANTAU PER-MENIT (mandat pemilik 2026-11-27 ke-enam: "harus ada yang
+  # setiap menit untuk pasar — pantau, pelajari, hasilnya loss atau apa").
+  # Mata pasar ELSA/USDT 60 dtk, tanpa kuota, mati = dibangkitkan di sini.
+  if ! pgrep -f 'bash .*scripts/pantau-permenit\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash "$ROOT/scripts/pantau-permenit.sh" >> /tmp/elsa-permenit.out 2>&1 &)
+    log "PERMENIT-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"mata per-menit tidak ditemukan\"}"
+  fi
 
   if [ "$HIDUP" = "0" ]; then
     # ---- diagnosis SEBELUM restart (pasal 7: jangan restart membabi buta) ----

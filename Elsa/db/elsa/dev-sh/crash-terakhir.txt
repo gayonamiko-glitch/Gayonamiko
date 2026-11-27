@@ -1,9 +1,40 @@
-▲ Next.js 16.1.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://21.0.1.47:3000
-- Environments: .env
+[guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI ELSA - 27 Nov 2026, 15.21 WIB
 
-✓ Starting...
-✓ Ready in 757ms
- GET /api/elsa 200 in 2.6s (compile: 518ms, render: 2.1s)
+1) PASAR ELSA: Harga $0.09494 (-4.40% 24j…
+ GET /api/elsa/ujian-mandiri 200 in 13ms (compile: 5ms, render: 7ms)
+ GET /api/elsa 200 in 3.9s (compile: 4ms, render: 3.9s)
+ GET /api/elsa 200 in 3.9s (compile: 4ms, render: 3.9s)
+ GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)
+ GET /api/elsa 200 in 17ms (compile: 2ms, render: 14ms)
+ POST /api/elsa/guru 200 in 11.0s (compile: 514ms, render: 10.5s)
+ GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)
+ GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)
+ GET /api/elsa/ujian-mandiri 200 in 7ms (compile: 1600µs, render: 6ms)
+ POST /api/elsa/persilangan 200 in 36ms (compile: 25ms, render: 11ms)
+ GET /api/elsa/ujian-mandiri 200 in 34ms (compile: 15ms, render: 20ms)
+ POST /api/elsa/persilangan 200 in 18ms (compile: 6ms, render: 12ms)
+ GET /api/elsa 200 in 2.9s (compile: 3ms, render: 2.8s)
+ GET /api/elsa 200 in 2.5s (compile: 2ms, render: 2.5s)
+ GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)
+ GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)
+ GET /api/elsa/ujian-mandiri 200 in 11ms (compile: 4ms, render: 7ms)
+ POST /api/elsa/pertumbuhan 200 in 60ms (compile: 39ms, render: 20ms)
+ GET /api/elsa/ujian-mandiri 200 in 12ms (compile: 6ms, render: 7ms)
+ GET /api/elsa 200 in 2.6s (compile: 3ms, render: 2.6s)
+ POST /api/elsa 200 in 2.5s (compile: 1696µs, render: 2.5s)
+ GET /api/elsa 200 in 16ms (compile: 1895µs, render: 14ms)
+ GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)
+ GET /api/elsa 200 in 17ms (compile: 3ms, render: 14ms)
+ GET /api/elsa/ujian-mandiri 200 in 7ms (compile: 1643µs, render: 6ms)
+ POST /api/elsa 200 in 279ms (compile: 1511µs, render: 277ms)
+ GET /api/elsa 200 in 1339ms (compile: 3ms, render: 1336ms)
+ GET /api/elsa/ujian-mandiri 200 in 86ms (compile: 54ms, render: 31ms)
+ GET /api/elsa/permenit?n=3 200 in 429ms (compile: 423ms, render: 6ms)
+ POST /api/elsa/briefing 200 in 3.0s (compile: 122ms, render: 2.9s)
+ GET /api/elsa 200 in 3.2s (compile: 142ms, render: 3.1s)
+ GET /api/elsa 200 in 15ms (compile: 1939µs, render: 13ms)
+ GET /api/elsa 200 in 15ms (compile: 1794µs, render: 13ms)
+ GET /api/elsa 200 in 23ms (compile: 5ms, render: 18ms)
+ GET /api/elsa/ujian-mandiri 200 in 8ms (compile: 1791µs, render: 7ms)
+ POST /api/elsa/guru 200 in 7.0s (compile: 38ms, render: 7.0s)
 [?25h

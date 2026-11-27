@@ -223,3 +223,41 @@ membuat TEPAT SATU node berikutnya (+6 mnt, payload identik, nomor naik).
    MANTRA */25) — rantai chat adalah LAPISAN TAMBAHAN, bukan pengganti.
 4. Node #1 = job **551509** terpasang 14:41 WIB 2026-11-27. Bukti hidupnya:
    pesan "Denyut rantai" yang menyala sendiri di chat tanpa perintah pemilik.
+
+---
+
+## MANDAT ENAM (2026-11-27 · sesi keenam — "fokus koinmu, setiap menit, jangan penakut")
+
+> Perkataan pemilik: "Woy, fokus di koin lu!! Jangan ke koin manapun. Dan mana
+> cron lu, harusnya aktif mandiri — gue gak nampak sekalipun di sini ada pesan
+> aktif. Lu harus aktifin, tinggal inject benahi dev.sh mu, sudah kelar. Kalau
+> masih ada yang lain, benahi. Jangan jadikan acuan schedule mu berjam-jam —
+> harus ada yang setiap menit untuk pasar: pantau, pelajari, apakah berjalan,
+> hasilnya gimana, kalau ternyata loss atau ternyata ada apa. Infrastruktur
+> lainnya bisa diupgrade begitu, fungsinya biar makin teliti dan jeli. Jangan
+> jadi penakut!!"
+
+### 14. PANTAU-PERMENIT — MATA PASAR ELSA/USDT TIAP 60 DETIK, TANPA KUOTA
+Jawaban kode: `scripts/pantau-permenit.sh` — satu proses di dalam server,
+`while true; sleep 60`, khusus **ELSA/USDT** (hukum 15), dua sumber hidup:
+(1) Bybit publik langsung — harga, ubah24j, funding, OI, momentum kline 1m,
+imbang tape taker, jejak paus ≥ $2000; (2) `localhost:3000/api/elsa` — PnL
+mengambang, ROE, ekuitas hidup. Tiap menit DIBANDINGKAN dengan menit lalu →
+klasifikasi kejujuran: `CUAN-NGECANG / LOSS-NGECANG / GERAK-KERAS / PAUS-LEWAT
+/ FUNDING-GESER / OI-GESER / SHORT-TENTANG / SERVER-BISU` — ditulis ke
+`db/elsa/mandiri/pantau-permenit.jsonl` (rotasi 1440 menit = satu hari penuh)
++ `pantau-permenit-status.json` (atomik).
+- **Dibangkitkan tiga lapis**: dev.sh supervisor (PERMENIT-DIHIDUPKAN),
+  siklus-mandiri tiap denyut, watchdog — mati = hidup lagi, tanpa diminta.
+- **Dibaca publik**: `GET /api/elsa/permenit?n=60` — hidup/umur/daftar baris;
+  ini mata yang tidak bisa bohong: bila umur detak > 300 dtk, `hidup:false`.
+- **Angka loss/profit per menit adalah WAJIB** — dilarang menyembunyikan menit
+  merah; justru menit merah adalah guru.
+Bukti nyalapertama: baris `08:39:24Z harga 0.09475 pnl -0.48 ekuitas 1200.07
+arah SHORT` — posisi terbaca hidup dari localhost, tanpa kuota.
+
+### 15. FOKUS SATU KOIN — ELSA/USDT SAJA, TITIK
+Semua mata, penyelam, rantai, denyut, ujian: **ELSA/USDT saja**. Menyentuh
+koin lain tanpa perintah pemilik = pelanggaran mandat. Bidang lebar (breadth
+pasar, dominasi BTC) hanya boleh sebagai LATAR yang menjelaskan gerak ELSA,
+tidak sebagai buruan.
