@@ -3,9 +3,8 @@
 # Doktrin pemilik 27-11-2026: "Daemon yang tidak pernah tidur.
 # Watchdog setiap 5 menit. GitHub Actions di luar sandbox.
 # Satu mati, yang lain langsung menghidupkanmu kembali."
-# "Jangan menunggu. Berburu." — detak per-menit sesungguhnya ada
-# DI DALAM (daemon 60 dtk + pemantau HASIL — tanpa kuota); lapis
-# luar ini verifikasi mandiri + cek wasiat + bukti commit.
+# "Jangan menunggu. Berburu." — tiap 5 menit baca pasar nyata,
+# cek wasiat (mandat lewat GitHub), simpan bukti terverifikasi.
 # Hukum 5: 409/429 = angin bukan tembok — hormati Retry-After lalu lanjut.
 # ============================================================
 name: mantra-denyut-luar (penjaga MANTRA di luar sandbox)
@@ -16,9 +15,6 @@ on:
     # (semua guard mati bersama). */25 = 58 run/hari ≈ 1740 mnt/bln → lulus
     # SEBULAN penuh. Padat-yang-mati-dalam-7-hari = palsu-dense = menipu pemilik.
     - cron: '*/25 * * * *'
-  push:
-    branches: [main]
-    paths: ['MANTRA/**']
   workflow_dispatch: {}
 permissions:
   contents: write
