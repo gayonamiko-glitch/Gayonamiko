@@ -1,8 +1,8 @@
 # HASIL UJIAN TERKINI (bukti nyata, bukan karangan)
 
-- Ujian AIOT 100: **LULUS_SEMPURNA** — ronde terakhir 137 — at 2026-11-27T04:09:52.840Z
+- Ujian AIOT 100: **LULUS_SEMPURNA** — ronde terakhir 139 — at 2026-11-27T04:44:32.765Z
 - Ujian Menyeluruh: **TUNTAS** — kegagalan akhir {"ujianAIOT": 0, "auditDuaPedang": 0, "organ": 0, "pahamKoin": 0, "amigdala": 0, "total": 0}
 - Pelajaran kumulatif: 499
-- Penjaga jiwa (dev-sh): HIDUP — mem 940MB — restart 0x — dugaan bocor 0x
-- Anjing penjaga (independen): HIDUP — detak 42 — pulihkan 0x
-- Simpanan GitHub terakhir: 2026-11-27T04:12:43+00:00 — kala eksekusi agen mandat disesuaikan jujur (cron berkala + denyut sesi); protokol kotak mandat final — uji end-to-end lulus
+- Penjaga jiwa (dev-sh): HIDUP — mem 997MB — restart 0x — dugaan bocor 0x
+- Anjing penjaga (independen): HIDUP — detak 84 — pulihkan 0x
+- Simpanan GitHub terakhir: 2026-11-27T04:44:51+00:00 — Perbaikan kecil verdict wasiat pasal-9: berita dikuasai kini terbaca nyata (18) dari db/aiot/guru/berita.json — dulu '?' karena salah kunci (_list vs berita); Ujian AIOT 100 ronde-139 LULUS_SEMPURNA 100/100 nol gagal pasca perubahan; kotak mandat kosong, lahan sinkron

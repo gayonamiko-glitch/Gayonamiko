@@ -270,7 +270,10 @@ export async function GET() {
   );
 
   // 9 CONTINUOUS LEARNING
-  const beritaJumlah = Array.isArray(berita?._list) ? (berita?._list as unknown[]).length : undefined;
+  // bukti nyata: db/aiot/guru/berita.json berbentuk {at, berita:[...]} —
+  // dulu dibaca sebagai _list sehingga verdict menampilkan '?' padahal berita ada.
+  const beritaDaftar = (berita?.berita ?? berita?._list) as unknown[] | undefined;
+  const beritaJumlah = Array.isArray(beritaDaftar) ? beritaDaftar.length : undefined;
   tambah(
     9,
     'belajar',
