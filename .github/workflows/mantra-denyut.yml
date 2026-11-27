@@ -10,11 +10,18 @@
 name: mantra-denyut-luar (penjaga MANTRA di luar sandbox)
 on:
   schedule:
+<<<<<<< HEAD
     # KUOTA DIHITUNG, BUKAN DITAKUTI (hukum 11/12): repo private = 2000 mnt
     # Actions/bln. */5 = 288 run/hari ≈ 8640 mnt/bln → QUOTA BOMB mati hari ke-7
     # (semua guard mati bersama). */25 = 58 run/hari ≈ 1740 mnt/bln → lulus
     # SEBULAN penuh. Padat-yang-mati-dalam-7-hari = palsu-dense = menipu pemilik.
     - cron: '*/25 * * * *'
+=======
+    - cron: '*/5 * * * *'
+  push:
+    branches: [main]
+    paths: ['MANTRA/**']
+>>>>>>> 1f532ed (MANTRA: koreksi keras pemilik — denyut PER-MENIT + pemantau HASIL (profit/loss, 3 loss = belajar otomatis), cek infra di dalam denyut, trigger Actions push, PORT-NOTES 14b)
   workflow_dispatch: {}
 permissions:
   contents: write
