@@ -49,18 +49,6 @@
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-(tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 ### Penyelaman 2026-11-27T03:52:53Z
 - **Pasar**: Harga 0.09473 (-17.06% 24j). Vonis SELL/TURUN kepastian 48. OI 554890 (+6.38% 24j), funding 0.0050%, loncih long 57% vs whale top-share 49% (delta -0.28%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1203.65 (+20.4% dari bibit $1000). Posisi SHORT PnL $+32.78 ROE +2.80% — status SELARAS. Jarak ke TP: sisa 4.10% harga. Tonggak berikut: $1500 (perlu +24.6%).
@@ -300,4 +288,16 @@
 ### Penyelaman 2026-11-27T06:48:22Z
 - **Pasar**: Harga 0.10250 (+2.00% 24j). Vonis SELL/TURUN kepastian 48. OI 552832 (-6.67% 24j), funding 0.0050%, loncih long 58% vs whale top-share 49% (delta -0.12%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1110.30 (+11.0% dari bibit $1000). Posisi SHORT PnL $-60.57 ROE -5.17% — status SELARAS. Jarak ke TP: sisa 11.37% harga. Tonggak berikut: $1170 (perlu +5.4%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-11-27T06:55:29Z
+- **Pasar**: Harga 0.10224 (+2.19% 24j). Vonis SELL/TURUN kepastian 48. OI 552832 (-6.67% 24j), funding 0.0050%, loncih long 58% vs whale top-share 49% (delta -0.12%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1113.42 (+11.3% dari bibit $1000). Posisi SHORT PnL $-57.45 ROE -4.91% — status SELARAS. Jarak ke TP: sisa 11.15% harga. Tonggak berikut: $1170 (perlu +5.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-11-27T06:55:29Z
+- **Pasar**: Harga 0.10224 (+2.19% 24j). Vonis SELL/TURUN kepastian 48. OI 552832 (-6.67% 24j), funding 0.0050%, loncih long 58% vs whale top-share 49% (delta -0.12%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1113.42 (+11.3% dari bibit $1000). Posisi SHORT PnL $-57.45 ROE -4.91% — status SELARAS. Jarak ke TP: sisa 11.15% harga. Tonggak berikut: $1170 (perlu +5.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-11-27T06:58:18Z
+- **Pasar**: Harga 0.10209 (+2.19% 24j). Vonis SELL/TURUN kepastian 48. OI 552832 (-6.67% 24j), funding 0.0050%, loncih long 58% vs whale top-share 49% (delta -0.12%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1115.23 (+11.5% dari bibit $1000). Posisi SHORT PnL $-55.64 ROE -4.75% — status SELARAS. Jarak ke TP: sisa 11.01% harga. Tonggak berikut: $1170 (perlu +4.9%).
 - **Putusan siklus ini**: SABAR-PELIHARA
