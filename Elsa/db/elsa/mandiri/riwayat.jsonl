@@ -127,3 +127,6 @@
 {"at":"2026-11-27T07:13:35.182Z","detakKe":127,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":11}
 {"at":"2026-11-27T07:13:38.251Z","detakKe":128,"kategori":"BERBURU","sasaran":"gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)","kode":"000000","ujian":"200","kerja":"persilangan/TULIS-BARU","push":"TIDAK","umurPushJam":"0.2"}
 {"at":"2026-11-27T07:15:34.582Z","detakKe":129,"kategori":"BERBURU","sasaran":"gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)","kode":"502","ujian":"502","kerja":"upgrade/SENYAP","push":"TIDAK","umurPushJam":"0.2"}
+{"at":"2026-11-27T07:18:13.776Z","detakKe":130,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":10}
+{"at":"2026-11-27T07:18:29.349Z","detakKe":131,"kategori":"BERBURU","sasaran":"gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)","kode":"000000","ujian":"502","kerja":"guru/SENYAP","push":"TIDAK","umurPushJam":"0.3"}
+{"at":"2026-11-27T07:19:46.174Z","detakKe":132,"kategori":"BERBURU","sasaran":"gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)","kode":"502","ujian":"502","kerja":"persilangan/SENYAP","push":"TIDAK","umurPushJam":"0.3"}

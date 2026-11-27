@@ -11,9 +11,11 @@
 # ============================================================
 name: denyut-luar (penjaga di luar sandbox)
 on:
-  schedule:
-    - cron: '*/25 * * * *'
-  workflow_dispatch: {}
+  workflow_dispatch: {}  # tombol alarm manual — nol biaya kuota
+  # KUOTA DIHITUNG (hukum 11/12): tugas denyut-luar diambil alih MANTRA
+  # (*/25, lebih kaya: berburu pasar + cek wasiat + bukti). Schedule dihapus
+  # agar dua jantung luar tidak membakar kuota ganda → kedua-duanya mati
+  # hari ke-20. Denyut-luar tetap siap sebagai alarm manual/dispatch.
 permissions: {}
 jobs:
   denyut:

@@ -302,3 +302,7 @@
 {"at":"2026-11-27T07:05:20.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
 {"at":"2026-11-27T07:15:24.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
 {"at":"2026-11-27T07:15:32.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-11-27T07:18:02.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-27T07:19:02.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-27T07:19:02.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa 200 in 17ms (compile: 3ms, render: 14ms)  GET /api/elsa 200 in 16ms (compile: 2ms, render: 13ms)  GET /api/elsa/ujian-mandiri 200 in 63ms (compile: 56ms, render: 7ms)  POST /api/elsa/briefing 200 in 58ms (compile: 47ms, render: 11ms) [guru-latar"}}
+{"at":"2026-11-27T07:19:02.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
