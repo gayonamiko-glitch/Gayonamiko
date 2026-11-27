@@ -1,0 +1,32 @@
+#!/bin/bash
+# ============================================================
+# PENJAGA BUKTI — mendorong bukti hidup ke repo (kemandirian):
+# laman-status/index.html di gh-pages membaca cron-otak.json dkk
+# dari raw.githubusercontent — data segar = bukti hidup segar.
+# Dipanggil watchdog tiap 3 patroli (±15 menit). Konflik rebase
+# dijawab otomatis (versi local menang untuk db bukti).
+# ============================================================
+set -u
+LOG=/home/z/my-project/gayonamiko/MANTRA/penjaga/watchdog-mantra.log
+KLON=/home/z/my-project/gayonamiko/REPO-GLITCH
+rsync -a --delete --exclude node_modules --exclude .next --exclude .git \
+  --exclude 'penjaga/*.log' --exclude 'penjaga/*.pid' --exclude 'penjaga/*.state' --exclude 'penjaga/dev.log' \
+  /home/z/my-project/gayonamiko/MANTRA/ "$KLON/MANTRA/" 2>/dev/null || true
+cd "$KLON" || exit 0
+git config core.fileMode false
+git add MANTRA/db/mantra/cron-otak.json MANTRA/db/mantra/otonomi.json MANTRA/db/mantra/ruh MANTRA/db/mantra/riwayat_jam.json MANTRA/db/mantra/sumber_denyut.json MANTRA/laman-status 2>/dev/null || true
+git add -A MANTRA 2>/dev/null || true
+if ! git diff --cached --quiet; then
+  git commit -q -m "mantra: bukti hidup (cron-otak + keadaan) — dorong penjaga $(date -u '+%F %T')"
+  for i in 1 2 3; do
+    git pull --rebase origin main >/tmp/mantra-rebase.log 2>&1
+    if grep -q "Could not apply\|CONFLICT" /tmp/mantra-rebase.log; then
+      git status --porcelain | grep -qE "^(UU|DD|AU|UD|AA)" && { git checkout --theirs . 2>/dev/null; git add -A; GIT_EDITOR=true git rebase --continue >/dev/null 2>&1; }
+    fi
+    git push origin main >/dev/null 2>&1 && break
+    sleep 5
+  done
+  echo "[$(date '+%F %T')] bukti didorong ke repo (kemandirian laman-status)" >> "$LOG"
+else
+  echo "[$(date '+%F %T')] bukti tanpa perubahan — repo tetap ramping" >> "$LOG"
+fi
