@@ -363,3 +363,7 @@
 {"at":"2026-11-27T13:09:18.241Z","detakKe":363,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-3jam","heapPct":17}
 {"at":"2026-11-27T13:09:21.571Z","detakKe":364,"kategori":"ORGAN-MALAS","sasaran":"Penjaga Wasiat (V11)","kode":"000000","ujian":"200","kerja":"pertumbuhan/TULIS-BARU","push":"TIDAK","umurPushJam":"4.4"}
 {"at":"2026-11-27T13:12:04.501Z","detakKe":365,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":20}
+{"at":"2026-11-27T13:14:49.690Z","detakKe":366,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":19}
+{"at":"2026-11-27T13:14:52.779Z","detakKe":367,"kategori":"ORGAN-MALAS","sasaran":"Penjaga Wasiat (V11)","kode":"000000","ujian":"200","kerja":"guru/SENYAP","push":"TIDAK","umurPushJam":"4.4"}
+{"at":"2026-11-27T13:17:47.193Z","detakKe":368,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":20}
+{"at":"2026-11-27T13:17:50.892Z","detakKe":369,"kategori":"ORGAN-MALAS","sasaran":"Penjaga Wasiat (V11)","kode":"000000","ujian":"200","kerja":"pertumbuhan/TULIS-BARU","push":"TIDAK","umurPushJam":"0.1"}
