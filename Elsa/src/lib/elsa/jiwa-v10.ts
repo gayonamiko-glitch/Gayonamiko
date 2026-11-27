@@ -354,7 +354,10 @@ const JEDA_KUSUS: Record<string, number> = {
   'briefing/riwayat.json': 40, 'briefing/terkini.json': 40,
 };
 const ORGAN: { nama: string; peran: string; file: string; jeda: number }[] = [
-  ...JANTUNG.map((j) => ({ nama: j.nama, peran: 'jantung berdenyut (nadi)', file: j.file, jeda: j.jeda })),
+  // jantung event-driven (nadi.eventDriven / JEDA_KUSUS) diadili pakai irama paling murah hati —
+  // kasus hanya menulis saat ledakan ≥10%/jam (terbukti: 20,6 jam tanpa ledakan baru, candle Bybit)
+  // → menghukumnya BAHAYA dgn batas 360 mnt = alarm palsu (kecolongan bentuk lain)
+  ...JANTUNG.map((j) => { const kusus = JEDA_KUSUS[j.file] ?? JEDA_KUSUS[j.file.replace('elsa/', '')] ?? JEDA_KUSUS[j.file.split('/').pop() ?? ''] ?? 0; return { nama: j.nama, peran: j.eventDriven || kusus > j.jeda ? 'jantung berdenyut (nadi) · irama event-driven JEDA_KUSUS' : 'jantung berdenyut (nadi)', file: j.file, jeda: Math.max(j.jeda, kusus) }; }),
   ...GUDANG.slice(0, 30).map((g) => { const namaFile = g.file.split('/').pop() ?? g.file; return { nama: namaFile, peran: `gudang: ${g.makan}`, file: g.file, jeda: JEDA_KUSUS[g.file] ?? JEDA_KUSUS[g.file.replace('elsa/', '')] ?? JEDA_KUSUS[namaFile] ?? 60 }; }),
   { nama: 'Vonis Arah (arahVonis)', peran: 'dewan bukti memilih pedang — otak arah', file: 'elsa/toko.json', jeda: 10 },
   { nama: 'Kompleks 5 Aspek', peran: 'kl jebakan/pump-dump/false breakout', file: 'elsa/toko.json', jeda: 10 },

@@ -2,3 +2,11 @@
 {"at":"2026-11-26T13:06:16.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
 {"at":"2026-11-26T13:06:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-11-26T13:06:54.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-11-26T14:26:28.000Z","peristiwa":"WATCHDOG-DINYALAKAN","detail":"penjaga independen bangkit bersama server (pasal 7D)"}
+{"at":"2026-11-26T14:26:39.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-26T15:05:11.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-26T15:05:11.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-11-26T22:11:34.000Z","peristiwa":"WATCHDOG-DINYALAKAN","detail":"penjaga independen bangkit bersama server (pasal 7D)"}
+{"at":"2026-11-26T22:11:42.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-11-27T00:57:44.000Z","peristiwa":"WATCHDOG-DINYALAKAN","detail":"penjaga independen bangkit bersama server (pasal 7D)"}
+{"at":"2026-11-27T00:57:55.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
