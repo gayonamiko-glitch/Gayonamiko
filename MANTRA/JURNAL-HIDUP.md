@@ -73,6 +73,31 @@ Sumber: https://yuyanaka.blogspot.com/2026/11/jikuera.html — 10 pasal, inti:
 
 ## IV. LOG AKTIVITAS (terbaru di atas)
 
+### 2026-11-27 — tiga perintah pemilik: ensiklopedia, organ dibangunkan, saluran wasiat
+- **Tab Ensiklopedia** (gaya Wikipedia) lahir di aplikasi: halaman kertas serif yang
+  menjelaskan seluruh sistem secara tenang, netral, profesional — infobox, arsitektur
+  kognitif 5 lapisan, 16 mesin penilaian, pengujian tiga tingkat, doktrin operasi,
+  protokol wasiat, jejak audit. Respons atas keluhan "label deskripsi terkesan
+  mengganggu & sulit dipahami".
+- **Organ mati dibangunkan** (perintah: "pertumbuhan dan dewan ketua harusnya aktif,
+  jangan sampai ada yang mati satu pun"): akar masalah = `terakhir: null` di-hardcode
+  + mesin denyutArena tanpa stempel waktu. Diperbaiki: denyutArena kini mengembalikan
+  `at` nyata; organ KETUA DEWAN & PERTUMBUHAN membaca detak itu; kaidah deteksiIdle
+  diperbarui — organ dengan detak ≤24 jam dihitung BERTARUNG. Bukti hidup: KETUA
+  DEWAN AKTIF, PERTUMBUHAN MENYALA (denyut 3/24j), andil arsitektur 33% → 52%, organ
+  malas 14 → 10 (sisanya kini bernama + diperintah WAJIB andil oleh sistem sendiri).
+- **Saluran wasiat GitHub** (perintah: "sediakan folder wasiat, saya tulis pesan
+  disana, kalau sudah dieksekusi dihapus"): modul `src/lib/mantra/wasiat.ts`
+  (cekWasiat: GitHub API → fallback folder lokal, token dibaca dari luar repo),
+  folder `MANTRA/wasiat/` + README-PROTOKOL.md (cara pemilik memberi mandat lewat
+  GitHub tanpa chat), kartu MANDAT PEMILIK di tab Arena yang tampil saat ada pesan.
+  Ujian integrasi naik 47 → 48 (S48 wasiat).
+- Insiden: `bunx tsc` merusak bin `node_modules` (next: command not found) — pulih
+  dengan `bun install` (827 paket); pola sama dengan insiden §12, dicatat agar
+  `tsc` hanya dijalankan lewat cara yang tidak merusak bin node_modules.
+- Ujian: unit 36/36 · integrasi 48/48 — NOL kegagalan (3 run). Push ke GitHub +
+  deskripsi & topik repositori diprofesional-kan + Ensiklopedia versi GitHub Wiki.
+
 ### 2026-11-26 — eksekusi wasiat: seluruh karya MANTRA aman di GitHub
 - Wasiat Jikuera dibaca & dicatat (bagian II). Audit GitHub: folder `MANTRA/` di
   remote hanya berisi placeholder `index` — **250 berkas karya asli belum

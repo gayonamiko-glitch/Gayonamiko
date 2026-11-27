@@ -20,6 +20,7 @@ import { getModalRingkas, getModalPayload } from './modal';
 import { getAliranData, type AliranData } from './aliran';
 import { getSumberData, type SumberData } from './sumber';
 import { auditSelaras } from './selarasa';
+import { cekWasiat } from './wasiat';
 import { getPetaWaktu, kumpulkanMagnet, dedupMagnets, type PetaWaktuData } from './peta-waktu';
 import { denyutLintasan, bacaLintasanJiwa, type LintasanJiwa } from './lintasan';
 import { getUjianMantra, type UjianMantraData } from './ujian';
@@ -1510,6 +1511,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     ujianMantra,
     ujianDenyut: bacaDenyut(),
     otonomi: bacaOtonomi(),
+    wasiat: await cekWasiat(),
     domino: {
       hari,
       fp: dominoHidup.fp,

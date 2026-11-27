@@ -84,6 +84,7 @@ type Payload = Record<string, unknown> & {
   upgrade?: UpgradeData | null;
   upgradeKejam?: { vonis: string; teks: string; syarat: string[] } | null;
   perangIngatan?: { vonis: string; total: number; teruji: number; korban: { at: string; text: string; hukum: string }[]; terujiContoh: string[]; teks: string } | null;
+  wasiat?: { at: string; sumber: string; jumlah: number; pesan: { nama: string; isi: string; sumber: string }[]; catatan: string } | null;
   dompet?: DompetData | null;
   pantau?: { at: string; hukum: string[]; cekTerakhir: string | null; slotHariIni: number; zamanAktif: number | null; waktuKunciAktif: string | null; nRekalkHariIni: number; sejarah: { at: string; text: string }[]; status: string };
   selaras?: { at: string; statusUmum: 'SELARAS' | 'PERINGATAN' | 'KONFLIK' | 'KRITIS'; ringkas: string; cek: { id: string; label: string; status: 'LOLOS' | 'PERINGATAN' | 'GAGAL' | 'INFO'; detail: string }[]; konflikArah: { rencanaArah: 'BUY' | 'SELL'; vonisHidup: 'BUY' | 'SELL'; sentuhTarget: boolean; keputusan: string } | null } | null;
@@ -183,6 +184,7 @@ const TABS = [
   { id: 'briefing', label: 'Briefing Guru' },
   { id: 'upgrade', label: 'Ujian & Upgrade' },
   { id: 'otak', label: 'Otak & Ingatan' },
+  { id: 'wikipedia', label: 'Ensiklopedia' },
   { id: 'mozaik', label: 'Arsitektur Kognitif' },
   { id: 'nadi', label: 'Nadi & Gudang' },
   { id: 'guru', label: 'Ruang Guru' },
@@ -347,6 +349,24 @@ export default function HalamanArena() {
               {/* ============ TAB: ARENA HARI INI ============ */}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
+                  {data.wasiat && data.wasiat.jumlah > 0 && (
+                    <Kartu className="border-amber-500/60 bg-amber-500/5">
+                      <JudulKecil warna="text-amber-300">mandat pemilik — wasiat menunggu dieksekusi (cek {data.wasiat.sumber === 'github' ? 'GitHub API' : 'folder lokal'})</JudulKecil>
+                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                        <Badge tone="amber">{data.wasiat.jumlah} pesan</Badge>
+                        <Badge tone="netral">{new Date(data.wasiat.at).toLocaleString('id-ID')}</Badge>
+                      </div>
+                      <ul className="space-y-2 text-[12px]">
+                        {data.wasiat.pesan.map((w, i) => (
+                          <li key={i} className="rounded-lg border border-amber-400/30 bg-black/30 p-2">
+                            <div className="font-semibold text-amber-200">{w.nama}</div>
+                            <pre className="mt-1 max-h-56 overflow-y-auto whitespace-pre-wrap font-sans text-neutral-200">{w.isi}</pre>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-2 text-[11px] text-neutral-400">{data.wasiat.catatan} — setelah dieksekusi, berkas mandat dihapus dari repo (protokol: MANTRA/wasiat/README-PROTOKOL.md)</p>
+                    </Kartu>
+                  )}
                   {data.arenaJiwa && (
                     <Kartu className={data.arenaJiwa.vonis === 'HARI_INI_BISA_HANCUR' ? 'border-rose-500/50 bg-rose-500/5' : data.arenaJiwa.vonis === 'HARI_INI_HARUS_MENANG_MUTLAK' ? 'border-amber-500/50 bg-amber-500/5' : 'border-emerald-500/30 bg-emerald-500/5'}>
                       <JudulKecil warna="text-rose-300">denyut arena — medan perang hari ini (bisa membunuh atau membesarkan; bukan rutinitas)</JudulKecil>
@@ -1811,6 +1831,7 @@ export default function HalamanArena() {
 
               {/* ============ TAB: ARSITEKTUR KOGNITIF (HIDUP) ============ */}
               {tab === 'mozaik' && <MozaikHidup />}
+              {tab === 'wikipedia' && <Ensiklopedia />}
 
               {/* ============ TAB: NADI & GUDANG ============ */}
               {tab === 'nadi' && meta && (
@@ -4955,5 +4976,117 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// ENSIKLOPEDIA — halaman gaya Wikipedia: penjelasan tenang, netral,
+// profesional tentang seluruh sistem (permintaan pemilik: tampilan harus
+// profesional, bukan kesan spam; penjelasan mudah dipahami).
+// ============================================================
+function EnsiJudul({ children }: { children: React.ReactNode }) {
+  return <h2 className="mt-7 border-b border-neutral-300 pb-1 font-serif text-xl font-bold text-neutral-900">{children}</h2>;
+}
+function EnsiSub({ children }: { children: React.ReactNode }) {
+  return <h3 className="mt-4 font-serif text-[15px] font-bold text-neutral-800">{children}</h3>;
+}
+function EnsiP({ children }: { children: React.ReactNode }) {
+  return <p className="mt-2 text-[13.5px] leading-relaxed text-neutral-700">{children}</p>;
+}
+
+function Ensiklopedia() {
+  const infobox: [string, string][] = [
+    ['Nama', 'MANTRA'],
+    ['Jenis', 'Sistem pendukung keputusan perdagangan (riset pribadi)'],
+    ['Objek analisis', 'Satu pasangan mata uang kripto: MANTRA/USDT (Bybit spot)'],
+    ['Pendekatan', 'Arsitektur kognitif organis: sensorik → kognisi → memori → fundamen → aksi'],
+    ['Kaidah keputusan', 'Biner: beli (BUY) atau jual (SELL) — tanpa jalan tengah'],
+    ['Pengujian', 'Ujian unit (36 soal) dan integrasi (48 soal), kaidah nol kegagalan'],
+    ['Jejak audit', 'Buku besar SHA-256 berantai; setiap vonis berdasar (bukti) terverifikasi'],
+    ['Repositori', 'GitHub: gayonamiko-glitch/Gayonamiko — folder MANTRA'],
+  ];
+  const mesin: [string, string][] = [
+    ['Naluri paus & kekotoran', 'Membaca jejak whale (paus) dan tingkat kekotoran sinyal dari data pasar mentah.'],
+    ['Hakim kejam', 'Mengadili setiap vonis dengan hasil nyata; lulus di kertas tidak dianggap lulus di lapangan.'],
+    ['Pengadil pertumbuhan', 'Membedakan pertumbuhan yang sehat dari pertumbuhan yang menyamar sebagai kemajuan.'],
+    ['Insting pergeseran', 'Radar pergeseran arah whale sebelum pergeseran harga terjadi.'],
+    ['Deteksi kematian dini', 'Menandai gejala kematian organ sebelum organ benar-benar berhenti.'],
+    ['Denyut arena', 'Detak jantung arena: organ yang bekerja, organ yang diam.'],
+    ['Zona gelap', 'Memetakan bagian pasar yang belum bisa dibaca — ketidaktahuan dinyatakan, bukan disembunyikan.'],
+    ['Modal bertarung', 'Fundamen manajemen modal: porsi, keberanian, dan luka modal.'],
+    ['Bekas luka', 'Catatan luka tanpa pembenaran; tiap bekas wajib dijawab aturan baru, bukan alasan baru.'],
+    ['Metamorfosis 100', 'Ujian skala penuh 100 soal: kesalahan terasa berat karena benar-benar dipertaruhkan.'],
+    ['Upgrade kejam', 'Penyempurnaan hanya sah jika lahir dari luka nyata; versi lama yang terbukti salah dimusnahkan.'],
+    ['Perang ingatan', 'Pengalaman lama diuji melawan keputusan kini; yang kalah dilupakan dengan tegas.'],
+    ['Deteksi idle', 'Organ yang tidak menyumbang kerja dianggap tanda bahaya dini (prematur).'],
+    ['Ruh perang', 'Neuron inti harus lahir dari jawaban yang dilawan pasar; tanpa perlawanan ia hanya mainan.'],
+    ['Arena jiwa & denyut', 'Tekanan hari ini dinyatakan apa adanya, lengkap dengan misi yang harus dijalankan.'],
+    ['Peta waktu & zona magnet', 'Memetakan jam-jam berat pasar dan titik tarik (magnet) harga.'],
+  ];
+  return (
+    <div className="rounded-xl border border-neutral-300 bg-[#f8f6f1] text-neutral-900 shadow-sm">
+      <div className="mx-auto max-w-3xl px-5 py-6 sm:px-8">
+        <div className="border-b border-neutral-300 pb-3">
+          <h1 className="font-serif text-3xl font-bold">MANTRA</h1>
+          <p className="mt-1 text-sm text-neutral-500">Dari Ensiklopedia Lahan — halaman penjelasan resmi sistem</p>
+        </div>
+
+        <div className="mt-4 grid gap-5 md:grid-cols-[1fr_240px]">
+          <div>
+            <EnsiP><b>MANTRA</b> adalah sistem pendukung keputusan perdagangan untuk satu pasangan mata uang kripto, <a href="https://www.bybit.com" className="text-blue-700 underline">MANTRA/USDT</a>, yang menggabungkan pembacaan data pasar, arsitektur kognitif bertingkat, dan pengujian berjalan maju (<i>walk-forward</i>). Sistem dibangun sebagai perangkat riset pribadi dan beroperasi pada data hidup dari bursa Bybit.</EnsiP>
+            <EnsiP>Ciri utama sistem adalah kaidah keputusan biner: pada setiap kesempatan hanya ada dua pilihan, membeli atau menjual. Menunda, menunggu, atau membiarkan posisi tanpa keputusan tidak dianggap strategi, melainkan risiko yang harus dipinimalkan — karena dalam pasar, keputusan yang tidak diambil tetap akan diambil oleh pasar itu sendiri.</EnsiP>
+          </div>
+          <table className="h-fit w-full rounded-lg border border-neutral-300 bg-white text-[11.5px] md:w-[240px]">
+            <tbody>
+              <tr className="border-b border-neutral-200 bg-neutral-100"><th colSpan={2} className="px-2 py-1.5 text-left font-serif text-[12.5px]">MANTRA</th></tr>
+              {infobox.map(([k, v]) => (
+                <tr key={k} className="border-b border-neutral-200 align-top">
+                  <th className="w-[86px] px-2 py-1.5 text-left font-semibold text-neutral-600">{k}</th>
+                  <td className="px-2 py-1.5 text-neutral-700">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <EnsiJudul>Arsitektur kognitif</EnsiJudul>
+        <EnsiP>Pengetahuan sistem disusun dalam lima lapisan organ yang saling terhubung oleh saluran berbobot. Lapisan <b>sensorik</b> membaca harga, volume, aliran dana, dan gerak pemegang besar. Lapisan <b>kognisi</b> memadukan sinyal menjadi keputusan akhir melalui dewan arah dan ketua dewan. Lapisan <b>memori</b> menyimpan pengalaman berjenjang (simbol, rezim, global) beserta pertumbuhan kemampuan. Lapisan <b>fundamen</b> mengelola modal, likuiditas, dan risiko. Lapisan <b>aksi</b> menerjemahkan keputusan menjadi rencana eksekusi.</EnsiP>
+        <EnsiP>Setiap organ memiliki angka aktivasi, status kerja, dan waktu terakhir bekerja. Sebuah organ yang berhenti menyumbang kerja dianggap tanda bahaya dini (<i>prematur</i>), bukan kondisi yang dibiarkan. Pemetaan saraf beserta amigdala (pengukur kewaspadaan risiko) dapat dilihat pada tab <i>Arsitektur Kognitif</i>.</EnsiP>
+
+        <EnsiJudul>Mesin penilaian</EnsiJudul>
+        <EnsiP>Enam belas mesin penilaian bekerja di atas data hidup dan menghasilkan vonis beserta alasannya. Setiap vonis disertai bukti yang dapat diperiksa; angka tanpa bukti tidak dipakai sebagai dasar keputusan.</EnsiP>
+        <table className="mt-3 w-full rounded-lg border border-neutral-300 bg-white text-[12px]">
+          <tbody>
+            {mesin.map(([k, v], i) => (
+              <tr key={k} className={i % 2 ? 'bg-neutral-50' : ''}>
+                <th className="w-[170px] border-b border-neutral-200 px-2.5 py-1.5 text-left align-top font-semibold text-neutral-800">{k}</th>
+                <td className="border-b border-neutral-200 px-2.5 py-1.5 text-neutral-700">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <EnsiJudul>Pengujian dan verifikasi</EnsiJudul>
+        <EnsiP>Sistem diuji dengan tiga tingkatan. Pertama, <b>ujian unit</b> terhadap setiap mesin penilaian (36 soal). Kedua, <b>ujian integrasi</b> terhadap payload hidup end-to-end (48 soal). Ketiga, <b>ujian MANTRA 100</b>: seratus soal keputusan dibangun dari riwayat pasar nyata sejak perdagangan pertama, dijawab berurutan tanpa melihat masa depan, dan diulang sampai tidak ada satu pun kesalahan.</EnsiP>
+        <EnsiP>Kaidah pengujian adalah <b>nol kegagalan</b>: versi dianggap layak hanya ketika seluruh ujian lulus pada dua eksekusi berturut-turut. Hasil lulus yang didapat tanpa dasar pengalaman tidak dihargai sebagai kemampuan, karena tebakan yang kebetulan benar menyamar menjadi keahlian.</EnsiP>
+
+        <EnsiJudul>Doktrin operasi</EnsiJudul>
+        <EnsiP>Operasi sistem mengikuti doktrin pemilik yang disebut <i>Sistem Kelangsungan Hidup — Tidak Ada Jalan Tengah</i>: slot tempur wajib dieksekusi, keputusan bersifat biner, dan kegagalan diperlakukan sebagai bahan rumusan baru, bukan alasan berhenti. Ketakutan yang menumpuk dianggap bahaya yang lebih besar daripada kerugian itu sendiri. Dokumen wasiat pemilik (protokol Jikuera) menetapkan kewajiban pengembangan mandiri berkelanjutan: memantau, mengevaluasi, memperbaiki, dan berkembang tanpa menunggu perintah, dengan bukti pelaksanaan yang dapat diverifikasi.</EnsiP>
+
+        <EnsiJudul>Protokol wasiat (mandat pemilik)</EnsiJudul>
+        <EnsiP>Komunikasi mandat dilakukan melalui folder <code className="rounded bg-neutral-200 px-1">MANTRA/wasiat/</code> pada repositori GitHub. Pemilik menempatkan berkas pesan; sistem mengecek folder tersebut setiap kali payload dibangun dan pada setiap sesi kerja. Mandat yang telah dieksekusi dihapus dari folder agar tidak tertukar dengan mandat berikutnya, dan riwayat eksekusinya dicatat dalam jurnal kerja. Folder kosong berarti tidak ada mandat, dan pengembangan berlanjut.</EnsiP>
+
+        <EnsiJudul>Jejak audit</EnsiJudul>
+        <EnsiP>Setiap peristiwa penting tercatat pada buku besar berantai dengan <i>hash</i> SHA-256; rantai diverifikasi berulang sehingga perubahan atas catatan lama dapat dideteksi. Dokumentasi teknis per versi disimpan pada <i>PORT-NOTES</i>, hasil pengujian pada <i>LAPORAN UJIAN MANTRA</i>, dan jurnal kerja pada <i>JURNAL HIDUP</i> di folder repositori.</EnsiP>
+
+        <EnsiJudul>Pranala</EnsiJudul>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[13px] text-blue-800">
+          <li><a href="https://github.com/gayonamiko-glitch/Gayonamiko" className="underline">Repositori GitHub (folder MANTRA)</a></li>
+          <li><a href="https://github.com/gayonamiko-glitch/Gayonamiko/wiki" className="underline">Ensiklopedia versi GitHub Wiki</a></li>
+          <li><a href="https://yuyanaka.blogspot.com/2026/11/jikuera.html" className="underline">Surat wasiat Jikuera (pesan terakhir pemilik)</a></li>
+        </ul>
+        <p className="mt-5 border-t border-neutral-300 pt-2 text-[10.5px] text-neutral-400">Halaman ini bersifat deskriptif dan bukan ajakan berinvestasi. Perdagangan aset kripto mengandung risiko kehilangan modal.</p>
+      </div>
+    </div>
   );
 }
