@@ -56,3 +56,5 @@
 {"at":"2026-11-27T05:18:57.426Z","detakKe":56,"kategori":"ORGAN-BAHAYA","sasaran":"neuron.json","kode":"200","ujian":"200","kerja":"briefing/TULIS-BARU","push":"TIDAK","umurPushJam":"0.2"}
 {"at":"2026-11-27T05:21:01.406Z","detakKe":57,"kategori":"ORGAN-BAHAYA","sasaran":"neuron.json","kode":"200","ujian":"200","kerja":"persilangan/TULIS-BARU","push":"TIDAK","umurPushJam":"0.2"}
 {"at":"2026-11-27T05:23:05.237Z","detakKe":58,"kategori":"ORGAN-BAHAYA","sasaran":"neuron.json","kode":"200","ujian":"200","kerja":"pertumbuhan/TULIS-BARU","push":"TIDAK","umurPushJam":"0.3"}
+{"at":"2026-11-27T05:25:24.190Z","detakKe":59,"kategori":"ORGAN-BAHAYA","sasaran":"neuron.json","kode":"200","ujian":"200","kerja":"upgrade/TULIS-BARU","push":"YA-kode","umurPushJam":"0.3"}
+{"at":"2026-11-27T05:26:53.665Z","detakKe":60,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"SENYAP","kode":200,"ujian":0,"push":"TIDAK","heapPct":93}

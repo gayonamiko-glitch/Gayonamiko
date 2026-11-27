@@ -67,7 +67,15 @@ case "${1:-start}" in
   stop) graceful_stop; exit 0 ;;
   status)
     if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then S="HIDUP pid $(cat "$PIDFILE")"; else S="MATI"; fi
-    echo "proses: $S · RAM sistem $(mem_sistem_pct)% · node RSS $(( $(node_rss_kb) / 1024 )) MB · log: $LOG"
+    # V14 — status mandiri: umur denyut terakhir (daemon + runtime)
+    UMUR_D="?"
+    if [ -f "$ROOT/db/elsa/mandiri/denyut.json" ]; then
+      AT=$(python3 -c "import json;print(json.load(open('$ROOT/db/elsa/mandiri/denyut.json')).get('atTerakhir',''))" 2>/dev/null || echo '')
+      [ -n "$AT" ] && UMUR_D=$(( ( $(date +%s) - $(date -d "$AT" +%s 2>/dev/null || echo $(date +%s)) ) / 60 ))m
+    fi
+    SR="MATI"
+    [ -f "$ROOT/db/elsa/mandiri/runtime.jsonl" ] && SR=$(tail -1 "$ROOT/db/elsa/mandiri/runtime.jsonl" | python3 -c "import json,sys;d=json.loads(sys.stdin.read());print(d.get('peristiwa','?'),d.get('at','')[:19])" 2>/dev/null || echo '?')
+    echo "proses: $S · RAM sistem $(mem_sistem_pct)% · node RSS $(( $(node_rss_kb) / 1024 )) MB · denyut mandiri: $UMUR_D lalu · runtime V14: $SR · log: $LOG"
     exit 0 ;;
 esac
 
@@ -96,6 +104,18 @@ while true; do
     AWAL=$(date +%s)
     UPT=$(ps -o etimes= -p "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null | tr -d ' ')
     log "SAMPEL" "{\"ram_pct\":$(mem_sistem_pct),\"node_rss_mb\":$(( $(node_rss_kb) / 1024 )),\"uptime_detik\":${UPT:-0},\"mode\":\"$([ \"$IKAT\" = \"1\" ] && echo IKAT-server-luar || echo dev.sh)\"${TEKANAN:+,\"tekanan\":\"$TEKANAN\"}}"
+  fi
+
+  # V14 — MANDIRI penuh: dev.sh juga mengawasi penjaga jantung (mandat pemilik
+  # sesi kedua: "atur dev.sh mu agar senantiasa mandiri!!") — watchdog dan
+  # daemon siklus mati = dibangkitkan segera, denyut basi = alarm dicatat.
+  if ! pgrep -f 'bash .*scripts/watchdog\.sh' >/dev/null 2>&1; then
+    nohup bash "$ROOT/scripts/watchdog.sh" >> /tmp/elsa-watchdog.out 2>&1 &
+    log "WD-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"watchdog tidak ditemukan\"}"
+  fi
+  if ! pgrep -f 'bash .*scripts/siklus-mandiri\.sh' >/dev/null 2>&1; then
+    nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
+    log "SIKLUS-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"daemon tidak ditemukan\"}"
   fi
 
   if [ "$HIDUP" = "0" ]; then

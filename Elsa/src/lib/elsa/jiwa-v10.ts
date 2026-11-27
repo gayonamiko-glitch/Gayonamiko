@@ -345,10 +345,14 @@ export type MalasData = {
 // alarm palsu ke organ yang ritmenya memang lambat = kecolongan bentuk lain
 // (alarm yang selalu bunyi tak pernah dianggap serius).
 const JEDA_KUSUS: Record<string, number> = {
-  'riwayat_harian.json': 1560, 'riwayat_btc.json': 1560, // memori candle: tumbuh 1×/hari
-  'soal_set.json': 1560, // soal tumbuh saat candle tutup
-  'ujian-mandiri/daftar.json': 1560, // daftar hari diadili: +1 baris/hari
-  'kasus/kasus.json': 1440, // event-driven: hanya menulis saat ledakan ≥10%/jam
+  // MANDAT PEMILIK 2026-11-27 sesi kedua: "ada yang 12 jam gak boleh" —
+  // SEMUA jeda lama ≥24 jam (1560/1440 mnt) DIMUSNAHKAN, langit-langit 4 jam.
+  // File harian yang basi >4h kini di-ALARM-kan → jadi sasaran berburu nyata
+  // (hukum 1: antrean tak pernah kosong — kelemahan berbukti dituntaskan).
+  'riwayat_harian.json': 240, 'riwayat_btc.json': 240, // memori candle — basi = alarm
+  'soal_set.json': 240, // soal tumbuh saat candle tutup — basi = alarm
+  'ujian-mandiri/daftar.json': 240, // daftar hari diadili — basi = alarm
+  'kasus/kasus.json': 180, // event-driven ledakan — langit-langit alarm 3 jam
   'ujian/hasil_terakhir.json': 240, // berlaga tiap denyut jantung (30 mnt) tapi tulis saat sesi
   'guru/berita.json': 40, 'guru/pemahaman.json': 40,
   'briefing/riwayat.json': 40, 'briefing/terkini.json': 40,
