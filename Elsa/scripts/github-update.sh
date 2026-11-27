@@ -62,7 +62,32 @@ if [ -d ".github/workflows" ]; then
 fi
 
 # 3) Push cabang gh-main -> main GitHub (folder Elsa/ tetap utuh)
-git -C "$WT" push origin gh-main:main
+# 3.5) V14.3 — PEMULIHAN OTOMATIS push ditolak (pasal 7 + hukum 9): dua jantung
+#      (daemon/runtime server) dan MANTRA Actions terus bergerak; antrean push
+#      bisa kalah cepat. Bila ditolak: fetch → merge karya luar → mirror ulang
+#      Elsa/ dari HEAD lokal (mirror = kebenaran) → dorong ulang. DILARANG diam.
+if ! git -C "$WT" push origin gh-main:main 2>/tmp/elsa-push-err.txt; then
+  echo "[integ] push ditolak — mengintegrasikan karya luar lalu dorong ulang:"
+  tail -2 /tmp/elsa-push-err.txt
+  git -C "$WT" fetch origin main --quiet
+  if ! git -C "$WT" merge origin/main -m "integrasi otomatis: karya luar (runtime server / MANTRA) diselamatkan" --no-edit; then
+    # konflik: Elsa/ ambil milik kita (mirror akan ditulis ulang penuh dari HEAD),
+    # .github/ ambil milik mereka (perbaikan workflow terbaru dari luar sandbox)
+    git -C "$WT" checkout --ours -- Elsa 2>/dev/null || true
+    git -C "$WT" checkout --theirs -- .github 2>/dev/null || true
+    git -C "$WT" add -A
+    git -C "$WT" commit -m "integrasi otomatis: konflik diselesaikan (Elsa=mirror lokal, workflows=luar)" --no-edit || true
+  fi
+  rm -rf "$WT/Elsa"; mkdir -p "$WT/Elsa"
+  git archive HEAD | tar -x -C "$WT/Elsa"
+  if [ -d ".github/workflows" ]; then
+    mkdir -p "$WT/.github/workflows"
+    cp -f .github/workflows/*.yml "$WT/.github/workflows/" 2>/dev/null || true
+  fi
+  git -C "$WT" add -A
+  git -C "$WT" diff --cached --quiet || git -C "$WT" commit -m "GitHub: mirror ulang pasca integrasi — $MSG" --no-edit
+  git -C "$WT" push origin gh-main:main
+fi
 
 # 4) Bukti wasiat pasal 8 — umur push diadili modul WASIAT (V11).
 #    Marker ditulis LOKAL (komit run berikutnya); sumber kebenaran: GitHub itu sendiri.

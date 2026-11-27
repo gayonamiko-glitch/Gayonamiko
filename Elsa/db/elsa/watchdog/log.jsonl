@@ -313,3 +313,5 @@
 {"at":"2026-11-27T07:33:01.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
 {"at":"2026-11-27T07:33:01.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":"[guru-latar] mata pasar: 21 berita dipanen — FOKUS ELSA: 17 berita ELSA langsung · 4 konteks (hanya sejauh memengaruhi ELSA) [guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI ELSA (27 Nov 2026, 14.23 WIB)  1) PASAR ELSA — Harga $0.1011 (24j +0."}}
 {"at":"2026-11-27T07:33:01.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-11-27T07:43:05.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-27T07:43:13.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}

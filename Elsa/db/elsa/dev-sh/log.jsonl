@@ -801,3 +801,6 @@
 {"at":"2026-11-27T07:41:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":716,"mode":"dev.sh"}}
 {"at":"2026-11-27T07:41:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":746,"mode":"dev.sh"}}
 {"at":"2026-11-27T07:42:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":776,"mode":"dev.sh"}}
+{"at":"2026-11-27T07:42:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":806,"mode":"dev.sh"}}
+{"at":"2026-11-27T07:43:01.000Z","peristiwa":"BERHENTI","detail":{"pid":"9294","cara":"graceful"}}
+{"at":"2026-11-27T07:43:02.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 21ms (compile: 5ms, render: 17ms)  POST /api/elsa/guru 200 in 10.3s (compile: 55ms, render: 10.2s)  GET /api/elsa 200 in 18ms (compile: 1934µs, render: 16ms)  GET /api/elsa 200 in 17ms (compile: 3ms, render: 14ms)  GET /api/elsa/ujian-ma"}}
