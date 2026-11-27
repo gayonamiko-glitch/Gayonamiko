@@ -371,6 +371,11 @@ const ORGAN: { nama: string; peran: string; file: string; jeda: number }[] = [
   { nama: 'MAWAS Radar (V10)', peran: 'audit titik buta radar', file: 'elsa/paus/mawas.json', jeda: 10 },
   { nama: 'Duel Upgrade (V10)', peran: 'seleksi kejam versi otak', file: 'elsa/upgrade/duel.json', jeda: 120 },
   { nama: 'Makam Ingatan (V10)', peran: 'duel & lupa kejam ingatan', file: 'elsa/otak/makam.json', jeda: 60 },
+  // V12 — pemilik: "dewan ketua & pertumbuhan mati... aliran yang terhenti jadi penyakit" →
+  // keputusan ketua & snapshot AGI kini ditulis persisten tiap perubahan (arena.ts) —
+  // andil keduanya terukur nyata, tak lagi tak-terlihat
+  { nama: 'Ketua Dewan (V12)', peran: 'fusi bobot → vonis biner — keputusan ditulis persisten', file: 'elsa/ketua/vonis.json', jeda: 10 },
+  { nama: 'AGI Kurikulum (V12)', peran: 'AGI% P/G/A + kurikulum — snapshot tiap segarkan', file: 'elsa/pertumbuhan/agi.json', jeda: 10 },
   { nama: 'Audit Malas (V10)', peran: 'pengawas semua organ', file: '—', jeda: 0 },
 ];
 

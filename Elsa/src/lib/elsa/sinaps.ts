@@ -227,21 +227,30 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   const guard = str(pil?.guard);
   const garis = rec(pil?.garis);
   const nPenalti = arr(pil?.penaltiRincian)?.length ?? 0;
-  const aktKetua = keyakinan !== null ? clamp01(keyakinan / 100) : 0;
+  // V12 — bukti keputusan ketua (denyut persisten): tiap perubahan vonis/garis
+  // ditulis arena ke db/elsa/ketua/vonis.json — organ dewan tak lagi tampak mati
+  const ketuaV = bacaJson('/home/z/my-project/db/elsa/ketua/vonis.json');
+  const nKeputusan = arr(ketuaV?.riwayat)?.length ?? 0;
+  const fusiSelesai = arah !== null && garis !== null && guard !== null;
+  const aktKetua = fusiSelesai
+    ? clamp01(0.55 + (keyakinan ?? 0) / 220) // pekerjaan ketua = MEMUTUSKAN: fusi selesai + garis hidup = organ bekerja; keyakinan hanya memodulasi
+    : keyakinan !== null ? clamp01(keyakinan / 100) : 0;
   tambah({
     id: 'ketua', nama: 'KETUA DEWAN', lapisan: 'KOGNISI',
-    tugas: 'fusi bobot + lapisan KETUA-* + penalti terbuka → vonis biner & keyakinan final',
+    tugas: 'fusi bobot + lapisan KETUA-* + penalti terbuka → vonis biner & keyakinan final — keputusan ditulis persisten tiap perubahan',
     aktifasi: aktKetua, status: statusDari(aktKetua, guard === 'TOLAK'),
     metrik: [
       { label: 'vonis', nilai: `${arah ?? '—'}${str(pil?.labelArah) ? ` (${str(pil?.labelArah)})` : ''}`, tonus: arah === 'BUY' ? 'hijau' : arah === 'SELL' ? 'merah' : 'netral' },
       { label: 'keyakinan final', nilai: `${keyakinan ?? '—'}%`, tonus: 'cyan' },
       { label: 'guard', nilai: guard ?? '—', tonus: guard === 'LOLOS' ? 'hijau' : 'amber' },
+      { label: 'keputusan tercatat', nilai: `${nKeputusan} (denyut persisten)`, tonus: nKeputusan > 0 ? 'hijau' : 'netral' },
       { label: 'penalti terbuka', nilai: `${nPenalti} sumber`, tonus: nPenalti > 0 ? 'amber' : 'netral' },
     ],
     keluaran: garis
       ? `garis hidup: entry ${fmtHarga(num(garis.entry))} → TP ${fmtHarga(num(garis.target))} (${fmtPct(num(garis.targetPct))}) / SL ${fmtHarga(num(garis.stop))} (${fmtPct(num(garis.stopPct))})`
       : 'garis vonis belum terbentuk',
-    terakhir: null, sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian'],
+    terakhir: typeof ketuaV?.at === 'string' ? (ketuaV.at as string) : null,
+    sumber: ['pilihan.arah', 'pilihan.keyakinan', 'pilihan.guard', 'pilihan.garis', 'pilihan.penaltiRincian', 'db/elsa/ketua/vonis.json'],
   });
 
   const pTarget = num(mc?.pTarget), pStop = num(mc?.pStop);
@@ -333,19 +342,25 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   });
 
   const agiPct = num(pert?.agiPct);
-  const aktPert = agiPct !== null ? clamp01(agiPct / 40) : 0;
+  // V12 — pertumbuhan diadili dari bukti denyut SEGAR (neuron snapshot 6
+  // dimensi tiap 15 mnt) — bukan dari struktur lama yang jarang dihitung ulang
+  const perN2 = (() => { try { return bacaPertumbuhanPayload(); } catch { return null; } })();
+  const agiNeuron = perN2?.neuron?.terkini?.agi ?? null;
+  const aktPert = agiNeuron !== null ? clamp01(agiNeuron / 40) : agiPct !== null ? clamp01(agiPct / 40) : 0;
   tambah({
     id: 'pertumbuhan', nama: 'PERTUMBUHAN', lapisan: 'MEMORI',
-    tugas: 'AGI% P/G/A + kurikulum — otak naik derap tiap vonis teradili',
+    tugas: 'AGI% P/G/A + kurikulum + neuron snapshot 6 dimensi — otak naik derap tiap vonis teradili',
     aktifasi: aktPert, status: statusDari(aktPert),
     metrik: [
-      { label: 'AGI%', nilai: `${agiPct?.toFixed(1) ?? '—'}%`, tonus: 'cyan' },
+      { label: 'AGI neuron (segar)', nilai: agiNeuron !== null ? `${agiNeuron.toFixed(1)}%` : '—', tonus: 'hijau' },
+      { label: 'AGI% kurikulum', nilai: `${agiPct?.toFixed(1) ?? '—'}%`, tonus: 'cyan' },
       { label: 'P/G/A', nilai: `${num(pert?.P)?.toFixed(2) ?? '—'}/${num(pert?.G)?.toFixed(2) ?? '—'}/${num(pert?.A)?.toFixed(2) ?? '—'}`, tonus: 'netral' },
       { label: 'generasi', nilai: `${num(rec(p.genome)?.generation) ?? 1}`, tonus: 'netral' },
       { label: 'adaptasi v2', nilai: `${arr(rec(p.genome)?.v2)?.length ?? 0} baris`, tonus: 'netral' },
     ],
-    keluaran: `rank: ${str(rec(pert?.rank)?.name) ?? '—'} · kurikulum aktif: ${str(rec(arr(pert?.kurikulum)?.[0])?.label) ?? '—'}`,
-    terakhir: null, sumber: ['pertumbuhan', 'genome'],
+    keluaran: perN2?.neuron?.terkini?.cerita ? String(perN2.neuron.terkini.cerita).slice(0, 130) : `rank: ${str(rec(pert?.rank)?.name) ?? '—'} · kurikulum aktif: ${str(rec(arr(pert?.kurikulum)?.[0])?.label) ?? '—'}`,
+    terakhir: perN2?.neuron?.terkini?.at ?? null,
+    sumber: ['pertumbuhan', 'genome', 'db/elsa/pertumbuhan/neuron.json', 'db/elsa/pertumbuhan/agi.json'],
   });
 
   // ---------- LAPISAN FUNDAMEN (pemberi makan ketua) ----------
@@ -732,6 +747,24 @@ async function kumpulkanDenyut(organIds: Set<string>): Promise<DenyutItem[]> {
       out.push({ at: sn.at, organ: 'pertumbuhan-neuron', jenis: 'PERTUMBUHAN', teks: sn.cerita.slice(0, 150) });
     }
   } catch { /* pertumbuhan belum lahir */ }
+
+  // 11) ketua — keputusan dewan (denyut persisten V12: tiap perubahan vonis/garis tercatat)
+  const ketuaD = bacaJson('/home/z/my-project/db/elsa/ketua/vonis.json');
+  for (const k of (arr(ketuaD?.riwayat) ?? []).slice(-6)) {
+    const r = rec(k);
+    const at = str(r?.at);
+    if (!at) continue;
+    out.push({ at, organ: 'ketua', jenis: 'KETUA', teks: `vonis ${str(r?.arah) ?? '—'} · keyakinan ${num(r?.keyakinan) ?? '—'}% · guard ${str(r?.guard) ?? '—'} · entry ${fmtHarga(num(r?.entry))} → TP ${fmtHarga(num(r?.target))} / SL ${fmtHarga(num(r?.stop))}` });
+  }
+
+  // 12) pertumbuhan AGI — snapshot kurikulum P/G/A (denyut persisten V12)
+  const agiD = bacaJson('/home/z/my-project/db/elsa/pertumbuhan/agi.json');
+  for (const k of (arr(agiD?.riwayat) ?? []).slice(-6)) {
+    const r = rec(k);
+    const at = str(r?.at);
+    if (!at) continue;
+    out.push({ at, organ: 'pertumbuhan', jenis: 'AGI', teks: `AGI ${num(r?.AGI) ?? '—'}/10 · P/G/A ${num(r?.P) ?? '—'}/${num(r?.G) ?? '—'}/${num(r?.A) ?? '—'} · ${str(r?.rank) ?? '—'} · kurikulum: ${str(r?.kurikulum) ?? '—'}` });
+  }
 
   // dedupe + urutkan terbaru dulu + hanya organ yang dikenal
   const lihat = new Set<string>();

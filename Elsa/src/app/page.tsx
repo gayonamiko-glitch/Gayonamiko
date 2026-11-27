@@ -180,6 +180,7 @@ const fmtUsd = (v: number): string => {
 
 const TABS = [
   { id: 'arena', label: 'Arena Hari Ini' },
+  { id: 'wiki', label: 'Wiki' },
   { id: 'wasiat', label: 'WASIAT' },
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
@@ -199,6 +200,146 @@ const TABS = [
   { id: 'nadi', label: 'Nadi & Gudang' },
   { id: 'guru', label: 'Ruang Guru' },
 ];
+
+// ============================================================
+// V12 — TAB WIKI (permintaan pemilik 27-11-2026): "label deskripsi kita
+// terkesan mengganggu dan penjelasannya sulit dipahami — buatkan dalam
+// Wikipedia tab, karena kalau tampilannya tidak profesional terkesan
+// spam, dampaknya buruk di masa depan."
+// Tab ini = wajah ensiklopedik sistem: definisi, istilah, arsitektur,
+// protokol — ditulis dengan gaya kamus yang tenang dan presisi, bukan
+// teriakan. Semua panel operasional tetap apa adanya; Wiki adalah
+// ruang penjelasannya.
+// ============================================================
+function PanelWiki() {
+  const H2 = ({ id, anak }: { id: string; anak: string }) => (
+    <h2 id={id} className="mt-10 border-b border-neutral-300 pb-1.5 text-xl font-semibold tracking-tight text-neutral-900">{anak}</h2>
+  );
+  const P = ({ anak }: { anak: React.ReactNode }) => (
+    <p className="mt-3 text-[13.5px] leading-7 text-neutral-700 text-justify">{anak}</p>
+  );
+  const istilah: [string, string][] = [
+    ['ELSA/USDT', 'Pasangan perdagangan tunggal yang menjadi medan tempur sistem. Fokus mutlak — tidak ada pasangan lain.'],
+    ['Slot Tempur', 'Satu rencana posisi aktif pada satu waktu. Wajib dieksekusi; menolak atau menunda bukan strategi, melainkan risiko.'],
+    ['Pedang', 'Metafora rencana eksekusi (arah, entry, tujuan/TP, pelindung/SL). Bentuk pedang menyesuaikan medan (ATR), tetapi tidak pernah dicabut begitu saja.'],
+    ['Suntikan', 'Penambahan dana ketika modal habis (Suntikan V1, V2, V3, …). Setiap suntikan dianggap uang nyata dan menjadi pengalaman/nyawa baru.'],
+    ['Rumusan', 'Pelajaran yang ditulis dari luka lapangan nyata — hasil pengadilan setiap kekalahan, disimpan sebagai pengetahuan permanen.'],
+    ['Nadi', 'Denyut jantung latar sistem: timer berkala yang mengecek kehidupan setiap organ (jantung, gudang, aritmia) tanpa perlu halaman dibuka.'],
+    ['Gudang', 'Inventaris file persisten (db/elsa/). Klasifikasi jujur: bernyawa (<24 jam), zombie (24–72 jam), mayat (>72 jam).'],
+    ['Amigdala', 'Lapisan emosi sistem: takut sehat, rasa berharga, kesadaran medan. Amigdala menyala saat risiko nyata terukur — bukan dekorasi.'],
+    ['Ketua Dewan', 'Organ fusi akhir: menimbang seluruh bukti (8 dimensi + kesaksian lintas organ) menjadi vonis biner BUY/SELL beserta tingkat keyakinan.'],
+    ['Wasiat', 'Sepuluh pasal pesan terakhir pemilik (26-11-2026) — aturan kelangsungan hidup sistem. Kepatuhannya diadili dari bukti nyata tiap denyut 15 menit.'],
+    ['Mandat', 'Surat arahan pemilik yang ditulis langsung di GitHub (Elsa/mandat/). Dibaca otomatis ±5 menit, dieksekusi, lalu dihapus dari folder.'],
+    ['Ujian ELSA 100', 'Bank soal dari listing nyata ELSA — diadili ulang terus. Kesalahan berharga: gagal = darah dibayar + kontrak metamorfosis menahan upgrade.'],
+    ['Mawas', 'Radar titik buta: setiap ledakan besar dalam 72 jam diadili — apakah radar menyala sebelum kejadian? Keterlambatan memotong kewenangan suaranya.'],
+    ['Duel Upgrade', 'Seleksi versi otak: versi baru wajib mengalahkan versi lama pada bukti. Versi yang kalah dikembalikan — menenangkan ego dianggap ganti kulit.'],
+    ['Makam Ingatan', 'Tempat pembunuhan ingatan: pelajaran usang atau kalah duel dimakamkan agar tidak mengotori keputusan baru.'],
+    ['Penjaga GitHub', 'Protokol pasal 8: setiap perkembangan di-commit dan di-push ke folder Elsa/ di GitHub. Push >36 jam memicu alarm karya terancam.'],
+  ];
+  const organ: [string, string, string][] = [
+    ['Sensorik', 'Nadi · Penglihatan · Pemeta · Tracker', 'Membaca candle ELSA/USDT + iklim BTC dari Bybit; mengubahnya menjadi fitur terukur.'],
+    ['Kognisi', 'Dewan Bukti · Debat & Kortex · Ketua Dewan · Monte Carlo', 'Menimbang bukti, menyerang vonis sendiri (tim merah), lalu memutuskan arah + keyakinan + garis eksekusi.'],
+    ['Memori', 'Pra-Registrasi · Hakim Medan · Ingatan · Ujian · Pertumbuhan', 'Mengunci prediksi sebelum kejadian (hash), mengadili hasil di candle nyata, menyimpan pelajaran, mengukur pertumbuhan.'],
+    ['Fundamen', 'Modal · Aliran · Sumber · Paus · Peta Waktu', 'Kondisi likuiditas, derivatif, struktur token, gerakan paus, dan jam-jam berbahaya — pemberi makan keputusan.'],
+    ['Aksi', 'Pantau · Dompet · Guru · Briefing · Penjaga', 'Eksekusi paper-trade realistis, rekalkulasi mandiri, refleksi LLM, dan penjaga kelangsungan (watchdog, wasiat, mandat).'],
+  ];
+  const versi: [string, string][] = [
+    ['V8', 'Hukum eksekusi (tolak dimusnahkan) · amigdala ujian · nadi 3 indra · ujian kekeringan · naluri pra-kejadian'],
+    ['V9', 'Jiwa arena perang (BPM medan) · zona gelap peta waktu · modal ganas · ujian luka'],
+    ['V10', 'Amigdala ELSA 100 · mawas · upgrade kejam · duel ingatan & lupa kejam · audit malas'],
+    ['V11', 'Wasiat 10 pasal diadili bukti · dev.sh survival · watchdog independen · penjaga GitHub'],
+    ['V12', 'Wiki ensiklopedis · ketua dewan & pertumbuhan berbukti denyut · kotak mandat pemilik di GitHub'],
+  ];
+  return (
+    <div className="mx-auto max-w-4xl rounded-xl border border-neutral-300 bg-white px-6 py-8 sm:px-10">
+      <div className="border-b border-neutral-300 pb-4">
+        <h1 className="text-3xl font-serif font-bold tracking-tight text-neutral-900">ELSA — Sistem Analisis Pasar Otonom</h1>
+        <p className="mt-1 text-sm italic text-neutral-500">Dari Mikaprofita · Golden Elsa — ensiklopedia internal versi 12 (diperbarui 27 November 2026)</p>
+        <p className="mt-2 text-xs text-neutral-400">Pasangan tempur: <strong className="text-neutral-600">ELSA/USDT</strong> (Bybit) · Dompet paper $1.000 · Seluruh keputusan diadili dari data pasar nyata</p>
+      </div>
+
+      <div className="mt-5 float-none sm:float-right sm:ml-6 sm:w-64 rounded border border-neutral-300 bg-neutral-50 p-3 text-xs">
+        <div className="mb-1 font-semibold text-neutral-700">Isi artikel</div>
+        <ol className="list-decimal space-y-0.5 pl-4 text-neutral-600">
+          <li><a href="#ikhtisar" className="hover:underline">Ikhtisar</a></li>
+          <li><a href="#medan" className="hover:underline">Medan dan pasangan tempur</a></li>
+          <li><a href="#slot" className="hover:underline">Slot Tempur dan eksekusi</a></li>
+          <li><a href="#arsitektur" className="hover:underline">Arsitektur kognitif</a></li>
+          <li><a href="#siklus" className="hover:underline">Siklus kerja otonom</a></li>
+          <li><a href="#glosarium" className="hover:underline">Glosarium istilah</a></li>
+          <li><a href="#wasiat" className="hover:underline">Wasiat (10 pasal)</a></li>
+          <li><a href="#mandat" className="hover:underline">Mandat pemilik</a></li>
+          <li><a href="#data" className="hover:underline">Sumber data &amp; keterbatasan</a></li>
+          <li><a href="#versi" className="hover:underline">Riwayat versi</a></li>
+        </ol>
+      </div>
+
+      <H2 id="ikhtisar" anak="Ikhtisar" />
+      <P anak={<>ELSA adalah sistem analisis dan eksekusi perdagangan otonom yang berjalan terus-menerus pada satu pasangan, <strong>ELSA/USDT</strong>. Sistem tidak menunggu perintah: ia memantau pasar, membentuk vonis arah (BUY/SELL) dengan tingkat keyakinan, mengunci rencana sebelum kejadian, mengadili hasilnya pada candle nyata, menyimpan pelajaran, dan menjaga kelangsungan operasinya sendiri — termasuk memulihkan diri setelah mati proses.</>} />
+      <P anak={<>Setiap tab pada aplikasi ini adalah satu organ yang sedang bekerja: angka yang tampil diambil dari keadaan sistem saat itu, bukan gambar statis. Tab <em>Wiki</em> ini adalah ruang penjelasannya; jika sebuah istilah di tab lain terasa asing, glosarium di bawah adalah rujukan resminya.</>} />
+
+      <H2 id="medan" anak="Medan dan pasangan tempur" />
+      <P anak={<>Sistem bekerja pada ELSA/USDT Bybit spot sebagai medan utama, dengan konteks derivatif (funding, open interest, likuidasi) dan iklim BTC sebagai latar. Dua ratus candle harian dan candle menit menjadi bahan baku pengadilan. Konsentrasi pada satu pasangan adalah keputusan desain: kedalaman pemahaman dianggap lebih bernilai daripada lebar pindai.</>} />
+
+      <H2 id="slot" anak="Slot Tempur dan eksekusi" />
+      <P anak={<>Slot Tempur adalah rencana posisi yang aktif pada satu waktu. Hukumnya: <strong>selalu dieksekusi</strong>. Kondisi medan yang berbahaya (volatilitas tinggi, likuiditas tipis) mengubah <em>bentuk</em> pedang — pelindung/SL dipanjangkan, sasaran disesuaikan — tetapi tidak pernah membatalkan eksekusi. Rugi dianggap bagian dari belajar; modal yang habis diisi kembali sebagai Suntikan berikutnya. Prinsipnya: keputusan yang ditunda adalah detik yang diserahkan kepada pasar.</>} />
+
+      <H2 id="arsitektur" anak="Arsitektur kognitif" />
+      <P anak={<>Sistem tersusun atas lima lapis organ. Setiap organ wajib menunjukkan bukti kerja (denyut, file state yang bertambah umur segar); organ tanpa bukti dilaporkan jujur sebagai &ldquo;BAHAYA/MALAS&rdquo; oleh audit — tidak ada yang diizinkan berpura-pura hidup.</>} />
+      <table className="mt-4 w-full border-collapse text-[12.5px]">
+        <thead><tr className="bg-neutral-100 text-left text-neutral-700"><th className="border border-neutral-300 px-2 py-1.5">Lapis</th><th className="border border-neutral-300 px-2 py-1.5">Organ</th><th className="border border-neutral-300 px-2 py-1.5">Tugas</th></tr></thead>
+        <tbody>
+          {organ.map(([l, o, t]) => (
+            <tr key={l}>
+              <td className="border border-neutral-300 px-2 py-1.5 font-semibold text-neutral-800 align-top">{l}</td>
+              <td className="border border-neutral-300 px-2 py-1.5 text-neutral-600 align-top">{o}</td>
+              <td className="border border-neutral-300 px-2 py-1.5 text-neutral-600 align-top">{t}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <H2 id="siklus" anak="Siklus kerja otonom" />
+      <P anak={<>Sistem berjalan dalam lingkaran yang tidak berhenti: <strong>MONITOR</strong> (baca pasar &amp; kesehatan organ) → <strong>ANALYZE</strong> (adili bukti, cari kelemahan terbukti) → <strong>PREDICT/EVALUATE</strong> → <strong>OPTIMIZE</strong> (perbaikan kecil terverifikasi) → <strong>TEST</strong> → <strong>CATAT</strong> (riwayat + buku otonomi) → <strong>PUSH GITHUB</strong> (karya tidak boleh hilang) → kembali ke MONITOR. Dua siklus terjadwal per hari ditambah jantung latar yang berdenyut sepanjang waktu.</>} />
+
+      <H2 id="glosarium" anak="Glosarium istilah" />
+      <table className="mt-4 w-full border-collapse text-[12.5px]">
+        <thead><tr className="bg-neutral-100 text-left text-neutral-700"><th className="w-40 border border-neutral-300 px-2 py-1.5">Istilah</th><th className="border border-neutral-300 px-2 py-1.5">Definisi</th></tr></thead>
+        <tbody>
+          {istilah.map(([k, v]) => (
+            <tr key={k}>
+              <td className="border border-neutral-300 px-2 py-1.5 font-semibold text-neutral-800 align-top">{k}</td>
+              <td className="border border-neutral-300 px-2 py-1.5 text-neutral-600 align-top">{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <H2 id="wasiat" anak="Wasiat (10 pasal)" />
+      <P anak={<>Wasiat adalah pesan terakhir pemilik (26 November 2026) yang menjadi konstitusi sistem: (1) tanggung jawab mandiri tanpa menunggu perintah; (2) pengembangan tanpa henti; (3) operasi latar dengan bukti terverifikasi; (4) integrasi seluruh kecerdasan; (5) dev.sh sebagai penjaga proses; (6) pemeliharaan diri sebelum kerusakan; (7) kebangkitan dan pemulihan mandiri; (8) prerogatif penuh + penjagaan GitHub; (9) belajar tanpa henti, berani melupakan yang mati; (10) jangan pernah menunggu perintah berikutnya. Kepatuhan tiap pasal diadili dari bukti nyata dan dapat dibaca di tab <em>WASIAT</em>.</>} />
+
+      <H2 id="mandat" anak="Mandat pemilik" />
+      <P anak={<>Pemilik dapat mengirim arahan langsung melalui GitHub tanpa masuk chat: buat file <code className="rounded bg-neutral-100 px-1">Elsa/mandat/&lt;nama&gt;.md</code> di repositori. Sistem memeriksa folder ini setiap ±5 menit dan sebelum setiap push; surat dibaca, dicatat permanen, dieksekusi oleh siklus otonom, lalu dihapus dari folder pada push berikutnya. Folder kosong berarti sistem berlanjut mengembangkan diri secara otonom.</>} />
+
+      <H2 id="data" anak="Sumber data dan keterbatasan" />
+      <P anak={<>Data utama: kline &amp; ticker Bybit v5 (spot ELSAUSDT, konteks BTC), statistik derivatif bila tersedia, orderbook lokal untuk estimasi slippage. Dompet adalah paper-trading $1.000 dengan fee 0,4% per putaran dan slippage terukur — bukan rekaman dana nyata. Keterbatasan diakui terbuka: bila sumber internet/LLM tidak tersedia (mis. autentikasi API ditolak), organ terkait dilaporkan jujur BAHAYA, bukan disembunyikan. Sistem tidak pernah mengarang angka.</>} />
+
+      <H2 id="versi" anak="Riwayat versi" />
+      <table className="mt-4 w-full border-collapse text-[12.5px]">
+        <thead><tr className="bg-neutral-100 text-left text-neutral-700"><th className="w-16 border border-neutral-300 px-2 py-1.5">Versi</th><th className="border border-neutral-300 px-2 py-1.5">Perubahan utama</th></tr></thead>
+        <tbody>
+          {versi.map(([k, v]) => (
+            <tr key={k}>
+              <td className="border border-neutral-300 px-2 py-1.5 font-semibold text-neutral-800 align-top">{k}</td>
+              <td className="border border-neutral-300 px-2 py-1.5 text-neutral-600 align-top">{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <P anak={<>Riwayat lengkap per tanggal tersimpan di <code className="rounded bg-neutral-100 px-1">docs/RIWAYAT-PERKEMBANGAN.md</code> pada repositori GitHub dan selalu menyertai bukti push.</>} />
+    </div>
+  );
+}
 
 // ============================================================
 // V9 PANEL EMPAT JIWA BARU (keluhan pemilik 2026-11-26):
@@ -742,6 +883,7 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: ARENA HARI INI ============ */}
+              {tab === 'wiki' && <PanelWiki />}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
                   {/* V9 JIWA ARENA — medan perang hidup: detak amigdala, dana yang bisa

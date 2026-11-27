@@ -27,6 +27,14 @@ baca_umur_push_jam() {
 }
 
 satu_pemeriksaan() {
+  # mandat pemilik — kotak surat GitHub dicek tiap ±5 mnt (surat pemilik tak
+  # boleh hilang oleh mirror sebelum terbaca; pasal 8 + mandat/README.md)
+  CEK_LAST=$(cat /tmp/elsa-mandat-cek.last 2>/dev/null || echo 0)
+  SEKARANG_S=$(date +%s)
+  if [ $(( SEKARANG_S - CEK_LAST )) -ge 300 ]; then
+    echo "$SEKARANG_S" > /tmp/elsa-mandat-cek.last 2>/dev/null || true
+    bash scripts/mandat-cek.sh >> /tmp/elsa-mandat.out 2>&1 || true
+  fi
   KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || echo 000)
 
   # pasal 8 — penjaga github: karya tak boleh hilang

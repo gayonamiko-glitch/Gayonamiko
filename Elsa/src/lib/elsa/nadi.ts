@@ -129,6 +129,12 @@ export const JANTUNG: { id: string; nama: string; file: string; jeda: number; de
   { id: 'modal-ganas', nama: 'Modal Ganas (V9)', file: 'elsa/modal-jiwa/ganas.json', jeda: 30, detakKey: null, atKey: 'denyutAt' },
   // V11 — penjaga wasiat: kepatuhan 10 pasal pesan terakhir pemilik (idle = dilanggar)
   { id: 'wasiat', nama: 'Penjaga Wasiat (V11)', file: 'elsa/wasiat/kepatuhan.json', jeda: 15, detakKey: 'detakKe', atKey: 'denyutAt' },
+  // V12 — penjaga mandat: kotak surat pemilik di GitHub Elsa/mandat/ (cek ±5 mnt)
+  { id: 'mandat', nama: 'Penjaga Mandat (V12)', file: 'elsa/mandat/denyut.json', jeda: 15, detakKey: 'detakKe', atKey: 'atTerakhir' },
+  // V12 — ketua dewan: keputusan vonis persisten tiap perubahan (pemilik: dewan ketua tak boleh mati)
+  { id: 'ketua', nama: 'Ketua Dewan (V12)', file: 'elsa/ketua/vonis.json', jeda: 10, detakKey: null, atKey: 'at' },
+  // V12 — AGI kurikulum: snapshot P/G/A tiap segarkan (pemilik: pertumbuhan tak boleh mati)
+  { id: 'agi-kurikulum', nama: 'AGI Kurikulum (V12)', file: 'elsa/pertumbuhan/agi.json', jeda: 10, detakKey: null, atKey: 'at' },
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
@@ -169,6 +175,10 @@ export const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/wasiat/kepatuhan.json', makan: 'V11 WASIAT (kepatuhan 10 pasal pesan terakhir)' },
   { file: 'elsa/wasiat/proses.json', makan: 'V11 Identitas proses + kebangkitan (pasal 7)' },
   { file: 'elsa/github/terakhir.json', makan: 'V11 Bukti push GitHub (penjaga karya)' },
+  { file: 'elsa/mandat/denyut.json', makan: 'V12 Penjaga Mandat (kotak surat pemilik GitHub)' },
+  { file: 'elsa/mandat/diproses.jsonl', makan: 'V12 Surat mandat pemilik (diproses + arsip)' },
+  { file: 'elsa/ketua/vonis.json', makan: 'V12 Ketua Dewan (keputusan vonis persisten)' },
+  { file: 'elsa/pertumbuhan/agi.json', makan: 'V12 AGI Kurikulum (snapshot P/G/A persisten)' },
 ];
 
 function ambilPath(a: Record<string, unknown>, path: string): unknown {

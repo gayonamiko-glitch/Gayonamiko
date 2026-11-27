@@ -28,6 +28,7 @@ import { getUjianElsa, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { catatOtonomi, bacaOtonomi } from './otonomi';
+import { bacaMandat } from './mandat'; // V12 — kotak surat pemilik di GitHub Elsa/mandat/
 import { getPausData, type PausData } from './paus';
 import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
@@ -1322,6 +1323,40 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       rekam: (() => { try { return adiliNaluri(cs); } catch { return null; } })(),
     },
   };
+  // V12 — BUKTI DENYUT KETUA & PERTUMBUHAN (keluhan pemilik 27-11: "dewan
+  // ketua & pertumbuhan mati — aliran yang terhenti jadi penyakit"). Vonis
+  // dewan & AGI% kurikulum dihitung tiap segarkan tapi TAK PERNAH mencatat
+  // bukti denyut → tampak mati. Kini keputusan ditulis persisten (throttle:
+  // hanya saat isi keputusan berubah ATAU ≥10 mnt) → jurnal denyut sinaps,
+  // audit malas & gudang membaca bukti nyata — organ tak lagi tampil mati.
+  const tulisDenyutPersisten = (file: string, data: unknown): void => {
+    try {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(data, null, 1));
+    } catch { /* gagal tulis dilewati jujur — tak mematikan payload */ }
+  };
+  (() => { // KETUA DEWAN — fusi bobot → vonis biner (keputusan = denyut)
+    try {
+      const f = path.join(process.cwd(), 'db', 'elsa', 'ketua', 'vonis.json');
+      const sig = `${pilihan.arah}|${pilihan.keyakinan}|${garis?.entry ?? ''}|${garis?.target ?? ''}|${garis?.stop ?? ''}`;
+      const lama = (() => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) as { sig?: string; at?: string; riwayat?: Record<string, unknown>[] }; } catch { return null; } })();
+      const umurMnt = lama?.at ? (Date.now() - Date.parse(lama.at)) / 60000 : Infinity;
+      if (lama && lama.sig === sig && umurMnt < 10) return;
+      const en = { at: new Date().toISOString(), sig, arah: pilihan.arah, keyakinan: pilihan.keyakinan, guard: pilihan.guard, entry: garis?.entry ?? null, target: garis?.target ?? null, targetPct: garis?.targetPct ?? null, stop: garis?.stop ?? null, stopPct: garis?.stopPct ?? null };
+      tulisDenyutPersisten(f, { at: en.at, sig, riwayat: [...(lama?.riwayat ?? []).slice(-39), en] });
+    } catch { /* jujur: gagal tak mematikan */ }
+  })();
+  (() => { // PERTUMBUHAN — AGI% P/G/A + kurikulum (kurikulum = denyut belajar)
+    try {
+      const f = path.join(process.cwd(), 'db', 'elsa', 'pertumbuhan', 'agi.json');
+      const sig = `${pertumbuhan?.agiPct ?? ''}|${pertumbuhan?.rank?.name ?? ''}`;
+      const lama = (() => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) as { sig?: string; at?: string; riwayat?: Record<string, unknown>[] }; } catch { return null; } })();
+      const umurMnt = lama?.at ? (Date.now() - Date.parse(lama.at)) / 60000 : Infinity;
+      if (lama && lama.sig === sig && umurMnt < 10) return;
+      const en = { at: new Date().toISOString(), sig, AGI: pertumbuhan?.agiPct ?? null, P: pertumbuhan?.P ?? null, G: pertumbuhan?.G ?? null, A: pertumbuhan?.A ?? null, rank: pertumbuhan?.rank?.name ?? null, kurikulum: pertumbuhan?.kurikulum?.[0]?.label ?? null };
+      tulisDenyutPersisten(f, { at: en.at, sig, riwayat: [...(lama?.riwayat ?? []).slice(-39), en] });
+    } catch { /* jujur */ }
+  })();
   // buku cuan metrik
   const entri = toko.bukuCuan;
   const kum = (() => {
@@ -1592,6 +1627,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     // kelangsungan hidup menempel di payload (tiap segarkan arena ikut terbaca).
     wasiatV11: wasiatV11 as WasiatData | null,
     prinsip: PRINSIP_KELANGSUNGAN,
+    // V12 MANDAT PEMILIK — kotak surat langsung GitHub (Elsa/mandat/): surat
+    // pemilik dibaca tiap ±5 mnt + sebelum tiap push, dicatat & dieksekusi
+    // siklus otonom, lalu dihapus dari folder (kotak kosong = lanjut otonom)
+    mandat: bacaMandat(),
     pilihan,
     selaras,
     aktifStatus,

@@ -12,6 +12,11 @@ if [ -z "$MSG" ]; then
   exit 1
 fi
 
+# 0) MANDAT PEMILIK — ambil surat dari GitHub SEBELUM mirror full-replace.
+#    Mirror (rm -rf Elsa/ + ekstrak HEAD) menghapus apa pun yang belum ada
+#    di lokal — surat pemilik DILARANG hilang sebelum terbaca (mandat/README.md).
+bash "$(dirname "$0")/mandat-cek.sh" >> /tmp/elsa-mandat.out 2>&1 || true
+
 # 1) Commit di sejarah utama (lokal, struktur datar)
 git add -A
 if git diff --cached --quiet; then
