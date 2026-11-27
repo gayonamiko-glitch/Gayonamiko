@@ -13,6 +13,7 @@
 // dipakaikan status hidup.
 // ============================================================
 import fs from 'fs';
+import path from 'path';
 import { getArenaPayload } from './arena';
 import { statusNeuron } from './guru';
 import { deteksiIdle, type AdiliArsitektur } from './naluri';
@@ -569,6 +570,30 @@ function saluranSemua(): Saluran[] {
 }
 
 // ============================================================
+// JURNAL DENYUT ORGAN — ditulis otak (cron-otak) tiap detak 60 dtk.
+// Sumber kebenaran denyut per-organ: tiap organ yang bekerja pada
+// payload tercatat dengan keluaran aslinya (bukan status karangan).
+// ============================================================
+function bacaDenyutOrgan(): DenyutItem[] {
+  try {
+    const f = path.join(process.cwd(), 'db', 'mantra', 'denyut-organ.json');
+    const mentah = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!Array.isArray(mentah)) return [];
+    const bersih: DenyutItem[] = [];
+    for (const d of mentah) {
+      const r2 = rec(d);
+      const at = str(r2?.at);
+      const organ = str(r2?.organ);
+      const teks = str(r2?.teks);
+      if (!at || !organ || !teks) continue;
+      bersih.push({ at, organ, jenis: str(r2?.jenis) ?? 'ORGAN', teks: teks.slice(0, 160) });
+    }
+    return bersih;
+  } catch { /* jurnal belum ada — organ belum berdenyut lewat otak */ }
+  return [];
+}
+
+// ============================================================
 // DENYUT — jurnal aktivitas NYATA dari semua gudang (bukan karangan)
 // ============================================================
 async function kumpulkanDenyut(organIds: Set<string>): Promise<DenyutItem[]> {
@@ -644,6 +669,18 @@ async function kumpulkanDenyut(organIds: Set<string>): Promise<DenyutItem[]> {
     out.push({ at: fP.at, organ: 'guru', jenis: 'GURU', teks: `guru berpikir mandiri: "${fP.teks.replace(/\n/g, ' ').slice(0, 120)}…"` });
   }
 
+  // 8) denyut organ — aliran per-organ dari OTAK (cron otak per menit).
+  // Perintah pemilik 27-11-2026: dewan, ketua, pertumbuhan dst tak boleh
+  // mati; aliran terhenti = penyakit. Jurnal ditulis cron-otak tiap detak
+  // (60 dtk) — sinaps menampilkan detak TERBARU tiap organ di jurnal.
+  const jurnal = bacaDenyutOrgan();
+  const organSudah: Set<string> = new Set();
+  for (const d of jurnal) {
+    if (organSudah.has(d.organ)) continue;
+    organSudah.add(d.organ);
+    out.push({ at: d.at, organ: d.organ, jenis: d.jenis, teks: d.teks });
+  }
+
   // dedupe + urutkan terbaru dulu + hanya organ yang dikenal
   const lihat = new Set<string>();
   const bersih: DenyutItem[] = [];
@@ -714,10 +751,22 @@ export async function getSinapsData(): Promise<SinapsData> {
     }
     if (!perOrganTerakhir[d.organ] || d.at > perOrganTerakhir[d.organ]) perOrganTerakhir[d.organ] = d.at;
   }
+  // jurnal otak = sumber kebenaran denyut per-organ (per menit, keluaran
+  // nyata). Retensi 3000 entri ≈ 3,5 jam terakhir — hitungan 24j dibatasi
+  // jendela retensi; diakui jujur sebagai denyut terkini, bukan karangan.
+  const jurnal = bacaDenyutOrgan();
+  const jurnal24j: Record<string, number> = {};
+  const jurnalTerakhir: Record<string, string> = {};
+  for (const d of jurnal) {
+    if (new Date(d.at).getTime() >= batas24j) {
+      jurnal24j[d.organ] = (jurnal24j[d.organ] ?? 0) + 1;
+    }
+    if (!jurnalTerakhir[d.organ] || d.at > jurnalTerakhir[d.organ]) jurnalTerakhir[d.organ] = d.at;
+  }
   const organFinal = organ.map((o) => ({
     ...o,
-    denyut24j: perOrgan24j[o.id] ?? 0,
-    terakhir: o.terakhir ?? perOrganTerakhir[o.id] ?? null,
+    denyut24j: jurnal24j[o.id] ?? perOrgan24j[o.id] ?? 0,
+    terakhir: o.terakhir ?? perOrganTerakhir[o.id] ?? jurnalTerakhir[o.id] ?? null,
   }));
   // AMIGDALA per organ — naluri nyala atau mati: skor dari denyut nyata 24j
   // + aktifasi + kesegaran aktivitas terakhir. Organ tanpa denyut & tanpa
