@@ -114,9 +114,12 @@ async function denyutSiklusRuntime(): Promise<void> {
     const detak = (g.__elsaSiklusRuntimeDetak ?? 0) + 1;
     g.__elsaSiklusRuntimeDetak = detak;
 
-    // RAM ketat → hanya denyut ringan (pasal 6 — tubuh dipelihara)
+    // RAM ketat → hanya denyut ringan (pasal 6 — tubuh dipelihara).
+    // Diukur terhadap CAP asli (ELSA_HEAP_MB / default 1024MB), bukan
+    // heapTotal — heapTotal node dev memuai sendiri, persentase palsu.
     const mem = process.memoryUsage();
-    const heapPct = (mem.heapUsed / Math.max(mem.heapTotal, 1)) * 100;
+    const capMb = Number(process.env.ELSA_HEAP_MB ?? 1024);
+    const heapPct = (mem.heapUsed / (capMb * 1024 * 1024)) * 100;
     const ramKetat = heapPct > 85;
 
     // ---- 1. denyutkan diri: semua jantung dalam ikut menulis bukti ----

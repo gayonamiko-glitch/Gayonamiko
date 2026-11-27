@@ -80,6 +80,10 @@ case "${1:-start}" in
 esac
 
 # ---------- mode AWASI (default) ----------
+# V14 — singleton: satu supervisor saja (boot-penjaga bisa memanggil dev.sh
+# lebih dari sekali saat boot bersamaan — supervisor kedua keluar diam-diam).
+exec 7>/tmp/elsa-dev.lock
+flock -n 7 || { echo "[dev.sh] supervisor lain sudah hidup — keluar (idempoten)"; exit 0; }
 RESTART_10MNT=0
 AWAL=$(date +%s)
 log "AWASI-MULAI" "{\"root\":\"$ROOT\"}"

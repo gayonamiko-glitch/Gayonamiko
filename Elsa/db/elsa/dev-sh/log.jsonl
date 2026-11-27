@@ -410,3 +410,14 @@
 {"at":"2026-11-27T05:26:36.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
 {"at":"2026-11-27T05:27:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":28,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}
 {"at":"2026-11-27T05:27:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":28,"node_rss_mb":0,"uptime_detik":34,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:27:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":59,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:27:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":64,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:28:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":89,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:28:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":94,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:28:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":119,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:28:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":124,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:29:00.000Z","peristiwa":"WD-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"watchdog tidak ditemukan"}}
+{"at":"2026-11-27T05:29:00.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 59ms (compile: 52ms, render: 7ms)  POST /api/elsa/briefing 200 in 62ms (compile: 48ms, render: 13ms)  GET /api/elsa 200 in 15ms (compile: 1828µs, render: 13ms)  GET /api/elsa 200 in 2.1s (compile: 2ms, render: 2.1s)  GET /a","restart_ke":1}}
+{"at":"2026-11-27T05:29:00.000Z","peristiwa":"MULAI","detail":{"pid":12378,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:29:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:29:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh"}}

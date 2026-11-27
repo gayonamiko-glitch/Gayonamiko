@@ -228,3 +228,6 @@
 {"at":"2026-11-27T03:36:02.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-27T03:37:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-27T05:26:36.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-27T05:27:38.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-27T05:28:40.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-27T05:29:00.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
