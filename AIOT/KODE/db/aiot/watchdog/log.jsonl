@@ -39,3 +39,21 @@
 {"at":"2026-11-27T07:12:08+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-30) — aplikasi & API menjawab"}
 {"at":"2026-11-27T07:19:51+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-40) — aplikasi & API menjawab"}
 {"at":"2026-11-27T07:25:18+00:00","jenis":"LAHIR","pesan":"anjing penjaga menyala — independen, interval 45s, toleransi 3x gagal"}
+{"at":"2026-11-27T07:33:04+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-10) — aplikasi & API menjawab"}
+{"at":"2026-11-27T07:40:50+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-20) — aplikasi & API menjawab"}
+{"at":"2026-11-27T07:48:38+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-30) — aplikasi & API menjawab"}
+{"at":"2026-11-27T07:56:21+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-40) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:04:05+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-50) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:11:53+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-60) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:19:41+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-70) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:27:25+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-80) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:35:08+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-90) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:42:51+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-100) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:50:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-110) — aplikasi & API menjawab"}
+{"at":"2026-11-27T08:58:17+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-120) — aplikasi & API menjawab"}
+{"at":"2026-11-27T09:31:50+00:00","jenis":"LAHIR","pesan":"anjing penjaga menyala — independen, interval 45s, toleransi 3x gagal"}
+{"at":"2026-11-27T09:37:16+00:00","jenis":"OTO","pesan":"denyut otonom mati — menyalakan ulang secara independen (mandiri tanpa aba-aba)"}
+{"at":"2026-11-27T09:37:18+00:00","jenis":"OTO-GAGAL","pesan":"denyut otonom tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-11-27T09:38:03+00:00","jenis":"OTO","pesan":"denyut otonom mati — menyalakan ulang secara independen (mandiri tanpa aba-aba)"}
+{"at":"2026-11-27T09:38:05+00:00","jenis":"OTO-PULIH","pesan":"denyut otonom hidup kembali"}
+{"at":"2026-11-27T09:39:38+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-10) — aplikasi & API menjawab"}

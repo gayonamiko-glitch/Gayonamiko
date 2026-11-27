@@ -554,7 +554,7 @@ export default function HalamanArena() {
                           </div>
                         ))}
                       </div>
-                      <p className="mt-2 text-[11px] text-neutral-500">Lahir dari kekeliaruan yang ditangkap pemilik: vonis BUY tampil damai di samping rencana SELL tanpa satu kata pun. Kini tidak ada label, formula, atau angka yang boleh berlawanan diam-diam — setiap konflik diumumkan, diputuskan aturan tertulis, dan dicatat ledger SEBELUM hasil.</p>
+                      <p className="mt-2 text-[11px] text-neutral-500">tidak ada label atau angka yang boleh berlawanan diam-diam — setiap konflik diumumkan &amp; diadili (Wiki → Dewan Ketua)</p>
                     </Kartu>
                   )}
 
@@ -629,7 +629,7 @@ export default function HalamanArena() {
 
                   <BukuCuan data={data} />
                   <Kronik data={data} />
-                  <p className="text-center text-[11px] text-neutral-500">Profit PASTI tidak ada di pasar — yang mengaku pasti sedang berbohong. Yang dijamin mesin ini: rencana dinilai nyata candle hari-D after-fee, keteledoran dicatat, rantai hash terverifikasi. Bukan nasihat keuangan.</p>
+                  <p className="text-center text-[11px] text-neutral-500">bukan janji profit — rencana dinilai nyata candle hari-D after-fee, rantai hash terverifikasi (Wiki → Slot Tempur)</p>
                 </div>
               )}
 
@@ -804,7 +804,7 @@ export default function HalamanArena() {
                               <p className="rounded-lg border border-violet-500/30 bg-violet-500/5 p-2 font-mono text-[11px] leading-snug text-violet-100">
                                 formula keyakinan: K = clamp(0,30 + 0,22·|skor−50|/50 + 0,18·konsistensi + 0,15·akurasi-aturan + 0,08·kesegaran + 0,07·bukti-nyata, 0, 0,95)
                               </p>
-                              <p className="mt-1 text-[11px] text-neutral-400">tiap vonis (hukum dua pedang: SELALU ada arah — dilarang diam) &amp; magnet portal ditulis sebagai keyakinan TERBUKA — target &amp; stop dari σ24j candle nyata, deadline 24 jam, lalu DIJAWAB pasar. keyakinan yang tak bisa dibuktikan salah = bukan keyakinan.</p>
+                              <p className="mt-1 text-[11px] text-neutral-400">tiap vonis &amp; magnet portal ditulis sebagai keyakinan TERBUKA yang DIJAWAB pasar — deadline 24 jam (Wiki → Otak Modal)</p>
                               {j.keyakinanTerbuka.length ? (
                                 <div className="mt-2 space-y-2">
                                   {j.keyakinanTerbuka.slice(0, 6).map((b) => (
@@ -839,7 +839,7 @@ export default function HalamanArena() {
                                   {j.kalibrasi.nTerjawab} terjawab · {j.kalibrasi.nBenar} benar · akurasi {(j.kalibrasi.akurasi * 100).toFixed(0)}%
                                 </Badge>
                               </div>
-                              <p className="text-[11px] text-neutral-400">kalibrasi mandiri: tiap denyut, keyakinan terbuka dicek candle perp 1 jam — DITEPATI (target duluan), GAGAL (stop duluan), MELEWAT (kedaluwarsa = dihitung SALAH konservatif). dulu vonis dibuang tanpa nilai; kini semua janji diberi rapor.</p>
+                              <p className="text-[11px] text-neutral-400">kalibrasi mandiri tiap denyut: DITEPATI / GAGAL / MELEWAT dihakimi candle perp 1 jam (Wiki → Otak Modal)</p>
                               {j.keyakinanSelesai.length ? (
                                 <div className="mt-2 space-y-2">
                                   {j.keyakinanSelesai.slice(0, 7).map((b) => (
@@ -1599,7 +1599,7 @@ export default function HalamanArena() {
                           )}
                         </div>
                       </div>
-                      <p className="mt-2 text-[10px] text-neutral-500">Hukum tab ini (keluhan pemilik 2026-11-26): angka naik BUKAN bukti sehat — pertumbuhan dari overleverage, FOMO, atau keberuntungan dipanggil apa adanya &quot;dipaksa&quot; dan dihukum, bukan dipuji. Akun yang hidup di angka tapi sekarat di mental dilaporkan MERAH, bukan disemangati.</p>
+                      <p className="mt-2 text-[10px] text-neutral-500">angka naik bukan bukti sehat — pertumbuhan dari overleverage/FOMO/keberuntungan dilaporkan MERAH, bukan dipuji (Wiki → Pertumbuhan)</p>
                     </Kartu>
                   )}
                 </div>
@@ -1869,13 +1869,13 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Slot Tempur',
     kategori: 'Medan',
-    definisi: 'Unit keputusan yang wajib menghasilkan satu eksekusi pada setiap siklus: SELL atau NAIK. Prinsip "tidak ada jalan tengah" menutup opsi menunda, menolak, atau menunggu; temuan medan yang berisiko ditampilkan sebagai peringatan yang menempel pada rencana, bukan alasan berhenti. Kerugian dicatat sebagai bahan rumusan, dan dana yang habis diisi ulang lewat rantai suntikan.',
+    definisi: 'Unit keputusan yang wajib menghasilkan satu eksekusi pada setiap siklus: SELL atau NAIK. Prinsip "tidak ada jalan tengah" menutup opsi menunda, menolak, atau menunggu; temuan medan yang berisiko ditampilkan sebagai peringatan yang menempel pada rencana, bukan alasan berhenti. Kerugian dicatat sebagai bahan rumusan, dan dana yang habis diisi ulang lewat rantai suntikan. Profit pasti tidak ada di pasar — yang mengaku pasti sedang berbohong; yang dijamin mesin ini adalah penilaian nyata rencana pada candle hari-D after-fee, keteledoran dicatat, dan rantai hash terverifikasi. Bukan nasihat keuangan.',
     bukti: 'hukum V302 pada policy pilihan; db/aiot/arena/medan.json',
   },
   {
     istilah: 'Dewan Ketua',
     kategori: 'Kognisi',
-    definisi: 'Organ pengambil keputusan yang memfusifikasi seluruh kesaksian organ (E9–E12) menjadi satu vonis biner beserta tingkat keyakinan. Ketua menjatuhkan vonis pada setiap siklus dan meninggalkan bukti denyut persisten pada disk — organ yang bekerja selalu meninggalkan jejak.',
+    definisi: 'Organ pengambil keputusan yang memfusifikasi seluruh kesaksian organ (E9–E14) menjadi satu vonis biner beserta tingkat keyakinan. Ketua menjatuhkan vonis pada setiap siklus dan meninggalkan bukti denyut persisten pada disk — organ yang bekerja selalu meninggalkan jejak. Aturan anti-kontradiksi: tidak ada label, formula, atau angka yang boleh berlawanan diam-diam — setiap konflik diumumkan, diputuskan aturan tertulis, dan dicatat ledger sebelum hasil.',
     bukti: 'db/aiot/ketua/denyut.json; kartu KETUA DEWAN pada tab Arsitektur Kognitif',
   },
   {
@@ -1887,19 +1887,19 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Radar Paus',
     kategori: 'Kognisi',
-    definisi: 'Deteksi jejak entitas besar di atas tape lintas venue: siluet ukuran tersidik agar kerumunan kecil tidak menyamar sebagai paus, dinding order dilacak antar-denyut (lahir, menggigit, patah, mundur), dan rekam jejak menang-kalah per paus mengkalibrasi keyakinan. Naluri pra-kejadian dimaksudkan mengenali akumulasi gelap saat pembentukan, bukan setelah kejadian.',
+    definisi: 'Deteksi jejak entitas besar di atas tape lintas venue: siluet ukuran tersidik agar kerumunan kecil tidak menyamar sebagai paus, dinding order dilacak antar-denyut (lahir, menggigit, patah, mundur), dan rekam jejak menang-kalah per paus mengkalibrasi keyakinan. Naluri pra-kejadian mengenali akumulasi gelap saat pembentukan. Kelas nilai K <$5rb, P $5–50rb, R $50–500rb, S >$500rb; neuron v2 hanya dari cetakan kelas paus; identitas = sidik perilaku (venue × sisi × ukuran khas × rentang jam), bukan alamat dompet; paus "tidur" = tak terlihat >48 jam dengan jejak tersimpan; jantung jiwa berdenyut tiap 3 menit. Sergan: potongan kecil seragam di bawah ambang digabung per (pintu × sisi × jendela 15 menit) — total kelas paus tersidik sebagai satu kekuatan terpecah.',
     bukti: 'tab Radar Paus; db/aiot/paus/naluri.json (denyut 3 menit)',
   },
   {
     istilah: 'Amigdala Arena',
     kategori: 'Kognisi',
-    definisi: 'Pengukur ancaman maut real-time berdenyut 60 detik: portal likuidasi, kaskade, paus anti-arah, kerumunan sesak, unlock, dan konflik antar-organ diringkas menjadi BPM 62–160. Semakin tinggi BPM, semakin ganas medan yang sedang diinjak.',
+    definisi: 'Pengukur ancaman maut real-time berdenyut 60 detik: portal likuidasi, kaskade, paus anti-arah, kerumunan sesak, unlock, dan konflik antar-organ diringkas menjadi BPM 62–160 — semakin tinggi BPM, semakin ganas medan yang sedang diinjak. Setiap hari diadili neuron mandiri: amigdala membaca konteks nyata AIOT/USDT (rezim EMA20/50, zona RSI, ATR vs median, momentum 3 hari, arah BTC, rezim volume) lalu menilai kepercayaan vonis di konteks persis itu; konteks yang sering benar dinaikkan bobotnya, yang sering meleset diturunkan, konteks berbahaya (lulus ≤45%) memicu AMARAN; formula naik versi hanya saat bobot benar-benar berubah dengan sebab tercatat.',
     bukti: 'db/aiot/arena/medan.json (denyutKe, bpmTerakhir)',
   },
   {
     istilah: 'Otak Modal',
     kategori: 'Fundamen',
-    definisi: 'Analisis struktur pasar derivatif: dominasi leverage per tier, sensus venue perp dan spot, total open interest, bias entitas besar, serta klasifikasi akumulasi senyap versus distribusi. Kesaksiannya masuk dewan ketua dengan bobot resmi E11.',
+    definisi: 'Analisis struktur pasar derivatif: dominasi leverage per tier, sensus venue perp dan spot, total open interest, bias entitas besar, serta klasifikasi akumulasi senyap versus distribusi. Kesaksiannya masuk dewan ketua dengan bobot resmi E11. Setiap vonis (hukum dua pedang: selalu ada arah) dan magnet portal ditulis sebagai keyakinan terbuka ber-target σ24j candle nyata, deadline 24 jam, lalu dijawab pasar — keyakinan yang tak bisa dibuktikan salah bukan keyakinan. Kalibrasi mandiri: tiap denyut janji terbuka dicek candle perp 1 jam — ditepati, gagal, atau melewati (dihitung salah konservatif); semua janji diberi rapor.',
     bukti: 'tab Fundamen Modal; db/aiot/modal-jiwa/neuron.json',
   },
   {
@@ -1917,7 +1917,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Peta Waktu',
     kategori: 'Fundamen',
-    definisi: 'Roadmap harga multi-hari berupa waypoint target, arah, dan tanggal. Analitik tujuh hari menandai zona gelap (GELAP_TIPIS, GELAP_LIAR, GELAP_DIGIRING) dan lubang data diakui terbuka; pola harian yang runtuh saat diuji ulang dijadikan alat penggiring, bukan kebenaran.',
+    definisi: 'Roadmap harga multi-hari berupa waypoint target, arah, dan tanggal. Analitik tujuh hari menandai zona gelap (GELAP_TIPIS, GELAP_LIAR, GELAP_DIGIRING) dan lubang data diakui terbuka; pola harian yang runtuh saat diuji ulang dijadikan alat penggiring, bukan kebenaran. Hari "menipu" = gerak intraday besar (range ≥4%) tapi harga pulang dekat tempat awal (body ≤30% range) — pola digiring-lalu-dilepas; n<8 dianggap sampel tipis untuk dipercaya.',
     bukti: 'tab Peta Waktu; kesaksian zona-gelap pada payload',
   },
   {
@@ -1929,7 +1929,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Dompet $1000 & Nyawa',
     kategori: 'Aksi',
-    definisi: 'Simulasi eksekusi dengan orderbook nyata, slipage, dan fee; saldo menipis otomatis disuntik (suntikan v2, v3, dan seterusnya) dan posisi ekuitas nihil dibangkitkan. Prinsipnya anti-mayat: dompet yang berhenti bermain karena takut dianggap setengah mati.',
+    definisi: 'Simulasi eksekusi dengan orderbook nyata, slipage, dan fee; saldo menipis otomatis disuntik (suntikan v2, v3, dan seterusnya) dan posisi ekuitas nihil dibangkitkan. Prinsipnya anti-mayat: dompet yang berhenti bermain karena takut dianggap setengah mati. Dana tidak benar-benar masuk pasar, namun VWAP, slippage, dampak harga-sendiri, fee taker 0,1% dan funding diukur dari orderbook Gate.io nyata saat eksekusi; tiap tutup rugi wajib analisis kesalahan, tiap top-up tercatat setoran — modal majemuk profesional dibangun dari buku yang jujur.',
     bukti: 'db/aiot/dompet.json + dompet-nyawa.json (denyut tiap 60 dtk)',
   },
   {
@@ -1953,7 +1953,7 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Pertumbuhan',
     kategori: 'Memori',
-    definisi: 'Skor kecerdasan P/G/A (penguatan, generalisasi, adaptasi) beserta kurikulum naik-derap dan genome ber-generasi. Pertumbuhan dibedakan jujur antara organik dan dipaksa: pertumbuhan dipaksa dinilai sebagai amaran, bukan prestasi. Setiap kerja meninggalkan bukti denyut.',
+    definisi: 'Skor kecerdasan P/G/A (penguatan, generalisasi, adaptasi) beserta kurikulum naik-derap dan genome ber-generasi. Pertumbuhan dibedakan jujur antara organik dan dipaksa: pertumbuhan dipaksa dinilai sebagai amaran, bukan prestasi — angka naik bukan bukti sehat, akun hidup di angka tapi sekarat di mental dilaporkan merah. Setiap kerja meninggalkan bukti denyut.',
     bukti: 'db/aiot/pertumbuhan/denyut.json + pertumbuhan_kesadaran.json',
   },
   {
@@ -2368,7 +2368,7 @@ function TabDompet({ d, onAksi, berjalan }: { d: DompetData; onAksi: () => void;
             <li key={i}>· {h}</li>
           ))}
         </ul>
-        <p className="mt-2 text-[11px] text-neutral-500">Jujur: dana tidak benar-benar masuk pasar — tapi VWAP, slippage, dampak harga-sendiri, fee taker 0.1% & funding diukur dari orderbook Gate.io yang sebenarnya pada saat eksekusi. Ini yang membuat $1000 tidak terasa kayak angin.</p>
+        <p className="mt-2 text-[11px] text-neutral-500">VWAP, slippage, dampak harga-sendiri, fee taker &amp; funding diukur dari orderbook Gate.io nyata saat eksekusi (Wiki → Dompet $1000 &amp; Nyawa)</p>
       </Kartu>
 
       {/* ==== NYAWA DOMPET — ANTI-MAYAT ==== */}
@@ -2578,7 +2578,7 @@ function TabDompet({ d, onAksi, berjalan }: { d: DompetData; onAksi: () => void;
             </table>
           </div>
         )}
-        <p className="mt-2 text-[11px] text-neutral-500">Buku ini bukan pajangan: tiap tutup rugi wajib menulis ANALISIS KESALAHAN, tiap top-up tercatat SETORAN, tiap eksekusi menyimpan VWAP/slippage/dampak/fee yang sesungguhnya diukur. Modal majemuk profesional dibangun dari buku yang jujur.</p>
+        <p className="mt-2 text-[11px] text-neutral-500">tiap tutup rugi wajib analisis kesalahan; tiap top-up tercatat setoran; tiap eksekusi menyimpan bukti nyata (Wiki → Dompet $1000 &amp; Nyawa)</p>
       </Kartu>
     </div>
   );
@@ -2665,7 +2665,7 @@ function TabPaus({ p }: { p: PausData }) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-[11px] text-neutral-500">kelas nilai: K &lt;$5rb · P $5–50rb · R $50–500rb · S &gt;$500rb — tapi neuron v2 HANYA dari cetakan kelas paus (ambang ditampilkan di baris ambang di bawah). Identitas = SIDIK PERILAKU (venue × sisi × ukuran khas × rentang jam), bukan alamat dompet — tanpa kunci on-chain nama asli tak terbaca (jujur). Paus &quot;tidur&quot; = tak terlihat &gt;48 jam; rekam jejaknya tetap disimpan. Jantung jiwa berdenyut tiap 3 menit, walau tak ada yang membuka panel.</p>
+            <p className="mt-2 text-[11px] text-neutral-500">kelas nilai K/P/R/S · identitas = sidik perilaku (venue × sisi × ukuran × jam), bukan alamat dompet (Wiki → Radar Paus)</p>
           </Kartu>
 
           {/* NALURI PREDATOR — hidung yang membau gerakan SEDANG DIBENTUK (keluhan pemilik 2026-11-26:
@@ -3074,7 +3074,7 @@ function TabPaus({ p }: { p: PausData }) {
           <JudulKecil warna="text-rose-300">sergan — paus TERPECAH (iceberg) yang dulu lolos radar</JudulKecil>
           <Badge tone={p.sergan.length ? 'merah' : 'netral'}>{p.sergan.length} pola tersidik</Badge>
         </div>
-        <p className="mb-3 text-sm text-neutral-300">Paus yang pintar memecah order jadi potongan <b>kecil seragam di bawah ambang</b> supaya tak dianggap paus — radar lama melihatnya sebagai kerumunan biasa. Kini potongan se-ukuran (0,5×–2× median) digabung per (pintu × sisi × jendela 15 menit): totalnya kelas paus → TERSIDIK sebagai satu kekuatan terpecah. Inilah cara whale &quot;masuk tanpa diketahui&quot; yang paling umum — dan sekarang tak tersembunyi lagi.</p>
+        <p className="mb-3 text-sm text-neutral-300">potongan se-ukuran (0,5×–2× median) digabung per (pintu × sisi × 15 menit) — iceberg kelas paus TERSIDIK sebagai satu kekuatan (Wiki → Radar Paus)</p>
         {p.sergan.length ? (
           <div className="overflow-x-auto rounded-lg border border-white/10">
             <table className="w-full min-w-[800px] text-left text-[11.5px]">
@@ -3415,7 +3415,7 @@ function PanelZonaGelap({ z }: { z: PetaWaktuData['zonaGelap'] }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-1 text-[10px] text-neutral-500">hari &quot;menipu&quot; = gerak intraday besar (range ≥ 4%) tapi harga pulang dekat tempat awal (body ≤ 30% range) — pola digiring-lalu-dilepas; n &lt; 8 = sampel terlalu tipis untuk percaya pola hari itu.</p>
+      <p className="mt-1 text-[10px] text-neutral-500">hari &quot;menipu&quot; = range ≥4% tapi pulang dekat tempat awal; n&lt;8 = sampel tipis (Wiki → Peta Waktu)</p>
       {/* giringan */}
       <div className={`mt-3 rounded-lg border p-2.5 ${z.giringan.vonis === 'SEDANG_DIGIRING' ? 'border-rose-400/40 bg-rose-500/5' : 'border-white/10 bg-black/30'}`}>
         <div className="flex flex-wrap items-center gap-2">
@@ -3599,7 +3599,7 @@ function TabUjianMandiri({ u, denyut }: { u: NonNullable<Payload['ujian']>; deny
           ) : <Badge tone="amber">amigdala menunggu denyut penuh pertama…</Badge>}
         </div>
         <p className="mb-3 text-sm text-neutral-300">
-          Setiap hari yang diadili kini <b>ditembak neuron mandiri</b>: amigdala membaca konteks pasar <b>AIOT/USDT</b> yang nyata (rezim EMA20/50, zona RSI, volatilitas ATR vs median, momentum 3 hari, arah BTC hari itu, rezim volume) lalu menilai kepercayaan vonis otak di konteks persis itu. Candle nyata mengadilinya: konteks tempat otak sering benar dinaikkan bobotnya, tempat otak sering meleset diturunkan — dan bila konteks terbukti berbahaya (lulus ≤45%), amigdala membunyikan <b>AMARAN</b>. Formula naik versi hanya saat bobot benar-benar berubah — tiap kenaikan tercatat beserta sebabnya.
+          amigdala menembak neuron mandiri: konteks nyata mengadili kepercayaan vonis — konteks berbahaya (lulus ≤45%) dibunyikan AMARAN (Wiki → Amigdala Arena)
         </p>
         {neuronM && (
           <div className="grid gap-3 lg:grid-cols-2">

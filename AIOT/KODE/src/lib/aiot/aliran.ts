@@ -291,6 +291,27 @@ export async function getAliranData(): Promise<AliranData> {
     'Kekuatan sejati formula: SISI KASKADE (66-71% buta di koin pelajaran) + HUKUM KASUS (banjir → arah 73-75%, n≈1200 episode) + ARAH PASCA-ALARM (82-92%).',
     'Di luar episode kaskade, arah 6 jam mikro-koin sebagian besar noise — formula menolak mengklaim bisa membaca yang tidak bisa dibaca.',
   ];
+  // DENYUT PERSISTEN OTAK ALIRAN (mandat pemilik 2026-11-27: organ yang
+  // MENGHITUNG kaskade adalah organ yang hidup — bukti kerja ditulis tiap model
+  // menjawab, meski skornya negatif atau pasarnya diam; yang diadili bus adalah
+  // bukti kerja, bukan suasana pasar. Aliran yang terhenti = penyakit, pasal 4.)
+  try {
+    const dir = '/home/z/my-project/db/aiot/aliran';
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const file = `${dir}/denyut.json`;
+    let lama: { denyutKe?: number } = {};
+    try { lama = JSON.parse(fs.readFileSync(file, 'utf8')) as { denyutKe?: number }; } catch { /* denyut pertama */ }
+    fs.writeFileSync(file, JSON.stringify({
+      at: new Date().toISOString(),
+      denyutKe: (lama.denyutKe ?? 0) + 1,
+      harga: b.c,
+      arah, pArah: Math.round(pA * 1000) / 1000,
+      korban, skorKorban: Math.round(sK * 100) / 100,
+      alarmLevel, dominan,
+      liq6j: { longUsd: Math.round(lLiq), shortUsd: Math.round(sLiq) },
+      sumber: 'getAliranData',
+    }));
+  } catch { /* denyut berikutnya menyimpan lagi */ }
   return {
     at: new Date().toISOString(),
     harga: b.c, oi: b.oi,

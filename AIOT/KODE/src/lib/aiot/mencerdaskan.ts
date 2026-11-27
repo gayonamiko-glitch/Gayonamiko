@@ -285,6 +285,35 @@ function pesanLintasan(): Pesanan[] {
   }];
 }
 
+function pesanAliran(): Pesanan[] {
+  // KESAKSIAN E13 OTAK ALIRAN (mandat pemilik 2026-11-27: "aliran yang terhenti
+  // dan tidak saling terhubung justru bisa jadi penyakit") — kaskade likuidasi
+  // masuk dewan arah dengan bobot resmi, apa pun suasananya; sisi korban
+  // diumumkan, bukan disembunyikan.
+  const a = bacaJson(`${DB}/aliran/denyut.json`);
+  if (!a) return [{ dari: 'aliran', ke: 'ketua', jenis: 'KESAKSIAN', isi: 'otak aliran belum menulis bukti denyut — kesaksian E13 menunggu payload kaskade pertama', prioritas: 'RENDAH' }];
+  const liq = rec(a.liq6j);
+  const alarmLv = str(a.alarmLevel);
+  const bahaya = alarmLv === 'EKSTREM' || alarmLv === 'AKTIF';
+  return [{
+    dari: 'aliran', ke: 'ketua', jenis: bahaya ? 'AMARAN' : 'KESAKSIAN',
+    prioritas: alarmLv === 'EKSTREM' ? 'TINGGI' : 'SEDANG',
+    isi: `KESAKSIAN E13 OTAK ALIRAN (denyut ke-${num(a.denyutKe) ?? 0}): model kaskade menjawab — sisi korban ${str(a.korban) ?? 'diam'} (skor ${num(a.skorKorban) ?? 0}), alarm ${alarmLv ?? 'bisa-diam'}, likuidasi 6j long ${num(liq?.longUsd) ?? '—'} vs short ${num(liq?.shortUsd) ?? '—'} — masuk dewan arah bobot resmi E13.`,
+  }];
+}
+
+function pesanPeta(): Pesanan[] {
+  // KESAKSIAN E14 PETA WAKTU (mandat pemilik 2026-11-27) — jalur waktu & bensin
+  // arah masuk dewan arah dengan bobot resmi; peta yang RAGU tetap bersaksi
+  // jujur, karena keputusan dua-jalur lebih jujur daripada diam.
+  const p = bacaJson(`${DB}/peta/denyut.json`);
+  if (!p) return [{ dari: 'peta', ke: 'ketua', jenis: 'KESAKSIAN', isi: 'peta waktu belum menulis bukti denyut — kesaksian E14 menunggu jalur waypoint pertama', prioritas: 'RENDAH' }];
+  return [{
+    dari: 'peta', ke: 'ketua', jenis: 'KESAKSIAN', prioritas: 'SEDANG',
+    isi: `KESAKSIAN E14 PETA WAKTU (denyut ke-${num(p.denyutKe) ?? 0}): arah dominan ${str(p.arahDominan) ?? '—'} (margin ${num(p.marginArah) ?? 0} poin, bensin naik ${num(p.bensinNaikSkor) ?? 0} vs turun ${num(p.bensinTurunSkor) ?? 0}), kecepatan ${num(p.pctPerHariNaik) ?? '—'}%/hari, ${num(p.kakiJumlah) ?? 0} kaki waypoint dibangun — masuk dewan arah bobot resmi E14.`,
+  }];
+}
+
 function pesanIngatanDanHakim(): Pesanan[] {
   const t = bacaJson(`${DB}/toko.json`);
   const out: Pesanan[] = [];
@@ -434,6 +463,8 @@ async function kumpulkanPesanan(): Promise<Pesanan[]> {
     ...pesanPaus(),
     ...pesanModalJiwa(),
     ...pesanLintasan(),
+    ...pesanAliran(),
+    ...pesanPeta(),
     ...pesanIngatanDanHakim(),
     ...pesanGuru(),
     ...pesanMandat(),
@@ -584,6 +615,8 @@ const KABEL_NYATA = [
   { dari: 'pertumbuhan', ke: 'guru', mekanisme: 'kesadaran organik vs dipaksa masuk briefing guru — pertumbuhan dipaksa dihukum, bukan dipuji' },
   { dari: 'modaljiwa', ke: 'ketua', mekanisme: 'kesaksian E11 dewan arah (arah.ts) — bobot resmi' },
   { dari: 'lintasan', ke: 'ketua', mekanisme: 'kesaksian E12 dewan arah (arah.ts) — bobot resmi' },
+  { dari: 'aliran', ke: 'ketua', mekanisme: 'kesaksian E13 kaskade likuidasi (aliran.ts) — bobot resmi; sisi korban diumumkan apa pun suasananya' },
+  { dari: 'peta', ke: 'ketua', mekanisme: 'kesaksian E14 jalur waktu & bensin arah (peta-waktu.ts) — bobot resmi; RAGU tetap bersaksi jujur' },
   { dari: 'ingatan', ke: 'pertumbuhan', mekanisme: 'pelajaran difus ke knob hidup (upgrade) + dikonsumsi kesadaran pertumbuhan (makananNeuron)' },
   { dari: 'hakim', ke: 'ingatan', mekanisme: 'toko.ingatan ditulis nyata tiap pengadilan (arena.ts)' },
   { dari: 'ujianaiot', ke: 'ingatan', mekanisme: 'pelajaran ujian ditempa (pelajaran.json + ingatan berjenjang)' },
