@@ -164,6 +164,79 @@ PY
 
 DETIK_NORMAL="${SIKLUS_DETIK:-120}"
 
+# ---- kerja dalam: organ kognitif DIPAKSA BERPIKIR & MENULIS BUKTI ----
+# (mandat 2026-11-27 v2: "pantau pelajari! gali perdalam formulakan!" —
+#  memantau saja = berdiam. Tiap denyut SATU organ dieksekusi nyata;
+#  tulis file = bukti terukur stat mtime; penolakan upgrade pun BUKTI
+#  (desain V10: penolakan tercatat duel.json + otonomi).)
+ORGAN_KERJA=(guru briefing persilangan pertumbuhan upgrade)
+FILE_KERJA=(db/elsa/guru/pemahaman.json db/elsa/briefing/terkini.json db/elsa/persilangan/bus.json db/elsa/pertumbuhan/neuron.json db/elsa/upgrade/duel.json)
+
+kerja_dalam() { # $1=detakBaru → echo "organ|http|bukti"
+  local idx=$(( $1 % 5 ))
+  local organ="${ORGAN_KERJA[$idx]}"
+  local f="${FILE_KERJA[$idx]}"
+  local m1=0 http=000 m2=0
+  [ -f "$f" ] && m1=$(stat -c %Y "$f" 2>/dev/null || echo 0)
+  case "$organ" in
+    guru)        http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/guru" 2>/dev/null || echo 000) ;;
+    briefing)    http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/briefing" 2>/dev/null || echo 000) ;;
+    persilangan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/persilangan" 2>/dev/null || echo 000) ;;
+    pertumbuhan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/pertumbuhan" 2>/dev/null || echo 000) ;;
+    upgrade)     http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 120 -X POST -H 'Content-Type: application/json' -d '{"action":"jalankanUpgrade","paksa":false}' "$URL" 2>/dev/null || echo 000) ;;
+  esac
+  m2=$(stat -c %Y "$f" 2>/dev/null || echo 0)
+  local bukti="SENYAP"
+  [ "$m2" -gt "$m1" ] && bukti="TULIS-BARU"
+  [ "$m1" = "0" ] && [ "$m2" -gt 0 ] && bukti="TULIS-PERTAMA"
+  echo "${organ}|${http}|${bukti}"
+}
+
+# ---- laporan hidup: SATU file bukti yang selalu segar (ter-push) ----
+laporan_tulis() { # $1=payload snapshot $2=detak $3=organ $4=http $5=bukti $6=sasaran $7=kategori
+  python3 - "$1" "$2" "$3" "$4" "$5" "$6" "$7" <<'PY'
+import json, sys, datetime, os
+snap, detak, organ, http, bukti, sasaran, kategori = sys.argv[1:8]
+try: d = json.load(open(snap))
+except Exception: d = {}
+w = d.get('wasiatV11') or {}
+mal = (d.get('jiwaV10') or {}).get('malas') or {}
+try:
+    gh = json.load(open('db/elsa/github/terakhir.json'))
+    umur_push = gh.get('at', '?')
+except Exception: umur_push = 'belum ada'
+now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')
+L = []
+L.append("# LAPORAN SIKLUS MANDIRI — ELSA (otomatis, tiap denyut)")
+L.append("")
+L.append(f"**Diperbarui:** {now} · **denyut ke-{detak}** · sasaran: [{kategori}] {sasaran[:120]}")
+L.append("")
+L.append("## Kerja dalam denyut ini (organ dipaksa berpikir & menulis bukti)")
+L.append(f"| organ | HTTP | bukti tulis |")
+L.append(f"|---|---|---|")
+L.append(f"| {organ} | {http} | {bukti} |")
+L.append("")
+L.append("## Kondisi arsitektur (diadili dari payload hidup)")
+L.append(f"- organ: **{mal.get('hidup','?')}/{mal.get('total','?')} hidup** · BAHAYA **{mal.get('bahaya','?')}** · MALAS **{mal.get('malas','?')}**")
+L.append(f"- wasiat: dilanggar {w.get('dilanggar','?')} · alarm total {w.get('alarmTotal','?')} · detak wasiat ke-{w.get('detakKe','?')}")
+L.append(f"- push GitHub terakhir: {umur_push} (kode/docs berubah → segera; karya mengendap >3 jam → segera; tiap 10 denyut → bukti denyut)")
+L.append("")
+L.append("## 12 denyut terakhir (riwayat jujur)")
+L.append("| denyut | at UTC | sasaran | kode | ujian | kerja | push |")
+L.append("|---|---|---|---|---|---|---|")
+rows = []
+p = 'db/elsa/mandiri/riwayat.jsonl'
+if os.path.exists(p):
+    for line in open(p, encoding='utf-8'):
+        try: rows.append(json.loads(line))
+        except Exception: pass
+for r in rows[-12:]:
+    L.append(f"| #{r.get('detakKe','?')} | {str(r.get('at',''))[:19]} | {str(r.get('sasaran',''))[:60]} | {r.get('kode','?')} | {r.get('ujian','?')} | {r.get('kerja','-')} | {r.get('push','?')} |")
+os.makedirs('db/elsa/mandiri', exist_ok=True)
+open('db/elsa/mandiri/laporan.md', 'w', encoding='utf-8').write("\n".join(L) + "\n")
+PY
+}
+
 while true; do
   # ---- 1. surat pemilik = prioritas mutlak ----
   bash scripts/mandat-cek.sh >>"$OUT" 2>&1 || true
