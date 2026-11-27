@@ -25,12 +25,17 @@
    "at": "2026-11-27T04:35:38Z",
    "tonggak": 1500,
    "dariEkuitas": 1172.17
+  },
+  {
+   "at": "2026-11-27T05:39:17Z",
+   "tonggak": 1170,
+   "dariEkuitas": 1149.95
   }
  ],
  "puncak": 1203.65,
  "puncakAt": "2026-11-27T03:52:53Z",
- "ekuitasKini": 1195.6,
- "at": "2026-11-27T05:29:44Z",
- "cuanTotalPct": 19.56,
+ "ekuitasKini": 1149.83,
+ "at": "2026-11-27T05:41:52Z",
+ "cuanTotalPct": 14.98,
  "tujuanMutlak": 100000000
 }

@@ -231,3 +231,21 @@
 {"at":"2026-11-27T05:27:38.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-27T05:28:40.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-27T05:29:00.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T05:30:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-27T05:31:16.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T05:32:32.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-27T05:33:47.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-27T05:33:47.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":"[guru-latar] mata pasar: cache file segar [guru-latar] pemahaman mandiri diperbarui: 1) PASAR ELSA   Harga $0.09654 (-6.58% 24j), EMA21 di atas EMA50 (slope +16.46%/8h), mom20…  GET /api/elsa/ujian-mandiri 200 in 10ms (compile: 2ms, render: 7ms)  GET /api/el"}}
+{"at":"2026-11-27T05:33:50.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-27T05:33:58.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-11-27T05:35:13.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T05:36:28.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-27T05:37:28.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"pesan":"daemon siklus mandiri tidak ditemukan — dihidupkan kembali (mandat 2026-11-27: selesai update lanjutkan lagi)"}}
+{"at":"2026-11-27T05:37:44.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-27T05:37:44.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":"dev.log kosong"}}
+{"at":"2026-11-27T05:37:48.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-27T05:38:11.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-11-27T05:39:17.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-27T05:40:32.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T05:41:32.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"pesan":"daemon siklus mandiri tidak ditemukan — dihidupkan kembali (mandat 2026-11-27: selesai update lanjutkan lagi)"}}
+{"at":"2026-11-27T05:41:47.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}

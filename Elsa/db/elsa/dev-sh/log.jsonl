@@ -421,3 +421,51 @@
 {"at":"2026-11-27T05:29:00.000Z","peristiwa":"MULAI","detail":{"pid":12378,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-11-27T05:29:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
 {"at":"2026-11-27T05:29:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:29:45.000Z","peristiwa":"BERHENTI","detail":{"pid":"12378","cara":"graceful"}}
+{"at":"2026-11-27T05:29:48.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 18ms (compile: 3ms, render: 15ms)  GET /api/elsa 200 in 17ms (compile: 3ms, render: 14ms)  GET /api/elsa/ujian-mandiri 200 in 53ms (compile: 46ms, render: 7ms)  POST /api/elsa 200 in 382ms (compile: 1836µs, render: 380ms)  GET /api/elsa ","restart_ke":2}}
+{"at":"2026-11-27T05:29:48.000Z","peristiwa":"MULAI","detail":{"pid":12856,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:29:49.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-11-27T05:30:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:30:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":31,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:30:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":53,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:30:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":61,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:31:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":83,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:31:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":91,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:31:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":113,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:31:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":121,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:32:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":143,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:32:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":29,"node_rss_mb":0,"uptime_detik":151,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:32:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":31,"node_rss_mb":0,"uptime_detik":173,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:32:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":31,"node_rss_mb":0,"uptime_detik":182,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:33:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":203,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:33:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":212,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:33:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":234,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:33:47.000Z","peristiwa":"BERHENTI","detail":{"pid":"12856","cara":"graceful"}}
+{"at":"2026-11-27T05:33:47.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"Harga $0.09654 (-6.58% 24j), EMA21 di atas EMA50 (slope +16.46%/8h), mom20…  GET /api/elsa/ujian-mandiri 200 in 10ms (compile: 2ms, render: 7ms)  GET /api/elsa 200 in 2.3s (compile: 4ms, render: 2.3s)  GET /api/elsa 200 in 2.3s (compile: 5ms, render: 2.3s)  ","restart_ke":1}}
+{"at":"2026-11-27T05:33:47.000Z","peristiwa":"MULAI","detail":{"pid":14699,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:33:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-27T05:34:19.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 16ms (compile: 1823µs, render: 14ms)  GET /api/elsa 200 in 17ms (compile: 1890µs, render: 16ms)  GET /api/elsa 200 in 17ms (compile: 1854µs, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1923µs, render: 14ms)  GET /api/elsa/ujian","restart_ke":2}}
+{"at":"2026-11-27T05:34:19.000Z","peristiwa":"MULAI","detail":{"pid":15007,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:34:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:34:19.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  code: 'EADDRINUSE',   errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } "}}
+{"at":"2026-11-27T05:34:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":27,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:34:35.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } [?25h "}}
+{"at":"2026-11-27T05:37:45.000Z","peristiwa":"BERHENTI","detail":{"pid":"15007","cara":"graceful"}}
+{"at":"2026-11-27T05:39:19.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  code: 'EADDRINUSE',   errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } ","restart_ke":0}}
+{"at":"2026-11-27T05:39:19.000Z","peristiwa":"MULAI","detail":{"pid":15665,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:39:35.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } [?25h ","restart_ke":0}}
+{"at":"2026-11-27T05:39:35.000Z","peristiwa":"MULAI","detail":{"pid":15749,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:39:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:39:35.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  code: 'EADDRINUSE',   errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } ","restart_ke":1}}
+{"at":"2026-11-27T05:39:35.000Z","peristiwa":"MULAI","detail":{"pid":15833,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:39:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":30,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:39:51.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } [?25h ","restart_ke":1}}
+{"at":"2026-11-27T05:39:51.000Z","peristiwa":"MULAI","detail":{"pid":15976,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:39:51.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  code: 'EADDRINUSE',   errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } ","restart_ke":2}}
+{"at":"2026-11-27T05:39:51.000Z","peristiwa":"MULAI","detail":{"pid":16048,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:40:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } [?25h ","restart_ke":2}}
+{"at":"2026-11-27T05:40:07.000Z","peristiwa":"MULAI","detail":{"pid":16189,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-27T05:40:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:40:08.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  code: 'EADDRINUSE',   errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } "}}
+{"at":"2026-11-27T05:40:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":31,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-27T05:40:23.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  errno: -98,   syscall: 'listen',   address: '::',   port: 3000 } [?25h "}}

@@ -125,13 +125,13 @@ async function denyutSiklusRuntime(): Promise<void> {
     // ---- 1. denyutkan diri: semua jantung dalam ikut menulis bukti ----
     const { kode } = await undur(URL);
 
-    // ---- 2. ujian mandiri (bukti belajar) ----
+    // ---- 2. ujian mandiri (bukti belajar) — rute pakai GET (405 kalau POST) ----
     let ujian = 0;
     if (!ramKetat) {
       try {
         const ac = new AbortController();
         const t = setTimeout(() => ac.abort(), 40_000);
-        const r = await fetch(`${URL}/ujian-mandiri`, { method: 'POST', signal: ac.signal, cache: 'no-store' });
+        const r = await fetch(`${URL}/ujian-mandiri`, { signal: ac.signal, cache: 'no-store' });
         clearTimeout(t);
         ujian = r.status;
       } catch { ujian = 0; }

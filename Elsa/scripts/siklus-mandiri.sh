@@ -38,7 +38,7 @@ flock -n 9 || exit 0
 
 ROOT="$(pwd)"
 PORT="${PORT:-3000}"
-URL="http://127.0.0.1:${PORT}/api/elsa"
+URL="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
 DIR="db/elsa/mandiri"
 DENYUT="$DIR/denyut.json"
 RIWAYAT="$DIR/riwayat.jsonl"
@@ -55,7 +55,7 @@ undur() { # $1=url $2=outfile → echo kode
   kode=000
   for i in 1 2 3; do
     h="$(mktemp)"
-    kode=$(curl -s -o "$o" -D "$h" -w '%{http_code}' --max-time 40 "$u" 2>/dev/null || echo 000)
+    kode=$(curl -s -o "$o" -D "$h" -w '%{http_code}' --max-time 90 "$u" 2>/dev/null || echo 000)
     if [ "$kode" = "429" ] || [ "$kode" = "409" ]; then
       t=$(awk 'tolower($1)=="retry-after:"{print $2}' "$h" | tr -d '\r' | head -1)
       t=${t:-5}
@@ -179,10 +179,10 @@ kerja_dalam() { # $1=detakBaru → echo "organ|http|bukti"
   local m1=0 http=000 m2=0
   [ -f "$f" ] && m1=$(stat -c %Y "$f" 2>/dev/null || echo 0)
   case "$organ" in
-    guru)        http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut","paksa":true}' "http://127.0.0.1:${PORT}/api/elsa/guru" 2>/dev/null || echo 000) ;;
-    briefing)    http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/briefing" 2>/dev/null || echo 000) ;;
-    persilangan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/persilangan" 2>/dev/null || echo 000) ;;
-    pertumbuhan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/pertumbuhan" 2>/dev/null || echo 000) ;;
+    guru)        http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut","paksa":true}' "${URL}/guru" 2>/dev/null || echo 000) ;;
+    briefing)    http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "${URL}/briefing" 2>/dev/null || echo 000) ;;
+    persilangan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "${URL}/persilangan" 2>/dev/null || echo 000) ;;
+    pertumbuhan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "${URL}/pertumbuhan" 2>/dev/null || echo 000) ;;
     upgrade)     http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 120 -X POST -H 'Content-Type: application/json' -d '{"action":"jalankanUpgrade","paksa":true}' "$URL" 2>/dev/null || echo 000)
                  sleep 12 ;; # rute upgrade fire-and-forget — duel ditulis latar; tunggu sebelum mengukur bukti
   esac
@@ -255,7 +255,7 @@ while true; do
   DETAK_BARU=$((DETAK_LAMA + 1))
 
   # ---- 3. ujian mandiri didenyutkan (hukum 6 — belajar tanpa henti) ----
-  UJIAN=$(curl -s -o /tmp/elsa-ujian-siklus.json -w '%{http_code}' --max-time 40 "http://127.0.0.1:${PORT}/api/elsa/ujian-mandiri" 2>/dev/null || echo 000)
+  UJIAN=$(curl -s -o /tmp/elsa-ujian-siklus.json -w '%{http_code}' --max-time 60 "${URL}/ujian-mandiri" 2>/dev/null || echo 000)
 
   # ---- 3.5 KERJA DALAM: organ dipaksa berpikir & menulis bukti (v2) ----
   KERJA=$(kerja_dalam "$DETAK_BARU")
