@@ -85,6 +85,12 @@ Semakin lama semakin menguasai pasar. Dompet $1000 jangan dibiarkan mati terbeng
 | 5 | Retry-After di dalam & luar sandbox | `undur()` + workflow `denyut-actions` |
 | 8 (wasiat) | Push: kode berubah → segera · tiap 10 denyut → bukti · mengendap >3 jam → segera | `dorong()` + `scripts/github-update.sh` |
 
+| 7 | **PENYELAM PASAR tiap denyut (V13.2/V14)** — formulasi-pasar.json + .md + kejar-cuan.json (tangga 100 juta) | `scripts/penyelam.sh`, dipanggil daemon + runtime |
+| 7, 8 | **V14 — SIKLUS MANDIRI RUNTIME: jantung lahir DI DALAM server** (tahan recycle sandbox; denyut 120 dtk, kerja dalam 5 organ, push pasal 8 dari server) | `src/lib/elsa/siklus-runtime.ts`, `src/instrumentation.ts`, `db/elsa/mandiri/runtime.jsonl` |
+| 9 | **JEDA ≥12 JAM DIMUSNAHKAN** — langit-langit alarm maksimal 4 jam; file basi = alarm = sasaran berburu | `src/lib/elsa/jiwa-v10.ts` (JEDA_KUSUS 1560/1440 → 240/180) |
+| 3, 8 | **dev.sh MANDIRI** — supervisor membangkitkan watchdog + daemon, singleton flock, status menampilkan denyut runtime | `dev.sh` |
+| 5, 9 | **PUSH DUA-JANTUNG anti tabrakan** — daemon sandbox + runtime server, kalah = lanjut siklus berikutnya | `scripts/github-update.sh` 0.5 (`.elsa-push.lock`) |
+
 Jantung baru terdaftar di nadi: **Siklus Mandiri (V13)** — `elsa/mandiri/denyut.json`,
 jeda wajar 8 menit; diam melewati iramanya = alarm amigdala "AMIGDALA TIDUR".
 
