@@ -40,16 +40,20 @@ status_ketat() { # adaptive optimization — kembalikan 1 bila RAM sistem > 88%
 }
 
 mulai_server() {
-  # V14.2 — anti EADDRINUSE (bukti luka 2026-11-27T07:01Z: next dev baru kena
-  # errno -98 port 3000 karena proses lama sekarat masih memegang port → 3 restart
-  # gagal → anti-loop tidur 5 mnt → server mati henti sementara). Bila port masih
-  # dipegang tapi HTTP tak hidup (proses sekarat), tunggu maks 15 dtk sampai kosong.
-  for _ in $(seq 1 15); do
+  # V14.2b — PORT-IKAT: platform boot menjalankan next dev sendiri dan bisa
+  # restart sewaktu-waktu (bukti 07:43Z: BERHENTI 9294 → dev.sh balapan →
+  # 3× EADDRINUSE → anti-loop tidur → server henti 5 mnt). Bila port dipegang
+  # server lain yang dalam 60 dtk ternyata hidup (HTTP 200), dev.sh MEMELUKNYA
+  # (mode IKAT) — tidak meluncurkan, tidak tabrakan.
+  for _ in $(seq 1 12); do
     if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then break; fi
-    KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
-    [ "$KODE_UJI" = "200" ] && break  # server lama ternyata hidup — IKAT, jangan tabrak
+    KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+    if [ "$KODE_UJI" = "200" ]; then
+      log "PORT-IKAT" "{\"alasan\":\"server lain hidup di port ${PORT} — dipeluk, tidak diluncurkan\"}"
+      return 0
+    fi
     log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses lama sekarat masih pegang port\"}"
-    sleep 1
+    sleep 5
   done
   NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev >> "$ROOT/dev.log" 2>&1 &
   echo $! > "$PIDFILE"
@@ -143,9 +147,15 @@ while true; do
       tail -n 40 "$ROOT/dev.log" > "$CRASH" 2>/dev/null
       SEBAB=$(tail -n 6 "$ROOT/dev.log" | tr '\n' ' ' | cut -c1-260)
     fi
-    # anti restart-loop: reset konter bila 10 mnt terakhir aman
+    # anti restart-loop: reset konter bila server pernah hidup sehat ≥10 mnt
+    # (bukti 07:43Z: 3 restart LEGITIM selama 40 mnt salah dihitung loop)
+    if [ "$RESTART_10MNT" -gt 0 ] && [ -n "${RESTART_TERAKHIR:-}" ] && [ $(( $(date +%s) - RESTART_TERAKHIR )) -ge 600 ]; then
+      RESTART_10MNT=0
+      log "COUNTER-RESET" "{\"alasan\":\"server hidup sehat ≥10 mnt sejak restart terakhir\"}"
+    fi
     SEKARANG=$(date +%s)
     RESTART_10MNT=$(( RESTART_10MNT + 1 ))
+    RESTART_TERAKHIR=$SEKARANG
     if [ "$RESTART_10MNT" -ge 3 ]; then
       log "RESTART-DITAHAN" "{\"alasan\":\"3 restart dalam jendela pendek — anti restart-loop\",\"sebab_terakhir\":\"$SEBAB\"}"
       echo "[dev.sh] 3 restart terlalu cepat — tidur 5 mnt (anti restart-loop), sebab terakhir: $SEBAB"
