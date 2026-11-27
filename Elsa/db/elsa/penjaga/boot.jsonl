@@ -309,3 +309,9 @@
 {"at":"2026-11-27T07:20:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-11-27T07:20:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-11-27T07:20:58.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-27T07:29:03.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-27T07:29:03.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-27T07:29:11.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-27T07:29:11.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-27T07:29:15.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-27T07:29:15.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}

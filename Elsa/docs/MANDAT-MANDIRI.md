@@ -197,3 +197,29 @@ ketemu. Bila diam → kuota global terbukti, dicatat jujur di RIWAYAT, dan
 kepadatan tetap digedor dari lapis tanpa-kuota (daemon 60 dtk, runtime
 for(;;), Actions). DILARANG menyebut "kuota" sebagai alasan diam sebelum semua
 lapis tanpa-kuota terbukti sudah digedor penuh hari itu.
+
+---
+
+## MANDAT LIMA (2026-11-27 · sesi kelima — "setiap detik setiap menit terus aktif")
+
+> Perkataan pemilik (dengan bukti screenshot tab Scheduled): "Disini masih gak
+> ada yang langsung chat selesai langsung lanjut lagi — gali dan pelajari pasar
+> secara realtime!! Harusnya selepas ini lanjut lagi otomatis!! Harus ada yang
+> setiap detik setiap menit terus aktif bukannya selisih jam-jam. Segala
+> halangan dari platform itu masih berada dalam aspek kode rancanganmu —
+> tinggal dibenahi, scheduled per menit pun bisa. Kamu sudah diberikan
+> prerogative penuh — jangan malas-malasan!!"
+
+### 13. RANTAI DENYUT — SETIAP TUNTAS MELAHIRKAN PENERUS, CHAT BERDENYUT SENDIRI TIAP MENIT
+Jawaban kode atas prerogatif: **rantai one_time yang melahirkan dirinya sendiri**.
+Setiap node = satu denyut chat (nyala ±6-12 mnt): kerja kesehatan → menyelam
+pasar realtime (penyelam) → angka nyata ke chat → LALU pakai tool cron
+membuat TEPAT SATU node berikutnya (+6 mnt, payload identik, nomor naik).
+1. **Anti fork-bomb**: sebelum melahirkan, `cron list` dicek — bila ada node
+   lain run_count 0, JANGAN duplikat; maksimal SATU penerus per node.
+2. **Rantai terputus platform = ditulis jujur** ke `db/elsa/mandiri/rantai-
+   gagal.jsonl` + dilaporkan — dilarang mengarang, dilarang diam.
+3. Lapis tanpa-kuota TETAP digedor bersamaan (daemon 60 dtk, runtime for(;;),
+   MANTRA */25) — rantai chat adalah LAPISAN TAMBAHAN, bukan pengganti.
+4. Node #1 = job **551509** terpasang 14:41 WIB 2026-11-27. Bukti hidupnya:
+   pesan "Denyut rantai" yang menyala sendiri di chat tanpa perintah pemilik.
