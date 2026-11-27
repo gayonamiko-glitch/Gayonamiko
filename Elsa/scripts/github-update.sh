@@ -17,6 +17,16 @@ fi
 #    di lokal — surat pemilik DILARANG hilang sebelum terbaca (mandat/README.md).
 bash "$(dirname "$0")/mandat-cek.sh" >> /tmp/elsa-mandat.out 2>&1 || true
 
+# 0.5) V14 — flock anti tabrakan: push sekarang bisa datang dari DUA jantung
+#      (daemon sandbox + siklus runtime V14 di dalam server). Yang kebagian
+#      kunci mendorong; yang kalah TIDAK MENUNGGU (mandat: selesai lanjut
+#      lagi) — mencoba lagi di siklus berikutnya. Limit hanyalah angin.
+exec 8>"$PWD/.elsa-push.lock"
+if ! flock -n 8; then
+  echo "(push dilewati — jantung lain sedang mendorong; siklus berikutnya lanjut)"
+  exit 0
+fi
+
 # 1) Commit di sejarah utama (lokal, struktur datar)
 git add -A
 if git diff --cached --quiet; then

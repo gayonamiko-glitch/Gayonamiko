@@ -146,5 +146,19 @@ export async function register() {
     } catch {
       /* amigdala ujian gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V14 — SIKLUS MANDIRI RUNTIME (mandat pemilik 2026-11-27 sesi kedua:
+    // "ada yang 12 jam gak boleh — semuanya harus senantiasa setiap chat
+    // selesai lanjut eksekusi mandiri lagi begitu terus tanpa Henti" ·
+    // "selesai lanjut lagi, bukan malah tunggu ABA-ABA!!"): berburu,
+    // menyelam pasar, mendorong bukti ke GitHub — dari DALAM server, tiap
+    // 120 detik, tanpa menunggu chat, tanpa menunggu ABA-ABA. Daemon bash
+    // bisa mati saat sandbox didaur ulang; proses server ini dibangkitkan
+    // platform saat boot — jadi jantung mandiri paling tahan mati tinggal di sini.
+    try {
+      const { nyalakanSiklusRuntime } = await import('./lib/elsa/siklus-runtime');
+      nyalakanSiklusRuntime();
+    } catch {
+      /* siklus runtime gagal menyala saat boot — denyut berikutnya mencoba */
+    }
   }
 }
