@@ -775,3 +775,10 @@
 {"at":"2026-11-27T23:02:47.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
 {"at":"2026-11-27T23:02:47.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa 200 in 38ms (compile: 1556µs, render: 36ms) [guru-latar] mata pasar: 22 berita dipanen — FOKUS ELSA: 18 berita ELSA langsung · 4 konteks (hanya sejauh memengaruhi ELSA) [guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI ELSA 28 Nov"}}
 {"at":"2026-11-27T23:02:47.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-11-27T23:12:50.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-27T23:13:07.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-11-27T23:14:23.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-27T23:15:38.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-27T23:16:53.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-27T23:16:53.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa/ujian-mandiri 200 in 13ms (compile: 3ms, render: 10ms)  GET /api/elsa 200 in 3.0s (compile: 4ms, render: 3.0s)  GET /api/elsa 200 in 3.0s (compile: 12ms, render: 3.0s)  POST /api/elsa 200 in 3.0s (compile: 1253µs, render: 3.0s)  GET /api/elsa 2"}}
+{"at":"2026-11-27T23:16:53.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
