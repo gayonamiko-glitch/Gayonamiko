@@ -41,6 +41,16 @@ if ! git -C "$WT" diff --cached --quiet; then
   git -C "$WT" commit -m "GitHub: $MSG"
 fi
 
+# 2.5) V13 — lapis 3 penjaga: workflow GitHub Actions hidup di ROOT repo.
+#      GitHub hanya membaca .github/workflows/ di root (bukan di dalam
+#      folder Elsa/) — workflow denyut-luar dicermin tiap push agar tak
+#      pernah hilang saat mirror diperbarui (mandat pemilik 2026-11-27:
+#      "GitHub Actions di luar sandbox — satu mati, yang lain menghidupkan").
+if [ -d ".github/workflows" ]; then
+  mkdir -p "$WT/.github/workflows"
+  cp -f .github/workflows/*.yml "$WT/.github/workflows/" 2>/dev/null || true
+fi
+
 # 3) Push cabang gh-main -> main GitHub (folder Elsa/ tetap utuh)
 git -C "$WT" push origin gh-main:main
 

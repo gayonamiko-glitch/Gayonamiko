@@ -60,5 +60,16 @@ fi
   fi
 ) > /dev/null 2>&1 &
 
+# ---------- 3. siklus mandiri V13: daemon tak pernah tidur ----------
+# mandat pemilik 2026-11-27: "selesai update, lanjutkan update lagi!!"
+# (berburu sasaran tiap siklus selesai — tanpa jeda jadwal lama; watchdog
+#  memeriksa & menghidupkan lagi — tiga lapis penjaga, lapis 1)
+if pgrep -f 'bash .*scripts/siklus-mandiri\.sh' >/dev/null 2>&1; then
+  log "SIKLUS-SKIP" "sudah hidup (pgrep) — tidak digandakan"
+else
+  nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
+  log "SIKLUS-DINYALAKAN" "daemon tak pernah tidur bangkit bersama server (V13: berburu tanpa jeda)"
+fi
+
 # ---------- selalu sukses: boot server tidak boleh terbentur ----------
 exit 0

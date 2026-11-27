@@ -135,6 +135,10 @@ export const JANTUNG: { id: string; nama: string; file: string; jeda: number; de
   { id: 'ketua', nama: 'Ketua Dewan (V12)', file: 'elsa/ketua/vonis.json', jeda: 10, detakKey: null, atKey: 'at' },
   // V12 — AGI kurikulum: snapshot P/G/A tiap segarkan (pemilik: pertumbuhan tak boleh mati)
   { id: 'agi-kurikulum', nama: 'AGI Kurikulum (V12)', file: 'elsa/pertumbuhan/agi.json', jeda: 10, detakKey: null, atKey: 'at' },
+  // V13 — siklus mandiri: daemon tak pernah tidur (mandat pemilik 2026-11-27:
+  // "selesai update, lanjutkan update lagi" — tak ada lagi jeda jadwal lama;
+  // tiap denyut = berburu satu sasaran berbukti + ujian mandiri + jaga push)
+  { id: 'mandiri', nama: 'Siklus Mandiri (V13)', file: 'elsa/mandiri/denyut.json', jeda: 8, detakKey: 'detakKe', atKey: 'atTerakhir', aksiKey: 'aksiTeks' },
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan

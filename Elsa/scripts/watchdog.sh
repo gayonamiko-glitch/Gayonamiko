@@ -27,6 +27,14 @@ baca_umur_push_jam() {
 }
 
 satu_pemeriksaan() {
+  # V13 hukum 4 — tiga lapis penjaga: lapis 1 daemon siklus mandiri
+  # ("selesai update, lanjutkan lagi"). Mati = dihidupkan LAGI —
+  # tidak ada lagi jeda; flock di dalamnya mencegah digandakan.
+  if ! pgrep -f 'bash .*scripts/siklus-mandiri\.sh' >/dev/null 2>&1; then
+    nohup bash scripts/siklus-mandiri.sh >> /tmp/elsa-siklus.out 2>&1 &
+    log "SIKLUS-DIHIDUPKAN" '{"pesan":"daemon siklus mandiri tidak ditemukan — dihidupkan kembali (mandat 2026-11-27: selesai update lanjutkan lagi)"}'
+  fi
+
   # mandat pemilik — kotak surat GitHub dicek tiap ±5 mnt (surat pemilik tak
   # boleh hilang oleh mirror sebelum terbaca; pasal 8 + mandat/README.md)
   CEK_LAST=$(cat /tmp/elsa-mandat-cek.last 2>/dev/null || echo 0)
