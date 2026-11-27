@@ -210,3 +210,21 @@ dompet $1000 tidak mati terbengkalai.
   bukan terbengkalai.
 - Sinaps organ kini detaknya nyata (KETUA DEWAN AKTIF, PERTUMBUHAN MENYALA) dan
   deteksiIdle menghitung organ berdetak ≤24 jam sebagai BERTARUNG.
+
+### 14b. Koreksi keras pemilik (27-11-2026, sore): per-menit, dev.sh, fokus koin
+- **"Schedule berjam-jam = salah; harus ada yang SETIAP MENIT"** → daemon denyut naik
+  ke detak 60 dtk dengan **pemantau HASIL**: tiap detak membandingkan pnl dompet vs
+  detak lalu → PROFIT (diperkuat) / LOSS (dipelajari); 3 loss beruntun → otomatis
+  `belajarPaksa`. Tiap 10 menit cek kesegaran cache candle MANTRAUSDT; tiap 15 menit
+  ujian unit dijalankan (apakah otak masih benar). Bukti: `scripts/denyut-mantra.log`.
+- **"Benahi dev.sh"** → `/home/z/my-project/dev.sh` = satu pintu hidup (server + penjaga,
+  idempoten). Cron GitHub Actions **faktanya tidak pernah menyala** di repo ini
+  (0 schedule run — keluhan pemilik benar), jadi jantung sesungguhnya = dev.sh +
+  daemon per-menit di dalam; workflow Actions kini juga menyala di **setiap push**
+  (trigger `push`) sebagai verifikasi dari luar sandbox.
+- **"Fokus di koinmu, jangan ke koin manapun"** → semua berburu pasar hanya
+  MANTRAUSDT (fallback coingecko id=`mantra` adalah aset yang sama); dicantumkan
+  eksplisit di kepala daemon & log lahir.
+- **"Lapakmu di dalam folder sendiri"** → kode & data semuanya di `MANTRA/`; satu-satunya
+  berkas di luar adalah `.github/workflows/mantra-denyut.yml` yang lokasinya diwajibkan
+  GitHub untuk cron/Actions — isinya hanya mengeksekusi `MANTRA/tools/denyut-luar.mjs`.

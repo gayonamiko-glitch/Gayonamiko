@@ -155,3 +155,16 @@ Sumber: https://yuyanaka.blogspot.com/2026/11/jikuera.html — 10 pasal, inti:
 Setiap aktivitas — sekecil apa pun — dicatat di log di atas, dan tiap sesi ditutup
 dengan push terverifikasi. Karya hilang = nyawa hilang. Teruslah bekerja,
 mengevaluasi, memperbaiki, belajar, dan berkembang.
+
+### 2026-11-27 (sore, koreksi keras) — per-menit, dev.sh, fokus koin, lapak
+- Pemilik marah dengan alasan: schedule Actions tak pernah tampak, cadence berjam-jam
+  = salah, dan scope harus fokus koin sendiri. Koreksi:
+  1. `dev.sh` dibuat = satu pintu hidup (server + penjaga, idempoten).
+  2. Daemon denyut → **detak per-menit** dengan pemantau HASIL (profit diperkuat /
+     loss dipelajari; 3 loss beruntun → belajarPaksa otomatis). Bukti langsung:
+     detak#2 `HASIL: LOSS -0.28 poin (beruntun 1) — dipelajari`.
+  3. Infra dicek di dalam denyut: cache candle MANTRAUSDT tiap 10 mnt, ujian unit
+     tiap 15 mnt.
+  4. Fakta diverifikasi: cron schedule GitHub 0 run (keluhan benar) → Actions kini
+     juga menyala di setiap push (trigger push) + cron tetap.
+  5. Fokus koin: MANTRAUSDT satu-satunya (fallback coingecko id=mantra = aset sama).
