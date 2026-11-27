@@ -37,6 +37,7 @@ jobs:
         run: |
           git config user.name "gayonamiko"
           git config user.email "gayonamiko-glitch@users.noreply.github.com"
+          [ -f MANTRA/db/mantra/actions-denyut.json ] || { echo "bukti tidak ditulis siklus ini (detak hidup di log) — selesai"; exit 0; }
           git add MANTRA/db/mantra/actions-denyut.json
           if git diff --cached --quiet; then
             echo "tanpa perubahan — detak hidup di log Actions, repo tetap ramping"
