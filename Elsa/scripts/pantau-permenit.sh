@@ -34,6 +34,7 @@ mkdir -p "$DB"
 
 # --- state menit lalu (harga, pnl, funding, oi) ---
 S_HARGA=""; S_PNL=""; S_FUND=""; S_OI=""
+DETAK_N=0
 
 catat() { # $1=json satu baris
   printf '%s\n' "$1" >> "$F_JSONL"
@@ -185,6 +186,17 @@ PY
 
   # state untuk menit berikut
   S_HARGA="$HARGA"; S_PNL="$PNL"; S_FUND="$FUND"; S_OI="$OI"
+
+  # ---------- 5) SINK GITHUB TIAP 5 MENIT (mandat ke-7: "di GitHub tidak ada
+  # update di folder Elsa" — folder Elsa harus hidup, HANYA di dalam Elsa/) ----------
+  DETAK_N=$(( DETAK_N + 1 ))
+  if [ $(( DETAK_N % 5 )) -eq 0 ]; then
+    (
+      exec 8>/tmp/elsa-sink.lock
+      flock -n 8 || exit 0  # sink lain/daemon sedang push — biarkan yang itu
+      bash scripts/github-update.sh "permenit sink $(date -u +%H:%M)Z — bukti folder Elsa hidup: harga ${HARGA:-?} pnl ${PNL:-?} ekuitas ${EKUITAS:-?} (${KEJADIAN%%|*})" >> /tmp/elsa-sink.out 2>&1
+    ) &
+  fi
 
   sleep 60
 done
