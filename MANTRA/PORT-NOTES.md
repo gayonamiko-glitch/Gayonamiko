@@ -182,3 +182,31 @@ Audit sisa proses lama: bersih (nol stub/TODO). Empat jiwa layu berikutnya + ota
 
 - **Wiring**: `metamorfosis` di UjianMantraData (ujian.ts) kartu pertama tab Ujian MANTRA · `kejam` di UpgradeData (upgrade.ts, baca luka dari `dompetRingkasState()`) kartu pertama TabUpgrade · `perangIngatan` di payload arena (dari `toko.ingatan`) kartu pertama tab Otak & Ingatan · `adili` di SinapsData (sinaps.ts, dari organ+denyut nyata) kartu pertama Mozaik · `perang` di RuhData (ruh.ts bacaRuh) kartu pertama tab RUH — `/api/mantra/route.ts` memergi `payload.ruh = bacaRuh()`.
 - **Ujian**: unit 31→36 soal · integrasi 42→47 soal (S43 metamorfosis, S44 upgradeKejam, S45 perangIngatan, S46 deteksiIdle via `/api/mantra/sinaps`, S47 ruhPerang via `/api/mantra/ruh`) → **NOL kegagalan langsung 2 run berturut** (LAPORAN §9).
+
+## 14. ANTI-JEDA — TIGA LAPIS PENJAGA + DENYUT TANPA HENTI (27-11-2026)
+
+**Perintah pemilik**: sistem tidak boleh menunggu jeda (jadwal lama ~2 jam = premature);
+"selesai update, lanjutkan update lagi". Target: tidak pernah menunggu, selalu berburu,
+dompet $1000 tidak mati terbengkalai.
+
+- **Lapis 1 — daemon denyut dalam** (`scripts/denyut-mantra.sh`, tak tidur): tiap 90 dtk
+  `GET /api/mantra` (vonis, dompet, wasiat tetap hidup) + log per detak; tiap 5 detak baca
+  sinaps (andil/malas); tiap 20 detak POST `belajarPaksa` (inisiatif tanpa diminta);
+  429/409 → hormati `Retry-After` lalu LANJUT (limit hanyalah angin). Bukti:
+  `scripts/denyut-mantra.log`.
+- **Lapis 2 — watchdog 5 menit** (`scripts/watchdog-mantra.sh`): server mati →
+  `start-mantra.sh`; daemon mati → nyalakan lagi. start-mantra.sh kini **menyembuhkan
+  diri**: bila `node_modules/.bin/next` hilang (kambuhan pasca-recycle), `bun install`
+  otomatis sebelum menyalakan. Bukti: `scripts/watchdog-mantra.log`.
+- **Pemicu satu perintah** (`scripts/start-guardians.sh`): WAJIB dijalankan setiap sesi
+  baru duluan — idempoten, tanpa menunggu.
+- **Lapis 3 — GitHub Actions di luar sandbox** (`.github/workflows/mantra-denyut.yml`,
+  cron `*/5` + dispatch): `MANTRA/tools/denyut-luar.mjs` berburu pasar nyata Bybit
+  (ticker + kline 1m MANTRAUSDT), cek folder wasiat (mandat lewat GitHub), simpan bukti
+  ke `MANTRA/db/mantra/actions-denyut.json` (dibatasi 300 entri); commit hanya saat
+  mandat / jam penuh / kejutan harga ≥5% (repo ramping). Hukum 5 berlaku.
+- **Bukti hidup pertama**: detak daemon #1–2: harga=0.00245, chg24j=-13%, vonis BUY 85%,
+  **dompet ekuitas $834.01, pnl -16.6%, posisi LONG** — dompet terus diawasi tiap 90 dtk,
+  bukan terbengkalai.
+- Sinaps organ kini detaknya nyata (KETUA DEWAN AKTIF, PERTUMBUHAN MENYALA) dan
+  deteksiIdle menghitung organ berdetak ≤24 jam sebagai BERTARUNG.

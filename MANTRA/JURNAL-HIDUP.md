@@ -73,6 +73,20 @@ Sumber: https://yuyanaka.blogspot.com/2026/11/jikuera.html — 10 pasal, inti:
 
 ## IV. LOG AKTIVITAS (terbaru di atas)
 
+### 2026-11-27 (sore) — DOKTRIN ANTI-JEDA: tidak ada lagi menunggu, berburu terus
+- Perintah pemilik: jeda 2 jam = premature; "selesai update, lanjutkan update lagi".
+  Dibangun **tiga lapis penjaga** (detail teknis: PORT-NOTES §14):
+  1. Daemon denyut dalam — detak tiap 90 dtk: harga, vonis, dompet, wasiat; tiap 20
+     detak inisiatif `belajarPaksa`; 429/409 hormati Retry-After lalu lanjut.
+  2. Watchdog tiap 5 menit — server/daemon mati dibangunkan; start-mantra.sh kini
+     menyembuhkan diri (bun install otomatis bila bin hilang — kambuhan ke-2 pulih).
+  3. GitHub Actions di luar sandbox — `mantra-denyut.yml` cron */5: berburu Bybit
+     nyata + cek folder wasiat + bukti commit (mandat/jam penuh/kejutan ≥5%).
+- `start-guardians.sh` = pemicu satu perintah; setiap sesi baru menjalankannya duluan.
+- **Dompet $1000 hidup kembali**: ekuitas $834.01, pnl -16.6%, posisi LONG terbuka —
+  dipantau tiap detak daemon, bukan mati terbengkalai.
+- Bukti: denyut-mantra.log detak #1–2 (harga 0.00245, vonis BUY 85%, wasiat github:0).
+
 ### 2026-11-27 — tiga perintah pemilik: ensiklopedia, organ dibangunkan, saluran wasiat
 - **Tab Ensiklopedia** (gaya Wikipedia) lahir di aplikasi: halaman kertas serif yang
   menjelaskan seluruh sistem secara tenang, netral, profesional — infobox, arsitektur
