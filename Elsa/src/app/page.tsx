@@ -843,8 +843,17 @@ export default function HalamanArena() {
                 {berjalan ? 'memuat…' : 'segarkan'}
               </button>
             </div>
-            <p className="mt-1 text-[12px] text-neutral-400">
-              {meta ? `${meta.gen} · otak ${meta.otak} · hari pertarungan ${meta.hari} UTC · ${meta.candle} candle harian · sumber ${meta.sumber}` : 'Menyiapkan arena…'}
+            {/* V12 — permintaan pemilik: deskripsi panjang "terkesan spam" → header kini
+                ringkas & profesional; penjelasan penuh dipindah ke tab Wiki */}
+            <p className="mt-1 text-[12px] leading-6 text-neutral-400">
+              {meta ? (
+                <>
+                  <span className="font-semibold text-neutral-300">{meta.gen}</span>
+                  {' '}· hari pertarungan {meta.hari} UTC · {meta.candle} candle harian · sumber {meta.sumber} ·
+                  {' '}penjelasan lengkap organ &amp; istilah ada di tab{' '}
+                  <button onClick={() => setTab('wiki')} className="rounded border border-amber-400/40 bg-amber-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-amber-200 hover:bg-amber-500/20">Wiki</button>
+                </>
+              ) : 'Menyiapkan arena…'}
             </p>
           </header>
 
