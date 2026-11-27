@@ -59,5 +59,14 @@ export async function register() {
     } catch {
       /* ruh gagal menyala saat boot — denyut berikutnya mencoba lagi */
     }
+    // V5 — CRON OTAK (perintah pemilik 27-11-2026: "didalam cron otak server
+    // lu buat tingkatin aspek kita"): tiap 60 detik otak mengadili HASIL
+    // (profit/loss) in-process, 3 loss beruntun = belajar sekarang sendiri.
+    try {
+      const { mulaiCronOtak } = await import('./lib/mantra/cron-otak');
+      mulaiCronOtak();
+    } catch {
+      /* cron otak gagal menyala saat boot — detak berikutnya mencoba lagi */
+    }
   }
 }

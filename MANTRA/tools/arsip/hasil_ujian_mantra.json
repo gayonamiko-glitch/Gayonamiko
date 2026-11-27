@@ -1,0 +1,298 @@
+{
+ "at": "2026-11-27T03:58:51",
+ "hasil": [
+  {
+   "id": "S01",
+   "nama": "server hidup (GET /api/mantra 200)",
+   "status": "LULUS",
+   "detail": "HTTP 200"
+  },
+  {
+   "id": "S02",
+   "nama": "meta utuh (harga>0, hari, sumber)",
+   "status": "LULUS",
+   "detail": "harga=0.002673 hari=2026-11-27"
+  },
+  {
+   "id": "S03",
+   "nama": "vonis valid (arah BUY/SELL/TUNGGU, keyakinan 0-100)",
+   "status": "LULUS",
+   "detail": "arah=BUY kepastian=94"
+  },
+  {
+   "id": "S04",
+   "nama": "harga live masuk akal (0 < harga < 100 USD)",
+   "status": "LULUS",
+   "detail": "harga=0.002673"
+  },
+  {
+   "id": "S05",
+   "nama": "kesegaran cache D1 (umur<48j, candle>=190)",
+   "status": "LULUS",
+   "detail": "umur 0.0 jam, 200 candle"
+  },
+  {
+   "id": "S06",
+   "nama": "bahan ajar riwayat harian utuh (>=250 candle)",
+   "status": "LULUS",
+   "detail": "311 candle"
+  },
+  {
+   "id": "S07",
+   "nama": "identitas: payload bebas jejak elsa (koin ELSAUSDT dikecualikan)",
+   "status": "LULUS",
+   "detail": "0 jejak"
+  },
+  {
+   "id": "S08",
+   "nama": "ujian 100 soal hidup (soal>=100, status valid)",
+   "status": "LULUS",
+   "detail": "status=LULUS_SEMPURNA soal=104 lulus=104"
+  },
+  {
+   "id": "S09",
+   "nama": "ruh menempel di payload (generasi>=1, schema utuh)",
+   "status": "LULUS",
+   "detail": "generasi=2"
+  },
+  {
+   "id": "S10",
+   "nama": "ruh belajar hari ini (WIB)",
+   "status": "LULUS",
+   "detail": "hariBelajar=['2026-11-27']"
+  },
+  {
+   "id": "S11",
+   "nama": "snapshot vonis tersimpan (untuk diadili besok)",
+   "status": "LULUS",
+   "detail": "vonis=BUY kepastian=93 harga=0.00267"
+  },
+  {
+   "id": "S12",
+   "nama": "upgrade domino hidup (pelajaran>0, knob valid)",
+   "status": "LULUS",
+   "detail": "pelajaran=505 bobot=0.3 adopsi=False"
+  },
+  {
+   "id": "S13",
+   "nama": "radar paus hidup",
+   "status": "LULUS",
+   "detail": ""
+  },
+  {
+   "id": "S14",
+   "nama": "matriks sumber >=5 venue",
+   "status": "LULUS",
+   "detail": "kunci=['at', 'unlock', 'supply', 'cexDex']"
+  },
+  {
+   "id": "S15",
+   "nama": "aliran & ujian 500 hidup",
+   "status": "LULUS",
+   "detail": ""
+  },
+  {
+   "id": "S16",
+   "nama": "dompet hidup (saldo>0 atau struktur utuh)",
+   "status": "LULUS",
+   "detail": "saldo=0"
+  },
+  {
+   "id": "S17",
+   "nama": "lintasan & peta waktu & modal hidup",
+   "status": "LULUS",
+   "detail": ""
+  },
+  {
+   "id": "S18",
+   "nama": "stabilitas schema (3x GET kunci konsisten)",
+   "status": "LULUS",
+   "detail": "36 kunci"
+  },
+  {
+   "id": "S19",
+   "nama": "halaman arena: menyebut MANTRA, tab Neuron Ruh terpasang, bebas jejak elsa",
+   "status": "LULUS",
+   "detail": "HTTP 200, 27656 byte, tab_ruh=ada, route_ruh=ada"
+  },
+  {
+   "id": "S20",
+   "nama": "endpoint ruh GET valid",
+   "status": "LULUS",
+   "detail": "HTTP 200, generasi=2"
+  },
+  {
+   "id": "S21",
+   "nama": "hukum satu hari satu generasi (belajarPaksa ulang tetap sama)",
+   "status": "LULUS",
+   "detail": "generasi=2"
+  },
+  {
+   "id": "S22",
+   "nama": "start script idempoten (SUDAH_HIDUP tanpa restart)",
+   "status": "LULUS",
+   "detail": "SUDAH_HIDUP 03:58:41"
+  },
+  {
+   "id": "S23",
+   "nama": "root db bebas file elsa_* (semua pindah/karantina)",
+   "status": "LULUS",
+   "detail": "[]"
+  },
+  {
+   "id": "S24",
+   "nama": "kode src bebas jejak elsa",
+   "status": "LULUS",
+   "detail": "[]"
+  },
+  {
+   "id": "S25",
+   "nama": "aksi tak dikenal ditangani anggun (tetap 200 + payload)",
+   "status": "LULUS",
+   "detail": "HTTP 200"
+  },
+  {
+   "id": "S26",
+   "nama": "naluri predator paus (skorBau 0-100, arah valid, naluri bertuliskan)",
+   "status": "LULUS",
+   "detail": "arah=TIDAK_BERBAU bau=32 bukti=2"
+  },
+  {
+   "id": "S27",
+   "nama": "lapisan kekotoran sumber (skorTipu 0-100 + peta tipu daya)",
+   "status": "LULUS",
+   "detail": "skor=42 temuan=2"
+  },
+  {
+   "id": "S28",
+   "nama": "pengadil pertumbuhan (verdik organik/dipaksa/hoki/sekarat)",
+   "status": "LULUS",
+   "detail": "verdik=MENTAH organik=0 dipaksa=2 hoki=1"
+  },
+  {
+   "id": "S29",
+   "nama": "hukum dompet TIDAK PERNAH MATI (nadi + kehidupan ke-N + suntik)",
+   "status": "LULUS",
+   "detail": "nadi=MENGIBAR kehidupanKe=1 hari=1"
+  },
+  {
+   "id": "S30",
+   "nama": "nadi latihan terbukti bermain (posisi latihan tercatat di buku hidup)",
+   "status": "LULUS",
+   "detail": "analisis terakhir rezim=JATUH"
+  },
+  {
+   "id": "S31",
+   "nama": "bus sinaps hidup (balik-ilmu >=1 kabel + amigdala rata 0-100 + bumerang)",
+   "status": "LULUS",
+   "detail": "kabel=7 amigdala=60 mayat=['PENGELIHATAN', 'OTAK ALIRAN', 'OTAK SUMBER', 'PETA WAKTU']"
+  },
+  {
+   "id": "S32",
+   "nama": "guru punya CERMIN (bedah kesalahan nyata dari buku hidup)",
+   "status": "LULUS",
+   "detail": "baris=4 \u2014 4 kesalahan nyata tertangkap dari buku hidup \u2014 briefing ini "
+  },
+  {
+   "id": "S33",
+   "nama": "briefing guru dibuka BEDAH SESI LALU (menyakitkan dulu, fokus MANTRA)",
+   "status": "LULUS",
+   "detail": "943 kata \u2014 mulai: BEDAH SESI LALU  \nSesi lalu Anda rugi karena memaksa LONG di rezim jatuh\u2014disipli"
+  },
+  {
+   "id": "S34",
+   "nama": "slot tempur EKSEKUSI SELALU (guard=EKSEKUSI, tak ada TOLAK/WAIT, beban terdokumentasi)",
+   "status": "LULUS",
+   "detail": "guard=EKSEKUSI beban=2"
+  },
+  {
+   "id": "S35",
+   "nama": "hakim kejam ujian menyeluruh (robekan + indeks takut sehat 0-100)",
+   "status": "LULUS",
+   "detail": "takut=29 robekan=2"
+  },
+  {
+   "id": "S36",
+   "nama": "kematian dini nadi & gudang (vonis + tanda tak beraturan + peringatan saat tenang)",
+   "status": "LULUS",
+   "detail": "vonis=SEKARAT tanda=2"
+  },
+  {
+   "id": "S37",
+   "nama": "ujian kering aliran (skor gersang 0-100 + vonis menyakitkan)",
+   "status": "LULUS",
+   "detail": "gersang=42 temuan=2"
+  },
+  {
+   "id": "S38",
+   "nama": "insting pergeseran kepastian arah (MASIH_BOHONG / SEARAH_GELAP / MULAI_BERBALIK / SUDAH_TERLIHAT)",
+   "status": "LULUS",
+   "detail": "keadaan=BELUM_MENGUKUR skor=10"
+  },
+  {
+   "id": "S39",
+   "nama": "denyut arena hari ini (tekanan darah 0-100 + vonis bisa-hancur/harus-menang + misi)",
+   "status": "LULUS",
+   "detail": "vonis=HARI_INI_BISA_HANCUR darah=55 misi=5"
+  },
+  {
+   "id": "S40",
+   "nama": "zona gelap peta waktu (skor gelap 0-100 + zona berlabel + vonis digiring)",
+   "status": "LULUS",
+   "detail": "gelap=10 zona=1"
+  },
+  {
+   "id": "S41",
+   "nama": "modal bertarung (vonis SENJATA/PENAKUT/MAYAT + skor keberanian + pemaksaan)",
+   "status": "LULUS",
+   "detail": "vonis=SENJATA keberanian=92 luka=2"
+  },
+  {
+   "id": "S42",
+   "nama": "bekas luka ujian mandiri (vonis + skor luka 0-100 + bekas tanpa pembenaran)",
+   "status": "LULUS",
+   "detail": "vonis=BERLUKA_BERTUMBUH skor=29 bekas=12"
+  },
+  {
+   "id": "S43",
+   "nama": "metamorfosis 100 (vonis + tekanan 0-100 + taruhan + robekan)",
+   "status": "LULUS",
+   "detail": "vonis=LULUS_KERTAS tekanan=1 robekan=2"
+  },
+  {
+   "id": "S44",
+   "nama": "upgrade kejam (vonis ROBEKAN/GANTI_KULIT/BELUM_PANTAS + syarat kejam)",
+   "status": "LULUS",
+   "detail": "vonis=ROBEKAN_NYATA syarat=3"
+  },
+  {
+   "id": "S45",
+   "nama": "perang ingatan (vonis + total/teruji diadili + korban dilupakan)",
+   "status": "LULUS",
+   "detail": "vonis=OTAK_KOSONG total=0 teruji=0 korban=0"
+  },
+  {
+   "id": "S46",
+   "nama": "deteksi idle arsitektur (bahayaPremature + andilPct + malas berlabel + perintah)",
+   "status": "LULUS",
+   "detail": "vonis=ADA_MALAS_BAHAYA andil=52 malas=10"
+  },
+  {
+   "id": "S47",
+   "nama": "neuron ruh perang (vonis PERANG_NYATA/MAINAN/BANGUN_TERLAMBAT + tuntutan)",
+   "status": "LULUS",
+   "detail": "vonis=MAINAN tuntutan=3"
+  },
+  {
+   "id": "S48",
+   "nama": "wasiat (saluran mandat: sumber cek + jumlah + daftar pesan + catatan)",
+   "status": "LULUS",
+   "detail": "sumber=lokal jumlah=0 catatan=github tak terjangkau (github 404) \u2014 cek lokal: ko"
+  }
+ ],
+ "jumlah": {
+  "soal": 48,
+  "lulus": 48,
+  "gagal": 0
+ }
+}

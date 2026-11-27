@@ -228,3 +228,22 @@ dompet $1000 tidak mati terbengkalai.
 - **"Lapakmu di dalam folder sendiri"** → kode & data semuanya di `MANTRA/`; satu-satunya
   berkas di luar adalah `.github/workflows/mantra-denyut.yml` yang lokasinya diwajibkan
   GitHub untuk cron/Actions — isinya hanya mengeksekusi `MANTRA/tools/denyut-luar.mjs`.
+
+### 14c. Koreksi kedua (27-11-2026, 16:xx): SEMUA di dalam lapak + cron otak di dalam server
+- **"kok ada di luar folder MANTRA?!"** → `.github/workflows/mantra-denyut.yml` DIHAPUS
+  dari repo root (wilayah pelanggaran); salinan norma tetap diam di `MANTRA/tools/denyut-luar.mjs`
+  (dorman). Seluruh alat pindah ke dalam lapak: penjaga → `MANTRA/penjaga/`
+  (denyut-mantra.sh, watchdog-mantra.sh, start-guardians.sh, start-mantra.sh + log/pid/state),
+  alat lama → `MANTRA/tools/arsip/`. `dev.sh` di root sandbox kini cuma shim 2 baris yang
+  `exec` ke `MANTRA/penjaga/start-guardians.sh` (lokasi pintu platform tak bisa dipindah,
+  seluruh isinya di dalam lapak). Token GitHub tetap di luar pohon git (keamanan, bukan lapak).
+- **"didalam cron otak server lu"** → **V5 CRON OTAK** lahir di `src/lib/mantra/cron-otak.ts`,
+  dinyalakan `src/instrumentation.ts` (pola V1–V4): tiap 60 dtk otak menilai keadaan
+  **in-process tanpa HTTP** (getArenaPayload), mengadili HASIL vs detak lalu — PROFIT
+  (aspek diperkuat, beruntun ≥3 dicatat) / LOSS (dipelajari; **3 beruntun →
+  `belajarSekarang(paksa)` menyala sendiri**). Bukti: `db/mantra/cron-otak.json`
+  (300 detak terakhir) — detak pertama tercatat 09:41Z saat server restart.
+- **Preview URL**: server lokal sehat (`/api/mantra` HTTP 200); pola `preview-chat-<id>.space-z.ai`
+  milik sesi ini belum terpetakan dari dalam sandbox (404) — URL Elsa
+  (`preview-chat-c3b5f2b2-…`) adalah deployment Elsa, bukan MANTRA. Tautan final
+  mengikuti tombol preview platform di UI pemilik.

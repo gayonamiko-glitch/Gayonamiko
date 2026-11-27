@@ -168,3 +168,13 @@ mengevaluasi, memperbaiki, belajar, dan berkembang.
   4. Fakta diverifikasi: cron schedule GitHub 0 run (keluhan benar) → Actions kini
      juga menyala di setiap push (trigger push) + cron tetap.
   5. Fokus koin: MANTRAUSDT satu-satunya (fallback coingecko id=mantra = aset sama).
+
+### 2026-11-27 (sore II) — lapak dibersihkan total + cron otak V5 di dalam server
+- Pemilik: "kok ada di luar folder MANTRA?! didalam cron otak server lu!"
+  1. workflow .github DIHAPUS; penjaga & alat semua masuk MANTRA (penjaga/, tools/arsip/);
+     dev.sh = shim ke MANTRA/penjaga/start-guardians.sh.
+  2. V5 CRON OTAK (cron-otak.ts + instrumentation): per-menit in-process, adili HASIL,
+     3 loss beruntun → belajarSekarang(paksa) otomatis; bukti db/mantra/cron-otak.json.
+  3. Restart penuh via pintu baru: server 200, cron-otak detak pertama 09:41Z
+     (harga 0.002449, ekuitas 834.01, vonis BUY 78%, LONG).
+- Preview: lokal 200; URL pola sesi 404 dari dalam — final via tombol preview platform.
