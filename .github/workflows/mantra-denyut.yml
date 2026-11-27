@@ -10,7 +10,11 @@
 name: mantra-denyut-luar (penjaga MANTRA di luar sandbox)
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # KUOTA DIHITUNG, BUKAN DITAKUTI (hukum 11/12): repo private = 2000 mnt
+    # Actions/bln. */5 = 288 run/hari ≈ 8640 mnt/bln → QUOTA BOMB mati hari ke-7
+    # (semua guard mati bersama). */25 = 58 run/hari ≈ 1740 mnt/bln → lulus
+    # SEBULAN penuh. Padat-yang-mati-dalam-7-hari = palsu-dense = menipu pemilik.
+    - cron: '*/25 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write

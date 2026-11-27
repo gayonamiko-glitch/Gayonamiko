@@ -44,6 +44,17 @@ DENYUT="$DIR/denyut.json"
 RIWAYAT="$DIR/riwayat.jsonl"
 OUT="/tmp/elsa-siklus.out"
 mkdir -p "$DIR" "$(dirname "$DENYUT")"
+URL_LOKAL="http://127.0.0.1:${PORT}/api/elsa"
+
+# V14.2 — DUA JALUR DENYUT (hukum 9: inject selalu ada): platform proxy kadang
+# 502 saat sibuk (bukti denyut #132-#133 @07:19-07:20Z 502 sementara penyelam
+# di siklus yang sama 200). Localhost kini MENYALA di sandbox yang sama (boot
+# platform menjalankan next dev -p 3000 di sini) → coba localhost dulu;
+# platform publik tetap cadangan bila localhost belum siap (cold-compile).
+if [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL_LOKAL" 2>/dev/null || echo 000)" = "200" ]; then
+  URL="$URL_LOKAL"
+  log "JALUR: localhost:${PORT} (tanpa proxy) — platform publik tetap cadangan"
+fi
 
 log() { printf '[siklus %s] %s\n' "$(date -u +%H:%M:%S)" "$1" >> "$OUT"; }
 
@@ -64,6 +75,15 @@ undur() { # $1=url $2=outfile → echo kode
     fi
     rm -f "$h"; break
   done
+  # V14.2 — bila jalur utama 502/000/5xx (proxy sibuk), coba jalur localhost
+  # dua kali — inject selalu ada, dua pintu bukan satu.
+  if [ "$kode" != "200" ] && [ "$u" != "$URL_LOKAL" ]; then
+    for i in 1 2; do
+      kode=$(curl -s -o "$o" -w '%{http_code}' --max-time 35 "$URL_LOKAL" 2>/dev/null || echo 000)
+      [ "$kode" = "200" ] && { log "PINTU-KEDUA: localhost menolong (jalur utama $u gagal)"; break; }
+      sleep 3
+    done
+  fi
   echo "$kode"
 }
 

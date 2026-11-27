@@ -1,1 +1,18 @@
-{"at": "2026-11-27T07:19:46.174Z", "atTerakhir": "2026-11-27T07:19:46.174Z", "detakKe": 132, "aksiTeks": "sasaran [BERBURU] gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih) · kerja dalam persilangan/SENYAP (http 502) · ujian 502 · push TIDAK · kode 502 · umur push 0.3j", "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)", "kategori": "BERBURU", "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi", "kerjaDalam": "persilangan", "kerjaHttp": "502", "kerjaBukti": "SENYAP", "kodeHttp": "502", "ujianHttp": "502", "umurPushJam": "0.3", "push": "TIDAK"}
+{
+ "at": "2026-11-27T07:23:45.544Z",
+ "atTerakhir": "2026-11-27T07:23:45.544Z",
+ "detakKe": 134,
+ "aksiTeks": "runtime #1 · sasaran [kerja-dalam] briefing · kerja TULIS-BARU (http 200) · ujian 200 · push YA-kode · kode 200 · heap 8%",
+ "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)",
+ "kategori": "BERBURU",
+ "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi",
+ "kerjaDalam": "briefing",
+ "kerjaHttp": 200,
+ "kerjaBukti": "TULIS-BARU",
+ "kodeHttp": 200,
+ "ujianHttp": 200,
+ "umurPushJam": "0.0",
+ "push": "YA-kode",
+ "sumber": "RUNTIME-V14",
+ "ramKetat": false
+}
