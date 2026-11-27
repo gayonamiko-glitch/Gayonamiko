@@ -183,7 +183,8 @@ kerja_dalam() { # $1=detakBaru → echo "organ|http|bukti"
     briefing)    http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/briefing" 2>/dev/null || echo 000) ;;
     persilangan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/persilangan" 2>/dev/null || echo 000) ;;
     pertumbuhan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/pertumbuhan" 2>/dev/null || echo 000) ;;
-    upgrade)     http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 120 -X POST -H 'Content-Type: application/json' -d '{"action":"jalankanUpgrade","paksa":false}' "$URL" 2>/dev/null || echo 000) ;;
+    upgrade)     http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 120 -X POST -H 'Content-Type: application/json' -d '{"action":"jalankanUpgrade","paksa":true}' "$URL" 2>/dev/null || echo 000)
+                 sleep 12 ;; # rute upgrade fire-and-forget — duel ditulis latar; tunggu sebelum mengukur bukti
   esac
   m2=$(stat -c %Y "$f" 2>/dev/null || echo 0)
   local bukti="SENYAP"

@@ -44,11 +44,15 @@ export async function POST(req: Request) {
     }
     if (body.action === 'jalankanUpgrade') {
       // mesin upgrade hidup — penyalanya jantung (tiap denyut); jalur darurat
-      // ini juga fire-and-forget: cek mandiri/refusi tercatat di buku otonomi
+      // ini juga fire-and-forget: cek mandiri/refusi tercatat di buku otonomi.
+      // V13: kegagalan tidak boleh mati diam (pasal 7 — diagnosis sebelum pulih):
+      // sebab ditulis ke dev.log agar organ BAHAYA tak abadi tanpa alasan.
       void (async () => {
         try {
           await jalankanUpgradePenuh(body.paksa === true);
-        } catch { /* denyut berikutnya mencoba lagi */ }
+        } catch (e) {
+          console.error('[upgrade] jalankanUpgradePenuh GAGAL:', e instanceof Error ? `${e.message} :: ${e.stack?.split('\n')[1]?.trim() ?? ''}` : e);
+        }
         invalideCachePayload();
       })();
     }

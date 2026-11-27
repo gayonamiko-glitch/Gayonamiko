@@ -37,7 +37,7 @@ import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArah
 // V9 EMPAT JIWA BARU — arena perang / zona gelap peta / modal ganas / ujian luka
 import { denyutArenaSekarang, denyutModalGanasSekarang, denyutUjianLukaSekarang, type JawaArenaData, type ModalGanasData, type UjianLukaData } from './jiwa-v9';
 // V10 EMPAT JIWA LUKA — amigdala ELSA 100 / mawas / upgrade kejam / audit malas
-import { denyutAmigdalaElsa100, denyutMawas, adiliUpgradeKejam, simpanDuelUpgrade, bacaDuelUpgrade, auditMalas, type Amigdala100Data, type MawasData, type MalasData, type DuelUpgradeTersimpan } from './jiwa-v10';
+import { denyutAmigdalaElsa100, denyutMawas, adiliUpgradeKejam, simpanDuelUpgrade, bacaDuelUpgrade, auditMalas, bacaAmigdala100, type Amigdala100Data, type MawasData, type MalasData, type DuelUpgradeTersimpan } from './jiwa-v10';
 import { bacaAmigdalaUjian } from './ujian-amigdala';
 import { bacaNeuron, tulisNeuron } from './upgrade';
 // V11 WASIAT — pesan terakhir pemilik: 10 pasal diadili bukti nyata + prinsip kelangsungan hidup

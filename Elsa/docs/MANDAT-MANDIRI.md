@@ -76,12 +76,14 @@ Semakin lama semakin menguasai pasar. Dompet $1000 jangan dibiarkan mati terbeng
 | Hukum | Mekanisme | File |
 |---|---|---|
 | 1, 2, 6 | Daemon siklus mandiri (berburu + ujian + bukti) | `scripts/siklus-mandiri.sh`, `db/elsa/mandiri/*` |
+| 1, 6 | **KERJA DALAM tiap denyut (V13.1): organ dipaksa berpikir & menulis bukti** — rotasi guru BERPIKIR → briefing DITULIS → persilangan ANTAR-KIRIMAN → pertumbuhan MENIMBANG DIRI → UPGRADE DUEL PAKSA; bukti = mtime file organ (TULIS-PERTAMA/TULIS-BARU/SENYAP jujur) | `kerja_dalam()` di `scripts/siklus-mandiri.sh` |
+| — | **Laporan hidup satu file** (kondisi arsitektur + 12 denyut terakhir) — bukti terlihat di GitHub tanpa buka chat | `db/elsa/mandiri/laporan.md` |
 | 3 | Layanan hidup tanpa sesi chat | seluruh penjaga di bawah ini |
 | 4 | Lapis 2: watchdog menghidupkan siklus | `scripts/watchdog.sh` (`SIKLUS-DIHIDUPKAN`) |
 | 4 | Lapis 3: denyut-luar di luar sandbox | `.github/workflows/denyut-actions.yml` |
 | 4 | Lapis 4: penjaga ikut bangkit saat boot | `scripts/boot-penjaga.sh` (`SIKLUS-DINYALAKAN`) |
 | 5 | Retry-After di dalam & luar sandbox | `undur()` + workflow `denyut-actions` |
-| 8 (wasiat) | Karya mengendap >3 jam diselamatkan otomatis | `dorong()` + `scripts/github-update.sh` |
+| 8 (wasiat) | Push: kode berubah → segera · tiap 10 denyut → bukti · mengendap >3 jam → segera | `dorong()` + `scripts/github-update.sh` |
 
 Jantung baru terdaftar di nadi: **Siklus Mandiri (V13)** — `elsa/mandiri/denyut.json`,
 jeda wajar 8 menit; diam melewati iramanya = alarm amigdala "AMIGDALA TIDUR".
