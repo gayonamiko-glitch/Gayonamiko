@@ -5023,6 +5023,13 @@ function Ensiklopedia() {
     ['Arena jiwa & denyut', 'Tekanan hari ini dinyatakan apa adanya, lengkap dengan misi yang harus dijalankan.'],
     ['Peta waktu & zona magnet', 'Memetakan jam-jam berat pasar dan titik tarik (magnet) harga.'],
   ];
+  // wadah label resmi — satu sumber, dipotong sesuai panjang pantas tiap wadah
+  const labelWadah: [string, string][] = [
+    ['GitHub · About', 'MANTRA — sistem riset pendukung keputusan perdagangan MANTRA/USDT berbasis arsitektur kognitif organik. Riset pribadi; bukan nasihat investasi.'],
+    ['Laman status', 'Arena keputusan MANTRA/USDT: sensorik → kognisi → memori → fundamen → aksi, diadili ujian nol-kegagalan.'],
+    ['Ensiklopedia ini', 'Penjelasan lengkap per bagian — arsitektur, mesin penilaian, pengujian, doktrin, protokol wasiat, jejak audit (bagian-bagian di bawah halaman ini).'],
+    ['Prinsip wadah', 'Label pendek di tempat sempit, penjelasan lengkap di sini — satu identitas, tanpa duplikasi yang membingungkan.'],
+  ];
   return (
     <div className="rounded-xl border border-neutral-300 bg-[#f8f6f1] text-neutral-900 shadow-sm">
       <div className="mx-auto max-w-3xl px-5 py-6 sm:px-8">
@@ -5048,6 +5055,19 @@ function Ensiklopedia() {
             </tbody>
           </table>
         </div>
+
+        <EnsiJudul>Label resmi &amp; deskripsi singkat</EnsiJudul>
+        <EnsiP>Identitas sistem disimpan dalam wadah tunggal di halaman ini. Setiap tempat lain — repositori, laman status, pesan otomatis — hanya mengutip versi yang panjangnya pantas untuk wadahnya, sehingga tidak ada penjelasan panjang yang mengganggu dan tidak ada kesan spam. Penjelasan lengkap selalu tinggal di halaman ensiklopedia ini.</EnsiP>
+        <table className="mt-3 w-full rounded-lg border border-neutral-300 bg-white text-[12px]">
+          <tbody>
+            {labelWadah.map(([k, v], i) => (
+              <tr key={k} className={i % 2 ? 'bg-neutral-50' : ''}>
+                <th className="w-[170px] border-b border-neutral-200 px-2.5 py-1.5 text-left align-top font-semibold text-neutral-800">{k}</th>
+                <td className="border-b border-neutral-200 px-2.5 py-1.5 text-neutral-700">{v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
 
         <EnsiJudul>Arsitektur kognitif</EnsiJudul>
         <EnsiP>Pengetahuan sistem disusun dalam lima lapisan organ yang saling terhubung oleh saluran berbobot. Lapisan <b>sensorik</b> membaca harga, volume, aliran dana, dan gerak pemegang besar. Lapisan <b>kognisi</b> memadukan sinyal menjadi keputusan akhir melalui dewan arah dan ketua dewan. Lapisan <b>memori</b> menyimpan pengalaman berjenjang (simbol, rezim, global) beserta pertumbuhan kemampuan. Lapisan <b>fundamen</b> mengelola modal, likuiditas, dan risiko. Lapisan <b>aksi</b> menerjemahkan keputusan menjadi rencana eksekusi.</EnsiP>

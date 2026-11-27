@@ -10,19 +10,42 @@
 //     reaksi, bukan menunggu.
 //   - PROFIT 3 beruntun dicatat sebagai penguatan aspek vonis.
 //   - bukti pelaksanaan: db/mantra/cron-otak.json (300 detak terakhir).
+//
+// DENYUT ORGAN (perintah pemilik 27-11-2026): "ada yang mati yakni
+// pertumbuhan dan dewan ketua… harusnya mereka aktif juga, jangan
+// sampai ada yang mati satu pun; aliran yang terhenti dan tidak
+// saling terhubung justru bisa jadi penyakit kelak." — maka tiap
+// detak, setiap organ yang benar-benar menghasilkan keluaran dari
+// payload (dewan, ketua, pertumbuhan, debat, aliran, sumber, peta,
+// paus, montecarlo, penglihatan, pemeta, tracker, ingatan, modal)
+// dicatat ke jurnal db/mantra/denyut-organ.json. Sinaps membaca
+// jurnal ini — amigdala tiap organ hidup dari kerja NYATA tiap
+// menit, bukan status pajangan. Jurnal di luar repo (penjaga
+// rsync mengecualikannya) agar repo tetap ramping.
 // ============================================================
 import fs from 'fs';
 import path from 'path';
 
 const FILE = path.join(process.cwd(), 'db', 'mantra', 'cron-otak.json');
+const FILE_DENYUT = path.join(process.cwd(), 'db', 'mantra', 'denyut-organ.json');
 const JEDA_MS = 60_000;
 
-type Keadaan = {
+type AnyRec = Record<string, unknown>;
+const n = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const s = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v.trim() : null);
+const r = (v: unknown): AnyRec | null => (v !== null && typeof v === 'object' && !Array.isArray(v) ? (v as AnyRec) : null);
+const a = (v: unknown): unknown[] | null => (Array.isArray(v) ? v : null);
+const fmtUsd = (v: number): string => (Math.abs(v) >= 1e9 ? `$${(v / 1e9).toFixed(2)}M` : Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(2)}jt` : `$${v.toFixed(0)}`);
+const fmtHarga = (v: number): string => `$${v < 0.1 ? v.toFixed(5) : v.toFixed(4)}`;
+
+type Keadaan = AnyRec & {
   meta?: { harga?: number; perubahan24j?: number };
   dompet?: { ekuitas?: number; pnlBersihPct?: number; posisi?: string | { arah?: string } | null };
   pilihan?: { arah?: string; keyakinan?: number };
   wasiat?: { sumber?: string; jumlah?: number };
 };
+
+type DenyutOrgan = { at: string; organ: string; jenis: string; teks: string };
 
 type Detak = {
   at: string;
@@ -52,6 +75,64 @@ function simpanBukti(detak: Detak): void {
   arr.unshift(detak);
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   fs.writeFileSync(FILE, JSON.stringify(arr.slice(0, 300), null, 1));
+}
+
+// ---- denyut organ: keluaran NYATA tiap organ dari payload detak ini ----
+// Hukum jujur: organ tanpa keluaran nyata tidak dicatat karangan —
+// entri hanya lahir kalau datanya benar-benar ada di payload.
+function denyutOrganDari(k: Keadaan): DenyutOrgan[] {
+  const at = new Date().toISOString();
+  const out: DenyutOrgan[] = [];
+  const pil = r(k.pilihan);
+  const raw = r(pil?.raw);
+  const rsi = n(raw?.rsi), atr = n(raw?.atrPct), vs = n(raw?.volSurge);
+  if (rsi !== null) out.push({ at, organ: 'penglihatan', jenis: 'LIHAT', teks: `RSI ${rsi.toFixed(1)} · ATR ${atr?.toFixed(1) ?? '—'}% · volSurge ${vs?.toFixed(2) ?? '—'}×` });
+  const kl = r(k.kl);
+  const pool = r(kl?.pool);
+  const lvl = n(pool?.level);
+  if (pool) out.push({ at, organ: 'pemeta', jenis: 'PEMETA', teks: `pool ${s(pool?.jenis) ?? '—'} ${s(pool?.side) ?? '—'} ${lvl !== null ? fmtHarga(lvl) : '—'} · sentuhan ${n(pool?.sentuhan) ?? 0}×${pool?.swept === true ? ' · TERSWEEP' : ''}` });
+  if (s(kl?.aksi)) out.push({ at, organ: 'tracker', jenis: 'KL', teks: `klVonis ${s(kl?.aksi)} — ${(s(kl?.alasan) ?? '').slice(0, 90)}` });
+  const duties = a(pil?.duties) ?? [];
+  if (duties.length) {
+    const lolos = duties.filter((d) => r(d)?.pass === true).length;
+    out.push({ at, organ: 'dewan', jenis: 'DEWAN', teks: `duty ${lolos}/${duties.length} lolos · komposit ${n(r(pil?.faktor)?.komposit)?.toFixed(2) ?? '—'} — 8 dimensi bukti diadili` });
+  }
+  if (s(pil?.arah)) out.push({ at, organ: 'ketua', jenis: 'KETUA', teks: `vonis ${s(pil?.arah)} ${n(pil?.keyakinan) ?? '—'}% · guard ${s(pil?.guard) ?? '—'} — fusi bobot dewan diputuskan` });
+  const mc = r(k.mc);
+  if (n(mc?.pTarget) !== null) out.push({ at, organ: 'montecarlo', jenis: 'MC', teks: `pTarget ${n(mc?.pTarget)?.toFixed(2)} · pStop ${n(mc?.pStop)?.toFixed(2)} · ${n(mc?.lintasan) ?? '—'}×${n(mc?.langkah) ?? '—'} lintasan GBM` });
+  const debat = r(pil?.debat);
+  const kortex = r(pil?.kortex);
+  if (n(kortex?.skor) !== null) out.push({ at, organ: 'debat', jenis: 'DEBAT', teks: `kortex ${n(kortex?.skor)}/100 · tekanan ${n(debat?.tekanan) ?? 0} — ${(s(debat?.vonis) ?? '').slice(0, 80)}` });
+  const ingat = r(k.ingatan);
+  if (n(ingat?.total) !== null) out.push({ at, organ: 'ingatan', jenis: 'INGAT', teks: `${n(ingat?.total)} baris ingatan berjenjang dibaca kini` });
+  const pert = r(k.pertumbuhan);
+  if (n(pert?.agiPct) !== null) out.push({ at, organ: 'pertumbuhan', jenis: 'TUMBUH', teks: `AGI ${n(pert?.agiPct)?.toFixed(1)}% (P/G/A ${n(pert?.P)?.toFixed(2) ?? '—'}/${n(pert?.G)?.toFixed(2) ?? '—'}/${n(pert?.A)?.toFixed(2) ?? '—'}) · rank ${s(r(pert?.rank)?.name) ?? '—'} · kurikulum: ${s(r(a(pert?.kurikulum)?.[0])?.label) ?? '—'}` });
+  const modal = r(k.modal);
+  const oi = n(r(modal?.sensus)?.totalOiUsd);
+  if (s(modal?.vonis)) out.push({ at, organ: 'modal', jenis: 'MODAL', teks: `vonis modal ${s(modal?.vonis)} skor ${n(modal?.skor) ?? '—'}${oi !== null ? ` · OI ${fmtUsd(oi)}` : ''}` });
+  const aliran = r(k.aliran);
+  const vAl = r(aliran?.vonis);
+  if (n(vAl?.skorKorban) !== null) out.push({ at, organ: 'aliran', jenis: 'ALIRAN', teks: `korban ${s(vAl?.korban) ?? '—'} skor ${n(vAl?.skorKorban)} · alarm ${s(vAl?.alarmLevel) ?? '—'} · bias ${s(vAl?.arah) ?? '—'}` });
+  const sumber = r(k.sumber);
+  if (n(sumber?.sumberHidup) !== null) out.push({ at, organ: 'sumber', jenis: 'SUMBER', teks: `${n(sumber?.sumberHidup)} sumber hidup · ${n(sumber?.sumberTerkunci) ?? 0} terkunci · unlock ${n(r(r(sumber?.unlock)?.berikutnya)?.hariDariSekarang) ?? '—'} hari` });
+  const paus = r(k.paus);
+  const jiwa = r(paus?.jiwa);
+  if (paus) out.push({ at, organ: 'paus', jenis: 'PAUS', teks: `${n(r(paus?.jejak)?.cetakanPausJumlah) ?? 0} cetakan · ${a(jiwa?.neurons)?.length ?? 0} neuron · ${a(jiwa?.duelAktif)?.length ?? 0} duel aktif` });
+  const peta = r(k.petaWaktu);
+  if (s(peta?.arahDominan)) out.push({ at, organ: 'peta', jenis: 'PETA', teks: `arah ${s(peta?.arahDominan)} margin ${n(peta?.marginArah) ?? '—'}% · ${a(peta?.kaki)?.length ?? 0} waypoint` });
+  return out;
+}
+
+function simpanDenyutOrgan(items: DenyutOrgan[]): void {
+  if (!items.length) return;
+  let jurnal: DenyutOrgan[] = [];
+  try {
+    const mentah = JSON.parse(fs.readFileSync(FILE_DENYUT, 'utf8'));
+    if (Array.isArray(mentah)) jurnal = mentah as DenyutOrgan[];
+  } catch { /* jurnal pertama */ }
+  jurnal.unshift(...items);
+  fs.mkdirSync(path.dirname(FILE_DENYUT), { recursive: true });
+  fs.writeFileSync(FILE_DENYUT, JSON.stringify(jurnal.slice(0, 3000), null, 1));
 }
 
 export async function cronOtakTick(): Promise<Detak> {
@@ -99,6 +180,8 @@ export async function cronOtakTick(): Promise<Detak> {
     aksi,
   };
   try { simpanBukti(detak); } catch { /* disk penuh — detak berikutnya */ }
+  // denyut organ: setiap organ yang bekerja pada detak ini mengalir ke jurnal
+  try { simpanDenyutOrgan(denyutOrganDari(k)); } catch { /* disk penuh — detak berikutnya */ }
   return detak;
 }
 

@@ -11,6 +11,7 @@ LOG=/home/z/my-project/gayonamiko/MANTRA/penjaga/watchdog-mantra.log
 KLON=/home/z/my-project/gayonamiko/REPO-GLITCH
 rsync -a --delete --exclude node_modules --exclude .next --exclude .git \
   --exclude 'penjaga/*.log' --exclude 'penjaga/*.pid' --exclude 'penjaga/*.state' --exclude 'penjaga/dev.log' \
+  --exclude 'db/mantra/denyut-organ.json' \
   /home/z/my-project/gayonamiko/MANTRA/ "$KLON/MANTRA/" 2>/dev/null || true
 cd "$KLON" || exit 0
 git config core.fileMode false
