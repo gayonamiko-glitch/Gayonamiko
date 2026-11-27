@@ -42,5 +42,6 @@ jobs:
             echo "tanpa perubahan — detak hidup di log Actions, repo tetap ramping"
           else
             git commit -m "mantra-denyut: bukti berburu $(date -u '+%F %T') — wasiat & pasar diperiksa"
+            git pull --rebase origin main   # siklus paralel bergerak terus — selaraskan dulu, jangan mundur
             git push
           fi
