@@ -179,7 +179,7 @@ kerja_dalam() { # $1=detakBaru → echo "organ|http|bukti"
   local m1=0 http=000 m2=0
   [ -f "$f" ] && m1=$(stat -c %Y "$f" 2>/dev/null || echo 0)
   case "$organ" in
-    guru)        http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/guru" 2>/dev/null || echo 000) ;;
+    guru)        http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut","paksa":true}' "http://127.0.0.1:${PORT}/api/elsa/guru" 2>/dev/null || echo 000) ;;
     briefing)    http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/briefing" 2>/dev/null || echo 000) ;;
     persilangan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/persilangan" 2>/dev/null || echo 000) ;;
     pertumbuhan) http=$(curl -s -o /tmp/kerja-dalam.json -w '%{http_code}' --max-time 60  -X POST -H 'Content-Type: application/json' -d '{"action":"denyut"}' "http://127.0.0.1:${PORT}/api/elsa/pertumbuhan" 2>/dev/null || echo 000) ;;
