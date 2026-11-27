@@ -1,5 +1,25 @@
 # MANTRA — Sistem Pengambilan Keputusan Perdagangan MANTRA/USDT
 
+
+<!-- STATUS-AWAL -->
+## 🔥 Status Hidup — diperbarui penjaga (kemandirian penuh, tanpa preview)
+
+**Terakhir segar: 27-11-2026 20:22 WIB · sumber kebenaran: bukti di repo ini sendiri.**
+
+| | |
+| --- | --- |
+| **Koin fokus** | MANTRAUSDT (satu-satunya) |
+| **Cron otak** | per-menit, in-process server — 125 detak tercatat (`db/mantra/cron-otak.json`) |
+| **Harga** | 0.002376 (24j -3.06%) |
+| **Ekuitas** | $802.88 · PnL bersih -19.71% |
+| **Vonis terakhir** | BUY 80% · posisi LONG |
+| **Hasil terakhir** | — — beruntun L0/P0 |
+| **Aksi otak** | pantau — 3 loss beruntun = belajar paksa otomatis |
+| **Server** | HIDUP · penjaga patroli 5 mnt · bukti didorong tiap ±15 mnt |
+| **Laman status** | `laman-status/index.html` (membaca bukti dari repo — siap Pages bila paket naik) |
+
+<!-- STATUS-AKHIR -->
+
 **MANTRA** adalah sistem pendukung keputusan perdagangan untuk satu pasangan mata uang kripto, MANTRA/USDT di bursa Bybit. Sistem menggabungkan pembacaan data pasar hidup, arsitektur kognitif bertingkat, dan pengujian berjalan maju (*walk-forward*) atas riwayat pasar nyata. Kaidah keputusannya biner: membeli atau menjual — menunda dan menunggu diperlakukan sebagai risiko, bukan strategi.
 
 Folder ini (`MANTRA/`) adalah lahan tunggal proyek: seluruh kode, data riwayat, hasil ujian, dan dokumentasi tersimpan di sini. Dua folder lain di repositori (`AIOT/`, `Elsa/`) bukan bagian dari proyek ini.
