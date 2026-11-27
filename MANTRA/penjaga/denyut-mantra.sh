@@ -75,7 +75,7 @@ PYEOF
   echo "$PESAN" >> "$LOG"
   # --- cek infrastruktur: kesegaran cache candle koin fokus ---
   if [ $((detak % 10)) -eq 0 ]; then
-    CACHE=/home/z/my-project/gayonamiko/MANTRA/db/mantra_cache_MANTRAUSDT_60_96.json
+    CACHE=/home/z/my-project/db/mantra_cache_MANTRAUSDT_60_96.json
     if [ -f "$CACHE" ]; then
       UMUR=$(( ( $(date +%s) - $(stat -c %Y "$CACHE") ) / 60 ))
       echo "[$T] detak#$detak infra: cache MANTRAUSDT umur ${UMUR} mnt $( [ $UMUR -le 15 ] && echo 'SEHAT' || echo 'BASI — sumber garam perlu dicek' )" >> "$LOG"
