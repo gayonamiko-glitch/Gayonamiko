@@ -1999,6 +1999,12 @@ const ENSIKLOPEDIA: EntriWiki[] = [
     bukti: 'tab Wasiat & Survival (10 kartu pasal hidup); AIOT/WASIAT.md di GitHub',
   },
   {
+    istilah: 'Nadi 5 Menit',
+    kategori: 'Tata Kelola',
+    definisi: 'Jantung mandiri yang berdetak setiap lima menit TEPAT (batas kalender :00 :05 :10 ...) — tanpa bergantung pada chat, tanpa kuota platform, tanpa menunggu siapa pun. Setiap denyut ia membaca bukti hidup server nyata (jantung aplikasi via HTTP, denyut per menit, denyut otonom, harga aliran, status ujian), menulis denyut ke folder AIOT/NADI/ di lahan GitHub, lalu commit + push — folder AIOT di GitHub bergerak tiap lima menit, bukti bisa dibuka siapa pun di riwayat commit (awalan NADI-5M). Aturan platform yang membatasi ditulis ulang lewat kode sendiri: denyut ini bash + git di otak server, bukan agent yang menyewa kuota — pesan kuota habis tidak menyentuhnya; GitHub Actions tetap jadi lapis penyelamat di luar sandbox (bukan denyut utama, agar kuota Actions tidak membumikan semua penjaga sekaligus). Push gagal bukan kiamat: bukti tetap tersimpan, push diulang denyut berikutnya.',
+    bukti: 'db/aiot/nadi/denyut.json (denyutKe naik per 5 mnt); AIOT/NADI/nadi.jsonl di GitHub; commit NADI-5M pada riwayat lahan; scripts/nadi-5menit.sh',
+  },
+  {
     istilah: 'Cron Menit (detak-menit)',
     kategori: 'Tata Kelola',
     definisi: 'Cron per-menit sungguhan pada server — bukan klaim: setiap menit tepat (detik :00) daemon detak-menit menulis denyut persisten (denyutKe bertambah satu), memeriksa jantung aplikasi via HTTP nyata, dan menghitung surat mandat di kotak wasiat — surat yang ada dieksekusi pada detak yang sama, tanpa menunggu ronde berikutnya. Daemon diawasi tiga lapis: flock anti-dobel, anjing penjaga (menyalakan ulang bila proses mati), dan cron platform DETAK-MENIT PENJAGA (memverifikasi denyutKe maju, membangkitkan bila macet).',

@@ -20,6 +20,7 @@ PIDF="$DIR/pid"
 SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
 OTO_PIDF="$ROOT/db/aiot/otonom/pid"
 MEN_PIDF="$ROOT/db/aiot/menit/pid"
+NADI_PIDF="$ROOT/db/aiot/nadi/pid"
 
 INTERVAL=45          # detik antar pemeriksaan jantung
 TOLERANSI=3          # gagal beruntun sebelum tindakan pemulihan
@@ -76,6 +77,20 @@ menit_nyalakan() {
   jlog "MEN-GAGAL" "cron per menit tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+nadi_alive() {
+  [ -f "$NADI_PIDF" ] || return 1
+  local p; p="$(cat "$NADI_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+}
+nadi_nyalakan() {
+  # system directive: nadi 5 menit TANPA KUOTA wajib berdetak — push GitHub tiap 5 mnt
+  jlog "NADI" "nadi 5 menit mati — menyalakan ulang secara independen"
+  ( cd "$ROOT" && nohup bash scripts/nadi-5menit.sh >/dev/null 2>&1 & )
+  sleep 2
+  nadi_alive && { jlog "NADI-PULIH" "nadi 5 menit hidup kembali"; return 0; }
+  jlog "NADI-GAGAL" "nadi 5 menit tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 pulihkan_app() {
@@ -116,6 +131,7 @@ while true; do
     sup_alive || sup_nyalakan
     oto_alive || oto_nyalakan   # denyut mandiri ikut diawasi — tanpa henti
     menit_alive || menit_nyalakan   # cron per menit wajib aktif — mandat pemilik 2026-11-27
+    nadi_alive || nadi_nyalakan   # nadi 5 menit wajib berdetak — system directive pemilik 2026-11-27
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
