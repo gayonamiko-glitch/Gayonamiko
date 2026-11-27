@@ -1,5 +1,21 @@
 [
  {
+  "at": "2026-11-27T13:22:25.420Z",
+  "harga": 0.002376,
+  "chg24j": -3.06,
+  "ekuitas": 802.88,
+  "pnl": -19.71,
+  "delta": null,
+  "hasil": "—",
+  "beruntun": {
+   "loss": 0,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 80%",
+  "aksi": "pantau"
+ },
+ {
   "at": "2026-11-27T11:43:57.443Z",
   "harga": 0.002434,
   "chg24j": -3.91,

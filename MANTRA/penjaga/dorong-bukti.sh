@@ -14,6 +14,8 @@ rsync -a --delete --exclude node_modules --exclude .next --exclude .git \
   /home/z/my-project/gayonamiko/MANTRA/ "$KLON/MANTRA/" 2>/dev/null || true
 cd "$KLON" || exit 0
 git config core.fileMode false
+# status hidup di README diperbarui sebelum didorong (halaman depan lapak)
+bash /home/z/my-project/gayonamiko/MANTRA/penjaga/perbarui-readme.sh >> "$LOG" 2>&1 || true
 git add MANTRA/db/mantra/cron-otak.json MANTRA/db/mantra/otonomi.json MANTRA/db/mantra/ruh MANTRA/db/mantra/riwayat_jam.json MANTRA/db/mantra/sumber_denyut.json MANTRA/laman-status 2>/dev/null || true
 git add -A MANTRA 2>/dev/null || true
 if ! git diff --cached --quiet; then
