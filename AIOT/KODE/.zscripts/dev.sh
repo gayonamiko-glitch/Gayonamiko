@@ -167,6 +167,9 @@ nyalakan_penjaga() {
 }
 nyalakan_penjaga "dev-survival.sh" "db/aiot/dev-sh/pid" "penjaga jiwa"
 nyalakan_penjaga "watchdog.sh" "db/aiot/watchdog/pid" "anjing penjaga"
+# mandat pemilik 2026-11-27 "mandiri tanpa henti": denyut otonom 120dtk ikut
+# dibangkitkan saat boot — jantung pengembangan mandiri, bukan hanya penjaga
+nyalakan_penjaga "denyut-otonom.sh" "db/aiot/otonom/pid" "denyut otonom"
 
 echo "Next.js dev server is running in background (PID: $DEV_PID)."
 echo "Use 'kill $DEV_PID' to stop it."
