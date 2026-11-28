@@ -10,6 +10,10 @@
 #   3. cek jantung aplikasi via HTTP nyata (bukan karangan)
 #   4. hitung surat mandat di kotak WASIAT — surat ada =
 #      cek-mandat.sh dieksekusi DETAK INI (pasal NEVER WAIT)
+#   5. BELAJAR (amanat 2026-11-28): tiap denyut otak MENELAAH
+#      pasar + dompet (PnL sungguhan, hipotesis lompatan harga,
+#      konteks LSR/funding/OI) — bukan cuma berdenyut.
+#      GitHub gudang salinan; berpikir terjadi di sini, di server.
 # Satu instance (flock). Diawasi dua lapis:
 #   - anjing penjaga (watchdog.sh, tiap 45 dtk) menyalakan ulang
 #   - cron platform DETAK-MENIT PENJAGA memverifikasi denyutKe
@@ -70,6 +74,10 @@ tick() {
     timeout 240 bash "$ROOT/scripts/cek-mandat.sh" >> "$DIR/mandat.log" 2>&1 || true
     printf '{"at":"%s","jenis":"DETAK-MENIT-MANDAT","pesan":"surat mandat ditemukan di kotak wasiat - dieksekusi pada detak menit ini"}\n' "$at" >> "$BUKTI"
   fi
+
+  # BELAJAR MENIT — tiap denyut menelaah pasar + dompet (amanat 2026-11-28:
+  # "jadikan agent untuk menempa diri, menelaah, mengobservasi, jangan berdiam")
+  timeout 30 bash "$ROOT/scripts/belajar-menit.sh" "$DENYUT_KE" >> "$DIR/belajar.log" 2>&1 || true
 
   # tiap 10 denyut: satu baris bukti ke buku cron global (anti-spam, tetap terbaca)
   if [ $((DENYUT_KE % 10)) -eq 0 ]; then
