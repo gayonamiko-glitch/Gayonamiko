@@ -2603,3 +2603,13 @@
 {"at":"2026-11-28T00:47:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":273,"mode":"dev.sh"}}
 {"at":"2026-11-28T00:47:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":303,"mode":"dev.sh"}}
 {"at":"2026-11-28T00:48:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":334,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:48:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":364,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:49:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":394,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:49:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":424,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:50:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":454,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:50:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":484,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:51:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":515,"mode":"dev.sh"}}
+{"at":"2026-11-28T00:51:29.000Z","peristiwa":"BERHENTI","detail":{"pid":"26441","cara":"graceful"}}
+{"at":"2026-11-28T00:51:30.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 21ms (compile: 7ms, render: 14ms)  GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)  GET /api/elsa 200 in 17ms (compile: 3ms, render: 15ms)  GET /api/elsa/ujian-mandiri 200 in 12ms (compile: 1755µs, render: 11ms)  POST /api/elsa 20","restart_ke":2}}
+{"at":"2026-11-28T00:51:30.000Z","peristiwa":"MULAI","detail":{"pid":29399,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-28T00:51:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}

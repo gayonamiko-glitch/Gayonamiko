@@ -149,12 +149,14 @@ try:
   if arah not in ('LONG','SHORT'):
     print('TIDAK','','','',''); raise SystemExit
   qty=float(p.get('qty',0) or 0); entry=float(p.get('entryVwap',0) or 0)
-  mark=float(sys.argv[1]); saldo=float(d.get('saldo',0) or 0)
+  mark=float(sys.argv[1])
+  kur=d.get('kurva') or []
+  dasar=float(kur[-1].get('ekuitas',0) or 0) if kur else float(d.get('saldo',0) or 0)
   if qty<=0 or entry<=0:
     print('TIDAK','','','',''); raise SystemExit
   tanda=1 if arah=='LONG' else -1
   pnl=(mark-entry)*qty*tanda; notional=entry*qty
-  print('YA',arah,round(pnl,2),round(pnl/notional*100,2),round(saldo+pnl,2))
+  print('YA',arah,round(pnl,2),round(pnl/notional*100,2),round(dasar+pnl,2))
 except Exception:
   print('TIDAK','','','','')
 PYF
