@@ -4661,3 +4661,14 @@
 {"at":"2026-11-28T19:41:19.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-11-28T19:41:54.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-11-28T19:42:16.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T19:42:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T19:43:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T19:43:06.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 41ms (compile: 2ms, render: 38ms)  POST /api/elsa/guru 200 in 16.7s (compile: 1534µs, render: 16.7s)  GET /api/elsa 200 in 16ms (compile: 3ms, render: 13ms)  GET /api/elsa 200 in 16ms (compile: 1501µs, render: 14ms)  GET /","restart_ke":2}}
+{"at":"2026-11-28T19:43:36.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T19:44:11.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T19:44:46.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T19:44:50.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-11-28T19:45:09.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T19:45:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":33,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T19:45:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":34,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T19:45:53.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 19ms (compile: 4ms, render: 15ms)  GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)  GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)  GET /api/elsa/ujian-mandiri 200 in "}}
