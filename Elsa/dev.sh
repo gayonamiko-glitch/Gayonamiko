@@ -55,6 +55,15 @@ mulai_server() {
     log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses lama sekarat masih pegang port\"}"
     sleep 5
   done
+  # V17.1 — port masih dipegang SETELAH 60 dtk tanpa sekali pun balas 200:
+  # pemegang port adalah MAYAT (server beku). Mengulang launch = EADDRINUSE
+  # balapan tanpa akhir. Mandat tujuh: "merecah pun gak masalah" — pukul
+  # pemegang port, luncurkan otak baru.
+  if ss -tln 2>/dev/null | grep -q ":${PORT} "; then
+    log "PORT-MAYAT-DIPEUKUL" "{\"port\":${PORT},\"alasan\":\"pemegang port tidak pernah balas 200 dalam 60 dtk — dibunuh agar otak hidup lagi\"}"
+    fuser -k "${PORT}/tcp" 2>/dev/null || pkill -KILL -f 'next-server' 2>/dev/null || true
+    sleep 3
+  fi
   NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev >> "$ROOT/dev.log" 2>&1 &
   echo $! > "$PIDFILE"
   log "MULAI" "{\"pid\":$(cat "$PIDFILE"),\"heap_cap_mb\":${HEAP_MB},\"port\":${PORT}}"
@@ -141,9 +150,10 @@ while true; do
   fi
   # V16 — PANTAU PER-MENIT (mandat pemilik 2026-11-27 ke-enam: "harus ada yang
   # setiap menit untuk pasar — pantau, pelajari, hasilnya loss atau apa").
-  # Mata pasar ELSA/USDT 60 dtk, tanpa kuota, mati = dibangkitkan di sini.
-  if ! pgrep -f 'bash .*scripts/pantau-permenit\.sh' >/dev/null 2>&1; then
-    (setsid nohup bash "$ROOT/scripts/pantau-permenit.sh" >> /tmp/elsa-permenit.out 2>&1 &)
+  # V17.1 — lewat PEMBUNGKUS (permenit-supervisor): mata mati 3 dtk = hidup lagi,
+  # sehingga supervisor tidur anti-loop pun tidak meninggalkan mata buta.
+  if ! pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1; then
+    (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" >> /tmp/elsa-permenit.out 2>&1 &)
     log "PERMENIT-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"mata per-menit tidak ditemukan\"}"
   fi
 
@@ -166,7 +176,14 @@ while true; do
     if [ "$RESTART_10MNT" -ge 3 ]; then
       log "RESTART-DITAHAN" "{\"alasan\":\"3 restart dalam jendela pendek — anti restart-loop\",\"sebab_terakhir\":\"$SEBAB\"}"
       echo "[dev.sh] 3 restart terlalu cepat — tidur 5 mnt (anti restart-loop), sebab terakhir: $SEBAB"
-      sleep 300
+      # V17.1 — selagi menahan restart server, PENJAGA TETAP DIJAGA tiap 30 dtk
+      # (dulu sleep 300 buta: mata per-menit bisa buta 5 menit penuh)
+      for _tahan in 1 2 3 4 5 6 7 8 9 10; do
+        pgrep -f 'scripts/watchdog\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/watchdog.sh" >> /tmp/elsa-watchdog.out 2>&1 &
+        pgrep -f 'scripts/siklus-mandiri\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
+        pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1 || (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" >> /tmp/elsa-permenit.out 2>&1 &)
+        sleep 30
+      done
       RESTART_10MNT=0
     fi
     log "PULIHKAN" "{\"sebab\":\"$SEBAB\",\"restart_ke\":${RESTART_10MNT}}"

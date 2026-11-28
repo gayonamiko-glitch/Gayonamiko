@@ -114,13 +114,15 @@ except Exception: print("BIAS-BAJA",0)
 ' 2>/dev/null)"
   fi
 
-  # ---------- 2) POSISI: localhost /api/elsa (hukum 5: 000/5xx = angin, coba 2x) ----------
+  # ---------- 2) POSISI: localhost /api/elsa (hukum 5) ----------
+  # V17.1 — maksimal 2×20 dtk: server beku tidak boleh memperlambat mata;
+  # kegagalan HTTP → dompet dibaca LANGSUNG dari file (bukti menit tetap ada).
   KODE_LOKAL="000"
   for _coba in 1 2; do
-    KODE_LOKAL=$(curl -s -o /tmp/permenit-elsa.json -w '%{http_code}' --max-time 90 "$URL_LOKAL" 2>/dev/null)
+    KODE_LOKAL=$(curl -s -o /tmp/permenit-elsa.json -w '%{http_code}' --max-time 20 "$URL_LOKAL" 2>/dev/null)
     KODE_LOKAL=${KODE_LOKAL:-000}
     [ "$KODE_LOKAL" = "200" ] && break
-    sleep 5
+    sleep 3
   done
   if [ "$KODE_LOKAL" = "200" ]; then
     read -r ADA ARAH PNL ROE EKUITAS HLOKAL <<< "$(python3 -c '
@@ -135,6 +137,28 @@ except Exception: print("TIDAK","","","","","")
 ' 2>/dev/null)"
     # harga cadangan dari dompet.mark bila Bybit publik terganggu
     [ -z "$HARGA" ] && [ -n "$HLOKAL" ] && HARGA="$HLOKAL"
+  fi
+  # V17.1 — SERVER BISU/BEKU: PnL tetap dihitung dari FILE dompet.json (saldo +
+  # posisi) dan mark Bybit — mata tidak boleh buta hanya karena otak tersendat.
+  if [ "$KODE_LOKAL" != "200" ] && [ -n "$HARGA" ]; then
+    read -r ADA ARAH PNL ROE EKUITAS <<< "$(python3 - "$HARGA" <<'PYF'
+import json,sys
+try:
+  d=json.load(open('db/elsa/dompet.json')); p=d.get('posisi',{}) or {}
+  arah=(str(p.get('arah') or '')).upper()
+  if arah not in ('LONG','SHORT'):
+    print('TIDAK','','','',''); raise SystemExit
+  qty=float(p.get('qty',0) or 0); entry=float(p.get('entryVwap',0) or 0)
+  mark=float(sys.argv[1]); saldo=float(d.get('saldo',0) or 0)
+  if qty<=0 or entry<=0:
+    print('TIDAK','','','',''); raise SystemExit
+  tanda=1 if arah=='LONG' else -1
+  pnl=(mark-entry)*qty*tanda; notional=entry*qty
+  print('YA',arah,round(pnl,2),round(pnl/notional*100,2),round(saldo+pnl,2))
+except Exception:
+  print('TIDAK','','','','')
+PYF
+)"
   fi
 
   # ---------- 3) PEMBELAJARAN: bandingkan dengan menit lalu ----------
@@ -176,14 +200,22 @@ except Exception: print("TIDAK","","","","","")
   TAGS=$(echo "$TAGS" | xargs); [ -z "$TAGS" ] && TAGS="TENANG"
 
   # V17 — tonggak tangga cuan (target mutlak $100.000.000, mandat tujuh)
+  # sumber utama: formulasi-pasar.json tanggaCuan (penyelam); cadangan cuanTotalPct: kejar-cuan.json (runtime)
   TONGGAK=""; KE_TONGGAK=""; CUAN_PCT=""
   read -r TONGGAK KE_TONGGAK CUAN_PCT <<< "$(python3 -c "
 import json
 try:
-  d=json.load(open('db/elsa/mandiri/kejar-cuan.json'))
+  d=json.load(open('db/elsa/mandiri/formulasi-pasar.json')).get('tanggaCuan',{}) or {}
   print(d.get('tonggakBerikut',''), d.get('persenKeTonggak',''), d.get('cuanTotalPct',''))
 except Exception: print('','','')
 " 2>/dev/null)"
+  if [ -z "$CUAN_PCT" ]; then
+    CUAN_PCT=$(python3 -c "
+import json
+try: print(json.load(open('db/elsa/mandiri/kejar-cuan.json')).get('cuanTotalPct',''))
+except Exception: print('')
+" 2>/dev/null)
+  fi
 
   # ---------- 4) BUKTI ----------
   BARIS=$(python3 - "$AT" "$HARGA" "$D24" "$FUND" "$OI" "$MOM5" "$IMB" "$PAUS" "$ADA" "$ARAH" "$PNL" "$ROE" "$EKUITAS" "$KEJADIAN" "$TAGS" "$KODE_LOKAL" "$TONGGAK" "$KE_TONGGAK" "$CUAN_PCT" 2>/dev/null <<'PY'
@@ -194,7 +226,7 @@ row={"at":v[1],"harga":f(v[2]),"ubah24jPct":f(v[3]),"fundingPct":f(v[4]),"oi":f(
      "momen5mPct":f(v[6]),"imbBeliPct":f(v[7]),"paus":v[8],"posisiAda":v[9]=="YA","arah":v[10],
      "pnlUsd":f(v[11]),"roePct":f(v[12]),"ekuitasUsd":f(v[13]),
      "kejadian":v[14],"tag":v[15],"serverKode":v[16],"fokus":"ELSA/USDT",
-     "tonggak":v[17],"keTonggakPct":f(v[18]),"cuanTotalPct":f(v[19]),"targetUsd":100000000}
+     "tonggak":f(v[17]),"keTonggakPct":f(v[18]),"cuanTotalPct":f(v[19]),"targetUsd":100000000}
 print(json.dumps(row,separators=(',',':')))
 PY
 ) 
