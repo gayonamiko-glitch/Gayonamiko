@@ -1384,3 +1384,10 @@
 {"at":"2026-11-28T18:52:42.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
 {"at":"2026-11-28T18:52:42.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" POST /api/elsa/briefing 200 in 2.4s (compile: 1805µs, render: 2.3s)  GET /api/elsa 200 in 2.5s (compile: 17ms, render: 2.5s)  GET /api/elsa 200 in 18ms (compile: 2ms, render: 15ms)  GET /api/elsa 200 in 15ms (compile: 1762µs, render: 13ms)  GET /api/elsa 20"}}
 {"at":"2026-11-28T18:52:42.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-11-28T19:02:46.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-28T19:02:54.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-11-28T19:04:10.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
+{"at":"2026-11-28T19:05:25.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-28T19:06:40.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-28T19:06:40.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":"[guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI 29 Nov 2026, 02.00 WIB  1) PASAR ELSA: Harga $0.1071 (24j +14.68%), EMA2…  GET /api/elsa 200 in 17ms (compile: 2ms, render: 14ms)  GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)  GET /api/e"}}
+{"at":"2026-11-28T19:06:40.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
