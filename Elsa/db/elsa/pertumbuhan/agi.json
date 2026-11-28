@@ -1,17 +1,7 @@
 {
- "at": "2026-11-28T15:49:14.551Z",
- "sig": "5.79|KOMPETEN-NARROW",
+ "at": "2026-11-28T15:54:55.163Z",
+ "sig": "5.93|KOMPETEN-NARROW",
  "riwayat": [
-  {
-   "at": "2026-11-28T10:28:33.028Z",
-   "sig": "5.93|KOMPETEN-NARROW",
-   "AGI": 5.93,
-   "P": 44,
-   "G": 91,
-   "A": 48,
-   "rank": "KOMPETEN-NARROW",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
   {
    "at": "2026-11-28T10:39:46.069Z",
    "sig": "5.93|KOMPETEN-NARROW",
@@ -399,6 +389,16 @@
    "P": 42,
    "G": 91,
    "A": 46,
+   "rank": "KOMPETEN-NARROW",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-11-28T15:54:55.163Z",
+   "sig": "5.93|KOMPETEN-NARROW",
+   "AGI": 5.93,
+   "P": 44,
+   "G": 91,
+   "A": 48,
    "rank": "KOMPETEN-NARROW",
    "kurikulum": "Kalibrasi radar anti-kecolongan"
   }
