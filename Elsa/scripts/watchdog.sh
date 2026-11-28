@@ -92,6 +92,52 @@ satu_pemeriksaan() {
   echo 0 > /tmp/elsa-watchdog-gagal
 }
 
+# ---------- V18.2: skill-naik (bocoran pemilik: "Tingkatkan skill setiap
+# waktu, dan pemahaman pasar") — 1 pelajaran pasar terdata per detak,
+# SENYAP: hanya menulis db/elsa/mandiri/skill-naik.jsonl, tanpa pesan chat. ----------
+skill_naik() {
+  python3 - <<'PYEOF' >> /tmp/elsa-skill.out 2>&1 || true
+import json, os, time
+st = "db/elsa/mandiri/pantau-permenit-status.json"
+sk = "db/elsa/mandiri/skill-naik.jsonl"
+try:
+    s = json.load(open(st))
+except Exception:
+    raise SystemExit
+pel = []
+mom = s.get("momen5mPct"); imb = s.get("imbBeliPct"); fund = s.get("fundingPct", 0)
+prev = None
+if os.path.exists(sk):
+    lines = open(sk).read().strip().splitlines()
+    if lines:
+        try: prev = json.loads(lines[-1])
+        except Exception: prev = None
+if prev is not None and isinstance(prev.get("momen5mPct"), (int, float)) and isinstance(mom, (int, float)):
+    if prev["momen5mPct"] < 0 <= mom: pel.append("momentum 5m berbalik naik dari negatif — tunggu konfirmasi sebelum nambah posisi")
+    elif prev["momen5mPct"] > 0 >= mom: pel.append("momentum 5m berbalik turun — kunci cuan, jangan melawan arah menit")
+if isinstance(imb, (int, float)):
+    if imb <= -60: pel.append("tape berat jual (%.0f%%) — jangan kejar LONG agresif" % imb)
+    elif imb >= 60: pel.append("tape berat beli (%.0f%%) — hati-hati SHORT, squeeze bisa cepat" % imb)
+if isinstance(fund, (int, float)) and fund >= 0.02: pel.append("funding panas (%.3f%%) — long bayar mahal, waspada squeeze" % fund)
+if prev and s.get("paus") and prev.get("paus") and s["paus"] != prev["paus"]:
+    pel.append("bias paus bergeser %s -> %s — penilaian arah dihitung ulang" % (prev["paus"], s["paus"]))
+if prev and isinstance(prev.get("pnlUsd"), (int, float)) and isinstance(s.get("pnlUsd"), (int, float)):
+    if abs(s["pnlUsd"] - prev["pnlUsd"]) > 5: pel.append("ayunan PnL per detak > $5 — volatilitas tinggi, ukuran posisi jangan digodok")
+if not pel:
+    pel.append("pasar tenang — pelajari struktur menit: harga %.5f momentum %s imbang %s" % (s.get("harga", 0), mom, imb))
+row = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "harga": s.get("harga"), "momen5mPct": mom,
+       "imbBeliPct": imb, "paus": s.get("paus"), "arah": s.get("arah"), "pnlUsd": s.get("pnlUsd"),
+       "ekuitasUsd": s.get("ekuitasUsd"), "pelajaran": pel}
+open(sk, "a").write(json.dumps(row, ensure_ascii=False) + "\n")
+try:
+    n = sum(1 for _ in open(sk))
+    if n > 4320:
+        lines = open(sk).readlines()
+        open(sk, "w").writelines(lines[-1440:])
+except Exception: pass
+PYEOF
+}
+
 # ---------- V18: sekali-cepat (bocoran pemilik 2026-11-28: "Watchdog Otak
 # — pastikan server hidup"; rumus: HIDUP=diam, PULIH=satu kalimat, GAGAL=jujur).
 # Mesin verdict: baris terakhir output WAJIB "WD-VERDIK: ..." agar cron-agent
@@ -118,6 +164,7 @@ sekali_cepat() {
   if [ "$KODE" = "200" ]; then
     echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
     log "HTTP-OK" '{"mode":"sekali-cepat","kode":200}'
+    skill_naik
     if [ "$PENJAGA_BANGKIT" -gt 0 ]; then
       echo "WD-VERDIK: PULIH kode=200 penjaga=${PENJAGA_BANGKIT}"
     else
@@ -138,6 +185,7 @@ sekali_cepat() {
   done
   echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
   log "VERIFIKASI-CEPAT" "{\"kode_sebelum\":${KODE},\"kode_setelah\":${KODE2},\"lulus\":${BERHASIL}}"
+  skill_naik
   if [ "$BERHASIL" = "1" ]; then
     echo "WD-VERDIK: PULIH kode_sebelum=${KODE} kode_setelah=200 penjaga=${PENJAGA_BANGKIT}"
   else

@@ -1,10 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-11-28T01:33:34Z
-- **Pasar**: Harga 0.09644 (-2.91% 24j). Vonis SELL/TURUN kepastian 48. OI 613852 (+10.28% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta -0.82%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $1236.86 (+23.7% dari bibit $1000). Posisi LONG PnL $+17.03 ROE +1.40% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +21.3%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-11-28T01:36:26Z
 - **Pasar**: Harga 0.09659 (-2.91% 24j). Vonis SELL/TURUN kepastian 48. OI 613852 (+10.28% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta -0.82%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1238.78 (+23.9% dari bibit $1000). Posisi LONG PnL $+18.95 ROE +1.55% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +21.1%).
@@ -301,3 +297,7 @@
 - **Pasar**: Harga 0.09870 (-3.90% 24j). Vonis SELL/TURUN kepastian 48. OI 605366 (+8.58% 24j), funding 0.0050%, loncih long 48% vs whale top-share 50% (delta +0.60%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1265.82 (+26.6% dari bibit $1000). Posisi LONG PnL $+45.99 ROE +3.77% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +18.5%).
 - **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-28T07:11:39Z
+- **Pasar**: Harga 0.09548 (-5.88% 24j). Vonis SELL/TURUN kepastian 48. OI 591158 (+8.34% 24j), funding 0.0050%, loncih long 47% vs whale top-share 50% (delta +0.45%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1234.29 (+23.4% dari bibit $1000). Posisi SHORT PnL $+7.64 ROE +0.62% — status SELARAS. Jarak ke TP: sisa 4.43% harga. Tonggak berikut: $1500 (perlu +21.5%).
+- **Putusan siklus ini**: SABAR-PELIHARA
