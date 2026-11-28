@@ -1,5 +1,125 @@
 [
  {
+  "at": "2026-11-28T08:27:15.874Z",
+  "harga": 0.002129,
+  "chg24j": -13.67,
+  "ekuitas": 794.47,
+  "pnl": -20.55,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 0,
+   "profit": 1
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 796.34,
+  "ddPct": 0.23,
+  "kompasPct": 0.000794
+ },
+ {
+  "at": "2026-11-28T08:26:17.544Z",
+  "harga": 0.002129,
+  "chg24j": -13.67,
+  "ekuitas": 794.47,
+  "pnl": -20.55,
+  "delta": 0.12,
+  "hasil": "PROFIT",
+  "beruntun": {
+   "loss": 0,
+   "profit": 1
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": 1.12,
+  "hwm": 796.34,
+  "ddPct": 0.23,
+  "kompasPct": 0.000794
+ },
+ {
+  "at": "2026-11-28T08:25:15.869Z",
+  "harga": 0.002132,
+  "chg24j": -13.33,
+  "ekuitas": 793.35,
+  "pnl": -20.67,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 1,
+   "profit": 0
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 796.34,
+  "ddPct": 0.38,
+  "kompasPct": 0.000793
+ },
+ {
+  "at": "2026-11-28T08:24:18.721Z",
+  "harga": 0.002132,
+  "chg24j": -13.33,
+  "ekuitas": 793.35,
+  "pnl": -20.67,
+  "delta": -0.27,
+  "hasil": "LOSS",
+  "beruntun": {
+   "loss": 1,
+   "profit": 0
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": -2.62,
+  "hwm": 796.34,
+  "ddPct": 0.38,
+  "kompasPct": 0.000793
+ },
+ {
+  "at": "2026-11-28T08:23:15.850Z",
+  "harga": 0.002125,
+  "chg24j": -13.86,
+  "ekuitas": 795.97,
+  "pnl": -20.4,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 0,
+   "profit": 2
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 796.34,
+  "ddPct": 0.05,
+  "kompasPct": 0.000796
+ },
+ {
+  "at": "2026-11-28T08:22:17.112Z",
+  "harga": 0.002125,
+  "chg24j": -13.86,
+  "ekuitas": 795.97,
+  "pnl": -20.4,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 0,
+   "profit": 2
+  },
+  "posisi": "SHORT",
+  "vonis": "SELL 65%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 796.34,
+  "ddPct": 0.05,
+  "kompasPct": 0.000796
+ },
+ {
   "at": "2026-11-28T08:21:15.848Z",
   "harga": 0.002125,
   "chg24j": -13.9,
@@ -5415,101 +5535,5 @@
   "posisi": "LONG",
   "vonis": "BUY 74%",
   "aksi": "aspek-diperkuat"
- },
- {
-  "at": "2026-11-27T13:39:20.933Z",
-  "harga": 0.002412,
-  "chg24j": -1.55,
-  "ekuitas": 815.04,
-  "pnl": -18.5,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 6
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "pantau"
- },
- {
-  "at": "2026-11-27T13:38:22.991Z",
-  "harga": 0.002412,
-  "chg24j": -1.55,
-  "ekuitas": 815.04,
-  "pnl": -18.5,
-  "delta": 0.06,
-  "hasil": "PROFIT",
-  "beruntun": {
-   "loss": 0,
-   "profit": 6
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "aspek-diperkuat"
- },
- {
-  "at": "2026-11-27T13:37:20.933Z",
-  "harga": 0.00241,
-  "chg24j": -1.63,
-  "ekuitas": 814.37,
-  "pnl": -18.56,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 5
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "pantau"
- },
- {
-  "at": "2026-11-27T13:36:22.853Z",
-  "harga": 0.00241,
-  "chg24j": -1.63,
-  "ekuitas": 814.37,
-  "pnl": -18.56,
-  "delta": 0.27,
-  "hasil": "PROFIT",
-  "beruntun": {
-   "loss": 0,
-   "profit": 5
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "aspek-diperkuat"
- },
- {
-  "at": "2026-11-27T13:35:20.934Z",
-  "harga": 0.002402,
-  "chg24j": -1.96,
-  "ekuitas": 811.66,
-  "pnl": -18.83,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 4
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "pantau"
- },
- {
-  "at": "2026-11-27T13:34:23.346Z",
-  "harga": 0.002402,
-  "chg24j": -1.96,
-  "ekuitas": 811.66,
-  "pnl": -18.83,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 4
-  },
-  "posisi": "LONG",
-  "vonis": "BUY 74%",
-  "aksi": "pantau"
  }
 ]
