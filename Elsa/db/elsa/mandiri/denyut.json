@@ -1,18 +1,1 @@
-{
- "at": "2026-11-28T03:56:52.080Z",
- "atTerakhir": "2026-11-28T03:56:52.080Z",
- "detakKe": 959,
- "aksiTeks": "runtime #31 · sasaran [kerja-dalam] briefing · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 15%",
- "sasaran": "Penjaga Wasiat (V11)",
- "kategori": "ORGAN-MALAS",
- "detail": "umur 31 mnt vs jeda wajar 15 mnt — jantung berdenyut (nadi)",
- "kerjaDalam": "briefing",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-11-28T03:59:40.630Z", "atTerakhir": "2026-11-28T03:59:40.630Z", "detakKe": 961, "aksiTeks": "sasaran [ORGAN-MALAS] Penjaga Wasiat (V11) · kerja dalam upgrade/TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 000000 · umur push 0.1j", "sasaran": "Penjaga Wasiat (V11)", "kategori": "ORGAN-MALAS", "detail": "umur 31 mnt vs jeda wajar 15 mnt — jantung berdenyut (nadi)", "kerjaDalam": "upgrade", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "000000", "ujianHttp": "200", "umurPushJam": "0.1", "push": "TIDAK"}
