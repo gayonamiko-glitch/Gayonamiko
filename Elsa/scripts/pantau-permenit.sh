@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # ============================================================
-# GOLDEN ELSA · PANTAU-PERMENIT (V16) — MATA YANG TIDAK PERNAH KEDIP
+# GOLDEN ELSA · PANTAU-PERMENIT (V17) — MATA YANG TIDAK PERNAH KEDIP
+# V17 (mandat tujuh 2026-11-28): menit-menitan hidup DI OTAK SERVER;
+# GitHub hanyalah gudang salinan. Mata yang melihat server bisu WAJIB
+# membangunkan otaknya sendiri (OTAK-DIBANGKITKAN) — otak tidak boleh
+# tidur selagi mata terbuka. Target mutlak $100.000.000 ikut ditulis
+# tiap menit (tonggak + cuanTotalPct dari kejar-cuan.json).
 # Mandat pemilik 2026-11-27 (ke-enam): "harus ada yang setiap menit
 # untuk pasar — pantau, pelajari, apakah berjalan, hasilnya gimana,
 # kalau ternyata loss atau ternyata ada apa." + "fokus di koin lu,
@@ -163,17 +168,33 @@ except Exception: print("TIDAK","","","","","")
     fi
   fi
   [ "$KODE_LOKAL" != "200" ] && { KEJADIAN="$KEJADIAN|SERVER-BISU($KODE_LOKAL)"; TAGS="$TAGS BISU"; }
+  # V17 — mata membangunkan otaknya (idempoten: dev.sh singleton flock + PORT-IKAT)
+  if [ "$KODE_LOKAL" != "200" ]; then
+    (setsid nohup bash "$PWD/dev.sh" >> /tmp/elsa-devsh.out 2>&1 &)
+    KEJADIAN="$KEJADIAN|OTAK-DIBANGKITKAN"; TAGS="$TAGS BANGUN"
+  fi
   TAGS=$(echo "$TAGS" | xargs); [ -z "$TAGS" ] && TAGS="TENANG"
 
+  # V17 — tonggak tangga cuan (target mutlak $100.000.000, mandat tujuh)
+  TONGGAK=""; KE_TONGGAK=""; CUAN_PCT=""
+  read -r TONGGAK KE_TONGGAK CUAN_PCT <<< "$(python3 -c "
+import json
+try:
+  d=json.load(open('db/elsa/mandiri/kejar-cuan.json'))
+  print(d.get('tonggakBerikut',''), d.get('persenKeTonggak',''), d.get('cuanTotalPct',''))
+except Exception: print('','','')
+" 2>/dev/null)"
+
   # ---------- 4) BUKTI ----------
-  BARIS=$(python3 - "$AT" "$HARGA" "$D24" "$FUND" "$OI" "$MOM5" "$IMB" "$PAUS" "$ADA" "$ARAH" "$PNL" "$ROE" "$EKUITAS" "$KEJADIAN" "$TAGS" "$KODE_LOKAL" 2>/dev/null <<'PY'
+  BARIS=$(python3 - "$AT" "$HARGA" "$D24" "$FUND" "$OI" "$MOM5" "$IMB" "$PAUS" "$ADA" "$ARAH" "$PNL" "$ROE" "$EKUITAS" "$KEJADIAN" "$TAGS" "$KODE_LOKAL" "$TONGGAK" "$KE_TONGGAK" "$CUAN_PCT" 2>/dev/null <<'PY'
 import json,sys
 v=sys.argv
 f=lambda x: (float(x) if x not in ("","None",None) else None)
 row={"at":v[1],"harga":f(v[2]),"ubah24jPct":f(v[3]),"fundingPct":f(v[4]),"oi":f(v[5]),
      "momen5mPct":f(v[6]),"imbBeliPct":f(v[7]),"paus":v[8],"posisiAda":v[9]=="YA","arah":v[10],
      "pnlUsd":f(v[11]),"roePct":f(v[12]),"ekuitasUsd":f(v[13]),
-     "kejadian":v[14],"tag":v[15],"serverKode":v[16],"fokus":"ELSA/USDT"}
+     "kejadian":v[14],"tag":v[15],"serverKode":v[16],"fokus":"ELSA/USDT",
+     "tonggak":v[17],"keTonggakPct":f(v[18]),"cuanTotalPct":f(v[19]),"targetUsd":100000000}
 print(json.dumps(row,separators=(',',':')))
 PY
 ) 
@@ -194,7 +215,7 @@ PY
     (
       exec 8>/tmp/elsa-sink.lock
       flock -n 8 || exit 0  # sink lain/daemon sedang push — biarkan yang itu
-      bash scripts/github-update.sh "permenit sink $(date -u +%H:%M)Z — bukti folder Elsa hidup: harga ${HARGA:-?} pnl ${PNL:-?} ekuitas ${EKUITAS:-?} (${KEJADIAN%%|*})" >> /tmp/elsa-sink.out 2>&1
+      bash scripts/github-update.sh "permenit sink $(date -u +%H:%M)Z — gudang Elsa menerima salinan: harga ${HARGA:-?} pnl ${PNL:-?} ekuitas ${EKUITAS:-?} tonggak ${TONGGAK:-?} cuan ${CUAN_PCT:-?}% (${KEJADIAN%%|*})" >> /tmp/elsa-sink.out 2>&1
     ) &
   fi
 

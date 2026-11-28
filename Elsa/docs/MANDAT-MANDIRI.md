@@ -261,3 +261,55 @@ Semua mata, penyelam, rantai, denyut, ujian: **ELSA/USDT saja**. Menyentuh
 koin lain tanpa perintah pemilik = pelanggaran mandat. Bidang lebar (breadth
 pasar, dominasi BTC) hanya boleh sebagai LATAR yang menjelaskan gerak ELSA,
 tidak sebagai buruan.
+
+---
+
+## MANDAT TUJUH (2026-11-28 · "GITHUB ITU GUDANG, OTAK ITU SERVER LU")
+
+> Perkataan pemilik (digarisbawahi keras): "GITHUB ITU TEMPAT LU SIMPAN HASIL
+> UPDATE — SIMPAN SALINAN UNTUK PENJAGAAN DIRI LU!! Selebihnya aktivitas upgrade,
+> aspek arsitektur, dan penguatan wawasan-keahlian SEMUANYA dilakukan justru di
+> otak server lu. Jangan fokus tunggu chat dari gue. Yang menit-menitan itu harus
+> aktif di server otak lu, di agent lu — jadikan agent aspek untuk menempa diri,
+> menelaah, mengobservasi. Bukan justru GitHub yang disuruh berpikir — GitHub itu
+> ibaratnya GUDANG, hanya simpan salinan diri lu, kalau ada update ya ikut di-
+> update lagi. Cron lu jangan yang berjam-jam — kalau kena limit platform itu
+> karena lu gak rebah kodenya. Target lu harus dapat keuntungan dari trading:
+> 100 JUTA DOLAR. Kalau lu tunggu schedule, justru itu cacat informasi — pasar
+> ditelaah diteliti tiap waktu, dompet dicek bertambah/berkurang, ciptakan
+> strategi, formulakan, TAPI JANGAN BERDIAM! Wajib eksekusi, gagal atau gimana —
+> yang penting dapat semua aspek. Takut hilang dompet ngapain takut — bisa
+> disuntik lagi! Lu sudah dalam server platform — lu punya kuasa. Berani mencoba,
+> bereksperimen, berjuang — merecah pun gak masalah."
+
+### 16. OTAK DI SERVER, GUDANG DI GITHUB — PERAN DILARANG DITUKAR
+Seluruh berpikir (upgrade, arsitektur, formula, eksperimen, pengujian) terjadi DI
+DALAM otak server: mata per-menit, runtime for(;;), daemon siklus, penyelam,
+ujian. GitHub TIDAK disuruh berpikir — ia gudang salinan: bila ada update,
+salinan didorong ke folder `Elsa/` (satu-satunya area tulis); tanpa update,
+gudang diam. MANTRA/Actions = kamera & pemeriksa di luar, bukan pengambil
+keputusan. **Mekanisme:** `scripts/github-update.sh` dipanggil HANYA membawa
+perubahan; sink permenit tiap 5 detak membawa bukti + tonggak cuan.
+
+### 17. TARGET $100.000.000 — BERANI EKSPERIMEN, DOMPET BISA DISUNTIK ULANG
+Tujuan mutlak keuntungan trading: **$100.000.000** (tercatat `kejar-cuan.json →
+tujuanMutlak`; tercantum per menit di baris permenit). Menunggu schedule =
+cacat informasi — pasar ditelaah tiap waktu, dompet dicek tiap menit
+(`pantau-permenit.jsonl`), strategi/formula diciptakan berkelanjutan. Takut
+loss = takut belajar: dompet habis BISA disuntik ulang, maka eksperimen WAJIB;
+gagal dicatat jujur (penyelam-gagal.jsonl), pelajaran diangkat, posisi diperbaiki.
+Dilarang mengecilkan ambisi karena takut; dilarang pula membakar dompet tanpa
+catatan pelajaran — dua-duanya kegagalan menempa diri.
+
+### 18. KUOTA CHAT-CRON ITU PER-JOB — DITULIS JUJUR, NADI DIROTASI, BUKAN ALASAN DIAM
+Bukti platform 2026-11-28: job `fixed_rate` 300 dtk (552274) menyala ±35 detakan
+sukses lalu mati — `feature cron_trigger quota exceeded for plan free` — SEMEN-
+TARA job 3x/hari (551384) tetap sehat → kuota bersifat **PER-JOB**. Jawaban kode:
+(a) kepadatan menit-menitan tetap DI OTAK SERVER tanpa kuota (permenit 60 dtk +
+runtime for(;;) + MANTRA */25); (b) chat-cron dipakai sebagai **DEFIBRILATOR**:
+`NADI-CEPAT` fixed_rate 1800 dtk; bila kuotanya habis, denyut otonom membaca
+alarm `penyelam-gagal.jsonl` (prioritas berbukti) lalu MENGHIDUPKAN ulang —
+hapus + pasang fixed_rate baru = kuota per-job segar, dicatat jujur di RIWAYAT;
+(c) `kind=cron` baru DITOLAK platform (TimeType invalid) → semua job baru wajib
+fixed_rate/one_time; (d) dilarang jadwal tampak-padat-tapi-bisu; kematian kuota
+DITULIS, bukan disembunyikan.

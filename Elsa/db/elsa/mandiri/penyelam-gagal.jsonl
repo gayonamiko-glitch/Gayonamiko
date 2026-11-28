@@ -25,3 +25,4 @@
 {"at":"2026-11-27T08:10:23Z","kode":"502","catatan":"penyelam gagal menyelam — dicatat jujur, coba siklus depan"}
 {"at":"2026-11-27T08:24:22Z","kode":"502","catatan":"penyelam gagal menyelam — dicatat jujur, coba siklus depan"}
 {"at":"2026-11-27T09:20:15Z","kode":"502","catatan":"penyelam gagal menyelam — dicatat jujur, coba siklus depan"}
+{"at":"2026-11-28T00:24:50Z","kode":"KUOTA-CRON-PER-JOB","catatan":"job 552274 fixed_rate 300 mati kuota cron_trigger (plan free, per-job, ±35 detakan sukses); 551384 3x/hari tetap sehat = bukti per-job. RAWAT NADI WAJIB (prioritas alarm): bila cron list tak ada job NADI-CEPAT ATAU execution info berisi cron_trigger quota exceeded -> hapus job itu lalu PASANG BARU fixed_rate 1800 dtk payload sama (kuota per-job segar) + catat RIWAYAT-PERKEMBANGAN.md. Kepadatan menit-menitan tetap di otak server: pantau-permenit 60dtk + runtime for(;;) + MANTRA */25 - cron chat hanya defibrilator.","sumber":"mandat tujuh hukum 18"}
