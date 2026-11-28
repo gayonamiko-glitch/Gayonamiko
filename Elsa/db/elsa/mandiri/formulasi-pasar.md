@@ -1,14 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-11-28T09:07:06Z
-- **Pasar**: Harga 0.09327 (-1.07% 24j). Vonis SELL/TURUN kepastian 48. OI 619882 (+10.43% 24j), funding 0.0050%, loncih long 51% vs whale top-share 50% (delta +0.18%). Monte Carlo pTarget 81% vs pStop 78% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $1258.39 (+25.8% dari bibit $1000). Posisi SHORT PnL $-30.06 ROE -2.33% — status SELARAS. Jarak ke TP: sisa 6.28% harga. Tonggak berikut: $1500 (perlu +19.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-11-28T09:09:54Z
-- **Pasar**: Harga 0.09362 (-0.30% 24j). Vonis SELL/TURUN kepastian 48. OI 619882 (+10.43% 24j), funding 0.0050%, loncih long 51% vs whale top-share 50% (delta +0.18%). Monte Carlo pTarget 81% vs pStop 78% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $1253.45 (+25.3% dari bibit $1000). Posisi SHORT PnL $-35.00 ROE -2.72% — status SELARAS. Jarak ke TP: sisa 6.64% harga. Tonggak berikut: $1500 (perlu +19.7%).
-- **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-11-28T09:18:22Z
 - **Pasar**: Harga 0.09560 (+0.81% 24j). Vonis SELL/TURUN kepastian 48. OI 619882 (+10.43% 24j), funding 0.0050%, loncih long 51% vs whale top-share 50% (delta +0.18%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1220.56 (+22.1% dari bibit $1000). Posisi SHORT PnL $-26.62 ROE -2.13% — status SELARAS. Jarak ke TP: sisa 5.99% harga. Tonggak berikut: $1500 (perlu +22.9%).
@@ -300,4 +292,12 @@
 ### Penyelaman 2026-11-28T13:56:59Z
 - **Pasar**: Harga 0.10263 (+19.30% 24j). Vonis SELL/TURUN kepastian 48. OI 600080 (+8.40% 24j), funding 0.0050%, loncih long 49% vs whale top-share 50% (delta +0.22%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1126.60 (+12.7% dari bibit $1000). Posisi SHORT PnL $+16.65 ROE +1.50% — status SELARAS. Jarak ke TP: sisa 2.33% harga. Tonggak berikut: $1170 (perlu +3.9%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-11-28T13:59:46Z
+- **Pasar**: Harga 0.10199 (+19.30% 24j). Vonis SELL/TURUN kepastian 48. OI 600080 (+8.40% 24j), funding 0.0050%, loncih long 49% vs whale top-share 50% (delta +0.22%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1133.42 (+13.3% dari bibit $1000). Posisi SHORT PnL $+23.47 ROE +2.11% — status SELARAS. Jarak ke TP: sisa 1.71% harga. Tonggak berikut: $1170 (perlu +3.2%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-11-28T14:02:34Z
+- **Pasar**: Harga 0.10204 (+18.56% 24j). Vonis SELL/TURUN kepastian 48. OI 609820 (+12.75% 24j), funding 0.0050%, loncih long 48% vs whale top-share 50% (delta +0.47%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $1132.88 (+13.3% dari bibit $1000). Posisi SHORT PnL $+22.93 ROE +2.07% — status SELARAS. Jarak ke TP: sisa 1.76% harga. Tonggak berikut: $1170 (perlu +3.3%).
 - **Putusan siklus ini**: SABAR-PELIHARA

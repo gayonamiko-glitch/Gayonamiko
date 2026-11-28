@@ -805,3 +805,5 @@
 {"at":"2026-11-28T13:51:13.344Z","peristiwa":"DENYUT","detak":242,"detakBersama":1372,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":37,"durasiMs":150230}
 {"at":"2026-11-28T13:53:58.637Z","peristiwa":"DENYUT","detak":243,"detakBersama":1374,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":35,"durasiMs":150291}
 {"at":"2026-11-28T13:56:56.048Z","peristiwa":"DENYUT","detak":244,"detakBersama":1376,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":37,"durasiMs":162410}
+{"at":"2026-11-28T13:59:44.241Z","peristiwa":"DENYUT","detak":245,"detakBersama":1378,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"TIDAK","heapPct":33,"durasiMs":153193}
+{"at":"2026-11-28T14:02:29.457Z","peristiwa":"DENYUT","detak":246,"detakBersama":1380,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":35,"durasiMs":150214}
