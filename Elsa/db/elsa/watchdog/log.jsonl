@@ -1292,3 +1292,9 @@
 {"at":"2026-11-28T16:00:24.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
 {"at":"2026-11-28T16:01:40.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":1,"ambang":3}}
 {"at":"2026-11-28T16:02:55.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":2,"ambang":3}}
+{"at":"2026-11-28T16:04:11.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-28T16:04:11.000Z","peristiwa":"PULIHKAN","detail":{"kode":000000,"sebab":" GET /api/elsa 200 in 27ms (compile: 1709µs, render: 25ms)  GET /api/elsa 200 in 30ms (compile: 1867µs, render: 28ms)  GET /api/elsa 200 in 20ms (compile: 3ms, render: 17ms)  GET /api/elsa 200 in 17ms (compile: 1625µs, render: 16ms)  GET /api/elsa 200 in 20"}}
+{"at":"2026-11-28T16:04:11.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-11-28T16:05:16.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
+{"at":"2026-11-28T16:06:08.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":200,"lulus":1}}
+{"at":"2026-11-28T16:09:53.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
