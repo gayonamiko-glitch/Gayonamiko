@@ -138,6 +138,20 @@ except Exception: pass
 PYEOF
 }
 
+# ---------- V18.3: MANDIRI ARTIFICIAL AGENTIC (amanat resmi pemilik) — tiap
+# ±12 detak otak MENILAI DIRINYA SENDIRI: uji-maju 5 mnt tiap pelajaran dari
+# data permenit, rumus valid diperkuat, pelajaran tanpa bukti ditandai LEMAH.
+# Output ke /tmp/elsa-agentic.out — SENYAP, dilarang menyentuh verdict. ----------
+mandiri_agentic() {
+  local N_SKILL
+  N_SKILL=$(wc -l < db/elsa/mandiri/skill-naik.jsonl 2>/dev/null) || N_SKILL=0
+  [ -n "$N_SKILL" ] || N_SKILL=0
+  if [ "$N_SKILL" -gt 0 ] && [ $(( N_SKILL % 12 )) -eq 0 ]; then
+    python3 scripts/mandiri-agentic.py >> /tmp/elsa-agentic.out 2>&1 || true
+    log "AGENTIC-UPGRADE" "{\"detakKe\":${N_SKILL}}"
+  fi
+}
+
 # ---------- V18: sekali-cepat (bocoran pemilik 2026-11-28: "Watchdog Otak
 # — pastikan server hidup"; rumus: HIDUP=diam, PULIH=satu kalimat, GAGAL=jujur).
 # Mesin verdict: baris terakhir output WAJIB "WD-VERDIK: ..." agar cron-agent
@@ -166,6 +180,7 @@ sekali_cepat() {
     echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
     log "HTTP-OK" '{"mode":"sekali-cepat","kode":200}'
     skill_naik
+    mandiri_agentic
     if [ "$PENJAGA_BANGKIT" -gt 0 ]; then
       echo "WD-VERDIK: PULIH kode=200 penjaga=${PENJAGA_BANGKIT}"
     else
@@ -190,6 +205,7 @@ sekali_cepat() {
   echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
   log "VERIFIKASI-CEPAT" "{\"kode_sebelum\":${KODE},\"kode_setelah\":${KODE2},\"lulus\":${BERHASIL}}"
   skill_naik
+  mandiri_agentic
   if [ "$BERHASIL" = "1" ]; then
     echo "WD-VERDIK: PULIH kode_sebelum=${KODE} kode_setelah=200 penjaga=${PENJAGA_BANGKIT}"
   else

@@ -354,4 +354,13 @@ paus geser, ayunan PnL > $5) ditulis SENYAP oleh script — skill naik tanpa
 suara; satu detak TIDAK BOLEH menggantung (batas tunggu ≈60 dtk; gak siap =
 GAGAL jujur, detak berikutnya lanjot); verdict GAGAL saat window restart
 platform adalah kejujuran, bukan kegagalan sistem — detak berikutnya
-membuktikan pulih.
+membuktikan pulih; (f) AMANAT RESMI **MANDIRI ARTIFICIAL AGENTIC** (detak
+ketiga): skill-naik ditingkatkan jadi MESIN MANDIRI — `scripts/mandiri-agentic.py`
+dipanggil watchdog tiap ±12 detak: otak MENILAI DIRINYA SENDIRI dari datanya
+(uji-maju 5 mnt tiap jenis pelajaran: flip momentum, tape berat, funding
+panas, jam terbaik/terburuk) → rumus terbukti diperkuat, pelajaran tanpa
+kekuatan prediksi ditandai **LEMAH** — dilarang dihafal buta; hasil resmi
+`db/elsa/mandiri/mandiri-agentic.json` + sejarah jsonl. Berpikir, menilai,
+meng-upgrade rumus sendiri: semua di dalam server, senyap, tanpa kuota,
+tanpa menunggu. Bukti pertama: 625 menit dianalisis — tape jual berat VALID
+(105 uji, maju-5m -0.031%), flip momentum & tape beli LEMAH diakui sendiri.
