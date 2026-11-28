@@ -43,7 +43,7 @@ satu_pemeriksaan() {
     echo "$SEKARANG_S" > /tmp/elsa-mandat-cek.last 2>/dev/null || true
     bash scripts/mandat-cek.sh >> /tmp/elsa-mandat.out 2>&1 || true
   fi
-  KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || echo 000)
+  KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || true)
 
   # pasal 8 — penjaga github: karya tak boleh hilang
   UMUR=$(baca_umur_push_jam)
@@ -155,11 +155,12 @@ sekali_cepat() {
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
   fi
 
-  KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+  KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || true)
   if [ "$KODE" != "200" ]; then
-    sleep 10   # sabar: server sehat bisa sibuk cold-compile (dev.sh max-time 30)
-    KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+    sleep 8   # sabar: server sehat bisa sibuk cold-compile (dev.sh max-time 30)
+    KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || true)
   fi
+  [ -n "$KODE" ] || KODE=000
 
   if [ "$KODE" = "200" ]; then
     echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
@@ -174,13 +175,16 @@ sekali_cepat() {
   fi
 
   # mati → salakan ulang lewat dev.sh (PORT-IKAT + heap cap + anti-loop),
-  # tunggu siap maksimal 75 dtk — rumus bocoran: "menyalakan ulang, menunggu siap"
+  # tunggu siap ≈60 dtk — rumus bocoran: "menyalakan ulang dan menunggu siap".
+  # Hukum detak: satu detak TAK BOLEH menggantung — gak siap juga = GAGAL detak
+  # ini, detak 5-menit berikutnya lanjut sendiri.
   log "PULIHKAN-CEPAT" "{\"kode\":${KODE},\"cara\":\"dev.sh\"}"
   (setsid nohup bash dev.sh >> /tmp/elsa-devsh.out 2>&1 &)
-  BERHASIL=0; KODE2="$KODE"
-  for _ in $(seq 1 15); do
-    sleep 5
-    KODE2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+  BERHASIL=0; KODE2="${KODE:-000}"
+  for _ in $(seq 1 5); do
+    sleep 4
+    KODE2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 "$URL" 2>/dev/null || true)
+    [ -n "$KODE2" ] || KODE2=000
     if [ "$KODE2" = "200" ]; then BERHASIL=1; break; fi
   done
   echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
