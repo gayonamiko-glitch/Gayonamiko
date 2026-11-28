@@ -52,6 +52,10 @@ type Detak = {
   harga?: number;
   chg24j?: number;
   ekuitas?: number;
+  dEkuitas?: number;
+  hwm?: number;
+  ddPct?: number;
+  kompasPct?: number;
   pnl?: number | null;
   delta?: number | null;
   hasil: 'PROFIT' | 'LOSS' | 'DATAR' | '—';
@@ -61,10 +65,34 @@ type Detak = {
   aksi: 'pantau' | 'belajar-paksa' | 'aspek-diperkuat';
 };
 
+// ============================================================
+// THINKING PER MENIT (perintah pemilik 27-11-2026): "aktivitas
+// upgrade dan aspek arsitektur dan penguatan wawasan keahlian
+// semuanya dilakukan justru dalam otak server… menelaah,
+// mengobservasi… dompetmu apakah bertambah berkurang, kalau gitu
+// strategi apa, ciptakan, formulakan." Maka tiap detak otak:
+//   1. TELAAH DOMPET  — ekuitas naik/turun vs detak lalu, HWM,
+//      drawdown, jarak TP/SL, kompas target $100 juta.
+//   2. OBSERVASI PASAR — yang menonjol saja: geser harga per menit,
+//      volume menyala, ATR ganas (jujur: bukan noise dicatat).
+//   3. FORMULA HIDUP  — konteks pasar tiap hasil PROFIT/LOSS
+//      ditabulasi; celah matang (n≥8, p≥0.6) diangkat jadi
+//      pengetahuan. Semua dihitung in-process — tanpa HTTP —
+//      sehingga limit platform tak pernah menghalangi berpikir.
+//   4. NADI MENIT     — slot tempur wajib dieksekusi tiap detak:
+//      suntik saat habis, latihan all-in saat siaga, TP/SL diadili.
+// ============================================================
+const FILE_FORMULA = path.join(process.cwd(), 'db', 'mantra', 'otak', 'formula.json');
+type FormulaBaris = { profit: number; loss: number; datar: number; n: number; p: number; at: string };
+
 const g = globalThis as unknown as { __mantraCronOtakTimer?: NodeJS.Timeout };
 let pnlLama: number | null = null;
 let beruntunLoss = 0;
 let beruntunProfit = 0;
+let ekuitasMaks: number | null = null; // high-water mark dompet
+let ekuitasLama: number | null = null;
+let topupLama: number | null = null;
+let hargaLama: number | null = null;
 
 function simpanBukti(detak: Detak): void {
   let arr: Detak[] = [];
@@ -135,7 +163,104 @@ function simpanDenyutOrgan(items: DenyutOrgan[]): void {
   fs.writeFileSync(FILE_DENYUT, JSON.stringify(jurnal.slice(0, 3000), null, 1));
 }
 
+// ---- 1) TELAAH DOMPET: dompet ditelaah TIAP WAKTU, bukan sekali sehari ----
+function telaahDompet(k: Keadaan, detak: Detak): DenyutOrgan | null {
+  const dom = r(k.dompet);
+  const ek = n(dom?.ekuitas);
+  if (ek === null) return null;
+  const topupKe = n(dom?.topupKe);
+  if (topupLama !== null && topupKe !== null && topupKe > topupLama) {
+    ekuitasMaks = null; // kehidupan baru — HWM mulai dari suntikan segar
+  }
+  if (topupKe !== null) topupLama = topupKe;
+  if (ekuitasMaks === null || ek > ekuitasMaks) ekuitasMaks = ek;
+  const dd = ekuitasMaks > 0 ? ((ekuitasMaks - ek) / ekuitasMaks) * 100 : 0;
+  const dEk = ekuitasLama !== null ? Math.round((ek - ekuitasLama) * 100) / 100 : undefined;
+  ekuitasLama = ek;
+  detak.dEkuitas = dEk;
+  detak.hwm = Math.round(ekuitasMaks * 100) / 100;
+  detak.ddPct = Math.round(dd * 100) / 100;
+  detak.kompasPct = Math.round((ek / 100_000_000) * 1e8) / 1e6; // kompas target pemilik: 100 juta dolar
+  const pos = r(dom?.posisi);
+  const arah = s(pos?.arah);
+  const jTP = n(pos?.jarakTargetPct), jSL = n(pos?.jarakStopPct);
+  const bagianPosisi = arah
+    ? ` · posisi ${arah} — jarak TP ${jTP !== null ? `${jTP >= 0 ? '+' : ''}${jTP.toFixed(2)}%` : '—'} / SL ${jSL !== null ? `${jSL >= 0 ? '+' : ''}${jSL.toFixed(2)}%` : '—'}`
+    : ' · flat — siaga, slot berikutnya dieksekusi tanpa menunggu jadwal';
+  return {
+    at: new Date().toISOString(), organ: 'dompet', jenis: 'TELAAH',
+    teks: `ekuitas $${ek.toFixed(2)} (${dEk === undefined ? 'detak pertama' : `${dEk >= 0 ? '+' : ''}$${dEk.toFixed(2)} vs detak lalu`}) · HWM $${detak.hwm} · dd ${detak.ddPct}%${bagianPosisi} · kompas 100jt: ${detak.kompasPct}%`,
+  };
+}
+
+// ---- 2) OBSERVASI PASAR: yang MENONJOL saja — bukan noise dicatat ----
+function observasiPasar(k: Keadaan): DenyutOrgan | null {
+  const h = n(r(k.meta)?.harga);
+  if (h === null) return null;
+  const d = hargaLama !== null && hargaLama > 0 ? ((h - hargaLama) / hargaLama) * 100 : null;
+  hargaLama = h;
+  const raw = r(r(k.pilihan)?.raw);
+  const vs = n(raw?.volSurge), atr = n(raw?.atrPct);
+  const menonjol: string[] = [];
+  if (d !== null && Math.abs(d) >= 0.3) menonjol.push(`harga geser ${d >= 0 ? '+' : ''}${d.toFixed(2)}% dalam semenit`);
+  if (vs !== null && vs >= 1.5) menonjol.push(`volume menyala ${vs.toFixed(2)}×`);
+  if (atr !== null && atr >= 12) menonjol.push(`ATR ${atr.toFixed(1)}% — pasar ganas`);
+  if (!menonjol.length) return null;
+  return { at: new Date().toISOString(), organ: 'penglihatan', jenis: 'OBS', teks: `observasi per-menit: ${menonjol.join(' · ')}` };
+}
+
+// ---- 3) FORMULA HIDUP: strategi diformulakan dari hasil detak sendiri ----
+export function kunciFormula(k: Keadaan): string | null {
+  const raw = r(r(k.pilihan)?.raw);
+  const rsi = n(raw?.rsi), atr = n(raw?.atrPct);
+  if (rsi === null || atr === null) return null;
+  const bandRsi = rsi <= 30 ? 'rsi≤30' : rsi <= 45 ? 'rsi31-45' : rsi <= 55 ? 'rsi46-55' : rsi <= 70 ? 'rsi56-70' : 'rsi>70';
+  const bandAtr = atr < 5 ? 'atr<5' : atr < 10 ? 'atr5-10' : atr < 20 ? 'atr10-20' : 'atr≥20';
+  const vs = n(raw?.volSurge);
+  const bandVs = vs === null ? '' : vs < 1.2 ? '|vs<1.2' : vs < 2 ? '|vs1.2-2' : '|vs≥2';
+  const mom = n(raw?.mom7);
+  const momS = mom === null ? '' : mom >= 0 ? '|mom+' : '|mom-';
+  return `${bandRsi} ${bandAtr}${bandVs}${momS}`;
+}
+
+function formulaBelajar(k: Keadaan, hasil: Detak['hasil']): DenyutOrgan | null {
+  if (hasil === '—') return null; // detak pertama belum bisa diadili
+  const kunci = kunciFormula(k);
+  if (!kunci) return null;
+  let tab: Record<string, FormulaBaris> = {};
+  try {
+    const m = JSON.parse(fs.readFileSync(FILE_FORMULA, 'utf8'));
+    if (m && typeof m === 'object' && !Array.isArray(m)) tab = m as Record<string, FormulaBaris>;
+  } catch { /* formula pertama */ }
+  const b = tab[kunci] ?? { profit: 0, loss: 0, datar: 0, n: 0, p: 0, at: new Date().toISOString() };
+  if (hasil === 'PROFIT') b.profit += 1;
+  else if (hasil === 'LOSS') b.loss += 1;
+  else b.datar += 1;
+  b.n = b.profit + b.loss + b.datar;
+  b.p = b.profit / b.n;
+  b.at = new Date().toISOString();
+  tab[kunci] = b;
+  fs.mkdirSync(path.dirname(FILE_FORMULA), { recursive: true });
+  fs.writeFileSync(FILE_FORMULA, JSON.stringify(tab, null, 1));
+  // celah matang → diangkat jadi pengetahuan (milestone tiap 4 sampel, n≥8)
+  if (b.n < 8 || b.n % 4 !== 0) return null;
+  const pct = Math.round(b.p * 100);
+  if (b.p >= 0.6) {
+    return { at: b.at, organ: 'pertumbuhan', jenis: 'FORMULA', teks: `formula hidup [${kunci}]: profit ${pct}% dari ${b.n} detak nyata — celah pasar dikuasai, dipakai & terus diawasi` };
+  }
+  if (b.p <= 0.4 && b.profit < b.loss) {
+    return { at: b.at, organ: 'pertumbuhan', jenis: 'FORMULA', teks: `jebakan terbaca [${kunci}]: profit ${pct}% dari ${b.n} detak nyata — konteks ini dihindari & dijadikan pelajaran` };
+  }
+  return null;
+}
+
 export async function cronOtakTick(): Promise<Detak> {
+  // NADI MENIT — slot tempur wajib dieksekusi tiap detak (bukan menunggu
+  // jadwal): suntik saat habis, latihan all-in saat siaga, TP/SL diadili.
+  try {
+    const { nadiMenit } = await import('./dompet');
+    await nadiMenit();
+  } catch { /* nadi gagal satu detak — detak berikutnya mencoba lagi */ }
   const { getArenaPayload } = await import('./arena');
   const k = (await getArenaPayload()) as unknown as Keadaan;
   const pnl = typeof k.dompet?.pnlBersihPct === 'number' ? k.dompet.pnlBersihPct : null;
@@ -179,9 +304,17 @@ export async function cronOtakTick(): Promise<Detak> {
     vonis: `${k.pilihan?.arah ?? '-'} ${k.pilihan?.keyakinan ?? '-'}%`,
     aksi,
   };
+  // berpikir per menit — telaah dompet sebelum bukti disimpan (angka HWM/dd ikut detak)
+  const telaah = telaahDompet(k, detak);
   try { simpanBukti(detak); } catch { /* disk penuh — detak berikutnya */ }
   // denyut organ: setiap organ yang bekerja pada detak ini mengalir ke jurnal
-  try { simpanDenyutOrgan(denyutOrganDari(k)); } catch { /* disk penuh — detak berikutnya */ }
+  const entri = denyutOrganDari(k);
+  if (telaah) entri.push(telaah);
+  const formula = formulaBelajar(k, hasil);
+  if (formula) entri.push(formula);
+  const obs = observasiPasar(k);
+  if (obs) entri.push(obs);
+  try { simpanDenyutOrgan(entri); } catch { /* disk penuh — detak berikutnya */ }
   return detak;
 }
 

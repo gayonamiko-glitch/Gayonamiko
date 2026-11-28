@@ -236,6 +236,22 @@ function catat(
 // ---------------- orderbook nyata Bybit ----------------
 type Buku = { asks: Level[]; bids: Level[]; at: number };
 const memBuku = new Map<string, Buku>();
+// GATE FUTURES — venue fallback perp (PORT-NOTES: Bybit linear TIDAK
+// listing MANTRAUSDT; slot tempur wajib dieksekusi berapa pun kondisinya,
+// maka SHORT dieksekusi di Gate MANTRA_USDT). 1 kontrak Gate = 100 koin
+// (direct quanto) — ukuran dinormalkan ke qty koin agar sapuan $ tetap
+// diukur dari geometri likuiditas yang benar.
+const GATE_QUANTO = 100;
+async function ambilBukuGate(): Promise<Buku> {
+  const res = await fetch('https://api.gateio.ws/api/v4/futures/usdt/order_book?contract=MANTRA_USDT&limit=100', { cache: 'no-store' });
+  if (!res.ok) throw new Error(`gate orderbook ${res.status}`);
+  const j = (await res.json()) as { asks?: { s: number; p: string }[]; bids?: { s: number; p: string }[] };
+  const asks: Level[] = (j.asks ?? []).map((x) => ({ harga: Number(x.p), qty: x.s * GATE_QUANTO })).sort((x, y) => x.harga - y.harga);
+  const bids: Level[] = (j.bids ?? []).map((x) => ({ harga: Number(x.p), qty: x.s * GATE_QUANTO })).sort((x, y) => y.harga - x.harga);
+  if (!asks.length || !bids.length) throw new Error('gate orderbook kosong');
+  return { asks, bids, at: Date.now() };
+}
+
 async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
   const hit = memBuku.get(venue);
   if (hit && Date.now() - hit.at < 20_000) return hit;
@@ -243,16 +259,30 @@ async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
     venue === 'spot'
       ? `https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${SIMBOL}&limit=200`
       : `https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${SIMBOL}&limit=200`;
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`orderbook ${venue} ${res.status}`);
-  const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
-  if (j.retCode !== 0) throw new Error(`orderbook retCode ${j.retCode}: ${j.retMsg ?? ''}`);
-  const asks: Level[] = (j.result?.a ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => x.harga - y.harga);
-  const bids: Level[] = (j.result?.b ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => y.harga - x.harga);
-  if (!asks.length || !bids.length) throw new Error(`orderbook ${venue} kosong`);
-  const buku = { asks, bids, at: Date.now() };
-  memBuku.set(venue, buku);
-  return buku;
+  const bukaLama = memBuku.get(venue);
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`orderbook ${venue} ${res.status}`);
+    const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
+    if (j.retCode !== 0) throw new Error(`orderbook retCode ${j.retCode}: ${j.retMsg ?? ''}`);
+    const asks: Level[] = (j.result?.a ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => x.harga - y.harga);
+    const bids: Level[] = (j.result?.b ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => y.harga - x.harga);
+    if (!asks.length || !bids.length) throw new Error(`orderbook ${venue} kosong`);
+    const buku = { asks, bids, at: Date.now() };
+    memBuku.set(venue, buku);
+    return buku;
+  } catch (e) {
+    // SLOT WAJIB EKSEKUSI (perintah pemilik): venue utama gagal/tak listing
+    // → fallback venue yang hidup, bukan diam. Bybit linear mati → Gate.
+    if (venue === 'perp') {
+      const buku = await ambilBukuGate();
+      memBuku.set(venue, buku);
+      return buku;
+    }
+    // spot: buku 20 dtk lalu masih boleh dipakai darurat (bukan mati)
+    if (bukaLama) return bukaLama;
+    throw e;
+  }
 }
 
 let memTicker: { at: number; last: number; turnover: number } | null = null;
@@ -430,8 +460,8 @@ function topUp(t: DompetToko, mark: number | null, alasan: string) {
 //      bermain lagi. Dompet yang "menunggu" bukan mayat: ia SIAGA.
 const AMBANG_LATIHAN_KEYAKINAN = 55;
 let memNadiAt = 0;
-async function jagaNadi(): Promise<void> {
-  if (Date.now() - memNadiAt < 5 * 60_000) return; // denyut nadi tiap ≥5 menit
+async function jagaNadi(paksa = false): Promise<void> {
+  if (!paksa && Date.now() - memNadiAt < 5 * 60_000) return; // denyut nadi biasa ≥5 menit; paksa = tiap detak otak (60 dtk)
   memNadiAt = Date.now();
   const t = toko();
   const markInfo = await hargaKini().catch(() => null);
@@ -491,6 +521,15 @@ async function jagaNadi(): Promise<void> {
     }
   }
   tulisToko(t);
+}
+
+// NADI MENIT — dipanggil otak (cron-otak) TIAP DETAK 60 dtk (perintah
+// pemilik: "yang menit-menitkan itu harus aktif di server otak lu").
+// Slot tempur wajib dieksekusi per menit: suntik saat habis, latihan
+// all-in saat siaga, TP/SL diadili harga hidup — mau gagal atau tidak,
+// dompet tidak boleh diam menunggu jadwal.
+export async function nadiMenit(): Promise<void> {
+  await jagaNadi(true);
 }
 
 // ---------------- BUKA posisi (all-in) ----------------
@@ -685,7 +724,9 @@ export async function dompetTutup(a: {
       levelTerpakai = 0;
       sumber = `ESTIMASI-SAMPEL (median slippage beli terukur ${(slip * 100).toFixed(3)}%) — eksekusi historis tak dapat diukur ulang`;
     }
-    // funding nyata Bybit perp selama posisi hidup (rate>0 → short MENERIMA)
+    // funding nyata perp selama posisi hidup (rate>0 → short MENERIMA).
+    // Bybit linear tak listing → Bybit gagal → fallback Gate (rate indikatif,
+    // dilabel jujur) — slot wajib tereksekusi penuh, tidak ada yang dibungkam.
     let funding = 0;
     let fundingTxt = 'funding tak terbaca (diakui jujur)';
     try {
@@ -698,7 +739,22 @@ export async function dompetTutup(a: {
         fundingTxt = `funding ${list.length} periode × rate = ${funding >= 0 ? '+' : ''}$${funding.toFixed(2)} ${funding >= 0 ? '(short menerima)' : '(short membayar)'}`;
       }
     } catch {
-      /* funding diakui tak terbaca */
+      /* funding Bybit diakui tak terbaca — coba venue fallback Gate */
+    }
+    if (fundingTxt === 'funding tak terbaca (diakui jujur)') {
+      try {
+        const resG = await fetch('https://api.gateio.ws/api/v4/futures/usdt/tickers?contract=MANTRA_USDT', { cache: 'no-store' });
+        if (resG.ok) {
+          const arrG = (await resG.json()) as { funding_rate_indicative?: string }[];
+          const rate = Number(arrG[0]?.funding_rate_indicative ?? 0);
+          const jamHidup = Math.max(0, (Date.now() - Date.parse(p.waktuBuka)) / 3600_000);
+          const periode = Math.min(3, Math.floor(jamHidup / 8) + 1); // periode 8 jam, maks 3
+          funding = rate * p.notionalAwal * periode;
+          fundingTxt = `funding ESTIMASI Gate (rate indikatif ${(rate * 100).toFixed(4)}% × ${periode} periode) = ${funding >= 0 ? '+' : ''}$${funding.toFixed(2)} ${funding >= 0 ? '(short menerima)' : '(short membayar)'}`;
+        }
+      } catch {
+        /* tetap jujur: funding tak terbaca */
+      }
     }
     const uPnl = (p.entryVwap - exitVwap) * p.qty;
     const pnl = uPnl - p.feeMasuk - feeKeluar + funding;
