@@ -1043,3 +1043,6 @@
 {"at":"2026-11-28T00:17:01+00:00","jenis":"TEKANAN","pesan":"memori 1012MB >= warn 800MB — mode hemat aktif","memMb":1012,"uptimeDetik":180}
 {"at":"2026-11-28T00:17:36+00:00","jenis":"TEKANAN","pesan":"memori 1004MB >= warn 800MB — mode hemat aktif","memMb":1004,"uptimeDetik":210}
 {"at":"2026-11-28T00:18:11+00:00","jenis":"TEKANAN","pesan":"memori 1041MB >= warn 800MB — mode hemat aktif","memMb":1041,"uptimeDetik":240}
+{"at":"2026-11-28T00:18:46+00:00","jenis":"TEKANAN","pesan":"memori 1024MB >= warn 800MB — mode hemat aktif","memMb":1024,"uptimeDetik":270}
+{"at":"2026-11-28T00:19:21+00:00","jenis":"TEKANAN","pesan":"memori 1025MB >= warn 800MB — mode hemat aktif","memMb":1025,"uptimeDetik":300}
+{"at":"2026-11-28T00:19:56+00:00","jenis":"TEKANAN","pesan":"memori 1026MB >= warn 800MB — mode hemat aktif","memMb":1026,"uptimeDetik":330}
