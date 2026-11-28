@@ -3084,3 +3084,16 @@
 {"at":"2026-11-28T04:50:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-11-28T04:51:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-11-28T04:51:15.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 18ms (compile: 1978µs, render: 16ms)  GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)  GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1672µs, render: 14ms)  GET /api/elsa/ujian-mandiri"}}
+{"at":"2026-11-28T04:56:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 18ms (compile: 1978µs, render: 16ms)  GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)  GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1672µs, render: 14ms)  GET /api/elsa/ujian-mandiri","restart_ke":0}}
+{"at":"2026-11-28T04:56:46.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T04:57:21.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T04:57:56.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T04:58:31.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T04:58:47.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T04:58:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T04:59:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T04:59:44.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 10ms (compile: 1291µs, render: 9ms)  POST /api/elsa 200 in 388ms (compile: 1668µs, render: 387ms)  GET /api/elsa 200 in 1120ms (compile: 1825µs, render: 1118ms)  GET /api/elsa 200 in 16ms (compile: 1730µs, render: 14ms) ","restart_ke":1}}
+{"at":"2026-11-28T05:00:14.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T05:00:49.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T05:01:24.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T05:01:44.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
