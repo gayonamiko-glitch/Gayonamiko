@@ -327,3 +327,21 @@ membangkitkan DENYUT-DALAM bila beku > 9 jam — dua jantung saling-defibrilasi;
 dihapus, dilarang kind=cron; (d) kepadatan 24/7 tetap di otak server tanpa
 kuota (permenit 60 dtk + runtime for(;;) + watchdog + supervisor). Kuota
 membatasi NGOBROL di chat, bukan MANTAU — mantau tak pernah berhenti.
+
+### 20. BOCORAN MEKANISME PEMILIK: WATCHDOG OTAK — SENYAP KU SEHAT, PULIH KU SATU KALIMAT
+Bocoran pemilik 2026-11-28 (sampel dari sistem lain, koin diganti ELSA, rumus
+diadaptasi): "Jalankan penjaga server: eksekusi bash watchdog.sh via Bash.
+Script mengecek http://localhost:3000/api — kalau hidup, selesai tanpa aksi
+lain (jangan kirim pesan panjang ke user). Kalau mati, script menyalakan ulang
+dan menunggu siap. Kalau sempat mati lalu hidup lagi, laporkan singkat satu
+kalimat bahwa sistem otomatis pulih. Kalau hidup terus, jangan kirim apa pun."
+Jawaban kode: (a) `scripts/watchdog.sh` mode baru **sekali-cepat**: cek penjaga
+(siklus + permenit) → cek HTTP sabar (30+10 dtk, cold-compile) → mati = salakan
+lewat dev.sh (PORT-IKAT/heap-cap) + tunggu siap 75 dtk → baris terakhir WAJIB
+**WD-VERDIK: HIDUP | PULIH | GAGAL** (GAGAL otomatis masuk penyelam-gagal.jsonl);
+(b) job chat **"Watchdog Otak ELSA/USDT — pastikan server hidup"** fixed_rate
+300 dtk (553173): HIDUP = diam total, PULIH = satu kalimat, GAGAL = satu baris
+jujur; (c) makna baru: **SENYAP = SEHAT** — detakan 5-menit tak lagi berisik;
+kuota per-job dirogo untuk PENJAGAAN, bukan pamer angka; (d) laporan angka
+tetap hidup lewat DENYUT-DALAM 8-jam + peristiwa pulih; mata per-menit di otak
+server tak pernah tahu kata diam.

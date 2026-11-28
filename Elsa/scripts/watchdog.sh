@@ -92,8 +92,64 @@ satu_pemeriksaan() {
   echo 0 > /tmp/elsa-watchdog-gagal
 }
 
+# ---------- V18: sekali-cepat (bocoran pemilik 2026-11-28: "Watchdog Otak
+# — pastikan server hidup"; rumus: HIDUP=diam, PULIH=satu kalimat, GAGAL=jujur).
+# Mesin verdict: baris terakhir output WAJIB "WD-VERDIK: ..." agar cron-agent
+# tahu kapan harus diam dan kapan boleh bicara. ----------
+sekali_cepat() {
+  PENJAGA_BANGKIT=0
+  if ! pgrep -f 'bash .*scripts/siklus-mandiri\.sh' >/dev/null 2>&1; then
+    nohup bash scripts/siklus-mandiri.sh >> /tmp/elsa-siklus.out 2>&1 &
+    log "SIKLUS-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
+    PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
+  if ! pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/permenit-supervisor.sh >> /tmp/elsa-permenit.out 2>&1 &)
+    log "PERMENIT-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
+    PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
+
+  KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+  if [ "$KODE" != "200" ]; then
+    sleep 10   # sabar: server sehat bisa sibuk cold-compile (dev.sh max-time 30)
+    KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+  fi
+
+  if [ "$KODE" = "200" ]; then
+    echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
+    log "HTTP-OK" '{"mode":"sekali-cepat","kode":200}'
+    if [ "$PENJAGA_BANGKIT" -gt 0 ]; then
+      echo "WD-VERDIK: PULIH kode=200 penjaga=${PENJAGA_BANGKIT}"
+    else
+      echo "WD-VERDIK: HIDUP kode=200 penjaga=0"
+    fi
+    return 0
+  fi
+
+  # mati → salakan ulang lewat dev.sh (PORT-IKAT + heap cap + anti-loop),
+  # tunggu siap maksimal 75 dtk — rumus bocoran: "menyalakan ulang, menunggu siap"
+  log "PULIHKAN-CEPAT" "{\"kode\":${KODE},\"cara\":\"dev.sh\"}"
+  (setsid nohup bash dev.sh >> /tmp/elsa-devsh.out 2>&1 &)
+  BERHASIL=0; KODE2="$KODE"
+  for _ in $(seq 1 15); do
+    sleep 5
+    KODE2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null || echo 000)
+    if [ "$KODE2" = "200" ]; then BERHASIL=1; break; fi
+  done
+  echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
+  log "VERIFIKASI-CEPAT" "{\"kode_sebelum\":${KODE},\"kode_setelah\":${KODE2},\"lulus\":${BERHASIL}}"
+  if [ "$BERHASIL" = "1" ]; then
+    echo "WD-VERDIK: PULIH kode_sebelum=${KODE} kode_setelah=200 penjaga=${PENJAGA_BANGKIT}"
+  else
+    printf '{"at":"%s","kejadian":"WATCHDOG-GAGAL","kode":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$KODE2" >> db/elsa/mandiri/penyelam-gagal.jsonl
+    echo "WD-VERDIK: GAGAL kode=${KODE2} penjaga=${PENJAGA_BANGKIT}"
+  fi
+}
+
 if [ "${1:-}" = "sekali" ]; then
   satu_pemeriksaan
+elif [ "${1:-}" = "sekali-cepat" ]; then
+  sekali_cepat
 else
   while true; do satu_pemeriksaan; sleep 60; done
 fi
