@@ -3684,3 +3684,17 @@
 {"at":"2026-11-28T10:42:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-11-28T10:43:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-11-28T10:43:17.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 34ms (compile: 2ms, render: 32ms)  GET /api/elsa 200 in 17ms (compile: 1870µs, render: 15ms)  GET /api/elsa 200 in 17ms (compile: 1713µs, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1595µs, render: 15ms)  GET /api/elsa/ujian-man"}}
+{"at":"2026-11-28T10:48:17.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 34ms (compile: 2ms, render: 32ms)  GET /api/elsa 200 in 17ms (compile: 1870µs, render: 15ms)  GET /api/elsa 200 in 17ms (compile: 1713µs, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1595µs, render: 15ms)  GET /api/elsa/ujian-man","restart_ke":0}}
+{"at":"2026-11-28T10:48:47.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:49:22.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:49:57.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:50:32.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:50:34.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-11-28T10:50:50.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T10:50:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T10:51:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T10:51:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" POST /api/elsa 200 in 250ms (compile: 1277µs, render: 248ms)  GET /api/elsa 200 in 907ms (compile: 3ms, render: 904ms)  GET /api/elsa 200 in 17ms (compile: 1922µs, render: 16ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/elsa 200 in 1","restart_ke":1}}
+{"at":"2026-11-28T10:52:16.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:52:51.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:53:26.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:53:46.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
