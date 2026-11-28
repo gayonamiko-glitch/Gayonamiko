@@ -26,7 +26,12 @@ catar() { # jenis pesan
 }
 
 # 1) tarik lahan — surat baru dari GitHub masuk disk (token ada di origin URL clone, di dalam .git)
-if git -C "$LAHAN" pull --no-rebase >>"$LOG" 2>&1; then
+# kunci bersama .lahan.lock — anti-tabrakan git dengan nadi-5menit & denyut-lahan
+# (penyebab MANDAT-GAGAL lampau: pull tanpa kunci bentrok index.lock — dibenahi 2026-11-28)
+if (
+  flock -w 120 9 || exit 1
+  git -C "$LAHAN" pull --no-rebase >>"$LOG" 2>&1
+) 9>"$ROOT/db/aiot/.lahan.lock"; then
   : # tarikan sehat
 else
   catar MANDAT-GAGAL "git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"
@@ -70,9 +75,17 @@ print(','.join(hapus) if hapus else '')
 PY
 )"
 if [ -n "$HAPUS" ]; then
-  git -C "$LAHAN" add -A >>"$LOG" 2>&1
-  git -C "$LAHAN" commit -m "AIOT: mandat dieksekusi+diarsip — kotak dibersihkan ($HAPUS)" >>"$LOG" 2>&1 || true
-  if git -C "$LAHAN" push >>"$LOG" 2>&1; then
+  (
+    flock -w 120 9 || exit 1
+    git -C "$LAHAN" add -A >>"$LOG" 2>&1
+    git -C "$LAHAN" commit -m "AIOT: mandat dieksekusi+diarsip — kotak dibersihkan ($HAPUS)" >>"$LOG" 2>&1 || true
+    if git -C "$LAHAN" push >>"$LOG" 2>&1; then
+      SAPU_OK=1
+    else
+      SAPU_OK=0
+    fi
+  ) 9>"$ROOT/db/aiot/.lahan.lock"
+  if [ "${SAPU_OK:-0}" = "1" ]; then
     catar MANDAT-SAPU "surat dieksekusi dihapus dari kotak + push: $HAPUS"
   else
     catar MANDAT-GAGAL "push pembersihan kotak gagal — surat $(echo "$HAPUS" | cut -c1-60) masih diarsip lokal, push dicoba denyut berikutnya"
