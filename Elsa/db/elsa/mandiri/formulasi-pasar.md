@@ -1,10 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-11-28T15:12:45Z
-- **Pasar**: Harga 0.10326 (+18.99% 24j). Vonis SELL/TURUN kepastian 48. OI 599012 (+4.64% 24j), funding 0.0050%, loncih long 47% vs whale top-share 50% (delta -0.15%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $1119.89 (+12.0% dari bibit $1000). Posisi SHORT PnL $+9.94 ROE +0.90% — status SELARAS. Jarak ke TP: sisa 5.74% harga. Tonggak berikut: $1170 (perlu +4.5%).
-- **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-11-28T15:18:27Z
 - **Pasar**: Harga 0.10293 (+19.01% 24j). Vonis SELL/TURUN kepastian 48. OI 599012 (+4.64% 24j), funding 0.0050%, loncih long 47% vs whale top-share 50% (delta -0.15%). Monte Carlo pTarget 82% vs pStop 78% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $1123.40 (+12.3% dari bibit $1000). Posisi SHORT PnL $+13.45 ROE +1.21% — status SELARAS. Jarak ke TP: sisa 5.44% harga. Tonggak berikut: $1170 (perlu +4.1%).
@@ -299,5 +295,9 @@
 - **Putusan siklus ini**: TUNGGU-IGNISI
 ### Penyelaman 2026-11-28T19:34:00Z
 - **Pasar**: Harga 0.10700 (+16.28% 24j). Vonis SELL/TURUN kepastian 48. OI 518554 (-14.37% 24j), funding -0.0074%, loncih long 46% vs whale top-share 51% (delta +0.35%). Monte Carlo pTarget 83% vs pStop 79% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $2182.82 (+118.3% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $3000 (perlu +37.4%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-11-28T19:39:20Z
+- **Pasar**: Harga 0.10712 (+15.43% 24j). Vonis SELL/TURUN kepastian 48. OI 518554 (-14.37% 24j), funding -0.0074%, loncih long 46% vs whale top-share 51% (delta +0.35%). Monte Carlo pTarget 83% vs pStop 79% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $2182.82 (+118.3% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $3000 (perlu +37.4%).
 - **Putusan siklus ini**: TUNGGU-IGNISI
