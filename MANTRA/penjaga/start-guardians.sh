@@ -4,6 +4,7 @@
 # Setiap sesi baru WAJIB menjalankan ini duluan (tanpa menunggu):
 #   bash /home/z/my-project/gayonamiko/MANTRA/penjaga/start-guardians.sh
 # Lapis 1: daemon denyut (90 dtk) · Lapis 2: watchdog (5 mnt)
+# Lapis 2.5: detak 5-menit — jadwal berdenyut + BUKTI NYATA (detak-bukti.log)
 # Lapis 3: GitHub Actions di luar sandbox (5 mnt) — .github/workflows/mantra-denyut.yml
 # ============================================================
 set -u
@@ -12,6 +13,7 @@ HIDUP=0
 
 hidup_daemon() { kill -0 "$(cat "$S/denyut-mantra.pid" 2>/dev/null)" 2>/dev/null; }
 hidup_watch()  { kill -0 "$(cat "$S/watchdog-mantra.pid" 2>/dev/null)" 2>/dev/null; }
+hidup_detak()  { kill -0 "$(cat "$S/detak-5menit.pid" 2>/dev/null)" 2>/dev/null; }
 
 if ! hidup_daemon; then
   setsid nohup bash "$S/denyut-mantra.sh" >/dev/null 2>&1 &
@@ -25,6 +27,13 @@ if ! hidup_watch; then
   sleep 1; HIDUP=$((HIDUP+1)); echo "LAPIS 2 watchdog: DINYALAKAN (pid $(cat "$S/watchdog-mantra.pid"))"
 else
   echo "LAPIS 2 watchdog: sudah hidup (pid $(cat "$S/watchdog-mantra.pid"))"
+fi
+
+if ! hidup_detak; then
+  setsid nohup bash "$S/detak-5menit.sh" >/dev/null 2>&1 &
+  sleep 1; HIDUP=$((HIDUP+1)); echo "LAPIS 2.5 detak 5-menit (jadwal + bukti nyata): DINYALAKAN (pid $(cat "$S/detak-5menit.pid"))"
+else
+  echo "LAPIS 2.5 detak 5-menit: sudah hidup (pid $(cat "$S/detak-5menit.pid"))"
 fi
 
 echo "LAPIS 3 GitHub Actions: di luar sandbox — workflow mantra-denyut.yml (cron */5), status lihat tab Actions"
