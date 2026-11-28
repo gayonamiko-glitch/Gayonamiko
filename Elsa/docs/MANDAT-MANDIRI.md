@@ -344,4 +344,14 @@ lewat dev.sh (PORT-IKAT/heap-cap) + tunggu siap 75 dtk → baris terakhir WAJIB
 jujur; (c) makna baru: **SENYAP = SEHAT** — detakan 5-menit tak lagi berisik;
 kuota per-job dirogo untuk PENJAGAAN, bukan pamer angka; (d) laporan angka
 tetap hidup lewat DENYUT-DALAM 8-jam + peristiwa pulih; mata per-menit di otak
-server tak pernah tahu kata diam.
+server tak pernah tahu kata diam; (e) PEMBARUAN BOCORAN (detak kedua,
+spesifikasi final pemilik): judul & waktu DIKUNCI — "Watchdog Otak ELSA/USDT —
+pastikan server hidup", custom tiap 5 menit; pintu masuk resmi
+`.zscripts/watchdog.sh` (shim → sekali-cepat); amanat BARU **"Tingkatkan skill
+setiap waktu, dan pemahaman pasar"** → organ `skill-naik.jsonl`: tiap detak 1
+pelajaran pasar terdata (momentum berbalik, tape berat, funding panas, bias
+paus geser, ayunan PnL > $5) ditulis SENYAP oleh script — skill naik tanpa
+suara; satu detak TIDAK BOLEH menggantung (batas tunggu ≈60 dtk; gak siap =
+GAGAL jujur, detak berikutnya lanjot); verdict GAGAL saat window restart
+platform adalah kejujuran, bukan kegagalan sistem — detak berikutnya
+membuktikan pulih.
