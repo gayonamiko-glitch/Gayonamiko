@@ -13,6 +13,10 @@ rsync -a --delete --exclude node_modules --exclude .next --exclude .git \
   --exclude 'penjaga/*.log' --exclude 'penjaga/*.pid' --exclude 'penjaga/*.state' --exclude 'penjaga/dev.log' \
   --exclude 'db/mantra/denyut-organ.json' \
   /home/z/my-project/gayonamiko/MANTRA/ "$KLON/MANTRA/" 2>/dev/null || true
+# PENGECUALIAN: buku bukti detak 5-menit ikut ke gudang (perintah pemilik
+# 28-11-2026: "yang setiap 5 menit nampak jelas bukti nyata bukan sekadar
+# ucapan") — log penjaga lain tetap dikecualikan agar repo ramping.
+rsync -a /home/z/my-project/gayonamiko/MANTRA/penjaga/detak-bukti.log "$KLON/MANTRA/penjaga/detak-bukti.log" 2>/dev/null || true
 cd "$KLON" || exit 0
 git config core.fileMode false
 # status hidup di README diperbarui sebelum didorong (halaman depan lapak)
