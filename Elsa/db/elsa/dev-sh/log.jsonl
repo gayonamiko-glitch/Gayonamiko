@@ -3698,3 +3698,13 @@
 {"at":"2026-11-28T10:52:51.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-11-28T10:53:26.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-11-28T10:53:46.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T10:53:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T10:54:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T10:54:33.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      |                  ^   411 |       const pilihan = arr(c?.choices);   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   413 |       const teks = pesan ? str(pesan.content) : null;  GET /api/elsa 200 in 18ms (compile: 1886µs, re","restart_ke":2}}
+{"at":"2026-11-28T10:55:03.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:55:38.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:56:13.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-11-28T10:56:36.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-11-28T10:56:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-11-28T10:57:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-11-28T10:57:20.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 37ms (compile: 1691µs, render: 36ms)  GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa 200 in 16ms (compile: 1745µs, render: 15ms)  GET /api/elsa 200 in 17ms (compile: 1737µs, render: 15ms)  GET /api/elsa/ujian-man"}}
