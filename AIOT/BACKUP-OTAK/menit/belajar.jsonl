@@ -1973,3 +1973,10 @@
 {"at": "2026-11-29T21:18:00+00:00", "menitKe": 1789, "jenis": "observasi", "harga": 0.09145, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.7811, "pnlPct": -0.14, "progresTargetPct": 6.5, "lompatPctSejakLalu": 0.131}
 {"at": "2026-11-29T21:19:00+00:00", "menitKe": 1790, "jenis": "observasi", "harga": 0.09145, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.7811, "pnlPct": -0.14, "progresTargetPct": 6.5, "lompatPctSejakLalu": 0.0}
 {"at": "2026-11-29T21:19:00+00:00", "jenis": "konteks", "spot": 0.09133, "perp": 0.09127, "ubah24jPct": 5.03, "lsrAkun": 0.564, "funding": 5e-05, "oiUsd": 296609}
+{"at": "2026-11-29T21:20:00+00:00", "menitKe": 1791, "jenis": "observasi", "harga": 0.09127, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.8811, "pnlPct": -0.336, "progresTargetPct": 15.8, "lompatPctSejakLalu": -0.197}
+{"at": "2026-11-29T21:21:00+00:00", "menitKe": 1792, "jenis": "observasi", "harga": 0.09131, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.6367, "pnlPct": -0.292, "progresTargetPct": 13.7, "lompatPctSejakLalu": 0.044}
+{"at": "2026-11-29T21:22:00+00:00", "menitKe": 1793, "jenis": "observasi", "harga": 0.09131, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.6367, "pnlPct": -0.292, "progresTargetPct": 13.7, "lompatPctSejakLalu": 0.0}
+{"at": "2026-11-29T21:23:00+00:00", "menitKe": 1794, "jenis": "observasi", "harga": 0.09112, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.7979, "pnlPct": -0.5, "progresTargetPct": 23.4, "lompatPctSejakLalu": -0.208}
+{"at": "2026-11-29T21:24:00+00:00", "menitKe": 1795, "jenis": "observasi", "harga": 0.09134, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": 1.4694, "pnlPct": 0.264, "progresTargetPct": -13.9, "lompatPctSejakLalu": 0.241}
+{"at": "2026-11-29T21:24:00+00:00", "jenis": "konteks", "spot": 0.09105, "perp": 0.09134, "ubah24jPct": 5.15, "lsrAkun": 0.555, "funding": 5e-05, "oiUsd": 296946}
+{"at": "2026-11-29T21:25:00+00:00", "menitKe": 1796, "jenis": "observasi", "harga": 0.09134, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": 1.4694, "pnlPct": 0.264, "progresTargetPct": -13.9, "lompatPctSejakLalu": 0.0}
