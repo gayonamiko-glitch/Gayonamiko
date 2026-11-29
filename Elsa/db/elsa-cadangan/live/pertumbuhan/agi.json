@@ -1,17 +1,7 @@
 {
- "at": "2026-11-29T06:41:38.076Z",
+ "at": "2026-11-29T06:52:37.971Z",
  "sig": "6|SPESIALIS-APATIS",
  "riwayat": [
-  {
-   "at": "2026-11-29T00:38:06.287Z",
-   "sig": "5.72|KOMPETEN-NARROW",
-   "AGI": 5.72,
-   "P": 41,
-   "G": 91,
-   "A": 45,
-   "rank": "KOMPETEN-NARROW",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
   {
    "at": "2026-11-29T00:43:10.999Z",
    "sig": "5.86|KOMPETEN-NARROW",
@@ -394,6 +384,16 @@
   },
   {
    "at": "2026-11-29T06:41:38.076Z",
+   "sig": "6|SPESIALIS-APATIS",
+   "AGI": 6,
+   "P": 45,
+   "G": 91,
+   "A": 49,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-11-29T06:52:37.971Z",
    "sig": "6|SPESIALIS-APATIS",
    "AGI": 6,
    "P": 45,
