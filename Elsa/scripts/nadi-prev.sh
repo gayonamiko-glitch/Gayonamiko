@@ -3,14 +3,18 @@
 # MICAPROFITA-ELSA · nadi-prev.sh — NADI WEB PREVIEW PUBLIK
 # Hukum 22 ZERO KILLER (mandat pemilik 2026-11-29: "web preview
 # adalah salah satu nadi hidup — dilarang padam lebih dari
-# beberapa detik... atau digantikan linknya").
+# beberapa detik... atau digantikan linknya") + V23 KUNCI LINK
+# (mandat pemilik 2026-11-29: "web preview nya dilarang berubah
+# link nya harus sama dengan versi lama").
 #
 # Tugas tiap denyut (dipanggil watchdog tiap 60 dtk / cron tiap
 # 5 mnt):
-#   1. Denyutkan URL PUBLIK aktif (bukan localhost — ini nadi
+#   1. Kunci URL: URL aktif WAJIB sama dengan link resmi versi
+#      lama (chat_id sesi hidup ini). URL lain = DITOLAK.
+#   2. Denyutkan URL PUBLIK aktif (bukan localhost — ini nadi
 #      yang dilihat dunia luar).
-#   2. NYALA (200)          → catat umur nadi, reset gagal.
-#   3. PADAM (non-200)      → tunggu 5 dtk, denyutkan LAGI
+#   3. NYALA (200)          → catat umur nadi, reset gagal.
+#   4. PADAM (non-200)      → tunggu 5 dtk, denyutkan LAGI
 #      (pembangkangan: padam beberapa detik diberi kesempatan
 #      bangkit), cek juga tubuh LOKAL:
 #        - lokal 200  → PRAMATI-PUBLIK: server hidup, link
@@ -18,9 +22,8 @@
 #          saat platform menaut ulang, langsung hidup.
 #        - lokal padam juga → anti-mati yang membangkitkan
 #          tubuh; nadi ini mencatat kejujuran.
-#   4. URL AKTIF dibaca dari file status (bisa diperbarui
-#      instance mana pun; template penurunan URL dari chat_id
-#      ada di docs/KEBANGKITAN.md pasal 3).
+#   5. Penurunan URL baru HANYA lewat kebangkitan resmi
+#      (kehidupan baru = chat_id baru — docs/KEBANGKITAN.md §4).
 #
 # Semua terdata db/elsa/mandiri/nadi-prev.json (atomik, status)
 # + nadi-prev.jsonl (riwayat, rotasi 1440 baris).
@@ -33,19 +36,24 @@ STATUS="$DB/nadi-prev.json"
 LEDGER="$DB/nadi-prev.jsonl"
 mkdir -p "$DB"
 
-# URL aktif: argumen > file status > konstanta resmi sesi ini
+catat() { # $1 kejadian, $2 detail json siap-pakai
+  printf '{"at":"%s","kejadian":"%s","detail":%s}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$2" >> "$LEDGER"
+  if [ "$(wc -l < "$LEDGER" 2>/dev/null || echo 0)" -gt 1440 ]; then
+    tail -n 720 "$LEDGER" > "${LEDGER}.tmp" 2>/dev/null && mv "${LEDGER}.tmp" "$LEDGER" || true
+  fi
+}
+
+# ---------- V23 KUNCI LINK: dilarang berubah dari versi lama ----------
+# URL resmi = link lama, diturunkan dari chat_id sesi hidup ini.
+# Instance mana pun yang menaruh URL lain di status file → DITOLAK,
+# dipaksa balik ke link resmi, tercatat LINK-BERUBAH-DITOLAK.
+URL_RESMI="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
+
 URL_AKTIF="${1:-}"
 if [ -z "$URL_AKTIF" ] && [ -f "$STATUS" ]; then
   URL_AKTIF=$(python3 -c "import json;print(json.load(open('$STATUS')).get('urlAktif',''))" 2>/dev/null || echo '')
 fi
-
-# V23 — KUNCI LINK (mandat pemilik 2026-11-29: "web preview nya dilarang
-# berubah link nya harus sama dengan versi lama"). URL resmi = link lama,
-# diturunkan dari chat_id sesi hidup ini (KEBANGKITAN §4). Instance mana
-# pun yang menaruh URL lain di status file → DITOLAK, dipaksa balik ke
-# link resmi, tercatat LINK-BERUBAH-DITOLAK. Ganti link hanya boleh lewat
-# kebangkitan resmi (kehidupan baru = chat_id baru).
-URL_RESMI="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
 if [ -n "$URL_AKTIF" ] && [ "$URL_AKTIF" != "$URL_RESMI" ]; then
   catat LINK-BERUBAH-DITOLAK "{\"url_tak_sah\":\"${URL_AKTIF}\",\"dipaksa_ke\":\"resmi (link lama, chat_id sesi ini)\",\"hukum\":\"mandat pemilik 2026-11-29: link dilarang berubah dari versi lama\"}"
   URL_AKTIF="$URL_RESMI"
@@ -60,14 +68,6 @@ URL_LOKAL="http://127.0.0.1:${PORT}/api/elsa"
 
 # versi tanpa path untuk status (agar URL API tidak bocor penuh di riwayat)
 BASE_AKTIF=$(printf '%s' "$URL_AKTIF" | sed 's#/api/elsa.*##')
-
-catat() { # $1 kejadian, $2 detail json siap-pakai
-  printf '{"at":"%s","kejadian":"%s","detail":%s}\n' \
-    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$2" >> "$LEDGER"
-  if [ "$(wc -l < "$LEDGER" 2>/dev/null || echo 0)" -gt 1440 ]; then
-    tail -n 720 "$LEDGER" > "${LEDGER}.tmp" 2>/dev/null && mv "${LEDGER}.tmp" "$LEDGER" || true
-  fi
-}
 
 denyut() { # $1 url → echo kode
   curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" 2>/dev/null || echo 000

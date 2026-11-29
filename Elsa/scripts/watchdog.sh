@@ -41,6 +41,13 @@ satu_pemeriksaan() {
     log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
   fi
 
+  # V23 — pelindung-db ikut dijaga lapis 60 dtk (mandat pemilik 2026-11-29:
+  # "database proses lama juga gak boleh hilang walaupun apa pun terjadi")
+  if ! pgrep -f 'bash .*scripts/pelindung-db\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/pelindung-db.sh 9>&- >> /tmp/elsa-pelindung-db.out 2>&1 &)
+    log "PELINDUNG-DB-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
+  fi
+
   # V22 — NADI-PREV: denyut web preview publik (hukum 22 ZERO KILLER —
   # "web preview adalah salah satu nadi hidup — dilarang padam lebih dari
   # beberapa detik"). Senyap: status di db/elsa/mandiri/nadi-prev.json.
@@ -184,6 +191,14 @@ sekali_cepat() {
   if ! pgrep -f 'bash .*scripts/anti-mati\.sh' >/dev/null 2>&1; then
     (setsid nohup bash scripts/anti-mati.sh >> /tmp/elsa-anti-mati.out 2>&1 &)
     log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
+    PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
+
+  # V23 — pelindung-db (mandat pemilik 2026-11-29: database proses lama
+  # tidak boleh hilang walaupun apa pun terjadi — mati = dihidupkan lagi)
+  if ! pgrep -f 'bash .*scripts/pelindung-db\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/pelindung-db.sh 9>&- >> /tmp/elsa-pelindung-db.out 2>&1 &)
+    log "PELINDUNG-DB-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
   fi
 

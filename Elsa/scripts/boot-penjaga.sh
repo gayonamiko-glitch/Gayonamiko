@@ -81,5 +81,16 @@ else
   log "ANTI-MATI-DINYALAKAN" "pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"
 fi
 
+# ---------- 5. pelindung-db: pengawal database abadi (V23) ----------
+# mandat pemilik 2026-11-29: "database proses lama juga gak boleh hilang
+# walaupun kelek (apa pun) terjadi" — cermin 60 dtk + snapshot 6 jam +
+# auto-pulih kalau db/elsa rusak/hilang (lapis 3: GitHub).
+if pgrep -f 'bash .*scripts/pelindung-db\.sh' >/dev/null 2>&1; then
+  log "PELINDUNG-DB-SKIP" "sudah hidup (pgrep) — tidak digandakan"
+else
+  (setsid nohup bash "$ROOT/scripts/pelindung-db.sh" 9>&- >> /tmp/elsa-pelindung-db.out 2>&1 &)
+  log "PELINDUNG-DB-DINYALAKAN" "pengawal database abadi: cermin db/elsa-cadangan + snapshot + auto-pulih (mandat 2026-11-29)"
+fi
+
 # ---------- selalu sukses: boot server tidak boleh terbentur ----------
 exit 0
