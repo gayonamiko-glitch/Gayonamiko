@@ -422,3 +422,15 @@
 {"at":"2026-11-29T00:32:23.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-11-29T00:32:23.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
 {"at":"2026-11-29T00:32:30.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-29T00:39:21.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:39:21.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:39:21.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:39:27.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-29T00:40:42.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:40:42.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:40:42.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:40:47.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}
+{"at":"2026-11-29T00:43:04.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:43:04.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-11-29T00:43:04.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-11-29T00:43:11.000Z","peristiwa":"DEVSH-DINYALAKAN","detail":"supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"}

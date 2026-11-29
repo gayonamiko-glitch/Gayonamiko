@@ -37,11 +37,29 @@
 // ============================================================
 import fs from 'fs';
 import path from 'path';
-import { spawnSync } from 'child_process';
+import { spawn } from 'child_process';
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, 'db', 'elsa', 'mandiri');
 const URL = 'http://127.0.0.1:3000/api/elsa';
+
+// V19.2 — SPAWN ASYNC, event loop TETAP BERNAPAS. Akar pembekuan server
+// ditemukan berbukti 2026-11-29T00:29-00:39Z: spawnSync membekukan SELURUH
+// event loop hingga 180 dtk tiap denyut menjalankan penyelam/mandat/push —
+// port listen tapi tak satu pun HTTP dijawab, Recv-Q numpuk (signature
+// "BEKU" anti-mati). Jantung tidak boleh menahan napas tubuhnya sendiri.
+async function jalankan(cmd: string, args: string[], timeoutMs: number): Promise<{ status: number; stdout: string }> {
+  return new Promise((resolve) => {
+    let stdout = '';
+    let selesai = false;
+    const tutup = () => { if (!selesai) { selesai = true; resolve({ status: anak.exitCode ?? -1, stdout }); } };
+    const anak = spawn(cmd, args, { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] });
+    const timer = setTimeout(() => { try { anak.kill('SIGKILL'); } catch { /* angin */ } tutup(); }, timeoutMs);
+    anak.stdout?.on('data', (d: Buffer) => { stdout += d.toString(); });
+    anak.on('close', () => { selesai = true; clearTimeout(timer); resolve({ status: anak.exitCode ?? 0, stdout }); });
+    anak.on('error', () => { selesai = true; clearTimeout(timer); resolve({ status: -1, stdout }); });
+  });
+}
 
 const ORGAN_KERJA = [
   { organ: 'guru', file: 'db/elsa/guru/pemahaman.json' },
@@ -163,17 +181,17 @@ async function denyutSiklusRuntime(): Promise<void> {
     const m2 = mtimeFile(k.file);
     const bukti = m1 === 0 && m2 > 0 ? 'TULIS-PERTAMA' : m2 > m1 ? 'TULIS-BARU' : 'SENYAP';
 
-    // ---- 4. penyelam pasar: formulasi + tangga cuan ----
+    // ---- 4. penyelam pasar: formulasi + tangga cuan (V19.2 async — napas bebas) ----
     if (!ramKetat) {
       try {
-        spawnSync('bash', ['scripts/penyelam.sh'], { cwd: ROOT, timeout: 150_000, stdio: 'ignore' });
+        await jalankan('bash', ['scripts/penyelam.sh'], 150_000);
       } catch { /* dicoba denyut berikutnya */ }
     }
 
-    // ---- 5. mandat pemilik: kotak surat GitHub (tiap 5 denyut) ----
+    // ---- 5. mandat pemilik: kotak surat GitHub (tiap 5 denyut, async) ----
     if (!ramKetat && detak % 5 === 0) {
       try {
-        spawnSync('bash', ['scripts/mandat-cek.sh'], { cwd: ROOT, timeout: 90_000, stdio: 'ignore' });
+        await jalankan('bash', ['scripts/mandat-cek.sh'], 90_000);
       } catch { /* dicoba denyut berikutnya */ }
     }
 
@@ -186,10 +204,10 @@ async function denyutSiklusRuntime(): Promise<void> {
           return t.at ? (Date.now() - new Date(t.at).getTime()) / 3_600_000 : 999;
         } catch { return 999; }
       })();
-      const kodeBerubah = (() => {
+      const kodeBerubah = await (async () => {
         try {
-          const r = spawnSync('git', ['status', '--porcelain', 'src', 'scripts', 'docs', '.github', 'mandat', 'package.json', 'dev.sh'], { cwd: ROOT, timeout: 15_000 });
-          return (r.stdout?.toString() ?? '').trim().length > 0;
+          const r = await jalankan('git', ['status', '--porcelain', 'src', 'scripts', 'docs', '.github', 'mandat', 'package.json', 'dev.sh'], 15_000);
+          return r.stdout.trim().length > 0;
         } catch { return false; }
       })();
       if (kodeBerubah) push = 'YA-kode';
@@ -198,7 +216,7 @@ async function denyutSiklusRuntime(): Promise<void> {
       if (push !== 'TIDAK') {
         const pesan = `V14 jantung runtime #${detak}: kerja dalam ${k.organ} (${bukti}) · push ${push} — server sendiri yang mendorong, tanpa menunggu chat (mandat: selesai lanjut lagi)`;
         try {
-          const r = spawnSync('flock', ['-n', path.join(ROOT, '.elsa-push.lock'), 'bash', 'scripts/github-update.sh', pesan], { cwd: ROOT, timeout: 180_000 });
+          const r = await jalankan('flock', ['-n', path.join(ROOT, '.elsa-push.lock'), 'bash', 'scripts/github-update.sh', pesan], 180_000);
           if (r.status === 0) tulisLog('PUSH-LULUS', { detak, alasan: push });
           else push = push + '-sibuk'; // lock dipakai push lain — angin, lanjut
         } catch { push = push + '-gagal'; }

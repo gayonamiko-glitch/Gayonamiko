@@ -4,23 +4,12 @@
 - Environments: .env
 
 ✓ Starting...
-✓ Ready in 1180ms
- GET /api/elsa 200 in 2.0s (compile: 201ms, render: 1828ms)
- GET /api/elsa 200 in 3.5s (compile: 1694ms, render: 1804ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, render: 20ms)
+✓ Ready in 999ms
+ GET /api/elsa 200 in 3.8s (compile: 1539ms, render: 2.3s)
+ GET /api/elsa 200 in 1869ms (compile: 1968µs, render: 1867ms)
+ GET /api/elsa 200 in 1743ms (compile: 1617µs, render: 1741ms)
+ GET /api/elsa 200 in 2.2s (compile: 3ms, render: 2.2s)
  GET /api/elsa 200 in 19ms (compile: 3ms, render: 16ms)
- GET /api/elsa/ujian-mandiri 200 in 130ms (compile: 113ms, render: 17ms)
- POST /api/elsa/briefing 200 in 80ms (compile: 67ms, render: 13ms)
-[guru-latar] mata pasar: cache file segar
-[guru-latar] pemahaman mandiri diperbarui: 1) PASAR ELSA  
-Harga $0.1119 (24j +20.49%), rezim EMA21 di atas EMA50, slope +21.58%/8h, …
- GET /api/elsa/ujian-mandiri 200 in 23ms (compile: 4ms, render: 18ms)
- POST /api/elsa/persilangan 200 in 103ms (compile: 89ms, render: 14ms)
- GET /api/elsa 200 in 2.3s (compile: 3ms, render: 2.3s)
- GET /api/elsa 200 in 2.2s (compile: 21ms, render: 2.2s)
- GET /api/elsa 200 in 1962ms (compile: 3ms, render: 1958ms)
- GET /api/elsa 200 in 37ms (compile: 3ms, render: 34ms)
- GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)
- GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)
- GET /api/elsa/ujian-mandiri 200 in 22ms (compile: 2ms, render: 20ms)
- POST /api/elsa/persilangan 200 in 11ms (compile: 1420µs, render: 10ms)
+ GET /api/elsa 200 in 25ms (compile: 4ms, render: 22ms)
+ GET /api/elsa/ujian-mandiri 200 in 125ms (compile: 110ms, render: 15ms)
+ POST /api/elsa/briefing 200 in 79ms (compile: 67ms, render: 12ms)
