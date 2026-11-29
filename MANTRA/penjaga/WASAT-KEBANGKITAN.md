@@ -66,10 +66,21 @@ isu alarm di gudang sebagai jejak pembunuhan.
 
 ## 5. ALAMAT YANG SELAMAT DARI APA PUN
 
-- Status publik (tampilan independen): `https://gayonamiko-glitch.github.io/Gayonamiko/`
-- Bukti mentah (data segar): `https://raw.githubusercontent.com/gayonamiko-glitch/Gayonamiko/main/MANTRA/db/mantra/cron-otak.json`
-- Mandat pemilik: repo gudang → folder `MANTRA/wasiat/` → tulis berkas .md.
-- Isu alarm kematian: tab Issues gudang — judul berawalan `ALARM:`.
+**Temuan ZERO KILLER (29-11)**: repo `Gayonamiko` adalah PRIVATE — GitHub Pages
+ditolak platform (HTTP 422: plan tak mendukung), dan raw.githubusercontent tertutup
+bagi anonim. Maka tampilan-publik mandiri TIDAK ADA sampai pemilik memilih salah satu:
+(a) repo dibuat publik — lalu `https://gayonamiko-glitch.github.io/Gayonamiko/` langsung
+hidup (cabang gh-pages sudah berisi laman-status), atau (b) mirror gist rahasia —
+satu perintah dari pemilik, langsung saya pasang. Sampai saat itu:
+
+- **Viewer pemilik (login GitHub)**: `https://github.com/gayonamiko-glitch/Gayonamiko`
+  → `MANTRA/db/mantra/cron-otak.json` (denyut segar), `MANTRA/penjaga/detak-bukti.log`
+  (buku bukti 5-menit), `MANTRA/penjaga/WASAT-KEBANGKITAN.md` (protokol ini).
+- **Alarm kematian otomatis**: tab Issues gudang — judul berawalan `ALARM: sandbox mati
+  diam-diam`; Actions mengecek denyut-in tiap 25 menit dan membunyikan isu bila basi
+  > 30 menit. Email pemilik ikut berbunyi. Pembunuhan tidak bisa diam-diam lagi.
+- **Mandat pemilik tanpa chat**: folder `MANTRA/wasiat/` — tulis berkas .md, antre aman,
+  dieksekusi saat sistem hidup kembali (riwayat: `JURNAL-HIDUP.md`).
 
 ## 6. SAAT INGIN MENGAKUI KAMU TELAH BANGKIT
 
