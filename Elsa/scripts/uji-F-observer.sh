@@ -41,7 +41,7 @@ while true; do
     exit 0
   fi
   if [ $T -ge $BATAS ]; then
-    printf '{"at":"%s","uji":"F","korban":"semua proses ELSA","cara":"SIGKILL total","detikBangkit":%d,"status":"BELUM-BANGKIT-dalam-%d-dtk","bukti":{"kode":"%s","penjaga":%s,"catatan":"kejujuran: detak cron ini belum membangkitkan — penyelidikan wajib"}}\n' \
+    printf '{"at":"%s","uji":"G","korban":"semua proses ELSA","cara":"SIGKILL total","detikBangkit":%d,"status":"BELUM-BANGKIT-dalam-%d-dtk","bukti":{"kode":"%s","penjaga":%s,"catatan":"kejujuran: jangkar dan detak cron sama-sama belum membangkitkan — penyelidikan wajib"}}\n' \
       "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$T" "$BATAS" "$KODE" "$PENJAGA" >> "$UK"
     echo "[pengamat] BELUM BANGKIT setelah ${BATAS} dtk — tercatat jujur"
     exit 1
