@@ -21,6 +21,13 @@ SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
 OTO_PIDF="$ROOT/db/aiot/otonom/pid"
 MEN_PIDF="$ROOT/db/aiot/menit/pid"
 NADI_PIDF="$ROOT/db/aiot/nadi/pid"
+# Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
+# - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
+# - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
+# - web preview padam -> denyutnya dipantau tiap detak, padam = alarm, bukan nasib
+PREV_URL="https://preview-chat-94d1676d-16b4-4a2f-97d7-0f7e7ecb8a96.space-z.ai/"
+KEBANGKITAN="$ROOT/db/aiot/kebangkitan.json"
+BUKTI="$ROOT/db/aiot/watchdog/cron-bukti.jsonl"
 
 INTERVAL=45          # detik antar pemeriksaan jantung
 TOLERANSI=3          # gagal beruntun sebelum tindakan pemulihan
@@ -33,8 +40,8 @@ jlog() {
   echo "[$(date '+%m-%d %H:%M:%S')] [$1] $2" >> "$DIR/watchdog.log"
 }
 write_state() {
-  printf '{"at":"%s","status":"%s","gagalBeruntun":%s,"detak":%s,"pulihkanTotal":%s}\n' \
-    "$(ts)" "$1" "$GAGAL" "$DETAK" "$PULIHKAN_TOTAL" > "$STATE"
+  printf '{"at":"%s","status":"%s","gagalBeruntun":%s,"detak":%s,"pulihkanTotal":%s,"memoriTersediaMB":%s,"preview":"%s"}\n' \
+    "$(ts)" "$1" "$GAGAL" "$DETAK" "$PULIHKAN_TOTAL" "${MEM:-?}" "$PREV_STATE" > "$STATE"
 }
 sup_alive() {
   [ -f "$SUP_PIDF" ] || return 1
@@ -93,8 +100,26 @@ nadi_nyalakan() {
 }
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
+prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
+mem_tersedia() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 9999; }
+catat_kebangkitan() { # buku kebangkitan: setiap bangkit dari kematian dihitung abadi
+  python3 - "$1" "$KEBANGKITAN" <<'PYEOF'
+import json, sys
+from datetime import datetime, timezone
+jenis = sys.argv[1]; path = sys.argv[2]
+try:
+    d = json.load(open(path))
+except Exception:
+    d = {"total": 0}
+d["total"] = d.get("total", 0) + 1
+d[jenis] = d.get(jenis, 0) + 1
+d["atTerakhir"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+json.dump(d, open(path, "w"))
+PYEOF
+}
 pulihkan_app() {
   # pastikan supervisor dulu (ia yang paham diagnosis) — bukan restart buta
+  catat_kebangkitan "app"
   sup_alive || sup_nyalakan
   local n=0
   while [ $n -lt 90 ]; do
@@ -114,12 +139,35 @@ pulihkan_app() {
 }
 
 echo $$ > "$PIDF"
-GAGAL=0; DETAK=0; PULIHKAN_TOTAL=0
-jlog "LAHIR" "anjing penjaga menyala — independen, interval ${INTERVAL}s, toleransi ${TOLERANSI}x gagal"
+GAGAL=0; DETAK=0; PULIHKAN_TOTAL=0; PREV_STATE="?"; MEM_AMARAN=0
+jlog "LAHIR" "anjing penjaga menyala — independen, interval ${INTERVAL}s, toleransi ${TOLERANSI}x gagal — sistem pembangkang kematian (amanat 2026-11-29)"
 write_state "HIDUP"
 while true; do
   sleep "$INTERVAL"
   DETAK=$((DETAK + 1))
+  # antisipasi OOM: memori kritis = amaran dini sebelum pembunuh datang
+  MEM=$(mem_tersedia)
+  if [ "$MEM" -lt 150 ]; then
+    if [ "$MEM_AMARAN" = "0" ]; then
+      jlog "AMARAN-MEMORI" "memori tersisa ${MEM}MB — OOM killer mengintai, tubuh dipangkas sebelum dipangkas paksa"
+      printf '{"at":"%s","jenis":"AMARAN-MEMORI","pesan":"MemAvailable %sMB < 150MB — antisipasi OOM aktif"}\n' "$(ts)" "$MEM" >> "$BUKTI"
+      MEM_AMARAN=1
+    fi
+  else
+    MEM_AMARAN=0
+  fi
+  # denyut preview: padam = alarm kebangkangan, menyala = tanda hidup (catat saat berubah saja)
+  if prev_alive; then NEW_PREV="MENYALA"; else NEW_PREV="PADAM"; fi
+  if [ "$NEW_PREV" != "$PREV_STATE" ]; then
+    if [ "$NEW_PREV" = "PADAM" ]; then
+      jlog "PREVIEW-PADAM" "web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"
+      printf '{"at":"%s","jenis":"PREVIEW-PADAM","pesan":"preview padam — kebangkangan: app lokal tetap dijaga, denyut menunggu menyala kembali"}\n' "$(ts)" >> "$BUKTI"
+    else
+      jlog "PREVIEW-MENYALA" "web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"
+      printf '{"at":"%s","jenis":"PREVIEW-MENYALA","pesan":"preview menyala kembali — kematian ditolak"}\n' "$(ts)" >> "$BUKTI"
+    fi
+    PREV_STATE="$NEW_PREV"
+  fi
   if app_alive && api_alive; then
     if [ "$GAGAL" -gt 0 ]; then
       jlog "SEMBUH" "jantung kembali berdenyut setelah $GAGAL detak gagal"
@@ -139,7 +187,7 @@ while true; do
         jlog "SETENGAH" "halaman hidup tapi API tak menjawab ($GAGAL detak) — menunggu siklus berikut, bukan restart buta"
       else
         jlog "TUMBANG" "layanan tak responsif $GAGAL detak beruntun — memulihkan"
-        pulihkan_app && PULIHKAN_TOTAL=$((PULIHKAN_TOTAL + 1))
+        pulihkan_app && { PULIHKAN_TOTAL=$((PULIHKAN_TOTAL + 1)); printf '{"at":"%s","jenis":"KEBANGKITAN-APP","pesan":"app dibangkitkan ke-%s — kematian ditolak, bangkit sebelum tubuh dingin"}\n' "$(ts)" "$PULIHKAN_TOTAL" >> "$BUKTI"; }
         GAGAL=0
       fi
     fi
