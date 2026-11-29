@@ -1,9 +1,9 @@
 {
- "at": "2026-11-29T19:36:06Z",
+ "at": "2026-11-29T19:41:04Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.11197,
-  "ubah24jPct": 5.11,
+  "harga": 0.11451,
+  "ubah24jPct": 4.7,
   "oi": 588694,
   "oiD24Pct": 15.54,
   "fundingPct": 0.005,
@@ -18,8 +18,8 @@
   "poolSide": "ATAS",
   "poolLevel": 0.0825,
   "bijiMC": "MENANG",
-  "pTargetPct": 79.3,
-  "pStopPct": 79.1,
+  "pTargetPct": 79.4,
+  "pStopPct": 79.2,
   "edgeMC": 0.2,
   "takut": 27.0,
   "organHidup": 56,
@@ -31,24 +31,24 @@
   "qty": 8167.57,
   "entry": 0.1106632,
   "tp": 0.10654079999999999,
-  "hargaKini": 0.11197,
-  "pnlMengambangUsd": -10.67,
-  "roePct": -1.18,
-  "ekuitasHidupUsd": 889.69,
-  "sisaMenujuTpPct": 4.85,
+  "hargaKini": 0.11451,
+  "pnlMengambangUsd": -31.42,
+  "roePct": -3.48,
+  "ekuitasHidupUsd": 868.94,
+  "sisaMenujuTpPct": 6.96,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.11197 (+5.11% 24j). Vonis SELL/TURUN kepastian 51. OI 588694 (+15.54% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta +0.61%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $889.69 (-11.0% dari bibit $1000). Posisi SHORT PnL $-10.67 ROE -1.18% — status SELARAS. Jarak ke TP: sisa 4.85% harga. Tonggak berikut: $1000 (perlu +12.4%).",
+  "bacaan": "Harga 0.11451 (+4.70% 24j). Vonis SELL/TURUN kepastian 51. OI 588694 (+15.54% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta +0.61%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $868.94 (-13.1% dari bibit $1000). Posisi SHORT PnL $-31.42 ROE -3.48% — status SELARAS. Jarak ke TP: sisa 6.96% harga. Tonggak berikut: $1000 (perlu +15.1%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 889.69,
+  "ekuitas": 868.94,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 12.4,
-  "cuanTotalPct": -11.03,
+  "persenKeTonggak": 15.08,
+  "cuanTotalPct": -13.11,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
