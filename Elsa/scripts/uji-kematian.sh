@@ -126,10 +126,12 @@ uji_D() { # NADI-PUBLIK — denyut preview publik (nadi yang dilihat dunia luar)
 # ---------------------------------------------------------------
 uji_E() { # ANCHOR — inventaris penjaga + wiring boot + DNA cron
   local HIDUP=0 MATI=0 STATUSLIST="" PEND=""
-  local NAMA SINGKAT
-  for NAMA in 'bash .*scripts/watchdog\.sh' 'bash .*scripts/siklus-mandiri\.sh' 'bash .*scripts/anti-mati\.sh' 'bash .*scripts/permenit-supervisor\.sh' 'bash .*scripts/pantau-permenit\.sh'; do
-    SINGKAT=$(echo "$NAMA" | sed 's/bash \.\*scripts\///;s/\\\\\.sh//;s/\.sh//')
-    if pgrep -f "$NAMA" >/dev/null 2>&1; then
+  local SINGKAT
+  # V22.3 — nama pendek HARDCODE (sed akrobatik dulu menghasilkan
+  # 'watchdog\.sh' → bukti JSON invalid \escape — pelajaran: jangan
+  # membangun JSON lewat manipulasi string regex, tulis polos saja)
+  for SINGKAT in watchdog siklus-mandiri anti-mati permenit-supervisor pantau-permenit; do
+    if pgrep -f "scripts/${SINGKAT}\.sh" >/dev/null 2>&1; then
       HIDUP=$((HIDUP+1)); STATUSLIST="${STATUSLIST}${PEND}${SINGKAT}=hidup"
     else
       MATI=$((MATI+1)); STATUSLIST="${STATUSLIST}${PEND}${SINGKAT}=MATI"
@@ -139,7 +141,6 @@ uji_E() { # ANCHOR — inventaris penjaga + wiring boot + DNA cron
   local BOOT="TERLEPAS"
   grep -q 'boot-penjaga.sh' package.json && BOOT="TERBENAM"
   local DNA="ADA"; [ -f "$DB/genome-cron.json" ] || DNA="HILANG"
-  # V22.2 — bukti JSON dijamin valid: detail tanpa kutipan mentah
   catat E "inventaris anchor kebangkitan" "pgrep + wiring boot + DNA" "0" "ANCHOR-$((HIDUP))/5-hidup" "{\"detail\":\"${STATUSLIST}\",\"bootWiring\":\"$BOOT\",\"dnaCron\":\"$DNA\"}"
 }
 
