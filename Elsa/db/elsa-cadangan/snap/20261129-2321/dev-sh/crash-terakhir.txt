@@ -1,0 +1,40 @@
+    1: Unable to open static sorted file 00003386.sst
+    2: Cannot allocate memory (os error 12)
+
+thread 'tokio-runtime-worker' (5734) panicked at /build/turbopack/crates/turbo-tasks-backend/src/backend/operation/mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <NodeJsChunkingContext as ChunkingContext>::chunk_item_id_from_ident (TaskId 27707))
+
+Caused by:
+    0: Looking up data for TaskId 27707 from database failed
+    1: Unable to open static sorted file referenced from 00003075.meta
+    2: Unable to open static sorted file 00003072.sst
+    3: Cannot allocate memory (os error 12)
+
+thread 'tokio-runtime-worker' (5734) panicked at /build/turbopack/crates/turbo-tasks-backend/src/backend/operation/mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for EsmAssetReference::get_referenced_asset (TaskId 27452))
+
+Caused by:
+    0: Looking up data for TaskId 27452 from database failed
+    1: Unable to open static sorted file referenced from 00000305.meta
+    2: Unable to open static sorted file 00000301.sst
+    3: Cannot allocate memory (os error 12)
+
+<--- Last few GCs --->
+
+[5699:0x827e000]    12522 ms: Scavenge 67.9 (125.7) -> 67.2 (126.2) MB, pooled: 0 MB, 67.34 / 0.01 ms  (average mu = 0.950, current mu = 0.963) allocation failure; 
+[5699:0x827e000]    12591 ms: Scavenge 67.2 (126.2) -> 67.2 (126.2) MB, pooled: 0 MB, 68.83 / 0.00 ms  (average mu = 0.950, current mu = 0.963) allocation failure; 
+
+FATAL ERROR: NewSpace::EnsureCurrentCapacity Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x9434f0  [next-server (v16.1.3)]
+ 2: 0x75f7fa node::OOMErrorHandler(char const*, v8::OOMDetails const&) [next-server (v16.1.3)]
+ 3: 0xc9ba10  [next-server (v16.1.3)]
+ 4: 0xc9baff  [next-server (v16.1.3)]
+ 5: 0xf3fdd5  [next-server (v16.1.3)]
+ 6: 0xf73061  [next-server (v16.1.3)]
+ 7: 0xf4f7a0  [next-server (v16.1.3)]
+ 8: 0xf5024d  [next-server (v16.1.3)]
+ 9: 0xf50d29  [next-server (v16.1.3)]
+10: 0xf551a0  [next-server (v16.1.3)]
+11: 0x19f36b1  [next-server (v16.1.3)]
