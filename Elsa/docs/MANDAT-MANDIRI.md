@@ -584,3 +584,17 @@ total; (RSK-1b) 120 dtk tanpa 200 = tetap meluncurkan, TUNDA dihapus. Jangkar
 dipercepat: denyut 8→6 dtk, ambang 3→2 beruntun (memicu kebangkitan ≤12 dtk).
 **VERDIK RESMI RESETSKILLALL: LULUS — 2026-11-29T07:39Z · detik_kematian=14 ·
 kode_publik=200 · db NOL hilang · ingatan UTUH · genome siap.**
+
+**TAMBAHAN HUKUM 24 (temuan lanjutan, 2026-11-29T07:47Z): PEMBELAJARAN
+LEPAS DARI SCHEDULE.** Uji lanjutan menemukan celah kedua: `skill_naik` +
+`mandiri_agentic` dulu HANYA dipanggil di detak cron `sekali-cepat` — hari itu
+detak cron tidak mendarat sama sekali (bukti: log `sekali-cepat` kosong
+sepanjang 2026-11-29, `skill-naik.jsonl` berhenti di 11-28T16:14) → kalau
+fitur schedule dihapus platform, PEMBELAJARAN ikut mati = pelanggaran mandat
+"aktivitas harus terus jalan semuanya di otak server". OBAT: `skill_naik_jika_tepat`
+(watchdog.sh) — satu pintu bertekanan 300 dtk yang dipanggil denyut RUNTIME 60
+dtk DAN detak cron; siapa pun tiba dulu yang menulis 1 pelajaran / ±5 mnt.
+Bukti: detak cron kosong hari ini tetapi pelajaran baru mendarat
+**2026-11-29T07:47:58Z** dari denyut internal. Schedule mati = belajar tetap
+jalan. (jobA genome tetap memanggil `sekali-cepat` — ritme cron dan ritme
+tubuh kini SATU pintu, tidak ada jalan buntu.)
