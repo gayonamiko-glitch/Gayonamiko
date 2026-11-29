@@ -53,8 +53,23 @@ oto_alive() {
   local p; p="$(cat "$OTO_PIDF" 2>/dev/null)"
   [ -n "$p" ] && kill -0 "$p" 2>/dev/null
 }
+# ZERO KILLER 2026-11-29: pembunuh diam-diam = pid hidup tapi denyut BEKU
+# (kunci usang, sesi cron mati) — deteksi zombie: pid hidup + denyut basi = mati
+zombie_bunuh() { # $1=pidfile $2=lockfile $3=umur maks dtk $4=file denyut
+  local p; p="$(cat "$1" 2>/dev/null)"
+  kill -0 "$p" 2>/dev/null || return 1
+  local umur; umur=$(( $(date +%s) - $(stat -c %Y "$4" 2>/dev/null || echo 0) ))
+  if [ "$umur" -gt "$3" ]; then
+    jlog "ZOMBIE" "pid $p hidup tapi denyut beku ${umur}dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"
+    kill -9 "$p" 2>/dev/null
+    rm -f "$2"
+    return 1
+  fi
+  return 0
+}
 sup_nyalakan() {
   jlog "SUP" "penjaga jiwa mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/dev-sh/.lock" 2>/dev/null   # patahkan kunci usang bila ada
   ( cd "$ROOT" && nohup bash scripts/dev-survival.sh >/dev/null 2>&1 & )
   sleep 2
   sup_alive && { jlog "SUP-PULIH" "penjaga jiwa hidup kembali"; return 0; }
@@ -64,6 +79,7 @@ sup_nyalakan() {
 oto_nyalakan() {
   # mandat pemilik: denyut otonom tak boleh mati — chat selesai bukan berhenti
   jlog "OTO" "denyut otonom mati — menyalakan ulang secara independen (mandiri tanpa aba-aba)"
+  rm -f "$ROOT/db/aiot/otonom/.lock" 2>/dev/null   # patahkan kunci usang bila ada
   ( cd "$ROOT" && nohup bash scripts/denyut-otonom.sh >/dev/null 2>&1 & )
   sleep 2
   oto_alive && { jlog "OTO-PULIH" "denyut otonom hidup kembali"; return 0; }
@@ -73,11 +89,15 @@ oto_nyalakan() {
 menit_alive() {
   [ -f "$MEN_PIDF" ] || return 1
   local p; p="$(cat "$MEN_PIDF" 2>/dev/null)"
-  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # denyut beku >3 menit walau pid hidup = zombie — dibunuh, kunci dipatahkan
+  zombie_bunuh "$MEN_PIDF" "$ROOT/db/aiot/menit/.lock" 180 "$ROOT/db/aiot/menit/denyut.json" && return 0
+  return 1
 }
 menit_nyalakan() {
   # mandat pemilik: cron per menit wajib AKTIF — bukan klaim, bukti denyutKe naik
   jlog "MEN" "cron per menit mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/menit/.lock" 2>/dev/null   # patahkan kunci usang (pembunuh diam-diam)
   ( cd "$ROOT" && nohup bash scripts/detak-menit.sh >/dev/null 2>&1 & )
   sleep 2
   menit_alive && { jlog "MEN-PULIH" "cron per menit hidup kembali"; return 0; }
@@ -87,11 +107,15 @@ menit_nyalakan() {
 nadi_alive() {
   [ -f "$NADI_PIDF" ] || return 1
   local p; p="$(cat "$NADI_PIDF" 2>/dev/null)"
-  [ -n "$p" ] && kill -0 "$p" 2>/dev/null
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # denyut beku >8 menit walau pid hidup = zombie — dibunuh, kunci dipatahkan
+  zombie_bunuh "$NADI_PIDF" "$ROOT/db/aiot/nadi/.lock" 480 "$ROOT/db/aiot/nadi/denyut.json" && return 0
+  return 1
 }
 nadi_nyalakan() {
   # system directive: nadi 5 menit TANPA KUOTA wajib berdetak — push GitHub tiap 5 mnt
   jlog "NADI" "nadi 5 menit mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/nadi/.lock" 2>/dev/null   # patahkan kunci usang (terbukti 2026-11-29: kunci usang membuat nadi tak bisa lahir)
   ( cd "$ROOT" && nohup bash scripts/nadi-5menit.sh >/dev/null 2>&1 & )
   sleep 2
   nadi_alive && { jlog "NADI-PULIH" "nadi 5 menit hidup kembali"; return 0; }

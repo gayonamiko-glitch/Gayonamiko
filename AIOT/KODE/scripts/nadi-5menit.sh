@@ -113,10 +113,29 @@ denyut() {
     "$at" "$DENYUT_KE" "$app" "$harga" "$ujian" >> "$NADI_DIR/nadi.jsonl"
   tail -n 3000 "$NADI_DIR/nadi.jsonl" > "$NADI_DIR/nadi.jsonl.tmp" 2>/dev/null && mv "$NADI_DIR/nadi.jsonl.tmp" "$NADI_DIR/nadi.jsonl"
 
+  # ---- CADANGAN OTAK TIAP 5 MENIT (mandat 2026-11-29: database proses lama
+  #      TAK BOLEH HILANG walau apapun terjadi) — salinan db inti masuk lahan,
+  #      lalu naik ke gudang GitHub: sandbox hilang pun otak bisa dipulihkan ----
+  BK="$LAHAN/AIOT/BACKUP-OTAK"
+  mkdir -p "$BK/menit" "$BK/watchdog"
+  cp "$ROOT/db/aiot/menit/denyut.json" "$BK/menit/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/menit/state.json" "$BK/menit/" 2>/dev/null || true
+  tail -n 2000 "$ROOT/db/aiot/menit/denyut.jsonl" > "$BK/menit/denyut.jsonl" 2>/dev/null || true
+  tail -n 2000 "$ROOT/db/aiot/menit/belajar.jsonl" > "$BK/menit/belajar.jsonl" 2>/dev/null || true
+  cp "$ROOT/db/aiot/kebangkitan.json" "$BK/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/dompet.json" "$BK/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/dompet-nyawa.json" "$BK/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/aliran/denyut.json" "$BK/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/otonom/state.json" "$BK/otonom-state.json" 2>/dev/null || true
+  cp "$ROOT/db/aiot/ujian/hasil_terakhir.json" "$BK/" 2>/dev/null || true
+  cp "$ROOT/db/aiot/watchdog/state.json" "$BK/watchdog/" 2>/dev/null || true
+  tail -n 300 "$ROOT/db/aiot/watchdog/cron-bukti.jsonl" > "$BK/watchdog/cron-bukti.jsonl" 2>/dev/null || true
+  tail -n 200 "$ROOT/db/aiot/watchdog/log.jsonl" > "$BK/watchdog/log.jsonl" 2>/dev/null || true
+
   (
     flock -w 120 9 || exit 1
     git -C "$LAHAN" pull --no-rebase >> "$DIR/git.log" 2>&1 || true
-    git -C "$LAHAN" add AIOT/NADI >> "$DIR/git.log" 2>&1 || true
+    git -C "$LAHAN" add AIOT/NADI AIOT/BACKUP-OTAK >> "$DIR/git.log" 2>&1 || true
     if git -C "$LAHAN" commit -m "NADI-5M denyut ke-$DENYUT_KE: app $app · menit $menit · otonom $otonom · harga $harga · ujian $ujian" >> "$DIR/git.log" 2>&1; then
       git -C "$LAHAN" push >> "$DIR/git.log" 2>&1 || true
     fi
