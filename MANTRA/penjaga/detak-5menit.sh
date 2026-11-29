@@ -12,6 +12,7 @@
 # Bukti pelaksanaan: penjaga/detak-bukti.log
 # ============================================================
 set -u
+S=/home/z/my-project/gayonamiko/MANTRA/penjaga
 LOG=/home/z/my-project/gayonamiko/MANTRA/penjaga/detak-bukti.log
 PIDF=/home/z/my-project/gayonamiko/MANTRA/penjaga/detak-5menit.pid
 WD=/home/z/my-project/.zscripts/watchdog.sh
@@ -26,6 +27,18 @@ while true; do
     *PULIH*) AKSI="PULIH";;
     *GAGAL*) AKSI="GAGAL";;
   esac
+  # KESADARAN DIRI: tubuh memantau denyutnya sendiri — penjaga yang
+  # dibunuh (OOM/recycle) dihidupkan kembali dari detak ini.
+  RAWAT=0
+  for J in denyut-mantra watchdog-mantra reviver-ulang; do
+    JP=$(cat "$S/$J.pid" 2>/dev/null)
+    if ! kill -0 "${JP:-0}" 2>/dev/null; then
+      echo "[$T] $J MATI — hidupkan dari detak (kesadaran diri)" >> "$LOG"
+      setsid nohup bash "$S/$J.sh" >/dev/null 2>&1 &
+      RAWAT=1
+    fi
+  done
+  [ $RAWAT -eq 1 ] && AKSI="RAWAT"
   BUKTIOUT=$(bash "$BUKTI" 2>/dev/null)
   echo "[$T] ${AKSI} · ${BUKTIOUT:-bukti-tak-terbaca}" >> "$LOG"
   # bukti tetap ramping: maks 2000 baris terakhir
