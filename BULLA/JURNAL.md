@@ -96,6 +96,19 @@ Amanat: (1) label deskripsi mengganggu & sulit dipahami — tampilan tak profesi
 
 ---
 
+### 2026-11-29 (sore) — Hukum baru: TIDAK PERNAH MENUNGGU (buru tanpa jeda)
+
+Amanat: sistem masih terlihat "menunggu jeda 2 jam lalu aktif sekian waktu" — prematur, membumbulkan, menumpulkan. Mulai detik ini: selesai update → lanjut update lagi; tunggu input bukan lagi alasan; platform adalah milik sendiri — gali terus, jangan batasi.
+
+- **Diagnosa akar (jujur):** jantung dalam-app sudah tiap **60 detik** (denyut otak, dompet-jantung, ignisi) — tidak ada tidur 2 jam di kode. Jeda itu datang dari **sandbox yang mati di antara sesi chat**: semua daemon ikut mati, baru hidup lagi saat ada pesan. Obatnya = penjaga yang hidup di LUAR sesi.
+- **Lapis 1 — daemon perburuan sandbox:** `buru-terus.sh` + `buru-denyut.py` — tiap 60 dtk memaksa semua organ menghitung (arena/sinaps/nadi → slot tempur dieksekusi), memburu harga BULLA langsung dari MEXC publik (tanpa kunci), mencatat jurnal buru `db/elsa/buru/buru.jsonl` (gulir 5000 baris). Teruji hidup: `slot=BUY 56% ekuitas=1045.86 · harga=0.038365` — selesai → lanjut → selesai → lanjut.
+- **Lapis 2 — watchdog diperkuat:** cek server tiap **30 dtk** + kini juga mengawasi buru-terus (mati → langsung dihidupkan ulang).
+- **Lapis 3 — di luar sandbox (paling penting):** workflow baru `.github/workflows/bulla-jantung.yml` tiap **5 menit**: buru MEXC → catat `BULLA/pasar-denyut.csv` → ping pintu publik (menghangatkan platform) → amati folder wasiat (mandat pemilik tersinyal di log + pesan commit). Sandbox mati pun, perburuan pasar tetap berdenyut. Workflow lain (`denyut-actions.yml`, `mantra-denyut.yml`) tidak disentuh — hukum lahan tetap.
+- **Dompet $1000 tidak pernah dibiarkan:** slot tak pernah kosong (TEMPUR SELALU), ekuitas diadili tiap detak, hasil perburuan masuk jurnal buru tiap 60 dtk.
+- Peta penjaga akhir: **30 dtk** (server) · **60 dtk** (perburuan) · **5 mnt** (pasar di luar sandbox) — satu mati, yang lain langsung menghidupkan.
+
+---
+
 ## 3. Status terverifikasi (29 Nov 2026)
 
 | Butir | Keadaan |
