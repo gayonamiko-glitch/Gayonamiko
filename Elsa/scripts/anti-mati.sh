@@ -34,7 +34,7 @@ LEDGER="db/elsa/mandiri/anti-mati.jsonl"
 STATUS="db/elsa/mandiri/anti-mati-status.json"
 KONTER="/tmp/elsa-anti-mati-bangkit"
 AMBANG_RSS_MB="${ELSA_AMBANG_RSS:-2900}"
-MAKS_BANGKIT_10MNT=4
+MAKS_BANGKIT_10MNT=3   # V19.1: dipangkas dari 4 — buas ya, bukan membabi buta
 
 exec 9>/tmp/elsa-anti-mati.lock
 flock -n 9 || exit 0
@@ -53,35 +53,46 @@ catat() { # $1 kejadian, $2 json-detail (sudah aman)
 pid_server() { ss -tlnp 2>/dev/null | grep ":${PORT} " | grep -oP 'pid=\K[0-9]+' | head -n 1; }
 recv_q()     { ss -tln 2>/dev/null | grep ":${PORT} " | awk '{print $2}' | head -n 1; }
 rss_mb()     { local p="$1"; if [ -n "$p" ]; then ps -o rss= -p "$p" 2>/dev/null | awk '{printf "%d", $1/1024}' | tr -d '\n'; else printf 0; fi; }
-kode()       { curl -s -o /dev/null -w '%{http_code}' --max-time 6 "$URL" 2>/dev/null || echo 000; }
+# V19.1 — kode BERSIH satu 000 (bukan 000000): curl -w mencetak 000 sendiri
+kode()       { local k; k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 6 "$URL" 2>/dev/null); [ -n "$k" ] || k=000; printf '%s' "$k"; }
+# V19.1 — toleransi kompile: satu jawaban ≥30 dtk = SIBUK, bukan beku
+# (bukti 2026-11-29T00:30-00:32Z: pembangkang pertama membunuh server yang
+#  sedang cold-compile 2× — buas tanpa diagnosis = restart membabi buta,
+#  melanggar pasal 7 dev.sh. Pembaikan: diagnosis LEBIH SABAR sebelum pukul.)
+sabar30()    { local k; k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$URL" 2>/dev/null); [ -n "$k" ] || k=000; printf '%s' "$k"; }
 avail_mb()   { free -m | awk 'NR==2 {print $7}'; }
 
 # ---------- pembangkit: inti pembangkangan ----------
 hidupkan_lagi() { # $1 sebab — kembalikan 0 bila HIDUP terbukti
-  local sebab="$1" pemegang t k
+  local sebab="$1" pemegang rss_korban t k
   echo "$(date +%s)" >> "$KONTER"
   tail -n 10 "$KONTER" > "${KONTER}.tmp" 2>/dev/null && mv "${KONTER}.tmp" "$KONTER" || true
   catat PEMBANGKANGAN "{\"sebab\":\"${sebab}\",\"aksi\":\"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin\"}"
   pemegang=$(pid_server)
   if [ -n "$pemegang" ]; then
+    rss_korban=$(rss_mb "$pemegang")   # V19.1: baca SEBELUM dibunuh
     kill -KILL "$pemegang" 2>/dev/null || true
-    catat PEMBUNUHAN-TERKENDALI "{\"pid_korban\":${pemegang},\"rss_mb\":$(rss_mb "$pemegang")}"
+    catat PEMBUNUHAN-TERKENDALI "{\"pid_korban\":${pemegang},\"rss_mb\":${rss_korban}}"
   fi
   sleep 2
-  (setsid nohup bash dev.sh >> /tmp/elsa-devsh.out 2>&1 &)
+  # V19.1 — 9>&-: kunci flock tidak diwarisi anak (bukti 2026-11-29: npm run
+  # dev yatim memegang kunci → semua pembangkang penerus mati senyap exit 0)
+  (setsid nohup bash dev.sh 9>&- >> /tmp/elsa-devsh.out 2>&1 &)
   t=0
   while [ "$t" -lt 90 ]; do
     sleep 6; t=$((t+6))
     k=$(kode)
     if [ "$k" = "200" ]; then
       catat BANGKIT "{\"detik\":${t},\"kode\":200}"
+      date +%s > /tmp/elsa-anti-mati-lahir 2>/dev/null || true   # V19.1: masa gestasi 150 dtk
       return 0
     fi
     # 20 dtk port bebas tanpa pendengar = supervisor ikut tergeletak —
     # pembangkang MELUNCURKAN SENDIRI (heap cap sama dev.sh, pasal 5)
     if [ "$t" -ge 20 ] && ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then
       catat LUNCAK-SENDIRI "{\"alasan\":\"port bebas ${t} dtk tanpa pendengar — tidak menunggu supervisor anti-loop\",\"cara\":\"npm run dev heap 1024MB\"}"
-      NODE_OPTIONS="--max-old-space-size=1024" nohup npm run dev >> dev.log 2>&1 &
+      NODE_OPTIONS="--max-old-space-size=1024" nohup npm run dev 9>&- >> dev.log 2>&1 &
+      date +%s > /tmp/elsa-anti-mati-lahir 2>/dev/null || true
     fi
   done
   catat GAGAL-BANGKIT "{\"detik\":90,\"kode_terakhir\":\"$(kode)\"}"
@@ -110,12 +121,24 @@ while true; do
     sleep 8   # sabar 8 dtk: server sehat bisa sibuk cold-compile
     KODE2=$(kode)
     if [ "$KODE2" != "200" ]; then
-      if [ -n "$PEMEGANG" ]; then
-        # BEKU — tubuh hidup, napas berhenti
-        catat BEKU-TERDETEKSI "{\"pid\":${PEMEGANG},\"rss_mb\":${RSS},\"kode1\":\"${KODE}\",\"kode2\":\"${KODE2}\",\"recv_q\":\"$(recv_q)\"}"
-        hidupkan_lagi "beku-event-loop"
+      # V19.1 — GESTASI: server yang baru dilahirkan (<150 dtk) wajib diberi
+      # masa kompile — jangan dibunuh di tengah kelahirannya sendiri
+      LAHIR=$(cat /tmp/elsa-anti-mati-lahir 2>/dev/null || echo 0)
+      GESTASI=$(( $(date +%s) - LAHIR ))
+      # V19.1 — diagnosis sabar: jawaban ≥30 dtk = SIBUK-KOMPILE, bukan beku
+      KODE30=$(sabar30)
+      if [ "$KODE30" = "200" ]; then
+        catat SIBUK-KOMPILE "{\"kode_cepat\":\"${KODE2}\",\"kode_sabar30\":\"${KODE30}\",\"hukum\":\"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat\"}"
+      elif [ -n "$PEMEGANG" ]; then
+        if [ "$GESTASI" -lt 150 ]; then
+          catat GESTASI-DIJAGA "{\"pid\":${PEMEGANG},\"umur_detik\":${GESTASI},\"kode30\":\"${KODE30}\",\"alasan\":\"baru dilahirkan — tidak dibunuh saat gestasi\"}"
+        else
+          # BEKU — tubuh hidup, napas berhenti (3 diagnosis: 6+6+30 dtk gagal)
+          catat BEKU-TERDETEKSI "{\"pid\":${PEMEGANG},\"rss_mb\":${RSS},\"kode1\":\"${KODE}\",\"kode2\":\"${KODE2}\",\"kode30\":\"${KODE30}\",\"recv_q\":\"$(recv_q)\"}"
+          hidupkan_lagi "beku-event-loop"
+        fi
       else
-        # MAYAT — OOM killer / kill eksternal / crash
+        # MAYAT — OOM killer / kill eksternal / crash (gestasi tidak melindungi mayat)
         catat MAYAT-TERDETEKSI "{\"kode1\":\"${KODE}\",\"kode2\":\"${KODE2}\",\"pid\":\"tidak-ada\"}"
         hidupkan_lagi "mayat"
       fi

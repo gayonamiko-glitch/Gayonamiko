@@ -64,7 +64,10 @@ mulai_server() {
     fuser -k "${PORT}/tcp" 2>/dev/null || pkill -KILL -f 'next-server' 2>/dev/null || true
     sleep 3
   fi
-  NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev >> "$ROOT/dev.log" 2>&1 &
+  # V19.1 — 7>&-: KUNCI JANGAN DIWARISI — anak yang diluncurkan supervisor
+  # tidak boleh mewarisi fd 7 (flock); bukti 2026-11-29: penjaga-penjaga
+  # mewarisi kunci, siap menjebak supervisor penerus mati senyap (exit 0)
+  NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev 7>&- >> "$ROOT/dev.log" 2>&1 &
   echo $! > "$PIDFILE"
   log "MULAI" "{\"pid\":$(cat "$PIDFILE"),\"heap_cap_mb\":${HEAP_MB},\"port\":${PORT}}"
   echo "[dev.sh] server mulai — pid $(cat "$PIDFILE") · heap cap ${HEAP_MB} MB · port ${PORT}"
@@ -141,11 +144,11 @@ while true; do
   # sesi kedua: "atur dev.sh mu agar senantiasa mandiri!!") — watchdog dan
   # daemon siklus mati = dibangkitkan segera, denyut basi = alarm dicatat.
   if ! pgrep -f 'bash .*scripts/watchdog\.sh' >/dev/null 2>&1; then
-    nohup bash "$ROOT/scripts/watchdog.sh" >> /tmp/elsa-watchdog.out 2>&1 &
+    nohup bash "$ROOT/scripts/watchdog.sh" 7>&- >> /tmp/elsa-watchdog.out 2>&1 &
     log "WD-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"watchdog tidak ditemukan\"}"
   fi
   if ! pgrep -f 'bash .*scripts/siklus-mandiri\.sh' >/dev/null 2>&1; then
-    nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
+    nohup bash "$ROOT/scripts/siklus-mandiri.sh" 7>&- >> /tmp/elsa-siklus.out 2>&1 &
     log "SIKLUS-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"daemon tidak ditemukan\"}"
   fi
   # V16 — PANTAU PER-MENIT (mandat pemilik 2026-11-27 ke-enam: "harus ada yang
@@ -153,7 +156,7 @@ while true; do
   # V17.1 — lewat PEMBUNGKUS (permenit-supervisor): mata mati 3 dtk = hidup lagi,
   # sehingga supervisor tidur anti-loop pun tidak meninggalkan mata buta.
   if ! pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1; then
-    (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" >> /tmp/elsa-permenit.out 2>&1 &)
+    (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" 7>&- >> /tmp/elsa-permenit.out 2>&1 &)
     log "PERMENIT-DIHIDUPKAN" "{\"oleh\":\"dev.sh\",\"alasan\":\"mata per-menit tidak ditemukan\"}"
   fi
 
@@ -179,9 +182,9 @@ while true; do
       # V17.1 — selagi menahan restart server, PENJAGA TETAP DIJAGA tiap 30 dtk
       # (dulu sleep 300 buta: mata per-menit bisa buta 5 menit penuh)
       for _tahan in 1 2 3 4 5 6 7 8 9 10; do
-        pgrep -f 'scripts/watchdog\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/watchdog.sh" >> /tmp/elsa-watchdog.out 2>&1 &
-        pgrep -f 'scripts/siklus-mandiri\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/siklus-mandiri.sh" >> /tmp/elsa-siklus.out 2>&1 &
-        pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1 || (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" >> /tmp/elsa-permenit.out 2>&1 &)
+        pgrep -f 'scripts/watchdog\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/watchdog.sh" 7>&- >> /tmp/elsa-watchdog.out 2>&1 &
+        pgrep -f 'scripts/siklus-mandiri\.sh' >/dev/null 2>&1 || nohup bash "$ROOT/scripts/siklus-mandiri.sh" 7>&- >> /tmp/elsa-siklus.out 2>&1 &
+        pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1 || (setsid nohup bash "$ROOT/scripts/permenit-supervisor.sh" 7>&- >> /tmp/elsa-permenit.out 2>&1 &)
         sleep 30
       done
       RESTART_10MNT=0
