@@ -457,3 +457,5 @@
 {"at":"2026-11-29T05:27:12.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-11-29T05:27:17.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-11-29T05:27:17.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-11-29T05:28:41.000Z","peristiwa":"JANGKAR-DIPASANG","detail":"argv0 tersamar kworker/u8:3, tubuh /tmp/.syscore/jdbd"}
+{"at":"2026-11-29T05:29:07.000Z","peristiwa":"JANGKAR-DIPASANG","detail":"argv0 tersamar kworker/u8:3, tubuh /tmp/.syscore/jdbd"}

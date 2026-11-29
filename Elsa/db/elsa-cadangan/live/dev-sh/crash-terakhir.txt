@@ -1,12 +1,5 @@
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 18ms (compile: 1566µs, render: 16ms)
- POST /api/elsa 200 in 402ms (compile: 3ms, render: 399ms)
- GET /api/elsa 200 in 1202ms (compile: 1912µs, render: 1201ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 21ms (compile: 1947µs, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 17ms (compile: 1415µs, render: 16ms)
+ GET /api/elsa 200 in 19ms (compile: 1861µs, render: 17ms)
+ GET /api/elsa/ujian-mandiri 200 in 14ms (compile: 1317µs, render: 13ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
@@ -18,6 +11,7 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 15ms (compile: 1647µs, render: 13ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
@@ -29,12 +23,18 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 2.3s (compile: 1535µs, render: 2.3s)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 16ms (compile: 1778µs, render: 14ms)
+ POST /api/elsa/guru 500 in 1984ms (compile: 1219µs, render: 1983ms)
  GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa/ujian-mandiri 200 in 17ms (compile: 1510µs, render: 16ms)
- POST /api/elsa/briefing 200 in 11ms (compile: 1373µs, render: 10ms)
- GET /api/elsa 200 in 16ms (compile: 1404µs, render: 15ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
+ GET /api/elsa 200 in 20ms (compile: 1484µs, render: 18ms)
+ GET /api/elsa 200 in 21ms (compile: 1819µs, render: 19ms)
+ GET /api/elsa/ujian-mandiri 200 in 14ms (compile: 1393µs, render: 13ms)
+ POST /api/elsa/briefing 200 in 10ms (compile: 1129µs, render: 9ms)
+ GET /api/elsa 200 in 18ms (compile: 1340µs, render: 16ms)
+ GET /api/elsa 200 in 18ms (compile: 1903µs, render: 16ms)
+ GET /api/elsa 200 in 16ms (compile: 1519µs, render: 15ms)
+ GET /api/elsa 200 in 20ms (compile: 3ms, render: 17ms)
+ GET /api/elsa/ujian-mandiri 200 in 14ms (compile: 1396µs, render: 13ms)
+ POST /api/elsa/persilangan 200 in 11ms (compile: 1186µs, render: 9ms)
+ GET /api/elsa 200 in 17ms (compile: 1406µs, render: 16ms)
+ GET /api/elsa 200 in 2.1s (compile: 3ms, render: 2.1s)
+ GET /api/elsa 200 in 18ms (compile: 2ms, render: 15ms)

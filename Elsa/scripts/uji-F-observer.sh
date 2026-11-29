@@ -25,11 +25,19 @@ while true; do
   if [ "$KODE" = "200" ] && [ "$PENJAGA" -ge 4 ]; then
     DBN=$(find db/elsa -type f 2>/dev/null | wc -l)
     NADI=$(python3 -c "import json;d=json.load(open('db/elsa/mandiri/nadi-prev.json'));print(d.get('status','?'),d.get('urlAktif','?'))" 2>/dev/null || echo '?')
-    printf '{"at":"%s","uji":"F","korban":"semua proses ELSA (server+supervisor+6 penjaga)","cara":"SIGKILL total — simulasi sandbox dicabut","detikBangkit":%d,"status":"BANGKIT-OLEH-OTAK-5MENIT","bukti":{"kode":200,"penjaga":%d,"db_file_sebelum":%s,"db_file_sesudah":%s,"db_utuh":"%s","nadi":"%s","link_sama_versi_lama":"%s"}}\n' \
-      "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$T" "$PENJAGA" "$DB0" "$DBN" \
-      "$( [ "$DBN" -ge "$DB0" ] && echo YA || echo CEK )" "$NADI" \
+    JANGKAR=$(cat db/elsa/mandiri/jangkar-nafas.json 2>/dev/null | tr -d '\n' || echo '?')
+    # atribusi penyelamat: ≤120 dtk = jangkar-nafas (8 dtk denyut);
+    # lebih = otak 5-menit cron (jangkar gagal/ikut mati)
+    if [ "$T" -le 120 ]; then
+      STATUS="BANGKIT-OLEH-JANGKAR-NAFAS"
+    else
+      STATUS="BANGKIT-OLEH-OTAK-5MENIT"
+    fi
+    printf '{"at":"%s","uji":"G","korban":"semua proses ELSA (server+supervisor+6 penjaga)","cara":"SIGKILL total — simulasi pembunuh massal","detikBangkit":%d,"status":"%s","bukti":{"kode":200,"penjaga":%d,"db_file_sebelum":%s,"db_file_sesudah":%s,"db_utuh":"%s","nadi":"%s","jangkar":"%s","link_sama_versi_lama":"%s"}}\n' \
+      "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$T" "$STATUS" "$PENJAGA" "$DB0" "$DBN" \
+      "$( [ "$DBN" -ge "$DB0" ] && echo YA || echo CEK )" "$NADI" "$JANGKAR" \
       "$( printf '%s' "$NADI" | grep -q "$URL_RESMI" && echo YA || echo TIDAK )" >> "$UK"
-    echo "[pengamat] BANGKIT pada t=${T}s — db=$DB0→$DBN nadi=$NADI"
+    echo "[pengamat] BANGKIT pada t=${T}s (${STATUS}) — db=$DB0→$DBN nadi=$NADI"
     exit 0
   fi
   if [ $T -ge $BATAS ]; then

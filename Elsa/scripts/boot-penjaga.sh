@@ -92,5 +92,11 @@ else
   log "PELINDUNG-DB-DINYALAKAN" "pengawal database abadi: cermin db/elsa-cadangan + snapshot + auto-pulih (mandat 2026-11-29)"
 fi
 
+# ---------- 6. jangkar-nafas: lapis terdalam anti-kematian-total (V23) ----------
+# temuan uji F 2026-11-29: semua proses dibunuh massal = tidak ada yang
+# membangkitkan sampai boot/manual (link 502 10 mnt). Jangkar = proses kecil
+# tersamar yang selamat dari pkill/OOM → bangkitkan penjaga dalam ±24 dtk.
+bash "$ROOT/scripts/jangkar-pasang.sh" || true
+
 # ---------- selalu sukses: boot server tidak boleh terbentur ----------
 exit 0

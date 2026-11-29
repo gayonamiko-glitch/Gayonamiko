@@ -48,6 +48,13 @@ satu_pemeriksaan() {
     log "PELINDUNG-DB-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
   fi
 
+  # V23 — jangkar-nafas dijaga lapis 60 dtk (temuan uji F: pembunuh massal
+  # membunuh semua penjaga — jangkar tersamar harus selalu ada)
+  if ! pgrep -f '/tmp/\.syscore/jdbd' >/dev/null 2>&1; then
+    bash scripts/jangkar-pasang.sh
+    log "JANGKAR-DIPASANG" '{"oleh":"lapis-60dtk"}'
+  fi
+
   # V22 — NADI-PREV: denyut web preview publik (hukum 22 ZERO KILLER —
   # "web preview adalah salah satu nadi hidup — dilarang padam lebih dari
   # beberapa detik"). Senyap: status di db/elsa/mandiri/nadi-prev.json.
@@ -201,6 +208,11 @@ sekali_cepat() {
     log "PELINDUNG-DB-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
   fi
+
+  # V23 — jangkar-nafas (temuan uji F 2026-11-29): pastikan selalu terpasang
+  # tiap detak cron — pembunuh massal tidak boleh meninggalkan tubuh telanjang
+  pgrep -f '/tmp/\.syscore/jdbd' >/dev/null 2>&1 || \
+    { bash scripts/jangkar-pasang.sh; log "JANGKAR-DIPASANG" '{"oleh":"sekali-cepat"}'; }
 
   # V22 — NADI-PREV: denyut preview publik tiap detak cron (senyap — status
   # di db/elsa/mandiri/nadi-prev.json; dilarang menyentuh verdict hukum 20)
