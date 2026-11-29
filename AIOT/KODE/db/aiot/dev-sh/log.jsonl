@@ -1711,3 +1711,12 @@
 {"at":"2026-11-28T18:11:02+00:00","jenis":"TEKANAN","pesan":"memori 1088MB >= warn 800MB — mode hemat aktif","memMb":1088,"uptimeDetik":6720}
 {"at":"2026-11-28T18:11:37+00:00","jenis":"TEKANAN","pesan":"memori 1043MB >= warn 800MB — mode hemat aktif","memMb":1043,"uptimeDetik":6750}
 {"at":"2026-11-29T00:28:43+00:00","jenis":"LAHIR","pesan":"penjaga jiwa menyala (warn 800MB / hard 1400MB, sampling 30s)","memMb":0,"uptimeDetik":0}
+{"at":"2026-11-29T07:44:36+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog:  GET / 200 in 20ms (compile: 1930µs, render: 18ms)  GET / 200 in 17ms (compile: 1508µs, render: 16ms)  GET /api/aiot 200 in 50ms (compile: 1394µs, render: 48ms)  GET /api/aiot/wasiat 200 in 13ms (compile: 1748µs, render: 12ms)  GET / 200 in 20ms (compile: 1863µs, render: 18ms)  GET / 200 in 20ms (compile: 1972µs, render: 18ms)  GET / 200 in 28ms (compile: 2ms, render: 26ms)  GET / 200 in 20ms (compile: 1962µs, render: 18ms)  GET / 200 in 23ms (compile: 1851µs, render: 21ms)  GET / 200 in 24ms (compile: 1733µs, render: 22ms)  GET / 200 in 23ms (compile: 1866µs, render: 21ms) [?25h  | jejakOom: 0 | disk: 37%","memMb":0,"uptimeDetik":26100}
+{"at":"2026-11-29T07:44:36+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":0,"uptimeDetik":26100}
+{"at":"2026-11-29T07:44:44+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 2dtk","memMb":0,"uptimeDetik":26100}
+{"at":"2026-11-29T07:45:14+00:00","jenis":"DUGAAN_BOCOR","pesan":"RSS naik monoton 20 sampel (0->921MB) — dicatat utk evaluasi, belum dipaksa mati","memMb":921,"uptimeDetik":26221}
+{"at":"2026-11-29T07:45:14+00:00","jenis":"TEKANAN","pesan":"memori 921MB >= warn 800MB — mode hemat aktif","memMb":921,"uptimeDetik":26221}
+{"at":"2026-11-29T07:45:49+00:00","jenis":"DUGAAN_BOCOR","pesan":"RSS naik monoton 20 sampel (0->992MB) — dicatat utk evaluasi, belum dipaksa mati","memMb":992,"uptimeDetik":26251}
+{"at":"2026-11-29T07:45:49+00:00","jenis":"TEKANAN","pesan":"memori 992MB >= warn 800MB — mode hemat aktif","memMb":992,"uptimeDetik":26251}
+{"at":"2026-11-29T07:46:24+00:00","jenis":"DUGAAN_BOCOR","pesan":"RSS naik monoton 20 sampel (0->959MB) — dicatat utk evaluasi, belum dipaksa mati","memMb":959,"uptimeDetik":26281}
+{"at":"2026-11-29T07:46:24+00:00","jenis":"TEKANAN","pesan":"memori 959MB >= warn 800MB — mode hemat aktif","memMb":959,"uptimeDetik":26281}

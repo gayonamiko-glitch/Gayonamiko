@@ -211,3 +211,25 @@
 {"at":"2026-11-29T05:30:34+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-390) — aplikasi & API menjawab"}
 {"at":"2026-11-29T05:38:20+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-400) — aplikasi & API menjawab"}
 {"at":"2026-11-29T05:46:03+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-410) — aplikasi & API menjawab"}
+{"at":"2026-11-29T05:53:47+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-420) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:01:31+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-430) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:09:16+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-440) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:17:01+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-450) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:24:45+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-460) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:32:33+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-470) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:40:20+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-480) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:48:04+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-490) — aplikasi & API menjawab"}
+{"at":"2026-11-29T06:55:47+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-500) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:03:32+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-510) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:11:17+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-520) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:19:02+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-530) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:26:46+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-540) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:34:31+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-550) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:42:16+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-560) — aplikasi & API menjawab"}
+{"at":"2026-11-29T07:44:35+00:00","jenis":"PREVIEW-PADAM","pesan":"web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"}
+{"at":"2026-11-29T07:45:20+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-11-29T07:45:26+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-11-29T07:45:26+00:00","jenis":"MEN","pesan":"cron per menit mati — menyalakan ulang secara independen"}
+{"at":"2026-11-29T07:45:28+00:00","jenis":"MEN-PULIH","pesan":"cron per menit hidup kembali"}
+{"at":"2026-11-29T07:46:01+00:00","jenis":"LAHIR","pesan":"anjing penjaga menyala — independen, interval 45s, toleransi 3x gagal — sistem pembangkang kematian (amanat 2026-11-29)"}
+{"at":"2026-11-29T07:46:46+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}

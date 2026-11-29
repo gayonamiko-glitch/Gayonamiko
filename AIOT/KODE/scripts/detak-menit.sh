@@ -79,6 +79,15 @@ tick() {
   # "jadikan agent untuk menempa diri, menelaah, mengobservasi, jangan berdiam")
   timeout 30 bash "$ROOT/scripts/belajar-menit.sh" "$DENYUT_KE" >> "$DIR/belajar.log" 2>&1 || true
 
+  # KEbangkitan timbal balik (ZERO KILLER 2026-11-29): watchdog dibunuh
+  # pun wajib bangkit — penjaga TIDAK BOLEH jadi korban tanpa pembalas
+  local WPID
+  WPID="$(cat "$ROOT/db/aiot/watchdog/pid" 2>/dev/null)"
+  if ! kill -0 "$WPID" 2>/dev/null; then
+    ( cd "$ROOT" && nohup bash scripts/watchdog.sh >/dev/null 2>&1 & )
+    printf '{"at":"%s","jenis":"WATCHDOG-DIBANGKITKAN-MENIT","pesan":"anjing penjaga dibunuh lalu dibangkitkan oleh detak-menit — pembangkangan kematian timbal balik"}\n' "$at" >> "$BUKTI"
+  fi
+
   # tiap 10 denyut: satu baris bukti ke buku cron global (anti-spam, tetap terbaca)
   if [ $((DENYUT_KE % 10)) -eq 0 ]; then
     printf '{"at":"%s","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe %d, app %s, surat %s"}\n' "$at" "$DENYUT_KE" "$app" "$surat" >> "$BUKTI"
