@@ -41,6 +41,11 @@ satu_pemeriksaan() {
     log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
   fi
 
+  # V22 — NADI-PREV: denyut web preview publik (hukum 22 ZERO KILLER —
+  # "web preview adalah salah satu nadi hidup — dilarang padam lebih dari
+  # beberapa detik"). Senyap: status di db/elsa/mandiri/nadi-prev.json.
+  bash scripts/nadi-prev.sh >> /tmp/elsa-nadi-prev.out 2>&1 || true
+
   # mandat pemilik — kotak surat GitHub dicek tiap ±5 mnt (surat pemilik tak
   # boleh hilang oleh mirror sebelum terbaca; pasal 8 + mandat/README.md)
   CEK_LAST=$(cat /tmp/elsa-mandat-cek.last 2>/dev/null || echo 0)
@@ -181,6 +186,10 @@ sekali_cepat() {
     log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
   fi
+
+  # V22 — NADI-PREV: denyut preview publik tiap detak cron (senyap — status
+  # di db/elsa/mandiri/nadi-prev.json; dilarang menyentuh verdict hukum 20)
+  bash scripts/nadi-prev.sh >> /tmp/elsa-nadi-prev.out 2>&1 || true
 
   KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || true)
   if [ "$KODE" != "200" ]; then
