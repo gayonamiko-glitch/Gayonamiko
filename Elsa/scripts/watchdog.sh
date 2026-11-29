@@ -82,6 +82,7 @@ satu_pemeriksaan() {
     GAGAL=0
     echo "$GAGAL" > /tmp/elsa-watchdog-gagal 2>/dev/null || true
     log "HTTP-OK" '{"kode":200}'
+    skill_naik_jika_tepat   # V24 hukum 24: belajar ikut denyut runtime — schedule mati pun belajar jalan terus
     return 0
   fi
 
@@ -115,6 +116,23 @@ satu_pemeriksaan() {
   KODE2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || echo 000)
   log "VERIFIKASI" "{\"kode_setelah\":${KODE2},\"lulus\":$([ "$KODE2" = "200" ] && echo true || echo false)}"
   echo 0 > /tmp/elsa-watchdog-gagal
+}
+
+# ---------- V24 RESETSKILLALL: pembelajaran IKUT DETAK RUNTIME — hukum 24
+# (temuan uji 2026-11-29: skill_naik/mandiri_agentic dulu HANYA di detak cron
+# sekali-cepat → bila fitur schedule dihapus platform, pembelajaran ikut mati
+# = melanggar mandat "aktivitas harus terus jalan semuanya di otak server").
+# Kini satu pintu bertekanan 300 dtk: dipanggil runtime 60 dtk & detak cron —
+# siapa pun tiba dulu yang menulis 1 pelajaran / ±5 mnt. Schedule mati =
+# pembelajaran TETAP HIDUP di dalam tubuh. ----------
+skill_naik_jika_tepat() {
+  SEKARANG_S=$(date +%s)
+  TERAKHIR=$(cat /tmp/elsa-skill.last 2>/dev/null || echo 0)
+  if [ $(( SEKARANG_S - TERAKHIR )) -ge 300 ]; then
+    echo "$SEKARANG_S" > /tmp/elsa-skill.last 2>/dev/null || true
+    skill_naik
+    mandiri_agentic
+  fi
 }
 
 # ---------- V18.2: skill-naik (bocoran pemilik: "Tingkatkan skill setiap
@@ -228,8 +246,7 @@ sekali_cepat() {
   if [ "$KODE" = "200" ]; then
     echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
     log "HTTP-OK" '{"mode":"sekali-cepat","kode":200}'
-    skill_naik
-    mandiri_agentic
+    skill_naik_jika_tepat   # V24: satu pintu bertekanan — runtime & cron berbagi ritme ±5 mnt
     if [ "$PENJAGA_BANGKIT" -gt 0 ]; then
       echo "WD-VERDIK: PULIH kode=200 penjaga=${PENJAGA_BANGKIT}"
     else
@@ -253,8 +270,7 @@ sekali_cepat() {
   done
   echo 0 > /tmp/elsa-watchdog-gagal 2>/dev/null || true
   log "VERIFIKASI-CEPAT" "{\"kode_sebelum\":${KODE},\"kode_setelah\":${KODE2},\"lulus\":${BERHASIL}}"
-  skill_naik
-  mandiri_agentic
+  skill_naik_jika_tepat
   if [ "$BERHASIL" = "1" ]; then
     echo "WD-VERDIK: PULIH kode_sebelum=${KODE} kode_setelah=200 penjaga=${PENJAGA_BANGKIT}"
   else
