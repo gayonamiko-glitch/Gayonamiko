@@ -4017,3 +4017,11 @@
 {"at":"2026-11-29T14:58:40.012Z","peristiwa":"DENYUT","detak":1382,"detakBersama":4874,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":47,"durasiMs":545}
 {"at":"2026-11-29T14:58:55.670Z","peristiwa":"DENYUT","detak":1383,"detakBersama":4875,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":46,"durasiMs":657}
 {"at":"2026-11-29T14:59:23.849Z","peristiwa":"DENYUT","detak":1384,"detakBersama":4876,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":48,"durasiMs":13179}
+{"at":"2026-11-29T14:59:42.562Z","peristiwa":"DENYUT","detak":1385,"detakBersama":4877,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"TIDAK","heapPct":47,"durasiMs":3713}
+{"at":"2026-11-29T14:59:58.792Z","peristiwa":"DENYUT","detak":1386,"detakBersama":4878,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":49,"durasiMs":1230}
+{"at":"2026-11-29T15:00:16.762Z","peristiwa":"DENYUT","detak":1387,"detakBersama":4879,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":47,"durasiMs":2969}
+{"at":"2026-11-29T15:00:32.301Z","peristiwa":"DENYUT","detak":1388,"detakBersama":4881,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":53,"durasiMs":536}
+{"at":"2026-11-29T15:01:00.347Z","peristiwa":"DENYUT","detak":1389,"detakBersama":4882,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":52,"durasiMs":13046}
+{"at":"2026-11-29T15:01:19.854Z","peristiwa":"PUSH-LULUS","detak":1390,"alasan":"YA-denyut10"}
+{"at":"2026-11-29T15:01:19.854Z","peristiwa":"DENYUT","detak":1390,"detakBersama":4883,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"YA-denyut10","heapPct":49,"durasiMs":4505}
+{"at":"2026-11-29T15:01:35.393Z","peristiwa":"DENYUT","detak":1391,"detakBersama":4884,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":46,"durasiMs":535}
