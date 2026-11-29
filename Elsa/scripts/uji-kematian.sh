@@ -125,15 +125,22 @@ uji_D() { # NADI-PUBLIK — denyut preview publik (nadi yang dilihat dunia luar)
 
 # ---------------------------------------------------------------
 uji_E() { # ANCHOR — inventaris penjaga + wiring boot + DNA cron
-  local HIDUP=0 MATI=0 DETAIL=()
-  local NAMA
+  local HIDUP=0 MATI=0 STATUSLIST="" PEND=""
+  local NAMA SINGKAT
   for NAMA in 'bash .*scripts/watchdog\.sh' 'bash .*scripts/siklus-mandiri\.sh' 'bash .*scripts/anti-mati\.sh' 'bash .*scripts/permenit-supervisor\.sh' 'bash .*scripts/pantau-permenit\.sh'; do
-    if pgrep -f "$NAMA" >/dev/null 2>&1; then HIDUP=$((HIDUP+1)); DETAIL+=("\"$(echo "$NAMA" | sed 's/bash .*scripts\///;s/\\\\\.sh//;s/\.sh//'):hidup\""); else MATI=$((MATI+1)); DETAIL+=("\"$(echo "$NAMA" | sed 's/bash .*scripts\///;s/\\\\\.sh//;s/\.sh//'):MATI\""); fi
+    SINGKAT=$(echo "$NAMA" | sed 's/bash \.\*scripts\///;s/\\\\\.sh//;s/\.sh//')
+    if pgrep -f "$NAMA" >/dev/null 2>&1; then
+      HIDUP=$((HIDUP+1)); STATUSLIST="${STATUSLIST}${PEND}${SINGKAT}=hidup"
+    else
+      MATI=$((MATI+1)); STATUSLIST="${STATUSLIST}${PEND}${SINGKAT}=MATI"
+    fi
+    PEND=" "
   done
-  local BOOT="TERBENAM"
-  grep -q 'boot-penjaga.sh' package.json && BOOT="TERBENAM" || BOOT="TERLEPAS"
+  local BOOT="TERLEPAS"
+  grep -q 'boot-penjaga.sh' package.json && BOOT="TERBENAM"
   local DNA="ADA"; [ -f "$DB/genome-cron.json" ] || DNA="HILANG"
-  catat E "inventaris anchor kebangkitan" "pgrep + wiring boot + DNA" "0" "ANCHOR-$((HIDUP))/5-hidup" "{\"detail\":\"${DETAIL[*]}\",\"bootWiring\":\"$BOOT\",\"dnaCron\":\"$DNA\"}"
+  # V22.2 — bukti JSON dijamin valid: detail tanpa kutipan mentah
+  catat E "inventaris anchor kebangkitan" "pgrep + wiring boot + DNA" "0" "ANCHOR-$((HIDUP))/5-hidup" "{\"detail\":\"${STATUSLIST}\",\"bootWiring\":\"$BOOT\",\"dnaCron\":\"$DNA\"}"
 }
 
 # ---------------------------------------------------------------
