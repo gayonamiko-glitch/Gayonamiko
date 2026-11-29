@@ -1,9 +1,9 @@
 {
- "at": "2026-11-29T06:19:48Z",
+ "at": "2026-11-29T06:25:01Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10974,
-  "ubah24jPct": 12.23,
+  "harga": 0.11328,
+  "ubah24jPct": 14.98,
   "oi": 712258,
   "oiD24Pct": 19.8,
   "fundingPct": -0.017,
@@ -19,8 +19,8 @@
   "poolLevel": 0.0825,
   "bijiMC": "MENANG",
   "pTargetPct": 79.3,
-  "pStopPct": 79.1,
-  "edgeMC": 0.2,
+  "pStopPct": 79.2,
+  "edgeMC": 0.1,
   "takut": 27.0,
   "organHidup": 59,
   "organBahaya": 4
@@ -31,24 +31,24 @@
   "qty": 8817.19,
   "entry": 0.11132,
   "tp": 0.1067712,
-  "hargaKini": 0.10974,
-  "pnlMengambangUsd": 13.93,
-  "roePct": 1.42,
-  "ekuitasHidupUsd": 995.46,
-  "sisaMenujuTpPct": 2.71,
+  "hargaKini": 0.11328,
+  "pnlMengambangUsd": -17.28,
+  "roePct": -1.76,
+  "ekuitasHidupUsd": 964.25,
+  "sisaMenujuTpPct": 5.75,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10974 (+12.23% 24j). Vonis SELL/TURUN kepastian 51. OI 712258 (+19.80% 24j), funding -0.0170%, loncih long 43% vs whale top-share 56% (delta +6.10%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $995.46 (-0.5% dari bibit $1000). Posisi SHORT PnL $+13.93 ROE +1.42% — status SELARAS. Jarak ke TP: sisa 2.71% harga. Tonggak berikut: $1000 (perlu +0.5%).",
+  "bacaan": "Harga 0.11328 (+14.98% 24j). Vonis SELL/TURUN kepastian 51. OI 712258 (+19.80% 24j), funding -0.0170%, loncih long 43% vs whale top-share 56% (delta +6.10%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $964.25 (-3.6% dari bibit $1000). Posisi SHORT PnL $-17.28 ROE -1.76% — status SELARAS. Jarak ke TP: sisa 5.75% harga. Tonggak berikut: $1000 (perlu +3.7%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 995.46,
+  "ekuitas": 964.25,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 0.46,
-  "cuanTotalPct": -0.45,
+  "persenKeTonggak": 3.71,
+  "cuanTotalPct": -3.58,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
