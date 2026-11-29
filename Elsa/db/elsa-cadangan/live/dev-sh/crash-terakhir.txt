@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa/ujian-mandiri 200 in 19ms (compile: 1859µs, render: 18ms)
- POST /api/elsa 200 in 329ms (compile: 1194µs, render: 327ms)
- GET /api/elsa 200 in 2.8s (compile: 1527µs, render: 2.8s)
- GET /api/elsa 200 in 2.5s (compile: 1254µs, render: 2.5s)
- GET /api/elsa 200 in 18ms (compile: 1867µs, render: 16ms)
- GET /api/elsa 200 in 23ms (compile: 1876µs, render: 21ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1849µs, render: 16ms)
- GET /api/elsa/modal 200 in 6ms (compile: 1888µs, render: 4ms)
- GET /api/elsa 200 in 26ms (compile: 1510µs, render: 24ms)
- GET /api/elsa 200 in 18ms (compile: 1785µs, render: 16ms)
- GET /api/elsa 200 in 18ms (compile: 1820µs, render: 16ms)
- GET /api/elsa 200 in 18ms (compile: 1949µs, render: 16ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 18ms (compile: 1403µs, render: 17ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 2.3s (compile: 1442µs, render: 2.3s)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
+    1: Unable to open static sorted file 00003386.sst
+    2: Cannot allocate memory (os error 12)
+
+thread 'tokio-runtime-worker' (5734) panicked at /build/turbopack/crates/turbo-tasks-backend/src/backend/operation/mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for <NodeJsChunkingContext as ChunkingContext>::chunk_item_id_from_ident (TaskId 27707))
+
+Caused by:
+    0: Looking up data for TaskId 27707 from database failed
+    1: Unable to open static sorted file referenced from 00003075.meta
+    2: Unable to open static sorted file 00003072.sst
+    3: Cannot allocate memory (os error 12)
+
+thread 'tokio-runtime-worker' (5734) panicked at /build/turbopack/crates/turbo-tasks-backend/src/backend/operation/mod.rs:156:17:
+Failed to restore task data (corrupted database or bug): Meta for EsmAssetReference::get_referenced_asset (TaskId 27452))
+
+Caused by:
+    0: Looking up data for TaskId 27452 from database failed
+    1: Unable to open static sorted file referenced from 00000305.meta
+    2: Unable to open static sorted file 00000301.sst
+    3: Cannot allocate memory (os error 12)
+
+<--- Last few GCs --->
+
+[5699:0x827e000]    12522 ms: Scavenge 67.9 (125.7) -> 67.2 (126.2) MB, pooled: 0 MB, 67.34 / 0.01 ms  (average mu = 0.950, current mu = 0.963) allocation failure; 
+[5699:0x827e000]    12591 ms: Scavenge 67.2 (126.2) -> 67.2 (126.2) MB, pooled: 0 MB, 68.83 / 0.00 ms  (average mu = 0.950, current mu = 0.963) allocation failure; 
+
+FATAL ERROR: NewSpace::EnsureCurrentCapacity Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 0x9434f0  [next-server (v16.1.3)]
+ 2: 0x75f7fa node::OOMErrorHandler(char const*, v8::OOMDetails const&) [next-server (v16.1.3)]
+ 3: 0xc9ba10  [next-server (v16.1.3)]
+ 4: 0xc9baff  [next-server (v16.1.3)]
+ 5: 0xf3fdd5  [next-server (v16.1.3)]
+ 6: 0xf73061  [next-server (v16.1.3)]
+ 7: 0xf4f7a0  [next-server (v16.1.3)]
+ 8: 0xf5024d  [next-server (v16.1.3)]
+ 9: 0xf50d29  [next-server (v16.1.3)]
+10: 0xf551a0  [next-server (v16.1.3)]
+11: 0x19f36b1  [next-server (v16.1.3)]
