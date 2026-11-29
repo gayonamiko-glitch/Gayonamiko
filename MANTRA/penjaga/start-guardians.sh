@@ -3,6 +3,7 @@
 # PEMICU PENJAGA MANTRA — satu perintah, semuanya hidup.
 # Setiap sesi baru WAJIB menjalankan ini duluan (tanpa menunggu):
 #   bash /home/z/my-project/gayonamiko/MANTRA/penjaga/start-guardians.sh
+# Lapis 0: reviver kilat (12 dtk — bangkit sebelum tubuh dingin)
 # Lapis 1: daemon denyut (90 dtk) · Lapis 2: watchdog (5 mnt)
 # Lapis 2.5: detak 5-menit — jadwal berdenyut + BUKTI NYATA (detak-bukti.log)
 # Lapis 3: GitHub Actions di luar sandbox (5 mnt) — .github/workflows/mantra-denyut.yml
@@ -11,9 +12,17 @@ set -u
 S=/home/z/my-project/gayonamiko/MANTRA/penjaga
 HIDUP=0
 
+hidup_reviver() { kill -0 "$(cat "$S/reviver-ulang.pid" 2>/dev/null)" 2>/dev/null; }
 hidup_daemon() { kill -0 "$(cat "$S/denyut-mantra.pid" 2>/dev/null)" 2>/dev/null; }
 hidup_watch()  { kill -0 "$(cat "$S/watchdog-mantra.pid" 2>/dev/null)" 2>/dev/null; }
 hidup_detak()  { kill -0 "$(cat "$S/detak-5menit.pid" 2>/dev/null)" 2>/dev/null; }
+
+if ! hidup_reviver; then
+  setsid nohup bash "$S/reviver-ulang.sh" >/dev/null 2>&1 &
+  sleep 1; HIDUP=$((HIDUP+1)); echo "LAPIS 0 reviver kilat: DINYALAKAN (pid $(cat "$S/reviver-ulang.pid"))"
+else
+  echo "LAPIS 0 reviver kilat: sudah hidup (pid $(cat "$S/reviver-ulang.pid"))"
+fi
 
 if ! hidup_daemon; then
   setsid nohup bash "$S/denyut-mantra.sh" >/dev/null 2>&1 &

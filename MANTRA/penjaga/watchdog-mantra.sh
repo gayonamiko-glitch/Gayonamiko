@@ -12,6 +12,7 @@ PIDF=/home/z/my-project/gayonamiko/MANTRA/penjaga/watchdog-mantra.pid
 DAEMON=/home/z/my-project/gayonamiko/MANTRA/penjaga/denyut-mantra.sh
 DPID=/home/z/my-project/gayonamiko/MANTRA/penjaga/denyut-mantra.pid
 DORONG=/home/z/my-project/gayonamiko/MANTRA/penjaga/dorong-bukti.sh
+S=/home/z/my-project/gayonamiko/MANTRA/penjaga
 PATROLI=0
 echo $$ > "$PIDF"
 echo "[lahir] watchdog MANTRA $(date '+%F %T') — patroli tiap 5 menit" >> "$LOG"
@@ -27,6 +28,14 @@ while true; do
     echo "[$T] daemon denyut MATI — hidupkan lagi (tidak ada yang boleh diam)" >> "$LOG"
     setsid nohup bash "$DAEMON" >/dev/null 2>&1 &
   fi
+  # jaring saling-hidupkan: reviver kilat & detak 5-menit juga dijaga
+  for J in reviver-ulang detak-5menit; do
+    JP=$(cat "$S/$J.pid" 2>/dev/null)
+    if ! kill -0 "${JP:-0}" 2>/dev/null; then
+      echo "[$T] $J MATI — hidupkan lagi (jaring penjaga saling menghidupkan)" >> "$LOG"
+      setsid nohup bash "$S/$J.sh" >/dev/null 2>&1 &
+    fi
+  done
   # kemandirian: tiap 3 patroli (±15 mnt) bukti hidup didorong ke repo
   if [ $((PATROLI % 3)) -eq 0 ]; then
     bash "$DORONG" >> "$LOG" 2>&1 || true
