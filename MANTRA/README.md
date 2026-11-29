@@ -4,7 +4,7 @@
 <!-- STATUS-AWAL -->
 ## 🔥 Status Hidup — diperbarui penjaga (kemandirian penuh, tanpa preview)
 
-**Terakhir segar: 30-11-2026 06:28 WIB · sumber kebenaran: bukti di repo ini sendiri.**
+**Terakhir segar: 30-11-2026 06:30 WIB · sumber kebenaran: bukti di repo ini sendiri.**
 
 | | |
 | --- | --- |
@@ -13,7 +13,7 @@
 | **Harga** | 0.001875 (24j -8.04%) |
 | **Ekuitas** | $875.08 · PnL bersih -12.49% |
 | **Vonis terakhir** | BUY 38% · posisi LONG |
-| **Hasil terakhir** | — — beruntun L0/P0 |
+| **Hasil terakhir** | DATAR (+0) — beruntun L0/P0 |
 | **Aksi otak** | pantau — 3 loss beruntun = belajar paksa otomatis |
 | **Server** | HIDUP · penjaga patroli 5 mnt · bukti didorong tiap ±15 mnt |
 | **Laman status** | `laman-status/index.html` (membaca bukti dari repo — siap Pages bila paket naik) |
