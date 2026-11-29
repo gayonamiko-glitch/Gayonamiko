@@ -16,9 +16,10 @@ jurnal aktivitas, patch, dan cadangan siap-pulih untuk sistem
 | Jalur | Fungsi |
 | --- | --- |
 | `JURNAL.md` | Jurnal pengembang: setiap kejadian, update, ujian, dan keputusan ditulis di sini — terus diperbarui mengikuti setiap aktivitas |
+| `wasiat/` | **Kanal mandat langsung pemilik**: taruh pesan `.md` di sini → agen eksekusi → file dihapus setelah terkonfirmasi → dicatat di jurnal. Kosong = agen lanjut otonom |
 | `PULIHKAN-BULLA.sh` | Skrip kebangkitan total setelah sandbox di-recycle (ekstrak cadangan → build → server menyala) |
 | `infra/` | Skrip operasional: `jalankan-bulla.sh` (nyalakan produksi port 3000), `watchdog-bulla.sh` (penjaga: port mati → nyalakan ulang otomatis), laporan deployment |
-| `patch/` | 24 skrip patch `patch1→patchQ` — silsilah lengkap transformasi GOLDEN ELSA (ELSA/USDT) → BULLA/USDT beserta seluruh gelombang transformasi perilaku V302–V307 |
+| `patch/` | 27 skrip patch `patch1→patchR3` — silsilah lengkap transformasi GOLDEN ELSA (ELSA/USDT) → BULLA/USDT beserta seluruh gelombang transformasi perilaku V302–V308 |
 | `cadangan/bulla-port-source.tar.gz` | Snapshot penuh sumber aplikasi yang sudah diadaptasi (BULLA/USDT, otak V306) — kondisi 29 Nov 2026 |
 | `cadangan/bulla-runtime-db.tar.gz` | Snapshot penuh data hidup runtime (`db/`): jantung dompet, neuron, kasus, ujian, paus, briefing, guru, tape |
 
