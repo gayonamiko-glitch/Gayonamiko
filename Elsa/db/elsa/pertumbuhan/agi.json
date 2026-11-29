@@ -1,17 +1,7 @@
 {
- "at": "2026-11-29T19:09:56.028Z",
+ "at": "2026-11-29T19:19:57.425Z",
  "sig": "6.33|SPESIALIS-APATIS",
  "riwayat": [
-  {
-   "at": "2026-11-29T13:40:44.613Z",
-   "sig": "6.02|SPESIALIS-APATIS",
-   "AGI": 6.02,
-   "P": 44,
-   "G": 95,
-   "A": 47,
-   "rank": "SPESIALIS-APATIS",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
   {
    "at": "2026-11-29T13:41:07.541Z",
    "sig": "6.3|SPESIALIS-APATIS",
@@ -394,6 +384,16 @@
   },
   {
    "at": "2026-11-29T19:09:56.028Z",
+   "sig": "6.33|SPESIALIS-APATIS",
+   "AGI": 6.33,
+   "P": 48,
+   "G": 95,
+   "A": 52,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-11-29T19:19:57.425Z",
    "sig": "6.33|SPESIALIS-APATIS",
    "AGI": 6.33,
    "P": 48,

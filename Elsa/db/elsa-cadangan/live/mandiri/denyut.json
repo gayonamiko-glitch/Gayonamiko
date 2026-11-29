@@ -1,1 +1,18 @@
-{"at": "2026-11-29T19:16:11.740Z", "atTerakhir": "2026-11-29T19:16:11.740Z", "detakKe": 5781, "aksiTeks": "sasaran [ORGAN-BAHAYA] soal_set.json · kerja dalam guru/TULIS-BARU (http 200) · ujian 200 · push YA-denyut10 · kode 200 · umur push 0.1j", "sasaran": "soal_set.json", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 1154 mnt (batas 720 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "guru", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.1", "push": "YA-denyut10"}
+{
+ "at": "2026-11-29T19:20:58.642Z",
+ "atTerakhir": "2026-11-29T19:20:58.642Z",
+ "detakKe": 5798,
+ "aksiTeks": "runtime #2185 · sasaran [kerja-dalam] guru · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 65%",
+ "sasaran": "soal_set.json",
+ "kategori": "ORGAN-BAHAYA",
+ "detail": "IDLE 1158 mnt (batas 720 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
+ "kerjaDalam": "guru",
+ "kerjaHttp": 200,
+ "kerjaBukti": "TULIS-BARU",
+ "kodeHttp": 200,
+ "ujianHttp": 200,
+ "umurPushJam": "0.1",
+ "push": "TIDAK",
+ "sumber": "RUNTIME-V14",
+ "ramKetat": false
+}
