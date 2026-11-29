@@ -22,3 +22,4 @@
 {"at":"2026-11-29T00:42:38.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":7558,"rss_mb":756}}
 {"at":"2026-11-29T00:43:04.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-11-29T00:43:11.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
+{"at":"2026-11-29T05:27:11.000Z","kejadian":"NYALA","detail":{"denyut_detik":20,"ambang_rss_mb":2900,"pesan":"pembangkang kematian lahir — kematian tidak dinormalisasi, dicatat lalu dialahkan"}}

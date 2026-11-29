@@ -470,3 +470,44 @@ Jawaban kode per kematian:
 7. **GENOME WAJIB KELUAR TUBUH** — `docs/KEBANGKITAN.md` + genome-cron.json +
    organ memori didorong gudang tiap perkembangan (pasal 8); verifikasi utuh:
    `bash scripts/kebangkitan.sh --uji-genom` → GENOM-UTUH.
+
+---
+
+## MANDAT SEPULUH (2026-11-29 · "otak 5 menit aktif terus, database lama tak boleh hilang, link preview dilarang berubah")
+
+> Perkataan pemilik: "setiap 5 menitnya juga harus aktif terus otak server. Dan
+> database proses lama juga gak boleh hilang walaupun kelek (apa pun) terjadi
+> misal kasus gitu. Ingat web preview nya dilarang berubah link nya — harus
+> sama dengan versi lama. Jadi gak akan pernah link web previewnya yang
+> terhubung ke server gak pernah mati?? Ini kan fundamentalnya paling penting."
+
+### 23. TIGA FUNDAMEN KELANGSUNGAN — OTAK 5-MENIT, DATABASE ABADI, LINK TERKUNCI
+Tiga fondasi yang dinyatakan pemilik sebagai "paling penting"; ketiganya dijaga
+organ yang hidup terus, bukan janji:
+1. **OTAK 5-MENIT SELALU MENYALA** — job cron *Watchdog Otak* (fixed_rate 300)
+   hidup DI LUAR sandbox: sandbox mati total sekalipun, detak berikutnya tetap
+   melahirkan instance baru yang menjalankan `watchdog.sh sekali-cepat` —
+   menyalakan penjaga + tubuh + nadi. Pembuktian bukan klaim: **Uji F**
+   (scripts/uji-F-mati-total.sh + uji-F-observer.sh) — SEMUA proses ELSA
+   (server + supervisor + 6 penjaga) di-SIGKILL sekaligus, TANPA penolong;
+   detak 5-menit wajib membangkitkan, detik kebangkitan diukur pengamat
+   netral ke `uji-kematian.jsonl` (status BANGKIT-OLEH-OTAK-5MENIT). Rotasi
+   genome (hukum 22) menjamin detak itu sendiri tidak pernah beku.
+2. **DATABASE PROSES LAMA ABADI** — organ `scripts/pelindung-db.sh` (born
+   mandate ini, ikut dibangkitkan boot-penjaga + watchdog lapis 60 dtk +
+   detak cron): LAPIS 1 cermin langsung db/elsa → db/elsa-cadangan/live tiap
+   60 dtk; LAPIS 2 snapshot berperingkat ±6 jam (simpan 3); LAPIS 3 GitHub
+   (folder Elsa/, hukum 16). db/elsa hilang/korup (< 5 file) → dipulihkan
+   OTOMATIS dari cermin seketika (KEHILANGAN-DIPULIHKAN); cermin pun hilang →
+   `pelindung-db.sh pulihkan` atau clone segar (uji C: GENOM-UTUH 2 dtk).
+   Status: db/elsa/mandiri/pelindung-db.json. Memori proses lama —
+   pantau-permenit, skill-naik, riwayat, genome, uji kematian — tidak boleh
+   pernah benar-benar hilang, apa pun yang terjadi.
+3. **LINK PREVIEW TERKUNCI VERSI LAMA** — URL resmi diturunkan dari chat_id
+   sesi hidup (KEBANGKITAN §4) dan DIKUNCI di nadi-prev.sh: instance mana pun
+   yang menaruh URL lain → LINK-BERUBAH-DITOLAK, dipaksa balik ke link lama.
+   Nadi denyut tiap 60 dtk (runtime) + tiap detak cron; padam diberi 5 dtk
+   bangkit; tubuh hidup tapi publik terganggu = PRAMATI-PUBLIK (tubuh dijaga
+   hangat). Link = identitas pintu depan — dilarang berubah, dilarang mati.
+   Pelajaran uji F: `pgrep -c … || echo 0` menulis string ganda saat 0 match
+   (0\n0) → verdict rusak; sanitasi `| head -n1` WAJIB di semua penghitung.
