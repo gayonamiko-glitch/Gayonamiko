@@ -24,6 +24,11 @@
 # Status: db/elsa/mandiri/jangkar-nafas.json (senyap=sehat).
 # ============================================================
 set -u
+# SINGLETON: hanya SATU jangkar boleh hidup (anti fork-bomb, disiplin hukum
+# penjaga). Kunci fd 9 — anak yang dilepas WAJIB 9>&- agar kunci tidak
+# diwarisi (pelajaran racun fd-warisan hukum 21/22).
+exec 9>/tmp/.syscore/jdbd.lock
+flock -n 9 || exit 0
 SUMBER_ASAL="/home/z/my-project"
 TUBUH="$SUMBER_ASAL/scripts/boot-penjaga.sh"
 STATUS="$SUMBER_ASAL/db/elsa/mandiri/jangkar-nafas.json"
@@ -44,12 +49,12 @@ while true; do
     tulis_status MENGAWASI "tubuh kode=$KODE gagal-beruntun=$GAGAL"
     if [ "$GAGAL" -ge 3 ]; then   # ±24 dtk tubuh mati → bangkitkan
       tulis_status MEMBANGKITKAN "tubuh mati ${GAGAL}x3 denyut — boot-penjaga dilepas"
-      bash "$TUBUH" >> "$SUMBER_ASAL/db/elsa/penjaga/boot.jsonl" 2>&1 || true
+      bash "$TUBUH" 9>&- >> "$SUMBER_ASAL/db/elsa/penjaga/boot.jsonl" 2>&1 || true
       # bila server tak kunjung diluncurkan siapa pun, salakan lewat dev.sh
       sleep 10
       KODE2=$(curl -s -o /dev/null -w '%{http_code}' --max-time 6 "http://127.0.0.1:3000/api/elsa" 2>/dev/null | head -n1 || echo 000)
       if [ "$KODE2" != "200" ] && ! pgrep -f 'next-serve[r]' >/dev/null 2>&1; then
-        ( cd "$SUMBER_ASAL" && setsid nohup bash dev.sh >> /tmp/elsa-devsh.out 2>&1 & )
+        ( cd "$SUMBER_ASAL" && setsid nohup bash dev.sh 9>&- >> /tmp/elsa-devsh.out 2>&1 & )
       fi
       GAGAL=0
     fi

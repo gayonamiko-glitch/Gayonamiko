@@ -25,7 +25,7 @@ while true; do
   if [ "$KODE" = "200" ] && [ "$PENJAGA" -ge 4 ]; then
     DBN=$(find db/elsa -type f 2>/dev/null | wc -l)
     NADI=$(python3 -c "import json;d=json.load(open('db/elsa/mandiri/nadi-prev.json'));print(d.get('status','?'),d.get('urlAktif','?'))" 2>/dev/null || echo '?')
-    JANGKAR=$(cat db/elsa/mandiri/jangkar-nafas.json 2>/dev/null | tr -d '\n' || echo '?')
+    JANGKAR=$(cat db/elsa/mandiri/jangkar-nafas.json 2>/dev/null | tr -d "\n" | sed "s/\"/'/g" || echo "?")
     # atribusi penyelamat: ≤120 dtk = jangkar-nafas (8 dtk denyut);
     # lebih = otak 5-menit cron (jangkar gagal/ikut mati)
     if [ "$T" -le 120 ]; then
