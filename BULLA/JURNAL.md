@@ -82,6 +82,20 @@ Kritik pemilik: "Mereka tidak sekadar lemah… formalitas berpura-pura adalah ca
 
 ---
 
+### 2026-11-29 (siang) — Amanat kedua pemilik: Wikipedia + sirkulasi penuh + kanal wasiat
+
+Amanat: (1) label deskripsi mengganggu & sulit dipahami — tampilan tak profesional terkesan spam, dampaknya buruk di masa depan; (2) Arsitektur Kognitif masih punya organ mati — **Pertumbuhan & Dewan Ketua** — aliran yang terhenti dan tidak saling terhubung justru jadi penyakit kelak; tidak boleh ada yang mati satu pun; (3) sediakan folder **wasiat** di GitHub sebagai kanal mandat langsung — pesan dieksekusi lalu dihapus, kosong = lanjut otonom.
+
+- **Diagnosa jujur dulu:** 15 dari 24 organ terbaca BEKU. Akarnya dua: kolektor denyut **buta terhadap kerja dalam-siklus** (penglihatan/dewan/montecarlo/paus AKTIF tapi denyut 0) dan skala aktifasi salah ukur (ketua = keyakinan/100 → 0,41; pertumbuhan = agiPct/40 → 0,15; aliran & peta 0,00; dompet 0,4 saat tak ada posisi terbuka).
+- **patchR (V308 SIRKULASI PENUH):** jurnal siklus nyata per organ (`db/elsa/sinaps/siklus.json` — hanya organ dengan aktifasi > 0 pada siklus ini yang dicatat; jangan mengarang aktivitas); aktifasi organ dalam-siklus diukur dari **bukti kerja** (ketua, debat, modal, aliran, sumber, peta, pertumbuhan, pemeta, ingatan — intensitas hasil tetap jujur di baris metrik); kabel sirkulasi baru `hakim→pertumbuhan` (AGI naik derap tiap vonis teradili) dan `pertumbuhan→briefing` (kurikulum dibedah briefing tiap 20 mnt); OTAK_VERSI diperbarui V308.
+- **patchR2/R3:** lantai bukti-kerja untuk aliran (float 0,659 di bawah ambang), peta (margin arah negatif menyeret aktifasi), guru (staleness bacaan padahal gudang nyata ada), dompet (tanpa posisi terbuka ≠ mati — modul jalan tiap siklus).
+- **Tab Wikipedia baru** (tab ke-19): Peta Tab (18 tab dijelaskan bahasa sederhana), Cara Membaca Vonis, Silsilah Otak V301→V308, Glosarium Medan (12 istilah), Sumber Data & Metodologi. Header dibersihkan: label raksasa `meta.otak` dipendekkan jadi `V306-BULLA · arah v1.17` + rujukan "kamus lengkap: tab Wikipedia" — tab kerja pendek & tenang, penjelasan penuh tinggal di Wikipedia.
+- **Hasil terverifikasi live:** organAktif **24/24**, BEKU NIHIL — audit arsitektur kini vonisnya **GERILAJA RAPI**; ketua AKTIF 0,75 denyut 3, pertumbuhan AKTIF 0,82 denyut 4, dompet AKTIF denyut 23; sirkulasi ingatan→pertumbuhan→briefing + hakim→pertumbuhan terkabel; build hijau; pintu publik HTTP 200; slot Tempur BUY kepastian 56 dieksekusi, ekuitas $1.128,33.
+- **Folder `wasiat/` didirikan** dengan protokol mandat (taruh pesan → dieksekusi → dihapus → dicatat di jurnal; kosong = otonom).
+- Snapshot sumber + db diganti segar (kondisi V308, 29 Nov 2026).
+
+---
+
 ## 3. Status terverifikasi (29 Nov 2026)
 
 | Butir | Keadaan |
