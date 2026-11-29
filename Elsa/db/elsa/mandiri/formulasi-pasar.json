@@ -1,8 +1,8 @@
 {
- "at": "2026-11-29T10:43:11Z",
+ "at": "2026-11-29T10:44:31Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10559,
+  "harga": 0.10619,
   "ubah24jPct": 8.37,
   "oi": 634186,
   "oiD24Pct": 5.2,
@@ -19,8 +19,8 @@
   "poolLevel": 0.0825,
   "bijiMC": "MENANG",
   "pTargetPct": 79.3,
-  "pStopPct": 79.2,
-  "edgeMC": 0.1,
+  "pStopPct": 79.1,
+  "edgeMC": 0.2,
   "takut": 27.0,
   "organHidup": 56,
   "organBahaya": 4
@@ -31,24 +31,24 @@
   "qty": 9861.18,
   "entry": 0.1047765,
   "tp": 0.100656,
-  "hargaKini": 0.10559,
-  "pnlMengambangUsd": -8.02,
-  "roePct": -0.78,
-  "ekuitasHidupUsd": 1023.45,
-  "sisaMenujuTpPct": 4.67,
+  "hargaKini": 0.10619,
+  "pnlMengambangUsd": -13.94,
+  "roePct": -1.35,
+  "ekuitasHidupUsd": 1017.53,
+  "sisaMenujuTpPct": 5.21,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10559 (+8.37% 24j). Vonis SELL/TURUN kepastian 51. OI 634186 (+5.20% 24j), funding 0.0050%, loncih long 39% vs whale top-share 53% (delta +2.13%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $1023.45 (+2.3% dari bibit $1000). Posisi SHORT PnL $-8.02 ROE -0.78% — status SELARAS. Jarak ke TP: sisa 4.67% harga. Tonggak berikut: $1170 (perlu +14.3%).",
+  "bacaan": "Harga 0.10619 (+8.37% 24j). Vonis SELL/TURUN kepastian 51. OI 634186 (+5.20% 24j), funding 0.0050%, loncih long 39% vs whale top-share 53% (delta +2.13%). Monte Carlo pTarget 79% vs pStop 79% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $1017.53 (+1.8% dari bibit $1000). Posisi SHORT PnL $-13.94 ROE -1.35% — status SELARAS. Jarak ke TP: sisa 5.21% harga. Tonggak berikut: $1170 (perlu +15.0%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 1023.45,
+  "ekuitas": 1017.53,
   "tonggakBerikut": 1170,
-  "persenKeTonggak": 14.32,
-  "cuanTotalPct": 2.34,
+  "persenKeTonggak": 14.98,
+  "cuanTotalPct": 1.75,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
