@@ -19,7 +19,10 @@ const aman = async (url) => {
 
 const t24 = await aman('https://api.mexc.com/api/v3/ticker/24hr?symbol=BULLAUSDT');
 const k1h = await aman('https://api.mexc.com/api/v3/klines?symbol=BULLAUSDT&interval=60m&limit=24');
-if (PINTU) await aman(PINTU); // menghangatkan platform — gagal tidak boleh mematikan denyut
+if (PINTU) {
+  const pintu = await aman(PINTU); // menghangatkan platform — gagal tidak boleh mematikan denyut
+  if (pintu === null) baris[5] += ' · PINTU-MATI'; // protokol watchdog: kegagalan tercatat resmi tiap 5 mnt
+}
 
 const kini = new Date().toISOString();
 let baris = [kini, '-', '-', '-', '-', 'SUMBER-TIDUR'];
