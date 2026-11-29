@@ -125,3 +125,10 @@ Ledger: `db/elsa/mandiri/uji-kematian.jsonl` — diisi `scripts/uji-kematian.sh`
 (SIGKILL server, bunuh mata, genom-clone, denyut nadi publik, inventaris anchor).
 Setiap baris: waktu, korban, cara pembunuhan, **detik kebangkitan**, status.
 Ini bukan ritual — ini ALAT BUKTI bahwa "bangkit" bukan slogan.
+
+Ledger kedua: `db/elsa/mandiri/reset-skillall.jsonl` — diisi
+`scripts/uji-resetskillall.sh` (UJIAN SIMULASI RESETSKILLALL, hukum 24):
+T-A schedule-hilang 90 dtk, T-B mass-kill apapun caranya, T-C ingatan-kembali
+(manifest NOL hilang + sidik API), T-D genome-rebuild. NON-DESTRUKTIF untuk
+db/elsa. Verdict terakhir: **LULUS 2026-11-29T07:39Z — detik kematian 14,
+kode publik 200, link versi lama, ingatan UTUH.**

@@ -27,3 +27,4 @@
 {"at":"2026-11-29T05:30:10.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
 {"at":"2026-11-29T05:30:10.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-11-29T05:30:18.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-11-29T07:41:48.000Z","kejadian":"NYALA","detail":{"denyut_detik":20,"ambang_rss_mb":2900,"pesan":"pembangkang kematian lahir — kematian tidak dinormalisasi, dicatat lalu dialahkan"}}

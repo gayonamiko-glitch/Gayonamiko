@@ -6025,3 +6025,38 @@
 {"at":"2026-11-29T07:37:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":7619,"mode":"dev.sh"}}
 {"at":"2026-11-29T07:37:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":7649,"mode":"dev.sh"}}
 {"at":"2026-11-29T07:38:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":7679,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:38:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":59,"node_rss_mb":0,"uptime_detik":7709,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:39:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":7740,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:39:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":56,"node_rss_mb":0,"uptime_detik":7770,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:40:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":58,"node_rss_mb":0,"uptime_detik":7800,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:40:40.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-11-29T07:40:40.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:40:40.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:40:40.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      |                  ^   411 |       const pilihan = arr(c?.choices);   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   413 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 2.3s (compile: 1442Â","restart_ke":1}}
+{"at":"2026-11-29T07:40:40.000Z","peristiwa":"MULAI","detail":{"pid":17763,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-11-29T07:40:48.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:40:48.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:40:51.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:40:51.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:40:54.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:40:54.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:40:58.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:40:58.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:01.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:01.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:04.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:04.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:07.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:07.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:41:10.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:10.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:13.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:13.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:16.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
+{"at":"2026-11-29T07:41:16.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:19.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:22.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-11-29T07:41:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":59,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:42:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":89,"mode":"dev.sh"}}
+{"at":"2026-11-29T07:42:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":119,"mode":"dev.sh"}}
