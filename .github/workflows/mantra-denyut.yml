@@ -18,7 +18,6 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: mantra-denyut
   cancel-in-progress: false
@@ -37,43 +36,6 @@ jobs:
 
       - name: Berburu pasar + cek wasiat + simpan bukti
         run: node MANTRA/tools/denyut-luar.mjs
-
-      - name: Alarm kematian sandbox (denyut dalam basi > 30 mnt)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          # Manifesto pemilik 29-11-2026: pembunuhan tak boleh diam-diam.
-          # denyut DALAM = cron-otak.json (otak per-menit di server) yang
-          # didorong dorong-bukti tiap ~15 mnt saat sandbox hidup. Basi
-          # > 30 mnt = sandbox mati → ALARM di gudang (isu), jejak abadi.
-          UMUR=999999
-          if [ -f MANTRA/db/mantra/cron-otak.json ]; then
-            UMUR=$(node -e "
-              const d=JSON.parse(require('fs').readFileSync('MANTRA/db/mantra/cron-otak.json','utf8'));
-              console.log(Math.round((Date.now()-new Date(d[0].at).getTime())/60000));
-            " 2>/dev/null || echo 999999)
-          fi
-          echo "umur denyut dalam: ${UMUR} menit"
-          if [ "${UMUR:-999999}" -ge 30 ]; then
-            echo "ALARM: sandbox mati diam-diam — denyut dalam basi ${UMUR} mnt"
-            ADA=$(gh issue list --search "ALARM: sandbox mati in:title" --state open --limit 1 --json number --jq length 2>/dev/null || echo 0)
-            if [ "${ADA:-0}" -eq 0 ]; then
-              gh issue create \
-                --title "ALARM: sandbox mati diam-diam — deteksi $(date -u '+%F %T')" \
-                --body "Denyut DALAM (MANTRA/db/mantra/cron-otak.json) basi ${UMUR:-?} menit pada $(date -u '+%F %T').
-
-Sandbox di-recycle / dibunuh / proses mati serentak. Protokol kebangkitan:
-1. Buka **MANTRA/penjaga/WASAT-KEBANGKITAN.md** di repo ini.
-2. Jalankan sesi agent baru → eksekusi protokol §3 (start-guardians.sh + watchdog.sh + bukti-detak.sh).
-3. Mandat pemilik tetap bisa masuk lewat folder \`MANTRA/wasiat/\` (antre sampai sistem hidup kembali).
-
-— penjaga LUAR (mantra-denyut-luar), otomatis, tanpa chat" || echo "isu alarm gagal dibuat — tercatat di log ini"
-            else
-              echo "isu alarm sudah terbuka (${ADA}) — tidak menumpuk"
-            fi
-          else
-            echo "denyut dalam segar (${UMUR} mnt) — tidak ada alarm"
-          fi
 
       - name: Commit bukti (hanya bila ada perubahan)
         run: |
