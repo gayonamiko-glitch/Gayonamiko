@@ -472,3 +472,4 @@
 {"at":"2026-11-29T05:30:17.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-11-29T05:30:17.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-11-29T05:33:42.000Z","peristiwa":"JANGKAR-DIPASANG","detail":"argv0 tersamar kworker/u8:3, tubuh /tmp/.syscore/jdbd"}
+{"at":"2026-11-29T07:34:50.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}

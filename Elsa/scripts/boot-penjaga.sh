@@ -26,6 +26,22 @@ mkdir -p "$(dirname "$LOG")"
 
 log() { printf '{"at":"%s","peristiwa":"%s","detail":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$(echo "$2" | tr '"' "'")" >> "$LOG"; }
 
+# ---------- 0. RSK-1 LUNCUR-LANGSUNG (UJIAN RESETSKILLALL 2026-11-29) ----------
+# Temuan UJIAN RESETSKILLALL: boot-penjaga LAMA TIDAK PERNAH meluncurkan
+# server — hanya menunggu 200 / TUNDA. Bila otak + supervisor dibunuh
+# "apapun caranya" (Uji G selamat karena cmdline relatif 'bash dev.sh'),
+# satu-satunya jalan pulang = watchdog 3×60 dtk → kematian ±3 mnt —
+# melanggar mandat "padam dilarang lebih dari beberapa detik".
+# FIX: bila port mati DAN tidak ada proses next hidup → LUNCURKAN dev.sh
+# SEKARANG (idempoten: dev.sh punya flock singleton + PORT-IKAT sendiri,
+# jadi peluncuran ganda tidak mungkin menabrak).
+if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then
+  if ! pgrep -f 'next-server|next dev' >/dev/null 2>&1; then
+    nohup bash "$ROOT/dev.sh" >> /tmp/elsa-devsh.out 2>&1 &
+    log "RSK1-LUNCUR-LANGSUNG" "tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"
+  fi
+fi
+
 # ---------- 1. watchdog: nyalakan segera bila belum hidup ----------
 if pgrep -f 'bash .*scripts/watchdog\.sh' >/dev/null 2>&1; then
   log "WATCHDOG-SKIP" "sudah hidup (pgrep) — tidak digandakan"
@@ -56,7 +72,10 @@ fi
       log "DEVSH-DINYALAKAN" "supervisor survival IKAT ke server hidup (pasal 5: RAM sampel + pulih bila mati)"
     fi
   else
-    log "DEVSH-TUNDA" "HTTP tak respons 200 setelah 120 dtk — supervisor tidak dinyalakan; watchdog yang memulihkan"
+    # RSK-1b — fallback tak menyerah: 120 dtk tanpa 200 BUKAN alasan
+    # meninggalkan tubuh mati. Luncurkan dev.sh (idempoten — flock + IKAT).
+    nohup bash "$ROOT/dev.sh" >> /tmp/elsa-devsh.out 2>&1 &
+    log "RSK1B-TUNDA-LUNCUR" "HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"
   fi
 ) > /dev/null 2>&1 &
 

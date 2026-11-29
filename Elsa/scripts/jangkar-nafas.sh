@@ -47,8 +47,8 @@ while true; do
   else
     GAGAL=$(( GAGAL + 1 ))
     tulis_status MENGAWASI "tubuh kode=$KODE gagal-beruntun=$GAGAL"
-    if [ "$GAGAL" -ge 3 ]; then   # ±24 dtk tubuh mati → bangkitkan
-      tulis_status MEMBANGKITKAN "tubuh mati ${GAGAL}x3 denyut — boot-penjaga dilepas"
+    if [ "$GAGAL" -ge 2 ]; then   # RSK: 2×6 = ±12 dtk tubuh mati → bangkitkan (dulu 3×8=24 dtk; mandat "beberapa detik")
+      tulis_status MEMBANGKITKAN "tubuh mati ${GAGAL}×2 denyut — boot-penjaga dilepas"
       bash "$TUBUH" 9>&- >> "$SUMBER_ASAL/db/elsa/penjaga/boot.jsonl" 2>&1 || true
       # bila server tak kunjung diluncurkan siapa pun, salakan lewat dev.sh
       sleep 10
@@ -59,5 +59,5 @@ while true; do
       GAGAL=0
     fi
   fi
-  sleep 8
+  sleep 6
 done
