@@ -458,6 +458,15 @@ Jawaban kode per kematian:
    publik, E=inventaris anchor): setiap simulasi pembunuhan dicatat
    `db/elsa/mandiri/uji-kematian.jsonl` dengan **detik kebangkitan**.
    Kematian yang tidak pernah diuji kebangkitannya = janji kosong.
+   **Temuan tembakan pertama (2026-11-29): racun fd-warisan generasi II** —
+   anak mata (`sleep 60`/python) mewarisi fd kunci, hidup sebagai yatim
+   ppid=1, memblokir flock mata PENERUS dan supervisor penerus (3× exit-0
+   instan) → mata buta ±61 dtk = umur arwah sleep-60. Obat: kunci pindah ke
+   supervisor `flock(1) -o` (fd tidak diwarisi) + **sapu-arwah** /proc/*/fd
+   native (fuser tidak ada di sandbox) → re-tembak: bangkit 3 dtk tepat
+   janjian. Pelajaran: **penyelamat yang mati bisa membunuh penerusnya
+   lewat fd yang diwarisi — singleton yang tak diwarisi adalah satu-satunya
+   singleton yang benar.**
 7. **GENOME WAJIB KELUAR TUBUH** — `docs/KEBANGKITAN.md` + genome-cron.json +
    organ memori didorong gudang tiap perkembangan (pasal 8); verifikasi utuh:
    `bash scripts/kebangkitan.sh --uji-genom` → GENOM-UTUH.
