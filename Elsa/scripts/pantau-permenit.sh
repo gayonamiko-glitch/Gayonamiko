@@ -21,13 +21,17 @@
 #   4. BUKTI: db/elsa/mandiri/pantau-permenit.jsonl (rotasi 1440 menit
 #      = satu hari penuh) + pantau-permenit-status.json (atomik, dibaca
 #      endpoint /api/elsa/permenit).
-# HUKUM: tidak boleh mati (semua gagal ditangkap); satu instansi (flock);
-# tidak mengarang (angka hanya dari API hidup); ELSA/USDT SAJA.
+# HUKUM: tidak boleh mati (semua gagal ditangkap); satu instansi (kunci
+# dipegang supervisor lewat flock(1) -o — V22.1); tidak mengarang (angka
+# hanya dari API hidup); ELSA/USDT SAJA.
 # ============================================================
 set -u
 cd "$(dirname "$0")/.."
-exec 9>/tmp/elsa-permenit.lock
-flock -n 9 || exit 0
+# V22.1 — RACUN FD-WARISAN GENERASI II DIMUSNAHKAN: dulu `exec 9>lock;
+# flock -n 9` di sini — anak-anak (python/curl) MEWARISI fd 9; mata
+# ditembak → python yatim tetap pegang kunci → mata penerus exit 0
+# instan ×3 (bukti uji-B 2026-11-29T03:54:43-49Z: tiga baris kode=0).
+# Kini singleton dipegang supervisor: flock(1) -o (fd tidak diwarisi).
 
 SYMBOL="ELSAUSDT"
 BYBIT="https://api.bybit.com"
