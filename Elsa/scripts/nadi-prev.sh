@@ -38,8 +38,20 @@ URL_AKTIF="${1:-}"
 if [ -z "$URL_AKTIF" ] && [ -f "$STATUS" ]; then
   URL_AKTIF=$(python3 -c "import json;print(json.load(open('$STATUS')).get('urlAktif',''))" 2>/dev/null || echo '')
 fi
+
+# V23 — KUNCI LINK (mandat pemilik 2026-11-29: "web preview nya dilarang
+# berubah link nya harus sama dengan versi lama"). URL resmi = link lama,
+# diturunkan dari chat_id sesi hidup ini (KEBANGKITAN §4). Instance mana
+# pun yang menaruh URL lain di status file → DITOLAK, dipaksa balik ke
+# link resmi, tercatat LINK-BERUBAH-DITOLAK. Ganti link hanya boleh lewat
+# kebangkitan resmi (kehidupan baru = chat_id baru).
+URL_RESMI="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
+if [ -n "$URL_AKTIF" ] && [ "$URL_AKTIF" != "$URL_RESMI" ]; then
+  catat LINK-BERUBAH-DITOLAK "{\"url_tak_sah\":\"${URL_AKTIF}\",\"dipaksa_ke\":\"resmi (link lama, chat_id sesi ini)\",\"hukum\":\"mandat pemilik 2026-11-29: link dilarang berubah dari versi lama\"}"
+  URL_AKTIF="$URL_RESMI"
+fi
 if [ -z "$URL_AKTIF" ]; then
-  URL_AKTIF="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
+  URL_AKTIF="$URL_RESMI"
 fi
 
 # URL lokal untuk membedakan mati-link vs mati-tubuh
