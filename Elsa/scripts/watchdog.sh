@@ -35,6 +35,12 @@ satu_pemeriksaan() {
     log "SIKLUS-DIHIDUPKAN" '{"pesan":"daemon siklus mandiri tidak ditemukan — dihidupkan kembali (mandat 2026-11-27: selesai update lanjutkan lagi)"}'
   fi
 
+  # V19 — pembangkang kematian ikut dijaga lapis 60 dtk (mandat anti-mati)
+  if ! pgrep -f 'bash .*scripts/anti-mati\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/anti-mati.sh >> /tmp/elsa-anti-mati.out 2>&1 &)
+    log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
+  fi
+
   # mandat pemilik — kotak surat GitHub dicek tiap ±5 mnt (surat pemilik tak
   # boleh hilang oleh mirror sebelum terbaca; pasal 8 + mandat/README.md)
   CEK_LAST=$(cat /tmp/elsa-mandat-cek.last 2>/dev/null || echo 0)
@@ -166,6 +172,13 @@ sekali_cepat() {
   if ! pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1; then
     (setsid nohup bash scripts/permenit-supervisor.sh >> /tmp/elsa-permenit.out 2>&1 &)
     log "PERMENIT-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
+    PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
+  # V19 — pembangkang kematian (mandat pemilik 2026-11-29): mati = dihidupkan
+  # lagi — denyut 20 dtk-nya melindungi server LEBIH CEPAT dari detak 5 mnt ini
+  if ! pgrep -f 'bash .*scripts/anti-mati\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/anti-mati.sh >> /tmp/elsa-anti-mati.out 2>&1 &)
+    log "ANTI-MATI-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
   fi
 

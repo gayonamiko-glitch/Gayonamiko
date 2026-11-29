@@ -1,0 +1,5 @@
+{"at":"2026-11-29T00:26:53.000Z","kejadian":"PEMBANGKANGAN-MATI","sebab":"event-loop beku: listening tapi Recv-Q=11 tak dijawab, curl 000 — dikorbankan terkontrol agar bangkit lagi sebelum tubuh dingin (amanat anti-mati)","pid_korban":30608,"rss_mb":1404}
+{"at":"2026-11-29T00:30:05.000Z","kejadian":"NYALA","detail":{"denyut_detik":20,"ambang_rss_mb":2900,"pesan":"pembangkang kematian lahir — kematian tidak dinormalisasi, dicatat lalu dialahkan"}}
+{"at":"2026-11-29T00:30:45.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":3227,"rss_mb":792,"kode1":"000000","kode2":"000000","recv_q":"4"}}
+{"at":"2026-11-29T00:30:45.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-29T00:30:45.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":3227,"rss_mb":0}}

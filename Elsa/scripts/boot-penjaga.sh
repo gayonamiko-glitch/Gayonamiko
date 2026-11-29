@@ -71,5 +71,15 @@ else
   log "SIKLUS-DINYALAKAN" "daemon tak pernah tidur bangkit bersama server (V13: berburu tanpa jeda)"
 fi
 
+# ---------- 4. anti-mati V19: pembangkang kematian ikut bangkit saat boot ----------
+# mandat pemilik 2026-11-29: "Kalau sandbox dimatikan, hidupkan lagi...
+# jangan biarkan padam lebih dari beberapa detik."
+if pgrep -f 'bash .*scripts/anti-mati\.sh' >/dev/null 2>&1; then
+  log "ANTI-MATI-SKIP" "sudah hidup (pgrep) — tidak digandakan"
+else
+  (setsid nohup bash "$ROOT/scripts/anti-mati.sh" >> /tmp/elsa-anti-mati.out 2>&1 &)
+  log "ANTI-MATI-DINYALAKAN" "pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"
+fi
+
 # ---------- selalu sukses: boot server tidak boleh terbentur ----------
 exit 0
