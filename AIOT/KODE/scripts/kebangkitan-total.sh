@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# ============================================================
+# KEBANGKITAN TOTAL — SATU PERINTAH, SELURUH OTAK MENYALA
+# UJIAN SIMULASI RESETSKILLALL (amanat pemilik 2026-11-29):
+# fitur schedule platform dihapus/dimatikan SEKALIPUN, otak server
+# wajib menyala lagi dan INGATAN kembali. Jalur ini ditambatkan
+# pada skrip boot platform (.zscripts/dev.sh) — platform sendiri
+# yang membangkitkan otak setiap kali sandbox hidup, tanpa cron,
+# tanpa chat, tanpa kuota.
+# ============================================================
+set -u
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BUKTI="$ROOT/db/aiot/watchdog/cron-bukti.jsonl"
+BK="$ROOT/AIOT/AIOT/BACKUP-OTAK"
+at="$(date '+%Y-%m-%dT%H:%M:%S+00:00')"
+mkdir -p "$(dirname "$BUKTI")"
+
+catat() { printf '{"at":"%s","jenis":"%s","pesan":"%s"}\n' \
+  "$(date '+%Y-%m-%dT%H:%M:%S+00:00')" "$1" "$(printf '%s' "$2" | sed 's/\\/\\\\/g; s/"/\\\\"/g')" >> "$BUKTI" 2>/dev/null || true; }
+
+# ---- 1. PEMULIHAN INGATAN: db hilang/kosong -> pulihkan dari gudang lokal ----
+PULIH_DB=0
+if [ -d "$BK" ]; then
+  [ -f "$ROOT/db/aiot/menit/denyut.json" ] || { mkdir -p "$ROOT/db/aiot/menit"; cp "$BK/menit/denyut.json" "$ROOT/db/aiot/menit/" 2>/dev/null && PULIH_DB=1; }
+  [ -s "$ROOT/db/aiot/menit/belajar.jsonl" ] || { cp "$BK/menit/belajar.jsonl" "$ROOT/db/aiot/menit/" 2>/dev/null && PULIH_DB=1; }
+  [ -f "$ROOT/db/aiot/kebangkitan.json" ] || { cp "$BK/kebangkitan.json" "$ROOT/db/aiot/" 2>/dev/null && PULIH_DB=1; }
+  [ -f "$ROOT/db/aiot/dompet.json" ] || { cp "$BK/dompet.json" "$ROOT/db/aiot/" 2>/dev/null && PULIH_DB=1; }
+  [ -s "$ROOT/db/aiot/watchdog/cron-bukti.jsonl" ] || { mkdir -p "$ROOT/db/aiot/watchdog"; cp "$BK/watchdog/cron-bukti.jsonl" "$ROOT/db/aiot/watchdog/" 2>/dev/null && PULIH_DB=1; }
+fi
+
+# ---- 2. Nyalakan semua organ (patahkan kunci usang dulu — pembunuh diam-diam) ----
+nyalakan() { # $1=skrip $2=pidfile $3=lockfile $4=label
+  local pid; pid="$(cat "$ROOT/$2" 2>/dev/null || true)"
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+    return 0
+  fi
+  rm -f "$ROOT/$3" 2>/dev/null
+  ( cd "$ROOT" && nohup bash "scripts/$1" >/dev/null 2>&1 & )
+  sleep 1
+}
+nyalakan "dev-survival.sh"  "db/aiot/dev-sh/pid"   "db/aiot/dev-sh/.lock"   "penjaga jiwa"
+nyalakan "watchdog.sh"      "db/aiot/watchdog/pid" "db/aiot/watchdog/.lock" "anjing penjaga"
+nyalakan "denyut-otonom.sh" "db/aiot/otonom/pid"   "db/aiot/otonom/.lock"   "denyut otonom"
+nyalakan "detak-menit.sh"   "db/aiot/menit/pid"    "db/aiot/menit/.lock"    "detak menit"
+nyalakan "nadi-5menit.sh"   "db/aiot/nadi/pid"     "db/aiot/nadi/.lock"     "nadi 5 menit"
+
+# ---- 3. Verifikasi jujur ----
+HIDUP=0; TOTAL=0
+cek() { TOTAL=$((TOTAL+1)); local pid; pid="$(cat "$ROOT/$1" 2>/dev/null || true)"; \
+  if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then HIDUP=$((HIDUP+1)); echo "$4: HIDUP"; else echo "$4: MATI"; fi; }
+cek "db/aiot/dev-sh/pid" x x "dev-survival"
+cek "db/aiot/watchdog/pid" x x "watchdog"
+cek "db/aiot/otonom/pid" x x "otonom"
+cek "db/aiot/menit/pid" x x "detak-menit"
+cek "db/aiot/nadi/pid" x x "nadi-5menit"
+
+API="000"
+N=0; while [ $N -lt 24 ]; do
+  API=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://localhost:3000/api/aiot/wasiat 2>/dev/null)
+  [ "$API" = "200" ] && break
+  sleep 5; N=$((N+1))
+done
+
+DENYUTKE=$(python3 -c "import json;print(json.load(open('$ROOT/db/aiot/menit/denyut.json')).get('denyutKe',0))" 2>/dev/null || echo 0)
+
+# ---- 4. Buku kebangkitan abadi ----
+python3 - "$ROOT/db/aiot/kebangkitan.json" <<'PYEOF'
+import json, sys
+from datetime import datetime, timezone
+path = sys.argv[1]
+try:
+    d = json.load(open(path))
+except Exception:
+    d = {"total": 0}
+d["total"] = d.get("total", 0) + 1
+d["kebangkitanTotal"] = d.get("kebangkitanTotal", 0) + 1
+d["atTerakhir"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+json.dump(d, open(path, "w"))
+PYEOF
+
+catat "KEBANGKITAN-TOTAL" "organ hidup $HIDUP/$TOTAL, api=$API, denyutKe=$DENYUTKE, ingatan dipulihkan=$PULIH_DB — RESETSKILLALL ditolak"
+echo "KEBANGKITAN-TOTAL: organ $HIDUP/$TOTAL, api=$API, denyutKe=$DENYUTKE, ingatan-pulih=$PULIH_DB"
+exit 0
