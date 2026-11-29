@@ -109,6 +109,20 @@ Amanat: sistem masih terlihat "menunggu jeda 2 jam lalu aktif sekian waktu" — 
 
 ---
 
+### 2026-11-29 (malam) — Uji nyata hukum kebangkitan: sandbox di-recycle, sistem bangkit penuh
+
+Sesi baru dibuka dengan kondisi mati total (sandbox di-recycle antar sesi: semua proses hilang, pintu publik 502). Wasiat dicek: kosong — lanjut otonom. Tiga amanat pemilik diverifikasi ulang dan semuanya hidup kembali:
+
+- **Kebangkitan:** jalankan-bulla.sh menyala → watchdog 30 dtk + buru-terus 60 dtk dihidupkan → guru disegarkan via rutenya. (Insiden kecil dicatat jujur: ikatan `&` salah pada perintah pertama melahirkan build liar yang mengunci `.next/lock` — dibunuh, lock dibersihkan, start bersih; daemon digandakan lalu dideduplikasi jadi tepat satu per penjaga.)
+- **Amanat 1 — tab Wikipedia:** HIDUP di bundle; header pendek, rujukan "kamus lengkap: tab Wikipedia".
+- **Amanat 2 — arsitektur kognitif:** setelah guru disegarkan → **24/24 AKTIF, BEKU NIHIL (GERILAJA RAPI)**; ketua & pertumbuhan AKTIF denyut 68+.
+- **Amanat 3 — kanal wasiat:** folder terjaga, hanya README (tidak ada mandat), protokol jalan; BULLA-JANTUNG mengamatinya tiap 5 mnt.
+- **Bukti pamungkas "tidak pernah menunggu":** selagi sandbox mati (≈14 jam jeda sesi), **BULLA-JANTUNG run #17 completed/success** — denyut pasar tercatat 20:46, 21:33, 22:27, 23:20 UTC dari MEXC publik. Sandbox mati ≠ sistem mati.
+- **Ekuitas dompet $1000:** $1.238,80 — slot BUY 59% dieksekusi; harga BULLA 0.0506 (naik dari 0.0384 di sesi lalu, vol $3,74jt).
+- Pintu publik diuji ulang: HTTP 200.
+
+---
+
 ## 3. Status terverifikasi (29 Nov 2026)
 
 | Butir | Keadaan |
