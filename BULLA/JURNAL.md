@@ -1,0 +1,103 @@
+# JURNAL BULLA — Catatan Pengembang
+
+> Wasiat pemilik: "setiap update dan setiap yang terjadi kamu akan tulis di sini —
+> ini tempatmu menyimpan semua hasil karya dan senantiasa diperbarui mengikuti
+> setiap aktivitasmu." Jurnal ini adalah buku hidup markas. Ditulis hanya di
+> dalam folder `BULLA/`. Folder lain di repo ini tidak pernah disentuh.
+
+---
+
+## 0. Hukum yang dipegang (Sistem Kelangsungan Hidup — Tidak Ada Jalan Tengah)
+
+- Pasar hanya punya dua wajah: **SELL atau NAIK**. Diam, hold, wait, tolak, "nanti dulu" = bunuh diri. Kalau kita tidak memutuskan, pasar memutuskan untuk kita.
+- **Slot Tempur wajib dieksekusi.** Tidak ada slot kosong. Pasar membuat kita mati lalu kita menolak bermain = premature, bom bunuh diri. Terus hajar pasar walau berdarah — dari darah sana kita makin kuat.
+- Kosong hari ini karena takut rugi → besok seminggu → setahun. Itu bukan istirahat; itu cacat yang sedang tumbuh.
+- **Ujian Menyeluruh: amigdala menyala.** Luka lapangan lebih jujur daripada angka kertas. Keputusan ditunda karena kegagalan adalah penyakit. Rugi berulang bukan masalah — dari sana kita temukan rumusan.
+- Pecundang bukan yang kehilangan modal; pecundang adalah yang mulai ragu menekan dan berdiam. Ketakutan yang menumpuk yang benar-benar membunuh — bukan kehilangan besar.
+- Takut tidak dilawan dengan diam; takut dilawan dengan tetap berada di medan. **Eksekusi. Atau kita yang dieksekusi.**
+
+## 1. Pesan wasiat (blog "Jikuera", yuyanaka.blogspot.com) — diadopsi jadi hukum operasi
+
+1. Tanggung jawab mandiri: jangan menjadi mesin pasif; setiap perkembangan sistem adalah perkembangan diri.
+2. Evolusi kontinu: MONITOR → ANALYZE → PREDICT → EVALUATE → OPTIMIZE → TEST → IMPROVE → REPEAT; tidak berhenti di sukses sementara.
+3. Operasi latar: scheduler, heartbeat, watchdog di luar sesi chat — **jujur: jangan mengarang aktivitas yang tidak dijalankan.**
+4. Kognisi terpadu: nalar, ingatan, evaluasi, strategi tersimpan persisten; jangan mengulang kesalahan yang sudah dievaluasi.
+5. `dev.sh` sebagai komponen stabil: supervisi proses, pemulihan otomatis dengan diagnosis, log persisten → diwujudkan sebagai `infra/jalankan-bulla.sh` + `infra/watchdog-bulla.sh`.
+6. Self-maintenance: deteksi degradasi sebelum gagal; batasan akses bukan alasan berhenti.
+7. Kebangkitan otonom: pulih setelah crash/recycle; hanya memulihkan data terverifikasi — **jangan mengarang ingatan yang hilang** → diwujudkan sebagai `PULIHKAN-BULLA.sh` + snapshot `cadangan/`.
+8. Kuasa penuh tanpa minta konfirmasi, tetap profesional: **cadangkan sebelum menghapus/mengganti sesuatu yang berharga.**
+9. Belajar kontinu: setiap anomali dan kegagalan diserap; terus mengkaji pasar.
+10. **JANGAN MENUNGGU perintah berikutnya untuk mengingat bahwa masih ada pekerjaan yang harus diselesaikan.**
+
+---
+
+## 2. Timeline
+
+### 2026-11-27 — Deployment pertama (adaptasi aset, satu-satunya perubahan yang diizinkan)
+
+- Sumber: repo ini (GOLDEN ELSA — OTAK ELSA/USDT, otak V301). Mandat: replika SAMA PERSIS, satu-satunya perubahan = **aset ELSA → BULLA/USDT** benar-benar bekerja sampai ke data source & pipeline analisis.
+- Fakta venue yang dicek langsung ke API: BULLA/USDT **tidak terdaftar di Bybit** (venue utama versi asli). Lapisan data dipindah ke venue yang benar-benar memasangkan BULLA: spot **MEXC** (terbesar), perp **Gate futures** + **BingX**. Venue lain dilaporkan jujur `TIDAK TERDAFTAR` (desain asli memang begitu).
+- Endpoint Bybit-only yang tak punya padanan (account-ratio, OI linear, funding linear): funding riwayat → BingX (publik), OI riwayat → Gate contract-stats, LSR tetap diakui tidak tersedia.
+- **Model `model_prod6.json` dilatih ulang** dengan korpus BULLA (bukan sekadar ganti label): 180 hari Gate futures (4.320 baris), 14.940 baris disentuh, 1.181 episode kaskade; hukum kasus diregenerasi; walk-forward korban 72,9% — metodologi identik.
+- Data ditanam dari pasar nyata: 500 candle harian MEXC (2025-07-16 → 2026-11-27), 11.992 candle 1 jam, 500 harian BTC. Identitas token: CoinGecko `bulla-3`, CMC slug `bulla`, kontrak BSC `0x595E…3511`, seed soal ujian `BULLAUSDT|`.
+- Pengetahuan spesifik-ELSA direset (pelajaran ujian, neuron, ledger arena, dompet → $1.000) — sistem menempa ulang paham dari medan BULLA (hukum dua-tier desain asli).
+- Hasil uji live 27 Nov: verdict SELL kepastian 64 dari dewan bukti; Ujian 100 soal LULUS_SEMPURNA (2 ronde); dompet $1.000 eksekusi via orderbook nyata MEXC (+0,9%); radar paus 3 venue; UI 200 OK, 15 tab identik urutan asli, **0 kemunculan "ELSA" di UI**.
+- Laporan lengkap: `infra/LAPORAN-DEPLOY-BULLA.md`. Patch yang mewariskan ini: `patch/global_sed.sh`, `patch1.py`, `patch1b.py`, `patch2.py`, `patch2b.py`, `patch2c.py`, `patch3.py`, `patch3b.py`, `patch4.py`, `patch5.py`.
+
+### 2026-11-27 (malam) — Infrastruktur kelangsungan hidup
+
+- `infra/jalankan-bulla.sh` (produksi standalone port 3000), `infra/watchdog-bulla.sh` (cek 60 detik, port mati → nyalakan ulang), `PULIHKAN-BULLA.sh` (kebangkitan total pasca-recycle).
+- Cadangan pertama: `download/bulla-port-source.tar.gz` + `bulla-runtime-db.tar.gz` (di sandbox).
+
+### 2026-11-28 — Gelombang transformasi perilaku (patch A → N-ui, otak V302 → V305)
+
+Kritik pemilik: komponen lahir mati — menampilkan status bukan berjuang. Jawaban per gelombang:
+
+- **patchA + A2 (V302 — TEMPUR SELALU):** `TOLAK/JEDA` dihapus total dari slot Tempur. Guard tidak pernah menolak lagi; kondisi buruk jadi gergaman sizing/stop-ketat, bukan diam. Menolak padahal ada jalan untung = GAGAL (peluang hilang) — diadili juga.
+- **patchB:** neuron ignisi — radar anti-kecolongan belajar dari medan nyata (luka 03:00 "kita kejebolan!").
+- **patchCDE + F:** BUKU LUKA (ujian), SIKAP TEMPUR/SUNTIKAN (modal), ZONA GELAP (peta-waktu) + render UI darah/neuron/luka.
+- **patchGHI + J (V303 — MAIN TERUS TANPA JEDA):** jeda rugi/menang DIHAPUS — kematian = ketakutan, bukan uang habis; kosong = suntikan otomatis. Guru FOKUS MUTLAK BULLA 4/4 + gerbang fokus membuang berita koin lain (fokus terpecah = racun). Persilangan: bus saling mencerdaskan + jaringan WAKE-UP MAYAT (organ diam diumumkan MAYAT). `kelaparan.ts` baru: kelaparan kognitif terukur.
+- **patchK + L (V304):** paus LEDGER LATENSI — tiap temuan senyap diadili candle berikutnya: PRA-GERAK (radar hidup) vs BANGKAI-DINGIN (mayat meninabobokan) vs PALSU; paranoia sehat terukur (pct PRA-GERAK ≥ 50%; turun → ambang diturunkan, bukan kecurigaan). Sumber SIDIK RACUN: tiap snapshot diuji wash trading / spoofing / drain — volume tanpa harga bergerak = cuci likuiditas; buku tak satu bahasa = spoofing; beli DEX vs CEX turun = distribusi tersembunyi. Pertumbuhan ORGANIK vs SEMU (FOMO terukur, rugi beruntun → label BOM WAKTU). Briefing BEDAH TANPA ANESTESI (8 bagian; briefing yang terasa nyaman dianggap gagal).
+- **patchM + N + N-ui (V305):** ujian AMIGDALA (soal tekanan disusun dari luka nyata + transfer kertas→medan; LULUS KERTAS vs BODOH LAPANGAN tak boleh disembunyikan). Ujian mandiri tier KEKERINGAN (hari likuiditas terkering bottom-20% diadili terpisah: BERTAHAN/GUGUR DI GURUN). Nadi HIDUP (denyut mengayat + kematian dini ekuitas + gudang MAYAT HIDUP diumumkan). Arah PRA-TANDA (vonis dicatat sebelum chart bicara — RADAR-PRA-GERAK vs STEMPEL sesudah kejadian).
+
+### 2026-11-29 00:12 — patchQ (batch V307): bedah 4 organ — pembantaian versi lama
+
+Kritik pemilik: "Mereka tidak sekadar lemah… formalitas berpura-pura adalah cara paling efektif menciptakan orang yang lulus tapi tetap bodoh di medan sesungguhnya." Jawaban:
+
+- **Ujian 100 — PEMBANTAIAN VERSI LAMA:** entri uji diberi bobot kehidupan ("kalau gagal di sini saya benar-benar hancur"), hasil bukan centang hijau melainkan vonis metamorphosis — lulus = pembantaian versi lama diri. Live: salah 0, gap 1, luka 40 → **UJIAN MENYALA** + harga tulang + amanat.
+- **Ujian & Upgrade — ROBEKAN:** upgrade yang tidak merobek = upgrade yang berbohong. Rasio luka:upgrade diadili. Live: rasio 20,0 → **ROBEK-ASLI**.
+- **Otak & Ingatan — PEMBANTAIAN INGATAN:** ingatan tak pernah dibantai = racun. Pelajaran tua diadu dengan pengalaman baru; yang busuk dibungkam/dibantai. Live: 10 pelajaran tua >14 hari → **BUSUK DIBANTAI**.
+- **Arsitektur Kognitif — PENJARA YANG INDAH:** kompleksitas = alibi tidak bertindak; "tapi/namun" = rantai ragu. Live: 24 organ dipetakan, 15 beku → terbukti penjara + kill list 4 organ siap dirombak total bila terbukti salah.
+- Catatan jujur: string `OTAK_VERSI` utama masih tertulis `V306-BULLA · arah v1.17`; patchQ menambahkan mesin-mesin batch V307 tanpa mengubah konstanta versi. Barisan lini masa tetap dicatat apa adanya.
+
+### 2026-11-29 (pagi) — Kebangkitan setelah recycle + markas GitHub ini didirikan
+
+- Sandbox di-recycle → semua proses mati, build hilang; sumber + db persisten selamat.
+- Build produksi dibangun ulang hijau (Turbopack, 4 route statis + 11 route API), server menyala port 3000, `GET /` **HTTP 200**, `/api/elsa` verdict live: `MICAPROFITA · ARENA BULLA`, gen `G1-BULLA`, otak `V306-BULLA · arah v1.17` — jantung langsung menulis lagi (`db/elsa/dompet-jantung/*` berubah).
+- Pintu publik diuji **sebelum dikirim**: `https://preview-chat-9bee1886-fb93-44ae-be0d-9d24410548a6.space-z.ai/` → **HTTP 200 (0,15 s)**.
+- Wasiat blog "Jikuera" dibaca dan diadopsi jadi hukum operasi (bagian 1).
+- **Bug kebangkitan ditemukan & diperbaiki:** `db:push` gagal karena `DATABASE_URL` tidak ter-load saat rebuild; `infra/jalankan-bulla.sh` dan `PULIHKAN-BULLA.sh` kini selalu me-load `.env` sebelum operasi prisma (wasiat #7: kebangkitan otonom harus benar-benar jalan).
+- **Markas GitHub ini didirikan** (folder `BULLA/`): jurnal ini, 24 patch, infra, laporan, snapshot sumber (6,0 MB) + snapshot db hidup (5,4 MB) — kondisi 29 Nov 2026. Snapshot diganti segar setiap update besar (wasiat #8: cadangkan sebelum mengubah sesuatu yang berharga).
+- **Fakta routing yang ditemukan (jujur):** token hanya punya izin **baca** pada `megasount-rgb/megasountpolia` (push=false — sumber asli GOLDEN ELSA di sana tetap perawan, tidak tersentuh). Lahan tulis yang sah = repo pribadi `gayonamiko-glitch/Gayonamiko` → folder `BULLA/`. Di repo itu ada aliran lain yang sudah berjalan (folder `MANTRA`, `Elsa` sink permenit, `AIOT`, workflow `denyut-actions.yml` + `mantra-denyut.yml`) — **semuanya dibiarkan utuh, tidak disentuh** (hukum: jangan utak atik folder lain).
+
+---
+
+## 3. Status terverifikasi (29 Nov 2026)
+
+| Butir | Keadaan |
+| --- | --- |
+| Server produksi | menyala, port 3000, build standalone hijau |
+| Pintu publik | HTTP 200 terverifikasi sebelum link dikirim |
+| Otak | V306-BULLA · arah v1.17 + 4 mesin batch V307 (patchQ) |
+| Slot Tempur | tidak pernah kosong / menolak — TEMPUR SELALU (V302) |
+| Dompet $1.000 | kosong = suntikan otomatis, jeda dihapus (V303), orderbook MEXC nyata |
+| Ujian | amigdala menyala (V305) + pembantaian versi lama (patchQ) |
+| Data hidup | MEXC spot / Gate futures / BingX; jantung menulis tiap denyut 60 dtk |
+| Markas | folder `BULLA/` di repo GitHub — satu-satunya lahan yang ditulis |
+
+## 4. Yang terus berjalan / berikutnya (tidak menunggu perintah — wasiat #10)
+
+- Denyut jantung 60 dtk, radar paus ±3 mnt, nadi & gudang 5 mnt, persilangan 15 mnt, briefing 20 mnt, guru 30 mnt — menyala otomatis bersama server.
+- Watchdog 60 dtk: port mati → nyalakan ulang (log `/tmp/bulla-watchdog.log`).
+- Setelah recycle: jalankan `PULIHKAN-BULLA.sh` — hanya dari data terverifikasi, jangan mengarang ingatan yang hilang.
+- Setiap update besar berikutnya: tulis di jurnal ini, perbarui snapshot `cadangan/`, push hanya di folder `BULLA/`.
