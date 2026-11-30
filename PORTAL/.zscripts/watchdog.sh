@@ -1,0 +1,53 @@
+#!/bin/bash
+# WATCHDOG MICAPROFITA-SNXX — menjaga otak tetap hidup lintas waktu.
+# Dipanggil oleh cron agent tiap 5 menit: kalau port 3000 mati, nyalakan ulang.
+# Ini LAPISAN KEDUA setelah boot sandbox (.zscripts/dev.sh yang otomatis jalan
+# saat sandbox start/recycle). Sistem hidup kembali TANPA perintah manusia.
+LOG="/home/z/my-project/.zscripts/watchdog.log"
+PROJ="/home/z/my-project"
+TS() { date '+%Y-%m-%d %H:%M:%S'; }
+
+echo "[$(TS)] watchdog: cek denyut server..." >> "$LOG"
+
+# 1) server hidup? (3 percobaan, timeout 10 dtk)
+OK=0
+for i in 1 2 3; do
+  if curl -fsS --max-time 10 http://localhost:3000/api >/dev/null 2>&1; then
+    OK=1; break
+  fi
+  sleep 3
+done
+
+if [ "$OK" = "1" ]; then
+  echo "[$(TS)] server HIDUP — tidak ada yang perlu dilakukan" >> "$LOG"
+  exit 0
+fi
+
+echo "[$(TS)] server MATI — menyalakan ulang..." >> "$LOG"
+
+# 2) matikan sisa proses lama di port 3000 bila ada (zombie)
+for pid in $(ss -tlnp 2>/dev/null | rg ':3000 ' | rg -o 'pid=[0-9]+' | cut -d= -f2 | sort -u); do
+  kill "$pid" 2>/dev/null || true
+done
+sleep 2
+
+# 3) pastikan dependensi ada (bun install cepat bila node_modules lengkap)
+cd "$PROJ"
+bun install >> "$LOG" 2>&1 || echo "[$(TS)] bun install gagal (lanjut, node_modules mungkin cukup)" >> "$LOG"
+
+# 4) nyalakan dev server (mode yang sama dengan boot sandbox)
+nohup bash -c 'cd /home/z/my-project && exec bun run dev' >> "$PROJ/dev.log" 2>&1 &
+WATCHDOG_PID=$!
+disown "$WATCHDOG_PID" 2>/dev/null || true
+echo "[$(TS)] dev server dinyalakan (pid $WATCHDOG_PID) — menunggu siap..." >> "$LOG"
+
+# 5) tunggu siap (maks 90 dtk)
+for i in $(seq 1 30); do
+  if curl -fsS --max-time 5 http://localhost:3000/api >/dev/null 2>&1; then
+    echo "[$(TS)] server HIDUP KEMBALI — denyut otak SNXX/USDT lanjut" >> "$LOG"
+    exit 0
+  fi
+  sleep 3
+done
+echo "[$(TS)] PERINGATAN: server belum siap 90 dtk — percobaan berikutnya akan mengulang" >> "$LOG"
+exit 1
