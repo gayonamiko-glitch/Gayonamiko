@@ -385,3 +385,11 @@
 {"at":"2026-11-30T01:42:14+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-970) — aplikasi & API menjawab"}
 {"at":"2026-11-30T01:50:01+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-980) — aplikasi & API menjawab"}
 {"at":"2026-11-30T01:57:47+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-990) — aplikasi & API menjawab"}
+{"at":"2026-11-30T02:05:32+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1000) — aplikasi & API menjawab"}
+{"at":"2026-11-30T02:13:19+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1010) — aplikasi & API menjawab"}
+{"at":"2026-11-30T02:21:04+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1020) — aplikasi & API menjawab"}
+{"at":"2026-11-30T02:26:38+00:00","jenis":"PREVIEW-PADAM","pesan":"web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"}
+{"at":"2026-11-30T02:28:14+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-11-30T02:29:32+00:00","jenis":"PULIH","pesan":"aplikasi hidup kembali dalam 75dtk (via penjaga jiwa)"}
+{"at":"2026-11-30T02:30:18+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-11-30T02:30:18+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1030) — aplikasi & API menjawab"}

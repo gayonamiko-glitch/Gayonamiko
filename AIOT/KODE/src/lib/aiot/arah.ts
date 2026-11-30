@@ -17,7 +17,7 @@ import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.11';
+export const ARAH_BRAIN_VERSI = '1.12'; // +E13 kursi praduga parabolik tanpa plafon (PP-v1)
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -297,6 +297,18 @@ function e12Lintasan(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+function e13Parabolik(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.3 ? 'NAIK' : net < -0.3 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net), 0, 1.0); // kursi parabolik diberi kuasa penuh — luka 11-29
+  return {
+    id: 'AR-E13', label: 'Praduga Parabolik', vote, kekuatan, bobot: 0.14,
+    cara: `organ parabolik bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari.replace('OTAK-PARABOLIK:', '')}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — momentum hidup TIDAK dibanting arah; peta terus melaju sampai momentum mati dari bukti (PP-v1 tanpa plafon)`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -394,7 +406,7 @@ function naluriPraKejadian(
 
 export type ArahResult = ReturnType<typeof arahVonis>;
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], parabolikVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -417,6 +429,12 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E12 — otak lintasan ikut duduk di dewan (prediksi urutan magnet & pola
   // lintasan dengan rekam jejak; ujian/riwayat tetap murni candle)
   if (lintasanVoto && lintasanVoto.length) bukti.push(e12Lintasan(lintasanVoto));
+  // E13 — organ praduga parabolik tanpa plafon (PP-v1): saat momentum parabolik
+  // hidup, kursi ini menyuarakan NAIK/TURUN SEARAH PARABOLA dgn bobot berat —
+  // dewan TIDAK lagi membalik arah melawan lompatan hidup; saat momentum
+  // MENIKA (mati dari bukti), kursi mengizinkan pembalikan. Luka 2026-11-29:
+  // 22 trade melawan parabola +8.26%, total -$188.80 — tak boleh terulang.
+  if (parabolikVoto && parabolikVoto.length) bukti.push(e13Parabolik(parabolikVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;

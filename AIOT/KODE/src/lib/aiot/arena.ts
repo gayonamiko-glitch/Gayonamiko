@@ -32,6 +32,8 @@ import { getNadiJiwa, type NadiJiwaData } from './nadi-jiwa';
 import { hitungArenaJiwa, type ArenaJiwaData } from './arena-jiwa';
 import { hitungModalHidup, type ModalHidupData } from './modal-hidup';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
+import { bacaPraduga, type PradugaParabolik } from './parabolik';
+import { jawabMasihNaik } from './vonis-naik';
 
 // ---------------- konstanta doktrin ----------------
 export const FEE_PER_SIDE_PCT = 0.2; // fee 0,2% × 2 = 0,4% round-trip (hukum sumber)
@@ -39,7 +41,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-AIOT';
-export const OTAK_VERSI = 'V301-AIOT · arah v1.11 · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v3 (anti-kanker-sumber: 10 pintu data hidup — Gate + MEXC spot + BingX perp (OI publik!) + CoinGecko + CMC + DEXScreener + GeckoTerminal pools/token + Fear&Greed makro + BSC RPC on-chain TANPA kunci; penjaga kanker menolak acuan satu pintu; kesaksian MEXC/BingX/Rantai/FearGreed masuk dewan E9) · paus-v4 (PANCA INDERA: tape dibaca lintas pintu Gate+BingX+MEXC+DEX-BSC; sergan = paus terpecah iceberg tersidik lintas tape; mata rantai = transfer on-chain BSC + ingatan dompet DOMPET-Rxx bertahan restart; kesaksian RANTAI & SERGAN masuk dewan E10; audit dana & dinding memakai semua pintu) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook lintas venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-aiot-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul AIOT + pemahaman mandiri tanpa ditanya) · guru-fokus-v2 (FOKUS ABSOLUT AIOT/USDT: mata pasar 3 query AIOT langsung + berita koin lain maksimal 4 item sebagai konteks dunia — guru tidak lagi lebar ke koin lain, anti-tumor) · nyawa-dompet-v1 (ANTI-MAYAT: denyut nyawa tiap detak jantung 60s tanpa penonton — adopsi rencana mandiri, SUNTIK NYAWA saat saldo < $100 tanpa menunggu rencana, kebangkitan posisi ekuitas nihil lalu disuntik; takut = mayat, berani = hidup; dana habis = suntik lagi) · saling-mencerdaskan-v1 (bus pesan NYATA antar-neuron: jantung/ujian-mandiri/ujian-menyeluruh/dompet/sumber/paus/modal-jiwa/lintasan/ingatan/hakim/prareg/pantau/guru mempublikasi keluaran nyata tiap 10 menit; inbox guru DITANAM ke konteks pengajaran LLM berbukti dipakai+dampak; kesaksian E9-E12 ke dewan arah; NEURON CUEK: NOL) · arena-jiwa-v1 (HUKUM V307 AMIGDALA ARENA: medan perang yang bisa membunuh/membesarkan — BPM amigdala dari ancaman maut nyata (portal likuidasi/kaskade/whale anti-arah/kerumunan sesak/unlock/konflik selaras/luka beruntun/volatilitas/dompet rawan) + dekrit menang mutlak hari ini + taruhan darah (ekuitas/drawdown/suntikan) + sejarah medan per rezim + berdetak tiap 60 dtk TANPA PENONTON via tick jantung ke medan.json) · zona-gelap-v1 (HUKUM V308 PETA WAKTU TIDAK RAPI: 7 hari analitik (n/sd/ekstrem/hari menipu) bertanda GELAP_TIPIS/GELAP_LIAR/GELAP_DIGIRING + lubang data nyata diakui terbuka (OI/funding/kerumunan/likuidasi/orderbook) + jam penipu dari candle 1j riwayat jantung (pembalikan ≥45% dgn sampel ≥30) + giringan: pola harian kelihatan-pintar diuji pada kemunculan TERBARU — pola yang runtuh = alat menggiring; rasa menguasai waktu = tanda digiring) · modal-hidup-v1 (HUKUM V309 MODAL SENJATA: luka pertempuran menguatkan/mematikan + paras ganas 0-100 dari bukti bertarung + paras takut 0-100 dengan SIRINE gejala perlindungan berlebihan (stop rapat <0.55×ATR, pembatalan ulang, keyakinan kendur, hari bolong, susut tanpa agresi) + diagnosa MODAL SENJATA/HIDUP-BERLATIH/SETENGAH MATI/PENGEPUT — modal takut didiagnosa apa adanya, bukan dipuji bijak) · ujian-mandiri-v310 (HUKUM V310 TANPA AMPUN: gerbang G5 suite-B ≥55% (akurasi koin = celah keringanan) + G6 luka belum sembuh (meleset beruntun ≥3) + G7 anti-ketergantungan-mental (akurasi hari menyakitkan ≥40%) + BEKAS LUKA PERMANEN per konteks (tertebus 2× benar beruntun di konteks sama) + INTEROGASI SILANG (memaklumi vs tertangkap amigdala) — ujian meninggalkan bekas luka, bukan hanya nilai)';
+export const OTAK_VERSI = 'V302-AIOT · arah v1.12 (E13 praduga parabolik tanpa plafon PP-v1) · pelacak-parabolik-v1 (PP-E1) · vonis-naik-v1 (PP-E3) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v3 (anti-kanker-sumber: 10 pintu data hidup — Gate + MEXC spot + BingX perp (OI publik!) + CoinGecko + CMC + DEXScreener + GeckoTerminal pools/token + Fear&Greed makro + BSC RPC on-chain TANPA kunci; penjaga kanker menolak acuan satu pintu; kesaksian MEXC/BingX/Rantai/FearGreed masuk dewan E9) · paus-v4 (PANCA INDERA: tape dibaca lintas pintu Gate+BingX+MEXC+DEX-BSC; sergan = paus terpecah iceberg tersidik lintas tape; mata rantai = transfer on-chain BSC + ingatan dompet DOMPET-Rxx bertahan restart; kesaksian RANTAI & SERGAN masuk dewan E10; audit dana & dinding memakai semua pintu) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook lintas venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-aiot-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul AIOT + pemahaman mandiri tanpa ditanya) · guru-fokus-v2 (FOKUS ABSOLUT AIOT/USDT: mata pasar 3 query AIOT langsung + berita koin lain maksimal 4 item sebagai konteks dunia — guru tidak lagi lebar ke koin lain, anti-tumor) · nyawa-dompet-v1 (ANTI-MAYAT: denyut nyawa tiap detak jantung 60s tanpa penonton — adopsi rencana mandiri, SUNTIK NYAWA saat saldo < $100 tanpa menunggu rencana, kebangkitan posisi ekuitas nihil lalu disuntik; takut = mayat, berani = hidup; dana habis = suntik lagi) · saling-mencerdaskan-v1 (bus pesan NYATA antar-neuron: jantung/ujian-mandiri/ujian-menyeluruh/dompet/sumber/paus/modal-jiwa/lintasan/ingatan/hakim/prareg/pantau/guru mempublikasi keluaran nyata tiap 10 menit; inbox guru DITANAM ke konteks pengajaran LLM berbukti dipakai+dampak; kesaksian E9-E12 ke dewan arah; NEURON CUEK: NOL) · arena-jiwa-v1 (HUKUM V307 AMIGDALA ARENA: medan perang yang bisa membunuh/membesarkan — BPM amigdala dari ancaman maut nyata (portal likuidasi/kaskade/whale anti-arah/kerumunan sesak/unlock/konflik selaras/luka beruntun/volatilitas/dompet rawan) + dekrit menang mutlak hari ini + taruhan darah (ekuitas/drawdown/suntikan) + sejarah medan per rezim + berdetak tiap 60 dtk TANPA PENONTON via tick jantung ke medan.json) · zona-gelap-v1 (HUKUM V308 PETA WAKTU TIDAK RAPI: 7 hari analitik (n/sd/ekstrem/hari menipu) bertanda GELAP_TIPIS/GELAP_LIAR/GELAP_DIGIRING + lubang data nyata diakui terbuka (OI/funding/kerumunan/likuidasi/orderbook) + jam penipu dari candle 1j riwayat jantung (pembalikan ≥45% dgn sampel ≥30) + giringan: pola harian kelihatan-pintar diuji pada kemunculan TERBARU — pola yang runtuh = alat menggiring; rasa menguasai waktu = tanda digiring) · modal-hidup-v1 (HUKUM V309 MODAL SENJATA: luka pertempuran menguatkan/mematikan + paras ganas 0-100 dari bukti bertarung + paras takut 0-100 dengan SIRINE gejala perlindungan berlebihan (stop rapat <0.55×ATR, pembatalan ulang, keyakinan kendur, hari bolong, susut tanpa agresi) + diagnosa MODAL SENJATA/HIDUP-BERLATIH/SETENGAH MATI/PENGEPUT — modal takut didiagnosa apa adanya, bukan dipuji bijak) · ujian-mandiri-v310 (HUKUM V310 TANPA AMPUN: gerbang G5 suite-B ≥55% (akurasi koin = celah keringanan) + G6 luka belum sembuh (meleset beruntun ≥3) + G7 anti-ketergantungan-mental (akurasi hari menyakitkan ≥40%) + BEKAS LUKA PERMANEN per konteks (tertebus 2× benar beruntun di konteks sama) + INTEROGASI SILANG (memaklumi vs tertangkap amigdala) — ujian meninggalkan bekas luka, bukan hanya nilai)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -825,9 +827,21 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
   const adopsiDomino = domino.sikap === 'SESELARAS' && domino.knob.adopsiRencana
     && domino.konsultasi.targetPct !== null && domino.konsultasi.stopPct !== null
     && domino.konsultasi.aksi === arah;
-  const targetPctDasar = adopsiDomino
+  const targetPctDasarMentah = adopsiDomino
     ? (domino.konsultasi.targetPct as number)
     : Math.min(2.2, Math.max(0.8, atrPct * 0.45));
+  // PP-v1 — TANPA PLAFON: saat momentum parabolik SEARAH hidup, target TIDAK
+  // terkunci disiplin 2.2% — diperpanjang ke ruang analog historis (pelacak:
+  // total akhir median kejadian seumur ini), dihitung ulang tiap penguncian;
+  // momentum mati (MENIKA dari bukti) = peta berhenti. Luka 11-29: target 2.2%
+  // kena di tengah lari +8.26% — "sudah cukup" adalah pengkhianatan potensi.
+  const pradugaKunci = bacaPraduga();
+  const parabolaSearah = !!pradugaKunci?.hidup
+    && ((arah === 'BUY' && pradugaKunci.arahParabola === 'NAIK') || (arah === 'SELL' && pradugaKunci.arahParabola === 'TURUN'));
+  const parabolaLawan = !!pradugaKunci?.vetoLawan && !parabolaSearah;
+  const targetPctDasar = parabolaSearah
+    ? Math.max(targetPctDasarMentah, Math.max(3, pradugaKunci?.sisaRuang ? pradugaKunci.sisaRuang.medianAkhirPct * 0.5 : 4))
+    : targetPctDasarMentah;
   const stopPctDasar = adopsiDomino
     ? Math.max(1.2, Math.min(2.6, domino.konsultasi.stopPct as number))
     : Math.max(1.2, Math.min(2.6, vonis.eksekusi.stopPct));
@@ -847,10 +861,12 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
   let ketGuard = adopsiDomino
     ? `rencana diadopsi dari pelajaran konteks ujian (${domino.konsultasi.versi}, ${domino.konsultasi.nKasus} hari lain terbukti net ${domino.konsultasi.netBukti}%) — tetap diukur ulang Monte Carlo`
     : 'tangga target dinilai Monte Carlo — peluang di atas ambang';
-  if (mc.pTarget < GUARD_MC_MIN) {
+  if (mc.pTarget < GUARD_MC_MIN && !parabolaSearah) {
     targetPct = Math.max(0.25, Math.min(targetPct, mc.medianaEkskursiPct));
     targetMediana = true;
     ketGuard = `guard Monte Carlo: peluang tangga target ${mc.pTarget} < ${GUARD_MC_MIN} — target turun ke mediana lintasan (${mc.medianaEkskursiPct}% ekskursi), bukan fantasi`;
+  } else if (mc.pTarget < GUARD_MC_MIN && parabolaSearah) {
+    ketGuard = `guard MC diarsir utk arah parabola hidup (PP-v1): MC sigma datar salah di ekor tebal — target ${targetPct}% dari analog historis (median akhir +${pradugaKunci?.sisaRuang?.medianAkhirPct ?? '?'}%, ${pradugaKunci?.sisaRuang?.nAnalog ?? '?'} analog); momentum mati dari bukti = peta berhenti`;
   }
   const target = arah === 'BUY' ? entry * (1 + targetPct / 100) : entry * (1 - targetPct / 100);
   const stopPct = stopPctDasar;
@@ -864,8 +880,11 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
     targetPct: Math.round(targetPct * 100) / 100,
     ambisiusPct: Math.round(ambisiusPct * 100) / 100,
     pTarget: mc.pTarget, pStop: mc.pStop, pAmbisius: mc.pAmbisius,
-    targetMediana, netUntungPct, sumberTarget: targetMediana ? `median Monte Carlo (${mc.medianaEkskursiPct}% ekskursi)` : adopsiDomino ? `pelajaran konteks ujian ${domino.konsultasi.versi} — terbukti di ${domino.konsultasi.nKasus} hari lain` : `disiplin 2.2% (jarak ATR)`, ketGuard, powerMax: Math.round((1 - Math.min(1, mc.pStop / Math.max(mc.pTarget, 1e-9))) * 1000) / 1000,
+    targetMediana, netUntungPct, sumberTarget: targetMediana ? `median Monte Carlo (${mc.medianaEkskursiPct}% ekskursi)` : parabolaSearah ? `PP-v1 peta melaju TANPA PLAFON — momentum parabolik ${pradugaKunci?.arahParabola} hidup (fase ${pradugaKunci?.fase}, lompatan ${pradugaKunci?.lompatanPct}%/${pradugaKunci?.umurJam}j), analog ${pradugaKunci?.sisaRuang?.nAnalog ?? '?'} bukti` : adopsiDomino ? `pelajaran konteks ujian ${domino.konsultasi.versi} — terbukti di ${domino.konsultasi.nKasus} hari lain` : `disiplin 2.2% (jarak ATR)`, ketGuard, powerMax: Math.round((1 - Math.min(1, mc.pStop / Math.max(mc.pTarget, 1e-9))) * 1000) / 1000,
   };
+  if (parabolaLawan) {
+    peringatan.push(`PP-v1 PRADUGA-PARABOLIK MELARANG: momentum parabolik ${pradugaKunci?.arahParabola} masih HIDUP (fase ${pradugaKunci?.fase}, lompatan ${pradugaKunci?.lompatanPct}% dalam ${pradugaKunci?.umurJam} jam, ROC 6j ${pradugaKunci?.rokJam}%) — rencana ${arah} MELAWAN lompatan hidup; eksekusi tetap jalan (V302) tapi kursi E13 sudah bersuara dan hasil dihakimi jujur — luka 11-29 tidak boleh terulang`);
+  }
   const duties: BuktiDuty[] = [
     { name: 'Data cukup', pass: cs.length >= 120, note: `${cs.length} candle harian Bybit` },
     { name: 'Likuiditas 24j ≥ 3 jt', pass: !t24 || t24.turnover24h >= 3_000_000, note: t24 ? `turnover 24j ${(t24.turnover24h / 1e6).toFixed(1)} jt` : 'tak terbaca' },
@@ -1011,6 +1030,35 @@ async function pantauLiveInti(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: 
     simpan(); // audit selesai — belum ada sentuhan hidup maupun bukti 1j
     return;
   }
+  // PP-v1 — PETA TERUS MELAJU: target tersentuh TAPI momentum parabolik searah
+  // masih HIDUP → posisi TIDAK ditutup; target DIPANJANGKAN tanpa plafon
+  // artifisial (dari analog historis pelacak, dihitung ulang tiap kena). Luka
+  // 2026-11-29: LONG ditutup di target ~2.2% sementara pasar lanjut +8.26% —
+  // "sudah cukup" di tengah jalan adalah pengkhianatan terhadap potensi.
+  if (sentuhTargetBukti && !sentuhStopBukti) {
+    const p = bacaPraduga();
+    const searah = !!p?.hidup
+      && ((aktif.arah === 'BUY' && p.arahParabola === 'NAIK') || (aktif.arah === 'SELL' && p.arahParabola === 'TURUN'));
+    if (searah) {
+      const lanjutPct = Math.max(
+        aktif.rencana.targetPct * 1.6,
+        p!.sisaRuang ? p!.sisaRuang.medianAkhirPct * 0.5 : 4,
+        3,
+      );
+      const targetBaru = aktif.arah === 'BUY' ? aktif.entry * (1 + lanjutPct / 100) : aktif.entry * (1 - lanjutPct / 100);
+      const maju = aktif.arah === 'BUY' ? targetBaru > aktif.target : targetBaru < aktif.target;
+      if (maju) {
+        const ambisiusBaru = aktif.arah === 'BUY' ? aktif.entry * (1 + (lanjutPct * 1.4) / 100) : aktif.entry * (1 - (lanjutPct * 1.4) / 100);
+        aktif.target = targetBaru;
+        aktif.ambisius = ambisiusBaru;
+        aktif.rencana = { ...aktif.rencana, target: targetBaru, targetPct: Math.round(lanjutPct * 100) / 100, ambisius: ambisiusBaru, ambisiusPct: Math.round(lanjutPct * 1.4 * 100) / 100, sumberTarget: `PP-v1 peta terus melaju: momentum parabolik ${p!.arahParabola} hidup (fase ${p!.fase}, lompatan ${p!.lompatanPct}%/${p!.umurJam}j, ROC 6j ${p!.rokJam}%) — target dipanjangkan TANPA plafon dari analog historis` };
+        aktif.peringatan = [...(aktif.peringatan ?? []), `PP-v1 PETA TERUS MELAJU: sasaran lama tersentuh tapi momentum parabolik ${p!.arahParabola} masih hidup — posisi TIDAK ditutup di tengah jalan, target dipanjangkan ke ${lanjutPct.toFixed(2)}% (${p!.sisaRuang ? `${p!.sisaRuang.pctLanjut}% analog terbukti terus melaju, median akhir +${p!.sisaRuang.medianAkhirPct}%` : 'analog belum terbaca'})`];
+        toko.pantauLog.push({ at: new Date().toISOString(), text: `PP-v1 peta terus melaju: ${aktif.arah} zaman #${aktif.zaman} sasaran lama kena → target DIPANJANGKAN ke ${targetBaru.toPrecision(6)} (${lanjutPct.toFixed(2)}%) — momentum parabolik ${p!.arahParabola} hidup, dilarang berhenti di tengah jalan` });
+        simpan();
+        return; // posisi tetap hidup — diadili lagi di poll berikutnya dgn sasaran baru
+      }
+    }
+  }
   // ============ KENA — kejadian NYATA (harga hidup sekarang / bukti candle 1j) ============
   let hasil: 'MENANG' | 'KALAH';
   let keluar: number;
@@ -1133,6 +1181,17 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     ticker24h(SIMBOL),
     getCandles(SIMBOL, '60', 96), // VERIFIKASI-HASIL: candle 1j untuk mengadili urutan kena TP vs SL
   ]);
+  // PP-v1 — ORGAN PRADUGA PARABOLIK dihitung SEBELUM penilaian & penguncian:
+  // kursi E13 duduk di dewan arah, target melaju tanpa plafon, verdict
+  // "Apakah masih akan naik?" ditulis ke disk tiap muat payload. Luka
+  // 2026-11-29 (22 trade melawan parabola -$188.80) tidak boleh terulang.
+  let praduga: ReturnType<typeof jawabMasihNaik> | null = null;
+  try {
+    praduga = jawabMasihNaik(cs60, t24?.perubahan24jPct);
+  } catch (e) {
+    console.error('[PRADUGA-PARABOLIK] gagal:', e instanceof Error ? e.message : e);
+    praduga = null;
+  }
   // PANTAU TERUS dulu: TP/SL kena diadili LANGSUNG dari harga hidup + rekalkulasi
   // mandiri (bukan menunggu tutup candle). Lalu penilaian rollover & kunci harian.
   await pantauLive(cs, btc, cs6h, t24, cs60);
@@ -1181,7 +1240,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   try {
     lintasanAwal = bacaLintasanJiwa();
   } catch { lintasanAwal = null; }
-  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined);
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined, praduga?.vonis.kesaksianE13 ?? undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
@@ -1645,6 +1704,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     aktifStatus,
     mc,
     vonis,
+    praduga: praduga ? { vonisNaik: praduga.vonis, parabolik: praduga.parabolik, pelacak: { nKejadian: praduga.pelacak.nKejadian, medianGainPct: praduga.pelacak.medianGainPct, p90GainPct: praduga.pelacak.p90GainPct, medianUmurJam: praduga.pelacak.medianUmurJam, p90UmurJam: praduga.pelacak.p90UmurJam, lanjutan: praduga.pelacak.lanjutan, kejadianTerakhir: praduga.pelacak.kejadianTerakhir } } : null,
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, alasan: kl.alasan, pool: kl.pool, grab: kl.grab, gauntlet: kl.gauntlet, pd: kl.pd, aspek5: kl.aspek5 },
     bukuCuan: { ...metrik, rezimRugi },
     ledger: { jumlah: toko.ledger.jumlah, verifikasi: verifikasiRantai(toko.ledger), terakhir: toko.ledger.rantai.slice(-5) },

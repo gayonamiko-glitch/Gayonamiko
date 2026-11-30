@@ -1,0 +1,108 @@
+{
+ "at": "2026-11-30T02:29:51.975Z",
+ "nCandle": 10057,
+ "jamAwal": "2025-10-07",
+ "jamAkhir": "2026-11-30T01:00:00",
+ "nKejadian": 262,
+ "medianGainPct": 7.84,
+ "p90GainPct": 21.16,
+ "maxGainPct": 295.34,
+ "medianUmurJam": 25,
+ "p90UmurJam": 48,
+ "lanjutan": [
+  {
+   "umurJam": 4,
+   "nAnalog": 226,
+   "pctLanjut": 85.4,
+   "medianAkhirPct": 8.06
+  },
+  {
+   "umurJam": 8,
+   "nAnalog": 210,
+   "pctLanjut": 81.4,
+   "medianAkhirPct": 8.09
+  },
+  {
+   "umurJam": 12,
+   "nAnalog": 188,
+   "pctLanjut": 78.7,
+   "medianAkhirPct": 8.09
+  },
+  {
+   "umurJam": 18,
+   "nAnalog": 156,
+   "pctLanjut": 78.8,
+   "medianAkhirPct": 8.11
+  },
+  {
+   "umurJam": 24,
+   "nAnalog": 134,
+   "pctLanjut": 82.1,
+   "medianAkhirPct": 8.28
+  },
+  {
+   "umurJam": 36,
+   "nAnalog": 90,
+   "pctLanjut": 83.3,
+   "medianAkhirPct": 8.51
+  },
+  {
+   "umurJam": 48,
+   "nAnalog": 35,
+   "pctLanjut": 0,
+   "medianAkhirPct": 8.04
+  }
+ ],
+ "kejadianTerakhir": [
+  {
+   "t0": 1794949200000,
+   "gainPct": 7.99,
+   "jam": 11
+  },
+  {
+   "t0": 1795028400000,
+   "gainPct": 6.82,
+   "jam": 17
+  },
+  {
+   "t0": 1795237200000,
+   "gainPct": 6.35,
+   "jam": 2
+  },
+  {
+   "t0": 1795273200000,
+   "gainPct": 9.14,
+   "jam": 48
+  },
+  {
+   "t0": 1795449600000,
+   "gainPct": 35.18,
+   "jam": 18
+  },
+  {
+   "t0": 1795518000000,
+   "gainPct": 18.62,
+   "jam": 42
+  },
+  {
+   "t0": 1795672800000,
+   "gainPct": 24.72,
+   "jam": 12
+  },
+  {
+   "t0": 1795719600000,
+   "gainPct": 7.1,
+   "jam": 8
+  },
+  {
+   "t0": 1795798800000,
+   "gainPct": 6.48,
+   "jam": 16
+  },
+  {
+   "t0": 1795860000000,
+   "gainPct": 8.89,
+   "jam": 38
+  }
+ ]
+}
