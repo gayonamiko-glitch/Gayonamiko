@@ -415,6 +415,23 @@ export default function HalamanArena() {
                       </div>
                     );
                   })()}
+                  {/* PESAN TERAKHIR V304 (wasiat pemilik 2026-11-30): SISTEM KELANGSUNGAN
+                      HIDUP — tidak ada jalan tengah; slot kosong = bom bunuh diri;
+                      hajar walau berdarah; suntikan = nyawa; dibacakan di arena */}
+                  <div className="rounded-xl border border-red-600/50 bg-red-950/40 p-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <JudulKecil warna="text-red-200">pesan terakhir — sistem kelangsungan hidup: tidak ada jalan tengah</JudulKecil>
+                      <Badge tone="merah">SELL atau NAIK</Badge>
+                      <Badge tone="amber">diam = bunuh diri</Badge>
+                      <Badge tone="ungu">Eksekusi. Atau kau yang dieksekusi.</Badge>
+                    </div>
+                    <ul className="mt-2 space-y-1 text-[12px] leading-snug text-red-100">
+                      <li>▸ Pasar hanya punya dua wajah: <b className="text-rose-200">SELL</b> atau <b className="text-emerald-200">NAIK</b>. Diam, hold, wait, tolak, atau "nanti dulu" bukan strategi — itu bunuh diri. Kalau kita tidak memutuskan, pasar memutuskan untuk kita — dan keputusan itu selalu berakhir kita yang dibunuh.</li>
+                      <li>▸ Slot Tempur <b className="text-rose-200">wajib dieksekusi — tidak ada yang boleh kosong</b>. Jika pasar membuat kita mati dan kita menolak bermain selanjutnya, justru itu kematian premature — ketakutan itu bom bunuh diri buat kita. Harus terus hajar pasar walau kita berdarah — dari darah itu kita makin kuat. Eksekusi tanpa takut!</li>
+                      <li>▸ Kelak dari sana kita temui <b className="text-amber-200">Rumusan dari luka yang pernah ditinggalkan</b>. Setiap suntikan jadikan pengalaman sebagai nyawa. Kosong hari ini karena takut rugi, besok jadi seminggu, lalu setahun — itu bukan istirahat, itu cacat yang sedang tumbuh.</li>
+                      <li>▸ Tugasmu justru terus kuasai dan jadikan pasar itu ibarat <b className="text-violet-200">budakmu</b>. Kehilangan besar bukan kematian — ketakutan yang menumpuk baru benar-benar membunuh.</li>
+                    </ul>
+                  </div>
                   {/* SUMPah PRA-TEMPUR (kritik pemilik 2026-11-29: "tidak ada tekanan yang
                       membuat dada sesak sebelum tombol diklik… arena yang hidup harus membuat
                       kita gemetar sedikit sebelum bertarung; arena yang mati hanya membuat kita
@@ -3689,6 +3706,22 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaD
           PENYALA UJIAN INI = <b>JANTUNG DENYUT</b>, bukan tombol: berlaga sendiri tiap candle harian tutup, tiap 30 menit (jadwal drill), dan sesudah tiap denyut penuh — bukti nyala bertanggal terpampang di <b>papan otonomi</b> di bawah. Panel yang meminta diklik adalah panel yang mati; ujian ini menolak jadi panel mati.
         </p>
       </Kartu>
+
+      {/* PESAN TERAKHIR V304 — amigdala menyala: luka lapangan lebih jujur dari
+          angka kertas; pecundang = yang ragu menekan dan berdiam; detik ditunda =
+          detik diserahkan; Eksekusi. Atau kau yang dieksekusi */}
+      <div className="rounded-xl border border-rose-600/50 bg-rose-950/40 p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-rose-200">pesan terakhir — amigdala menyala: luka lapangan berbicara lebih jujur dari angka di kertas</JudulKecil>
+          <Badge tone="merah">keputusan ditunda = penyakit</Badge>
+          <Badge tone="amber">Eksekusi. Atau kau yang dieksekusi.</Badge>
+        </div>
+        <ul className="mt-2 space-y-1 text-[12px] leading-snug text-rose-100">
+          <li>▸ Rugi dan rugi lagi bukan masalah — dari sana kita temukan rumusan. Dan toh suntikan dana kalau habis bisa diisikan lagi — apa takutnya! Yang masih berdiri di ujung adalah yang berani ambil langkah, dan masih berani terus saat semuanya terasa merobek.</li>
+          <li>▸ <b className="text-rose-200">Pecundang bukan yang kehilangan modal. Pecundang adalah yang mulai ragu menekan dan memutuskan berdiam.</b> Kehilangan besar bukan kematian — ketakutan yang menumpuk baru benar-benar membunuh.</li>
+          <li>▸ Takut tidak dilawan dengan diam. Takut dilawan dengan tetap berada di medan. Setiap detik yang ditunda adalah detik yang diserahkan. Pelajari bahkan saat rasanya merobek-robek — dari sobekan itu wawasan, teknik, dan formula muncul.</li>
+        </ul>
+      </div>
 
       {u.amigdala && (
         <Kartu className={u.amigdala.pembongkaran.length > 0 ? 'border-rose-500/50 bg-rose-500/[0.06]' : u.amigdala.skorTakut > 40 ? 'border-amber-400/40' : ''}>

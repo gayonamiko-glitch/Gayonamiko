@@ -1460,6 +1460,7 @@ function doktrinSenjata(): ModalData['senjata'] {
         : 'belum ada luka tercatat di kurva ekuitas — senjata masih bersih, dan medan akan mengujinya tanpa ampun: modal yang tak pernah terluka adalah modal yang tak pernah benar-benar hidup',
       'modal takut = modal setengah mati: di arena TIDAK ADA slot tolak (hukum eksekusi-mutlak V302) — tiap zaman mengayunkan seluruh saldo all-in dan membukukan slippage/fee nyata di buku',
       `habis bukan akhir — perintah pemilik: "modal habis disuntik lagi (suntikan v2, v3)" — nyawa ke-${suntikan + 1} akan lahir membawa warisan pelajaran; rugi berapapun adalah uang sekolah, bukan kematian`,
+      'pesan terakhir pemilik (V304 2026-11-30): rugi dan rugi lagi BUKAN masalah — dari sana kita temukan rumusan; dan toh suntikan dana kalau habis bisa diisikan lagi — apa takutnya!! kehilangan besar bukan kematian, ketakutan yang menumpuk baru benar-benar membunuh',
       'tiap entry walau di kertas meninggalkan dampak nyata: VWAP orderbook, slippage, fee taker, buku akuntansi penuh — supaya saat masuk real market, tangan tidak gementar dan tidak ada kejutan',
       `senjata hidup harus SELALU sedikit terancam, sedikit lapar, sedikit siap dikorbankan: ${laparTeks}`,
       `${ancamanTeks}; siap dikorban 100% (${Math.round(ekuitasNow).toLocaleString('id-ID')} USD penuh dipertaruhkan per zaman) — dikorbankan demi sesuatu yang lebih besar: neuron tempur yang lebih tajam`,
