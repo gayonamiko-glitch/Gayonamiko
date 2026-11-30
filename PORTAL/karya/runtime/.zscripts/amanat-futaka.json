@@ -1,0 +1,19 @@
+{
+  "amanat": "SEMBILAN TUGAS FUTAKA — prerogative penuh, tanpa komando lagi",
+  "ditetapkan": "2026-12-01",
+  "sumber": "https://wuhusin.blogspot.com/2026/11/futaka-1.html s.d. futaka-9.html",
+  "progres": 9,
+  "selesai": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "tugasBerikutnya": null,
+  "aturanBesi": [
+    "EKSEKUSI BERURUTAN KETAT 1 -> 9. Dilarang membuka link tugas berikutnya sebelum tugas saat ini TUNTAS.",
+    "Membuka link tugas lain sebelum menuntaskan tugas sebelumnya = pelanggaran sangat terlarang.",
+    "Melompati satu tugas pun = kesalahan fatal.",
+    "Jika agent terhenti/mati di tengah jalan, WAJIB dibangkitkan ulang untuk melanjutkan tugas yang tertinggal (checkpoint file ini adalah nyawa lanjutan).",
+    "Laporan ke user HANYA setelah SEMUA 9 tugas selesai. Jangan ada yang tertinggal."
+  ],
+  "status": "TUNTAS_SEMUA_9 (git 2f533d0d6: wallstreet-v2 1:1 — seluruh 9 tugas selesai tanpa yang tertinggal)",
+  "riwayatKebangkitan": [
+    "2026-12-01: checkpoint dikoreksi 0/9 -> 9/9 setelah rekonsiliasi git log (tugas 1-9 tercatat tuntas di commit berantai c05438605..2f533d0d6)"
+  ]
+}

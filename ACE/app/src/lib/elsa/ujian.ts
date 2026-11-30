@@ -494,9 +494,22 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     const [aksiPilih, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
-    if (aksiPilih === 'TOLAK' || seri) {
-      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
+    // V313 PENGHAPUSAN TOLAK — dosa menonton diharamkan dari tabel keputusan:
+    // bila bukti tertinggi masih TOLAK (dosa lama), pilih sisi BUY/SELL dengan
+    // bukti net terbaik; bila tidak ada bukti eksekusi sama sekali, serahkan ke
+    // otak hidup (null) — otak selalu memilih sisi dan menari. Seri bukan
+    // alasan menonton: sisi bukti terbaik tetap dieksekusi.
+    if (aksiPilih === 'TOLAK') {
+      const arahHidup = urut.filter(([a]) => a === 'BUY' || a === 'SELL');
+      if (arahHidup.length) {
+        const [aksiBaru, statBaru] = arahHidup[0];
+        const t2 = statBaru.terbaik as Pelajaran;
+        return { keputusan: t2.aksi as 'BUY' | 'SELL', targetPct: t2.targetPct, stopPct: t2.stopPct, versiNum: v, asal: `pelajaran konteks ${nama} — dosa lama TOLAK dibongkar (V313): dipilih sisi ${t2.aksi} bukti net terbaik ${statBaru.net.toFixed(1)}% dari ${statBaru.n} kasus hari lain`, nKasus: statBaru.n, sumber: 'PELAJARAN' };
+      }
+      return null; // tanpa bukti eksekusi apa pun → otak hidup yang memutuskan
     }
+    // seri = dua sisi buktinya hampir sama — BUKAN alasan menonton (V313):
+    // sisi terbaik tetap dieksekusi.
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, aksiPilih);
     return {
@@ -511,13 +524,16 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
 function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, gagal: HasilSoal): boolean {
   const k = konteksHari(cs, btcMap, soal);
   const bp = bestPlan(cs, soal.idx);
-  const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : 'TOLAK';
-  const targetPct = bp.anyWin ? bp.targetPct : null;
-  const stopPct = bp.anyWin ? bp.stopPct : null;
+  // V313 — DILARANG MENEMPA TOLAK: dua sisi jebakan pun ditempa sebagai
+  // EKSEKUSI sisi luka-minimal (luka = pelajaran; rugi berapa pun disuntik
+  // lagi v2/v3). Menonton tidak diberi kursi di buku pelajaran.
+  const aksi: 'BUY' | 'SELL' = bp.arah as 'BUY' | 'SELL';
+  const targetPct = bp.targetPct;
+  const stopPct = bp.stopPct;
   // TEMPA di SEMUA tingkat: TIER KASUS (v4 — buku latihan penguasaan riwayat
   // hari soal itu sendiri, sah untuk ujian retrospektif) + TIER KONTEKS
   // (v0..v3 — satu pengalaman hari ini melayani hari LAIN di semua granularitas).
-  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi === 'TOLAK' ? 'dua sisi jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%) → jaga modal' : `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%`}`;
+  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${bp.anyWin ? `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%` : `dua sisi jebakan (terbaik ${bp.arah} net ${bp.netPct}%) — tetap dieksekusi sisi luka-minimal per V313; rugi = pelajaran, suntikan v2/v3 siap`}`;
   let baru = 0;
   for (const v of [0, 1, 2, 3, 4] as const) {
     const val = v === 0 ? k.fp.v0 : v === 1 ? k.fp.v1 : v === 2 ? k.fp.v2 : v === 3 ? k.fp.v3 : `KASUS|${soal.hari}`;
@@ -539,7 +555,7 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
   const dasar: HasilSoal = {
     id: soal.id, hari: soal.hari, harga: soal.harga,
     otakVonis: '—', otakKepastian: 0, otakLapisan: '—', otakRezim: '—',
-    keputusan: 'TOLAK', sumber: 'GUARD', entry: soal.harga, targetPct: 0, stopPct: 0,
+    keputusan: 'BUY' as 'BUY' | 'SELL', sumber: 'OTAK' as const, entry: soal.harga, targetPct: 0, stopPct: 0, // V313 fail-open: selalu eksekusi
     hasilSim: 'TIDAK_MELAKUKAN', via: '—', netPct: 0, hariKeluar: null, bertahan: 0,
     horizonPenuh, status: 'GAGAL', catatan: '',
   };
@@ -553,11 +569,9 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
     if (kdp && kdp.keputusan !== 'TOLAK') {
       keputusan = kdp.keputusan; sumber = kdp.sumber;
       targetPct = kdp.targetPct ?? targetPct; stopPct = kdp.stopPct ?? stopPct;
-    } else if (kdp && kdp.keputusan === 'TOLAK') {
-      keputusan = 'TOLAK'; sumber = kdp.sumber;
-    } else if (k.guard.length) {
-      keputusan = 'TOLAK'; sumber = 'GUARD';
     } else {
+      // V313 PENGHAPUSAN TOLAK: pelajaran TOLAK lama dan GUARD dibongkar —
+      // otak hidup selalu memilih sisi dan menari; guard hanya catatan medan.
       keputusan = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'OTAK';
     }
     const dasarSoal: HasilSoal = {

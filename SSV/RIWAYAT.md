@@ -135,3 +135,18 @@
 ## PENUTUP AMANAT FUTAKA — 9/9 TUNTAS
 1 watchdog resmi + scheduler · 2 daemon pemburu (tidak ada jeda) · 3 dev.sh lapis-0 independen · 4 penelaah per-menit + analisis luka · 5 penempa dalam server · 6 praduga-v1 Peta Parabolik · 7 tab Wall Street (tabir dibuka) · 8 wallstreet-v2 (aksi empiris + sumber live) · 9 wallstreet-v3 1:1 + neuron (nol placeholder).
 Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protokol lanjutan tertulis di TUGAS_STATE.md.
+
+## 2026-11-30 17:19:47 — AMANAT ARENA TUNTAS (TOLAK DIHARAMKAN + 4 TAB DIBANGUNKAN)
+
+- Amanat pemilik: slot tempur berlabel TOLAK/WAIT = kecut & menonton; menonton = pecundang yang tak mendapat pelajaran. HUKUM BARU: slot tempur SELALU EKSEKUSI (ukuran = kepercayaan bukti; habis = SUNTIKAN v2/v3). Tiap entry dianggap berdampak nyata (dampak sendiri & slippage dicatat). Ditambah 5 keluhan tab: Arena layu, Radar anti-kecolongan tanpa neuron, Peta Waktu terlalu rapi, Fundamen Modal terlalu pelindung, Ujian Mandiri pura-pura mandiri.
+- Bedah akar: guard mesin SEBENARNYA tak pernah menolak (hukum-eksekusi-v1: knob sellOn menyala otomatis, stop diperlebar, EKSEKUSI PAKSA) — TOLAK menyelundup lewat (a) label raksasa UI `guard==='LOLOS'?'LOLOS':'TOLAK'` dan (b) kosakata TOLAK di organ ujian ("→ jaga modal" = saling maklumi). Organ lain sudah hidup tapi sebagian KABEL PUTUS: senjata modal hidup di /api/elsa/modal (luka $6.49, suntikan $1000) tapi tak dibaca; bekasLuka hidup (64 luka, net −271%) tapi teks ujian masih memaklumi; zonaGelap TERKUBUR di petaWaktu.ujiMundur (UI baca puncak → null); ignisiNeuronRapor() ada tapi tak pernah masuk payload.
+- Eksekusi (scripts/tugas12_arena.py, 14 bidahara, build 0 error):
+  1. Label slot → **EKSEKUSI PENUH / EKSEKUSI TERUKUR**; teks guard: "TETAP EKSEKUSI — menonton = pecundang; modal habis = suntikan v2/v3".
+  2. Ujian Mandiri: `cariKeputusan` TOLAK/seri → sisi terbaik bukti ukuran kecil; aksi TOLAK dimusnahkan (sisi terbaik selalu dieksekusi); fallback GUARD/momentum → selalu BUY/SELL; teks hukum UI diganti: ukuran = kepercayaan bukti, bukan berani-biaran.
+  3. Sinaps dewan ketua: penalti mengikuti guard terukur (guard !== 'LOLOS'), bukan kosakata TOLAK.
+  4. Arena: banner **MEDAN DARAH HARI INI** di puncak — amigdala negara/BPM/kalah-beruntun/potensi-luka-USD + gemetar + modalAncaman + hukum dua jalur. Keadaan hidup terverifikasi: **MEDAN-MAUT · 134 BPM · potensi luka $20**.
+  5. Radar anti-kecolongan: `payload.ignisiNeuron` DISAMBUNG (rapor per-lapisan L1..L8, jujur 0 deteksi teradili saat radar tenang — tumbuh saat radar menyala).
+  6. Peta Waktu: `zonaGelap` DIANGKAT ke puncak payload — kini terbaca UI: kabut 20,4% (49/240 candle: di kabut TIDAK ADA pola yang berlaku — peta jujur bilang tidak tahu) + **JEBAKAN AKTIF real: "PERGERAKAN MERAYAP TANPA SUARA — radar MERANGKAK arah NAIK"** + jam funding penggiringan 00/08/16 UTC.
+  7. Fundamen Modal: senjata (luka/kill/keganasan/suntikanKe/modalTakut + direktif) & modalAncaman (LAPAR 50%) terverifikasi hidup & tampil.
+- Verifikasi: build 0 error; payload 49 kunci (48+ignisiNeuron); pola TOLAK lama = 0 di source; EKSEKUSI PENUH & MEDAN DARAH ada di bundle; semua rute 200.
+- Hukum yang kini tak bisa dilanggar sistem sendiri: slot tempur TIDAK KENAL TOLAK/WAIT — ukuran kecil bila bukti lemah, bukan diam; dari eksekusi lahir penguatan & formula baru; luka jadi bekas luka permanen di ujian.

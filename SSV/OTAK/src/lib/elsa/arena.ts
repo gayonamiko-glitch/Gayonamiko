@@ -29,7 +29,7 @@ import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { bacaPertumbuhanPayload } from './pertumbuhan';
 import { catatOtonomi, bacaOtonomi } from './otonomi';
 import { getPausData, pausParanoiaData, type PausData } from './paus';
-import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
+import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, ignisiNeuronRapor, type IgnisiData } from './ignisi';
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
@@ -1511,9 +1511,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     sumber,
     paus,
     ignisi,
+    ignisiNeuron: ignisiNeuronRapor(), // AMANAT ARENA: radar anti-kecolongan punya neuron (rekam jejak L1..L8)
     kasus: kasusHidup,
     rekonsiliasiPaus: rekonsiliasiPaus(),
-    petaWaktu,
+    petaWaktu: petaWaktu ? { ...petaWaktu, zonaGelap: (petaWaktu as unknown as { ujiMundur?: { zonaGelap?: Record<string, unknown> | null } }).ujiMundur?.zonaGelap ?? null } as unknown as PetaWaktuData : null, // AMANAT ARENA: zona gelap diangkat ke puncak peta
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
