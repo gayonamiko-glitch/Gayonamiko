@@ -48,12 +48,19 @@ except Exception: sal="?"
 row="%s | harga=%s | ubah24j=%s | rezim=%s | dompet=%s%s\n" % (datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), m.get("harga","?"), m.get("perubahan24j","?"), rez if rez else "?", sal, ins)
 open("/home/z/my-project/.zscripts/pasar-belajar.log","a").write(row)
 ' 2>/dev/null || true
-  # futaka-4: nadi pasar (denyut 60 detik) — bila mati, dibangkitkan di sini
+  # futaka-4/5: nadi pasar (60 dtk) + penempaa (15 mnt) — bila mati, dibangkitkan di sini
   NADI_PID=""
   [ -f /home/z/my-project/.zscripts/nadi-pasar.pid ] && NADI_PID=$(cat /home/z/my-project/.zscripts/nadi-pasar.pid 2>/dev/null)
   if [ -z "$NADI_PID" ] || ! kill -0 "$NADI_PID" 2>/dev/null; then
     echo "[$(TS)] nadi-pasar mati — dibangkitkan ulang (denyut 60 detik, fokus SNXX)" >> "$LOG"
     nohup python3 /home/z/my-project/.zscripts/nadi-pasar.py >> /home/z/my-project/dev.log 2>&1 &
+    disown 2>/dev/null || true
+  fi
+  PEM_PID=""
+  [ -f /home/z/my-project/.zscripts/penempaa.pid ] && PEM_PID=$(cat /home/z/my-project/.zscripts/penempaa.pid 2>/dev/null)
+  if [ -z "$PEM_PID" ] || ! kill -0 "$PEM_PID" 2>/dev/null; then
+    echo "[$(TS)] penempaa mati — dibangkitkan ulang (penempaan 15 menit)" >> "$LOG"
+    nohup python3 /home/z/my-project/.zscripts/penempaa.py >> /home/z/my-project/dev.log 2>&1 &
     disown 2>/dev/null || true
   fi
   exit 0

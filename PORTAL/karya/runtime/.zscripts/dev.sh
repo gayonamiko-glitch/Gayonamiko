@@ -155,12 +155,19 @@ log_step_end "Health check"
 
 start_mini_services
 
-# futaka-4: nadi pasar (denyut 60 detik, fokus SNXX) dibangkitkan saat boot bila belum hidup
+# futaka-4/5: nadi pasar (60 dtk) + penempaa (15 mnt) dibangkitkan saat boot bila belum hidup
 NADI_PID=""
 [ -f "$PROJECT_DIR/.zscripts/nadi-pasar.pid" ] && NADI_PID=$(cat "$PROJECT_DIR/.zscripts/nadi-pasar.pid" 2>/dev/null || true)
 if [ -z "$NADI_PID" ] || ! kill -0 "$NADI_PID" 2>/dev/null; then
         echo "[BUN] Membangkitkan nadi pasar (denyut 60 detik, fokus SNXX)..."
         nohup python3 "$PROJECT_DIR/.zscripts/nadi-pasar.py" >> "$PROJECT_DIR/dev.log" 2>&1 &
+        disown 2>/dev/null || true
+fi
+PEM_PID=""
+[ -f "$PROJECT_DIR/.zscripts/penempaa.pid" ] && PEM_PID=$(cat "$PROJECT_DIR/.zscripts/penempaa.pid" 2>/dev/null || true)
+if [ -z "$PEM_PID" ] || ! kill -0 "$PEM_PID" 2>/dev/null; then
+        echo "[BUN] Membangkitkan penempaa (penempaan 15 menit)..."
+        nohup python3 "$PROJECT_DIR/.zscripts/penempaa.py" >> "$PROJECT_DIR/dev.log" 2>&1 &
         disown 2>/dev/null || true
 fi
 
