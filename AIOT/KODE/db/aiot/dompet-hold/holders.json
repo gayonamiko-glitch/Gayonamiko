@@ -1054,5 +1054,11 @@
    "ubah24hRaw": "0 0%"
   }
  ],
- "hargaMasuk": {}
+ "hargaMasuk": {
+  "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c": null,
+  "0xe6908e9a94a1c6cd71583832734703521577cdbd": null,
+  "0xdfc551421725c663edff9cf331318ab31df7851c": null,
+  "0xa8c91a938293b4e32fefda9f272e76c762d5d526": null,
+  "0x48a54b212898f34f0b34a4ad56933df1229bba8a": null
+ }
 }
