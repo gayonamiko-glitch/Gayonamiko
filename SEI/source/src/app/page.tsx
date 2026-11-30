@@ -4496,7 +4496,7 @@ type BerkasGudang = { file: string; ukuranB: number; umurTulisMenit: number | nu
 type TekananPosisiUI = { ada: boolean; arah: string | null; venue: string | null; entry: number | null; hargaKini: number | null; umurJam: number | null; jarakStopPct: number | null; jarakTargetPct: number | null; mengapungPct: number | null; tanda: string[]; vonis: string };
 type AritmiaUI = { ada: boolean; sampel: number; intervalMenitRerata: number | null; intervalMenitSd: number | null; cv: number | null; lompat: number; ganda: number; vonis: string };
 type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string; aritmia?: AritmiaUI; posisi?: TekananPosisiUI; peringatan?: string[]; keadaan?: string };
-type NadiPayload = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
+type NadiPayload = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[]; jejadwal?: JejakJadwalUI | null };
 type BriefingBaris = { bagian: string; teks: string };
 type Briefing = { at: string; hari: string; fokus: string; judul: string; sikap: string; alasanSikap: string; baris: BriefingBaris[]; perintah: string; sumber: string[] };
 type BriefingPayload = { terkini: Briefing | null; riwayat: Briefing[]; statistik: { jumlah: number; sikapTerakhir: string; umurMenit: number | null } };
@@ -4506,6 +4506,8 @@ type SnapshotG = { at: string; detakKe: number; agi: number; dimensi: DimensiG[]
 type PertumbuhanPayload = { neuron: { detakKe: number; atTerakhir: string | null; terkini: SnapshotG | null } | null; riwayat: SnapshotG[]; statistik: { umurMenit: number | null; dimensiTerlemah: string | null } };
 type KirimanP = { id: string; dari: string; ke: string; jenis: string; isi: string; angka: string[]; reaksi: string };
 type PersilanganPayload = { denyutKe: number; atTerakhir: string | null; rondeTerakhir: { ke: number; at: string; kirim: KirimanP[]; cerita: string } | null; ronde: { ke: number; at: string; kirim: KirimanP[]; cerita: string }[]; statistik: { totalKirim: number; neuronPengirim: number; neuronPenerima: number } };
+type JejakBarisUI = { nama: string; cadenza: string; vonis: string; umurTeks: string; bukti: string };
+type JejakJadwalUI = { at: string; jumlahHidup: number; jumlahBisu: number; baris: JejakBarisUI[]; hukum: string };
 
 function umurTeks(menit: number | null): string {
   if (menit === null) return '—';
@@ -4614,6 +4616,24 @@ function NadiHidup() {
         </div>
         <p className="mt-2 text-[10px] text-neutral-500">stok bergerak bukan berarti bernyawa: BERNYAWA = ditulis dan TUMBUH; MAYAT HIDUP = ditulis ulang, tumbuh nol; MAYAT = tak ditulis &gt;24 jam. Tab ini dilarang menenangkan — saat semua tampak rapi, bahaya sedang mengendap.</p>
       </Kartu>
+      {nadi?.jejadwal && (
+        <Kartu>
+          <JudulKecil warna={nadi.jejadwal.jumlahBisu > 0 ? 'text-amber-300' : 'text-emerald-300'}>jejak jadwal mandiri — penjaga di luar panel ({nadi.jejadwal.jumlahHidup}/{nadi.jejadwal.baris.length} HIDUP)</JudulKecil>
+          <p className="mt-1 text-[11px] leading-snug text-neutral-500">{nadi.jejadwal.hukum}</p>
+          <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+            {nadi.jejadwal.baris.map((b, i) => (
+              <div key={i} className={`rounded-lg border p-2 ${b.vonis === 'HIDUP' ? 'border-white/10 bg-black/30' : b.vonis === 'TERANTUK' ? 'border-amber-400/40 bg-amber-500/10' : 'border-rose-500/40 bg-rose-500/10'}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[12px] font-semibold text-neutral-100">{b.nama}</span>
+                  <Badge tone={b.vonis === 'HIDUP' ? 'hijau' : b.vonis === 'TERANTUK' ? 'amber' : 'merah'}>{b.vonis} · {b.umurTeks}</Badge>
+                </div>
+                <div className="text-[10px] text-neutral-500">cadenza {b.cadenza}</div>
+                <div className="mt-1 line-clamp-2 text-[10px] text-neutral-400" title={b.bukti}>{b.bukti}</div>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
     </>
   );
 }

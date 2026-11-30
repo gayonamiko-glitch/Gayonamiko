@@ -135,5 +135,29 @@ export async function register() {
     } catch {
       /* guru latar gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V7 — JAGA-DALAM LAHIR DI JALUR BOOT MANA PUN (futaka-3: "atur ulang
+    // dev.sh-mu — kemandirian total"): dulu daemon penjaga luar (berburu
+    // SEIUSDT tiap 60 dtk + kaji + cerapan + sink gudang) hanya lahir
+    // lewat dev.sh — lewat boot `bun run dev` ia TAK lahir = lapis
+    // penjaga jadi pajangan. Kini server melahirkannya SENDIRI saat
+    // register(): pid mati/tidak ada = lahirkan detached, tanpa ditunggu,
+    // tanpa dipanggil — satu mati, yang lain langsung bertindak.
+    try {
+      const { spawn } = await import('child_process');
+      const fsp = await import('fs');
+      const pidFile = '/home/z/my-project/.zscripts/jaga.pid';
+      let jagaHidup = false;
+      try {
+        const pid = Number(fsp.readFileSync(pidFile, 'utf8').trim());
+        if (Number.isFinite(pid) && pid > 0) { process.kill(pid, 0); jagaHidup = true; }
+      } catch { jagaHidup = false; }
+      if (!jagaHidup) {
+        const anak = spawn('bash', ['/home/z/my-project/.zscripts/jaga.sh'], { detached: true, stdio: 'ignore' });
+        anak.unref();
+        try { fsp.writeFileSync(pidFile, String(anak.pid)); } catch { /* pid gagal ditulis — daemon tetap berburu */ }
+      }
+    } catch {
+      /* jaga luar gagal lahir — penjaga dalam (timers di atas) tetap berdenyut */
+    }
   }
 }

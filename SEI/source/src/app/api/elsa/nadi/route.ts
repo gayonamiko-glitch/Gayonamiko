@@ -7,14 +7,18 @@
 // POST { action: 'denyutPaksa' } → gali SEKARANG (perintah pemilik).
 // ============================================================
 import { NextResponse } from 'next/server';
-import { bacaNadiGudang, denyutNadi } from '@/lib/elsa/nadi';
+import { bacaNadiGudang, bacaJejakJadwal, denyutNadi } from '@/lib/elsa/nadi';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
     const data = bacaNadiGudang();
-    return NextResponse.json(data);
+    // futaka-4: jejak jadwal mandiri — bukti hidup semua penjaga di luar
+    // panel (jaga-dalam, berburu, kaji, sink, cron platform) dipamerkan,
+    // dibaca langsung dari file nyata tiap kali diminta.
+    const jejadwal = bacaJejakJadwal();
+    return NextResponse.json({ ...data, jejadwal });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'nadi gagal dibaca — coba lagi' },
