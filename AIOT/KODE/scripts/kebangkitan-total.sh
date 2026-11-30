@@ -43,6 +43,9 @@ nyalakan "watchdog.sh"      "db/aiot/watchdog/pid" "db/aiot/watchdog/.lock" "anj
 nyalakan "denyut-otonom.sh" "db/aiot/otonom/pid"   "db/aiot/otonom/.lock"   "denyut otonom"
 nyalakan "detak-menit.sh"   "db/aiot/menit/pid"    "db/aiot/menit/.lock"    "detak menit"
 nyalakan "nadi-5menit.sh"   "db/aiot/nadi/pid"     "db/aiot/nadi/.lock"     "nadi 5 menit"
+# organ dompet-hold (perintah pemilik 2026-11-30): sapu holder AIOT dari
+# explorer BSC tiap 10 mnt — data "Dompet Hold Token" tidak boleh mati sendirian
+nyalakan "dompet-hold-sapu.sh" "db/aiot/dompet-hold/pid" "db/aiot/dompet-hold/.lock" "sapu dompet hold"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -53,6 +56,7 @@ cek "db/aiot/watchdog/pid" x x "watchdog"
 cek "db/aiot/otonom/pid" x x "otonom"
 cek "db/aiot/menit/pid" x x "detak-menit"
 cek "db/aiot/nadi/pid" x x "nadi-5menit"
+cek "db/aiot/dompet-hold/pid" x x "sapu-dompet-hold"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do
