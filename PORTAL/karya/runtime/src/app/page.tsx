@@ -6583,6 +6583,38 @@ function PanelWallstreet({ d }: { d: WallstreetData | null }) {
           </div>
         </div>
       </div>
+      <div className="mt-3 grid gap-2 lg:grid-cols-3">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">sumber A1 — dinding &amp; taker (real-time lintas venue)</div>
+          <ul className="space-y-0.5 text-[10.5px] text-neutral-300">
+            {d.sumberA1.dinding.map((w, i) => (
+              <li key={i}>· dinding {w.sisi} ${w.harga} — ${(w.usd / 1000).toFixed(1)}rb @ {w.venue}{w.terkikis ? ' (terkikis)' : ''}</li>
+            ))}
+            {d.sumberA1.dinding.length === 0 && <li className="text-neutral-500">belum ada dinding terdeteksi — NULL, bukan karangan</li>}
+          </ul>
+          <p className="mt-1 text-[10.5px] text-amber-200">{d.sumberA1.tekananTaker.teks}</p>
+          <p className="mt-0.5 text-[10.5px] text-neutral-400">{d.sumberA1.radar.teks}{d.sumberA1.radar.paranoia !== null ? ` · paranoia ${d.sumberA1.radar.paranoia}` : ''}</p>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">detektor ayun 1 jam — sapu-short vs diturunkan</div>
+          <p className={`text-[12px] font-bold ${d.deteksiAyun.kini === 'SAPU_SHORT' ? 'text-emerald-300' : d.deteksiAyun.kini === 'DITURUNKAN' ? 'text-rose-300' : 'text-amber-300'}`}>
+            {d.deteksiAyun.kini.replace(/_/g, ' ')} ({d.deteksiAyun.perubahan6j >= 0 ? '+' : ''}{d.deteksiAyun.perubahan6j}% /6j)
+          </p>
+          <p className="text-[10.5px] text-neutral-300">{d.deteksiAyun.teks}</p>
+          <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+            {d.deteksiAyun.kejadian.map((e, i) => <li key={i}>· {e.t} {e.jenis.replace(/_/g, ' ')} {e.perubahan > 0 ? '+' : ''}{e.perubahan}%</li>)}
+            {d.deteksiAyun.kejadian.length === 0 && <li className="text-neutral-500">96 jam terakhir tanpa ayun ≥±8% — NULL jujur</li>}
+          </ul>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">neuron wallstreet — ramalan dinilai candle nyata</div>
+          <p className="text-[11.5px] text-neutral-200">ramal hari ini: <span className="font-bold text-amber-200">{d.neuronWs.bias}</span> (yakin {d.neuronWs.keyakinan}%) dari ${d.neuronWs.harga}</p>
+          <p className="text-[11px] text-neutral-300">{d.neuronWs.total > 0 ? `rekam jejak: ${d.neuronWs.benar}/${d.neuronWs.total} benar (akurasi ${Math.round((d.neuronWs.akurasi ?? 0) * 100)}%) — keyakinan naskah dimodulasi rekam jejak ini` : 'belum ada nilai — ramalan pertama dinilai besok oleh candle'}</p>
+          <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+            {d.neuronWs.pelajaran.map((p, i) => <li key={i}>· {p}</li>)}
+          </ul>
+        </div>
+      </div>
       <div className="mt-3 rounded-lg border border-emerald-400/30 bg-emerald-400/5 p-2">
         <div className="mb-1 text-[10px] uppercase tracking-widest text-emerald-300/80">peta main — naskah menang hari ini &amp; besok (empiris, bukan tembakan; kita ikut main ambil untung)</div>
         <p className="mb-1 text-[11.5px] font-semibold text-emerald-200">{d.petaMain.naskahHariIni.ringkas}</p>
