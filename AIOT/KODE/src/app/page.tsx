@@ -2022,8 +2022,8 @@ const ENSIKLOPEDIA: EntriWiki[] = [
   {
     istilah: 'Otak Praduga Parabolik (praduga-v1)',
     kategori: 'Rekayasa',
-    definisi: 'Organ multi-koin yang lahir dari luka leg parabolik yang tidak punya magnet maju: peta arah diam tepat saat pasar paling bicara, klaim hanya ×1.72 dari realisasi. Lima hukum perintahnya: H1 — dilarang menulis plafon/lantai, setiap leg ≥2x (naik & turun) wajib tangga scale-free Fibonacci yang berlanjut tanpa batas; H2 — tangga ditulis apa pun arah dominan; H3 — peluang hanya dari riwayat leg koin itu sendiri, sampel <3 = NULL jujur; H4 — meleset ≥1.5x dari klaim peta wajib diukir luka permanen per hari ekstrem; H5 — vonis teknis 1j dan vonis parabola harian ditulis berdua, boleh beda pendapat. Tab Peta Parabolik menampilkan bedah kejadian, dua otak, tangga tanpa plafon & tanpa lantai, tabel kalibrasi, dan luka terukir.',
-    bukti: 'tab Peta Parabolik; lib/elsa/praduga.ts (PRADUGA_VERSI); API /api/aiot/peta-parabolik?koin= ; gudang db/elsa/praduga.json (luka + denyut per koin); kaki jenisMagnet praduga di Peta Waktu',
+    definisi: 'Organ SATU KOIN WAJIB (AIOT/USDT — perintah pemilik 2026-11-30, tanpa analisa koin lain) yang lahir dari luka leg parabolik yang tidak punya magnet maju: peta arah diam tepat saat pasar paling bicara, klaim hanya ×1.72 dari realisasi. Lima hukum perintahnya: H1 — dilarang menulis plafon/lantai, setiap leg ≥2x (naik & turun) wajib tangga scale-free Fibonacci yang berlanjut tanpa batas; H2 — tangga ditulis apa pun arah dominan; H3 — peluang hanya dari riwayat leg koin itu sendiri, sampel <3 = NULL jujur; H4 — meleset ≥1.5x dari klaim peta wajib diukir luka permanen per hari ekstrem; H5 — vonis teknis 1j dan vonis parabola harian ditulis berdua, boleh beda pendapat. Tab Peta Parabolik menampilkan bedah kejadian, dua otak, tangga tanpa plafon & tanpa lantai, tabel kalibrasi, dan luka terukir.',
+    bukti: 'tab Peta Parabolik; lib/elsa/praduga.ts (PRADUGA_VERSI, KOIN_WAJIB AIOTUSDT); API /api/aiot/peta-parabolik (satu koin, ?koin= lain ditolak 403); gudang db/elsa/praduga.json (luka + denyut AIOT/USDT); kaki jenisMagnet praduga di Peta Waktu',
   },
   {
     istilah: 'Dewan Arah (arah v1.11)',
@@ -6269,29 +6269,25 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
 //   · tangga scale-free Fibonacci tanpa plafon (naik) & tanpa lantai (turun) (H1)
 //   · kalibrasi empiris dari riwayat leg koin itu sendiri (S3 · H3 · J1)
 //   · luka terukir permanen — meleset ≥1.5x wajib diukir, dedupe per hari (H4)
-// Multi-koin (J6): masukkan simbol XXXUSDT mana pun.
+// SATU KOIN WAJIB (perintah pemilik 2026-11-30): hanya AIOT/USDT — tanpa
+// pencarian, tanpa analisa koin lain. Satu koin, satu peta parabolik mandiri.
 // ============================================================
 type TeknisParabolik = { mesin: string; jawaban: string; keyakinan: number; hidup: boolean; fase: string; lompatanPct: number; bukti: string[] };
 type PayloadPraduga = { at: string; koin: string; harga: number; perubahan24jPct: number | null; praduga: PradugaData; teknis: TeknisParabolik; sumber: string };
 
 function TabPetaParabolik() {
-  const [koinInput, setKoinInput] = useState('AIOTUSDT');
-  const [koinAktif, setKoinAktif] = useState('AIOTUSDT');
   const [data, setData] = useState<PayloadPraduga | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
-  const [jalan, setJalan] = useState(false);
 
-  const muat = useCallback(async (k: string) => {
-    setJalan(true);
+  const muat = useCallback(async () => {
     try {
-      const r = await fetch(`/api/aiot/peta-parabolik?koin=${encodeURIComponent(k)}`, { cache: 'no-store' });
+      const r = await fetch('/api/aiot/peta-parabolik', { cache: 'no-store' });
       const j = await r.json();
       if (j.gagal) setGagal(String(j.gagal));
-      else { setData(j as PayloadPraduga); setGagal(null); setKoinAktif(String(j.koin)); }
+      else { setData(j as PayloadPraduga); setGagal(null); }
     } catch (e) { setGagal(e instanceof Error ? e.message : String(e)); }
-    setJalan(false);
   }, []);
-  useEffect(() => { void muat('AIOTUSDT'); }, [muat]);
+  useEffect(() => { void muat(); }, [muat]);
 
   if (!data && !gagal) {
     return (
@@ -6305,7 +6301,7 @@ function TabPetaParabolik() {
     return (
       <Kartu className="border-rose-500/40">
         <p className="text-sm text-rose-300">organ praduga: {gagal}</p>
-        <p className="mt-2 text-[12px] text-neutral-400">simbol pakai format XXXUSDT — organ multi-koin, setiap koin punya leg, tangga, kalibrasi, dan luka sendiri (J6). Contoh: AIOTUSDT · BTCUSDT.</p>
+        <p className="mt-2 text-[12px] text-neutral-400">HUKUM SATU KOIN — peta parabolik ini milik AIOT/USDT saja, tanpa analisa koin lain (perintah pemilik 2026-11-30).</p>
       </Kartu>
     );
   }
@@ -6329,24 +6325,13 @@ function TabPetaParabolik() {
 
   return (
     <div className="space-y-4">
-      {/* ===== kepala organ + pilih koin ===== */}
+      {/* ===== kepala organ — satu koin wajib, tanpa pencarian ===== */}
       <Kartu className="border-fuchsia-400/30">
         <div className="flex flex-wrap items-center gap-3">
           <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — praduga-v1, tanpa plafon, tanpa lantai</JudulKecil>
           <Badge tone="ungu">{p.versi}</Badge>
-          <Badge tone="netral">{koinAktif}</Badge>
-          <span className="ml-auto flex items-center gap-2">
-            <input
-              value={koinInput}
-              onChange={(e) => setKoinInput(e.target.value.toUpperCase())}
-              onKeyDown={(e) => { if (e.key === 'Enter') void muat(koinInput); }}
-              placeholder="XXXUSDT"
-              className="w-32 rounded-md border border-white/15 bg-black/40 px-2 py-1 font-mono text-xs text-neutral-200 outline-none focus:border-fuchsia-400/60"
-            />
-            <button onClick={() => void muat(koinInput)} className="rounded-md border border-fuchsia-400/40 bg-fuchsia-500/10 px-3 py-1 text-xs font-semibold text-fuchsia-200 hover:bg-fuchsia-500/20">
-              {jalan ? 'menganalisa…' : 'analisa'}
-            </button>
-          </span>
+          <Badge tone="netral">{p.koin}</Badge>
+          <Badge tone="merah">HUKUM SATU KOIN — AIOT/USDT saja</Badge>
         </div>
         <p className="mt-2 text-[13px] text-neutral-300">
           kini <strong className="text-amber-300">${fmtHarga(data.harga)}</strong>

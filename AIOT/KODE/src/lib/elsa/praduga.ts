@@ -1,6 +1,6 @@
 // ============================================================
 // MICAPROFITA · OTAK PRADUGA PARABOLIK — praduga-v1 (TANPA PLAFON)
-// Tab: "Peta Parabolik" · Modul utama multi-koin · Gudang: db/elsa/praduga.json
+// Tab: "Peta Parabolik" · Satu koin wajib AIOT/USDT · Gudang: db/elsa/praduga.json
 //
 // LUKA KELAHIRAN (contoh kasus historis EVAA — bukan batasan sistem):
 //   dasar 2026-11-28 $1.1854 → puncak 2026-11-30 $11.4506 (live lanjut $11.9932)
@@ -29,13 +29,19 @@
 //   J3 peluang 0% pada ekstensi ekstrem tetap ditulis (hukum anti-kecolongan).
 //   J4 vonis teknis & vonis parabola boleh berbeda dan tampil bersamaan.
 //   J5 semua angka berasal dari candle nyata — tidak ada angka karangan.
-//   J6 sistem multi-koin: setiap koin punya leg, tangga, kalibrasi, luka sendiri.
+//   J6 SATU KOIN WAJIB — organ ini milik AIOT/USDT saja; koin lain ditolak (perintah pemilik 2026-11-30).
 // ============================================================
 import fs from 'fs';
 import { type Candle } from '../aiot/indicators';
-import { getCandles } from '../aiot/gate';
+import { getCandles, SIMBOL } from '../aiot/gate';
 
 export const PRADUGA_VERSI = 'praduga-v1';
+
+// HUKUM SATU KOIN (perintah pemilik 2026-11-30): organ praduga HANYA
+// menganalisa koin wajib — AIOT/USDT (SIMBOL). Dilarang menambah analisa
+// koin lain, dilarang mode pencarian. Satu koin, satu peta parabolik
+// mandiri, kalibrasi dari riwayat leg koin itu sendiri (J1/J6).
+export const KOIN_WAJIB = SIMBOL;
 
 // ---------------- tipe publik ----------------
 export type ArahLeg = 'NAIK' | 'TURUN';
@@ -607,6 +613,11 @@ const TTL_ORGAN = 120_000;
 // ---------------- ORGAN UTAMA ----------------
 export async function analisisPraduga(koin: string, csD?: Candle[]): Promise<PradugaData> {
   const simbol = koin.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  // J6 HUKUM SATU KOIN: koin selain koin wajib ditolak keras — organ ini
+  // bukan mesin pencari, ia adalah Peta Parabolik milik AIOT/USDT sendiri.
+  if (simbol !== KOIN_WAJIB) {
+    throw new Error(`HUKUM SATU KOIN (J6): organ praduga hanya menganalisa ${KOIN_WAJIB} — ${simbol} ditolak, tanpa pencarian koin lain`);
+  }
   const hit = cacheOrgan.get(simbol);
   if (hit && Date.now() - hit.at < TTL_ORGAN) return hit.data;
 
