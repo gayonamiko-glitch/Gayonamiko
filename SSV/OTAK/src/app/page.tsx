@@ -668,6 +668,20 @@ export default function HalamanArena() {
               {/* ============ TAB: ARENA HARI INI ============ */}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
+                  {data.amigdala && (
+                    <div className="rounded-xl border border-rose-500/60 bg-gradient-to-r from-rose-950/80 via-rose-900/40 to-transparent p-4">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-rose-500/25 px-2 py-0.5 text-xs font-black text-rose-100">MEDAN DARAH HARI INI — AMIGDALA {data.amigdala.negara}</span>
+                        <span className="text-2xl font-black text-rose-200">{data.amigdala.bpm} BPM</span>
+                        {data.amigdala.kalahBeruntun > 0 && <Badge tone="merah">kalah beruntun {data.amigdala.kalahBeruntun}</Badge>}
+                        <Badge tone="merah">potensi luka hari ini ${data.amigdala.lukaPotensiUsd}</Badge>
+                        {data.gemetar && <Badge>gemetar {String(data.gemetar.skor)}/100</Badge>}
+                      </div>
+                      <div className="mt-1 text-sm font-semibold text-rose-100">{data.amigdala.teks}</div>
+                      {data.modalAncaman?.verdict && <div className="mt-1 text-xs text-rose-200/90">{data.modalAncaman.verdict}</div>}
+                      <div className="mt-1 text-xs text-rose-200/70">pasar hanya ada dua jalur: membunuh atau dibunuh — menonton = pecundang. Slot tempur TIDAK KENAL TOLAK/WAIT: modal habis? SUNTIKAN v2/v3 menunggu. Tiap entry dihitung berdampak nyata: dampak sendiri &amp; slippage kita dicatat di buku.{data.gemetar?.teks ? ` · ${data.gemetar.teks}` : ''}</div>
+                    </div>
+                  )}
                   {data.selaras && data.selaras.statusUmum !== 'SELARAS' && (
                     <div className={`rounded-xl border p-3 ${data.selaras.statusUmum === 'PERINGATAN' ? 'border-amber-400/50 bg-amber-500/10' : 'border-rose-400/60 bg-rose-500/10'}`}>
                       <div className="flex flex-wrap items-center gap-2">
@@ -739,11 +753,11 @@ export default function HalamanArena() {
                     <Kartu>
                       <JudulKecil>slot tempur V301</JudulKecil>
                       <div className="flex flex-wrap items-center gap-2">
-                        <div className="text-2xl font-black">{p.guard === 'LOLOS' ? 'LOLOS' : 'TOLAK'}</div>
+                        <div className="text-2xl font-black">{p.guard === 'LOLOS' ? 'EKSEKUSI PENUH' : 'EKSEKUSI TERUKUR'}</div>
                         {p.arahRencana && <Badge tone={p.arahRencana === 'BUY' ? 'hijau' : 'merah'}>rencana terkunci: {p.arahRencana === 'BUY' ? 'BUY (LONG)' : 'SELL (SHORT)'}{p.zamanRencana ? ` · zaman #${p.zamanRencana}` : ''}</Badge>}
                         {p.kepastianRencana != null && <Badge>kepastian saat kunci {p.kepastianRencana}%</Badge>}
                       </div>
-                      <div className="text-sm text-neutral-300">{p.guard === 'LOLOS' ? 'K=1 · rencana pra-registrasi aktif' : p.guardAlasan}</div>
+                      <div className="text-sm text-neutral-300">{p.guard === 'LOLOS' ? 'K=1 · rencana pra-registrasi aktif — slot tempur TIDAK KENAL TOLAK' : `TETAP EKSEKUSI (hukum pemilik: menonton = pecundang; modal habis = suntikan v2/v3) — ${p.guardAlasan}`}</div>
                       {data.modal && (
                         <div className="mt-2 rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2 text-[11px] leading-snug text-cyan-100">
                           <b>dasar fundamental dana (bukan buta info):</b> vonis otak modal {VONIS_LABEL[data.modal.vonis] ?? data.modal.vonis} (skor {data.modal.skor}) · leverage terpasang est. long {data.modal.leverageDominan.long ?? `~${data.modal.leverageDominan.dominanTier}`}x / short {data.modal.leverageDominan.short ?? `~${data.modal.leverageDominan.dominanTier}`}x ({data.modal.leverageDominan.nKaskade} kaskade terukur) · sensus {data.modal.sensus.venuePerp} venue perp + {data.modal.sensus.venueSpot} spot, OI universe ≈ {data.modal.sensus.totalOiUsd !== null ? `${(data.modal.sensus.totalOiUsd / 1e6).toFixed(1)} jt USD` : '—'}, est. {data.modal.sensus.estUniverseAkun !== null ? `${data.modal.sensus.estUniverseAkun.toLocaleString('id-ID')} akun-posisi` : '—'} · akumulasi senyap spot: {data.modal.akumulasiKlasifikasi.toLowerCase().replace(/_/g, ' ')} (skor {data.modal.akumulasiSkor}){data.modal.portalTurun ? ` · korban long terdekat −${data.modal.portalTurun.dPct.toFixed(2)}% (p24j ${(data.modal.portalTurun.prob24j * 100).toFixed(0)}%)` : ''}{data.modal.portalNaik ? ` · korban short terdekat +${data.modal.portalNaik.dPct.toFixed(2)}% (p24j ${(data.modal.portalNaik.prob24j * 100).toFixed(0)}%)` : ''} — {p.guard === 'LOLOS' ? ((data.selaras && (data.selaras.cek.find((c) => c.id === 'SL-4')?.status === 'GAGAL' || data.selaras.cek.find((c) => c.id === 'SL-5')?.status === 'GAGAL')) ? ' PERINGATAN AUDIT: arah rencana BERLAWANAN dengan pondasi dana yang ditampilkan — jangan ambil posisi buta; baca audit selaras' : ' arah rencana duduk di atas pondasi dana (SL-4/SL-5 lolos di audit selaras)') : ' HUKUM EKSEKUSI: guard terukur tapi slot tempur TIDAK PERNAH menolak (perintah pemilik 2026-11-30 — menonton = pecundang); luka/cuan jadi pelajaran; bukti penuh di tab Fundamen Modal'}
@@ -3866,7 +3880,7 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaD
         </div>
         <p className="mt-2 text-[11px] text-neutral-400">
           "SL kena / TP gak kena" (tragedi yang dilaporkan pemilik) dihakimi apa adanya di sini: sasaran+stop tersentuh lilin yang sama dihitung KALAH konservatif.
-          Menolak (TOLAK) dihakimi juga: menolak LULUS hanya jika terbukti tak ada rencana searah/berlawanan yang untung; menolak padahal ada jalan untung = GAGAL.
+          HUKUM EKSEKUSI (perintah pemilik): TOLAK/WAIT DIHARAMKAN pada soal manapun — sisi terbaik bukti WAJIB diambil dengan ukuran sesuai (lemah = kecil, bukan diam); menonton = pecundang, dan pecundang tak mendapat pelajaran. Yang diadili bukan berani-biaran: ukuran = kepercayaan bukti.
           Dan daftar ini BERTAMBAH SETIAP HARI: begitu candle harian tutup, hari itu menjadi soal baru di baris terbawah — tekan barisnya untuk membuka ruh soal.
         </p>
       </Kartu>

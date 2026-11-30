@@ -495,7 +495,11 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
     if (aksiPilih === 'TOLAK' || seri) {
-      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
+      // TOLAK DIHARAMKAN (perintah pemilik): menonton = pecundang. Sisi terbaik
+      // bukti dipakai dengan ukuran kecil — dari eksekusi lahir penguatan.
+      const bpL = stat.terbaik as Pelajaran | undefined;
+      const sisi: 'BUY' | 'SELL' = bpL?.aksi === 'SELL' ? 'SELL' : 'BUY';
+      return { keputusan: sisi, targetPct: bpL?.targetPct ?? null, stopPct: bpL?.stopPct ?? null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus: bukti dua arah/seri (net ${stat.net.toFixed(1)}% berbobot sinaps) — TOLAK DIHARAMKAN: sisi terbaik ${sisi} ukuran kecil`, nKasus: stat.n, sumber: 'PELAJARAN' };
     }
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, aksiPilih);
@@ -511,13 +515,13 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
 function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, gagal: HasilSoal): boolean {
   const k = konteksHari(cs, btcMap, soal);
   const bp = bestPlan(cs, soal.idx);
-  const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : 'TOLAK';
+  const aksi: 'BUY' | 'SELL' = bp.arah; // TOLAK DIHARAMKAN: sisi terbaik bukti selalu dieksekusi
   const targetPct = bp.anyWin ? bp.targetPct : null;
   const stopPct = bp.anyWin ? bp.stopPct : null;
   // TEMPA di SEMUA tingkat: TIER KASUS (v4 — buku latihan penguasaan riwayat
   // hari soal itu sendiri, sah untuk ujian retrospektif) + TIER KONTEKS
   // (v0..v3 — satu pengalaman hari ini melayani hari LAIN di semua granularitas).
-  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi === 'TOLAK' ? 'dua sisi jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%) → jaga modal' : `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%`}`;
+  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%${bp.anyWin ? '' : ' (dua sisi pernah jebakan — TOLAK diharamkan: ukuran kecil, luka jadi pelajaran)'}`;
   let baru = 0;
   for (const v of [0, 1, 2, 3, 4] as const) {
     const val = v === 0 ? k.fp.v0 : v === 1 ? k.fp.v1 : v === 2 ? k.fp.v2 : v === 3 ? k.fp.v3 : `KASUS|${soal.hari}`;
@@ -539,14 +543,15 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
   const dasar: HasilSoal = {
     id: soal.id, hari: soal.hari, harga: soal.harga,
     otakVonis: '—', otakKepastian: 0, otakLapisan: '—', otakRezim: '—',
-    keputusan: 'TOLAK', sumber: 'GUARD', entry: soal.harga, targetPct: 0, stopPct: 0,
+    keputusan: 'BUY', sumber: 'GUARD', entry: soal.harga, targetPct: 0, stopPct: 0,
     hasilSim: 'TIDAK_MELAKUKAN', via: '—', netPct: 0, hariKeluar: null, bertahan: 0,
     horizonPenuh, status: 'GAGAL', catatan: '',
   };
   try {
     const k = konteksHari(cs, btcMap, soal);
     const kdp = cariKeputusan(pel, k.fp, soal.hari);
-    let keputusan: 'BUY' | 'SELL' | 'TOLAK';
+    let keputusan: 'BUY' | 'SELL';
+    const sisiMomentum: 'BUY' | 'SELL' = (cs[Math.max(0, soal.idx - 1)]?.c ?? soal.harga) >= (cs[Math.max(0, soal.idx - 4)]?.c ?? soal.harga) ? 'BUY' : 'SELL';
     let sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
     let targetPct = k.targetPct;
     let stopPct = k.stopPct;
@@ -554,9 +559,9 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
       keputusan = kdp.keputusan; sumber = kdp.sumber;
       targetPct = kdp.targetPct ?? targetPct; stopPct = kdp.stopPct ?? stopPct;
     } else if (kdp && kdp.keputusan === 'TOLAK') {
-      keputusan = 'TOLAK'; sumber = kdp.sumber;
+      keputusan = sisiMomentum; sumber = kdp.sumber; // TOLAK diharamkan — ikut momentum terdekat
     } else if (k.guard.length) {
-      keputusan = 'TOLAK'; sumber = 'GUARD';
+      keputusan = sisiMomentum; sumber = 'GUARD'; // guard terukur — tetap masuk medan, bukan menonton
     } else {
       keputusan = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'OTAK';
     }

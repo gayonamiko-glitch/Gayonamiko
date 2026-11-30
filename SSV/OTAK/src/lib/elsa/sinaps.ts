@@ -231,7 +231,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   tambah({
     id: 'ketua', nama: 'KETUA DEWAN', lapisan: 'KOGNISI',
     tugas: 'fusi bobot + lapisan KETUA-* + penalti terbuka → vonis biner & keyakinan final',
-    aktifasi: aktKetua, status: statusDari(aktKetua, guard === 'TOLAK'),
+    aktifasi: aktKetua, status: statusDari(aktKetua, guard !== 'LOLOS'),
     metrik: [
       { label: 'vonis', nilai: `${arah ?? '—'}${str(pil?.labelArah) ? ` (${str(pil?.labelArah)})` : ''}`, tonus: arah === 'BUY' ? 'hijau' : arah === 'SELL' ? 'merah' : 'netral' },
       { label: 'keyakinan final', nilai: `${keyakinan ?? '—'}%`, tonus: 'cyan' },
