@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # ============================================================
 # SEI · DEV.SH — process survival & OOM prevention (wasiat pasal 5)
-# Tugas: hidupkan/awasi dev server port 3000; cegah mati karena
-# kelalaian memori; diagnosis SEBELUM restart (pasal 7C — bukan
-# restart membabi buta); log persisten setiap tindakan.
-# Pemakaian: bash scripts/dev.sh            (start bila mati)
-#            bash scripts/dev.sh jaga       (loop awas: 60 detik)
+# + ATUR ULANG MANDIRI TOTAL (futaka-3): satu perintah dev.sh
+#   membangkitkan SEMUA — server, daemon jaga-dalam (60 dtk),
+#   berburu pasar, cerapan belajar. Tidak ada mode yang berakhir
+#   diam; tidak menunggu dipanggil.
+# Pemakaian: bash scripts/dev.sh            (start bila mati + pastikan daemon)
+#            bash scripts/dev.sh jaga       (delegasi ke daemon tunggal)
 # ============================================================
 set -u
 cd "$(dirname "$0")/.."
@@ -40,6 +41,14 @@ mem_proses_mb() {
   ps -eo rss,comm,args 2>/dev/null | awk '/next (dev|server)|node.*next/ && !/awk/ {s+=$1} END {print int(s/1024)}'
 }
 
+# futaka-3: pastikan daemon jaga-dalam selalu ada — tanpa dipanggil
+pastikan_jaga() {
+  if ! pgrep -f 'bash .*\.zscripts/jaga\.sh' >/dev/null 2>&1; then
+    nohup bash "$ROOT/.zscripts/jaga.sh" >/dev/null 2>&1 &
+    echo "[dev.sh] daemon jaga-dalam dibangkitkan (pid $!)" >> "$WLOG"
+  fi
+}
+
 case "${1:-}" in
   "")
     if [ "$(hidup)" = "200" ]; then
@@ -47,32 +56,14 @@ case "${1:-}" in
     else
       echo "[dev.sh] server mati — menghidupkan..."
       nohup npm run dev >> "$LOG" 2>&1 &
-      for i in 1 2 3 4 5 6 7 8; do sleep 5; [ "$(hidup)" = "200" ] && { echo "[dev.sh] PULIH (200)"; exit 0; }; done
+      for i in 1 2 3 4 5 6 7 8; do sleep 5; [ "$(hidup)" = "200" ] && { echo "[dev.sh] PULIH (200)"; pastikan_jaga; exit 0; }; done
       echo "[dev.sh] GAGAL — lihat dev.log"; exit 1
     fi
+    pastikan_jaga
     ;;
   jaga)
-    catat "=== jaga mulai (pid $$) — batas memori ${MEM_BATAS_MB}MB ==="
-    while true; do
-      kode="$(hidup)"
-      mem="$(mem_proses_mb)"
-      if [ "$kode" != "200" ]; then
-        # pasal 7C: bedakan — layanan belum aktif vs URL salah vs file hilang
-        sebab="$(tail -n 8 "$LOG" 2>/dev/null | tr '\n' ' | ' | cut -c1-220)"
-        n_restart=$(grep -c "RESTART" "$WLOG" 2>/dev/null || echo 0)
-        jam_kini="$(date +%H)"
-        restart_jam_ini=$(grep "RESTART" "$WLOG" 2>/dev/null | grep -c " $(date '+%Y-%m-%d $jam_kini')" || true)
-        if [ "${restart_jam_ini:-0}" -ge "$MAX_RESTART_PER_JAM" ]; then
-          catat "TAMAN: batas restart/jam tercapai ($MAX_RESTART_PER_JAM) — cegah restart loop; diagnosis: $sebab"
-        else
-          restart_server "health=$kode (bukan 200); dev.log: $sebab"
-        fi
-      elif [ "$mem" -gt "$MEM_BATAS_MB" ]; then
-        restart_server "memori ${mem}MB > ${MEM_BATAS_MB}MB (OOM prevention)"
-      fi
-      echo "[$(date '+%H:%M:%S')] kode=$kode mem=${mem}MB" >> "$LOG.jaga"
-      sleep 60
-    done
+    # delegasi ke daemon tunggal — tidak ada dua penjaga berdebu
+    exec bash "$ROOT/.zscripts/jaga.sh"
     ;;
   *) echo "pemakaian: dev.sh [jaga]"; exit 1 ;;
 esac
