@@ -188,6 +188,7 @@ const TABS = [
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'praduga', label: 'Peta Parabolik' },
+  { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1197,6 +1198,9 @@ export default function HalamanArena() {
 
               {/* ============ TAB: PETA PARABOLIK (praduga-v1, hukum 25) ============ */}
               {tab === 'praduga' && <TabPraduga fokus={data.praduga ?? null} teknisArah={data.vonis?.arah ?? null} teknisKepastian={data.vonis?.kepastian ?? null} />}
+
+              {/* ============ TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) ============ */}
+              {tab === 'dompethold' && <TabDompetHold />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">

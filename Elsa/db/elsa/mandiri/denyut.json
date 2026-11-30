@@ -1,8 +1,8 @@
 {
- "at": "2026-11-30T09:04:18.531Z",
- "atTerakhir": "2026-11-30T09:04:18.531Z",
- "detakKe": 8702,
- "aksiTeks": "runtime #10 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push YA-denyut10 · kode 200 · heap 16%",
+ "at": "2026-11-30T09:05:56.521Z",
+ "atTerakhir": "2026-11-30T09:05:56.521Z",
+ "detakKe": 8707,
+ "aksiTeks": "runtime #15 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push YA-kode · kode 200 · heap 17%",
  "sasaran": "Neuron Guru (LLM)",
  "kategori": "ORGAN-BAHAYA",
  "detail": "IDLE 654 mnt (batas 120 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
@@ -12,7 +12,7 @@
  "kodeHttp": 200,
  "ujianHttp": 200,
  "umurPushJam": "0.1",
- "push": "YA-denyut10",
+ "push": "YA-kode",
  "sumber": "RUNTIME-V14",
  "ramKetat": false
 }
