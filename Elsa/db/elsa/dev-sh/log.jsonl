@@ -9311,3 +9311,8 @@
 {"at":"2026-11-30T09:06:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":363,"mode":"dev.sh"}}
 {"at":"2026-11-30T09:07:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":393,"mode":"dev.sh"}}
 {"at":"2026-11-30T09:07:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":423,"mode":"dev.sh"}}
+{"at":"2026-11-30T09:08:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":454,"mode":"dev.sh"}}
+{"at":"2026-11-30T09:08:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":484,"mode":"dev.sh"}}
+{"at":"2026-11-30T09:09:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":515,"mode":"dev.sh"}}
+{"at":"2026-11-30T09:09:29.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  App Route:     ./src/lib/elsa/arena.ts     ./src/app/api/elsa/route.ts    GET /api/elsa 500 in 34ms (compile: 28ms, render: 6ms) ","restart_ke":2}}
+{"at":"2026-11-30T09:09:29.000Z","peristiwa":"MULAI","detail":{"pid":24147,"heap_cap_mb":1024,"port":3000}}

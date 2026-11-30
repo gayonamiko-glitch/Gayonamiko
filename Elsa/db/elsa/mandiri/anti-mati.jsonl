@@ -325,3 +325,6 @@
 {"at":"2026-11-30T08:59:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":171,"rss_server_mb":1829}}
 {"at":"2026-11-30T09:00:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":198,"rss_server_mb":1767}}
 {"at":"2026-11-30T09:00:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":174,"rss_server_mb":1756}}
+{"at":"2026-11-30T09:09:27.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":18054,"rss_mb":1101,"kode1":"000","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T09:09:27.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T09:09:27.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":18054,"rss_mb":1137}}
