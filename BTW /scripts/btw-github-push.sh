@@ -14,6 +14,8 @@ if [ ! -d "$REPO/.git" ]; then
   git clone --depth 1 "https://x-access-token:${T}@github.com/gayonamiko-glitch/Gayonamiko.git" "$REPO" || exit 1
 fi
 cd "$REPO" || exit 1
+# pohon kotor dari karya lahan lain menggagalkan rebase — bersihkan dulu (kerja BTW sudah ter-commit)
+git reset --hard HEAD >/dev/null 2>&1
 git fetch "https://x-access-token:${T}@github.com/gayonamiko-glitch/Gayonamiko.git" main >/dev/null 2>&1 || true && git rebase FETCH_HEAD >/dev/null 2>&1 || true
 
 # sinkron proyek (satu sumber) + skrip + runbook
@@ -21,6 +23,7 @@ mkdir -p "$DST/scripts"
 rsync -a --delete --exclude node_modules --exclude .next --exclude .git "$SRC/" "$DST/megasountpolia/"
 cp -r /home/z/my-project/scripts/rebuild "$DST/scripts/" 2>/dev/null
 cp /home/z/my-project/scripts/btw-server.sh /home/z/my-project/scripts/btw-github-push.sh /home/z/my-project/scripts/pemburu.sh /home/z/my-project/scripts/bangkit.sh "$DST/scripts/" 2>/dev/null
+cp /home/z/my-project/megasountpolia/dev.sh "$DST/megasountpolia/dev.sh" 2>/dev/null
 cp /home/z/my-project/download/RUNBOOK-ARENA-BTW.md "$DST/" 2>/dev/null
 # RIWAYAT & file lain di "BTW " di luar megasountpolia/scripts TIDAK dihapus (dipelihara manual)
 
