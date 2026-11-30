@@ -497,6 +497,7 @@ const TABS = [
   { id: 'ujian', label: 'Ujian Mandiri' },
   { id: 'ujianelsa', label: 'Ujian SSV 100' },
   { id: 'tumbuh', label: 'Pertumbuhan' },
+  { id: 'praduga', label: 'Peta Parabolik' },
   { id: 'briefing', label: 'Briefing Guru' },
   { id: 'upgrade', label: 'Ujian & Upgrade' },
   { id: 'otak', label: 'Otak & Ingatan' },
@@ -943,6 +944,7 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: DOMPET $1000 — simulasi nyata-rasa ============ */}
+              {tab === 'praduga' && <TabPraduga />}
               {tab === 'dompet' && data.dompet && <TabDompet d={data.dompet} onAksi={muat} berjalan={berjalan} />}
               {tab === 'dompet' && !data.dompet && (
                 <Kartu><p className="text-sm text-neutral-400">otak dompet belum terbaca — menunggu orderbook Bybit hidup…</p></Kartu>
@@ -5626,5 +5628,74 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// FUTAKA-6 — Tab "Peta Parabolik" (praduga-v1) · organ: /api/elsa/praduga
+// Tangga scale-free tanpa plafon/lantai · peluang dari riwayat SSV sendiri
+// · luka meleset ≥1.5× diukir · dua vonis sejajar (H5).
+// ============================================================
+function TabPraduga() {
+  const [d, setD] = useState<Record<string, unknown> | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    fetch('/api/elsa/praduga', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => (j.error ? setErr(j.error) : setD(j)))
+      .catch((e) => setErr(String(e)));
+  }, []);
+  if (err) return <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">praduga gagal: {err}</div>;
+  if (!d) return <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-sm text-neutral-400">membangun peta parabolik SSV dari 1000 hari riwayatnya sendiri…</div>;
+  const vonis = (d.vonis || {}) as Record<string, string | null>;
+  const k = (d.kalibrasiNaik || {}) as Record<string, unknown>;
+  const kt = (d.kalibrasiTurun || {}) as Record<string, unknown>;
+  const luka = (d.luka || []) as Record<string, unknown>[];
+  return (
+    <div className="space-y-3">
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+        <b>PRADUGA-V1 · PETA PARABOLIK SSV/USDT</b> — tangga Fibo scale-free TANPA plafon/lantai (H1) · peluang hanya dari riwayat SSV sendiri (H3) · meleset ≥1.5× diukir permanen (H4) · dua vonis sejajar (H5) · ETA decay 0.72 · harga kini <b>${Number(d.hargaKini).toFixed(4)}</b> dari {String(d.nHarian)} hari candle SSV.
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
+          <b className="text-amber-200">Vonis Parabola (statistik leg)</b>
+          <div className="mt-1 text-lg font-bold">{String(vonis.parabola)}</div>
+          <div className="text-xs text-neutral-400">kalibrasi naik: n={String(k.n)} peluang={k.peluang === null ? 'NULL — ' + String(k.catatan) : String(k.peluang)}</div>
+          <div className="text-xs text-neutral-400">kalibrasi turun: n={String(kt.n)} peluang={kt.peluang === null ? 'NULL — ' + String(kt.catatan) : String(kt.peluang)}</div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
+          <b className="text-amber-200">Vonis Teknis (EMA harian)</b>
+          <div className="mt-1 text-lg font-bold">{String(vonis.teknis)}</div>
+          {vonis.peringatan && <div className="mt-1 text-xs text-red-300">{String(vonis.peringatan)}</div>}
+        </div>
+      </div>
+      {Object.entries((d.tangga || {}) as Record<string, Record<string, unknown>>).map(([kunci, t]) => (
+        <div key={kunci} className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+          <b className="text-amber-200">Tangga {String((t.leg as Record<string, unknown>)?.arah)} {String((t.leg as Record<string, unknown>)?.hidup) === 'true' ? '(HIDUP)' : '(ARSIP)'} — dasar ${Number((t.leg as Record<string, unknown>)?.dasar).toFixed(4)} → puncak ${Number((t.leg as Record<string, unknown>)?.puncak).toFixed(4)} (×{Number((t.leg as Record<string, unknown>)?.faktor).toFixed(2)})</b>
+          <div className="mt-1 text-xs text-neutral-400">{String(t.catatan ?? '')}</div>
+          <table className="mt-2 w-full text-left text-xs">
+            <thead><tr className="text-neutral-500"><th>anak tangga</th><th>level</th><th>ETA (hari, decay 0.72)</th></tr></thead>
+            <tbody>
+              {(t.anakTangga as Record<string, unknown>[]).map((r) => (
+                <tr key={String(r.label)}>
+                  <td>{String(r.label)}</td>
+                  <td>${Number(r.level).toFixed(4)}</td>
+                  <td>{String(r.etaHari)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm">
+        <b className="text-red-300">LUKA DIUKIR PERMANEN (H4 — meleset ≥1.5×)</b>
+        {luka.length === 0 && <div className="mt-1 text-xs text-neutral-400">belum ada luka ≥1.5× pada SSV dari bedah magnet 90-hari.</div>}
+        <ul className="mt-1 list-disc pl-5 text-xs">
+          {luka.map((l, i) => (
+            <li key={i}>leg {String(l.legArah)} ${Number(l.dasar).toFixed(4)}→${Number(l.puncak).toFixed(4)}: peta lama cuma berani klaim ${Number(l.klaim).toFixed(4)}, realisasi ${Number(l.realisasi).toFixed(4)} — <b>meleset ×{Number(l.meleset).toFixed(2)}</b></li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
