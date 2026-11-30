@@ -84,7 +84,7 @@ export type NarasiBaris = { jualan: string; jawaban: string; dasar: 'BUKTI' | 'A
 export type WallstreetData = {
   at: string; hargaKini: number | null; hargaSumber: string;
   volume24j: number | null; supplyToken: number;
-  nCandle: number; rentangHari: number;
+  nCandle: number; rentangHari: number; candleSumber?: string;
   momen7jPct: number | null; momen30jPct: number | null;
   neraca: NeracaNegatif;
   skema: FaseSkema[];

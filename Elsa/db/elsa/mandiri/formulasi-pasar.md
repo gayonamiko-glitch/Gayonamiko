@@ -1,54 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-11-30T13:39:38Z
-- **Pasar**: Harga 0.11127 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $758.19 (-24.2% dari bibit $1000). Posisi SHORT PnL $+14.71 ROE +1.98% — status LAWAN-VONIS. Jarak ke TP: sisa 6.60% harga. Tonggak berikut: $1000 (perlu +31.9%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:39:54Z
-- **Pasar**: Harga 0.11127 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $758.19 (-24.2% dari bibit $1000). Posisi SHORT PnL $+14.71 ROE +1.98% — status LAWAN-VONIS. Jarak ke TP: sisa 6.60% harga. Tonggak berikut: $1000 (perlu +31.9%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:40:21Z
-- **Pasar**: Harga 0.11113 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $759.11 (-24.1% dari bibit $1000). Posisi SHORT PnL $+15.63 ROE +2.10% — status LAWAN-VONIS. Jarak ke TP: sisa 6.48% harga. Tonggak berikut: $1000 (perlu +31.7%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:40:39Z
-- **Pasar**: Harga 0.11113 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $759.11 (-24.1% dari bibit $1000). Posisi SHORT PnL $+15.63 ROE +2.10% — status LAWAN-VONIS. Jarak ke TP: sisa 6.48% harga. Tonggak berikut: $1000 (perlu +31.7%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:40:56Z
-- **Pasar**: Harga 0.11113 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $759.11 (-24.1% dari bibit $1000). Posisi SHORT PnL $+15.63 ROE +2.10% — status LAWAN-VONIS. Jarak ke TP: sisa 6.48% harga. Tonggak berikut: $1000 (perlu +31.7%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:41:11Z
-- **Pasar**: Harga 0.11113 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $759.11 (-24.1% dari bibit $1000). Posisi SHORT PnL $+15.63 ROE +2.10% — status LAWAN-VONIS. Jarak ke TP: sisa 6.48% harga. Tonggak berikut: $1000 (perlu +31.7%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:41:27Z
-- **Pasar**: Harga 0.11006 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:41:31Z
-- **Pasar**: Harga 0.11006 (+0.19% 24j). Vonis BUY/NAIK kepastian 56. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:41:56Z
-- **Pasar**: Harga 0.11006 (-0.62% 24j). Vonis BUY/NAIK kepastian 57. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:42:13Z
-- **Pasar**: Harga 0.11006 (-0.62% 24j). Vonis BUY/NAIK kepastian 57. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:42:31Z
-- **Pasar**: Harga 0.11006 (-0.62% 24j). Vonis BUY/NAIK kepastian 57. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T13:42:47Z
-- **Pasar**: Harga 0.11006 (-0.62% 24j). Vonis BUY/NAIK kepastian 57. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $766.12 (-23.4% dari bibit $1000). Posisi SHORT PnL $+22.64 ROE +3.04% — status LAWAN-VONIS. Jarak ke TP: sisa 5.57% harga. Tonggak berikut: $1000 (perlu +30.5%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-11-30T13:43:02Z
 - **Pasar**: Harga 0.10987 (-0.62% 24j). Vonis BUY/NAIK kepastian 57. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $767.36 (-23.3% dari bibit $1000). Posisi SHORT PnL $+23.88 ROE +3.21% — status LAWAN-VONIS. Jarak ke TP: sisa 5.41% harga. Tonggak berikut: $1000 (perlu +30.3%).
@@ -300,4 +252,52 @@
 ### Penyelaman 2026-11-30T14:00:18Z
 - **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:00:29Z
+- **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:00:45Z
+- **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:01:13Z
+- **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:01:32Z
+- **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:01:50Z
+- **Pasar**: Harga 0.10825 (-2.67% 24j). Vonis BUY/NAIK kepastian 55. OI 590226 (-5.48% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.98%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $777.97 (-22.2% dari bibit $1000). Posisi SHORT PnL $+34.49 ROE +4.64% — status LAWAN-VONIS. Jarak ke TP: sisa 3.99% harga. Tonggak berikut: $1000 (perlu +28.5%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:02:08Z
+- **Pasar**: Harga 0.10879 (-2.67% 24j). Vonis BUY/NAIK kepastian 54. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.43 (-22.6% dari bibit $1000). Posisi SHORT PnL $+30.95 ROE +4.16% — status LAWAN-VONIS. Jarak ke TP: sisa 4.47% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:02:24Z
+- **Pasar**: Harga 0.10879 (-2.67% 24j). Vonis BUY/NAIK kepastian 54. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.43 (-22.6% dari bibit $1000). Posisi SHORT PnL $+30.95 ROE +4.16% — status LAWAN-VONIS. Jarak ke TP: sisa 4.47% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:02:54Z
+- **Pasar**: Harga 0.10874 (-4.17% 24j). Vonis BUY/NAIK kepastian 53. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.76 (-22.5% dari bibit $1000). Posisi SHORT PnL $+31.28 ROE +4.21% — status LAWAN-VONIS. Jarak ke TP: sisa 4.42% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:03:13Z
+- **Pasar**: Harga 0.10874 (-4.17% 24j). Vonis BUY/NAIK kepastian 53. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.76 (-22.5% dari bibit $1000). Posisi SHORT PnL $+31.28 ROE +4.21% — status LAWAN-VONIS. Jarak ke TP: sisa 4.42% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:03:30Z
+- **Pasar**: Harga 0.10874 (-4.17% 24j). Vonis BUY/NAIK kepastian 53. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.76 (-22.5% dari bibit $1000). Posisi SHORT PnL $+31.28 ROE +4.21% — status LAWAN-VONIS. Jarak ke TP: sisa 4.42% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:03:50Z
+- **Pasar**: Harga 0.10872 (-4.17% 24j). Vonis BUY/NAIK kepastian 54. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.89 (-22.5% dari bibit $1000). Posisi SHORT PnL $+31.41 ROE +4.23% — status LAWAN-VONIS. Jarak ke TP: sisa 4.41% harga. Tonggak berikut: $1000 (perlu +29.1%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T14:04:07Z
+- **Pasar**: Harga 0.10872 (-4.17% 24j). Vonis BUY/NAIK kepastian 54. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $774.89 (-22.5% dari bibit $1000). Posisi SHORT PnL $+31.41 ROE +4.23% — status LAWAN-VONIS. Jarak ke TP: sisa 4.41% harga. Tonggak berikut: $1000 (perlu +29.1%).
 - **Putusan siklus ini**: PANTAUAN-KETAT

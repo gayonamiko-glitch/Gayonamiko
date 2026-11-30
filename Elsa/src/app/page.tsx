@@ -6534,7 +6534,7 @@ function TabWallstreet() {
           <div className="rounded-lg border border-white/10 bg-black/30 p-3">
             <div className="text-[11px] text-neutral-400">volume 24j (bukti venue)</div>
             <div className="text-xl font-black text-neutral-100">{d?.volume24j ? `$${Math.round(d.volume24j).toLocaleString('en-US')}` : '—'}</div>
-            <div className="text-[10px] text-neutral-500">{d?.nCandle ?? 0} candle 1j · {d?.rentangHari ?? 0} hari digali</div>
+            <div className="text-[10px] text-neutral-500">{d?.nCandle ?? 0} candle 1j · {d?.rentangHari ?? 0} hari{d?.candleSumber ? ` · ${d.candleSumber.slice(0, 58)}` : ''}</div>
           </div>
           <div className="rounded-lg border border-rose-400/25 bg-black/30 p-3">
             <div className="text-[11px] text-neutral-400">biaya sistem / hari</div>

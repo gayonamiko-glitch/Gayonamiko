@@ -63,6 +63,27 @@ function baca<T>(f: string, gagal: string[]): T | null {
   }
 }
 
+// kline 1j fresh langsung dari Bybit (1000 candle ≈ 41 hari) — antara lain
+// menyembuhkan cache penambang yang bisa telat berhari-hari: detektor
+// pump/dump wajib melihat minggu terakhir, bukan minggu lewat.
+async function candleBybit1000(): Promise<{ data: CandleJ[]; sumber: string }> {
+  try {
+    const r = await fetch(
+      'https://api.bybit.com/v5/market/kline?category=spot&symbol=ELSAUSDT&interval=60&limit=1000',
+      { signal: AbortSignal.timeout(15000) },
+    );
+    const j = (await r.json()) as { result?: { list?: string[][] } };
+    const rows = j?.result?.list ?? [];
+    const data = rows
+      .map((a) => ({ t: Number(a[0]), o: parseFloat(a[1]), h: parseFloat(a[2]), l: parseFloat(a[3]), c: parseFloat(a[4]), v: parseFloat(a[5]) }))
+      .filter((c) => c.t > 0 && c.c > 0)
+      .sort((a, b) => a.t - b.t);
+    return { data, sumber: data.length ? `Bybit kline 1j fresh ${data.length} candle` : 'kosong' };
+  } catch {
+    return { data: [], sumber: 'Bybit kline menolak' };
+  }
+}
+
 export async function GET() {
   try {
     const gagal: string[] = [];
@@ -74,7 +95,18 @@ export async function GET() {
     const tapeRaw = baca<{ cetakan?: PrintTape[] }>(F_TAPE, gagal);
     const dindingRaw = baca<{ levels?: LevelDinding[] }>(F_DINDING, gagal);
 
-    const candles: CandleJ[] = candleRaw?.data ?? [];
+    const candlesCache: CandleJ[] = candleRaw?.data ?? [];
+
+    // gabung cache dalam (308 hari) + kline fresh (41 hari terakhir) — anti-dob by t
+    const { data: freshK, sumber: sumberK } = await candleBybit1000();
+    let candles: CandleJ[] = candlesCache;
+    let candleSumber = `cache penambang ${candlesCache.length} candle (kline venue menolak — detektor jalan dari cache)`;
+    if (freshK.length) {
+      const tF = freshK[0].t;
+      const history = candlesCache.filter((c) => c.t < tF);
+      candles = [...history, ...freshK];
+      candleSumber = `cache dalam ${history.length} + kline fresh ${freshK.length} (${sumberK}) — digabung anti-dob`;
+    }
     const wallets: DompetRingkas[] = (dompetRaw?.wallets ?? []).map((w) => ({
       alamat: w.alamat, label: w.label, jenis: w.jenis, holding: w.holding,
       pctSupply: w.pctSupply, avgBuy: w.avgBuy, uPnlPct: w.uPnlPct,
@@ -112,7 +144,7 @@ export async function GET() {
       tape: tapeRaw?.cetakan ?? [], dinding: dindingRaw?.levels ?? [],
     });
 
-    return NextResponse.json({ ...d, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
+    return NextResponse.json({ ...d, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
