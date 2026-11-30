@@ -1,24 +1,32 @@
 #!/usr/bin/env bash
-# dev.sh — GOLDEN INIT survival toolkit (wasiat pasal 5: PROCESS SURVIVAL & OOM PREVENTION)
-# Pemakaian:
-#   bash scripts/dev.sh health    -> cek tekanan resource + kesehatan app (preview)
-#   bash scripts/dev.sh backup    -> cek drift git lalu sinkron cadangan ke folder INIT/ GitHub
-#   bash scripts/dev.sh full      -> health lalu backup
-# Log persisten: logs/dev-sh.log (wasiat: Persistent Logging). Tidak pernah restart membabi buta.
+# dev.sh v2 — MESIN EKSEKUSI MANDIRI GOLDEN INIT (futaka-3: "Atur ulang dev.sh-mu. Sekarang.")
+# Bukan lagi alat kesehatan pasif — mesin yang tidak pernah menunggu:
+#   bash scripts/dev.sh health      -> cek tekanan resource + kesehatan app
+#   bash scripts/dev.sh backup      -> cek drift git lalu sinkron cadangan ke folder INIT/ GitHub
+#   bash scripts/dev.sh full        -> health lalu backup
+#   bash scripts/dev.sh buru        -> SATU pass buru: pulsa pasar + denyut dompet + kebersihan
+#                                      kode + antrean temuannya + cadangan otomatis bila drift besar
+#   bash scripts/dev.sh loop        -> ARM/ Pastikan mesin buru hidup terus di dalam sandbox
+#                                      (idempoten; siklus tiap BURU_INTERVAL detik, default 900)
+#   bash scripts/dev.sh stop-loop   -> hentikan mesin buru
+# Mesin buru di-arm ulang OTOMATIS oleh .zscripts/watchdog.sh setiap detak penjaga —
+# satu mati, lain langsung bertindak (futaka-2 hukum 4).
+# Log persisten: logs/dev-sh.log + logs/buru.log. Tidak pernah restart membabi buta.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-mkdir -p logs
+mkdir -p logs db/init/buru
 TS="$(date '+%Y-%m-%d %H:%M:%S %z')"
 PREVIEW_URL="${PREVIEW_URL:-https://preview-chat-161b1608-3fad-4027-b920-475ffa33105e.space-z.ai/}"
 LOG="logs/dev-sh.log"
+BURU_LOG="logs/buru.log"
+LOOP_PIDFP="logs/buru-loop.pid"
 
-log() { echo "[$TS] $*" | tee -a "$LOG"; }
+log() { echo "[$TS] $*"; }
 
 # --- Adaptive optimization: jika RAM mepet, turunkan beban pekerjaan nonprioritas (jangan korbkan data) ---
 ram_free_mb() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo 2>/dev/null || echo "-1"; }
 ram_free="$(ram_free_mb)"
-
 mode="full"
 if [ "$ram_free" -ge 0 ] && [ "$ram_free" -lt 200 ]; then
   mode="lean"   # tekanan sumber daya: hanya pemeriksaan inti
@@ -27,35 +35,125 @@ fi
 
 # --- Health: proyek & app ---
 health() {
-  # Memory leak watch: proses node terbesar + uptime
   if [ "$mode" = "full" ]; then
     ps -eo pid,etime,rss,comm --sort=-rss 2>/dev/null | head -6 >> "$LOG" || true
   fi
-  # App hidup? (HTTP 404 vs 200 dibedakan — wasiat 7C: jangan restart buta, bedakan sebab)
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$PREVIEW_URL" 2>/dev/null || echo 000)"
   case "$code" in
     200) log "OK app hidup: $PREVIEW_URL -> 200" ;;
     000) log "FAIL app tak terjangkau (koneksi/timeout) — diagnosis: lingkungan runtime mungkin diganti; cek sandbox" ;;
     *)   log "WARN app jawab HTTP $code — bedakan: resource hilang vs layanan belum aktif vs URL salah" ;;
   esac
-  # Data state masih ada? (penyimpanan persisten sandbox)
-  for f in db/init/dompet.json db/init/ujian/hasil_terakhir.json db/init/upgrade/neuron.json; do
+  for f in db/init/dompet.json db/init/ujian/hasil_terakhir.json db/init/upgrade/neuron.json db/init/futaka/progres.json; do
     [ -f "$f" ] || log "WARN state hilang: $f — pulihkan dari cadangan GitHub folder INIT/"
   done
 }
 
 # --- Backup: sinkron cadangan (wasiat 8: simpan cadangan sebelum menghapus/mengganti) ---
 backup() {
-  # drift check
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   log "INFO drift lokal: $drift file"
   bash scripts/github-update.sh "dev.sh auto-backup: sinkron cadangan folder INIT/ (drift $drift)" 2>&1 | tail -3 >> "$LOG"
+}
+
+# --- BURU: satu pass eksekusi mandiri (futaka-3: selesai satu, langsung yang berikutnya) ---
+buru_antri() { # tulis temuan ke antrean buru (dedupe) — dibaca siklus agent berikutnya
+  BURU_TUGAS="$1" bun -e '
+    const fs = require("fs"); const path = require("path");
+    const fp = "/home/z/my-project/db/init/buru/antrian.json";
+    let a = []; try { a = JSON.parse(fs.readFileSync(fp, "utf8")); } catch {}
+    const t = process.env.BURU_TUGAS || "";
+    if (t && !a.includes(t)) a.push(t);
+    fs.mkdirSync(path.dirname(fp), { recursive: true });
+    fs.writeFileSync(fp, JSON.stringify(a, null, 2));
+ ' >/dev/null 2>&1 || true
+}
+
+buru() {
+  if [ "$mode" = "lean" ]; then
+    log "BURU ditunda (lean): tekanan memori ${ram_free}MB — pekerjaan nonprioritas menunggu saat lebih lega"
+    return 0
+  fi
+  log "BURU mulai (ram_free=${ram_free}MB)"
+  # 1) pulsa pasar + denyut dompet (data nyata, lewat lapisan lawan-limit)
+  if command -v bun >/dev/null 2>&1; then
+    bun scripts/buru-pasar.ts >> "$BURU_LOG" 2>&1 \
+      && log "  pulsa pasar + dompet: tercatat di db/init/buru/" \
+      || { log "  WARN buru-pasar gagal — ditulis ke antrean"; buru_antri "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"; }
+  fi
+  # 2) kebersihan kode: kesalahan ditemukan sendiri -> antrean buru
+  if lint="$(bunx eslint src 2>&1)"; then
+    log "  eslint src: bersih"
+  else
+    log "  eslint src: TEMUAN — masuk antrean buru"
+    echo "$lint" | head -20 >> "$BURU_LOG"
+    buru_antri "eslint src menemukan pelanggaran (bukti di logs/buru.log) — perbaiki di siklus agent berikutnya"
+  fi
+  # 3) drift besar + belum dibackup 1 jam terakhir -> cadangan otomatis
+  drift="$(git status --porcelain 2>/dev/null | wc -l)"
+  now_ep="$(date +%s)"
+  last_ep=0
+  [ -f logs/buru-last-backup ] && last_ep="$(cat logs/buru-last-backup 2>/dev/null || echo 0)"
+  if [ "$drift" -ge 40 ] && [ $((now_ep - last_ep)) -ge 3600 ]; then
+    log "  drift $drift >= 40 — cadangan otomatis (jeda >= 1 jam)"
+    echo "$now_ep" > logs/buru-last-backup
+    bash scripts/github-update.sh "buru-loop: cadangan otomatis drift $drift" 2>&1 | tail -2 >> "$BURU_LOG" || true
+  else
+    log "  drift: $drift (ambang cadangan otomatis: 40 / jeda 1 jam)"
+  fi
+  log "BURU selesai"
+}
+
+# --- LOOP: mesin buru hidup terus di dalam sandbox (futaka-3: tidak ada menunggu) ---
+loop_child() {
+  local interval="$1"
+  # kunci anti-ganda: hanya satu mesin buru boleh hidup
+  exec 9>"logs/buru-loop.lock"
+  if ! flock -n 9; then
+    log "loop-child lain sudah berjalan — keluar (anti mesin ganda)"
+    exit 0
+  fi
+  while true; do
+    buru
+    sleep "$interval"
+  done
+}
+
+loop() { # arm ulang mesin buru (idempoten — aman dipanggil berkali-kali)
+  local p=""
+  if [ -f "$LOOP_PIDFP" ]; then
+    p="$(cat "$LOOP_PIDFP" 2>/dev/null || echo "")"
+    if [ -n "$p" ] && [ -d "/proc/$p" ] && tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -q "dev.sh loop-child"; then
+      log "mesin buru sudah hidup (pid $p)"
+      return 0
+    fi
+  fi
+  local interval="${BURU_INTERVAL:-900}"
+  nohup bash "$0" loop-child "$interval" >> "$BURU_LOG" 2>&1 &
+  local npid=$!
+  echo "$npid" > "$LOOP_PIDFP"
+  log "MESIN BURU dinyalakan (pid $npid, siklus ${interval}s) — futaka-3: selesai satu siklus, langsung siklus berikutnya"
+}
+
+stop_loop() {
+  local p=""
+  [ -f "$LOOP_PIDFP" ] && p="$(cat "$LOOP_PIDFP" 2>/dev/null || echo "")"
+  if [ -n "$p" ] && [ -d "/proc/$p" ]; then
+    kill "$p" 2>/dev/null || true
+    log "mesin buru dihentikan (pid $p)"
+  else
+    log "mesin buru memang tidak hidup"
+  fi
+  rm -f "$LOOP_PIDFP"
 }
 
 case "${1:-full}" in
   health) health ;;
   backup) backup ;;
   full)   health; backup ;;
-  *) echo "Pemakaian: bash scripts/dev.sh {health|backup|full}"; exit 1 ;;
+  buru)   buru ;;
+  loop)   loop ;;
+  loop-child) loop_child "${2:-900}" ;;
+  stop-loop) stop_loop ;;
+  *) echo "Pemakaian: bash scripts/dev.sh {health|backup|full|buru|loop|stop-loop}"; exit 1 ;;
 esac
-log "dev.sh selesai (mode=$mode, ram_free=${ram_free}MB)"
