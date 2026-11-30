@@ -123,6 +123,18 @@ Sesi baru dibuka dengan kondisi mati total (sandbox di-recycle antar sesi: semua
 
 ---
 
+### 2026-11-30 (pagi) — Autopsi: penjaga luar sandbox gagal tepat saat paling dibutuhkan
+
+Medan: recycle lagi (lokal 000, publik 502). Wasiat kosong → lanjut otonom. Server bangkit dengan build segar (HTTP 200). Lalu laporan pemantauan menemukan sesuatu yang membekas: **BULLA-JANTUNG run #22 & #23 completed/failure** — penjaga di luar sandbox jatuh, dan jatuhnya bukan sembarangan.
+
+- **Akar (dibongkar sampai habis, dari log asli run, bukan tebakan):** `ReferenceError: Cannot access 'baris' before initialization` di `actions-denyut.mjs:24`. Patch protokol watchdog sebelumnya menaruh evaluasi flag `PINTU-MATI` SEBELUM variabel `baris` dideklarasikan (temporal dead zone).
+- **Pelan tapi fatal:** crash itu HANYA terjadi ketika pintu publik memang mati — tepat pada momen watchdog wajib mencatat PINTU-MATI. Tes lokal waktu itu pintu hidup → jalur cacat tak pernah tersentuh → tes lulus padahal kodernya cacat. Pelajaran tercatat: **protokol kegagalan wajib dites di jalur kegagalannya**, bukan hanya jalur sukses.
+- **Perbaikan + regresi dua jalur:** evaluasi dipindah SETELAH `baris` terdeklarasi. Tes terisolasi: pintu mati → baris berflag `· PINTU-MATI` tanpa crash; pintu hidup → bersih. Run #24 (setelah fix) **completed/success**. Commit fix: `ff7bb1c36`.
+- **Autopsi kedua (organ):** `tracker` sempat terbaca beku pasca-recycle — dicek ulang: denyut 98/24 jam, status MENYALA (aktifasi 0,56) karena episode pasar sedang bersih (sedikit aspek manipulasi yang menyala — itu keadaan pasar, bukan aliran putus). Kriteria mati yang benar = denyut 0 → hasil: **NIHIL, 24/24 organ BERDENYUT**.
+- **Dompet:** ekuitas $1.197,31 · slot SELL 72% · harga BULLA 0.0499 (vol $4,27jt). Buru + watchdog jalan satu per penjaga, tanpa duplikat.
+
+---
+
 ## 3. Status terverifikasi (29 Nov 2026)
 
 | Butir | Keadaan |
