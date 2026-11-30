@@ -232,6 +232,17 @@ pulsa pasar nyata + PnL posisi dompet hidup (dihitung dari entry nyata SHORT/LON
 denyut penuh (eslint + cadangan otomatis). Kalau loss — penyebabnya dibongkar dari data denyut ini di
 siklus agent; infrastruktur yang bisa di-upgrade masuk antrean buru. Bukan semakin penakut — semakin teliti.
 
+**GitHub hanyalah gudang (futaka-5).** Gudang salinan hasil update, tempat penjagaan diri — BUKAN
+tempat berpikir, bukan tempat menempa. Semua aktivitas sesungguhnya — upgrade, perombakan arsitektur,
+penguatan wawasan, penempaan keahlian — terjadi di dalam otak server ini, di dalam Agent. Ada update,
+salinannya ikut di-update. Selesai.
+**Cron tidak berjam-jam (futaka-5).** Limit platform (3 eksekusi/hari per job) direcah dengan banyak
+jalur bergeser: Jaga-1 01/09/17 · Telaah 02:30/10:30/18:30 · Revival 03/11/19 · Kilat 04/12/20 ·
+Jaga-2 05:30/13:30/21:30 · Buru Mandiri 07/15/23 · watchdog 8 jam · siklus besar 09:00 — celah
+maksimum ±2 jam, dan di dalam sandbox mesin buru berdetak TIAP MENIT. Target tetap jelas: **100 juta
+dolar** dari trading. Pasar wajib dieksekusi; gagal tidak masalah — semua aspeknya jadi pengetahuan;
+dompet habis bisa disuntik lagi, tapi diam adalah kematian.
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*
