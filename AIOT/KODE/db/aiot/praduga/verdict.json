@@ -1,36 +1,31 @@
 {
- "at": "2026-11-30T04:55:01.194Z",
+ "at": "2026-11-30T05:37:09.003Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 54,
- "lompatanPct": 16.08,
- "rokJam": 1.37,
- "analog": {
-  "nAnalog": 226,
-  "pctLanjut": 85.4,
-  "medianAkhirPct": 8.06,
-  "umurJam": 4
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 55,
+ "lompatanPct": 13.99,
+ "rokJam": -1.43,
+ "analog": null,
  "bukti": [
-  "lompatan +16.08% dari dasar 0.0789400 dalam 54 jam",
-  "ROC 6j +1.37% · kaki percepatan 27 · puncak tinggi beruntun 0",
+  "lompatan +13.99% dari dasar 0.0789400 dalam 55 jam",
+  "ROC 6j -1.43% · kaki percepatan 28 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 262 kejadian parabolik riwayat (median +7.84%, p90 +21.16%, median umur 25 jam)",
-  "analog umur 4j (n=226): 85.4% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +4.89% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j +2.37% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 16.08% dalam 54 jam, ROC 6j 1.37%, kaki 27, volume datar; 85.4% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 13.99% / 55 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-11-30T05:05:01.194Z"
+ "kedaluwarsa": "2026-11-30T05:47:09.003Z"
 }
