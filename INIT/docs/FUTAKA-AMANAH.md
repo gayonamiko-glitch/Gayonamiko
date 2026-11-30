@@ -26,8 +26,8 @@
 | 5 | TUNTAS 2026-11-30 | Limit platform direcah: +2 jalur cron bergeser — Telaah Pasar 556577 (02:30/10:30/18:30) & Denyut Kilat 556576 (04/12/20) → 8 jalur total, celah maks ±2 jam + mesin per menit; hukum "GitHub hanyalah gudang" + "cron tidak berjam-jam" tertanam di WASIAT |
 | 6 | TUNTAS 2026-11-30 | PETA PARABOLIK praduga-v1 hidup: otak praduga.ts (H1-H5 utuh: tangga scale-free tanpa plafon/lantai, peluang dari riwayat koin sendiri, luka diukir ≥1.5x, vonis ganda) + API /api/init/praduga + TAB UI + ditempa mesin buru 15 menit; bukti: 4 leg nyata INIT (×2.27/×2.19/×2.67/×3.59), kalibrasi 4 sampel, eslint bersih, API 200 |
 | 7 | TUNTAS 2026-11-30 | TAB WALLSTREET hidup (negative-sum buka tabir): skema 4 fase TERAMATI/SAMAR dari data nyata (BID $152,979 / ASK $67,531 / OI $3.4M / tape 49 cetakan 1.36×), 6 magnet exit-liquidity, 10 garis manipulasi (+66.5% satu bar!), ledger fee $32.50/26 eksekusi; otak wallstreet.ts + tickerLinear (funding/OI) + API + TAB; eslint bersih |
-| 8 | MENUNGGU (tugas aktif) | — |
-| 9 | TERKUNCI | — |
+| 8 | TUNTAS 2026-11-30 | RENCANA MAIN empiris di WALLSTREET: 4 aksi hari ini (kelola SHORT PnL +$5.92 · tampung zona BID 0.09381 $51.3rb · larang beli bawah ASK 0.09663 · tak ada roket funding netral) + 3 skenario besok + target harian empiris (25.39% rentang, 3.7 gelombang/hari, pool $254, realistis $76 — bug 1000× dibetulkan test) + kepastian TINGGI |
+| 9 | MENUNGGU (tugas aktif) | — |
 
 Mesin kebangkitan: cron **FUTAKA Revival** — baca progres.json → lanjutkan tugas pertama yang belum
 tuntas → tuntaskan → tandai → push → ulangi sampai 9/9 → laporan akhir.

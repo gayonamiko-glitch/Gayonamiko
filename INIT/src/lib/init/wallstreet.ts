@@ -20,6 +20,13 @@ import * as path from 'path';
 const DB_DIR = process.env.INIT_DB_DIR ?? '/home/z/my-project/db';
 
 export type FaseSkema = { fase: string; status: 'TERAMATI' | 'SAMAR' | 'BELUM TERAMATI'; bukti: string[] };
+export type Aksi = { aksi: string; dasar: string; pemicu: string; target: string; jagaRugi: string };
+export type Rencana = {
+  hariIni: Aksi[];
+  besok: Aksi[];
+  targetHarian: { rentangHarianPct: number | null; gelombangPerHari: number | null; poolProfitUsd: number | null; targetRealistisUsd: number | null; catatan: string };
+  kepastian: { tingkat: 'TINGGI' | 'SEDANG' | 'MENUNGGU'; dasan: string };
+};
 export type Wallstreet = {
   koin: string; dibuat: string; hargaKini: number; sumber: string;
   sistem: { nama: string; penjelasan: string };
@@ -32,15 +39,18 @@ export type Wallstreet = {
   ledger: { jumlahTrade: number; totalFee: number; rataDampakPct: number | null; catatan: string };
   scoreboard: { smart: string; dumb: string; catatan: string };
   konspirasi: { aspek: string; bukti: string }[];
+  rencana: Rencana;
 };
 
 function bacaJson<T>(fp: string): T | null {
   try { return JSON.parse(fs.readFileSync(fp, 'utf8')) as T; } catch { return null; }
 }
+const fmtUangS = (v: number): string => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}rb` : `$${v.toFixed(0)}`);
 
 export async function hitungWallstreet(): Promise<Wallstreet> {
-  const [c, tick, lin] = await Promise.all([
+  const [c, c4, tick, lin] = await Promise.all([
     getCandles(SIMBOL, 'D', 200),
+    getCandles(SIMBOL, '240', 200),
     ticker24h(SIMBOL),
     tickerLinear(SIMBOL),
   ]);
@@ -171,6 +181,104 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
     { aspek: 'Struktur pasar yang menguntungkan profesional', bukti: `ledger dompet sendiri: ${nTrade} eksekusi, fee total $${totalFee.toFixed(2)}${rataDampak === null ? '' : ` · dampak pasar rata-rata ${rataDampak.toFixed(2)}%`} — fee + spread + slippage membuat sistem NEGATIVE-SUM: uang lenyap ke sistem setiap trade` },
   ];
 
+  // ---- rencana main: dari informasi menjadi AKSI (futaka-8) — empiris, bukan tembakan ----
+  const d = bacaJson<{ posisi?: { arah?: string; entryVwap?: number; qty?: number; target?: number; stop?: number } | null }>(
+    path.join(DB_DIR, 'init/dompet.json'),
+  );
+  const pos = d?.posisi ?? null;
+  const magnetAtas = exitLiquidity.filter((m) => m.jarakPct > 0).sort((a, b) => a.jarakPct - b.jarakPct);
+  const magnetBawah = exitLiquidity.filter((m) => m.jarakPct < 0).sort((a, b) => b.jarakPct - a.jarakPct);
+  const bidUtama = bidTop[0] ?? null;
+  const askUtama = askTop[0] ?? null;
+  const hariIni: Aksi[] = [];
+  if (pos && pos.entryVwap && pos.qty) {
+    const arahPos = (pos.arah ?? '').toUpperCase();
+    const pnl = arahPos === 'SHORT' ? (pos.entryVwap - hargaKini) * pos.qty : (hargaKini - pos.entryVwap) * pos.qty;
+    hariIni.push({
+      aksi: `KELOLA POSISI HIDUP ${arahPos} (entry ${pos.entryVwap} · PnL ${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}) — ikuti jantung dompet, jangan panik manual`,
+      dasar: `posisi dibuka mesin dengan keyakinan & target nyata (target ${pos.target ?? '—'} / stop ${pos.stop ?? '—'}) — ada di buku dompet, bukan karangan`,
+      pemicu: `harga menyentuh target → panen; struktur rusak → mesin mengeksekusi stop`,
+      target: `${pos.target ?? '—'}`,
+      jagaRugi: `${pos.stop ?? '—'} — di luar itu biarkan mesin bekerja, di dalam itu jangan ganggu`,
+    });
+  }
+  if (bidUtama) {
+    hariIni.push({
+      aksi: `IKUT MENAMPUNG di zona dinding BID ${bidUtama.harga} (dinding ${fmtUangS(bidUtama.usd)}) — beli sebelah mereka, bukan mendahului mereka`,
+      dasar: `dinding senyap BID total $${bidUsd.toFixed(0)} di bawah harga — posisi nyata yang sedang berdiri (wallstreet = bukan praduga: mereka benar-benar ada di situ)`,
+      pemicu: `harga ditarik ke zona dinding & tape tetap menunjukkan taker jual tertampung (rasio jual tak meledak >2×)`,
+      target: `rebound pertama ke ${magnetAtas[0] ? magnetAtas[0].harga : askUtama ? askUtama.harga : 'magnet atas terdekat'} — panen sebagian di magnet`,
+      jagaRugi: `close harian menembus dinding (< ${bidUtama.harga}) = dinding kikis — keluar tanpa bantah pasar`,
+    });
+  }
+  if (magnetAtas.length) {
+    hariIni.push({
+      aksi: `AMBIL PROFIT di magnet ${magnetAtas[0].jenis} ${magnetAtas[0].harga} (+${magnetAtas[0].jarakPct}%) — mesin likuidasi MENARIK harga ke magnet; ikut tarikannya, bukan menebak arah`,
+      dasar: `magnet likuidasi adalah tempat posisi terpaksa menutup (beli paksa) — tarikan ini empiris: peta lintasan aktif, ${magnetDekat} magnet dalam jangkauan 8%`,
+      pemicu: `harga bergerak mendekati magnet (sisa ≤1%) dengan volume naik`,
+      target: `${magnetAtas[0].harga} — panen sebagian, sisanya ikut tangga berikutnya (${magnetAtas[1] ? magnetAtas[1].harga : 'menunggu magnet baru'})`,
+      jagaRugi: `tarikan gagal & harga mundur melewati ${magnetAtas[0].harga} −5% → magnet menua: keluar`,
+    });
+  }
+  if (askUtama) {
+    hariIni.push({
+      aksi: `JANGAN BELI di bawah dinding ASK ${askUtama.harga} ($${askUsd.toFixed(0)}) — itu tembok keluar mereka (fase distribusi ${skema[3].status.toLowerCase()})`,
+      dasar: `fase 4 TERAMATI/SAMAR: pihak besar menjual ke permintaan ritel di bawah tembok — membeli di situ = jadi exit liquidity`,
+      pemicu: `beli hanya jika dinding kikis terkikis habis atau tembus dengan volume — berarti mereka sudah keluar`,
+      target: `setelah tembus: ruang naik terbuka sampai dinding berikutnya`,
+      jagaRugi: `membeli lalu harga ditolak dinding dua kali → keluar; dua penolakan = hukum`,
+    });
+  }
+  if (fundingPct !== null && Math.abs(fundingPct) <= 0.01) {
+    hariIni.push({
+      aksi: `JANGAN HARAPKAN ROKET dari squeeze — funding netral (${fundingPct.toFixed(4)}%) tak berbahan bakar`,
+      dasar: `squeeze butuh retail long ramai membayar mahal; sekarang leverage seimbang (OI $${oiUsd ? (oiUsd / 1000).toFixed(0) + 'rb' : '—'})`,
+      pemicu: `funding flip > +0.03% → baru skenario squeeze hidup`,
+      target: `untung hari ini dari tarikan magnet & zonasi dinding, bukan dari roket`,
+      jagaRugi: `jangan overleverage menunggu roket yang tak datang`,
+    });
+  }
+  const besok: Aksi[] = [
+    {
+      aksi: bidUtama ? `SKENARIO A — dinding BID ${bidUtama.harga} masih berdiri besok: akumulasi lanjut; tahan ikut menampung, target magnet atas berurutan` : 'SKENARIO A — dinding belum terbaca: tunggu dinding baru terbentuk sebelum ikut menampung',
+      dasar: `dinding yang bertahan hari-hari = posisi mereka nyata dan dijaga — ikut berdiri di sisi yang dijaga`,
+      pemicu: `denyut mesin buru per 15 menit menarik ulang dinding — rencana ini otomatis diperbarui`,
+      target: `magnet atas berikutnya ${magnetAtas[1] ? magnetAtas[1].harga : 'saat magnet baru lahir'}`,
+      jagaRugi: `dinding kikis habis → skenario A mati, lompat ke skenario B`,
+    },
+    {
+      aksi: `SKENARIO B — dinding kikis / harga close di bawah ${bidUtama ? bidUtama.harga : 'zona bawah'}: akumulasi gagal, flip bias ikut jual`,
+      dasar: `dinding tembus = mereka keluar lebih dulu — retail yang menampung di atasnya jadi exit liquidity`,
+      pemicu: `close 4 jam di bawah dinding`,
+      target: `magnet bawah ${magnetBawah[0] ? magnetBawah[0].harga : 'portal-waktu terdekat'} (${magnetBawah[0] ? magnetBawah[0].jarakPct + '%' : '—'})`,
+      jagaRugi: `rebound kuat kembali ke atas dinding → bias salah, keluar`,
+    },
+    {
+      aksi: `SKENARIO C — funding flip > +0.03% (retail long ramai): peluang distribusi besar — ${askUtama ? `target tolakan di dinding ASK ${askUtama.harga}` : 'target dinding atas berikutnya'}`,
+      dasar: `funding mahal + harga tinggi = kombinasi klasik sebelum mereka menjual ke kerumunan`,
+      pemicu: `funding harian melewati +0.03% & rasio taker beli >1.5×`,
+      target: `dinding ASK atas; panen bertahap`,
+      jagaRugi: `funding turun kembali ke ≤0.01% tanpa harga turun → narasi berubah, keluar`,
+    },
+  ];
+  // target harian: berapa gelombang & berapa untung — dari riwayat koin sendiri (empiris)
+  const rentang14 = c.slice(-14).map((x) => ((x.h - x.l) / x.c) * 100);
+  const rentangHarianPct = rentang14.length ? rentang14.reduce((a, b) => a + b, 0) / rentang14.length : null;
+  const hari4 = c4.length * 4 / 24;
+  const gelombang = c4.filter((x, i) => i > 0 && Math.abs(x.c / x.o - 1) >= 0.02).length / Math.max(1, hari4);
+  const pool = rentangHarianPct ? (1000 * rentangHarianPct) / 100 : null; // gerak kotor rentang harian pada modal $1000
+  const targetHarian = {
+    rentangHarianPct: rentangHarianPct === null ? null : Number(rentangHarianPct.toFixed(2)),
+    gelombangPerHari: Number(gelombang.toFixed(1)),
+    poolProfitUsd: pool === null ? null : Number(pool.toFixed(0)),
+    targetRealistisUsd: pool === null ? null : Number((pool * 0.3).toFixed(0)),
+    catatan: `riwayat 14 hari: rata-rata rentang harian ${rentangHarianPct === null ? '—' : rentangHarianPct.toFixed(2) + '%'} · ${gelombang.toFixed(1)} gelombang ≥2% per hari (bar 4-jam, ${hari4.toFixed(0)} hari) · pool kotor pada modal $1000 = rentang × modal = $${pool === null ? '—' : pool.toFixed(0)}/hari — menangkap 30% rentang (standar disiplin) = target realistis $${pool === null ? '—' : (pool * 0.3).toFixed(0)}/hari; lebih dari itu = keserakahan yang membayar fee`,
+  };
+  const kepastian = {
+    tingkat: (lvl.length > 0 && nCetakan > 5 && fundingPct !== null && exitLiquidity.length > 0 ? 'TINGGI' : lvl.length > 0 || nCetakan > 0 ? 'SEDANG' : 'MENUNGGU') as 'TINGGI' | 'SEDANG' | 'MENUNGGU',
+    dasan: `berbeda dari peta parabolik (praduga): wallstreet membaca posisi NYATA yang sedang berdiri — dinding $${(askUsd + bidUsd).toFixed(0)}, tape ${nCetakan} cetakan, funding, magnet ${exitLiquidity.length} — semua sudah terjadi, bukan tebakan; tetap: pasar bisa menipu dan dinding bisa jadi jebakan — jaga rugi setiap aksi wajib`,
+  };
+
   return {
     koin: SIMBOL, dibuat: new Date().toISOString(), hargaKini,
     sumber: 'tape paus + dinding senyap + lintasan magnet + candle harian Bybit + ledger dompet — semua nyata',
@@ -191,5 +299,6 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
       catatan: 'smart money menyusun dulu, bicara kemudian, keluar lebih dulu — dumb money mendengar, masuk akhir, stuck di harga tinggi',
     },
     konspirasi,
+    rencana: { hariIni, besok, targetHarian, kepastian },
   };
 }

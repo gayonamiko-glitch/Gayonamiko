@@ -5746,6 +5746,7 @@ type WallstreetData = {
   ledger: { jumlahTrade: number; totalFee: number; rataDampakPct: number | null; catatan: string };
   scoreboard: { smart: string; dumb: string; catatan: string };
   konspirasi: { aspek: string; bukti: string }[];
+  rencana: { hariIni: { aksi: string; dasar: string; pemicu: string; target: string; jagaRugi: string }[]; besok: { aksi: string; dasar: string; pemicu: string; target: string; jagaRugi: string }[]; targetHarian: { rentangHarianPct: number | null; gelombangPerHari: number | null; poolProfitUsd: number | null; targetRealistisUsd: number | null; catatan: string }; kepastian: { tingkat: string; dasan: string } };
 };
 const fmtUang = (v: number): string => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}rb` : `$${v.toFixed(0)}`);
 function TabWallstreet() {
@@ -5797,6 +5798,57 @@ function TabWallstreet() {
           ))}
         </div>
       </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-emerald-300">rencana main hari ini — empiris, bukan tembakan (futaka-8)</JudulKecil>
+        <p className="mt-1 text-[11px] text-neutral-400">kepastian: <b className={d.rencana.kepastian.tingkat === 'TINGGI' ? 'text-emerald-400' : 'text-amber-300'}>{d.rencana.kepastian.tingkat}</b> — {d.rencana.kepastian.dasan}</p>
+        <div className="mt-2 space-y-2">
+          {d.rencana.hariIni.map((a, i) => (
+            <div key={i} className="rounded-md border border-emerald-500/20 bg-emerald-500/[0.05] p-2">
+              <div className="text-[12px] font-bold text-emerald-200">{i + 1}. {a.aksi}</div>
+              <div className="mt-1 text-[11px] text-neutral-400"><b className="text-neutral-300">dasar:</b> {a.dasar}</div>
+              <div className="text-[11px] text-neutral-400"><b className="text-neutral-300">pemicu:</b> {a.pemicu} · <b className="text-neutral-300">target:</b> {a.target} · <b className="text-rose-300">jaga rugi:</b> {a.jagaRugi}</div>
+            </div>
+          ))}
+          {d.rencana.hariIni.length === 0 && <p className="text-sm text-neutral-400">belum ada aksi yang berdiri di atas bukti — menunggu data dinding/tape/magnet.</p>}
+        </div>
+      </Kartu>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-amber-300">besok — cabang skenario (otomatis diperbarui mesin)</JudulKecil>
+          <div className="mt-2 space-y-2">
+            {d.rencana.besok.map((a, i) => (
+              <div key={i} className="rounded-md border border-white/10 bg-black/30 p-2">
+                <div className="text-[12px] font-semibold text-neutral-200">{a.aksi}</div>
+                <div className="mt-1 text-[11px] text-neutral-400">pemicu: {a.pemicu} · target: {a.target} · <span className="text-rose-300">jaga rugi: {a.jagaRugi}</span></div>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-amber-300">target harian — berapa kali & berapa untung sebenarnya</JudulKecil>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">rentang harian (14h)</div>
+              <div className="text-xl font-black">{d.rencana.targetHarian.rentangHarianPct ?? '—'}%</div>
+            </div>
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">gelombang ≥2% / hari</div>
+              <div className="text-xl font-black">{d.rencana.targetHarian.gelombangPerHari ?? '—'}</div>
+            </div>
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">pool harian ($1000)</div>
+              <div className="text-xl font-black text-amber-300">${d.rencana.targetHarian.poolProfitUsd ?? '—'}</div>
+            </div>
+            <div className="rounded-md border border-emerald-500/30 bg-emerald-500/[0.07] p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">target realistis</div>
+              <div className="text-xl font-black text-emerald-400">${d.rencana.targetHarian.targetRealistisUsd ?? '—'}</div>
+            </div>
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-500">{d.rencana.targetHarian.catatan}</p>
+        </Kartu>
+      </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         <Kartu>

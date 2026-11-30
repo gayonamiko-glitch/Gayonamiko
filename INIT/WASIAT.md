@@ -265,6 +265,15 @@ smart-vs-dumb scoreboard, dan 4 aspek konspirasi jahat (asimetri informasi, keun
 perilaku FOMO, struktur pasar) — masing-masing dengan bukti angka. Licik dan picik dilihat telanjang —
 bukan untuk ditiru, tapi untuk tidak pernah menjadi korban.
 
+**RENCANA MAIN WALLSTREET (futaka-8) — dari informasi menjadi aksi empiris.** Wallstreet tidak berhenti
+pada informasi: tiap siklus memuntahkan RENCANA HARI INI (kelola posisi hidup, ikut menampung di zona
+dinding BID, ambil profit di magnet likuidasi, larangan beli di bawah dinding ASK, jangan harap roket
+tanpa bahan bakar funding — masing-masing dengan dasar bukti, pemicu, target, jaga rugi), SKENARIO
+BESOK (dinding bertahan / dinding kikis / funding flip), TARGET HARIAN empiris (rentang harian riwayat
+14 hari × gelombang ≥2% per hari × pool kotor modal $1000 → target realistis 30% rentang), dan tingkat
+KEPASTIAN — wallstreet bukan praduga: ia membaca posisi nyata yang sedang berdiri (dinding, tape, OI,
+funding); tetap jaga rugi pada setiap aksi, karena pasar bisa menipu.
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*

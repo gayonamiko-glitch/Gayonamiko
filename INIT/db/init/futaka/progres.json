@@ -19,8 +19,8 @@
     "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
     "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
   ],
-  "tugas_selesai": [1, 2, 3, 4, 5, 6, 7],
-  "tugas_aktif": 8,
+  "tugas_selesai": [1, 2, 3, 4, 5, 6, 7, 8],
+  "tugas_aktif": 9,
   "status": "BERJALAN",
   "catatan_per_tugas": [
     {
@@ -71,6 +71,13 @@
       "isi": "TAB WALLSTREET — buka tabir: sistem zero-sum/negative-sum, skema 4 fase wealth transfer (akumulasi institusi → narasi → retail masuk → exit/distribusi), smart vs dumb money, retail sebagai exit liquidity, garis manipulasi (pump-dump window), ledger biaya, 4 aspek konspirasi jahat",
       "waktu_selesai": "2026-11-30",
       "bukti": "otak src/lib/init/wallstreet.ts + API /api/init/wallstreet + TAB 'WALLSTREET' di UI + tickerLinear baru di bybit.ts (funding+OI); bukti hidup nyata: BID dinding $152,979 / ASK $67,531 (48 level), tape 49 cetakan beli $25,383 vs jual $18,693 (1.36x), funding 0.0050% + OI $3.4M (skala 3400x dompet), 6 magnet likuidasi, 10 garis manipulasi (11-26 +66.5% satu bar!, 11-27 -38.5%, klimaks volume 5.6x), ledger 26 eksekusi fee $32.50 dampak 0.22%; eslint bersih"
+    },
+    {
+      "tugas": 8,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-8.html",
+      "isi": "Wallstreet harus CANGGIH: dari informasi → RENCANA MAIN empiris (bukan tembakan): main hari ini gmn, manfaat besok gmn, target harian berapa kali & berapa untung sebenarnya, kita ikut masuk ambil untung — wallstreet bukan praduga karena menggali informasi nyata",
+      "waktu_selesai": "2026-11-30",
+      "bukti": "lapisan rencana di wallstreet.ts + TAB: 4 AKSI HARI INI empiris (kelola SHORT hidup PnL +$5.92 dengan target/stop nyata; ikut menampung zona BID 0.09381 dinding $51.3rb; LARANG beli di bawah ASK 0.09663 $70rb; jangan harap roket funding netral) — masing2 dengan dasar/pemicu/target/jagaRugi; 3 SKENARIO BESOK (dinding bertahan/kikis/funding flip); TARGET HARIAN empiris: rentang 25.39% (14 hari) × 3.7 gelombang ≥2%/hari → pool kotor $254 → target realistis $76/hari (bug 1000x ditemukan test & dibetulkan); kepastian TINGGI (4 sumber lengkap: dinding+tape+funding+magnet); eslint bersih, homepage 200"
     }
   ]
 }
