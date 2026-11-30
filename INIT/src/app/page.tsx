@@ -175,6 +175,7 @@ const TABS = [
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'praduga', label: 'Peta Parabolik' },
+  { id: 'wallstreet', label: 'WALLSTREET' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -687,6 +688,9 @@ export default function HalamanArena() {
 
               {/* ============ TAB: PETA PARABOLIK (praduga-v1, futaka-6) ============ */}
               {tab === 'praduga' && <TabPraduga />}
+
+              {/* ============ TAB: WALLSTREET (futaka-7 — buka tabir) ============ */}
+              {tab === 'wallstreet' && <TabWallstreet />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -5724,6 +5728,157 @@ function TabPraduga() {
           </table>
         </div>
       </Kartu>
+    </div>
+  );
+}
+
+// ============ TAB: WALLSTREET (futaka-7 — buka tabir negative-sum) ============
+type FaseWs = { fase: string; status: string; bukti: string[] };
+type WallstreetData = {
+  koin: string; dibuat: string; hargaKini: number; sumber: string;
+  sistem: { nama: string; penjelasan: string };
+  skema: FaseWs[];
+  aliran: { jendelaJam: number; takerBeliUsd: number; takerJualUsd: number; nCetakan: number; rasio: number | null; bacaan: string };
+  dindingSenyap: { askTop: { harga: number; usd: number }[]; bidTop: { harga: number; usd: number }[]; bacaan: string };
+  exitLiquidity: { harga: number; jenis: string; sisi: string; jarakPct: number; label: string }[];
+  leverage: { fundingRatePct: number | null; openInterestUsd: number | null; bacaan: string };
+  garisManipulasi: { tanggal: string; jenis: string; magnitude: string; keterangan: string }[];
+  ledger: { jumlahTrade: number; totalFee: number; rataDampakPct: number | null; catatan: string };
+  scoreboard: { smart: string; dumb: string; catatan: string };
+  konspirasi: { aspek: string; bukti: string }[];
+};
+const fmtUang = (v: number): string => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}rb` : `$${v.toFixed(0)}`);
+function TabWallstreet() {
+  const [d, setD] = useState<WallstreetData | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    const muat = async () => {
+      try {
+        const r = await fetch('/api/init/wallstreet', { cache: 'no-store' });
+        const j = (await r.json()) as WallstreetData & { error?: string };
+        if (j.error) setErr(String(j.error));
+        else { setD(j); setErr(null); }
+      } catch (e) {
+        setErr(e instanceof Error ? e.message : 'gagal memuat wallstreet');
+      }
+    };
+    muat();
+    const iv = setInterval(muat, 120_000);
+    return () => clearInterval(iv);
+  }, []);
+  if (err) return <Kartu><p className="text-sm text-rose-400">wallstreet gagal: {err}</p></Kartu>;
+  if (!d) return <Kartu><p className="text-sm text-neutral-400">tabir sedang dibuka dari data nyata…</p></Kartu>;
+  const statusTone = (s: string) => (s === 'TERAMATI' ? 'text-emerald-400' : s === 'SAMAR' ? 'text-amber-300' : 'text-neutral-500');
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <JudulKecil warna="text-rose-300">WALLSTREET — tabir dibuka (futaka-7)</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="text-lg font-black text-rose-300">{d.sistem.nama}</span>
+          <span className="text-2xl font-black">{fmtHargaPeta(d.hargaKini)}</span>
+        </div>
+        <p className="mt-2 text-[12px] text-neutral-300">{d.sistem.penjelasan}</p>
+        <p className="mt-1 text-[11px] text-neutral-500">{d.sumber} · dibuat {d.dibuat}</p>
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-amber-300">skema cara kerja — 4 fase wealth transfer</JudulKecil>
+        <div className="mt-2 space-y-2">
+          {d.skema.map((f, i) => (
+            <div key={i} className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[12px] font-semibold text-neutral-200">{f.fase}</span>
+                <span className={`text-[11px] font-bold ${statusTone(f.status)}`}>{f.status}</span>
+              </div>
+              <ul className="mt-1 space-y-0.5">
+                {f.bukti.map((b, j) => <li key={j} className="text-[11px] text-neutral-400">· {b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Kartu>
+          <JudulKecil>smart money vs dumb money</JudulKecil>
+          <p className="mt-2 text-[11px] text-emerald-300">{d.scoreboard.smart}</p>
+          <p className="mt-1 text-[11px] text-rose-300">{d.scoreboard.dumb}</p>
+          <p className="mt-2 text-[11px] text-neutral-500">{d.scoreboard.catatan}</p>
+          <p className="mt-2 text-[11px] text-neutral-400">tape {d.aliran.jendelaJam} jam: beli {fmtUang(d.aliran.takerBeliUsd)} vs jual {fmtUang(d.aliran.takerJualUsd)} ({d.aliran.nCetakan} cetakan) — {d.aliran.bacaan}</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil>dinding senyap institusi</JudulKecil>
+          <p className="mt-2 text-[11px] text-neutral-400">{d.dindingSenyap.bacaan}</p>
+          <table className="mt-2 w-full text-left text-[11px]">
+            <thead><tr className="text-neutral-500"><th className="pr-3">ASK atas</th><th className="pr-3">USD</th><th className="pr-3">BID bawah</th><th className="pr-3">USD</th></tr></thead>
+            <tbody>
+              {[0, 1, 2].map((i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="pr-3 text-rose-300">{d.dindingSenyap.askTop[i] ? fmtHargaPeta(d.dindingSenyap.askTop[i].harga) : '—'}</td>
+                  <td className="pr-3">{d.dindingSenyap.askTop[i] ? fmtUang(d.dindingSenyap.askTop[i].usd) : '—'}</td>
+                  <td className="pr-3 text-emerald-300">{d.dindingSenyap.bidTop[i] ? fmtHargaPeta(d.dindingSenyap.bidTop[i].harga) : '—'}</td>
+                  <td className="pr-3">{d.dindingSenyap.bidTop[i] ? fmtUang(d.dindingSenyap.bidTop[i].usd) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-2 text-[11px] text-neutral-400">{d.leverage.bacaan}</p>
+        </Kartu>
+      </div>
+
+      <Kartu>
+        <JudulKecil warna="text-rose-300">peta exit liquidity — magnet tempat ritel dieksekusi</JudulKecil>
+        {d.exitLiquidity.length === 0 ? (
+          <p className="mt-2 text-sm text-neutral-400">magnet likuidasi belum terbaca.</p>
+        ) : (
+          <table className="mt-2 w-full min-w-[540px] text-left text-[12px]">
+            <thead><tr className="text-neutral-500"><th className="pr-3">harga</th><th className="pr-3">jenis</th><th className="pr-3">sisi</th><th className="pr-3">jarak</th><th className="pr-3">label</th></tr></thead>
+            <tbody>
+              {d.exitLiquidity.map((m, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="pr-3 font-semibold">{fmtHargaPeta(m.harga)}</td>
+                  <td className="pr-3 text-amber-300">{m.jenis}</td>
+                  <td className="pr-3">{m.sisi}</td>
+                  <td className={`pr-3 font-semibold ${Math.abs(m.jarakPct) <= 5 ? 'text-rose-400' : 'text-neutral-400'}`}>{m.jarakPct >= 0 ? '+' : ''}{m.jarakPct}%</td>
+                  <td className="pr-3 text-neutral-500">{m.label}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-rose-300">garis manipulasi — bar anomali & klimaks volume (dari candle nyata)</JudulKecil>
+        {d.garisManipulasi.length === 0 ? (
+          <p className="mt-2 text-sm text-neutral-400">tidak ada anomali ≥30%/bar atau klimaks volume ≥5× dalam data — pasar sedang tenang.</p>
+        ) : (
+          <ul className="mt-2 space-y-1">
+            {d.garisManipulasi.map((g, i) => (
+              <li key={i} className="rounded-md border border-rose-500/20 bg-rose-500/[0.06] p-2 text-[12px] text-rose-200">
+                <b>{g.tanggal} · {g.jenis}</b> — {g.magnitude} <span className="text-neutral-400">({g.keterangan})</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Kartu>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-amber-300">ledger negative-sum — bukti dari dompet sendiri</JudulKecil>
+          <p className="mt-2 text-3xl font-black text-rose-400">${d.ledger.totalFee.toFixed(2)}</p>
+          <p className="text-[11px] text-neutral-400">fee total dari {d.ledger.jumlahTrade} eksekusi{d.ledger.rataDampakPct === null ? '' : ` · dampak pasar rata-rata ${d.ledger.rataDampakPct}%`}</p>
+          <p className="mt-2 text-[11px] text-neutral-500">{d.ledger.catatan}</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-amber-300">konspirasi jahat — 4 aspek, 4 bukti</JudulKecil>
+          <ul className="mt-2 space-y-1.5">
+            {d.konspirasi.map((k, i) => (
+              <li key={i} className="text-[11px]"><b className="text-neutral-200">{k.aspek}</b> — <span className="text-neutral-400">{k.bukti}</span></li>
+            ))}
+          </ul>
+        </Kartu>
+      </div>
     </div>
   );
 }

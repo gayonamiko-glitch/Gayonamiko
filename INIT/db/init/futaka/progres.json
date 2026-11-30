@@ -19,8 +19,8 @@
     "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
     "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
   ],
-  "tugas_selesai": [1, 2, 3, 4, 5, 6],
-  "tugas_aktif": 7,
+  "tugas_selesai": [1, 2, 3, 4, 5, 6, 7],
+  "tugas_aktif": 8,
   "status": "BERJALAN",
   "catatan_per_tugas": [
     {
@@ -64,6 +64,13 @@
       "isi": "PERINTAH PETA PARABOLIK (praduga-v1): tangga scale-free Fibonacci tanpa plafon/lantai untuk leg ≥2x, peluang HANYA dari riwayat koin sendiri (sampel<3 = NULL jujur), meleset ≥1.5x diukir permanen, vonis ganda, TAB 'Peta Parabolik' — diterapkan pada koin tunggal INITUSDT (EVAA hanya contoh pemicu)",
       "waktu_selesai": "2026-11-30",
       "bukti": "otak: src/lib/init/praduga.ts (deteksi leg pivot harian, tangga H1, kalibrasi H3, bedah kejadian H4 → luka.json, vonis H5, ETA decay 0.72); API /api/init/praduga; TAB 'Peta Parabolik' di UI; scripts/praduga-simpan ditempa mesin buru tiap 15 menit (klaim.jsonl untuk H4); bukti hidup: 4 leg nyata (NAIK ×2.27 10-23→10-28 0.11279→0.256 · TURUN ×2.19 · NAIK ×2.67 · TURUN ×3.59 11-10→11-17 0.31204→0.08699), kalibrasi 4 sampel cukup (TURUN×0.382=50%), eslint bersih, API 200"
+    },
+    {
+      "tugas": 7,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-7.html",
+      "isi": "TAB WALLSTREET — buka tabir: sistem zero-sum/negative-sum, skema 4 fase wealth transfer (akumulasi institusi → narasi → retail masuk → exit/distribusi), smart vs dumb money, retail sebagai exit liquidity, garis manipulasi (pump-dump window), ledger biaya, 4 aspek konspirasi jahat",
+      "waktu_selesai": "2026-11-30",
+      "bukti": "otak src/lib/init/wallstreet.ts + API /api/init/wallstreet + TAB 'WALLSTREET' di UI + tickerLinear baru di bybit.ts (funding+OI); bukti hidup nyata: BID dinding $152,979 / ASK $67,531 (48 level), tape 49 cetakan beli $25,383 vs jual $18,693 (1.36x), funding 0.0050% + OI $3.4M (skala 3400x dompet), 6 magnet likuidasi, 10 garis manipulasi (11-26 +66.5% satu bar!, 11-27 -38.5%, klimaks volume 5.6x), ledger 26 eksekusi fee $32.50 dampak 0.22%; eslint bersih"
     }
   ]
 }

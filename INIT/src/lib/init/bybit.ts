@@ -93,6 +93,24 @@ export async function ticker24h(symbol: string) {
   };
 }
 
+export async function tickerLinear(symbol: string) {
+  // perp linear: fundingRate + openInterest — jejak tekanan leverage institusi/retail
+  const url = `https://api.bybit.com/v5/market/tickers?category=linear&symbol=${symbol}`;
+  const res = await fetchLawanLimit(url);
+  if (!res.ok) return null;
+  const j = await res.json();
+  const row = j.result?.list?.[0];
+  if (!row) return null;
+  return {
+    lastPrice: Number(row.lastPrice),
+    fundingRate: Number(row.fundingRate ?? 0),
+    openInterest: Number(row.openInterest ?? 0),
+    openInterestValue: Number(row.openInterestValue ?? 0),
+    turnover24h: Number(row.turnover24h ?? 0),
+    volume24h: Number(row.volume24h ?? 0),
+  };
+}
+
 export function fmtHarga(v: number | null | undefined): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '—';
   const a = Math.abs(v);
