@@ -6142,9 +6142,9 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
     <div className="space-y-4">
       {/* ===== pemilih koin — sistem generik multi-koin (J6) ===== */}
       <Kartu>
-        <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — pemindai leg ≥2x naik &amp; turun + tangga tanpa plafon / tanpa lantai · fokus koin siapa pun</JudulKecil>
+        <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — pemindai leg ≥2x naik &amp; turun + tangga tanpa plafon / tanpa lantai · FOKUS SATU KOIN: ELSA (koin asal-usul luka sudah dibuang dari peta — bukan anggota kita)</JudulKecil>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          {['ELSAUSDT', 'EVAAUSDT'].map((k) => (
+          {['ELSAUSDT'].map((k) => (
             <button key={k} onClick={() => void muat(k)}
               className={`rounded-full border px-3 py-1 text-[12px] font-semibold transition ${sym === k ? 'border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200' : 'border-white/15 bg-black/30 text-neutral-300 hover:border-white/30'}`}>
               {k.replace('USDT', '')}

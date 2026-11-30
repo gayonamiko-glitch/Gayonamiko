@@ -1,6 +1,7 @@
 // ============================================================
-// MICAPROFITA-ELSA · API PRADUGA MULTI-KOIN (praduga-v1, hukum 25)
-// GET /api/elsa/praduga?symbol=EVAAUSDT
+// MICAPROFITA-ELSA · API PRADUGA (praduga-v1, hukum 25)
+// GET /api/elsa/praduga            → koin fokus ELSAUSDT (hukum 15 — satu koin, tidak ganda)
+// GET /api/elsa/praduga?symbol=…   → hanya bila kamu ketik sendiri; koin asal-usul luka tidak lagi dibawa peta
 // — peta parabolik koin apa pun: leg ≥2x + tangga tanpa plafon/lantai
 // + kalibrasi riwayat aset + bedah kejadian + vonis. Tab "Peta Parabolik"
 // memakai endpoint ini utk koin selain koin fokus arena.
