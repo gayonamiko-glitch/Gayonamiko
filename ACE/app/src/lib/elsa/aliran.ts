@@ -51,22 +51,6 @@ export function getKekeringanAbadi(): (KekeringanK & { umurMenit: number | null 
   } catch { return null; }
 }
 
-// ---------------- V306 KEKERINGAN ABADI — ukuran terakhir tahan venue-ban ----------------
-type KekeringanK = { nKering: number; nBasah: number; akKering: number | null; akBasah: number | null; pSasaranKering: number | null; pSasaranBasah: number | null; vonis: string };
-function tulisKekeringanAbadi(k: KekeringanK): void {
-  try {
-    fs.mkdirSync(DIR_MODEL, { recursive: true });
-    fs.writeFileSync(`${DIR_MODEL}/kekeringan-terakhir.json`, JSON.stringify({ ...k, at: new Date().toISOString() }));
-  } catch { /* abai — denyut berikutnya menulis */ }
-}
-export function getKekeringanAbadi(): (KekeringanK & { umurMenit: number | null }) | null {
-  try {
-    const j = JSON.parse(fs.readFileSync(`${DIR_MODEL}/kekeringan-terakhir.json`, 'utf8')) as KekeringanK & { at?: string };
-    const umur = j.at ? Math.round((Date.now() - Date.parse(j.at)) / 60000) : null;
-    return { ...j, umurMenit: umur };
-  } catch { return null; }
-}
-
 // ---------------- data live koin tempur ACE ----------------
 type Candle = { t: number; o: number; c: number; h: number; l: number; v: number };
 type Bar = {

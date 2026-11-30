@@ -49,7 +49,8 @@ rsync -a --delete /home/z/my-project/db/ "$WORK/ACE/db_workspace/"
 mkdir -p "$WORK/ACE/scripts"
 rsync -a --delete --exclude '.ace_github_token' /home/z/my-project/scripts/ "$WORK/ACE/scripts/"
 rsync -a --delete /home/z/my-project/download/ "$WORK/ACE/download/"
-printf '%s\n' "- $(date '+%F %T') push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan · folder lahan lain tidak disentuh" >> "$WORK/ACE/JURNAL.md"
+mkdir -p "$WORK/ACE/.zscripts" && rsync -a --delete /home/z/my-project/.zscripts/ "$WORK/ACE/.zscripts/"
+printf '%s\n' "- $(date '+%F %T') push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh" >> "$WORK/ACE/JURNAL.md"
 
 # 3) komit + push dengan anti-bentrok (denyut GitHub Actions tiap 5 mnt)
 git -C "$WORK" add -A >/dev/null 2>&1

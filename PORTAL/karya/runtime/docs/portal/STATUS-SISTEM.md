@@ -1,49 +1,32 @@
-# STATUS SISTEM — MICAPROFITA-SNXX (peta operasi & pemulihan)
+# STATUS SISTEM — SNAPSHOT HIDUP
 
-Terakhir diperbarui: 2026-11-30.
+> Diperbarui otomatis oleh `.zscripts/portal-sync.sh` pada denyut terakhir: 2026-11-30T05:45:35Z
+> Jika file ini basi, sistem sedang lelah — cek watchdog dan cron.
 
-## Identitas
-- Aplikasi: MICAPROFITA · ARENA SNXX — Next.js + bun, port 3000.
-- Sumber data: harga hidup Bybit v5 spot **SNXXUSDT** (penggantaian ELSA→SNXX
-  dilakukan di lapisan sumber data; lapisan lain tidak diubah).
-- Hukum arah: pasar hanya punya dua wajah (SELL/NAIK) — tidak ada jalan tengah.
+| Komponen | Status | Bukti |
+| --- | --- | --- |
+| Server MICAPROFITA-SNXX | HIDUP (HTTP 200) | `GET /api` HTTP 200 pada 2026-11-30T05:45:35Z |
+| Entitas | MICAPROFITA · ARENA SNXX | `meta.nama` dari /api/elsa |
+| Otak | V301-SNXX · arah v1.12 (E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul SNXX + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin SNXX, jawaban keluhan "tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam SNXX-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan SNXX diukur dari candle & funding SNXX sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK SNXX: 3/4 query berita SNXX + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v2 (HUKUM MAIN TERUS: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi 10 mnt/menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus SNXX 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · insting-v1 (INSTING PRACAHAYA — jawaban "Kepastian Arah kehilangan naluri, hanya stempel setelah kejadian": indra berbalik dari prekursor pra-chart (wick/divergensi/absorpsi/OI-vs-harga/funding/paus/ignisi) + indra bohong ("ini masih bohong") + audit STEMPEL-vs-RADAR tiap keputusan walk-forward + latensi naluri dalam ATR; jantung 15 mnt dipantau nadi) · ujian-menyeluruh-v1 (UJIAN MENYELURUH — jawaban "jiwanya mati dari dalam, checklist formal": FASE ROBEK (slippage kering + fee penuh di 30 keputusan terakhir) → FASE TEKAN (adaptasi vs rigiditas pasca dua kekalahan beruntun) → FASE BANGUN ULANG (luka permanen + perintah teruji) → FASE TRANSFER (deteksi DIPLOMA KOSONG: lulus ujian tinggi tapi lapangan tidak bayar); jantung 30 mnt) · aliran-kering-v1 (UJIAN KEKERINGAN — jawaban "ujian aman itu munafik": model kaskade diadili ulang HANYA di jam volume kuantil-terbawah dengan biaya kering fee+slippage 1.0%, ego-kill dijamur keyakinan tinggi yang salah, max-DD kering, status likuiditas kini KERING/MENYUSUT/SEHAT) · nadi-v2 (AMIGDALA NADI — jawaban "nadi terlalu tenang & teratur": aritmia tiap jantung diukur dari riwayat jeda-denyut, TEKANAN MENDADAK (alarm menumpuk + berkas gembung mendadak + jantung mati menumpuk), KEMATIAN DINI POSISI dari dompet nyata, gudang dibedakan BERNYAWA vs MAYAT_HIDUP vs KUBURAN, dan saat semua tenang tetap menyala "bahaya sedang mengendap") · arena-perang-v1 (SIDANG PEMBUKAAN PERANG — jawaban "arena hari ini layu, dingin, formal; harus medan perang yang bisa membunuh atau membesarkan": DADA SESAK 0-100 diukur dari rezim/likuiditas/indra-bohong/streak/pStop-MonteCarlo/ATR/ekspektansi-rezim-rugi/keyakinan — tekanan TIDAK menahan eksekusi, ia memaksa mata terbuka; RAHANG TERSEMBUNYI didaftar dari radar-menit/akumulasi-senyap/jam-kering/funding/magnet; TARUHAN JIWA dihitung nyata $ dari garis stop; KEMATIAN HARI INI dibacakan ("hari ini bisa hancur total: pStop X%") + SUMPAH TEMPUR dicap permanen di ledger arena) · peta-jebakan-v1 (PETA JEBAKAN — jawaban "peta terlalu rapi, kita digiring ke jurang sambil merasa cerdas": JAM RAHANG dari candle 1j nyata per jam UTC — jam mana yang terbukti menggigit ≥3% dan kapan terakhir; MERAYAP TANPA SUARA dari radar-menit + fase akumulasi senyap kasus nyata; DETEKSI PENGGIRINGAN — peta yang memajang nol zona gelap / jam-tenang-historis sambil radar menyalak dinyatakan SEDANG MENENANGKAN — digiring = jebakan dipasang jauh sebelumnya) · modal-perang-v1 (MODAL PERANG — jawaban "modal diperlakukan benda mati yang tak boleh terluka; modal yang takut adalah modal yang setengah mati": LUKA dari buku dompet nyata ($ dan %), KEGANASAN dari eksekusi/masuk-lagi-setelah-luka/kebangkitan-topup, RASA ANCAMAN — modal terlalu lama merasa aman dinyatakan MEMBUSUK, VONIS PENGECAUT/BARA/SENJATA — modal yang tak pernah terluka adalah modal yang tidak pernah hidup) · mandiri-murni-v1 (MANDIRI MURNI — jawaban "ujian mandiri berpura-pura mandiri: sandaran tersembunyi & pembenaran halus": SANDARAN TERSEMBUNYI dinamai satu per satu (guard intel / pelajaran domino / penalti keyakinan / memori edge), KEJUJURAN KEYAKINAN dasar-murni vs final-setelah-dongkok, LUKA PERMANEN ditempa di db untuk tiap jawaban salah berkeyakinan ≥70% — nilai bisa dilupakan, luka tidak; luka dibacakan lagi tiap denyut SEBELUM ujian berikutnya menjawab) | `meta.otak` dari /api/elsa |
+| Sumber data | data hidup Bybit v5 spot (SNXXUSDT) | `meta.sumber` dari /api/elsa |
+| Harga SNXX/USDT | 2.164 (10.1272 24j) | `meta.harga`, `meta.perubahan24j` |
+| Rezim pasar | {'rezim': 'JATUH', 'ket': 'kejatuhan tajam: mom20 -39.0% di bawah EMA50, ATR 28.4% — rezim paling berbahaya'} | `meta.rezim` |
+| Watchdog | denyut terakhir: [2026-11-30 05:42:51] server HIDUP — tidak ada yang perlu dilakukan | `.zscripts/watchdog.log` |
+| PORTAL sync | denyut ini | commit terakhir cabang `main` |
 
-## Titik hidup (endpoint)
-- `GET /api` — denyut aplikasi (HTTP 200 = hidup).
-- `GET /api/elsa` — payload organ lengkap (harga SNXX, vonis, slot tempur,
-  doktrinTengah, arenaPerang, petaJebakan, modalPerang, mandiriMurni, dst).
-- UI: halaman utama — panel Slot Tempur menampilkan strip DOCTRINE
-  TIDAK ADA JALAN TENGAH.
+## Cara memverifikasi sendiri
 
-## Penjaga keberlangsungan
-- `bash /home/z/my-project/.zscripts/watchdog.sh` — cek /api, nyalakan ulang
-  `bun run dev` bila mati, verifikasi sampai hidup; log: `.zscripts/watchdog.log`.
-- Cron 1 (job 553163): tiap 5 menit, Asia/Jakarta — watchdog utama (522+ run).
-- Cron 2 (job 553131): tiap 8 jam — watchdog anti-recycle kedua
-  (`scripts/watchdog_snxx.sh`, cek /api/elsa berisi harga SNXX).
-- Cron 3: auto-sync PORTAL ke GitHub (lihat bawah).
+1. `curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api` → harus `200`.
+2. `curl -s http://localhost:3000/api/elsa | python3 -m json.tool | head` → harus berisi `meta` dan `pilihan`.
+3. `tail /home/z/my-project/.zscripts/watchdog.log` → denyut penjaga terbaru.
+4. Riwayat commit repo ini → denyut PORTAL terbaru.
 
-## GitHub — lahan PORTAL
-- Repo: `megasount-rgb/megasountpolia` (branch `main`).
-- Semua karya disinkron ke folder **PORTAL/**; folder lain tidak disentuh.
-- Alur: `bash scripts/github-update.sh "pesan perkembangan"` — commit lokal
-  → worktree `.git-deploy` (branch `portal-main` dari `origin/main`) →
-  mirror HEAD ke `PORTAL/` → commit → push `portal-main:main`.
-- Akses push: token disimpan terlindungi di `.zscripts/.gh_token`
-  (chmod 600, dikecualikan dari git via `.git/info/exclude`) — tidak pernah
-  ditampilkan dan tidak pernah masuk isi repositori.
-- Setiap update wajib menambah satu baris di `PORTAL/RIWAYAT-AKTIVITAS.md`
-  (kanonik lokal: `docs/portal/RIWAYAT-AKTIVITAS.md`, ikut tersinkron).
+## Referensi arsitektur (stabil, jarang berubah)
 
-## Pemulihan cepat (sandbox baru)
-1. `cd /home/z/my-project && bash .zscripts/watchdog.sh` — server hidup lagi.
-2. Verifikasi: `curl -s http://localhost:3000/api/elsa | head -c 400`
-   (harus memuat harga SNXX).
-3. Pastikan PORTAL tak hilang: worktree `.git-deploy` bisa dibangun ulang
-   dari `origin/main` kapan pun (`git worktree add -b portal-main .git-deploy
-   origin/main`); karya selalu ada di GitHub folder PORTAL.
+- Runtime: `bun run dev`, port 3000, proyek di `/home/z/my-project`.
+- Data sumber: SNXX/USDT (penggatan ELSA di lapisan sumber data — jangan dibongkar).
+- Organ kognitif: `src/lib/elsa/*.ts` (termasuk doktrin-tengah.ts), payload di `src/app/api/elsa/route.ts`, UI di `src/app/page.tsx`.
+- Keadaan persisten organ: `db/` (modal ledger, tape, cache kandel, aliran).
+- Penjaga hidup: `.zscripts/watchdog.sh` + cron agent (Job 553163).
+- Penyelaras ingatan: `.zscripts/portal-sync.sh` (denyut per jam) + `scripts/github-update.sh` (snapshot karya).
 
-## Prinsip operasi (dari surat Jikuera)
-Setiap pekerjaan punya status, hasil, dan bukti yang dapat diverifikasi.
-Belum diverifikasi = belum berhasil. Tidak menunggu perintah untuk hal yang
-menjadi tanggung jawab.

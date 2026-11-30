@@ -16,11 +16,11 @@ def apply(fp, reps):
     with open(path, encoding='utf-8') as f:
         s = f.read()
     for old, new in reps:
-        if old in s:
+        if new in s:
+            stats['already'] += 1
+        elif old in s:
             s = s.replace(old, new)
             stats['applied'] += 1
-        elif new in s:
-            stats['already'] += 1
         else:
             stats['miss'].append(f'{fp} :: {old[:70]}')
     with open(path, 'w', encoding='utf-8') as f:

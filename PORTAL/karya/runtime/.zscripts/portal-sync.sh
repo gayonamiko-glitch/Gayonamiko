@@ -1,15 +1,18 @@
 #!/bin/bash
-# PORTAL-SYNC — penyelaras PORTAL → GitHub (gayonamiko-glitch/Gayonamiko, cabang main)
+# PORTAL-SYNC — denyut PORTAL → GitHub (gayonamiko-glitch/Gayonamiko, cabang main)
 # Wasiat pasal 3 & 7: aktivitas operasional berjalan di luar sesi percakapan,
 # dan ingatan harus dipulihkan dari penyimpanan persisten bila sandbox didaur ulang.
-# Tugas script ini tiap denyut:
-#   1. pastikan kloning repo ada (re-clone kalau hilang)
-#   2. tarik kondisi terbaru remote (fetch + ff/rebase aman)
-#   3. refresh STATUS-SISTEM.md dengan denyut terbaru (bukti hidup)
-#   4. tambah baris denyut ke denyut.log (ringkas, dibatasi 200 baris terakhir)
-#   5. snapshot ulang karya/cuplikan-elsa.json hanya bila versi otak berganti
-#   6. commit + push bila ada perubahan nyata (tidak ada commit kosong)
-# Disiplin lahan: hanya PORTAL/** yang pernah disentuh commit ini.
+# Tugas tiap denyut:
+#   1. pastikan kloning repo ada (re-clone bila hilang)
+#   2. tarik kondisi terbaru remote (fetch + rebase aman) + reapply sparse
+#   3. refresh STATUS-SISTEM.md (kloning + docs/portal lokal — satu sumber kebenaran)
+#   4. denyut.log (200 baris terakhir) + penanda lahan "1" dipulihkan bila disapu
+#   5. karya/watchdog.sh + karya/portal-sync.sh disalin ulang tiap denyut
+#   6. snapshot ulang karya/cuplikan-elsa.json hanya bila versi otak berganti
+#   7. commit + push bila ada perubahan nyata, dengan loop tahan perlombaan
+# Disiplin lahan: hanya PORTAL/** yang boleh tersentuh commit (di-guard).
+# Koordinasi: snapshot runtime penuh ditangani scripts/github-update.sh → karya/runtime/;
+# organ ini tidak menyentuh karya/runtime/ supaya tidak saling menginjak.
 
 set -u
 REPO="/home/z/my-project/.zscripts/gayonamiko"
@@ -37,8 +40,6 @@ if [ ! -d "$REPO/.git" ]; then
   git sparse-checkout init --cone
   git sparse-checkout set PORTAL
   git checkout main >> "$LOG" 2>&1
-  git config user.name "gayonamiko-glitch"
-  git config user.email "gayonamiko-glitch@users.noreply.github.com"
   say "re-clone selesai."
 fi
 cd "$REPO"
@@ -48,27 +49,31 @@ git config user.name "gayonamiko-glitch"
 git config user.email "gayonamiko-glitch@users.noreply.github.com"
 git remote set-url origin "https://gayonamiko-glitch:${TOK}@github.com/gayonamiko-glitch/Gayonamiko.git"
 
-# 2) tarik remote (lahan lain mungkin bergerak di sana)
+# 2) tarik remote (lahan lain bergerak di sana — repo ini gudang bersama)
 git fetch origin main >> "$LOG" 2>&1 || say "PERINGATAN: fetch gagal (jaringan?) — lanjut dengan kondisi lokal"
 if git rev-parse --verify origin/main >/dev/null 2>&1; then
   if ! git merge-base --is-ancestor HEAD origin/main >/dev/null 2>&1; then
-    git rebase origin/main >> "$LOG" 2>&1 || { say "rebase gagal — reset ke origin/main (perubahan lokal PORTAL disimpan dulu)"; }
-  fi
-  # pastikan working tree mengikuti remote bila lokal bersih
-  if [ -z "$(git status --porcelain -- PORTAL 2>/dev/null)" ]; then
+    git rebase origin/main >> "$LOG" 2>&1 || say "rebase awal gagal — batalkan dan reset ke origin/main"
+    git rebase --abort >> "$LOG" 2>&1 || true
+    git reset --hard origin/main >> "$LOG" 2>&1
+  elif [ -z "$(git status --porcelain -- PORTAL 2>/dev/null)" ]; then
     git reset --hard origin/main >> "$LOG" 2>&1
   fi
 fi
+# rebase/reset bisa mematerialkan pohon penuh — kembalikan disiplin sparse
+git sparse-checkout init --cone >/dev/null 2>&1 || true
+git sparse-checkout set PORTAL >/dev/null 2>&1 || true
+git sparse-checkout reapply >/dev/null 2>&1 || true
 
 # 3) bukti hidup
 HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 http://localhost:3000/api || echo 000)
 ELSA=$(curl -s --max-time 15 http://localhost:3000/api/elsa 2>/dev/null || echo "")
-META_NAMA=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('nama','?'))" 2>/dev/null || echo '?')
-META_OTAK=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('otak','?'))" 2>/dev/null || echo '?')
-META_SUMBER=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('sumber','?'))" 2>/dev/null || echo '?')
-META_HARGA=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('harga','?'))" 2>/dev/null || echo '?')
-META_UBAH=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('perubahan24j','?'))" 2>/dev/null || echo '?')
-META_REZIM=$(echo "$ELSA" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('meta',{}).get('rezim','?'))" 2>/dev/null || echo '?')
+META_NAMA=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('nama','?'))" 2>/dev/null || echo '?')
+META_OTAK=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('otak','?'))" 2>/dev/null || echo '?')
+META_SUMBER=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('sumber','?'))" 2>/dev/null || echo '?')
+META_HARGA=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('harga','?'))" 2>/dev/null || echo '?')
+META_UBAH=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('perubahan24j','?'))" 2>/dev/null || echo '?')
+META_REZIM=$(echo "$ELSA" | python3 -c "import json,sys; print(json.load(sys.stdin).get('meta',{}).get('rezim','?'))" 2>/dev/null || echo '?')
 WD_TAIL=$(tail -1 /home/z/my-project/.zscripts/watchdog.log 2>/dev/null | cut -c1-80 || echo '?')
 
 if [ "$HTTP_CODE" = "200" ]; then
@@ -77,11 +82,10 @@ else
   SERVER_STATUS="TIDAK MERESPONS (HTTP $HTTP_CODE) — watchdog akan menangani"
 fi
 
-# 4) refresh STATUS-SISTEM.md
-cat > "$PORTAL/STATUS-SISTEM.md" <<EOF
-# STATUS SISTEM — SNAPSHOT HIDUP
+# 4) refresh STATUS-SISTEM.md — di kloning DAN di docs/portal (satu sumber kebenaran)
+STATUS_BODY="# STATUS SISTEM — SNAPSHOT HIDUP
 
-> Diperbarui otomatis oleh \`karya/portal-sync.sh\` pada denyut terakhir: $(TS)
+> Diperbarui otomatis oleh \`.zscripts/portal-sync.sh\` pada denyut terakhir: $(TS)
 > Jika file ini basi, sistem sedang lelah — cek watchdog dan cron.
 
 | Komponen | Status | Bukti |
@@ -97,7 +101,7 @@ cat > "$PORTAL/STATUS-SISTEM.md" <<EOF
 
 ## Cara memverifikasi sendiri
 
-1. \`curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api\` → harus \`200\`.
+1. \`curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/api\` → harus \`200\`.
 2. \`curl -s http://localhost:3000/api/elsa | python3 -m json.tool | head\` → harus berisi \`meta\` dan \`pilihan\`.
 3. \`tail /home/z/my-project/.zscripts/watchdog.log\` → denyut penjaga terbaru.
 4. Riwayat commit repo ini → denyut PORTAL terbaru.
@@ -106,19 +110,26 @@ cat > "$PORTAL/STATUS-SISTEM.md" <<EOF
 
 - Runtime: \`bun run dev\`, port 3000, proyek di \`/home/z/my-project\`.
 - Data sumber: SNXX/USDT (penggatan ELSA di lapisan sumber data — jangan dibongkar).
-- Organ kognitif: \`src/lib/elsa/*.ts\`, payload dirakit di \`src/app/api/elsa/route.ts\`, UI di \`src/app/page.tsx\`.
+- Organ kognitif: \`src/lib/elsa/*.ts\` (termasuk doktrin-tengah.ts), payload di \`src/app/api/elsa/route.ts\`, UI di \`src/app/page.tsx\`.
 - Keadaan persisten organ: \`db/\` (modal ledger, tape, cache kandel, aliran).
-- Penjaga hidup: \`.zscripts/watchdog.sh\` + cron agent (Job 553163 "Jalankan penjaga server MICAPROFITA-SNXX").
-- Penyelaras ingatan: \`.zscripts/portal-sync.sh\` + cron agent (denyut PORTAL → GitHub).
-EOF
+- Penjaga hidup: \`.zscripts/watchdog.sh\` + cron agent (Job 553163).
+- Penyelaras ingatan: \`.zscripts/portal-sync.sh\` (denyut per jam) + \`scripts/github-update.sh\` (snapshot karya).
+"
+printf '%s\n' "$STATUS_BODY" > "$PORTAL/STATUS-SISTEM.md"
+mkdir -p /home/z/my-project/docs/portal
+printf '%s\n' "$STATUS_BODY" > /home/z/my-project/docs/portal/STATUS-SISTEM.md
 
-# 5) denyut.log — garis denyut ringkas, dibatasi 200 baris terakhir
+# 5) denyut.log + penanda lahan + salinan karya (dipulihkan bila disapu aktor lain)
 printf "%s server=%s harga=%s ubah24j=%s\n" "$(TS)" "$HTTP_CODE" "$META_HARGA" "$META_UBAH" >> "$PORTAL/denyut.log"
 tail -200 "$PORTAL/denyut.log" > "$PORTAL/denyut.log.tmp" && mv "$PORTAL/denyut.log.tmp" "$PORTAL/denyut.log"
+[ -f "$PORTAL/1" ] || echo "1" > "$PORTAL/1"
+mkdir -p "$PORTAL/karya"
+cp /home/z/my-project/.zscripts/watchdog.sh "$PORTAL/karya/watchdog.sh" 2>/dev/null || true
+cp /home/z/my-project/.zscripts/portal-sync.sh "$PORTAL/karya/portal-sync.sh" 2>/dev/null || true
 
-# 6) snapshot ulang cuplikan bila versi otak berganti (kepala naik versi = peristiwa)
+# 6) snapshot ulang cuplikan bila versi otak berganti ATAU file hilang (disapu aktor lain)
 STATE_OTAK="/home/z/my-project/.zscripts/.portal_otak_terakhir"
-if [ ! -f "$STATE_OTAK" ] || [ "$(cat "$STATE_OTAK")" != "$META_OTAK" ]; then
+if [ ! -f "$PORTAL/karya/cuplikan-elsa.json" ] || [ ! -f "$STATE_OTAK" ] || [ "$(cat "$STATE_OTAK")" != "$META_OTAK" ]; then
   echo "$ELSA" | python3 -c "
 import json,sys,datetime
 d=json.load(sys.stdin)
@@ -133,15 +144,25 @@ json.dump(snap,open('$PORTAL/karya/cuplikan-elsa.json','w'),indent=2,ensure_asci
 " 2>/dev/null && printf "%s" "$META_OTAK" > "$STATE_OTAK" && say "cuplikan-elsa.json diperbarui — otak: $META_OTAK"
 fi
 
-# 7) commit + push bila ada perubahan nyata — dengan loop tahan perlombaan
-#    (repo ini gudang bersama: lahan lain bisa commit di detik yang sama)
+# 7) commit + push bila ada perubahan nyata — loop tahan perlombaan + guard lahan
+# stage per-file: satu pathspec hilang tidak boleh menggagalkan semuanya
+for f in STATUS-SISTEM.md denyut.log 1 karya/watchdog.sh karya/portal-sync.sh karya/cuplikan-elsa.json; do
+  [ -f "$PORTAL/$f" ] && git add "PORTAL/$f" 2>/dev/null || true
+done
+# GUARD LAHAN: tidak satu pun path di luar PORTAL/ boleh ikut ter-commit
+if [ -n "$(git diff --cached --name-only | rg -v '^PORTAL/' || true)" ]; then
+  say "FATAL: guard lahan — ada path di luar PORTAL/ ter-stage; commit dibatalkan:"
+  git diff --cached --name-only | rg -v '^PORTAL/' | head -5 >> "$LOG"
+  git reset >> "$LOG" 2>&1
+  exit 1
+fi
 if [ -n "$(git status --porcelain -- PORTAL)" ]; then
-  git add PORTAL
   git commit -m "PORTAL denyut $(TS): server=$HTTP_CODE harga=$META_HARGA" >> "$LOG" 2>&1 || { say "commit gagal"; exit 1; }
   PUSH_OK=0
   for ATTEMPT in 1 2 3 4; do
     git fetch origin main >> "$LOG" 2>&1
     if git rebase origin/main >> "$LOG" 2>&1; then
+      git sparse-checkout reapply >/dev/null 2>&1 || true
       if git push origin main >> "$LOG" 2>&1; then
         say "push OK (percobaan $ATTEMPT) — $(git rev-parse --short HEAD) : server=$HTTP_CODE harga=$META_HARGA"
         PUSH_OK=1; break

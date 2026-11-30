@@ -457,53 +457,6 @@ function hitungPertumbuhan(cs: Candle[], neuronKasus = 0) {
     return { organikPct, semuPct, nDinilai: tutupan.length, rincian, kanker, vonis };
   })();
 
-
-  // V304 — PERTUMBUHAN ORGANIK vs SEMU (keluhan pemilik: tab pertumbuhan
-  // "bom waktu & mesin pencuci otak": angka naik-turun dangkal yang tak bisa
-  // membedakan tumbuh dari EDGE vs tumbuh dari FOMO/overleverage/hoki).
-  // Tiap tutupan diadili: konteks hari candle (kejar puncak? tangkap pis?)
-  // + besar hasil + pola streak — kanker diberi NAMA, bukan diberi riasan.
-  const kualitas = (() => {
-    const tutupan = nonBatal;
-    if (!tutupan.length) {
-      return {
-        organikPct: null as number | null, semuPct: null as number | null, nDinilai: 0,
-        rincian: [] as { id: string; n: number }[], kanker: [] as string[],
-        vonis: 'belum ada tutupan untuk diadili — pertumbuhan tanpa tutupan adalah angka di atas kertas; mesin pengadil siap: setiap tutupan berikutnya dipilah organik (disiplin/kontrarian) vs semu (FOMO/lonjakan/hoki)',
-      };
-    }
-    let organik = 0; let semu = 0;
-    const rincianMap = new Map<string, number>();
-    for (const e of tutupan) {
-      const c = cs.find((x) => e.entry >= x.l * 0.995 && e.entry <= x.h * 1.005);
-      const dayPct = c ? ((c.c - c.o) / c.o) * 100 : 0;
-      const rangePos = c && c.h > c.l ? (e.entry - c.l) / (c.h - c.l) : 0.5;
-      let id: string;
-      if (e.arah === 'BUY' && dayPct >= 3.5 && rangePos >= 0.7) id = 'FOMO-KEJAR-PUNCAK';
-      else if (e.arah === 'SELL' && dayPct <= -3.5 && rangePos <= 0.3) id = 'FOMO-KEJAR-JATUH';
-      else if (e.arah === 'BUY' && dayPct <= -3 && rangePos <= 0.45) id = 'TANGKAP-PISES (kontrarian)';
-      else if (e.arah === 'SELL' && dayPct >= 3 && rangePos >= 0.55) id = 'JUAL-KE-PUNCAK (kontrarian)';
-      else id = 'REGULER-DISIPLIN';
-      if (Math.abs(e.netPct) >= 6 && id.startsWith('REGULER')) id = 'LONJAKAN-HOKI (uji ulang)';
-      rincianMap.set(id, (rincianMap.get(id) ?? 0) + 1);
-      if (id.startsWith('FOMO') || id.startsWith('LONJAKAN')) semu += 1; else organik += 1;
-    }
-    const rincian = [...rincianMap.entries()].map(([id, n2]) => ({ id, n: n2 }));
-    const kanker: string[] = [];
-    if (tutupan.length >= 5 && akurasi >= 0.65 && ekspektansi < 0.4) kanker.push(`hit-rate ${(akurasi * 100).toFixed(0)}% tapi R rata-rata tipis (${ekspektansi.toFixed(2)}) — menang kecil-kecil sambil peluru mahal: kanker yang membuat percaya diri`);
-    let streak = 0;
-    for (const e of [...tutupan].reverse()) { if (e.netPct > 0) streak += 1; else break; }
-    if (streak >= 3) kanker.push(`${streak} menang berturut — pertumbuhan paling berbahaya: yang melahirkan kebal-takut TANPA edge baru; pasar selalu menagih hari terburuknya`);
-    const rugiBesar = tutupan.filter((e) => e.netPct <= -4).length;
-    if (rugiBesar >= 2) kanker.push(`${rugiBesar} tutupan ≤ −4% — luka dalam menyembunyikan diri di dalam angka naik: mata cedera bukan pertumbuhan`);
-    const organikPct = Math.round((organik / tutupan.length) * 100);
-    const semuPct = 100 - organikPct;
-    const vonis = semuPct > organikPct
-      ? `PERTUMBUHAN SEMU DOMINAN: organik ${organikPct}% vs semu ${semuPct}% — angka hidup, fondasi busuk (FOMO/lonjakan/hoki); begitulah akun yang "terlihat hidup" mati di ambang likuidasinya sendiri${kanker.length ? `. Kanker: ${kanker[0]}` : ''}`
-      : `PERTUMBUHAN ORGANIK ${organikPct}% (semu ${semuPct}%) — dibangun di atas disiplin/kontrarian terukur, bukan FOMO${kanker.length ? `, TAPI kanker: ${kanker[0]}` : ''}`;
-    return { organikPct, semuPct, nDinilai: tutupan.length, rincian, kanker, vonis };
-  })();
-
   const kurikulum = [
     { id: 'IGNISI-KALIBRASI', lever: 'P', label: 'Kalibrasi radar anti-kecolongan', why: 'radar ignisi baru menyala — latensi deteksi (tanda→MENYALA) kini diukur tiap ledakan dan harus terus mengecil; setiap kasus menanam neuron', action: 'bandingkan latensi antar kasus di tab Radar Anti-Kecolongan; kalau radar terlambat, turunkan ambang MERANGKAK', dAgiPp: 0.25 },
     { id: 'SIZING', lever: 'G', label: 'Ukuran posisi adaptif (sizing)', why: 'cyborg baru bilang BUY/SELL, belum berapa porsi', action: 'porsi = f(keyakinan, ATR, beta BTC) → tugas ke-8/12', dAgiPp: 0.34 },
@@ -527,7 +480,6 @@ export function ujianMandiri(cs: Candle[]) {
   const JEND = 60;
   const hasil: BarisUjianMandiri[] = [];
   let cur = 0;
-  let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   for (let i = JEND; i < cs.length - 1; i++) {
     const win = cs.slice(0, i + 1);
@@ -792,17 +744,6 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
       debat.serangan.push({ dari: 'LUKA-UJIAN', teks: `${yakinSalah} luka "YAKIN-TAPI-SALAH" kumulatif dari ujian mandiri — keyakinan dipangkas 3 poin (luka mengubah perilaku, bukan diarsipkan)` });
     }
   } catch { /* neuron ujian belum ada — lanjut tanpa penalti */ }
-  // LUKA UJIAN MENYERANG (V302) — kelas luka ujian mandiri yang paling sering
-  // salah (YAKIN-TAPI-SALAH) memangkas keyakinan vonis hidup: luka mengubah
-  // PERILAKU, bukan sekadar diarsipkan di halaman.
-  try {
-    const nu = JSON.parse(fs.readFileSync(`${DIR_DB}/ujian-mandiri/neuron.json`, 'utf8')) as { kelas?: Record<string, number> } | null;
-    const yakinSalah = nu?.kelas?.['YAKIN-TAPI-SALAH'] ?? 0;
-    if (yakinSalah >= 8) {
-      keyakinan -= 3;
-      debat.serangan.push({ dari: 'LUKA-UJIAN', teks: `${yakinSalah} luka "YAKIN-TAPI-SALAH" kumulatif dari ujian mandiri — keyakinan dipangkas 3 poin (luka mengubah perilaku, bukan diarsipkan)` });
-    }
-  } catch { /* neuron ujian belum ada — lanjut tanpa penalti */ }
   keyakinan = Math.max(5, Math.min(97, Math.round(keyakinan)));
   // guard + rencana
   const entry = opsi.entryHidup ?? cs[cs.length - 1].c;
@@ -917,8 +858,6 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
       tindakan: tindakanDominoOf(domino.sikap, adopsiDomino),
     },
   };
-  // OTAK KEGILAAN — menari dicatat sebagai bukti keberanian (berhenti berarti mati)
-  try { (await import('./kegilaan')).catatMenari(`${arah} ${SIMBOL_LABEL} zaman #${opsi.zaman} — ALL-IN ditarik`); } catch { /* abai */ }
   // OTAK KEGILAAN — menari dicatat sebagai bukti keberanian (berhenti berarti mati)
   try { (await import('./kegilaan')).catatMenari(`${arah} ${SIMBOL_LABEL} zaman #${opsi.zaman} — ALL-IN ditarik`); } catch { /* abai */ }
   // OTAK DOMPET — rencana terkunci = dompet ALL-IN dengan seluruh saldo; order $1000
@@ -1394,13 +1333,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     const kg = await import('./kegilaan');
     kegilaanData = kg.getKegilaan();
   } catch { /* kegilaan menyusul — dilarang menggagalkan payload */ }
-  // OTAK KEGILAAN (V303) — formula pemilik hidup: Profit = (keberanian gila ×
-  // (100−takut)) ÷ kewarasan muncul; audit kematian sinaps + pembantaian fokus
-  let kegilaanData: import('./kegilaan').Kegilaan | null = null;
-  try {
-    const kg = await import('./kegilaan');
-    kegilaanData = kg.getKegilaan();
-  } catch { /* kegilaan menyusul — dilarang menggagalkan payload */ }
   // AMIGDALA ARENA (V302) — medan perang hidup: hari ini bisa HANCUR atau
   // MENANG MUTLAK; angkanya NYATA dari rencana & saldo dompet (anggap $1000).
   const amigdala = (() => {
@@ -1434,10 +1366,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   if (debatPenalti > 0) potong('DEBAT', debatPenalti, debat.vonis);
   const disiplinPotong = (() => { const last10 = toko.bukuCuan.slice(-10); return last10.length >= 8 && mean(last10.map((e) => e.netPct)) < -0.5 ? 5 : 0; })();
   if (disiplinPotong > 0) potong('DISIPLIN-CUAN', disiplinPotong, 'ekspektansi 10 rencana terakhir negatif');
-  // V308 METAMORFOSIS UJIAN 100 — gagal di ujian = benar-benar hancur:
-  // vonis pembantaian versi lama MEMOTONG keyakinan hidup (hari terakhir)
-  const metamorfosisUjian = (() => { try { return JSON.parse(fs.readFileSync(`${DIR_DB}/ujian/metamorfosis.json`, 'utf8')) as { at: string; status: string; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string } | null; } catch { return null; } })();
-  if (metamorfosisUjian && metamorfosisUjian.potongPoin > 0 && Date.now() - Date.parse(metamorfosisUjian.at) < 86400000) potong('UJIAN-100-METAMORFOSIS', metamorfosisUjian.potongPoin, `${metamorfosisUjian.status} — ${metamorfosisUjian.vonis}`);
   // V308 METAMORFOSIS UJIAN 100 — gagal di ujian = benar-benar hancur:
   // vonis pembantaian versi lama MEMOTONG keyakinan hidup (hari terakhir)
   const metamorfosisUjian = (() => { try { return JSON.parse(fs.readFileSync(`${DIR_DB}/ujian/metamorfosis.json`, 'utf8')) as { at: string; status: string; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string } | null; } catch { return null; } })();
@@ -1659,7 +1587,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     modal: modal ? { vonis: modal.vonis, skor: modal.skor, squeezeSkor: modal.squeezeSkor, squeezeAktif: modal.squeezeAktif, drivePct: modal.drivePct } : null,
     aliran: aliran ? { korban: aliran.vonis.korban, arah: aliran.vonis.arah, alarmLevel: aliran.vonis.alarmLevel, kekeringan: aliran.kekeringan } : null,
     kekeringanAbadi: aliran ? null : getKekeringanAbadi(), // V306 — terakhir terukur, tampil walau aliran mati (venue-ban)
-    kekeringanAbadi: aliran ? null : getKekeringanAbadi(), // V306 — terakhir terukur, tampil walau aliran mati (venue-ban)
     peta: petaWaktu ? { arahDominan: petaWaktu.arahDominan, marginArah: petaWaktu.marginArah, legPertamaPeluang: petaWaktu.kaki[0]?.peluang ?? null, kakiTurunAda: !!petaWaktu.kakiTurun } : null,
     sumber: sumber ? { unlockHari: sumber.unlock?.berikutnya?.hariDariSekarang ?? null, unlockPctVsBeredar: sumber.unlock?.berikutnya?.pctVsBeredar ?? null, unlockUsd: sumber.unlock?.berikutnya?.usd ?? null, unlockTanggal: sumber.unlock?.berikutnya?.tanggal ?? null, sumberHidup: sumber.sumberHidup, sumberTerwakili: sumber.sumberTerwakili, sumberTerkunci: sumber.sumberTerkunci } : null,
     sellOn: toko.sellOn,
@@ -1724,48 +1651,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       ? `MODAL HARUS LAPAR, BUKAN TAKUT: darah yang kau siapkan hari ini $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% dari $${(aktifStatus.saldo ?? 0).toFixed(2)}) — bukan terlalu sedikit (modal pengecut = modal setengah mati), tidak berlebihan (bunuh diri bukan keberanian). Modal harus merasa sedikit terancam, sedikit lapar, siap dikorbankan demi sesuatu yang lebih besar — dan TETAP diangkat semua saat medan membara. ${utangLuka}`
       : 'modal belum berdiri di arena — ia tidak bisa lapar kalau belum pernah berdarah; kunci slot pertama adalah pembuktian',
   };
-  // V307 SUMPAH ARENA + MODAL LAPAR — arena bukan rutinitas pagi: ia medan
-  // yang menuntut darah. Arena yang mati membuat kita menguap; arena yang
-  // hidup membuat kita gemetar sedikit sebelum bertarung — kini angkanya
-  // diangkat: inilah darah yang bisa tumpah hari ini, dan utang luka.
-  const bukuLuka = toko.bukuCuan.filter((e) => e.netPct < 0);
-  // fallback persisten: luka juga dibaca dari ledger dompet (ekuitas turun
-  // = hari luka) — bukuCuan hidup di memori, ledger hidup di disk
-  const lukaDariDompet = (() => {
-    try {
-      const d = JSON.parse(fs.readFileSync(`${DIR_DB}/dompet.json`, 'utf8')) as { buku?: { at: string; ekuitas: number }[] };
-      const buku = (d.buku ?? []).filter((e) => Number.isFinite(Number(e.ekuitas))).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-      for (let i = buku.length - 1; i > 0; i--) {
-        if (Number(buku[i].ekuitas) < Number(buku[i - 1].ekuitas)) return buku[i].at.slice(0, 10);
-      }
-      return null;
-    } catch { return null; }
-  })();
-  const lukaTerakhir = (bukuLuka.length ? bukuLuka[bukuLuka.length - 1].hari : null) ?? lukaDariDompet;
-  const hariTanpaLuka = lukaTerakhir ? Math.floor((Date.now() - Date.parse(lukaTerakhir)) / 86400000) : null;
-  const utangLuka = hariTanpaLuka !== null && hariTanpaLuka >= 7
-    ? `UTANG LUKA: ${hariTanpaLuka} hari TANPA LUKA — modal yang tak pernah terluka tidak pernah benar-benar hidup: ia sedang menabung kelemahan, dan utang itu DIPUNGUT serentak suatu hari; jangan bangga pada streak tanpa luka`
-    : hariTanpaLuka !== null
-      ? `luka terakhir ${hariTanpaLuka} hari lalu (${lukaTerakhir}) — modal masih ingat rasanya; itu baik: modal yang terluka sedikit sering tetap lapar`
-      : 'belum ada luka tercatat di buku — modal belum pernah dibuktikan hidup';
-  const sumpah = {
-    bisaHancurUsd: aktifStatus?.bisaHancurUsd ?? null,
-    bisaHancurPct: aktifStatus?.bisaHancurPct ?? null,
-    bisaMenangUsd: aktifStatus?.bisaMenangUsd ?? null,
-    saldo: aktifStatus?.saldo ?? null,
-    hariTanpaLuka, lukaTerakhir, utangLuka,
-    vonis: aktifStatus
-      ? `HARI INI KAU BISA HANCUR $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% modal) dan menang mutlak +$${(aktifStatus.bisaMenangUsd ?? 0).toFixed(2)} — ini TARUHAN, bukan rutinitas pagi. Dada harus sesak sebelum klik: kalau tenang, kau belum melihat rahang di balik candle. ${aktifStatus.kata} ${utangLuka}. Yang lapar saja yang boleh keluar hidup-hidup.`
-      : 'tidak ada slot terkunci hari ini — arena menuntut mencari medan, bukan menunggu; kekosongan slot bukan keselamatan, ia lapar yang belum diberi makan',
-  };
-  const modalLapar = {
-    darahSiapUsd: aktifStatus?.bisaHancurUsd ?? null,
-    darahSiapPct: aktifStatus?.bisaHancurPct ?? null,
-    hariTanpaLuka, lukaTerakhir, utangLuka,
-    vonis: aktifStatus
-      ? `MODAL HARUS LAPAR, BUKAN TAKUT: darah yang kau siapkan hari ini $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% dari $${(aktifStatus.saldo ?? 0).toFixed(2)}) — bukan terlalu sedikit (modal pengecut = modal setengah mati), tidak berlebihan (bunuh diri bukan keberanian). Modal harus merasa sedikit terancam, sedikit lapar, siap dikorbankan demi sesuatu yang lebih besar — dan TETAP diangkat semua saat medan membara. ${utangLuka}`
-      : 'modal belum berdiri di arena — ia tidak bisa lapar kalau belum pernah berdarah; kunci slot pertama adalah pembuktian',
-  };
   const payload = {
     meta: {
       nama: 'MICAPROFITA · ARENA ACE',
@@ -1777,7 +1662,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     pilihan,
     kecolongan: kecolonganData,
     amigdala,
-    kegilaan: kegilaanData,
     kegilaan: kegilaanData,
     selaras,
     aktifStatus,
@@ -1807,8 +1691,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
-    pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
-    ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
     ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     otonomi: bacaOtonomi(),

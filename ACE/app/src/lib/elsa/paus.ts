@@ -6,14 +6,14 @@
 //      = pola hedged yang mematikan kalau salah dibaca),
 //   3) dana gila-gilaan (misal 100 juta USD) MUNGKIN atau TIDAK
 //      di pasar sekecil ini — atau justru PERTANDA akumulasi.
-// Sumber jejak NYATA (bukan kabar) — port ACE→ACE (Gate tidak mendaftar ACE,
+// Sumber jejak NYATA (bukan kabar) — port ELSA→ACE (Gate tidak mendaftar ACE,
 // Bybit spot tidak mendaftar ACE; semua pengganti diuji hidup langsung):
 //   - Binance spot + Bybit linear ACEUSDT recent-trade (sisi taker nyata)
 //   - statistik per jam: kline Toobit (split taker-buy resmi) + OI resmi Bybit 1h
 //   - orderbook 3 venue: MEXC spot + Bybit fut + Toobit fut (kedalaman ±2%) + ticker
 // Hukum jujur: sisi taker = fakta; buka/tutup posisi = inferensi dari
 // ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — lebih baik
-// dari ACE yang kosong); identitas dompet tak terbaca tanpa kunci on-chain.
+// dari ELSA yang kosong); identitas dompet tak terbaca tanpa kunci on-chain.
 // V2 — JIWA (keluhan pemilik: "radar paus masih mayat, tak punya ruh
 // dan tak ada neuron"): radar kini HIDUP — neuron siluet paus diingat
 // lintas denyut (db/elsa/paus/neuron.json), formula keyakinan tumbuh
@@ -52,7 +52,7 @@ const BINANCE = 'https://api.binance.com/api/v3';
 const TOOBIT = 'https://api.toobit.com/quote/v1';
 const MEXC = 'https://api.mexc.com/api/v3';
 const SIMBOL = 'ACEUSDT';
-const MULTIPLIER_GATE = 1; // koin tempur ACE: satuan koin langsung (tanpa quanto) — KETIDAKCOCOKAN TEKNIS port ACE→ACE: Gate tidak mendaftar ACE (pair basi/token lain), sumber diganti venue ACE nyata: Binance (tape spot), MEXC (buku spot), Toobit (buku perp + kline taker-split), Bybit (perp + OI)
+const MULTIPLIER_GATE = 1; // koin tempur ACE: satuan koin langsung (tanpa quanto) — KETIDAKCOCOKAN TEKNIS port ELSA→ACE: Gate tidak mendaftar ACE (pair basi/token lain), sumber diganti venue ACE nyata: Binance (tape spot), MEXC (buku spot), Toobit (buku perp + kline taker-split), Bybit (perp + OI)
 const AMBANG_MIN_USD = 500; // untuk koin sekecil ACE, cetakan $500 sudah menonjol (contoh pemilik: 3.5rb USD)
 const AMBANG_KALI_MEDIAN = 15; // atau ≥ 15× ukuran trade tipikal di jendela itu
 
@@ -273,7 +273,7 @@ type StatG = Record<string, number | string>;
 // STATISTIK PER JAM koin tempur ACE — pengganti contract_stats Gate:
 // split taker per jam dari kline Toobit (split taker-buy resmi) + OI per jam
 // RESMI Bybit open-interest (intervalTime 1h — untuk ACE riwayat OI Bybit HIDUP,
-// lebih baik dari ACE yang kosong). Likuidasi per jam tidak dipublikasi publik
+// lebih baik dari ELSA yang kosong). Likuidasi per jam tidak dipublikasi publik
 // utk ACE → 0 dan diakui jujur di catatan radar (0 = tak terbaca, bukan nihil).
 async function bybitOIJam(limit = 30): Promise<Map<number, number>> {
   const m = new Map<number, number>();
@@ -684,96 +684,6 @@ function denyutParanoia(harga: number, senyap: SenyapData, pola: PausData['pola'
   return { at: new Date(kini).toISOString(), prediksi: st.prediksi, hitung: st.hitung, akurasiDini, vonis, butir: st.butir };
 }
 
-
-// ============================================================
-// V5 — SISTEM SARAF PREDATOR (keluhan pemilik 2026-11-28: "radar paus
-// mayat yang meninabobokan: saat ia finally menampilkan whale, bangkai
-// pasar sudah lama dingin"). Perlakuannya berubah: radar kini MENGADILI
-// DIRINYA SENDIRI tiap denyut — tiap sinyal senyap/pola dicatat SEBELUM
-// harga bergerak, lalu dijawab medan:
-//   PREDATOR-DINI-MENANG — harga bergerak ≥1% SEARAH dalam ≤4 jam
-//   PREDATOR-DINI-SALAH  — harga bergerak ≥1% LAWANAN (meninabobokan ke arah salah)
-//   BANGKAI-DINGIN (BUTA) — harga bergerak ≥1,5% tanpa SATU PUN sinyal hidup sebelumnya
-//   RAMALAN-LEBIH        — sinyal bernada tapi 4 jam tak terjadi apa-apa (paranoia kosong)
-// Ketepatan dini + jumlah BUTA = umur kematian radar, diukur — bukan klaim.
-// ============================================================
-type PrediksiAktif = { at: string; arah: 'NAIK' | 'TURUN'; skor: number; harga: number };
-type ParanoiaButir = { at: string; jenis: 'DINI-MENANG' | 'DINI-SALAH' | 'BUTA' | 'RAMALAN-LEBIH'; teks: string };
-type ParanoiaLedger = { v: 1; prediksi: PrediksiAktif | null; hargaCek: number; hargaCekAt: string; butir: ParanoiaButir[]; hitung: { menang: number; salah: number; buta: number; drama: number } };
-export type ParanoiaData = { at: string; prediksi: PrediksiAktif | null; hitung: { menang: number; salah: number; buta: number; drama: number }; akurasiDini: number | null; vonis: string; butir: ParanoiaButir[] };
-const FILE_PARANOIA = '/home/z/my-project/db/elsa/paus/sinyal-ledger.json';
-function bacaParanoia(): ParanoiaLedger {
-  try {
-    const j = JSON.parse(fs.readFileSync(FILE_PARANOIA, 'utf8')) as ParanoiaLedger;
-    if (j && j.v === 1 && j.hitung) return j;
-  } catch { /* ledger baru */ }
-  return { v: 1, prediksi: null, hargaCek: 0, hargaCekAt: '', butir: [], hitung: { menang: 0, salah: 0, buta: 0, drama: 0 } };
-}
-function tulisParanoia(st: ParanoiaLedger): void {
-  try {
-    fs.mkdirSync('/home/z/my-project/db/elsa/paus', { recursive: true });
-    fs.writeFileSync(FILE_PARANOIA, JSON.stringify(st));
-  } catch { /* abai — denyut berikutnya menulis lagi */ }
-}
-function denyutParanoia(harga: number, senyap: SenyapData, pola: PausData['pola']): ParanoiaData {
-  const st = bacaParanoia();
-  const kini = Date.now();
-  const butirBaru: ParanoiaButir[] = [];
-  const catat = (jenis: ParanoiaButir['jenis'], teks: string) => butirBaru.push({ at: new Date(kini).toISOString(), jenis, teks });
-  // 1) selesaikan prediksi yang berjalan — inilah pengadilan umur sinyal
-  if (st.prediksi) {
-    const umur = Math.max(0, Math.round((kini - Date.parse(st.prediksi.at)) / 60000));
-    const movePct = st.prediksi.harga > 0 ? Math.round((harga / st.prediksi.harga - 1) * 10000) / 100 : 0;
-    const searah = st.prediksi.arah === 'NAIK' ? movePct : -movePct;
-    if (searah >= 1.0) {
-      st.hitung.menang += 1;
-      catat('DINI-MENANG', `sinyal ${st.prediksi.arah} (skor ${st.prediksi.skor}) lahir ${umur} mnt lalu @${st.prediksi.harga.toPrecision(6)} — harga kini ${movePct >= 0 ? '+' : ''}${movePct.toFixed(2)}%: radar hidup ${umur} menit SEBELUM goyang, bukan datang saat bangkai dingin`);
-      st.prediksi = null;
-    } else if (searah <= -1.0) {
-      st.hitung.salah += 1;
-      catat('DINI-SALAH', `sinyal ${st.prediksi.arah} (skor ${st.prediksi.skor}) lahir ${umur} mnt lalu — harga justru ${movePct >= 0 ? '+' : ''}${movePct.toFixed(2)}% LAWAN: radar meninabobokan ke arah salah — dihitung & didemot`);
-      st.prediksi = null;
-    } else if (umur >= 240) {
-      st.hitung.drama += 1;
-      catat('RAMALAN-LEBIH', `sinyal ${st.prediksi.arah} (skor ${st.prediksi.skor}) umur ${umur} mnt — harga cuma ${movePct >= 0 ? '+' : ''}${movePct.toFixed(2)}% dalam 4 jam: paranoia kosong dihitung jujur agar sinyal tidak bisa menggelembung sendiri`);
-      st.prediksi = null;
-    }
-  }
-  // 2) BUTA — gerakan besar yang terjadi tanpa satu pun sinyal hidup sebelumnya
-  if (st.hargaCek > 0) {
-    const swingPct = Math.round((harga / st.hargaCek - 1) * 10000) / 100;
-    if (Math.abs(swingPct) >= 1.5) {
-      const arahGerak = swingPct > 0 ? 'NAIK' : 'TURUN';
-      const tertutup = st.prediksi && st.prediksi.arah === arahGerak;
-      if (!tertutup) {
-        st.hitung.buta += 1;
-        catat('BUTA', `harga ${swingPct >= 0 ? '+' : ''}${swingPct.toFixed(2)}% ${arahGerak} tanpa SATU PUN sinyal hidup sebelumnya — persis "bangkai pasar sudah dingin saat whale tampil": bangkai dingin ke-${st.hitung.buta} dicatat sebagai umur kematian radar`);
-      }
-    }
-  }
-  st.hargaCek = harga;
-  st.hargaCekAt = new Date(kini).toISOString();
-  // 3) prediksi baru — dari senyap (skor ≥15, arah ≠ NETRAL) atau pola searah kuat
-  if (!st.prediksi) {
-    const arahSenyap: 'NAIK' | 'TURUN' | null = senyap.skor >= 15 && senyap.arahDominan !== 'NETRAL' ? senyap.arahDominan : null;
-    const arahPola: 'NAIK' | 'TURUN' | null = pola
-      ? (pola.nama.includes('SERANGAN GANDA') || pola.nama.includes('DISTRIBUSI') ? 'TURUN' : pola.nama.includes('AKUMULASI') ? 'NAIK' : null)
-      : null;
-    const arah = arahSenyap ?? arahPola;
-    if (arah) st.prediksi = { at: new Date(kini).toISOString(), arah, skor: Math.max(senyap.skor, pola ? 15 : 0), harga };
-  }
-  st.butir.unshift(...butirBaru);
-  if (st.butir.length > 60) st.butir = st.butir.slice(0, 50);
-  tulisParanoia(st);
-  const din = st.hitung.menang + st.hitung.salah;
-  const akurasiDini = din > 0 ? Math.round((st.hitung.menang / din) * 100) : null;
-  const umurPred = st.prediksi ? Math.max(0, Math.round((kini - Date.parse(st.prediksi.at)) / 60000)) : 0;
-  const vonis = st.prediksi
-    ? `PREDIKSI HIDUP: ${st.prediksi.arah} (skor ${st.prediksi.skor}) @${st.prediksi.harga.toPrecision(6)}, umur ${umurPred} mnt — diadili medan ≤4 jam (≥1% searah = PREDATOR-DINI; lawanan = MENINABOBOKAN; diam = RAMALAN-LEBIH). Rekam jejak dini: ${akurasiDini === null ? 'belum cukup vonis' : `${akurasiDini}% (${st.hitung.menang} menang / ${st.hitung.salah} salah)`}, ${st.hitung.buta} bangkai dingin pernah terjadi TANPA peringatan${akurasiDini !== null && akurasiDini < 50 ? ' — KETEPATAN RENDAH: jangan percaya sinyalnya buta; ikuti hanya dengan bukti & stop' : ''}`
-    : `tidak ada prediksi hidup — radar tidak menebak tanpa bukti (paranoia tanpa arah juga kebohongan). Rekam jejak dini: ${akurasiDini === null ? 'belum cukup vonis' : `${akurasiDini}% (${st.hitung.menang} menang / ${st.hitung.salah} salah)`}, ${st.hitung.buta} bangkai dingin, ${st.hitung.drama} ramalan berlebihan — semua diukur, tidak ada yang disembunyikan`;
-  return { at: new Date(kini).toISOString(), prediksi: st.prediksi, hitung: st.hitung, akurasiDini, vonis, butir: st.butir };
-}
-
 // ---------------- inti radar ----------------
 let cachePaus: { at: number; data: PausData } | null = null;
 
@@ -980,19 +890,6 @@ export async function getPausData(): Promise<PausData> {
     };
   }
 
-  // ---- 3b) V5 SISTEM SARAF PREDATOR — tiap sinyal dicatat sebelum goyang & diadili ----
-  let paranoia: ParanoiaData;
-  try {
-    paranoia = denyutParanoia(harga, senyap, pola);
-  } catch (e) {
-    paranoia = {
-      at: new Date(now).toISOString(), prediksi: null,
-      hitung: { menang: 0, salah: 0, buta: 0, drama: 0 }, akurasiDini: null,
-      vonis: `pengadilan sinyal gagal denyut ini (${e instanceof Error ? e.message.slice(0, 60) : '—'}) — dicoba lagi denyut berikutnya; dilarang melaporkan "aman" tanpa pengadilan`,
-      butir: [],
-    };
-  }
-
   // ---- 4) AUDIT DANA GILA-GILAAN (100 juta USD? MUNGKIN atau TIDAK?) ----
   const vol24j = (tickSpot.vol24Usd || 0) + (tickFut.vol24Usd || 0);
   const kedalamanAsk = bookSpot.ask + bookFut.ask;
@@ -1045,17 +942,16 @@ export async function getPausData(): Promise<PausData> {
   // tanpa diketahui" kini berbicara di baris kesimpulan radar, bukan di tab tersembunyi
   if (senyap.skor >= 15) vonis.push(`SENYAP (skor ${senyap.skor}/100, condong ${senyap.arahDominan}): ${senyap.vonis}`);
   vonis.push(`SISTEM SARAF PREDATOR: ${paranoia.vonis}`);
-  vonis.push(`SISTEM SARAF PREDATOR: ${paranoia.vonis}`);
 
   const jujur = [
     'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
     'DINDING PAUS: orderbook 3 venue dibaca LEVEL-LEVEL; dinding besar dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR = terduga bait) — bukti medan "siapa makan siapa", bukan sekadar jumlah ±2%.',
-    'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ACE account-ratio Bybit HIDUP (lebih baik dari ACE) — bila kosong, radar bilang kosong.',
+    'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ACE account-ratio Bybit HIDUP (lebih baik dari ELSA) — bila kosong, radar bilang kosong.',
     'Sisi taker (beli/jual) = FAKTA dari tape bursa — bukan ramalan. Identitas dompetnya TIDAK terbaca dari sini: butuh kunci on-chain (Etherscan/Arkham/Nansen) untuk nama & wallet; diakui buta di lapisan itu.',
-    'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — dulu untuk ACE kosong). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
+    'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — dulu untuk ELSA kosong). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
     'Satuan koin tempur ACE: taker split Toobit & OI Bybit dalam satuan koin (tanpa quanto) — semua angka USD dihitung harga jam itu; venue spot ACE nyata: Binance (tape) + MEXC (buku).',
     'recent-trade hanya menampung jendela terakhir (dilaporkan menitnya); forensik 24 jam penuh memakai agregat per jam Toobit(taker)+Bybit(OI) — resolusi jam, bukan per-print.',
-    'Likuidasi per jam untuk ACE tidak dipublikasi publik (dulu angka resmi Gate utk ACE) — angka likuidasi 0 berarti TAK TERBACA, bukan tanpa likuidasi; diakui jujur.',
+    'Likuidasi per jam untuk ACE tidak dipublikasi publik (dulu angka resmi Gate utk ELSA) — angka likuidasi 0 berarti TAK TERBACA, bukan tanpa likuidasi; diakui jujur.',
     'AUDIT DANA mengukur kapasitas NYATA pasar (volume 24j spot+perp, kedalaman ±2%, OI) — klaim dana bukan fakta sampai jejaknya muncul di cetakan, candle, dan OI.',
     'Likuidasi 24 jam ditampilkan untuk konteks korban; radar ini tidak menjamin arah — ia mengekor jejak paus, bukan membaca niat hatinya.',
     ...senyap.jujur,

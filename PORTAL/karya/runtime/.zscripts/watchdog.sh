@@ -19,7 +19,12 @@ for i in 1 2 3; do
 done
 
 if [ "$OK" = "1" ]; then
-  echo "[$(TS)] server HIDUP — tidak ada yang perlu dilakukan" >> "$LOG"
+  # pasal 5 wasiat Jikuera: persistent logging resource — deteksi dini kebocoran memori
+  BUN_RSS_KB=$(ps -eo rss=,comm= 2>/dev/null | awk 'tolower($0) ~ /bun|next-server/ {if ($1+0 > m) m = $1+0} END {print m+0}')
+  echo "[$(TS)] server HIDUP — tidak ada yang perlu dilakukan | mem bun=${BUN_RSS_KB}KB" >> "$LOG"
+  if [ "$BUN_RSS_KB" -gt 3500000 ] 2>/dev/null; then
+    echo "[$(TS)] PERINGATAN OOM: bun memakai ${BUN_RSS_KB}KB RAM — pantau kebocoran, siagakan pemulihan" >> "$LOG"
+  fi
   exit 0
 fi
 

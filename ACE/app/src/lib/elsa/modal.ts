@@ -8,7 +8,7 @@
 //   4) Posisi whale itu JEBAKAN atau PUMP beneran?
 // Pola perhitungan (formula) ditulis terbuka di setiap blok.
 //
-// SUMBER DATA — port ACE→ACE (semua pengganti diuji hidup langsung; Gate
+// SUMBER DATA — port ELSA→ACE (semua pengganti diuji hidup langsung; Gate
 // tidak mendaftar ACE, Bybit spot tidak mendaftar ACE):
 //  - Bybit v5 publik: perp linear ACEUSDT (OI + riwayat RESMI open-interest,
 //    funding, account-ratio, trade, kline).
@@ -18,7 +18,7 @@
 //    spot (harga & turnover) + kline spot/perp dengan split taker.
 //  - MEXC spot (ticker/trades/depth) + Toobit perp + Bitget/BingX perp.
 // KETERBATASAN JUJUR: jumlah ORANG absolut tidak dipublikasi publik utk ACE
-// (dulu angka resmi Gate utk ACE) → organ jumlah-orang memakai RASIO akun
+// (dulu angka resmi Gate utk ELSA) → organ jumlah-orang memakai RASIO akun
 // Binance × skala tetap 1000 (share NAKTA, skala dokumentasi) dan riwayat
 // likuidasi agregat kosong (angka resmi tidak ada publiknya) — diakui
 // terbuka, bukan dikarang. Peta likuidasi per-level tetap ESTIMASI
@@ -106,68 +106,8 @@ export function hitungAmigdalaModal(vonis: string, skor: number): AmigdalaModal 
   };
 }
 
-
-// ---------------- AMIGDALA MODAL (V302) — modal dipaksa bertarung ----------------
-// Hukum pemilik: modal yang hanya DIJAGA adalah modal setengah mati — ia harus
-// dipaksa bertarung, terluka, lalu tumbuh lebih ganas. Rugi bukan alasan diam:
-// dana habis = SUNTIKAN v2/v3; yang permanen adalah pelajaran tiap luka.
-// Luka di sini diukur dari riwayat harga ACE NYATA (episode penurunan dari
-// puncak ≥ 15% yang pernah dilalui koin ini) — bukan dikarang.
-export type AmigdalaModal = {
-  at: string;
-  luka: { n: number; terdalamPct: number; terdalamHari: string; ket: string };
-  ukuranSaran: number; ukuranDasar: string;
-  modalTakut: boolean; modalTakutKet: string;
-  ferocityKet: string;
-  doktrin: string[];
-};
-
-export function hitungAmigdalaModal(vonis: string, skor: number): AmigdalaModal {
-  let closes: number[] = [];
-  let hari: string[] = [];
-  try {
-    const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/riwayat_harian.json', 'utf8')) as { candles?: { t: number; c: number }[] };
-    const cs = (j.candles ?? []).filter((c) => Number.isFinite(Number(c.c)) && Number(c.c) > 0);
-    closes = cs.map((c) => Number(c.c));
-    hari = cs.map((c) => new Date(Number(c.t)).toISOString().slice(0, 10));
-  } catch { /* riwayat belum ada — luka dilaporkan nol + jujur */ }
-  let nLuka = 0; let dalamEpisode = false; let terdalam = 0; let terdalamHari = '—';
-  let peak = closes[0] ?? 0;
-  for (let i = 0; i < closes.length; i++) {
-    const c = closes[i];
-    if (c >= peak) { peak = c; dalamEpisode = false; continue; }
-    const dd = ((peak - c) / peak) * 100;
-    if (dd >= 15 && !dalamEpisode) { nLuka += 1; dalamEpisode = true; }
-    if (dalamEpisode && dd > terdalam) { terdalam = dd; terdalamHari = hari[i] ?? '—'; }
-    if (dalamEpisode && c >= peak * 0.95) dalamEpisode = false; // pulih — episode ditutup
-  }
-  const ukuranSaran = skor >= 70 ? 1.0 : skor >= 55 ? 0.75 : skor >= 40 ? 0.55 : 0.4;
-  const ukuranDasar = ukuranSaran === 1.0 ? 'ALL-IN — odds memihak (skor ' + skor + ')' : `ukuran ${(ukuranSaran * 100).toFixed(0)}% — ukuran dari ODDS, bukan dari rasa takut (skor ${skor})`;
-  const bullish = vonis === 'PUMP_NYATA' || vonis === 'AKUMULASI' || vonis === 'BUNUH_SHORT';
-  const modalTakut = bullish && ukuranSaran < 0.75;
-  const modalTakutKet = modalTakut
-    ? `MODAL TAKUT TERDETEKSI: vonis ${vonis} (skor ${skor}) tapi ukuran saran hanya ${(ukuranSaran * 100).toFixed(0)}% — modal yang takut adalah modal setengah mati; naikkan ukuran pelan-pelan, bukan diam`
-    : 'modal tidak sedang menggelandang — ukuran mengikuti odds';
-  return {
-    at: new Date().toISOString(),
-    luka: {
-      n: nLuka, terdalamPct: Math.round(terdalam * 10) / 10, terdalamHari,
-      ket: closes.length ? `${nLuka} episode luka ≥15% dari ${closes.length} hari riwayat ACE nyata — modal pasar ini SUDAH terluka dan tetap hidup; pelajaran lebih mahal dari saldo` : 'riwayat belum terbaca — luka menyusul (jujur)',
-    },
-    ukuranSaran, ukuranDasar,
-    modalTakut, modalTakutKet,
-    ferocityKet: 'ferocity = duduk di medan saat odds layak, bukan menunggu kepastian yang tidak pernah datang — TOLAK/WAIT sudah dihapus (V302)',
-    doktrin: [
-      'suntikan v2/v3: rugi sebanyak apa pun bukan alasan diam — dana habis = suntikan baru; yang permanen adalah pelajaran tiap luka',
-      'tiap entry diperlakukan uang NYATA ($1000 menggeser buku di pasar sungguhan — slippage & dampak diukur dari orderbook)',
-      'modal yang takut = modal setengah mati; modal yang bertarung = modal yang belajar membunuh dan tidak dibunuh',
-    ],
-  };
-}
-
 export type ModalData = {
   at: string;
-  amigdalaModal: AmigdalaModal;
   amigdalaModal: AmigdalaModal;
   meta: { sumber: string; catatan: string[] };
   harga: { spot: number; perp: number; basisPct: number; perubahan24jPct: number; high24h: number; low24h: number };
@@ -1332,7 +1272,7 @@ function hitungSensus(args: {
     catatan: 'perp ACEUSDT — kline & ticker resmi (kline Toobit memuat split taker-buy); OI/rasio akun tidak tersedia',
   }));
   // spot venues
-  venues.push(row({ venue: 'Upbit (Korea)', jenis: 'spot', vol24jUsd: args.upbit.vol24jKrw !== null ? args.upbit.vol24jKrw / args.upbit.krw : null, harga: args.upbit.hargaKrw !== null ? args.upbit.hargaKrw / args.upbit.krw : null, catatan: `spot KRW-ACE — untuk ACE tidak terdaftar di Upbit (uji API: 404) → baris ini jujur kosong; dulu KRW-ACE venue spot terbesar ACE` }));
+  venues.push(row({ venue: 'Upbit (Korea)', jenis: 'spot', vol24jUsd: args.upbit.vol24jKrw !== null ? args.upbit.vol24jKrw / args.upbit.krw : null, harga: args.upbit.hargaKrw !== null ? args.upbit.hargaKrw / args.upbit.krw : null, catatan: `spot KRW-ACE — untuk ACE tidak terdaftar di Upbit (uji API: 404) → baris ini jujur kosong; dulu KRW-ELSA venue spot terbesar ELSA` }));
   venues.push(row({ venue: 'Bybit', jenis: 'spot', vol24jUsd: args.bybitSpotVol, catatan: 'spot ACEUSDT di Bybit — TIDAK terdaftar (uji API: retCode 10001) → diakui jujur; tape spot ACE diambil dari Binance' }));
   venues.push(row({ venue: 'Binance', jenis: 'spot', vol24jUsd: args.gateSpot.vol24j, harga: args.gateSpot.harga, catatan: 'spot ACEUSDT Binance — venue spot TERBESAR ACE; candle 1 jam dipakai untuk deteksi akumulasi senyap' }));
   venues.push(row({ venue: 'MEXC', jenis: 'spot', vol24jUsd: args.mexc.vol24j, harga: args.mexc.harga, catatan: 'spot ACEUSDT — likuiditas terbaca; kontrak perp MEXC diblokir region server ini (403)' }));
@@ -1342,8 +1282,8 @@ function hitungSensus(args: {
   const oiPerpElsa = venues.filter((v) => v.jenis === 'perp' && v.oiElsa !== null).reduce((s, v) => s + (v.oiElsa ?? 0), 0);
   const volSemua = venues.reduce((s, v) => s + (v.vol24jUsd ?? 0), 0);
   // OI venue tanpa angka (BingX/Toobit) diestimasi proporsional volume vs venue utama
-  const oiGate = oiGateUsd ?? 0; // OI venue utama (Binance perp utk ACE) // OI venue utama (Binance perp utk ACE)
-  const volGatePerp = args.gateVol ?? 0; // vol venue utama // vol venue utama
+  const oiGate = oiGateUsd ?? 0; // OI venue utama (Binance perp utk ACE)
+  const volGatePerp = args.gateVol ?? 0; // vol venue utama
   let oiTambahanEstimasi = 0;
   for (const v of venues) {
     if (v.jenis === 'perp' && v.oiUsd === null && v.vol24jUsd !== null && oiGate > 0 && volGatePerp > 0) {
@@ -1369,7 +1309,7 @@ function hitungSensus(args: {
     }
     estUniverse = Math.round(venues.reduce((s, v) => s + (v.jenis === 'perp' ? (v.estAkun ?? 0) : 0), 0));
   }
-  const metode = 'ESTIMASI: untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ACE) — organ jumlah-orang memakai RASIO akun Binance × skala tetap 1000; venue tanpa OI memakai proxy volume 24j × 0,9 (cap 12×). Akun lintas venue bisa tumpang tindih (satu orang dua bursa) — angka ini SKALA posisi terpasang, bukan jumlah manusia unik.';
+  const metode = 'ESTIMASI: untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ELSA) — organ jumlah-orang memakai RASIO akun Binance × skala tetap 1000; venue tanpa OI memakai proxy volume 24j × 0,9 (cap 12×). Akun lintas venue bisa tumpang tindih (satu orang dua bursa) — angka ini SKALA posisi terpasang, bukan jumlah manusia unik.';
   const ket = totalOiUsd !== null
     ? `ACE terbaca di ${venues.filter((v) => v.jenis === 'perp').length} venue perp + ${venues.filter((v) => v.jenis === 'spot').length} venue spot. Total OI perp ≈ ${(totalOiUsd / 1e6).toFixed(2)} jt USD (termasuk estimasi OI venue yang tidak mempublikasi). Jumlah akun absolut tidak dipublikasi publik utk ACE — organ jumlah-orang = rasio akun Binance × skala 1000; skala universe lintas venue ≈ ${estUniverse?.toLocaleString('id-ID')} akun-posisi (estimasi).`
     : 'OI venue belum cukup terbaca untuk estimasi universe — memori otak akan menajamkan tiap poll.';
@@ -1625,7 +1565,7 @@ function catatAcara(acara: AcaraModal[]) {
 export async function getModalPayload(): Promise<ModalData> {
   if (memModal && Date.now() - memModal.at < TTL_MS) return memModal.data;
   const catatan: string[] = [
-    'Jumlah orang long/short = RASIO akun NAKTA Binance × skala tetap 1000 — untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ACE; Gate tidak mendaftar ACE); Bybit & Binance memberi RASIO akun (ditampilkan sebagai kerumunan).',
+    'Jumlah orang long/short = RASIO akun NAKTA Binance × skala tetap 1000 — untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ELSA; Gate tidak mendaftar ACE); Bybit & Binance memberi RASIO akun (ditampilkan sebagai kerumunan).',
     'Riwayat OI memakai endpoint RESMI Bybit open-interest (interval 1 jam) + memori granular 5 menit yang dicatat otak sendiri tiap poll.',
     'Peta likuidasi per-level = ESTIMASI (turnover × tier leverage); tier korban memakai MMR parametrik konservatif 2,5% (angka resmi per-venue tidak dipublikasi publik utk ACE) + leverage cap 25x resmi Bybit; RIWAYAT likuidasi agregat tidak tersedia publik utk ACE — diakui kosong, bukan dikarang.',
     'Whale = print di atas ambang relatif (≈3× p98 turnover tape, minimum 800 USD perp / 400 USD spot) — tape perp Bybit + spot Binance diakumulasikan otak dalam jendela 30 menit (print besar jarang, jadi dipelajari dari memori).',
@@ -1776,7 +1716,7 @@ export async function getModalPayload(): Promise<ModalData> {
     perp24jUsd: perp24jUsd, orangHold: orangHold, oiUniverseUsd: sensus.totalOiUsd,
   });
   const akumulasi = akumulasiSenyap({
-    harga: hargaPerp, bybit: spot1h, gate: gateSpot.candles, upbit: upbit.candles, // B=Binance spot 1h, G=MEXC spot 1h, U=[] // B=Binance spot 1h, G=MEXC spot 1h, U=[]
+    harga: hargaPerp, bybit: spot1h, gate: gateSpot.candles, upbit: upbit.candles, // B=Binance spot 1h, G=MEXC spot 1h, U=[]
     krw, spotTape: spotT, ambangSpot: whale.ambangSpot,
   });
   const sidik = sidikWhale(whale.print);
@@ -1885,7 +1825,7 @@ export async function getModalPayload(): Promise<ModalData> {
       dTopLong: dTopLong === null ? null : Math.round(dTopLong * 100) / 100,
       dTopShort: dTopShort === null ? null : Math.round(dTopShort * 100) / 100,
       klasifikasi: wTop.klasifikasi, cara: wTop.cara,
-      sumber: 'Binance top-20% trader position ratio × OI resmi Bybit (setara ukuran posisi whale; dulu Gate top_long/short_size utk ACE)',
+      sumber: 'Binance top-20% trader position ratio × OI resmi Bybit (setara ukuran posisi whale; dulu Gate top_long/short_size utk ELSA)',
     },
     liqReal, tape, korban,
     funding: {
