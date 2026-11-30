@@ -61,3 +61,10 @@ nohup setsid bash /home/z/my-project/scripts/naga.sh > /dev/null 2>&1 &
 - #2 (2026-11-30 ~06:3x): proses mati → naga restart
 - #3 (2026-11-30 07:2x): repo+build hilang lagi → protokol penuh via skrip (tugas1-6 re-applied 100%, 48 kunci OK). Pelajaran: symlink db WAJIB sebelum db:push.
 - PREVIEW: aplikasi di port 3000; proxy preview platform di port 81 (otomatis 200 saat app hidup).
+
+## TUGAS 7 — PRINSIP SISTEM KELANGSUNGAN HIDUP (2026-11-30)
+- Wasiat Jikuera dibaca utuh (10 mandat) -> peta kepatuhan di gayonamiko/SSV/WASIAT-JIKUERA.md.
+- Hukum TANPA JALAN TENGAH tanam ke otak: scripts/tugas7_prinsip.py (7 patch: kompleks KL-TJT wrapper WAIT/SKIP->ENTRY, arah AR-L7-HAJAR, guru doktrin 2 titik, arena versi).
+- Verifikasi: build 0 error; payload tanpa WAIT/SKIP; uji sintetis test_kltjt.ts LULUS (tanpa sapuan -> tetap ENTRY, stop 1,80%, pelajaran KL-TJT). KL 1.2 -> 1.3-TJT.
+- LAHAN GITHUB: repo privat gayonamiko-glitch/Gayonamiko, folder SSV/ SAJA (folder lain dilarang disentuh). Clone lokal: /home/z/my-project/gayonamiko.
+- SINKRON WAJIB: setiap aktivitas -> tulis SSV/RIWAYAT.md + jalankan scripts/ssv_backup.sh "<ket>" (fetch+rebase+push otomatis, token tak pernah ter-push).

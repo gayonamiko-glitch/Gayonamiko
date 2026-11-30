@@ -40,14 +40,16 @@ if grep -rl "$T" SSV/ >/dev/null 2>&1; then
   exit 1
 fi
 
-# --- 3) commit + push (hanya path SSV) ---
+# --- 3) commit + push (hanya path SSV; remote sering bergerak -> rebase dulu) ---
+URL="https://gayonamiko-glitch:$(cat "$TOK")@github.com/gayonamiko-glitch/Gayonamiko.git"
 git add SSV
 if git diff --cached --quiet; then
   echo 'Tidak ada perubahan baru — tidak perlu commit'
 else
   git commit -q -m "SSV sync $(date '+%F %T'): $KET"
 fi
-if git push -q "https://gayonamiko-glitch:$(cat "$TOK")@github.com/gayonamiko-glitch/Gayonamiko.git" HEAD:main 2>/dev/null; then
+git fetch -q "$URL" main 2>/dev/null && git rebase -q FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null
+if git push -q "$URL" HEAD:main 2>/dev/null; then
   echo "PUSH OK -> SSV/ ($KET)"
   git log --oneline -1
 else
