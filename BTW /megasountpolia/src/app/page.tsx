@@ -5644,6 +5644,65 @@ function TabWallstreet({ d }: { d: WallstreetData }) {
       </Kartu>
 
       <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Kamera Langsung — kacamata pasar 1:1 (fresh {new Date().toLocaleTimeString()})</h3>
+        <div className="grid gap-3 md:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-xs text-neutral-300">
+            <p className="font-bold text-amber-200">Harga MEXC</p>
+            <p className="mt-1 text-lg font-bold text-neutral-100">{d.kamera.hargaMexc ?? '—'}</p>
+            <p className="opacity-80">24 jam: {d.kamera.perubahan24jPct}% · tinggi {d.kamera.tinggi24j} · rendah {d.kamera.rendah24j}</p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-xs text-neutral-300">
+            <p className="font-bold text-amber-200">Imbalance BID/ASK</p>
+            <p className="mt-1 text-lg font-bold text-neutral-100">{d.kamera.imbalanceBita ?? '—'}% BID</p>
+            <p className="opacity-80">spread real {d.kamera.spreadPct}% · funding Gate {d.kamera.fundingGate}</p>
+          </div>
+          <div className={`rounded-lg border p-3 text-xs ${d.kamera.radarSapuShort.skor >= 60 ? 'border-emerald-400/40 bg-emerald-500/5 text-emerald-200' : 'border-white/10 bg-white/[0.02] text-neutral-300'}`}>
+            <p className="font-bold">RADAR SAPU-SHORT {d.kamera.radarSapuShort.skor}/100</p>
+            <p className="mt-1 opacity-90">{d.kamera.radarSapuShort.bacaan}</p>
+          </div>
+          <div className={`rounded-lg border p-3 text-xs ${d.kamera.radarDump.skor >= 60 ? 'border-rose-400/40 bg-rose-500/5 text-rose-200' : 'border-white/10 bg-white/[0.02] text-neutral-300'}`}>
+            <p className="font-bold">RADAR DUMP {d.kamera.radarDump.skor}/100</p>
+            <p className="mt-1 opacity-90">{d.kamera.radarDump.bacaan}</p>
+          </div>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2 text-xs">
+          <div>
+            <p className="mb-1 font-bold text-neutral-200">Dinding BID langsung (sumbu besar di bawah)</p>
+            <table className="w-full"><tbody>
+              {d.kamera.dindingBidaLangsung.map((w, i) => <tr key={i} className="border-t border-white/5 text-neutral-300"><td className="py-1">{w.harga}</td><td className="py-1 text-right">${w.usd.toLocaleString()}</td></tr>)}
+            </tbody></table>
+          </div>
+          <div>
+            <p className="mb-1 font-bold text-neutral-200">Dinding ASK langsung (sumbu besar di atas — tempat besar lepas)</p>
+            <table className="w-full"><tbody>
+              {d.kamera.dindingAskLangsung.map((w, i) => <tr key={i} className="border-t border-white/5 text-neutral-300"><td className="py-1">{w.harga}</td><td className="py-1 text-right">${w.usd.toLocaleString()}</td></tr>)}
+            </tbody></table>
+          </div>
+        </div>
+        <p className="mt-2 text-xs text-neutral-400">Neuron wallstreet menulis tiap denyut: {d.kamera.neuronKesaksian[0] ?? '—'}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Gudang Sumber A1 — semuanya nyata, dilarang placeholder</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Sumber</th><th className="py-1.5 pr-3">Jenis</th><th className="py-1.5 pr-3">Status</th><th className="py-1.5 pr-3">Fresh</th><th className="py-1.5">Keterangan</th></tr></thead>
+            <tbody>
+              {d.sumberA1.map((s, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-semibold text-amber-200">{s.nama}</td>
+                  <td className="py-1.5 pr-3">{s.jenis}</td>
+                  <td className={`py-1.5 pr-3 font-semibold ${s.status === 'HIDUP' ? 'text-emerald-300' : s.status === 'TERTUTUP' ? 'text-amber-300' : 'text-rose-300'}`}>{s.status}</td>
+                  <td className="py-1.5 pr-3">{s.freshMs === null ? '—' : `${s.freshMs} ms lalu`}</td>
+                  <td className="py-1.5">{s.ket}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      <Kartu>
         <h3 className="mb-2 text-sm font-bold text-neutral-200">Peta Modal — siapa masuk, berapa, siapa keluar, kapan lepas</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">

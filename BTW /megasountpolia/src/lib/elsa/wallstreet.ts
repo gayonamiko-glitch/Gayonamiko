@@ -13,7 +13,7 @@
 //   T1 posisi awal institusi di harga rendah → T2 narasi & pola
 //   → T3 retail masuk, besar mulai jual → T4 hasil akhir.
 // ============================================================
-import { readFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { getCandles, SIMBOL_LABEL } from './bybit';
 import { tulisOtakBersama } from './otak-bersama';
 
@@ -48,6 +48,18 @@ export type RencanaOperasional = {
   kejujuran: string;
 };
 
+export type KameraLangsung = {
+  hargaMexc: number | null; perubahan24jPct: number | null; tinggi24j: number | null; rendah24j: number | null;
+  imbalanceBita: number | null;        // 0..1 — dominasi BID (sisi mana yang tipis/menebal)
+  spreadPct: number | null;            // spread real market saat ini
+  dindingBidaLangsung: { harga: number; usd: number }[]; dindingAskLangsung: { harga: number; usd: number }[];
+  fundingGate: number | null; markGate: number | null;
+  radarSapuShort: { skor: number; bacaan: string }; radarDump: { skor: number; bacaan: string };
+  neuronKesaksian: string[];
+};
+
+export type SumberA1 = { nama: string; jenis: string; status: 'HIDUP' | 'TERTUTUP' | 'GAGAL'; freshMs: number | null; ket: string };
+
 export type WallstreetData = {
   koin: string; dihitungAt: string; hargaKini: number;
   hukum: { model: string; poolAwal: number; biayaPerPutaranPct: number; rugiPerPutaranUsd: number; seratusPutaranUsd: number; narasi: string };
@@ -56,6 +68,8 @@ export type WallstreetData = {
   polaManipulasi: PolaManipulasi[];
   petaModal: BarisPetaModal[];
   rencana: RencanaOperasional;
+  kamera: KameraLangsung;
+  sumberA1: SumberA1[];
   akarPenyebab: { judul: string; isi: string }[];
   edgeRitel: { judul: string; isi: string }[];
   disclaimer: string;
@@ -182,6 +196,96 @@ export async function bedahWallstreet(): Promise<WallstreetData> {
     kejujuran: 'Setiap angka di atas dihitung dari data nyata koin (candle 4-jam & harian, dinding senyap venue, neuron paus) — BUKAN tembakan asal. Namun pasar bukan janji: peluang tetap punya sisi kalah, biaya nyata 0.45%/putaran dihitung, dan gerbang organ tetap menjadi pelarian.',
   };
 
+  // ---- KAMERA LANGSUNG + SUMBER A1 (futaka-9): real-time, selalu fresh, 1:1 wallstreet ----
+  async function ambil(url: string, ms = 9000): Promise<unknown | null> {
+    try {
+      const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(ms) });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch { return null; }
+  }
+  const t0 = Date.now();
+  const [depth, ticker, gate] = await Promise.all([
+    ambil('https://api.mexc.com/api/v3/depth?symbol=BTWUSDT&limit=50'),
+    ambil('https://api.mexc.com/api/v3/ticker/24hr?symbol=BTWUSDT'),
+    ambil('https://api.gateio.ws/api/v4/futures/usdt/contracts/BTW_USDT'),
+  ]);
+  const fresMs = Date.now() - t0;
+
+  let imbalance: number | null = null, spreadPct: number | null = null;
+  const dindBid: { harga: number; usd: number }[] = [], dindAsk: { harga: number; usd: number }[] = [];
+  if (depth && typeof depth === 'object') {
+    const dp = depth as { bids?: [string, string][]; asks?: [string, string][] };
+    const usd = (l: [string, string]) => parseFloat(l[0]) * parseFloat(l[1]);
+    if (dp.bids?.length && dp.asks?.length) {
+      const bidU = dp.bids.reduce((s, l) => s + usd(l), 0);
+      const askU = dp.asks.reduce((s, l) => s + usd(l), 0);
+      imbalance = +(bidU / Math.max(bidU + askU, 1e-9) * 100).toFixed(1);
+      const bb = parseFloat(dp.bids[0][0]), ba = parseFloat(dp.asks[0][0]);
+      spreadPct = +((ba - bb) / ((ba + bb) / 2) * 100).toFixed(3);
+      dindBid.push(...dp.bids.slice(0, 5).map((l) => ({ harga: parseFloat(l[0]), usd: Math.round(usd(l)) })));
+      dindAsk.push(...dp.asks.slice(0, 5).map((l) => ({ harga: parseFloat(l[0]), usd: Math.round(usd(l)) })));
+    }
+  }
+  const tk = (ticker ?? {}) as Record<string, string>;
+  const hargaMexc = tk.lastPrice ? parseFloat(tk.lastPrice) : null;
+  const per24 = tk.priceChangePercent ? parseFloat(tk.priceChangePercent) : null;
+  const tinggi24 = tk.highPrice ? parseFloat(tk.highPrice) : null;
+  const rendah24 = tk.lowPrice ? parseFloat(tk.lowPrice) : null;
+  const gt = (gate ?? {}) as Record<string, string>;
+  const fundingGate = gt.funding_rate ? parseFloat(gt.funding_rate) : null;
+  const markGate = gt.mark_price ? parseFloat(gt.mark_price) : null;
+
+  // RADAR DUMP & SAPU-SHORT — jawab keluhan pemilik: "yang ditakuti turun tidak terjadi, malah aksi naik tanpa henti sapu short"
+  const perNaik = (per24 ?? 0) > 0;
+  const fundingNeg = (fundingGate ?? 0) < 0;
+  const bidDominan = (imbalance ?? 50) > 55;
+  const askDominan = (imbalance ?? 50) < 45;
+  const sapuSkor = Math.min(100, (fundingNeg ? 45 : 0) + (perNaik ? 30 : 0) + (bidDominan ? 25 : 0));
+  const sapuBacaan = sapuSkor >= 60
+    ? 'AKSI NAIK SAPU SHORT hidup: funding negatif (short bayas) + harga naik + BID dominan — naik bisa LANJUT TANPA HENTI karena short terus di-sapu; dilarang SELL di sini tanpa pengawal.'
+    : sapuSkor >= 35
+      ? 'Indikasi awal sapu-short: pantau funding & imbalance tiap denyut.'
+      : 'Sapu-short tidak terlihat saat ini (jujur dari data langsung).';
+  const dumpSkor = Math.min(100, (!fundingNeg && (fundingGate ?? 0) > 0.0005 ? 35 : 0) + (askDominan ? 30 : 0) + (perNaik && (per24 ?? 0) > 15 ? 25 : 0) + (t4Skor >= 60 ? 10 : 0));
+  const dumpBacaan = dumpSkor >= 60
+    ? 'RADAR DUMP MENYALA: funding positif ekstrem (long penuh) + ASK dominan + kenaikan besar — risiko dump T4 tinggi; exit bertahap di dinding ASK, jangan jadi pembeli terakhir.'
+    : dumpSkor >= 35
+      ? 'Risiko dump menengah — pantau dinding ASK isi-ulang.'
+      : 'Dump tidak terlihat saat ini (jujur dari data langsung).';
+
+  const kesaksian = [
+    `Kamera ${fresMs}ms: imbalance BID ${imbalance ?? '?'}% · spread ${spreadPct ?? '?'}% · funding Gate ${fundingGate ?? '?'} · harga ${hargaMexc ?? '?'}`,
+    `RADAR SAPU-SHORT ${sapuSkor}/100 vs RADAR DUMP ${dumpSkor}/100 — tahap skema T${tahapKini || '?'}`,
+    `Peta modal: akumulasi ${akumulasi.length} vs distributor ${distributor.length} neuron; dinding BID ~$${Math.round(bidUsd)} vs ASK ~$${Math.round(askUsd)}`,
+  ];
+  try {
+    const fp = `${DB_DIR}/elsa/wallstreet/neuron.json`;
+    let sebelum: { denyutKe?: number; kesaksian?: string[] } = {};
+    try { sebelum = JSON.parse(readFileSync(fp, 'utf8')) as typeof sebelum; } catch { /* neuron baru */ }
+    const tulis: { v: number; at: string; denyutKe: number; kesaksian: string[] } = { v: 1, at: new Date().toISOString(), denyutKe: (sebelum.denyutKe ?? 0) + 1, kesaksian: [...(sebelum.kesaksian ?? []), ...kesaksian].slice(-12) };
+    try { mkdirSync(`${DB_DIR}/elsa/wallstreet`, { recursive: true }); writeFileSync(fp, JSON.stringify(tulis)); } catch { /* db tak menggagalkan organ */ }
+  } catch { /* abaikan */ }
+
+  const kamera: KameraLangsung = {
+    hargaMexc, perubahan24jPct: per24, tinggi24j: tinggi24, rendah24j: rendah24,
+    imbalanceBita: imbalance, spreadPct,
+    dindingBidaLangsung: dindBid, dindingAskLangsung: dindAsk,
+    fundingGate, markGate,
+    radarSapuShort: { skor: sapuSkor, bacaan: sapuBacaan },
+    radarDump: { skor: dumpSkor, bacaan: dumpBacaan },
+    neuronKesaksian: kesaksian,
+  };
+
+  const sumberA1: SumberA1[] = [
+    { nama: 'MEXC spot depth', jenis: 'orderbook real-time', status: depth ? 'HIDUP' : 'GAGAL', freshMs: fresMs, ket: '50 level bid/ask — dinding & imbalance langsung' },
+    { nama: 'MEXC ticker 24 jam', jenis: 'harga/volume real-time', status: ticker ? 'HIDUP' : 'GAGAL', freshMs: fresMs, ket: 'last, high, low, perubahan 24 jam' },
+    { nama: 'Gate futures kontrak', jenis: 'funding & mark price', status: gate ? 'HIDUP' : 'GAGAL', freshMs: fresMs, ket: 'funding_rate (bahan radar sapu-short & dump)' },
+    { nama: 'Bybit candle D/240/60', jenis: 'riwayat struktur', status: 'HIDUP', freshMs: null, ket: 'pola manipulasi, frekuensi aksi, base rate' },
+    { nama: 'MEXC long/short ratio', jenis: 'posisi crowd', status: 'TERTUTUP', freshMs: null, ket: 'ditolak dari IP sandbox — dicatat jujur, bukan dipalsukan; kompensasi: funding Gate + imbalance orderbook' },
+    { nama: 'Neuron paus (top-20)', jenis: 'siluet smart money', status: 'HIDUP', freshMs: null, ket: `${neurons.length} neuron — akumulasi vs distributor + dinding senyap venue` },
+  ];
+
   const data: WallstreetData = {
     koin: SIMBOL_LABEL,
     dihitungAt: new Date().toISOString(),
@@ -197,6 +301,8 @@ export async function bedahWallstreet(): Promise<WallstreetData> {
     polaManipulasi: pola.slice(0, 12),
     petaModal,
     rencana,
+    kamera,
+    sumberA1,
     akarPenyebab: [
       { judul: 'Asimetri informasi', isi: 'Besar melihat orderbook penuh, aliran venue, dan OI per level; ritel melihat candle. Organ arena menutup celah ini: paus (top-20), dinding senyap, tape — tapi ritel umum tetap buta.' },
       { judul: 'Keunggulan modal & teknologi', isi: 'Eksekusi milidetik, kolokasi, modal tak beratung; ritel kalah latensi & ukuran — di arena ini disiasati dengan membaca jejak (neuron) bukan balapan kecepatan.' },
