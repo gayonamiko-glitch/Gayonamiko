@@ -5,7 +5,7 @@ Laporkan ke pemilik HANYA bila SEMUA 9 tuntas. Bila mati di tengah: baca file in
 
 ## Status
 - [x] KESATU (futaka-1) — TUNTAS 2026-12-01: "Watchdog Otak (KOINMU)/USDT — pastikan server hidup" tertanam di scheduler resmi. Bukti: job 555871, fixed_rate 300 dtk tz Asia/Jakarta, run_count 163, eksekusi terakhir 2026-12-01 03:16:23; script /home/z/my-project/.zscripts/watchdog.sh (cek /api → hidup: senyap exit 0; pulih: exit 42 lapor 1 kalimat; gagal: exit 1 bukti angka).
-- [ ] KEDUA (futaka-2) — belum dibuka
+- [x] KEDUA (futaka-2) — TUNTAS 2026-12-01: "TIDAK ADA MENUNGGU — hanya berburu". Bukti per mandaat: (1) BERBURU = .zscripts/jaga.sh loop 60 dtk: berburu SEIUSDT (harga/24j/vol/turnover/bid-ask → pasar-memori.log) + kaji.sh telaah/putusan tiap menit; (2) INISIATIF = jantung dompet detak ke-1711 (60 dtk), bus persilangan ronde ke-107 (15 mnt), briefing 20 mnt, guru-latar 30 mnt, NADI-5M denyut ke-595; (3) OTAK&TANGAN LUAR SESI = daemon jaga-dalam + timers instrumentation, hidup tanpa chat; (4) TIGA LAPIS = jaga-dalam 60 dtk + watchdog 5 mnt (cron 555871, 163 eksekusi) + denyut luar 30 mnt (cron 555576) + boot platform + custody GitHub; (5) 409/418/429 = BERBURUFETCH BARU di src/lib/elsa/bybit.ts: catat ledger db/elsa/batas.json, tunggu sesuai Retry-After (cap 30 dtk), 3 percobaan, lanjut berburu — limit dipelajari bukan ditakuti; (6) BELAJAR = kaji.log + cerapan.sh + buku otonomi. TARGET MUTLAK: dompet $0 TETAP BERTARUNG — SHORT hidup uPnl +$11.53 USD, jantung JAGA SHORT; hukum top-up otomatis $1000 saat saldo<$100 hendak all-in; ladder suntikan v2/v3 tanpa batas.
 - [ ] KETIGA (futaka-3) — belum dibuka
 - [ ] KEEMPAT (futaka-4) — belum dibuka
 - [ ] KELIMA (futaka-5) — belum dibuka
