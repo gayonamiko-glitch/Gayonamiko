@@ -133,17 +133,27 @@ json.dump(snap,open('$PORTAL/karya/cuplikan-elsa.json','w'),indent=2,ensure_asci
 " 2>/dev/null && printf "%s" "$META_OTAK" > "$STATE_OTAK" && say "cuplikan-elsa.json diperbarui — otak: $META_OTAK"
 fi
 
-# 7) commit + push bila ada perubahan nyata
+# 7) commit + push bila ada perubahan nyata — dengan loop tahan perlombaan
+#    (repo ini gudang bersama: lahan lain bisa commit di detik yang sama)
 if [ -n "$(git status --porcelain -- PORTAL)" ]; then
   git add PORTAL
   git commit -m "PORTAL denyut $(TS): server=$HTTP_CODE harga=$META_HARGA" >> "$LOG" 2>&1 || { say "commit gagal"; exit 1; }
-  if git push origin main >> "$LOG" 2>&1; then
-    say "push OK — $(git rev-parse --short HEAD) : server=$HTTP_CODE harga=$META_HARGA"
-  else
-    say "push gagal — mencoba tarik-ulang lalu dorong lagi"
-    git pull --rebase origin main >> "$LOG" 2>&1
-    git push origin main >> "$LOG" 2>&1 && say "push OK setelah rebase" || say "push tetap gagal — percobaan denyut berikutnya mengulang"
-  fi
+  PUSH_OK=0
+  for ATTEMPT in 1 2 3 4; do
+    git fetch origin main >> "$LOG" 2>&1
+    if git rebase origin/main >> "$LOG" 2>&1; then
+      if git push origin main >> "$LOG" 2>&1; then
+        say "push OK (percobaan $ATTEMPT) — $(git rev-parse --short HEAD) : server=$HTTP_CODE harga=$META_HARGA"
+        PUSH_OK=1; break
+      fi
+      say "push percobaan $ATTEMPT ditolak (ref bergerak) — tarik ulang lalu coba lagi"
+    else
+      say "rebase percobaan $ATTEMPT gagal — batalkan, tarik ulang, coba lagi"
+      git rebase --abort >> "$LOG" 2>&1 || true
+    fi
+    sleep 5
+  done
+  [ "$PUSH_OK" = "1" ] || say "push gagal 4 percobaan — denyut berikutnya mengulang (commit lokal tetap tersimpan)"
 else
   say "tidak ada perubahan — tanpa commit kosong"
 fi
