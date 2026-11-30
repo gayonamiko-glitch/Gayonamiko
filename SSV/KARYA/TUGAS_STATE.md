@@ -68,3 +68,7 @@ nohup setsid bash /home/z/my-project/scripts/naga.sh > /dev/null 2>&1 &
 - Verifikasi: build 0 error; payload tanpa WAIT/SKIP; uji sintetis test_kltjt.ts LULUS (tanpa sapuan -> tetap ENTRY, stop 1,80%, pelajaran KL-TJT). KL 1.2 -> 1.3-TJT.
 - LAHAN GITHUB: repo privat gayonamiko-glitch/Gayonamiko, folder SSV/ SAJA (folder lain dilarang disentuh). Clone lokal: /home/z/my-project/gayonamiko.
 - SINKRON WAJIB: setiap aktivitas -> tulis SSV/RIWAYAT.md + jalankan scripts/ssv_backup.sh "<ket>" (fetch+rebase+push otomatis, token tak pernah ter-push).
+
+## FUTAKA-LANJUTAN (amanat 9 tugas, 2026-11-30)
+ATURAN MUTLAK: urutan ketat futaka-1..9 (wuhusin.blogspot.com), satu tuntas baru buka berikutnya, tak boleh ada yang terlewat.
+STATUS: FUTAKA-1 TUNTAS (watchdog .zscripts/watchdog.sh + cron 556552 + kebangkitan #4). BERIKUTNYA: FUTAKA-2 (https://wuhusin.blogspot.com/2026/11/futaka-2.html). JANGAN buka futaka-3 dst sebelum 2 tuntas. Tiap tuntas: tulis SSV/RIWAYAT.md + ssv_backup.sh push. Laporan akhir HANYA setelah 9/9.

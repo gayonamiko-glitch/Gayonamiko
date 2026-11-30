@@ -39,3 +39,12 @@
 
 - Setiap aktivitas penting otak → tulis entri baru di file ini → `bash /home/z/my-project/scripts/ssv_backup.sh "<keterangan>"`.
 - Naga tetap menjaga server; TUGAS_STATE.md tetap jadi protokol kebangkitan; lahan GitHub ini jadi lapisan survival ketiga (disk sandbox + skrip + GitHub).
+
+## 2026-11-30 16:22:51 — FUTAKA 1 TUNTAS
+
+- Amanat: tanamkan watchdog server RESMI dalam scheduler, tiap 5 menit; senyap bila hidup; bangkitkan bila mati; lapor satu kalimat hanya saat pulih.
+- `~/.zscripts/watchdog.sh` dibuat + diuji DUA jalur: mati→PULIH (produksi, up ~9 dtk, bukti log 16:20:25), hidup→senyap exit 0.
+- Kebangkitan #4 terjadi saat pengujian (recycle menghapus repo sampai mayat, termasuk klon gayonamiko ini) → protokol penuh dijalankan ulang: clone → install → symlink db SEBELUM prisma → porting → patch tugas1-7 (semua identik) → build 0 error → verifikasi 48 kunci, tanpa WAIT/SKIP, :81 200.
+- Watchdog diperkuat: bila build hilang → bangun ulang dengan kunci anti-tabrakan; bila repo mayat → exit 2 (cron menjalankan protokol TUGAS_STATE).
+- Scheduler resmi: cron job 556552 "Watchdog Otak (KOINMU)/USDT" fixed_rate 300 dtk, prioritas 10. BATASAN PLATFORM: maksimal 3 eksekusi/hari (288 dibuang) — direkam apa adanya; pertahanan dagingnya tetap naga 30 dtk + cron + protokol disk/GitHub.
+- Standing directive amanat: "tingkatkan skill & pemahaman pasar tiap waktu, mandiri artificial agentic" → diwariskan ke seluruh siklus futaka berikutnya.
