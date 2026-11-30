@@ -5754,6 +5754,40 @@ function TabWallstreet() {
         <b className="text-amber-200">Hukum pasar yang dipakai kacamata ini</b>
         <ul className="mt-1 list-disc pl-5 text-xs text-neutral-300">{hukum.map((h, i) => <li key={i}>{h}</li>)}</ul>
       </div>
+
+      <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 p-3 text-sm text-sky-100">
+        <b>NEURON — penilaian skenario live (futaka-9)</b>
+        {(() => {
+          const n = (d.neuron || {}) as Record<string, unknown>;
+          return (
+            <div className="mt-1 text-xs">
+              <div className="text-base font-bold text-sky-200">{String(n.skenario)}{n.keyakinan !== null && n.keyakinan !== undefined ? ` — keyakinan ${String(n.keyakinan)}%` : ''}</div>
+              <ul className="mt-1 list-disc pl-5">{((n.votes || []) as string[]).map((v, i) => <li key={i}>{v}</li>)}</ul>
+              {((n.tambahan || []) as string[]).map((t, i) => <div key={i} className="mt-0.5 text-neutral-300">{t}</div>)}
+              <div className="mt-1 text-neutral-400">{String(n.catatan)}</div>
+            </div>
+          );
+        })()}
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+        <b className="text-amber-200">Kaca pasar real-time (segar tiap panggilan — futaka-9)</b>
+        {(() => {
+          const s = (d.sumberLive || {}) as Record<string, unknown>;
+          const tp = (s.tape || {}) as Record<string, unknown>;
+          const ls = (s.lsr || {}) as Record<string, unknown>;
+          const tm = (s.tembok || {}) as Record<string, unknown>;
+          return (
+            <div className="mt-1 grid grid-cols-1 gap-1 text-xs sm:grid-cols-2">
+              <div>harga: <b>${String(s.harga ?? 'belum terbaca')}</b> · mark ${String(s.mark ?? '—')} · 24j {String(s.ubah24jPct ?? '—')}%</div>
+              <div>tumbas 24 jam: ${String(s.tumbas24jUsd ?? 'belum terbaca')}</div>
+              <div>tape: {String(tp.nTrades ?? '—')} trade terakhir · imb beli <b>{String(tp.imbBeli ?? '—')}</b> — {String(tp.catatan ?? '')}</div>
+              <div>LSR global 1 jam: buy {String(ls.buyRatio ?? '—')} / sell {String(ls.sellRatio ?? '—')} — {String(ls.catatan ?? '')}</div>
+              <div>tembok ±1% mid: bid {String(tm.bidQty ?? '—')} vs ask {String(tm.askQty ?? '—')} — {String(tm.catatan ?? '')}{tm.bidWall ? ` · wall beli $${String((tm.bidWall as Record<string, unknown>).price)}` : ''}{tm.askWall ? ` · wall jual $${String((tm.askWall as Record<string, unknown>).price)}` : ''}</div>
+              <div>OI: {String(s.oiTerakhir ?? '—')} · funding rata {String(s.fundingRata ?? '—')} · segar {String(s.segarPada ?? '—')}</div>
+            </div>
+          );
+        })()}
+      </div>
       <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
         <b className="text-amber-200">Skema 72 jam SSV (kaca pasar langsung)</b>
         {sk.terdeteksi ? (

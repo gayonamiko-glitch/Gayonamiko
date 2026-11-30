@@ -19,9 +19,9 @@
     "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
     "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
   ],
-  "tugas_selesai": [1, 2, 3, 4, 5, 6, 7, 8],
-  "tugas_aktif": 9,
-  "status": "BERJALAN",
+  "tugas_selesai": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "tugas_aktif": null,
+  "status": "SELESAI",
   "catatan_per_tugas": [
     {
       "tugas": 1,
@@ -78,6 +78,13 @@
       "isi": "Wallstreet harus CANGGIH: dari informasi → RENCANA MAIN empiris (bukan tembakan): main hari ini gmn, manfaat besok gmn, target harian berapa kali & berapa untung sebenarnya, kita ikut masuk ambil untung — wallstreet bukan praduga karena menggali informasi nyata",
       "waktu_selesai": "2026-11-30",
       "bukti": "lapisan rencana di wallstreet.ts + TAB: 4 AKSI HARI INI empiris (kelola SHORT hidup PnL +$5.92 dengan target/stop nyata; ikut menampung zona BID 0.09381 dinding $51.3rb; LARANG beli di bawah ASK 0.09663 $70rb; jangan harap roket funding netral) — masing2 dengan dasar/pemicu/target/jagaRugi; 3 SKENARIO BESOK (dinding bertahan/kikis/funding flip); TARGET HARIAN empiris: rentang 25.39% (14 hari) × 3.7 gelombang ≥2%/hari → pool kotor $254 → target realistis $76/hari (bug 1000x ditemukan test & dibetulkan); kepastian TINGGI (4 sumber lengkap: dinding+tape+funding+magnet); eslint bersih, homepage 200"
+    },
+    {
+      "tugas": 9,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-9.html",
+      "isi": "WALLSTREET 1:1 — informasi seluas Wall Street khusus koin ini: banyak sumber real-time selalu fresh + neuron, gali/inject banyak sumber info koin, jawab empiris 'apakah benar akan diturunkan atau malah sapu naik?', SEMUA aspek BUKAN placeholder",
+      "waktu_selesai": "2026-11-30",
+      "bukti": "4 sumber Bybit baru digali (tapePublik recent-trade, orderbookSpot 50 level, oiRiwayat 24 jam, fundingRiwayat) → 12 LAPISAN DATA hidup (12/12, NOL placeholder); VONIS ARAH: 'AKSI NAIK — SAPU SHORT 78%' (2 sinyal bull vs 0 bear — dinding BID >> ASK + magnet atas) menjawab pertanyaan pemilik persis: harga menyapu +5.27%/24 jam; NEURON: scripts/wallstreet-simpan tiap denyut penuh → klaim.jsonl + pengadilan 24 jam → neuron.json (akurasi dihitung pasar, bukan dikarang); 2 bug (magnet init + JudulKecil) tertangkap uji hidup & dibetulkan; eslint bersih, API 200, homepage 200"
     }
   ]
 }

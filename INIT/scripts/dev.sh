@@ -96,6 +96,12 @@ buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
       && log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)" \
       || { log "  WARN praduga-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
   fi
+  # 2c) neuron wallstreet: snapshot vonis arah + pengadilan 24 jam (futaka-9)
+  if command -v bun >/dev/null 2>&1; then
+    bun scripts/wallstreet-simpan.ts >> "$BURU_LOG" 2>&1 \
+      && log "  neuron wallstreet: snapshot + pengadilan (neuron.json)" \
+      || { log "  WARN wallstreet-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: wallstreet-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+  fi
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   now_ep="$(date +%s)"
   last_ep=0

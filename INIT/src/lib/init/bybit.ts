@@ -111,6 +111,71 @@ export async function tickerLinear(symbol: string) {
   };
 }
 
+export async function tapePublik(symbol: string, limit = 500) {
+  // sumber futaka-9: tape publik real-time — agresor beli vs jual (30 menit terakhir)
+  const url = `https://api.bybit.com/v5/market/recent-trade?category=spot&symbol=${symbol}&limit=${limit}`;
+  const res = await fetchLawanLimit(url);
+  if (!res.ok) return null;
+  const j = await res.json();
+  const list: { t: number; sisi: string; usd: number }[] = (j.result?.list ?? [])
+    .map((r: { time: string; side: string; price: string; size: string }) => ({
+      t: Number(r.time), sisi: r.side, usd: Number(r.price) * Number(r.size),
+    }));
+  const batas = Date.now() - 30 * 60000;
+  const segar = list.filter((x) => x.t >= batas);
+  let beli = 0, jual = 0, terbesar = 0;
+  for (const x of segar) {
+    if (x.sisi === 'Buy') beli += x.usd; else jual += x.usd;
+    if (x.usd > terbesar) terbesar = x.usd;
+  }
+  return { n: segar.length, beliUsd: Number(beli.toFixed(0)), jualUsd: Number(jual.toFixed(0)), terbesarUsd: Number(terbesar.toFixed(0)), jendelaMenit: 30 };
+}
+
+export async function orderbookSpot(symbol: string, limit = 50) {
+  // sumber futaka-9: orderbook spot nyata — kedalaman BID vs ASK (imbalance)
+  const url = `https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${symbol}&limit=${limit}`;
+  const res = await fetchLawanLimit(url);
+  if (!res.ok) return null;
+  const j = await res.json();
+  const b: [string, string][] = j.result?.b ?? [];
+  const a: [string, string][] = j.result?.a ?? [];
+  const bidUsd = b.reduce((s, [p, q]) => s + Number(p) * Number(q), 0);
+  const askUsd = a.reduce((s, [p, q]) => s + Number(p) * Number(q), 0);
+  const bidTerdekat = b.length ? Number(b[0][0]) : 0;
+  const askTerdekat = a.length ? Number(a[0][0]) : 0;
+  return {
+    bidUsd: Number(bidUsd.toFixed(0)), askUsd: Number(askUsd.toFixed(0)),
+    imbalance: askUsd > 0 ? Number((bidUsd / askUsd).toFixed(2)) : null,
+    bidTerdekat, askTerdekat, spread: bidTerdekat && askTerdekat ? Number(((askTerdekat / bidTerdekat - 1) * 100).toFixed(3)) : null,
+    nBid: b.length, nAsk: a.length,
+  };
+}
+
+export async function oiRiwayat(symbol: string, limit = 24) {
+  // sumber futaka-9: riwayat open interest per jam — tren leverage masuk/keluar
+  const url = `https://api.bybit.com/v5/market/open-interest?category=linear&symbol=${symbol}&intervalTime=1h&limit=${limit}`;
+  const res = await fetchLawanLimit(url);
+  if (!res.ok) return null;
+  const j = await res.json();
+  const list: { t: number; oi: number }[] = (j.result?.list ?? [])
+    .map((r: { timestamp: string; openInterest: string }) => ({ t: Number(r.timestamp), oi: Number(r.openInterest) }))
+    .sort((x: { t: number }, y: { t: number }) => x.t - y.t);
+  if (!list.length) return null;
+  const kini = list[list.length - 1].oi;
+  const dulu = list[0].oi;
+  return { kini, dulu, ubahPct: dulu > 0 ? Number(((kini / dulu - 1) * 100).toFixed(2)) : null, jam: list.length };
+}
+
+export async function fundingRiwayat(symbol: string, limit = 4) {
+  // sumber futaka-9: riwayat funding rate — arah biaya leverage
+  const url = `https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${symbol}&limit=${limit}`;
+  const res = await fetchLawanLimit(url);
+  if (!res.ok) return null;
+  const j = await res.json();
+  const list: number[] = (j.result?.list ?? []).map((r: { fundingRate: string }) => Number(r.fundingRate) * 100);
+  return { list, tren: list.length >= 2 ? (list[list.length - 1] > list[0] ? 'NAIK' : list[list.length - 1] < list[0] ? 'TURUN' : 'DATAR') : 'DATAR' };
+}
+
 export function fmtHarga(v: number | null | undefined): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return '—';
   const a = Math.abs(v);
