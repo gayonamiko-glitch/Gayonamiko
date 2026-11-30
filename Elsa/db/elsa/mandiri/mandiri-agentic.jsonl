@@ -28,3 +28,4 @@
 {"at": "2026-11-30T09:51:46Z", "detakKe": 312, "rumus": 2, "lemah": ["flip_momentum_naik", "flip_momentum_turun"]}
 {"at": "2026-11-30T10:53:01Z", "detakKe": 324, "rumus": 2, "lemah": ["flip_momentum_turun", "tape_berat_jual"]}
 {"at": "2026-11-30T11:54:20Z", "detakKe": 336, "rumus": 2, "lemah": ["flip_momentum_naik", "flip_momentum_turun"]}
+{"at": "2026-11-30T12:55:48Z", "detakKe": 348, "rumus": 3, "lemah": ["flip_momentum_naik"]}
