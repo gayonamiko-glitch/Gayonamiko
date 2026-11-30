@@ -190,6 +190,24 @@ async function galiCostBasis(wallet, hargaKini) {
 
 // ---------------- siklus ----------------
 let keadaan = { wallets: [], supplyToken: 1e9, holdersTotal: null, volume24j: null, holderAt: 0, costAt: 0, costIdx: 0 };
+
+// muat galian lama agar rotasi cost basis lanjut lintas restart (karya tidak boleh hilang)
+function muatKeadaan() {
+  try {
+    const j = JSON.parse(fs.readFileSync(DB, 'utf8'));
+    if (Array.isArray(j.wallets)) {
+      keadaan.wallets = j.wallets.map((w) => ({ ...w, __costAt: j.costUmur !== undefined ? Date.now() - j.costUmur : 0 }));
+      keadaan.supplyToken = j.supplyToken ?? 1e9;
+      keadaan.holdersTotal = j.holdersTotal ?? null;
+      keadaan.volume24j = j.volume24j ?? null;
+      keadaan.holderAt = j.holderUmur !== undefined ? Date.now() - j.holderUmur : 0;
+      keadaan.costAt = j.costUmur !== undefined ? Date.now() - j.costUmur : 0;
+      keadaan.costIdx = 0;
+      console.log(`[penambang] galian lama dimuat: ${keadaan.wallets.length} dompet, ${keadaan.wallets.filter((w) => w.avgBuy).length} punya avgBuy`);
+    }
+  } catch { /* cache belum ada — mulai segar */ }
+}
+
 let hargaKini = 0, hargaSumber = '-';
 
 async function siklus() {
@@ -261,6 +279,7 @@ async function siklus() {
 }
 
 muatCandle();
+muatKeadaan();
 if (SUKU) {
   await siklus();
 } else {
