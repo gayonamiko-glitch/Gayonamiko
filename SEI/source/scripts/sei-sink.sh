@@ -31,8 +31,13 @@ cd "$DEST"
 # KEMBALI KANONIK — sisa autostash/konflik automation lain di klon lokal
 # dibersihkan ke keadaan remote (otoritas folder lain ada di GitHub, bukan
 # di klon ini); SEI tidak disentuh langkah ini.
+# PELINDUNG SEI-MANUAL: lajur/jurnal SEI/*.md yang belum ter-commit TIDAK
+# boleh tergerus reset --hard (kasus lajur futaka lenyap 2026-11-30).
+mkdir -p /tmp/sei-manual
+cp -a SEI/*.md /tmp/sei-manual/ 2>/dev/null || true
 git reset -q --hard HEAD
 git clean -qfd -e SEI -e SEI/
+cp -a /tmp/sei-manual/*.md SEI/ 2>/dev/null || true
 
 # salin segar dari otak — GitHub hanyalah gudang salinan (futaka-5)
 rm -rf "$DEST/SEI/source"; mkdir -p "$DEST/SEI/source"
