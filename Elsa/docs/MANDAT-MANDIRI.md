@@ -760,3 +760,32 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
    ELSA terlihat). Seluruh lapisan sikap DIHITUNG ULANG TIAP PERMINTAAN (fresh selalu, hukum 27).
 7. **LAPISAN TEMPUR**: badge sikap per baris di tabel dompet + 2 kartu fundamental
    (SIKAP & MUTU HOLDER · HARGA PANTAS & MANFAAT) di tab Dompet Hold Token; OTAK_VERSI V302.
+
+### 29. GERBANG PENGUNJUNG gerbang-v1 — BROWSER PALSU + KATA KUNCI + KODE (2026-11-30)
+1. **PERINTAH PEMILIK**: pengunjung baru TIDAK BISA masuk sembarangan. Saat masuk pertama tampil
+   layaknya tab browser (kayak Chrome) berisi tab situs koin yang dipelajari (info situs + lamanya
+   & suhu diskusi), user bisa search bebas kaya browser umumnya, ada menu koin situs-situsnya —
+   klik tab dialihkan ke laman itu. Uniknya: kalau menulis MICAPROFITA di search bar (WAJIB huruf
+   besar semua) lalu klik OK — pindah tab ke laman resmi, dan tahap akhir: kode untuk masuk.
+   Benar = masuk; salah = tidak bisa masuk. Tanpa panduan apapun. Ini pembeda untuk USER saja —
+   proses peningkatan HARUS terus berjalan dan sistem terus berkembang.
+2. **DUA KUNCI BERTAHAP** (src/components/elsa/gerbang.tsx): (a) kata kunci = `MICAPROFITA`
+   persis — trim saja, huruf kecil/apartial TIDAK memicu apa-apa (diperlakukan pencarian biasa);
+   (b) kode = `20030303` persis di layar kunci "LAMAN TERKUNCI — MASUKKAN KODE". Salah = akses
+   ditolak + penghitung percobaan gagal, tetap terkunci, tanpa bantuan apapun (kayak git: denied).
+3. **SESUASI TAB**: lolos disimpan di sessionStorage `micaprofita-gerbang-lolos` — tab yang sama
+   yang pernah lolos = langsung masuk saat refresh; tab baru = gerbang lagi (sesuai metafora tab).
+4. **TANPA PANDUAN, TANPA BOCOR**: kata MICAPROFITA tak boleh muncul di badan gerbang; judul tab
+   dikendalikan penuh gerbang via <title> hoistable (layout WAJIB tanpa metadata.title — dilarang
+   menaruh title di layout agar tak bertabrakan dengan hoistable React 19).
+5. **ISI GERBANG = SITUS NYATA KOIN**: tab HeyElsa / Blockscout Base / CoinMarketCap / Bybit /
+   Gate / MEXC (URL pola nyata: heyelsa.ai, base.blockscout.com/token/0x29cC…bdca, venue trade
+   page, CMC community search) + strip pasar hidup dari API publik organ + pencarian bebas
+   (hasil dari situs terdaftar + tautan Google/Bing/DuckDuckGo asli). Suhu/umur diskusi berlabel
+   BUKTI rantai vs bacaan editorial — dilarang mengarang situs/link.
+6. **HANYA UNTUK USER**: gerbang murni lapisan tampilan pengunjung — seluruh API /api/elsa/*,
+   jantung, penambang, watchdog, boot-penjaga (cek HTTP 200 — gerbang tetap 200) TAK TERSENTUH;
+   peningkatan organ terus berjalan tanpa kode.
+7. **BUKTI ALUR TERUJI**: awal "Tab Baru" tanpa bocor → MICAPROFITA+OK → kunci "MICAPROFITA" →
+   sandi salah ditolak (percobaan gagal: 1) → sandi benar masuk aplikasi judul utuh → pasca-reload
+   langsung aplikasi; 4 tangkapan layar db/elsa/mandiri/bukti-gerbang-1..4; OTAK_VERSI V303.
