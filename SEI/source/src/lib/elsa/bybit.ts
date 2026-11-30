@@ -3,11 +3,46 @@
 // Koin tunggal: SEIUSDT. Konteks pasar: BTCUSDT (iklim, bukan
 // koin tempur kedua). Cache memori + file agar hemat rate-limit.
 // ============================================================
+import fs from 'fs';
 import { Candle } from './indicators';
 
 export const SIMBOL = 'SEIUSDT';
 export const SIMBOL_LABEL = 'SEI/USDT';
 export const BTC = 'BTCUSDT';
+
+// ============================================================
+// HUKUM BERBURU (futaka-2 mandaat 5): kena 409/418/429? CATAT,
+// tunggu sesuai Retry-After (dipangkas cap 30 dtk), lalu LANJUT
+// berburu — "limit hanyalah angin, bukan tembok". Tiap kejadian
+// limit dicatat ke ledger db/elsa/batas.json (total + 20 terakhir)
+// agar batas itu DIPELAJARI sampai tahu di mana celahnya — bukan
+// ditakuti. Berhenti karena limit = mati pelan-pelan.
+// ============================================================
+type BatasState = { v: 1; total: number; terakhir: { at: string; status: number; tungguDetik: number; jalur: string }[] };
+function catatBatas(status: number, tungguDetik: number, url: string): void {
+  try {
+    const fp = `${process.env.ELSA_DB_DIR ?? '/home/z/my-project/db'}/elsa/batas.json`;
+    let st: BatasState = { v: 1, total: 0, terakhir: [] };
+    try { st = JSON.parse(fs.readFileSync(fp, 'utf8')) as BatasState; } catch { /* ledger belum lahir */ }
+    st.total += 1;
+    st.terakhir.unshift({ at: new Date().toISOString(), status, tungguDetik, jalur: url.split('?')[0].slice(-40) });
+    st.terakhir = st.terakhir.slice(0, 20);
+    fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
+    fs.writeFileSync(fp, JSON.stringify(st));
+  } catch { /* ledger gagal — berburu tetap jalan */ }
+}
+async function berburuFetch(url: string): Promise<Response> {
+  for (let coba = 1; coba <= 3; coba++) {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.status !== 429 && res.status !== 409 && res.status !== 418) return res;
+    const ra = Number(res.headers.get('retry-after'));
+    const tunggu = Number.isFinite(ra) && ra > 0 ? Math.min(30, ra) : Math.min(30, 2 ** coba);
+    catatBatas(res.status, tunggu, url);
+    if (coba === 3) return res; // habis 3 percobaan: kegagalan dicatat jadi pelajaran, bukan tembok — pemanggil punya fallback cache
+    await new Promise((r) => setTimeout(r, tunggu * 1000));
+  }
+  return fetch(url, { cache: 'no-store' });
+}
 
 type CacheEntry = { at: number; data: Candle[] };
 const memCache = new Map<string, CacheEntry>();
@@ -19,7 +54,7 @@ function fileCachePath(key: string) {
 
 async function klineBybit(category: 'spot', symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
   const url = `https://api.bybit.com/v5/market/kline?category=${category}&symbol=${symbol}&interval=${interval}&limit=${limit}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await berburuFetch(url);
   if (!res.ok) throw new Error(`bybit ${res.status} ${symbol} ${interval}`);
   const j = await res.json();
   if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}: ${j.retMsg}`);
@@ -60,7 +95,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
 
 export async function ticker24h(symbol: string) {
   const url = `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${symbol}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await berburuFetch(url);
   if (!res.ok) return null;
   const j = await res.json();
   const row = j.result?.list?.[0];
