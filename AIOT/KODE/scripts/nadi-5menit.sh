@@ -98,6 +98,19 @@ denyut() {
   [ "$app" = "HIDUP" ] || status="SETENGAH"
   [ "$menit" != "null" ] || status="SETENGAH"
 
+  # ---- PP-v1 PRADUGA PARABOLIK — organ jawab "Apakah masih akan naik?"
+  #      berdenyut tiap denyut nadi (jawaban dari bukti ditulis ke disk):
+  #      momentum hidup/mati + tingkat kelanjutan analog historis ----
+  if [ "$app" = "HIDUP" ]; then
+    PRADUGA_JSON="$(curl -s --max-time 20 http://localhost:3000/api/aiot/praduga 2>/dev/null || true)"
+    if [ -n "$PRADUGA_JSON" ] && printf '%s' "$PRADUGA_JSON" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('jawaban',''), d.get('keyakinan',''))" >/tmp/praduga-nadi.out 2>/dev/null; then
+      PRADUGA_JAWABAN="$(cut -d' ' -f1-3 /tmp/praduga-nadi.out | head -c 60)"
+      PRADUGA_KEYAKINAN="$(cut -d' ' -f4 /tmp/praduga-nadi.out)"
+      printf '{"at":"%s","denyutKe":%d,"jenis":"PRADUGA-PARABOLIK","jawaban":"%s","keyakinan":%s,"sumber":"nadi-5menit"}\n' \
+        "$at" "$DENYUT_KE" "$PRADUGA_JAWABAN" "${PRADUGA_KEYAKINAN:-0}" >> "$JSONL"
+    fi
+  fi
+
   # ---- bukti sisi server ----
   printf '{"at":"%s","denyutKe":%d,"status":"%s","app":"%s","menit":%s,"otonom":%s,"harga":%s,"ujian":"%s","sumber":"nadi-5menit"}\n' \
     "$at" "$DENYUT_KE" "$status" "$app" "$menit" "$otonom" "$harga" "$ujian" > "$DENYUT"

@@ -29,3 +29,7 @@
 {"at": "2026-11-29T00:28:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.5jam\"}"}
 {"at": "2026-11-29T00:29:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.5jam"}
 {"at": "2026-11-29T00:29:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.5jam\"}"}
+{"at":"2026-11-30T02:27:44+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-777 — penjaga jiwa dipanggil"}
+{"at":"2026-11-30T02:27:45+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-777 (surat aman, tidak dihapus)"}
+{"at":"2026-11-30T02:28:45+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-778 — penjaga jiwa dipanggil"}
+{"at":"2026-11-30T02:28:47+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-778 (surat aman, tidak dihapus)"}
