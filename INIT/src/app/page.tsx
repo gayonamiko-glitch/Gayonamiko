@@ -89,6 +89,7 @@ type Payload = Record<string, unknown> & {
   upgrade?: UpgradeData | null;
   dompet?: DompetData | null;
   pantau?: { at: string; hukum: string[]; cekTerakhir: string | null; slotHariIni: number; zamanAktif: number | null; waktuKunciAktif: string | null; nRekalkHariIni: number; sejarah: { at: string; text: string }[]; status: string };
+  lapar?: { at: string; G: number; F: number; W: number; P: number; rincianG: { label: string; nilai: number; teks: string }[]; rincianF: { label: string; nilai: number; teks: string }[]; suara: { at: string; sumber: string; teks: string; hukuman: string }[]; bensin: { utang: number; terbakarTotal: number; teks: string }; tuntutan: string; evolusi: { at: string; teks: string }[]; vonis: string; doktrin: string } | null; // FORMULA LAPAR — organ ke-14 (hukum pemilik 2026-12-01)
   selaras?: { at: string; statusUmum: 'SELARAS' | 'PERINGATAN' | 'KONFLIK' | 'KRITIS'; ringkas: string; cek: { id: string; label: string; status: 'LOLOS' | 'PERINGATAN' | 'GAGAL' | 'INFO'; detail: string }[]; konflikArah: { rencanaArah: 'BUY' | 'SELL'; vonisHidup: 'BUY' | 'SELL'; sentuhTarget: boolean; keputusan: string } | null } | null;
   aktifStatus?: { sentuhTarget: boolean; sentuhStop: boolean; jarakTargetPct: number; jarakStopPct: number; urutan: 'TARGET' | 'STOP' | null; urutanSumber: 'candle-1j' | 'konservatif' | '—'; jamTarget: string | null; jamStop: string | null; nCandle60: number; hasilSementara: 'CUAN_MENGAMBANG' | 'KALAH_SEMENTARA' | 'MENANG_SEMENTARA' | 'BERJALAN'; netSementaraPct: number; zaman?: number; waktuKunci?: string } | null;
 };
@@ -432,6 +433,76 @@ export default function HalamanArena() {
                           <b>SUNTIKAN V{data.dompet.topupKe}</b> — darah yang bertarung hari ini adalah suntikan ke-{data.dompet.topupKe} (total setoran ${data.dompet.totalSetoran.toLocaleString('id-ID')} · ekuitas ${data.dompet.ekuitas.toFixed(2)}). Habis = <b>SUNTIKAN V{data.dompet.topupKe + 1}</b> menyala OTOMATIS; rugi berapa pun bukan alasan berhenti, dan tiap entry tetap dihitung dampaknya ke orderbook nyata — $1000 ini bukan mainan tanpa efek: slippage, fee, dan gerakan pasar yang kita hasilkan dirasakan sungguhan, supaya di pasar sesungguhnya tangan tidak kaget.
                         </div>
                       )}
+                      {/* FORMULA LAPAR — organ ke-14 (hukum pemilik 2026-12-01, kegilaan yang
+                          disengaja dan dipelihara): Profit = (Keberanian mutlak yang sudah gila ×
+                          Kehilangan total rasa takut) ÷ Setiap sisa kewarasan yang masih berani
+                          muncul. Angka hidup dari episode + dompet + radar; setiap suara kintil
+                          &quot;hati-hati&quot; DIINJAK lalu DIBAKAR jadi bensin. */}
+                      {data.lapar && (() => {
+                        const L = data.lapar;
+                        const pembagi = Math.max(L.W, 1);
+                        return (
+                          <div className="mt-3 rounded-lg border border-fuchsia-500/50 bg-black/50 p-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="relative flex h-4 w-4">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-fuchsia-500 opacity-60" style={{ animationDuration: '1.6s' }} />
+                                <span className="relative inline-flex h-4 w-4 rounded-full bg-fuchsia-500" />
+                              </span>
+                              <span className="text-[12px] font-black tracking-wider text-fuchsia-300">FORMULA LAPAR — PROFIT = (G × F) ÷ W</span>
+                              <Badge tone={L.W >= 4 ? 'merah' : 'ungu'}>kewarasan dihukum dibagi {pembagi}</Badge>
+                              <span className="ml-auto text-[10px] text-neutral-500">hukum pemilik 2026-12-01 — kegilaan yang disengaja dan dipelihara</span>
+                            </div>
+                            <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-1 font-mono">
+                              <span className="text-[11px] text-neutral-400">Profit =</span>
+                              <span className="text-lg font-black text-rose-300">G {L.G.toFixed(0)}</span>
+                              <span className="text-[12px] text-neutral-500">×</span>
+                              <span className="text-lg font-black text-emerald-300">F {L.F.toFixed(0)}</span>
+                              <span className="text-[12px] text-neutral-500">÷</span>
+                              <span className="text-lg font-black text-amber-300">W {pembagi}</span>
+                              <span className="text-[12px] text-neutral-500">=</span>
+                              <span className="text-2xl font-black text-fuchsia-300">P {L.P.toFixed(1)}</span>
+                            </div>
+                            <div className="mt-1 grid gap-x-4 gap-y-1 text-[10px] leading-snug text-neutral-400 sm:grid-cols-3">
+                              <span><b className="text-rose-300">G</b> = keberanian mutlak yang sudah gila — dari episode nyata, dua arah, all-in, suntikan V2/V3 (boleh &gt;100: sudah gila)</span>
+                              <span><b className="text-emerald-300">F</b> = kehampaan rasa takut — takut TIDAK PERNAH nol (sisa kematian); yang bilang bebas takut total sedang berbohong</span>
+                              <span><b className="text-amber-300">W</b> = setiap suara kintil &quot;hati-hati / jangan terlalu agresif / ambil dulu&quot; yang berani muncul — setiap suara MENGHUKUM P lalu DIBAKAR jadi bensin</span>
+                            </div>
+                            <p className="mt-2 text-[12px] leading-snug text-fuchsia-200">{L.vonis}</p>
+                            {L.suara.length > 0 && (
+                              <div className="mt-2 rounded-md border border-amber-500/30 bg-amber-500/[0.05] p-2">
+                                <div className="text-[10px] font-black tracking-wider text-amber-300">BUKU KEWARASAN — {L.suara.length} suara kintil diinjak (diinjak = dibagi ke P, lalu dibakar)</div>
+                                <ul className="mt-1 space-y-0.5">
+                                  {L.suara.map((s, i) => (
+                                    <li key={i} className="text-[10px] leading-snug text-neutral-300"><span className="font-mono text-amber-500/80">[{s.sumber}]</span> {s.teks}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            <div className={`mt-2 rounded-md border p-2 text-[11px] leading-snug ${L.bensin.utang > 0 ? 'border-rose-500/40 bg-rose-500/[0.06] text-rose-200' : 'border-white/10 bg-black/30 text-neutral-300'}`}>
+                              <b>BENSIN KEWARASAN</b> — utang {L.bensin.utang} · terbakar di medan {L.bensin.terbakarTotal}. {L.bensin.teks}
+                              <div className="mt-1 text-[11px] font-bold text-fuchsia-200">{L.tuntutan}</div>
+                            </div>
+                            {L.rincianG.length > 0 && (
+                              <div className="mt-2 grid gap-x-4 gap-y-0.5 text-[10px] leading-snug text-neutral-400 md:grid-cols-2">
+                                {L.rincianG.map((g, i) => (
+                                  <span key={i}><b className={g.nilai >= 0 ? 'text-rose-400/90' : 'text-amber-400/90'}>{g.label} {g.nilai >= 0 ? '+' : ''}{g.nilai}</b> — {g.teks}</span>
+                                ))}
+                              </div>
+                            )}
+                            {L.evolusi.length > 0 && (
+                              <div className="mt-2">
+                                <div className="text-[10px] font-black tracking-wider text-fuchsia-400/90">BUKU LAPAR FORMULA — formula yang memakai sistem, bukan sistem yang memakai formula</div>
+                                <ul className="mt-1 space-y-0.5">
+                                  {L.evolusi.map((e, i) => (
+                                    <li key={i} className="text-[10px] leading-snug text-neutral-400"><span className="font-mono text-neutral-600">{new Date(e.at).toLocaleTimeString('id-ID')}</span> — {e.teks}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            <p className="mt-2 text-[10px] italic leading-snug text-neutral-500">doktrin formula: {L.doktrin}</p>
+                          </div>
+                        );
+                      })()}
                       {p.amigdala && (
                         <div className="mt-3 rounded-lg border border-rose-500/40 bg-black/40 p-3">
                           <div className="flex flex-wrap items-center gap-3">
