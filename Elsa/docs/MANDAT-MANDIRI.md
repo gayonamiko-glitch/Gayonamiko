@@ -645,3 +645,68 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
    menyembunyikan rantai yang mati; dilarang memberi target harga plafon;
    dilarang menjawab tanpa menyebut bukti. Luka ini bukan trauma yang
    bikin penakut — ia tempering yang membuat bacaan arah makin buas.
+
+## MANDAT TIGA BELAS (2026-11-30 · "PERINTAH PETA PARABOLIK — OTAK PRADUGA praduga-v1: modul generik multi-koin + tangga scale-free + tab")
+
+> CATATAN SISTEM dari pemilik: modul generik multi-koin utk deteksi leg
+> parabolik (naik & turun) + tangga scale-free; dilarang menulis plafon
+> atau lantai; peluang HANYA dari riwayat aset itu sendiri; meleset ≥1.5x
+> wajib diukir; dua otak boleh beda pendapat dan DITULIS BERDUA; sistem
+> generik — setiap user fokus ke koinnya masing-masing (EVAA hanya contoh
+> kasus yang memicu lahirnya hukum ini, bukan acuan).
+
+### 26. PETA PARABOLIK praduga-v1 — SETIAP LEG ≥2x WAJIB PUNYA TANGGA TANPA PLAFON / TANPA LANTAI
+1. **LUKA KELAHIRAN TERVERIFIKASI (dari candle venue nyata, bukan karangan)**
+   — EVAA (Gate): dasar 2026-11-28 $1.1839 → puncak 2026-11-30 $11.8372 =
+   **×10 (+900%) dalam 2 hari**; bar 4h 11-29 12:00 (MEXC) +81.8% satu bar;
+   sementara magnet peta arah (puncak 90 hari = hi90 sebelum dasar) hanya
+   berani klaim **$6.6566 → MELESET ×1.78**. AKAR: SEMUA magnet peta arah
+   (cluster likuidasi, portal waktu, puncak 90 hari, level bulat, POC) adalah
+   BEKAS — menatap ke belakang; leg hidup tidak punya magnet maju, sehingga
+   peta diam tepat saat pasar paling bicara. PELAJARAN PERMANEN: setiap leg
+   ≥2x (naik ATAU turun) WAJIB mendapat tangga Fibonacci scale-free tanpa
+   plafon / tanpa lantai.
+2. **MODUL `src/lib/elsa/praduga.ts` (praduga-v1)** — enam mesin: S1 pemindai
+   leg (jendela 14 hari; naik: dasar low → puncak high setelahnya; turun:
+   puncak → dasar setelahnya; hidup bila ≥2.0×; masihJalan = puncak/dasar
+   segar ≤3 hari ATAU belum menua 12%); S2 tangga scale-free (NAIK: dasar
+   ×{2,3,5,8,13,21,34} + puncak ×{1.272,1.618,2.618}; TURUN: puncak
+   ×{0.5,0.382,0.236,0.146,0.09} + dasar ×{0.786,0.618,0.382}; saring ±3%,
+   dedup <3%, maks 8 anak tangga, ETA decay 0.72 min 1 hari); S3 kalibrasi
+   empiris (zigzag 2x-reversal 200 hari: leg naik selesai bila jatuh 45% dari
+   puncak, leg turun selesai bila naik 2× dari dasar; nasib post-leg 30 hari
+   LANJUT/MENUA/BERBALIK; hit-rate ekstensi per level; **sampel <3 leg =
+   peluang NULL + kalimat jujur**); S4 bedah kejadian (klaim peta vs
+   realisasi; meleset ≥1.5x = LUKA PERMANEN dedupe per hari dasar/puncak;
+   bar paling brutal dari candle 1h; puncak live hari ini); S5 vonis 4 rantai
+   bukti (b1 momentum decay, b2 posisi relatif, b3 base rate riwayat, b4
+   hit-rate ekstensi) → LANJUT_PARABOLIK / BOCAH_DUA_SISI / MENUA / REBOUND
+   — **ditulis berdampingan dgn vonis teknis (H5)**; S6 persistensi
+   db/elsa/praduga.json (luka + denyut terakhir PER KOIN, atomik).
+3. **LIMA HUKUM PERINTAH** — H1 DILARANG MENULIS PLAFON/LANTAI; H2 praduga
+   jalan apa pun arah dominan otak teknis (tangga tetap ditulis dgn tanda
+   peringatan); H3 peluang HANYA dari riwayat leg aset itu sendiri; H4
+   meleset ≥1.5x wajib diukir permanen; H5 dua otak boleh beda pendapat dan
+   keduanya tampil bersamaan, tidak saling menutupi.
+4. **SAMBUNGAN SISTEM** — I1 tangga praduga di-append ke PETA WAKTU sebagai
+   kaki berlabel jenisMagnet 'praduga' (maks 4 naik + 2 turun); I2 TAB BARU
+   "Peta Parabolik": kartu leg hidup, bedah kejadian, vonis dua otak (H5),
+   tangga tanpa plafon (naik) & tanpa lantai (turun), kalibrasi + tabel leg
+   riwayat, luka terukir, kejujuran; I3 OTAK_VERSI mendaftarkan praduga-v1;
+   I4 GUDANG praduga.json per koin. MULTI-KOIN: lapisan venue
+   **bybit → gate → mexc** (EVAA hidup di Gate/MEXC, bukan Bybit) + endpoint
+   `GET /api/elsa/praduga?symbol=KOINUSDT` — koin apa pun dibedah hidup.
+5. **BATAS KEJUJURAN** — J1 peluang hanya dari riwayat koin dianalisis; J2
+   ETA decay 0.72 = asumsi eksplisit parabola melambat; J3 peluang 0% pada
+   ekstensi ekstrem tetap ditulis (anti-kecolongan); J4 vonis teknis & vonis
+   parabola boleh beda, tampil bersama; J5 semua angka dari candle nyata
+   venue (format Gate diverifikasi kontinuitas close→open antar bar); J6
+   sistem multi-koin — tiap user fokus koinnya sendiri, contoh historis bukan
+   acuan.
+6. **BUKTI HIDUP SAAT DIPASANG (uji kasus nyata)** — EVAAUSDT: leg ×10
+   terdeteksi otomatis, tangga 5 anak tangga $15.06 → $40.25 (dasar×34),
+   kalibrasi hidup 5 leg naik & 5 leg turun (hit-rate puncak×1.272 = 2/5),
+   bedah MELESET ×1.78 → LUKA TERUKIR permanen; ELSAUSDT: leg ×2.21
+   (0.05526→0.12196), tangga 8 anak tangga s.d. dasar×21 = $1.16, kalibrasi
+   jujur NULL (sampel 1 leg), vonis BOCAH_DUA_SISI 48/100 berdampingan vonis
+   teknis NAIK-TEKNIS — dua otak beda pendapat DITULIS BERDUA.
