@@ -6362,6 +6362,9 @@ type WallData = {
     klaimKepastian: string[];
   };
   keluasanData: { kamiPunya: string[]; kamiTakLihat: string[] };
+  sumberSilang: { sumber: string; harga: number | null; usd24h: number | null; usiaDetik: number; status: 'HIDUP' | 'MATI'; deviasiPct: number | null }[];
+  detektorSapu: { arah: string; bukti: string[]; bacaan: string };
+  neuron: { baris: number; terakhirAt: string; catatan: string };
   jujur: string[];
 };
 const fmtUsd2 = (v: number): string => (Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(2)} jt` : Math.abs(v) >= 1e3 ? `$${(v / 1e3).toFixed(1)} rb` : `$${v.toFixed(0)}`);
@@ -6521,6 +6524,36 @@ function TabWallstreet() {
         </div>
       </div>
 
+      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4">
+        <div className="text-[13px] font-bold text-emerald-300">DETEKTOR SAPU — "katanya diturunkan, malah naik menyapu short"</div>
+        <div className={`mt-1 inline-block rounded px-2 py-0.5 text-sm font-black ${d.detektorSapu.arah === 'SAPU_SHORT_NAIK' ? 'bg-emerald-500/15 text-emerald-300' : d.detektorSapu.arah === 'SAPU_LONG_TURUN' ? 'bg-red-500/15 text-red-300' : 'bg-white/5 text-neutral-300'}`}>{d.detektorSapu.arah.replace(/_/g, ' ')}</div>
+        <ul className="mt-1.5 space-y-0.5 text-[11px] text-neutral-400">{d.detektorSapu.bukti.map((b, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{b}</span></li>)}</ul>
+        <p className="mt-1.5 text-[11px] leading-snug text-neutral-300">{d.detektorSapu.bacaan}</p>
+      </div>
+
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+        <div className="text-[13px] font-bold text-neutral-100">KACA SILANG SUMBER — gali banyak venue, bandingkan langsung (futaka-9)</div>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-[11px]">
+            <thead className="text-neutral-500"><tr><th className="py-1 pr-3">sumber</th><th className="py-1 pr-3">harga</th><th className="py-1 pr-3">deviasi vs Bybit</th><th className="py-1 pr-3">vol 24j</th><th className="py-1 pr-3">latensi</th><th className="py-1">status</th></tr></thead>
+            <tbody className="font-mono">
+              <tr className="border-t border-white/5"><td className="py-1 pr-3 text-amber-300">Bybit spot (jangkar)</td><td className="py-1 pr-3 text-neutral-100">{fmtP(d.hargaKini)}</td><td className="py-1 pr-3 text-neutral-500">—</td><td className="py-1 pr-3 text-neutral-400">—</td><td className="py-1 pr-3 text-neutral-400">0s</td><td className="py-1"><span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-300">HIDUP</span></td></tr>
+              {d.sumberSilang.map((s, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="py-1 pr-3 text-neutral-300">{s.sumber}</td>
+                  <td className="py-1 pr-3 text-neutral-100">{s.harga === null ? <span className="text-red-300/70">tak terjawab</span> : fmtP(s.harga)}</td>
+                  <td className={`py-1 pr-3 ${(s.deviasiPct ?? 0) >= 0 ? 'text-emerald-300/80' : 'text-red-300/80'}`}>{s.deviasiPct === null ? '—' : `${s.deviasiPct >= 0 ? '+' : ''}${s.deviasiPct.toFixed(3)}%`}</td>
+                  <td className="py-1 pr-3 text-neutral-400">{s.usd24h === null ? '—' : fmtUsd2(s.usd24h)}</td>
+                  <td className="py-1 pr-3 text-neutral-400">{s.usiaDetik}s</td>
+                  <td className="py-1"><span className={`rounded px-1.5 py-0.5 text-[10px] ${s.status === 'HIDUP' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300'}`}>{s.status}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-1.5 text-[10px] text-neutral-500">sumber mati tetap ditulis MATI — bukan diisi angka kosong (futaka-9 melarang placeholder). Deviasi besar antar-venue = geser harga sedang dicari.</p>
+      </div>
+
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
         <div className="text-[13px] font-bold text-neutral-100">KELUASAN AKSES DATA — jujur apa yang kami lihat</div>
         <div className="mt-2 grid gap-3 md:grid-cols-2">
@@ -6538,7 +6571,7 @@ function TabWallstreet() {
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
         <div className="mb-1.5 text-[13px] font-bold text-neutral-100">BATAS KEJUJURAN</div>
         <ul className="space-y-1 text-[11px] text-neutral-400">{d.jujur.map((j, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{j}</span></li>)}</ul>
-        <p className="mt-2 text-[10px] text-neutral-500">{d.simbol} · diperbarui {new Date(d.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+        <p className="mt-2 text-[10px] text-neutral-500">{d.simbol} · neuron wallstreet: {d.neuron.baris} denyut tercatat ({d.neuron.catatan}) · diperbarui {new Date(d.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
       </div>
     </div>
   );
