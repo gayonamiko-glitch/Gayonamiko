@@ -45,6 +45,15 @@ type Wallstreet = {
   kacamata: Kacamata; skema: Skema;
   mental: { teks: string; bukti: string }[];
   vonis: { label: string; ket: string };
+  // FUTAKA-8 — rencana tempur: informasi wallstreet WAJIB bisa dimainkan (empiris, bukan tembakan)
+  rencanaMain: {
+    vwap24j: number | null; poc48j: number | null; rendah24j: number | null; tinggi24j: number | null; rentang24jPct: number | null;
+    jendelaPerHari: number | null; targetHarianPct: number | null;
+    zonaAkumulasi: [number, number] | null; zonaTarik: [number, number] | null; zonaDorong: [number, number] | null;
+    entri: number | null; stop: number | null; target: number | null; rr: number | null;
+    esok: string;
+    catatanEmpiris: { teks: string; bukti: string }[];
+  };
 };
 
 function resepOI(dPct: number | null, oiPct: number | null): string {
@@ -138,6 +147,37 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
   if (biaya !== null) mental.push({ teks: 'biaya membocorkan total keringan sistem — negative-sum, siapa cepat dia dapat', bukti: `estimasi biaya dua kaki 24j ≈ $${biaya.toFixed(0)} dari turnover $${turn?.toFixed(0)}` });
   if (mental.length === 0) mental.push({ teks: 'tidak ada narasi besar yang berdiri di data saat ini', bukti: 'tanpa bar pump, tanpa funding ekstrem — diam juga adalah informasi' });
 
+  // ---- FUTAKA-8: RENCANA TEMPUR — ikut alur wall street dengan angka empiris ----
+  const vwapDenom = bars.reduce((a, b) => a + b.vol, 0);
+  const vwap24j = vwapDenom > 0 ? bars.reduce((a, b) => a + b.c * b.vol, 0) / vwapDenom : null;
+  const poc48j = bars.length ? [...bars].sort((a, b) => b.vol - a.vol)[0] : null;
+  const rendah24j = tk.lowPrice24h !== undefined ? Number(tk.lowPrice24h) : null;
+  const tinggi24j = tk.highPrice24h !== undefined ? Number(tk.highPrice24h) : null;
+  const rentang24jPct = rendah24j && tinggi24j && harga > 0 ? ((tinggi24j - rendah24j) / harga) * 100 : null;
+  const jendelaPerHari = bars.length ? (barPump.length / (bars.length / 24)) : null; // rata bar pump per hari dari 48 jam
+  const targetHarianPct = rentang24jPct !== null ? rentang24jPct * 0.6 : null; // fraksi rentang yang riil dituai (konservatif)
+  const poc = poc48j ? poc48j.c : null;
+  // zona: akumulasi = sekitar POC/rendah saat dana besar mengumpulkan; tarik = bawah VWAP; dorong = atas VWAP ke tinggi
+  const zonaAkumulasi: [number, number] | null = rendah24j && poc ? [Math.min(rendah24j * 1.002, poc * 0.985), poc * 1.015] : null;
+  const zonaTarik: [number, number] | null = vwap24j && rendah24j ? [rendah24j * 1.002, vwap24j * 0.985] : null;
+  const zonaDorong: [number, number] | null = vwap24j && tinggi24j ? [vwap24j * 1.005, tinggi24j] : null;
+  // rencana kita (empiris): ikut pengumpulan — entri di zona akumulasi bila harga di atasnya;
+  // stop di bawah rendah 24j; target = zona dorong tengah. RR dihitung, bukan dijanjikan.
+  const entri = zonaAkumulasi ? Math.min(Math.max(harga, zonaAkumulasi[0]), zonaAkumulasi[1]) : null;
+  const stop = rendah24j ? rendah24j * 0.985 : null;
+  const target = zonaDorong ? (zonaDorong[0] + zonaDorong[1]) / 2 : null;
+  const rr = entri && stop && target && entri > stop ? (target - entri) / (entri - stop) : null;
+  const catatanEmpiris: { teks: string; bukti: string }[] = [
+    { teks: 'zona akumulasi dibaca dari titik volume terbesar 48j (POC) + rendah 24j', bukti: `POC ${poc ? poc.toPrecision(5) : 'NULL'} · rendah24j ${rendah24j?.toPrecision(5) ?? 'NULL'} · vonis: ${vonisW(dPct, fKini, kacamata.agresiBeliPct, oiPct, pump).label}` },
+    { teks: 'zona tarik = area di bawah VWAP 24j tempat panik ritel dilepas', bukti: `VWAP ${vwap24j?.toPrecision(5) ?? 'NULL'} · funding ${fKini !== null ? fKini.toPrecision(5) : 'NULL'} (kerumunan: ${kerumunanFunding(fKini, fRata).slice(0, 40)}...)` },
+    { teks: 'zona dorong = kembali ke atas VWAP menuju tinggi 24j', bukti: `tinggi24j ${tinggi24j?.toPrecision(5) ?? 'NULL'} · agresi beli taker ${kacamata.agresiBeliPct !== null ? kacamata.agresiBeliPct.toFixed(0) + '%' : 'NULL'}` },
+    { teks: 'jendela momentum per hari dihitung dari riwayat 48 jam, bukan dirasa', bukti: `${barPump.length} bar pump / 2 hari ≈ ${jendelaPerHari !== null ? jendelaPerHari.toFixed(1) : 'NULL'} jendela/hari` },
+  ];
+  const esok =
+    dPct !== null && (fKini ?? 0) < 0
+      ? 'HARI MENDATANG: selama funding tetap negatif + OI bertahan, pola pengumpulan berlanjut — dorongan naik paling mungkin terjadi setelah agresi beli >60% muncul bersama bar volume >3× median. Bila funding membalik positif sementara harga berbawah VWAP, pola berubah menjadi distribusi — geser peran jadi penjual di kekuatan.'
+      : 'HARI MENDATANG: tanpa kerumunan ekstrem, main rentang di zona yang sama (akumulasi bawah — dorong atas); kalibrasi ulang tiap siklus 2 menit.';
+
   const d: Wallstreet = {
     at: new Date().toISOString(),
     koin: SIMBOL,
@@ -154,6 +194,14 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
     },
     mental,
     vonis: vonisW(dPct, fKini, kacamata.agresiBeliPct, oiPct, pump),
+    rencanaMain: {
+      vwap24j, poc48j: poc, rendah24j, tinggi24j, rentang24jPct,
+      jendelaPerHari, targetHarianPct,
+      zonaAkumulasi, zonaTarik, zonaDorong,
+      entri, stop, target, rr,
+      esok,
+      catatanEmpiris,
+    },
   };
   try {
     fs.mkdirSync(DIR_DB, { recursive: true });

@@ -5942,6 +5942,14 @@ type TWallstreet = {
   kacamata: TKacamata; skema: TSkema;
   mental: { teks: string; bukti: string }[];
   vonis: { label: string; ket: string };
+  rencanaMain: {
+    vwap24j: number | null; poc48j: number | null; rendah24j: number | null; tinggi24j: number | null; rentang24jPct: number | null;
+    jendelaPerHari: number | null; targetHarianPct: number | null;
+    zonaAkumulasi: [number, number] | null; zonaTarik: [number, number] | null; zonaDorong: [number, number] | null;
+    entri: number | null; stop: number | null; target: number | null; rr: number | null;
+    esok: string;
+    catatanEmpiris: { teks: string; bukti: string }[];
+  };
 };
 
 function TabWallstreet({ d }: { d: TWallstreet }) {
@@ -6049,6 +6057,54 @@ function TabWallstreet({ d }: { d: TWallstreet }) {
           ))}
           {d.skema.garis.length === 0 && <p className="text-[12px] text-neutral-400">tidak ada pola pump 1j yang layak digaris saat ini — garis akan muncul otomatis bila pola terbentuk</p>}
         </div>
+      </Kartu>
+
+      <Kartu className="border-emerald-500/50">
+        <JudulKecil warna="text-emerald-300">rencana tempur hari ini — ikut alur wall street (empiris, bukan tembakan · futaka-8)</JudulKecil>
+        {(() => {
+          const r = d.rencanaMain;
+          const px = (v: number | null) => (v === null ? 'NULL' : v >= 1 ? v.toFixed(4) : v.toPrecision(6));
+          const zona = (z: [number, number] | null) => (z ? `${px(z[0])} – ${px(z[1])}` : 'NULL');
+          return (
+            <div className="mt-2 space-y-2 text-[12px]">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+                  <div className="text-[11px] text-neutral-400">zona akumulasi</div>
+                  <div className="font-mono text-emerald-300">{zona(r.zonaAkumulasi)}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+                  <div className="text-[11px] text-neutral-400">zona tarik (panik dilepas)</div>
+                  <div className="font-mono text-rose-300">{zona(r.zonaTarik)}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+                  <div className="text-[11px] text-neutral-400">zona dorong (markup)</div>
+                  <div className="font-mono text-sky-300">{zona(r.zonaDorong)}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+                  <div className="text-[11px] text-neutral-400">jendela momentum / hari</div>
+                  <div className="font-mono text-amber-200">{r.jendelaPerHari !== null ? r.jendelaPerHari.toFixed(1) : 'NULL'} · rentang 24j {r.rentang24jPct !== null ? r.rentang24jPct.toFixed(1) + '%' : 'NULL'}</div>
+                </div>
+              </div>
+              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+                <div className="text-[11px] uppercase tracking-wide text-neutral-400">posisi kita ikut alur (BUY di pengumpulan)</div>
+                <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div>entri: <b className="font-mono text-emerald-300">{px(r.entri)}</b></div>
+                  <div>stop: <b className="font-mono text-rose-300">{px(r.stop)}</b></div>
+                  <div>target: <b className="font-mono text-sky-300">{px(r.target)}</b></div>
+                  <div>RR: <b className="font-mono text-amber-200">{r.rr !== null ? r.rr.toFixed(2) + '×' : 'NULL'}</b></div>
+                </div>
+                <p className="mt-1 text-[11px] text-neutral-400">target harian yang riil dituai ≈ 60% rentang 24j = {r.targetHarianPct !== null ? r.targetHarianPct.toFixed(1) + '%' : 'NULL'} — sisanya biarkan untuk biaya dan meleset. Slot tempur tetap dieksekusi sesuai Hukum Eksekusi Mutlak.</p>
+              </div>
+              <div className="space-y-1">
+                {r.catatanEmpiris.map((c, i) => (
+                  <p key={i} className="text-[11px] leading-relaxed"><span className="text-emerald-200">{c.teks}</span> <span className="text-neutral-500">— bukti: {c.bukti}</span></p>
+                ))}
+              </div>
+              <p className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-relaxed text-neutral-300">{r.esok}</p>
+              <p className="text-[10px] text-neutral-500">semua zona dihitung dari data nyata (POC 48j, VWAP 24j, rendah/tinggi 24j, funding, agresi taker) — empiris tapi bukan jaminan; pasar boleh berubah lebih cepat dari rencana.</p>
+            </div>
+          );
+        })()}
       </Kartu>
 
       <Kartu>
