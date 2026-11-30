@@ -1286,6 +1286,25 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     lintasan = lintasan ?? null;
     console.error('[OTAK-LINTASAN] denyut gagal:', e instanceof Error ? e.message : e);
   }
+  // ZONA GELAP WAKTU (V313) — jam UTC di mana ACE paling sering menggigit dan
+  // logika siang-hari tidak berlaku: rata gerak 1j × frekuensi ekstrem (>3%/jam)
+  // dari candle 1j koin ini sendiri. Peta yang hidup menunjukkan yang GELAP.
+  let zonaGelap: { at: string; tergelap: { jam: number; n: number; rataGerakPct: number; nEkstrem: number }[]; jujur: string } | null = null;
+  try {
+    const c60z = await getCandles(SIMBOL, '60', 200);
+    const perJam: Record<number, number[]> = {};
+    for (let i = 1; i < c60z.length; i++) {
+      const h = new Date(c60z[i].t).getUTCHours();
+      (perJam[h] ??= []).push(Math.abs(c60z[i].c / c60z[i - 1].c - 1) * 100);
+    }
+    const jam = Object.entries(perJam).map(([h, ret]) => {
+      const n = ret.length;
+      const rata = ret.reduce((x, y) => x + y, 0) / n;
+      const ek = ret.filter((r) => r > 3).length;
+      return { jam: Number(h), n, rataGerakPct: Math.round(rata * 100) / 100, nEkstrem: ek, gelap: rata * (1 + (ek / n) * 4) };
+    }).sort((x, y) => y.gelap - x.gelap);
+    zonaGelap = { at: new Date().toISOString(), tergelap: jam.slice(0, 3), jujur: 'gelap = rata gerak 1j × frekuensi ekstrem (>3%/jam) dari ~200 candle 1j ACE sendiri — jam di mana pasar paling sering menipu; waktunya tidak rapi, ada lubang dan pergeseran yang logika biasa tak tembus' };
+  } catch { zonaGelap = null; }
   // OTAK UJIAN ACE — ujian 100 soal dari kemunculan hingga kini (ronde, pelajaran, hasil per soal)
   let ujianElsa: UjianElsaData | null = null;
   try {
@@ -1353,7 +1372,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       bisaMenangPct: tgtPctAm, bisaMenangUsd: cuanAm, bisaMenangAmbisiusUsd: cuanAmbisiusAm,
       saldo: saldoAm, tegangan,
       detak: Math.round(60 + tegangan * 1.4),
-      kata: tegangan >= 55 ? 'MEDAN MEMBARA — justru di sinilah keberanian diuji: ALL-IN tetap ditarik, karena yang membunuh bukan pasar, melainkan ketakutanmu sendiri' : tegangan >= 30 ? 'medan hidup — amigdala minta hati-hati? SUARA ITU KEWARASAN: dicatat, DIINJAK, dijadikan bahan bakar. ALL-IN ditarik' : 'medan tenang TAPI takut paling menjijikkan menyamar jadi kesabaran — ukuran tetap ALL-IN, tidak ada setengah hati',
+      kata: tegangan >= 55 ? `DUA JALUR: MEMBUNUH ATAU DIBUNUH — nyawa $${((a as unknown as { bisaHancurUsd?: number } | null)?.bisaHancurUsd ?? 0).toFixed(2)} (${((a as unknown as { bisaHancurPct?: number } | null)?.bisaHancurPct ?? 0).toFixed(1)}% modal) di ujung pedang, menang mutlak +$${((a as unknown as { bisaMenangUsd?: number } | null)?.bisaMenangUsd ?? 0).toFixed(2)} dalam jangkauan. ALL-IN ditarik SEKARANG — yang menonton adalah pecundang` : tegangan >= 30 ? 'medan hidup — amigdala minta hati-hati? SUARA ITU KEWARASAN: dicatat, DIINJAK, dijadikan bahan bakar. ALL-IN ditarik — dua jalur, tak ada kursi penonton' : 'medan tenang TAPI takut paling menjijikkan menyamar jadi kesabaran — ukuran tetap ALL-IN, dua jalur: membunuh atau dibunuh',
       medan: a?.medan?.length ? a.medan : [],
     };
   })();
@@ -1688,6 +1707,38 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     kasus: kasusHidup,
     rekonsiliasiPaus: rekonsiliasiPaus(),
     petaWaktu,
+    // V313 — zona gelap waktu (peta yang hidup menunjukkan yang gelap)
+    zonaGelap,
+    // V313 — NEURON IGNISI: tiap lapisan radar punya denyut nyata (n menyala,
+    // terakhir menyala, status) — radar tanpa neuron = malnutrisi.
+    ignisiNeuron: (() => { try {
+      const nf = '/home/z/my-project/db/elsa/ignisi_neuron.json';
+      let cnt: Record<string, { n: number; at: string }> = {};
+      try { cnt = JSON.parse(fs.readFileSync(nf, 'utf8')) as Record<string, { n: number; at: string }>; } catch { cnt = {}; }
+      const lps = (ignisi as unknown as { lapisan?: { nama?: string; aktif?: boolean }[] } | null)?.lapisan;
+      if (!Array.isArray(lps)) return null;
+      for (const L of lps) {
+        const nm = L.nama ?? '?';
+        if (L.aktif) { const e = (cnt[nm] ??= { n: 0, at: '' }); e.n += 1; e.at = new Date().toISOString(); }
+      }
+      fs.writeFileSync(nf, JSON.stringify(cnt, null, 1));
+      return lps.map((L) => { const nm = L.nama ?? '?'; const c = cnt[nm]; return { sumber: nm, nTotal: c?.n ?? 0, terakhirAt: c?.at ?? null, status: L.aktif ? 'MENYALA sekarang' : (c?.n ? 'SIAGA (pernah menyala)' : 'BELUM PERNAH MENYALA — neuron butuh medan') }; });
+    } catch { return null; } })(),
+    // V313 — LUKA PERANG MODAL: rugi terburuk = tanda jasa, bukan aib;
+    // modal yang tak pernah terluka tak pernah jadi senjata.
+    modalLuka: (() => { try {
+      const bk = (dompet as unknown as { buku?: { pnl?: number; at?: string; arah?: string }[] } | null)?.buku;
+      if (!Array.isArray(bk)) return null;
+      const luka = bk.filter((b) => (b.pnl ?? 0) < 0).sort((x, y) => (x.pnl ?? 0) - (y.pnl ?? 0)).slice(0, 5)
+        .map((b) => ({ at: b.at ?? null, arah: b.arah ?? null, pnl: b.pnl ?? 0 }));
+      return { nLuka: bk.filter((b) => (b.pnl ?? 0) < 0).length, terburuk: luka, jujur: 'luka = tanda jasa; rugi berapa pun diberi suntikan v2/v3 (V313) — modal takut adalah modal setengah mati' };
+    } catch { return null; } })(),
+    modalSenjata: (() => { try {
+      const d2 = dompet as unknown as { topupKe?: number; buku?: unknown[]; saldo?: number } | null;
+      if (!d2) return null;
+      const nSlot = Array.isArray(d2.buku) ? d2.buku.length : 0;
+      return `modal hidup V313 — suntikan v${d2.topupKe ?? 1} berjalan · ${nSlot} slot tertutup di buku perang · saldo $${(d2.saldo ?? 0).toFixed(2)}: modal bukan benda mati yang dijaga — ia dipaksa bertarung, terluka, lalu tumbuh lebih ganas`;
+    } catch { return null; } })(),
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),

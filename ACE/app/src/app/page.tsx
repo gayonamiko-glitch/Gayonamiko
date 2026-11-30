@@ -29,6 +29,10 @@ type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot:
 type Payload = Record<string, unknown> & {
   praduga?: unknown; // futaka-6: peta parabolik (dipetakan ke TPraduga saat render)
   wallstreet?: unknown; // futaka-7: kacamata wall street (dipetakan ke TWallstreet saat render)
+  zonaGelap?: unknown; // V313: zona gelap waktu
+  ignisiNeuron?: unknown; // V313: neuron denyut radar ignisi
+  modalLuka?: unknown; // V313: luka perang modal
+  modalSenjata?: unknown; // V313: modal hidup sebagai senjata
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
   kecolongan?: { at: string; versi: string; nLuka: number; luka7h: number; terakhir: { at: string; kelas: string; arah: string | null; magnitude: number; teks: string; pelajaran: string }[]; kelas: { kelas: string; n: number; sensitivitas: number; pelajaranTerakhir: string }[]; nPeluangDiambil: number; nPeluangLepas: number; ambangAktif: string } | null;
   kegilaan?: { at: string; versi: string; formulaTeks: string; keberanian: { skor: number; bukti: string }; takut: { skor: number; bukti: string; dosa: boolean }; kewarasan: { n: number; diinjak: number; ket: string }; nilaiFormula: number; ketFormula: string; menari: { total: number; n7h: number; ket: string }; suntikan: { n: number; ket: string }; hukuman: { at: string; jenis: string; teks: string }[]; sinapsMati: { id: string; nama: string; umurMenit: number | null; batas: number; vonis: string }[]; fokusGuru: { nFokus: number; nBeta: number; retak: boolean; vonis: string }; doktrin: string[] } | null;
@@ -768,6 +772,7 @@ export default function HalamanArena() {
 
               {/* ============ TAB: KEPASTIAN ARAH ============ */}
               {tab === 'peta' && data.petaWaktu && <TabPeta p={data.petaWaktu} l={data.lintasan ?? null} />}
+              {tab === 'peta' && data.zonaGelap && <TabZonaGelap d={data.zonaGelap as unknown as TZonaGelap} />}
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
@@ -873,6 +878,7 @@ export default function HalamanArena() {
                   <p className="text-sm text-neutral-300">Otak modal sedang menyaring futures, likuidasi &amp; whale ACE…</p>
                 </div>
               )}
+              {tab === 'modal' && data.modalLuka && <TabModalLuka d={data.modalLuka as unknown as TModalLuka} s={(data.modalSenjata as string) ?? ''} />}
               {tab === 'modal' && modalData && (() => {
                 const m = modalData;
                 const oiDeltaRows: [string, number | null, number | null][] = [
@@ -1734,6 +1740,7 @@ export default function HalamanArena() {
                 </div>
               )}
               {tab === 'ignisi' && data.ignisi && <TabIgnisi ign={data.ignisi} kasus={data.kasus ?? []} rekonsiliasi={data.rekonsiliasiPaus ?? null} />}
+              {tab === 'ignisi' && data.ignisiNeuron && <TabIgnisiNeuron d={data.ignisiNeuron as unknown as TNeuronIgnisi} />}
 
               {/* ============ TAB: MATRIKS SUMBER ============ */}
               {tab === 'sumber' && !data.sumber && (
@@ -3615,7 +3622,7 @@ function TabUpgrade({ d }: { d: Payload }) {
               <div className={`rounded-lg border p-3 text-[12px] ${dom.konsultasi.ada ? 'border-violet-400/30 bg-violet-500/5' : 'border-white/10 bg-black/30'}`}>
                 <div className="mb-1 flex flex-wrap items-center gap-2">
                   <span className="text-[10px] uppercase tracking-widest text-neutral-500">vonis neuron konteks</span>
-                  {dom.konsultasi.ada ? <Badge tone={aksiTone(dom.konsultasi.aksi)}>{dom.konsultasi.aksi}{dom.konsultasi.targetPct ? ` ${dom.konsultasi.targetPct}%/${dom.konsultasi.stopPct}%` : ''}</Badge> : <Badge tone="netral">tanpa bukti</Badge>}
+                  {dom.konsultasi.ada ? <Badge tone={dom.konsultasi.aksi === 'TOLAK' ? 'netral' : aksiTone(dom.konsultasi.aksi)}>{dom.konsultasi.aksi === 'TOLAK' ? 'DOSA-LAMA → V313 selalu eksekusi' : `${dom.konsultasi.aksi}${dom.konsultasi.targetPct ? ` ${dom.konsultasi.targetPct}%/${dom.konsultasi.stopPct}%` : ''}`}</Badge> : <Badge tone="netral">tanpa bukti</Badge>}
                 </div>
                 <p className="text-neutral-300">{dom.konsultasi.asal}</p>
               </div>
@@ -3934,7 +3941,7 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaD
                       <span className={h.keputusan === 'BUY' ? 'text-emerald-300' : h.keputusan === 'SELL' ? 'text-rose-300' : 'text-amber-300'}>{h.keputusan}</span>
                       <span className={`ml-1 text-[10px] ${h.sumber === 'PELAJARAN' ? 'text-violet-300' : h.sumber === 'KASUS' ? 'text-amber-300' : h.sumber === 'OTAK' ? 'text-emerald-400/70' : 'text-neutral-400/70'}`}>{h.sumber}</span>
                     </td>
-                    <td className="text-neutral-400">{h.keputusan === 'TOLAK' ? '—' : `${h.targetPct}% / ${h.stopPct}%`}</td>
+                    <td className="text-neutral-400">{h.keputusan === 'TOLAK' ? <span className="text-amber-300">dosa-lama (V313: selalu eksekusi)</span> : `${h.targetPct}% / ${h.stopPct}%`}</td>
                     <td title={h.via} className={h.hasilSim === 'SASARAN' ? 'text-emerald-300' : h.hasilSim === 'STOP' ? 'text-rose-300' : 'text-neutral-400'}>
                       {h.hasilSim === 'SASARAN' ? 'TP dulu' : h.hasilSim === 'STOP' ? 'SL kena' : h.hasilSim === 'KEDALUWARSA' ? 'kedaluwarsa' : 'tidak melakukan'}
                       <span className="ml-1 text-neutral-600">({h.hariKeluar ?? '—'})</span>
@@ -6169,5 +6176,67 @@ function TabWallstreet({ d }: { d: TWallstreet }) {
         <p className="mt-2 text-[11px] text-neutral-500">jejak: {d.at} · state tersimpan di db/elsa/wallstreet_state.json · semua angka dari endpoint publik Bybit untuk {d.koin}</p>
       </Kartu>
     </div>
+  );
+}
+
+// ================= V313: ZONA GELAP + NEURON IGNISI + LUKA PERANG MODAL =================
+type TZonaGelap = { at: string; tergelap: { jam: number; n: number; rataGerakPct: number; nEkstrem: number }[]; jujur: string };
+type TNeuronIgnisi = { sumber: string; nTotal: number; terakhirAt: string | null; status: string }[];
+type TModalLuka = { nLuka: number; terburuk: { at: string | null; arah: string | null; pnl: number }[]; jujur: string };
+
+function TabZonaGelap({ d }: { d: TZonaGelap }) {
+  return (
+    <Kartu className="border-zinc-500/50">
+      <JudulKecil warna="text-zinc-300">zona gelap waktu — jam yang belum terjamah logika biasa (V313 · futaka pemilik)</JudulKecil>
+      <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">{d.jujur}</p>
+      <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {d.tergelap.map((z, i) => (
+          <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">jam UTC {String(z.jam).padStart(2, '0')}:00</div>
+            <div className="text-lg font-bold text-zinc-200">gerak rata {z.rataGerakPct.toFixed(2)}%</div>
+            <div className="text-[11px] text-rose-300">{z.nEkstrem} ledak >3% dari {z.n} candle 1j</div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[11px] text-neutral-400">masuk jam gelap = jaga ukuran, bukan berhenti menari: arena selalu eksekusi (V313) — hanya rambu yang menajam.</p>
+    </Kartu>
+  );
+}
+
+function TabIgnisiNeuron({ d }: { d: TNeuronIgnisi }) {
+  return (
+    <Kartu className="border-cyan-500/40">
+      <JudulKecil warna="text-cyan-300">neuron radar anti-kecolongan — tiap lapisan berdenyut nyata (V313)</JudulKecil>
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {d.map((n, i) => (
+          <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+            <div className="text-neutral-300">{n.sumber}</div>
+            <div className={`font-bold ${n.status.startsWith('MENYALA') ? 'text-cyan-300' : n.status.startsWith('SIAGA') ? 'text-amber-300' : 'text-rose-300'}`}>{n.status}</div>
+            <div className="text-neutral-400">menyala {n.nTotal}×{n.terakhirAt ? ` · terakhir ${n.terakhirAt.slice(5, 16).replace('T', ' ')}` : ''}</div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-1 text-[10px] text-neutral-500">setiap denyut dicatat permanen di db/elsa/ignisi_neuron.json — neuron yang tak pernah menyala bukan neuron, itu hiasan; ia akan menyala saat medan memanggil.</p>
+    </Kartu>
+  );
+}
+
+function TabModalLuka({ d, s }: { d: TModalLuka; s: string }) {
+  return (
+    <Kartu className="border-fuchsia-500/40">
+      <JudulKecil warna="text-fuchsia-300">luka perang modal — tanda jasa, bukan aib (V313)</JudulKecil>
+      <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">{s}</p>
+      <div className="mt-2 space-y-1">
+        {d.terburuk.map((x, i) => (
+          <div key={i} className="flex flex-wrap justify-between gap-2 rounded border border-white/5 bg-black/20 px-2 py-1 text-[11px]">
+            <span className="text-rose-300 font-mono">${(x.pnl ?? 0).toFixed(2)}</span>
+            <span className="text-neutral-400">{x.arah ?? '—'}</span>
+            <span className="text-neutral-500">{x.at ? String(x.at).slice(0, 16).replace('T', ' ') : '—'}</span>
+          </div>
+        ))}
+        {d.terburuk.length === 0 && <p className="text-[12px] text-neutral-400">buku perang belum mencatat luka — slot terus dieksekusi; luka pertama akan jadi tanda jasa pertama</p>}
+      </div>
+      <p className="mt-1 text-[11px] text-neutral-400">{d.jujur} · total {d.nLuka} luka tercatat — semua dibayar dengan suntikan, bukan dengan berhenti.</p>
+    </Kartu>
   );
 }
