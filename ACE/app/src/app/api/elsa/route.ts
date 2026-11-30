@@ -5,6 +5,7 @@ import { dompetReset, dompetTutupPaksa, dompetUjiDampak } from '@/lib/elsa/dompe
 import { denyutPaksa } from '@/lib/elsa/denyut';
 import { nyalakanJantungV6 } from '@/lib/elsa/nyalakan-v6';
 import { hitungPraduga } from '@/lib/elsa/praduga'; // futaka-6: peta parabolik (praduga-v1)
+import { hitungWallstreet } from '@/lib/elsa/wallstreet'; // futaka-7: tab wall street (wallstreet-v1)
 
 export const dynamic = 'force-dynamic';
 
@@ -14,6 +15,8 @@ export async function GET() {
     const payload = await getArenaPayload();
     // FUTAKA-6 — peta parabolik khusus ACEUSDT (tangga scale-free, dua vonis, luka permanen)
     payload.praduga = await hitungPraduga().catch(() => null);
+    // FUTAKA-7 — kacamata wall street: agresi taker, OI, funding, bar pump (data nyata Bybit)
+    payload.wallstreet = await hitungWallstreet().catch(() => null);
     return NextResponse.json(payload);
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal memuat arena' }, { status: 500 });
@@ -84,6 +87,8 @@ export async function POST(req: Request) {
     const payload = await getArenaPayload();
     // FUTAKA-6 — peta parabolik khusus ACEUSDT (tangga scale-free, dua vonis, luka permanen)
     payload.praduga = await hitungPraduga().catch(() => null);
+    // FUTAKA-7 — kacamata wall street: agresi taker, OI, funding, bar pump (data nyata Bybit)
+    payload.wallstreet = await hitungWallstreet().catch(() => null);
     return NextResponse.json(payload);
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal' }, { status: 500 });
