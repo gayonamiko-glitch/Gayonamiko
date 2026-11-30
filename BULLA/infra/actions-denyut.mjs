@@ -40,6 +40,18 @@ const lines = fs.readFileSync(CSV, 'utf8').split('\n');
 if (lines.length > 5001) fs.writeFileSync(CSV, [lines[0], ...lines.slice(-5000)].join('\n'));
 console.log('denyut:', baris.join(' | '));
 
+// jejak cron yang terlihat (hukum Futaka 4: cron harus tampak hidup di repo)
+const REG = 'BULLA/JADWAL-AKTIF.md';
+if (fs.existsSync(REG)) {
+  const jejak = `- JEJAK ${kini} · harga ${baris[1]} · ${baris[5]} · denyut 5 mnt hidup\n`;
+  fs.appendFileSync(REG, jejak);
+  const reg = fs.readFileSync(REG, 'utf8').split('\n');
+  const ambang = reg.findIndex((l) => l.includes('<!-- baris di bawah ini ditulis oleh actions-denyut.mjs -->'));
+  const badan = reg.slice(ambang >= 0 ? ambang + 1 : 0).filter(Boolean);
+  const kepala = reg.slice(0, ambang >= 0 ? ambang + 1 : 0);
+  if (badan.length > 2000) fs.writeFileSync(REG, [...kepala, ...badan.slice(-2000)].join('\n') + '\n');
+}
+
 // wasiat watch — bila pemilik menaruh mandat, sinyalkan di log job
 const w = fs.readdirSync('BULLA/wasiat').filter((f) => f.endsWith('.md') && f !== 'README.md');
 if (w.length) console.log(`WASIAT TERDETEKSI: ${w.join(', ')} — dieksekusi sesi agen berikutnya`);

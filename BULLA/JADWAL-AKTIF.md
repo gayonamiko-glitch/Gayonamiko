@@ -1,0 +1,16 @@
+# JADWAL AKTIF — jejak cron hidup (hukum Futaka 4: cron harus tampak di sini)
+
+Semua jadwal sistem **MICAPROFITA · OTAK BULLA/USDT** yang benar-benar hidup, dengan lokasi buktinya. File ini di-append otomatis oleh BULLA-JANTUNG di setiap denyut (5 menit) — baris JEJAK di bawah adalah detak jantung yang terlihat langsung di repo.
+
+| Jadwal | Ritme | Lokasi | Bukti hidup |
+| --- | --- | --- | --- |
+| BULLA-JANTUNG (GitHub Actions, di luar sandbox) | tiap 5 mnt | `.github/workflows/bulla-jantung.yml` | baris JEJAK di bawah + riwayat run Actions |
+| Watchdog server (daemon sandbox) | tiap 30 dtk | `scripts/watchdog-bulla.sh` | server mati → otomatis dibangkitkan |
+| Buru-terus (daemon sandbox) | tiap 60 dtk | `scripts/buru-denyut.py` | `db/elsa/buru/buru.jsonl` — laba/rugi per siklus + latensi + sebab |
+| Jantung dalam-app (denyut otak · dompet · ignisi) | tiap 60 dtk | `src/lib/elsa/*.ts` | sinaps 24/24 organ berdenyut |
+| Protokol resmi pemilik `.zscripts/watchdog.sh` | saat dipanggil scheduler | `.zscripts/watchdog.sh` | hidup → senyap; mati → pulih + lapor |
+
+Fokus tunggal: **BULLA/USDT** — tidak ada koin lain yang disentuh (hukum Futaka 4).
+
+<!-- baris di bawah ini ditulis oleh actions-denyut.mjs -->
+- JEJAK 2026-11-30T16:24:17.817Z · harga 0.045142 · MEXC-1h -0.07% · denyut 5 mnt hidup
