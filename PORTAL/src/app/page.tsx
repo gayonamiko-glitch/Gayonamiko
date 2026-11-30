@@ -512,6 +512,7 @@ export default function HalamanArena() {
                       <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/[0.07] p-2 text-[11px] leading-snug text-amber-100">
                         <b>HUKUM PEMILIK — SLOT TEMPUR DILARANG BERPIKIR &quot;TOLAK&quot; / &quot;WAIT&quot;:</b> tolak berarti takut, takut berarti gagal membaca pasar — pasar hanya punya dua jalur: MEMBUNUH atau DIBUNUH. Slot yang menonton adalah pecundang, dan pecundang tak akan dapat pelajaran apapun. Setiap entry WAJIB dieksekusi dan diperlakukan BERDAMPAK ($1000 nyata-rasa) agar saat masuk pasar nyata kita benar-benar paham. Dari eksekusi lahir penguatan kemampuan &amp; formula baru — rugi berapapun bukan masalah: modal habis disuntik lagi (suntikan v2, v3, …).
                       </div>
+                      {<PanelDoktrinTengah d={data.doktrinTengah as DoktrinTengahData | null} />}
                       {data.modal && (
                         <div className="mt-2 rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-2 text-[11px] leading-snug text-cyan-100">
                           <b>dasar fundamental dana (bukan buta info):</b> vonis otak modal {VONIS_LABEL[data.modal.vonis] ?? data.modal.vonis} (skor {data.modal.skor}) · leverage terpasang est. long {data.modal.leverageDominan.long ?? `~${data.modal.leverageDominan.dominanTier}`}x / short {data.modal.leverageDominan.short ?? `~${data.modal.leverageDominan.dominanTier}`}x ({data.modal.leverageDominan.nKaskade} kaskade terukur) · sensus {data.modal.sensus.venuePerp} venue perp + {data.modal.sensus.venueSpot} spot, OI universe ≈ {data.modal.sensus.totalOiUsd !== null ? `${(data.modal.sensus.totalOiUsd / 1e6).toFixed(1)} jt USD` : '—'}, est. {data.modal.sensus.estUniverseAkun !== null ? `${data.modal.sensus.estUniverseAkun.toLocaleString('id-ID')} akun-posisi` : '—'} · akumulasi senyap spot: {data.modal.akumulasiKlasifikasi.toLowerCase().replace(/_/g, ' ')} (skor {data.modal.akumulasiSkor}){data.modal.portalTurun ? ` · korban long terdekat −${data.modal.portalTurun.dPct.toFixed(2)}% (p24j ${(data.modal.portalTurun.prob24j * 100).toFixed(0)}%)` : ''}{data.modal.portalNaik ? ` · korban short terdekat +${data.modal.portalNaik.dPct.toFixed(2)}% (p24j ${(data.modal.portalNaik.prob24j * 100).toFixed(0)}%)` : ''} — {p.zamanRencana != null ? ((data.selaras && (data.selaras.cek.find((c) => c.id === 'SL-4')?.status === 'GAGAL' || data.selaras.cek.find((c) => c.id === 'SL-5')?.status === 'GAGAL')) ? ' PERINGATAN AUDIT: arah rencana BERLAWANAN dengan pondasi dana yang ditampilkan — baca audit selaras lalu EKSEKUSI dengan mata terbuka' : ' arah rencana duduk di atas pondasi dana (SL-4/SL-5 lolos di audit selaras)') : ' intel dana di atas adalah AMUNISI eksekusi langsung vonis hidup — pengetahuan, BUKAN larangan; bukti penuh di tab Fundamen Modal'}
@@ -4253,6 +4254,72 @@ function PapanPaham({ p, tab }: { p: PahamData | null; tab: 'aliran' | 'ujian' }
 // ============================================================
 // ============================================================
 // ORGAN LAYU DIBANGKITKAN (keluhan pemilik 2026-11-28, gelombang 2):
+// DOKTRIN TIDAK ADA JALAN TENGAH (wasiat pemilik 2026-11-30) — enam amigdala
+// dari data nyata: detik diserahkan · cacat pertumbuhan · suntikan=nyawa ·
+// penyakit penundaan · ketakutan menumpuk · rumusan dari luka + pasar jadi budak.
+// ============================================================
+type DoktrinTengahData = {
+  at: string; denyutKe: number;
+  kehadiran: { diMedan: boolean; sejakPertempuranMenit: number | null; pertempuran: number };
+  detikDiserahkan: { total: number; hariIni: number; teks: string };
+  cacat: { skor: number; stadium: string; teks: string };
+  nyawa: { pertempuran: number; suntikan: number | null; teks: string };
+  penyakit: { stadium: number; label: string; teks: string };
+  ketakutan: { indeks: number; stadium: string; teks: string };
+  pecundang: { indeks: number; vonis: string; teks: string };
+  budak: { kekuasaan: number; teks: string };
+  rumusan: { dari: string; luka: string; rumusan: string }[];
+  vonis: string; teks: string[];
+};
+
+function fmtDetikDoktrin(d: number): string {
+  const j = Math.floor(d / 3600), m = Math.floor((d % 3600) / 60), s = Math.floor(d % 60);
+  return j > 0 ? `${j}j ${m}m ${s}s` : m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
+function PanelDoktrinTengah({ d }: { d: DoktrinTengahData | null }) {
+  if (!d) {
+    return (
+      <Kartu className="border-amber-500/30">
+        <JudulKecil warna="text-amber-300">doktrin tidak ada jalan tengah — menunggu denyut pertama</JudulKecil>
+        <p className="text-sm text-neutral-300">organ wasiat belum berdenyut — muat payload berikutnya menghidupkannya.</p>
+      </Kartu>
+    );
+  }
+  const Meter = ({ label, nilai, skor, bahaya }: { label: string; nilai: string; skor?: number; bahaya?: boolean }) => (
+    <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+      <div className="text-[10px] uppercase tracking-wider text-neutral-500">{label}</div>
+      <div className={`text-sm font-black ${bahaya ? 'text-rose-300' : 'text-amber-200'}`}>{nilai}</div>
+      {skor != null && <div className="mt-1 h-1 rounded bg-white/10"><div className={`h-1 rounded ${bahaya ? 'bg-rose-400' : 'bg-amber-400'}`} style={{ width: `${Math.max(3, Math.min(100, skor))}%` }} /></div>}
+    </div>
+  );
+  return (
+    <Kartu className="border-rose-500/40">
+      <JudulKecil warna="text-rose-300">doktrin tidak ada jalan tengah — pasar hanya punya dua wajah: SELL atau NAIK (wasiat 30-11-2026)</JudulKecil>
+      <div className="rounded-lg border border-rose-500/40 bg-rose-500/[0.07] p-2 text-center">
+        <div className="text-lg font-black text-rose-200">{d.vonis}</div>
+        <div className="text-[10px] text-neutral-400">diam · hold · wait · tolak · “nanti dulu” = bunuh diri — keputusan dilarang ditunda</div>
+      </div>
+      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <Meter label="detik diserahkan" nilai={`${fmtDetikDoktrin(d.detikDiserahkan.hariIni)} hari ini`} skor={Math.min(100, d.detikDiserahkan.hariIni / 360)} bahaya={d.detikDiserahkan.hariIni > 300} />
+        <Meter label="cacat pertumbuhan" nilai={d.cacat.stadium.toLowerCase()} skor={d.cacat.skor} bahaya={!d.kehadiran.diMedan && d.cacat.skor > 30} />
+        <Meter label="ketakutan menumpuk" nilai={`${d.ketakutan.indeks}/100 · ${d.ketakutan.stadium.toLowerCase()}`} skor={d.ketakutan.indeks} bahaya={d.ketakutan.indeks >= 45} />
+        <Meter label="penyakit penundaan" nilai={`stadium ${d.penyakit.stadium}/4`} skor={d.penyakit.stadium * 25} bahaya={d.penyakit.stadium >= 2} />
+        <Meter label="suntikan = nyawa" nilai={`${d.nyawa.pertempuran} pertempuran · suntikan ke-${d.nyawa.suntikan ?? '—'}`} />
+        <Meter label="pasar jadi budak" nilai={`kekuasaan ${d.budak.kekuasaan}/100`} skor={d.budak.kekuasaan} />
+      </div>
+      <div className="mt-2 text-[11px] leading-snug text-neutral-300"><b className="text-amber-200">{d.pecundang.vonis}</b> — {d.pecundang.teks}</div>
+      {d.rumusan.length > 0 && (
+        <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-snug text-neutral-300">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-rose-300/80">rumusan dari luka yang ditinggalkan</div>
+          {d.rumusan.slice(0, 3).map((r, i) => <div key={i} className="mt-1">luka {r.dari} ({r.luka}) → {r.rumusan}</div>)}
+        </div>
+      )}
+      <div className="mt-2 text-[11px] text-neutral-400">{d.kehadiran.diMedan ? 'takut tidak dilawan dengan diam — takut dilawan dengan tetap berada di medan' : 'setiap detik yang ditunda adalah detik yang diserahkan'}</div>
+    </Kartu>
+  );
+}
+
 // SIDANG PERANG (Arena Hari Ini) · PETA JEBAKAN · MODAL PERANG ·
 // MANDIRI MURNI — semuanya hidup dari data nyata, bukan hiasan.
 // ============================================================

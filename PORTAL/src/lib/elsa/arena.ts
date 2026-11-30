@@ -32,6 +32,7 @@ import { getPausData, type PausData } from './paus';
 import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
+import { denyutDoktrinTengah, type DoktrinTengahData } from './doktrin-tengah';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
 import { hitungFormula, type FormulaData } from './formula';
 import { hitungInsting, type InstingData } from './insting';
@@ -1634,6 +1635,20 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     });
   } catch (e) { console.error('[MANDIRI-MURNI] gagal:', e instanceof Error ? e.message : e); }
 
+  // ============ DOKTRIN TIDAK ADA JALAN TENGAH (wasiat pemilik 2026-11-30) ============
+  // "Pasar hanya punya dua wajah: SELL atau NAIK. Diam, hold, wait, tolak, atau
+  // 'nanti dulu' bukan strategi. Itu bunuh diri." — enam amigdala diukur dari
+  // data nyata: detik-diserahkan, cacat-pertumbuhan, suntikan=nyawa, penyakit-
+  // penundaan, ketakutan-menumpuk, rumusan-dari-luka + pasar-jadi-budak.
+  let doktrinTengah: DoktrinTengahData | null = null;
+  try {
+    doktrinTengah = denyutDoktrinTengah({
+      hari, adaAktif: !!aktif, bukuCuanLen: toko.bukuCuan.length,
+      streakKalah: ujian.streak.kini, topupKe: dompet?.topupKe ?? null, pStop: mc.pStop,
+      luka: toko.bukuCuan.filter((e) => e.hasil === 'KALAH').slice(-4).map((e) => ({ hari: e.hari, hasil: e.hasil, netPct: e.netPct, pelajaran: e.pelajaran, via: e.via })),
+    });
+  } catch (e) { console.error('[DOKTRIN-TENGAH] gagal:', e instanceof Error ? e.message : e); }
+
   const payload = {
     meta: {
       nama: 'MICAPROFITA · ARENA SNXX',
@@ -1699,6 +1714,8 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     pantau,
     formula,
     doktrin: { modul: DOCTRINE.MODULS.map((m) => ({ id: m.id, label: m.label, short: m.short, tagline: (m as { tagline?: string }).tagline ?? '', sections: (m.sections as unknown[]).length })), totalSeksi: DOCTRINE.MODULS.reduce((s, m) => s + m.sections.length, 0), papers: DOCTRINE.PAPERS.length },
+    // ORGAN WASIAT (pemilik 2026-11-30): doktrin tidak ada jalan tengah
+    doktrinTengah,
     chart: cs.slice(-90).map((c) => ({ t: dayOf(c.t), o: c.o, h: c.h, l: c.l, c: c.c, v: c.v })),
   };
   memPayload = { at: Date.now(), payload };
