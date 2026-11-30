@@ -19,10 +19,7 @@ const aman = async (url) => {
 
 const t24 = await aman('https://api.mexc.com/api/v3/ticker/24hr?symbol=BULLAUSDT');
 const k1h = await aman('https://api.mexc.com/api/v3/klines?symbol=BULLAUSDT&interval=60m&limit=24');
-if (PINTU) {
-  const pintu = await aman(PINTU); // menghangatkan platform — gagal tidak boleh mematikan denyut
-  if (pintu === null) baris[5] += ' · PINTU-MATI'; // protokol watchdog: kegagalan tercatat resmi tiap 5 mnt
-}
+const pintu = PINTU ? await aman(PINTU) : null; // menghangatkan platform — gagal tidak boleh mematikan denyut
 
 const kini = new Date().toISOString();
 let baris = [kini, '-', '-', '-', '-', 'SUMBER-TIDUR'];
@@ -35,6 +32,7 @@ if (Array.isArray(k1h) && k1h.length >= 2) {
   const jadi = Number(k1h[k1h.length - 1][4]);
   baris[5] = `MEXC-1h ${lama ? ((100 * (jadi - lama)) / lama).toFixed(2) : '-'}%`;
 }
+if (pintu === null) baris[5] += ' · PINTU-MATI'; // protokol watchdog: kegagalan tercatat resmi tiap 5 mnt (evaluasi SETELAH baris ada)
 
 if (!fs.existsSync(CSV)) fs.writeFileSync(CSV, 'waktu,harga,ubah24j,volume24jUSD,rentang24j,denyut\n');
 fs.appendFileSync(CSV, baris.join(',') + '\n');
