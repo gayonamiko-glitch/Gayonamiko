@@ -23,6 +23,7 @@ MEN_PIDF="$ROOT/db/aiot/menit/pid"
 NADI_PIDF="$ROOT/db/aiot/nadi/pid"
 DH_PIDF="$ROOT/db/aiot/dompet-hold/pid"
 DHP_PIDF="$ROOT/db/aiot/dompet-hold/pid-profil"
+DHD_PIDF="$ROOT/db/aiot/dompet-hold/pid-pendalaman"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -162,6 +163,30 @@ dhp_nyalakan() {
   jlog "DHP-GAGAL" "profil dompet hold tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+dhd_alive() {
+  [ -f "$DHD_PIDF" ] || return 1
+  local p; p="$(cat "$DHD_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # pendalaman beku >40 menit walau pid hidup = zombie (siklus 10 mnt, 6 dompet)
+  # CATATAN: bila gudang belum ada (siklus pertama), jangan dianggap beku —
+  # file kosong membuat umur = miliaran detik dan organ baru terus dibantai
+  if [ -f "$ROOT/db/aiot/dompet-hold/pendalaman.json" ]; then
+    zombie_bunuh "$DHD_PIDF" "$ROOT/db/aiot/dompet-hold/.lock-pendalaman" 7200 "$ROOT/db/aiot/dompet-hold/pendalaman.json" && return 0
+    return 1
+  fi
+  return 0
+}
+dhd_nyalakan() {
+  # organ pendalaman (perintah pemilik 2026-11-30): SIAPA / DARI KAPAN /
+  # HARGA BELI tiap dompet wajib digali — transparansi bukan pilihan
+  jlog "DHD" "pendalaman dompet hold mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/dompet-hold/.lock-pendalaman" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/dompet-hold-pendalaman.sh >/dev/null 2>&1 & )
+  sleep 2
+  dhd_alive && { jlog "DHD-PULIH" "pendalaman dompet hold hidup kembali"; return 0; }
+  jlog "DHD-GAGAL" "pendalaman dompet hold tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -246,6 +271,7 @@ while true; do
     nadi_alive || nadi_nyalakan   # nadi 5 menit wajib berdetak — system directive pemilik 2026-11-27
     dh_alive || dh_nyalakan       # sapu dompet hold wajib hidup — perintah pemilik 2026-11-30
     dhp_alive || dhp_nyalakan     # profil basis holder wajib hidup — label EOA/KONTRAK perintah pemilik 2026-11-30
+    dhd_alive || dhd_nyalakan     # pendalaman siapa/dari-kapan/harga-beli wajib hidup — transparansi perintah pemilik 2026-11-30
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then

@@ -137,8 +137,23 @@ async function sapuHolder(kontrak) {
 
   // tunggu tabel holder benar-benar dirender (cek kewajaran: baris cukup & urut turun)
   let semua = [];
+  let sudahPulih = false;
   for (let coba = 0; coba < 5; coba++) {
     await sleep(5000);
+    // deteksi sesi browser diblokir (404/blank) → pulihkan daemon sekali per sapu
+    if (!sudahPulih && coba >= 1) {
+      try {
+        const teks = ev(`document.body.innerText.slice(0, 400)`);
+        if (/couldn'?t find that page|The link you entered is invalid/i.test(String(teks))) {
+          log('sesi browser diblokir OKLink (404) — membunuh daemon, menunggu segar');
+          try { execFileSync('pkill', ['-f', 'agent-browser'], { timeout: 10_000, stdio: 'ignore' }); } catch {}
+          await sleep(6000);
+          ab(['open', url]);
+          await sleep(9000);
+          sudahPulih = true;
+        }
+      } catch {}
+    }
     const r = ambilBarisTabel();
     const top = Number(r[0]?.holding || 0);
     const bawah = Number(r[r.length - 1]?.holding || 0);
@@ -208,12 +223,26 @@ async function galiHargaMasuk(dompetTeratas, candle) {
 
 async function sapuSekali() {
   const at = new Date().toISOString();
+  // PENGAMAN GUDANG (2026-11-30): sapu 0 baris (WAF menolak/blank) TIDAK
+  // BOLEH menimpa gudang yang masih berisi — data holder utama jangan
+  // hilang hanya karena satu sapu gagal; gudang lama dipertahankan.
+  let gudangLama = null;
+  try {
+    if (fs.existsSync(GUDANG)) {
+      const l = JSON.parse(fs.readFileSync(GUDANG, 'utf8'));
+      if (Array.isArray(l.rows) && l.rows.length) gudangLama = l;
+    }
+  } catch {}
   try {
     const kontrak = await ambilKontrak();
     const candle = await ambilCandleHarian();
     const rows = await sapuHolder(kontrak);
     const total = ambilTotalPemegang();
     log(`sapu: ${rows.length} dompet · totalPemegang=${total.n}`);
+    if (!rows.length && gudangLama) {
+      log(`sapu kosong tapi gudang lama berisi ${gudangLama.rows.length} baris — GUDANG DIPERTAHANKAN (tidak ditimpa)`);
+      return;
+    }
     // TULIS GUDANG DULU (holder utuh) — penggalian harga-masuk boleh mati, data holder tak hilang
     fs.writeFileSync(GUDANG, JSON.stringify({
       versi: 'dompet-hold-v1', at, kontrak, chain: 'BSC', simbol: 'AIOT',
