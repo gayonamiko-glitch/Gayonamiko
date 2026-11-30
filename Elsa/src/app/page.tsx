@@ -6463,6 +6463,388 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
 }
 
 // ============================================================
+// TAB: WALLSTREET (wallstreet-v1, hukum 30) — jawaban perintah
+// pemilik 30-11-2026: "tab Wall Street — sistemnya zero-sum, lebih
+// akurat NEGATIVE-SUM karena ada biaya; wealth transfer dari ritel ke
+// institusi; retail sebagai exit liquidity; smart money vs dumb money;
+// pihak besar punya posisi lebih dulu di harga rendah; narasi & promosi
+// pasti muncul — gali & tangkap jadi the mentalist sampai ketemu
+// catatannya; retail masuk, pihak besar exit; garis kapan manipulasi &
+// pump-and-dump terjadi; buas dan licik — ini tab buka tabir pasar."
+// Sumber: candle 1j 308 hari + 100 dompet on-chain + sikap holder +
+// tape & dinding venue live. BUKTI dari rantai/venue, ASUMSI dilabeli.
+// Organ server: src/lib/elsa/wallstreet.ts · /api/elsa/wallstreet
+// ============================================================
+const WS_BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+const wsJam = (t: number) => {
+  const d = new Date(t);
+  return `${d.getUTCDate()} ${WS_BULAN[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC`;
+};
+const wsDasarChip = (dasar: 'BUKTI' | 'ASUMSI') =>
+  dasar === 'BUKTI'
+    ? <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-emerald-300">BUKTI</span>
+    : <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-amber-300">ASUMSI</span>;
+const wsFaseTone: Record<string, 'hijau' | 'amber' | 'netral' | 'ungu'> = {
+  SUDAH: 'hijau', SEDANG: 'amber', MENUNGGU: 'netral', SIAP_MENUNGGU: 'ungu',
+};
+
+function TabWallstreet() {
+  const [d, setD] = useState<WallstreetData | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/wallstreet');
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
+      setD(j as WallstreetData);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'wallstreet gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 60000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const kejutanBadge = (k: Kejutan) =>
+    k.jenis === 'PUMP'
+      ? <Badge tone="hijau">PUMP +{k.dPct.toFixed(0)}%</Badge>
+      : <Badge tone="merah">DUMP {k.dPct.toFixed(0)}%</Badge>;
+  const nasibTone = (s: Kejutan['nasib']): 'merah' | 'hijau' | 'amber' =>
+    s === 'DISTRIBUSI' ? 'merah' : s === 'BERTAHAN' ? 'hijau' : 'amber';
+  const sisiTone = (s: string) => (s === 'TAKER_BELI' ? 'text-emerald-300' : 'text-rose-300');
+
+  return (
+    <div className="space-y-4">
+      {/* ====== KEPALA WALLSTREET ====== */}
+      <Kartu className="border-amber-400/40 bg-gradient-to-r from-amber-500/[0.07] to-transparent">
+        <JudulKecil warna="text-amber-300">WALLSTREET — buka tabir mesin transfer kekayaan · sistemnya bukan zero-sum, tapi NEGATIVE-SUM (fee, spread, slippage memakan total uang)</JudulKecil>
+        <p className="mt-1 text-[12px] leading-snug text-neutral-300">
+          wealth transfer ritel → institusi · retail = exit liquidity · smart money vs dumb money · narasi dibaca mentalist · garis manipulasi dipasang tanggal per tanggal — <span className="text-amber-300">buas, licik, dan jujur pada bukti.</span>
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">price kini</div>
+            <div className="text-xl font-black text-amber-300">${d?.hargaKini ? fmtHarga(d.hargaKini) : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{d?.hargaSumber?.slice(0, 40) ?? '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">volume 24j (bukti venue)</div>
+            <div className="text-xl font-black text-neutral-100">{d?.volume24j ? `$${Math.round(d.volume24j).toLocaleString('en-US')}` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{d?.nCandle ?? 0} candle 1j · {d?.rentangHari ?? 0} hari digali</div>
+          </div>
+          <div className="rounded-lg border border-rose-400/25 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">biaya sistem / hari</div>
+            <div className="text-xl font-black text-rose-300">{d?.neraca?.total24j ? `$${Math.round(d.neraca.total24j).toLocaleString('en-US')}` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">lenyap ke fee/spread/slippage</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">momen 7 / 30 hari</div>
+            <div className="text-xl font-black">
+              <span className={(d?.momen7jPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{d?.momen7jPct != null ? (d.momen7jPct >= 0 ? '+' : '') + d.momen7jPct.toFixed(1) + '%' : '—'}</span>
+              <span className="text-neutral-600"> / </span>
+              <span className={(d?.momen30jPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{d?.momen30jPct != null ? (d.momen30jPct >= 0 ? '+' : '') + d.momen30jPct.toFixed(1) + '%' : '—'}</span>
+            </div>
+            <div className="text-[10px] text-neutral-500">bahan baku naskah promosi</div>
+          </div>
+          <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">fase aktif skema</div>
+            <div className="text-xl font-black text-amber-300">FASE {d?.faseAktif?.nomor ?? '—'}</div>
+            <div className="text-[10px] text-neutral-500">{d?.faseAktif?.nama?.split('—')[1]?.trim().slice(0, 48) ?? '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">skor teater pasar</div>
+            <div className={`text-xl font-black ${d?.skorTeater != null && d.skorTeater >= 70 ? 'text-rose-300' : 'text-neutral-100'}`}>{d?.skorTeater ?? '—'}/100</div>
+            <div className="text-[10px] text-neutral-500">{d?.labelTeater ?? '—'} · {d?.kejutan7hari ?? 0} kejutan 7 hari</div>
+          </div>
+        </div>
+        {gagal && <p className="mt-2 text-[12px] text-rose-300">mesin menolak berbohong: {gagal} — tidak ada angka karangan di tab Wall Street.</p>}
+      </Kartu>
+
+      {/* ====== SKEMA MESIN TRANSFER KEKAYAAN (5 fase) ====== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">skema mesin transfer kekayaan — 5 fase Wall Street, tiap fase dibawa bukti ELSA (yang perlu orang beli lebih mahal supaya pihak awal keluar untung)</JudulKecil>
+        <div className="mt-3 space-y-3">
+          {(d?.skema ?? []).map((f) => (
+            <div key={f.kunci} className={`rounded-lg border p-3 ${f.nomor === d?.faseAktif?.nomor ? 'border-amber-400/50 bg-amber-500/[0.06]' : 'border-white/10 bg-black/20'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[11px] text-neutral-500">0{f.nomor}</span>
+                <span className="text-[13px] font-bold text-neutral-100">{f.nama}</span>
+                <Badge tone={wsFaseTone[f.status] ?? 'netral'}>{f.status}</Badge>
+                {f.nomor === d?.faseAktif?.nomor && <Badge tone="amber">▶ AKTIF SEKARANG</Badge>}
+              </div>
+              <p className="mt-1.5 text-[11.5px] leading-snug text-neutral-400">{f.teks}</p>
+              <ul className="mt-2 space-y-1">
+                {f.bukti.map((b, i) => (
+                  <li key={i} className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {wsDasarChip(b.dasar)}
+                    <span className="text-neutral-300">{b.label}:</span>
+                    <span className="font-semibold text-amber-200">{b.nilai}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {d?.faseAktif && (
+          <p className="mt-3 rounded-lg border border-amber-400/30 bg-amber-500/[0.05] p-2 text-[12px] text-amber-200">
+            <b>kepastian yang dituntut pemilik:</b> koin ini kelak WAJIB butuh pembeli di harga lebih tinggi agar posisi awal keluar untung — buktinya {d.smartDumb.smartPct.toFixed(1)}% supply dikuasai pihak yang menahan; siapa pun yang masuk saat FASE {d.faseAktif.nomor} sedang menyiapkan jendela itu. {d.faseAktif.alasan}.
+          </p>
+        )}
+      </Kartu>
+
+      {/* ====== SMART MONEY vs DUMB MONEY ====== */}
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">smart money vs dumb money — dari sikap holder on-chain (bukan karangan klasemen)</JudulKecil>
+        <div className="mt-3 flex h-6 w-full overflow-hidden rounded-lg border border-white/10 bg-black/40">
+          <div className="flex items-center justify-center bg-emerald-600/70 text-[10px] font-bold text-white" style={{ width: `${d?.smartDumb?.smartPct ?? 0}%` }}>SMART {d?.smartDumb?.smartPct?.toFixed(1) ?? 0}%</div>
+          <div className="flex items-center justify-center bg-rose-600/70 text-[10px] font-bold text-white" style={{ width: `${d?.smartDumb?.flipPct ?? 0}%` }}>CEPAT {d?.smartDumb?.flipPct?.toFixed(1) ?? 0}%</div>
+          <div className="flex items-center justify-center bg-neutral-700 text-[10px] font-bold text-neutral-300" style={{ width: `${Math.max(0, 100 - (d?.smartDumb?.smartPct ?? 0) - (d?.smartDumb?.flipPct ?? 0))}%` }}>BELUM {d?.smartDumb?.belumPct?.toFixed(1) ?? 0}%</div>
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-lg border border-emerald-400/20 bg-black/20 p-2">
+            <div className="text-[11px] font-bold text-emerald-300">sisi pintar — menahan, memungut, tahu jadwal</div>
+            <ul className="mt-1 space-y-0.5 text-[11px] text-neutral-300">
+              {(d?.smartDumb?.komponenSmart ?? []).map((c) => <li key={c.k}>▸ {c.k}: {c.pct.toFixed(2)}%</li>)}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-rose-400/20 bg-black/20 p-2">
+            <div className="text-[11px] font-bold text-rose-300">sisi cepat — sumber untungnya lawan transaksi</div>
+            <ul className="mt-1 space-y-0.5 text-[11px] text-neutral-300">
+              {(d?.smartDumb?.komponenFlip ?? []).map((c) => <li key={c.k}>▸ {c.k}: {c.pct.toFixed(2)}%</li>)}
+              {(d?.smartDumb?.komponenFlip?.length ?? 0) === 0 && <li className="text-neutral-500">▸ belum ada yang terbukti flip/distribusi</li>}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-2 text-[11.5px] leading-snug text-neutral-400">{d?.smartDumb?.teks}</p>
+      </Kartu>
+
+      {/* ====== NERACA NEGATIVE-SUM ====== */}
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">neraca NEGATIVE-SUM — total uang di sistem berkurang setiap hari; untung satu pihak = rugi pihak lain + biaya</JudulKecil>
+        <div className="mt-3 grid gap-3 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">fee venue spot ({d?.neraca?.tarifVenuePct ?? '—'}% dari volume non-DEX)</div>
+            <div className="text-lg font-black text-rose-200">{d?.neraca?.biayaVenue24j ? `$${Math.round(d.neraca.biayaVenue24j).toLocaleString('en-US')}` : '—'}<span className="text-[10px] text-neutral-500">/hari</span></div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">fee DEX ({d?.neraca?.tarifDexPct ?? '—'}% × porsi {d?.neraca?.porsiDexPct ?? '—'}%)</div>
+            <div className="text-lg font-black text-rose-200">{d?.neraca?.biayaDex24j ? `$${Math.round(d.neraca.biayaDex24j).toLocaleString('en-US')}` : '—'}<span className="text-[10px] text-neutral-500">/hari</span></div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">spread + slippage ({d?.neraca?.geserPct ?? '—'}%)</div>
+            <div className="text-lg font-black text-rose-200">{d?.neraca?.geser24j ? `$${Math.round(d.neraca.geser24j).toLocaleString('en-US')}` : '—'}<span className="text-[10px] text-neutral-500">/hari</span></div>
+          </div>
+          <div className="rounded-lg border border-rose-400/40 bg-rose-500/[0.06] p-3">
+            <div className="text-[11px] text-rose-300">TOTAL menguap</div>
+            <div className="text-lg font-black text-rose-300">${d?.neraca?.total24j ? Math.round(d.neraca.total24j).toLocaleString('en-US') : '—'}<span className="text-[10px] text-neutral-400">/hari</span></div>
+            <div className="text-[10px] text-neutral-400">≈ ${d?.neraca?.perBulan ? Math.round(d.neraca.perBulan).toLocaleString('en-US') : '—'}/bulan · ${d?.neraca?.perTahun ? Math.round(d.neraca.perTahun).toLocaleString('en-US') : '—'}/tahun</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[11.5px] leading-snug text-neutral-400">{d?.neraca?.teks}</p>
+        <p className="mt-1 text-[10px] text-neutral-600">tarif fee &amp; porsi DEX = ASUMSI jadwal publik venue (bukan dari rantai); volume 24j = BUKTI ticker. Formula terbuka, bisa diadili.</p>
+      </Kartu>
+
+      {/* ====== GARIS MANIPULASI & PUMP-AND-DUMP ====== */}
+      <Kartu className="border-rose-400/40">
+        <JudulKecil warna="text-rose-300">garis manipulasi &amp; pump-and-dump — garis kapan hal itu TERJADI, terpasang tanggal per tanggal dari {d?.nCandle ?? 0} candle jam-an (ambang: ±15%/6 jam + volume ≥2.0× median)</JudulKecil>
+        <div className="mt-3 max-h-80 overflow-y-auto rounded-lg border border-white/10 bg-black/30 p-2 [scrollbar-width:thin]">
+          <ul className="space-y-1.5">
+            {(d?.garis ?? []).map((g, i) => (
+              <li key={i} className="flex items-start gap-2 text-[11px] leading-snug text-neutral-300">
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-400" />
+                <span className="font-mono">{g}</span>
+              </li>
+            ))}
+            {(d?.garis?.length ?? 0) === 0 && <li className="text-[11px] text-neutral-500">belum ada kejutan yang lolos ambang — garis tetap dipasang, menunggu kejadian berikutnya.</li>}
+          </ul>
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-center">
+            <div className="text-[10px] text-neutral-500">total kejutan {d?.rentangHari ?? '—'} hari</div>
+            <div className="text-lg font-black text-neutral-100">{d?.totalKejutan ?? '—'}</div>
+          </div>
+          <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-2 text-center">
+            <div className="text-[10px] text-neutral-500">pump</div>
+            <div className="text-lg font-black text-emerald-300">{(d?.kejutan ?? []).filter((x) => x.jenis === 'PUMP').length}+<span className="text-[10px] text-neutral-500"> terakhir</span></div>
+          </div>
+          <div className="rounded-lg border border-rose-400/20 bg-black/30 p-2 text-center">
+            <div className="text-[10px] text-neutral-500">pump berakhir DISTRIBUSI</div>
+            <div className="text-lg font-black text-rose-300">{(d?.kejutan ?? []).filter((x) => x.nasib === 'DISTRIBUSI').length}</div>
+          </div>
+          <div className="rounded-lg border border-amber-400/20 bg-black/30 p-2 text-center">
+            <div className="text-[10px] text-neutral-500">kejutan 7 hari terakhir</div>
+            <div className="text-lg font-black text-amber-300">{d?.kejutan7hari ?? '—'}</div>
+          </div>
+        </div>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full min-w-[640px] text-left text-[11px]">
+            <thead className="text-neutral-500">
+              <tr><th className="py-1 pr-2">waktu (UTC)</th><th className="pr-2">jenis</th><th className="pr-2">gerak</th><th className="pr-2">vol</th><th className="pr-2">harga ekstrem</th><th className="pr-2">nasib</th><th>catatan</th></tr>
+            </thead>
+            <tbody className="text-neutral-300">
+              {(d?.kejutan ?? []).slice(0, 8).map((k) => (
+                <tr key={k.t} className="border-t border-white/5">
+                  <td className="py-1 pr-2 font-mono text-neutral-400">{wsJam(k.t)}</td>
+                  <td className="pr-2">{kejutanBadge(k)}</td>
+                  <td className={`pr-2 font-mono font-bold ${k.dPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{k.dPct >= 0 ? '+' : ''}{k.dPct.toFixed(0)}%</td>
+                  <td className="pr-2 font-mono">{k.volX.toFixed(1)}×</td>
+                  <td className="pr-2 font-mono">${k.hargaEkstrem.toPrecision(3)}</td>
+                  <td className="pr-2"><Badge tone={nasibTone(k.nasib)}>{k.nasib.replace('_', ' ')}</Badge></td>
+                  <td className="text-neutral-400">{k.catatan}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ====== NARASI & PROMOSI — THE MENTALIST ====== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">narasi &amp; promosi — the mentalist: naskah promosi direkonstruksi dari data, lalu dijawab bukti (bukan dengar omongan influencer)</JudulKecil>
+        <div className="mt-3 space-y-2">
+          {(d?.narasi ?? []).map((n, i) => (
+            <div key={i} className="grid gap-1 rounded-lg border border-white/10 bg-black/20 p-2.5 sm:grid-cols-2">
+              <div className="border-white/5 sm:border-r sm:pr-3">
+                <div className="text-[9px] font-bold uppercase tracking-wider text-amber-400/80">apa yang dijual ke publik</div>
+                <div className="mt-0.5 text-[11.5px] italic leading-snug text-amber-200">&ldquo;{n.jualan}&rdquo;</div>
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-emerald-400/80">apa kata bukti {wsDasarChip(n.dasar)}</div>
+                <div className="mt-0.5 text-[11.5px] leading-snug text-neutral-300">{n.jawaban}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-600">tidak ada feed berita di sistem ini — semua kalimat &ldquo;jualan&rdquo; adalah rekonstruksi pola dari harga/volume/on-chain; kalau nanti narasi asli muncul di media, bandingkan dengan naskah di atas.</p>
+      </Kartu>
+
+      {/* ====== PETA EDGE ====== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">peta edge — siapa punya riset lebih dalam, modal dari mana, keluasan akses data, dan kapan mereka lepas</JudulKecil>
+        <div className="mt-3 space-y-2">
+          {(d?.petaEdge ?? []).map((e, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[12.5px] font-bold text-neutral-100">{e.pihak}</span>
+                {wsDasarChip(e.dasar)}
+              </div>
+              <div className="mt-1 grid gap-1 text-[11px] leading-snug text-neutral-400 sm:grid-cols-2">
+                <div><span className="font-semibold text-neutral-300">keunggulan:</span> {e.keunggulan}</div>
+                <div><span className="font-semibold text-neutral-300">modal:</span> {e.modal}</div>
+                <div><span className="font-semibold text-neutral-300">akses data:</span> {e.aksesData}</div>
+                <div><span className="font-semibold text-neutral-300">kapan lepas:</span> {e.kapanLepas}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ====== KACAMATA PASAR LANGSUNG ====== */}
+      <Kartu className="border-emerald-400/30">
+        <JudulKecil warna="text-emerald-300">kacamata pasar LANGSUNG — cetakan taker venue &amp; dinding orderbook (aktivitas hidup per detik)</JudulKecil>
+        <p className="mt-1.5 text-[11.5px] leading-snug text-neutral-300">{d?.kacamata?.teks}</p>
+        <div className="mt-2 flex h-5 w-full overflow-hidden rounded-lg border border-white/10 bg-black/40">
+          <div className="flex items-center justify-center bg-emerald-600/60 text-[10px] font-bold text-white" style={{ width: `${Math.max(0, 50 + (d?.kacamata?.imbansPct ?? 0) / 2)}%` }}>BELI ${Math.round(d?.kacamata?.beliUsd ?? 0).toLocaleString('en-US')}</div>
+          <div className="flex items-center justify-center bg-rose-600/60 text-[10px] font-bold text-white" style={{ width: `${Math.max(0, 50 - (d?.kacamata?.imbansPct ?? 0) / 2)}%` }}>JUAL ${Math.round(d?.kacamata?.jualUsd ?? 0).toLocaleString('en-US')}</div>
+        </div>
+        <div className="mt-1 flex flex-wrap gap-2">
+          <Badge tone={d?.kacamata?.tekanKini === 'BELI_DOMINAN' ? 'hijau' : d?.kacamata?.tekanKini === 'JUAL_DOMINAN' ? 'merah' : 'netral'}>
+            tekan kini: {d?.kacamata?.tekanKini?.replace('_', ' ') ?? '—'}
+          </Badge>
+          {d?.kacamata?.printTerbesar && (
+            <Badge tone="ungu">cetakan terbesar ${Math.round(d.kacamata.printTerbesar.usd).toLocaleString('en-US')} ({d.kacamata.printTerbesar.venue} {d.kacamata.printTerbesar.sisi.replace('TAKER_', '')} @ ${fmtHarga(d.kacamata.printTerbesar.harga)})</Badge>
+          )}
+          <Badge tone="netral">{d?.kacamata?.nTerkikis ?? 0} dinding terkikis</Badge>
+        </div>
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          <div>
+            <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">cetakan terakhir (venue)</div>
+            <div className="max-h-44 overflow-y-auto rounded-lg border border-white/10 bg-black/30 p-2 [scrollbar-width:thin]">
+              <table className="w-full text-left text-[10.5px]">
+                <tbody>
+                  {(d?.kacamata?.daunTerakhir ?? []).map((p, i) => (
+                    <tr key={i} className="border-b border-white/5 last:border-0">
+                      <td className="py-0.5 pr-2 font-mono text-neutral-500">{wsJam(p.t)}</td>
+                      <td className={`pr-2 font-semibold ${sisiTone(p.sisi)}`}>{p.sisi.replace('TAKER_', '')}</td>
+                      <td className="pr-2 text-neutral-400">{p.venue}</td>
+                      <td className="pr-2 font-mono text-neutral-200">${Math.round(p.usd).toLocaleString('en-US')}</td>
+                      <td className="font-mono text-neutral-500">${fmtHarga(p.harga)}</td>
+                    </tr>
+                  ))}
+                  {(d?.kacamata?.daunTerakhir?.length ?? 0) === 0 && <tr><td className="py-1 text-neutral-500">tape belum berdetak — menunggu cetakan nyata.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div className="mb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">dinding orderbook terbesar</div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+              <table className="w-full text-left text-[10.5px]">
+                <tbody>
+                  {(d?.kacamata?.dindingBid ?? []).map((l, i) => (
+                    <tr key={`b${i}`} className="border-b border-white/5 last:border-0">
+                      <td className="py-0.5 pr-2 font-semibold text-emerald-300">BID</td>
+                      <td className="pr-2 font-mono text-neutral-200">${fmtHarga(l.harga)}</td>
+                      <td className="pr-2 font-mono text-neutral-400">${Math.round(l.usd).toLocaleString('en-US')}</td>
+                      <td className="text-neutral-600">{l.venue}{l.terkikis ? ' · terkikis' : ''}</td>
+                    </tr>
+                  ))}
+                  {(d?.kacamata?.dindingAsk ?? []).map((l, i) => (
+                    <tr key={`a${i}`} className="border-b border-white/5 last:border-0">
+                      <td className="py-0.5 pr-2 font-semibold text-rose-300">ASK</td>
+                      <td className="pr-2 font-mono text-neutral-200">${fmtHarga(l.harga)}</td>
+                      <td className="pr-2 font-mono text-neutral-400">${Math.round(l.usd).toLocaleString('en-US')}</td>
+                      <td className="text-neutral-600">{l.venue}{l.terkikis ? ' · terkikis' : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ====== AKAR KONSPIRASI JAHAT (4 faktor) ====== */}
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">akar &ldquo;konspirasi jahat&rdquo; pasar — wajar, selalu ada; yang beda adalah siapa yang melihatnya dulu</JudulKecil>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {(d?.asimetri ?? []).map((a) => (
+            <div key={a.kunci} className="rounded-lg border border-white/10 bg-black/20 p-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[12px] font-bold text-neutral-100">{a.nama}</span>
+                {wsDasarChip(a.dasar)}
+              </div>
+              <p className="mt-1 text-[11px] leading-snug text-neutral-400">{a.buktiElsa}</p>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ====== VONIS PUZZLE PASAR ====== */}
+      <Kartu className="border-amber-400/50 bg-gradient-to-r from-amber-500/[0.08] to-transparent">
+        <JudulKecil warna="text-amber-300">vonis PUZZLE PASAR — semua keping disusun; kita jauh di atas info A1 karena puzzle-nya utuh</JudulKecil>
+        <p className="mt-2 text-[13px] leading-relaxed text-neutral-200">{d?.vonis?.teks}</p>
+        <ul className="mt-3 space-y-1.5">
+          {(d?.vonis?.puzzle ?? []).map((pz, i) => (
+            <li key={i} className="flex items-start gap-2 text-[11.5px] leading-snug text-neutral-300">
+              <span className="mt-0.5 shrink-0 rounded bg-amber-400/15 px-1.5 text-[10px] font-black text-amber-300">{i + 1}</span>
+              <span>{pz}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 border-t border-white/10 pt-2 text-center text-[10.5px] text-neutral-500">
+          WALLSTREET buka tabir, bukan janji cuan — semua angka dari candle venue, rantai Base, tape &amp; dinding nyata; ASUMSI dilabeli. Bukan nasihat keuangan.
+        </p>
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
 // TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) — jawaban perintah
 // pemilik: "daftar semua wallet dari holding tertinggi hingga terendah,
 // lengkap price, holding, value — dan dia beli di harga berapa".

@@ -337,7 +337,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
       bukti: [
         { label: 'dompet untung vs rugi (est. biaya beli)', nilai: `${untung.length} untung · ${rugi.length} rugi`, dasar: 'BUKTI' },
         { label: 'median PnL dompet yang rugi', nilai: `${medianRugi.toFixed(1)}%`, dasar: 'BUKTI' },
-        { label: 'biaya sistem per hari (fee/spread/slippage)', nilai: volume24j ? `$${Math.round(total24j).toLocaleString('en-US')}/hari lenyap`, dasar: 'ASUMSI' },
+        { label: 'biaya sistem per hari (fee/spread/slippage)', nilai: volume24j ? `$${Math.round(total24j).toLocaleString('en-US')}/hari lenyap` : 'volume belum terbaca', dasar: 'ASUMSI' },
       ],
     },
   ];
