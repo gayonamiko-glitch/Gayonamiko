@@ -98,3 +98,15 @@
   - H5: vonis parabola MENUA ⊕ vonis teknis NAIK — ditampilkan bersama, tak saling menutup.
   - H4: bedah magnet 90-hari menemukan 0 meleset ≥1.5 pada leg SSV saat ini (jujur; file luka permanen dibuat).
   - Build 0 error; tab ada di bundle; payload induk tetap 48 kunci tanpa WAIT/SKIP.
+
+## 2026-11-30 16:41:17 — FUTAKA 7 TUNTAS
+
+- Amanat: TAB WALLSTREET resmi — sistem Zero-sum (akuratnya NEGATIVE-SUM), membuka tabir: wealth transfer ritel→institusi, retail = exit liquidity, smart money vs dumb money, narasi/promosi (the mentalist), skema posisi-dulu→narasi→retail masuk→exit, biaya memangkas total, kaca pasar langsung — semua dari data nyata, bukan karangan.
+- Eksekusi (`scripts/tugas9_wallstreet.py`, 5 patch): lib `src/lib/elsa/wallstreet.ts` + rute `/api/elsa/wallstreet` + tab UI **"Wall Street"**.
+- Bukti nyata dari data SSV sendiri (verifikasi pasca-build):
+  - SKEMA 72 JAM TERDETEKSI PENUH: 1-POSISI-DULU (harga kesat 4%, vol rata 3401) → 2-NARASI/PROMOSI (+3.6%/sejam, vol ×2.2) → 3-RETAIL-MASUK (dorongan ke puncak $2.8290) → 4-EXIT INSTITUSI (puncak → $2.2390, −20.9% — yang masuk akhir tergantung di harga tinggi).
+  - Detektor narasi: 1 burst; vonis "narasi masih punya pengikut".
+  - NEGATIVE-SUM nyata: total fee $3.99 keluar dari sistem, 3 trade tercatat, rata slippage terukur; KITA adalah ritel nyata di dalam skema: SHORT @ $2.2391, fee $0.99, slippage −0.0624%, dampak sendiri +0.1116%.
+  - Radar institusi: 5 artefak paus tersimpan.
+- Verifikasi: build 0 error, tab ada di bundle, payload induk tetap 48 kunci.
+- Catatan: hukum sistem di tab ditulis terang (asimetri informasi, modal+teknologi, FOMO, struktur pasar pro-profesional) + disclaimer: MEMBUKA TABIR, bukan sinyal entry.
