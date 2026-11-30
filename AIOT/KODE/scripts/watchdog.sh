@@ -24,6 +24,7 @@ NADI_PIDF="$ROOT/db/aiot/nadi/pid"
 DH_PIDF="$ROOT/db/aiot/dompet-hold/pid"
 DHP_PIDF="$ROOT/db/aiot/dompet-hold/pid-profil"
 DHD_PIDF="$ROOT/db/aiot/dompet-hold/pid-pendalaman"
+DHU_PIDF="$ROOT/db/aiot/dompet-hold/pid-usia"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -187,6 +188,29 @@ dhd_nyalakan() {
   jlog "DHD-GAGAL" "pendalaman dompet hold tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+dhu_alive() {
+  [ -f "$DHU_PIDF" ] || return 1
+  local p; p="$(cat "$DHU_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # organ usia rantai: siklus 6 jam (gali eth_getLogs dari blok mint ke terkini,
+  # siklus pertama bisa ±1 jam sebelum usia.json lahir) — beku >12 jam = zombie
+  if [ -f "$ROOT/db/aiot/dompet-hold/usia.json" ]; then
+    zombie_bunuh "$DHU_PIDF" "$ROOT/db/aiot/dompet-hold/.lock-usia" 43200 "$ROOT/db/aiot/dompet-hold/usia.json" && return 0
+    return 1
+  fi
+  return 0
+}
+dhu_nyalakan() {
+  # organ usia rantai (perintah pemilik 2026-11-30): DARI KAPAN + HARGA BELI
+  # VWAP langsung dari rantai, bebas WAF — transparansi bukan pilihan
+  jlog "DHU" "organ usia rantai mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/dompet-hold/.lock-usia" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/dompet-hold-usia.sh >/dev/null 2>&1 & )
+  sleep 2
+  dhu_alive && { jlog "DHU-PULIH" "organ usia rantai hidup kembali"; return 0; }
+  jlog "DHU-GAGAL" "organ usia rantai tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -272,6 +296,7 @@ while true; do
     dh_alive || dh_nyalakan       # sapu dompet hold wajib hidup — perintah pemilik 2026-11-30
     dhp_alive || dhp_nyalakan     # profil basis holder wajib hidup — label EOA/KONTRAK perintah pemilik 2026-11-30
     dhd_alive || dhd_nyalakan     # pendalaman siapa/dari-kapan/harga-beli wajib hidup — transparansi perintah pemilik 2026-11-30
+    dhu_alive || dhu_nyalakan     # usia rantai (getLogs): dari-kapan + VWAP beli wajib hidup — transparansi perintah pemilik 2026-12-01
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
