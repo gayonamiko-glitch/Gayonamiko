@@ -735,3 +735,28 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
 7. **EKSEKUSI EVAA DIBUANG**: peta parabolik FOKUS SATU KOIN (hukum 15) — chip EVAA dihapus dari UI,
    rekam EVAA dihapus dari db/elsa/praduga.json, contoh API diganti ELSAUSDT, string versi disanitasi.
    Koin asal-usul luka hanya tinggal di komentar sejarah & RIWAYAT, bukan lagi anggota peta.
+
+### 28. OTAK SIKAP HOLDER dompet-sikap-v1 — KENAPA ORANG HOLD, HARGA PANTAS, MUTU PEMEGANG (2026-11-30)
+1. **PERINTAH PEMILIK** (di atas tab DOMPET HOLD TOKEN hukum 27): "Tambah lagi didalam dompet hold
+   token itu harus bisa kamu asumsikan kenapa orang mau hold apa benefit koin ini. Dan harga yang
+   pantas sebenarnya berapa, ada informasi aktif itu. Jadi ada orang orang paham apakah justru yang
+   hold token ini beneran ada karena orang sadar bermutu atau justru tidak. Dan biasanya yang hold
+   token ini mereka holdnya buat apa — untuk jangka panjang dipakai atau justru dibeli dijual langsung."
+2. **KLASIFIKASI SIKAP PER DOMPET — BUKTI ATAU JUJUR**: dari label kontrak (SablierLockup =
+   VESTING_TERKUNCI, SafeProxy = TREASURY_MULTISIG, pool DEX = LIKUIDITAS_POOL, lainnya =
+   INFRA_PROTOKOL) dan rasio masuk/keluar transfer on-chain (keluar ≥0.8×masuk = ROTASI_FLIP;
+   masuk=0 & keluar>0 = DISTRIBUSI; sisanya AKUMULASI_SABAR; digali tapi tanpa aliran = DIAM;
+   BELUM_DIGALI untuk yang transfer-nya belum dibaca penambang — DILARANG menebak "pelaku" atau "tidur").
+3. **VONIS MUTU HOLDER — FORMULA TERBUKA**: skor = 100×(0.45×porsi terkunci + 0.40×rasio sabar di
+   antara dompet tergali + 0.15×rasio untung-tapi-diam); vonis BERMUTU ≥70 / CAMPURAN 50–69 /
+   SENGIT SPEKULATIF <50. Jawaban "sadar bermutu atau tidak" = dari angka rantai, bukan perasaan.
+4. **HARGA PANTAS — DASAR ON-CHAIN**: median & cost basis terbobot holding dari dompet yang punya
+   bukti transfer; premium harga kini vs dasar (sehat 1.0–1.8×; lepas >1.8×; di-bawah-modal <1.0×);
+   turnover 24j = volume/(supply×harga) sebagai SUHU spekulasi. Sampel kecil WAJIB ditulis terbuka.
+5. **ASUMSI MANFAAT DIBERI LABEL**: manfaat yang tak bisa dibuktikan dari rantai (akses produk AI
+   copilot, narasi kategori AI Agents + Binance Alpha) ditulis berlabel ASUMSI; yang dari rantai
+   (vesting Sablier, pool DEX, treasury) berlabel BUKTI. Bukan dokumen tokenomics resmi proyek.
+6. **INFORMASI AKTIF DUA LAPIS**: venue (volume 24j) + on-chain (n dompet terbaca transfer + aliran
+   ELSA terlihat). Seluruh lapisan sikap DIHITUNG ULANG TIAP PERMINTAAN (fresh selalu, hukum 27).
+7. **LAPISAN TEMPUR**: badge sikap per baris di tabel dompet + 2 kartu fundamental
+   (SIKAP & MUTU HOLDER · HARGA PANTAS & MANFAAT) di tab Dompet Hold Token; OTAK_VERSI V302.
