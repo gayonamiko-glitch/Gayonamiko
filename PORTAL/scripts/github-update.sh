@@ -32,29 +32,32 @@ fi
 # 2) tarik origin/main terbaru (folder lain di GitHub dihormati)
 git fetch "$PUSH_URL" "+main:refs/remotes/origin/main" 2>&1 | redact | tail -1 || true
 
-# 3) worktree portal-main dari origin/main — dasar: isi GitHub saat ini
-if [ ! -d "$WT/PORTAL" ]; then
+# 3+4+5) bangun ulang worktree dari origin/main TERBARU tiap kali (repo bersama:
+# instance lain bisa mendorong kapan pun), mirror karya, push — maksimal 2 percobaan
+BAIK=0
+for percobaan in 1 2; do
   git worktree remove --force "$WT" 2>/dev/null || true
   git branch -D portal-main 2>/dev/null || true
-  git worktree add -b portal-main "$WT" origin/main >/dev/null 2>&1 || {
-    git worktree add --orphan -b portal-main "$WT" >/dev/null 2>&1; }
+  git worktree add -b portal-main "$WT" origin/main >/dev/null 2>&1
+  rm -rf "$WT/PORTAL"
+  mkdir -p "$WT/PORTAL"
+  git archive HEAD | tar -x -C "$WT/PORTAL"
+  # penanda lahan lama (PORTAL/1) dijaga sebagai sejarah
+  [ -f "$WT/PORTAL/1" ] || git -C "$WT" checkout origin/main -- PORTAL/1 2>/dev/null || true
+  git -C "$WT" add -A
+  if ! git -C "$WT" diff --cached --quiet; then
+    git -C "$WT" commit -m "PORTAL: $MSG" --quiet
+  fi
+  if git -C "$WT" push "$PUSH_URL" portal-main:main 2>&1 | redact; then
+    echo "Selesai: karya tersimpan di folder PORTAL/ di GitHub (folder lain tidak disentuh)."
+    BAIK=1
+    break
+  fi
+  echo "(percobaan $percobaan gagal — origin/main bergerak, menarik ulang...)"
+  git fetch "$PUSH_URL" "+main:refs/remotes/origin/main" 2>&1 | redact | tail -1 || true
+done
+if [ "$BAIK" -eq 1 ]; then
+  exit 0
 fi
-
-# 4) mirror HEAD (seluruh karya) ke dalam PORTAL/ — lahan milik sendiri
-rm -rf "$WT/PORTAL"
-mkdir -p "$WT/PORTAL"
-git archive HEAD | tar -x -C "$WT/PORTAL"
-# penanda lahan lama (PORTAL/1) dijaga sebagai sejarah
-[ -f "$WT/PORTAL/1" ] || git -C "$WT" checkout origin/main -- PORTAL/1 2>/dev/null || true
-
-# 5) commit + push portal-main -> main (fast-forward; folder lain tak tersentuh)
-git -C "$WT" add -A
-if ! git -C "$WT" diff --cached --quiet; then
-  git -C "$WT" commit -m "PORTAL: $MSG" --quiet
-fi
-if git -C "$WT" push "$PUSH_URL" portal-main:main 2>&1 | redact; then
-  echo "Selesai: karya tersimpan di folder PORTAL/ di GitHub (folder lain tidak disentuh)."
-else
-  echo "PUSH GAGAL — periksa token/akses. (keluaran sudah disensor)"
-  exit 1
-fi
+echo "PUSH GAGAL setelah 2 percobaan — periksa token/akses. (keluaran sudah disensor)"
+exit 1
