@@ -12,6 +12,7 @@ import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
+import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
@@ -6459,10 +6460,12 @@ type DompetHoldData = {
   nDompetTertambah: number; tercakupPctSupply: number | null; top10PctSupply: number;
   nilaiTotalTerpantau: number; nAvgBuy: number; nUntung: number; nRugi: number;
   holderUmur: number; costUmur: number; kejujuran: string[];
+  sikap?: SikapHolder;
   wallets: {
     peringkat: number; alamat: string; alamatPendek: string; label: string | null; jenis: string;
     holding: number; pctSupply: number | null; nilaiUsd: number | null;
     avgBuy: number | null; avgBuyN: number; avgBuySumber: string; uPnlPct: number | null;
+    sikap?: string | null; sikapNama?: string | null;
   }[];
 };
 
@@ -6489,6 +6492,13 @@ function TabDompetHold() {
 
   const umur = (ms: number | undefined) => (ms === undefined || ms === null ? '—' : `${Math.max(0, Math.round(ms / 60000))} mnt`);
   const jenisBadge = (j: string) => (j === 'KONTRAK' ? { tone: 'ungu' as const } : j === 'BAKAR' ? { tone: 'netral' as const } : { tone: 'hijau' as const });
+  const sikapBadge = (k: string | null | undefined): 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral' =>
+    k === 'AKUMULASI_SABAR' || k === 'DIAM_TAK_TERLIHAT' ? 'hijau'
+    : k === 'ROTASI_FLIP' ? 'amber'
+    : k === 'DISTRIBUSI' ? 'merah'
+    : k === 'VESTING_TERKUNCI' || k === 'TREASURY_MULTISIG' ? 'ungu'
+    : 'netral';
+  const mutuWarna = (s: number | undefined) => (s == null ? 'text-neutral-500' : s >= 70 ? 'text-emerald-300' : s >= 50 ? 'text-amber-300' : 'text-rose-300');
 
   return (
     <div className="space-y-4">
@@ -6529,12 +6539,118 @@ function TabDompetHold() {
         {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
       </Kartu>
 
+      {/* ====== SIKAP & MUTU HOLDER (dompet-sikap-v1, hukum 28) ====== */}
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">sikap &amp; mutu holder — mereka hold buat apa, beneran sadar-mutu atau cuma flip? (klasifikasi dari bukti transfer on-chain, bukan karangan)</JudulKecil>
+        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full border border-white/10 bg-black/40">
+          {(d?.sikap?.rings ?? []).map((r) => (
+            <div key={r.kunci} className={r.warna} style={{ width: `${Math.max(0.6, r.pctSupply)}%` }} title={`${r.nama} ${r.pctSupply.toFixed(1)}%`} />
+          ))}
+        </div>
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+          {(d?.sikap?.rings ?? []).map((r) => (
+            <div key={r.kunci} className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/20 p-2">
+              <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${r.warna}`} />
+              <div>
+                <div className="text-[11px] font-bold text-neutral-100">{r.nama} <span className="text-violet-300">{r.pctSupply.toFixed(1)}%</span> <span className="text-neutral-500">· {r.n} dompet</span></div>
+                <div className="text-[10px] leading-snug text-neutral-400">{r.teks}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">hold untuk JANGKA PANJANG</div>
+            <div className="text-xl font-black text-emerald-300">{d?.sikap?.horizon?.jangkaPanjangPct != null ? `${d.sikap.horizon.jangkaPanjangPct.toFixed(1)}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">terkunci vesting/treasury/pool + dompet sabar</div>
+          </div>
+          <div className="rounded-lg border border-amber-400/20 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">dibeli dijual LANGSUNG (flip)</div>
+            <div className="text-xl font-black text-amber-300">{d?.sikap?.horizon?.spekulatifPct != null ? `${d.sikap.horizon.spekulatifPct.toFixed(1)}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">rotasi &amp; distribusi terbukti transfer</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">belum diketahui (jujur)</div>
+            <div className="text-xl font-black text-neutral-100">{d?.sikap?.horizon?.belumDiketahuiPct != null ? `${d.sikap.horizon.belumDiketahuiPct.toFixed(1)}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">transfer belum digali — tak boleh dikarang</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-neutral-300">{d?.sikap?.horizon?.teks}</p>
+        <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="flex flex-wrap items-baseline gap-3">
+            <span className="text-[12px] font-semibold text-neutral-100">VONIS MUTU HOLDER — ada orang sadar bermutu atau tidak</span>
+            <span className={`text-2xl font-black ${mutuWarna(d?.sikap?.mutu?.skor)}`}>{d?.sikap?.mutu?.skor ?? '—'}/100</span>
+          </div>
+          <p className="mt-1 text-[12px] text-neutral-200">{d?.sikap?.mutu?.vonis}</p>
+          <ul className="mt-1.5 space-y-0.5 text-[11px] text-neutral-400">
+            {(d?.sikap?.mutu?.bukti ?? []).map((b, i) => <li key={i}>▸ {b}</li>)}
+          </ul>
+          <p className="mt-1 text-[10px] text-neutral-500">{d?.sikap?.mutu?.formula}</p>
+        </div>
+      </Kartu>
+
+      {/* ====== HARGA PANTAS & MANFAAT (dompet-sikap-v1, hukum 28) ====== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">harga pantas sebenarnya berapa &amp; apa benefit koin ini — fundamental dari cost basis on-chain + asumsi yang diberi label</JudulKecil>
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-cyan-400/20 bg-black/30 p-3">
+            <div className="text-[12px] font-semibold text-neutral-100">HARGA PANTAS — dasar dari cost basis pemegang on-chain</div>
+            <p className="mt-1 text-[13px] font-bold leading-snug text-cyan-200">{d?.sikap?.hargaPantas?.verdict ?? '—'}</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-3">
+              <div className="rounded-lg bg-black/40 p-2">
+                <div className="text-[10px] text-neutral-400">median cost basis ({d?.sikap?.hargaPantas?.nSampel ?? 0} dompet)</div>
+                <div className="text-[14px] font-black text-neutral-100">${d?.sikap?.hargaPantas?.medianCost ? fmtHarga(d.sikap.hargaPantas.medianCost) : '—'}</div>
+              </div>
+              <div className="rounded-lg bg-black/40 p-2">
+                <div className="text-[10px] text-neutral-400">cost basis terbobot holding</div>
+                <div className="text-[14px] font-black text-neutral-100">${d?.sikap?.hargaPantas?.weightedCost ? fmtHarga(d.sikap.hargaPantas.weightedCost) : '—'}</div>
+              </div>
+              <div className="rounded-lg bg-black/40 p-2">
+                <div className="text-[10px] text-neutral-400">harga kini vs dasar</div>
+                <div className="text-[14px] font-black text-neutral-100">{d?.sikap?.hargaPantas?.premiumKeWeighted ? `${d.sikap.hargaPantas.premiumKeWeighted.toFixed(2)}×` : '—'}</div>
+              </div>
+            </div>
+            <p className="mt-2 text-[11px] text-neutral-400">{d?.sikap?.hargaPantas?.suhu}</p>
+            <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-neutral-500">
+              {(d?.sikap?.hargaPantas?.bukti ?? []).map((b, i) => <li key={i}>▸ {b}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-semibold text-neutral-100">INFORMASI AKTIF — dua lapis</div>
+            <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">{d?.sikap?.aktivitas?.teks}</p>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
+              <div className="rounded-lg bg-black/40 p-2">
+                <div className="text-[10px] text-neutral-400">dompet teratas terbaca transfer-nya</div>
+                <div className="text-[14px] font-black text-cyan-300">{d?.sikap?.aktivitas?.nDigali ?? '—'} <span className="text-[10px] text-neutral-500">/ {(d?.sikap?.aktivitas?.nDigali ?? 0) + (d?.sikap?.aktivitas?.nBelumDigali ?? 0)}</span></div>
+              </div>
+              <div className="rounded-lg bg-black/40 p-2">
+                <div className="text-[10px] text-neutral-400">aliran ELSA terlihat on-chain</div>
+                <div className="text-[14px] font-black text-neutral-100">{d?.sikap?.aktivitas?.aliranTerlihatToken ? Math.round(d.sikap.aktivitas.aliranTerlihatToken).toLocaleString('en-US') : '—'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[12px] font-semibold text-neutral-100">KENAPA ORANG HOLD ELSA — asumsi manfaat (ASUMSI diberi label; BUKTI dihitung dari rantai)</div>
+          <ul className="mt-2 space-y-2">
+            {(d?.sikap?.manfaat?.asumsi ?? []).map((m, i) => (
+              <li key={i} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                <div className="text-[12px] font-bold text-neutral-100">{i + 1}. {m.judul}</div>
+                <div className="mt-0.5 text-[11px] leading-relaxed text-neutral-300">{m.isi}</div>
+                <div className={`mt-1 font-mono text-[10px] ${m.dasar.startsWith('ASUMSI') ? 'text-amber-300' : 'text-emerald-300'}`}>{m.dasar}</div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[10px] text-neutral-500">{d?.sikap?.manfaat?.catatan}</p>
+        </div>
+      </Kartu>
+
       <Kartu className="border-emerald-400/30">
         <JudulKecil warna="text-emerald-300">daftar dompet — holding tertinggi → terendah · harga beli = ESTIMASI dari transfer on-chain dompet itu sendiri (bukan pembukuan penuh; NULL = tidak cukup bukti, jujur)</JudulKecil>
         <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
           <table className="w-full min-w-[820px] text-left text-[12px]">
             <thead className="bg-white/5 text-neutral-300">
-              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
+              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>sikap</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
             </thead>
             <tbody className="font-mono">
               {(d?.wallets ?? []).map((w) => (
@@ -6545,6 +6661,7 @@ function TabDompetHold() {
                     {w.label && <span className="ml-1.5 font-sans text-[10px] text-cyan-300">· {w.label}</span>}
                   </td>
                   <td><Badge tone={jenisBadge(w.jenis).tone}>{w.jenis}</Badge></td>
+                  <td>{w.sikap ? <Badge tone={sikapBadge(w.sikap)}>{w.sikapNama}</Badge> : <span className="text-neutral-500">—</span>}</td>
                   <td className="font-black text-neutral-100">{w.holding.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
                   <td className="text-amber-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</td>
                   <td className="text-emerald-300">${w.nilaiUsd != null ? Math.round(w.nilaiUsd).toLocaleString('en-US') : '—'}</td>
@@ -6552,11 +6669,11 @@ function TabDompetHold() {
                   <td className={w.uPnlPct == null ? 'text-neutral-500' : w.uPnlPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{w.uPnlPct != null ? `${w.uPnlPct > 0 ? '+' : ''}${w.uPnlPct.toFixed(0)}%` : '—'}</td>
                 </tr>
               ))}
-              {d && d.wallets.length === 0 && <tr><td colSpan={8} className="px-2 py-3 text-neutral-500">penambang masih menggali rantai — daftar belum lahir, dilarang dikarang.</td></tr>}
+              {d && d.wallets.length === 0 && <tr><td colSpan={9} className="px-2 py-3 text-neutral-500">penambang masih menggali rantai — daftar belum lahir, dilarang dikarang.</td></tr>}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-neutral-500">segarkan harga tiap 30 detik · daftar holder segar maks 10 menit · umur galian cost basis {umur(d?.costUmur)} · kontrak <span className="font-mono">{d?.kontrak}</span> ({d?.rantai})</p>
+        <p className="mt-2 text-[11px] text-neutral-500">segarkan harga &amp; sikap tiap 30 detik · daftar holder segar maks 10 menit · umur galian cost basis {umur(d?.costUmur)} · kontrak <span className="font-mono">{d?.kontrak}</span> ({d?.rantai})</p>
       </Kartu>
 
       <Kartu className="border-amber-400/30">
