@@ -1,35 +1,40 @@
 #!/usr/bin/env bash
 # ============================================================
 # watchdog.sh — WATCHDOG OTAK ACE/USDT: pastikan server hidup
-# Dipanggil otomatis tiap 5 menit (task terjadwal).
-# Hidup  → diam, exit 0 (tanpa pesan ke user).
-# Mati   → nyalakan ulang (standalone; bila build terpangkas recycle:
-#          resureksi pasal-7 penuh via revive_ace.sh) + tunggu siap.
-# Keluaran "PULIH" berarti sempat mati lalu hidup → agent melapor SATU
-# kalimat; keluaran kosong = jangan kirim apa pun ke user.
-# Port dianggap hidup bila /api ATAU / menjawab apa pun (bukan 000/refused) —
-# /api boleh 404, yang penting server menjawab.
+# Dipanggil otomatis tiap 5 menit (task terjadwal + loop in-sandbox).
+# SEHAT  → root ATAU /api menjawab 200 → diam, exit 0 (tanpa pesan).
+# SAKIT  → 000/4xx/5xx → nyalakan ulang:
+#          node_modules ada  → bun run build + start_ace.sh (produksi standalone)
+#          node_modules kosong (recycle) → resureksi pasal-7 penuh revive_ace.sh
+# Keluaran "PULIH" = sempat mati lalu hidup → agent melapor SATU kalimat;
+# keluaran kosong = jangan kirim apa pun ke user.
 # ============================================================
 LOG=/home/z/my-project/watchdog_otak.log
+APP=/home/z/my-project/megasountpolia
 log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
-hidup(){ c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 12 "$1" 2>/dev/null); [ -n "$c" ] && [ "$c" != "000" ]; }
+sehat(){ c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 12 "$1" 2>/dev/null); [ "$c" = "200" ]; }
 
-if hidup http://localhost:3000/api || hidup http://localhost:3000/; then
+if sehat http://localhost:3000/ || sehat http://localhost:3000/api; then
   log "OK — server hidup"
   exit 0
 fi
 
-log "MATI — menyalakan ulang (MICAPROFITA-ACE/USDT)..."
-if [ -f /home/z/my-project/megasountpolia/.next/standalone/server.js ]; then
+log "SAKIT/MATI — memulihkan (MICAPROFITA-ACE/USDT)..."
+pkill -f "server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null
+if [ -d "$APP/node_modules" ] && [ "$(ls "$APP/node_modules" 2>/dev/null | wc -l)" -gt 10 ]; then
+  log "node_modules ada — bangun standalone: bun run build"
+  (cd "$APP" && bun run build >>"$LOG" 2>&1) || log "build gagal — coba revive penuh"
+fi
+if [ -f "$APP/.next/standalone/server.js" ]; then
   bash /home/z/my-project/scripts/start_ace.sh >>"$LOG" 2>&1
 else
-  log "build hilang (recycle) — resureksi penuh: bun install + build + start"
+  log "standalone tetap hilang — resureksi penuh (bun install + build + start)"
   bash /home/z/my-project/scripts/revive_ace.sh >>"$LOG" 2>&1
 fi
 
 for i in $(seq 1 30); do
-  if hidup http://localhost:3000/api || hidup http://localhost:3000/; then
+  if sehat http://localhost:3000/ || sehat http://localhost:3000/api; then
     log "PULIH — server hidup lagi (usaha ke-$i)"
     echo "PULIH"
     exit 0

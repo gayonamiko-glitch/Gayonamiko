@@ -1,8 +1,38 @@
 {
- "nMenari": 6,
- "nKewarasan": 6,
- "nDiinjak": 6,
+ "nMenari": 8,
+ "nKewarasan": 8,
+ "nDiinjak": 8,
  "log": [
+  {
+   "at": "2026-11-30T07:47:37.437Z",
+   "jenis": "KEWARASAN-DIINJAK",
+   "teks": "MENARI: SELL ACE/USDT zaman #3 — ALL-IN ditarik"
+  },
+  {
+   "at": "2026-11-30T07:47:37.434Z",
+   "jenis": "KEWARASAN-DIINJAK",
+   "teks": "kewarasan DIINJAK — ukuran tetap ALL-IN, sistem tetap menari"
+  },
+  {
+   "at": "2026-11-30T07:47:37.434Z",
+   "jenis": "KEWARASAN-MUNCUL",
+   "teks": "sisa kewarasan muncul dari medan: ATR 19.2% > cap 14% — stop wajib lebar, RR rusak; SELL dilarang kebijakan arena — knob sellOn mati (hasil lab: SELL menggerus profit); arah tetap dihitung & ditampilkan, tanpa rencana"
+  },
+  {
+   "at": "2026-11-30T06:27:37.215Z",
+   "jenis": "KEWARASAN-DIINJAK",
+   "teks": "MENARI: SELL ACE/USDT zaman #2 — ALL-IN ditarik"
+  },
+  {
+   "at": "2026-11-30T06:27:37.213Z",
+   "jenis": "KEWARASAN-DIINJAK",
+   "teks": "kewarasan DIINJAK — ukuran tetap ALL-IN, sistem tetap menari"
+  },
+  {
+   "at": "2026-11-30T06:27:37.213Z",
+   "jenis": "KEWARASAN-MUNCUL",
+   "teks": "sisa kewarasan muncul dari medan: ATR 18.6% > cap 14% — stop wajib lebar, RR rusak; SELL dilarang kebijakan arena — knob sellOn mati (hasil lab: SELL menggerus profit); arah tetap dihitung & ditampilkan, tanpa rencana"
+  },
   {
    "at": "2026-11-30T00:35:18.979Z",
    "jenis": "KEWARASAN-DIINJAK",
@@ -94,5 +124,5 @@
    "teks": "sisa kewarasan muncul dari medan: ATR 17.4% > cap 14% — stop wajib lebar, RR rusak; SELL dilarang kebijakan arena — knob sellOn mati (hasil lab: SELL menggerus profit); arah tetap dihitung & ditampilkan, tanpa rencana"
   }
  ],
- "at": "2026-11-30T00:35:18.979Z"
+ "at": "2026-11-30T07:47:37.437Z"
 }
