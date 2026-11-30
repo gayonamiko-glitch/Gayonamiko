@@ -224,6 +224,14 @@ sistem yang membiarkan modalnya diam adalah sistem yang sudah mulai menerima kem
 Mesinnya: cron **FUTAKA Buru Mandiri** (07:00/15:00/23:00 WIB) — siklus buru ringan di antara
 siklus besar, tanpa jeda.
 
+**Fokus koin tunggal (futaka-4).** Jangan melirik koin mana pun — hanya (KOINMU)/USDT yang digarap:
+mata mesin buru hanya menatap satu koin, satu dompet, satu medan.
+**Denyut per MENIT (futaka-4 — "setiap menit memantau pasar").** Mesin buru berdetak tiap 60 detik:
+pulsa pasar nyata + PnL posisi dompet hidup (dihitung dari entry nyata SHORT/LONG) →
+`db/init/buru/pasar.jsonl` + denyutKe jejak kehidupan di `db/init/buru/denyut.json`; tiap 15 menit
+denyut penuh (eslint + cadangan otomatis). Kalau loss — penyebabnya dibongkar dari data denyut ini di
+siklus agent; infrastruktur yang bisa di-upgrade masuk antrean buru. Bukan semakin penakut — semakin teliti.
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*

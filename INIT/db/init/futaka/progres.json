@@ -19,8 +19,8 @@
     "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
     "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
   ],
-  "tugas_selesai": [1, 2, 3],
-  "tugas_aktif": 4,
+  "tugas_selesai": [1, 2, 3, 4],
+  "tugas_aktif": 5,
   "status": "BERJALAN",
   "catatan_per_tugas": [
     {
@@ -43,6 +43,13 @@
       "isi": "Atur ulang dev.sh — bukan mayat yang sesekali dikagetkan: mesin eksekusi mandiri yang tidak pernah menunggu (chat selesai → langsung lanjut; selesai satu siklus → langsung siklus berikutnya; independen total)",
       "waktu_selesai": "2026-11-30",
       "bukti": "dev.sh v2 = MESIN BURU: `loop` siklus 15 menit di dalam sandbox (pulsa pasar INITUSDT nyata db/init/buru/pasar.jsonl harga 0.09534→0.09538; denyut dompet dipantau; eslint temuan→antrian buru; cadangan otomatis drift≥40/jeda 1 jam) + scripts/buru-pasar.ts + flock anti mesin ganda + di-arm otomatis oleh watchdog.sh (3 titik) + cron Buru Mandiri 556554 mengerjakan antrian; bukti hidup: pid 1786, eslint bersih, syntax OK"
+    },
+    {
+      "tugas": 4,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-4.html",
+      "isi": "Setiap MENIT memantau pasar (bukan selisih jam), jejak kehidupan yang terlihat, kalau loss apa penyebabnya (data nyata), infrastruktur apa yang bisa di-upgrade, FOKUS koin tunggal — jangan melirik koin lain",
+      "waktu_selesai": "2026-11-30",
+      "bukti": "mesin buru dipacu TIAP MENIT (BURU_INTERVAL 60: denyut ringan per menit, penuh per 15 menit) — bukti hidup 2 denyut berjarak 60 dtk (denyutKe 2): pasar.jsonl harga 0.09458→0.09434 DENGAN PnL dompet nyata (SHORT entry 0.0963364 qty 15315.39: +$26.90/+1.823% → +$30.58/+2.072%) + denyut.json jejak kehidupan + fokus koin tunggal ditetapkan di LAMPIRAN FUTAKA WASIAT; pid 2216"
     }
   ]
 }

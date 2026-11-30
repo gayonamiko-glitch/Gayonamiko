@@ -4,10 +4,10 @@
 #   bash scripts/dev.sh health      -> cek tekanan resource + kesehatan app
 #   bash scripts/dev.sh backup      -> cek drift git lalu sinkron cadangan ke folder INIT/ GitHub
 #   bash scripts/dev.sh full        -> health lalu backup
-#   bash scripts/dev.sh buru        -> SATU pass buru: pulsa pasar + denyut dompet + kebersihan
+#   bash scripts/dev.sh buru        -> SATU pass buru PENUH: pulsa pasar + denyut dompet + kebersihan
 #                                      kode + antrean temuannya + cadangan otomatis bila drift besar
 #   bash scripts/dev.sh loop        -> ARM/ Pastikan mesin buru hidup terus di dalam sandbox
-#                                      (idempoten; siklus tiap BURU_INTERVAL detik, default 900)
+#                                      (idempoten; TIAP MENIT denyut ringan, tiap 15 menit penuh — futaka-4)
 #   bash scripts/dev.sh stop-loop   -> hentikan mesin buru
 # Mesin buru di-arm ulang OTOMATIS oleh .zscripts/watchdog.sh setiap detak penjaga —
 # satu mati, lain langsung bertindak (futaka-2 hukum 4).
@@ -69,19 +69,20 @@ buru_antri() { # tulis temuan ke antrean buru (dedupe) — dibaca siklus agent b
  ' >/dev/null 2>&1 || true
 }
 
-buru() {
+buru_ringan() { # denyut tiap MENIT — ringan, tanpa eslint (futaka-4: setiap menit harus ada yang aktif)
   if [ "$mode" = "lean" ]; then
-    log "BURU ditunda (lean): tekanan memori ${ram_free}MB — pekerjaan nonprioritas menunggu saat lebih lega"
+    log "BURU ditunda (lean): tekanan memori ${ram_free}MB"
     return 0
   fi
-  log "BURU mulai (ram_free=${ram_free}MB)"
-  # 1) pulsa pasar + denyut dompet (data nyata, lewat lapisan lawan-limit)
   if command -v bun >/dev/null 2>&1; then
     bun scripts/buru-pasar.ts >> "$BURU_LOG" 2>&1 \
-      && log "  pulsa pasar + dompet: tercatat di db/init/buru/" \
       || { log "  WARN buru-pasar gagal — ditulis ke antrean"; buru_antri "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"; }
   fi
-  # 2) kebersihan kode: kesalahan ditemukan sendiri -> antrean buru
+}
+
+buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
+  buru_ringan
+  if [ "$mode" = "lean" ]; then return 0; fi
   if lint="$(bunx eslint src 2>&1)"; then
     log "  eslint src: bersih"
   else
@@ -89,7 +90,6 @@ buru() {
     echo "$lint" | head -20 >> "$BURU_LOG"
     buru_antri "eslint src menemukan pelanggaran (bukti di logs/buru.log) — perbaiki di siklus agent berikutnya"
   fi
-  # 3) drift besar + belum dibackup 1 jam terakhir -> cadangan otomatis
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   now_ep="$(date +%s)"
   last_ep=0
@@ -101,7 +101,6 @@ buru() {
   else
     log "  drift: $drift (ambang cadangan otomatis: 40 / jeda 1 jam)"
   fi
-  log "BURU selesai"
 }
 
 # --- LOOP: mesin buru hidup terus di dalam sandbox (futaka-3: tidak ada menunggu) ---
@@ -113,8 +112,13 @@ loop_child() {
     log "loop-child lain sudah berjalan — keluar (anti mesin ganda)"
     exit 0
   fi
+  local tick=0
   while true; do
-    buru
+    tick=$((tick + 1))
+    buru_ringan                                  # tiap menit: denyut ringan
+    if [ $((tick % 15)) -eq 0 ]; then
+      buru_penuh                                 # tiap 15 menit: penuh (eslint + cadangan)
+    fi
     sleep "$interval"
   done
 }
@@ -128,7 +132,7 @@ loop() { # arm ulang mesin buru (idempoten — aman dipanggil berkali-kali)
       return 0
     fi
   fi
-  local interval="${BURU_INTERVAL:-900}"
+  local interval="${BURU_INTERVAL:-60}"
   nohup bash "$0" loop-child "$interval" >> "$BURU_LOG" 2>&1 &
   local npid=$!
   echo "$npid" > "$LOOP_PIDFP"
@@ -151,9 +155,9 @@ case "${1:-full}" in
   health) health ;;
   backup) backup ;;
   full)   health; backup ;;
-  buru)   buru ;;
+  buru)   buru_penuh ;;
   loop)   loop ;;
-  loop-child) loop_child "${2:-900}" ;;
+  loop-child) loop_child "${2:-60}" ;;
   stop-loop) stop_loop ;;
   *) echo "Pemakaian: bash scripts/dev.sh {health|backup|full|buru|loop|stop-loop}"; exit 1 ;;
 esac

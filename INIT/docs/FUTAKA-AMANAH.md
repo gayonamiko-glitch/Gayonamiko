@@ -22,8 +22,8 @@
 | 1 | TUNTAS 2026-11-30 | Watchdog Otak (KOINMU)/USDT legitimasi resmi: `.zscripts/watchdog.sh` ALIVE 200, nadi internal 5-menit hidup, cron Jaga-1 555886 (01/09/17 WIB) + Jaga-2 555885 (05:30/13:30/21:30 WIB) — platform 3 eksekusi/hari per job — + siklus harian 555884 dgn PULSA PASAR + WASIAT pasal 7D + RIWAYAT + backup e8b6b96fb |
 | 2 | TUNTAS 2026-11-30 | Doktrin HANYA BERBURU tertanam 3 lapis: ① kode `fetchLawanLimit` bybit.ts (429/409 → catat + Retry-After + rebut; eslint bersih; smoke hidup harga 0.09563) ② LAMPIRAN FUTAKA di WASIAT.md (6 hukum + target 100jt + dompet $1000) ③ cron FUTAKA Buru Mandiri 556544 (07/15/23 WIB: pulsa pasar + denyut dompet + perbaikan mikro) |
 | 3 | TUNTAS 2026-11-30 | dev.sh diatur ulang jadi MESIN BURU (futaka-3 "Atur ulang dev.sh-mu"): `dev.sh loop` siklus 15 menit — pulsa pasar nyata (pasar.jsonl 0.09534→0.09538) + denyut dompet + eslint→antrian + cadangan otomatis; buru-pasar.ts baru; flock anti ganda; di-arm otomatis watchdog; cron Buru Mandiri 556554 (mengerjakan antrian); pid 1786 hidup |
-| 4 | MENUNGGU (tugas aktif) | — |
-| 5 | TERKUNCI | — |
+| 4 | TUNTAS 2026-11-30 | Denyut per MENIT aktif: mesin buru 60 dtk (ringan per menit, penuh per 15 mnt) — pasar.jsonl berisi PnL dompet nyata (SHORT 0.0963364×15315.39: +$26.90→+$30.58) + denyut.json jejak hidup (denyutKe 2, 60 dtk apart) + fokus koin tunggal tertanam di WASIAT; pid 2216 |
+| 5 | MENUNGGU (tugas aktif) | — |
 | 6 | TERKUNCI | — |
 | 7 | TERKUNCI | — |
 | 8 | TERKUNCI | — |
