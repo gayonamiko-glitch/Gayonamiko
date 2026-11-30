@@ -26,7 +26,7 @@ cd "$APP" || exit 1
 bun run build >> "$LOG/bangkit.log" 2>&1 || npm run build >> "$LOG/bangkit.log" 2>&1
 
 # 3) hidupkan + verifikasi (bukti sebelum klaim)
-nohup bun run dev >> "$LOG/server.log" 2>&1 &
+if [ -f "$APP/.next/standalone/server.js" ]; then NODE_ENV=production nohup bun .next/standalone/server.js >> "$LOG/server.log" 2>&1 &; else nohup bun run dev >> "$LOG/server.log" 2>&1 &; fi
 for i in $(seq 1 45); do
   sleep 2
   K=$(curl -s -o /dev/null -m 8 -w "%{http_code}" "http://localhost:3000/api" 2>/dev/null)
