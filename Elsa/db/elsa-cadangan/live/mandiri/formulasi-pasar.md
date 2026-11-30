@@ -1,18 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-11-30T17:52:29Z
-- **Pasar**: Harga 0.11217 (-1.20% 24j). Vonis BUY/NAIK kepastian 56. OI 611690 (+2.04% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.64%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $752.30 (-24.8% dari bibit $1000). Posisi SHORT PnL $+8.82 ROE +1.19% — status LAWAN-VONIS. Jarak ke TP: sisa 8.07% harga. Tonggak berikut: $1000 (perlu +32.9%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T17:52:48Z
-- **Pasar**: Harga 0.11217 (-1.20% 24j). Vonis BUY/NAIK kepastian 56. OI 611690 (+2.04% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.64%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $752.30 (-24.8% dari bibit $1000). Posisi SHORT PnL $+8.82 ROE +1.19% — status LAWAN-VONIS. Jarak ke TP: sisa 8.07% harga. Tonggak berikut: $1000 (perlu +32.9%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-11-30T17:53:05Z
-- **Pasar**: Harga 0.11217 (-1.20% 24j). Vonis BUY/NAIK kepastian 56. OI 611690 (+2.04% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.64%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $752.30 (-24.8% dari bibit $1000). Posisi SHORT PnL $+8.82 ROE +1.19% — status LAWAN-VONIS. Jarak ke TP: sisa 8.07% harga. Tonggak berikut: $1000 (perlu +32.9%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-11-30T17:53:22Z
 - **Pasar**: Harga 0.11206 (-1.20% 24j). Vonis BUY/NAIK kepastian 56. OI 611690 (+2.04% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.64%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $753.02 (-24.7% dari bibit $1000). Posisi SHORT PnL $+9.54 ROE +1.28% — status LAWAN-VONIS. Jarak ke TP: sisa 7.98% harga. Tonggak berikut: $1000 (perlu +32.8%).
@@ -301,3 +289,15 @@
 - **Pasar**: Harga 0.11395 (-0.42% 24j). Vonis BUY/NAIK kepastian 57. OI 613666 (+4.24% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta +0.23%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $740.64 (-25.9% dari bibit $1000). Posisi SHORT PnL $-2.84 ROE -0.38% — status LAWAN-VONIS. Jarak ke TP: sisa 9.51% harga. Tonggak berikut: $1000 (perlu +35.0%).
 - **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-11-30T18:13:25Z
+- **Pasar**: Harga 0.11403 (-0.42% 24j). Vonis BUY/NAIK kepastian 58. OI 613666 (+4.24% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta +0.23%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $1477.20 (+47.7% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +1.5%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-11-30T18:13:45Z
+- **Pasar**: Harga 0.11403 (-0.42% 24j). Vonis BUY/NAIK kepastian 58. OI 613666 (+4.24% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta +0.23%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $1477.20 (+47.7% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +1.5%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-11-30T18:14:01Z
+- **Pasar**: Harga 0.11403 (-0.42% 24j). Vonis BUY/NAIK kepastian 58. OI 613666 (+4.24% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta +0.23%). Monte Carlo pTarget 78% vs pStop 78% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $1477.20 (+47.7% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1500 (perlu +1.5%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
