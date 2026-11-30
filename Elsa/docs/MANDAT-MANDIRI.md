@@ -789,3 +789,54 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
 7. **BUKTI ALUR TERUJI**: awal "Tab Baru" tanpa bocor → MICAPROFITA+OK → kunci "MICAPROFITA" →
    sandi salah ditolak (percobaan gagal: 1) → sandi benar masuk aplikasi judul utuh → pasca-reload
    langsung aplikasi; 4 tangkapan layar db/elsa/mandiri/bukti-gerbang-1..4; OTAK_VERSI V303.
+
+### 30. TAB WALLSTREET wallstreet-v1 — BUKA TABIR MESIN TRANSFER KEKAYAAN (2026-11-30)
+1. **PERINTAH PEMILIK**: buat tab WALLSTREET — sistemnya zero-sum, lebih akurat NEGATIVE-SUM
+   karena ada biaya (fee, spread, slippage); layaknya aktivitas Wall Street: trader & analis,
+   wealth transfer dari ritel ke institusi, retail sebagai exit liquidity, smart money vs dumb
+   money; ada pihak yang punya posisi lebih dulu di harga rendah — WAJIB digali; WAJIB kepastian
+   aspek: koin ini kelak pasti butuh orang yang beli lebih mahal supaya pihak awal keluar untung;
+   telaah mendalam: narasi & promosi pasti muncul — gali dan tangkap dari data saja, jadi "the
+   mentalist" sampai ketemu catatannya; retail mendengar → masuk → harga naik karena permintaan →
+   pihak besar menjual; hasil akhir: yang duluan + informasi/modal lebih baik untung, retail
+   telat stuck/rugi; ini wajar ("konspirasi jahat" pasar) karena asimetri informasi, keunggulan
+   modal & teknologi, perilaku manusia (FOMO), struktur pasar. Sifat tab: buas, licik, picik —
+   boleh; tujuannya BUKA TABIR dan penguatan kepahaman pasar, bukan janji cuan.
+2. **SKEMA 5 FASE BERBUKTI** (src/lib/elsa/wallstreet.ts): F1 POSISI AWAL (vesting/treasury/pool
+   + dompet berbiaya <70% harga kini) → F2 NARASI & PROMOSI → F3 RETAIL MASUK (pembeli telat
+   ±15% harga kini + tekan taker) → F4 EXIT BESAR (distribusi/flip + transfer keluar terbesar
+   on-chain) → F5 HASIL AKHIR (untung vs rugi + biaya sistem). Tiap fase bawa bukti BUKTI/ASUMSI;
+   fase aktif dipilih heuristik dari momentum 7j/30j + porsi flip/distribusi + alasan eksplisit.
+3. **KEPASTIAN YANG DITUNTUT**: dinyatakan eksplisit di tab — porsi supply dikuasai pihak yang
+   menahan (sikap holder) = jendela bagi pihak awal; setiap kenaikan = pintu keluar mereka;
+   pembeli baru adalah exit liquidity-nya.
+4. **DETEKTOR KEJUTAN + GARIS MANIPULASI**: PUMP ≥+15%/6 jam, DUMP ≤−12%/6 jam, volume rata-rata
+   jendela ≥2.0× median-30-hari, jeda anti-dobel 12 jam; kalibrasi 30-11-2026 terhadap 7.542
+   candle jam-an (314 hari): 22 kejutan, pump berakhir retrace ≥15% dicap DISTRIBUSI. Garis
+   terpasang tanggal per tanggal (list) + tabel kejutan (gerak, vol×, harga ekstrem, nasib,
+   catatan) — "garis kapan hal itu terjadi" dipenuhi.
+5. **NERACA NEGATIVE-SUM**: fee venue spot 0.1% + fee DEX 0.3% × porsi 20% + geser 0.05% dari
+   volume 24j → total/hari, /bulan, /tahun dinyatakan (≈$59rb/hari ≈ $21.6jt/tahun pada volume
+   $31jt). Tarif = ASUMSI jadwal publik venue (dilabeli); volume = BUKTI ticker. Formula terbuka.
+6. **SMART vs DUMB**: dari ring sikap holder (hukum 28 diwarisi): sisi pintar = vesting+treasury+
+   pool+infra+sabar+diam; sisi cepat = flip+distribusi; belum digali jujur terpisah; bar terbagi
+   proporsional supply.
+7. **NARASI MENTALIST**: 5 baris "apa yang dijual ke publik" vs "apa kata bukti" — rekonstruksi
+   naskah promosi dari momentum/volume/venue/vesting; kalimat tanpa dasar data dilabeli ASUMSI;
+   tidak ada feed berita — dinyatakan jujur di kartu.
+8. **PETA EDGE**: 5 pihak (institusi vesting/treasury, the house pool DEX, paus cost rendah,
+   neuron ELSA, retail CEX) × keunggulan/modal dari mana/keluasan akses data/kapan lepas,
+   masing-masing BUKTI/ASUMSI.
+9. **KACAMATA PASAR LANGSUNG**: tape taker venue (cetakan beli/jual, imbalance, cetakan terbesar,
+   daun terakhir) + dinding BID/ASK terbesar + jumlah terkikis — dari db/elsa/paus/; kosong =
+   jujur "menunggu cetakan nyata", dilarang karangan.
+10. **SUMBER CANDLE GANDA**: cache penambang bisa telat berhari-hari (terbukti: riwayat_jam.json
+    6 hari tertinggal) — route menggabung cache dalam (308 hari) + kline Bybit 1j fresh 1.000
+    candle anti-dob by t; bila kline menolak, cache dipakai dan dinyatakan.
+11. **VONIS PUZZLE PASAR**: skor teater 0-100 (fase + kejutan 7 hari + imbalance + spike volume +
+    momentum) → SENYAP/GELOMBANG/TEATER PENUH + 6 keping puzzle (fase aktif, siapa di depan,
+    garis manipulasi, kacamata, biaya kehidupan, jawaban "kalau beli hari ini siapa yang keluar
+    lewat belianmu").
+12. **LAPISAN TEMPUR**: tab WALLSTREET di bar tab (setelah Dompet Hold Token) — 9 kartu; API
+    /api/elsa/wallstreet fresh tiap permintaan; bukti tangkapan db/elsa/mandiri/bukti-wallstreet-*;
+    OTAK_VERSI V304.
