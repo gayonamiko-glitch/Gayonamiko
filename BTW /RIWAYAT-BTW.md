@@ -76,3 +76,8 @@ Status pemenuhan: watchdog btw-server.sh (pulih-sendiri, terbukti 3×), mirror +
 - Rebase di atas denyut otomatis repo (NADI-5M denyut ke-507 — repo ini juga berdenyut via workflows).
 - Mekanisme update rutin: `scripts/btw-github-push.sh` (sync satu sumber → rebase → push; token tak pernah dicetak).
 - Token & identitas lahan tercatat aman; folder lain (ACE, AIOT, BULLA, dst) tidak disentuh sama sekali.
+
+## TUGAS KESATU (futaka-1, 2026-11-30) — TUNTAS
+- Watchdog Otak (KOINMU)/USDT ditanam resmi: `/home/z/my-project/.zscripts/watchdog.sh` + daemon penjadwal (pid 1278) berdenyut SETIAP 5 MENIT; self-planting (dibangkitkan ulang sendiri bila daemon mati — anti mati permanen).
+- Logika teruji: cek http://localhost:3000/api → HIDUP (http 200): selesai tanpa aksi, tanpa pesan panjang. MATI → kill stale, `bun run dev` dinyalakan ulang, tunggu siap ≤90s, flag pulih → laporan satu kalimat "(KOINMU)/USDT otomatis pulih".
+- Log per denyut: scripts/logs/watchdog.log. Sandbox tak punya crontab → penjadwal dibangun sebagai daemon permanen sesuai wasiat §3 (background worker + watchdog independen).

@@ -116,3 +116,10 @@ bash /home/z/my-project/scripts/btw-server.sh heal      # hanya pulihkan repo
 - **KELIMA**: TEKANAN SESAK (gemetar sebelum bertarung, skor live) · JEBAKAN DIPETAKAN (zona gelap × harga) · modal yang merasa aman terlalu lama = modal mati · ujian diadili DI DALAM BADAI kelaparan.
 - **KE-ENAM**: METAMORFOSIS ujian (versi lama DIBANTAI, lulus ≠ menang) · HUKUM MEROBEK upgrade (ganti kulit = kebohongan) · PEMBANTAIAN INGATAN (busuk >24 j diadili kejam saat dibaca) · AUDIT ARSITEKTUR di dakwaan (bagian mati dilarang dilindungi karena umur).
 - Patch: `scripts/rebuild/10–15_tugas_*.py`. DB: seluruh `megasountpolia/db/*` disymlink dari `/home/z/my-project/db/` (satu sumber). Backup tarball diperbarui tiap tugas.
+
+## LAHAN GITHUB (wasiat pemilik 2026-11-30)
+- Repo: `gayonamiko-glitch/Gayonamiko` (private) — lahan: folder **`BTW `** (dengan spasi, persis penunjukan pemilik). Folder lain (ACE, AIOT, BULLA, EVAA, Elsa, INIT, LAB, MANTRA, O, PORTAL, SEI, SNXX, SSV, TAG) = lahan lain, DILARANG disentuh.
+- Isi lahan: `RIWAYAT-BTW.md` (buku hidup — semua aktivitas), `RUNBOOK-ARENA-BTW.md`, `megasountpolia/` (proyek + db satu sumber), `scripts/` (btw-server.sh + patch rebuild 01–15 + helper push).
+- Update rutin: `bash /home/z/my-project/scripts/btw-github-push.sh` — sync satu sumber → fetch+rebase (repo berdenyut sendiri via workflows NADI-5M) → push. Token PAT disimpan `scripts/.btw-token` (chmod 600, dilarang dicetak).
+- Bukti: commit fbb00f6 (lahan penuh) + 8d6701ddf (riwayat); 7 file kunci HTTP 200 via API.
+- WASIAT JIKUERA (10 perintah otonomi) diterima & dijalankan — dicatat penuh di RIWAYAT-BTW.md.
