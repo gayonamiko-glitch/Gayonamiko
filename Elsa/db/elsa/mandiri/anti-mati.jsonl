@@ -400,3 +400,13 @@
 {"at":"2026-11-30T14:08:30.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":11899,"rss_mb":1400}}
 {"at":"2026-11-30T14:09:02.000Z","kejadian":"BANGKIT","detail":{"detik":18,"kode":200}}
 {"at":"2026-11-30T14:45:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":272,"rss_server_mb":1733}}
+{"at":"2026-11-30T14:47:57.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":5369,"rss_mb":1463,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T14:47:57.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T14:47:57.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":5369,"rss_mb":1409}}
+{"at":"2026-11-30T14:49:39.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"500"}}
+{"at":"2026-11-30T14:50:07.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":7528,"rss_mb":1512,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T14:50:07.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T14:50:07.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":7528,"rss_mb":1510}}
+{"at":"2026-11-30T14:50:33.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-11-30T14:50:39.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 30 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-11-30T14:50:48.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}

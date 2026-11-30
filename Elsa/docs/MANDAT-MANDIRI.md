@@ -840,3 +840,60 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
 12. **LAPISAN TEMPUR**: tab WALLSTREET di bar tab (setelah Dompet Hold Token) — 9 kartu; API
     /api/elsa/wallstreet fresh tiap permintaan; bukti tangkapan db/elsa/mandiri/bukti-wallstreet-*;
     OTAK_VERSI V304.
+
+### 31. OPERASI WALLSTREET wallstreet-ops-v1 — HARI INI KITA LAKUKAN APA, MAIN PASAR, AMBIL UNTUNG (2026-11-30)
+1. **PERINTAH PEMILIK**: "wallstreet di sini belum canggih karena tidak memberi tahu KITA HARUS
+   GMN — mainnya gmn, manfaatkan hari ini, manfaatkan di hari mendatang; hari ini kita lakukan
+   apa; kita kan ikut mainkan pasar ambil keuntungan pasar juga; misal kita TAU harga akan
+   ditarik — tapi ini HARUS EMPIRIS bukan tembakan asal tapi memang nyata; di harga segitu akan
+   dinaikkan lagi; beli akumulasi sebab akan dinaikkan di kemudian hari; intinya kita ambil
+   profit juga, bukan asal dapat informasi; manfaatkan informasi wall street untuk kuasai pasar
+   dan main pasar; berapa KALI, target harian buat orang raup itu berapa sebenarnya; disana
+   kita ikut masuk ambil untung bukan tembak-tembakan — itulah fungsi wallstreet; peta
+   parabolik masih praduga tapi di wallstreet BUKAN praduga karena kita sudah gali informasi;
+   kalau masih gak lengkap ya lengkapi wallstreet kita."
+2. **JAWABAN = LAPISAN OPERASI** (src/lib/elsa/wallstreet-ops.ts, organ murni diinjeksi route
+   /api/elsa/wallstreet, fresh tiap permintaan): zona bukti, statistik kejutan + nasib 48 jam,
+   perintah hari ini 3 mode, target harian, EV 3 strategi, bahan bakar parabolik, jadwal
+   D+1..D+7, gali orders + kelengkapan — semua EMPIRIS dari candle & rantai, nol tembakan;
+   BUKTI/ASUMSI diwarisi hukum 28.
+3. **ZONA DARI BUKTI, BUKAN GARIS KARANGAN**: zona AKUMULASI = persentil p25-p50 dasar-dasar
+   DUMP terdahulu (tempat panik retail dipungut — "harga ditarik ke situ = etalase diskon");
+   zona LEPAS = puncak-puncak PUMP terdahulu di atas harga kini (tempat teater habis); LANTAI =
+   terendah 720 candle; dinding BID/ASK terbesar live; biaya beli sisi pintar = terbobot dari
+   dompet akumulator (masuk > keluar) yang cost-nya tergali — kita tidak beli jauh di atas
+   mereka.
+4. **PERINTAH HARI INI 3 MODE** (posisi harga vs zona menentukan): SERANG_AKUMULASI (harga di
+   dalam zona akumulasi → beli bertahap 3 batch), SIAGA_TAMBAH (harga di tengah → pasang jaring
+   di band, jangan kejar), AMANKAN (harga di zona lepas → jual bertahap 3 batch + re-entry di
+   zona akumulasi). Tiap mode bawa: aksi bernomor, ENTRY/T1/T2/STOP/TRIGGER/PEMBATAL — angka
+   tuntas, bukan motivasi; kalimat buas diizinkan hukum 30.
+5. **STATISTIK KEJUTAN EMPIRIS**: n pump/dump, median besarannya, peluang per hari (30 hari),
+   jeda median antar kejutan, jam UTC sibuk, dan NASIB 48 JAM setelah kejutan: tarik setelah
+   pump (median %, % kasus ≥10%, jam ke dasar), pantul setelah dump, % pump bikin puncak baru
+   ≤7 hari (jejak lanjutan) — semuanya diukur dari candle, bukan dirasakan.
+6. **TARGET HARIAN JUJUR**: peluang/hari × median swing × tangkap 50% (ASUMSI disiplin —
+   separuh saja, kita bukan bot colocated) − biaya round-trip 0.3% (ASUMSI tarif venue) ×
+   fraksi modal 30% (ASUMSI) = ekspektasi %/hari + $ per $1.000; dinyatakan EKSPEKTASI DENGAN
+   LOSE STREAK — bukan gaji; hari tanpa kejutan = nol.
+7. **EV 3 STRATEGI DIUJI PADA KEJUTAN NYATA**: SIKLUS PENUH (beli dasar dump → jual puncak pump
+   berikutnya ≤14 hari, pasangan nyata), PUNGUT PANIK (beli dasar dump → lepas di pantulan 48
+   jam), DIAM SAJA (kontrol perilaku ritel: pegang lewat pump, lihat 48 jam sesudahnya —
+   pembuktian kenapa "hold and pray" membakar). Kasus, win rate, median untung/rugi, EV mean —
+   semua BUKTI candle; tangkap 50% + biaya dilabeli.
+8. **PETA PARABOLIK BUKAN PRADUGA**: 6 bahan bakar diukur status ADA/SEBAGIAN/BELUM — ekspansi
+   volume vs median, free float tipis (supply terkunci), sisi pintar diam (flip+distribusi
+   rendah), jejak lanjutan pump historis, jalan mulus (dinding ASK +20% ke atas tipis), bahan
+   narasi — "bukan praduga karena sudah gali" dipenuhi: bahan bakar yang belum nyala disebut
+   satu per satu.
+9. **JADWAL D+1..D+7**: matriks KALAU-MAKA dari zona & statistik (tarik ke akumulasi → eksekusi
+   bid; naik ke zona lepas → lepas bertahap; bahan bakar menyala → trailing stop; bukaan
+   vesting → berdiri DI DEPAN pintu keluar) — ASUMSI untuk jadwal vesting yang belum digali.
+10. **LENGKAPI WALLSTREET**: kelengkapan puzzle % dari 8 keping berbobot (candle, cost basis
+    dompet, tape+dinding, sikap ring, jadwal vesting, narasi media, derivatif, OTC) + GALI
+    ORDERS bernomor (apa-kenapa-siapa-dasar): jadwal tranche Sablier, identitas BELUM_DIGALI,
+    index narasi media, funding rate futures, jejak OTC (jujur: tak pernah tergali penuh).
+11. **LAPISAN TEMPUR**: 2 kartu baru di tab WALLSTREET (di atas skema 5 fase): OPERASI HARI INI
+    (mode banner + tangga harga dari bukti + aksi + grid perintah + dua zona + target harian +
+    tabel EV) dan PETA PARABOLIK BUKAN PRADUGA + JADWAL MAIN + LENGKAPI WALLSTREET; bukti
+    tangkapan db/elsa/mandiri/bukti-ops-1..3; OTAK_VERSI V305.

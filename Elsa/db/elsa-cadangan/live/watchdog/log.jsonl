@@ -3832,3 +3832,9 @@
 {"at":"2026-11-30T14:43:55.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T14:44:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T14:45:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-30T14:46:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-30T14:48:21.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-11-30T14:49:27.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-11-30T14:50:33.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-11-30T14:50:33.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" Import trace:   App Route:     ./src/lib/elsa/arena.ts     ./src/app/api/elsa/route.ts    GET /api/elsa 500 in 60ms (compile: 55ms, render: 4ms) "}}
+{"at":"2026-11-30T14:50:36.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
