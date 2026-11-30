@@ -1,9 +1,9 @@
 {
- "at": "2026-11-30T14:40:34Z",
+ "at": "2026-11-30T14:42:35Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10732,
-  "ubah24jPct": -0.11,
+  "harga": 0.10738,
+  "ubah24jPct": 1.11,
   "oi": 607954,
   "oiD24Pct": -0.63,
   "fundingPct": 0.005,
@@ -11,19 +11,19 @@
   "whaleTopSharePct": 51.6,
   "whaleDeltaPct": 0.93,
   "takerImbMa3": -0.4818,
-  "vonis": "SELL",
-  "arah": "TURUN",
-  "kepastian": 66,
+  "vonis": "BUY",
+  "arah": "NAIK",
+  "kepastian": 53,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
-  "bijiMC": "MENANG",
-  "pTargetPct": 80.5,
-  "pStopPct": 75.8,
-  "edgeMC": 4.7,
+  "bijiMC": "IMPAS",
+  "pTargetPct": 77.3,
+  "pStopPct": 78.5,
+  "edgeMC": -1.2,
   "takut": 27.0,
-  "organHidup": 54,
-  "organBahaya": 10
+  "organHidup": 55,
+  "organBahaya": 9
  },
  "posisi": {
   "ada": true,
@@ -31,24 +31,24 @@
   "qty": 6549.56,
   "entry": 0.1135161,
   "tp": 0.1031136,
-  "hargaKini": 0.10732,
-  "pnlMengambangUsd": 40.58,
-  "roePct": 5.46,
-  "ekuitasHidupUsd": 784.06,
-  "sisaMenujuTpPct": 3.92,
-  "statusVsVonis": "SELARAS"
+  "hargaKini": 0.10738,
+  "pnlMengambangUsd": 40.19,
+  "roePct": 5.41,
+  "ekuitasHidupUsd": 783.67,
+  "sisaMenujuTpPct": 3.97,
+  "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10732 (-0.11% 24j). Vonis SELL/TURUN kepastian 66. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 80% vs pStop 76% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $784.06 (-21.6% dari bibit $1000). Posisi SHORT PnL $+40.58 ROE +5.46% — status SELARAS. Jarak ke TP: sisa 3.92% harga. Tonggak berikut: $1000 (perlu +27.5%).",
-  "putusan": "SABAR-PELIHARA",
+  "bacaan": "Harga 0.10738 (+1.11% 24j). Vonis BUY/NAIK kepastian 53. OI 607954 (-0.63% 24j), funding 0.0050%, loncih long 45% vs whale top-share 52% (delta +0.93%). Monte Carlo pTarget 77% vs pStop 78% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $783.67 (-21.6% dari bibit $1000). Posisi SHORT PnL $+40.19 ROE +5.41% — status LAWAN-VONIS. Jarak ke TP: sisa 3.97% harga. Tonggak berikut: $1000 (perlu +27.6%).",
+  "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 784.06,
+  "ekuitas": 783.67,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 27.54,
-  "cuanTotalPct": -21.59,
+  "persenKeTonggak": 27.6,
+  "cuanTotalPct": -21.63,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
