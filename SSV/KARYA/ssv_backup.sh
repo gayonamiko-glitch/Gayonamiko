@@ -24,6 +24,7 @@ mkdir -p SSV/KARYA SSV/OTAK/state
 
 # --- 1) karya: skrip + state + laporan (file dotfile TIDAK disalin) ---
 cp "$SRC"/*.py "$SRC"/*.sh "$SRC"/*.ts SSV/KARYA/ 2>/dev/null
+mkdir -p SSV/KARYA/zscripts && cp /home/z/my-project/.zscripts/*.sh SSV/KARYA/zscripts/ 2>/dev/null
 rm -f SSV/KARYA/.github_token
 cp "$SRC/TUGAS_STATE.md" SSV/KARYA/ 2>/dev/null
 cp "$DL"/*.md "$DL"/*.pdf "$DL"/*.xlsx SSV/KARYA/ 2>/dev/null

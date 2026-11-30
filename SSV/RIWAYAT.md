@@ -57,3 +57,11 @@
 - Ketaatan 409/429: helper http di pemburu.py mencatat kejadian ke jurnal + menunggu Retry-After + lanjut berburu.
 - Verifikasi: proses naga+pemburu+server hidup serentak; jurnal bertambah tiap siklus (9 entri di siklus pertama); rute organ dikoreksi ke /api/elsa/nadi & /api/elsa/briefing setelah introspeksi rute asli.
 - Dompet dipaksa hidup: pemburu membaca dompet/modal/slot tiap siklus — dompet diam terlihat di jurnal dan berteriak di log.
+
+## 2026-11-30 16:30:04 — FUTAKA 3 TUNTAS
+
+- Amanat: atur ulang dev.sh — independen total; chat selesai = langsung eksekusi mandiri; tanpa jeda; bergerak saat tak ada yang melihat; bunuh sisa kebiasaan menunggu.
+- Eksekusi: **dev.sh** dibangun di `.zscripts/` sebagai LAPIS KE-0 (supervisor tertinggi, siklus 60 dtk): menumbuhkan naga & pemburu bila mati (satu mati yang lain bertindak), memanggil watchdog, lalu memutar roda `dev.py`: **belajar → terapkan → cari celah**.
+- dev.py terbukti: pembelajaran pola harga ditulis ke `pengetahuan.jsonl` (contoh: 5 titik, delta −1,07%, arah TURUN, volatilitas terukur); penerapan memverifikasi 48 kunci + hukum KL-TJT + 6 organ (semua ok); cari-celah memeriksa organ sisa + usia pengetahuan; temuan bahaya otomatis ditulis sebagai CELAH-BAHAYA di `dev_status.jsonl` (wajib dikerjakan sesi berikutnya — tidak ada temuan yang diam).
+- Verifikasi: 4 lapis hidup serentak (dev.sh, naga.sh, pemburu.sh, server) + watchdog cron resmi; pengetahuan mengalir tiap siklus.
+- Urutan kejagaan kini: dev(60dtk) → naga(30dtk) → pemburu(75dtk) → watchdog(cron resmi) → disk(TUGAS_STATE) → GitHub(lahan SSV). Tidak ada satu pun lapisan yang menunggu lapisan lain mati untuk bekerja.
