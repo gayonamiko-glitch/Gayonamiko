@@ -255,6 +255,16 @@ koin tunggal (KOINMU)/USDT. Bukti lahir: 4 leg historis nyata (NAIK ×2.27, TURU
 TURUN ×3.59) + kalibrasi dari 4 sampel sendiri. Formula tambahan untuk infrastruktur dibolehkan
 pemilik — lakukan.
 
+**TAB WALLSTREET (futaka-7) — tabir dibuka.** Sistem: **ZERO-SUM → NEGATIVE-SUM** (fee/spread/slippage
+menggerus). Skema 4 fase wealth transfer dibedah dari data nyata koin tunggal: akumulasi institusi
+(dinding senyap BID), narasi & promosi (the mentalist — proxy momentum/volume), retail masuk (funding
+rate + rasio taker), exit/distribusi (dinding ASK). Isi: tape institusi 6 jam, dinding senyap ASK/BID,
+peta exit liquidity (magnet likuidasi ritel), funding + open interest (skala institusi vs $1000),
+garis manipulasi (bar anomali ≥30% + klimaks volume ≥5×), ledger negative-sum dari dompet sendiri,
+smart-vs-dumb scoreboard, dan 4 aspek konspirasi jahat (asimetri informasi, keunggulan modal-teknologi,
+perilaku FOMO, struktur pasar) — masing-masing dengan bukti angka. Licik dan picik dilihat telanjang —
+bukan untuk ditiru, tapi untuk tidak pernah menjadi korban.
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*

@@ -83,7 +83,7 @@ export type DompetHold = {
   perubahan24hPct: number | null;
   hargaMasuk: number | null;
   hargaMasukKet: string;
-  sumberHargaMasuk: 'PENDALAMAN_VWAP' | 'SAPU_KASAR' | 'VWAP_24J' | 'BELUM';
+  sumberHargaMasuk: 'PENDALAMAN_VWAP' | 'USIA_VWAP_RANTAI' | 'USIA_LEWATI_LP' | 'SAPU_KASAR' | 'VWAP_24J' | 'BELUM';
   // pendalaman: siapa + dari kapan (perintah pemilik: "siapa harus jelas, dari kapan harus jelas, harga beli harus jelas")
   siapa: string | null;
   siapaKet: string | null;
@@ -123,6 +123,9 @@ export type PayloadDompetHold = {
   profilAt: string | null;
   pendalamanAt: string | null;
   liputPendalaman: number | null;   // berapa dompet sudah diperdalam (siapa/dari-kapan/harga-beli)
+  usiaAt: string | null;            // organ usia rantai (eth_getLogs): dari-kapan + VWAP beli
+  liputUsia: number | null;         // berapa dompet sudah punya fakta rantai usia/vwap
+  mintAt: string | null;            // perkiraan tanggal blok mint AIOT (fakta rantai)
   kualitas: IntelKualitas | null;
   hargaPantas: IntelHargaPantas | null;
   mengapa: IntelMengapa | null;
@@ -162,6 +165,24 @@ function bacaPendalaman(): { at: string | null; alamat: Record<string, HasilPend
   } catch { return { at: null, alamat: {} }; }
 }
 
+// organ usia rantai (perintah pemilik 2026-12-01): dari-kapan + VWAP beli
+// langsung dari eth_getLogs BSC — fakta rantai, bebas WAF explorer
+export type HasilUsia = {
+  dariKapan?: string | null; usiaHari?: number | null; nMasuk?: number | null;
+  totalMasukKoin?: number | null; hargaBeli?: number | null; hargaBeliKet?: string;
+  tepat?: boolean | null; sumber?: string;
+  firstInAt?: string | null; lastInAt?: string | null; digaliSampai?: number | null;
+};
+
+function bacaUsia(): { at: string | null; mintBlock: number | null; alamat: Record<string, HasilUsia> } {
+  try {
+    const p = path.join(process.cwd(), 'db', 'aiot', 'dompet-hold', 'usia.json');
+    if (!fs.existsSync(p)) return { at: null, mintBlock: null, alamat: {} };
+    const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return { at: j.at || null, mintBlock: j.mintBlock ?? null, alamat: j.alamat || {} };
+  } catch { return { at: null, mintBlock: null, alamat: {} }; }
+}
+
 function parseUbah24h(raw: string): { koin: number | null; pct: number | null } {
   // contoh bentuk: "-24,000,000 -10.17 %" · "+ 156,743.18238928 0.10 %" · "0 0%"
   const bersih = (raw || '').replace(/[+\s]/g, '');
@@ -188,6 +209,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
   const g = bacaGudang();
   const prof = bacaProfil();
   const pendalaman = bacaPendalaman();
+  const usia = bacaUsia();
   const [tick] = await Promise.all([
     ticker24h(SIMBOL).catch(() => null),
   ]);
@@ -201,7 +223,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     'J4 saldoRantai dibaca langsung dari BSC (RPC publik, organ profil tiap 20 mnt) — lebih segar dari sapu 10 mnt; bila RPC gagal ditandai salinan sapu',
     'J5 label basis (EOA/KONTRAK/LP) dibaca dari kode kontrak on-chain — bukan tebakan; treasury/vesing masih PERKIRAAN pola, pastinya perlu audit',
     'J6 SIAPA: identitas dompet dari nama kontrak on-chain (name()/pool DEX) atau dinyatakan ANONIM jujur — EOA tak punya identitas publik di rantai, tidak dikarang nama',
-    'J7 DARI KAPAN + HARGA BELI: organ pendalaman menggali riwayat transfer tiap dompet di explorer (paginasi, arah masuk/keluar dipilah) → tanggal pegangan pertama + VWAP beli murni × harga candle hari-itu; sementara tergali bertahap (6 dompet per 10 mnt) — kolom NULL berarti belum gilirannya, bukan tidak ada',
+    'J7 DARI KAPAN + HARGA BELI: dua organ — (a) organ usia rantai menggali seluruh transfer AIOT masuk per dompet dari RANTAI langsung (eth_getLogs BSC, checkpoint blok) → tanggal masuk pertama + VWAP beli murni × close harian Gate; (b) organ pendalaman explorer melengkapi siapa; kolom NULL berarti belum gilirannya, bukan tidak ada — tak pernah dikarang',
   ];
 
   if (!g || !g.rows?.length) {
@@ -213,6 +235,8 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       konsentrasiTop10Pct: null, konsentrasiTop50Pct: null, catatanKejujuran: catatan,
       dompet: [], gagal: g?.gagal ?? 'sapu holder belum selesai — organ menyapu tiap 10 menit',
       intelVersi: INTEL_VERSI, profilAt: prof.at, pendalamanAt: pendalaman.at, liputPendalaman: Object.keys(pendalaman.alamat).length,
+      usiaAt: usia.at, liputUsia: Object.keys(usia.alamat).filter((k) => usia.alamat[k].sumber !== 'LEWATI-LP').length,
+      mintAt: usia.mintBlock ? `blok ${usia.mintBlock}` : null,
       kualitas: null, hargaPantas: null, mengapa: null,
       sebaranBasis: { eoa: 0, kontrak: 0, lp: 0, terprofil: 0, total: 0 },
     };
@@ -231,6 +255,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     const digali = g.hargaMasuk?.[r.alamat];
     const pr = prof.alamat[String(r.alamat).toLowerCase()];
     const dlm = pendalaman.alamat[String(r.alamat).toLowerCase()];
+    const us = usia.alamat[String(r.alamat).toLowerCase()];
     let hargaMasuk: number | null = null;
     let ket = '';
     let sumberMasuk: DompetHold['sumberHargaMasuk'] = 'BELUM';
@@ -238,16 +263,23 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       hargaMasuk = dlm.hargaBeli;
       ket = dlm.hargaBeliKet || 'VWAP masuk murni dari riwayat transfer (pendalaman)';
       sumberMasuk = 'PENDALAMAN_VWAP';
+    } else if (us?.hargaBeli != null) {
+      hargaMasuk = us.hargaBeli;
+      ket = us.hargaBeliKet || 'VWAP transfer masuk dari rantai (eth_getLogs) × close harian Gate';
+      sumberMasuk = 'USIA_VWAP_RANTAI';
+    } else if (us && us.sumber === 'LEWATI-LP') {
+      ket = 'kontrak LP — harga beli & tanggal tak berlaku untuk pasangan likuiditas (fakta rantai dilihat di profil)';
+      sumberMasuk = 'USIA_LEWATI_LP';
     } else if (digali) {
       hargaMasuk = digali.perkiraan;
-      ket = `KASAR: rata-rata campuran transfer masuk+keluar dari ${digali.nTransfer} baris (sapu lama) — ditimpa VWAP murni saat giliran pendalaman tiba`;
+      ket = `KASAR: rata-rata campuran transfer masuk+keluar dari ${digali.nTransfer} baris (sapu lama) — ditimpa VWAP murni saat organ usia rantai selesai`;
       sumberMasuk = 'SAPU_KASAR';
     } else if (ubah.koin !== null && vwap24j && holding > 0 && (ubah.koin > holding * 0.05 || (pct !== null && ubah.koin > 0 && ubah.koin / 1_000_000_000 > 0.005))) {
       hargaMasuk = vwap24j;
       ket = `perkiraan VWAP 24 jam pasar (dompet baru menimbun ${ubah.koin >= 0 ? '+' : ''}${ubah.koin.toPrecision(4)} koin dalam 24 jam)`;
       sumberMasuk = 'VWAP_24J';
     } else {
-      ket = 'belum tergali — organ pendalaman menggali 6 dompet per 10 menit sesuai giliran (J7: tidak dikarang)';
+      ket = 'belum tergali — organ usia rantai mengejar dari blok mint ke blok terkini (J7: tidak dikarang)';
     }
     const lb = labelBasis({ alamat: r.alamat, holding, saldoRantai: null, perubahan24hKoin: ubah.koin, perubahan24hPct: ubah.pct, pctPasokan: pct, hargaMasuk, basis: pr?.basis ?? null, jenis: pr?.jenis ?? null, namaKontrak: pr?.namaKontrak ?? null });
     const saldoRantai = pr?.saldoRantai != null && Number.isFinite(pr.saldoRantai) ? pr.saldoRantai : null;
@@ -272,10 +304,10 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       sumberHargaMasuk: sumberMasuk,
       siapa: dlm?.siapa ?? null,
       siapaKet: dlm?.siapaKet ?? null,
-      dariKapan: dlm?.dariKapan ?? null,
-      usiaHoldHari: dlm?.usiaHari ?? null,
-      pendalamanTepat: dlm?.tepat ?? null,
-      nTransferMasuk: dlm?.nMasuk ?? null,
+      dariKapan: dlm?.dariKapan ?? us?.dariKapan ?? null,
+      usiaHoldHari: dlm?.usiaHari ?? us?.usiaHari ?? null,
+      pendalamanTepat: dlm?.tepat ?? us?.tepat ?? null,
+      nTransferMasuk: dlm?.nMasuk ?? us?.nMasuk ?? null,
       nTransferKeluar: dlm?.nKeluar ?? null,
       basisTanda: lb.tanda,
       basisKet: lb.ket,
@@ -331,6 +363,9 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     profilAt: prof.at,
     pendalamanAt: pendalaman.at,
     liputPendalaman: Object.keys(pendalaman.alamat).length,
+    usiaAt: usia.at,
+    liputUsia: Object.keys(usia.alamat).filter((k) => usia.alamat[k].sumber !== 'LEWATI-LP').length,
+    mintAt: usia.mintBlock ? `blok ${usia.mintBlock}` : null,
     kualitas: kual,
     hargaPantas: pantas,
     mengapa: alasan,
