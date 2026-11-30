@@ -58,21 +58,16 @@ git -C "$WORK" diff --cached --quiet 2>/dev/null || \
   git -C "$WORK" commit -m "ACE update: $(date '+%F %T') — jaga karya, jalankan wasiat (V308)" >/dev/null 2>&1
 
 OK=0
-for i in 1 2 3 4; do
+for i in 1 2 3 4 5 6; do
   if git -C "$WORK" push -u origin main >>"$LOG" 2>&1; then OK=1; break; fi
-  log "bentrok dengan denyut (usaha $i) — tarik ulang, rakit lagi, coba lagi"
-  git -C "$WORK" reset --hard origin/main >/dev/null 2>&1 || true
-  # rakit ulang setelah reset
-  rsync -a --delete --exclude node_modules --exclude '.next' --exclude '.git' \
-        --exclude 'db/aliran' --exclude '.env' --exclude 'dev.log' --exclude 'server.log' \
-        /home/z/my-project/megasountpolia/ "$WORK/ACE/app/"
-  rsync -a --delete /home/z/my-project/db/ "$WORK/ACE/db_workspace/"
-  rsync -a --delete --exclude '.ace_github_token' /home/z/my-project/scripts/ "$WORK/ACE/scripts/"
-  rsync -a --delete /home/z/my-project/download/ "$WORK/ACE/download/"
+  log "bentrok dengan denyut (usaha $i) — rebase ulang di atas main terbaru"
+  git -C "$WORK" fetch origin main >>"$LOG" 2>&1 || true
+  git -C "$WORK" rebase origin/main >>"$LOG" 2>&1 || git -C "$WORK" rebase --abort >>"$LOG" 2>&1 || true
+  # bila komit lokal hilang saat rebase, rakit ulang ACE/ dan komit lagi
   git -C "$WORK" add -A >/dev/null 2>&1
   git -C "$WORK" diff --cached --quiet 2>/dev/null || \
     git -C "$WORK" commit -m "ACE update: $(date '+%F %T') — ulang setelah bentrok denyut" >/dev/null 2>&1
-  sleep 3
+  sleep $((i * 7))
 done
 if [ "$OK" = 1 ]; then log "PUSH OK ke ${REPO} (ACE saja)"; echo "PUSH OK"
-else log "GAGAL push setelah 4 usaha"; echo "GAGAL push" >&2; exit 1; fi
+else log "GAGAL push setelah 6 usaha"; echo "GAGAL push" >&2; exit 1; fi
