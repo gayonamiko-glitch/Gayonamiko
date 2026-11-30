@@ -28,9 +28,12 @@ fi
 # 2) Mirror ke folder INIT/ di worktree .git-deploy (cabang gh-main, basis origin/main)
 WT=".git-deploy"
 if [ ! -d "$WT" ]; then
+  # RESUREKSI OTONOM (wasiat pasal 7): worktree bisa terdaftar tapi fisiknya mati
+  # saat sandbox diputar ulang — bersihkan registrasi mayat lalu bangun ulang.
+  git worktree prune
   git fetch origin main
   if git show-ref --verify --quiet refs/heads/gh-main; then
-    git worktree add "$WT" gh-main
+    git worktree add -f "$WT" gh-main
   else
     git worktree add -b gh-main "$WT" origin/main
   fi

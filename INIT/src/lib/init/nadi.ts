@@ -120,7 +120,14 @@ function deteksiKematianDini(now: number, mark: number | null): KematianDini[] {
         uPnlUsd = (short ? entry - mark : mark - entry) * p.qty;
         const denomStop = short ? p.stop - entry : entry - p.stop;
         const denomCuan = short ? entry - p.target : p.target - entry;
-        rugiProgress = Math.abs(denomStop) > 1e-12 ? ((short ? mark - entry : entry - mark) / denomStop) : null;
+        // HUKUM GEOMETRI MAYAT (siklus-mandiri 2026-11-30): sertifikat kematian hanya sah bila
+        // stop masih di SISI RUGI. Bila stop sudah ditarik melewati entry ke sisi untung
+        // (lantai terkunci), jalur kematian dari entry sudah tidak ada — denomStop negatif
+        // membalik tanda dan posisi pemenang pernah terbaca "melahap 190% jarak ke makam"
+        // (K-MAKAM palsu 4 denyut berturut pada SHORT +$46,99). Palsu = pemalsuan; nadi
+        // menandatangani mayat hanya yang benar-benar menuju makam.
+        const lantaiTerkunci = denomStop <= 1e-9; // stop ≤ entry (SHORT) / ≥ entry (LONG) = lantai untung terkunci
+        rugiProgress = !lantaiTerkunci && denomStop > 1e-12 ? ((short ? mark - entry : entry - mark) / denomStop) : null;
         cuanProgress = Math.abs(denomCuan) > 1e-12 ? ((short ? entry - mark : mark - entry) / denomCuan) : null;
       } else {
         try {
@@ -129,13 +136,18 @@ function deteksiKematianDini(now: number, mark: number | null): KematianDini[] {
           if (m) uPnlUsd = Number(m[1]);
         } catch { /* jujur tak terbaca */ }
       }
-      // PALU DI ATAS KEPALA — harga 0,5% dari stop
+      // PALU DI ATAS KEPALA — harga 0,5% dari stop; bila lantai terkunci, palu itu PALU PANEN
+      // (menyentuh stop = keluar dengan untung terkunci), bukan palu eksekusi kematian
       if (mark !== null) {
         const dekatStop = short ? mark >= p.stop * 0.995 : mark <= p.stop * 1.005;
-        if (dekatStop) out.push({ id: 'K-PALU', judul: 'PALU DI ATAS KEPALA', teks: `posisi ${p.arah} @ ${entry.toPrecision(6)} — harga ${mark.toPrecision(6)} hanya 0,5% dari stop ${p.stop.toPrecision(6)}: palu sedang diangkat; nadi mengetuk SEBELUM palu jatuh, bukan mendoakan sesudahnya`, parah: 0.95, sisi: p.arah });
+        const denomStopSisi = short ? p.stop - entry : entry - p.stop;
+        const terkunci = denomStopSisi <= 1e-9;
+        if (dekatStop && !terkunci) out.push({ id: 'K-PALU', judul: 'PALU DI ATAS KEPALA', teks: `posisi ${p.arah} @ ${entry.toPrecision(6)} — harga ${mark.toPrecision(6)} hanya 0,5% dari stop ${p.stop.toPrecision(6)} (sisi rugi): palu sedang diangkat; nadi mengetuk SEBELUM palu jatuh, bukan mendoakan sesudahnya`, parah: 0.95, sisi: p.arah });
+        else if (dekatStop && terkunci) out.push({ id: 'K-PALU', judul: 'PALU PANEN DI ATAS LANTAI', teks: `posisi ${p.arah} @ ${entry.toPrecision(6)} — harga ${mark.toPrecision(6)} menyentuh ambang stop terkunci ${p.stop.toPrecision(6)} (sisi UNTUNG, bukan rugi): palu jatuh = panen dieksekusi, bukan kematian; jantung dompet yang memegang palu, nadi hanya mengumumkan`, parah: 0.4, sisi: p.arah });
       }
-      // SETENGAH JALAN KE MAKAM
-      if (rugiProgress !== null && rugiProgress >= 0.5) out.push({ id: 'K-MAKAM', judul: 'SETENGAH JALAN KE MAKAM', teks: `posisi ${p.arah} sudah melahap ${(rugiProgress * 100).toFixed(0)}% jarak ke stop tanpa pernah menyentuh 50% jalan ke target — mayat hidup: tubuhnya masih berdiri di ledger, jiwanya sedang keluar; nadi mengetuk supaya tidak kecolongan palu`, parah: 0.85, sisi: p.arah });
+      // SETENGAH JALAN KE MAKAM — dua syarat dihitung sungguhan, bukan narasi:
+      // (1) sudah melahap ≥50% jalur rugi ke stop (stop di sisi rugi), (2) belum mencapai 50% jalur cuan
+      if (rugiProgress !== null && rugiProgress >= 0.5 && (cuanProgress === null || cuanProgress < 0.5)) out.push({ id: 'K-MAKAM', judul: 'SETENGAH JALAN KE MAKAM', teks: `posisi ${p.arah} sudah melahap ${(rugiProgress * 100).toFixed(0)}% jarak ke stop (sisi rugi) dan belum mencapai 50% jalan ke target (progress cuan ${cuanProgress === null ? 'tak terukur' : (cuanProgress * 100).toFixed(0) + '%'}) — mayat hidup: tubuhnya masih berdiri di ledger, jiwanya sedang keluar; nadi mengetuk supaya tidak kecolongan palu`, parah: 0.85, sisi: p.arah });
       // PERDARAHAN INTERNAL
       if (uPnlUsd !== null && uPnlUsd <= -0.04 * Math.max(p.notionalAwal, 1)) out.push({ id: 'K-DARAH', judul: 'PERDARAHAN INTERNAL', teks: `posisi ${p.arah} mengambang ${uPnlUsd < 0 ? '' : '+'}$${uPnlUsd.toFixed(2)} (batas notional awal $${p.notionalAwal.toFixed(0)}) — tubuh masih berdiri, tekanan darah terus turun; nadi menolak menenangkan: yang menenangkan saat darah keluar itu bukan nadi, itu obat bius`, parah: 0.75, sisi: p.arah });
       // POSISI TUA TANPA MAKAN — pembusukan pelan
