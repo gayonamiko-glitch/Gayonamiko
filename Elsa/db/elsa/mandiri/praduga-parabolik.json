@@ -1,14 +1,14 @@
 {
- "at": "2026-11-30T06:46:45Z",
+ "at": "2026-11-30T06:51:54Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 57.3,
- "jawabanKode": "NAIK",
- "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.12461,
+ "masihNaikSkor": 78.9,
+ "jawabanKode": "NAIK-KUAT",
+ "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
+ "harga": 0.12383,
  "puncak24j": 0.12461,
- "umurPuncakMenit": 0.0,
- "drawdownPct": 0.0,
+ "umurPuncakMenit": 5.0,
+ "drawdownPct": 0.63,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-11-29 14:42 UTC)",
@@ -22,22 +22,22 @@
   }
  ],
  "bukti": [
-  "momen5m -1.56%, 5/15 menit positif",
-  "puncak 24j 0 mnt lalu, harga 0.0% di bawahnya",
-  "tarik-balik 0.0% dari puncak",
-  "imbang beli -46%",
-  "perubahan 24j +7.67%",
+  "momen5m +1.39%, 8/15 menit positif",
+  "puncak 24j 5 mnt lalu, harga 0.6% di bawahnya",
+  "tarik-balik 0.6% dari puncak",
+  "imbang beli +6%",
+  "perubahan 24j +7.88%",
   "funding 0.005% — dingin",
-  "ritme menit naik 5/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-11-30T06:46:45Z",
+  "at": "2026-11-30T06:51:54Z",
   "jenis": "adili",
-  "prediksiAt": "2026-11-30T05:46:33Z",
-  "prediksi": "NAIK",
-  "harga0": 0.12063,
-  "harga60m": 0.12461,
+  "prediksiAt": "2026-11-30T05:51:40Z",
+  "prediksi": "NAIK-KUAT",
+  "harga0": 0.11987,
+  "harga60m": 0.12383,
   "chgPct": 3.3,
   "verdict": "TEPAT"
  }
