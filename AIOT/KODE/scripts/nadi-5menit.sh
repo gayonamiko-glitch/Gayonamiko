@@ -102,13 +102,17 @@ denyut() {
   #      berdenyut tiap denyut nadi (jawaban dari bukti ditulis ke disk):
   #      momentum hidup/mati + tingkat kelanjutan analog historis ----
   if [ "$app" = "HIDUP" ]; then
-    PRADUGA_JSON="$(curl -s --max-time 20 http://localhost:3000/api/aiot/praduga 2>/dev/null || true)"
-    if [ -n "$PRADUGA_JSON" ] && printf '%s' "$PRADUGA_JSON" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('jawaban',''), d.get('keyakinan',''))" >/tmp/praduga-nadi.out 2>/dev/null; then
-      PRADUGA_JAWABAN="$(cut -d' ' -f1-3 /tmp/praduga-nadi.out | head -c 60)"
-      PRADUGA_KEYAKINAN="$(cut -d' ' -f4 /tmp/praduga-nadi.out)"
-      printf '{"at":"%s","denyutKe":%d,"jenis":"PRADUGA-PARABOLIK","jawaban":"%s","keyakinan":%s,"sumber":"nadi-5menit"}\n' \
-        "$at" "$DENYUT_KE" "$PRADUGA_JAWABAN" "${PRADUGA_KEYAKINAN:-0}" >> "$JSONL"
-    fi
+    curl -s --max-time 20 http://localhost:3000/api/aiot/praduga 2>/dev/null | python3 -c "
+import json, sys
+try:
+    d = json.load(sys.stdin)
+    row = {'at': '$at', 'denyutKe': $DENYUT_KE, 'jenis': 'PRADUGA-PARABOLIK',
+           'jawaban': str(d.get('jawaban', '')), 'keyakinan': d.get('keyakinan', 0),
+           'fase': str(d.get('parabolik', {}).get('fase', '')), 'sumber': 'nadi-5menit'}
+    print(json.dumps(row, ensure_ascii=False))
+except Exception:
+    sys.exit(1)
+" >> "$JSONL" || true
   fi
 
   # ---- bukti sisi server ----
