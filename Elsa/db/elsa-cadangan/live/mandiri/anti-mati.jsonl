@@ -387,3 +387,6 @@
 {"at":"2026-11-30T12:11:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":317,"rss_server_mb":1872}}
 {"at":"2026-11-30T12:11:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":280,"rss_server_mb":1912}}
 {"at":"2026-11-30T12:12:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":305,"rss_server_mb":1882}}
+{"at":"2026-11-30T12:12:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":304,"rss_server_mb":1776}}
+{"at":"2026-11-30T12:12:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":274,"rss_server_mb":1917}}
+{"at":"2026-11-30T12:13:32.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
