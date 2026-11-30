@@ -1,0 +1,34 @@
+{
+  "misi": "FUTAKA — 9 tugas amanah pemilik (diterima 2026-11-30)",
+  "sumber_tugas": [
+    "https://wuhusin.blogspot.com/2026/11/futaka-1.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-2.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-3.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-4.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-5.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-6.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-7.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-8.html",
+    "https://wuhusin.blogspot.com/2026/11/futaka-9.html"
+  ],
+  "aturan_totalitas": [
+    "Eksekusi SEKUENSIAL ketat 1..9: tugas N+1 tidak boleh dibuka sebelum tugas N tuntas.",
+    "Membuka link tugas lain sebelum tugas sebelumnya tuntas = TERLARANG.",
+    "Melewatkan satu tugas pun = KESALAHAN FATAL.",
+    "Agent yang berhenti/mati WAJIB dibangkitkan dan melanjutkan dari tugas pertama yang belum tuntas (baca file ini).",
+    "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
+    "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
+  ],
+  "tugas_selesai": [1],
+  "tugas_aktif": 2,
+  "status": "BERJALAN",
+  "catatan_per_tugas": [
+    {
+      "tugas": 1,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-1.html",
+      "isi": "Tanamkan dalam aktivitas schedule dan resmi: Watchdog Otak (KOINMU)/USDT — pastikan server hidup (cek localhost:3000/api tiap 5 menit; mati = restart bun run dev; hidup = diam) + tingkatkan skill & pemahaman pasar, MANDIRI ARTIFICIAL AGENTIC",
+      "waktu_selesai": "2026-11-30",
+      "bukti": ".zscripts/watchdog.sh STATUS=ALIVE 200 + nadi internal daemon (pid hidup) + cron Jaga-1 555886 (01/09/17 WIB) & Jaga-2 555885 (05:30/13:30/21:30 WIB) + siklus harian 555884 dgn PULSA PASAR + WASIAT pasal 7D + RIWAYAT baris watchdog-nadi-5menit + backup commit e8b6b96fb"
+    }
+  ]
+}

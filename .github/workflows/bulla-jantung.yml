@@ -37,5 +37,13 @@ jobs:
             MSG="BULLA-JANTUNG denyut $(date -u +%FT%TZ)"
             [ -n "$WASIAT" ] && MSG="$MSG · WASIAT TERDETEKSI: $(basename "$WASIAT")"
             git commit -m "$MSG"
-            git push
+            # otomasi pemilik commit tiap menit → tarik ulang + coba ulang sebelum push (akar failure #25-#32)
+            OK=0
+            for i in 1 2 3 4 5; do
+              if git pull --rebase origin main > /dev/null 2>&1 && git push origin main > /dev/null 2>&1; then
+                OK=1; break
+              fi
+              sleep 5
+            done
+            [ $OK -eq 1 ] && echo "denyut terkirim" || { echo "push tertahan — denyut berikutnya melanjutkan"; exit 1; }
           fi
