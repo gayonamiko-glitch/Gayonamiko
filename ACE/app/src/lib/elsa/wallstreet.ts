@@ -54,6 +54,17 @@ type Wallstreet = {
     esok: string;
     catatanEmpiris: { teks: string; bukti: string }[];
   };
+  // FUTAKA-9 — v2: sumber diperbanyak + neuron kesegaran + prediksi empiris (tanpa placeholder)
+  versi: string;
+  basisPerpIndex: number | null; // (last − index)/index — bias leverage
+  tembok: { bidTerbesar: { harga: number; qtyUsd: number } | null; askTerbesar: { harga: number; qtyUsd: number } | null; imbPct: number | null; teks: string };
+  lsRatio: { nilai: number | null; jujur: string };
+  sumberNeuron: { sumber: string; umurDtk: number | null; status: string }[];
+  prediksi: {
+    peluangDiturunkan: number | null; peluangSweepNaik: number | null; skenarioMenang: string;
+    faktor: { nama: string; arah: string; bobot: number; bukti: string }[];
+    jujur: string;
+  };
 };
 
 function resepOI(dPct: number | null, oiPct: number | null): string {
@@ -178,6 +189,98 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
       ? 'HARI MENDATANG: selama funding tetap negatif + OI bertahan, pola pengumpulan berlanjut — dorongan naik paling mungkin terjadi setelah agresi beli >60% muncul bersama bar volume >3× median. Bila funding membalik positif sementara harga berbawah VWAP, pola berubah menjadi distribusi — geser peran jadi penjual di kekuatan.'
       : 'HARI MENDATANG: tanpa kerumunan ekstrem, main rentang di zona yang sama (akumulasi bawah — dorong atas); kalibrasi ulang tiap siklus 2 menit.';
 
+  // ---- FUTAKA-9 (v2): sumber diperbanyak + neuron kesegaran + prediksi empiris ----
+  const [ob, ls1, ls2] = await Promise.all([
+    get(`https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${SIMBOL}&limit=200`),
+    get(`https://api.bybit.com/v5/market/global-long-short-account-ratio?category=linear&symbol=${SIMBOL}&period=5min&limit=1`),
+    get(`https://api.bybit.com/v5/market/long-short-ratio?category=linear&symbol=${SIMBOL}&period=5min&limit=1`),
+  ]);
+  const bids = ((ob?.['b'] as string[][]) || []).map((x) => ({ harga: Number(x[0]), qty: Number(x[1]) }));
+  const asks = ((ob?.['a'] as string[][]) || []).map((x) => ({ harga: Number(x[0]), qty: Number(x[1]) }));
+  const usdB = (x: { harga: number; qty: number }) => x.harga * x.qty;
+  const bidT = bids.length ? [...bids].sort((a, b) => usdB(b) - usdB(a))[0] : null;
+  const askT = asks.length ? [...asks].sort((a, b) => usdB(b) - usdB(a))[0] : null;
+  const totB = bids.reduce((a, x) => a + usdB(x), 0);
+  const totA = asks.reduce((a, x) => a + usdB(x), 0);
+  const imbPct = totB + totA > 0 ? ((totB - totA) / (totB + totA)) * 100 : null;
+  const tembokTeks = bidT && askT
+    ? `tembok beli terbesar ${bidT.harga.toPrecision(6)} = $${usdB(bidT).toFixed(0)} · tembok jual terbesar ${askT.harga.toPrecision(6)} = $${usdB(askT).toFixed(0)} · imbalance bid-ask ${imbPct !== null ? imbPct.toFixed(1) + '%' : 'NULL'} (${imbPct && imbPct > 0 ? 'penawaran lebih gemuk di bawah — lantai riil' : imbPct && imbPct < 0 ? 'penjualan lebih gemuk di atas — atap riil' : 'seimbang'})`
+    : 'NULL — orderbook tak terbaca';
+  const tembok = {
+    bidTerbesar: bidT ? { harga: bidT.harga, qtyUsd: usdB(bidT) } : null,
+    askTerbesar: askT ? { harga: askT.harga, qtyUsd: usdB(askT) } : null,
+    imbPct,
+    teks: tembokTeks,
+  };
+
+  // basis perp-vs-index: premium/discount leverage (index = rata-rata spot lintas bursa)
+  const indexPrice = tk.indexPrice !== undefined ? Number(tk.indexPrice) : null;
+  const basisPerpIndex = indexPrice && harga ? ((harga - indexPrice) / indexPrice) * 100 : null;
+
+  // long/short ratio: dua endpoint dicoba; NULL jujur bila koin tak dilayani
+  const lsList1 = (ls1?.['list'] as Record<string, string>[]) || [];
+  const lsList2 = (ls2?.['list'] as Record<string, string>[]) || [];
+  const lsRaw = lsList1[0] ?? lsList2[0] ?? null;
+  const lsNilai = lsRaw ? Number(lsRaw.buyRatio ?? lsRaw.longShortRatio ?? lsRaw.ratio ?? NaN) : NaN;
+  const lsRatio = {
+    nilai: Number.isFinite(lsNilai) ? lsNilai : null,
+    jujur: lsRaw ? 'sumber long-short ratio terbaca' : 'NULL — Bybit belum membuka rasio akun long-short untuk koin ini; tidak mengarang angka',
+  };
+
+  // neuron kesegaran: setiap sumber dicatat umur keberhasilan terakhirnya
+  const NEURON_FILE = `${DIR_DB}/wallstreet_neuron.json`;
+  const sumberNama = ['ticker', 'recent-trade', 'open-interest', 'funding', 'orderbook', 'kline-60m'];
+  const okSekarang = [Object.keys(tk).length > 0, trades.length > 0, !!oiKini, fKini !== null, bids.length > 0, bars.length > 0];
+  let neuron: Record<string, number> = {};
+  try { neuron = JSON.parse(fs.readFileSync(NEURON_FILE, 'utf8')); } catch { neuron = {}; }
+  sumberNama.forEach((n, i) => { if (okSekarang[i]) neuron[n] = Date.now(); });
+  try { fs.writeFileSync(NEURON_FILE, JSON.stringify(neuron, null, 1)); } catch { /* neuron gagal menulis tak mematikan tab */ }
+  const sumberNeuron = sumberNama.map((n) => ({
+    sumber: n,
+    umurDtk: neuron[n] ? Math.round((Date.now() - neuron[n]) / 1000) : null,
+    status: neuron[n] ? (Date.now() - neuron[n] < 600_000 ? 'FRESH (hidup)' : 'BASIL (belum segar)') : 'NULL — belum pernah berhasil',
+  }));
+
+  // prediksi empiris: DITURUNKAN vs SAPU SHORT — bobot per faktor, semua bersaksi
+  const faktor: { nama: string; arah: string; bobot: number; bukti: string }[] = [];
+  let skorNaik = 0, skorTurun = 0;
+  if (fKini !== null) {
+    const naik = fKini < -0.0005;
+    const b = Math.min(Math.abs(fKini) / 0.0025, 1) * 35;
+    if (naik) { skorNaik += b; faktor.push({ nama: 'funding', arah: 'SAPU_SHORT', bobot: b, bukti: `funding ${fKini.toPrecision(5)} negatif — short ramai; bahan bakar squeeze terkumpul` }); }
+    else if (fKini > 0.0005) { skorTurun += b; faktor.push({ nama: 'funding', arah: 'DITURUNKAN', bobot: b, bukti: `funding ${fKini.toPrecision(5)} positif — long ramai; rapuh untuk diturunkan` }); }
+    else faktor.push({ nama: 'funding', arah: 'NETRAL', bobot: 0, bukti: `funding ${fKini.toPrecision(5)} datar` });
+  }
+  if (imbPct !== null) {
+    const naik = imbPct > 8;
+    const b = Math.min(Math.abs(imbPct) / 40, 1) * 25;
+    if (naik) { skorNaik += b; faktor.push({ nama: 'orderbook', arah: 'SAPU_SHORT', bobot: b, bukti: `imbalance bid +${imbPct.toFixed(1)}% — lantai beli lebih gemuk` }); }
+    else if (imbPct < -8) { skorTurun += b; faktor.push({ nama: 'orderbook', arah: 'DITURUNKAN', bobot: b, bukti: `imbalance ask ${imbPct.toFixed(1)}% — atap jual lebih gemuk` }); }
+    else faktor.push({ nama: 'orderbook', arah: 'NETRAL', bobot: 0, bukti: `imbalance ${imbPct.toFixed(1)}% seimbang` });
+  }
+  if (dPct !== null && kacamata.agresiBeliPct !== null) {
+    const naik = dPct < -0.03 && kacamata.agresiBeliPct > 52;
+    const b = 20;
+    if (naik) { skorNaik += b; faktor.push({ nama: 'penyerapan', arah: 'SAPU_SHORT', bobot: b, bukti: `harga ${(dPct * 100).toFixed(1)}% 24j tapi taker beli ${kacamata.agresiBeliPct.toFixed(0)}% — ada yang mengambil panik` }); }
+    else if (dPct < -0.03) { skorTurun += b; faktor.push({ nama: 'penyerapan', arah: 'DITURUNKAN', bobot: b, bukti: `harga ${(dPct * 100).toFixed(1)}% 24j tanpa penyerapan berarti (taker beli ${kacamata.agresiBeliPct.toFixed(0)}%)` }); }
+    else faktor.push({ nama: 'penyerapan', arah: 'NETRAL', bobot: 0, bukti: `harga 24j ${(dPct * 100).toFixed(1)}% — tidak ada tekanan ekstrem` });
+  }
+  if (oiPct !== null) {
+    const turunLanjut = oiPct > 1 && (dPct ?? 0) < 0;
+    const b = Math.min(Math.abs(oiPct) / 4, 1) * 20;
+    if (turunLanjut) { skorTurun += b; faktor.push({ nama: 'OI', arah: 'DITURUNKAN', bobot: b, bukti: `OI +${oiPct.toFixed(1)}% saat harga turun — dana baru mengejar turun` }); }
+    else if (oiPct < -1) { skorNaik += b; faktor.push({ nama: 'OI', arah: 'SAPU_SHORT', bobot: b, bukti: `OI ${oiPct.toFixed(1)}% — posisi dibersihkan; bawah mendekat` }); }
+    else faktor.push({ nama: 'OI', arah: 'NETRAL', bobot: 0, bukti: `OI Δ45mnt ${oiPct.toFixed(1)}% tenang` });
+  }
+  const totSkor = skorNaik + skorTurun;
+  const prediksi = {
+    peluangDiturunkan: totSkor > 0 ? skorTurun / totSkor : null,
+    peluangSweepNaik: totSkor > 0 ? skorNaik / totSkor : null,
+    skenarioMenang: totSkor === 0 ? 'TANPA_BOBOT_CUKUP' : skorNaik > skorTurun ? 'NAIK_SAPU_SHORT' : skorTurun > skorNaik ? 'DITURUNKAN' : 'SETENGAH-SETENGAH',
+    faktor,
+    jujur: 'peluang = bobot faktor data NYATA saat ini (funding 35 · orderbook 25 · penyerapan 20 · OI 20), bukan janji; kalibrasi tiap siklus 2 menit',
+  };
+
   const d: Wallstreet = {
     at: new Date().toISOString(),
     koin: SIMBOL,
@@ -194,6 +297,12 @@ export async function hitungWallstreet(): Promise<Wallstreet> {
     },
     mental,
     vonis: vonisW(dPct, fKini, kacamata.agresiBeliPct, oiPct, pump),
+    versi: 'v2',
+    basisPerpIndex,
+    tembok,
+    lsRatio,
+    sumberNeuron,
+    prediksi,
     rencanaMain: {
       vwap24j, poc48j: poc, rendah24j, tinggi24j, rentang24jPct,
       jendelaPerHari, targetHarianPct,

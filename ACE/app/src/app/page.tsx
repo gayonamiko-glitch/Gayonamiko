@@ -5950,6 +5950,12 @@ type TWallstreet = {
     esok: string;
     catatanEmpiris: { teks: string; bukti: string }[];
   };
+  versi: string;
+  basisPerpIndex: number | null;
+  tembok: { bidTerbesar: { harga: number; qtyUsd: number } | null; askTerbesar: { harga: number; qtyUsd: number } | null; imbPct: number | null; teks: string };
+  lsRatio: { nilai: number | null; jujur: string };
+  sumberNeuron: { sumber: string; umurDtk: number | null; status: string }[];
+  prediksi: { peluangDiturunkan: number | null; peluangSweepNaik: number | null; skenarioMenang: string; faktor: { nama: string; arah: string; bobot: number; bukti: string }[]; jujur: string };
 };
 
 function TabWallstreet({ d }: { d: TWallstreet }) {
@@ -6056,6 +6062,55 @@ function TabWallstreet({ d }: { d: TWallstreet }) {
             <p key={i} className="text-[12px] leading-relaxed text-rose-100">[{g.jam} UTC] {g.teks}</p>
           ))}
           {d.skema.garis.length === 0 && <p className="text-[12px] text-neutral-400">tidak ada pola pump 1j yang layak digaris saat ini — garis akan muncul otomatis bila pola terbentuk</p>}
+        </div>
+      </Kartu>
+
+      <Kartu className="border-sky-500/50">
+        <JudulKecil warna="text-sky-300">prediksi empiris: benar-kah akan diturunkan — atau malah naik sapu short? (wallstreet-v2 · futaka-9)</JudulKecil>
+        <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+          <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-3">
+            <div className="text-[11px] text-neutral-400">skenario DITURUNKAN</div>
+            <div className="text-2xl font-bold text-rose-300">{d.prediksi.peluangDiturunkan !== null ? `${Math.round(d.prediksi.peluangDiturunkan * 100)}%` : 'NULL'}</div>
+          </div>
+          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+            <div className="text-[11px] text-neutral-400">skenario NAIK SAPU SHORT</div>
+            <div className="text-2xl font-bold text-emerald-300">{d.prediksi.peluangSweepNaik !== null ? `${Math.round(d.prediksi.peluangSweepNaik * 100)}%` : 'NULL'}</div>
+          </div>
+        </div>
+        <p className="mt-1 text-[12px] font-bold text-sky-200">skenario menang: {d.prediksi.skenarioMenang}</p>
+        <div className="mt-2 space-y-1">
+          {d.prediksi.faktor.map((f, i) => (
+            <p key={i} className="text-[11px] leading-relaxed"><span className={`font-bold ${f.arah === 'SAPU_SHORT' ? 'text-emerald-300' : f.arah === 'DITURUNKAN' ? 'text-rose-300' : 'text-neutral-400'}`}>{f.nama} → {f.arah}{f.bobot > 0 ? ` (bobot ${f.bobot.toFixed(0)})` : ''}</span> <span className="text-neutral-500">— {f.bukti}</span></p>
+          ))}
+        </div>
+        <p className="mt-1 text-[10px] text-neutral-500">{d.prediksi.jujur}</p>
+        <p className="mt-1 text-[11px] text-neutral-400">kacamata lintas-pasar: basis perp-vs-index = {d.basisPerpIndex !== null ? `${d.basisPerpIndex.toFixed(3)}%` : 'NULL'} ({d.basisPerpIndex !== null && d.basisPerpIndex > 0 ? 'perp premium — pembeli berotot lebih banyak di derivatif' : d.basisPerpIndex !== null && d.basisPerpIndex < 0 ? 'perp discount — penjual berotot lebih banyak di derivatif' : '—'}) · rasio long-short akun: {d.lsRatio.nilai !== null ? d.lsRatio.nilai.toFixed(3) : 'NULL'} ({d.lsRatio.jujur})</p>
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-neutral-300">tembok likuiditas — di mana bandar menaruh ordernya (data orderbook nyata)</JudulKecil>
+        <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">{d.tembok.teks}</p>
+        <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[11px] text-neutral-400">tembok beli terbesar</div>
+            <div className="font-mono text-emerald-300">{d.tembok.bidTerbesar ? `${d.tembok.bidTerbesar.harga.toPrecision(6)} ($${d.tembok.bidTerbesar.qtyUsd.toFixed(0)})` : 'NULL'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[11px] text-neutral-400">tembok jual terbesar</div>
+            <div className="font-mono text-rose-300">{d.tembok.askTerbesar ? `${d.tembok.askTerbesar.harga.toPrecision(6)} ($${d.tembok.askTerbesar.qtyUsd.toFixed(0)})` : 'NULL'}</div>
+          </div>
+        </div>
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-neutral-300">neuron sumber — kesegaran tiap mata (tamat bila ada yang mati diam-diam)</JudulKecil>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {d.sumberNeuron.map((n, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+              <div className="text-neutral-300">{n.sumber}</div>
+              <div className={n.status.startsWith('FRESH') ? 'text-emerald-300' : n.status.startsWith('BASIL') ? 'text-amber-300' : 'text-rose-300'}>{n.status}{n.umurDtk !== null ? ` · ${n.umurDtk}s` : ''}</div>
+            </div>
+          ))}
         </div>
       </Kartu>
 
