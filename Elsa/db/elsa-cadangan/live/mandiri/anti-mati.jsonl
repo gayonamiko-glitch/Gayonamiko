@@ -339,3 +339,9 @@
 {"at":"2026-11-30T09:13:51.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":27332,"umur_detik":91,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
 {"at":"2026-11-30T09:14:19.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":27332,"umur_detik":119,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
 {"at":"2026-11-30T09:14:47.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":27332,"umur_detik":147,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-11-30T09:15:16.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":27332,"rss_mb":1277,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T09:15:16.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T09:15:16.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":27332,"rss_mb":1266}}
+{"at":"2026-11-30T09:15:42.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-11-30T09:15:50.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
+{"at":"2026-11-30T09:15:50.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
