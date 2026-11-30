@@ -10,6 +10,7 @@
 // kami TIDAK melihat order flow institusi/dark pool; kejujuran
 // tentang keluasan akses data ikut ditampilkan.
 // ============================================================
+import fs from 'fs';
 import { getCandles, ticker24h, SIMBOL } from './bybit';
 import type { Candle } from './indicators';
 
@@ -65,6 +66,13 @@ export type WallstreetPayload = {
     rumus: string;
   } | null;
   keluasanData: { kamiPunya: string[]; kamiTakLihat: string[] };
+  sumberSilang: { sumber: string; harga: number | null; usd24h: number | null; usiaDetik: number; status: 'HIDUP' | 'MATI'; deviasiPct: number | null }[];
+  detektorSapu: {
+    arah: 'SAPU_SHORT_NAIK' | 'SAPU_LONG_TURUN' | 'NETRAL';
+    bukti: string[];
+    bacaan: string;
+  };
+  neuron: { baris: number; terakhirAt: string; catatan: string };
   rencanaTempur: {
     zonaAkumulasi: { rendah: number; tinggi: number; bukti: string[] } | null;
     mainHariIni: { kesempatanPerHari: number; sasaranPct: number; rentangHarianPct: number; catatan: string };
@@ -75,6 +83,81 @@ export type WallstreetPayload = {
   };
   jujur: string[];
 };
+
+const DB_DIR_WS = process.env.ELSA_DB_DIR ?? '/home/z/my-project/db';
+
+async function ambil(url: string, detik: number): Promise<{ ok: boolean; j: unknown; usia: number }> {
+  const t0 = Date.now();
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(detik * 1000) });
+    if (!res.ok) return { ok: false, j: null, usia: Math.round((Date.now() - t0) / 100) / 10 };
+    return { ok: true, j: await res.json(), usia: Math.round((Date.now() - t0) / 100) / 10 };
+  } catch {
+    return { ok: false, j: null, usia: Math.round((Date.now() - t0) / 100) / 10 };
+  }
+}
+
+// ---------- KACA SILANG: gali banyak sumber, bandingkan harga (futaka-9) ----------
+async function sumberSilang(hargaBybit: number): Promise<WallstreetPayload['sumberSilang']> {
+  const keluar: WallstreetPayload['sumberSilang'] = [];
+  const dorong = (sumber: string, harga: number | null, usd24h: number | null, usiaDetik: number, hidup: boolean) =>
+    keluar.push({ sumber, harga, usd24h, usiaDetik, status: hidup ? 'HIDUP' : 'MATI', deviasiPct: harga && hargaBybit ? (harga / hargaBybit - 1) * 100 : null });
+
+  const g = await ambil('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=SEI_USDT', 6);
+  if (g.ok) {
+    const r = (g.j as { last?: string; quote_volume?: string }[])?.[0];
+    dorong('Gate.io spot', r?.last ? Number(r.last) : null, r?.quote_volume ? Number(r.quote_volume) : null, g.usia, true);
+  } else dorong('Gate.io spot', null, null, g.usia, false);
+
+  const o = await ambil('https://www.okx.com/api/v5/market/ticker?instId=SEI-USDT', 6);
+  if (o.ok) {
+    const r = (o.j as { data?: { last?: string; volCcy24h?: string }[] })?.data?.[0];
+    dorong('OKX spot', r?.last ? Number(r.last) : null, r?.volCcy24h ? Number(r.volCcy24h) : null, o.usia, true);
+  } else dorong('OKX spot', null, null, o.usia, false);
+
+  const cg = await ambil('https://api.coingecko.com/api/v3/simple/price?ids=sei-network&vs_currencies=usd&include_24hr_vol=true', 6);
+  if (cg.ok) {
+    const r = cg.j as { 'sei-network'?: { usd?: number; usd_24h_vol?: number } };
+    dorong('CoinGecko agregat', r?.['sei-network']?.usd ?? null, r?.['sei-network']?.usd_24h_vol ?? null, cg.usia, true);
+  } else dorong('CoinGecko agregat', null, null, cg.usia, false);
+
+  return keluar;
+}
+
+// ---------- DETEKTOR SAPU: "katanya diturunkan, malah sapu short" ----------
+function detektorSapu(funding: number | null, oiDelta: number | null, d30: number, ag24: number | null, hargaKini: number, low14: number): WallstreetPayload['detektorSapu'] {
+  const bukti: string[] = [];
+  let skorSapuShort = 0;
+  let skorSapuLong = 0;
+  if (funding !== null && funding < -0.02) { skorSapuShort += 35; bukti.push(`funding ${funding.toFixed(4)}% — short padat & membayar: bahan bakar sapu-short`); }
+  if (oiDelta !== null && oiDelta > 5 && d30 < -5) { skorSapuShort += 30; bukti.push(`OI 24j +${oiDelta.toFixed(1)}% sementara d30 ${d30.toFixed(1)}% — posisi short dibangun di harga turun`); }
+  if (hargaKini <= low14 * 1.03) { skorSapuShort += 20; bukti.push(`harga menempel low 14 hari (${low14.toPrecision(4)}) — tempat sapu biasa lahir`); }
+  if (funding !== null && funding > 0.05) { skorSapuLong += 35; bukti.push(`funding ${funding.toFixed(4)}% — long euforia & membayar mahal: bahan bakar sapu-long`); }
+  if (oiDelta !== null && oiDelta > 8 && d30 > 15) { skorSapuLong += 25; bukti.push(`OI +${oiDelta.toFixed(1)}% di kenaikan ${d30.toFixed(1)}% — longs menumpuk di puncak`); }
+  if ((ag24 ?? 0) < -25) { skorSapuLong += 15; bukti.push(`agresi jual 24j ${ag24?.toFixed(0)}% — melelahkan longs`); }
+  const arah = skorSapuShort >= 50 && skorSapuShort > skorSapuLong ? 'SAPU_SHORT_NAIK' : skorSapuLong >= 50 && skorSapuLong > skorSapuShort ? 'SAPU_LONG_TURUN' : 'NETRAL';
+  const bacaan = arah === 'SAPU_SHORT_NAIK'
+    ? 'Waspada: yang kelihatan "diturunkan" bisa jadi penguncian cairan — sekali picu, harga naik tanpa henti menyapu short (empiris: funding padat short + OI naik + harga menempel dasar). Jangan berdiri di jalur sapuan.'
+    : arah === 'SAPU_LONG_TURUN'
+      ? 'Waspada: euforia long membayar mahal — sapu turun memanen stop ritel sebelum arah asli. Jangan menumpuk di puncak.'
+      : 'Tidak ada tumpukan satu arah yang mencolok — kedua kubu seimbang, sapuan belum sarat bahan bakar.';
+  return { arah, bukti: bukti.length ? bukti : ['funding, OI, dan posisi harga belum menunjukkan penumpukan ekstrem'], bacaan };
+}
+
+// ---------- NEURON: ingatan wallstreet yang tumbuh (futaka-9) ----------
+function tulisNeuron(baris: Record<string, unknown>): { baris: number; terakhirAt: string; catatan: string } {
+  try {
+    const dir = `${DB_DIR_WS}/elsa/wallstreet`;
+    fs.mkdirSync(dir, { recursive: true });
+    const fp = `${dir}/neuron.jsonl`;
+    fs.appendFileSync(fp, JSON.stringify({ at: new Date().toISOString(), ...baris }) + '\n');
+    const isi = fs.readFileSync(fp, 'utf8').trim().split('\n');
+    if (isi.length > 500) fs.writeFileSync(fp, isi.slice(-500).join('\n') + '\n');
+    return { baris: Math.min(isi.length, 500), terakhirAt: new Date().toISOString(), catatan: 'setiap denyut kacamata dicatat — ingatan wallstreet bertambah, tidak pernah diulang dari nol' };
+  } catch {
+    return { baris: 0, terakhirAt: new Date().toISOString(), catatan: 'neuron gagal ditulis (disk) — kacamata tetap jalan' };
+  }
+}
 
 async function linearTicker() {
   try {
@@ -116,7 +199,12 @@ function agresi24j(jam: Candle[]): number | null {
   return total ? (bobotNaik / total) * 100 : null;
 }
 
+// ---------- OTAK UTAMA ----------
+let cache: { at: number; data: WallstreetPayload } | null = null;
+const TTL_WS = 60_000; // 60 detik — kacamata real-time tapi hemat rate-limit
+
 export async function getWallstreetPayload(): Promise<WallstreetPayload> {
+  if (cache && Date.now() - cache.at < TTL_WS) return cache.data;
   const [dHar, jam, tk, lin, oi] = await Promise.all([
     getCandles(SIMBOL, 'D', 200),
     getCandles(SIMBOL, '60', 720),
@@ -263,6 +351,11 @@ export async function getWallstreetPayload(): Promise<WallstreetPayload> {
     ],
   };
 
+  // ---------- KACA SILANG + SAPU + NEURON (futaka-9) ----------
+  const silang = await sumberSilang(hargaKini);
+  const sapu = detektorSapu(funding, oiDelta, d30, ag24, hargaKini, low14);
+  const neuron = tulisNeuron({ harga: hargaKini, perubahan24j: perubahan24j, funding, oiDelta, fase: faseKini, verdict, sapu: sapu.arah, drainHarianUsd: Math.round(drainHarianUsd) });
+
   const payload: WallstreetPayload = {
     at: new Date().toISOString(),
     simbol: SIMBOL,
@@ -289,12 +382,17 @@ export async function getWallstreetPayload(): Promise<WallstreetPayload> {
       kamiTakLihat: ['order book institusi & iceberg', 'dark pool', 'flow domestik 13F padanan kripto', 'chat privat & OTC desk bandar', 'data on-chain wallet whale besar'],
     },
     rencanaTempur,
+    sumberSilang: silang,
+    detektorSapu: sapu,
+    neuron,
     jujur: [
       'Semua fase adalah PROXY statistik dari data publik — bukan titah dari dalam ruang rapat bandar.',
       'Skema 4 fase adalah pola berulang yang terdokumentasi, bukan janji bahwa hari ini pasti demikian.',
       'Biaya (fee+spread) dihitung dari turnover nyata; asumsi spread 0.04% disebut terbuka.',
       'Tab ini bukan ajakan beli/jual — ia kacamata: melihat siapa yang biasanya dimakan.',
+      'Kaca silang sumber diambil langsung dari Gate/OKX/CoinGecko setiap denyut — sumber mati ditulis MATI, bukan diisi angka kosong.',
     ],
   };
+  cache = { at: Date.now(), data: payload };
   return payload;
 }
