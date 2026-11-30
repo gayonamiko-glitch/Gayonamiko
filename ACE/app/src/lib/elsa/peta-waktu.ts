@@ -132,6 +132,77 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
   }
 }
 
+
+export type ZonaJam = {
+  jam: number; n: number; moveMean: number; upRate: number;
+  penipuanRate: number; giringRate: number;
+  status: 'TERANG' | 'REDUP' | 'GELAP' | 'PENIPU'; catatan: string;
+};
+
+// ---------------- ZONA GELAP WAKTU (V302) ----------------
+// Peta yang hanya menampilkan pola yang sudah dikenal menghasut rasa tahu —
+// padahal waktu di market penuh lubang, penipuan, dan giring. Fungsi ini
+// mengukur 24 jam dari data 1 jam ACE nyata (Binance perp, ~41 hari):
+//  - PENIPUAN: buka menembus high/low jam sebelumnya lalu TUTUP kembali di
+//    dalam = mancing likuidasi (jam-jam ini logika biasa DILARANG dipakai)
+//  - GIRING: harga bergerak tapi taker-buy melawan (naik tanpa kerumunan ikut)
+//  - GELAP: n < 8 = data belum terjamah — dinyatakan JUJUR, bukan dikarang
+async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: string; zonaKet: string }> {
+  const kosong: ZonaJam[] = [];
+  try {
+    const r = await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=ACEUSDT&interval=1h&limit=1000', { signal: AbortSignal.timeout(12000), cache: 'no-store' });
+    if (!r.ok) throw new Error(`binance ${r.status}`);
+    const kl = (await r.json()) as string[][];
+    const per: Record<number, { n: number; mv: number[]; up: number; tipu: number; giring: number }> = {};
+    for (let h = 0; h < 24; h++) per[h] = { n: 0, mv: [], up: 0, tipu: 0, giring: 0 };
+    let prev: { h: number; l: number } | null = null;
+    for (const k of (Array.isArray(kl) ? kl : [])) {
+      const t = Number(k[0]), o = Number(k[1]), h = Number(k[2]), l = Number(k[3]), c = Number(k[4]), v = Number(k[5]);
+      const tb = Number(k[9] ?? 0);
+      if (!t || !Number.isFinite(c) || c <= 0) continue;
+      const hr = new Date(t).getUTCHours();
+      const p = per[hr];
+      if (!p) continue;
+      const dPct = ((c - o) / o) * 100;
+      p.n += 1; p.mv.push(Math.abs(dPct));
+      if (dPct > 0) p.up += 1;
+      if (prev) {
+        if ((o > prev.h && c < prev.h) || (o < prev.l && c > prev.l)) p.tipu += 1;
+      }
+      const share = v > 0 ? tb / v : 0.5;
+      if (Math.abs(dPct) >= 0.4 && ((dPct > 0 && share < 0.42) || (dPct < 0 && share > 0.58))) p.giring += 1;
+      prev = { h, l };
+    }
+    const zonaJam: ZonaJam[] = [];
+    for (let h = 0; h < 24; h++) {
+      const p = per[h];
+      const n = p.n;
+      const moveMean = p.mv.length ? p.mv.reduce((s, x) => s + x, 0) / p.mv.length : 0;
+      const upRate = n ? p.up / n : 0;
+      const penipuanRate = n ? p.tipu / n : 0;
+      const giringRate = n ? p.giring / n : 0;
+      const status: ZonaJam['status'] = n < 8 ? 'GELAP' : penipuanRate >= 0.5 ? 'PENIPU' : (n >= 15 && penipuanRate < 0.35) ? 'TERANG' : 'REDUP';
+      const catatan = status === 'GELAP'
+        ? `data tipis (n=${n}) — ZONA GELAP: belum terjamah logika; di sini kita paling gampang DIGIRING — ukuran kecil, mata terbuka`
+        : status === 'PENIPU'
+          ? `mancing/sapu likuidasi ${(penipuanRate * 100).toFixed(0)}% dari ${n} jam — jam penipu: sinyal bolak-balik di sini sering JEBAKAN`
+          : status === 'TERANG'
+            ? `pola paling terbaca (penipuan ${(penipuanRate * 100).toFixed(0)}%, n=${n}) — jendela tempur utama`
+            : `redup (penipuan ${(penipuanRate * 100).toFixed(0)}%, n=${n}) — pola ada tapi tidak stabil`;
+      if (giringRate >= 0.15) zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, status, catatan: `${catatan} · GIRING ${(giringRate * 100).toFixed(0)}%: harga bergerak tanpa kerumunan ikut — digiring` });
+      else zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, status, catatan });
+    }
+    const terang = zonaJam.filter((z) => z.status === 'TERANG').map((z) => `${z.jam}:00`);
+    const penipu = zonaJam.filter((z) => z.status === 'PENIPU').map((z) => `${z.jam}:00`);
+    const gelap = zonaJam.filter((z) => z.status === 'GELAP').map((z) => `${z.jam}:00`);
+    const jendelaTempur = `jendela TERANG (${terang.join(', ') || '—'} UTC): pola biasa masih boleh dipakai · jam PENIPU (${penipu.join(', ') || '—'}): logika biasa DILARANG — di sana pasar memancing likuiditas · zona GELAP (${gelap.join(', ') || '—'}): data belum terjamah — masuk hanya dengan ukuran kecil & kesadaran bisa digiring`;
+    const zonaKet = 'zona jam = statistik jam-of-day dari riwayat 1 jam ACE nyata (Binance perp, ~41 hari, UTC) — GELAP berarti data TIDAK CUKUP atau pola belum terbaca (dinyatakan JUJUR, bukan kosong); PENIPU = jam mancing; GIRING = harga bergerak tanpa taker mengikuti';
+    return { zonaJam, jendelaTempur, zonaKet };
+  } catch {
+    return { zonaJam: kosong, jendelaTempur: 'zona jam gagal diambil kali ini — jujur dilaporkan, menyusul denyut berikutnya', zonaKet: 'data zona jam belum tersedia (fetch gagal) — bukan kosong palsu' };
+  }
+}
+
 export type PetaWaktuData = {
   at: string;
   harga: number;
@@ -507,6 +578,37 @@ export async function getPetaWaktu(
       : 'jalur kali ini terpetakan padat (semua kaki bermagnet jelas, tanpa gap besar) — dan itu justru harus dicurigai: pasar yang terlalu bisa dibaca sedang merapikan diri untuk sesuatu; zona gelap berikutnya muncul otomatis saat magnet menghilang',
     butir: zonaButir,
   };
+  // V307 ZONA GELAP JALUR — peta yang hanya menunjukkan jalur terang adalah
+  // penuntun paling berbahaya. Kini jalur mengaku gelapnya:
+  //   BENSIN-TIPIS  = magnet dengan <2 sumber bensin terukur — pergerakan besar
+  //                   bisa merayap tanpa suara di sekitarnya;
+  //   WAKTU-KOSONG  = rentang hari tanpa satu pun magnet terukur — zona tak
+  //                   terjamah: di sanalah jebakan dipasang tenang;
+  //   JAM-MENGIGIT  = jam PENIPU/GELAP yang dilewati setiap hari di jalur mana
+  //                   pun — sinyal yang lahir di jam itu adalah bisikan.
+  const zonaButir: { jenis: string; rentang: string; alasan: string }[] = [];
+  const ks = [...kaki].sort((a, b) => a.hariKumulatif - b.hariKumulatif);
+  for (const k of ks) {
+    if (k.sumberBensin.length < 2) {
+      zonaButir.push({ jenis: 'BENSIN-TIPIS', rentang: `${k.rentangTanggal} → ${k.ke.toPrecision(4)}`, alasan: `magnet ${k.jenisMagnet} dengan bensin terukur tipis (${k.sumberBensin.length} sumber) — pergerakan besar bisa merayap tanpa suara di sekitarnya; jangan mengira jalur ini diawasi siapa pun` });
+    }
+  }
+  for (let i = 1; i < ks.length; i++) {
+    const gap = ks[i].hariKumulatif - ks[i - 1].hariKumulatif;
+    if (gap >= 4) {
+      zonaButir.push({ jenis: 'WAKTU-KOSONG', rentang: `hari ke-${ks[i - 1].hariKumulatif} → ke-${ks[i].hariKumulatif}`, alasan: `${gap} hari tanpa satu pun magnet terukur — zona waktu tak terjamah: di sanalah jebakan dipasang tenang, jauh sebelum terlihat di chart` });
+    }
+  }
+  const jamBisik = zona.zonaJam.filter((z) => z.status === 'PENIPU' || z.status === 'GELAP').map((z) => `${z.jam}:00`);
+  if (jamBisik.length) {
+    zonaButir.push({ jenis: 'JAM-MENGIGIT', rentang: 'setiap hari, di jalur mana pun', alasan: `jalur harus melewati jam ${jamBisik.join(', ')} UTC — jam penipu/gelap: harga menyamar, memancing, menggiring SEBELUM gerakan nyata; sinyal yang lahir di jam itu dianggap bisikan, bukan bukti` });
+  }
+  const zonaGelapJalur = {
+    narasi: zonaButir.length
+      ? `Peta ini tidak rapi — dan itu satu-satunya cara peta bisa jujur: ${zonaButir.length} zona gelap di jalur (bensin tipis, waktu kosong antar magnet, jam menggigit). Zona terang hanya sebagian cerita; yang membunuh selalu lahir dari yang gelap — digiring perlahan sambil merasa cerdas, itulah cara jurang memanen.`
+      : 'jalur kali ini terpetakan padat (semua kaki bermagnet jelas, tanpa gap besar) — dan itu justru harus dicurigai: pasar yang terlalu bisa dibaca sedang merapikan diri untuk sesuatu; zona gelap berikutnya muncul otomatis saat magnet menghilang',
+    butir: zonaButir,
+  };
   const data: PetaWaktuData = {
     at: new Date().toISOString(),
     harga: Math.round(harga * 1e7) / 1e7,
@@ -518,11 +620,15 @@ export async function getPetaWaktu(
     ujiMundur: ujiMundur(cs),
     zonaJam: zona.zonaJam, jendelaTempur: zona.jendelaTempur, zonaKet: zona.zonaKet,
     zonaGelapJalur, // V307 — jalur mengaku gelapnya
+    zonaJam: zona.zonaJam, jendelaTempur: zona.jendelaTempur, zonaKet: zona.zonaKet,
+    zonaGelapJalur, // V307 — jalur mengaku gelapnya
+    zonaGelapJalur, // V307 — jalur mengaku gelapnya
     metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
       'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur',
+      'zona gelap waktu: jam yang datanya tipis (GELAP) atau jam mancing (PENIPU) dinyatakan JUJUR — peta yang hanya menampilkan pola rapi sedang menghasut rasa tahu padahal kita sedang digiring',
       'zona gelap waktu: jam yang datanya tipis (GELAP) atau jam mancing (PENIPU) dinyatakan JUJUR — peta yang hanya menampilkan pola rapi sedang menghasut rasa tahu padahal kita sedang digiring',
     ],
   };
