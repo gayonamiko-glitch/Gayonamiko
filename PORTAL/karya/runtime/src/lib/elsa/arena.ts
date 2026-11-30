@@ -43,6 +43,7 @@ import { hitungPetaJebakan, bacaPetaJebakan, type PetaJebakanData } from './peta
 import { hitungModalPerang, bacaModalPerang, type ModalPerangData } from './modal-perang';
 import { hitungMandiriMurni, bacaMandiriMurni, type MandiriMurniData } from './mandiri-murni';
 import { hitungPraduga, type PradugaData } from './praduga';
+import { hitungWallstreet, type WallstreetData } from './wallstreet';
 
 // ---------------- konstanta doktrin ----------------
 export const FEE_PER_SIDE_PCT = 0.2; // fee 0,2% × 2 = 0,4% round-trip (hukum sumber)
@@ -1696,6 +1697,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     // scale-free per koin; tangga Fibo tanpa plafon/lantai; peluang dari riwayat
     // koin sendiri; luka permanen untuk meleset ≥1.5x (lahir dari luka parabola)
     praduga: hitungPraduga(cs) as unknown as PradugaData,
+    // ORGAN FUTAKA-7 (amanat pemilik 2026-11-30): TAB WALLSTREET — tabir dibuka:
+    // negative-sum, wealth transfer, skema ritel-sebagai-cairan-keluar, ledger
+    // pump/bantingan, indeks pintar-vs-bodoh, pelacak narasi, kacamata langsung
+    wallstreet: hitungWallstreet(cs) as unknown as WallstreetData,
     otonomi: bacaOtonomi(),
     paham: bacaPaham(),
     // ORGAN "TIDAK SEKADAR LEMAH" (keluhan pemilik 2026-11-29): amigdala ujian-100,

@@ -75,3 +75,11 @@
 - Jejak cron resmi: job 556552 terdaftar (fixed_rate 300 dtk, prioritas 10) — bukti terlihat di scheduler. Batas platform 3 eksekusi/hari tetap direkam jujur; pemantauan per menit dijamin oleh roda dev.sh di dalam sandbox (60 dtk), bukan oleh chat.
 - Fokus koin: penelaah HANYA menyentuh SSVUSDT — hukum fokus mutlak ditaati.
 - Verifikasi: 2 entri telaah nyata (harga 2.21, d15 −0.011, volZ 0.02), daemon dev.sh berjalan setelah injeksi.
+
+## 2026-11-30 16:33:34 — FUTAKA 5 TUNTAS
+
+- Amanat: GitHub hanyalah GUDANG salinan; penempaan sejati terjadi di dalam otak server; cron bukan berjam-jam (platform limit = pecah kode, bukan diam); dompet dipantau tumbuh/menyusut; formula dilahirkan; berani bereksperimen; target 100 juta dolar.
+- Eksekusi: **penempa.py** di dalam server, disuntik ke roda dev.sh (tiap menit): (1) mengukur dompet tiap siklus (modalAwal 1000 terbaca, sisa/kewarasan terbaca), (2) menempa formula dari data telaah: 3 keluarga aturan diuji vs kenyataan 15 menit, (3) status AKTIF/MATI/TUNGGU-DATA ditulis ke `formula.jsonl`, ringkasan ke `penempa.jsonl`.
+- Bukti penempaan pertama: MOMEN-LANJUT AKTIF (WR 1.0, n=6), REVERSAL-VOLZ MATI (gugur oleh luka — dari luka lahir rumusan), TREN-KECIL-LAWAN TUNGGU-DATA. Roda akan terus menempa & menggugurkan tiap menit.
+- Interpretasi "pecah kode" atas limit cron platform: penjadwal sejati dipindah ke dalam kode (roda dev.sh 60 dtk di dalam server); cron platform hanya peran lintas-recycle (3x/hari) — direkam jujur di sini.
+- Gudang tetap berjalan: tiap tuntas → salinan di-push ke lahan SSV (GitHub hanya menyimpan, tidak berpikir).

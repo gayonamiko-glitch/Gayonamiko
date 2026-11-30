@@ -10,6 +10,7 @@ import { DOCTRINE } from '@/lib/elsa/doctrine-data';
 import type { AliranData } from '@/lib/elsa/aliran';
 import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
+import type { PetaParabolik } from '@/lib/elsa/praduga';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianBtwData, SesiUjian } from '@/lib/elsa/ujian';
@@ -193,6 +194,7 @@ const TABS = [
   { id: 'mozaik', label: 'Arsitektur Kognitif' },
   { id: 'nadi', label: 'Nadi & Gudang' },
   { id: 'guru', label: 'Ruang Guru' },
+  { id: 'parabola', label: 'Peta Parabolik' },
 ];
 
 export default function HalamanArena() {
@@ -203,6 +205,19 @@ export default function HalamanArena() {
   const [cari, setCari] = useState('');
   const [berjalan, setBerjalan] = useState(false);
   const [modalData, setModalData] = useState<ModalFull | null>(null);
+  // PETA PARABOLIK (praduga-v1, futaka-6) — data organ tangga Fibo scale-free
+  const [parabola, setParabola] = useState<PradugaData | null>(null);
+
+  // muat peta parabolik saat tab dibuka (per koin: BTW/USDT)
+  useEffect(() => {
+    if (tab !== 'parabola') return;
+    let hidup = true;
+    fetch('/api/praduga', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => { if (hidup) setParabola(j as PradugaData); })
+      .catch(() => { /* denyut berikutnya mencoba lagi */ });
+    return () => { hidup = false; };
+  }, [tab]);
 
   const muat = useCallback(async () => {
     setBerjalan(true);
@@ -670,6 +685,10 @@ export default function HalamanArena() {
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
+
+              {tab === 'parabola' && (parabola && !(parabola as PradugaData).error ? <TabParabola peta={parabola as unknown as PetaParabolik} /> : (
+                <Kartu><p className="text-sm text-neutral-400">Menyiapkan Peta Parabolik (praduga-v1) — memindai 200 hari candle BTW… {(parabola as PradugaData | null)?.error ?? ''}</p></Kartu>
+              ))}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -5406,5 +5425,100 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// PETA PARABOLIK (praduga-v1) — TUGAS KE-ENAM futaka-6
+// H1 tangga scale-free tanpa plafon/lantai · H2 praduga tetap ditulis
+// · H3 peluang NULL jujur bila sampel <3 · H4 meleset ≥1.5× diukir
+// · H5 dua vonis tampil bersamaan, tidak saling menutup.
+// ============================================================
+type PradugaData = PetaParabolik & { error?: string };
+
+function TabParabola({ peta }: { peta: PetaParabolik }) {
+  const warnaVonis = peta.vonisParabola === 'LANJUT_PARABOLIK'
+    ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300'
+    : peta.vonisParabola === 'MENUA'
+      ? 'border-rose-400/50 bg-rose-500/10 text-rose-300'
+      : 'border-amber-400/50 bg-amber-500/10 text-amber-300';
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-neutral-200">Peta Parabolik · {peta.koin} (praduga-v1)</h3>
+          <span className="text-xs text-neutral-400">{new Date(peta.dihitungAt).toLocaleString()}</span>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className={`rounded-lg border p-3 ${warnaVonis}`}>
+            <p className="text-xs uppercase tracking-wide opacity-70">Vonis Statistik Parabola</p>
+            <p className="mt-1 text-lg font-bold">{peta.vonisParabola}</p>
+            <ul className="mt-2 space-y-1 text-xs opacity-90">
+              {peta.alasanVonis.map((a, i) => <li key={i}>· {a}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-sky-400/40 bg-sky-500/10 p-3 text-sky-200">
+            <p className="text-xs uppercase tracking-wide opacity-70">Vonis Teknis Jangka Pendek (organ arena)</p>
+            <p className="mt-1 text-lg font-bold">{peta.vonisTeknis ?? '— belum tertulis'}</p>
+            {peta.peringatanTeknis && <p className="mt-2 text-xs text-amber-300">{peta.peringatanTeknis}</p>}
+            <p className="mt-2 text-xs opacity-70">H5: dua vonis tampil bersamaan — statistik parabola tidak menutupi momentum teknis.</p>
+          </div>
+        </div>
+        {peta.legAktif && (
+          <p className="mt-3 text-xs text-neutral-300">
+            Leg aktif: {peta.legAktif.jenis === 'naik' ? 'NAIK' : 'TURUN'} ×{peta.legAktif.faktor.toFixed(2)} — dasar {peta.legAktif.dasar} → puncak {peta.legAktif.puncak} ({peta.legAktif.mulaiTanggal} → {peta.legAktif.puncakTanggal}) {peta.legAktif.hidup ? '· HIDUP' : '· selesai'}
+          </p>
+        )}
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Tangga Scale-Free (H1 — tanpa plafon, tanpa lantai)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="text-left text-neutral-400">
+                <th className="py-1.5 pr-3">Level</th><th className="py-1.5 pr-3">Faktor</th><th className="py-1.5 pr-3">Jenis</th><th className="py-1.5 pr-3">Peluang</th><th className="py-1.5 pr-3">ETA</th><th className="py-1.5">Narasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {peta.tangga.map((t, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-bold text-amber-200">{t.level}</td>
+                  <td className="py-1.5 pr-3">{t.faktor}</td>
+                  <td className="py-1.5 pr-3">{t.jenis}</td>
+                  <td className="py-1.5 pr-3">{t.peluang === null ? 'NULL (H3)' : `${t.peluang}%`}</td>
+                  <td className="py-1.5 pr-3">{t.etaHari} hari · {t.tanggal}</td>
+                  <td className="py-1.5">{t.narasi}</td>
+                </tr>
+              ))}
+              {peta.tangga.length === 0 && (
+                <tr><td colSpan={6} className="py-2 text-neutral-400">Belum ada leg ≥2× yang hidup — tangga standby (peta menunggu medan parabolik).</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-neutral-400">{peta.baseRate.jujur}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Luka yang Diukir Permanen (H4 — meleset ≥1.5× wajib diukir)</h3>
+        {peta.lukaUkir.length === 0 ? (
+          <p className="text-xs text-neutral-400">Belum ada luka ukir — setiap meleset ≥1.5× akan dicatat permanen di koin ini.</p>
+        ) : (
+          <ul className="space-y-2">
+            {peta.lukaUkir.map((l, i) => (
+              <li key={i} className="rounded-lg border border-rose-400/30 bg-rose-500/5 p-2 text-xs text-rose-200">
+                {l.narasi} <span className="opacity-60">({l.at.slice(0, 16).replace('T', ' ')})</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {peta.legSejarah.length > 0 && (
+          <p className="mt-2 text-xs text-neutral-400">
+            Riwayat leg ≥2× koin ini sendiri (base rate H3): {peta.legSejarah.length} leg — {peta.legSejarah.map((l, i) => `${l.jenis}×${l.faktor.toFixed(1)} (${l.mulaiTanggal}→${l.puncakTanggal})`).join(' · ')}
+          </p>
+        )}
+      </Kartu>
+    </div>
   );
 }
