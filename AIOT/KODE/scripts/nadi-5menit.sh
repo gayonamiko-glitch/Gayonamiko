@@ -148,6 +148,10 @@ except Exception:
   cp "$ROOT/db/aiot/watchdog/state.json" "$BK/watchdog/" 2>/dev/null || true
   tail -n 300 "$ROOT/db/aiot/watchdog/cron-bukti.jsonl" > "$BK/watchdog/cron-bukti.jsonl" 2>/dev/null || true
   tail -n 200 "$ROOT/db/aiot/watchdog/log.jsonl" > "$BK/watchdog/log.jsonl" 2>/dev/null || true
+  # GUDANG PRADUGA (praduga-v1): luka terukir + denyut organ per koin —
+  # luka H4 adalah ingatan permanen, wajib selamat dari sandbox yang mati
+  mkdir -p "$BK/elsa" 2>/dev/null || true
+  cp "$ROOT/db/elsa/praduga.json" "$BK/elsa/praduga.json" 2>/dev/null || true
 
   (
     flock -w 120 9 || exit 1

@@ -24,6 +24,10 @@ import { Candle, ema, mean } from './indicators';
 import type { ModalData } from './modal';
 import type { SumberData } from './sumber';
 import type { AliranData } from './aliran';
+import { SIMBOL } from './gate';
+// OTAK PRADUGA PARABOLIK (praduga-v1) — tangga scale-free tanpa plafon/lantai
+// (luka kelahiran: leg hidup tidak punya magnet maju — peta diam saat pasar paling bicara)
+import { analisisPraduga, kakiPraduga } from '../elsa/praduga';
 
 // ---------------- tipe publik ----------------
 export type KomponenBensin = { k: string; v: number; sumber: string };
@@ -31,7 +35,7 @@ export type Bensin = { skor: number; komponen: KomponenBensin[]; ket: string };
 
 export type KakiWaktu = {
   dari: number; ke: number; jarakPct: number;
-  jenisMagnet: 'likuidasi-short' | 'likuidasi-long' | 'portal-waktu' | 'resistensi' | 'level-bulat' | 'poc' | 'ema' | 'unlock';
+  jenisMagnet: 'likuidasi-short' | 'likuidasi-long' | 'portal-waktu' | 'resistensi' | 'level-bulat' | 'poc' | 'ema' | 'unlock' | 'praduga';
   peluang: number;            // per-kaki
   hari: number;               // durasi kaki ini
   hariKumulatif: number;      // hari sejak sekarang sampai TIBA di level ini
@@ -417,6 +421,24 @@ export async function getPetaWaktu(
       };
     }
   }
+
+  // ---- TANGGA PRADUGA (praduga-v1 · hukum I1) — di-append sebagai kaki
+  // berlabel jenisMagnet 'praduga', NAIK & TURUN, apa pun arah dominan (H2):
+  // leg hidup yang sedang berjalan TIDAK boleh punya peta yang diam — tangga
+  // scale-free Fibonacci tanpa plafon/lantai melengkapi magnet bekas (H1).
+  try {
+    const praduga = await analisisPraduga(SIMBOL, cs);
+    const mulaiKum = kaki.length ? kaki[kaki.length - 1].hariKumulatif : 0;
+    for (const kp of kakiPraduga(praduga, mulaiKum)) {
+      // dedupe vs kaki magnet lama (jarak <3% = level yang sama, jangan dobel)
+      if (kaki.some((k) => Math.abs(k.ke / kp.ke - 1) * 100 < 3)) continue;
+      kaki.push({
+        ...kp,
+        tanggalKedatangan: tanggalDari(kp.hariKumulatif),
+        rentangTanggal: rentangTgl(kp.hariKumulatif),
+      });
+    }
+  } catch { /* organ praduga gagal → peta waktu tetap hidup, tangga menyusul denyut berikutnya */ }
 
   const narasiArah =
     arahDominan === 'NAIK'

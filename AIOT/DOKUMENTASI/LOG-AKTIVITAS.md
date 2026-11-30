@@ -49,3 +49,4 @@
 - 2026-11-30T02:00:05+00:00 — Denyut otonom: karya baru disinkronkan ke lahan (otomatis, tanpa aba-aba)
 - 2026-11-30T02:32:58+00:00 — Denyut otonom: karya baru disinkronkan ke lahan (otomatis, tanpa aba-aba)
 - 2026-11-30T04:15:33+00:00 — Denyut otonom: karya baru disinkronkan ke lahan (otomatis, tanpa aba-aba)
+- 2026-11-30T04:53:15+00:00 — praduga-v1: OTAK PRADUGA PARABOLIK TANPA PLAFON — lib/elsa/praduga.ts (S1 pemindai leg ≥2x naik&turun 14-hari · S2 tangga scale-free Fibo x2..x144 & x0.5..x0.008 tanpa plafon/lantai · S3 kalibrasi empiris riwayat 200 hari koin sendiri (H3 sampel<3=NULL) · S4 bedah klaim-peta vs realisasi + luka ≥1.5x diukir permanen (H4) · S5 vonis lanjut b1-b4 berdampingan vonis teknis (H5) · S6 gudang db/elsa/praduga.json + BACKUP-OTAK) · API /api/aiot/peta-parabolik?koin= multi-koin · Tab Peta Parabolik · kaki jenisMagnet praduga di Peta Waktu · OTAK_VERSI + Wiki
