@@ -52,7 +52,7 @@ import { catatOtonomi } from './otonomi';
 
 // ---------------- konstanta ujian ----------------
 const DIR_UJIAN = '/home/z/my-project/db/elsa/ujian';
-const SEED = 20261128; // seed basis soal versi ACE (basis lama ACE=20261124 — koin berganti, basis soal lahir baru dari riwayat ACE)
+const SEED = 20261128; // seed basis soal versi ACE (basis lama ELSA=20261124 — koin berganti, basis soal lahir baru dari riwayat ACE)
 const N_SOAL = 100; // "ujian nya itu 100 soal"
 const HOR = 5; // horizon penghakiman: 5 candle nyata setelah hari soal
 const MIN_WIN = 70; // window minimum sebelum hari soal (ema50+mom50 butuh ruang)
@@ -676,32 +676,6 @@ export function adiliMetamorfosis(lulus: number, gagalAkhir: number, rondeNol: n
   return hasil;
 }
 
-// V308 METAMORFOSIS — lulus saja TIDAK CUKUP: ujian yang hidup menuntut
-// pembantaian versi lama. Skor sesi ini diadili dengan sesi sebelumnya:
-// lebih tajam = versi lama mati; sama = ganti kulit (hukuman); lebih buruk =
-// membantai diri sendiri (hukuman lebih berat). Dicatat permanen dan dipotong
-// ke keyakinan hidup oleh arena — bukan pajangan.
-export type Metamorfosis = { at: string; status: 'LAHIR' | 'METAMORFOSIS' | 'GANTI-KULIT' | 'MEMBANTAI-DIRI'; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string };
-export function adiliMetamorfosis(lulus: number, gagalAkhir: number, rondeNol: number): Metamorfosis {
-  const prev = baca<{ at: string; gagalAkhir: number; rondeNol: number }>('metamorfosis.json', { at: '', gagalAkhir: -1, rondeNol: 0 });
-  let status: Metamorfosis['status'];
-  let potongPoin = 0;
-  if (prev.gagalAkhir < 0) status = 'LAHIR';
-  else if (gagalAkhir < prev.gagalAkhir) status = 'METAMORFOSIS';
-  else if (gagalAkhir === prev.gagalAkhir) { status = 'GANTI-KULIT'; potongPoin = 1; }
-  else { status = 'MEMBANTAI-DIRI'; potongPoin = 2; }
-  const vonis = status === 'LAHIR'
-    ? `sesi pertama tercatat: ${lulus}/${lulus + gagalAkhir} lulus, ${gagalAkhir} kesalahan, nol-kesalahan ronde ${rondeNol || 'belum'} — sejarah dimulai; sesi berikutnya DIADILI: lebih tajam atau dibantai`
-    : status === 'METAMORFOSIS'
-      ? `METAMORFOSIS: kesalahan ${prev.gagalAkhir} → ${gagalAkhir} — versi lama resmi MATI. Ini bukan centang hijau: kau melangkahi mayat versi lama yang lebih lemah. Yang dituntut ujian ini bukan lulus, melainkan pembantaian — dan hari ini dia terjadi.`
-      : status === 'GANTI-KULIT'
-        ? `GANTI KULIT: kesalahan ${prev.gagalAkhir} → ${gagalAkhir} (sama persis) — kamu berganti kulit, bukan berubah; di dalam, tulang yang sama masih rapuh. Hukuman: keyakinan hidup −${potongPoin} poin.`
-        : `MEMBANTAI DIRI: kesalahan ${prev.gagalAkhir} → ${gagalAkhir} — kau LEBIH BURUK dari versi lamamu. Inilah kehancuran nyata yang selama ini diformalkan jadi angka merah: keyakinan hidup −${potongPoin} poin sampai bukti baru menunjukkan versi lama kalah.`;
-  const hasil: Metamorfosis = { at: new Date().toISOString(), status, gagalKini: gagalAkhir, gagalPrev: prev.gagalAkhir, rondeNol, potongPoin, vonis };
-  tulis('metamorfosis.json', hasil);
-  return hasil;
-}
-
 export async function jalankanUjian(opts?: { maxRonde?: number; pemicu?: string }): Promise<{ status: UjianElsaData['status']; ronde: Ronde[]; gagal: number; pelajaranJumlah: number; rondeSampaiNol: number; soalJumlah: number }> {
   if (janjiUjian) return janjiUjian; // jantung/panel/pemilik: satu tarikan napas yang sama
   janjiUjian = ujianTarikanTunggal(opts).finally(() => { janjiUjian = null; });
@@ -757,12 +731,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   // V306 UJIAN TEKAN AKTIF — hari kejam dijawab dengan buku kasus disita:
   // di sinilah sistem BISA gagal, hancur, lalu dibangun ulang dari luka sendiri
   jalankanTekan(cs, btcMap, soalSet, pel);
-  // V306 UJIAN TEKAN AKTIF — hari kejam dijawab dengan buku kasus disita:
-  // di sinilah sistem BISA gagal, hancur, lalu dibangun ulang dari luka sendiri
-  jalankanTekan(cs, btcMap, soalSet, pel);
   const lulus = final.filter((h) => h.status === 'LULUS').length;
-  // V308 METAMORFOSIS — sesi ini diadili dengan sesi lalu: lulus saja tak cukup
-  const metamorfosis = adiliMetamorfosis(lulus, gagalAkhir, rondeNol);
   // V308 METAMORFOSIS — sesi ini diadili dengan sesi lalu: lulus saja tak cukup
   const metamorfosis = adiliMetamorfosis(lulus, gagalAkhir, rondeNol);
   const viaDistribusi: Record<string, number> = {};
@@ -817,215 +786,6 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   });
   cacheLoader = null; // hasil baru lahir — loader wajib membaca ulang (tanpa piagam basi)
   return { status, ronde: rondeLog.slice(-12), gagal: gagalAkhir, pelajaranJumlah: pel.length, rondeSampaiNol: rondeNol, soalJumlah: soalSet.length };
-}
-
-
-// ============================================================
-// V305 — UJIAN TEKAN (keluhan pemilik 2026-11-28: "jiwa ujian mati dari
-// dalam: checklist formal yang terlihat lengkap — lulus ujian tapi tetap
-// bodoh di lapangan. Amigdala tak aktif: tak ada takut sehat, tak ada
-// tekanan yang memaksa neuron bekerja ekstra"). Ujian yang SELALU LULUS
-// bukan ujian — kini hasil aslinya dibedah tanpa anestesi:
-//   1) SIAPA YANG MENJAWAB — otak mentah vs buku kasus hari yang sama;
-//      mayoritas dari kasus = ujian yang menghafal jawaban ujiannya sendiri.
-//   2) AUTOPSI REZIM OTAK MENTAH — di rezim apa ia GAGAL riwayatnya.
-//   3) KEKERINGAN — hari volume <30% rerata 24 hari: lulus rate turun?
-//   4) AMIGDALA UJIAN — risiko bodoh HARI INI: bila rezim kini = rezim
-//      lemah tercatat, skor takut menyala — lulus kemarin tak melindungi.
-//   5) SEMPURNA = CURIGA — LULUS_SEMPURNA dengan ≥50% jawaban dari buku
-//      kasus DILABELI curiga, bukan dibungkus piagam.
-// ============================================================
-export type TekanData = {
-  at: string;
-  nTotal: number; nKasus: number; pKasus: number; nOtak: number;
-  perRezimOtak: { rezim: string; n: number; lulus: number; rate: number }[];
-  keringSemua: { n: number; lulus: number };
-  keringOtak: { n: number; lulus: number };
-  rezimKini: string;
-  amigdalaSkor: number;
-  amigdalaSebab: string;
-  sempurnaCuriga: boolean;
-  aktif: TekanAktif | null; // V306 — ujian tekan AKTIF: buku kasus disita, bisa gagal, hancur→bangun ulang
-  vonis: string;
-};
-
-// ============================================================
-// V306 — UJIAN TEKAN AKTIF (keluhan pemilik 2026-11-28, resend: "harus
-// merobek, menekan, memaksa sistem hancur dulu baru dibangun ulang").
-// V305 melapor; V306 menyakiti. Hari-hari paling kejam dijawab dengan
-// BUKU KASUS DISITA — di medan ini ujian BISA gagal, dan gagalnya
-// berharga: sinaps melemah, pelajaran ditempa, ledger hancur dibuka.
-// ============================================================
-export type TekanAktif = {
-  at: string; nHostil: number; lulus: number; gagal: number; rate: number;
-  hancur: boolean; hancurKe: number; dibangunDari: number;
-  contohGagal: { hari: string; keputusan: string; hasilSim: string; netPct: number }[];
-  vonis: string;
-  riwayat: { at: string; rate: number; hancur: boolean }[];
-};
-function jalankanTekan(cs: Cand[], btcMap: Map<string, Candle>, soalSet: Soal[], pel: Pelajaran[]): TekanAktif {
-  const hostil: Soal[] = [];
-  for (const s of soalSet) {
-    const idx = s.idx;
-    if (idx === undefined || idx >= cs.length || idx < 24) continue;
-    const w = cs.slice(idx - 24, idx);
-    const m = w.length ? w.reduce((a, c) => a + c.v, 0) / w.length : 0;
-    const kering = m > 0 && cs[idx].v < 0.3 * m;
-    const mom = cs[idx].c / Math.max(cs[idx - 21].c, 1e-12) - 1;
-    if (kering || Math.abs(mom) >= 0.06) hostil.push(s);
-    if (hostil.length >= 30) break;
-  }
-  if (hostil.length < 6) {
-    const kosong: TekanAktif = { at: new Date().toISOString(), nHostil: hostil.length, lulus: 0, gagal: 0, rate: 0, hancur: false, hancurKe: 0, dibangunDari: 0, contohGagal: [], vonis: `UJIAN TEKAN AKTIF menunggu medan: hanya ${hostil.length} hari hostil (kekeringan/momen ≥6%) di riwayat — belum cukup kejam untuk menghajar; hari hostil berikutnya dipakai otomatis`, riwayat: [] };
-    tulis('tekan.json', kosong);
-    return kosong;
-  }
-  const pelTanpaKasus = pel.filter((p) => p.fpVersi !== 4); // BUKU KASUS DISITA — jawab murni otak + konteks
-  const hasil = hostil.map((s) => evaluasiSoal(cs, btcMap, s, pelTanpaKasus));
-  const lulus = hasil.filter((h) => h.status === 'LULUS').length;
-  const gagalH = hasil.filter((h) => h.status === 'GAGAL');
-  const rate = Math.round((lulus / hasil.length) * 100);
-  // HANCUR DULU — tiap luka ditempa jadi pelajaran: bahan bangun ulang
-  let baru = 0;
-  for (const g of gagalH) {
-    const soal = hostil.find((s) => s.id === g.id)!;
-    if (tempaPelajaran(pel, cs, btcMap, soal, g)) baru++;
-  }
-  if (baru > 0) tulis('pelajaran.json', { at: new Date().toISOString(), jumlah: pel.length, pelajaran: pel });
-  const led = baca<TekanAktif>('tekan.json', { at: '', nHostil: 0, lulus: 0, gagal: 0, rate: 0, hancur: false, hancurKe: 0, dibangunDari: 0, contohGagal: [], vonis: '', riwayat: [] });
-  const hancur = rate < 50;
-  const hancurKe = (led.hancurKe ?? 0) + (hancur ? 1 : 0);
-  const contohGagal = gagalH.slice(0, 5).map((h) => ({ hari: h.hari, keputusan: h.keputusan, hasilSim: h.hasilSim, netPct: h.netPct }));
-  const vonis = hancur
-    ? `SISTEM HANCUR DI TEKAN (ke-${hancurKe}): tanpa buku kasus, di ${hasil.length} hari paling kejam (aliran kering / momen ≥6%) lulus ${lulus}/${hasil.length} (${rate}%) — piagam 100/100 di buku ramah adalah omongan buku, bukan otak. Kini DIBANGUN ULANG: ${baru} pelajaran baru ditempa dari luka ini, sinaps gagal melemah, dan sesi berikutnya diuji lagi di medan yang sama — hancur-berulang dicatat, bukan disembunyikan.`
-    : `TEKAN DILALUI (bukan dihafal): tanpa buku kasus, di ${hasil.length} hari kejam lulus ${lulus}/${hasil.length} (${rate}%)${gagalH.length ? ` — ${gagalH.length} luka ditempa jadi ${baru} pelajaran baru (bangun ulang berjalan)` : ''}${rate < 80 ? ' — di bawah 80% di medan ekstrem: sistem masih bodoh di lapangan; jangan berbangga lebih dulu' : ''}.`;
-  const data: TekanAktif = {
-    at: new Date().toISOString(), nHostil: hasil.length, lulus, gagal: gagalH.length, rate,
-    hancur, hancurKe, dibangunDari: baru, contohGagal, vonis,
-    riwayat: [...(led.riwayat ?? []), { at: new Date().toISOString(), rate, hancur }].slice(-40),
-  };
-  tulis('tekan.json', data);
-  catatOtonomi({ mesin: 'UJIAN-TEKAN', pemicu: 'jantung ujian', mandiri: true, hasil: `${lulus}/${hasil.length} (${rate}%)${hancur ? ' — HANCUR' : ''}`, bukti: `buku kasus disita · hari hostil kekeringan/momen ≥6% · bangun ulang +${baru} pelajaran` });
-  return data;
-}
-
-
-// ============================================================
-// V306 — UJIAN TEKAN AKTIF (keluhan pemilik 2026-11-28, resend: "harus
-// merobek, menekan, memaksa sistem hancur dulu baru dibangun ulang").
-// V305 melapor; V306 menyakiti. Hari-hari paling kejam dijawab dengan
-// BUKU KASUS DISITA — di medan ini ujian BISA gagal, dan gagalnya
-// berharga: sinaps melemah, pelajaran ditempa, ledger hancur dibuka.
-// ============================================================
-export type TekanAktif = {
-  at: string; nHostil: number; lulus: number; gagal: number; rate: number;
-  hancur: boolean; hancurKe: number; dibangunDari: number;
-  contohGagal: { hari: string; keputusan: string; hasilSim: string; netPct: number }[];
-  vonis: string;
-  riwayat: { at: string; rate: number; hancur: boolean }[];
-};
-function jalankanTekan(cs: Cand[], btcMap: Map<string, Candle>, soalSet: Soal[], pel: Pelajaran[]): TekanAktif {
-  const hostil: Soal[] = [];
-  for (const s of soalSet) {
-    const idx = s.idx;
-    if (idx === undefined || idx >= cs.length || idx < 24) continue;
-    const w = cs.slice(idx - 24, idx);
-    const m = w.length ? w.reduce((a, c) => a + c.v, 0) / w.length : 0;
-    const kering = m > 0 && cs[idx].v < 0.3 * m;
-    const mom = cs[idx].c / Math.max(cs[idx - 21].c, 1e-12) - 1;
-    if (kering || Math.abs(mom) >= 0.06) hostil.push(s);
-    if (hostil.length >= 30) break;
-  }
-  if (hostil.length < 6) {
-    const kosong: TekanAktif = { at: new Date().toISOString(), nHostil: hostil.length, lulus: 0, gagal: 0, rate: 0, hancur: false, hancurKe: 0, dibangunDari: 0, contohGagal: [], vonis: `UJIAN TEKAN AKTIF menunggu medan: hanya ${hostil.length} hari hostil (kekeringan/momen ≥6%) di riwayat — belum cukup kejam untuk menghajar; hari hostil berikutnya dipakai otomatis`, riwayat: [] };
-    tulis('tekan.json', kosong);
-    return kosong;
-  }
-  const pelTanpaKasus = pel.filter((p) => p.fpVersi !== 4); // BUKU KASUS DISITA — jawab murni otak + konteks
-  const hasil = hostil.map((s) => evaluasiSoal(cs, btcMap, s, pelTanpaKasus));
-  const lulus = hasil.filter((h) => h.status === 'LULUS').length;
-  const gagalH = hasil.filter((h) => h.status === 'GAGAL');
-  const rate = Math.round((lulus / hasil.length) * 100);
-  // HANCUR DULU — tiap luka ditempa jadi pelajaran: bahan bangun ulang
-  let baru = 0;
-  for (const g of gagalH) {
-    const soal = hostil.find((s) => s.id === g.id)!;
-    if (tempaPelajaran(pel, cs, btcMap, soal, g)) baru++;
-  }
-  if (baru > 0) tulis('pelajaran.json', { at: new Date().toISOString(), jumlah: pel.length, pelajaran: pel });
-  const led = baca<TekanAktif>('tekan.json', { at: '', nHostil: 0, lulus: 0, gagal: 0, rate: 0, hancur: false, hancurKe: 0, dibangunDari: 0, contohGagal: [], vonis: '', riwayat: [] });
-  const hancur = rate < 50;
-  const hancurKe = (led.hancurKe ?? 0) + (hancur ? 1 : 0);
-  const contohGagal = gagalH.slice(0, 5).map((h) => ({ hari: h.hari, keputusan: h.keputusan, hasilSim: h.hasilSim, netPct: h.netPct }));
-  const vonis = hancur
-    ? `SISTEM HANCUR DI TEKAN (ke-${hancurKe}): tanpa buku kasus, di ${hasil.length} hari paling kejam (aliran kering / momen ≥6%) lulus ${lulus}/${hasil.length} (${rate}%) — piagam 100/100 di buku ramah adalah omongan buku, bukan otak. Kini DIBANGUN ULANG: ${baru} pelajaran baru ditempa dari luka ini, sinaps gagal melemah, dan sesi berikutnya diuji lagi di medan yang sama — hancur-berulang dicatat, bukan disembunyikan.`
-    : `TEKAN DILALUI (bukan dihafal): tanpa buku kasus, di ${hasil.length} hari kejam lulus ${lulus}/${hasil.length} (${rate}%)${gagalH.length ? ` — ${gagalH.length} luka ditempa jadi ${baru} pelajaran baru (bangun ulang berjalan)` : ''}${rate < 80 ? ' — di bawah 80% di medan ekstrem: sistem masih bodoh di lapangan; jangan berbangga lebih dulu' : ''}.`;
-  const data: TekanAktif = {
-    at: new Date().toISOString(), nHostil: hasil.length, lulus, gagal: gagalH.length, rate,
-    hancur, hancurKe, dibangunDari: baru, contohGagal, vonis,
-    riwayat: [...(led.riwayat ?? []), { at: new Date().toISOString(), rate, hancur }].slice(-40),
-  };
-  tulis('tekan.json', data);
-  catatOtonomi({ mesin: 'UJIAN-TEKAN', pemicu: 'jantung ujian', mandiri: true, hasil: `${lulus}/${hasil.length} (${rate}%)${hancur ? ' — HANCUR' : ''}`, bukti: `buku kasus disita · hari hostil kekeringan/momen ≥6% · bangun ulang +${baru} pelajaran` });
-  return data;
-}
-
-function hitungTekan(): TekanData {
-  const at = new Date().toISOString();
-  const simpan = baca<{ hasil?: HasilSoal[]; status?: string } | null>('hasil_terakhir.json', null);
-  const hh = simpan?.hasil ?? [];
-  const soalSet = baca<{ soal?: Soal[] } | null>('soal_set.json', null)?.soal ?? [];
-  if (!hh.length) {
-    return { at, nTotal: 0, nKasus: 0, pKasus: 0, nOtak: 0, perRezimOtak: [], keringSemua: { n: 0, lulus: 0 }, keringOtak: { n: 0, lulus: 0 }, rezimKini: '—', amigdalaSkor: 0, amigdalaSebab: 'belum ada bukti', sempurnaCuriga: false, aktif: baca<TekanAktif | null>('tekan.json', null), vonis: 'ujian belum pernah ditarik — pengadilan siap, bukti belum; ujian yang belum pernah membuatmu takut belum pernah mengajarimu' };
-  }
-  const nTotal = hh.length;
-  const nKasus = hh.filter((h) => h.sumber === 'KASUS').length;
-  const otak = hh.filter((h) => h.sumber === 'OTAK');
-  const nOtak = otak.length;
-  const pKasus = Math.round((nKasus / nTotal) * 100);
-  const rz = new Map<string, { n: number; lulus: number }>();
-  for (const h of otak) { const k = h.otakRezim || '?'; const e = rz.get(k) ?? { n: 0, lulus: 0 }; e.n += 1; if (h.status === 'LULUS') e.lulus += 1; rz.set(k, e); }
-  const perRezimOtak = [...rz.entries()].map(([rezim, e]) => ({ rezim, n: e.n, lulus: e.lulus, rate: Math.round((e.lulus / Math.max(e.n, 1)) * 100) }));
-  let cs: Cand[] = [];
-  try { cs = bacaRiwayat(); } catch { /* tanpa candle — autopsi rezim kini dilewati */ }
-  const idxById = new Map(soalSet.map((s) => [s.id, s.idx]));
-  const keringSemua = { n: 0, lulus: 0 };
-  const keringOtak = { n: 0, lulus: 0 };
-  for (const h of hh) {
-    const idx = idxById.get(h.id);
-    if (idx === undefined || idx >= cs.length) continue;
-    const w = cs.slice(Math.max(0, idx - 24), idx);
-    const m = w.length ? w.reduce((a, c) => a + c.v, 0) / w.length : 0;
-    if (m > 0 && cs[idx].v < 0.3 * m) {
-      keringSemua.n += 1;
-      if (h.status === 'LULUS') keringSemua.lulus += 1;
-      if (h.sumber === 'OTAK') { keringOtak.n += 1; if (h.status === 'LULUS') keringOtak.lulus += 1; }
-    }
-  }
-  const n2 = cs.length;
-  let rezimKini = '—';
-  let amigdalaSkor = 30;
-  let amigdalaSebab = 'rezim hari ini belum terbaca dari candle — risiko dasar tetap: riwayat bukan kekebalan';
-  if (n2 >= 24) {
-    const c2 = cs[n2 - 1];
-    const mom20 = c2.c / Math.max(cs[n2 - 21].c, 1e-12) - 1;
-    const atrKini = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => { const q = cs[n2 - 1 - k]; return (q.h - q.l) / Math.max(q.c, 1e-9); });
-    const atrKiniM = atrKini.reduce((a, v) => a + v, 0) / atrKini.length;
-    const sampel: number[] = [];
-    for (let k = 24; k < n2; k += 8) { const q = cs[k]; sampel.push((q.h - q.l) / Math.max(q.c, 1e-9)); }
-    const srt = [...sampel].sort((a, b) => a - b);
-    const med = srt.length ? srt[Math.floor((srt.length - 1) / 2)] : atrKiniM;
-    rezimKini = `${mom20 >= 0.01 ? 'TREND_NAIK' : mom20 <= -0.01 ? 'TREND_TURUN' : 'DATAR'}|${atrKiniM >= med * 1.5 ? 'VOL_TINGGI' : 'VOL_RENDAH'}`;
-    const lemah = perRezimOtak.filter((e) => e.n >= 2 && e.rate < 60);
-    const cocok = lemah.find((e) => e.rezim === rezimKini);
-    if (cocok) { amigdalaSkor = 100 - cocok.rate; amigdalaSebab = `rezim hari ini = rezim di mana otak mentah GAGAL riwayatnya (${cocok.lulus}/${cocok.n} lulus) — di sinilah lulus sempurna kemarin tidak melindungi`; }
-    else if (Math.abs(mom20) >= 0.04) { amigdalaSkor = 55; amigdalaSebab = `harga bergerak ${(Math.abs(mom20) * 100).toFixed(1)}% dalam 20 hari — medan ekstrem; ujian riwayat tidak menjamin hari ini`; }
-  }
-  const sempurnaCuriga = simpan?.status === 'LULUS_SEMPURNA' && pKasus >= 50;
-  const vonis = sempurnaCuriga
-    ? `LULUS SEMPURNA = CURIGA TERUKUR: ${nKasus}/${nTotal} jawaban (${pKasus}%) bukan dari otak, tapi dari BUKU KASUS hari yang sama — ujian yang menghafal jawaban ujiannya sendiri. Otak mentah hanya diuji ${nOtak} soal; saat aliran kering lulus ${keringOtak.lulus}/${keringOtak.n}. AMIGDALA UJIAN ${amigdalaSkor}/100: ${amigdalaSebab}. Piagam kemarin tidak menandingi luka besok — di lapangan yang menghakimi.`
-    : `UJIAN TEKAN: otak mentah ${nOtak}/${nTotal} soal (sisanya ${pKasus}% buku kasus hari sama); aliran kering lulus ${keringSemua.lulus}/${keringSemua.n}, otak mentah di kering ${keringOtak.lulus}/${keringOtak.n}. AMIGDALA UJIAN ${amigdalaSkor}/100 (${amigdalaSebab}) — ujian yang tak pernah membuatmu takut tidak pernah mengajarimu apa pun.`;
-  return { at, nTotal, nKasus, pKasus, nOtak, perRezimOtak, keringSemua, keringOtak, rezimKini, amigdalaSkor, amigdalaSebab, sempurnaCuriga, aktif: baca<TekanAktif | null>('tekan.json', null), vonis };
 }
 
 

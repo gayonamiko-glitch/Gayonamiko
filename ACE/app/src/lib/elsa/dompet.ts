@@ -248,7 +248,7 @@ const memBuku = new Map<string, Buku>();
 async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
   const hit = memBuku.get(venue);
   if (hit && Date.now() - hit.at < 20_000) return hit;
-  // Port ACE→ACE: Bybit spot tidak mendaftar ACEUSDT (uji API 10001) —
+  // Port ELSA→ACE: Bybit spot tidak mendaftar ACEUSDT (uji API 10001) —
   // eksekusi dompet memakai buku perp linear ACE (venue ACE yang hidup) untuk
   // kedua venue; slippage per tingkat & logika eksekusi tetap identik.
   const url =
@@ -737,7 +737,7 @@ async function adopsiRencanaAktif(): Promise<void> {
     await dompetBuka({
       hari: aktif.hari, arah: aktif.arah,
       entry: aktif.rencana.entry, target: aktif.rencana.target, stop: aktif.rencana.stop, ambisius: aktif.rencana.highAmbisius,
-      keyakinan: aktif.keyakinan, rezim: aktif.rezim, komposit, ukuran: aktif.ukuran, ukuran: aktif.ukuran, ukuran: aktif.ukuran,
+      keyakinan: aktif.keyakinan, rezim: aktif.rezim, komposit, ukuran: aktif.ukuran, ukuran: aktif.ukuran,
       serangan: [], buktiKunci: [],
       hash: aktif.hash, nomor: aktif.kunci.nomor,
       adopsi: true,
