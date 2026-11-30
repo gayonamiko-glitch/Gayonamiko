@@ -19,8 +19,8 @@
     "Laporan ke pemilik hanya setelah SEMUA 9 tugas tuntas.",
     "Setiap tugas tuntas = 1 baris RIWAYAT + 1 push backup INIT/ (amanah token gayonamiko)."
   ],
-  "tugas_selesai": [1, 2, 3, 4, 5],
-  "tugas_aktif": 6,
+  "tugas_selesai": [1, 2, 3, 4, 5, 6],
+  "tugas_aktif": 7,
   "status": "BERJALAN",
   "catatan_per_tugas": [
     {
@@ -57,6 +57,13 @@
       "isi": "GitHub hanyalah gudang salinan (penempaan terjadi di otak server) + cron jangan berjam-jam — limit platform direcah kodenya + pasar wajib ditelaah dieksekusi setiap waktu + target 100 juta dolar",
       "waktu_selesai": "2026-11-30",
       "bukti": "limit 3 eksekusi/hari per job direcah: 2 jalur cron baru — FUTAKA Telaah Pasar 556577 (02:30/10:30/18:30 WIB: studi koin tunggal dari data nyata + antrian) & FUTAKA Denyut Kilat 556576 (04/12/20 WIB: jaga detak mesin + PnL dompet) → total 8 jalur, celah maks ±2 jam + mesin per menit; hukum GUDANG + CRON-TAK-BERJAM-JAM tertanam di LAMPIRAN FUTAKA WASIAT"
+    },
+    {
+      "tugas": 6,
+      "url": "https://wuhusin.blogspot.com/2026/11/futaka-6.html",
+      "isi": "PERINTAH PETA PARABOLIK (praduga-v1): tangga scale-free Fibonacci tanpa plafon/lantai untuk leg ≥2x, peluang HANYA dari riwayat koin sendiri (sampel<3 = NULL jujur), meleset ≥1.5x diukir permanen, vonis ganda, TAB 'Peta Parabolik' — diterapkan pada koin tunggal INITUSDT (EVAA hanya contoh pemicu)",
+      "waktu_selesai": "2026-11-30",
+      "bukti": "otak: src/lib/init/praduga.ts (deteksi leg pivot harian, tangga H1, kalibrasi H3, bedah kejadian H4 → luka.json, vonis H5, ETA decay 0.72); API /api/init/praduga; TAB 'Peta Parabolik' di UI; scripts/praduga-simpan ditempa mesin buru tiap 15 menit (klaim.jsonl untuk H4); bukti hidup: 4 leg nyata (NAIK ×2.27 10-23→10-28 0.11279→0.256 · TURUN ×2.19 · NAIK ×2.67 · TURUN ×3.59 11-10→11-17 0.31204→0.08699), kalibrasi 4 sampel cukup (TURUN×0.382=50%), eslint bersih, API 200"
     }
   ]
 }

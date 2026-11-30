@@ -1,0 +1,83 @@
+{
+  "koin": "INITUSDT",
+  "dibuat": "2026-11-30T16:37:18.710Z",
+  "sumber": "candle harian nyata koin ini (Bybit v5, ≤200 hari) — praduga-v1 futaka-6",
+  "candle": 200,
+  "hargaKini": 0.09546,
+  "legs": [
+    {
+      "arah": "NAIK",
+      "mulaiTanggal": "2026-10-23",
+      "mulaiHarga": 0.11279,
+      "ekstrimTanggal": "2026-10-28",
+      "ekstrimHarga": 0.256,
+      "faktor": 2.2697047610603778,
+      "hidup": false
+    },
+    {
+      "arah": "TURUN",
+      "mulaiTanggal": "2026-10-28",
+      "mulaiHarga": 0.256,
+      "ekstrimTanggal": "2026-11-08",
+      "ekstrimHarga": 0.11708,
+      "faktor": 2.186539118551418,
+      "hidup": false
+    },
+    {
+      "arah": "NAIK",
+      "mulaiTanggal": "2026-11-08",
+      "mulaiHarga": 0.11708,
+      "ekstrimTanggal": "2026-11-10",
+      "ekstrimHarga": 0.31204,
+      "faktor": 2.665186197471814,
+      "hidup": false
+    },
+    {
+      "arah": "TURUN",
+      "mulaiTanggal": "2026-11-10",
+      "mulaiHarga": 0.31204,
+      "ekstrimTanggal": "2026-11-17",
+      "ekstrimHarga": 0.08699,
+      "faktor": 3.587078974594781,
+      "hidup": false
+    }
+  ],
+  "legHidup": null,
+  "retracementPct": null,
+  "momentum7dPct": 11.43,
+  "tangga": [],
+  "kalibrasi": {
+    "sampel": 4,
+    "cukup": true,
+    "peluangRung": {
+      "NAIK×2": 1,
+      "NAIK×3": 0,
+      "NAIK×5": 0,
+      "NAIK×8": 0,
+      "NAIK×13": 0,
+      "NAIK×21": 0,
+      "NAIK×34": 0,
+      "TURUN×0.5": 1,
+      "TURUN×0.382": 0.5,
+      "TURUN×0.236": 0,
+      "TURUN×0.146": 0
+    },
+    "hitRateEkstensi": {
+      "NAIK×1.272": 0,
+      "NAIK×1.618": 0,
+      "NAIK×2.618": 0,
+      "TURUN×0.5": 0,
+      "TURUN×0.382": 0,
+      "TURUN×0.236": 0,
+      "TURUN×0.146": 0
+    },
+    "dasarHariKe2x": 6,
+    "catatan": "dikalibrasi dari 4 leg historis koin ini sendiri (naik 2, turun 2) — peluang dari bucket riwayat koin, bukan koin lain"
+  },
+  "vonis": {
+    "parabola": "BOCAH_DUA_SISI",
+    "dasan": "tidak sedang berada dalam leg ≥2x — tangga akan lahir otomatis begitu leg baru terbentuk (H1)",
+    "teknis": "bacaan teknis jangka pendek: harga 0.09546 · momentum 7d 11.43% · retracement leg — — vonis ini boleh berbeda dari vonis parabola (H5), keduanya tampil bersama"
+  },
+  "luka": []
+}
