@@ -165,7 +165,40 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
   };
 
   // ============================================================
-  // 2) BAHAN BUKTI DOMPET — posisi awal vs telat
+  // 2) KACAMATA PASAR LANGSUNG — tape & dinding orderbook (BUKTI live)
+  //    (dihitung dini: fase 3 skema butuh tekan taker terkini)
+  // ============================================================
+  const k: Kacamata = {
+    nPrint: m.tape.length, rentangMenit: 0,
+    beliUsd: 0, jualUsd: 0, imbansPct: 0, tekanKini: 'SEIMBANG',
+    printTerbesar: null, daunTerakhir: [], dindingBid: [], dindingAsk: [], nTerkikis: 0,
+    teks: '',
+  };
+  {
+    const tape = [...m.tape].sort((a, b) => b.t - a.t);
+    if (tape.length) {
+      const rentangMs = tape[0].t - tape[tape.length - 1].t;
+      k.rentangMenit = Math.max(0, Math.round(rentangMs / 60000));
+      for (const p of tape) {
+        if (p.sisi === 'TAKER_BELI') k.beliUsd += p.usd;
+        else if (p.sisi === 'TAKER_JUAL') k.jualUsd += p.usd;
+      }
+      const total = k.beliUsd + k.jualUsd;
+      k.imbansPct = total > 0 ? ((k.beliUsd - k.jualUsd) / total) * 100 : 0;
+      k.tekanKini = k.imbansPct > 12 ? 'BELI_DOMINAN' : k.imbansPct < -12 ? 'JUAL_DOMINAN' : 'SEIMBANG';
+      k.printTerbesar = [...tape].sort((a, b) => b.usd - a.usd)[0] ?? null;
+      k.daunTerakhir = tape.slice(0, 12);
+    }
+    k.dindingBid = m.dinding.filter((d) => d.sisi === 'BID').sort((a, b) => b.usd - a.usd).slice(0, 6);
+    k.dindingAsk = m.dinding.filter((d) => d.sisi === 'ASK').sort((a, b) => b.usd - a.usd).slice(0, 6);
+    k.nTerkikis = m.dinding.filter((d) => d.terkikis).length;
+    k.teks = tape.length
+      ? `${k.nPrint} cetakan dalam ${k.rentangMenit} menit · taker beli $${Math.round(k.beliUsd).toLocaleString('en-US')} vs taker jual $${Math.round(k.jualUsd).toLocaleString('en-US')} → tekan ${k.tekanKini.replace('_', ' ')} (imbalance ${k.imbansPct > 0 ? '+' : ''}${k.imbansPct.toFixed(0)}%) · ${k.nTerkikis} dinding terkikis — dinding yang terkikis = posisi besar yang sudah lewat.`
+      : 'tape kosong — kacamata pasar menunggu cetakan pertama; tidak ada karangan.';
+  }
+
+  // ============================================================
+  // 3) BAHAN BUKTI DOMPET — posisi awal vs telat
   // ============================================================
   const h = hargaKini ?? 0;
   const denganAvg = m.wallets.filter((w) => w.avgBuy != null && w.avgBuy > 0 && w.holding > 0);
@@ -282,7 +315,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
       status: 'SEDANG',
       bukti: [
         { label: 'dompet berbiaya dekat harga kini (±15%) — pembeli telat', nilai: telatStuck.length ? `${telatStuck.length} dompet · ${(holdingTelat / 1e6).toFixed(1)} jt ELSA` : '0 dompet tergali', dasar: 'BUKTI' },
-        { label: 'tekan taker saat ini (kacamata pasar)', nilai: `beli $${Math.round(0)} · lihat kartu KACAMATA di bawah`, dasar: 'BUKTI' },
+        { label: 'tekan taker saat ini (kacamata pasar)', nilai: k.nPrint ? `taker beli $${Math.round(k.beliUsd).toLocaleString('en-US')} vs jual $${Math.round(k.jualUsd).toLocaleString('en-US')} → ${k.tekanKini.replace('_', ' ')}` : 'tape belum berdetak', dasar: 'BUKTI' },
         { label: 'kejutan pump 7 hari terakhir', nilai: `${kejutan7hari} kejutan — iklan gratis yang menarik FOMO`, dasar: 'BUKTI' },
       ],
     },
@@ -391,7 +424,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
       keunggulan: 'duduk di harga terendah sebelum listing; biaya modal nol-ish (alokasi proyek)',
       modal: `${pctV.toFixed(1)}% + ${pctTre.toFixed(1)}% supply terkunci — modal = alokasi internal, bukan beli pasar`,
       aksesData: 'TAHU SEMUA TENTANG DIRINYA: jadwal buka, rencana treasury, komunikasi market maker',
-      kapanLepas: 'jadwal vesting terjadwal + saat premium premium sehat (harga kini vs cost basis terbobot) — keluar dominan terlihat on-chain',
+      kapanLepas: 'jadwal vesting terjadwal + saat premium sehat (harga kini vs cost basis terbobot) — keluar dominan terlihat on-chain',
       dasar: 'BUKTI',
     },
     {
@@ -429,41 +462,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
   ];
 
   // ============================================================
-  // 8) KACAMATA PASAR LANGSUNG — tape & dinding orderbook (BUKTI live)
-  // ============================================================
-  const k: Kacamata = {
-    nPrint: m.tape.length, rentangMenit: 0,
-    beliUsd: 0, jualUsd: 0, imbansPct: 0, tekanKini: 'SEIMBANG',
-    printTerbesar: null, daunTerakhir: [], dindingBid: [], dindingAsk: [], nTerkikis: 0,
-    teks: '',
-  };
-  {
-    const tape = [...m.tape].sort((a, b) => b.t - a.t);
-    if (tape.length) {
-      const rentangMs = tape[0].t - tape[tape.length - 1].t;
-      k.rentangMenit = Math.max(0, Math.round(rentangMs / 60000));
-      for (const p of tape) {
-        if (p.sisi === 'TAKER_BELI') k.beliUsd += p.usd;
-        else if (p.sisi === 'TAKER_JUAL') k.jualUsd += p.usd;
-      }
-      const total = k.beliUsd + k.jualUsd;
-      k.imbansPct = total > 0 ? ((k.beliUsd - k.jualUsd) / total) * 100 : 0;
-      k.tekanKini = k.imbansPct > 12 ? 'BELI_DOMINAN' : k.imbansPct < -12 ? 'JUAL_DOMINAN' : 'SEIMBANG';
-      k.printTerbesar = [...tape].sort((a, b) => b.usd - a.usd)[0] ?? null;
-      k.daunTerakhir = tape.slice(0, 12);
-    }
-    const bid = m.dinding.filter((d) => d.sisi === 'BID').sort((a, b) => b.usd - a.usd).slice(0, 6);
-    const ask = m.dinding.filter((d) => d.sisi === 'ASK').sort((a, b) => b.usd - a.usd).slice(0, 6);
-    k.dindingBid = bid;
-    k.dindingAsk = ask;
-    k.nTerkikis = m.dinding.filter((d) => d.terkikis).length;
-    k.teks = tape.length
-      ? `${k.nPrint} cetakan dalam ${k.rentangMenit} menit · taker beli $${Math.round(k.beliUsd).toLocaleString('en-US')} vs taker jual $${Math.round(k.jualUsd).toLocaleString('en-US')} → tekan ${k.tekanKini.replace('_', ' ')} (imbalance ${k.imbansPct > 0 ? '+' : ''}${k.imbansPct.toFixed(0)}%) · ${k.nTerkikis} dinding terkikis — dinding yang terkikis = posisi besar yang sudah lewat.`
-      : 'tape kosong — kacamata pasar menunggu cetakan pertama; tidak ada karangan.';
-  }
-
-  // ============================================================
-  // 9) ASIMETRI — 4 akar "konspirasi jahat" pasar, dibawa bukti ELSA
+  // 8) ASIMETRI — 4 akar "konspirasi jahat" pasar, dibawa bukti ELSA
   // ============================================================
   const asimetri: { kunci: string; nama: string; buktiElsa: string; dasar: 'BUKTI' | 'ASUMSI' }[] = [
     {
@@ -493,7 +492,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
   ];
 
   // ============================================================
-  // 10) SKOR TEATER + VONIS PUZZLE PASAR
+  // 9) SKOR TEATER + VONIS PUZZLE PASAR
   // ============================================================
   const volSpike24 = volMed30h > 0 && candles.length >= 24
     ? candles.slice(-24).reduce((s, c) => s + c.v, 0) / 24 / volMed30h

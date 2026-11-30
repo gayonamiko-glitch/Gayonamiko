@@ -13,6 +13,7 @@ import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
+import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import { Gerbang } from '@/components/elsa/gerbang';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
@@ -191,6 +192,7 @@ const TABS = [
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'praduga', label: 'Peta Parabolik' },
   { id: 'dompethold', label: 'Dompet Hold Token' },
+  { id: 'wallstreet', label: 'WALLSTREET' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1214,6 +1216,9 @@ function AplikasiUtama() {
 
               {/* ============ TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) ============ */}
               {tab === 'dompethold' && <TabDompetHold />}
+
+              {/* ============ TAB: WALLSTREET (wallstreet-v1, hukum 30) ============ */}
+              {tab === 'wallstreet' && <TabWallstreet />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
