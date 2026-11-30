@@ -5,8 +5,8 @@
 import json, time, os, urllib.request, urllib.error, datetime, hashlib
 
 LOGJ = '/home/z/my-project/scripts/berburu.jsonl'
-ELSA = 'http://localhost:3000/api'
-KLIN = 'https://fapi.binance.com/fapi/v1/klines?symbol=SSVUSDT&interval=1m&limit=2'
+ELSA = 'http://localhost:3000/api/elsa'
+KLIN = 'https://api.bybit.com/v5/market/kline?category=linear&symbol=SSVUSDT&interval=1&limit=2'  # sumber terbukti porting_data
 
 def http(url, timeout=15):
     """Fetch JSON; 409/429 dicatat + hormati Retry-After, lanjut berburu (futaka-2 #5)."""
@@ -52,8 +52,12 @@ def cari(d, kata, jalur='', hasil=None, dalam=0):
 
 def main():
     k = http(KLIN)
-    harga = float(k[-1][4]) if k and isinstance(k, list) and len(k[-1]) > 4 else None
-    elsa = http(ELSA)
+    harga = None
+    try:
+        harga = float(k['result']['list'][0][4]) if k else None
+    except Exception:
+        pass
+    elsa = http(ELSA, timeout=40)
     if not isinstance(elsa, dict):
         jurnal({'ts': now(), 'kejadian': 'otak tak terbaca — watchdog akan menangani', 'harga': harga})
         return
@@ -74,7 +78,7 @@ def main():
     })
     # inisiatif tanpa diminta: bangunkan organ nadi + briefing tiap siklus
     for organ in ('nadi', 'briefing'):
-        r = http(f'{ELSA}/elsa/{organ}', timeout=25)
+        r = http(f'{ELSA}/{organ}', timeout=25)
         if r is None:
             jurnal({'ts': now(), 'kejadian': f'{organ} tak merespons'})
 
