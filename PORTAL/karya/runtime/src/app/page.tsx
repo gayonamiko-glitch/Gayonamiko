@@ -2389,6 +2389,77 @@ function TabIgnisi({ ign, kasus, rekonsiliasi }: { ign: IgnisiData; kasus: Kasus
         </div>
       </Kartu>
 
+      {/* ==== NEURON RADAR (ignisi-v2) — radar yang INGAT, DIADILI, dan BELAJAR ==== */}
+      {ign.neuron && (() => {
+        const n = ign.neuron;
+        const totD = n.lapisan.reduce((s, x) => s + x.nDitepati, 0);
+        const totG = n.lapisan.reduce((s, x) => s + x.nGagal, 0);
+        const totM = n.lapisan.reduce((s, x) => s + x.nMelewat, 0);
+        const totMenyala = n.lapisan.reduce((s, x) => s + x.nMenyala, 0);
+        const dasarG = totD + totG;
+        const akG = dasarG >= 5 ? Math.round((totD / dasarG) * 100) : null;
+        const hasilTone = (h: string): 'hijau' | 'merah' | 'netral' => (h === 'DITEPATI' ? 'hijau' : h === 'GAGAL' ? 'merah' : 'netral');
+        const akTone = (ak: number | null): 'hijau' | 'merah' | 'amber' | 'netral' => (ak === null ? 'netral' : ak >= 65 ? 'hijau' : ak >= 45 ? 'amber' : 'merah');
+        return (
+          <Kartu>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-violet-300">neuron radar — setiap lapisan DIADILI harga nyata 60 menit kemudian; malnutrisi diobati: radar kini PUNYA INGATAN</JudulKecil>
+              <Badge tone="ungu">{totMenyala} panggilan tercatat</Badge>
+              <Badge tone="netral">{totD} ditepati · {totG} dibantah · {totM} melewat</Badge>
+              {akG !== null && <Badge tone={akG >= 55 ? 'hijau' : akG >= 40 ? 'amber' : 'merah'}>akurasi radar {akG}% ({totD}W/{totG}L)</Badge>}
+              {n.tunggu.length > 0 && <Badge tone="amber">{n.tunggu.length} panggilan menunggu pengadilan</Badge>}
+            </div>
+            <div className="space-y-1.5">
+              {n.lapisan.map((x) => (
+                <div key={x.id} className={`rounded-lg border p-2 text-[11px] ${x.nMenyala > 0 ? 'border-white/10 bg-white/[0.02]' : 'border-white/5 bg-transparent'}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-neutral-200">{x.id} · {x.nama}</span>
+                    {x.akurasi !== null && <Badge tone={akTone(x.akurasi)}>akurasi {x.akurasi}%</Badge>}
+                    <span className="font-mono text-neutral-500">{x.nMenyala}x menyala · {x.nDitepati} ditepati · {x.nGagal} dibantah · {x.nMelewat} melewat</span>
+                    {x.terakhirHasil && <Badge tone={hasilTone(x.terakhirHasil)}>terakhir {x.terakhirHasil} ({jam(x.terakhirAt)})</Badge>}
+                  </div>
+                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/5">
+                    <div className={`h-full rounded-full ${x.akurasi === null ? 'bg-white/15' : x.akurasi >= 65 ? 'bg-emerald-400/80' : x.akurasi >= 45 ? 'bg-amber-400/80' : 'bg-rose-400/80'}`} style={{ width: `${x.akurasi === null ? 4 : Math.max(4, x.akurasi)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 rounded-lg border border-violet-500/30 bg-violet-500/[0.06] p-2 text-[11px] text-neutral-200">
+              <span className="font-bold text-violet-200">modulasi keyakinan dari rekam jejak:</span> {n.modulasiTeks}
+            </div>
+            {n.kecolongan.n > 0 && (
+              <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-200">
+                <span className="font-bold">KECOLONGAN NYATA: {n.kecolongan.n}x terukur</span> — {n.kecolongan.terakhirTeks ?? 'harga pernah lari ≥3% per jam sementara seluruh lapisan tidur'}
+              </div>
+            )}
+            {n.kepahaman.length > 0 && (
+              <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="text-[11px] font-bold text-neutral-300">kepahaman tertambang — saksi vs penipu, dari pengadilan harga</div>
+                <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+                  {n.kepahaman.map((k, i) => <li key={i}>· {k}</li>)}
+                </ul>
+              </div>
+            )}
+            {n.riwayat.length > 0 && (
+              <div className="mt-2">
+                <div className="text-[11px] font-bold text-neutral-300">riwayat pengadilan — harga yang sudah bicara</div>
+                <div className="mt-1 space-y-1">
+                  {n.riwayat.slice(0, 6).map((r, i) => (
+                    <div key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-white/10 bg-white/[0.02] p-1.5 text-[10px]">
+                      <span className="font-mono text-neutral-500">{jam(r.diadiliAt)}</span>
+                      <Badge tone="netral">{r.lapisan} {r.nama}</Badge>
+                      <Badge tone={arahTone(r.arah)}>{r.arah}</Badge>
+                      <Badge tone={hasilTone(r.hasil)}>{r.hasil}</Badge>
+                      <span className="text-neutral-400">harga bergerak {r.movePct >= 0 ? '+' : ''}{r.movePct.toFixed(2)}% dalam 60 mnt setelah panggilan @ {fmtHarga(r.harga)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </Kartu>
+        );
+      })()}
+
       {/* ==== JEJAK TRANSISI ==== */}
       <Kartu>
         <JudulKecil warna="text-violet-300">jejak mesin negara — setiap transisi bertimestamp (keterlambatan radar DIUKUR, tidak dipoles)</JudulKecil>

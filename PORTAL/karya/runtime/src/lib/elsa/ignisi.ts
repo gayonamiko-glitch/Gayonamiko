@@ -47,6 +47,8 @@ import { catatOtonomi } from './otonomi';
 const DIR_IGN = '/home/z/my-project/db/elsa/paus';
 const FILE = `${DIR_IGN}/ignisi.json`;
 const PAUS_JIWA_FILE = '/home/z/my-project/db/elsa/paus/neuron.json';
+const DIR_NEURON = '/home/z/my-project/db/elsa/ignisi';
+const FILE_NEURON = `${DIR_NEURON}/neuron.json`;
 
 export type NegaraIgnisi = 'TENANG' | 'MERANGKAK' | 'MENYALA' | 'PARABOLIK' | 'KONVERSI';
 export type ArahIgnisi = 'NAIK' | 'TURUN' | '—';
@@ -62,10 +64,49 @@ export type TransisiIgnisi = {
   arah: ArahIgnisi; keyakinan: number; lapisanPemicu: string;
 };
 
+// ---------------- NEURON RADAR (ignisi-v2) ----------------
+// Keluhan pemilik: "Radar anti kecolongan pun masih kaku gak ada
+// neuron sama sekali!! Dia kaya malnutrisi!" — benar: radar lama
+// cuma MENYALA, tidak pernah INGAT. Lapisan yang selalu bohong
+// diperlakukan sama dengan lapisan yang selalu benar. Sekarang:
+//   1. Setiap lapisan yang menyala dgn arah pasti = SATU PANGGILAN
+//      yang dicatat (lapisan, arah, harga saat itu, timestamp).
+//   2. 60 menit kemudian harga nyata MENGADILI: DITEPATI / GAGAL /
+//      MELEWAT (ambang ±1.0% — di bawah itu pasar belum bicara).
+//   3. Rekam jejak per lapisan menMODULASI keyakinan: lapisan yang
+//      biasanya benar menaikkan, lapisan penipu memangkas — radar
+//      jadi tahu "lapisan mana yang layak dipercaya di medan ini".
+//   4. KECOLONGAN NYATA dihitung: harga lari ≥3% dalam 60 menit
+//      sementara radar TENANG = kecolongan terukur, bukan teori.
+export type HasilHakim = 'DITEPATI' | 'GAGAL' | 'MELEWAT';
+export type PanggilanRadar = {
+  id: string; lapisan: string; nama: string; arah: 'NAIK' | 'TURUN';
+  harga: number; at: string; negara: NegaraIgnisi;
+};
+export type RiwayatHakim = PanggilanRadar & { diadiliAt: string; movePct: number; hasil: HasilHakim };
+export type NeuronLapisan = {
+  id: string; nama: string;
+  nMenyala: number; nDitepati: number; nGagal: number; nMelewat: number;
+  akurasi: number | null; // % dari (ditepati+gagal)
+  terakhirAt: string | null; terakhirHasil: HasilHakim | null;
+};
+export type NeuronRadar = {
+  at: string; denyutKe: number;
+  lapisan: NeuronLapisan[];
+  tunggu: PanggilanRadar[]; // panggilan yang belum matang utk diadili
+  riwayat: RiwayatHakim[]; // terbaru dulu
+  kecolongan: { n: number; terakhirAt: string | null; terakhirTeks: string | null };
+  aktifSebelumnya: Record<string, boolean>;
+  modulasiPoin: number; modulasiTeks: string;
+  kepahaman: string[];
+};
+
 export type IgnisiData = {
   at: string; denyutKe: number;
   negara: NegaraIgnisi; negaraSebelum: NegaraIgnisi; arah: ArahIgnisi;
-  keyakinan: number; // 0..100
+  keyakinan: number; // 0..100 (FINAL — setelah modulasi rekam jejak neuron)
+  keyakinanMentah?: number; // sebelum modulasi — kejujuran ditampilkan
+  neuron?: NeuronRadar | null;
   harga: number; hargaAnchor: number | null; // harga saat MERANGKAK mulai
   lapisan: LapisanIgnisi[];
   nLapisanAktif: number;
@@ -188,6 +229,46 @@ function tulis(k: Keadaan, data: IgnisiData) {
 
 const POI = (x: number) => Number.isFinite(x);
 const pct = (a: number, b: number) => b === 0 ? 0 : (a - b) / b * 100;
+
+// ---------------- simpanan neuron radar ----------------
+const NAMA_LAPISAN_DEFAULT: Record<string, string> = {
+  L1: 'AKUMULASI SENYAP', L2: 'PERCEPATAN VOLUME', L3: 'KECEPATAN HARGA', L4: 'SAPUAN TAKER',
+  L5: 'GEMA LINTAS-VENUE', L6: 'OKSIGEN FUTURES', L7: 'ROTASI VENUE', L8: 'PARABOLIK',
+};
+function neuronBaru(): NeuronRadar {
+  return {
+    at: new Date().toISOString(), denyutKe: 0,
+    lapisan: Object.entries(NAMA_LAPISAN_DEFAULT).map(([id, nama]) => ({
+      id, nama, nMenyala: 0, nDitepati: 0, nGagal: 0, nMelewat: 0, akurasi: null, terakhirAt: null, terakhirHasil: null,
+    })),
+    tunggu: [], riwayat: [],
+    kecolongan: { n: 0, terakhirAt: null, terakhirTeks: null },
+    aktifSebelumnya: {},
+    modulasiPoin: 0, modulasiTeks: 'rekam jejak belum cukup — keyakinan mentah dipakai apa adanya',
+    kepahaman: [],
+  };
+}
+function bacaNeuron(): NeuronRadar {
+  try {
+    if (fs.existsSync(FILE_NEURON)) {
+      const j = JSON.parse(fs.readFileSync(FILE_NEURON, 'utf8')) as NeuronRadar;
+      if (j && Array.isArray(j.lapisan)) {
+        // migrasi: lapisan baru pasti ada
+        for (const [id, nama] of Object.entries(NAMA_LAPISAN_DEFAULT)) {
+          if (!j.lapisan.some((x) => x.id === id)) j.lapisan.push({ id, nama, nMenyala: 0, nDitepati: 0, nGagal: 0, nMelewat: 0, akurasi: null, terakhirAt: null, terakhirHasil: null });
+        }
+        return j;
+      }
+    }
+  } catch { /* mulai baru */ }
+  return neuronBaru();
+}
+function tulisNeuron(n: NeuronRadar): void {
+  try {
+    fs.mkdirSync(DIR_NEURON, { recursive: true });
+    fs.writeFileSync(FILE_NEURON, JSON.stringify(n));
+  } catch { /* abai */ }
+}
 
 // ---------------- satu denyut radar ----------------
 let berdenyut = false;
@@ -383,9 +464,103 @@ async function denyutInti(): Promise<IgnisiData> {
   }
 
   // keyakinan: bobot negara + lapisan hidup + kekuatan gabungan — negara tanpa
-  // lapisan pun tetap punya angka jujur (bukan 0% yang menyesatkan)
+  // lapisan pun tetap punya angka jujur (bukan 0% yang menyesatkan).
+  // ignisi-v2: angka ini MASih MENTAH — direkam-jejak neuron (di bawah)
+  // memodulasinya sebelum diumumkan.
   const bobotNegara = negaraBaru === 'PARABOLIK' ? 42 : negaraBaru === 'MENYALA' ? 38 : negaraBaru === 'KONVERSI' ? 20 : negaraBaru === 'MERANGKAK' ? 14 : 0;
-  const keyakinan = Math.round(Math.min(97, bobotNegara + 18 * nAktif + kuat * 34));
+  const keyakinanMentah = Math.round(Math.min(97, bobotNegara + 18 * nAktif + kuat * 34));
+
+  // ================= NEURON RADAR (ignisi-v2) =================
+  // radar yang MENYIMPAN panggilannya, DIADILI harga 60 menit kemudian,
+  // lalu belajar: lapisan jujur naik wibawa, lapisan penipu dipangkas.
+  const nr = bacaNeuron();
+  const AMBANG_ADIL = 1.0; // % — di bawah ini pasar belum bicara
+  const HORIZON_MS = 60 * 60_000;
+  // a) daftarkan panggilan baru: lapisan BARU menyala dengan arah pasti
+  for (const l of aktifArr) {
+    if (l.arah === '—') continue;
+    const sudahTercatat = nr.tunggu.some((t) => t.lapisan === l.id && t.arah === l.arah)
+      || nr.riwayat.some((r) => r.lapisan === l.id && r.arah === l.arah && Date.now() - Date.parse(r.at) < 45 * 60_000);
+    if (!nr.aktifSebelumnya[l.id] && !sudahTercatat && POI(harga) && harga > 0) {
+      nr.tunggu.push({
+        id: `${l.id}-${Date.now()}`, lapisan: l.id, nama: l.nama, arah: l.arah as 'NAIK' | 'TURUN',
+        harga, at: new Date().toISOString(), negara: negaraBaru,
+      });
+    }
+  }
+  nr.aktifSebelumnya = Object.fromEntries(lapisan.map((l) => [l.id, l.aktif]));
+  // b) adili panggilan yang sudah matang (≥60 mnt) dengan harga NYATA kini
+  const masihTunggu: PanggilanRadar[] = [];
+  for (const t of nr.tunggu) {
+    if (Date.now() - Date.parse(t.at) < HORIZON_MS || !POI(harga) || harga <= 0 || !POI(t.harga) || t.harga <= 0) {
+      masihTunggu.push(t); continue;
+    }
+    const move = pct(harga, t.harga);
+    const hasil: HasilHakim = t.arah === 'NAIK'
+      ? (move >= AMBANG_ADIL ? 'DITEPATI' : move <= -AMBANG_ADIL ? 'GAGAL' : 'MELEWAT')
+      : (move <= -AMBANG_ADIL ? 'DITEPATI' : move >= AMBANG_ADIL ? 'GAGAL' : 'MELEWAT');
+    const nl = nr.lapisan.find((x) => x.id === t.lapisan);
+    if (nl) {
+      nl.nMenyala += 1;
+      if (hasil === 'DITEPATI') nl.nDitepati += 1;
+      else if (hasil === 'GAGAL') nl.nGagal += 1;
+      else nl.nMelewat += 1;
+      const dasar = nl.nDitepati + nl.nGagal;
+      nl.akurasi = dasar > 0 ? Math.round((nl.nDitepati / dasar) * 100) : null;
+      nl.terakhirAt = t.at; nl.terakhirHasil = hasil;
+    }
+    nr.riwayat.unshift({ ...t, diadiliAt: new Date().toISOString(), movePct: Math.round(move * 100) / 100, hasil });
+  }
+  nr.tunggu = masihTunggu.slice(-40);
+  nr.riwayat = nr.riwayat.slice(0, 40);
+  // c) KECOLONGAN NYATA: harga lari ≥3% dalam 60 menit sementara radar TENANG
+  const c60 = menit.length >= 61 ? menit[menit.length - 61].c : null;
+  const lari60 = c60 && POI(harga) && harga > 0 ? Math.abs(pct(harga, c60)) : 0;
+  if (negaraBaru === 'TENANG' && lari60 >= 3
+    && (!nr.kecolongan.terakhirAt || Date.now() - Date.parse(nr.kecolongan.terakhirAt) > 60 * 60_000)) {
+    nr.kecolongan.n += 1;
+    nr.kecolongan.terakhirAt = new Date().toISOString();
+    nr.kecolongan.terakhirTeks = `harga lari ${lari60.toFixed(1)}% dalam 60 menit sementara radar TENANG — kecolongan ke-${nr.kecolongan.n} TERUKUR; titik buta bukan teori, itu luka yang belum terjadi lagi`;
+    catatOtonomi({
+      mesin: 'JANTUNG', pemicu: 'RADAR-KECOLONGAN-NYATA', mandiri: true,
+      hasil: nr.kecolongan.terakhirTeks,
+      bukti: `harga kini ${harga.toPrecision(6)} vs 60 mnt lalu ${c60?.toPrecision(6)} — delapan lapisan tak satu pun menyala saat itu`,
+    });
+  }
+  // d) MODULASI KEYAKINAN dari rekam jejak lapisan yang menyala searah
+  const rekamSearah = aktifArr
+    .filter((l) => l.arah === arah)
+    .map((l) => nr.lapisan.find((x) => x.id === l.id))
+    .filter((x): x is NeuronLapisan => !!x && x.akurasi !== null);
+  let modPoin = 0;
+  let modTeks = 'rekam jejak belum cukup — keyakinan mentah dipakai apa adanya';
+  if (rekamSearah.length) {
+    modPoin = Math.round(rekamSearah.reduce((s, x) => s + ((x.akurasi ?? 50) - 50) * 0.24, 0) / rekamSearah.length);
+  }
+  const totDitepati = nr.lapisan.reduce((s, x) => s + x.nDitepati, 0);
+  const totGagal = nr.lapisan.reduce((s, x) => s + x.nGagal, 0);
+  const totAdili = totDitepati + totGagal;
+  const akurasiGlobal = totAdili >= 8 ? totDitepati / totAdili : null;
+  if (akurasiGlobal !== null && akurasiGlobal < 0.4) modPoin -= 5; // radar yang sering bohong dipangkas
+  if (akurasiGlobal !== null && akurasiGlobal >= 0.65) modPoin += 3; // radar yang terbukti jujur diberi suara lebih
+  modPoin = Math.max(-15, Math.min(15, modPoin));
+  const keyakinan = Math.max(0, Math.min(99, keyakinanMentah + modPoin));
+  if (modPoin !== 0) {
+    modTeks = `keyakinan mentah ${keyakinanMentah}% ${modPoin > 0 ? '+' : ''}${modPoin} dari rekam jejak neuron (${totAdili} panggilan diadili harga${akurasiGlobal !== null ? `, akurasi radar ${Math.round(akurasiGlobal * 100)}%` : ''}) → final ${keyakinan}%`;
+  }
+  // e) KEPAHAMAN tertambang per lapisan — kalimat hidup dari angka
+  nr.kepahaman = nr.lapisan
+    .filter((x) => x.nMenyala > 0)
+    .map((x) => {
+      const dasar = x.nDitepati + x.nGagal;
+      const ak = dasar > 0 ? Math.round((x.nDitepati / dasar) * 100) : null;
+      const sifat = ak === null ? 'belum bisa diadili (semua melewat)' : ak >= 65 ? 'saksi yang layak dipercaya di medan ini' : ak >= 45 ? 'bahan bakar yang harus disaring sebelum dipercaya penuh' : 'penipu berlisensi — suaranya dipangkas saat ia menyala';
+      return `${x.id} ${x.nama}: ${x.nMenyala}x menyala · ${x.nDitepati} ditepati harga · ${x.nGagal} dibantah · ${x.nMelewat} melewat${ak !== null ? ` · akurasi ${ak}%` : ''} — ${sifat}`;
+    });
+  nr.denyutKe = k0.denyutKe + 1;
+  nr.at = new Date().toISOString();
+  tulisNeuron(nr);
+  // ============================================================
 
   // ---- transisi + jujur ukur latensi ----
   const k: Keadaan = { ...k0 };
@@ -442,7 +617,14 @@ async function denyutInti(): Promise<IgnisiData> {
   const data: IgnisiData = {
     at: new Date().toISOString(), denyutKe: k.denyutKe,
     negara: k.negara, negaraSebelum: k.negaraSebelum, arah,
-    keyakinan, harga, hargaAnchor: k.hargaAnchor,
+    keyakinan, keyakinanMentah,
+    neuron: {
+      at: nr.at, denyutKe: nr.denyutKe,
+      lapisan: nr.lapisan, tunggu: nr.tunggu, riwayat: nr.riwayat.slice(0, 12),
+      kecolongan: nr.kecolongan, aktifSebelumnya: nr.aktifSebelumnya,
+      modulasiPoin: modPoin, modulasiTeks: modTeks, kepahaman: nr.kepahaman,
+    },
+    harga, hargaAnchor: k.hargaAnchor,
     lapisan, nLapisanAktif: nAktif,
     transisi: k.transisi,
     latensiDeteksiMenit,
@@ -481,7 +663,7 @@ export async function denyutIgnisi(): Promise<IgnisiData> {
     if (lama) lama.cerita = `denyut radar GAGAL (${e instanceof Error ? e.message.slice(0, 60) : '?'}) — pakai kondisi terakhir; radar tidak bohong`;
     return lama ?? ({
       at: new Date().toISOString(), denyutKe: 0, negara: 'TENANG', negaraSebelum: 'TENANG',
-      arah: '—', keyakinan: 0, harga: 0, hargaAnchor: null, lapisan: [], nLapisanAktif: 0,
+      arah: '—', keyakinan: 0, keyakinanMentah: 0, neuron: null, harga: 0, hargaAnchor: null, lapisan: [], nLapisanAktif: 0,
       transisi: [], latensiDeteksiMenit: null, peringkatRadar: 'SEGAH',
       laranganShort: false, laranganLong: false,
       cerita: 'radar belum pernah berdenyut',
@@ -509,9 +691,19 @@ export function kesaksianIgnisi(): SumberKesaksian[] {
   const vote = d.arah === 'NAIK' ? 'NAIK' as const : d.arah === 'TURUN' ? 'TURUN' as const : 'NETRAL' as const;
   const kekuatan = d.negara === 'PARABOLIK' ? 0.95 : d.negara === 'MENYALA' ? 0.85 : d.negara === 'KONVERSI' ? 0.6 : 0.45;
   const hidup = d.lapisan.filter((x) => x.aktif).map((x) => x.nama).join(', ');
+  // rekam jejak neuron masuk kesaksian — dewan vonis tahu radar ini PERNAH salah berapa kali
+  const nrK = d.neuron;
+  const rekamTeks = (() => {
+    if (!nrK) return '';
+    const ditepati = nrK.lapisan.reduce((s, x) => s + x.nDitepati, 0);
+    const gagal = nrK.lapisan.reduce((s, x) => s + x.nGagal, 0);
+    const total = ditepati + gagal;
+    if (total < 5) return ' — rekam jejak neuron masih tipis (radar baru belajar)';
+    return ` — rekam jejak neuron: ${total} panggilan diadili harga, ${ditepati} ditepati (${Math.round((ditepati / total) * 100)}%) — radar ini tahu kapan ia biasanya benar`;
+  })();
   return [{
     dari: 'IGNISI', vote, kekuatan,
-    cara: `${d.negara} arah ${d.arah} keyakinan ${d.keyakinan}% — ${hidup || '—'} (luka 03:00: verdict harian buta intraday; radar ini menutupnya)`,
+    cara: `${d.negara} arah ${d.arah} keyakinan ${d.keyakinan}% — ${hidup || '—'} (luka 03:00: verdict harian buta intraday; radar ini menutupnya)${rekamTeks}`,
   }];
 }
 
