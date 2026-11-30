@@ -31,6 +31,7 @@ import type { SidangPerang } from '@/lib/elsa/arena-perang';
 import type { PetaJebakanData } from '@/lib/elsa/peta-jebakan';
 import type { ModalPerangData } from '@/lib/elsa/modal-perang';
 import type { MandiriMurniData } from '@/lib/elsa/mandiri-murni';
+import type { PradugaData } from '@/lib/elsa/praduga';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/elsa/panels';
@@ -192,6 +193,7 @@ const TABS = [
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
+  { id: 'praduga', label: 'Peta Parabolik' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -788,6 +790,9 @@ export default function HalamanArena() {
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
+
+              {/* ============ TAB: PETA PARABOLIK (futaka-6) ============ */}
+              {tab === 'praduga' && <PanelPraduga d={(data.praduga ?? null) as PradugaData | null} />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -6429,6 +6434,68 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
         {l.jujur.map((j, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{j}</span></li>)}
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
+    </Kartu>
+  );
+}
+
+// ============ PANEL PRADUGA — PETA PARABOLIK SCALE-FREE (futaka-6) ============
+function PanelPraduga({ d }: { d: PradugaData | null }) {
+  if (!d) return null;
+  const statTone = d.vonisStatistik === 'LANJUT_PARABOLIK' ? 'hijau' : d.vonisStatistik === 'MENUA' ? 'amber' : 'merah';
+  return (
+    <Kartu className="border-fuchsia-400/30">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <JudulKecil warna="text-fuchsia-300">otak praduga — peta parabolik scale-free (tanpa plafon, tanpa lantai)</JudulKecil>
+        <Badge tone="netral">{d.koin}</Badge>
+        <Badge tone={statTone as 'hijau' | 'amber' | 'merah'}>{d.vonisStatistik.replace(/_/g, ' ')}</Badge>
+        <Badge tone="netral">luka permanen terukir: {d.lukaJumlah}</Badge>
+      </div>
+      {d.kaki && (
+        <p className="mb-2 text-[12px] text-neutral-200">
+          kaki utama <span className="font-bold text-fuchsia-300">{d.kaki.arah}</span> ×{d.kaki.faktor} (${d.kaki.dasar} → ${d.kaki.puncak}, {d.kaki.tAwal} → {d.kaki.tAkhir}, {d.kaki.hariBerlalu} hari lalu) — {d.kaki.catatan}
+        </p>
+      )}
+      {d.calonKaki && <p className="mb-2 text-[11.5px] text-amber-200">▸ {d.calonKaki}</p>}
+      <div className="grid gap-2 lg:grid-cols-2">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">tangga scale-free — magnet maju (ETA decay 0.72)</div>
+          <table className="w-full text-left text-[11px]">
+            <thead className="text-neutral-500"><tr><th>level</th><th>×mult</th><th>jenis</th><th>peluang</th><th>eta</th></tr></thead>
+            <tbody>
+              {d.tangga.map((t, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="font-mono text-fuchsia-200">${t.level.toLocaleString('id-ID', { maximumFractionDigits: 4 })}</td>
+                  <td>×{t.multiplier}</td>
+                  <td className="text-neutral-500">{t.jenis.toLowerCase()}</td>
+                  <td>{t.peluang === null ? <span className="text-neutral-500">NULL (kalibrasi menunggu sampel)</span> : `${Math.round(t.peluang * 100)}%`}</td>
+                  <td className="text-neutral-500">{t.etaHari !== null ? `~${t.etaHari} hr (${t.etaTanggal})` : '—'}</td>
+                </tr>
+              ))}
+              {d.tangga.length === 0 && <tr><td colSpan={5} className="py-2 text-neutral-500">semua anak tangga tertelan harga kini — menunggu kaki baru lahir</td></tr>}
+            </tbody>
+          </table>
+          <p className="mt-1 text-[10.5px] text-neutral-500">{d.kalibrasi.catatan}</p>
+        </div>
+        <div className="space-y-2">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">dua vonis boleh berbeda (H5)</div>
+            <p className="text-[11.5px] text-neutral-200"><span className="font-semibold text-fuchsia-300">statistik parabola:</span> {d.vonisStatistik.replace(/_/g, ' ')} — {d.vonisAlasan}</p>
+            <p className="text-[11.5px] text-neutral-200"><span className="font-semibold text-sky-300">teknis:</span> {d.vonisTeknis}</p>
+            {d.peringatanH2 && <p className="mt-1 text-[11px] font-semibold text-rose-300">{d.peringatanH2}</p>}
+          </div>
+          <div className="rounded-lg border border-rose-500/30 bg-rose-500/5 p-2">
+            <div className="mb-1 text-[10px] uppercase tracking-widest text-rose-300/80">luka permanen — meleset ≥1.5x dari klaim ×2 (H4, diukir di db)</div>
+            <ul className="space-y-1 text-[11px] text-rose-200">
+              {d.luka.slice(-4).reverse().map((l, i) => <li key={i}>· {l.t} {l.arah} ×{l.faktor} — {l.ukiran}</li>)}
+              {d.luka.length === 0 && <li className="text-neutral-500">belum ada luka terukir</li>}
+            </ul>
+          </div>
+        </div>
+      </div>
+      <ul className="mt-2 space-y-1 text-[10.5px] text-neutral-500">
+        {d.kejujuran.map((k, i) => <li key={i}>▸ {k}</li>)}
+      </ul>
+      <p className="mt-1 text-[10px] text-neutral-600">hukum H1: {d.hukum[0]}</p>
     </Kartu>
   );
 }
