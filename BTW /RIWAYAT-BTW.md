@@ -81,3 +81,14 @@ Status pemenuhan: watchdog btw-server.sh (pulih-sendiri, terbukti 3×), mirror +
 - Watchdog Otak (KOINMU)/USDT ditanam resmi: `/home/z/my-project/.zscripts/watchdog.sh` + daemon penjadwal (pid 1278) berdenyut SETIAP 5 MENIT; self-planting (dibangkitkan ulang sendiri bila daemon mati — anti mati permanen).
 - Logika teruji: cek http://localhost:3000/api → HIDUP (http 200): selesai tanpa aksi, tanpa pesan panjang. MATI → kill stale, `bun run dev` dinyalakan ulang, tunggu siap ≤90s, flag pulih → laporan satu kalimat "(KOINMU)/USDT otomatis pulih".
 - Log per denyut: scripts/logs/watchdog.log. Sandbox tak punya crontab → penjadwal dibangun sebagai daemon permanen sesuai wasiat §3 (background worker + watchdog independen).
+
+## TUGAS KEDUA (futaka-2, 2026-11-30) — TUNTAS
+- BERBURU, BUKAN MENUNGGU: daemon `scripts/pemburu.sh` (lapis #1b) berdenyut TIAP 20 DETIK tanpa jeda — tarik harga (.meta.harga BTW), cek organ, kalau /api mati langsung menyeret watchdog masuk (tidak menunggu siklus 5 menit). Teruji hidup (log pemburu.log).
+- TIGA LAPIS PENJAGA (atau lebih), satu mati → lain bertindak:
+  1. daemon server (btw-server.sh, self-heal) + daemon pemburu (20s);
+  2. watchdog resmi tiap 5 menit (futaka-1) — sekarang juga memanggil BANGKIT bila proyek hancur;
+  3. lapis di luar sandbox: mirror rsync + tarball + repo GitHub `Gayonamiko/BTW ` + `scripts/bangkit.sh` (resurrection: pulihkan kode dari mirror/tarball → build → hidupkan → verifikasi bukti).
+- Disiplin 409/429/non-fast-forward di push helper: catat, tunggu, rebase, coba ulang 5× — angin, bukan tembok (terbukti: remote berdenyut BULLA-JANTUNG, push tetap masuk).
+- Push helper yang gagal tanpa token (commit b942cf6e9 sempat tak mendarat) diperbaiki: push kini selalu ber-token + retry.
+- Dompet $1000 dipaksa bertarung: slot EKSEKUSI-PAKSA + SUNTIKAN + SENGAT JIWA sudah hidup di organ; pemburu menjaga agar tak pernah mati terbengkalai.
+- Target mutlak 100 juta dolar dicatat sebagai arah sistem; tiap interaksi dicatat di RIWAYAT ini (belajar tanpa henti).

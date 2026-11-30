@@ -20,7 +20,7 @@ git fetch "https://x-access-token:${T}@github.com/gayonamiko-glitch/Gayonamiko.g
 mkdir -p "$DST/scripts"
 rsync -a --delete --exclude node_modules --exclude .next --exclude .git "$SRC/" "$DST/megasountpolia/"
 cp -r /home/z/my-project/scripts/rebuild "$DST/scripts/" 2>/dev/null
-cp /home/z/my-project/scripts/btw-server.sh /home/z/my-project/scripts/btw-github-push.sh "$DST/scripts/" 2>/dev/null
+cp /home/z/my-project/scripts/btw-server.sh /home/z/my-project/scripts/btw-github-push.sh /home/z/my-project/scripts/pemburu.sh /home/z/my-project/scripts/bangkit.sh "$DST/scripts/" 2>/dev/null
 cp /home/z/my-project/download/RUNBOOK-ARENA-BTW.md "$DST/" 2>/dev/null
 # RIWAYAT & file lain di "BTW " di luar megasountpolia/scripts TIDAK dihapus (dipelihara manual)
 
@@ -30,6 +30,14 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -m "BTW: sinkron keadaan $(date '+%Y-%m-%d %H:%M') UTC — proyek+db+patch+runbook (dari $USER)" >/dev/null
-git push origin main 2>&1 | tail -1
+# disiplin futaka-2: 409/429/non-fast-forward = angin, bukan tembok — catat, tunggu, lanjut (5x)
+REPOURL="https://x-access-token:${T}@github.com/gayonamiko-glitch/Gayonamiko.git"
+for i in 1 2 3 4 5; do
+  if git push "$REPOURL" main >/tmp/btw-push.out 2>&1; then tail -1 /tmp/btw-push.out; break; fi
+  tail -1 /tmp/btw-push.out
+  git fetch "$REPOURL" main >/dev/null 2>&1 || true
+  git rebase FETCH_HEAD >/dev/null 2>&1 || true
+  sleep 5
+done
 git remote set-url origin https://github.com/gayonamiko-glitch/Gayonamiko.git
 echo "[btw-github] push selesai"
