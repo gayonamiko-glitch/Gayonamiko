@@ -1,14 +1,14 @@
 {
- "at": "2026-11-30T02:37:21Z",
+ "at": "2026-11-30T02:44:29Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 61.7,
- "jawabanKode": "NAIK",
- "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.11669,
+ "masihNaikSkor": 77.5,
+ "jawabanKode": "NAIK-KUAT",
+ "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
+ "harga": 0.11593,
  "puncak24j": 0.1211,
- "umurPuncakMenit": 1251.8,
- "drawdownPct": 3.64,
+ "umurPuncakMenit": 1259.0,
+ "drawdownPct": 4.27,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +11.6% (2026-11-29 10:41 UTC)",
@@ -22,13 +22,13 @@
   }
  ],
  "bukti": [
-  "momen5m +2.38%, 9/15 menit positif",
-  "puncak 24j 1252 mnt lalu, harga 3.6% di bawahnya",
-  "tarik-balik 3.6% dari puncak",
-  "imbang beli -72%",
-  "perubahan 24j +3.53%",
+  "momen5m +1.39%, 15/15 menit positif",
+  "puncak 24j 1259 mnt lalu, harga 4.3% di bawahnya",
+  "tarik-balik 4.3% dari puncak",
+  "imbang beli +95%",
+  "perubahan 24j +3.30%",
   "funding 0.005% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 15/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": null
