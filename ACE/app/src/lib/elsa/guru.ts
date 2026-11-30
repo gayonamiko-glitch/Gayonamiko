@@ -104,41 +104,6 @@ KONTRAK: Binance Smart Chain (BSC) 0xc27a719105a987b4c34116223cae8bd8f4b5def4 (C
 SUPPLY & VESTING: maksimum = 147.000.000 ACE (resmi); total supply terkini 146.307.870 dan sirkulasi 116.428.908 (≈79,2%) — angka hidup dari endpoint supply resmi ace.fusionist.io via CMC (snapshot 28-11-2026). Saat listing, sirkulasi baru ≈21.969.520 (≈14,95%) — artinya SEBAGIAN BESAR unlock besar sudah terjadi; sisa overhang kecil dibanding masa-masa awal. Jadwal cliff berikutnya tetap dipantau di Matriks Sumber.
 VENUE AKTIF (terverifikasi live 28-11-2026): Binance spot+futures (venue terbesar), Bybit perp linear ACEUSDT (OI/funding/account-ratio/kline lengkap), MEXC spot, Toobit perp, Bitget perp, BingX perp. PERINGATAN IDENTITAS (sumber-audit, diuji live): di Gate.io pair "ACE_USDT" TIDAK mengacu Fusionist aktif — spot menampilkan token lain (harga ~$0,00037, volume 0) dan perp berstatus delisting dengan harga basi; radar kita TIDAK memakai Gate untuk ACE dan melarang mencampur harga dua token beda ini dalam satu analisa. Upbit tidak mendaftar KRW-ACE (uji 404).
 PERJALANAN HARGA: statistik ATH/ATL koin ini dihitung otak sendiri dari riwayat candle nyata (lihat statistik riwayat di bawah — bukan angka tempelan).`
-    if (num(pil.zamanRencana) !== null) baris += ` | slot rencana #${num(pil.zamanRencana)} hari ini`;
-    L.push(baris);
-    const raw = rec(pil.raw), kx = rec(pil.kortex), war = rec(pil.warisan);
-    if (raw) L.push(`INDIKATOR: RSI ${num(raw.rsi) ?? '—'} · ATR ${num(raw.atrPct) ?? '—'}% · mom7 ${fmtPct(num(raw.mom7))} · mom30 ${fmtPct(num(raw.mom30))} · volSurge ${num(raw.volSurge) ?? '—'}× · jarak dari high ${fmtPct(num(raw.distHigh))}`);
-    if (kx) L.push(`KORTEX skor ${num(kx.skor) ?? '—'}/100 (formula: ${str(kx.rumus) ?? '—'})`);
-    if (war) L.push(`WARISAN: sigma 24j ${num(war.sigma24jPct) ?? '—'}% · model vol ${str(war.modelVol) ?? '—'} · POC ${fmtHarga(num(war.poc))} · beta BTC ${num(war.beta) ?? '—'} · divergensi RSI ${str(war.divRSI) ?? '—'}${num(war.kejutPump) ? ' · KEJUT PUMP terdeteksi!' : ''}`);
-    if (mc) L.push(`MONTE CARLO: p target ${fmtPct(num(mc.pTarget) !== null ? (num(mc.pTarget) as number) * 100 : null)} · p stop ${fmtPct(num(mc.pStop) !== null ? (num(mc.pStop) as number) * 100 : null)} · ${num(mc.lintasan) ?? '—'} lintasan × ${num(mc.langkah) ?? '—'} langkah · ${str(mc.ket) ?? ''}`);
-  }
-  if (vonisModal) L.push(`VONIS MODAL: ${str(vonisModal.vonis) ?? '—'} (skor ${num(vonisModal.skor) ?? '—'}) — ${str(vonisModal.implikasi) ?? ''}`);
-
-  // modal: orang long/short, whale, squeeze
-  if (modal) {
-    const orang = rec(modal.orang);
-    if (orang) L.push(`ORANG: long ${num(orang.long) ?? '—'} akun vs short ${num(orang.short) ?? '—'} akun (rasio long ${num(orang.rasioLong) ?? '—'}) · sumber ${str(orang.sumber) ?? '—'}`);
-    const sens = rec(modal.sensus);
-    if (sens) L.push(`SENSUS VENUE: total OI ${fmtUsdShort(num(sens.totalOiUsd) ?? 0)} · total vol 24j ${fmtUsdShort(num(sens.totalVolUsd) ?? 0)} · universe akun est ${num(sens.estUniverseAkun) ?? '—'}`);
-    const portD = rec(modal.portalTurun), portN = rec(modal.portalNaik);
-    if (portD) L.push(`PORTAL LIKUIDASI TURUN: −${num(portD.dPct) ?? '—'}% trigger ${fmtHarga(num(portD.triggerHarga))} · prob 24j ${fmtPct(num(portD.prob24j) !== null ? (num(portD.prob24j) as number) * 100 : null)} · korban est ${fmtUsdShort(num(portD.korbanUsd) ?? 0)}`);
-    if (portN) L.push(`PORTAL LIKUIDASI NAIK: +${num(portN.dPct) ?? '—'}% trigger ${fmtHarga(num(portN.triggerHarga))} · prob 24j ${fmtPct(num(portN.prob24j) !== null ? (num(portN.prob24j) as number) * 100 : null)}`);
-  }
-
-  // penghakiman hidup (aktifStatus)
-  if (aktif) L.push(`PENGHAKIMAN RENCANA HIDUP: ${str(aktif.hasilSementara) ?? '—'} ${fmtPct(num(aktif.netSementaraPct))} · jarak TP ${fmtPct(num(aktif.jarakTargetPct))} · jarak SL ${fmtPct(num(aktif.jarakStopPct))} · urutan ${str(aktif.urutan) ?? '—'} (sumber ${str(aktif.urutanSumber) ?? '—'})`);
-
-  // pantau terus
-  if (pantau) {
-    L.push(`PANTAU TERUS: status ${str(pantau.status) ?? '—'} · rekalkulasi hari ini ${num(pantau.nRekalkHariIni) ?? 0}× · slot hari ini #${num(pantau.slotHariIni) ?? 0} · cek harga hidup terakhir ${str(pantau.cekTerakhir) ?? '—'}`);
-  }
-  if (selaras) L.push(`SELARAS: ${str(selaras.statusUmum) ?? '—'} — ${str(selaras.ringkas) ?? ''}`);
-
-  // radar paus — spot/futures × long/short + audit dana
-  if (paus) {
-    const jejak = rec(paus.jejak), net = rec(paus.net), pasar = rec(paus.pasar), pola = rec(paus.pola);
-    const cetakan = arr(paus.cetakan) ?? [];
-    let baris = `RADAR PAUS (intent spot/futures × long/short): ${num(jejak?.cetakanPausJumlah) ?? 0} cetakan (total ${fmtUsdShort(num(jejak?.cetakanPausUsd) ?? 0)}) · sisi penempatan ${str(net?.sisiPenempatan) ?? '—'} · net spot ${fmtUsdShort(num(net?.netSpotUsd) ?? 0)} · long baru ${fmtUsdShort(num(net?.longBaruUsd) ?? 0)} / short baru ${fmtUsdShort(num(net?.shortBaruUsd) ?? 0)}`;
     if (pola) baris += ` · pola: ${str(pola.nama) ?? '—'} — ${str(pola.vonis) ?? ''}`;
     if (pasar) baris += ` · OI Bybit ${fmtUsdShort(num(pasar.oiUsdBybit) ?? 0)} + Gate ${fmtUsdShort(num(pasar.oiUsdGate) ?? 0)} · funding ${num(pasar.fundingPct) !== null ? (num(pasar.fundingPct) as number).toFixed(4) + '%' : '—'} (sisi bayar: ${str(pasar.sisiBayar) ?? '—'})`;
     L.push(baris);
