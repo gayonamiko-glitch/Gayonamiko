@@ -209,6 +209,19 @@ function FormulaGilaBlock({ f, k }: { f?: FormulaGilaData | null; k?: KankerData
         <div className="mt-1 text-[11px] text-red-200/90"><b>KEWARASAN DIHUKUM:</b> {(f.hukuman ?? []).join(' · ')}</div>
       )}
       {k?.teks && <div className={`mt-1 text-[11px] leading-snug ${(k.kanker ?? []).length > 0 || k.cuek ? 'text-orange-200' : 'text-emerald-200/80'}`}><b>KANKER-KEMALASAN AUDIT:</b> {k.teks}</div>}
+      {(k?.denyut ?? []).length > 0 && (
+        <div className="mt-2">
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-wide text-neutral-400">PEMERIKSAAN MAYAT — usia denyut 10 jantung (HIDUP ≤ jeda · LEMAH ≤ 2×jeda · MAYAT di atas 2×jeda)</div>
+          <div className="flex flex-wrap gap-1">
+            {(k?.denyut ?? []).map((d) => (
+              <span key={d.organ} className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${d.verdict === 'MAYAT' ? 'bg-rose-600/40 text-rose-100' : d.verdict === 'LEMAH' ? 'bg-amber-500/25 text-amber-100' : 'bg-emerald-600/25 text-emerald-100'}`}>
+                {d.organ} · {d.umurMenit < 0 ? 'tak berdetak' : `${d.umurMenit} mnt`} · {d.verdict}
+              </span>
+            ))}
+          </div>
+          {(k?.mayatBerjalan ?? 0) > 0 && <div className="mt-1 text-[11px] font-bold text-rose-300">MAYAT BERJALAN TERDETEKSI — jantung mati masih menampilkan angka; di dalamnya hampa. Bangkitkan atau bongkar.</div>}
+        </div>
+      )}
     </div>
   );
 }
