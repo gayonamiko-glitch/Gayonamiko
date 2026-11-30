@@ -1,14 +1,14 @@
 {
- "at": "2026-11-30T02:27:08Z",
+ "at": "2026-11-30T02:32:16Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 54.6,
- "jawabanKode": "BUKA-CAMPUR",
- "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.12017,
+ "masihNaikSkor": 76.1,
+ "jawabanKode": "NAIK-KUAT",
+ "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
+ "harga": 0.11935,
  "puncak24j": 0.1211,
- "umurPuncakMenit": 1240.7,
- "drawdownPct": 0.77,
+ "umurPuncakMenit": 1246.7,
+ "drawdownPct": 1.45,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +11.6% (2026-11-29 10:41 UTC)",
@@ -22,11 +22,11 @@
   }
  ],
  "bukti": [
-  "momen5m -1.30%, 5/15 menit positif",
-  "puncak 24j 1241 mnt lalu, harga 0.8% di bawahnya",
-  "tarik-balik 0.8% dari puncak",
-  "imbang beli -15%",
-  "perubahan 24j +5.45%",
+  "momen5m +1.55%, 5/15 menit positif",
+  "puncak 24j 1247 mnt lalu, harga 1.4% di bawahnya",
+  "tarik-balik 1.4% dari puncak",
+  "imbang beli +90%",
+  "perubahan 24j +5.74%",
   "funding 0.005% — dingin",
   "ritme menit naik 5/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
