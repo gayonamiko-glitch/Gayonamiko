@@ -121,6 +121,31 @@ async function sumberSilang(hargaBybit: number): Promise<WallstreetPayload['sumb
     dorong('CoinGecko agregat', r?.['sei-network']?.usd ?? null, r?.['sei-network']?.usd_24h_vol ?? null, cg.usia, true);
   } else dorong('CoinGecko agregat', null, null, cg.usia, false);
 
+  // FUTAKA-9 — "gali inject atau decrypt banyak sumber": kaca silang
+  // diinjeksi MATRIKS SUMBER internal (denyut tiap 5 mnt: bybit,
+  // coingecko, cmc, dexscreener, geckoterminal) — kehidupannya dibaca
+  // dari buku riwayat nyata (ok terakhir + umur ≤15 mnt); MATI ditulis
+  // MATI, harga yang tak diukur ditulis NULL — DILARANG placeholder.
+  try {
+    const matriks = JSON.parse(fs.readFileSync(`${DB_DIR_WS}/elsa/sumber_denyut.json`, 'utf8')) as {
+      riwayat?: Record<string, { at?: string; ok?: boolean }[]>;
+    };
+    const kini = Date.now();
+    for (const [nama, riw] of Object.entries(matriks.riwayat ?? {})) {
+      const t0 = riw?.[0];
+      const umurMenit = t0?.at ? (kini - Date.parse(t0.at)) / 60000 : null;
+      const hidup = !!t0?.ok && umurMenit !== null && umurMenit <= 15;
+      keluar.push({
+        sumber: `matriks ${nama} (denyut 5 mnt)`,
+        harga: null,
+        usd24h: null,
+        usiaDetik: umurMenit === null ? 0 : Math.round(umurMenit * 60),
+        status: hidup ? 'HIDUP' : 'MATI',
+        deviasiPct: null,
+      });
+    }
+  } catch { /* matriks belum lahir — kaca silang tetap jalan dari probe langsung */ }
+
   return keluar;
 }
 
