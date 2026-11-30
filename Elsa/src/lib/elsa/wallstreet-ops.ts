@@ -355,12 +355,13 @@ export function hitungOps(m: MasukanOps): OpsData {
   const medianSwing = med(kejutan.map((k) => Math.abs(k.dPct)));
   const netoPerPeluang = medianSwing * (tangkapPct / 100) - biayaRT;
   const targetHarianPct = stat.perHari30 * Math.max(0, netoPerPeluang) * (fraksiModal / 100);
+  const perSeribuUsd = 1000 * (targetHarianPct / 100);
   const targetHarian: TargetHarian = {
     peluangPerHari: stat.perHari30, medianSwingPct: medianSwing,
     tangkapPct, biayaRoundTripPct: biayaRT,
     netoPerPeluangPct: netoPerPeluang, fraksiModalPct: fraksiModal,
-    targetHarianPct, perSeribuUsd: 1000 * (targetHarianPct / 100),
-    teks: `EMPIRIS ${kejutan.length} kejutan/${Math.round(candles.length / 24)} hari = ${stat.perHari30.toFixed(2)} peluang/hari (30 hari terakhir: ${k30.length} kejutan) × median swing ${medianSwing.toFixed(1)}% × tangkap ${tangkapPct}% (ASUMSI — separuh saja, kita bukan bot) − biaya ${biayaRT}% round-trip (ASUMSI tarif venue) = ${netoPerPeluang >= 0 ? '+' : ''}${netoPerPeluang.toFixed(2)}% neto per peluang, dikerjakan ${fraksiModal}% modal → ekspektasi ±${targetHarianPct.toFixed(2)}%/hari ≈ $${targetHarian.perSeribuUsd.toFixed(2)} per $1.000. INI EKSPEKTASI DENGAN LOSE STREAK — bukan gaji harian; hari tanpa kejutan = nol, dan itu wajar.`,
+    targetHarianPct, perSeribuUsd,
+    teks: `EMPIRIS ${kejutan.length} kejutan/${Math.round(candles.length / 24)} hari = ${stat.perHari30.toFixed(2)} peluang/hari (30 hari terakhir: ${k30.length} kejutan) × median swing ${medianSwing.toFixed(1)}% × tangkap ${tangkapPct}% (ASUMSI — separuh saja, kita bukan bot) − biaya ${biayaRT}% round-trip (ASUMSI tarif venue) = ${netoPerPeluang >= 0 ? '+' : ''}${netoPerPeluang.toFixed(2)}% neto per peluang, dikerjakan ${fraksiModal}% modal → ekspektasi ±${targetHarianPct.toFixed(2)}%/hari ≈ $${perSeribuUsd.toFixed(2)} per $1.000. INI EKSPEKTASI DENGAN LOSE STREAK — bukan gaji harian; hari tanpa kejutan = nol, dan itu wajar.`,
   };
 
   // ============================================================

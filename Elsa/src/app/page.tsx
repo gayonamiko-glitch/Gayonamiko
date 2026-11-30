@@ -6679,7 +6679,7 @@ function TabWallstreet() {
                         <td className="pr-2 font-mono">{e.kasus}</td>
                         <td className="pr-2 font-mono">{e.winRate.toFixed(0)}%</td>
                         <td className="pr-2 font-mono text-emerald-300">{e.medianUntungPct > 0 ? '+' : ''}{e.medianUntungPct.toFixed(1)}%</td>
-                        <td className="pr-2 font-mono text-rose-300">{e.medianRugiPct.toFixed(1)}%</td>
+                        <td className="pr-2 font-mono text-rose-300">{e.winRate >= 100 ? 'nihil' : `${e.medianRugiPct.toFixed(1)}%`}</td>
                         <td className={`pr-2 font-mono font-black ${e.evPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{e.evPct >= 0 ? '+' : ''}{e.evPct.toFixed(2)}%</td>
                         <td className="text-neutral-400">{e.teks} {wsDasarChip(e.dasar)}</td>
                       </tr>
