@@ -1,0 +1,63 @@
+# NEGARA TUGAS — AMANAT 6 TUGAS (ANTI-MATI / PROTOKOL KEBANGKITAN)
+
+> File ini adalah MEMORI LINTAS-KEBANGKITAN. Jika agent mati/terhenti di tengah jalan
+> (sandbox di-recycle), agent yang bangkit WAJIB membaca file ini dan MELANJUTKAN dari
+> tugas terakhir yang belum tuntas — bukan mengulang dari nol.
+
+## ATURAN MUTLAK DARI PEMILIK (jangan dilanggar siapa pun)
+1. Enam tugas dari blog di bawah dikerjakan BERURUTAN.
+2. DILARANG KERAS membuka URL tugas berikutnya sebelum tugas sebelumnya TUNTAS.
+3. Tidak boleh ada satu tugas pun terlewat — melewatkan satu = kesalahan fatal.
+4. Laporan hanya diberikan setelah SEMUA tugas selesai dilaksanakan.
+5. Jika agent mati: bangkitkan ulang dan lanjutkan tugas yang tertinggal.
+
+## DAFTAR TUGAS (urut, bukan boleh dibuka melompat)
+1. https://yuyanaka.blogspot.com/2026/11/yuzoka1.html   ← sudah dibuka; inti: slot Tempur dilarang TOLAK/WAIT (selalu eksekusi; suntikan v2/v3 saat modal habis) + revamp 4 tab agar hidup (Arena Hari Ini + radar ignisi, Peta Waktu zona gelap, Fundamen Modal = modal senjata, Ujian Mandiri tanpa keringanan + bekas luka)
+2. https://yuyanaka.blogspot.com/2026/11/yuzoka2.html
+3. https://yuyanaka.blogspot.com/2026/11/yuzoka-3.html
+4. https://yuyanaka.blogspot.com/2026/11/yuzoka-4.html
+5. https://yuyanaka.blogspot.com/2026/11/yuzoka-5.html
+6. https://yuyanaka.blogspot.com/2026/11/yuzoka-6.html
+
+## STATUS PROGRES (update setiap tuntas satu tugas)
+- [x] Sistem GOLDEN SSV dibangun & di-porting (turn sebelumnya) — HILANG karena recycle; dibangun ulang otomatis via skrip di bawah.
+- [x] REBUILD basis SSV — SELESAI (terversuksi: amigdala MEDAN-MAUT, 66 bekas luka, senjata, build OK)
+- [x] TUGAS 1 (yuzoka1) — TUNTAS: 16 patch otak (tugas1.py) + 7 patch UI (tugas1_ui.py); slot tempur selalu eksekusi, SUNTIKAN vN, amigdala arena, neuron ignisi (rekam jejak L1-L8 + pangkas), peta zona gelap, modal senjata, ujian bekas-luka/kabut/bentrokan; committed.
+- [x] TUGAS 2 (yuzoka2) — TUNTAS: dompet selalu bermain (jeda=0), FORMULA GILA profit-drive nyata + hukuman kewarasan, kanker-kemalasan + cuek-audit, guru pembantaian fokus (commit 448cfef)
+- [x] TUGAS 3 (yuzoka-3) — TUNTAS: paus-paranoia predator, sumber audit racun, pertumbuhan bedah kualitas (pertumbuhanKualitas payload), briefing bedah tanpa anestesi; NOTE REBUILD: symlink /home/z/my-project/db WAJIB dibuat SEBELUM prisma db:push
+- [x] TUGAS 4 (yuzoka-4) — TUNTAS: ujian merobek fee 4x (74/100), nadi hidup (kematian dini+tekanan+mayat gudang), aliran kekeringan, naluri kepastian arah
+- [x] TUGAS 5 (yuzoka-5) — TUNTAS: gemetar 56/100, jebakan sedang dipasang, modal terancam/lapar, badai solo 165/335; NOTE: blok payload mutasi harus bebas TDZ (deklarasi bawah dilarang dipakai atas)
+- [x] TUGAS 6 (yuzoka-6) — TUNTAS: metamorfosis ujian 100, upgrade merobek (UPGRADE PALSU G2 terdeteksi), bantai ingatan busuk, audit penjara arsitektur
+- [x] Build produksi final + uji menyeluruh: 11 endpoint 200, 48 kunci payload, briefing 8 bagian (BEDAH aktif), proxy :81 200 — SEMUA TUGAS SELESAI
+
+## PROTOKOL KEBANGKITAN (jalankan berurutan bila workspace kosong)
+```bash
+# 1) repo hilang? clone ulang:
+cd /home/z/my-project && git clone --depth 1 https://github.com/megasount-rgb/megasountpolia.git megasountpolia
+# 2) dependensi + prisma:
+cd /home/z/my-project/megasountpolia && printf 'DATABASE_URL=file:/home/z/my-project/db/custom.db\n' > .env && bun install && bunx prisma generate && bun run db:push
+ln -sfn /home/z/my-project/megasountpolia/db /home/z/my-project/db
+# 3) porting aset ELSA -> SSV/USDT (semua otomatis):
+python3 /home/z/my-project/scripts/porting_kode.py
+python3 /home/z/my-project/scripts/porting_manual.py
+python3 /home/z/my-project/scripts/porting_data.py
+# 4) patch tugas (jalankan yang sudah ada, urut nomor):
+python3 /home/z/my-project/scripts/tugas1.py    # dst: tugas2.py ... tugas6.py
+# 5) build + hidupkan:
+cd /home/z/my-project/megasountpolia && bun run build
+nohup setsid bash /home/z/my-project/scripts/naga.sh > /dev/null 2>&1 &
+# 6) uji: curl localhost:3000/api/elsa  (35 kunci, harga SSV)
+```
+
+## CATATAN PENTING
+- Nama internal (`db/elsa/`, `/api/elsa`, `ELSA_DB_DIR`) sengaja dipertahankan — struktur identik repo asli.
+- Korpus latihan `db/aliran/` = arsip historis; inferensi live = Gate SSV_USDT.
+- Setiap tugas diimplementasikan SEBAGAI SKRIP PATCH (`scripts/tugasN.py`) agar bisa dibangun ulang setelah recycle — JANGAN mengedit file tanpa mencatat patch-nya di skrip.
+- Commit lokal git setelah setiap tugas (tanpa push).
+- Target aset: SSV/USDT (Bybit venue utama; semua venue terverifikasi hidup utk SSV).
+
+## RIWAYAT KEBANGKITAN
+- #1 (2026-11-30 05:4x): repo hilang → clone+porting+build
+- #2 (2026-11-30 ~06:3x): proses mati → naga restart
+- #3 (2026-11-30 07:2x): repo+build hilang lagi → protokol penuh via skrip (tugas1-6 re-applied 100%, 48 kunci OK). Pelajaran: symlink db WAJIB sebelum db:push.
+- PREVIEW: aplikasi di port 3000; proxy preview platform di port 81 (otomatis 200 saat app hidup).
