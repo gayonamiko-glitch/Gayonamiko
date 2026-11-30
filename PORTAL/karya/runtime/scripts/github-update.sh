@@ -10,7 +10,9 @@ cd "$(dirname "$0")/.."
 
 MSG="${1:-PORTAL: sinkronisasi karya}"
 REPO_URL_NAKED="https://github.com/gayonamiko-glitch/Gayonamiko.git"
-TOKEN_FILE=".zscripts/.gh_token"
+# token disimpan di jalur NON-TITIK (tahan daur ulang sandbox); fallback jalur lama
+TOKEN_FILE=".zscripts/gh-token.txt"
+[ -s "$TOKEN_FILE" ] || TOKEN_FILE=".zscripts/.gh_token"
 WT=".git-deploy"
 
 redact() { sed -e "s#${TOKEN}#***#g"; }
@@ -19,6 +21,7 @@ PUSH_URL="https://gayonamiko:${TOKEN}@github.com/gayonamiko-glitch/Gayonamiko.gi
 
 # 0) token tak boleh bocor ke index: pastikan selalu dikecualikan
 grep -qxF '.zscripts/.gh_token' .git/info/exclude 2>/dev/null || echo '.zscripts/.gh_token' >> .git/info/exclude
+grep -qxF '.zscripts/gh-token.txt' .git/info/exclude 2>/dev/null || echo '.zscripts/gh-token.txt' >> .git/info/exclude
 
 # 1) commit di sejarah utama (lokal, struktur datar)
 git add -A

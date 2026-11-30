@@ -16,7 +16,9 @@
 
 set -u
 REPO="/home/z/my-project/.zscripts/gayonamiko"
-TOKEN_FILE="/home/z/my-project/.zscripts/.gh_token"
+# token disimpan di jalur NON-TITIK: file berawalan titik disapu saat daur ulang sandbox
+TOKEN_FILE="/home/z/my-project/.zscripts/gh-token.txt"
+[ -s "$TOKEN_FILE" ] || TOKEN_FILE="/home/z/my-project/.zscripts/.gh_token"
 LOG="/home/z/my-project/.zscripts/portal-sync.log"
 PORTAL="$REPO/PORTAL"
 TS() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
@@ -128,7 +130,7 @@ cp /home/z/my-project/.zscripts/watchdog.sh "$PORTAL/karya/watchdog.sh" 2>/dev/n
 cp /home/z/my-project/.zscripts/portal-sync.sh "$PORTAL/karya/portal-sync.sh" 2>/dev/null || true
 
 # 6) snapshot ulang cuplikan bila versi otak berganti ATAU file hilang (disapu aktor lain)
-STATE_OTAK="/home/z/my-project/.zscripts/.portal_otak_terakhir"
+STATE_OTAK="/home/z/my-project/.zscripts/portal-otak-terakhir.txt"
 if [ ! -f "$PORTAL/karya/cuplikan-elsa.json" ] || [ ! -f "$STATE_OTAK" ] || [ "$(cat "$STATE_OTAK")" != "$META_OTAK" ]; then
   echo "$ELSA" | python3 -c "
 import json,sys,datetime

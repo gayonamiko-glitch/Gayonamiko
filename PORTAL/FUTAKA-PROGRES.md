@@ -1,0 +1,29 @@
+# FUTAKA — PROGRES 9 TUGAS (amanat prerogatif penuh, 2026-12-01)
+
+Aturan pemilik (wajib, totalitas):
+1. Urutan ketat Tugas 1 → 9. DILARANG membuka/menyentuh tugas berikutnya sebelum tugas saat ini tuntas.
+2. Satu tugas terlewat = kesalahan fatal. Semua harus tuntas, tidak ada yang tertinggal.
+3. Laporan ke pemilik HANYA setelah SEMUA tugas selesai dilaksanakan.
+4. Bila agent terhenti/mati di tengah jalan: bangkit ulang, baca file ini, lanjutkan dari tugas berstatus BELUM dengan nomor terkecil.
+
+Sumber tugas: `https://wuhusin.blogspot.com/2026/11/futaka-{1..9}.html` (buka SATU URL saja sesuai nomor tugas yang sedang dikerjakan).
+
+## Status
+
+| No | Tugas | Status | Bukti |
+| --- | --- | --- | --- |
+| 1 | Tanam cron resmi "Watchdog Otak (KOINMU)/USDT — pastikan server hidup" tiap 5 menit | SELESAI | cron Job **555878** (expr `0 */5 * * * ?`, tz Asia/Jakarta, status aktif, run_count 126, eksekusi sukses @ 2026-12-01 00:15, terbukti menembak tiap 5 menit) + `.zscripts/watchdog.sh` terbukti (server HIDUP HTTP 200, mem next-server ~1.0GB tercatat, alarm OOM pasal 5 terpasang) |
+| 2 | futaka-2 | BELUM | belum dibuka (aturan: tunggu tugas 1 tuntas — kini sudah) |
+| 3 | futaka-3 | BELUM | - |
+| 4 | futaka-4 | BELUM | - |
+| 5 | futaka-5 | BELUM | - |
+| 6 | futaka-6 | BELUM | - |
+| 7 | futaka-7 | BELUM | - |
+| 8 | futaka-8 | BELUM | - |
+| 9 | futaka-9 | BELUM | - |
+
+## Protokol kebangkitan (revival)
+
+- Bila sesi mati: baca file ini → kerjakan tugas berstatus BELUM nomor terkecil → buka HANYA `futaka-{n}.html` itu → laksanakan tuntas → perbarui file ini + `RIWAYAT-AKTIVITAS.md` → push via `bash scripts/github-update.sh "FUTAKA: tugas n tuntas"`.
+- Penjambung otomatis: cron bernama **"Futaka Penyambung — lanjutkan tugas tertinggal"** memeriksa file ini secara berkala; bila 9-9 SELESAI ia menghapus dirinya sendiri (cron list → cari nama itu → cron delete) dan laporan akhir diberikan sekali.
+- Laporan akhir ke pemilik HANYA setelah baris Tugas 9 bertanda SELESAI.
