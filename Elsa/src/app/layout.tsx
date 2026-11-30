@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MICAPROFITA · Arena ELSA — Cyborg Pemburu Profit Harian",
-  description: "Arena AGI kripto satu koin — ELSA/USDT. Doktrin 30 seksi + 41 paper + otak arah v1.8 + pra-registrasi SHA-256. Data hidup Bybit. Bukan nasihat keuangan.",
+  title: "Tab Baru",
+  description: "penjelajah web — halaman mulai. Koin yang dipelajari: ELSA (HeyElsa) di Base. Bukan nasihat keuangan.",
   keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
   authors: [{ name: "Z.ai Team" }],
   icons: {

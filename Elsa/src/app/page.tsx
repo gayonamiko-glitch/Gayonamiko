@@ -13,6 +13,7 @@ import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
+import { Gerbang } from '@/components/elsa/gerbang';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
@@ -732,6 +733,17 @@ function PanelMalas({ m }: { m: MalasData | null | undefined }) {
 }
 
 export default function HalamanArena() {
+  // GERBANG PENGUNJUNG (gerbang-v1, hukum 29): pengunjung baru disambut
+  // penjelajah web — kata kunci MICAPROFITA di search bar + kode 20030303
+  // membuka laman utama. Organ internal & API tak tersentuh (hukum 29).
+  return (
+    <Gerbang>
+      <AplikasiUtama />
+    </Gerbang>
+  );
+}
+
+function AplikasiUtama() {
   const [data, setData] = useState<Payload | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [tab, setTab] = useState('arena');
