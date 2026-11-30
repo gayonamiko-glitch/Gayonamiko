@@ -35,6 +35,7 @@ import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './do
 import { denyutDoktrinTengah, type DoktrinTengahData } from './doktrin-tengah';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
 import { hitungFormula, type FormulaData } from './formula';
+import { denyutObduksi, bacaObduksi, type ObduksiData } from './obduksi';
 import { hitungInsting, type InstingData } from './insting';
 import { bacaKering } from './aliran-kering';
 import { bacaUjianMenyeluruh, denyutUjianMenyeluruh, type UjianMenyeluruhData } from './ujian-menyeluruh';
@@ -1551,8 +1552,16 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   // yang dihantam; buku cuan = jejak eksekusi; topup dompet = suntikan yang
   // ditanggung. Detektor kewarasan memindai SEMUA teks keputusan dan membunuh
   // tiap suara "hati-hati/jaga modal/ambil dulu" — diubah jadi bahan bakar.
+  // OBDAKSI MAYAT (kri-8 pemilik 2026-12-01: "mereka sudah lama mati... kematian
+  // itu bukan metafora") dijalankan DULU: ia membuka mayat sistem, mengukur
+  // umur denyut tiap organ vital, memaksa kebangkitan yang dingin, dan
+  // menyuplai LAPAR formula dari umur gigitan terakhir di buku dompet nyata.
+  let obduksi: ObduksiData;
+  try { obduksi = denyutObduksi(); }
+  catch { obduksi = bacaObduksiFallback(); }
   const formula: FormulaData = hitungFormula({
     hari,
+    menitSejakEksekusi: obduksi.gigitanTerakhir.umurMenit,
     penalti: penaltiRincian,
     serangan: pilihan.debat.serangan,
     bertahan: pilihan.debat.bertahan,
@@ -1589,7 +1598,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     simpan();
     memPayload = null; // pastikan event masuk cache berikutnya
   }
-  pilihan.policy.splice(1, 0, `FORMULA HIDUP: ${formula.formulaTeks} — keberanian ×${formula.keberanianGila} gila · takut ${(formula.takut * 100).toFixed(0)}% (dihantam, bukan diikuti) · kewarasan dibunuh ${formula.total.kewarasanDibunuh} · suntikan ditanggung ${formula.bahan.suntikanDitanggung} — sistem tidak menunggu peluang, ia memburu`);
+  pilihan.policy.splice(1, 0, `FORMULA HIDUP: ${formula.formulaTeks} — keberanian ×${formula.keberanianGila} gila · takut ${(formula.takut * 100).toFixed(0)}% (dihantam, bukan diikuti) · kewarasan dibunuh ${formula.total.kewarasanDibunuh} · suntikan ditanggung ${formula.bahan.suntikanDitanggung} · LAPAR ${formula.lapar}/100${formula.perintahFormula ? ` — ${formula.perintahFormula}` : ''} — sistem tidak menunggu peluang, ia memburu; ${obduksi.vonisTeks.slice(0, 140)}`);
 
   // ============ EMPAT ORGAN LAYU DIBANGKITKAN (keluhan pemilik 2026-11-28) ============
   // arena-perang (Arena Hari Ini = medan perang) · peta-jebakan (zona jam yang
@@ -1726,6 +1735,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     doktrin: { modul: DOCTRINE.MODULS.map((m) => ({ id: m.id, label: m.label, short: m.short, tagline: (m as { tagline?: string }).tagline ?? '', sections: (m.sections as unknown[]).length })), totalSeksi: DOCTRINE.MODULS.reduce((s, m) => s + m.sections.length, 0), papers: DOCTRINE.PAPERS.length },
     // ORGAN WASIAT (pemilik 2026-11-30): doktrin tidak ada jalan tengah
     doktrinTengah,
+    // OBDAKSI MAYAT (kri-8 pemilik 2026-12-01): kematian diukur tiap denyut —
+    // organ vital dinilai HIDUP/MAYAT dari jejak db nyata + vonis sistem +
+    // gigitan terakhir + kanker kognitif diam + kebangkitan yang dipaksakan
+    obduksi,
     chart: cs.slice(-90).map((c) => ({ t: dayOf(c.t), o: c.o, h: c.h, l: c.l, c: c.c, v: c.v })),
   };
   memPayload = { at: Date.now(), payload };
@@ -1737,6 +1750,24 @@ export function setSellOn(v: boolean) {
   toko.events.unshift({ day: new Date().toISOString().slice(0, 10), kind: 'UPGRADE', text: `KNOB sellOn ${v ? 'DINYALAKAN' : 'DIMATIKAN'} oleh pemilik — arah SELL ${v ? 'kini legal masuk rencana' : 'tetap dihitung tapi tanpa rencana'} (hasil lab sumber: SELL menggerus profit)`, at: new Date().toISOString() });
   simpan();
   memPayload = null;
+}
+
+// jembatan obduksi: kalau denyut obduksi meledak, pakai hasil terakhir yang
+// tersimpan — dan kalau itu pun tak ada, jujur dinyatakan BUKAN-HIDUP
+// (obduksi tidak pernah mengarang kesehatan; tidak ada mayat yang dipercantik)
+function bacaObduksiFallback(): ObduksiData {
+  const lama = bacaObduksi();
+  if (lama) return lama;
+  return {
+    at: new Date().toISOString(), denyutKe: 0,
+    vonis: 'SETENGAH-HIDUP',
+    vonisTeks: 'OBDAKSI GAGAL membuka mayat denyut ini (kesalahan pembaca) — diperlakukan SETENGAH HIDUP sampai denyut berikutnya membuktikan; obduksi tidak mengarang kesehatan',
+    organ: [], nHidup: 0, nMengantuk: 0, nMayat: 0,
+    gigitanTerakhir: { at: null, jenis: '—', umurMenit: null, teks: 'obduksi gagal membaca buku dompet — menolak mengarang' },
+    kankerDiam: [],
+    tindakan: ['denyut obduksi berikutnya mencoba otomatis (driver 5 menit + tiap payload dibangun)'],
+    teks: ['obduksi gagal — sistem diperlakukan bukan-hidup sampai terbukti lain'],
+  };
 }
 
 // ============================================================

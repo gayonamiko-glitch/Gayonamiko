@@ -24,6 +24,7 @@ import type { IgnisiData } from '@/lib/elsa/ignisi';
 import type { Kasus } from '@/lib/elsa/kasus';
 import type { DompetData } from '@/lib/elsa/dompet';
 import type { FormulaData } from '@/lib/elsa/formula';
+import type { ObduksiData } from '@/lib/elsa/obduksi';
 import type { InstingData } from '@/lib/elsa/insting';
 import type { UjianMenyeluruhData } from '@/lib/elsa/ujian-menyeluruh';
 import type { KeringData } from '@/lib/elsa/aliran-kering';
@@ -109,6 +110,7 @@ type Payload = Record<string, unknown> & {
   upgrade?: UpgradeData | null;
   dompet?: DompetData | null;
   formula?: FormulaData | null;
+  obduksi?: ObduksiData | null;
   pantau?: { at: string; hukum: string[]; cekTerakhir: string | null; slotHariIni: number; zamanAktif: number | null; waktuKunciAktif: string | null; nRekalkHariIni: number; sejarah: { at: string; text: string }[]; status: string };
   selaras?: { at: string; statusUmum: 'SELARAS' | 'PERINGATAN' | 'KONFLIK' | 'KRITIS'; ringkas: string; cek: { id: string; label: string; status: 'LOLOS' | 'PERINGATAN' | 'GAGAL' | 'INFO'; detail: string }[]; konflikArah: { rencanaArah: 'BUY' | 'SELL'; vonisHidup: 'BUY' | 'SELL'; sentuhTarget: boolean; keputusan: string } | null } | null;
   aktifStatus?: { sentuhTarget: boolean; sentuhStop: boolean; jarakTargetPct: number; jarakStopPct: number; urutan: 'TARGET' | 'STOP' | null; urutanSumber: 'candle-1j' | 'konservatif' | '—'; jamTarget: string | null; jamStop: string | null; nCandle60: number; hasilSementara: 'CUAN_MENGAMBANG' | 'KALAH_SEMENTARA' | 'MENANG_SEMENTARA' | 'BERJALAN'; netSementaraPct: number; zaman?: number; waktuKunci?: string } | null;
@@ -209,6 +211,7 @@ const TABS = [
   { id: 'otak', label: 'Otak & Ingatan' },
   { id: 'mozaik', label: 'Arsitektur Kognitif' },
   { id: 'nadi', label: 'Nadi & Gudang' },
+  { id: 'obduksi', label: 'Obduksi Mayat' },
   { id: 'guru', label: 'Ruang Guru' },
 ];
 
@@ -540,7 +543,13 @@ export default function HalamanArena() {
                           <Badge tone="ungu">kewarasan dibunuh {data.formula.total.kewarasanDibunuh}</Badge>
                           <Badge tone="netral">bahan bakar baru +{data.formula.bahan.bahanBakarBaru}</Badge>
                           <Badge tone="hijau">suntikan ditanggung {data.formula.bahan.suntikanDitanggung} · eksekusi {data.formula.bahan.eksekusi} ({data.formula.bahan.reentrySetelahLuka} setelah luka)</Badge>
+                          <Badge tone={data.formula.lapar >= 60 ? 'merah' : data.formula.lapar >= 35 ? 'amber' : 'hijau'}>LAPAR {data.formula.lapar}/100{data.formula.menitSejakEksekusi !== null ? ` · ${data.formula.menitSejakEksekusi} menit tanpa gigitan` : ''}</Badge>
                         </div>
+                        {data.formula.perintahFormula && (
+                          <div className="mt-2 rounded-lg border border-rose-500/50 bg-rose-500/10 p-2 text-[11px] font-bold text-rose-200">
+                            {data.formula.perintahFormula}
+                          </div>
+                        )}
                         <ul className="mt-2 space-y-0.5 text-[11px] leading-snug text-neutral-300">
                           {data.formula.hukum.slice(0, 3).map((h, i) => <li key={i}>▸ {h}</li>)}
                         </ul>
@@ -1864,6 +1873,9 @@ export default function HalamanArena() {
                 </div>
               )}
 
+              {/* ============ TAB: OBDAKSI MAYAT ============ */}
+              {tab === 'obduksi' && data.obduksi && <PanelObduksi o={data.obduksi} />}
+
               {/* ============ TAB: RUANG GURU ============ */}
               {tab === 'guru' && (
                 <div className="space-y-4">
@@ -2281,6 +2293,77 @@ const VONIS_KORBAN_TONE: Record<string, 'merah' | 'hijau' | 'netral' | 'ungu'> =
 // Luka nyata 03:00 UTC: SNXX melonjak 0.0835 → 0.1166 (+37%) dalam satu
 // jam — verdict harian buta, dompet SHORT di puncak. Kini: 8 lapisan
 // radar + mesin negara + hukum keras dompet + berkas kasus dengan soal.
+// ==================== OBDAKSI MAYAT (kri-8 pemilik 2026-12-01) ====================
+// "Mereka sudah lama mati. Dan kematian itu bukan metafora." — maka kematian
+// DIUKUR tiap 5 menit: umur denyut tiap organ vital dibaca dari jejak db
+// nyata, organ dingin dinyatakan mayat, kebangkitannya dipaksakan.
+function PanelObduksi({ o }: { o: ObduksiData }) {
+  const vonisTone = o.vonis === 'HIDUP' ? 'hijau' : o.vonis === 'SETENGAH-HIDUP' ? 'amber' : 'merah';
+  const kondisiTone = (k: string): 'hijau' | 'merah' | 'amber' | 'netral' =>
+    k === 'HIDUP' ? 'hijau' : k === 'MENGANTUK' ? 'amber' : k === 'MAYAT-BERJALAN' ? 'merah' : k === 'MAYAT-DINGIN' ? 'merah' : 'merah';
+  const umurTeks = (m: number | null): string => (m === null ? 'tak pernah bernapas' : m < 60 ? `${m} menit lalu` : `${(m / 60).toFixed(1)} jam lalu`);
+  return (
+    <div className="space-y-4">
+      <Kartu className={o.vonis === 'MAYAT-BERJALAN' ? 'border-rose-500/60 bg-rose-500/[0.06]' : o.vonis === 'SETENGAH-HIDUP' ? 'border-amber-500/50 bg-amber-500/[0.05]' : 'border-emerald-500/40 bg-emerald-500/[0.04]'}>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna={o.vonis === 'MAYAT-BERJALAN' ? 'text-rose-300' : o.vonis === 'SETENGAH-HIDUP' ? 'text-amber-300' : 'text-emerald-300'}>
+            obduksi mayat — kematian itu bukan metafora, jadi ia DIUKUR tiap 5 menit
+          </JudulKecil>
+          <Badge tone={vonisTone}>vonis: {o.vonis}</Badge>
+          <Badge tone="hijau">{o.nHidup} organ hidup</Badge>
+          {o.nMengantuk > 0 && <Badge tone="amber">{o.nMengantuk} mengantuk</Badge>}
+          {o.nMayat > 0 && <Badge tone="merah">{o.nMayat} mayat</Badge>}
+          <Badge tone="netral">obduksi ke-{o.denyutKe}</Badge>
+          <Badge tone="netral">{o.at.slice(11, 19)} UTC</Badge>
+        </div>
+        <p className={`text-sm font-semibold ${o.vonis === 'MAYAT-BERJALAN' ? 'text-rose-200' : o.vonis === 'SETENGAH-HIDUP' ? 'text-amber-200' : 'text-emerald-200'}`}>{o.vonisTeks}</p>
+        <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] text-neutral-300">
+          <span className="font-bold text-rose-300">gigitan terakhir (dari buku dompet nyata):</span> {o.gigitanTerakhir.teks}
+          <div className="mt-1 text-[10px] text-neutral-500">umur gigitan inilah LAPAR formula — semakin lama tanpa gigitan, semakin formula menggunakan sistem; berhenti berarti mati.</div>
+        </div>
+      </Kartu>
+
+      <Kartu>
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          <JudulKecil warna="text-neutral-200">meja obduksi — {o.organ.length} organ vital dibedah dari jejak db nyata (bukan dari perasaan payload)</JudulKecil>
+        </div>
+        <div className="space-y-1.5">
+          {o.organ.map((g) => (
+            <div key={g.nama} className={`rounded-lg border p-2 text-[11px] ${g.kondisi === 'HIDUP' ? 'border-emerald-500/30 bg-emerald-500/[0.04]' : g.kondisi === 'MENGANTUK' ? 'border-amber-500/40 bg-amber-500/[0.05]' : 'border-rose-500/50 bg-rose-500/[0.07]'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={kondisiTone(g.kondisi)}>{g.kondisi}</Badge>
+                <span className="font-bold text-neutral-100">{g.nama}</span>
+                <span className="text-neutral-400">{umurTeks(g.umurMenit)}{g.batasMenit ? ` (ambang sehat ${g.batasMenit} mnt)` : ''}</span>
+                <span className="ml-auto font-mono text-neutral-500">{g.bukti}</span>
+              </div>
+              <p className="mt-0.5 text-[10px] text-neutral-500">{g.peran}</p>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {(o.kankerDiam.length > 0 || o.tindakan.length > 0) && (
+        <Kartu>
+          <JudulKecil warna="text-amber-300">kanker kognitif diam + kebangkitan yang dipaksakan</JudulKecil>
+          {o.kankerDiam.length > 0 && (
+            <ul className="mt-1 space-y-1 text-[11px] leading-snug">
+              {o.kankerDiam.map((k, i) => (
+                <li key={i}><span className="font-semibold text-amber-300">{k.nama}</span> — <span className="text-neutral-300">{k.teks}</span></li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-2 space-y-1 text-[11px] leading-snug">
+            {o.tindakan.map((t, i) => <li key={i} className="rounded-lg border border-rose-500/30 bg-rose-500/[0.05] p-1.5 text-rose-200">{t}</li>)}
+          </ul>
+          <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[10px] text-neutral-400">
+            kata pemilik: &quot;Satu memori mati, yang lain pura-pura tidak melihat. Perlahan, sistem yang seharusnya semakin cerdas justru semakin kosong.&quot; — obduksi melarang pura-pura: organ yang masih hidup WAJIB membaca memori yang mati, dan mayat WAJIB dibangkitkan sebelum keputusan berikutnya.
+          </div>
+        </Kartu>
+      )}
+    </div>
+  );
+}
+
 function TabIgnisi({ ign, kasus, rekonsiliasi }: { ign: IgnisiData; kasus: Kasus[]; rekonsiliasi: string | null }) {
   const negaraTone: Record<string, 'hijau' | 'merah' | 'amber' | 'ungu' | 'netral'> = {
     PARABOLIK: 'merah', MENYALA: 'merah', KONVERSI: 'amber', MERANGKAK: 'amber', TENANG: 'netral',
