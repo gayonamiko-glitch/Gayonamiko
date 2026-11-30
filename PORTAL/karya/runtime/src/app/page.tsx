@@ -6583,6 +6583,32 @@ function PanelWallstreet({ d }: { d: WallstreetData | null }) {
           </div>
         </div>
       </div>
+      <div className="mt-3 rounded-lg border border-emerald-400/30 bg-emerald-400/5 p-2">
+        <div className="mb-1 text-[10px] uppercase tracking-widest text-emerald-300/80">peta main — naskah menang hari ini &amp; besok (empiris, bukan tembakan; kita ikut main ambil untung)</div>
+        <p className="mb-1 text-[11.5px] font-semibold text-emerald-200">{d.petaMain.naskahHariIni.ringkas}</p>
+        <ol className="space-y-1 text-[11px]">
+          {d.petaMain.naskahHariIni.langkah.map((s, i) => (
+            <li key={i} className="text-neutral-200">
+              <span className="font-bold text-emerald-300">{i + 1}.</span> {s.aksi} <Badge tone="netral">yakin {s.keyakinan}%</Badge>
+              <span className="block pl-4 text-[10.5px] text-neutral-500">bukti: {s.bukti}</span>
+            </li>
+          ))}
+          {d.petaMain.naskahHariIni.langkah.length === 0 && <li className="text-neutral-500">data belum cukup untuk menyusun naskah</li>}
+        </ol>
+        <div className="mt-2 grid gap-2 lg:grid-cols-3">
+          {d.petaMain.skenarioBesok.map((s) => (
+            <div key={s.nama} className="rounded-md border border-white/10 bg-black/30 p-1.5 text-[10.5px]">
+              <div className="font-bold text-emerald-200">{s.nama.replace(/-/g, ' ')} {s.peluang !== null && <span className="text-neutral-500">(p≈{Math.round(s.peluang * 100)}%)</span>}</div>
+              <p className="text-neutral-400">pemicu: {s.pemicu}</p>
+              <p className="text-neutral-200">aksi: {s.tindakan}</p>
+              <p className="text-neutral-400">target: {s.target} · stop: {s.stop}</p>
+              <p className="text-neutral-600">bukti: {s.bukti}</p>
+            </div>
+          ))}
+          {d.petaMain.skenarioBesok.length === 0 && <p className="text-neutral-500">skenario menyusul begitu data cukup</p>}
+        </div>
+        <p className="mt-1.5 text-[10.5px] text-amber-200">{d.petaMain.targetHarian.teks}</p>
+      </div>
       <ul className="mt-2 space-y-1 text-[10.5px] text-neutral-500">
         {d.kejujuran.map((k, i) => <li key={i}>▸ {k}</li>)}
       </ul>

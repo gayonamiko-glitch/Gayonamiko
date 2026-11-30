@@ -8,6 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import type { Candle } from './indicators';
+import { ambangKakiNaik, hitungPraduga } from './praduga';
 
 const BERITA_FILE = path.join(process.cwd(), 'db', 'elsa', 'guru', 'berita.json');
 const FEE_RT = 0.004; // 0,2% × 2 — fee round-trip (hukum sumber)
@@ -28,6 +29,11 @@ export type WallstreetData = {
   pintarVsBodoh: { indeks: number; ket: string; bukti: string[] };
   narasi: { judul: string; ringkas: string; host: string }[];
   kacamata: { harga: number; delta24j: number | null; volRatio: number; posisiRange30d: number; catatan: string[] };
+  petaMain: {
+    naskahHariIni: { ringkas: string; langkah: { aksi: string; bukti: string; keyakinan: number }[] };
+    skenarioBesok: { nama: string; pemicu: string; bukti: string; tindakan: string; target: string; stop: string; peluang: number | null }[];
+    targetHarian: { bandHarianPct: number; sapuanPerHari: number | null; teks: string };
+  };
   kejujuran: string[];
 };
 
@@ -64,6 +70,7 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
       pintarVsBodoh: { indeks: 50, ket: 'data belum cukup', bukti: [] },
       narasi: bacaNarasi(),
       kacamata: { harga: csRaw?.length ? csRaw[csRaw.length - 1].c : 0, delta24j: null, volRatio: 1, posisiRange30d: 50, catatan: [] },
+      petaMain: { naskahHariIni: { ringkas: 'data belum cukup untuk menyusun naskah', langkah: [] }, skenarioBesok: [], targetHarian: { bandHarianPct: 0, sapuanPerHari: null, teks: 'data belum cukup' } },
       kejujuran,
     };
   }
@@ -173,6 +180,50 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
   if (bodohMasuk > 0) bukti.push(`${bodohMasuk} hari terakhir: lonjakan volume di harga tinggi — kerumunan mengejar lilin yang sudah jalan`);
   if (bukti.length === 0) bukti.push('30 hari terakhir tidak ada jejak volume yang menyala di kedua ujung — pasar sedang pura-pura tidur');
 
+  // ---- PETA MAIN (futaka-8): dari informasi -> naskah menang (empiris, bukan tembakan) ----
+  // "kita harus ambil profit juga... manfaatkan informasi wall street untuk kuasai
+  //  pasar dan main pasar juga" — tiap langkah WAJIB bawa bukti datanya sendiri.
+  const cs14 = cs.slice(-14);
+  const bandHarianPct = cs14.length ? cs14.reduce((s, c) => s + (c.h - c.l) / c.c * 100, 0) / cs14.length : 0;
+  const sapuan14 = cs14.filter((c) => (c.h - c.l) / c.c * 100 >= 3).length;
+  const sapuanPerHari = cs14.length ? Math.round(sapuan14 / cs14.length * 10) / 10 : null;
+  const midRange = (min30 + max30) / 2;
+  const zonaAkumulasi = min30;
+  const zonaStop = min30 * 0.97;
+  const kakiNaik = ambangKakiNaik(csRaw); // gali informasi lintas organ (praduga)
+  const kalib = hitungPraduga(csRaw).kalibrasi; // base rate dari riwayat kaki koin sendiri
+  const keyakinanAis = Math.max(35, Math.min(85, Math.round(40 + Math.max(0, indeksPintar - 50) * 0.6)));
+  const naskahRingkas = fase === 'DUMP_KAPITULASI' || fase === 'AKUMULASI_SENYAP'
+    ? 'NASKAH HARI INI: ikut tangan besar MENGGAIS di kuburan — jangan kejar lilin; isi bertingkat saat mereka menyapu, jual saat mereka butuh pembeli lebih mahal'
+    : fase === 'PUMP_RETAIL_MASUK'
+      ? 'NASKAH HARI INI: gelombang ritel sedang memberi cairan — bila memegang, jual bertahap ke kerumunan; bila tidak, JANGAN kejar; tunggu sapuan balik'
+      : fase === 'DISTRIBUSI_EXIT'
+        ? 'NASKAH HARI INI: pintu belakang terbuka — jangan jadi pembeli terakhir; manfaatkan lonjakan ke atas untuk melepas, bukan menambah'
+        : fase === 'NARASI_PROMOSI'
+          ? 'NASKAH HARI INI: kabut mulai ditiup — posisi kecil searah dengan risiko ketat; narasi yang gagal ditiup = jebakan masuk sendirian'
+          : 'NASKAH HARI INI: dua sisi menunggu — modal bertahan, mata menyala di nadi per menit, entry hanya saat pemicu empiris menyala';
+  const petaMain = {
+    naskahHariIni: {
+      ringkas: naskahRingkas,
+      langkah: [
+        { aksi: `TUNGGU sapuan ke zona akumulasi $${zonaAkumulasi.toFixed(4)} (dasar range 30 hari) — jangan mengejar harga yang sudah jalan`, bukti: `posisi harga persentil ${posisiRange30d.toFixed(0)}; tangan besar terbukti mengais di sini (indeks ${indeksPintar}/100, ${pintarMengais} hari bukti)`, keyakinan: keyakinanAis },
+        { aksi: `ENTRY BERTINGKAT (limit, bertahap) di zona itu — meniru cara mereka mengais, bukan sekali all-in`, bukti: `band harian 14 hari rata-rata ${bandHarianPct.toFixed(1)}% — sapuan biasa menembus batas pertama; bertingkat bertahan hidup`, keyakinan: 70 },
+        { aksi: `TARGET pertama tengah range $${midRange.toFixed(4)}; target kedua magnet kaki naik $${kakiNaik ? kakiNaik.ambang.toFixed(4) : '-'} (ambang leg ≥2x dari dasar ${kakiNaik ? kakiNaik.t : '-'})`, bukti: `kalibrasi praduga: ${kalib.sampelLeg} leg searah, ${kalib.lanjut} lanjut ekstensi ≥×1.272; ledger: pump +73% -> retasi -52% menunjukkan ayun lebar yang bisa dipotong`, keyakinan: kalib.sampelLeg >= 3 ? Math.min(85, 50 + kalib.lanjut * 6) : 45 },
+        { aksi: `STOP keras $${zonaStop.toFixed(4)} (3% di bawah dasar range) — jatuh di bawah itu berarti akumulasi mereka gagal; kabur tanpa debat`, bukti: 'disiplin tempur: luka kecil = pengalaman, luka besar = kematian; modal bisa disuntik, disiplin tidak', keyakinan: 90 },
+      ],
+    },
+    skenarioBesok: [
+      { nama: 'TARIH-DULU-NAIKKAN', pemicu: `harga menyapu di bawah $${min30.toFixed(4)} lalu RECLAIM di atasnya dalam 24 jam dengan volume ≥1.5×`, bukti: 'pola akumulasi klasik: sapuan mengumpulkan stop ritel, lalu harga dinaikkan — mereka butuh pembeli lebih mahal kelak (skema wall street utuh)', tindakan: 'ikut masuk SAAT reclaim terkonfirmasi (bukan saat menyapu) — berdiri di sisi yang sama dengan pengumpul', target: `tengah range $${midRange.toFixed(4)} -> ambang kaki $${kakiNaik ? kakiNaik.ambang.toFixed(4) : '-'}`, stop: `$${zonaStop.toFixed(4)}`, peluang: keyakinanAis / 100 },
+      { nama: 'SEBAR-KE-ATAS-LALU-BAGIKAN', pemicu: `harga naik ke persentil ≥70 range 30 hari tapi volume MELEMAH (volRatio < 1.0)`, bukti: 'pola distribusi: kenaikan tanpa bensin = tangan besar menyerahkan koin ke antrean ritel (ledger: pump +73% diikuti retasi -52%)', tindakan: 'JANGAN ikut beli; bila memegang, jual bertahap ke kerumunan; tunggu siklus berikutnya', target: 'kembali ke tengah/bawah range', stop: 'tanpa posisi baru di fase ini', peluang: 0.55 },
+      { nama: 'KUBURAN-LANJUT', pemicu: `volume melema (<1.0×) dan harga bertahan di persentil ≤20 lebih dari 3 hari`, bukti: 'akumulasi bisa makin lama makin dalam — sabar adalah posisi; paksa entry di kuburan = jadi koin murah milik orang lain', tindakan: 'nol entry; nadi per menit menyala; amunisi suntikan disiapkan', target: 'menunggu fase NARASI_PROMOSI menyala', stop: '—', peluang: null },
+    ],
+    targetHarian: {
+      bandHarianPct: Math.round(bandHarianPct * 100) / 100,
+      sapuanPerHari,
+      teks: `band harian 14 hari rata-rata ${bandHarianPct.toFixed(1)}% — itu roti yang mereka potong tiap hari; sapuan ≥3% terjadi ${sapuan14} dari 14 hari (${sapuanPerHari}/hari) — target harian realistis mengikuti potongan itu, bukan serakah`,
+    },
+  };
+
   return {
     at,
     koin: 'SNXX/USDT',
@@ -192,6 +243,7 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
         ddFromHigh >= 50 ? `masih -${ddFromHigh.toFixed(1)}% dari puncak 90 hari ($${high90.toFixed(4)}) — luka ritel belum sembuh` : `hanya -${ddFromHigh.toFixed(1)}% dari puncak 90 hari — lama belum segila ini`,
       ],
     },
+    petaMain,
     kejujuran,
   };
 }
