@@ -1,6 +1,6 @@
 // UJI PRADUGA-v1 — organ dijalankan pada candle nyata + candle sintetis
-// Jalankan: AIOT_DB_DIR=/tmp/praduga-uji bun scripts/ujian/praduga_uji.ts
-process.env.AIOT_DB_DIR = '/tmp/praduga-uji';
+// PENTING: env di-set dari bash (imports di-hoist — env di dalam file datang terlambat):
+//   AIOT_DB_DIR=/tmp/praduga-uji bun scripts/ujian/praduga_uji.ts
 
 import { analisisPraduga } from '../../src/lib/elsa/praduga';
 import { getCandles } from '../../src/lib/aiot/gate';

@@ -1,5 +1,7 @@
 // UJI TURUN — leg kejatuhan ×2+ : tangga tanpa lantai + vonis REBOUND
-process.env.AIOT_DB_DIR = '/tmp/praduga-uji-turun';
+// PENTING: jalankan dengan env dari bash (imports di-hoist sebelum body modul
+// dieksekusi — env yang di-set di dalam file datang TERLAMBAT dan bocor ke db asli):
+//   AIOT_DB_DIR=/tmp/praduga-uji-turun bun scripts/ujian/praduga_turun_uji.ts
 import { analisisPraduga } from '../../src/lib/elsa/praduga';
 import type { Candle } from '../../src/lib/aiot/indicators';
 
