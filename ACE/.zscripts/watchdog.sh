@@ -24,7 +24,11 @@ log "SAKIT/MATI — memulihkan (MICAPROFITA-ACE/USDT)..."
 pkill -f "server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null
 if [ -d "$APP/node_modules" ] && [ "$(ls "$APP/node_modules" 2>/dev/null | wc -l)" -gt 10 ]; then
   log "node_modules ada — bangun standalone: bun run build"
-  (cd "$APP" && bun run build >>"$LOG" 2>&1) || log "build gagal — coba revive penuh"
+  if ! (cd "$APP" && bun run build >>"$LOG" 2>&1); then
+    log "build gagal — self-heal: pulihkan src dari commit bersih, bangun ulang"
+    git -C "$APP" checkout -- src/ 2>>"$LOG" || true
+    (cd "$APP" && bun run build >>"$LOG" 2>&1) || log "build gagal kedua — coba revive penuh"
+  fi
 fi
 if [ -f "$APP/.next/standalone/server.js" ]; then
   bash /home/z/my-project/scripts/start_ace.sh >>"$LOG" 2>&1

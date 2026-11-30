@@ -42,6 +42,7 @@ import { hitungSidangPerang, bacaSidangPerang, sahSumpahPerang, type SidangPeran
 import { hitungPetaJebakan, bacaPetaJebakan, type PetaJebakanData } from './peta-jebakan';
 import { hitungModalPerang, bacaModalPerang, type ModalPerangData } from './modal-perang';
 import { hitungMandiriMurni, bacaMandiriMurni, type MandiriMurniData } from './mandiri-murni';
+import { hitungPraduga, type PradugaData } from './praduga';
 
 // ---------------- konstanta doktrin ----------------
 export const FEE_PER_SIDE_PCT = 0.2; // fee 0,2% × 2 = 0,4% round-trip (hukum sumber)
@@ -1691,6 +1692,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     petaJebakan: bacaPetaJebakan(),
     modalPerang: bacaModalPerang(),
     mandiriMurni: bacaMandiriMurni(),
+    // ORGAN FUTAKA-6 (amanat pemilik 2026-11-30): otak praduga — peta parabolik
+    // scale-free per koin; tangga Fibo tanpa plafon/lantai; peluang dari riwayat
+    // koin sendiri; luka permanen untuk meleset ≥1.5x (lahir dari luka parabola)
+    praduga: hitungPraduga(cs) as unknown as PradugaData,
     otonomi: bacaOtonomi(),
     paham: bacaPaham(),
     // ORGAN "TIDAK SEKADAR LEMAH" (keluhan pemilik 2026-11-29): amigdala ujian-100,
