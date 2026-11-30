@@ -47,8 +47,8 @@ const DEC = 10 ** 18;
 const RPC = 'https://rpc-bsc.48.club';
 const RENTANG = 5_000;
 const JENDELA = 900_000;      // kedalaman log 48.club yang teruji hidup
-const PARALEL = 3;
-const BATCH = 20;
+const PARALEL = 4;
+const BATCH = 30;
 const CAP_INS = 2_000;
 const CAP_HASIL = 900;
 const LOOP_MS = 6 * 3600_000;
@@ -159,12 +159,14 @@ async function kanalBlockchair(antrian, st, hargaHarian) {
         if (!Number.isFinite(val) || val <= 0 || ts === null) continue;
         terbaca.push({ val, ts, blk });
       }
-      if (!st[a].firstInAt && terbaca.length) {
+      if (terbaca.length) {
+        // ARSIP = SUMBER KEBENARAN: reset hitungan jendela (kanal B) supaya
+        // tidak dobel — list arsip mencakup aliran terkini juga
+        Object.assign(st[a], { nMasuk: 0, sumBobot: 0, sumKoin: 0, hariTanpaHarga: 0, lastInAt: null, firstInAt: null, firstInBlock: null, kanalArsip: true });
         const pertama = terbaca.reduce((m, x) => (m.ts === null || x.ts < m.ts ? x : m), terbaca[0]);
         st[a].firstInAt = pertama.ts;
         if (pertama.blk) st[a].firstInBlock = pertama.blk;
-      }
-      if (!st[a].firstInAt && meta?.first_seen_receiving) {
+      } else if (!st[a].firstInAt && meta?.first_seen_receiving) {
         st[a].firstInAt = Date.parse(meta.first_seen_receiving);
         st[a].ketSumberPertama = 'first_seen_receiving arsip (bukan khusus token AIOT — lebih longgar)';
       }
@@ -199,7 +201,7 @@ async function quK(d, s, bagian) {
   const q = { address: KONTRAK_AIOT, fromBlock: '0x' + d.toString(16), toBlock: '0x' + s.toString(16), topics: [TOPIC_TRANSFER, null, bagian.map(pad)] };
   try {
     const arr = await rpcLog([q]);
-    await sleep(200);
+    await sleep(120);
     if (arr.length >= CAP_HASIL) {
       if (bagian.length > 1) { const tgh = Math.ceil(bagian.length / 2); return [...(await quK(d, s, bagian.slice(0, tgh))), ...(await quK(d, s, bagian.slice(tgh)))]; }
       if (lebar > 100) { const t = d + (lebar >> 1); return [...(await quK(d, t, bagian)), ...(await quK(t + 1, s, bagian))]; }
@@ -228,14 +230,13 @@ async function tulisUsia(st, prog, parsial) {
     }
     const vwap = s.sumKoin > 0 ? s.sumBobot / s.sumKoin : null;
     let ket = '';
-    if (vwap !== null) ket = s.kanalArsip
-      ? `VWAP ${s.nMasuk} transfer masuk (arsip Blockchair) × close harian Gate${s.capHit ? ' — SEBAGIAN (cap)' : ' — fakta rantai'}`
-      : `VWAP ${s.nMasuk} transfer masuk jendela ${Math.round(JENDELA / 1e6 * 10) / 10}jt blok terakhir × close harian Gate — ALIRAN TERBARU, bukan sejarah penuh`;
-    else if (s.firstInAt) ket = s.ketSumberPertama || 'tanggal masuk pertama dari arsip; VWAP menyusul saat transfer list terbaca';
-    else ket = 'sejarah penuh belum bisa digali: kanal arsip sedang tertutup (blacklist) & node publik hanya menyimpan log ±6 hari — tak dikarang (J7)';
+    if (vwap !== null && s.kanalArsip) ket = `VWAP ${s.nMasuk} transfer masuk (arsip Blockchair) × close harian Gate${s.capHit ? ' — SEBAGIAN (cap)' : ' — fakta rantai penuh'}`;
+    else if (vwap !== null) ket = `VWAP ALIRAN TERBARU: ${s.nMasuk} transfer masuk dalam ±6 hari × close harian Gate — bukan sejarah penuh (kanal arsip tertutup malam ini)`;
+    else if (s.firstInAt && s.kanalArsip) ket = s.ketSumberPertama || 'tanggal masuk pertama dari arsip; VWAP menyusul saat transfer list terbaca';
+    else ket = 'sejarah penuh belum bisa digali: kanal arsip sedang tertutup (blacklist Blockchair) & node publik hanya menyimpan log ±6 hari — tak dikarang (J7)',
     alamatOut[a] = {
-      dariKapan: s.firstInAt ? isoHari(s.firstInAt) : null,
-      usiaHari: s.firstInAt ? Math.floor((sekarang - s.firstInAt) / 86_400_000) : null,
+      dariKapan: s.firstInAt && s.kanalArsip ? isoHari(s.firstInAt) : null,
+      usiaHari: s.firstInAt && s.kanalArsip ? Math.floor((sekarang - s.firstInAt) / 86_400_000) : null,
       nMasuk: s.nMasuk || 0,
       totalMasukKoin: s.sumKoin > 0 ? Math.round(s.sumKoin) : null,
       hargaBeli: vwap !== null ? Math.round(vwap * 1e6) / 1e6 : null,
@@ -261,19 +262,22 @@ async function siklus() {
   const hargaHarian = muatHargaHarian();
 
   let prog; try { prog = JSON.parse(fs.readFileSync(F_PROGRES, 'utf8')); } catch { prog = null; }
-  if (!prog || prog.versi !== 'usia-progres-v3') prog = { versi: 'usia-progres-v3', at: null, alamat: {}, jendelaDari: null, jendelaSampai: null };
+  if (!prog || prog.versi !== 'usia-progres-v3b') prog = { versi: 'usia-progres-v3b', at: null, alamat: {}, jendelaDari: null, jendelaSampai: null };
   const st = prog.alamat;
 
   let nBaru = 0;
   for (const r of rows) {
     const a = String(r.alamat).toLowerCase();
-    if (st[a]) continue;
     const jenis = profil[a]?.jenis || null;
-    // pemetaan modus (kosakata profil: PERORANGAN=EOA · LP_DEX · TOKEN_LAIN ·
-    // STAKING_TREASURY_PERKIRAAN): EOA=penuh, kontrak non-LP=pertama, LP=lewati
     const mode = jenis === 'LP_DEX' ? 'lewati' : (!jenis || jenis === 'PERORANGAN' ? 'penuh' : 'pertama');
-    st[a] = dompetBaru(mode);
-    nBaru++;
+    if (!st[a]) {
+      st[a] = dompetBaru(mode);
+      nBaru++;
+    } else if (st[a].mode !== mode) {
+      // pemetaan modus diperbaiki — jangan bawa sisa salah-map dari checkpoint lama
+      const warisan = { firstInAt: st[a].firstInAt, firstInBlock: st[a].firstInBlock, nMasuk: st[a].nMasuk, sumBobot: st[a].sumBobot, sumKoin: st[a].sumKoin, lastInAt: st[a].lastInAt, hariTanpaHarga: st[a].hariTanpaHarga, kanalArsip: st[a].kanalArsip, bcTuntas: st[a].bcTuntas };
+      st[a] = { ...dompetBaru(mode), ...warisan };
+    }
   }
   if (nBaru) log(`anggota baru dari sapu: ${nBaru} (total ${Object.keys(st).length})`);
 
@@ -291,7 +295,9 @@ async function siklus() {
   const jendelaDari = Math.max(0, latest - JENDELA);
   prog.jendelaDari = jendelaDari;
   prog.jendelaSampai = latest;
-  const perluB = Object.entries(st).filter(([a, s]) => (s.mode === 'penuh' || s.mode === 'pertama') && !s.tuntas && !s.capHit);
+  // kanal B hanya untuk dompet penuh yang BELUM punya data arsip —
+  // aliran jendela ≠ tanggal seumur hidup; dobel-hitung dilarang
+  const perluB = Object.entries(st).filter(([a, s]) => s.mode === 'penuh' && !s.kanalArsip && !s.tuntas && !s.capHit);
   log(`kanal B (jendela): ${perluB.length} dompet · blok ${jendelaDari}→${latest} (${Math.ceil(JENDELA / RENTANG)} chunk)`);
   fs.writeFileSync(F_PROGRES, JSON.stringify(prog));
 
@@ -312,8 +318,8 @@ async function siklus() {
       if (!Number.isFinite(val) || val <= 0) continue;
       const blk = parseInt(lg.blockNumber, 16);
       const ts = (await tsBlok(blk)) || Date.now();
-      if (!stt.firstInAt || ts < stt.firstInAt) { stt.firstInAt = ts; stt.firstInBlock = blk; }
-      if (stt.mode === 'pertama') stt.tuntas = true; // kontrak: tanggal cukup, lepas
+      // JANGAN set firstInAt dari jendela: masuk dalam ±6 hari ≠ pegangan
+      // seumur hidup — kejujuran J7. Tanggal datang dari kanal arsip saja.
       stt.lastInAt = ts;
       stt.nMasuk++;
       const hari = isoHari(ts);
@@ -322,7 +328,7 @@ async function siklus() {
       if (stt.nMasuk >= CAP_INS) { stt.capHit = true; stt.tuntas = true; log(`${ke.slice(0, 10)}… cap ${CAP_INS} — VWAP sebagian`); }
     }
     chunkKe++;
-    if (chunkKe % 50 === 0) {
+    if (chunkKe % 25 === 0) {
       prog.at = new Date().toISOString();
       fs.writeFileSync(F_PROGRES, JSON.stringify(prog));
       await tulisUsia(st, prog, true);
