@@ -5579,6 +5579,48 @@ function TabWallstreet({ d }: { d: WallstreetData }) {
       </Kartu>
 
       <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">{d.rencana.hariIni.judul}</h3>
+        <p className="mb-2 text-xs text-amber-300">{d.rencana.hariIni.gerbang}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Aksi</th><th className="py-1.5 pr-3">Kapan</th><th className="py-1.5 pr-3">Level</th><th className="py-1.5">Dasar empiris</th></tr></thead>
+            <tbody>
+              {d.rencana.hariIni.aksi.map((a, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-semibold text-amber-200">{a.aksi}</td>
+                  <td className="py-1.5 pr-3">{a.kapan}</td>
+                  <td className="py-1.5 pr-3">{a.level}</td>
+                  <td className="py-1.5">{a.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-emerald-300">Target raupan hari ini: ${d.rencana.hariIni.targetRaupanUsd} — {d.rencana.hariIni.dasarTarget}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Rencana Hari Depan (siklus skema, bukan angan-angan)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Hari</th><th className="py-1.5 pr-3">Sasaran level</th><th className="py-1.5 pr-3">Aksi</th><th className="py-1.5 pr-3">Target</th><th className="py-1.5">Dasar</th></tr></thead>
+            <tbody>
+              {d.rencana.hariDepan.map((h, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-bold text-amber-200">H+{h.hari}</td>
+                  <td className="py-1.5 pr-3">{h.sasaranLevel}</td>
+                  <td className="py-1.5 pr-3">{h.aksi}</td>
+                  <td className="py-1.5 pr-3 text-emerald-300">${h.targetUsd}</td>
+                  <td className="py-1.5">{h.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-neutral-400">{d.rencana.kejujuran}</p>
+      </Kartu>
+
+      <Kartu>
         <h3 className="mb-2 text-sm font-bold text-neutral-200">Catatan Pola Manipulasi (the mentalist — dari candle riwayat koin)</h3>
         {d.polaManipulasi.length === 0 ? (
           <p className="text-xs text-neutral-400">Belum ada pola ekstrem di riwayat — catatan tetap dibangun tiap denyut (jujur: belum terpicu).</p>

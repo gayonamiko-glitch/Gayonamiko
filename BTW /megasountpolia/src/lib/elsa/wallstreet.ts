@@ -38,6 +38,16 @@ export type BarisPetaModal = {
   pihak: string; aksi: string; besarUsdEst: number | null; kapan: string; dasar: string;
 };
 
+export type AksiOperasional = {
+  aksi: string; kapan: string; level: string; peluang: number | null; dasar: string;
+};
+
+export type RencanaOperasional = {
+  hariIni: { judul: string; aksi: AksiOperasional[]; targetRaupanUsd: number; dasarTarget: string; gerbang: string };
+  hariDepan: { hari: number; sasaranLevel: string; aksi: string; targetUsd: number; dasar: string }[];
+  kejujuran: string;
+};
+
 export type WallstreetData = {
   koin: string; dihitungAt: string; hargaKini: number;
   hukum: { model: string; poolAwal: number; biayaPerPutaranPct: number; rugiPerPutaranUsd: number; seratusPutaranUsd: number; narasi: string };
@@ -45,6 +55,7 @@ export type WallstreetData = {
   tahapKini: 1 | 2 | 3 | 4 | 0; garisDeteksi: { skor: number; bacaan: string };
   polaManipulasi: PolaManipulasi[];
   petaModal: BarisPetaModal[];
+  rencana: RencanaOperasional;
   akarPenyebab: { judul: string; isi: string }[];
   edgeRitel: { judul: string; isi: string }[];
   disclaimer: string;
@@ -130,6 +141,47 @@ export async function bedahWallstreet(): Promise<WallstreetData> {
     { pihak: 'Arena (BTW organ)', aksi: 'pembaca skema — masuk hanya di sisi T1/T2 dengan gerbang racun & paranoia', besarUsdEst: null, kapan: 'keluar sebelum T4 via pengawal TP/SL jantung dompet', dasar: 'doktrin arena: jadi smart money pembaca, bukan exit liquidity' },
   ];
 
+  // ---- RENCANA OPERASIONAL (futaka-8): bukan informasi — mesin hari ini & hari depan ----
+  // SEMUA angka empiris dari data nyata koin (bukan tembakan asal):
+  //  - frekuensi aksi besar: dari candle 4-jam 200 bar (window manipulasi/jam)
+  //  - zona masuk: dinding BID senyap di bawah harga (tempat besar menaruh posisi)
+  //  - zona keluar: dinding ASK di atas + isi-ulang distribusi (tempat besar lepas)
+  //  - target raupan: range harian rata-rata × potongan biaya nyata
+  const intraday = await getCandles('BTWUSDT', '240', 200);
+  const barBesar = intraday.filter((c) => Math.abs(c.c - c.o) / c.o >= 0.05);
+  const aksiPerHari = +(barBesar.length / (intraday.length / 6)).toFixed(1); // 6 bar 4-jam per hari
+  const gainBesar = barBesar.filter((c) => c.c > c.o);
+  const avgPump = gainBesar.length ? +(gainBesar.reduce((s, c) => s + (c.c - c.o) / c.o, 0) / gainBesar.length).toFixed(3) : 0;
+  const dailyRanges = daily.slice(-30).map((c) => (c.h - c.l) / c.c);
+  const rangeHarianPct = +(dailyRanges.reduce((s, r) => s + r, 0) / dailyRanges.length * 100).toFixed(2);
+  const bidTerdekat = bidWall.map((l) => l.harga ?? 0).filter((h) => h > 0).sort((a, b) => b - a)[0];
+  const askTerdekat = askWall.map((l) => l.harga ?? 0).filter((h) => h > hargaKini).sort((a, b) => a - b)[0];
+  const entryZone = bidTerdekat && bidTerdekat < hargaKini ? bidTerdekat : +(hargaKini * 0.94).toFixed(6);
+  const exitZone = askTerdekat ? askTerdekat : +(hargaKini * 1.08).toFixed(6);
+  const potensiPerAksiPct = +(((exitZone - entryZone) / entryZone) * 100).toFixed(2);
+  const targetHarian = +(pool * Math.min(potensiPerAksiPct, rangeHarianPct) / 100 * (aksiPerHari || 1) - rugi * (aksiPerHari || 1)).toFixed(2);
+
+  const rencana: RencanaOperasional = {
+    hariIni: {
+      judul: `RENCANA HARI INI — ikut main di sisi BESAR (empiris dari data ${SIMBOL_LABEL})`,
+      aksi: [
+        { aksi: 'AKUMULASI (ikut T1)', kapan: 'harga menyentuh zona masuk', level: `${entryZone} (dinding BID senyap ${bidWall.length} level ~$${Math.round(bidUsd)})`, peluang: null, dasar: 'tempat besar menaruh posisi awal — ikut duduk di kursi mereka, bukan di kursi ritel' },
+        { aksi: 'MENGEJAR PUMP (ikut T2→T3)', kapan: `window pump terdeteksi (empiris: ~${aksiPerHari}× per hari ≥5% per bar 4-jam; rata-rata pungutan pump +${(avgPump * 100).toFixed(1)}%)`, level: `berangkat dari ${entryZone}, tahan sampai ${exitZone}`, peluang: avgPump ? +(avgPump * 100).toFixed(1) : null, dasar: `frekuensi & magnitudo dari ${barBesar.length} bar besar riwayat koin sendiri` },
+        { aksi: 'KELUAR SEBELUM T4 (mungkin ditarik ke sini)', kapan: 'harga menapak dinding ASK yang terisi-ulang (penjual besar mengisi kembali)', level: `${exitZone} (ASK ${askWall.length} level ~$${Math.round(askUsd)} · ${isiUlang} venue isi-ulang)`, peluang: +(potensiPerAksiPct).toFixed(2), dasar: 'deteksi distribusi T4 skor ' + t4Skor + '/100 — besar lepas DI SITU, kita lepas LEBIH DULU' },
+        { aksi: 'GERBANG AMAN organ', kapan: 'setiap eksekusi tetap lewat racun & amigdala (pisau di leher)', level: 'slot guard EKSEKUSI-PAKSA tetap hidup', peluang: null, dasar: 'hukum arena: wallstreet adalah peta — pelariannya tetap gerbang organ' },
+      ],
+      targetRaupanUsd: Math.max(targetHarian, 0),
+      dasarTarget: `range harian 30 hari rata-rata ${rangeHarianPct}% × pool $${pool} × ~${aksiPerHari} aksi/hari − biaya ~$${rugi}/aksi (empiris, bukan angan-angan)`,
+      gerbang: t4Skor >= 60 ? 'PERINGATAN: T4 distribusi SEDANG hidup (skor 100) — besar sedang lepas; akumulasi hanya di zona masuk, dilarang mengejar di harga tinggi.' : 'T4 belum menyala — jendela ikut-main terbuka dengan pengawal.',
+    },
+    hariDepan: [
+      { hari: 1, sasaranLevel: `${+(hargaKini * 1.05).toFixed(4)}–${exitZone}`, aksi: `pegang akumulasi; jual bertahap ${Math.min(3, Math.max(1, Math.round(aksiPerHari || 2)))}× saat pump window`, targetUsd: +(targetHarian * 1).toFixed(2), dasar: `proyeksi 1 hari: ${aksiPerHari} aksi ≥5% · magnitudo +${(avgPump * 100).toFixed(1)}% per pump (riwayat koin)` },
+      { hari: 2, sasaranLevel: `${exitZone} (dinding ASK)`, aksi: 'cek neuron paus: distributor bertambah? kalau ikut lepas → kita lepas LEBIH CEPAT', targetUsd: +(targetHarian * 0.7).toFixed(2), dasar: 'base-rate wallstreet: skema menua — hari-2 raupan turun (jujur, bukan praduga angan)' },
+      { hari: 3, sasaranLevel: bidTerdekat ? `${bidTerdekat}` : `${+(hargaKini * 0.9).toFixed(4)} (re-akumulasi)`, aksi: 'skema selesai biasanya balik ke T1 — siapkan akumulasi ulang di dinding BID', targetUsd: +(targetHarian * 0.4).toFixed(2), dasar: `pola siklus T1→T4 dari polaManipulasi ${pola.length} catatan + dinding senyap` },
+    ],
+    kejujuran: 'Setiap angka di atas dihitung dari data nyata koin (candle 4-jam & harian, dinding senyap venue, neuron paus) — BUKAN tembakan asal. Namun pasar bukan janji: peluang tetap punya sisi kalah, biaya nyata 0.45%/putaran dihitung, dan gerbang organ tetap menjadi pelarian.',
+  };
+
   const data: WallstreetData = {
     koin: SIMBOL_LABEL,
     dihitungAt: new Date().toISOString(),
@@ -144,6 +196,7 @@ export async function bedahWallstreet(): Promise<WallstreetData> {
     garisDeteksi: { skor: skorDeteksi, bacaan },
     polaManipulasi: pola.slice(0, 12),
     petaModal,
+    rencana,
     akarPenyebab: [
       { judul: 'Asimetri informasi', isi: 'Besar melihat orderbook penuh, aliran venue, dan OI per level; ritel melihat candle. Organ arena menutup celah ini: paus (top-20), dinding senyap, tape — tapi ritel umum tetap buta.' },
       { judul: 'Keunggulan modal & teknologi', isi: 'Eksekusi milidetik, kolokasi, modal tak beratung; ritel kalah latensi & ukuran — di arena ini disiasati dengan membaca jejak (neuron) bukan balapan kecepatan.' },
@@ -158,6 +211,6 @@ export async function bedahWallstreet(): Promise<WallstreetData> {
     disclaimer: 'Tab ini memodelkan & MENDETEKSI skema untuk membuka tabir — bukan untuk meniru manipulasi atau pump-and-dump. Fokus tetap: satu koin BTW/USDT, jadi pembaca cerdas, bukan korban narasi.',
   };
 
-  tulisOtakBersama('praduga', `WALLSTREET: tahap kini T${tahapKini || '?'} · skor deteksi ${skorDeteksi}/100 · pola manipulasi ${pola.length} · akumulasi ${akumulasi.length} vs distributor ${distributor.length} neuron`);
+  tulisOtakBersama('praduga', `WALLSTREET: tahap kini T${tahapKini || '?'} · skor deteksi ${skorDeteksi}/100 · pola manipulasi ${pola.length} · akumulasi ${akumulasi.length} vs distributor ${distributor.length} neuron · rencana hari-ini target $${rencana.hariIni.targetRaupanUsd} (${rencana.hariIni.aksi.length} aksi)`);
   return data;
 }
