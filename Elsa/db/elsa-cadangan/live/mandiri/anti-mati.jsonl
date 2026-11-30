@@ -391,3 +391,10 @@
 {"at":"2026-11-30T12:12:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":274,"rss_server_mb":1917}}
 {"at":"2026-11-30T12:13:32.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
 {"at":"2026-11-30T14:00:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":384,"rss_server_mb":1537}}
+{"at":"2026-11-30T14:06:07.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":9983,"rss_mb":1655,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T14:06:07.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T14:06:07.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":9983,"rss_mb":1702}}
+{"at":"2026-11-30T14:08:02.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"500"}}
+{"at":"2026-11-30T14:08:30.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":11899,"rss_mb":1410,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-11-30T14:08:30.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-11-30T14:08:30.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":11899,"rss_mb":1400}}

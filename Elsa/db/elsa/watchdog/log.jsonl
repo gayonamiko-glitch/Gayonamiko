@@ -3793,3 +3793,5 @@
 {"at":"2026-11-30T14:03:22.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T14:04:22.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T14:05:23.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-30T14:07:01.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-11-30T14:08:07.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
