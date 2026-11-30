@@ -121,3 +121,17 @@
   - Bug medan: referensi ${'pulih'} → ${pola.nDipPulih24j} (route error "pulih is not defined" — diperbaiki).
 - Verifikasi pasca-build: AKSI IKUT-ARUS-DIP; alasan: pasca-EXIT −20.9% dari puncak, pulih 9179/18911 (rate 0.485), rata pantul +9.49%; band $2.235–2.243 → target1 $2.451 / target2 $2.801 → stop $2.172; OI live 921.235,84 kontrak (−4.59%/24j → "posisi ditutup — institusi mungkin sedang keluar"); funding rata 2e-05 (netral); payload induk tetap 48 kunci.
 - Praduga (futaka-6) & Wallstreet (futaka-7/8) kini berbeda peran: praduga = tangga statistik leg; wallstreet = kaca arus + rencana aksi hari ini.
+
+## 2026-11-30 16:56:24 — FUTAKA 9 TUNTAS (9/9 SELESAI)
+
+- Amanat: wallstreet harus sebisa mungkin 1:1 Wall Street sungguhan KHUSUS koin ini; data real-time senantiasa fresh; ADA NEURON yang menilai apakah harga bener akan diturunkan atau justru aksi naik tanpa henti sapu short; gali/inject/decrypt banyak sumber jadi sumber #1 koin; SEMUA aspek WAJIB nyata — placeholder sangat dikecam.
+- Eksekusi (`scripts/tugas11_wallstreet3.py` + 2 perbaikan medan): wallstreet **v2 → v3**:
+  - **sumberLengkap()** — 6 feed real-time Bybit publik sekaligus (Promise.all): tickers (harga/mark/tumbas/ubah 24j), tape 500 trade terakhir (imbalance agresif beli/jual), LSR global 1 jam (rasio akun long/short ritel), orderbook 200 tingkat (tembok institusi ±1% mid + level wall terbesar), OI, funding.
+  - **neuron()** — sintesis semua bukti → skenario TURUNKAN / SAPU-SHORT / NETRAL-PANTAU / GUNTING-DUA-ARAH dengan keyakinan % + daftar vote berbobot.
+  - UI: seksi **NEURON** + **Kaca pasar real-time** di tab Wall Street.
+  - Perbaikan medan (diungkap jujur): (1) jangkar v3 tak cocok setelah perubahan v2 → blok disisipkan dengan jangkar async yang benar; (2) referensi neuronHasil nyasar ke lingkup aksiHariIni → dicabut; (3) **Number(null)=0 membuat vote dari feed gagal-terbaca → penjaga tipe dipasang: null TIDAK boleh jadi 0** (pelanggaran nol-placeholder dicegah di level kode).
+- Verifikasi akhir (data segar): NEURON TURUNKAN 100% HANYA dari bukti nyata (tembok jual dominan ±1% mid, wall $2.232; tape seimbang imb 0.519 dari 500 trade; funding netral 2e-05; LSR diakui belum terbaca — TIDAK dikarang); harga $2.213 (−5.67% 24j); tumbas 24 jam $2.881.399; OI 921.235,84; AKSI IKUT-ARUS-DIP t1 $2.451 stop $2.172; build 0 error; payload induk 48 kunci; tab NEURON ada di bundle.
+
+## PENUTUP AMANAT FUTAKA — 9/9 TUNTAS
+1 watchdog resmi + scheduler · 2 daemon pemburu (tidak ada jeda) · 3 dev.sh lapis-0 independen · 4 penelaah per-menit + analisis luka · 5 penempa dalam server · 6 praduga-v1 Peta Parabolik · 7 tab Wall Street (tabir dibuka) · 8 wallstreet-v2 (aksi empiris + sumber live) · 9 wallstreet-v3 1:1 + neuron (nol placeholder).
+Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protokol lanjutan tertulis di TUGAS_STATE.md.
