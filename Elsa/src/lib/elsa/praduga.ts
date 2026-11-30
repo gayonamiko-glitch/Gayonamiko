@@ -288,7 +288,8 @@ export function ujiLegRiwayat(cs: Candle[]): KalibrasiData {
       if (c.h > legHigh) { legHigh = c.h; legHighIdx = i; }
       if (c.l < legLow) { legLow = c.l; legLowIdx = i; }
       if (c.c <= legHigh * 0.55) {
-        if (legHigh / sHarga >= 2) legs.push({ arah: 'NAIK', sIdx, sHarga: Math.max(legLow, sHarga), eIdx: legHighIdx, eHarga: legHigh, faktor: legHigh / Math.max(legLow, sHarga) });
+        const dasarNaik = Math.min(sHarga, legLow); // dasar leg = low terendah sejak mulai (jujur dari data)
+        if (legHigh / dasarNaik >= 2) legs.push({ arah: 'NAIK', sIdx, sHarga: dasarNaik, eIdx: legHighIdx, eHarga: legHigh, faktor: legHigh / dasarNaik });
         dir = -1; sIdx = legHighIdx; sHarga = legHigh; legLow = c.l; legLowIdx = i;
       }
       continue;
@@ -297,7 +298,8 @@ export function ujiLegRiwayat(cs: Candle[]): KalibrasiData {
       if (c.l < legLow) { legLow = c.l; legLowIdx = i; }
       if (c.h > legHigh) { legHigh = c.h; legHighIdx = i; }
       if (c.c >= legLow * 2) {
-        if (sHarga / legLow >= 2) legs.push({ arah: 'TURUN', sIdx, sHarga: Math.min(legHigh, sHarga), eIdx: legLowIdx, eHarga: legLow, faktor: Math.min(legHigh, sHarga) / legLow });
+        const puncakTurun = Math.max(sHarga, legHigh); // puncak leg turun = high tertinggi sejak mulai
+        if (puncakTurun / legLow >= 2) legs.push({ arah: 'TURUN', sIdx, sHarga: puncakTurun, eIdx: legLowIdx, eHarga: legLow, faktor: puncakTurun / legLow });
         dir = 1; sIdx = legLowIdx; sHarga = legLow; legHigh = c.h; legHighIdx = i;
       }
       continue;
@@ -362,13 +364,14 @@ function peluangBucket(kal: KalibrasiData, arah: 'NAIK' | 'TURUN', jenis: AnakTa
   const rates = arah === 'NAIK' ? kal.hitRatesNaik : kal.hitRatesTurun;
   const n = arah === 'NAIK' ? kal.nLegNaik : kal.nLegTurun;
   if (n < 3) return { p: null, sumber: 'sampel <3 leg — NULL (H3)' };
-  // pasangkan jenis tangga ke level riwayat yang sejenis
+  // pasangkan jenis tangga ke level riwayat sejenis (prefiks = jenis, satu kebenaran)
   const kandidat = rates.filter((r) => {
-    const ratioLv = r.level.includes('×') ? Number(r.level.split('×')[1]) : NaN;
+    const ratioLv = Number(r.level.split('×')[1]);
     if (Number.isNaN(ratioLv)) return false;
-    const jenisLv = r.level.startsWith('puncak×') && arah === 'NAIK' ? (Number(r.level.split('×')[1]) < 1 ? 'ekstensi-dasar' : 'ekstensi-puncak') : arah === 'NAIK' ? 'fibo-dasar' : Number(r.level.split('×')[1]) < 1 ? 'fibo-puncak' : 'ekstensi-dasar';
-    if (jenisLv !== jenis) return false;
-    return true;
+    const jenisLv: AnakTangga['jenis'] = r.level.startsWith('puncak')
+      ? (arah === 'NAIK' ? 'ekstensi-puncak' : 'fibo-puncak')
+      : (arah === 'NAIK' ? 'fibo-dasar' : 'ekstensi-dasar');
+    return jenisLv === jenis;
   });
   if (!kandidat.length) return { p: null, sumber: 'tanpa bucket sejenis' };
   const terdekat = kandidat.reduce((a, b) => (Math.abs(Number(b.level.split('×')[1]) - rasio) < Math.abs(Number(a.level.split('×')[1]) - rasio) ? b : a));
@@ -386,8 +389,8 @@ export function bangunTangga(leg: LegAktif, hargaKini: number, kal: KalibrasiDat
     for (const r of [0.5, 0.382, 0.236, 0.146, 0.09]) mentah.push({ harga: leg.puncak * r, jenis: 'fibo-puncak', rasio: r });
     for (const r of [0.786, 0.618, 0.382]) mentah.push({ harga: leg.dasar * r, jenis: 'ekstensi-dasar', rasio: r });
   }
-  // saring: buang yang terlalu dekat harga kini (±3%)
-  const saring = mentah.filter((s) => Math.abs(s.harga / hargaKini - 1) * 100 >= 3 && s.harga > 0);
+  // saring: buang yang terlalu dekat harga kini (±3%) + hanya langkah SEARAH leg
+  const saring = mentah.filter((s) => s.harga > 0 && Math.abs(s.harga / hargaKini - 1) * 100 >= 3 && (arah === 'NAIK' ? s.harga > hargaKini : s.harga < hargaKini));
   // urutkan menurut jarak dari harga kini → dedup jarak <3% → maks 8 anak tangga
   saring.sort((a, b) => Math.abs(a.harga / hargaKini - 1) - Math.abs(b.harga / hargaKini - 1));
   const dipilih: typeof saring = [];
@@ -441,7 +444,7 @@ async function bedahKejadian(cs: Candle[], leg: LegAktif, hargaKini: number, sim
       if (terbaik) barBrutal = {
         hari: new Date(terbaik.t).toISOString().slice(0, 13).replace('T', ' ') + ':00',
         dariOpen: r7(terbaik.o), keClose: r7(terbaik.c),
-        pct: r2(((terbaik.c - terbaik.o) / terbaik.o) * 100 * (leg.arah === 'NAIK' ? 1 : -1) * (leg.arah === 'NAIK' ? 1 : 1)),
+        pct: r2(((terbaik.c - terbaik.o) / terbaik.o) * 100), // tanda harga apa adanya: + utk bar hijau, − utk bar merah
         frame: '1h',
       };
       const kini = kandidat[kandidat.length - 1];
@@ -560,18 +563,18 @@ function vonisTeknisKasar(cs: Candle[]): { kode: string; teks: string } {
 // ---------------- S6 · PERSISTENSI — db/elsa/praduga.json (luka + denyut per koin) ----------------
 type PradugaDb = { at: string; koin: Record<string, { at: string; venue: string; hargaKini: number; legRingkas: string; vonis: string; nLuka: number; luka: LukaPraduga[] }> };
 
-function bacaDb(): PradugaDb {
+async function bacaDb(): Promise<PradugaDb> {
   try {
-    const fs = require('fs') as typeof import('fs');
+    const fs = await import('fs');
     const p = `${process.env.ELSA_DB_DIR ?? '/home/z/my-project/db'}/elsa/praduga.json`;
     if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8')) as PradugaDb;
   } catch { /* db baru */ }
   return { at: new Date().toISOString(), koin: {} };
 }
 
-function tulisDb(db: PradugaDb): void {
+async function tulisDb(db: PradugaDb): Promise<void> {
   try {
-    const fs = require('fs') as typeof import('fs');
+    const fs = await import('fs');
     const dir = `${process.env.ELSA_DB_DIR ?? '/home/z/my-project/db'}/elsa`;
     fs.mkdirSync(dir, { recursive: true });
     const p = `${dir}/praduga.json`;
@@ -581,8 +584,8 @@ function tulisDb(db: PradugaDb): void {
   } catch { /* persistensi gagal tidak boleh mematikan praduga */ }
 }
 
-function simpanDenyut(d: PradugaData, lukaTerukir: LukaPraduga[]): void {
-  const db = bacaDb();
+async function simpanDenyut(d: PradugaData, lukaTerukir: LukaPraduga[]): Promise<void> {
+  const db = await bacaDb();
   const sblm = db.koin[d.simbol]?.luka ?? [];
   // dedupe per hari dasar/puncak (H4) — luka yang sama tidak diukir dua kali
   const gabungan = [...sblm];
@@ -597,7 +600,7 @@ function simpanDenyut(d: PradugaData, lukaTerukir: LukaPraduga[]): void {
     vonis: `${d.vonis.kode} ${d.vonis.skor}/100`,
     nLuka: luka.length, luka,
   };
-  tulisDb(db);
+  await tulisDb(db);
 }
 
 // ---------------- pintu utama ----------------
@@ -659,7 +662,7 @@ export async function getPraduga(simbolRaw: string): Promise<PradugaData> {
     kalibrasi: kal,
     bedah, vonis,
     vonisTeknisKasar: vonisTeknisKasar(cs),
-    luka: bacaDb().koin[simbol]?.luka ?? lukaBaru,
+    luka: (await bacaDb()).koin[simbol]?.luka ?? lukaBaru,
     kejujuran: [
       'H1 — tidak ada plafon untuk kenaikan, tidak ada lantai untuk kejatuhan: tangga dibangun dari Fibonacci scale-free, tinggi/rendah TIDAK PERNAH jadi vonis',
       'H2 — praduga jalan apa pun arah dominan otak teknis; tangga tetap ditulis dengan tanda peringatan',
@@ -671,10 +674,10 @@ export async function getPraduga(simbolRaw: string): Promise<PradugaData> {
       'J5 — semua angka berasal dari candle nyata venue, tidak ada angka karangan',
     ],
   };
-  simpanDenyut(data, lukaBaru);
+  await simpanDenyut(data, lukaBaru);
   memCache.set(simbol, { at: Date.now(), data });
   try {
-    const fs = require('fs') as typeof import('fs');
+    const fs = await import('fs');
     fs.writeFileSync(fileCachePath(simbol), JSON.stringify({ at: Date.now(), data }));
   } catch { /* cache file opsional */ }
   return data;
