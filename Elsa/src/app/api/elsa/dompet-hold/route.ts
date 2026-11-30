@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · API DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27)
+// MICAPROFITA-ELSA · API DOMPET HOLD TOKEN (dompet-hold-v1 + dompet-sikap-v1, hukum 27+28)
 // GET /api/elsa/dompet-hold
 // Daftar dompet penyimpan ELSA (Base 0x29cc…bdca) tertinggi → terendah,
 // lengkap holding · %supply · VALUE · estimasi harga beli rata-rata.
@@ -9,6 +9,7 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
+import { hitungSikap } from '@/lib/elsa/dompet-sikap';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,6 +66,12 @@ export async function GET() {
       const pnl = w.avgBuy && hargaKini ? ((hargaKini - w.avgBuy) / w.avgBuy) * 100 : w.uPnlPct;
       return { ...w, nilaiUsd: nilai, uPnlPct: pnl };
     });
+    // OTAK SIKAP HOLDER (dompet-sikap-v1, hukum 28) — dihitung ulang tiap permintaan
+    const sikap = hitungSikap(wallets, hargaKini, cache.volume24j ?? null, cache.supplyToken);
+    const walletsSikap = wallets.map((w) => {
+      const s = sikap.perDompet[w.alamat.toLowerCase()];
+      return { ...w, sikap: s?.kunci ?? null, sikapNama: s?.nama ?? null };
+    });
     const nilaiTotal = wallets.reduce((s, w) => s + (w.nilaiUsd ?? 0), 0);
     return NextResponse.json({
       at: cache.at, disegarkan: new Date().toISOString(),
@@ -77,7 +84,8 @@ export async function GET() {
       nUntung: wallets.filter((w) => (w.uPnlPct ?? 0) >= 0 && w.avgBuy).length,
       nRugi: wallets.filter((w) => (w.uPnlPct ?? 0) < 0 && w.avgBuy).length,
       holderUmur: cache.holderUmur, costUmur: cache.costUmur,
-      wallets, kejujuran: cache.kejujuran,
+      sikap,
+      wallets: walletsSikap, kejujuran: cache.kejujuran,
     });
   } catch (e) {
     return NextResponse.json(
