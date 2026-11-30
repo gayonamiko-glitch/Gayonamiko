@@ -79,7 +79,8 @@ export type IgnisiData = {
   // gak ada neuron sama sekali — kayak malnutrisi") → sembilan mata yang tak pernah
   // tidur: SELALU punya bacaan hidup + tafsiran, aktif ataupun tidur — mata tidak
   // berhenti membaca hanya karena hasilnya tenang.
-  neuronHidup: { label: string; nilai: string; bacaan: string }[];
+  neuronHidup: { label: string; nilai: string; bacaan: string; denyut: string; laparMnt: number | null }[];
+  sapaan: string[]; // sapaan antar-neuron V305 — saling menyeret/konfirmasi/konflik, bukan berdiri sendiri
   mataRencana: string[]; // apa yang bisa MEMBUNUH rencana arah radar hari ini — diakui jujur
   metrik: { volZ: number; velocityPct: number; cvdUsd: number; cvdUsd30m: number;
     oiDelta1jPct: number | null; fundingRata: number | null; rotasiGatePct: number | null;
@@ -175,6 +176,8 @@ type Keadaan = {
   denyutKe: number; negara: NegaraIgnisi; negaraSebelum: NegaraIgnisi;
   arah: ArahIgnisi; hargaAnchor: number | null;
   transisi: TransisiIgnisi[]; atMenyalaPertama: string | null; atPertamaTanda: string | null;
+  metrikLalu?: IgnisiData['metrik'] | null; // denyut sebelumnya — untuk akselerasi neuron V305
+  laparAt?: Record<string, string>; // kapan tiap neuron terakhir MELIHAT sesuatu — alarm malnutrisi V305
 };
 function baca(): Keadaan {
   try {
@@ -183,7 +186,7 @@ function baca(): Keadaan {
       if (j.keadaan) return j.keadaan;
     }
   } catch { /* mulai baru */ }
-  return { denyutKe: 0, negara: 'TENANG', negaraSebelum: 'TENANG', arah: '—', hargaAnchor: null, transisi: [], atMenyalaPertama: null, atPertamaTanda: null };
+  return { denyutKe: 0, negara: 'TENANG', negaraSebelum: 'TENANG', arah: '—', hargaAnchor: null, transisi: [], atMenyalaPertama: null, atPertamaTanda: null, metrikLalu: null, laparAt: {} };
 }
 function tulis(k: Keadaan, data: IgnisiData) {
   try {
@@ -446,18 +449,64 @@ async function denyutInti(): Promise<IgnisiData> {
   ];
 
   // ---- NEURON PER-MENIT — sembilan mata yang tak pernah tidur ----
+  // V305 RADAR BERDARAH (keluhan pemilik 2026-12-01: "radar masih kaku, gak ada
+  // neuron, kayak malnutrisi"): tiap mata kini punya (1) DENYUT — akselerasi vs
+  // denyut lalu (mengeras/melunak, bukan angka mati); (2) LAPAR — berapa menit
+  // sejak terakhir melihat sesuatu yang layak dimakan (malnutrisi DIUKUR);
+  // (3) SAPAAN — neuron saling menyeret/konfirmasi/konflik, bukan berdiri sendiri.
   const lawan: ArahIgnisi = arah === 'NAIK' ? 'TURUN' : 'NAIK';
+  const mNow: IgnisiData['metrik'] = {
+    volZ: Math.round(volZ * 100) / 100, velocityPct: Math.round(velocityPct * 1000) / 1000,
+    cvdUsd: Math.round(cvdUsd), cvdUsd30m: Math.round(cvdUsd30m),
+    oiDelta1jPct: oiDelta1jPct === null ? null : Math.round(oiDelta1jPct * 10) / 10,
+    fundingRata: fundingRata === null ? null : fundingRata,
+    rotasiGatePct: rotasiGatePct === null ? null : Math.round(rotasiGatePct),
+    jarakEmaMenitPct: Math.round(jarakEmaMenitPct * 100) / 100,
+    driftMenitPct: Math.round(driftMenitPct * 100) / 100,
+  };
+  const prev = k.metrikLalu ?? null;
+  const delta = (a: number | null, b: number | null | undefined) => (a !== null && b !== null && b !== undefined ? Math.round((a - b) * 100) / 100 : null);
+  const denyutTeks = (nama: string, d: number | null, satuan: string, naikBuruk = false) => {
+    if (d === null) return `denyut pertama ${nama} — baseline lahir`;
+    if (Math.abs(d) < 0.05) return `stabil (Δ${d >= 0 ? '+' : ''}${d}${satuan}) — mata tetap terbuka`;
+    const arahTeks = d > 0 === naikBuruk ? 'MELUNAK' : 'MENGEGAS';
+    return `${arahTeks} ${d > 0 ? '▲' : '▼'} (Δ${d > 0 ? '+' : ''}${d}${satuan} dari denyut lalu)`;
+  };
+  const nowIso = new Date().toISOString();
+  const lapar = k.laparAt ?? {};
+  const laparMin = (label: string, kenyang: boolean) => {
+    if (kenyang) lapar[label] = nowIso;
+    const at = lapar[label];
+    if (!at) return 0;
+    return Math.max(0, Math.round((Date.now() - Date.parse(at)) / 60000));
+  };
+  const kenyangN1 = volZ >= 1.5, kenyangN2 = velocityPct >= 0.4, kenyangN3 = Math.abs(driftMenitPct) >= 0.8,
+    kenyangN4 = Math.abs(cvdUsd) >= 800, kenyangN5 = Math.abs(cvdUsd30m) >= 2500,
+    kenyangN6 = oiDelta1jPct !== null && Math.abs(oiDelta1jPct) >= 8,
+    kenyangN7 = fundingRata !== null && Math.abs(fundingRata) >= 0.0002,
+    kenyangN8 = rotasiGatePct !== null && (rotasiGatePct >= 68 || rotasiGatePct <= 32),
+    kenyangN9 = Math.abs(jarakEmaMenitPct) >= 6;
   const neuronHidup: IgnisiData['neuronHidup'] = [
-    { label: 'N1 volume-vs-baseline', nilai: `${volZ.toFixed(2)}×`, bacaan: volZ >= 3 ? 'uang baru sedang masuk — jauh di atas baseline 147 menit' : volZ >= 1.5 ? 'volume mulai menghangat dari baseline' : volZ <= 0.5 ? 'pasar nyaris sunyi — sunyi pun dicatat: sunyi sebelum ledakan adalah data' : 'volume sehat di sekitar rata-rata' },
-    { label: 'N2 velocity 3m', nilai: `${velocityPct.toFixed(2)}%/mnt`, bacaan: velocityPct >= 1 ? 'kecepatan pesanan pasar besar terdeteksi' : velocityPct >= 0.4 ? 'harga mulai meluncur pelan' : 'kecepatan normal' },
-    { label: 'N3 drift 30m', nilai: `${driftMenitPct >= 0 ? '+' : ''}${driftMenitPct.toFixed(2)}%`, bacaan: Math.abs(driftMenitPct) >= 0.8 ? `geseran ${driftMenitPct > 0 ? 'naik' : 'turun'} terukur — arah mikro jelas` : 'harga bergoyang tanpa menetap arah' },
-    { label: 'N4 CVD taker 5m', nilai: `${cvdUsd >= 0 ? '+' : ''}$${Math.round(cvdUsd).toLocaleString('en-US')}`, bacaan: Math.abs(cvdUsd) >= 800 ? `taker ${cvdUsd > 0 ? 'menghantam ask — beli agresif' : 'menghantam bid — jual agresif'}` : 'agresivitas taker seimbang' },
-    { label: 'N5 CVD taker 30m', nilai: `${cvdUsd30m >= 0 ? '+' : ''}$${Math.round(cvdUsd30m).toLocaleString('en-US')}`, bacaan: Math.abs(cvdUsd30m) >= 2500 ? `nadi 30 menit condong ${cvdUsd30m > 0 ? 'beli — akumulasi terukur' : 'jual — distribusi terukur'}` : 'nadi 30 menit netral' },
-    { label: 'N6 OI futures 1j', nilai: oiDelta1jPct === null ? '—' : `${oiDelta1jPct >= 0 ? '+' : ''}${oiDelta1jPct.toFixed(1)}%`, bacaan: oiDelta1jPct === null ? 'OI futures belum terbaca — jujur dilaporkan' : Math.abs(oiDelta1jPct) >= 8 ? 'posisi baru massal dibuka/ditutup' : 'OI stabil' },
-    { label: 'N7 funding', nilai: fundingRata === null ? '—' : `${fundingRata >= 0 ? '+' : ''}${(fundingRata * 100).toFixed(4)}%`, bacaan: fundingRata === null ? 'funding belum terbaca' : fundingRata > 0.0002 ? 'long membayar mahal — bensin squeeze terkumpul' : fundingRata < -0.0002 ? 'short membayar mahal — bensin squeeze kebalikan' : 'funding seimbang' },
-    { label: 'N8 rotasi venue', nilai: rotasiGatePct === null ? '—' : `${rotasiGatePct.toFixed(0)}% Gate`, bacaan: rotasiGatePct === null ? 'share venue belum terukur' : (rotasiGatePct >= 68 || rotasiGatePct <= 32) ? 'meja permainan berpindah venue' : 'kedua venue seimbang (~50/50)' },
-    { label: 'N9 jarak EMA menit', nilai: `${jarakEmaMenitPct >= 0 ? '+' : ''}${jarakEmaMenitPct.toFixed(2)}%`, bacaan: Math.abs(jarakEmaMenitPct) >= 6 ? 'fase vertikal — momentum murni, dilarang dilawan' : 'harga menempel EMA-12 menitnya' },
+    { label: 'N1 volume-vs-baseline', nilai: `${volZ.toFixed(2)}×`, bacaan: volZ >= 3 ? 'uang baru sedang masuk — jauh di atas baseline 147 menit' : volZ >= 1.5 ? 'volume mulai menghangat dari baseline' : volZ <= 0.5 ? 'pasar nyaris sunyi — sunyi pun dicatat: sunyi sebelum ledakan adalah data' : 'volume sehat di sekitar rata-rata', denyut: denyutTeks('volume', delta(mNow.volZ, prev?.volZ), '×'), laparMnt: laparMin('N1', kenyangN1) },
+    { label: 'N2 velocity 3m', nilai: `${velocityPct.toFixed(2)}%/mnt`, bacaan: velocityPct >= 1 ? 'kecepatan pesanan pasar besar terdeteksi' : velocityPct >= 0.4 ? 'harga mulai meluncur pelan' : 'kecepatan normal', denyut: denyutTeks('velocity', delta(mNow.velocityPct, prev?.velocityPct), '%/mnt', true), laparMnt: laparMin('N2', kenyangN2) },
+    { label: 'N3 drift 30m', nilai: `${driftMenitPct >= 0 ? '+' : ''}${driftMenitPct.toFixed(2)}%`, bacaan: Math.abs(driftMenitPct) >= 0.8 ? `geseran ${driftMenitPct > 0 ? 'naik' : 'turun'} terukur — arah mikro jelas` : 'harga bergoyang tanpa menetap arah', denyut: denyutTeks('drift', delta(mNow.driftMenitPct, prev?.driftMenitPct), '%'), laparMnt: laparMin('N3', kenyangN3) },
+    { label: 'N4 CVD taker 5m', nilai: `${cvdUsd >= 0 ? '+' : ''}$${Math.round(cvdUsd).toLocaleString('en-US')}`, bacaan: Math.abs(cvdUsd) >= 800 ? `taker ${cvdUsd > 0 ? 'menghantam ask — beli agresif' : 'menghantam bid — jual agresif'}` : 'agresivitas taker seimbang', denyut: denyutTeks('cvd5m', delta(mNow.cvdUsd, prev?.cvdUsd), '$'), laparMnt: laparMin('N4', kenyangN4) },
+    { label: 'N5 CVD taker 30m', nilai: `${cvdUsd30m >= 0 ? '+' : ''}$${Math.round(cvdUsd30m).toLocaleString('en-US')}`, bacaan: Math.abs(cvdUsd30m) >= 2500 ? `nadi 30 menit condong ${cvdUsd30m > 0 ? 'beli — akumulasi terukur' : 'jual — distribusi terukur'}` : 'nadi 30 menit netral', denyut: denyutTeks('cvd30m', delta(mNow.cvdUsd30m, prev?.cvdUsd30m), '$'), laparMnt: laparMin('N5', kenyangN5) },
+    { label: 'N6 OI futures 1j', nilai: oiDelta1jPct === null ? '—' : `${oiDelta1jPct >= 0 ? '+' : ''}${oiDelta1jPct.toFixed(1)}%`, bacaan: oiDelta1jPct === null ? 'OI futures belum terbaca — jujur dilaporkan' : Math.abs(oiDelta1jPct) >= 8 ? 'posisi baru massal dibuka/ditutup' : 'OI stabil', denyut: denyutTeks('OI', delta(mNow.oiDelta1jPct, prev?.oiDelta1jPct), '%'), laparMnt: laparMin('N6', kenyangN6) },
+    { label: 'N7 funding', nilai: fundingRata === null ? '—' : `${fundingRata >= 0 ? '+' : ''}${(fundingRata * 100).toFixed(4)}%`, bacaan: fundingRata === null ? 'funding belum terbaca' : fundingRata > 0.0002 ? 'long membayar mahal — bensin squeeze terkumpul' : fundingRata < -0.0002 ? 'short membayar mahal — bensin squeeze kebalikan' : 'funding seimbang', denyut: denyutTeks('funding', delta(mNow.fundingRata, prev?.fundingRata), '%'), laparMnt: laparMin('N7', kenyangN7) },
+    { label: 'N8 rotasi venue', nilai: rotasiGatePct === null ? '—' : `${rotasiGatePct.toFixed(0)}% Gate`, bacaan: rotasiGatePct === null ? 'share venue belum terukur' : (rotasiGatePct >= 68 || rotasiGatePct <= 32) ? 'meja permainan berpindah venue' : 'kedua venue seimbang (~50/50)', denyut: denyutTeks('rotasi', delta(mNow.rotasiGatePct, prev?.rotasiGatePct), '%'), laparMnt: laparMin('N8', kenyangN8) },
+    { label: 'N9 jarak EMA menit', nilai: `${jarakEmaMenitPct >= 0 ? '+' : ''}${jarakEmaMenitPct.toFixed(2)}%`, bacaan: Math.abs(jarakEmaMenitPct) >= 6 ? 'fase vertikal — momentum murni, dilarang dilawan' : 'harga menempel EMA-12 menitnya', denyut: denyutTeks('jarak-EMA', delta(mNow.jarakEmaMenitPct, prev?.jarakEmaMenitPct), '%'), laparMnt: laparMin('N9', kenyangN9) },
   ];
+  // SAPAAN ANTAR-NEURON V305 — radar bukan 9 mata buta yang berdiri sendiri:
+  const sapaan: string[] = [];
+  if (kenyangN1 && kenyangN4 && Math.sign(volZ) === Math.sign(cvdUsd)) sapaan.push(`N1→N4 KONFIRMASI: volume ${volZ.toFixed(1)}× baseline searah agresi taker ($${Math.round(cvdUsd).toLocaleString('en-US')} 5m) — dua mata melihat binatang yang sama, keyakinan arah naik`);
+  if (kenyangN1 && kenyangN4 && Math.sign(volZ) !== Math.sign(cvdUsd)) sapaan.push(`N1✗N4 KONFLIK: volume meledak tapi taker melawan (${cvdUsd >= 0 ? 'beli' : 'jual'} agresif) — satu dari dua ini mati palsu; tunggu candle berikutnya memilih yang dibantai`);
+  if (kenyangN2 && kenyangN9) sapaan.push(`N2→N9 KONFIRMASI: velocity ${velocityPct.toFixed(2)}%/mnt + jarak EMA ${jarakEmaMenitPct.toFixed(1)}% — fase ${Math.abs(jarakEmaMenitPct) >= 6 ? 'vertikal' : 'meluncur'}, momentum dilarang dilawan`);
+  if (kenyangN5 && kenyangN6 && Math.sign(cvdUsd30m) !== Math.sign(oiDelta1jPct ?? 0)) sapaan.push(`N5✗N6 PERINGATAN SAPU: CVD 30m ${cvdUsd30m > 0 ? 'beli' : 'jual'} berlawanan OI ${oiDelta1jPct}% — pola klasik sapuan stop sebelum balik arah; stop wajib dianggap sedang diburu`);
+  if (kenyangN7 && kenyangN9 && Math.abs(jarakEmaMenitPct) >= 3) sapaan.push(`N7→N9 BENSIN SQUEEZE: funding ${fundingRata! > 0 ? 'long bayar mahal' : 'short bayar mahal'} + harga ${jarakEmaMenitPct > 0 ? '+' : ''}${jarakEmaMenitPct.toFixed(1)}% dari EMA — bensin terkumpul, sisi yang membayar sedang dipanjatkan ke tebing`);
+  if (kenyangN8) sapaan.push(`N8→SEMUA ROTASI: meja pindah venue (Gate ${rotasiGatePct?.toFixed(0)}%) — venue dominan sebelumnya bisa jadi korban likuiditas berikutnya; magnet venue ikut bergeser`);
+  const laparN = neuronHidup.filter((n) => (n.laparMnt ?? 0) >= 15).length;
+  if (laparN >= 5) sapaan.push(`MALNUTRISI TERUKUR: ${laparN}/9 mata kering ≥15 menit — pasar sunyi TIDAK berarti aman: sunyi panjang sebelum ledakan adalah jebakan favorit whale; radar mempertajam mata, bukan menurunkan guard`);
   // ---- APA YANG BISA MEMBUNUH RENCANA — mata jujur: kelemahan diakui ----
   const mataRencana = [
     `jika velocity 3m berbalik ${lawan} ≥1%/mnt sambil CVD 5m mengikuti ${lawan} — bensin ${arah === '—' ? 'rencana hidup' : arah} dinyatakan tersedot; rencana searah radar dipangkas di dewan (veto AR-L9)`,
@@ -475,17 +524,11 @@ async function denyutInti(): Promise<IgnisiData> {
     peringkatRadar,
     laranganShort, laranganLong,
     cerita, titikButa,
-    neuronHidup, mataRencana,
-    metrik: {
-      volZ: Math.round(volZ * 100) / 100, velocityPct: Math.round(velocityPct * 1000) / 1000,
-      cvdUsd: Math.round(cvdUsd), cvdUsd30m: Math.round(cvdUsd30m),
-      oiDelta1jPct: oiDelta1jPct === null ? null : Math.round(oiDelta1jPct * 10) / 10,
-      fundingRata: fundingRata === null ? null : fundingRata,
-      rotasiGatePct: rotasiGatePct === null ? null : Math.round(rotasiGatePct),
-      jarakEmaMenitPct: Math.round(jarakEmaMenitPct * 100) / 100,
-      driftMenitPct: Math.round(driftMenitPct * 100) / 100,
-    },
+    neuronHidup, sapaan, mataRencana,
+    metrik: mNow,
   };
+  k.metrikLalu = mNow;
+  k.laparAt = lapar;
   tulis(k, data);
   return data;
 }
@@ -513,7 +556,7 @@ export async function denyutIgnisi(): Promise<IgnisiData> {
       laranganShort: false, laranganLong: false,
       cerita: 'radar belum pernah berdenyut',
       titikButa: ['radar belum menyala — semua celah terbuka'],
-      neuronHidup: [], mataRencana: [],
+      neuronHidup: [], sapaan: [], mataRencana: [],
       metrik: { volZ: 0, velocityPct: 0, cvdUsd: 0, cvdUsd30m: 0, oiDelta1jPct: null, fundingRata: null, rotasiGatePct: null, jarakEmaMenitPct: 0, driftMenitPct: 0 },
     } as IgnisiData);
   } finally { berdenyut = false; }

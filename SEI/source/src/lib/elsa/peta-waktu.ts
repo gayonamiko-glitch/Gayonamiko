@@ -90,6 +90,16 @@ export type PetaWaktuData = {
     jam: { h: number; n: number; medRangePct: number; trapPct: number; label: 'HIDUP' | 'MATI' | 'JEBAKAN' | 'GELAP'; crawlN: number; catatan: string }[];
     merayap: { jam: number; n: number; catatan: string }[];
     digiring: { aktif: boolean; level: 'HIDUP' | 'MATI' | 'JEBAKAN' | 'GELAP'; teks: string };
+    // LUBANG + PENGESERAN + TERJAMAH (keluhan pemilik 2026-12-01: "peta hanya
+    // mengulang apa yang sudah diketahui, sehingga kita merasa sudah menguasai
+    // waktu padahal sebenarnya sedang digiring"): LUBANG = jam yang nyaris tak
+    // pernah diobservasi (bukan kosong — gelap); PENGESERAN = jam yang perilakunya
+    // BERUBAH (7 hari terakhir vs 23 hari sebelumnya — jebakan/napas bergeser dan
+    // peta lama menipu); TERJAMAH = % waktu yang benar-benar kamu kuasai — sisanya
+    // adalah gelap yang WAJIB dipamerkan, bukan disembunyikan di balik peta rapi.
+    lubang: { jam: number; n: number; teks: string }[];
+    pergeseran: { jam: number; dulu: string; kini: string; teks: string }[];
+    terjamahPct: number;
     doktrin: string;
     ket: string;
   };
@@ -296,7 +306,7 @@ export async function getPetaWaktu(
     const cs1h = await getCandles(SIMBOL, '60', 720);
     zonaGelap = zonaGelap24(cs1h);
   } catch {
-    zonaGelap = { baselinePct: 0, jam: [], merayap: [], digiring: { aktif: false, level: 'HIDUP', teks: 'profil jam belum hidup — alarm digiring menyusul saat data 1j kembali' }, doktrin: 'peta yang mati tidak pernah berbohong kasar — ia membiarkan kita berjalan menuju jurang sambil merasa cerdas; peta hidup menandai jurangnya dengan angka', ket: 'candle 1j gagal diambil — zona gelap jujur kosong, menyusul saat data hidup kembali' };
+    zonaGelap = { baselinePct: 0, jam: [], merayap: [], lubang: [], pergeseran: [], terjamahPct: 0, digiring: { aktif: false, level: 'HIDUP', teks: 'profil jam belum hidup — alarm digiring menyusul saat data 1j kembali' }, doktrin: 'peta yang mati tidak pernah berbohong kasar — ia membiarkan kita berjalan menuju jurang sambil merasa cerdas; peta hidup menandai jurangnya dengan angka', ket: 'candle 1j gagal diambil — zona gelap jujur kosong, menyusul saat data hidup kembali' };
   }
 
   const margin = bensin.naik.skor - bensin.turun.skor;
@@ -458,7 +468,7 @@ function e21Now(cs: Candle[]): number {
 // jebakan (tembusan level jam sebelumnya yang GAGAL bertahan), dan label jujur.
 function zonaGelap24(cs1h: Candle[]): PetaWaktuData['zonaGelap'] {
   if (cs1h.length < 120) {
-    return { baselinePct: 0, jam: [], merayap: [], digiring: { aktif: false, level: 'HIDUP', teks: `profil jam belum hidup (${cs1h.length} bar 1j) — alarm digiring menyusul` }, doktrin: 'peta yang mati tidak pernah berbohong kasar — ia membiarkan kita berjalan menuju jurang sambil merasa cerdas; peta hidup menandai jurangnya dengan angka', ket: `candle 1j belum cukup (${cs1h.length} bar) — profil jam menyusul, jujur dilaporkan` };
+    return { baselinePct: 0, jam: [], merayap: [], lubang: [], pergeseran: [], terjamahPct: 0, digiring: { aktif: false, level: 'HIDUP', teks: `profil jam belum hidup (${cs1h.length} bar 1j) — alarm digiring menyusul` }, doktrin: 'peta yang mati tidak pernah berbohong kasar — ia membiarkan kita berjalan menuju jurang sambil merasa cerdas; peta hidup menandai jurangnya dengan angka', ket: `candle 1j belum cukup (${cs1h.length} bar) — profil jam menyusul, jujur dilaporkan` };
   }
   const byHour: Candle[][] = Array.from({ length: 24 }, () => []);
   for (let i = 1; i < cs1h.length; i++) byHour[new Date(cs1h[i].t).getUTCHours()].push(cs1h[i]);
@@ -515,18 +525,57 @@ function zonaGelap24(cs1h: Candle[]): PetaWaktuData['zonaGelap'] {
       : kini.label === 'MATI'
         ? `jam UTC ${String(h0).padStart(2, '0')}:00 nyaris MATI (rentang mediana ${kini.medRangePct.toFixed(2)}%): gerak di sini sering bayangan yang menggiring posisi keluar lebih dulu sebelum aum sesungguhnya datang dari jam lain${kini.crawlN ? ` — dan jam ini ${kini.crawlN}× terbukti melahirkan ledakan dari napas senyap` : ''}`
         : `jam UTC ${String(h0).padStart(2, '0')}:00 hidup (${kini.medRangePct.toFixed(2)}%${kini.trapPct >= 0 ? `, jebakan ${kini.trapPct}%` : ''}) — tapi hidup bukan berarti jujur: ${kini.crawlN ? `${kini.crawlN}× ledakan di jam ini merayap dari napas senyap — awas` : 'tetap waspada, rahang tidak memilih jam'}`;
-  const doktrin = 'peta yang mati adalah penuntun paling berbahaya: ia tidak pernah berbohong secara kasar — ia hanya membiarkan kita berjalan menuju jurang sambil merasa cerdas. Peta hidup menandai jurangnya dengan angka: jam jebakan, jam gelap, jam merayap, dan alarm digiring di jam berjalan.';
+  const doktrin = 'peta yang mati adalah penuntun paling berbahaya: ia tidak pernah berbohong secara kasar — ia hanya membiarkan kita berjalan menuju jurang sambil merasa cerdas. Peta hidup menandai jurangnya dengan angka: jam jebakan, jam gelap, jam merayap, LUBANG yang belum pernah kamu lihat, PENGESERAN perilaku jam yang sudah berubah tanpa terdeteksi, dan meteran TERJAMAH yang mengakui berapa kecil bagian waktu yang benar-benar kamu kuasai. V305 (keluhan pemilik 2026-12-01): peta yang hanya mengulang yang sudah diketahui membuatmu merasa menguasai waktu padahal sedang digiring — maka yang BELUM diketahui dipamerkan, bukan disembunyikan.';
   const nJebakan = jam.filter((x) => x.label === 'JEBAKAN').length;
   const nGelap = jam.filter((x) => x.label === 'GELAP').length;
   const nMati = jam.filter((x) => x.label === 'MATI').length;
   const nMerayap = jam.filter((x) => x.crawlN >= 2).length;
+  // LUBANG V305 — jam yang nyaris tak pernah diobservasi dari 30 hari data:
+  const lubang = jam.filter((x) => x.n < 5)
+    .map((x) => ({ jam: x.h, n: x.n, teks: `jam ${String(x.h).padStart(2, '0')}:00 hanya ${x.n} observasi dari 30 hari — ini LUBANG di peta: bukan kosong, ini GELAP; apapun yang terjadi di jam ini belum pernah kamu lihat, dan whale tahu itu` }));
+  // PENGESERAN V305 — perilaku jam yang BERUBAH: 7 hari terakhir vs 23 hari sebelumnya
+  const batas = Math.max(1, cs1h.length - 168);
+  const lama = cs1h.slice(0, batas);
+  const baru = cs1h.slice(batas);
+  const profilJam = (list: Candle[], h: number) => {
+    const rows = list.filter((c) => new Date(c.t).getUTCHours() === h);
+    if (rows.length < 4) return null;
+    let percobaan = 0; let jebakan = 0;
+    for (let i = 1; i < list.length; i++) {
+      if (new Date(list[i].t).getUTCHours() !== h) continue;
+      const p = list[i - 1];
+      if (list[i].h > p.h) { percobaan++; if (list[i].c < p.h) jebakan++; }
+      if (list[i].l < p.l) { percobaan++; if (list[i].c > p.l) jebakan++; }
+    }
+    const med = median(rows.map(rangePct));
+    return { n: rows.length, trap: percobaan >= 3 ? Math.round((jebakan / percobaan) * 100) : -1, med };
+  };
+  const pergeseran: PetaWaktuData['zonaGelap']['pergeseran'] = [];
+  for (const h of Array.from({ length: 24 }, (_, i) => i)) {
+    const pl = profilJam(lama, h);
+    const pb = profilJam(baru, h);
+    if (!pl || !pb) continue;
+    const trapGeser = pl.trap >= 0 && pb.trap >= 0 && Math.abs(pb.trap - pl.trap) >= 25;
+    const napasGeser = pb.med >= pl.med * 1.8 || pl.med >= pb.med * 1.8;
+    if (!trapGeser && !napasGeser) continue;
+    pergeseran.push({
+      jam: h,
+      dulu: `jebakan ${pl.trap >= 0 ? pl.trap + '%' : '—'} · napas ${pl.med.toFixed(2)}% (${pl.n} jam sampel)`,
+      kini: `jebakan ${pb.trap >= 0 ? pb.trap + '%' : '—'} · napas ${pb.med.toFixed(2)}% (${pb.n} jam sampel)`,
+      teks: `jam ${String(h).padStart(2, '0')}:00 BERGESER: ${trapGeser ? `tingkat jebakan ${pl.trap}% → ${pb.trap}%` : ''}${trapGeser && napasGeser ? ' dan ' : ''}${napasGeser ? `napas ${pl.med.toFixed(2)}% → ${pb.med.toFixed(2)}%` : ''} — peta lama menipu kalau dipakai hari ini: perilaku pasar di jam ini sudah diganti tanpa pengumuman`,
+    });
+  }
+  const terjamahPct = Math.round((jam.filter((x) => x.n >= 15).length / 24) * 100);
   return {
     baselinePct,
     jam,
     merayap,
+    lubang,
+    pergeseran: pergeseran.slice(0, 8),
+    terjamahPct,
     digiring: { aktif: kini.label !== 'HIDUP' || kini.crawlN > 0, level: kini.label, teks: teksDigiring },
     doktrin,
-    ket: `waktu di market TIDAK pernah rapi: ${nJebakan} jam UTC terbukti jadi tempat breakout palsu paling sering gagal, ${nMati} jam nyaris tanpa napas, ${nGelap} jam masih gelap (sampel tipis — belum terjamah logika biasa), ${nMerayap} jam terbukti melahirkan pergerakan besar dari napas senyap. Jangan merasa menguasai waktu hanya karena peta terlihat rapi — pergeseran profil jam diukur ulang tiap denyut dari candle 1j nyata (30 hari).`,
+    ket: `waktu di market TIDAK pernah rapi: ${nJebakan} jam UTC terbukti jadi tempat breakout palsu paling sering gagal, ${nMati} jam nyaris tanpa napas, ${nGelap} jam masih gelap (sampel tipis), ${lubang.length} jam adalah LUBANG yang nyaris tak pernah kamu observasi, ${pergeseran.length} jam BERGESER perilakunya dibanding 23 hari sebelumnya — dan kejujurannya: kamu baru menguasai ${terjamahPct}% dari 24 jam. Sisanya adalah waktu yang belum terjamah logika biasa — jangan merasa menguasai waktu hanya karena peta terlihat rapi; kamu sedang digiring di bagian yang gelap.`,
   };
 }
 function distEmaAt(level: number, e21: number): number {

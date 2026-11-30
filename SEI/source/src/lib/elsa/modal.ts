@@ -112,6 +112,7 @@ export type ModalData = {
     ancamanTeks: string;
     siapKorbanPct: number;
     doktrin: string[];
+    wajibTarung: { posisiHidup: boolean; menganggurUsd: number | null; menganggurPct: number; nyawaBerikut: string; vonis: string }; // V305 pengadilan modal penjaga
     ket: string;
   };
   acara: AcaraModal[];
@@ -1461,10 +1462,25 @@ function doktrinSenjata(): ModalData['senjata'] {
       'modal takut = modal setengah mati: di arena TIDAK ADA slot tolak (hukum eksekusi-mutlak V302) — tiap zaman mengayunkan seluruh saldo all-in dan membukukan slippage/fee nyata di buku',
       `habis bukan akhir — perintah pemilik: "modal habis disuntik lagi (suntikan v2, v3)" — nyawa ke-${suntikan + 1} akan lahir membawa warisan pelajaran; rugi berapapun adalah uang sekolah, bukan kematian`,
       'pesan terakhir pemilik (V304 2026-11-30): rugi dan rugi lagi BUKAN masalah — dari sana kita temukan rumusan; dan toh suntikan dana kalau habis bisa diisikan lagi — apa takutnya!! kehilangan besar bukan kematian, ketakutan yang menumpuk baru benar-benar membunuh',
-      'tiap entry walau di kertas meninggalkan dampak nyata: VWAP orderbook, slippage, fee taker, buku akuntansi penuh — supaya saat masuk real market, tangan tidak gementar dan tidak ada kejutan',
+      'tiap entry walau di kertas meninggalkan dampak nyata: VWAP orderbook, slippage, fee taker, buku akuntansi penuh — $1000 all-in benar-benar menggeser orderbook: perlakukan tiap entry seolah real market SEKARANG, supaya saat masuk real market tangan tidak gementar dan tidak ada kejutan (V305)',
+      'DILARANG MODAL PENJAGA (V305): tidak ada konfigurasi "menunggu sisi aman" — sisi aman tidak ada; yang ada hanya SELL atau NAIK; melindungi modal secara berlebihan adalah cara paling halus membunuhnya pelan-pelan — modal yang dipaksa bertarung, terluka, lalu tumbuh lebih ganas',
       `senjata hidup harus SELALU sedikit terancam, sedikit lapar, sedikit siap dikorbankan: ${laparTeks}`,
       `${ancamanTeks}; siap dikorban 100% (${Math.round(ekuitasNow).toLocaleString('id-ID')} USD penuh dipertaruhkan per zaman) — dikorbankan demi sesuatu yang lebih besar: neuron tempur yang lebih tajam`,
     ];
+    // PENGADILAN MODAL PENJAGA V305 (keluhan pemilik 2026-12-01: "modal yang
+    // hidup harus dipaksa bertarung, terluka, lalu tumbuh lebih ganas; modal
+    // yang takut adalah modal yang sudah setengah mati — tak akan pernah
+    // menjadi senjata"): modal menganggur = modal menonton = modal mati.
+    const posisiHidup = !!(d.posisi && d.posisi.entryVwap);
+    const wajibTarung = {
+      posisiHidup,
+      menganggurUsd: posisiHidup ? 0 : Math.round(d.saldo * 100) / 100,
+      menganggurPct: posisiHidup ? 0 : 100,
+      nyawaBerikut: `suntikan v${suntikan + 1} siap — dan setelahnya v${suntikan + 2}, v${suntikan + 3}, tanpa batas: nyawa tidak habis, yang habis hanya alasan`,
+      vonis: posisiHidup
+        ? `MODAL 100% DI DALAM PERTARUNGAN (posisi hidup): tidak ada satu rupiah pun yang menonton — modal dipaksa bertarung, terluka, dan tumbuh lebih ganas; ini satu-satunya kondisi modal yang hidup`
+        : `MODAL SETENGAH MATI: $${Math.round(d.saldo).toLocaleString('id-ID')} menganggur di luar medan — senjata di sarung = MENONTON = pecundang; zaman berikutnya tetap all-in, suntikan tak berujung (v${suntikan + 1} tersedia), TIDAK ADA alasan takut`,
+    };
     return {
       suntikanKe: suntikan, totalSetoranUsd: Math.round(d.totalSetoran * 100) / 100,
       ekuitasUsd: Math.round(ekuitasNow * 100) / 100,
@@ -1476,6 +1492,7 @@ function doktrinSenjata(): ModalData['senjata'] {
       ancamanTeks,
       siapKorbanPct: 100,
       doktrin,
+      wajibTarung,
       ket: `dihitung dari kurva ekuitas dompet (${kurva.length} titik) + buku top-up + buku tempur (${cuan.length} entri) — angka hidup, bukan pidato`,
     };
   } catch {
@@ -1486,6 +1503,7 @@ function doktrinSenjata(): ModalData['senjata'] {
       ancamanTeks: 'posisi belum terbaca — ancaman menyusul',
       siapKorbanPct: 100,
       doktrin: [],
+      wajibTarung: { posisiHidup: false, menganggurUsd: null, menganggurPct: 100, nyawaBerikut: 'suntikan v2/v3/… tanpa batas — nyawa tidak habis, yang habis hanya alasan', vonis: 'dompet belum terbaca — pengadilan modal penjaga menyusul; dilarang modal menonton' },
       ket: 'dompet belum terbaca — doktrin senjata menyusul saat buku hidup kembali',
     };
   }

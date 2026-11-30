@@ -17,6 +17,10 @@
 //      dompet→pertumbuhan, ujian→guru, paham→guru, sumber→guru…).
 //   3) REAKSI WAJIB — penerima TIDAK BOLEH cuek: tiap kiriman
 //      dapat reaksi tertulis APA YANG AKAN KUPAKAI, dan reaksi itu
+//      WAJIB BERNANGKA (hukum pengasahan V305): reaksi tanpa angka/
+//      pedang/hukum = basa-basi = saling cuek = mayat bersalaman;
+//      bus MENOLAK mengantarnya begitu saja — didenda cap angka
+//      nyata dari kiriman sendiri, jumlah denda dicatat per ronde.
 //      BENAR-BENAR TERWIRING: guru membaca bus ke konteks LLM-nya,
 //      jantung dompet memodulasi keyakinan pedang dari kiriman
 //      paus/lintasan, briefing membaca sikap guru, pertumbuhan
@@ -26,6 +30,7 @@
 //      otak yang bisa diaudit, bukan slogan.
 // ============================================================
 import fs from 'fs';
+import { ASAH_RE } from './formula';
 import { catatOtonomi } from './otonomi';
 
 const DIR_PS = '/home/z/my-project/db/elsa/persilangan';
@@ -42,7 +47,7 @@ export type Kiriman = {
   angka: string[];
   reaksi: string; // reaksi WAJIB penerima — bukan cuek
 };
-export type Ronde = { ke: number; at: string; kirim: Kiriman[]; cerita: string };
+export type Ronde = { ke: number; at: string; kirim: Kiriman[]; cerita: string; pengasahan?: { asah: number; kosongDipaksa: number } };
 export type Bus = { v: 1; denyutKe: number; atTerakhir: string | null; ronde: Ronde[] };
 
 function bacaJson<T>(fp: string, def: T): T {
@@ -102,7 +107,7 @@ function mataIgnisi(): Kiriman[] {
       id: 'IGN→GRU', dari: 'ignisi', ke: 'guru', jenis: 'RADAR-IGNISI',
       isi: `ledakan berpotensi: ignisi ${negara} arah ${arah} keyakinan ${key}%`,
       angka: [`${key}%`],
-      reaksi: `guru wajib menyebut state radar ini dalam pemahaman berikutnya — kalimat pembuka PASAR SEI tidak boleh melewati ${negara} ${arah}`,
+      reaksi: `guru wajib menyebut state radar ini dalam pemahaman berikutnya dengan angkanya — keyakinan ${key}%, denyut ke-${denyut}; kalimat pembuka PASAR SEI tidak boleh melewati ${negara} ${arah}; target: radar disebut di jawaban guru berikutnya`,
     });
   }
   return out;
@@ -185,7 +190,7 @@ function mataDompet(): Kiriman[] {
     id: 'DOM→PER', dari: 'dompet', ke: 'pertumbuhan', jenis: 'EKUITAS-HIDUP',
     isi: `ekuitas $${eq ?? saldo ?? '—'} (top-up ke-${topup ?? 1})${pos ? `, posisi ${s(pos.arah)} @ ${n(pos.entryVwap)?.toPrecision(6) ?? '—'}` : ', flat — jantung sedang mencari pedang'}`,
     angka: [`ekuitas $${eq ?? saldo ?? 0}`],
-    reaksi: `pertumbuhan menulis ekuitas ini ke diary tumbuh — kurva modal hidup adalah dimensi BARU dari P: profit yang tak dijalani modal adalah teori`,
+    reaksi: `pertumbuhan menulis ekuitas $${eq ?? saldo ?? 0} (suntikan ke-${topup ?? 1}) ke diary tumbuh — kurva modal hidup adalah dimensi BARU dari P; target: P diukur dari profit yang benar-benar dijalani modal, bukan teori`,
   }];
   const jt = baca<Rec>('/home/z/my-project/db/elsa/dompet-jantung/denyut.json');
   const aksi = s(jt?.aksiTeks);
@@ -194,7 +199,7 @@ function mataDompet(): Kiriman[] {
       id: 'DOM→GRU', dari: 'dompet', ke: 'guru', jenis: 'MODAL-HIDUP',
       isi: `jantung dompet denyut ke-${n(jt?.detakKe) ?? '?'}: ${A(aksi)}`,
       angka: [`detak ${n(jt?.detakKe) ?? 0}`],
-      reaksi: `guru membaca aksi modal terakhir — sikap guru tentang entry hari ini WAJIB konsisten dengan posisi yang benar-benar dipegang dompet (bukan teori doang)`,
+      reaksi: `guru membaca aksi modal terakhir (jantung detak ke-${n(jt?.detakKe) ?? '?'}) — sikap guru tentang entry hari ini WAJIB konsisten dengan posisi yang benar-benar dipegang dompet; target: 0 vonis guru bertentangan dengan posisi hidup`,
     });
   }
   return out;
@@ -210,7 +215,7 @@ function mataGuru(): Kiriman[] {
     id: 'GRU→BRF', dari: 'guru', ke: 'briefing', jenis: 'PEMAHAMAN-GURU',
     isi: `pemahaman mandiri guru (${umurMenit !== null ? `${umurMenit} menit lalu` : 'waktu tak terbaca'}): ${A(teks.replace(/\n+/g, ' '))}`,
     angka: [`umur ${umurMenit ?? '?'} mnt`],
-    reaksi: `briefing menyuntik pemahaman ini ke bagian SIKAP GURU — briefing dan guru TIDAK boleh berbeda pendapat diam-diam; kalau beda, briefing menyebut bedanya terang-terangan`,
+    reaksi: `briefing menyuntik pemahaman (umur ${umurMenit !== null ? `${umurMenit} mnt` : '?'} — segar < 60 mnt) ke bagian SIKAP GURU — briefing dan guru TIDAK boleh berbeda pendapat diam-diam; kalau beda, briefing menyebut bedanya terang-terangan; target: SIKAP GURU terbarui dari pemahaman < 60 mnt`,
   }];
 }
 
@@ -240,7 +245,7 @@ function mataPaham(): Kiriman[] {
     id: 'PAH→GRU', dari: 'paham', ke: 'guru', jenis: 'MEDAN-SEI',
     isi: `otak paham: medan SEI sekarang regime ${nama}${pel ? ` · ${pel} pelajaran hidup` : ''}`,
     angka: [`pelajaran ${pel}`],
-    reaksi: `guru memakai label regime ini sebagai kacamata PASAR SEI — momentum×volatilitas yang diukur dari candle SEI sendiri, bukan teori generik`,
+    reaksi: `guru memakai regime ${nama} sebagai kacamata PASAR SEI (${pel} pelajaran hidup) — momentum×volatilitas diukur dari candle SEI sendiri, bukan teori generik; target: akurasi vonis per regime ≥ 60% sebelum berani keyakinan besar`,
   }];
 }
 
@@ -261,7 +266,7 @@ function mataSumber(): Kiriman[] {
     id: 'SUM→GRU', dari: 'sumber', ke: 'guru', jenis: 'SUMBER-DATA',
     isi: `matriks sumber denyut: ${hidup.length} HIDUP (${hidup.join(', ') || '—'})${mati.length ? ` · ${mati.length} MATI (${mati.join(', ')})` : ''}`,
     angka: [`hidup ${hidup.length}`, `mati ${mati.length}`],
-    reaksi: `guru jujur soal sumber: kalau ada sumber MATI, guru menyebutnya sebelum menjawab — jawaban tak boleh pura-pura lengkap`,
+    reaksi: `guru jujur soal sumber: ${hidup.length} HIDUP vs ${mati.length} MATI — kalau ada sumber MATI, guru menyebutnya sebelum menjawab; target: 5/5 sumber hidup, jawaban tak boleh pura-pura lengkap`,
   }];
 }
 
@@ -274,9 +279,9 @@ function mataPertumbuhan(): Kiriman[] {
   if (!label) return [];
   return [{
     id: 'PER→GRU', dari: 'pertumbuhan', ke: 'guru', jenis: 'DIREKTIF-TUMBUH',
-    isi: `direktif pertumbuhan teratas: ${label} — ${A(s(d0?.mengapa) ?? '')}`,
-    angka: [],
-    reaksi: `guru menutup pemahaman dengan mengingatkan pemilik arah tumbuh otak — guru bukan hanya pelaporan, ia pembina`,
+    isi: `direktif pertumbuhan teratas (#1 dari ${dir?.length ?? 0}): ${label} — ${A(s(d0?.mengapa) ?? '')}`,
+    angka: [`direktif ${dir?.length ?? 0}`],
+    reaksi: `guru menutup pemahaman dengan arah tumbuh otak: 1 dari ${dir?.length ?? 0} direktif dipakai — guru bukan hanya pelaporan, ia pembina; target: direktif tumbuh disebut di tiap pemahaman`,
   }];
 }
 
@@ -304,10 +309,22 @@ export async function denyutPersilangan(): Promise<Ronde | null> {
       try { return m.ekor(); } catch { return []; }
     });
     const ke = bus.denyutKe + 1;
+    // HUKUM PENGASAHAN V305 — penegakan hidup: reaksi tanpa angka/pedang/hukum
+    // = saling cuek = mayat bersalaman. Bus MENOLAK mengantarnya begitu saja:
+    // reaksi ditampal ANGKA NYATA dari kiriman sendiri + cap denda, dan jumlah
+    // denda dicatat di ronde — indeks pengasahan wajib menuju 100%.
+    let asah = 0;
+    let kosongDipaksa = 0;
+    for (const k of kirim) {
+      if (ASAH_RE.test(k.reaksi)) { asah++; continue; }
+      kosongDipaksa++;
+      const angkaNyata = (k.angka ?? []).filter(Boolean).join(' · ') || `ronde ke-${ke}`;
+      k.reaksi = `${k.reaksi} [DENDA PENGASAHAN V305: reaksi tanpa angka = saling cuek = mayat bersalaman; angka wajib dipakai penerima SEKARANG: ${angkaNyata}]`;
+    }
     const cerita = kirim.length
-      ? `${kirim.length} kiriman ditukar lintas ${new Set(kirim.map((k) => k.dari)).size} neuron pengirim → ${new Set(kirim.map((k) => k.ke)).size} penerima — saling mencerdaskan, bukan saling cuek`
+      ? `${kirim.length} kiriman ditukar lintas ${new Set(kirim.map((k) => k.dari)).size} neuron pengirim → ${new Set(kirim.map((k) => k.ke)).size} penerima — saling mencerdaskan, bukan saling cuek${kosongDipaksa > 0 ? ` · PENGASAHAN: ${kosongDipaksa} reaksi basa-basi didenda cap angka (wajib → 0)` : ''}`
       : 'ronde ini SEPI: tidak ada neuron yang punya data segar untuk ditandatangani — jujur, bus tidak mengarang kiriman';
-    const ronde: Ronde = { ke, at: new Date().toISOString(), kirim, cerita };
+    const ronde: Ronde = { ke, at: new Date().toISOString(), kirim, cerita, pengasahan: { asah, kosongDipaksa } };
     bus.denyutKe = ke;
     bus.atTerakhir = ronde.at;
     bus.ronde = [ronde, ...bus.ronde].slice(0, CAP_RONDE);
