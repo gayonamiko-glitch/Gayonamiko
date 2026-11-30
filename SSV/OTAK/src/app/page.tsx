@@ -5729,6 +5729,27 @@ function TabWallstreet() {
       <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
         <b>WALLSTREET-V1 · ZERO-SUM → NEGATIVE-SUM</b> — wealth transfer ritel→institusi · retail = exit liquidity · smart money vs dumb money. Tab ini MEMBUKA TABIR, bukan sinyal entry: {String(d.disclaimer)}
       </div>
+
+      <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-100">
+        <b>AKSI HARI INI (empiris — bukan tembak-tembakan)</b>
+        {(() => {
+          const a = (d.aksi || {}) as Record<string, unknown>;
+          const pola = (d.polaRiwayat || {}) as Record<string, unknown>;
+          const live = (d.sumberLive || {}) as Record<string, unknown>;
+          const band = (a.entryBand || []) as number[];
+          return (
+            <div className="mt-1 text-xs">
+              <div className="text-base font-bold text-emerald-200">{String(a.aksi)}</div>
+              <div className="mt-0.5">{String(a.alasanEmpiris)}</div>
+              {band.length === 2 && <div className="mt-0.5">entry band ${band[0]} – ${band[1]} · target1 ${String(a.target1)}{a.target2 ? ` · target2 $${String(a.target2)}` : ''} · berhenti ${String(a.berhenti)}</div>}
+              <div className="mt-0.5 text-neutral-300">{String(a.konteks)}</div>
+              <div className="mt-0.5 text-amber-300">jujur: {String(a.jujur)}</div>
+              <div className="mt-1 text-neutral-400">pola riwayat SSV: {String(pola.nBurst)} burst dalam {String(pola.hariDipindai)} hari · raup rata 24 jam {String(pola.raupRata24jPct)}% · dip tertarik {String(pola.nDipTertarik)} → pulih {String(pola.nDipPulih24j)} (rate {String(pola.pulihRate)}, rata +{String(pola.pulihRataPct)}%) · {String(pola.catatan)}</div>
+              <div className="text-neutral-400">sumber live: OI {String(live.oiTerakhir)} ({String(live.oiCatatan)}) · funding rata {String(live.fundingRata)} ({String(live.fundingCatatan)})</div>
+            </div>
+          );
+        })()}
+      </div>
       <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
         <b className="text-amber-200">Hukum pasar yang dipakai kacamata ini</b>
         <ul className="mt-1 list-disc pl-5 text-xs text-neutral-300">{hukum.map((h, i) => <li key={i}>{h}</li>)}</ul>

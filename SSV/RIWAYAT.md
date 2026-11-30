@@ -110,3 +110,14 @@
   - Radar institusi: 5 artefak paus tersimpan.
 - Verifikasi: build 0 error, tab ada di bundle, payload induk tetap 48 kunci.
 - Catatan: hukum sistem di tab ditulis terang (asimetri informasi, modal+teknologi, FOMO, struktur pasar pro-profesional) + disclaimer: MEMBUKA TABIR, bukan sinyal entry.
+
+## 2026-11-30 16:47:04 — FUTAKA 8 TUNTAS
+
+- Amanat: wallstreet belum canggih karena belum memberitahu CARA MAIN — harus ada rencana hari ini secara EMPIRIS (bukan tembak-tembakan): hari ini dilakukan apa, berapa kali, target harian orang raup berapa, ditarik lalu dinaikkan lagi, akumulasi karena akan dinaikkan besok — dan KITA ikut masuk ambil untung. Praduga = statistik; wallstreet = hasil galian sumber nyata → lengkapi sumbernya.
+- Eksekusi (`scripts/tugas10_wallstreet2.py`, 6 patch + 2 perbaikan medan):
+  - wallstreet **v1 → v2**: sumber dilengkapi LIVE — Open Interest Bybit (intervalTime=1h setelah perbaikan; 60 invalid) + funding history (publik).
+  - **polaRiwayat()**: memindai candle jam SSV sendiri: 180 burst (+3%/jam ×vol2) dalam 1000 hari, rata raup 24 jam +6.41%; 18.911 sampel dip ≥3%, pulih 9.179 (rate 0.485), rata pantul +9.49% — "ditarik lalu dinaikkan lagi" diukur, bukan dikira.
+  - **aksiHariIni()**: rencana main empiris, SELALU ada aksi (hukum tanpa jalan tengah), tiap angka dari data nyata, ada baris "jujur" (contoh hidup: PULIH RATE RENDAH — kecilkan ukuran).
+  - Bug medan: referensi ${'pulih'} → ${pola.nDipPulih24j} (route error "pulih is not defined" — diperbaiki).
+- Verifikasi pasca-build: AKSI IKUT-ARUS-DIP; alasan: pasca-EXIT −20.9% dari puncak, pulih 9179/18911 (rate 0.485), rata pantul +9.49%; band $2.235–2.243 → target1 $2.451 / target2 $2.801 → stop $2.172; OI live 921.235,84 kontrak (−4.59%/24j → "posisi ditutup — institusi mungkin sedang keluar"); funding rata 2e-05 (netral); payload induk tetap 48 kunci.
+- Praduga (futaka-6) & Wallstreet (futaka-7/8) kini berbeda peran: praduga = tangga statistik leg; wallstreet = kaca arus + rencana aksi hari ini.
