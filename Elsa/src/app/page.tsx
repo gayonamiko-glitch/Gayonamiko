@@ -6087,6 +6087,360 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
 }
 
 // ============================================================
+// TAB: PETA PARABOLIK (praduga-v1, hukum 25) — OTAK PRADUGA PARABOLIK.
+// Luka kelahiran: EVAA dasar 11-28 $1.18 → puncak 11-30 $11.8 (~×10,
+// satu bar 4h +81.8%) sementara magnet peta arah hanya berani klaim
+// bekas $6.66 (meleset ×1.78). Hukum perintah:
+//   H1 dilarang menulis plafon/lantai · H2 praduga jalan apa pun arah
+//   dominan · H3 peluang HANYA dari riwayat aset itu sendiri (<3 leg =
+//   NULL jujur) · H4 meleset ≥1.5x wajib diukir · H5 dua otak ditulis
+//   berdua. Multi-koin: tiap user fokus ke koinnya masing-masing (J6);
+//   EVAA hanya contoh yang memicu lahirnya hukum ini.
+// ============================================================
+function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData | null; teknisArah?: string | null; teknisKepastian?: number | null }) {
+  const [sym, setSym] = useState<string>(fokus?.simbol ?? 'ELSAUSDT');
+  const [input, setInput] = useState<string>(fokus?.simbol ?? 'ELSAUSDT');
+  const [data, setData] = useState<PradugaData | null>(fokus);
+  const [memuat, setMemuat] = useState(false);
+  const [gagal, setGagal] = useState<string | null>(null);
+
+  const muat = useCallback(async (s: string) => {
+    const koin = s.toUpperCase().trim();
+    if (!koin) return;
+    setMemuat(true);
+    setGagal(null);
+    try {
+      const res = await fetch(`/api/elsa/praduga?symbol=${encodeURIComponent(koin)}`);
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      setData(j as PradugaData);
+      setSym(koin);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'praduga gagal dimuat');
+    } finally {
+      setMemuat(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    // koin fokus arena tersedia langsung dari payload; koin lain diambil saat diminta
+    if (fokus && sym === fokus.simbol) setData(fokus);
+    else if (sym !== (data?.simbol ?? '')) void muat(sym);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fokus, sym]);
+
+  const p = data;
+  const badgeVonis = (kode: string) =>
+    kode === 'LANJUT_PARABOLIK' ? { tone: 'hijau' as const, warna: 'text-emerald-300' } :
+    kode === 'BOCAH_DUA_SISI' ? { tone: 'amber' as const, warna: 'text-amber-300' } :
+    kode === 'TANPA_LEG' ? { tone: 'netral' as const, warna: 'text-neutral-300' } :
+    { tone: 'merah' as const, warna: 'text-rose-300' };
+  const toneTangga = (jenis: string) =>
+    jenis.startsWith('ekstensi') ? 'ungu' as const : 'hijau' as const;
+
+  return (
+    <div className="space-y-4">
+      {/* ===== pemilih koin — sistem generik multi-koin (J6) ===== */}
+      <Kartu>
+        <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — pemindai leg ≥2x naik &amp; turun + tangga tanpa plafon / tanpa lantai · fokus koin siapa pun</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {['ELSAUSDT', 'EVAAUSDT'].map((k) => (
+            <button key={k} onClick={() => void muat(k)}
+              className={`rounded-full border px-3 py-1 text-[12px] font-semibold transition ${sym === k ? 'border-fuchsia-400/60 bg-fuchsia-500/20 text-fuchsia-200' : 'border-white/15 bg-black/30 text-neutral-300 hover:border-white/30'}`}>
+              {k.replace('USDT', '')}
+            </button>
+          ))}
+          <input value={input} onChange={(e) => setInput(e.target.value.toUpperCase())}
+            onKeyDown={(e) => { if (e.key === 'Enter') void muat(input); }}
+            placeholder="KOINUSDT"
+            className="w-36 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[12px] text-neutral-100 outline-none focus:border-fuchsia-400/50" />
+          <button onClick={() => void muat(input)} disabled={memuat}
+            className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-1 text-[12px] font-semibold text-fuchsia-200 hover:bg-fuchsia-500/25 disabled:opacity-50">
+            {memuat ? 'membedah…' : 'bedah koin'}
+          </button>
+          {p && <span className="ml-auto font-mono text-[11px] text-neutral-500">{p.venue} · {p.sumber.split('·')[0]}</span>}
+        </div>
+        {gagal && <p className="mt-2 text-[12px] text-rose-300">praduga menolak diam-diam: {gagal} — venue candle tidak tersedia; angka karangan dilarang (J5).</p>}
+      </Kartu>
+
+      {!p && !gagal && (
+        <Kartu><p className="text-sm text-neutral-400">otak praduga belum terbaca — menunggu denyut arena atau bedah koin manual…</p></Kartu>
+      )}
+
+      {p && (
+        <>
+          {/* ===== kartu leg hidup ===== */}
+          <Kartu className={p.legNaik ? 'border-emerald-400/40' : p.legTurun ? 'border-rose-400/40' : ''}>
+            <JudulKecil warna={p.legNaik ? 'text-emerald-300' : p.legTurun ? 'text-rose-300' : 'text-neutral-300'}>
+              leg hidup ≥2x (jendela 14 hari candle harian {p.simbol} dari {p.venue}) — {p.legNaik ? 'parabola NAIK terdeteksi' : p.legTurun ? 'kejatuhan TURUN terdeteksi' : 'tanpa leg ≥2x — tangga belum lahir, radar tetap menyala'}
+            </JudulKecil>
+            <div className="mt-2 grid gap-3 sm:grid-cols-4">
+              {p.legNaik && (
+                <>
+                  <div className="rounded-lg border border-emerald-400/30 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">faktor leg naik</div>
+                    <div className="text-3xl font-black text-emerald-300">×{p.legNaik.faktor}</div>
+                    <div className="mt-0.5 text-[11px] text-neutral-400">{p.legNaik.dasarHari} $<span className="font-mono">{fmtHarga(p.legNaik.dasar)}</span> → {p.legNaik.puncakHari} $<span className="font-mono">{fmtHarga(p.legNaik.puncak)}</span></div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">kecepatan terukur</div>
+                    <div className="text-2xl font-black text-neutral-100">{p.legNaik.pctPerHari}%/hari</div>
+                    <div className="text-[11px] text-neutral-400">hari aktif {p.legNaik.hariAktif}</div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">posisi harga kini</div>
+                    <div className="text-2xl font-black text-neutral-100">${fmtHarga(p.hargaKini)}</div>
+                    <div className="text-[11px] text-neutral-400">{p.legNaik.distPuncakPct}% dari puncak · masih jalan: {p.legNaik.masihJalan ? 'YA' : 'menua'}</div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">ubah 24 jam</div>
+                    <div className={`text-2xl font-black ${(p.ubah24jPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{p.ubah24jPct === null ? '—' : `${p.ubah24jPct > 0 ? '+' : ''}${p.ubah24jPct}%`}</div>
+                    <div className="text-[11px] text-neutral-400">sumber: ticker {p.venue}</div>
+                  </div>
+                </>
+              )}
+              {p.legTurun && (
+                <>
+                  <div className="rounded-lg border border-rose-400/30 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">faktor leg turun</div>
+                    <div className="text-3xl font-black text-rose-300">×{p.legTurun.faktor}</div>
+                    <div className="mt-0.5 text-[11px] text-neutral-400">{p.legTurun.puncakHari} $<span className="font-mono">{fmtHarga(p.legTurun.puncak)}</span> → {p.legTurun.dasarHari} $<span className="font-mono">{fmtHarga(p.legTurun.dasar)}</span></div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">kecepatan terukur</div>
+                    <div className="text-2xl font-black text-neutral-100">{p.legTurun.pctPerHari}%/hari</div>
+                    <div className="text-[11px] text-neutral-400">hari aktif {p.legTurun.hariAktif}</div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">posisi harga kini</div>
+                    <div className="text-2xl font-black text-neutral-100">${fmtHarga(p.hargaKini)}</div>
+                    <div className="text-[11px] text-neutral-400">{p.legTurun.distDasarPct}% dari dasar · masih jalan: {p.legTurun.masihJalan ? 'YA' : 'tidak'}</div>
+                  </div>
+                  <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                    <div className="text-[11px] text-neutral-400">ubah 24 jam</div>
+                    <div className={`text-2xl font-black ${(p.ubah24jPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{p.ubah24jPct === null ? '—' : `${p.ubah24jPct > 0 ? '+' : ''}${p.ubah24jPct}%`}</div>
+                    <div className="text-[11px] text-neutral-400">sumber: ticker {p.venue}</div>
+                  </div>
+                </>
+              )}
+              {!p.legNaik && !p.legTurun && (
+                <div className="sm:col-span-4 rounded-lg border border-white/10 bg-black/30 p-3 text-[13px] text-neutral-300">
+                  harga kini ${fmtHarga(p.hargaKini)} ({p.ubah24jPct === null ? 'ubah —' : `${p.ubah24jPct > 0 ? '+' : ''}${p.ubah24jPct}%`}) — tidak ada pergerakan ≥2× pada 14 hari terakhir. Kalibrasi riwayat tetap hidup di bawah; begitu leg ≥2x lahir, tangga scale-free otomatis muncul TANPA PLAFON dan TANPA LANTAI (H1).
+                </div>
+              )}
+            </div>
+          </Kartu>
+
+          {/* ===== kartu bedah kejadian ===== */}
+          {p.bedah && (
+            <Kartu className={p.bedah.melesetFaktor >= 1.5 ? 'border-rose-400/40 bg-rose-500/5' : ''}>
+              <JudulKecil warna="text-amber-300">bedah kejadian — klaim peta arah saat leg mulai vs realisasi nyata (H4: meleset ≥1.5x = luka permanen)</JudulKecil>
+              <div className="mt-2 grid gap-3 sm:grid-cols-4">
+                <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                  <div className="text-[11px] text-neutral-400">realisasi leg</div>
+                  <div className="text-xl font-black text-neutral-100">×{p.bedah.faktor}</div>
+                  <div className="text-[11px] text-neutral-400">{p.bedah.arah === 'NAIK' ? 'naik' : 'jatuh'} {p.bedah.dasarHari} → {p.bedah.puncakHari}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                  <div className="text-[11px] text-neutral-400">klaim peta arah</div>
+                  <div className="text-xl font-black text-amber-300">${fmtHarga(p.bedah.klaimPeta)}</div>
+                  <div className="text-[10px] leading-snug text-neutral-500">{p.bedah.klaimPetaSumber}</div>
+                </div>
+                <div className={`rounded-lg border p-3 ${p.bedah.melesetFaktor >= 1.5 ? 'border-rose-400/40 bg-rose-500/10' : 'border-white/10 bg-black/30'}`}>
+                  <div className="text-[11px] text-neutral-400">faktor meleset</div>
+                  <div className={`text-xl font-black ${p.bedah.melesetFaktor >= 1.5 ? 'text-rose-300' : 'text-neutral-100'}`}>×{p.bedah.melesetFaktor}</div>
+                  <div className="text-[11px] text-neutral-400">{p.bedah.melesetFaktor >= 1.5 ? 'LUKA DIUKIR PERMANEN' : 'klaim masih di jangkauan realisasi'}</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                  <div className="text-[11px] text-neutral-400">bar paling brutal (1h)</div>
+                  {p.bedah.barBrutal ? (
+                    <>
+                      <div className={`text-xl font-black ${(p.bedah.barBrutal.pct) >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{p.bedah.barBrutal.pct > 0 ? '+' : ''}{p.bedah.barBrutal.pct}%</div>
+                      <div className="text-[11px] text-neutral-400">{p.bedah.barBrutal.hari} · ${fmtHarga(p.bedah.barBrutal.dariOpen)} → ${fmtHarga(p.bedah.barBrutal.keClose)}</div>
+                    </>
+                  ) : <div className="text-xl font-black text-neutral-500">—</div>}
+                  {p.bedah.puncakLive !== null && <div className="mt-1 text-[10px] text-neutral-500">puncak live hari ini ${fmtHarga(p.bedah.puncakLive)} ({p.bedah.puncakLivePct}% vs puncak leg)</div>}
+                </div>
+              </div>
+              <p className="mt-2 text-[11px] leading-snug text-neutral-500">akar meleset permanen: semua magnet peta arah (cluster likuidasi, portal waktu, puncak 90 hari, level bulat, POC) adalah BEKAS — menatap ke belakang. Leg hidup tidak punya magnet maju, maka tangga praduga hadir sebagai magnet majunya.</p>
+            </Kartu>
+          )}
+
+          {/* ===== kartu vonis — H5 dua otak ditulis berdua ===== */}
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Kartu className="border-cyan-400/30">
+              <JudulKecil warna="text-cyan-300">otak teknis — vonis arah jangka pendek (H5: boleh beda pendapat, ditulis berdua)</JudulKecil>
+              {teknisArah ? (
+                <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-3">
+                  <div className="text-2xl font-black text-neutral-100">{teknisArah} <span className="text-[13px] font-normal text-neutral-400">kepastian dewan {teknisKepastian ?? '—'}%</span></div>
+                  <div className="mt-1 text-[11px] text-neutral-400">dewan bukti penuh (tab Kepastian Arah) — hakim utama bentuk pedang</div>
+                </div>
+              ) : null}
+              <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-3">
+                <div className="text-[13px] font-bold text-neutral-100">{p.vonisTeknisKasar.kode}</div>
+                <p className="mt-1 text-[12px] leading-snug text-neutral-300">{p.vonisTeknisKasar.teks}</p>
+              </div>
+            </Kartu>
+            <Kartu className={p.vonis.kode === 'LANJUT_PARABOLIK' ? 'border-emerald-400/40' : p.vonis.kode === 'BOCAH_DUA_SISI' ? 'border-amber-400/40' : 'border-white/15'}>
+              <JudulKecil warna={badgeVonis(p.vonis.kode).warna}>otak parabola — vonis lanjut/menua dari STATISTIK post-leg aset sendiri</JudulKecil>
+              <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-3">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <Badge tone={badgeVonis(p.vonis.kode).tone}>{p.vonis.kode.replace('_', ' ')}</Badge>
+                  <span className="font-mono text-lg font-black text-neutral-100">{p.vonis.skor}/100</span>
+                </div>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-neutral-200">{p.vonis.teks}</p>
+              </div>
+              <div className="mt-2 space-y-1.5">
+                {p.vonis.bukti.map((b, i) => (
+                  <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[12px] font-semibold text-neutral-100">{b.b}</span>
+                      <span className="font-mono text-[12px] font-bold text-cyan-300">{b.v.toFixed(2)}</span>
+                    </div>
+                    <div className="mt-0.5 text-[10px] leading-snug text-neutral-500">{b.ket}</div>
+                  </div>
+                ))}
+              </div>
+            </Kartu>
+          </div>
+
+          {/* ===== tangga tanpa plafon (naik) ===== */}
+          {p.tanggaNaik.length > 0 && (
+            <Kartu className="border-emerald-400/40">
+              <JudulKecil warna="text-emerald-300">tangga TANPA PLAFON (leg naik) — dasar ×Fibo {p.legNaik ? '×2..×34' : ''} + ekstensi puncak ×1.272/×1.618/×2.618 · tinggi DILARANG jadi alasan berhenti (H1)</JudulKecil>
+              <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[640px] text-left text-[12px]">
+                  <thead className="bg-white/5 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">anak tangga</th><th>jenis</th><th>jarak</th><th>eta (decay 0.72)</th><th>peluang riwayat aset sendiri</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {p.tanggaNaik.map((t, i) => (
+                      <tr key={i} className="border-t border-white/5">
+                        <td className="px-2 py-1.5 font-black text-emerald-300">${fmtHarga(t.harga)}</td>
+                        <td><Badge tone={toneTangga(t.jenis)}>{t.jenis} ×{t.rasio}</Badge></td>
+                        <td className="text-neutral-200">+{t.jarakPct}%</td>
+                        <td className="text-amber-300">≈ {t.etaHari} hr ({t.etaTanggal})</td>
+                        <td className="font-sans text-[11px] text-neutral-300">{t.peluang === null ? <span className="text-amber-300">NULL — {t.peluangSumber}</span> : `${Math.round(t.peluang * 100)}% · ${t.peluangSumber}`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-[11px] text-neutral-500">ETA memakai decay 0.72 per anak tangga (J2 — asumsi eksplisit: parabola melambat); peluang 0% pada ekstensi ekstrem tetap ditulis (J3 — hukum anti-kecolongan); tidak ada plafon di ujung tangga.</p>
+            </Kartu>
+          )}
+
+          {/* ===== tangga tanpa lantai (turun) ===== */}
+          {p.tanggaTurun.length > 0 && (
+            <Kartu className="border-rose-400/40">
+              <JudulKecil warna="text-rose-300">tangga TANPA LANTAI (leg turun) — puncak ×0.5/×0.382/×0.236/×0.146/×0.09 + ekstensi dasar ×0.786/×0.618/×0.382 · rendah DILARANG dianggap dasar aman (H1)</JudulKecil>
+              <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
+                <table className="w-full min-w-[640px] text-left text-[12px]">
+                  <thead className="bg-white/5 text-neutral-300">
+                    <tr><th className="px-2 py-1.5">anak tangga</th><th>jenis</th><th>jarak</th><th>eta (decay 0.72)</th><th>peluang riwayat aset sendiri</th></tr>
+                  </thead>
+                  <tbody className="font-mono">
+                    {p.tanggaTurun.map((t, i) => (
+                      <tr key={i} className="border-t border-white/5">
+                        <td className="px-2 py-1.5 font-black text-rose-300">${fmtHarga(t.harga)}</td>
+                        <td><Badge tone="merah">{t.jenis} ×{t.rasio}</Badge></td>
+                        <td className="text-neutral-200">{t.jarakPct}%</td>
+                        <td className="text-amber-300">≈ {t.etaHari} hr ({t.etaTanggal})</td>
+                        <td className="font-sans text-[11px] text-neutral-300">{t.peluang === null ? <span className="text-amber-300">NULL — {t.peluangSumber}</span> : `${Math.round(t.peluang * 100)}% · ${t.peluangSumber}`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Kartu>
+          )}
+
+          {/* ===== kalibrasi + leg riwayat ===== */}
+          <Kartu>
+            <JudulKecil warna="text-cyan-300">kalibrasi empiris — peluang HANYA dari riwayat leg ≥2x aset itu sendiri (H3); zigzag 2x-reversal pada {p.simbol} 200 hari</JudulKecil>
+            <p className="mt-1 text-[12px] text-neutral-200">{p.kalibrasi.jujur}</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-3">
+                <div className="text-[11px] text-neutral-400">leg naik ≥2x</div>
+                <div className="text-2xl font-black text-emerald-300">{p.kalibrasi.nLegNaik}</div>
+                <div className="text-[11px] text-neutral-400">base rate lanjut: {p.kalibrasi.baseRateNaikLanjut === null ? '—' : `${Math.round(p.kalibrasi.baseRateNaikLanjut * 100)}%`}</div>
+              </div>
+              <div className="rounded-lg border border-rose-400/20 bg-black/30 p-3">
+                <div className="text-[11px] text-neutral-400">leg turun ≥2x</div>
+                <div className="text-2xl font-black text-rose-300">{p.kalibrasi.nLegTurun}</div>
+                <div className="text-[11px] text-neutral-400">base rate lanjut: {p.kalibrasi.baseRateTurunLanjut === null ? '—' : `${Math.round(p.kalibrasi.baseRateTurunLanjut * 100)}%`}</div>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                <div className="text-[11px] text-neutral-400">hit-rate ekstensi naik (dari leg riwayat)</div>
+                <div className="mt-1 space-y-0.5">
+                  {p.kalibrasi.hitRatesNaik.map((h) => (
+                    <div key={h.level} className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="text-neutral-300">{h.level}</span>
+                      <span className={h.rate === null ? 'text-neutral-500' : h.rate >= 0.4 ? 'text-emerald-300' : h.rate > 0 ? 'text-amber-300' : 'text-neutral-500'}>{h.rate === null ? '—' : `${Math.round(h.rate * 100)}% (${h.hit}/${h.n})`}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+              <table className="w-full min-w-[680px] text-left text-[11px]">
+                <thead className="bg-white/5 text-neutral-300">
+                  <tr><th className="px-2 py-1.5">arah</th><th>mulai</th><th>akhir</th><th>faktor</th><th>nasib post-leg (30 hari)</th><th>ekstensi tersapu</th></tr>
+                </thead>
+                <tbody className="font-mono">
+                  {p.kalibrasi.riwayat.slice().reverse().map((r, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className={`px-2 py-1.5 font-black ${r.arah === 'NAIK' ? 'text-emerald-300' : 'text-rose-300'}`}>{r.arah}</td>
+                      <td className="text-neutral-300">{r.mulaiHari} ${fmtHarga(r.mulaiHarga)}</td>
+                      <td className="text-neutral-300">{r.akhirHari} ${fmtHarga(r.akhirHarga)}</td>
+                      <td className="font-black text-neutral-100">×{r.faktor}</td>
+                      <td><Badge tone={r.nasib === 'LANJUT' ? 'hijau' : r.nasib === 'BERBALIK' ? 'merah' : r.nasib === 'BERJALAN' ? 'ungu' : 'amber'}>{r.nasib}</Badge></td>
+                      <td className="font-sans text-neutral-400">{r.ekstensiTercapai.join(', ') || '—'}</td>
+                    </tr>
+                  ))}
+                  {p.kalibrasi.riwayat.length === 0 && <tr><td colSpan={6} className="px-2 py-3 text-neutral-500">belum ada leg ≥2x pada 200 hari — kalibrasi menunggu sampel (jujur).</td></tr>}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[11px] text-neutral-500">nasib: LANJUT = melanjutkan arah setelah leg · MENUA = berhenti tanpa berbalik keras · BERBALIK = menembus kembali titik awal · BERJALAN = leg masih dalam jendela pengadilan 30 hari.</p>
+          </Kartu>
+
+          {/* ===== luka terukir ===== */}
+          <Kartu className={p.luka.length ? 'border-rose-400/40 bg-rose-500/5' : ''}>
+            <JudulKecil warna="text-rose-300">luka terukir — meleset ≥1.5x wajib permanen, dedupe per hari puncak/dasar (H4) · total {p.luka.length}</JudulKecil>
+            {p.luka.length === 0 && <p className="text-[12px] text-neutral-400">belum ada luka terukir untuk koin ini — peta arah belum pernah meleset ≥1.5× dari realisasi leg.</p>}
+            <div className="mt-2 space-y-2">
+              {p.luka.slice().reverse().map((l, i) => (
+                <div key={i} className="rounded-lg border border-rose-400/30 bg-black/30 p-3">
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <Badge tone="merah">{l.koin} {l.arah} ×{l.faktor}</Badge>
+                    <span className="font-mono text-[12px] text-neutral-300">{l.dasarHari} ${fmtHarga(l.dasar)} → {l.puncakHari} ${fmtHarga(l.puncak)}</span>
+                    <span className="ml-auto font-mono text-[12px] font-black text-rose-300">meleset ×{l.melesetFaktor}</span>
+                  </div>
+                  <p className="mt-1.5 text-[12px] leading-snug text-neutral-300">{l.teks}</p>
+                  <p className="mt-1 text-[10px] text-neutral-500">diukir {new Date(l.diukir).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+                </div>
+              ))}
+            </div>
+          </Kartu>
+
+          {/* ===== kejujuran ===== */}
+          <Kartu className="border-amber-400/30">
+            <JudulKecil>kejujuran praduga — hukum perintah H1-H5 &amp; batas J1-J6</JudulKecil>
+            <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+              {p.kejujuran.map((c, i) => (
+                <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>
+              ))}
+            </ul>
+            <p className="mt-3 text-[11px] text-neutral-500">diperbarui {new Date(p.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 120 detik · luka + denyut tersimpan db/elsa/praduga.json (I4 — gudang).</p>
+          </Kartu>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
 // PANEL OTAK LINTASAN (lintasan-v1) — jawaban keluhan pemilik:
 // "magnet ada kesekian, tapi mana DULU yang akan ditarik? lalu naik
 // atau turun? harusnya TAHU, bukan masih bertanya 'hmm naik turun ya'."

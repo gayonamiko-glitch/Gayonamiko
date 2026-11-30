@@ -1,44 +1,44 @@
 {
- "at": "2026-11-30T04:40:14Z",
+ "at": "2026-11-30T04:42:17Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 54.7,
+ "masihNaikSkor": 53.1,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11877,
+ "harga": 0.11998,
  "puncak24j": 0.1211,
- "umurPuncakMenit": 1372.8,
- "drawdownPct": 1.92,
+ "umurPuncakMenit": 1375.9,
+ "drawdownPct": 0.92,
  "kecocokanKasus": [
+  {
+   "kasus": "MELONJAK +10.3% (2026-11-29 14:42 UTC)",
+   "skor": 0.25,
+   "ruangHistorisSetelahIgnisiPct": 10.7
+  },
   {
    "kasus": "MELONJAK +11.6% (2026-11-29 10:41 UTC)",
    "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 10.6
-  },
-  {
-   "kasus": "MELONJAK +41.7% (2026-11-26 03:16 UTC)",
-   "skor": 0.25,
-   "ruangHistorisSetelahIgnisiPct": 42.0
   }
  ],
  "bukti": [
-  "momen5m -0.24%, 4/15 menit positif",
-  "puncak 24j 1373 mnt lalu, harga 1.9% di bawahnya",
-  "tarik-balik 1.9% dari puncak",
-  "imbang beli +2%",
-  "perubahan 24j +3.60%",
+  "momen5m -0.77%, 3/15 menit positif",
+  "puncak 24j 1376 mnt lalu, harga 0.9% di bawahnya",
+  "tarik-balik 0.9% dari puncak",
+  "imbang beli -65%",
+  "perubahan 24j +5.16%",
   "funding 0.005% — dingin",
-  "ritme menit naik 4/15",
+  "ritme menit naik 3/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-11-30T04:40:14Z",
+  "at": "2026-11-30T04:42:17Z",
   "jenis": "adili",
-  "prediksiAt": "2026-11-30T03:39:44Z",
-  "prediksi": "NAIK",
-  "harga0": 0.11949,
-  "harga60m": 0.11877,
-  "chgPct": -0.6,
-  "verdict": "MELESET"
+  "prediksiAt": "2026-11-30T03:41:45Z",
+  "prediksi": "NAIK-KUAT",
+  "harga0": 0.11953,
+  "harga60m": 0.11998,
+  "chgPct": 0.38,
+  "verdict": "TEPAT"
  }
 }

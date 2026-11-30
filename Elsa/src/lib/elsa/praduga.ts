@@ -612,7 +612,7 @@ export async function getPraduga(simbolRaw: string): Promise<PradugaData> {
   // lapisan venue: bybit → gate → mexc (semua candle nyata, J5)
   let cs: Candle[] = [];
   let venue = '';
-  for (const [nm, fn] of [['bybit', ambilBybit], ['gate', ambilGate], ['mexc', ambilMexc]] as const) {
+  for (const [nm, fn] of [['bybit', (s: string, n: number) => ambilBybit(s, 'D', n)], ['gate', ambilGate], ['mexc', ambilMexc]] as const) {
     try {
       cs = await fn(simbol, 200);
       if (cs.length >= 30) { venue = nm; break; }
