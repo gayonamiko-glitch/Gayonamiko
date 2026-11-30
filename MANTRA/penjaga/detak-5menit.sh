@@ -41,6 +41,7 @@ while true; do
   [ $RAWAT -eq 1 ] && AKSI="RAWAT"
   BUKTIOUT=$(bash "$BUKTI" 2>/dev/null)
   echo "[$T] ${AKSI} · ${BUKTIOUT:-bukti-tak-terbaca}" >> "$LOG"
+  bash /home/z/my-project/gayonamiko/MANTRA/.zscripts/dev.sh   # siklus kerja mandiri — selesai detak, langsung kerja
   # bukti tetap ramping: maks 2000 baris terakhir
   tail -n 2000 "$LOG" > "${LOG}.tmp" 2>/dev/null && mv "${LOG}.tmp" "$LOG"
   sleep 300
