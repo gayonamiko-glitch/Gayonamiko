@@ -604,3 +604,5 @@
 {"at":"2026-11-30T10:15:00+00:00","denyutKe":510,"status":"HIDUP","app":"HIDUP","menit":2566,"otonom":271,"harga":0.08993,"ujian":"LULUS_SEMPURNA"}
 {"at": "2026-11-30T10:20:00+00:00", "denyutKe": 511, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 88, "fase": "PARABOLIK", "sumber": "nadi-5menit"}
 {"at":"2026-11-30T10:20:00+00:00","denyutKe":511,"status":"HIDUP","app":"HIDUP","menit":2571,"otonom":275,"harga":0.09072,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:25:00+00:00", "denyutKe": 512, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 95, "fase": "MELEDAK", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:25:00+00:00","denyutKe":512,"status":"HIDUP","app":"HIDUP","menit":2576,"otonom":280,"harga":0.0894,"ujian":"LULUS_SEMPURNA"}
