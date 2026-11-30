@@ -14,5 +14,6 @@ while true; do
   bash /home/z/my-project/.zscripts/watchdog.sh 2>/dev/null || true
   python3 /home/z/my-project/scripts/dev.py >> /home/z/my-project/scripts/dev.log 2>&1
   python3 /home/z/my-project/scripts/penelaah.py >> /home/z/my-project/scripts/dev.log 2>&1
+  python3 /home/z/my-project/scripts/penempa.py >> /home/z/my-project/scripts/dev.log 2>&1
   sleep 60
 done
