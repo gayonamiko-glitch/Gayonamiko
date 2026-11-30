@@ -196,7 +196,7 @@ function muatKeadaan() {
   try {
     const j = JSON.parse(fs.readFileSync(DB, 'utf8'));
     if (Array.isArray(j.wallets)) {
-      keadaan.wallets = j.wallets.map((w) => ({ ...w, __costAt: j.costUmur !== undefined ? Date.now() - j.costUmur : 0 }));
+      keadaan.wallets = j.wallets.map((w) => ({ ...w, __costAt: w.costAt ?? 0 }));
       keadaan.supplyToken = j.supplyToken ?? 1e9;
       keadaan.holdersTotal = j.holdersTotal ?? null;
       keadaan.volume24j = j.volume24j ?? null;
@@ -231,21 +231,15 @@ async function siklus() {
     } else console.log('[penambang] holder gagal — pakai cache lama');
   }
 
-  // gali cost basis: rotasi 2 dompet per siklus, TTL 1 jam
-  const kandidat = keadaan.wallets.slice(0, MAX_DOMPET_COST);
-  if (kandidat.length) {
-    for (let j = 0; j < 2; j++) {
-      const w = kandidat[keadaan.costIdx % kandidat.length];
-      keadaan.costIdx++;
-      const lama = w.__costAt ?? 0;
-      if (!w.avgBuy || kini - lama > TTL_COST) {
-        await galiCostBasis(w, hargaKini);
-        w.__costAt = kini;
-        await tidur(800);
-      }
-    }
-    keadaan.costAt = kini;
+  // gali cost basis: 2 dompet dgn penggalian paling tua dulu (rotasi antar-restart)
+  const kandidat = keadaan.wallets.slice(0, MAX_DOMPET_COST)
+    .slice().sort((a, b) => (a.__costAt ?? 0) - (b.__costAt ?? 0));
+  for (let j = 0; j < 2 && j < kandidat.length; j++) {
+    await galiCostBasis(kandidat[j], hargaKini);
+    kandidat[j].__costAt = Date.now();
+    await tidur(800);
   }
+  keadaan.costAt = Date.now();
 
   // nilai selalu dihitung ulang dari harga segar
   for (const w of keadaan.wallets) w.nilaiUsd = hargaKini > 0 ? w.holding * hargaKini : null;
@@ -264,7 +258,7 @@ async function siklus() {
     top10PctSupply: top10Pct,
     nAvgBuy: dgnAvg.length, nUntung: untung, nRugi: dgnAvg.length - untung,
     holderUmur: kini - keadaan.holderAt, costUmur: kini - keadaan.costAt,
-    wallets: keadaan.wallets.map(({ __costAt, ...w }) => w),
+    wallets: keadaan.wallets.map(({ __costAt, ...w }) => ({ ...w, costAt: __costAt ?? 0 })),
     kejujuran: [
       'on-chain Base saja: dompet yang duduk DI DALAM venue terpusat (hot/cold wallet exchange) tak terlihat per pemilik — tersatukan sebagai alamat exchange bila Blockscout beri label',
       'harga beli = ESTIMASI dari transfer ELSA terakhir per dompet (maks 150) — bukan pembukuan rantai penuh; transfer sebelum candle pertama venue dilewati',
