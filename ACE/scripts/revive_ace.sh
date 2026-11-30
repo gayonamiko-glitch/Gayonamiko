@@ -53,6 +53,7 @@ PASANG_PATCH() {
   python3 "$KIT/patch_ace_38.py"   >>"$LOG" 2>&1 || true
   python3 "$KIT/patch_ace_39.py"   >>"$LOG" 2>&1 || true
   python3 "$KIT/patch_ace_40.py"   >>"$LOG" 2>&1 || true
+  bash "$KIT/ace_push_github.sh"  >>"$LOG" 2>&1 || true
   python3 "$KIT/repair_dupes.py"  >>"$LOG" 2>&1 || true
 }
 
