@@ -10,6 +10,8 @@ import { DOCTRINE } from '@/lib/elsa/doctrine-data';
 import type { AliranData } from '@/lib/elsa/aliran';
 import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
+import type { PetaParabolik } from '@/lib/elsa/praduga';
+import type { WallstreetData } from '@/lib/elsa/wallstreet';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianBtwData, SesiUjian } from '@/lib/elsa/ujian';
@@ -193,6 +195,8 @@ const TABS = [
   { id: 'mozaik', label: 'Arsitektur Kognitif' },
   { id: 'nadi', label: 'Nadi & Gudang' },
   { id: 'guru', label: 'Ruang Guru' },
+  { id: 'parabola', label: 'Peta Parabolik' },
+  { id: 'wallstreet', label: 'Tab Wall Street' },
 ];
 
 export default function HalamanArena() {
@@ -203,6 +207,31 @@ export default function HalamanArena() {
   const [cari, setCari] = useState('');
   const [berjalan, setBerjalan] = useState(false);
   const [modalData, setModalData] = useState<ModalFull | null>(null);
+  // PETA PARABOLIK (praduga-v1, futaka-6) — data organ tangga Fibo scale-free
+  const [parabola, setParabola] = useState<PradugaData | null>(null);
+
+  // muat peta parabolik saat tab dibuka (per koin: BTW/USDT)
+  useEffect(() => {
+    if (tab !== 'parabola') return;
+    let hidup = true;
+    fetch('/api/praduga', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => { if (hidup) setParabola(j as PradugaData); })
+      .catch(() => { /* denyut berikutnya mencoba lagi */ });
+    return () => { hidup = false; };
+  }, [tab]);
+
+  // TAB WALLSTREET (wallstreet-v1, futaka-7) — mesin buka tabir negative-sum
+  const [wallstreet, setWallstreet] = useState<WallstreetData | null>(null);
+  useEffect(() => {
+    if (tab !== 'wallstreet') return;
+    let hidup = true;
+    fetch('/api/wallstreet', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => { if (hidup) setWallstreet(j as WallstreetData); })
+      .catch(() => { /* denyut berikutnya mencoba lagi */ });
+    return () => { hidup = false; };
+  }, [tab]);
 
   const muat = useCallback(async () => {
     setBerjalan(true);
@@ -670,6 +699,14 @@ export default function HalamanArena() {
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
+
+              {tab === 'parabola' && (parabola && !(parabola as PradugaData).error ? <TabParabola peta={parabola as unknown as PetaParabolik} /> : (
+                <Kartu><p className="text-sm text-neutral-400">Menyiapkan Peta Parabolik (praduga-v1) — memindai 200 hari candle BTW… {(parabola as PradugaData | null)?.error ?? ''}</p></Kartu>
+              ))}
+
+              {tab === 'wallstreet' && (wallstreet && !(wallstreet as WallstreetData).error ? <TabWallstreet d={wallstreet as WallstreetData} /> : (
+                <Kartu><p className="text-sm text-neutral-400">Membuka tabir Wall Street — membedah neuron, dinding senyap, dan 200 hari candle BTW… {(wallstreet as WallstreetData | null)?.error ?? ''}</p></Kartu>
+              ))}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -5406,5 +5443,243 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// PETA PARABOLIK (praduga-v1) — TUGAS KE-ENAM futaka-6
+// H1 tangga scale-free tanpa plafon/lantai · H2 praduga tetap ditulis
+// · H3 peluang NULL jujur bila sampel <3 · H4 meleset ≥1.5× diukir
+// · H5 dua vonis tampil bersamaan, tidak saling menutup.
+// ============================================================
+type PradugaData = PetaParabolik & { error?: string };
+
+function TabParabola({ peta }: { peta: PetaParabolik }) {
+  const warnaVonis = peta.vonisParabola === 'LANJUT_PARABOLIK'
+    ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300'
+    : peta.vonisParabola === 'MENUA'
+      ? 'border-rose-400/50 bg-rose-500/10 text-rose-300'
+      : 'border-amber-400/50 bg-amber-500/10 text-amber-300';
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-neutral-200">Peta Parabolik · {peta.koin} (praduga-v1)</h3>
+          <span className="text-xs text-neutral-400">{new Date(peta.dihitungAt).toLocaleString()}</span>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className={`rounded-lg border p-3 ${warnaVonis}`}>
+            <p className="text-xs uppercase tracking-wide opacity-70">Vonis Statistik Parabola</p>
+            <p className="mt-1 text-lg font-bold">{peta.vonisParabola}</p>
+            <ul className="mt-2 space-y-1 text-xs opacity-90">
+              {peta.alasanVonis.map((a, i) => <li key={i}>· {a}</li>)}
+            </ul>
+          </div>
+          <div className="rounded-lg border border-sky-400/40 bg-sky-500/10 p-3 text-sky-200">
+            <p className="text-xs uppercase tracking-wide opacity-70">Vonis Teknis Jangka Pendek (organ arena)</p>
+            <p className="mt-1 text-lg font-bold">{peta.vonisTeknis ?? '— belum tertulis'}</p>
+            {peta.peringatanTeknis && <p className="mt-2 text-xs text-amber-300">{peta.peringatanTeknis}</p>}
+            <p className="mt-2 text-xs opacity-70">H5: dua vonis tampil bersamaan — statistik parabola tidak menutupi momentum teknis.</p>
+          </div>
+        </div>
+        {peta.legAktif && (
+          <p className="mt-3 text-xs text-neutral-300">
+            Leg aktif: {peta.legAktif.jenis === 'naik' ? 'NAIK' : 'TURUN'} ×{peta.legAktif.faktor.toFixed(2)} — dasar {peta.legAktif.dasar} → puncak {peta.legAktif.puncak} ({peta.legAktif.mulaiTanggal} → {peta.legAktif.puncakTanggal}) {peta.legAktif.hidup ? '· HIDUP' : '· selesai'}
+          </p>
+        )}
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Tangga Scale-Free (H1 — tanpa plafon, tanpa lantai)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="text-left text-neutral-400">
+                <th className="py-1.5 pr-3">Level</th><th className="py-1.5 pr-3">Faktor</th><th className="py-1.5 pr-3">Jenis</th><th className="py-1.5 pr-3">Peluang</th><th className="py-1.5 pr-3">ETA</th><th className="py-1.5">Narasi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {peta.tangga.map((t, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-bold text-amber-200">{t.level}</td>
+                  <td className="py-1.5 pr-3">{t.faktor}</td>
+                  <td className="py-1.5 pr-3">{t.jenis}</td>
+                  <td className="py-1.5 pr-3">{t.peluang === null ? 'NULL (H3)' : `${t.peluang}%`}</td>
+                  <td className="py-1.5 pr-3">{t.etaHari} hari · {t.tanggal}</td>
+                  <td className="py-1.5">{t.narasi}</td>
+                </tr>
+              ))}
+              {peta.tangga.length === 0 && (
+                <tr><td colSpan={6} className="py-2 text-neutral-400">Belum ada leg ≥2× yang hidup — tangga standby (peta menunggu medan parabolik).</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-neutral-400">{peta.baseRate.jujur}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Luka yang Diukir Permanen (H4 — meleset ≥1.5× wajib diukir)</h3>
+        {peta.lukaUkir.length === 0 ? (
+          <p className="text-xs text-neutral-400">Belum ada luka ukir — setiap meleset ≥1.5× akan dicatat permanen di koin ini.</p>
+        ) : (
+          <ul className="space-y-2">
+            {peta.lukaUkir.map((l, i) => (
+              <li key={i} className="rounded-lg border border-rose-400/30 bg-rose-500/5 p-2 text-xs text-rose-200">
+                {l.narasi} <span className="opacity-60">({l.at.slice(0, 16).replace('T', ' ')})</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {peta.legSejarah.length > 0 && (
+          <p className="mt-2 text-xs text-neutral-400">
+            Riwayat leg ≥2× koin ini sendiri (base rate H3): {peta.legSejarah.length} leg — {peta.legSejarah.map((l, i) => `${l.jenis}×${l.faktor.toFixed(1)} (${l.mulaiTanggal}→${l.puncakTanggal})`).join(' · ')}
+          </p>
+        )}
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
+// TAB WALLSTREET (wallstreet-v1) — TUGAS KETUJUH futaka-7
+// Zero-sum → negative-sum · 4 tahap skema dari data nyata ·
+// garis deteksi manipulasi · peta modal · BUKA TABIR, bukan meniru.
+// ============================================================
+function TabWallstreet({ d }: { d: WallstreetData }) {
+  const warnaSkor = d.garisDeteksi.skor >= 60 ? 'text-rose-300' : d.garisDeteksi.skor >= 30 ? 'text-amber-300' : 'text-emerald-300';
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <h3 className="mb-1 text-sm font-bold text-neutral-200">Tab Wall Street · {d.koin} (wallstreet-v1)</h3>
+        <p className="text-xs text-neutral-400">{new Date(d.dihitungAt).toLocaleString()} · harga kini {d.hargaKini}</p>
+        <div className={`mt-3 rounded-lg border border-white/10 bg-white/[0.03] p-3 ${warnaSkor}`}>
+          <p className="text-xs uppercase tracking-wide opacity-70">Garis Deteksi Skema (skor {d.garisDeteksi.skor}/100 · tahap kini T{d.tahapKini || '—'})</p>
+          <p className="mt-1 text-sm font-semibold">{d.garisDeteksi.bacaan}</p>
+        </div>
+        <div className="mt-3 rounded-lg border border-rose-400/30 bg-rose-500/5 p-3 text-xs text-rose-200">
+          <p className="font-bold">Hukum pasar: {d.hukum.model}</p>
+          <p className="mt-1">{d.hukum.narasi}</p>
+          <p className="mt-1 opacity-80">Pool $ {d.hukum.poolAwal} · biaya/putaran {d.hukum.biayaPerPutaranPct}% (−${d.hukum.rugiPerPutaranUsd}) · 100 putaran = −${d.hukum.seratusPutaranUsd}</p>
+        </div>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Empat Tahap Skema — dibaca dari data {d.koin} sendiri</h3>
+        <div className="space-y-2">
+          {d.tahap.map((t) => (
+            <div key={t.tahap} className={`rounded-lg border p-3 ${t.status === 'INDIKASI' ? 'border-amber-400/40 bg-amber-500/5' : 'border-white/10 bg-white/[0.02]'}`}>
+              <p className="text-xs font-bold text-neutral-200">TAHAP {t.tahap} — {t.nama} <span className="ml-1 font-normal opacity-70">(skor {t.skor}/100 · {t.status})</span></p>
+              <ul className="mt-1 space-y-1 text-xs text-neutral-300">
+                {t.bukti.map((b, i) => <li key={i}>· {b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">{d.rencana.hariIni.judul}</h3>
+        <p className="mb-2 text-xs text-amber-300">{d.rencana.hariIni.gerbang}</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Aksi</th><th className="py-1.5 pr-3">Kapan</th><th className="py-1.5 pr-3">Level</th><th className="py-1.5">Dasar empiris</th></tr></thead>
+            <tbody>
+              {d.rencana.hariIni.aksi.map((a, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-semibold text-amber-200">{a.aksi}</td>
+                  <td className="py-1.5 pr-3">{a.kapan}</td>
+                  <td className="py-1.5 pr-3">{a.level}</td>
+                  <td className="py-1.5">{a.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-emerald-300">Target raupan hari ini: ${d.rencana.hariIni.targetRaupanUsd} — {d.rencana.hariIni.dasarTarget}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Rencana Hari Depan (siklus skema, bukan angan-angan)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Hari</th><th className="py-1.5 pr-3">Sasaran level</th><th className="py-1.5 pr-3">Aksi</th><th className="py-1.5 pr-3">Target</th><th className="py-1.5">Dasar</th></tr></thead>
+            <tbody>
+              {d.rencana.hariDepan.map((h, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-bold text-amber-200">H+{h.hari}</td>
+                  <td className="py-1.5 pr-3">{h.sasaranLevel}</td>
+                  <td className="py-1.5 pr-3">{h.aksi}</td>
+                  <td className="py-1.5 pr-3 text-emerald-300">${h.targetUsd}</td>
+                  <td className="py-1.5">{h.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-xs text-neutral-400">{d.rencana.kejujuran}</p>
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Catatan Pola Manipulasi (the mentalist — dari candle riwayat koin)</h3>
+        {d.polaManipulasi.length === 0 ? (
+          <p className="text-xs text-neutral-400">Belum ada pola ekstrem di riwayat — catatan tetap dibangun tiap denyut (jujur: belum terpicu).</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Tanggal</th><th className="py-1.5 pr-3">Pola</th><th className="py-1.5 pr-3">Detail</th><th className="py-1.5">Kesaksian</th></tr></thead>
+              <tbody>
+                {d.polaManipulasi.map((p, i) => (
+                  <tr key={i} className="border-t border-white/5 text-neutral-300">
+                    <td className="py-1.5 pr-3 text-amber-200">{p.at}</td>
+                    <td className="py-1.5 pr-3 font-semibold">{p.jenis}</td>
+                    <td className="py-1.5 pr-3">{p.detail}</td>
+                    <td className="py-1.5">{p.kesaksian}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Kartu>
+
+      <Kartu>
+        <h3 className="mb-2 text-sm font-bold text-neutral-200">Peta Modal — siapa masuk, berapa, siapa keluar, kapan lepas</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead><tr className="text-left text-neutral-400"><th className="py-1.5 pr-3">Pihak</th><th className="py-1.5 pr-3">Aksi</th><th className="py-1.5 pr-3">Besar est.</th><th className="py-1.5 pr-3">Kapan lepas/masuk</th><th className="py-1.5">Dasar data</th></tr></thead>
+            <tbody>
+              {d.petaModal.map((m, i) => (
+                <tr key={i} className="border-t border-white/5 text-neutral-300">
+                  <td className="py-1.5 pr-3 font-semibold text-amber-200">{m.pihak}</td>
+                  <td className="py-1.5 pr-3">{m.aksi}</td>
+                  <td className="py-1.5 pr-3">{m.besarUsdEst === null ? '—' : `~$${m.besarUsdEst.toLocaleString()}`}</td>
+                  <td className="py-1.5 pr-3">{m.kapan}</td>
+                  <td className="py-1.5">{m.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      <Kartu>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <h3 className="mb-2 text-sm font-bold text-neutral-200">Akar Penyebab (konspirasi struktural, bukan drama)</h3>
+            <ul className="space-y-2 text-xs text-neutral-300">
+              {d.akarPenyebab.map((a, i) => <li key={i}><span className="font-bold text-neutral-200">{a.judul}:</span> {a.isi}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-2 text-sm font-bold text-neutral-200">Edge yang Bisa Dibelikan dengan Kerja</h3>
+            <ul className="space-y-2 text-xs text-neutral-300">
+              {d.edgeRitel.map((a, i) => <li key={i}><span className="font-bold text-neutral-200">{a.judul}:</span> {a.isi}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-neutral-400">{d.disclaimer}</p>
+      </Kartu>
+    </div>
   );
 }

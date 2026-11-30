@@ -21,7 +21,7 @@ export type OtakBersamaData = {
 const DB_DIR = process.env.ELSA_DB_DIR ?? '/home/z/my-project/db';
 const FILE = `${DB_DIR}/otak-bersama.json`;
 const PER_ORGAN = 6;
-const ORGAN_LIST = ['arena', 'ignisi', 'peta', 'dompet', 'ujian', 'guru', 'pertumbuhan']; // organ ke-7 (yuzoka-3): pengadilan pertumbuhan ikut saling mengoreksi
+const ORGAN_LIST = ['arena', 'ignisi', 'peta', 'dompet', 'ujian', 'guru', 'pertumbuhan', 'praduga']; // organ ke-7 (yuzoka-3): pengadilan pertumbuhan ikut saling mengoreksi; organ ke-8 (futaka-6): Peta Parabolik praduga-v1
 
 type Toko = { saling: Record<string, string[]>; at: string; terakhir?: Record<string, string> };
 // HUKUM PEMILIK yuzoka2: ingatan dilarang mati diam-diam — organ yang berhenti

@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "bulla-jantung"
           git config user.email "actions@bulla.local"
-          git add BULLA/pasar-denyut.csv
+          git add BULLA/pasar-denyut.csv BULLA/JADWAL-AKTIF.md
           if git diff --cached --quiet; then
             echo "denyut tanpa perubahan baru"
           else

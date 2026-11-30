@@ -11,10 +11,10 @@ echo $$ > "$PIDF"
 
 cek() { curl -s -o /dev/null -m 8 -w "%{http_code}" "http://localhost:3000/api" 2>/dev/null; }
 hidupkan() {
-  pkill -f "bun run dev" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null
+  pkill -f "standalone/server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null; pkill -f "bun run dev" 2>/dev/null
   sleep 1
   cd "$APP" || return 1
-  nohup bun run dev >> "$LOG/server.log" 2>&1 &
+  if [ -f "$APP/.next/standalone/server.js" ]; then NODE_ENV=production nohup bun .next/standalone/server.js >> "$LOG/server.log" 2>&1 &; else nohup bun run dev >> "$LOG/server.log" 2>&1 &; fi
   for i in $(seq 1 45); do
     sleep 2
     K=$(cek)
