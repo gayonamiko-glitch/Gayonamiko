@@ -279,7 +279,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       ket = `perkiraan VWAP 24 jam pasar (dompet baru menimbun ${ubah.koin >= 0 ? '+' : ''}${ubah.koin.toPrecision(4)} koin dalam 24 jam)`;
       sumberMasuk = 'VWAP_24J';
     } else {
-      ket = 'belum tergali — organ usia rantai mengejar dari blok mint ke blok terkini (J7: tidak dikarang)';
+      ket = 'sejarah pegangan belum bisa digali malam ini: kanal arsip tertutup (blacklist) & node publik hanya menyimpan log ±6 hari — organ usia mencoba lagi tiap siklus (J7: tidak dikarang)';
     }
     const lb = labelBasis({ alamat: r.alamat, holding, saldoRantai: null, perubahan24hKoin: ubah.koin, perubahan24hPct: ubah.pct, pctPasokan: pct, hargaMasuk, basis: pr?.basis ?? null, jenis: pr?.jenis ?? null, namaKontrak: pr?.namaKontrak ?? null });
     const saldoRantai = pr?.saldoRantai != null && Number.isFinite(pr.saldoRantai) ? pr.saldoRantai : null;
