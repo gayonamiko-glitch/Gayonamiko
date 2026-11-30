@@ -598,3 +598,50 @@ Bukti: detak cron kosong hari ini tetapi pelajaran baru mendarat
 **2026-11-29T07:47:58Z** dari denyut internal. Schedule mati = belajar tetap
 jalan. (jobA genome tetap memanggil `sekali-cepat` — ritme cron dan ritme
 tubuh kini SATU pintu, tidak ada jalan buntu.)
+
+---
+
+## MANDAT DUA BELAS (2026-11-30 · "ORGAN PRADUGA PARABOLIK TANPA PLAFON — luka praduga terbesar dibedah sampai ke tulang")
+
+> Perkataan pemilik: "Kejadian ini adalah luka praduga terbesar sejauh ini...
+> peta arah berhenti terlalu dini. Ia memutuskan 'sudah cukup', sementara
+> pasar ternyata masih memiliki ruang kenaikan yang jauh lebih besar. Itu bukan
+> kegagalan teknis — itu pengkhianatan terhadap potensi. Bangun organ praduga
+> parabolik tanpa plafon... dan jawab pertanyaan paling kejam itu dengan jujur
+> dan berdarah-darah: APAKAH MASIH AKAN NAIK? Jawaban itu tidak boleh lahir
+> dari perasaan — harus lahir dari bukti, pola historis, momentum yang masih
+> hidup, kondisi pasar terkini yang dibaca tanpa filter ketakutan."
+
+### 25. PRADUGA PARABOLIK TANPA PLAFON — PUNCAK BUKAN LANGIT-LANGIT
+1. **MAYAT DIBEDAH (dua kasus tanda tangan)** — KASUS-001 MELONJAK +41,7%
+   (11-26 03:16Z: AKUMULASI SENYAP 145 mnt → IGNISI 13 mnt +12,7% volume
+   9,9× → KONVERSI 0.1176; vonis saat itu "BUNUH_LONG tanpa pola besar" +
+   SHORT 0.1140) dan KASUS-002 MELONJAK +11,6% (11-29 10:41Z: AKUMULASI
+   SENYAP 144 mnt → IGNISI 41 mnt +9,9% volume 4,8× → KONVERSI 0.12084;
+   ekuitas +90% terbuang). AKAR BERSAMA: berhenti "sudah cukup" padahal
+   rantai gelombang hidup. BUKTI LUKA TERKEJAM: 8 siklus ekuitas
+   ±1700-1900 → -50% begitu saja dalam hitungan menit (kejar-cuan:
+   1910→954, 1856→927, 1819→904, 1884→941, 1738→864, 1724→860, 1720→852,
+   1789→892) — keuntungan mengambang TIDAK PERNAH dikunci, diserahkan
+   balik ke pasar berulang-ulang.
+2. **ORGAN BARU `scripts/praduga-parabolik.py`** — hidup tiap denyut ±60 dtk
+   (runtime watchdog + detak cron, satu pintu `/tmp/elsa-praduga.last`,
+   SENYAP): ① PETA TANPA PLAFON — tinggi dilarang jadi alasan berhenti,
+   tidak ada kata "terlalu jauh/terlalu tinggi"; satu-satunya alasan mundur
+   = rantai bukti mati (disebut satu-satu); ② MESIN FASE —
+   AKUMULASI-SENYAP / IGNISI / PARABOLIK / MEMUDAR / NETRAL dari data
+   per-menit nyata; ③ PELACAK EMPIRIS — bentuk harga sekarang dicocokkan
+   tanda tangan kasus (skor + RUANG HISTORIS SETELAH IGNISI: K2 +10,6%,
+   K1 +42,0% — JEJAK, BUKAN TARGET); ④ JAWABAN "MASIH NAIK?" — skor
+   0-100 dari 8 rantai bukti (momentum hidup, puncak segar, tarikan
+   dalam, tape, OI, funding, denyut teratur, kecocokan kasus) + kode
+   NAIK-KUAT/NAIK/BUKA-CAMPUR/LEMAH; ⑤ FORWARD-TEST — tiap prediksi
+   diadili pasar 60 mnt kemudian (TEPAT/SISI/MELESET, otomatis di
+   ledger) — organ ini DINILAI PASAR, bukan dinilai dirinya.
+3. **STATUS RESMI** — db/elsa/mandiri/praduga-parabolik.json (atomik),
+   ledger praduga-parabolik.jsonl (rotasi 1440, prediksi+adili),
+   bedah manusia db/elsa/kasus/bedah-praduga.md (segar tiap 6 jam).
+4. **LARANGAN ORGAN** — dilarang menyebut tinggi sebagai bahaya; dilarang
+   menyembunyikan rantai yang mati; dilarang memberi target harga plafon;
+   dilarang menjawab tanpa menyebut bukti. Luka ini bukan trauma yang
+   bikin penakut — ia tempering yang membuat bacaan arah makin buas.
