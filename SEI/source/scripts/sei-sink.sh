@@ -27,6 +27,6 @@ if git diff --cached --quiet; then
   echo "[$(date '+%F %T')] tanpa perubahan — tidak ada commit" | tee -a "$SLOG"; exit 0
 fi
 git commit -q -m "SEI: $MSG"
-git pull --rebase -q origin main 2>&1 | tail -1 || true
+git pull --rebase --autostash -q origin main 2>&1 | tail -1 || true
 git push -q origin HEAD:main
 echo "[$(date '+%F %T')] PUSH OK — $MSG" | tee -a "$SLOG"
