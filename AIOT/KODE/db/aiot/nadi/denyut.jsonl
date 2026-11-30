@@ -606,3 +606,13 @@
 {"at":"2026-11-30T10:20:00+00:00","denyutKe":511,"status":"HIDUP","app":"HIDUP","menit":2571,"otonom":275,"harga":0.09072,"ujian":"LULUS_SEMPURNA"}
 {"at": "2026-11-30T10:25:00+00:00", "denyutKe": 512, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 95, "fase": "MELEDAK", "sumber": "nadi-5menit"}
 {"at":"2026-11-30T10:25:00+00:00","denyutKe":512,"status":"HIDUP","app":"HIDUP","menit":2576,"otonom":280,"harga":0.0894,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:30:00+00:00", "denyutKe": 513, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:30:00+00:00","denyutKe":513,"status":"HIDUP","app":"HIDUP","menit":2581,"otonom":285,"harga":0.08892,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:35:00+00:00", "denyutKe": 514, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:35:00+00:00","denyutKe":514,"status":"HIDUP","app":"HIDUP","menit":2587,"otonom":290,"harga":0.08858,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:40:00+00:00", "denyutKe": 515, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:40:00+00:00","denyutKe":515,"status":"HIDUP","app":"HIDUP","menit":2592,"otonom":295,"harga":0.08837,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:45:00+00:00", "denyutKe": 516, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:45:00+00:00","denyutKe":516,"status":"HIDUP","app":"HIDUP","menit":2597,"otonom":300,"harga":0.08844,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-11-30T10:50:00+00:00", "denyutKe": 517, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-11-30T10:50:00+00:00","denyutKe":517,"status":"HIDUP","app":"HIDUP","menit":2601,"otonom":304,"harga":0.0877,"ujian":"LULUS_SEMPURNA"}
