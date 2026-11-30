@@ -13,5 +13,6 @@ while true; do
   pgrep -f 'pemburu.sh' >/dev/null 2>&1 || { nohup setsid bash /home/z/my-project/scripts/pemburu.sh >/dev/null 2>&1 & echo "$(date '+%F %T') dev menumbuhkan pemburu" >> /home/z/my-project/scripts/dev.log; }
   bash /home/z/my-project/.zscripts/watchdog.sh 2>/dev/null || true
   python3 /home/z/my-project/scripts/dev.py >> /home/z/my-project/scripts/dev.log 2>&1
+  python3 /home/z/my-project/scripts/penelaah.py >> /home/z/my-project/scripts/dev.log 2>&1
   sleep 60
 done
