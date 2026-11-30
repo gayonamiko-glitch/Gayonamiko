@@ -155,6 +155,15 @@ log_step_end "Health check"
 
 start_mini_services
 
+# futaka-4: nadi pasar (denyut 60 detik, fokus SNXX) dibangkitkan saat boot bila belum hidup
+NADI_PID=""
+[ -f "$PROJECT_DIR/.zscripts/nadi-pasar.pid" ] && NADI_PID=$(cat "$PROJECT_DIR/.zscripts/nadi-pasar.pid" 2>/dev/null || true)
+if [ -z "$NADI_PID" ] || ! kill -0 "$NADI_PID" 2>/dev/null; then
+        echo "[BUN] Membangkitkan nadi pasar (denyut 60 detik, fokus SNXX)..."
+        nohup python3 "$PROJECT_DIR/.zscripts/nadi-pasar.py" >> "$PROJECT_DIR/dev.log" 2>&1 &
+        disown 2>/dev/null || true
+fi
+
 echo "Next.js dev server is running in background (PID: $DEV_PID)."
 echo "Use 'kill $DEV_PID' to stop it."
 disown "$DEV_PID" 2>/dev/null || true
