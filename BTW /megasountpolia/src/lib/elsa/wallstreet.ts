@@ -1,0 +1,163 @@
+// ============================================================
+// MICAPROFITA-BTW · TAB WALLSTREET — MESIN BUKA TABIR (wallstreet-v1)
+// Kelahiran: TUGAS KETUJUH futaka-7 (perintah pemilik, 2026-11-30).
+// Pasar dimodelkan apa adanya: ZERO-SUM — dan lebih akurat lagi
+// NEGATIVE-SUM (fee, spread, slippage memotong pool tiap siklus).
+// Tujuan: BUKA TABIR mekanisme transfer kekayaan ritel→institusi
+// dan memberi GARIS DETEKSI kapan skema itu sedang terjadi.
+// Ini alat penglihatan (mental-ist), BUKAN alat meniru manipulasi:
+// kita membaca skema agar tidak jadi exit liquidity.
+// Sumber: candle harian/jam koin (BTW sendiri) + neuron paus
+// (siluet smart money) + dinding senyap (akumulasi/distribusi) +
+// ignisi (keadaan pasar). 4 TAHAP skema dimodelkan dari data nyata:
+//   T1 posisi awal institusi di harga rendah → T2 narasi & pola
+//   → T3 retail masuk, besar mulai jual → T4 hasil akhir.
+// ============================================================
+import { readFileSync } from 'fs';
+import { getCandles, SIMBOL_LABEL } from './bybit';
+import { tulisOtakBersama } from './otak-bersama';
+
+const DB_DIR = process.env.ELSA_DB_DIR ?? '/home/z/my-project/db';
+function bacaJson<T>(fp: string, def: T): T {
+  try { return JSON.parse(readFileSync(fp, 'utf8')) as T; } catch { return def; }
+}
+
+export type TahapWallstreet = {
+  tahap: 1 | 2 | 3 | 4;
+  nama: string;
+  status: 'SEDIHA_TERJADI' | 'INDIKASI' | 'TIDAK_TERLIHAT';
+  bukti: string[];
+  skor: number; // 0-100 kekuatan indikasi tahap ini
+};
+
+export type PolaManipulasi = {
+  at: string; jenis: string; detail: string; kesaksian: string;
+};
+
+export type BarisPetaModal = {
+  pihak: string; aksi: string; besarUsdEst: number | null; kapan: string; dasar: string;
+};
+
+export type WallstreetData = {
+  koin: string; dihitungAt: string; hargaKini: number;
+  hukum: { model: string; poolAwal: number; biayaPerPutaranPct: number; rugiPerPutaranUsd: number; seratusPutaranUsd: number; narasi: string };
+  tahap: TahapWallstreet[];
+  tahapKini: 1 | 2 | 3 | 4 | 0; garisDeteksi: { skor: number; bacaan: string };
+  polaManipulasi: PolaManipulasi[];
+  petaModal: BarisPetaModal[];
+  akarPenyebab: { judul: string; isi: string }[];
+  edgeRitel: { judul: string; isi: string }[];
+  disclaimer: string;
+};
+
+export async function bedahWallstreet(): Promise<WallstreetData> {
+  const daily = await getCandles('BTWUSDT', 'D', 200);
+  const now = daily[daily.length - 1];
+  const hargaKini = now.c;
+
+  // ---- gudang smart money ----
+  const neuron = bacaJson<{ neurons?: { nama?: string; siluet?: string; sifat?: string }[] }>(`${DB_DIR}/elsa/paus/neuron.json`, {});
+  const neurons = neuron.neurons ?? [];
+  const akumulasi = neurons.filter((n) => /AKUMULASI|ABSORBER|COLLECTOR/i.test(`${n.sifat} ${n.siluet}`));
+  const distributor = neurons.filter((n) => /DISTRIBUTOR|JUAL|SELLER/i.test(`${n.sifat} ${n.siluet}`));
+  const dinding = bacaJson<{ levels?: { venue?: string; sisi?: string; harga?: number; usd?: number; puncak?: number; isiUlang?: number; terkikis?: boolean }[] }>(`${DB_DIR}/elsa/paus/dinding-senyap.json`, {});
+  const levels = dinding.levels ?? [];
+  const bidWall = levels.filter((l) => l.sisi === 'BID' && (l.harga ?? 0) < hargaKini);
+  const askWall = levels.filter((l) => l.sisi === 'ASK' && (l.harga ?? 0) > hargaKini);
+  const bidUsd = bidWall.reduce((s, l) => s + (l.usd ?? 0), 0);
+  const askUsd = askWall.reduce((s, l) => s + (l.usd ?? 0), 0);
+  const isiUlang = askWall.filter((l) => (l.isiUlang ?? 0) > 0).length;
+
+  // ---- T1: posisi awal di harga rendah (dari data) ----
+  const min90 = Math.min(...daily.slice(-90).map((c) => c.l));
+  const dekatDasar = hargaKini / min90;
+  const t1Bukti: string[] = [];
+  let t1Skor = 0;
+  if (akumulasi.length > 0) { t1Bukti.push(`${akumulasi.length} neuron paus ber-SIFAT AKUMULASI terdeteksi (${akumulasi.slice(0, 3).map((n) => n.nama).join(', ')}) — pemodal awal duduk di bawah.`); t1Skor += 35; }
+  if (bidWall.length > 0) { t1Bukti.push(`Dinding BID senyap di bawah harga: ${bidWall.length} level (~$${Math.round(bidUsd)}) — landakan posisi awal terjaga (isiUlang ${bidWall.filter((l) => (l.isiUlang ?? 0) > 0).length} venue).`); t1Skor += 25; }
+  if (dekatDasar < 2.2) { t1Bukti.push(`Harga kini ${hargaKini} hanya ${dekatDasar.toFixed(2)}× dari dasar 90 hari (${min90}) — zona posisi awal institusi klasik: kemurungan yang dibeli senyap.`); t1Skor += 20; }
+  t1Bukti.push('Kepastian hukum skema: koin yang dinaikkan pasti butuh PEMBELI BARU di harga lebih tinggi agar pemodal awal bisa keluar untung — itulah kenapa narasi & retail dibutuhkan (T2→T3).');
+  t1Skor = Math.min(100, t1Skor);
+
+  // ---- T2: narasi & pola (the mentalist — dari data yang ada) ----
+  const pola: PolaManipulasi[] = [];
+  const volAvg = daily.slice(-21, -1).reduce((s, c) => s + c.v, 0) / 20;
+  daily.forEach((c, i) => {
+    const range = Math.max(c.h - c.l, 1e-12);
+    const gain = (c.h - c.o) / c.o;
+    const atas = (c.h - c.c) / range;
+    const tgl = new Date(c.t).toISOString().slice(0, 10);
+    if (gain >= 0.30) pola.push({ at: tgl, jenis: 'PUMP BAR', detail: `satu bar +${(gain * 100).toFixed(1)}% (vol ${c.v > volAvg * 2 ? '2× rata-rata' : 'normal'})`, kesaksian: 'bar sebesar ini bukan demand ritel organik — katalis ditembak setelah posisi awal lengkap (T1→T2 transisi).' });
+    if (c.h / hargaKini > 0.95 && atas > 0.4 && c.c < c.h * 0.8) pola.push({ at: tgl, jenis: 'WICK GIRING ATAS', detail: `upper wick ${(atas * 100).toFixed(0)}% dari range — harga digiring lalu diturunkan`, kesaksian: 'wick atas panjang di area tinggi = uji likuiditas STOP-BUY ritel: pembeli agresif dihukum.' });
+    if (c.v > volAvg * 3 && c.c < c.o) { pola.push({ at: tgl, jenis: 'VOLATILITAS TANPA ARAH', detail: `volume ${Math.round(c.v / volAvg)}× rata-rata tapi bar merah`, kesaksian: 'volume besar tanpa kenaikan harga = TRANSFER TANGAN: besar menjual ke retail yang terpakik narasi.' }); }
+  });
+  pola.reverse();
+  const t2Skor = Math.min(100, pola.length * 9);
+  const t2Bukti = pola.length ? `${pola.length} pola manipulasi tercatat di riwayat koin ini — narasi "momentum kuat" lahir SETELAH bar pump, bukan sebelum.` : 'Belum ada pola naratif ekstrem di riwayat — catatan pola tetap dibangun (jujur: belum terpicu).';
+
+  // ---- T3: retail masuk / T4: exit besar ----
+  const urut = [...daily].sort((a, b) => b.c - a.c);
+  const top = urut.slice(0, Math.ceil(daily.length * 0.2)); // 20% harga tertinggi
+  const volDiPuncak = top.reduce((s, c) => s + c.v, 0);
+  const volSemua = daily.reduce((s, c) => s + c.v, 0) || 1;
+  const retailPct = +((volDiPuncak / volSemua) * 100).toFixed(1);
+  const t3Skor = Math.min(100, Math.round(retailPct * 1.2));
+  const t4Skor = Math.min(100, distributor.length * 20 + isiUlang * 8);
+  const tahapArr: TahapWallstreet[] = [
+    { tahap: 1, nama: 'POSISI AWAL — besar duduk di harga rendah', status: t1Skor >= 40 ? 'INDIKASI' : 'TIDAK_TERLIHAT', bukti: t1Bukti, skor: t1Skor },
+    { tahap: 2, nama: 'NARASI & PROMOSI — "momentum kuat, akan naik"', status: pola.length ? 'INDIKASI' : 'TIDAK_TERLIHAT', bukti: [t2Bukti], skor: t2Skor },
+    { tahap: 3, nama: 'RETAIL MASUK — uang kerja keras mengalir di harga tinggi', status: retailPct > 25 ? 'INDIKASI' : 'TIDAK_TERLIHAT', bukti: [`${retailPct}% volume 200 hari terjadi di 20% harga tertinggi — permintaan ritel menebal justru saat harga mahal.`], skor: t3Skor },
+    { tahap: 4, nama: 'EXIT BESAR — pihak awal melepas ke ritel', status: distributor.length > 0 ? 'INDIKASI' : 'TIDAK_TERLIHAT', bukti: [`${distributor.length} neuron paus ber-SIFAT DISTRIBUTOR`, `dinding ASK di atas harga: ${askWall.length} level (~$${Math.round(askUsd)}) — ${isiUlang} venue terdetek ISI ULANG (penjual mengisi kembali setelah terkikis = distribusi hidup)`].filter(Boolean), skor: t4Skor },
+  ];
+  const tahapKini = tahapArr.filter((t) => t.status !== 'TIDAK_TERLIHAT').reduce((a, t) => Math.max(a, t.tahap), 0) as 1 | 2 | 3 | 4 | 0;
+  const skorDeteksi = Math.round((t1Skor + t2Skor + t3Skor + t4Skor) / 4);
+  const bacaan = skorDeteksi >= 60
+    ? 'GARIS DETEKSI MENYALA: skema kemungkinan BESAR sedang/akan berjalan — dilarang menjadi pembeli terakhir; tangga Peta Parabolik dipakai untuk membaca kapan besar lepas.'
+    : skorDeteksi >= 30
+      ? 'GARIS DETEKSI: indikasi awal — pantau T1 (akumulasi) & T4 (distribusi) tiap denyut.'
+      : 'GARIS DETEKSI: belum ada jejak skema yang kuat — pasar dalam fase bukan-manipulasi menurut data kini.';
+
+  // ---- negative-sum math (jujur dari biaya nyata arena) ----
+  const biayaPct = +(0.1 + 0.1 + 0.15 + 0.1).toFixed(2); // fee taker 2×0.1% + spread est 0.15% + slippage est 0.1%
+  const pool = 1000;
+  const rugi = +(pool * biayaPct / 100).toFixed(2);
+
+  // ---- peta modal ----
+  const petaModal: BarisPetaModal[] = [
+    { pihak: 'Pemodal awal / smart money', aksi: akumulasi.length >= distributor.length ? 'memegang (akumulasi)' : 'melepas (distribusi)', besarUsdEst: Math.round(bidUsd + askUsd) || null, kapan: distributor.length > akumulasi.length ? 'SEDANG keluar lewat dinding ASK (isi ulang)' : 'masih di dalam — keluar saat narasi matang & likuiditas ritel puncak', dasar: `neuron paus (${akumulasi.length} akumulasi vs ${distributor.length} distributor) + dinding senyap` },
+    { pihak: 'Market maker / venue', aksi: 'dua arah — mengambil spread di setiap sisi', besarUsdEst: null, kapan: 'setiap detik (fee adalah pemasukannya)', dasar: 'struktur pasar; venue MEXC/GATE/Bybit terpantau organ sumber' },
+    { pihak: 'Ritel (kita dulu, sebelum arena)', aksi: retailPct > 25 ? 'masuk di harga tinggi (FOMO)' : 'masih di luar / posisi kecil', besarUsdEst: null, kapan: 'masuk belakangan — exit liquidity T3→T4', dasar: `${retailPct}% volume di 20% harga tertinggi` },
+    { pihak: 'Arena (BTW organ)', aksi: 'pembaca skema — masuk hanya di sisi T1/T2 dengan gerbang racun & paranoia', besarUsdEst: null, kapan: 'keluar sebelum T4 via pengawal TP/SL jantung dompet', dasar: 'doktrin arena: jadi smart money pembaca, bukan exit liquidity' },
+  ];
+
+  const data: WallstreetData = {
+    koin: SIMBOL_LABEL,
+    dihitungAt: new Date().toISOString(),
+    hargaKini,
+    hukum: {
+      model: 'ZERO-SUM, lebih akurat NEGATIVE-SUM (biaya memotong pool tiap siklus)',
+      poolAwal: pool, biayaPerPutaranPct: biayaPct, rugiPerPutaranUsd: rugi, seratusPutaranUsd: +(rugi * 100).toFixed(2),
+      narasi: `Setiap putaran round-trip $${pool} kehilangan ~$${rugi} (${biayaPct}%: fee taker 2×0.1% + spread ~0.15% + slippage ~0.1%). 100 putaran = pool mengecil $${(rugi * 100).toFixed(0)} tanpa menang pun — kekayaan tidak hilang, ia BERPINDAH ke yang punya edge (dan ke venue).`,
+    },
+    tahap: tahapArr,
+    tahapKini,
+    garisDeteksi: { skor: skorDeteksi, bacaan },
+    polaManipulasi: pola.slice(0, 12),
+    petaModal,
+    akarPenyebab: [
+      { judul: 'Asimetri informasi', isi: 'Besar melihat orderbook penuh, aliran venue, dan OI per level; ritel melihat candle. Organ arena menutup celah ini: paus (top-20), dinding senyap, tape — tapi ritel umum tetap buta.' },
+      { judul: 'Keunggulan modal & teknologi', isi: 'Eksekusi milidetik, kolokasi, modal tak beratung; ritel kalah latensi & ukuran — di arena ini disiasati dengan membaca jejak (neuron) bukan balapan kecepatan.' },
+      { judul: 'Psikologi manusia (FOMO, overconfidence)', isi: 'Narasi T2 sengaja menyulut FOMO agar retail membeli TINGGI; overconfidence membuat retail memegang di T4. Arena menjawabnya dengan hukum amigdala & tekanan-sesak: gemetar dulu, hitung kemudian.' },
+      { judul: 'Struktur pasar menguntungkan profesional', isi: 'Fee, spread, funding, likuidasi tier — semua memotong ritel dua kali (masuk & keluar). Negative-sum artinya: bahkan tanpa manipulator pun, yang tanpa edge pasti tergerus.' },
+    ],
+    edgeRitel: [
+      { judul: 'Edge dari riset lebih dalam', isi: 'Ritel rata-rata baca judul; kita baca 200 candle, neuron whale, dinding venue, funding, unlock. Kedalaman = satu-satunya edge yang bisa dibeli dengan kerja.' },
+      { judul: 'Keluasan akses data', isi: 'Arena memantau MEXC spot + Gate/Bybit futures + DEX pairs serentak per denyut — keluasan yang tak dimiliki retail manual.' },
+      { judul: 'Kacamata pasar langsung', isi: 'Tab ini hidup tiap kali dibuka: tahap skema, pola, peta modal dihitung dari data kini — bukan teori buku.' },
+    ],
+    disclaimer: 'Tab ini memodelkan & MENDETEKSI skema untuk membuka tabir — bukan untuk meniru manipulasi atau pump-and-dump. Fokus tetap: satu koin BTW/USDT, jadi pembaca cerdas, bukan korban narasi.',
+  };
+
+  tulisOtakBersama('praduga', `WALLSTREET: tahap kini T${tahapKini || '?'} · skor deteksi ${skorDeteksi}/100 · pola manipulasi ${pola.length} · akumulasi ${akumulasi.length} vs distributor ${distributor.length} neuron`);
+  return data;
+}
