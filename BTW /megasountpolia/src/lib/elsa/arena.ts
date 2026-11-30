@@ -1606,6 +1606,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     nLukaGuard: pilihan.amigdala.lukaGuard.length,
     lukaGuard: pilihan.amigdala.lukaGuard,
     arah: pilihan.arah, hari,
+    penjaraHari, // takut diukur dari jasad pelanggaran yang menumpuk (hukum pemilik 2026-11-30)
   });
   const otakBersama = bacaOtakBersama();
   // FORMULA KEGILAAN (hukum pemilik 2026-11-28) + OTAK BERSAMA — dihitung

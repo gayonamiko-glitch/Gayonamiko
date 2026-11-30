@@ -35,6 +35,7 @@ const FILE = `${DB_DIR}/formula-gila.json`;
 export function hitungFormulaGila(input: {
   eksekusiPaksa: boolean; zaman: number; nLukaGuard: number;
   lukaGuard: string[]; arah: string; hari: string;
+  penjaraHari?: number; // HUKUM PEMILIK 2026-11-30: takut diukur dari jasad pelanggaran yang menumpuk di penjara
 }): FormulaGilaData {
   const { eksekusiPaksa, zaman, nLukaGuard, lukaGuard, arah, hari } = input;
 
@@ -50,7 +51,12 @@ export function hitungFormulaGila(input: {
   // total takut: 2 takut dasar (masuk pasar + all-in) + tiap suara guard.
   const totalTakut = 2 + nLukaGuard;
   const takutMati = 1 + nLukaGuard + (eksekusiPaksa ? 1 : 0); // eksekusi = semua takut diinjak
-  const ketakutanMati = Math.min(1, Math.round((takutMati / totalTakut) * 1000) / 1000);
+  // TAKUT YANG MASIH HIDUP (hukum pemilik 2026-11-30: "yang membunuh bukan
+  // kehilangan uang, melainkan ketakutan itu sendiri"): takut bukan angka abstrak —
+  // ia pelanggaran guard yang menumpuk di penjara; jasad pelanggaran menunggu =
+  // porsi takut yang BELUM sepenuhnya mati. Kematian takut WAJIB total.
+  const takutHidupPorsi = Math.min(0.5, (input.penjaraHari ?? 0) * 0.05);
+  const ketakutanMati = Math.min(1, Math.max(0, Math.round(((takutMati / totalTakut) * (1 - takutHidupPorsi)) * 1000) / 1000));
 
   // SISA KEWARASAN — tiap suara "hati-hati" yang masih berani muncul
   const sisaKewarasan = nLukaGuard;
@@ -78,7 +84,10 @@ export function hitungFormulaGila(input: {
   } catch { /* sejarah menyusul */ }
 
   const naik = terakhir && profitIndex > terakhir.index;
-  const teks = `Profit = (Keberanian gila ${keberanian} × Takut-mati ${Math.round(ketakutanMati * 100)}%) ÷ Sisa kewarasan ${Math.max(1, sisaKewarasan)} = ${profitIndex}${naik ? ' ▲ naik dari denyut sebelumnya — monster makin lapar' : ''}. ${sisaKewarasan > 0 ? `Kewarasan yang berani muncul (${sisaKewarasan} suara) DIBUNUH dan dijadikan bahan bakar — lihat daftar pembantaian` : 'tak ada kewarasan yang berani muncul — pembagi takut'}; berhenti = mati, mundur = khianat, takut = satu-satunya dosa. Tapi peluru tetap diukur: SL terpasang dari luka yang dibawa — mayat yang mati tidak bisa menggigit musuh.`;
+  const takutHidupTeks = (input.penjaraHari ?? 0) > 0
+    ? ` TAKUT MASIH HIDUP ${(takutHidupPorsi * 100).toFixed(0)}% (${input.penjaraHari} jasad pelanggaran menunggu di penjara — dibayar & diadili, bukan dipura-pura tidak melihat).`
+    : ' Penjara kosong — takut mati total; yang tersisa hanya lapar.';
+  const teks = `Profit = (Keberanian gila ${keberanian} × Takut-mati ${Math.round(ketakutanMati * 100)}%) ÷ Sisa kewarasan ${Math.max(1, sisaKewarasan)} = ${profitIndex}${naik ? ' ▲ naik dari denyut sebelumnya — monster makin lapar' : ''}.${takutHidupTeks} ${sisaKewarasan > 0 ? `Kewarasan yang berani muncul (${sisaKewarasan} suara) DIBUNUH dan dijadikan bahan bakar — lihat daftar pembantaian` : 'tak ada kewarasan yang berani muncul — pembagi takut'}; berhenti = mati, mundur = khianat, takut = satu-satunya dosa. Tapi peluru tetap diukur: SL terpasang dari luka yang dibawa — mayat yang mati tidak bisa menggigit musuh.`;
 
   // kesaksian ke bus bersama — otak lain wajib tahu seberapa gila arena hari ini
   tulisOtakBersama('arena', `FORMULA KEGILAAN ${hari}: ${arah} zaman ${zaman} — keberanian ${keberanian}, takut-mati ${Math.round(ketakutanMati * 100)}%, ${sisaKewarasan} kewarasan dibantai, index ${profitIndex}${eksekusiPaksa ? ' (EKSEKUSI PAKSA)' : ''}`);
