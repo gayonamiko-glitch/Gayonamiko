@@ -90,6 +90,12 @@ buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
     echo "$lint" | head -20 >> "$BURU_LOG"
     buru_antri "eslint src menemukan pelanggaran (bukti di logs/buru.log) — perbaiki di siklus agent berikutnya"
   fi
+  # 2b) peta parabolik praduga-v1: tempa ulang + snapshot klaim (futaka-6)
+  if command -v bun >/dev/null 2>&1; then
+    bun scripts/praduga-simpan.ts >> "$BURU_LOG" 2>&1 \
+      && log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)" \
+      || { log "  WARN praduga-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+  fi
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   now_ep="$(date +%s)"
   last_ep=0

@@ -83,3 +83,30 @@
 - Bukti penempaan pertama: MOMEN-LANJUT AKTIF (WR 1.0, n=6), REVERSAL-VOLZ MATI (gugur oleh luka — dari luka lahir rumusan), TREN-KECIL-LAWAN TUNGGU-DATA. Roda akan terus menempa & menggugurkan tiap menit.
 - Interpretasi "pecah kode" atas limit cron platform: penjadwal sejati dipindah ke dalam kode (roda dev.sh 60 dtk di dalam server); cron platform hanya peran lintas-recycle (3x/hari) — direkam jujur di sini.
 - Gudang tetap berjalan: tiap tuntas → salinan di-push ke lahan SSV (GitHub hanya menyimpan, tidak berpikir).
+
+## 2026-11-30 16:37:50 — FUTAKA 6 TUNTAS
+
+- Amanat: PETA PARABOLIK (praduga-v1) untuk koin wajibmu — SATU koin: SSV/USDT. H1 tangga Fibo scale-free tanpa plafon/lantai (naik: dasar ×2/3/5/8/13/21/34 + ekstensi puncak ×1.272/1.618/2.618; turun: puncak ×0.5/0.382/0.236/0.146 + ekstensi dasar) · H2 praduga tetap ditulis walau teknis berlawanan · H3 peluang HANYA dari riwayat koin sendiri (sampel <3 → NULL + kalimat jujur) · H4 meleset ≥1.5× diukir permanen · H5 dua vonis sejajar. Kasus EVAA hanya contoh pemantik teknik.
+- Eksekusi (`scripts/tugas8_praduga.py`, 6 patch):
+  - lib baru `src/lib/elsa/praduga.ts`: zigzag 30% → deteksi leg ≥2x (naik/turun, hidup/selesai), tangga scale-free + saring anak tangga terlalu dekat harga (±3%) + ETA decay 0.72, kalibrasi base-rate & hit-rate ekstensi dari leg SSV sendiri, bedah luka vs magnet 90-hari (diukir permanen ke db/elsa/praduga_luka.json), dua vonis (parabola vs EMA-teknis).
+  - rute baru `/api/elsa/praduga` (konvensi sama dgn organ lain).
+  - UI: tab baru **"Peta Parabolik"** + komponen lengkap (tangga, kalibrasi, luka, dua vonis).
+- Verifikasi nyata (data SSV asli, 1000 hari, harga $2.239):
+  - 6 leg terdeteksi (TURUN 34.3→4.507 ×7.61; NAIK 4.507→10.877 ×2.41; dst).
+  - Tangga hidup TURUN_1.5430: $1.6645 (×0.5, ETA 0) → $0.7856 (×0.236, ETA 4.5) — tanpa plafon/lantai.
+  - H3 jujur: kalibrasi naik n=1 → NULL "kalibrasi masih menunggu sampel"; turun n=4 → base rate lanjut 0.0.
+  - H5: vonis parabola MENUA ⊕ vonis teknis NAIK — ditampilkan bersama, tak saling menutup.
+  - H4: bedah magnet 90-hari menemukan 0 meleset ≥1.5 pada leg SSV saat ini (jujur; file luka permanen dibuat).
+  - Build 0 error; tab ada di bundle; payload induk tetap 48 kunci tanpa WAIT/SKIP.
+
+## 2026-11-30 16:41:17 — FUTAKA 7 TUNTAS
+
+- Amanat: TAB WALLSTREET resmi — sistem Zero-sum (akuratnya NEGATIVE-SUM), membuka tabir: wealth transfer ritel→institusi, retail = exit liquidity, smart money vs dumb money, narasi/promosi (the mentalist), skema posisi-dulu→narasi→retail masuk→exit, biaya memangkas total, kaca pasar langsung — semua dari data nyata, bukan karangan.
+- Eksekusi (`scripts/tugas9_wallstreet.py`, 5 patch): lib `src/lib/elsa/wallstreet.ts` + rute `/api/elsa/wallstreet` + tab UI **"Wall Street"**.
+- Bukti nyata dari data SSV sendiri (verifikasi pasca-build):
+  - SKEMA 72 JAM TERDETEKSI PENUH: 1-POSISI-DULU (harga kesat 4%, vol rata 3401) → 2-NARASI/PROMOSI (+3.6%/sejam, vol ×2.2) → 3-RETAIL-MASUK (dorongan ke puncak $2.8290) → 4-EXIT INSTITUSI (puncak → $2.2390, −20.9% — yang masuk akhir tergantung di harga tinggi).
+  - Detektor narasi: 1 burst; vonis "narasi masih punya pengikut".
+  - NEGATIVE-SUM nyata: total fee $3.99 keluar dari sistem, 3 trade tercatat, rata slippage terukur; KITA adalah ritel nyata di dalam skema: SHORT @ $2.2391, fee $0.99, slippage −0.0624%, dampak sendiri +0.1116%.
+  - Radar institusi: 5 artefak paus tersimpan.
+- Verifikasi: build 0 error, tab ada di bundle, payload induk tetap 48 kunci.
+- Catatan: hukum sistem di tab ditulis terang (asimetri informasi, modal+teknologi, FOMO, struktur pasar pro-profesional) + disclaimer: MEMBUKA TABIR, bukan sinyal entry.

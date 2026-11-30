@@ -310,3 +310,14 @@ export function hitungPraduga(csRaw: Candle[]): PradugaData {
     ],
   };
 }
+
+// AMBANG KAKI NAIK — magnet maju terstruktur (dipakai lintas organ, mis. wallstreet
+// peta-main): dasar pivot DASAR terakhir × 2 = ambang lahirnya leg resmi berikutnya.
+export function ambangKakiNaik(csRaw: Candle[]): { dasar: number; ambang: number; t: string } | null {
+  if (!csRaw || csRaw.length < 40) return null;
+  const cs = csRaw.slice(-200);
+  const { pivots } = zigzag(cs);
+  const d = [...pivots].reverse().find((p) => p.jenis === 'DASAR');
+  if (!d || d.px <= 0) return null;
+  return { dasar: Math.round(d.px * 10000) / 10000, ambang: Math.round(d.px * 2 * 10000) / 10000, t: isoDay(cs[d.i].t) };
+}

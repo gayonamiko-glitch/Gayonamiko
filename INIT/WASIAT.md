@@ -243,6 +243,18 @@ maksimum ±2 jam, dan di dalam sandbox mesin buru berdetak TIAP MENIT. Target te
 dolar** dari trading. Pasar wajib dieksekusi; gagal tidak masalah — semua aspeknya jadi pengetahuan;
 dompet habis bisa disuntik lagi, tapi diam adalah kematian.
 
+**PETA PARABOLIK — praduga-v1 (futaka-6).** Lahir dari luka kasus EVAA (contoh pemicu, bukan data
+kita): peta lama hanya berani klaim ×5.6, pasar jalan ×10.12 — meleset 1.72× karena semua magnet
+menatap ke belakang. Hukumnya kini hidup di kode (`src/lib/init/praduga.ts`, tab **"Peta Parabolik"**):
+H1 dilarang menulis plafon/lantai — leg ≥2x wajib tangga scale-free (naik ×2,3,5,8,13,21,34 +
+ekstensi ×1.272/1.618/2.618; turun ×0.5/0.382/0.236/0.146 + ekstensi dasar); H2 praduga tetap ditulis
+meski teknis berbeda (tanda peringatan); H3 peluang HANYA dari riwayat koin ini sendiri (sampel <3 →
+NULL jujur); H4 meleset ≥1.5× diukir permanen (`db/init/praduga/luka.json` — klaim leg hidup dicatat di
+klaim.jsonl dan dibedah saat leg mati); H5 vonis teknis & vonis parabola tampil bersamaan. Guna khusus
+koin tunggal (KOINMU)/USDT. Bukti lahir: 4 leg historis nyata (NAIK ×2.27, TURUN ×2.19, NAIK ×2.67,
+TURUN ×3.59) + kalibrasi dari 4 sampel sendiri. Formula tambahan untuk infrastruktur dibolehkan
+pemilik — lakukan.
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*

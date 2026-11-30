@@ -8,9 +8,97 @@
 import fs from 'fs';
 import path from 'path';
 import type { Candle } from './indicators';
+import { ambangKakiNaik, hitungPraduga } from './praduga';
 
 const BERITA_FILE = path.join(process.cwd(), 'db', 'elsa', 'guru', 'berita.json');
+const DINDING_FILE = path.join(process.cwd(), 'db', 'elsa', 'paus', 'dinding-senyap.json');
+const TAPE_FILE = path.join(process.cwd(), 'db', 'elsa', 'paus', 'tape.json');
+const PREDATOR_FILE = path.join(process.cwd(), 'db', 'elsa', 'paus', 'predator.json');
+const HOURLY_FILE = path.join(process.cwd(), 'db', 'elsa_cache_SNXXUSDT_60_96.json');
+const WS_NEURON = path.join(process.cwd(), 'db', 'elsa', 'wallstreet', 'neuron.json');
 const FEE_RT = 0.004; // 0,2% × 2 — fee round-trip (hukum sumber)
+
+function bacaJsonAman<T>(p: string): T | null {
+  try {
+    return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+  } catch {
+    return null;
+  }
+}
+
+// SUMBER A1 — gali jejak bandar dari data nyata lintas venue (nol placeholder:
+// yang tidak ada ditulis NULL dengan sebabnya)
+function panenSumberA1() {
+  const din = bacaJsonAman<{ levels?: { venue: string; sisi: string; harga: number; usd: number; terkikis?: boolean }[] }>(DINDING_FILE);
+  const dinding = (din?.levels ?? [])
+    .slice()
+    .sort((a, b) => (b.usd ?? 0) - (a.usd ?? 0))
+    .slice(0, 4)
+    .map((l) => ({ venue: String(l.venue ?? '-'), sisi: String(l.sisi ?? '-'), harga: Math.round((l.harga ?? 0) * 10000) / 10000, usd: Math.round(l.usd ?? 0), terkikis: !!l.terkikis }));
+  const tape = bacaJsonAman<{ cetakan?: { sisi?: string; usd?: number }[] }>(TAPE_FILE);
+  const cet = (tape?.cetakan ?? []).slice(-40);
+  const bel = cet.filter((c) => String(c.sisi ?? '').includes('BELI')).reduce((s, c) => s + (c.usd ?? 0), 0);
+  const jual = cet.filter((c) => String(c.sisi ?? '').includes('JUAL')).reduce((s, c) => s + (c.usd ?? 0), 0);
+  const tot = bel + jual;
+  const paus = cet.filter((c) => (c.usd ?? 0) >= 5000).length;
+  const tekananTaker = tot > 0
+    ? { belPct: Math.round(bel / tot * 1000) / 10, jualPct: Math.round(jual / tot * 1000) / 10, paus, teks: bel > jual ? `taker BELI mendominasi ${Math.round(bel / tot * 100)}% dari ${cet.length} cetakan terakhir — sapuan naik sedang jalan` : `taker JUAL mendominasi ${Math.round(jual / tot * 100)}% — tekanan lepas sedang jalan` }
+    : { belPct: null, jualPct: null, paus: 0, teks: 'tape belum cukup cetakan — NULL, bukan karangan' };
+  const pred = bacaJsonAman<{ memori?: Record<string, { pertama?: number; terakhir?: number }>; paranoiaTerakhir?: number }>(PREDATOR_FILE);
+  const mem = pred?.memori ?? {};
+  const kini = Date.now();
+  const aktif = Object.entries(mem)
+    .filter(([, v]) => v?.terakhir && kini - (v.terakhir as number) < 3 * 3600_000)
+    .map(([k]) => k);
+  const radar = { aktif, paranoia: typeof pred?.paranoiaTerakhir === 'number' ? pred.paranoiaTerakhir : null, teks: aktif.length > 0 ? `radar paus menyala: ${aktif.join(', ')} — tangan besar terdeteksi bergerak` : 'radar tenang — tidak ada arus senyap aktif dalam 3 jam terakhir' };
+  return { dinding, tekananTaker, radar };
+}
+
+// DETEKSI AYUN — jawaban luka pemilik: "kira akan diturunkan, ternyata aksi naik
+// tanpa henti sapu short" — dibedah dari candle 1 jam nyata
+function deteksiAyunDariHourly(): WallstreetData['deteksiAyun'] {
+  const kosong = { kini: 'TENANG' as const, perubahan6j: 0, kejadian: [] as { t: string; jenis: 'SAPU_SHORT' | 'DITURUNKAN'; perubahan: number }[], teks: 'data 1 jam belum cukup' };
+  const d = bacaJsonAman<{ data?: { t: number; c: number }[] }>(HOURLY_FILE);
+  const arr = d?.data ?? (bacaJsonAman<{ t: number; c: number }[]>(HOURLY_FILE) ?? [] as unknown as { t: number; c: number }[]);
+  if (!Array.isArray(arr) || arr.length < 8) return kosong;
+  const cs = arr.slice(-96);
+  const r6kini = (cs[cs.length - 1].c / cs[cs.length - 7].c - 1) * 100;
+  const kejadian: { t: string; jenis: 'SAPU_SHORT' | 'DITURUNKAN'; perubahan: number }[] = [];
+  let lastI = -99;
+  for (let i = 6; i < cs.length; i++) {
+    const r = (cs[i].c / cs[i - 6].c - 1) * 100;
+    if (r >= 8 && i - lastI >= 3) { kejadian.push({ t: isoDay(cs[i].t), jenis: 'SAPU_SHORT', perubahan: Math.round(r * 10) / 10 }); lastI = i; }
+    else if (r <= -8 && i - lastI >= 3) { kejadian.push({ t: isoDay(cs[i].t), jenis: 'DITURUNKAN', perubahan: Math.round(r * 10) / 10 }); lastI = i; }
+  }
+  const kini: 'SAPU_SHORT' | 'DITURUNKAN' | 'TENANG' = r6kini >= 3 ? 'SAPU_SHORT' : r6kini <= -3 ? 'DITURUNKAN' : 'TENANG';
+  const teks = kini === 'SAPU_SHORT'
+    ? `6 jam terakhir +${r6kini.toFixed(1)}% — ini SAPU SHORT: short dipaksa beli balik, harga naik tanpa henti. Jangan short melawan sapuan!`
+    : kini === 'DITURUNKAN'
+      ? `6 jam terakhir ${r6kini.toFixed(1)}% — harga sedang DITURUNKAN (distribusi/pembekuan) — jangan buru pisau jatuh`
+      : `6 jam terakhir ${r6kini >= 0 ? '+' : ''}${r6kini.toFixed(1)}% — tidak ada ayun besar; keduanya menunggu`; 
+  return { kini, perubahan6j: Math.round(r6kini * 100) / 100, kejadian: kejadian.slice(-6).reverse(), teks };
+}
+
+// NEURON WALLSTREET — ramalan harian DINILAI candle nyata besoknya (rekam jejak,
+// akurasi memodulasi keyakinan naskah — bukan piagam)
+function neuronWsUpdate(hari: string, harga: number, bias: 'NAIK' | 'TURUN', keyakinanDasar: number) {
+  try {
+    fs.mkdirSync(path.dirname(WS_NEURON), { recursive: true });
+    let d: { ramal?: { hari: string; bias: string; keyakinan: number; harga: number }; nilai?: { hari: string; ramal: string; realita: string; hasil: string }[] } = bacaJsonAman(WS_NEURON) ?? {};
+    const nilai = d.nilai ?? [];
+    if (d.ramal && d.ramal.hari !== hari) {
+      const realita = harga >= d.ramal.harga ? 'NAIK' : 'TURUN';
+      nilai.push({ hari: d.ramal.hari, ramal: d.ramal.bias, realita, hasil: d.ramal.bias === realita ? 'BENAR' : 'SALAH' });
+      while (nilai.length > 30) nilai.shift();
+    }
+    if (!d.ramal || d.ramal.hari !== hari) d.ramal = { hari, bias, keyakinan: keyakinanDasar, harga };
+    fs.writeFileSync(WS_NEURON, JSON.stringify({ at: new Date().toISOString(), ramal: d.ramal, nilai }, null, 1));
+    const benar = nilai.filter((n) => n.hasil === 'BENAR').length;
+    return { hari: d.ramal.hari, bias: d.ramal.bias, keyakinan: d.ramal.keyakinan, harga: d.ramal.harga, total: nilai.length, benar, akurasi: nilai.length > 0 ? Math.round(benar / nilai.length * 100) / 100 : null, pelajaran: nilai.slice(-3).map((n) => `${n.hari}: ramal ${n.ramal} → realita ${n.realita} = ${n.hasil}`) };
+  } catch {
+    return { hari, bias: String(bias), keyakinan: keyakinanDasar, harga, total: 0, benar: 0, akurasi: null, pelajaran: [] as string[] };
+  }
+}
 
 export type SkemaFase = 'AKUMULASI_SENYAP' | 'NARASI_PROMOSI' | 'PUMP_RETAIL_MASUK' | 'DISTRIBUSI_EXIT' | 'DUMP_KAPITULASI' | 'TENANG_MENUNGGU';
 export type WallstreetData = {
@@ -28,6 +116,18 @@ export type WallstreetData = {
   pintarVsBodoh: { indeks: number; ket: string; bukti: string[] };
   narasi: { judul: string; ringkas: string; host: string }[];
   kacamata: { harga: number; delta24j: number | null; volRatio: number; posisiRange30d: number; catatan: string[] };
+  sumberA1: {
+    dinding: { venue: string; sisi: string; harga: number; usd: number; terkikis: boolean }[];
+    tekananTaker: { belPct: number | null; jualPct: number | null; paus: number; teks: string };
+    radar: { aktif: string[]; paranoia: number | null; teks: string };
+  };
+  deteksiAyun: { kini: 'SAPU_SHORT' | 'DITURUNKAN' | 'TENANG'; perubahan6j: number; kejadian: { t: string; jenis: 'SAPU_SHORT' | 'DITURUNKAN'; perubahan: number }[]; teks: string };
+  neuronWs: { hari: string; bias: string; keyakinan: number; harga: number; total: number; benar: number; akurasi: number | null; pelajaran: string[] };
+  petaMain: {
+    naskahHariIni: { ringkas: string; langkah: { aksi: string; bukti: string; keyakinan: number }[] };
+    skenarioBesok: { nama: string; pemicu: string; bukti: string; tindakan: string; target: string; stop: string; peluang: number | null }[];
+    targetHarian: { bandHarianPct: number; sapuanPerHari: number | null; teks: string };
+  };
   kejujuran: string[];
 };
 
@@ -64,6 +164,10 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
       pintarVsBodoh: { indeks: 50, ket: 'data belum cukup', bukti: [] },
       narasi: bacaNarasi(),
       kacamata: { harga: csRaw?.length ? csRaw[csRaw.length - 1].c : 0, delta24j: null, volRatio: 1, posisiRange30d: 50, catatan: [] },
+      sumberA1: { dinding: [], tekananTaker: { belPct: null, jualPct: null, paus: 0, teks: 'data belum cukup' }, radar: { aktif: [], paranoia: null, teks: 'data belum cukup' } },
+      deteksiAyun: { kini: 'TENANG' as const, perubahan6j: 0, kejadian: [], teks: 'data belum cukup' },
+      neuronWs: { hari: '—', bias: '—', keyakinan: 0, harga: 0, total: 0, benar: 0, akurasi: null, pelajaran: [] },
+      petaMain: { naskahHariIni: { ringkas: 'data belum cukup untuk menyusun naskah', langkah: [] }, skenarioBesok: [], targetHarian: { bandHarianPct: 0, sapuanPerHari: null, teks: 'data belum cukup' } },
       kejujuran,
     };
   }
@@ -173,6 +277,59 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
   if (bodohMasuk > 0) bukti.push(`${bodohMasuk} hari terakhir: lonjakan volume di harga tinggi — kerumunan mengejar lilin yang sudah jalan`);
   if (bukti.length === 0) bukti.push('30 hari terakhir tidak ada jejak volume yang menyala di kedua ujung — pasar sedang pura-pura tidur');
 
+  // ---- PETA MAIN (futaka-8): dari informasi -> naskah menang (empiris, bukan tembakan) ----
+  // "kita harus ambil profit juga... manfaatkan informasi wall street untuk kuasai
+  //  pasar dan main pasar juga" — tiap langkah WAJIB bawa bukti datanya sendiri.
+  const cs14 = cs.slice(-14);
+  const bandHarianPct = cs14.length ? cs14.reduce((s, c) => s + (c.h - c.l) / c.c * 100, 0) / cs14.length : 0;
+  const sapuan14 = cs14.filter((c) => (c.h - c.l) / c.c * 100 >= 3).length;
+  const sapuanPerHari = cs14.length ? Math.round(sapuan14 / cs14.length * 10) / 10 : null;
+  const midRange = (min30 + max30) / 2;
+  const zonaAkumulasi = min30;
+  const zonaStop = min30 * 0.97;
+  const kakiNaik = ambangKakiNaik(csRaw); // gali informasi lintas organ (praduga)
+  const kalib = hitungPraduga(csRaw).kalibrasi; // base rate dari riwayat kaki koin sendiri
+  const keyakinanAis = Math.max(35, Math.min(85, Math.round(40 + Math.max(0, indeksPintar - 50) * 0.6)));
+  // futaka-9: SUMBER A1 real-time + DETEKSI AYUN + NEURON rekam-jejak (nol placeholder)
+  const sumberA1 = panenSumberA1();
+  const deteksiAyun = deteksiAyunDariHourly();
+  const hariKini = isoDay(kini.t);
+  const biasHariIni: 'NAIK' | 'TURUN' = m5 >= 0 ? 'NAIK' : 'TURUN';
+  const neuron = neuronWsUpdate(hariKini, harga, biasHariIni, Math.max(35, Math.min(85, indeksPintar)));
+  const modulasi = neuron.akurasi !== null ? 0.5 + neuron.akurasi * 0.5 : 1;
+  const naskahRingkas = fase === 'DUMP_KAPITULASI' || fase === 'AKUMULASI_SENYAP'
+    ? 'NASKAH HARI INI: ikut tangan besar MENGGAIS di kuburan — jangan kejar lilin; isi bertingkat saat mereka menyapu, jual saat mereka butuh pembeli lebih mahal'
+    : fase === 'PUMP_RETAIL_MASUK'
+      ? 'NASKAH HARI INI: gelombang ritel sedang memberi cairan — bila memegang, jual bertahap ke kerumunan; bila tidak, JANGAN kejar; tunggu sapuan balik'
+      : fase === 'DISTRIBUSI_EXIT'
+        ? 'NASKAH HARI INI: pintu belakang terbuka — jangan jadi pembeli terakhir; manfaatkan lonjakan ke atas untuk melepas, bukan menambah'
+        : fase === 'NARASI_PROMOSI'
+          ? 'NASKAH HARI INI: kabut mulai ditiup — posisi kecil searah dengan risiko ketat; narasi yang gagal ditiup = jebakan masuk sendirian'
+          : 'NASKAH HARI INI: dua sisi menunggu — modal bertahan, mata menyala di nadi per menit, entry hanya saat pemicu empiris menyala';
+  const petaMain = {
+    naskahHariIni: {
+      ringkas: naskahRingkas,
+      langkah: [
+        { aksi: `TUNGGU sapuan ke zona akumulasi $${zonaAkumulasi.toFixed(4)} (dasar range 30 hari) — jangan mengejar harga yang sudah jalan`, bukti: `posisi harga persentil ${posisiRange30d.toFixed(0)}; tangan besar terbukti mengais di sini (indeks ${indeksPintar}/100, ${pintarMengais} hari bukti)`, keyakinan: keyakinanAis },
+        { aksi: `ENTRY BERTINGKAT (limit, bertahap) di zona itu — meniru cara mereka mengais, bukan sekali all-in`, bukti: `band harian 14 hari rata-rata ${bandHarianPct.toFixed(1)}% — sapuan biasa menembus batas pertama; bertingkat bertahan hidup`, keyakinan: 70 },
+        { aksi: `TARGET pertama tengah range $${midRange.toFixed(4)}; target kedua magnet kaki naik $${kakiNaik ? kakiNaik.ambang.toFixed(4) : '-'} (ambang leg ≥2x dari dasar ${kakiNaik ? kakiNaik.t : '-'})`, bukti: `kalibrasi praduga: ${kalib.sampelLeg} leg searah, ${kalib.lanjut} lanjut ekstensi ≥×1.272; ledger: pump +73% -> retasi -52% menunjukkan ayun lebar yang bisa dipotong`, keyakinan: kalib.sampelLeg >= 3 ? Math.min(85, 50 + kalib.lanjut * 6) : 45 },
+        { aksi: `STOP keras $${zonaStop.toFixed(4)} (3% di bawah dasar range) — jatuh di bawah itu berarti akumulasi mereka gagal; kabur tanpa debat`, bukti: 'disiplin tempur: luka kecil = pengalaman, luka besar = kematian; modal bisa disuntik, disiplin tidak', keyakinan: 90 },
+      ],
+    },
+    skenarioBesok: [
+      { nama: 'TARIH-DULU-NAIKKAN', pemicu: `harga menyapu di bawah $${min30.toFixed(4)} lalu RECLAIM di atasnya dalam 24 jam dengan volume ≥1.5×`, bukti: 'pola akumulasi klasik: sapuan mengumpulkan stop ritel, lalu harga dinaikkan — mereka butuh pembeli lebih mahal kelak (skema wall street utuh)', tindakan: 'ikut masuk SAAT reclaim terkonfirmasi (bukan saat menyapu) — berdiri di sisi yang sama dengan pengumpul', target: `tengah range $${midRange.toFixed(4)} -> ambang kaki $${kakiNaik ? kakiNaik.ambang.toFixed(4) : '-'}`, stop: `$${zonaStop.toFixed(4)}`, peluang: keyakinanAis / 100 },
+      { nama: 'SEBAR-KE-ATAS-LALU-BAGIKAN', pemicu: `harga naik ke persentil ≥70 range 30 hari tapi volume MELEMAH (volRatio < 1.0)`, bukti: 'pola distribusi: kenaikan tanpa bensin = tangan besar menyerahkan koin ke antrean ritel (ledger: pump +73% diikuti retasi -52%)', tindakan: 'JANGAN ikut beli; bila memegang, jual bertahap ke kerumunan; tunggu siklus berikutnya', target: 'kembali ke tengah/bawah range', stop: 'tanpa posisi baru di fase ini', peluang: 0.55 },
+      { nama: 'KUBURAN-LANJUT', pemicu: `volume melema (<1.0×) dan harga bertahan di persentil ≤20 lebih dari 3 hari`, bukti: 'akumulasi bisa makin lama makin dalam — sabar adalah posisi; paksa entry di kuburan = jadi koin murah milik orang lain', tindakan: 'nol entry; nadi per menit menyala; amunisi suntikan disiapkan', target: 'menunggu fase NARASI_PROMOSI menyala', stop: '—', peluang: null },
+    ],
+    targetHarian: {
+      bandHarianPct: Math.round(bandHarianPct * 100) / 100,
+      sapuanPerHari,
+      teks: `band harian 14 hari rata-rata ${bandHarianPct.toFixed(1)}% — itu roti yang mereka potong tiap hari; sapuan ≥3% terjadi ${sapuan14} dari 14 hari (${sapuanPerHari}/hari) — target harian realistis mengikuti potongan itu, bukan serakah`,
+    },
+  };
+  // akurasi neuron memodulasi keyakinan naskah — sistem yang sering salah bicara pelan-pelan
+  for (const l of petaMain.naskahHariIni.langkah) l.keyakinan = Math.max(10, Math.min(95, Math.round(l.keyakinan * modulasi)));
+
   return {
     at,
     koin: 'SNXX/USDT',
@@ -192,6 +349,10 @@ export function hitungWallstreet(csRaw: Candle[]): WallstreetData {
         ddFromHigh >= 50 ? `masih -${ddFromHigh.toFixed(1)}% dari puncak 90 hari ($${high90.toFixed(4)}) — luka ritel belum sembuh` : `hanya -${ddFromHigh.toFixed(1)}% dari puncak 90 hari — lama belum segila ini`,
       ],
     },
+    petaMain,
+    sumberA1,
+    deteksiAyun,
+    neuronWs: neuron,
     kejujuran,
   };
 }

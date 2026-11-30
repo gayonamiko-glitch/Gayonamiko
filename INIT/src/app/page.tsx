@@ -174,6 +174,7 @@ const TABS = [
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
+  { id: 'praduga', label: 'Peta Parabolik' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -683,6 +684,9 @@ export default function HalamanArena() {
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
+
+              {/* ============ TAB: PETA PARABOLIK (praduga-v1, futaka-6) ============ */}
+              {tab === 'praduga' && <TabPraduga />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -5600,6 +5604,130 @@ function TabSumber({ s }: { s: SumberData }) {
 // kapan (tanggal kedatangan), sesudahnya (LANJUT/JATUH_CURAM/ISTIRAHAT)
 // + uji mundur pada sejarah nyata INIT (kasus 0.05 → 0.1 ada di tabel).
 // ============================================================
+// ============ TAB: PETA PARABOLIK (praduga-v1 · futaka-6) ============
+type RungPeta = { harga: number; kelipatan: number; jenis: string; dasar: string; peluang: number | null; etaHari: number | null; etaTanggal: string | null };
+type PradugaData = {
+  koin: string; dibuat: string; sumber: string; candle: number; hargaKini: number;
+  legs: { arah: string; mulaiTanggal: string; mulaiHarga: number; ekstrimTanggal: string; ekstrimHarga: number; faktor: number; hidup: boolean }[];
+  legHidup: { arah: string; mulaiTanggal: string; mulaiHarga: number; ekstrimTanggal: string; ekstrimHarga: number; faktor: number; hidup: boolean } | null;
+  retracementPct: number | null; momentum7dPct: number | null;
+  tangga: RungPeta[];
+  kalibrasi: { sampel: number; cukup: boolean; catatan: string };
+  vonis: { parabola: string; dasan: string; teknis: string };
+  luka: { tanggal: string; arah: string; dasarTanggal: string; kisah: string; faktorMeleset: number }[];
+};
+const fmtHargaPeta = (v: number): string => {
+  const a = Math.abs(v);
+  if (a >= 100) return v.toFixed(2);
+  if (a >= 1) return v.toFixed(4);
+  return v.toFixed(6);
+};
+function TabPraduga() {
+  const [d, setD] = useState<PradugaData | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    const muat = async () => {
+      try {
+        const r = await fetch('/api/init/praduga', { cache: 'no-store' });
+        const j = (await r.json()) as PradugaData & { error?: string };
+        if (j.error) setErr(String(j.error));
+        else { setD(j); setErr(null); }
+      } catch (e) {
+        setErr(e instanceof Error ? e.message : 'gagal memuat peta parabolik');
+      }
+    };
+    muat();
+    const iv = setInterval(muat, 120_000);
+    return () => clearInterval(iv);
+  }, []);
+  if (err) return <Kartu><p className="text-sm text-rose-400">peta parabolik gagal: {err}</p></Kartu>;
+  if (!d) return <Kartu><p className="text-sm text-neutral-400">peta parabolik sedang ditempa dari candle nyata koin…</p></Kartu>;
+  const vonisTone = d.vonis.parabola === 'LANJUT_PARABOLIK' ? 'text-emerald-400' : d.vonis.parabola === 'MENUA' ? 'text-amber-400' : 'text-neutral-300';
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <JudulKecil>peta parabolik — praduga-v1 (futaka-6)</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="text-2xl font-black">{fmtHargaPeta(d.hargaKini)}</span>
+          <span className={`text-xl font-black ${vonisTone}`}>{d.vonis.parabola}</span>
+          {d.legHidup && (
+            <span className="text-sm text-neutral-300">
+              leg hidup: <b>{d.legHidup.arah}</b> ×{d.legHidup.faktor.toFixed(2)} ({d.legHidup.mulaiTanggal} → {d.legHidup.ekstrimTanggal}) · retracement {d.retracementPct ?? '—'}% · momentum 7d {d.momentum7dPct ?? '—'}%
+            </span>
+          )}
+          {!d.legHidup && <span className="text-sm text-neutral-400">tidak sedang dalam leg ≥2x — tangga lahir otomatis saat leg baru terbentuk</span>}
+        </div>
+        <p className="mt-2 text-[12px] text-neutral-300">{d.vonis.dasan}</p>
+        <p className="mt-1 text-[11px] text-neutral-500">{d.vonis.teknis}</p>
+        <p className="mt-2 text-[11px] text-neutral-500">{d.sumber} · {d.candle} candle · dibuat {d.dibuat}</p>
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-amber-300">tangga scale-free — tanpa plafon, tanpa lantai (H1)</JudulKecil>
+        {d.tangga.length === 0 ? (
+          <p className="mt-2 text-sm text-neutral-400">tangga belum tergantung — menunggu leg ≥2x hidup.</p>
+        ) : (
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-[12px]">
+              <thead><tr className="text-neutral-500">
+                <th className="py-1 pr-3">harga tangga</th><th className="py-1 pr-3">kelipatan</th><th className="py-1 pr-3">jenis</th><th className="py-1 pr-3">peluang</th><th className="py-1 pr-3">ETA</th>
+              </tr></thead>
+              <tbody>
+                {d.tangga.map((r, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="py-1 pr-3 font-semibold text-neutral-100">{fmtHargaPeta(r.harga)}</td>
+                    <td className="py-1 pr-3 text-amber-300">×{r.kelipatan}{r.dasar === 'ekstrim' ? ' (dari ekstrim)' : ''}</td>
+                    <td className="py-1 pr-3 text-neutral-400">{r.jenis}</td>
+                    <td className="py-1 pr-3">{r.peluang === null ? <span className="text-neutral-500">NULL — kalibrasi menunggu sampel</span> : <span className={(r.peluang >= 0.4 ? 'text-emerald-400' : r.peluang > 0 ? 'text-amber-300' : 'text-neutral-500')}>{(r.peluang * 100).toFixed(0)}%</span>}</td>
+                    <td className="py-1 pr-3 text-neutral-400">{r.etaTanggal ?? '—'} (+{r.etaHari ?? '—'} hr)</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="mt-2 text-[11px] text-neutral-500">{d.kalibrasi.catatan} · ETA: asumsi parabola melambat (decay 0.72 per anak tangga) — tangga yang terlalu dekat harga kini (&lt;15%) disaring.</p>
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil warna="text-rose-300">luka yang diukir — meleset ≥1.5× wajib permanen (H4)</JudulKecil>
+        {d.luka.length === 0 ? (
+          <p className="mt-2 text-sm text-neutral-400">belum ada luka terukir — setiap klaim peta pada leg hidup dicatat dan akan dibedah saat leg selesai; meleset ≥1.5× tidak akan pernah dihapus.</p>
+        ) : (
+          <ul className="mt-2 space-y-1">
+            {d.luka.map((l, i) => (
+              <li key={i} className="rounded-md border border-rose-500/20 bg-rose-500/[0.06] p-2 text-[12px] text-rose-200">
+                <b>{l.tanggal} · {l.arah}</b> ({l.dasarTanggal}) ×{l.faktorMeleset.toFixed(2)} — {l.kisah}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Kartu>
+
+      <Kartu>
+        <JudulKecil>leg historis ≥2x — peluang hanya dari riwayat koin ini (H3)</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left text-[12px]">
+            <thead><tr className="text-neutral-500"><th className="py-1 pr-3">arah</th><th className="py-1 pr-3">mulai</th><th className="py-1 pr-3">ekstrim</th><th className="py-1 pr-3">faktor</th><th className="py-1 pr-3">status</th></tr></thead>
+            <tbody>
+              {[...d.legs].reverse().map((l, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className={`py-1 pr-3 font-semibold ${l.arah === 'NAIK' ? 'text-emerald-400' : 'text-rose-400'}`}>{l.arah}</td>
+                  <td className="py-1 pr-3 text-neutral-300">{l.mulaiTanggal} @ {fmtHargaPeta(l.mulaiHarga)}</td>
+                  <td className="py-1 pr-3 text-neutral-300">{l.ekstrimTanggal} @ {fmtHargaPeta(l.ekstrimHarga)}</td>
+                  <td className="py-1 pr-3 font-bold text-amber-300">×{l.faktor.toFixed(2)}</td>
+                  <td className="py-1 pr-3 text-neutral-400">{l.hidup ? 'HIDUP' : 'selesai'}</td>
+                </tr>
+              ))}
+              {d.legs.length === 0 && <tr><td colSpan={5} className="py-2 text-neutral-400">belum ada leg ≥2x dalam ≤200 hari data koin ini — peta menunggu sejarahnya sendiri.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+    </div>
+  );
+}
+
 function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
   const hariIni = new Date().toISOString().slice(0, 10);
   const labelMagnet: Record<string, string> = {

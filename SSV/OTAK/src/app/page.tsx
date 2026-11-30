@@ -497,6 +497,8 @@ const TABS = [
   { id: 'ujian', label: 'Ujian Mandiri' },
   { id: 'ujianelsa', label: 'Ujian SSV 100' },
   { id: 'tumbuh', label: 'Pertumbuhan' },
+  { id: 'praduga', label: 'Peta Parabolik' },
+  { id: 'wallstreet', label: 'Wall Street' },
   { id: 'briefing', label: 'Briefing Guru' },
   { id: 'upgrade', label: 'Ujian & Upgrade' },
   { id: 'otak', label: 'Otak & Ingatan' },
@@ -943,6 +945,8 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: DOMPET $1000 — simulasi nyata-rasa ============ */}
+              {tab === 'praduga' && <TabPraduga />}
+              {tab === 'wallstreet' && <TabWallstreet />}
               {tab === 'dompet' && data.dompet && <TabDompet d={data.dompet} onAksi={muat} berjalan={berjalan} />}
               {tab === 'dompet' && !data.dompet && (
                 <Kartu><p className="text-sm text-neutral-400">otak dompet belum terbaca — menunggu orderbook Bybit hidup…</p></Kartu>
@@ -5626,5 +5630,135 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// FUTAKA-6 — Tab "Peta Parabolik" (praduga-v1) · organ: /api/elsa/praduga
+// Tangga scale-free tanpa plafon/lantai · peluang dari riwayat SSV sendiri
+// · luka meleset ≥1.5× diukir · dua vonis sejajar (H5).
+// ============================================================
+function TabPraduga() {
+  const [d, setD] = useState<Record<string, unknown> | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    fetch('/api/elsa/praduga', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => (j.error ? setErr(j.error) : setD(j)))
+      .catch((e) => setErr(String(e)));
+  }, []);
+  if (err) return <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">praduga gagal: {err}</div>;
+  if (!d) return <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-sm text-neutral-400">membangun peta parabolik SSV dari 1000 hari riwayatnya sendiri…</div>;
+  const vonis = (d.vonis || {}) as Record<string, string | null>;
+  const k = (d.kalibrasiNaik || {}) as Record<string, unknown>;
+  const kt = (d.kalibrasiTurun || {}) as Record<string, unknown>;
+  const luka = (d.luka || []) as Record<string, unknown>[];
+  return (
+    <div className="space-y-3">
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+        <b>PRADUGA-V1 · PETA PARABOLIK SSV/USDT</b> — tangga Fibo scale-free TANPA plafon/lantai (H1) · peluang hanya dari riwayat SSV sendiri (H3) · meleset ≥1.5× diukir permanen (H4) · dua vonis sejajar (H5) · ETA decay 0.72 · harga kini <b>${Number(d.hargaKini).toFixed(4)}</b> dari {String(d.nHarian)} hari candle SSV.
+      </div>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
+          <b className="text-amber-200">Vonis Parabola (statistik leg)</b>
+          <div className="mt-1 text-lg font-bold">{String(vonis.parabola)}</div>
+          <div className="text-xs text-neutral-400">kalibrasi naik: n={String(k.n)} peluang={k.peluang === null ? 'NULL — ' + String(k.catatan) : String(k.peluang)}</div>
+          <div className="text-xs text-neutral-400">kalibrasi turun: n={String(kt.n)} peluang={kt.peluang === null ? 'NULL — ' + String(kt.catatan) : String(kt.peluang)}</div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
+          <b className="text-amber-200">Vonis Teknis (EMA harian)</b>
+          <div className="mt-1 text-lg font-bold">{String(vonis.teknis)}</div>
+          {vonis.peringatan && <div className="mt-1 text-xs text-red-300">{String(vonis.peringatan)}</div>}
+        </div>
+      </div>
+      {Object.entries((d.tangga || {}) as Record<string, Record<string, unknown>>).map(([kunci, t]) => (
+        <div key={kunci} className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+          <b className="text-amber-200">Tangga {String((t.leg as Record<string, unknown>)?.arah)} {String((t.leg as Record<string, unknown>)?.hidup) === 'true' ? '(HIDUP)' : '(ARSIP)'} — dasar ${Number((t.leg as Record<string, unknown>)?.dasar).toFixed(4)} → puncak ${Number((t.leg as Record<string, unknown>)?.puncak).toFixed(4)} (×{Number((t.leg as Record<string, unknown>)?.faktor).toFixed(2)})</b>
+          <div className="mt-1 text-xs text-neutral-400">{String(t.catatan ?? '')}</div>
+          <table className="mt-2 w-full text-left text-xs">
+            <thead><tr className="text-neutral-500"><th>anak tangga</th><th>level</th><th>ETA (hari, decay 0.72)</th></tr></thead>
+            <tbody>
+              {(t.anakTangga as Record<string, unknown>[]).map((r) => (
+                <tr key={String(r.label)}>
+                  <td>{String(r.label)}</td>
+                  <td>${Number(r.level).toFixed(4)}</td>
+                  <td>{String(r.etaHari)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm">
+        <b className="text-red-300">LUKA DIUKIR PERMANEN (H4 — meleset ≥1.5×)</b>
+        {luka.length === 0 && <div className="mt-1 text-xs text-neutral-400">belum ada luka ≥1.5× pada SSV dari bedah magnet 90-hari.</div>}
+        <ul className="mt-1 list-disc pl-5 text-xs">
+          {luka.map((l, i) => (
+            <li key={i}>leg {String(l.legArah)} ${Number(l.dasar).toFixed(4)}→${Number(l.puncak).toFixed(4)}: peta lama cuma berani klaim ${Number(l.klaim).toFixed(4)}, realisasi ${Number(l.realisasi).toFixed(4)} — <b>meleset ×{Number(l.meleset).toFixed(2)}</b></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// FUTAKA-7 — Tab "Wall Street" (wallstreet-v1) · organ: /api/elsa/wallstreet
+// Membuka tabir zero-sum/negative-sum: skema 72 jam, narasi, biaya, paus.
+// ============================================================
+function TabWallstreet() {
+  const [d, setD] = useState<Record<string, unknown> | null>(null);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    fetch('/api/elsa/wallstreet', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => (j.error ? setErr(j.error) : setD(j)))
+      .catch((e) => setErr(String(e)));
+  }, []);
+  if (err) return <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-200">wallstreet gagal: {err}</div>;
+  if (!d) return <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4 text-sm text-neutral-400">membuka tabir wall street dari data SSV nyata…</div>;
+  const hukum = (d.hukum || []) as string[];
+  const sk = (d.skema72 || {}) as Record<string, unknown>;
+  const fasa = (sk.fasa || []) as Record<string, unknown>[];
+  const nar = (d.narasi || {}) as Record<string, unknown>;
+  const bi = (d.biaya || {}) as Record<string, unknown>;
+  const kita = (bi.posisiKita || null) as Record<string, unknown> | null;
+  const paus = (d.paus || {}) as Record<string, unknown>;
+  return (
+    <div className="space-y-3">
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-200">
+        <b>WALLSTREET-V1 · ZERO-SUM → NEGATIVE-SUM</b> — wealth transfer ritel→institusi · retail = exit liquidity · smart money vs dumb money. Tab ini MEMBUKA TABIR, bukan sinyal entry: {String(d.disclaimer)}
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.03] p-3 text-sm">
+        <b className="text-amber-200">Hukum pasar yang dipakai kacamata ini</b>
+        <ul className="mt-1 list-disc pl-5 text-xs text-neutral-300">{hukum.map((h, i) => <li key={i}>{h}</li>)}</ul>
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+        <b className="text-amber-200">Skema 72 jam SSV (kaca pasar langsung)</b>
+        {sk.terdeteksi ? (
+          <ol className="mt-1 list-decimal pl-5 text-xs">
+            {fasa.map((f, i) => (
+              <li key={i}><b>{String(f.fasa)}</b> — {String(f.bukti)}{f.t ? ` · ${String(f.t)}` : ''}</li>
+            ))}
+          </ol>
+        ) : <div className="mt-1 text-xs text-neutral-400">{String(sk.catatan)}</div>}
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+        <b className="text-amber-200">Detektor narasi (the mentalist)</b>
+        <div className="mt-1 text-xs">burst terdeteksi: <b>{String(nar.burstTerdeteksi)}</b> · gagal lanjut: <b>{String(nar.gagalLanjut)}</b> · terakhir: {String(nar.burstTerakhir ?? '—')}</div>
+        <div className="text-xs text-neutral-400">{String(nar.vonis)}</div>
+        <div className="text-xs text-neutral-500">{String(nar.metode)}</div>
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+        <b className="text-amber-200">Negative-sum dihitung nyata (dari buku perdagangan kami)</b>
+        <div className="mt-1 text-xs">total fee keluar: <b>${String(bi.totalFeeUsd)}</b> · rata slippage: <b>{String(bi.rataSlippagePct ?? '—')}%</b> · trade tercatat: <b>{String(bi.nTradeTercatat)}</b></div>
+        <div className="text-xs text-neutral-400">{String(bi.catatan)}</div>
+        {kita && <div className="mt-1 text-xs text-red-300">kita = ritel nyata: {String(kita.arah)} @ ${Number(kita.entry).toFixed(4)} notional ${Number(kita.notional).toFixed(2)}, fee ${Number(kita.feeMasuk).toFixed(4)}, slippage {Number(kita.slippageMasukPct).toFixed(4)}%, dampak sendiri {Number(kita.dampakSendiriPct).toFixed(4)}% — inilah harga jadi exit-liquidity-calon.</div>}
+      </div>
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm">
+        <b className="text-amber-200">Radar institusi/paus</b>
+        <div className="mt-1 text-xs text-neutral-400">{String(paus.catatan)}</div>
+      </div>
+    </div>
   );
 }

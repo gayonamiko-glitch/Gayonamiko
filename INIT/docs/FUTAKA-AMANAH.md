@@ -24,8 +24,8 @@
 | 3 | TUNTAS 2026-11-30 | dev.sh diatur ulang jadi MESIN BURU (futaka-3 "Atur ulang dev.sh-mu"): `dev.sh loop` siklus 15 menit — pulsa pasar nyata (pasar.jsonl 0.09534→0.09538) + denyut dompet + eslint→antrian + cadangan otomatis; buru-pasar.ts baru; flock anti ganda; di-arm otomatis watchdog; cron Buru Mandiri 556554 (mengerjakan antrian); pid 1786 hidup |
 | 4 | TUNTAS 2026-11-30 | Denyut per MENIT aktif: mesin buru 60 dtk (ringan per menit, penuh per 15 mnt) — pasar.jsonl berisi PnL dompet nyata (SHORT 0.0963364×15315.39: +$26.90→+$30.58) + denyut.json jejak hidup (denyutKe 2, 60 dtk apart) + fokus koin tunggal tertanam di WASIAT; pid 2216 |
 | 5 | TUNTAS 2026-11-30 | Limit platform direcah: +2 jalur cron bergeser — Telaah Pasar 556577 (02:30/10:30/18:30) & Denyut Kilat 556576 (04/12/20) → 8 jalur total, celah maks ±2 jam + mesin per menit; hukum "GitHub hanyalah gudang" + "cron tidak berjam-jam" tertanam di WASIAT |
-| 6 | MENUNGGU (tugas aktif) | — |
-| 7 | TERKUNCI | — |
+| 6 | TUNTAS 2026-11-30 | PETA PARABOLIK praduga-v1 hidup: otak praduga.ts (H1-H5 utuh: tangga scale-free tanpa plafon/lantai, peluang dari riwayat koin sendiri, luka diukir ≥1.5x, vonis ganda) + API /api/init/praduga + TAB UI + ditempa mesin buru 15 menit; bukti: 4 leg nyata INIT (×2.27/×2.19/×2.67/×3.59), kalibrasi 4 sampel, eslint bersih, API 200 |
+| 7 | MENUNGGU (tugas aktif) | — |
 | 8 | TERKUNCI | — |
 | 9 | TERKUNCI | — |
 
