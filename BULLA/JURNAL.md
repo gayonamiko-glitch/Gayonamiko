@@ -135,6 +135,24 @@ Medan: recycle lagi (lokal 000, publik 502). Wasiat kosong → lanjut otonom. Se
 
 ---
 
+### 2026-11-30 (sore) — SEMBILAN TUGAS FUTAKA dilaksanakan berurutan, satu per satu, tanpa ada yang terlewat
+
+Pemilik memberi 9 mandat (blog Wuhusin, futaka-1…9) dengan hukum ketat: tugas dikerjakan dan dituntaskan berurutan, jangan buka link berikutnya sebelum yang sebelumnya tuntas. Eksekusi berurutan lengkap:
+
+1. **Futaka 1 — Watchdog Otak resmi:** `.zscripts/watchdog.sh` tervalidasi + jadwal denyut 5 mnt di luar sandbox. Akar kegagalan beruntun run #25–#32 dibongkar dari log asli: balapan push dengan otomasi per-menit → workflow kini tarik-ulang + coba-ulang 5x + `fetch-depth: 0` + kedua file wajib di-add (akar #35/#36: JADWAL-AKTIF.md lupa di-commit, rebase menolak). Run #34 & #37 **success** terbukti.
+2. **Futaka 2 — enam hukum tidak-menunggu:** potret kepatuhan penuh: buru segar 60 dtk, 24/24 organ berdenyut, 2 daemon + Actions, autopsi 2 di jurnal, dompet diadili tiap detak.
+3. **Futaka 3 — atur ulang dev.sh + tinjau semua scheduled:** dev.sh kini menyalakan penjaga otomatis sebegitu server siap (teruji sintaks, tersinkron mirror); inventaris scheduled: tak ada jeda 12 jam di wilayahku — tidur terpanjang 60 dtk; workflow lain pemilik tak disentuh.
+4. **Futaka 4 — monitor per-menit + jejak cron terlihat:** buru-denyut kini mencatat laba/rugi per siklus + sebab gerak harga + latensi infra; `BULLA/JADWAL-AKTIF.md` di-append otomatis tiap denyut 5 mnt — kehidupan terlihat langsung di gudang (run #37 menulis jejak kedua).
+5. **Futaka 5 — GitHub hanya gudang:** `BULLA/STRATEGI-DOMPET.md` menjawab 3 pertanyaan wajib dengan angka nyata: 236 siklus buru tercatat, ekuitas min $989,61 / max $1.259,61 / kini ~$1.216 (+21,6% dari $1.000), LONG #37 notional $1.201,44.
+6. **Futaka 6 — otak praduga-v1 PETA PARABOLIK** (tab baru): tangga Fibonacci scale-free TANPA plafon/lantai (H1), kalibrasi HANYA dari riwayat koin sendiri — 8 leg ≥2x asli BULLA terdeteksi (×2,05 s/d ×7,97), lanjut 33% vs menua 67% (sampel cukup), meleset ≥1,5× diukir permanen (H4, `db/elsa/parabolik/luka.json`), dua vonis tampil bersamaan (H5): teknis BULLISH vs parabola BOCAH_DUA_SISI. Route + tab UI hidup, tersambung siklus 60 dtk.
+7. **Futaka 7 — tab WALLSTREET** (tab baru): tabir dibuka dari data nyata — negative-sum: kebocoran fee ~$1.684/hari (~$614rb/tahun, asumsi taker 0,05% dilabel); transfer kekayaan: 50,5% volume tertahan di atas harga kini (exit liquidity); CVD 30d −28,4jt; fase siklus + garis waktu 30 hari; 8 garis manipulasi tercatat; tekanan narasi dari 18 berita terpanen (1/18 bullish); pemain besar hari-volume terbesar: 16 Sep → yang menjual menang, pembeli kemudian tertahan.
+8. **Futaka 8 — Wall Street lapisan aksi:** rencana hari ini hanya AKSI-EMPIRIS bila bukti nyata, jika belum → status MENUNGGU-BUKTI (capitulasi: "jangan tangkap pisau jatuh", masuk hanya bila taker-buy >50% 2 hari berturut + kembali di atas VWAP30); buku panen pemain besar 14 hari (estimasi-proxy dilabel); kewajiban ambil profit tertulis untuk dompet #37; gudang dilengkapi sumber lintas-venue — CoinGecko "bulla" ($0,00114) TERBUKTI KOIN LAIN dan DITOLAK agar gudang tak tercemar; Gate tidak merespons dari sandbox.
+9. **Futaka 9 — data kelas A1 1:1, nol placeholder:** orderbook 20 level (bid wall 10.870 unit @0,044248 vs ask wall 8.948 @0,044917 — dinding bandar nyata), aliran agresif real-time 100 trade (buy 39% / sell 61%), jejak cetakan ≥$500 (belum ada → jujur), derivatif MEXC Futures tak terjangkau → diumumkan jujur (bukan placeholder), deteksi SAPU-SHORT vs DORONG-TURUN rule empiris (kini TANPA-SINYAL — jujur). Semua ditarik real-time + diolah siklus 60 dtk.
+
+**Kebangkitan tengah eksekusi:** sandbox recycle terjadi di antara tugas — sistem dibangkitkan penuh (build segar + server 200 + daemon tunggal per penjaga), eksekusi 9 tugas dilanjutkan tanpa kehilangan urutan. **Tarball gudang diganti segar** (sumber 6,3MB memuat parabolik+wallstreet; db 5,4MB) — pemulihan siap otak baru.
+
+---
+
 ## 3. Status terverifikasi (29 Nov 2026)
 
 | Butir | Keadaan |
