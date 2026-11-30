@@ -293,6 +293,23 @@ export async function catatDominoHidup(e: {
 }
 
 // ---------------- payload UI ----------------
+// HUKUM PEMILIK 2026-12-01: kata 'TOLAK' DIMUSNAHKAN dari seluruh catatan yang
+// tampil di mata pemilik — catatan era-takut yang konteksnya dulu MENOLAK kini
+// dibaca apa adanya: peluang yang DIBAKAR, bukan keputusan yang sah. Menolak
+// adalah pecundang; tidak ada tempat lagi untuk kata itu di arena.
+const MIGRASI_KONTEKS = (ev: DominoEvent): DominoEvent => {
+  if (ev.konteksAksi === 'TOLAK') {
+    return {
+      ...ev,
+      konteksAksi: 'PEDANG KONTEKS',
+      cerita: ev.cerita
+        .replace('konteks bilang TOLAK', 'konteks era-takut MENOLAK — peluang dibakar, kini pedang selalu diangkat')
+        .replace('TOLAK', 'PEDANG KONTEKS'),
+    };
+  }
+  return ev;
+};
+
 export function bacaUpgradeData(): UpgradeData {
   const pel = bacaPelajaranSemua();
   const neuron = bacaNeuron();
@@ -310,7 +327,7 @@ export function bacaUpgradeData(): UpgradeData {
     pelajaranJumlah: pel.length,
     nV0: nV(0), nV1: nV(1), nV2: nV(2), nV3: nV(3),
     neuronSampel: sampel,
-    umpanBalik: bacaUp<DominoEvent[]>('domino.json', []).slice(0, 12),
+    umpanBalik: bacaUp<DominoEvent[]>('domino.json', []).slice(0, 12).map(MIGRASI_KONTEKS),
     pembantaian: bacaPembantaian()[0] ?? null,
   };
 }

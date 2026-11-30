@@ -81,6 +81,7 @@ export type IgnisiData = {
   harga: number; hargaAnchor: number | null; // harga saat MERANGKAK mulai
   lapisan: LapisanIgnisi[];
   nLapisanAktif: number;
+  saraf: SarafLapisan[]; // delapan NEURON dengan ingatan sendiri — radar anti-kecolongan dilarang malnutrisi (hukum pemilik 2026-12-01)
   transisi: TransisiIgnisi[]; // terbaru dulu, cap 60
   latensiDeteksiMenit: number | null; // dari first-signal → MENYALA
   peringkatRadar: 'SEGAH' | 'WASPADA' | 'BAHAYA' | 'MENYALA'; // label UI
@@ -92,6 +93,21 @@ export type IgnisiData = {
   metrik: { volZ: number; velocityPct: number; cvdUsd: number; cvdUsd30m: number;
     oiDelta1jPct: number | null; fundingRata: number | null; rotasiGatePct: number | null;
     jarakEmaMenitPct: number; driftMenitPct: number };
+};
+
+// SARAF PER-LAPISAN — hukum pemilik 2026-12-01: "radar anti-kecolongan masih
+// kaku, gak ada neuron sama sekali, kaya malnutrisi". Delapan lapisan bukan
+// deretan angka — delapan NEURON dengan ingatan sendiri: berapa kali ia memberi
+// suara di episode MENYALA yang diadili, berapa temuan BERBUAH vs PALSU, kapan
+// terakhir menyala. Neuron yang jarang bohong diberi wibawa; neuron bocor
+// dipangkas bobotnya; neuron yang diam — diamnya juga dicatat dan diadili.
+export type SarafLapisan = {
+  id: string; nama: string;
+  keadaan: 'MENYALA' | 'TIDUR';
+  temuan: number; berbuah: number; palsu: number;
+  akurasi: number | null; // 0..100, null = belum pernah bersuara
+  terakhirMenyala: string | null;
+  suara: string;
 };
 
 // ---------------- fetcher data nyata per-menit ----------------
@@ -499,11 +515,39 @@ async function denyutInti(): Promise<IgnisiData> {
     'delay data public-trade venue (sampai ~2 menit) — radar menutupnya dengan lapisan harga/volume yang lebih cepat',
   ];
 
+  const saraf: SarafLapisan[] = (() => {
+    const statistik = new Map<string, { temuan: number; berbuah: number; palsu: number; terakhir: string | null }>();
+    for (const n of k.neuron) {
+      for (const raw of String(n.pemicu ?? '').split('+')) {
+        const id = raw.trim();
+        if (!/^L\d+$/.test(id)) continue;
+        const s = statistik.get(id) ?? { temuan: 0, berbuah: 0, palsu: 0, terakhir: null as string | null };
+        s.temuan++;
+        if (n.hasil === 'BERBUAH') s.berbuah++; else s.palsu++;
+        if (!s.terakhir || n.lahir > s.terakhir) s.terakhir = n.lahir;
+        statistik.set(id, s);
+      }
+    }
+    return lapisan.map((l) => {
+      const s = statistik.get(l.id) ?? { temuan: 0, berbuah: 0, palsu: 0, terakhir: null as string | null };
+      const akurasi = s.temuan > 0 ? Math.round((s.berbuah / s.temuan) * 100) : null;
+      const suara = s.temuan === 0
+        ? 'neuron ini belum pernah bersuara di episode tercatat — tidurnya DICATAT: begitu ia berteriak pertama kali, denyetnya langsung diadili medan'
+        : akurasi! >= 60
+          ? `neuron berwibawa: ${s.berbuah}/${s.temuan} temuan berbuah — ketika ia menyala, dengarkan; suaranya membentuk keyakinan radar`
+          : akurasi! >= 40
+            ? `neuron setengah terlatih: ${s.berbuah}/${s.temuan} berbuah — suaranya dihitung tapi dibayar lebih murah; ia sedang belajar membedakan jebakan dari api`
+            : `neuron bocor: hanya ${s.berbuah}/${s.temuan} temuan berbuah — teriakannya hampir selalu palsu; bobotnya dipangkas dan ia diadili tiap episode berikutnya`;
+      return { id: l.id, nama: l.nama, keadaan: l.aktif ? 'MENYALA' as const : 'TIDUR' as const, temuan: s.temuan, berbuah: s.berbuah, palsu: s.palsu, akurasi, terakhirMenyala: s.terakhir, suara };
+    });
+  })();
+
   const data: IgnisiData = {
     at: new Date().toISOString(), denyutKe: k.denyutKe,
     negara: k.negara, negaraSebelum: k.negaraSebelum, arah,
     keyakinan, harga, hargaAnchor: k.hargaAnchor,
     lapisan, nLapisanAktif: nAktif,
+    saraf,
     transisi: k.transisi,
     latensiDeteksiMenit,
     peringkatRadar,
@@ -550,6 +594,7 @@ export async function denyutIgnisi(): Promise<IgnisiData> {
     return lama ?? ({
       at: new Date().toISOString(), denyutKe: 0, negara: 'TENANG', negaraSebelum: 'TENANG',
       arah: '—', keyakinan: 0, harga: 0, hargaAnchor: null, lapisan: [], nLapisanAktif: 0,
+      saraf: [],
       transisi: [], latensiDeteksiMenit: null, peringkatRadar: 'SEGAH',
       laranganShort: false, laranganLong: false,
       cerita: 'radar belum pernah berdenyut',
