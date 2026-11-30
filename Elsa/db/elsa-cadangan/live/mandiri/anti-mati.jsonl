@@ -399,3 +399,4 @@
 {"at":"2026-11-30T14:08:30.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-11-30T14:08:30.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":11899,"rss_mb":1400}}
 {"at":"2026-11-30T14:09:02.000Z","kejadian":"BANGKIT","detail":{"detik":18,"kode":200}}
+{"at":"2026-11-30T14:45:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":272,"rss_server_mb":1733}}
