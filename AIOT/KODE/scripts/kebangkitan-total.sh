@@ -47,6 +47,7 @@ nyalakan "nadi-5menit.sh"   "db/aiot/nadi/pid"     "db/aiot/nadi/.lock"     "nad
 # explorer BSC tiap 10 mnt — data "Dompet Hold Token" tidak boleh mati sendirian
 nyalakan "dompet-hold-sapu.sh" "db/aiot/dompet-hold/pid" "db/aiot/dompet-hold/.lock" "sapu dompet hold"
 nyalakan "dompet-hold-profil.sh" "db/aiot/dompet-hold/pid-profil" "db/aiot/dompet-hold/.lock-profil" "profil dompet hold (basis EOA/KONTRAK + saldo rantai)"
+nyalakan "dompet-hold-pendalaman.sh" "db/aiot/dompet-hold/pid-pendalaman" "db/aiot/dompet-hold/.lock-pendalaman" "pendalaman dompet hold (siapa/dari-kapan/harga-beli)"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -59,6 +60,7 @@ cek "db/aiot/menit/pid" x x "detak-menit"
 cek "db/aiot/nadi/pid" x x "nadi-5menit"
 cek "db/aiot/dompet-hold/pid" x x "sapu-dompet-hold"
 cek "db/aiot/dompet-hold/pid-profil" x x "profil-dompet-hold"
+cek "db/aiot/dompet-hold/pid-pendalaman" x x "pendalaman-dompet-hold"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do

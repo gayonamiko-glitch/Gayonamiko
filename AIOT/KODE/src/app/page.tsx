@@ -22,6 +22,7 @@ import type { DompetData } from '@/lib/aiot/dompet';
 import type { NadiJiwaData } from '@/lib/aiot/nadi-jiwa';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { PayloadDompetHold } from '@/lib/aiot/dompet-hold';
+import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -172,6 +173,7 @@ const TABS = [
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'parabolik', label: 'Peta Parabolik' },
   { id: 'dompethold', label: 'Dompet Hold Token' },
+  { id: 'wallstreet', label: 'Wall Street' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -658,6 +660,9 @@ export default function HalamanArena() {
 
               {/* ============ TAB: DOMPET HOLD TOKEN — pemegang AIOT ============ */}
               {tab === 'dompethold' && <TabDompetHold />}
+
+              {/* ============ TAB: WALLSTREET — buka tabir arena ============ */}
+              {tab === 'wallstreet' && <TabWallstreet />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -6577,6 +6582,9 @@ function TabDompetHold() {
           <div><p className="text-[10px] text-neutral-500">sapu terakhir</p><p className="text-[12px] text-neutral-300">{data.sapuAt ? new Date(data.sapuAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '—'}</p></div>
         </div>
         <p className="mt-2 text-[11px] text-neutral-500">{data.sumber} · {data.nDigali} dompet teratas ditampilkan dari {data.totalPemegang ? data.totalPemegang.toLocaleString('en-US') : '?'} pemegang</p>
+        <p className="mt-1 text-[11px] text-neutral-400">
+          pendalaman identitas: <span className="font-mono font-bold text-cyan-300">{data.liputPendalaman ?? 0}/{data.dompet.length}</span> dompet sudah tergali siapa/dari-kapan/harga-beli (6 dompet per 10 menit, sesuai giliran){data.pendalamanAt ? ` · gali terakhir ${new Date(data.pendalamanAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}` : ''}
+        </p>
       </Kartu>
 
       {/* ===== tabel dompet tertinggi → terendah + label basis + perilaku ===== */}
@@ -6587,13 +6595,14 @@ function TabDompetHold() {
             <thead>
               <tr className="border-b border-white/10 text-[10px] uppercase tracking-wide text-neutral-500">
                 <th className="py-2 pr-2">#</th>
-                <th className="py-2 pr-3">dompet + basis</th>
+                <th className="py-2 pr-3">dompet + siapa dia</th>
                 <th className="py-2 pr-3 text-right">holding (AIOT)</th>
                 <th className="py-2 pr-3 text-right">value (live)</th>
                 <th className="py-2 pr-3 text-right">% pasokan</th>
                 <th className="py-2 pr-3 text-right">aliran 24j</th>
-                <th className="py-2 pr-3 text-right">harga masuk</th>
+                <th className="py-2 pr-3 text-right">harga beli</th>
                 <th className="py-2 pr-3 text-right">untung/rugi</th>
+                <th className="py-2 pr-3 text-right">dari kapan</th>
                 <th className="py-2 pr-3">basis holder</th>
                 <th className="py-2 pr-3">perilaku / niat</th>
               </tr>
@@ -6621,7 +6630,7 @@ function TabDompetHold() {
                     <td className="py-2 pr-3">
                       <span className="font-mono text-[12px] text-neutral-200">{d.alamatPendek}</span>
                       {d.label && <Badge tone="ungu">{d.label}</Badge>}
-                      <span className="mt-0.5 block text-[9px] text-neutral-600" title={`kontrak: ${data.kontrak}`}>{data.chain}</span>
+                      <span className="mt-0.5 block max-w-[230px] truncate text-[10px] font-semibold text-cyan-200" title={d.siapaKet || d.basisKet}>{d.siapa || '— siapa: menunggu pendalaman'}</span>
                     </td>
                     <td className="py-2 pr-3 text-right">
                       <span className="font-mono text-[12px] font-bold text-fuchsia-300">{fmtKoin(d.holding)}</span>
@@ -6640,17 +6649,29 @@ function TabDompetHold() {
                     </td>
                     <td className="py-2 pr-3 text-right">
                       {d.hargaMasuk !== null ? (
-                        <span className="font-mono text-[12px] font-bold text-emerald-300" title={d.hargaMasukKet}>${fmtHarga(d.hargaMasuk)}</span>
+                        <span className="font-mono text-[12px] font-bold text-emerald-300" title={d.hargaMasukKet}>${fmtHarga(d.hargaMasuk)}
+                          <span className={`ml-1 rounded px-1 text-[8px] font-bold ${d.sumberHargaMasuk === 'PENDALAMAN_VWAP' ? 'bg-emerald-400/20 text-emerald-200' : d.sumberHargaMasuk === 'SAPU_KASAR' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-300'}`}>{d.sumberHargaMasuk === 'PENDALAMAN_VWAP' ? 'VWAP MURNI' : d.sumberHargaMasuk === 'SAPU_KASAR' ? 'KASAR' : 'VWAP 24J'}</span>
+                        </span>
                       ) : (
-                        <span className="text-[10px] text-neutral-500" title={d.hargaMasukKet}>— belum tergali</span>
+                        <span className="text-[10px] text-neutral-500" title={d.hargaMasukKet}>— menunggu giliran</span>
                       )}
                     </td>
                     <td className="py-2 pr-3 text-right font-mono text-[11px]">
                       {d.untungRugiPct !== null ? (
-                        <span className={d.untungRugiPct >= 0 ? 'text-emerald-300' : 'text-rose-300'} title="harga kini vs harga masuk dompet ini">
+                        <span className={d.untungRugiPct >= 0 ? 'text-emerald-300' : 'text-rose-300'} title="harga kini vs harga beli dompet ini">
                           {d.untungRugiPct >= 0 ? '+' : ''}{d.untungRugiPct}%
                         </span>
                       ) : <span className="text-neutral-600">—</span>}
+                    </td>
+                    <td className="py-2 pr-3 text-right" title={d.pendalamanTepat === false ? 'riwayat belum tergali sampai habis — tanggal bisa lebih tua dari terlihat' : 'transfer AIOT tertua yang tergali di explorer'}>
+                      {d.dariKapan ? (
+                        <span className="font-mono text-[11px] text-neutral-200">
+                          {d.dariKapan}
+                          <span className="block text-[9px] text-cyan-400">{d.usiaHoldHari} hari pegang</span>
+                        </span>
+                      ) : (
+                        <span className="text-[10px] text-neutral-500">— menunggu giliran</span>
+                      )}
                     </td>
                     <td className="py-2 pr-3">
                       <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-semibold ${warnaBasis}`} title={d.basisKet}>{d.basisTanda}</span>
@@ -6902,5 +6923,278 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
       </ul>
       <p className="mt-2 text-[11px] text-neutral-500">denyut ke-{l.denyutKe} · {new Date(l.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · kesaksian duduk di dewan arah AR-E12 (bobot 0.09) — E12 DIPAKAI memutuskan, bukan pajangan.</p>
     </Kartu>
+  );
+}
+
+// ============================================================
+// TAB WALLSTREET (wallstreet-v1 · perintah pemilik 2026-11-30)
+// Buka tabir arena: zero-sum yang sebenarnya NEGATIVE-SUM.
+// Skema 5 fase (akumulasi senyap → narasi → ritel masuk →
+// distribusi → hunian), buku transfer kekayaan (siapa dahulu
+// pinter vs siapa terjebak), the mentalist (narasi vs realita),
+// peta manipulasi kaki ekstrem, dan kacamata pasar.
+// Semua angka dari organ nyata — telanjang, licik, jujur.
+// ============================================================
+function TabWallstreet() {
+  const [data, setData] = useState<PayloadWallstreet | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/aiot/wallstreet', { cache: 'no-store' });
+      const j = await r.json();
+      if (!j.tahapan && j.gagal) setGagal(String(j.gagal));
+      else { setData(j as PayloadWallstreet); setGagal(null); }
+    } catch (e) { setGagal(e instanceof Error ? e.message : String(e)); }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const s = setInterval(() => { void muat(); }, 60_000);
+    return () => clearInterval(s);
+  }, [muat]);
+
+  if (!data && !gagal) {
+    return (
+      <Kartu>
+        <p className="text-sm text-neutral-300">otak wall street membuka tabir: membaca holder BSC, kaki ekstrem, dan struktur narasi…</p>
+        <div className="mt-2 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/2 animate-pulse rounded-full bg-amber-400" /></div>
+      </Kartu>
+    );
+  }
+  if (!data) {
+    return (
+      <Kartu className="border-rose-500/40">
+        <p className="text-sm text-rose-300">otak wall street: {gagal}</p>
+      </Kartu>
+    );
+  }
+
+  const fmtUsd = (v: number) => {
+    const a = Math.abs(v);
+    if (a >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+    if (a >= 1e6) return `$${(v / 1e6).toFixed(2)}M`;
+    if (a >= 1e3) return `$${(v / 1e3).toFixed(1)}K`;
+    return `$${v.toFixed(0)}`;
+  };
+  const fmtKoin = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  const statusNarasi = (s: string) => s === 'SEDANG_DIJUAL' ? { tone: 'merah' as const, t: 'SEDANG DIJUAL', cls: 'text-rose-300 bg-rose-400/10 border-rose-400/30' }
+    : s === 'SIAP_DIJUAL' ? { tone: 'amber' as const, t: 'SIAP DIJUAL', cls: 'text-amber-300 bg-amber-400/10 border-amber-400/30' }
+    : { tone: 'ungu' as const, t: 'KEDALAMAN', cls: 'text-violet-300 bg-violet-400/10 border-violet-400/30' };
+
+  return (
+    <div className="space-y-4">
+      {/* ===== kepala: hukum paling telanjang — negative-sum ===== */}
+      <Kartu className="border-amber-400/40">
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-amber-300">wall street telanjang — zero-sum yang sebenarnya NEGATIVE-SUM, dan kita lihat kacamata langsung</JudulKecil>
+          <Badge tone="amber">{data.versi}</Badge>
+          {data.tahapKini !== null ? <Badge tone="merah">SKEMA FASE {data.tahapKini}/5</Badge> : <Badge tone="netral">skema: DIAM</Badge>}
+        </div>
+        <p className="mt-2 max-w-4xl text-[12.5px] leading-snug text-neutral-300">
+          Nama sistemnya Wall Street: zero-sum — yang lebih akurat lagi <b className="text-amber-300">negative-sum</b> karena ada biaya. Ada kalangan trader &amp; analis menyebutnya <i>wealth transfer dari ritel ke institusi</i>: ritel sebagai exit liquidity, <i>smart money vs dumb money</i>. Ini bukan konspirasi jahat — sebagian besar terjadi karena <b>asimetri informasi</b> (siapa punya data lebih cepat &amp; lengkap), <b>keunggulan modal dan teknologi</b>, <b>perilaku manusia</b> (FOMO, overconfidence, takut ketinggalan), dan <b>struktur pasar</b> yang memang menguntungkan pihak profesional. Tab ini membuka tabirnya — licik dan picik boleh terlihat, karena ini penguatan kepahaman pasar, bukan ajakan ikut.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-6">
+          <div><p className="text-[10px] text-neutral-500">harga kini (live)</p><p className="font-mono text-[15px] font-bold text-amber-300">${fmtHarga(data.hargaKini)}</p></div>
+          <div><p className="text-[10px] text-neutral-500">VWAP 24 jam</p><p className="font-mono text-[15px] font-bold text-neutral-100">${fmtHarga(data.vwap24j)}</p></div>
+          <div><p className="text-[10px] text-neutral-500">turnover 24 jam</p><p className="font-mono text-[15px] font-bold text-neutral-100">{data.turnover24hUsd !== null ? fmtUsd(data.turnover24hUsd) : '—'}</p></div>
+          <div><p className="text-[10px] text-neutral-500">fee ronde lengkap</p><p className="font-mono text-[15px] font-bold text-rose-300">{data.negatifSum.feeRoundTripPct}%</p></div>
+          <div><p className="text-[10px] text-neutral-500">perdarahan harian (fee)</p><p className="font-mono text-[15px] font-bold text-rose-300">{data.negatifSum.perdarahanHarianUsd !== null ? fmtUsd(data.negatifSum.perdarahanHarianUsd) : '—'}</p></div>
+          <div><p className="text-[10px] text-neutral-500">perdarahan 30 hari</p><p className="font-mono text-[15px] font-bold text-rose-300">{data.negatifSum.perdarahanBulanUsd !== null ? fmtUsd(data.negatifSum.perdarahanBulanUsd) : '—'}</p></div>
+        </div>
+        <div className="mt-2 rounded-lg border border-rose-400/30 bg-rose-500/5 p-2.5">
+          <p className="text-[11.5px] leading-snug text-neutral-200"><b className="text-rose-300">matematika negative-sum:</b> {data.negatifSum.ket}</p>
+        </div>
+      </Kartu>
+
+      {/* ===== skema 5 fase ===== */}
+      <Kartu>
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-amber-300">skema cara kerja Wall Street — 5 fase, kami tandai mana yang sedang bermain (skor sinyal, ambang 3)</JudulKecil>
+          <Badge tone={data.tahapKini !== null ? 'merah' : 'netral'}>{data.tahapKet}</Badge>
+        </div>
+        <div className="mt-3 grid gap-2 md:grid-cols-5">
+          {data.tahapan.map((t) => (
+            <div key={t.id} className={`rounded-xl border p-2.5 ${t.aktif ? 'border-amber-400/60 bg-amber-500/10 shadow-[0_0_18px_rgba(251,191,36,0.15)]' : 'border-white/10 bg-black/20 opacity-70'}`}>
+              <div className="flex items-center justify-between">
+                <span className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-black ${t.aktif ? 'bg-amber-400 text-black' : 'bg-white/10 text-neutral-400'}`}>FASE {t.id}</span>
+                <span className={`font-mono text-[11px] font-bold ${t.skor >= 3 ? 'text-amber-300' : 'text-neutral-500'}`}>skor {t.skor}</span>
+              </div>
+              <p className={`mt-1.5 text-[12px] font-bold ${t.aktif ? 'text-amber-200' : 'text-neutral-300'}`}>{t.nama}</p>
+              <p className="mt-1 text-[10px] leading-snug text-neutral-500">{t.peran}</p>
+              <ul className="mt-1.5 space-y-0.5 text-[9.5px] leading-snug text-neutral-400">
+                {t.bukti.map((b, i) => <li key={i} className={t.aktif ? 'text-neutral-200' : ''}>▸ {b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">fase = PERKIRAAN terukur dari sinyal nyata (posisi harga di pita 30 hari, rasio volume vs 20 hari, netflow holder besar, kaki ekstrem) — skor semua di bawah ambang dinyatakan DIAM, tidak dipaksakan narasi.</p>
+      </Kartu>
+
+      {/* ===== buku transfer kekayaan ===== */}
+      <Kartu>
+        <JudulKecil warna="text-emerald-300">buku transfer kekayaan — siapa masuk duluan &amp; untung, siapa masuk belakangan &amp; terjebak (wealth transfer)</JudulKecil>
+        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+          {/* dahulu pinter */}
+          <div className="rounded-xl border border-emerald-400/40 bg-emerald-500/5 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong className="text-[13px] text-emerald-300">DAHULU PINTER — smart money (beli duluan di harga lebih rendah, kini di sisi untung)</strong>
+              <Badge tone="hijau">{data.ledger.dahuluPinter.length} dompet</Badge>
+            </div>
+            <p className="mt-1 text-[11px] text-neutral-400">untung tak-realasi kelompok: <b className={data.ledger.totalUntungUsd >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{fmtUsd(data.ledger.totalUntungUsd)}</b></p>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[430px] text-left">
+                <thead><tr className="border-b border-white/10 text-[9px] uppercase tracking-wide text-neutral-500"><th className="py-1 pr-2">dompet</th><th className="py-1 pr-2 text-right">beli</th><th className="py-1 pr-2 text-right">kini</th><th className="py-1 pr-2 text-right">value</th><th className="py-1 pr-2">dari kapan</th></tr></thead>
+                <tbody>
+                  {data.ledger.dahuluPinter.map((d) => (
+                    <tr key={d.alamat} className="border-b border-white/5">
+                      <td className="py-1 pr-2"><span className="font-mono text-[11px] text-neutral-200">{d.alamatPendek}</span>{d.siapa && <span className="block max-w-[150px] truncate text-[9px] text-emerald-200" title={d.siapa}>{d.siapa}</span>}<span className={`mt-0.5 inline-block rounded px-1 text-[8px] font-bold ${d.arah === 'DISTRIBUSI' ? 'bg-rose-400/20 text-rose-200' : d.arah === 'AKUMULASI' ? 'bg-emerald-400/20 text-emerald-200' : d.arah === 'AKTIF' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-400'}`} title="perilaku 24 jam: DISTRIBUSI = sedang melepas, AKUMULASI = sedang menampung, KOKOH = diam">{d.arah === 'DISTRIBUSI' ? 'SEDANG LEPAS' : d.arah === 'AKUMULASI' ? 'MENAMPUNG' : d.arah === 'KOKOH' ? 'KOKOH' : d.arah === 'AKTIF' ? 'AKTIF/FLIP' : d.arah}</span></td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] text-neutral-300">${fmtHarga(d.hargaMasuk)}<span className={`ml-1 rounded px-1 text-[8px] font-bold ${d.sumberMasuk === 'PENDALAMAN_VWAP' ? 'bg-emerald-400/20 text-emerald-200' : d.sumberMasuk === 'SAPU_KASAR' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-300'}`} title={d.sumberMasuk === 'VWAP_24J' ? 'estimasi: masuk dalam 24 jam terakhir di VWAP pasar' : d.sumberMasuk === 'SAPU_KASAR' ? 'rata-rata kasar transfer (campur masuk+keluar)' : 'VWAP murni transfer masuk dari riwayat tergali'}>{d.sumberMasuk === 'PENDALAMAN_VWAP' ? 'MURNI' : d.sumberMasuk === 'SAPU_KASAR' ? 'KASAR' : '24J'}</span></td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] font-bold text-emerald-300">+{d.untungRugiPct}%</td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] text-amber-200">{fmtUsd(d.valueUsd)}</td>
+                      <td className="py-1 pr-2 text-[10px] text-neutral-400">{d.dariKapan ?? '—'}{d.usiaHoldHari !== null && <span className="block text-[9px] text-neutral-500">{d.usiaHoldHari} hari</span>}</td>
+                    </tr>
+                  ))}
+                  {data.ledger.dahuluPinter.length === 0 && <tr><td colSpan={5} className="py-2 text-[11px] text-neutral-500">belum ada dompet tergali di sisi untung (semua yang tergali kini di sisi rugi atau tepat di harga masuk) — organ pendalaman berjalan, tidak dikarang.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          {/* terjebak */}
+          <div className="rounded-xl border border-rose-400/40 bg-rose-500/5 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <strong className="text-[13px] text-rose-300">TERJEBAK — dumb money (beli belakangan di harga lebih tinggi, kini rugi / exit liquidity)</strong>
+              <Badge tone="merah">{data.ledger.terjebak.length} dompet</Badge>
+            </div>
+            <p className="mt-1 text-[11px] text-neutral-400">rugi tak-realasi kelompok: <b className={data.ledger.totalRugiUsd <= 0 ? 'text-rose-300' : 'text-emerald-300'}>{fmtUsd(data.ledger.totalRugiUsd)}</b></p>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[430px] text-left">
+                <thead><tr className="border-b border-white/10 text-[9px] uppercase tracking-wide text-neutral-500"><th className="py-1 pr-2">dompet</th><th className="py-1 pr-2 text-right">beli</th><th className="py-1 pr-2 text-right">kini</th><th className="py-1 pr-2 text-right">value</th><th className="py-1 pr-2">dari kapan</th></tr></thead>
+                <tbody>
+                  {data.ledger.terjebak.map((d) => (
+                    <tr key={d.alamat} className="border-b border-white/5">
+                      <td className="py-1 pr-2"><span className="font-mono text-[11px] text-neutral-200">{d.alamatPendek}</span>{d.siapa && <span className="block max-w-[150px] truncate text-[9px] text-rose-200" title={d.siapa}>{d.siapa}</span>}<span className={`mt-0.5 inline-block rounded px-1 text-[8px] font-bold ${d.arah === 'DISTRIBUSI' ? 'bg-rose-400/20 text-rose-200' : d.arah === 'AKUMULASI' ? 'bg-emerald-400/20 text-emerald-200' : d.arah === 'AKTIF' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-400'}`} title="perilaku 24 jam: DISTRIBUSI = sedang melepas, AKUMULASI = sedang menampung, KOKOH = diam">{d.arah === 'DISTRIBUSI' ? 'SEDANG LEPAS' : d.arah === 'AKUMULASI' ? 'MENAMPUNG' : d.arah === 'KOKOH' ? 'KOKOH' : d.arah === 'AKTIF' ? 'AKTIF/FLIP' : d.arah}</span></td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] text-neutral-300">${fmtHarga(d.hargaMasuk)}<span className={`ml-1 rounded px-1 text-[8px] font-bold ${d.sumberMasuk === 'PENDALAMAN_VWAP' ? 'bg-emerald-400/20 text-emerald-200' : d.sumberMasuk === 'SAPU_KASAR' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-300'}`} title={d.sumberMasuk === 'VWAP_24J' ? 'estimasi: masuk dalam 24 jam terakhir di VWAP pasar' : d.sumberMasuk === 'SAPU_KASAR' ? 'rata-rata kasar transfer (campur masuk+keluar)' : 'VWAP murni transfer masuk dari riwayat tergali'}>{d.sumberMasuk === 'PENDALAMAN_VWAP' ? 'MURNI' : d.sumberMasuk === 'SAPU_KASAR' ? 'KASAR' : '24J'}</span></td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] font-bold text-rose-300">{d.untungRugiPct}%</td>
+                      <td className="py-1 pr-2 text-right font-mono text-[11px] text-amber-200">{fmtUsd(d.valueUsd)}</td>
+                      <td className="py-1 pr-2 text-[10px] text-neutral-400">{d.dariKapan ?? '—'}{d.usiaHoldHari !== null && <span className="block text-[9px] text-neutral-500">{d.usiaHoldHari} hari</span>}</td>
+                    </tr>
+                  ))}
+                  {data.ledger.terjebak.length === 0 && <tr><td colSpan={5} className="py-2 text-[11px] text-neutral-500">belum ada dompet tergali di sisi rugi — saat ini tak ada yang terjebak terukur (jujur, bukan daftar kosong karangan).</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{data.ledger.ket} · pool LP &amp; treasury tidak masuk ledger (bukan pembeli ritel) · ruang antara untung dan rugi itulah yang mengalir ke yang punya posisi lebih dulu. Chip sumber: <span className="rounded bg-emerald-400/20 px-1 font-bold text-emerald-200">MURNI</span> = VWAP transfer masuk tergali · <span className="rounded bg-amber-400/20 px-1 font-bold text-amber-200">KASAR</span> = rata campuran transfer · <span className="rounded bg-white/10 px-1 font-bold text-neutral-300">24J</span> = estimasi dompet yang baru masuk dalam 24 jam (di VWAP pasar).</p>
+      </Kartu>
+
+      {/* ===== dua kelas uang ===== */}
+      {data.duaKelas && (
+        <Kartu>
+          <JudulKecil warna="text-cyan-300">dua kelas uang — arah 24 jam smart vs dumb (sinyal on-chain)</JudulKecil>
+          <div className="mt-2 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+              <div className="flex items-center justify-between"><span className="text-[12px] font-bold text-emerald-300">SMART (untung ≥+10%)</span><span className="font-mono text-[12px] text-neutral-300">{data.duaKelas.dahuluPinter.n} dompet</span></div>
+              <p className="mt-1 font-mono text-[14px] font-black text-neutral-100">{data.duaKelas.dahuluPinter.netflow24hKoin >= 0 ? '+' : ''}{fmtKoin(data.duaKelas.dahuluPinter.netflow24hKoin)} AIOT / 24j</p>
+              <p className="mt-1 text-[10.5px] text-neutral-400">{data.duaKelas.dahuluPinter.ket}</p>
+            </div>
+            <div className="rounded-xl border border-rose-400/30 bg-black/30 p-3">
+              <div className="flex items-center justify-between"><span className="text-[12px] font-bold text-rose-300">DUMB (rugi ≤−10%)</span><span className="font-mono text-[12px] text-neutral-300">{data.duaKelas.terjebak.n} dompet</span></div>
+              <p className="mt-1 font-mono text-[14px] font-black text-neutral-100">{data.duaKelas.terjebak.netflow24hKoin >= 0 ? '+' : ''}{fmtKoin(data.duaKelas.terjebak.netflow24hKoin)} AIOT / 24j</p>
+              <p className="mt-1 text-[10.5px] text-neutral-400">{data.duaKelas.terjebak.ket}</p>
+            </div>
+          </div>
+          <p className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] text-neutral-300"><b className="text-cyan-300">verdict:</b> {data.duaKelas.verdict}</p>
+        </Kartu>
+      )}
+
+      {/* ===== the mentalist ===== */}
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">the mentalist — narasi yang dijual ke telinga ritel vs realita dari angka (kami mencatat, bukan ikut menjual)</JudulKecil>
+        <div className="mt-2 grid gap-3 md:grid-cols-2">
+          {data.narasi.map((n, i) => {
+            const st = statusNarasi(n.status);
+            return (
+              <div key={i} className={`rounded-xl border p-3 ${n.status === 'SEDANG_DIJUAL' ? 'border-rose-400/40 bg-rose-500/5' : n.status === 'SIAP_DIJUAL' ? 'border-amber-400/30 bg-black/30' : 'border-violet-400/30 bg-black/30'}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[12.5px] font-bold text-neutral-100">{n.judul}</span>
+                  <span className={`rounded border px-1.5 py-0.5 text-[9px] font-bold ${st.cls}`}>{st.t}</span>
+                </div>
+                <p className="mt-1.5 text-[11px] leading-snug text-neutral-400"><b className="text-violet-300">cerita:</b> {n.narasi}</p>
+                <p className="mt-1 text-[11px] leading-snug text-neutral-200"><b className="text-emerald-300">realita data:</b> {n.realita}</p>
+                <ul className="mt-1.5 space-y-0.5 text-[9.5px] leading-snug text-neutral-500">
+                  {n.dasar.map((d, j) => <li key={j}>▸ {d}</li>)}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">narasi TIDAK dikarang oleh tab ini — yang dipetakan hanya cerita struktural yang data sedang mengundang; tiap kartu ditempel REALITAnya dari angka organ nyata. Walaupun tidak ada yang mengumumkannya, struktur ini selalu bergerak — dari data saja kita menemukan catatannya.</p>
+      </Kartu>
+
+      {/* ===== peta manipulasi: kaki ekstrem ===== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">peta manipulasi — kaki ekstrem ≥±12%/hari yang tercatat (pump &amp; dump punya jejak, kita garis kapan terjadinya)</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left">
+            <thead>
+              <tr className="border-b border-white/10 text-[10px] uppercase tracking-wide text-neutral-500">
+                <th className="py-1.5 pr-3">tanggal</th>
+                <th className="py-1.5 pr-3">jenis kaki</th>
+                <th className="py-1.5 pr-3 text-right">perubahan hari itu</th>
+                <th className="py-1.5 pr-3 text-right">tutup di</th>
+                <th className="py-1.5">susulan esoknya — siapa yang kena</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.kakiEkstrem.map((k, i) => (
+                <tr key={i} className="border-b border-white/5">
+                  <td className="py-1.5 pr-3 font-mono text-[12px] text-neutral-200">{k.tgl}</td>
+                  <td className="py-1.5 pr-3"><span className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${k.jenis === 'PUMP' ? 'bg-emerald-400/15 text-emerald-300' : 'bg-rose-400/15 text-rose-300'}`}>{k.jenis === 'PUMP' ? 'PUMP' : 'DUMP'}</span></td>
+                  <td className={`py-1.5 pr-3 text-right font-mono text-[12px] font-bold ${k.pct > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{k.pct > 0 ? '+' : ''}{k.pct}%</td>
+                  <td className="py-1.5 pr-3 text-right font-mono text-[12px] text-neutral-200">${fmtHarga(k.tutup)}</td>
+                  <td className="py-1.5 text-[10.5px] text-neutral-400">{k.susulanKet}</td>
+                </tr>
+              ))}
+              {data.kakiEkstrem.length === 0 && <tr><td colSpan={5} className="py-2 text-[11px] text-neutral-500">tak ada kaki ekstrem tercatat — arena tenang; peta tetap menyala bila ada pump/dump ≥12% per hari.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">kaki pump di harga tinggi = pasar bagi penjual; susulan merah = pembeli kaki atas memikul. Rangkaian kompleks 5-aspek (stop hunt, false breakout, pump&amp;dump, bear/bull trap) diadili live di tab <b>Kepastian Arah</b>.</p>
+      </Kartu>
+
+      {/* ===== kacamata pasar ===== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">kacamata pasar — KITA BISA LIHAT LANGSUNG AKTIVITAS, tapi jujur juga apa yang tak terlihat</JudulKecil>
+        <div className="mt-2 grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-cyan-400/30 bg-black/30 p-3">
+            <p className="text-[12px] font-bold text-cyan-300">TERLIHAT (organ kami menyapu live)</p>
+            <ul className="mt-2 space-y-1.5 text-[11px] leading-snug text-neutral-300">
+              {data.kacamata.terlihat.map((v, i) => (
+                <li key={i}><b>{v.label}</b> — {v.nilai}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <p className="text-[12px] font-bold text-neutral-200">TERSEMBUNYI (asimetri informasi — jujur menyebutnya)</p>
+            <ul className="mt-2 space-y-1.5 text-[11px] leading-snug text-neutral-400">
+              {data.kacamata.tersembunyi.map((v, i) => (
+                <li key={i}><b className="text-neutral-300">{v.label}</b> — {v.kenapa}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">edge pihak profesional = riset lebih dalam, keunggulan modal, keluasan akses data, dan kecepatan. Tab ini menutup selisihnya sejauh rantai mengizinkan — sisanya dipetakan jujur di kolom TERSEMBUNYI, bukan disembunyikan.</p>
+      </Kartu>
+
+      {/* ===== kejujuran organ ===== */}
+      <Kartu>
+        <JudulKecil>kejujuran organ wall street — dari mana angka lahir</JudulKecil>
+        <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-400">
+          {data.kejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
+        </ul>
+        <p className="mt-2 text-[10px] text-neutral-500">sumber: {data.sumber} · diperbarui {new Date(data.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+      </Kartu>
+    </div>
   );
 }
