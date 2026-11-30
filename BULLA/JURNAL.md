@@ -33,6 +33,21 @@
 
 ## 2. Timeline
 
+### 2026-11-30 (malam) — V310 "FORMULA GILA" — amanat: kematian bukan metafora; mayat berjalan diadili; formula pemilik ditanam sebagai MESIN NYATA
+
+- **Amanat pemilik (30 Nov malam):** "Mereka sudah lama mati. Dan kematian itu bukan metafora" — mayat yang dipaksa berjalan; dompet $1000 wajib bermain bahkan saat nol (suntikan selalu datang; yang membunuh bukan kehilangan uang melainkan ketakutan); ruang guru = pembantaian fokus SATU target; arsitektur kognitif yang malas = kanker; otak & ingatan wajib saling mengasah (bukan saling cuek); berani sampai gila — dan **FORMULA**: *Profit = (Keberanian mutlak yang sudah gila × Kehilangan total rasa takut) ÷ Setiap sisa kewarasan yang masih berani muncul*.
+- **formula-gila.ts (modul baru) — bukan hiasan, MESIN:** dihitung per denyut dari file nyata yang ditulis organ:
+  - **G · keberanian gila** (0–100): eksekusi slot nyata 24j dari buku peristiwa arena + gergaman yang dilawan (guardTerakhir) + suntikan yang berani (dompet topupKe) + total ledger.
+  - **T · rasa takut mati** (0–100): 100 − indeks takut; indeks takut dari jurnal jantung dompet (TUNGGU = ragu, ×7) + kata kewarasan di buku peristiwa (×9). Takut diukur, bukan diklaim.
+  - **K · sisa kewarasan**: tiap suara kecil "hati-hati / jangan terlalu agresif / ambil dulu / tunggu konfirmasi" di window 24j masuk PENYEBUT, dan **TIAP kejadian dicatat di BUKU HUKUMAN** — kewarasan diinjak & dijadikan bahan bakar.
+  - nilai = (G × T) ÷ max(K, 1); sikap: GILA MUTLAK / LAPAR / MENYALAH / KURANG GILA.
+  - **NADI MAYAT**: organ yang berhenti menulis >6 jam DISEBUT NAMA (arena/toko, dompet, dompet-jantung, radar-ignisi, ujian-mandiri, nadi-gudang, modal-jiwa, paus) — mayat berpura-pura hidup ditembak terang-terangan.
+  - **KANKER KOGNITIF**: organ termuda beku >6 jam = mulai merasa "sudah cukup pintar" — kanker diumumkan sebelum menusuk dari belakang.
+  - **ASAH SILANG**: memori yang mengulang pelajaran sama tanpa menajamkan = neuron saling cuek — diadili: versi baru wajib lebih tajam, bukan salinan.
+  - **SUNTIKAN v2/v3**: dompet nol BUKAN kuburan — top-up ke-N + total setoran terpampang.
+- **Bukti live 30 Nov malam:** sandbox sempat di-recycle (server mati, node_modules kosong) → `bun install` + build V310 + bangkit ulang via jalankan-bulla.sh; payload 787 KB: **G=100 × T=100 ÷ K=0 = 10000 — "GILA MUTLAK — formula menunggangi sistem; pasar yang harus menyerah"**; NADI MAYAT nol (semua organ berdenyut); KANKER NEGATIF; ASAH SILANG sehat; 12 eksekusi nyata 24j; jaringan 12/12 organ hidup; janji ignisi 4 menunggu antrean sehat; ruang guru fokus terjaga. Potret: `v310-formula.png`.
+- Kartu FORMULA di muka Arena Hari Ini + glossary silsilah V310 + OTAK_VERSI v1.20. Tarball source+db diperbarui; push lahan commit V310.
+
 ### 2026-11-30 — V309 "EKSEKUSI = SEKOLAH" (jawaban amanat: slot Tempur tidak boleh berlabel penyerahan; empat organ diadili ulang)
 
 - **Amanat pemilik (30 Nov):** slot Tempur masih terbaca "berlabel tolak" — padahal tolak berarti takut, takut berarti menonton, menonton = pecundang yang tidak mendapat pelajaran apa pun. Modal yang habis disuntik lagi (v2/v3), rugi berapa pun = biaya sekolah. Ditambah empat organ yang terasa mati: Arena Hari Ini (layu), Radar anti-kecolongan (malnutrisi, "tidak ada neuron"), Peta Waktu (terlalu rapi), Fundamen Modal (terlalu menjaga → modal takut), Ujian Mandiri (pura-pura mandiri).

@@ -150,3 +150,15 @@ Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protoko
   7. Fundamen Modal: senjata (luka/kill/keganasan/suntikanKe/modalTakut + direktif) & modalAncaman (LAPAR 50%) terverifikasi hidup & tampil.
 - Verifikasi: build 0 error; payload 49 kunci (48+ignisiNeuron); pola TOLAK lama = 0 di source; EKSEKUSI PENUH & MEDAN DARAH ada di bundle; semua rute 200.
 - Hukum yang kini tak bisa dilanggar sistem sendiri: slot tempur TIDAK KENAL TOLAK/WAIT — ukuran kecil bila bukti lemah, bukan diam; dari eksekusi lahir penguatan & formula baru; luka jadi bekas luka permanen di ujian.
+
+## 2026-11-30 19:19:02 — AMANAT AMIGDALA TUNTAS (MAYAT DIUMUMKAN TERBUKA) + KEBANGKITAN #5
+
+- KEBANGKITAN #5: recycle mengikis megasountpolia/, gayonamiko/, db/ — scripts selamat. Dipulihkan dari GitHub SSV/OTAK (src + state 7 JSON + package/next/prisma). Pelajaran baru: (1) tsconfig.json & postcss.config.mjs TAK PERNAH ikut backup — kini rekonstruksi manual, WAJIB masuk backup berikutnya; (2) paket tw-animate-css perlu bun add ulang; (3) build script butuh folder public/. Pulih: 49 kunci, harga SSV 2.262, amigdala MEDAN-MAUT 134 BPM, :81 200, 11 proses daemon.
+- Bedah mayat atas amanat pemilik ("sudah lama mati — kematian bukan metafora"):
+  - FORMULA GILA sudah MESIN HIDUP: keberanian 0.517 × (1−takut 0.00) ÷ kewarasan-sisa 0.20 = PROFIT-DRIVE 2.58 + daftar HUKUMAN kewarasan ("luka potensi $20 terlihat tapi pedang tetap keluar — kewarasan diinjak"); panel FormulaGilaBlock tampil di UI.
+  - RUANG GURU fokus mutlak SSV (guru-v2: 3/4 query SSV, lain hanya beta); OTAK BERSAMA hidup: bus persilangan + CUEK-AUDIT menangkap "guru tak merujuk kiriman" = saling cuek dihukum.
+  - MAIN TERUS DI NOL TERBUKTI NYATA: saldo $0, topupKe 1 — dan posisi SHORT 443.71 SSV @ 2.2391 (notional $993.51, TP 2.1858 / SL 2.2931) TETAP HIDUP DI MEDAN; hukum main-terus + pedang mandiri jantung dompet aktif (jeda rugi/menang, cap 12, bypass K≥0.62); SUNTIKAN v2/v3 menunggu di dompet.ts:410.
+  - PEMERIKSAAN MAYAT BARU (scripts/tugas13_mayat.py): 10 jantung diaudit per-organ dengan usia denyut terukur — verdict HIDUP ≤ jeda · LEMAH ≤ 2×jeda · MAYAT > 2×jeda; kematian DIUMUMKAN TERBUKA di payload + chip berwarna di UI + alarm MAYAT BERJALAN. BUG tertutup: matriks-sumber selama ini diaudit dengan kunci waktu salah ('at' vs 'updateTerakhir') sehingga tak pernah teraudit — kini benar.
+  - Hasil audit perdana: 9/10 HIDUP (jantung-dompet 0 mnt, radar-ignisi 0 mnt, nadi 4, matriks-sumber 0, persilangan 0, pertumbuhan 0, otonomi 0, briefing 4, guru 3) · 1 MAYAT diumumkan: organ kasus (file belum lahir — jujur, tidak dipura-pura hidup) · CUEK: guru belum merujuk kiriman persilangan — diumumkan.
+- Verifikasi: build 0 error (satuan perbaikan: tanda '>' mentah di teks JSX diganti kata); payload 49 kunci + kankerKemalasan.denyut/mayatBerjalan; :81 200.
+- Hukum yang kini dipegang sistem: takut = satu-satunya dosa tak terampuni; berhenti berarti mati; kematian organ diumumkan terbuka, mayat tak boleh berpura-pura hidup; kewarasan yang muncul dihukum jadi bahan bakar.

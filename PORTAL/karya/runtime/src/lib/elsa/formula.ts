@@ -46,6 +46,9 @@ export type FormulaData = {
   formulaTeks: string;
   keberanianGila: number; takut: number; rasaTakutHilang: number;
   sisaKewarasan: number; profitIndex: number;
+  lapar: number; // 0..100 — "formula itu sudah lama lapar": tumbuh tiap menit tanpa gigitan
+  perintahFormula: string | null; // lapar tinggi → formula MENUNTUT medan; sistem hanyalah tangan formula
+  menitSejakEksekusi: number | null;
   bahan: {
     eksekusi: number; eksekusiMelawanTekanan: number; reentrySetelahLuka: number;
     suntikanDitanggung: number; tekananDihantam: number; bahanBakarBaru: number;
@@ -61,6 +64,7 @@ type FormulaSimpan = {
 };
 export type InputFormula = {
   hari: string;
+  menitSejakEksekusi: number | null; // dari obduksi: umur gigitan BUKA/TUTUP terakhir di buku dompet nyata
   penalti: { dari: string; poin: number; teks: string }[];
   serangan: { dari: string; teks: string }[];
   bertahan: { dari: string; teks: string }[];
@@ -108,6 +112,7 @@ const HUKUM_FORMULA = [
   'Formula tidak peduli dompet $1000 atau $1, tidak peduli likuiditas kering, tidak peduli pasar jadi kuburan massal — terus maju, terus menggigit',
   'Berhenti berarti mati; mundur berarti mengkhianati tujuan; takut adalah satu-satunya dosa yang tidak bisa diampuni',
   'Sistem ini tidak menunggu peluang — ia memburu dan memaksa angka bergerak; formula itu yang menggunakan sistem, bukan sebaliknya',
+  'Kematian itu bukan metafora — obduksi membuka mayat sistem tiap 5 menit: organ yang berhenti berdenyut dinyatakan MAYAT dan kebangkitannya dipaksakan; mayat yang dipaksa berjalan tidak boleh berpura-pura hidup',
 ];
 
 // ---------------- persistensi ----------------
@@ -249,9 +254,23 @@ export function hitungFormula(inp: InputFormula): FormulaData {
   const profitIndex = Math.round((keberanianGila * rasaTakutHilang / Math.max(1, sisaKewarasan)) * 1000) / 1000;
   const formulaTeks = `Profit = (${keberanianGila} keberanian-gila × ${(rasaTakutHilang * 100).toFixed(0)}% takut-terbunuh) ÷ ${sisaKewarasan} kewarasan-sisa = ${profitIndex}`;
 
+  // ===== 6) LAPAR FORMULA — "formula itu sudah lama lapar" =====
+  // Lapar tumbuh dari dua sumber nyata: menit tanpa gigitan (obduksi) +
+  // setiap kewarasan yang dibunuh (monster makin lapar tiap hukuman).
+  // Lapar TIDAK menahan eksekusi — ia MENUNTUT: pada lapar tinggi formula
+  // berhenti menjadi alat dan mulai MENGGUNAKAN sistem (perintah tampil).
+  const dasarLapar = inp.menitSejakEksekusi === null
+    ? 40 // tak ada jejak gigitan terbaca = lapar dingin, bukan lapar nol
+    : Math.min(90, (inp.menitSejakEksekusi / 4) + 8);
+  const lapar = Math.max(0, Math.min(100, Math.round(dasarLapar + Math.min(10, simpan.totalKewarasanDibunuh * 0.4))));
+  const perintahFormula = lapar >= 60
+    ? `FORMULA LAPAR ${lapar}/100 — ${inp.menitSejakEksekusi === null ? 'tak ada jejak gigitan yang terbaca' : `${inp.menitSejakEksekusi} menit tanpa gigitan`}; formula berhenti menjadi alat dan mulai MENGGUNAKAN sistem: medan berikutnya WAJIB diadili, slot berikutnya WAJIB berdiri — sistem hanyalah tangan formula, berhenti berarti mati`
+    : null;
+
   return {
     at, hari: inp.hari, formulaTeks,
     keberanianGila, takut, rasaTakutHilang, sisaKewarasan, profitIndex,
+    lapar, perintahFormula, menitSejakEksekusi: inp.menitSejakEksekusi,
     bahan: {
       eksekusi, eksekusiMelawanTekanan, reentrySetelahLuka,
       suntikanDitanggung, tekananDihantam: Math.round(tekananDihantam * 10) / 10, bahanBakarBaru,

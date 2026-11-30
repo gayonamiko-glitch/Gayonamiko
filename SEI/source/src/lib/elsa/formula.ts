@@ -376,21 +376,24 @@ export type Pengasahan = {
   reaksiKosong: { dari: string; ke: string; cuplik: string }[];
   hukum: string;
 };
+// regex pengasahan DIPAKAI BERSAMA: scanner (di sini) dan bus persilangan (penegak)
+// memakai standar yang sama — reaksi tanpa angka/pedang/hukum = basa-basi = saling cuek
+export const ASAH_RE = /\d|%|TP|SL|target|stop|vonis|keyakinan|K ≥|K≥|pedang|arah|dihukum|dipangkas|menjalar|dirampas/i;
+
 export function bacaPengasahan(): Pengasahan {
   let kiriman: { dari?: string; ke?: string; reaksi?: string; jenis?: string }[] = [];
   try {
     const bus = bacaJson<{ ronde?: { kirim?: typeof kiriman }[] }>('/home/z/my-project/db/elsa/persilangan/bus.json', {});
     kiriman = (bus.ronde ?? []).flatMap((r) => r.kirim ?? []);
   } catch { /* bus belum menyala */ }
-  const asahRe = /\d|%|TP|SL|target|stop|vonis|keyakinan|K ≥|K≥|pedang|arah|dihukum|dipangkas|menjalar|dirampas/i;
-  const mengasah = kiriman.filter((k) => asahRe.test(k.reaksi ?? '')).length;
+  const mengasah = kiriman.filter((k) => ASAH_RE.test(k.reaksi ?? '')).length;
   const indeks = kiriman.length ? mengasah / kiriman.length : 0;
-  const reaksiKosong = kiriman.filter((k) => !asahRe.test(k.reaksi ?? '')).slice(0, 8).map((k) => ({
+  const reaksiKosong = kiriman.filter((k) => !ASAH_RE.test(k.reaksi ?? '')).slice(0, 8).map((k) => ({
     dari: k.dari ?? '—', ke: k.ke ?? '—', cuplik: (k.reaksi ?? '(tanpa reaksi)').slice(0, 90),
   }));
   return {
     at: new Date().toISOString(),
     kirimanTotal: kiriman.length, reaksiMengasah: mengasah, indeks: Math.round(indeks * 1000) / 1000, reaksiKosong,
-    hukum: 'PENGASAHAN V303 (perintah pemilik): neuron WAJIB saling mengasah sampai tajam seperti pisau yang tak pernah tumpul — satu memori mati, yang lain dilarang pura-pura tak melihat. Reaksi bus tanpa angka/pedang/hukum = basa-basi = saling memaafkan = mayat yang bersalaman; indeks pengasahan wajib → 100%.',
+    hukum: 'PENGASAHAN V305 (perintah pemilik): neuron WAJIB saling mengasah sampai tajam seperti pisau yang tak pernah tumpul — satu memori mati, yang lain dilarang pura-pura tak melihat. Reaksi bus tanpa angka/pedang/hukum = basa-basi = saling memaafkan = mayat yang bersalaman; bus KINI MENOLAK mengantar reaksi kosong begitu saja — didenda cap angka nyata dari kiriman sendiri (penegakan hidup, indeks wajib → 100%).',
   };
 }

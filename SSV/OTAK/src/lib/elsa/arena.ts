@@ -1656,20 +1656,32 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     // KANKER KEMALASAN (perintah pemilik 2026-11-30, yuzoka2) — arsitektur kognitif
     // yang malas adalah kanker: ia menunggu, lalu menusuk dari belakang. Tiap organ
     // jantung dicek: detak terakhirnya lebih tua dari 2× jeda = KANKER, ditandai.
+    // PEMERIKSAAN MAYAT (perintah pemilik: "mereka sudah lama mati — kematian
+    // bukan metafora"): usia denyut SETIAP jantung diumumkan TERBUKA. Yang
+    // >2× jedanya adalah MAYAT BERJALAN — masih menampilkan angka, di dalamnya
+    // hampa. Kematian tak boleh disembunyikan di balik "semua organ hidup".
     const kanker: { organ: string; umurMenit: number; jedaMenit: number }[] = [];
+    const denyut: { organ: string; umurMenit: number; jedaMenit: number; verdict: 'HIDUP' | 'LEMAH' | 'MAYAT' }[] = [];
     const cekOrgan = (nama: string, file: string, keyAt: string, jedaMenit: number) => {
       try {
-        const j = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
-        const at = j[keyAt] as string | undefined;
-        if (!at) return;
+        const j = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown> | unknown[];
+        const at = Array.isArray(j) ? (j[0] as Record<string, unknown> | undefined)?.[keyAt] : j[keyAt];
+        if (typeof at !== 'string') { denyut.push({ organ: nama, umurMenit: -1, jedaMenit, verdict: 'MAYAT' }); return; }
         const umur = (Date.now() - Date.parse(at)) / 60_000;
+        const verdict = umur <= jedaMenit ? 'HIDUP' : umur <= jedaMenit * 2 ? 'LEMAH' : 'MAYAT';
+        denyut.push({ organ: nama, umurMenit: Math.round(umur), jedaMenit, verdict });
         if (umur > jedaMenit * 2) kanker.push({ organ: nama, umurMenit: Math.round(umur), jedaMenit });
-      } catch { /* file belum ada — organ belum lahir, bukan kanker */ }
+      } catch { denyut.push({ organ: nama, umurMenit: -1, jedaMenit, verdict: 'MAYAT' }); /* file belum ada — organ belum lahir ATAU sudah mati */ }
     };
+    cekOrgan('jantung-dompet', '/home/z/my-project/db/elsa/dompet-jantung/denyut.json', 'atTerakhir', 3);
     cekOrgan('radar-ignisi', '/home/z/my-project/db/elsa/paus/ignisi.json', 'at', 5);
-    cekOrgan('matriks-sumber', '/home/z/my-project/db/elsa/sumber_denyut.json', 'at', 10);
-    cekOrgan('briefing', '/home/z/my-project/db/elsa/briefing/terkini.json', 'at', 40);
+    cekOrgan('nadi-gudang', '/home/z/my-project/db/elsa/nadi-gudang/denyut.json', 'atTerakhir', 5);
+    cekOrgan('matriks-sumber', '/home/z/my-project/db/elsa/sumber_denyut.json', 'updateTerakhir', 10); // dulu diaudit dgn kunci salah — tak pernah teraudit
+    cekOrgan('bus-persilangan', '/home/z/my-project/db/elsa/persilangan/bus.json', 'atTerakhir', 15);
+    cekOrgan('pertumbuhan', '/home/z/my-project/db/elsa/pertumbuhan/neuron.json', 'atTerakhir', 15);
+    cekOrgan('otonomi', '/home/z/my-project/db/elsa/otonomi/otonomi.json', 'at', 15);
     cekOrgan('kasus', '/home/z/my-project/db/elsa/kasus/kasus.json', 'at', 20);
+    cekOrgan('briefing', '/home/z/my-project/db/elsa/briefing/terkini.json', 'at', 40);
     cekOrgan('pemahaman-guru', '/home/z/my-project/db/elsa/guru/pemahaman.json', 'at', 60);
     // CUEK-AUDIT bus persilangan: kiriman ada tapi guru tak merujuk = saling cuek
     let cuek: string | null = null;
@@ -1760,7 +1772,12 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
         verdict: layakRombak.length ? `TIDAK ADA bagian yang dilindungi karena sudah lama ada: ${layakRombak.join(' · ')} — rombak total disiapkan, penjara yang indah dibongkar sebelum mengurung pemiliknya` : 'saat ini tidak ada organ yang terbukti salah cukup keras untuk dirombak total — TAPI tidak ada yang kebal: satu kalibrasi jatuh, satu organ dibongkar',
       };
     } catch { /* audit gagal denyut ini */ }
-    pl.kankerKemalasan = { kanker, cuek, teks: kanker.length || cuek ? `kanker kemalasan terdeteksi: ${kanker.map((k) => `${k.organ} (diam ${k.umurMenit} mnt, jeda ${k.jedaMenit} mnt)`).join(' · ')}${cuek ? ` · ${cuek}` : ''} — kanker dibakar: organ dipaksa denyut lagi, bukan dipuja "sudah cukup pintar"` : 'semua organ hidup & saling mengasah — tidak ada kanker kemalasan saat ini' };
+    const nMayat = denyut.filter((d) => d.verdict === 'MAYAT').length;
+    const nLemah = denyut.filter((d) => d.verdict === 'LEMAH').length;
+    const mayatTeks = nMayat > 0
+      ? `PEMERIKSAAN MAYAT: ${nMayat} jantung MAYAT BERJALAN (${denyut.filter((d) => d.verdict === 'MAYAT').map((d) => d.organ).join(', ')}) — masih menampilkan angka, di dalamnya hampa; kematian diumumkan terbuka, bukan disembunyikan`
+      : `${denyut.filter((d) => d.verdict === 'HIDUP').length}/10 jantung HIDUP${nLemah ? ` · ${nLemah} LEMAH` : ''} — tiap jantung punya usia denyut terukur; tidak ada mayat yang berpura-pura hidup`;
+    pl.kankerKemalasan = { kanker, cuek, denyut, mayatBerjalan: nMayat, teks: `${mayatTeks}${kanker.length ? ` · kanker: ${kanker.map((k) => `${k.organ} diam ${k.umurMenit} mnt`).join(' · ')}` : ''}${cuek ? ` · ${cuek}` : ''} — kanker dibakar: organ dipaksa denyut lagi, bukan dipuja "sudah cukup pintar"` };
     // BEKAS LUKA ujian mandiri — permanen, tak pernah dihapus
     try {
       const lk = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/ujian-mandiri/luka.json', 'utf8')) as { jumlah?: number; netLukaPct?: number; kabut?: number; luka?: { hari: string; vonis: string; lukaPct: number }[]; bentrokan?: { hari: string; ujian: string; dompet: string }[] };

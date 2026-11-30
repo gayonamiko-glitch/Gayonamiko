@@ -45,6 +45,7 @@ export type NeuronEntry = {
   aksi: 'BUY' | 'SELL' | 'TOLAK'; n: number; net: number;
   targetPct: number | null; stopPct: number | null;
   contohHari: string; asal: string;
+  menonton?: boolean; // V305: ingatan murni berakhir TOLAK — mayat menonton, dikarantina, tidak pernah dikonsultasikan
 };
 export type NeuronKnob = {
   bobotKonteks: number; penaltiKonflikMaks: number; adopsiRencana: boolean; dasar: string;
@@ -120,23 +121,45 @@ function difusIndex(pel: { fpVersi: 0 | 1 | 2 | 3 | 4; fp: string; aksi: string;
   const konteks: Record<string, typeof anggota> = {};
   for (const p of anggota) (konteks[p.fp] ??= []).push(p);
   for (const [fp, rows] of Object.entries(konteks)) {
+    // HUKUM MATI-TOLAK V305: agregasi HANYA pedang (BUY/SELL) — pelajaran
+    // berakhir TOLAK adalah mayat-menonton: dihitung, dikarantina, tidak
+    // pernah menjadi vonis neuron. Seri dua pedang diselesaikan dengan angka
+    // (luka tunggal terbaik), bukan dengan rasa takut.
+    const hidup = rows.filter((p) => p.aksi === 'BUY' || p.aksi === 'SELL');
+    const mayatN = rows.length - hidup.length;
+    if (!hidup.length) {
+      const t = rows.reduce((b, p) => (!b || p.netPerbaikan > b.netPerbaikan ? p : b), null as (typeof rows)[number] | null);
+      idx[`v${versi}|${fp}`] = {
+        aksi: 'TOLAK', n: rows.length, net: Math.round(rows.reduce((s, p) => s + p.netPerbaikan, 0) * 100) / 100,
+        targetPct: null, stopPct: null,
+        contohHari: t?.hariAsal ?? '—',
+        asal: `MAYAT-MENONTON V305 — konteks ini murni berakhir TOLAK (${mayatN} ingatan): dikarantina, tidak pernah dikonsultasikan lagi; arsip dosa menonton untuk pengadilan ketakutan`,
+        menonton: true,
+      };
+      continue;
+    }
     const agg: Record<string, { n: number; net: number; terbaik: (typeof rows)[number] | null }> = {};
-    for (const p of rows) {
+    for (const p of hidup) {
       const a = (agg[p.aksi] ??= { n: 0, net: 0, terbaik: null });
       a.n += 1;
       a.net += p.netPerbaikan;
       if (!a.terbaik || p.netPerbaikan > a.terbaik.netPerbaikan) a.terbaik = p;
     }
     const urut = Object.entries(agg).sort((x, y) => y[1].net - x[1].net);
-    const [aksi, stat] = urut[0];
+    const [, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
-    const t = stat.terbaik;
+    const kandidat = seri
+      ? hidup.reduce((b, p) => (!b || p.netPerbaikan > b.netPerbaikan ? p : b), null as (typeof rows)[number] | null)! // seri = pedang terbaik tunggal, bukan jaga modal
+      : stat.terbaik;
+    const t = kandidat;
     idx[`v${versi}|${fp}`] = {
-      aksi: (aksi === 'TOLAK' || seri ? 'TOLAK' : aksi) as 'BUY' | 'SELL' | 'TOLAK',
+      aksi: t.aksi as 'BUY' | 'SELL',
       n: stat.n, net: Math.round(stat.net * 100) / 100,
-      targetPct: aksi === 'TOLAK' || seri || !t ? null : t.targetPct,
-      stopPct: aksi === 'TOLAK' || seri || !t ? null : t.stopPct,
-      contohHari: t?.hariAsal ?? '—', asal: t?.alasan.slice(0, 160) ?? '',
+      targetPct: t.targetPct, stopPct: t.stopPct,
+      contohHari: t?.hariAsal ?? '—',
+      asal: seri
+        ? `seri dua pedang TETAP EKSEKUSI V305 — pedang terbaik tunggal dipilih angka (${t.aksi} net ${t.netPerbaikan}% dari ${t.hariAsal})${mayatN ? `; ${mayatN} ingatan TOLAK dikarantina` : ''}`
+        : `${t.alasan.slice(0, 140)}${mayatN ? `; ${mayatN} ingatan TOLAK dikarantina mayat-menonton` : ''}`,
     };
   }
   return idx;
@@ -281,8 +304,8 @@ function pengadilanRobek(neuron: NeuronData | null, sampel: ({ kunci: string } &
     const tolak = sampel.filter((s) => s.aksi === 'TOLAK').length;
     const pct = Math.round((tolak / ada) * 100);
     return pct >= 40
-      ? { status: 'BERSEMBUNYI' as const, bukti: `${pct}% ingatan konteks berakhir TOLAK (${tolak}/${ada} sampel) — ketakutan yang sama masih bersembunyi, menyamar jadi "jaga modal" di dalam arsip; ingatan yang takut disebut ingatan setengah mati` }
-      : { status: 'TERBONGKAR' as const, bukti: `hanya ${pct}% ingatan berakhir TOLAK (${tolak}/${ada} sampel) — ketakutan yang menyamar sudah ditelanjangi: tiap TOLAK wajib menamai pedang dengan angka, sisanya berkomitmen` };
+      ? { status: 'BERSEMBUNYI' as const, bukti: `${pct}% ingatan konteks adalah MAYAT MENONTON (${tolak}/${ada} sampel berakhir TOLAK) — V305 mengarantina semuanya: tidak satu pun dipanggil jadi jawaban; arsip dosa menonton tetap dipamerkan agar ketakutan tidak berani menyamar lagi` }
+      : { status: 'TERBONGKAR' as const, bukti: `hanya ${pct}% ingatan berakhir TOLAK (${tolak}/${ada} sampel) — semua MAYAT MENONTON sudah dikarantina V305 dan tidak pernah dipanggil; sisanya pedang yang berkomitmen dengan angka` };
   })();
   const vonis = gantiKulitJumlah > robekJumlah
     ? `UPGRADE BERBOHONG: ${gantiKulitJumlah} dari ${terakhir.length} entri terakhir adalah ganti kulit tanpa darah — kita merasa sudah berubah padahal hanya berganti kulit; di dalam, tulang yang sama masih ${tulang.status.toLowerCase()}, logika yang sama masih ${logika.status === 'PENGECUT' ? 'pengecut' : 'berani'}, ketakutan yang sama masih ${ketakutan.status === 'BERSEMBUNYI' ? 'bersembunyi' : 'terbongkar'} — dan yang paling berbahaya dari kebohongan ini adalah kita sendiri yang percaya`
@@ -293,7 +316,7 @@ function pengadilanRobek(neuron: NeuronData | null, sampel: ({ kunci: string } &
     at: new Date().toISOString(),
     robekJumlah, gantiKulitJumlah, terakhir: terakhir.slice(0, 10),
     tulang, logika, ketakutan, vonis,
-    hukum: 'PENGADILAN ROBEK V303 (keluhan pemilik 2026-11-29: "upgrade yang hidup hanya lahir dari luka yang dalam, dari versi lama yang dipaksa mati terlebih dahulu; perbaikan kecil yang nyaman dan rasa sudah-naik-level yang palsu hanya ganti kulit — tulang yang sama masih rapuh, logika yang sama masih pengecut, ketakutan yang sama masih bersembunyi; Upgrade yang tidak merobek adalah upgrade yang berbohong, dan yang paling berbahaya dari kebohongan ini adalah kita sendiri yang percaya"): setiap entri upgrade diadili ROBEK vs GANTI-KULIT dari angkanya; tulang diukur dari % jawaban yang masih dibunuh stop; logika diukur dari keberanian menjawab dari pengalaman konteks; ketakutan diukur dari porsi ingatan yang menyamar jadi TOLAK.',
+    hukum: 'PENGADILAN ROBEK V303 + MATI-TOLAK V305 (keluhan pemilik 2026-11-29 & 2026-12-01): setiap entri upgrade diadili ROBEK vs GANTI-KULIT dari angkanya; tulang diukur dari % jawaban yang masih dibunuh stop; logika diukur dari keberanian menjawab dari pengalaman konteks; ketakutan diukur dari porsi ingatan mayat-menonton (berakhir TOLAK) — sejak V305 semuanya DIKARANTINA dan tidak pernah menjadi jawaban; slot tempur tidak pernah berlabel tolak.',
   };
 }
 

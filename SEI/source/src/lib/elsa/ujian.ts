@@ -121,6 +121,7 @@ export type UjianElsaData = {
   hasil: HasilSoal[];
   pelajaranSampel: Pelajaran[];
   amigdala?: AmigdalaUjian;
+  duelNeuron?: { nDuel: number; otakDibantai: number; pelajaranDibantai: number; ringkas: string; contoh: string[] } | null; // persidangan neuron V305
   jujur: string[];
 };
 
@@ -376,6 +377,19 @@ function simTrades(cs: Cand[], idx: number, arah: 'BUY' | 'SELL', targetPct: num
 // ---------------- pencarian rencana terbaik (untuk menempa pelajaran) ----------------
 const TARGETS = [0.8, 1.2, 1.6, 2.0, 2.2, 2.4, 3.2, 4.5];
 const STOPS = [1.2, 1.6, 2.0, 2.6, 3.5, 5.0];
+// bestPlan searah — pedang terbaik untuk SATU arah (dipakai duel neuron V305:
+// jawaban otak yang ditimpa pelajaran tetap disimulasikan, bukan dibuang)
+function bestPlanArah(cs: Cand[], idx: number, arah: 'BUY' | 'SELL') {
+  let best: { targetPct: number; stopPct: number; netPct: number; via: string } | null = null;
+  for (const t of TARGETS) {
+    for (const s of STOPS) {
+      const r = simTrades(cs, idx, arah, t, s);
+      if (!best || r.netPct > best.netPct + 1e-9) best = { targetPct: t, stopPct: s, netPct: Math.round(r.netPct * 100) / 100, via: r.via };
+    }
+  }
+  return best ?? { targetPct: 0, stopPct: 0, netPct: 0, via: '—' };
+}
+
 function bestPlan(cs: Cand[], idx: number) {
   let best: { arah: 'BUY' | 'SELL'; targetPct: number; stopPct: number; netPct: number; via: string } | null = null;
   for (const arah of ['BUY', 'SELL'] as const) {
@@ -484,25 +498,34 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     // jalur yang sering GAGAL diredam — formula ikut berkembang tiap pasar
     // dipelajari (HUKUM NEURON HIDUP).
     const nr = bacaNeuronUjian();
+    // HUKUM MATI-TOLAK V305 (perintah pemilik 2026-12-01): pelajaran yang
+    // berakhir TOLAK adalah MAYAT MENONTON — dikarantina, tidak pernah dipanggil
+    // jadi jawaban. Hanya pedang (BUY/SELL) yang boleh berbicara.
+    const pedang = anggota.filter((p) => p.aksi === 'BUY' || p.aksi === 'SELL');
+    if (!pedang.length) continue; // konteks mayat-menonton — tingkat berikutnya
+    const mayat = anggota.length - pedang.length;
     const agg: Record<string, { n: number; net: number; terbaik: Pelajaran | null }> = {};
-    for (const p of anggota) {
+    for (const p of pedang) {
       const a = (agg[p.aksi] ??= { n: 0, net: 0, terbaik: null });
       a.n += 1;
       a.net += p.netPerbaikan * bobotSinaps(nr, p.fpVersi, p.aksi);
       if (!a.terbaik || p.netPerbaikan > a.terbaik.netPerbaikan) a.terbaik = p;
     }
     const urut = Object.entries(agg).sort((x, y) => y[1].net - x[1].net);
-    const [aksiPilih, stat] = urut[0];
+    const [, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
-    if (aksiPilih === 'TOLAK' || seri) {
-      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
+    if (seri) {
+      // V305: seri dua arah BUKAN alasan menonton — pedang dengan luka tunggal
+      // paling sedikit menang; angka yang memilih, bukan rasa takut.
+      const kandidat = pedang.reduce((b, p) => (!b || p.netPerbaikan > b.netPerbaikan ? p : b), null as Pelajaran | null)!;
+      return { keputusan: kandidat.aksi as 'BUY' | 'SELL', targetPct: kandidat.targetPct, stopPct: kandidat.stopPct, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) TETAP EKSEKUSI — pedang terbaik tunggal dipilih dengan angka (${kandidat.aksi} net ${kandidat.netPerbaikan}% dari ${kandidat.hariAsal}), bukan jaga modal${mayat ? `; ${mayat} ingatan TOLAK dikarantina sebagai mayat-menonton` : ''}`, nKasus: stat.n, sumber: 'PELAJARAN' };
     }
     const t = stat.terbaik as Pelajaran;
-    const b = bobotSinaps(nr, v, aksiPilih);
+    const b = bobotSinaps(nr, v, t.aksi);
     return {
       keputusan: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, versiNum: v,
-      asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${aksiPilih} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi medan' : ''}; contoh asal ${t.hariAsal}: net ${t.netPerbaikan}%)`,
+      asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${t.aksi} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi medan' : ''}; contoh asal ${t.hariAsal}: net ${t.netPerbaikan}%)`,
       nKasus: stat.n, sumber: 'PELAJARAN',
     };
   }
@@ -512,13 +535,15 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
 function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, gagal: HasilSoal): boolean {
   const k = konteksHari(cs, btcMap, soal);
   const bp = bestPlan(cs, soal.idx);
-  const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : 'TOLAK';
-  const targetPct = bp.anyWin ? bp.targetPct : null;
-  const stopPct = bp.anyWin ? bp.stopPct : null;
+  // V305: jebakan dua sisi pun ditempa sebagai PEDANG YANG DIEKSEKUSI (yang
+  // paling sedikit melukai) — darah dicatat jadi formula, bukan alasan menonton.
+  const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : gagal.keputusan === 'BUY' || gagal.keputusan === 'SELL' ? gagal.keputusan : 'TOLAK';
+  const targetPct = bp.anyWin ? bp.targetPct : aksi === 'TOLAK' ? null : gagal.targetPct;
+  const stopPct = bp.anyWin ? bp.stopPct : aksi === 'TOLAK' ? null : gagal.stopPct;
   // TEMPA di SEMUA tingkat: TIER KASUS (v4 — buku latihan penguasaan riwayat
   // hari soal itu sendiri, sah untuk ujian retrospektif) + TIER KONTEKS
   // (v0..v3 — satu pengalaman hari ini melayani hari LAIN di semua granularitas).
-  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi === 'TOLAK' ? 'dua sisi jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%) → jaga modal' : `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%`}`;
+  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi === 'TOLAK' ? 'dua sisi jebakan total (terbaik ' + bp.arah + ' net ' + bp.netPct + '%) → jaga modal' : bp.anyWin ? `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%` : `${aksi} t${gagal.targetPct}% s${gagal.stopPct}% dieksekusi tengah jebakan dua sisi (net medan terbaik ${bp.netPct}%) — darah dicatat jadi formula, bukan alasan menonton (V305)`}`;
   let baru = 0;
   for (const v of [0, 1, 2, 3, 4] as const) {
     const val = v === 0 ? k.fp.v0 : v === 1 ? k.fp.v1 : v === 2 ? k.fp.v2 : v === 3 ? k.fp.v3 : `KASUS|${soal.hari}`;
@@ -547,17 +572,24 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
   try {
     const k = konteksHari(cs, btcMap, soal);
     const kdp = cariKeputusan(pel, k.fp, soal.hari);
-    let keputusan: 'BUY' | 'SELL' | 'TOLAK';
+    // HUKUM MATI-TOLAK V305: jawaban WAJIB pedang — TOLAK/WAIT sudah tidak
+    // melahirkan di jalur mana pun (pelajaran TOLAK dikarantina, guard diubah
+    // adaptasi tempur, otak selalu berkomitmen).
+    let keputusan: 'BUY' | 'SELL';
     let sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
+    let adaptasi = '';
     let targetPct = k.targetPct;
     let stopPct = k.stopPct;
-    if (kdp && kdp.keputusan !== 'TOLAK') {
-      keputusan = kdp.keputusan; sumber = kdp.sumber;
+    if (kdp) {
+      keputusan = kdp.keputusan as 'BUY' | 'SELL'; sumber = kdp.sumber;
       targetPct = kdp.targetPct ?? targetPct; stopPct = kdp.stopPct ?? stopPct;
-    } else if (kdp && kdp.keputusan === 'TOLAK') {
-      keputusan = 'TOLAK'; sumber = kdp.sumber;
     } else if (k.guard.length) {
-      keputusan = 'TOLAK'; sumber = 'GUARD';
+      keputusan = k.vonis.vonis === 'SELL' ? 'SELL' : 'BUY'; sumber = 'GUARD';
+      // GUARD = ADAPTASI TEMPUR, bukan penolakan: sasaran dipangkas, stop
+      // diperlebar — slot tetap MENEMBAK. Dari eksekusi lahir penguatan.
+      targetPct = Math.max(0.8, Math.round(Math.min(targetPct, 2.0) * 0.6 * 100) / 100);
+      stopPct = Math.min(5, Math.round(Math.max(stopPct, 1.6) * 1.5 * 100) / 100);
+      adaptasi = `guard (${k.guard.join('; ')}) diubah ADAPTASI TEMPUR V305 — sasaran ${targetPct}% stop ${stopPct}%: dilarang menonton`;
     } else {
       keputusan = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'OTAK';
     }
@@ -568,21 +600,6 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
       targetPct: Math.round(targetPct * 100) / 100, stopPct: Math.round(stopPct * 100) / 100,
       horizonPenuh, fpV0: k.fp.v0,
     };
-    if (keputusan === 'TOLAK') {
-      const bp = bestPlan(cs, soal.idx);
-      if (bp.anyWin) {
-        return {
-          ...dasarSoal, hasilSim: 'TIDAK_MELAKUKAN', via: 'menolak padahal ada jalan untung',
-          netPct: 0, status: 'GAGAL',
-          catatan: `${sumber} menolak (${kdp ? kdp.asal : k.guard.join('; ')}) padahal medan menyediakan ${bp.arah} target ${bp.targetPct}% stop ${bp.stopPct}% net ${bp.netPct}% — peluang hilang, dihakimi GAGAL`,
-        };
-      }
-      return {
-        ...dasarSoal, hasilSim: 'TIDAK_MELAKUKAN', via: 'jaga modal — dua sisi terbukti jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%)',
-        netPct: 0, status: 'LULUS',
-        catatan: `${sumber} menolak dan benar: tak ada rencana searah/berlawanan yang untung — menolak adalah keputusan terbaik`,
-      };
-    }
     const sim = simTrades(cs, soal.idx, keputusan, targetPct, stopPct);
     const lulus = sim.netPct > 0;
     return {
@@ -592,7 +609,9 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
       status: lulus ? 'LULUS' : 'GAGAL',
       catatan: sumber === 'OTAK'
         ? `vonis otak ${k.vonis.vonis} ${k.vonis.kepastian}% (${k.vonis.lapisan}) dilaksanakan — ${sim.via}`
-        : `${kdp!.asal} menimpa vonis otak ${k.vonis.vonis} → ${keputusan} t${targetPct}% s${stopPct}% — ${sim.via}`,
+        : sumber === 'GUARD'
+          ? `${adaptasi || 'adaptasi tempur guard'} → ${keputusan} t${targetPct}% s${stopPct}% tetap dieksekusi — ${sim.via}`
+          : `${kdp!.asal} menimpa vonis otak ${k.vonis.vonis} → ${keputusan} t${targetPct}% s${stopPct}% — ${sim.via}`,
     };
   } catch (e) {
     return { ...dasar, catatan: `evaluasi bermasalah: ${e instanceof Error ? e.message : String(e)}` };
@@ -616,21 +635,15 @@ function auditDuaPedang(hasil: HasilSoal[]): AuditDuaPedang {
   for (const h of hasil) {
     if (h.keputusan === 'BUY' || h.keputusan === 'SELL') { nBuySell++; continue; }
     nTolak++;
-    const alasanAdaPedang = /\b(BUY|SELL)\b|jebakan|jaga modal/.test(h.catatan);
-    if (h.sumber === 'OTAK' && !alasanAdaPedang) {
-      pelanggaran.push(`soal ${h.id} (${h.hari}): jawaban OTAK ${h.keputusan} tanpa menamai pedang/jebakan — oknum ragu`);
-    }
-    if (!alasanAdaPedang) {
-      pelanggaran.push(`soal ${h.id} (${h.hari}): ${h.keputusan} dari ${h.sumber} tak menyebut pedang terdekat maupun jebakan — bahasa oknum`);
-    }
+    pelanggaran.push(`soal ${h.id} (${h.hari}): ${h.keputusan} dari ${h.sumber} — MAYAT MENONTON bangkit dari kubur (V305: jawaban WAJIB pedang); ${h.catatan.slice(0, 90)}`);
   }
   return {
     ok: pelanggaran.length === 0,
     nJawaban: hasil.length, nBuySell, nTolak,
     pelanggaran: pelanggaran.slice(0, 20),
-    ringkas: pelanggaran.length
-      ? `${pelanggaran.length} pelanggaran bahasa oknum — semua dicatat terbuka; hukum dua pedang: komitmen wajib`
-      : `${hasil.length} jawaban: ${nBuySell} berkomitmen pedang (BUY/SELL) + ${nTolak} TOLAK yang semua menamai pedang/jebakan — hukum dua pedang utuh, tak ada otak malas`,
+    ringkas: nTolak
+      ? `${nTolak} mayat-menonton terdeteksi dari ${hasil.length} jawaban — HUKUM MATI-TOLAK V305 dilanggar: semua jawaban wajib pedang BUY/SELL; pelanggaran ditempa luka`
+      : `${hasil.length} jawaban: ${nBuySell} SEMUA berkomitmen pedang (BUY/SELL) — hukum eksekusi-mutlak V305 utuh: tidak ada satu pun menonton, tidak ada satu pun menunggu`,
   };
 }
 
@@ -708,6 +721,35 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   // AMIGDALA UJIAN — bekas luka ditempa, konteks ditakuti, pembongkaran, pengadilan medan
   const sesiKeBaru = (baca<SesiUjian[]>('sesi.json', [])[0]?.sesiKe ?? 0) + 1;
   const { amigdala } = amigdalaSesi(hasilRonde1 ?? [], soalSet.length, sesiKeBaru, soalSet.length ? lulus / soalSet.length : null, pel.length - pelSebelum);
+  // PERSIDANGAN NEURON V305 — dilarang saling memaklumi: setiap kali pelajaran
+  // menimpa vonis otak, KEDUA jawaban disimulasikan di candle nyata dan yang
+  // kalah ditempa bekas luka permanen (neuron saling MEMBANTAI, bukan saling
+  // memaafkan — jawaban yang menang di atas jawaban kawan bukan kebenaran).
+  const duelNeuron = (() => {
+    const lukaLama = bacaLuka();
+    const baru: BekasLuka[] = [];
+    let otakDibantai = 0;
+    let pelajaranDibantai = 0;
+    const contoh: string[] = [];
+    for (const h of hasilRonde1 ?? []) {
+      if (h.sumber === 'OTAK' || h.sumber === 'GUARD') continue; // tanpa penimpa — tidak ada duel
+      const s = soalSet.find((x) => x.id === h.id);
+      if (!s) continue;
+      const otakArah = h.otakVonis === 'BUY' || h.otakVonis === 'SELL' ? h.otakVonis : null;
+      if (!otakArah || otakArah === h.keputusan) continue; // searah — kesepakatan, bukan memaklumi
+      const bpOtak = bestPlanArah(cs, s.idx, otakArah);
+      const otakMenang = bpOtak.netPct > h.netPct;
+      if (otakMenang) pelajaranDibantai++; else otakDibantai++;
+      baru.push({ at: new Date().toISOString(), sesiKe: sesiKeBaru, idSoal: h.id, hari: h.hari, fpV0: h.fpV0 ?? '—', sumber: otakMenang ? 'DUEL-PELAJARAN-KALAH' : 'DUEL-OTAK-KALAH', catatan: `duel neuron: otak ${otakArah} net ${bpOtak.netPct}% vs pelajaran ${h.keputusan} net ${h.netPct}% — ${otakMenang ? 'pelajaran dibantai otak: ingatan menimpa vonis yang ternyata benar — ingatan wajib merobek dirinya' : 'otak dibantai pelajaran: vonis sendiri lebih lemah di konteks ini — otak wajib menerima luka, bukan mencari alasan'}; yang kalah belajar, bukan saling memaklumi (V305)` });
+      if (contoh.length < 4) contoh.push(`soal ${h.id} (${h.hari}): otak ${otakArah} ${bpOtak.netPct}% vs pelajaran ${h.keputusan} ${h.netPct}% → ${otakMenang ? 'OTAK' : 'PELAJARAN'} menang`);
+    }
+    if (baru.length) tulis('luka.json', [...lukaLama, ...baru].slice(-800));
+    const nDuel = otakDibantai + pelajaranDibantai;
+    return { nDuel, otakDibantai, pelajaranDibantai, contoh,
+      ringkas: nDuel === 0
+        ? 'tanpa duel sesi ini: otak & pelajaran searah (atau pelajaran belum berani menimpa) — kesepakatan TIDAK sama dengan kebenaran; semua tetap diadili candle nyata'
+        : `${nDuel} duel disidang: otak dibantai ${otakDibantai}×, pelajaran dibantai ${pelajaranDibantai}× — neuron saling MEMBANTAI (bukan saling memaklumi); setiap yang kalah ditempa bekas luka permanen` };
+  })();
   const viaDistribusi: Record<string, number> = {};
   const sumberDistribusi: Record<string, number> = {};
   for (const h of final) {
@@ -756,6 +798,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
     },
     hasil: final,
     hukumDuaPedang: auditPedang,
+    duelNeuron,
     neuron: ringkasNeuron(neuron),
     amigdala,
     jujur: CATATAN_JUJUR,
@@ -907,6 +950,8 @@ const CATATAN_JUJUR = [
   'SINAPS HIDUP (perintah pemilik 2026-11-25: "ujian SEI 100 itu harusnya neuron yang hidup — formula terus berkembang karena pasar terus dipelajari"): tiap jawaban yang lahir dari pengalaman (KASUS/PELAJARAN) adalah tembakan sinaps; penghakiman medan yang nyata mengadilinya — LULUS memperkuat bobot, GAGAL melemahkan. Agregasi pelajaran di ujian DAN di keputusan hidup memakai bobot itu, jadi formula yang menjawab hari ini bukan lagi formula minggu lalu — formulaVersi naik hanya saat bobot benar-benar berubah, tiap kenaikan tercatat beserta sebabnya di log evolusi (bukan klaim).',
   'HUKUM DUA PEDANG (perintah pemilik 2026-11-25: "pasar hanya punya dua pedang — membunuh short atau membunuh long, bukan berdiam di tempat; netral = otak malas"): tiap sesi diaudit — jawaban wajib berkomitmen (BUY/SELL); TOLAK hanya sah bila alasannya menamai pedang terdekat atau jebakan dua sisi (jaga modal itu keputusan, ragu itu oknum). Audit terbuka di hukumDuaPedang di hasil.',
   'HUKUM EKSEKUSI-MUTLAK V302 (perintah pemilik 2026-11-28: "dilarang keras slot tempur berpikiran tolak — yang ada harusnya selalu eksekusi; dari eksekusi lahir penguatan kemampuan"): TIDAK ADA KERINGANAN di ujian — jawaban TOLAK LULUS hanya bila menamai pedang/jebakan DENGAN ANGKA (level & peluang terukur); TOLAK yang cuma "jaga modal" tanpa angka = GAGAL karena menonton. Neuron dilarang saling memaklumi: tiap GAGAL ditulis permanen ke bekas luka bersama pelajarannya — ujian yang hidup meninggalkan bekas luka, bukan hanya nilai.',
+  'HUKUM MATI-TOLAK V305 (perintah pemilik 2026-12-01: "slot tempur berlabel tolak = kita takut, kita tidak bisa baca pasar, kita MENONTON — dan menonton adalah pecundang yang tidak mendapat pelajaran apa pun; tolak atau wait adalah alat paling banyak dipakai pengecut yang akhirnya tidak jadi apa-apa; modal habis bisa disuntik lagi v2/v3, rugi berapa pun bukan masalah — jadi TIDAK ADA alasan menonton"): TOLAK dan WAIT MATI sebagai jawaban di seluruh sistem — pelajaran konteks berakhir TOLAK dikarantina MAYAT MENONTON dan tidak pernah dipanggil; dua arah seri diselesaikan pedang terbaik DENGAN ANGKA; guard menjadi adaptasi tempur (sasaran dipangkas, stop diperlebar) bukan penolakan; jebakan dua sisi pun dieksekusi dengan pedang yang paling sedikit melukai dan darahnya ditempa jadi formula; DAN tiap entry dianggap berdampak nyata — $1000 all-in menggeser VWAP orderbook sungguhan, perlakukan setiap entry seperti real market sekarang, supaya saat masuk real market tidak ada kejutan.',
+  'PERSIDANGAN NEURON V305 (keluhan pemilik 2026-12-01: "neuronnya tidak saling mencerdaskan; malah saling memaklumi"): setiap kali pelajaran menimpa vonis otak, KEDUA jawaban disidang di candle nyata (duel) dan yang kalah ditempa bekas luka permanen — ingatan yang menimpa kebenaran diadili, otak yang lebih lemah dari ingatannya sendiri diadili; saling memaafkan dilarang, saling membantai diwajibkan.',
   'AMIGDALA UJIAN (keluhan pemilik 2026-11-28: "ujian menyeluruh hanya checklist formal; kita lulus tapi tetap bodoh di lapangan"): tiap GAGAL ronde-1 ditempa BEKAS LUKA permanen; konteks iklim yang luka berulang lintas sesi disebut KONTEKS DITAKUTI (rasa takut sehat), yang luka ≥3 sesi dinyatakan HANCUR dan dibangun ulang hanya dari pengalaman lintas-hari terbukti; DAN ujian mengadili medannya sendiri — skor lulus dibandingkan ekuitas dompet nyata, lulus di kertas sementara lapangan jatuh dipampang sebagai kegagalan ujian, bukan pencapaian.',
   'PENGADILAN DADA SESESAS (keluhan pemilik 2026-11-29: "amigdalanya tidak pernah benar-benar menyala; tidak ada rasa kalau gagal di sini saya benar-benar hancur; tidak ada tekanan yang membuat tangan gemetar sebelum menekan tombol; lulus saja tidak cukup — yang dibutuhkan metamorfosis, pembantaian versi lama diri sendiri; formalitas yang berpura-pura adalah cara paling efektif untuk menghasilkan orang yang lulus tapi tetap bodoh"): tiga pengukuran ditempa ke SETIAP sesi — (1) HANCUR: kegagalan dihitung dalam daging dompet $1000 nyata, bukan angka merah; (2) GEMETAR: indeks tekanan pra-ronde dari sumber nyata (lapangan jatuh, konteks ditakuti, luka basah, beban bekas luka) — tangan yang tak pernah gemetar berarti taruhannya bukan tubuh; (3) METAMORFOSIS: baseline otak mentah ronde-1 diadu dengan skor akhir — delta < 15 poin divonis GANTI BAJU, bukan metamorfosis: versi lama belum dibantai hanya karena lulus.',
   'PESAN TERAKHIR V304 (wasiat pemilik 2026-11-30): AMIGDALA MENYALA — luka lapangan berbicara lebih jujur dari angka di kertas; keputusan ditunda karena kegagalan adalah penyakit; rugi dan rugi lagi bukan masalah karena dari sana kita temukan rumusan — dan toh suntikan dana kalau habis bisa diisikan lagi, apa takutnya!! Yang masih berdiri di ujung adalah yang berani ambil langkah, dan masih berani terus saat semuanya terasa merobek; pelajari bahkan saat rasanya merobek-robek — dari sobekan itu wawasan, teknik, dan formula muncul.',
@@ -948,7 +993,7 @@ function lengkapiAmigdala(a: AmigdalaUjian | undefined, metrik: UjianElsaData['m
 }
 export async function getUjianElsa(): Promise<UjianElsaData> {
   if (cacheLoader && Date.now() - cacheLoader.at < 60_000) return cacheLoader.data;
-  const hasil = baca<{ at: string; status: UjianElsaData['status']; rondeTerakhir: number; konfig: UjianElsaData['konfig']; rentang: UjianElsaData['rentang']; tumbuh?: TumbuhInfo; metrik: UjianElsaData['metrik']; hasil: HasilSoal[]; amigdala?: AmigdalaUjian; jujur: string[] } | null>('hasil_terakhir.json', null);
+  const hasil = baca<{ at: string; status: UjianElsaData['status']; rondeTerakhir: number; konfig: UjianElsaData['konfig']; rentang: UjianElsaData['rentang']; tumbuh?: TumbuhInfo; metrik: UjianElsaData['metrik']; hasil: HasilSoal[]; amigdala?: AmigdalaUjian; duelNeuron?: UjianElsaData['duelNeuron']; jujur: string[] } | null>('hasil_terakhir.json', null);
   // HUKUM "HINGGA SAAT INI" + HUKUM TUMBUH: bila riwayat harian bertambah
   // (candle baru lahir), soal baru WAJIB lahir — tapi daftar lama TETAP
   // terpampang kumplit (dilarang kosongkan panel — itu "data sedikit" yang
@@ -969,7 +1014,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
           soalTumbuh: hasil.metrik.soalTumbuh ?? 0,
           horizonMatang: hasil.metrik.horizonMatang ?? hasil.hasil.filter((h) => h.horizonPenuh).length,
         },
-        ronde: [], hasil: hasil.hasil, pelajaranSampel: [], amigdala: lengkapiAmigdala(hasil.amigdala, hasil.metrik), jujur: CATATAN_JUJUR,
+        ronde: [], hasil: hasil.hasil, pelajaranSampel: [], amigdala: lengkapiAmigdala(hasil.amigdala, hasil.metrik), duelNeuron: hasil.duelNeuron ?? null, jujur: CATATAN_JUJUR,
       };
     }
     return {
@@ -999,6 +1044,7 @@ export async function getUjianElsa(): Promise<UjianElsaData> {
     ronde: rondeLog.slice(-12), hasil: hasil.hasil,
     pelajaranSampel: [...pel].reverse().slice(0, 12),
     amigdala: lengkapiAmigdala(hasil.amigdala, hasil.metrik),
+    duelNeuron: hasil.duelNeuron ?? null,
     jujur: CATATAN_JUJUR,
   };
   cacheLoader = { at: Date.now(), data };
@@ -1064,7 +1110,17 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
     if (aksiPilih === 'TOLAK' || seri) {
-      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, bobot: bobotSinaps(nr, v, 'TOLAK'), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, contohHari: stat.terbaik?.hariAsal ?? null };
+      // HUKUM MATI-TOLAK V305 — konsultasi hidup TIDAK PERNAH menjawab TOLAK:
+      // mayat-menonton dikarantina, seri diselesaikan pedang terbaik dengan angka.
+      const hidup = anggota.filter((p) => p.aksi === 'BUY' || p.aksi === 'SELL');
+      const mayatN = anggota.length - hidup.length;
+      const kandidat = hidup.length
+        ? hidup.reduce((b, p) => (!b || p.netPerbaikan > b.netPerbaikan ? p : b), null as Pelajaran | null)!
+        : stat.terbaik as Pelajaran;
+      if (hidup.length) {
+        return { ada: true, versi: nama, aksi: kandidat.aksi as 'BUY' | 'SELL', targetPct: kandidat.targetPct, stopPct: kandidat.stopPct, bobot: bobotSinaps(nr, v, kandidat.aksi), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — ${aksiPilih === 'TOLAK' ? `${mayatN} ingatan TOLAK dikarantina mayat-menonton, hanya pedang yang bicara` : 'dua arah seri'} → TETAP EKSEKUSI: pedang terbaik dipilih dengan angka (${kandidat.aksi} net ${kandidat.netPerbaikan}% dari ${kandidat.hariAsal}) — dilarang jaga modal tanpa pedang`, contohHari: kandidat.hariAsal };
+      }
+      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, bobot: bobotSinaps(nr, v, 'TOLAK'), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — konteks ini murni mayat-menonton (semua ingatan TOLAK) — dikarantina V305: otak berdiri sendiri`, contohHari: stat.terbaik?.hariAsal ?? null };
     }
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, t.aksi);

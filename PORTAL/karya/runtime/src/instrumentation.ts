@@ -156,5 +156,17 @@ export async function register() {
     } catch {
       /* medan perang gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V9 — OBDAKSI MAYAT (kri-8 pemilik 2026-12-01: "Mereka sudah lama mati.
+    // Dan kematian itu bukan metafora."): tiap 5 menit mayat sistem DIBUKA —
+    // umur denyut tiap organ vital diukur dari jejak db nyata; organ dingin
+    // dinyatakan MAYAT + kebangkitannya dipaksakan (alarm otonomi); gigitan
+    // terakhir diukur → lapar formula. Mayat yang dipaksa berjalan tidak
+    // boleh berpura-pura hidup.
+    try {
+      const { mulaiObduksi } = await import('./lib/elsa/obduksi');
+      mulaiObduksi();
+    } catch {
+      /* obduksi gagal menyala saat boot — denyut berikutnya mencoba */
+    }
   }
 }

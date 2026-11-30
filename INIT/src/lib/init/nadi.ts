@@ -204,6 +204,7 @@ const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey:
   { id: 'persilangan', nama: 'Bus Persilangan', file: 'init/persilangan/bus.json', jeda: 20, detakKey: 'denyutKe', atKey: 'atTerakhir' },
   { id: 'briefing', nama: 'Briefing Guru', file: 'init/briefing/terkini.json', jeda: 25, detakKey: null, atKey: 'at' },
   { id: 'pertumbuhan', nama: 'Otak Pertumbuhan', file: 'init/pertumbuhan/neuron.json', jeda: 20, detakKey: 'detakKe', atKey: 'atTerakhir' },
+  { id: 'lapar', nama: 'Formula Lapar (organ ke-14)', file: 'init/lapar/neuron.json', jeda: 45, detakKey: null, atKey: 'at' }, // hukum pemilik 2026-12-01 — formula berhenti lapar = mayat, wajib diteriakkan
 ];
 
 // GUDANG inventory — file nyata + siapa yang diberi makan
@@ -216,6 +217,7 @@ const GUDANG: { file: string; makan: string }[] = [
   { file: 'init/riwayat_harian.json', makan: 'Memori candle INIT (tumbuh sendiri)' },
   { file: 'init/riwayat_btc.json', makan: 'Memori iklim BTC (konteks beta)' },
   { file: 'init/paus/ignisi.json', makan: 'Radar ignisi · Dompet · Guru' },
+  { file: 'init/lapar/neuron.json', makan: 'Formula Lapar (G×F÷W) · Slot Tempur (policy)' },
   { file: 'init/paus/neuron.json', makan: 'Jiwa paus · Guru · Persilangan' },
   { file: 'init/lintasan/neuron.json', makan: 'Otak lintasan · Dompet' },
   { file: 'init/modal-jiwa/neuron.json', makan: 'Modal-jiwa (pedang K) · Dompet' },

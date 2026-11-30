@@ -26,7 +26,7 @@ export type Aspek5 = {
 export type KlResult = {
   versi: string;
   score: number;
-  aksi: 'ENTRY' | 'WAIT' | 'SKIP';
+  aksi: 'ENTRY' | 'WAIT' | 'SKIP'; // WAIT/SKIP hanya warisan data lama — V305 tidak melahirkan lagi (peluru penyelidik selalu ENTRY)
   arah: 'NAIK' | 'TURUN';
   targetPct: number;
   stopPct: number;
@@ -320,13 +320,13 @@ export function klVonis(cs: Candle[], versi = KL_BRAIN_VERSI): KlResult {
   const pools = koreksiPools(cs, fitur);
   const P = pilihAktif(cs, pools, atrV);
   if (!P) {
-    return mk(versi, { aksi: 'SKIP', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT }, {
+    return mk(versi, { aksi: 'ENTRY', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT }, {
       pool: poolRec(null),
       grab: { terjadi: false, post: 'BELUM-JELAS', cara: 'tidak ada sapuan teridentifikasi' },
       gauntlet: g, pd,
       aspek5: aspek5Rec(g, pd, null),
       pelajaranAktif: ['KL-L6', 'SG-L8'],
-      alasan: ['KL-L6 SKIP-DISIPLIN: tidak ada pool likuiditas yang baru disapu (episode segar + volume nyata) -> tanpa edge likuiditas, rangkaian 5 aspek tidak dimainkan'],
+      alasan: [`KL-L6 PELURU-PENYELIDIK V305: tidak ada pool likuiditas yang baru disapu (episode segar + volume nyata) — dulu SKIP = menonton, dan menonton adalah pecundang; kini pedang TETAP DIAYUN dengan peluru penyelidik (sasaran disiplin ${TARGET_DISIPLIN}%, stop lebar ${STOP_WAIT}%) — nol edge = peluru kecil, bukan nol peluru; sapuan pertama yang terdeteksi = peluru penambah`],
       fitur,
     }, 0);
   }
@@ -378,10 +378,10 @@ export function klVonis(cs: Candle[], versi = KL_BRAIN_VERSI): KlResult {
     }
     if ((P.closeDistAtr ?? 0) >= 0.05 && (P.closeDistAtr ?? 0) <= 1.6 && (P.postBounceMaxBodyAtr ?? 0) <= 0.4 && lastC > prevC && g.twoSisi && (P.barsSince ?? 9) <= 3 && (P.depthAtr ?? 0) <= 2.6) {
       const trig = Math.max(P.level + 0.8 * atrV, entry + 0.25 * atrV);
-      return mk(versi, { aksi: 'WAIT', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trig }, {
+      return mk(versi, { aksi: 'ENTRY', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trig }, {
         pool: poolR, grab: { terjadi: true, post: 'BELUM-JELAS', cara }, gauntlet: g, pd, aspek5: a5,
         pelajaranAktif: ['KL-L5', 'SG-L7', 'SG-L1', 'SG-L2'],
-        alasan: [`KL-L5 SAPUAN-DWI-LAPIS: pantulan pasca-sapu RAPUH (badan ${(P.postBounceMaxBodyAtr ?? 0).toFixed(2)} ATR, vol ${(P.postVolMean ?? 0).toFixed(2)} vs rata ${fitur.volMean.toFixed(2)}) sementara rangkaian dua sisi terkonfirmasi (${g.cara}) — struktur belum aman; sapuan kedua lebih dalam = risiko likuidasi stop sempit -> WAIT, masuk NAIK hanya bila tutup reclaim di atas ${trig.toFixed(4)}, stop ${STOP_WAIT}%`],
+        alasan: [`KL-L5 SAPUAN-DWI-LAPIS → PELURU-PENYELIDIK V305: pantulan pasca-sapu RAPUH (badan ${(P.postBounceMaxBodyAtr ?? 0).toFixed(2)} ATR, vol ${(P.postVolMean ?? 0).toFixed(2)} vs rata ${fitur.volMean.toFixed(2)}) sementara rangkaian dua sisi terkonfirmasi (${g.cara}) — dulu WAIT = menonton, kini MATI: masuk SEKARANG peluru kecil stop lebar ${STOP_WAIT}% (menutup risiko sapuan kedua sejak detik pertama), tutup reclaim di atas ${trig.toFixed(4)} = PELURU PENAMBAH (syarat menambah, bukan syarat mulai)`],
         fitur,
       }, 2);
     }
@@ -394,10 +394,10 @@ export function klVonis(cs: Candle[], versi = KL_BRAIN_VERSI): KlResult {
       }, 3);
     }
     const trig = Math.max(P.level + 0.8 * atrV, entry + 0.25 * atrV);
-    return mk(versi, { aksi: 'WAIT', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trig }, {
+    return mk(versi, { aksi: 'ENTRY', arah: 'NAIK', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trig }, {
       pool: poolR, grab: { terjadi: true, post: 'BELUM-JELAS', cara }, gauntlet: g, pd, aspek5: a5,
       pelajaranAktif: ['SG-L7', 'SG-L1', 'SG-L2'],
-      alasan: [`SG-L7 SABAR-MENUNGGU: pool rantai baru disapu (${P.barsSince} candle), anatomi belum menentukan (badan ${bodyDominan.toFixed(2)} ATR, close ${(P.closeDistAtr ?? 0).toFixed(2)} ATR) -> WAIT, masuk NAIK hanya bila tutup di atas ${trig.toFixed(4)}`],
+      alasan: [`SG-L7 PELURU-PENYELIDIK V305 (bukan sabar-menunggu): pool rantai baru disapu (${P.barsSince} candle), anatomi belum menentukan (badan ${bodyDominan.toFixed(2)} ATR, close ${(P.closeDistAtr ?? 0).toFixed(2)} ATR) — dulu WAIT = menonton, kini MATI: masuk SEKARANG peluru kecil stop lebar ${STOP_WAIT}%, tutup di atas ${trig.toFixed(4)} = PELURU PENAMBAH; slot tempur tidak pernah kosong`],
       fitur,
     }, 2);
   }
@@ -438,10 +438,10 @@ export function klVonis(cs: Candle[], versi = KL_BRAIN_VERSI): KlResult {
     }, 3);
   }
   const trigDn = Math.min(P.level - 0.8 * atrV, entry - 0.25 * atrV);
-  return mk(versi, { aksi: 'WAIT', arah: 'TURUN', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trigDn }, {
+  return mk(versi, { aksi: 'ENTRY', arah: 'TURUN', targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trigDn }, {
     pool: poolR, grab: { terjadi: true, post: 'BELUM-JELAS', cara }, gauntlet: g, pd, aspek5: a5,
     pelajaranAktif: ['SG-L7', 'SG-L1', 'SG-L2'],
-    alasan: [`SG-L7 SABAR-MENUNGGU (cermin): pool ATAS baru disapu (${P.barsSince} candle), anatomi belum menentukan -> WAIT, masuk TURUN hanya bila tutup di bawah ${trigDn.toFixed(4)}`],
+    alasan: [`SG-L7 PELURU-PENYELIDIK V305 cermin (bukan sabar-menunggu): pool ATAS baru disapu (${P.barsSince} candle), anatomi belum menentukan — dulu WAIT = menonton, kini MATI: masuk SEKARANG peluru kecil stop lebar ${STOP_WAIT}%, tutup di bawah ${trigDn.toFixed(4)} = PELURU PENAMBAH; slot tempur tidak pernah kosong`],
     fitur,
   }, 2);
 }
