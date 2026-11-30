@@ -489,12 +489,12 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
       st.terbuka.push(baru);
       catat(st, `${id} LAHIR — ${baru.pola}: urutan M1 ${baru.m1.sisi} $${baru.m1.harga.toPrecision(5)} ditarik dulu (T ${baru.m1.tarikan}, margin ${pola.marginTarikan > 0 ? '+' : ''}${pola.marginTarikan} poin), lalu ${baru.lanjutan ? `${baru.lanjutan.tipe} $${baru.lanjutan.harga.toPrecision(5)}` : 'ISTIRAHAT'}; deadline 24j; K=${baru.keyakinan} (margin ${baru.komponen.marginTarikan} · konsistensi ${baru.komponen.konsistensi} · akurasi-pola ${baru.komponen.akurasiPola} · bukti ${baru.komponen.buktiNyata} · kesegaran ${baru.komponen.kesegaran})`);
     } else if (dobel) {
-      catat(st, `${id} ditolak lahir — masih ada prediksi pola sama dengan M1 sama berumur <4 jam (anti-dobel)`);
+      catat(st, `${id} menunggu giliran tempur — pedang pola sama masih di medan (M1 sama, umur <4 jam, anti-dobel); giliran menyusul begitu yang lama diadili, TIDAK ada yang dibatalkan`);
     } else {
-      catat(st, `${id} ditolak lahir — kapasitas keyakinan terbuka penuh (${CAP_TERBUKA}); yang lama diadili dulu`);
+      catat(st, `${id} masuk antrean tempur — meja keyakinan penuh (${CAP_TERBUKA}); yang lama diadili dulu, yang baru menunggu giliran eksekusinya`);
     }
   } else if (pola) {
-    catat(st, `pola ${pola.pola} terbaca tapi tidak layak lahir — tarikan M1 ${pola.M1.tarikan} < 42 atau margin terlalu tipis; otak menolak menebak tanpa kekuatan`);
+    catat(st, `pola ${pola.pola} terbaca tapi belum layak lahir — tarikan M1 ${pola.M1.tarikan} < 42 atau margin terlalu tipis; pedang sedang diasah, bukan disimpan`);
   }
 
   // 5) kalibrasi agregat + kepahaman

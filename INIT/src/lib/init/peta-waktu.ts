@@ -83,6 +83,21 @@ export type ZonaGelap = {
   efek: string;
 };
 
+// LUBANG PETA — hukum pemilik 2026-12-01: "peta terlalu rapi dan terlihat pintar...
+// waktu di market tidak pernah rapi. Ia penuh lubang, penipuan, dan pergeseran
+// yang tidak terdeteksi". Grid 24 jam dihitung DARI BERAPA BANYAK candle yang
+// benar-benar pernah diamati di tiap jam: jam yang belum cukup diamati adalah
+// LUBANG — di sana waktu bergerak, jebakan dipasang, dan penggiringan terjadi
+// TANPA KITA LIHAT. Peta mengaku: yang rapi hanya bagian yang sudah diteliti;
+// sisanya adalah kegelapan yang selama ini dijual sebagai pola.
+export type LubangJam = {
+  jam: number;
+  n: number; // candle 1j teramati di jam ini
+  tipuPct: number; // % candle sumpuan-tipu di jam ini
+  status: 'GELAP' | 'TIPIS' | 'TERPETAKAN';
+  ket: string;
+};
+
 // HIDUP WAKTU — detector DIGIRING (keluhan pemilik 2026-11-28: "kita sedang
 // digiring perlahan ke dalam jebakan yang sudah disiapkan jauh sebelumnya. Peta
 // yang mati adalah penuntun paling berbahaya: ia tidak pernah berbohong secara
@@ -112,6 +127,7 @@ export type PetaWaktuData = {
   unlockGate: { tanggal: string; hariDariSekarang: number; token: number; usd: number; pctVsBeredar: number; efek: string } | null;
   ujiMundur: { baris: BarisUjiMundur[]; n: number; tepat: number; dekat: number; meleset: number; rerataSelisihHari: number | null; ket: string };
   zonaGelap: ZonaGelap[];
+  lubangJam: LubangJam[]; // grid 24 jam: mana waktu yang sudah diteliti, mana LUBANG (hukum pemilik 2026-12-01)
   hidup?: HidupWaktu; // detector DIGIRING + zona jebakan/merayap (ronde layu 2026-11-28)
   metode: string;
   kejujuran: string[];
@@ -448,12 +464,14 @@ export async function getPetaWaktu(
     unlockGate,
     ujiMundur: ujiData,
     zonaGelap: [...zonaGelapOf(ujiData.baris, Math.max(0, ...kaki.map((k) => k.hariKumulatif))), ...hidup.zonaTambah],
+    lubangJam: lubangJamOf(),
     hidup: hidup.data,
     metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
       'zona gelap dipetakan jujur: jam sumpuan-tipu, luka uji-mundur, dan horizon tanpa waypoint — kegelapan yang diakui adalah kejujuran, bukan kelemahan',
+      'LUBANG PETA (2026-12-01): jam yang belum cukup diamati diperlihatkan sebagai lubang — peta tidak mengulang yang sudah diketahui lalu menyebutnya penguasaan waktu; yang belum diteliti adalah kegelapan, dan kegelapan itu bukan kosong — di sana kamu sedang digiring',
       'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur',
       'HUKUM DIGIRING (ronde layu 2026-11-28): peta ini tidak pernah berbohong kasar — ia hanya bisa membiarkanmu berjalan ke jurang sambil merasa cerdas; karena itu detector giring menyala tiap muat: jalan pelan-pending-konsisten menuju pool yang belum disapu diteriakkan SEBELUM kamu tiba, bukan sesudah',
     ],
@@ -553,6 +571,38 @@ function hidupWaktuOf(harga: number, magnets: { atas: Magnet[]; bawah: Magnet[] 
 }
 
 // ---------------- zona gelap (waktu yang belum terjamah logika biasa) ----------------
+// ---------------- LUBANG PETA — grid 24 jam dari pengamatan nyata ----------------
+function lubangJamOf(): LubangJam[] {
+  const sel: LubangJam[] = [];
+  try {
+    const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/init/riwayat_jam.json', 'utf8')) as { data?: { t: number; o: number; h: number; l: number; c: number }[] };
+    const jam = j.data ?? [];
+    const perJam = new Map<number, { n: number; tipu: number }>();
+    for (let i = 0; i < jam.length - 1; i++) {
+      const c = jam[i]; const next = jam[i + 1];
+      const hJam = new Date(c.t).getUTCHours();
+      const body = Math.abs(c.c - c.o);
+      const wick = Math.max(c.h - Math.max(c.o, c.c), Math.min(c.o, c.c) - c.l);
+      const rasio = body > 0 ? wick / body : 0;
+      const tipu = rasio >= 2 && ((c.h - Math.max(c.o, c.c) > Math.min(c.o, c.c) - c.l && next.c < next.o) || (Math.min(c.o, c.c) - c.l > c.h - Math.max(c.o, c.c) && next.c > next.o)) ? 1 : 0;
+      const slot = perJam.get(hJam) ?? { n: 0, tipu: 0 };
+      slot.n++; slot.tipu += tipu;
+      perJam.set(hJam, slot);
+    }
+    for (let h = 0; h < 24; h++) {
+      const s = perJam.get(h);
+      const n = s?.n ?? 0;
+      const tipuPct = n > 0 ? Math.round((s!.tipu / n) * 100) : 0;
+      if (n === 0) sel.push({ jam: h, n, tipuPct, status: 'GELAP', ket: 'NOL pengamatan — waktu di jam ini bergerak, jebakan dipasang, dan penggiringan terjadi TANPA satu pun mata kita; jangan pernah bilang "tahu" tentang jam ini' });
+      else if (n < 60) sel.push({ jam: h, n, tipuPct, status: 'TIPIS', ket: `hanya ${n} candle teramati — sampel kurus; pola di jam ini bisa jadi kebetulan, bukan logika` });
+      else sel.push({ jam: h, n, tipuPct, status: 'TERPETAKAN', ket: `${n} candle teramati, ${tipuPct}% sumpuan-tipu — satu-satunya jam yang boleh kita bercerita` });
+    }
+  } catch {
+    for (let h = 0; h < 24; h++) sel.push({ jam: h, n: 0, tipuPct: 0, status: 'GELAP', ket: 'riwayat jam tak terbaca — SELURUH jam diakui gelap, bukan dipolakan bohong' });
+  }
+  return sel;
+}
+
 function zonaGelapOf(ujiBaris: BarisUjiMundur[], maxHariJalur: number): ZonaGelap[] {
   const out: ZonaGelap[] = [];
   // (a) JAM UTC paling penuh sumpuan tipu — dari riwayat candle 1 jam INIT nyata

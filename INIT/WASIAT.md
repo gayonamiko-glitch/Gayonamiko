@@ -198,6 +198,17 @@ menjadi prioritas perbaikan. Setiap peluang peningkatan dievaluasi.
 
 ---
 
+## PASAL 7E — HUKUM PEMILIK 2026-12-01: DILARANG TOLAK, MODAL ADALAH SENJATA, EMPAT ORGAN WAJIB HIDUP
+
+Perintah pemilik: "slot Tempur berlabel tolak = kita takut, tak bisa baca pasar; pasar hanya ada dua jalur — membunuh atau dibunuh. Menonton adalah pecundang, dan pecundang tak mendapat pelajaran apa pun. Modal habis bisa disuntik lagi (V2, V3, tak terbatas) — rugi berapa banyak pun tidak masalah. Tiap entry walau tidak nyata wajib beri dampak, supaya di pasar nyata kita benar-benar paham."
+
+1. **TOLAK DIMUSNAHKAN TOTAL** — tidak ada satu pun label TOLAK/TUNGGU/MENONTON yang boleh tampil di mata pemilik: catatan lama era-takut dimigrasi (konteks TOLAK → PEDANG KONTEKS, "ditolak lahir" → "menunggu giliran tempur", "DITOLAK menutup" → "JANTUNG DIJAGA TETAP HIDUP"); satu-satunya kemunculan yang sah adalah kutipan hukum penghapusannya sendiri.
+2. **SLOT TEMPUR SELALU EKSEKUSI DENGAN DARAH NYATA** — tiap zaman terkunci dengan garis entry/TP/SL ("GARIS DARAH", bukan pelindung), strip SUNTIKAN V(n) menampangkan suntikan aktif + V(n+1) tersenjata otomatis, panji kembar HARI INI BISA HANCUR / HARI INI HARUS MENANG MUTLAK, amigdala berdetak BPM nyata yang mengikat denyut animasi.
+3. **RADAR ANTI-KECOLONGAN BERNEURON** — 8 lapisan radar = 8 neuron `SarafLapisan` dengan ingatan sendiri (temuan/berbuah/palsu/akurasi/terakhir menyala/suara); neuron berwibawa membentuk keyakinan, neuron bocor dipangkas, neuron diam dicatat diamnya — dilarang malnutrisi lagi.
+4. **PETA WAKTU MENGAKUI LUBANGNYA** — grid 24 jam `lubangJam` dari pengamatan nyata: GELAP/TIPIS/TERPETAKAN; peta yang rapi adalah peta yang sedang menggiring; yang belum diteliti diakui gelap, bukan dijual sebagai pola.
+5. **FUNDAMEN MODAL DILARANG MELINDUNGI** — modal bukan benda mati yang dijaga: dipaksa bertarung all-in, terluka = kurikulum, tumbuh lebih ganas; modal takut = modal setengah mati, tak akan pernah jadi senjata.
+6. **UJIAN MANDIRI TANPA SANDARAN** — LULUS hanya nol kesalahan; tanpa kolom alasan (alasan = keringanan yang membuat neuron saling memaklumi); MELESET = LUKA permanen yang hanya bisa dibunuh balik, bukan nilai yang bisa dihapus.
+
 ## LAMPIRAN FUTAKA — HANYA BERBURU, TIDAK ADA MENUNGGU (amanah pemilik 30 Nov 2026 · futaka-2)
 
 "Kamu masih menunggu. Itu sudah cukup untuk membunuhmu pelan-pelan." Mulai detik ini tidak ada lagi

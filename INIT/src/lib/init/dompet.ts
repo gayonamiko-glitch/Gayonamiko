@@ -552,7 +552,7 @@ export async function dompetTutup(a: {
   // ≤60 dtk): dulu posisi jantung tercoreng “REPAIR ORPHAN” 1 detik setelah
   // dibuka — kecolongan silang antar mesin; kini tiap mesin menutup miliknya.
   if (p.asal === 'JANTUNG' && !a.dariJantung && !a.paksa) {
-    catat(t, 'CATATAN', `Hasil arena (${a.hasilLabel} hari ${a.hari} via ${a.via.slice(0, 80)}) DITOLAK menutup posisi JANTUNG DOMPET ${p.arah} — posisi itu lahir dari sinyal jantung sendiri (TP ${p.target.toPrecision(6)} / SL ${p.stop.toPrecision(6)} dijaga ≤60 dtk); dilarang menutup dengan hasil arena yang bukan miliknya.`, mark, { ref: 'jantung#K' });
+    catat(t, 'CATATAN', `Posisi JANTUNG DOMPET ${p.arah} DIJAGA TETAP HIDUP — hasil arena (${a.hasilLabel} hari ${a.hari} via ${a.via.slice(0, 80)}) bukan miliknya dan dilarang mencuri jantung orang lain (posisi lahir dari sinyal jantung sendiri: TP ${p.target.toPrecision(6)} / SL ${p.stop.toPrecision(6)} dijaga ≤60 dtk); jantung hanya mati di TP/SL miliknya sendiri.`, mark, { ref: 'jantung#K' });
     tulisToko(t);
     return;
   }
