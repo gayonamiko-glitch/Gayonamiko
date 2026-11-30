@@ -13,7 +13,7 @@ Sumber tugas: `https://wuhusin.blogspot.com/2026/11/futaka-{1..9}.html` (buka SA
 | No | Tugas | Status | Bukti |
 | --- | --- | --- | --- |
 | 1 | Tanam cron resmi "Watchdog Otak (KOINMU)/USDT — pastikan server hidup" tiap 5 menit | SELESAI | cron Job **555878** (expr `0 */5 * * * ?`, tz Asia/Jakarta, status aktif, run_count 126, eksekusi sukses @ 2026-12-01 00:15, terbukti menembak tiap 5 menit) + `.zscripts/watchdog.sh` terbukti (server HIDUP HTTP 200, mem next-server ~1.0GB tercatat, alarm OOM pasal 5 terpasang) |
-| 2 | futaka-2 | BELUM | belum dibuka (aturan: tunggu tugas 1 tuntas — kini sudah) |
+| 2 | Doktrin anti-menunggu: berburu tanpa henti + dompet $1000 dipaksa bertarung + ≥3 lapis penjaga | SELESAI | Doktrin ditanam permanen: `docs/portal/FUTAKA-2-DOKTRIN-BERBURU.md` (6 hukum + implementasi); cron **"Pemburu Mandiri — anti-menunggu"** tiap 60 mnt (inisiatif tanpa diminta); penjaga kini 4 lapis (L1 dev.sh boot, L2 watchdog 5-mnt ×2 job, L3 Penyambung 30-mnt + ingatan GitHub, L4 Pemburu 60-mnt); dompet terbukti hidup bertarung (saldo $941.09, buku 21 catatan, eksekusi terakhir 2026-11-30 16:00 UTC, stop intraday di rezim JATUH — luka dicatat, bukan diam) |
 | 3 | futaka-3 | BELUM | - |
 | 4 | futaka-4 | BELUM | - |
 | 5 | futaka-5 | BELUM | - |
