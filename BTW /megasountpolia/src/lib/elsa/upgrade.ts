@@ -56,10 +56,10 @@ export type NeuronData = {
   validasi: { soal: number; dijawabKonteks: number; lulus: number; gagal: number; netPct: number };
   knob: NeuronKnob;
 };
-export type DominoSikap = 'SESELARAS' | 'KONFLIK' | 'MENOLAK' | 'TANPA_BUKTI';
+export type DominoSikap = 'SESELARAS' | 'KONFLIK' | 'TERBATAS' | 'TANPA_BUKTI'; // HUKUM PEMILIK 2026-11-30: MENOLAK dihapus — konteks tak pernah menolak, ia memangkas gigitan
 export type DominoTindakan = 'ADOPSI_RENCANA' | 'PENALTI_KEYAKINAN' | 'BERTAHAN' | 'TANPA_BUKTI';
 export type DominoAktif = {
-  versi: string; aksiKonteks: 'BUY' | 'SELL' | 'TOLAK'; nKasus: number; netBukti: number;
+  versi: string; aksiKonteks: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS'; nKasus: number; netBukti: number;
   sikap: DominoSikap; poinPenalti: number; tindakan: DominoTindakan;
 };
 export type DominoEvent = {
@@ -103,10 +103,10 @@ function difusIndex(pel: { fpVersi: 0 | 1 | 2 | 3 | 4; fp: string; aksi: string;
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const t = stat.terbaik;
     idx[`v${versi}|${fp}`] = {
-      aksi: (aksi === 'TOLAK' || seri ? 'TOLAK' : aksi) as 'BUY' | 'SELL' | 'TOLAK',
+      aksi: (seri ? 'EKSEKUSI_TERBATAS' : aksi) as 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS',
       n: stat.n, net: Math.round(stat.net * 100) / 100,
-      targetPct: aksi === 'TOLAK' || seri || !t ? null : t.targetPct,
-      stopPct: aksi === 'TOLAK' || seri || !t ? null : t.stopPct,
+      targetPct: seri || !t ? null : t.targetPct,
+      stopPct: seri || !t ? null : +(Math.max(0.6, (t.stopPct ?? 1.5) * 0.6)).toFixed(2),
       contohHari: t?.hariAsal ?? '—', asal: t?.alasan.slice(0, 160) ?? '',
     };
   }
@@ -151,14 +151,14 @@ export function hitungDominoHidup(cs: Candle[], btcWin: Candle[], m4h: number, h
   const knob = neuron?.knob ?? KNOB_MATA;
   const sikap: DominoSikap = !konsultasi.ada
     ? 'TANPA_BUKTI'
-    : konsultasi.aksi === 'TOLAK'
-      ? 'MENOLAK'
+    : konsultasi.aksi === 'EKSEKUSI_TERBATAS'
+      ? 'TERBATAS'
       : konsultasi.aksi === vonisVonis
         ? 'SESELARAS'
         : 'KONFLIK';
   const poin = sikap === 'KONFLIK'
     ? Math.min(knob.penaltiKonflikMaks, 3 + Math.min(konsultasi.nKasus, 5))
-    : sikap === 'MENOLAK'
+    : sikap === 'TERBATAS'
       ? Math.min(knob.penaltiKonflikMaks, 4 + Math.min(konsultasi.nKasus, 5))
       : 0;
   return { fp, konsultasi, sikap, poin, knob, neuronAt: neuron?.at ?? null };
@@ -179,9 +179,9 @@ export async function catatDominoHidup(e: {
   let cerita: string;
   if (!d || d.sikap === 'TANPA_BUKTI') {
     cerita = `slot ${e.arah} ditutup ${e.hasilLabel} net ${e.netPct}% — saat kunci belum ada pelajaran konteks yang cocok; pengalaman hari ini akan ditempa ujian berikutnya`;
-  } else if (d.sikap === 'KONFLIK' || d.sikap === 'MENOLAK') {
-    cerita = d.sikap === 'MENOLAK'
-      ? `pelajaran konteks sudah memperingatkan JAGA MODAL (${d.versi}, ${d.nKasus} hari lain, bukti net ${d.netBukti}%) — rencana ${e.arah} tetap jalan lalu ${e.hasilLabel} net ${e.netPct}%: pengalaman ujian mengadili hidup`
+  } else if (d.sikap === 'KONFLIK' || d.sikap === 'TERBATAS') {
+    cerita = d.sikap === 'TERBATAS'
+      ? `pelajaran konteks memangkas gigitan ke 0.5× (${d.versi}, ${d.nKasus} hari lain, bukti net ${d.netBukti}%) — bukan menolak: TOLAK dihapus (menonton = pecundang), rencana ${e.arah} tetap dieksekusi kecil lalu ${e.hasilLabel} net ${e.netPct}%: luka terukur jadi guru`
       : `pelajaran konteks melawan (${d.versi}: konteks bilang ${d.konteksAksi}, bukti net ${d.netBukti}% dari ${d.nKasus} hari lain) — rencana ${e.arah} tetap jalan lalu ${e.hasilLabel} net ${e.netPct}%; keyakinan dipangkas ${d.poinPenalti} poin saat kunci`;
   } else if (e.hasilLabel === 'MENANG') {
     cerita = `pelajaran konteks SEARAH (${d.versi}: ${d.konteksAksi}, bukti net ${d.netBukti}% dari ${d.nKasus} hari lain${d.tindakan === 'ADOPSI_RENCANA' ? ', target/stop rencana diadopsi dari pengalaman terbukti' : ''}) — rencana ${e.arah} MENANG net ${e.netPct}%: rantai ujian→hidup terbukti membayar`;

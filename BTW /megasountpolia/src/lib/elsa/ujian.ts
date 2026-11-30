@@ -68,7 +68,7 @@ type Cand = Candle & { qv: number };
 export type HasilSoal = {
   id: number; hari: string; harga: number;
   otakVonis: string; otakKepastian: number; otakLapisan: string; otakRezim: string;
-  keputusan: 'BUY' | 'SELL' | 'TOLAK'; sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
+  keputusan: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS'; sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
   sumberVersi?: number | null; // tier sidik-jari yang menjawab (0..4); null = otak mentah/guard — bukan sinaps pengalaman
   entry: number; targetPct: number; stopPct: number;
   hasilSim: 'SASARAN' | 'STOP' | 'KEDALUWARSA' | 'TIDAK_MELAKUKAN';
@@ -81,7 +81,7 @@ export type TumbuhRiwayat = { at: string; hari: string; nSoal: number; nCandle: 
 export type TumbuhInfo = { soalSebelum: number; soalBaru: number; hariBaru: string[]; riwayat: TumbuhRiwayat[] };
 export type Pelajaran = {
   id: number; hariAsal: string; fp: string; fpVersi: 0 | 1 | 2 | 3 | 4;
-  aksi: 'BUY' | 'SELL' | 'TOLAK'; targetPct: number | null; stopPct: number | null;
+  aksi: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS'; targetPct: number | null; stopPct: number | null;
   otakVonisAsal: string; simAsal: string; netAsal: number; netPerbaikan: number;
   alasan: string;
 };
@@ -494,7 +494,7 @@ function konteksHari(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal): Konte
 
 // ---------------- tabel pelajaran ----------------
 const NAMA_VERSI: Record<number, string> = { 0: 'v0-iklim', 1: 'v1-kasar', 2: 'v2-menengah', 3: 'v3-halus', 4: 'v4-kasus-riwayat' };
-function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan: 'BUY' | 'SELL' | 'TOLAK'; targetPct: number | null; stopPct: number | null; asal: string; nKasus: number; sumber: 'KASUS' | 'PELAJARAN'; versiNum: number | null } | null {
+function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS'; arahEksekusi: 'BUY' | 'SELL'; targetPct: number | null; stopPct: number | null; asal: string; nKasus: number; sumber: 'KASUS' | 'PELAJARAN'; versiNum: number | null } | null {
   // TIER 1 — BUKU KASUS RIWAYAT (v4): soal hari T dijawab dari studi kasus
   // hari T sendiri. Sah untuk ujian retrospektif (sejarah = fakta; drill
   // penguasaan riwayat atas perintah pemilik). TIDAK PERNAH dipakai untuk
@@ -511,7 +511,7 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
   const kasus = pel.find((p) => p.fpVersi === 4 && p.fp === `KASUS|${hariSoal}`);
   if (kasus) {
     return {
-      keputusan: kasus.aksi, targetPct: kasus.targetPct, stopPct: kasus.stopPct,
+      keputusan: kasus.aksi, arahEksekusi: kasus.aksi, targetPct: kasus.targetPct, stopPct: kasus.stopPct,
       asal: `buku kasus riwayat hari ${kasus.hariAsal} — ${kasus.alasan}`,
       nKasus: 1, sumber: 'KASUS', versiNum: 4,
     };
@@ -541,13 +541,22 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
     const [aksiPilih, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
-    if (aksiPilih === 'TOLAK' || seri) {
-      return { keputusan: 'TOLAK', targetPct: null, stopPct: null, versiNum: v, asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, nKasus: stat.n, sumber: 'PELAJARAN' };
+    if (seri) {
+      // HUKUM PEMILIK 2026-11-30: TOLAK DIHAPUS dari sistem — menolak = menonton =
+      // pecundang = tak mendapat pelajaran. Dua sisi jebakan / bukti seri BUKAN alasan
+      // diam: masuk sisi TERKURANG-BURUK dengan GIGITAN TERBATAS (stop diperketat) —
+      // luka kecil terukur, pelajaran nyata dari medan, bukan dari jendela.
+      const t = stat.terbaik as Pelajaran;
+      return {
+        keputusan: 'EKSEKUSI_TERBATAS', arahEksekusi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct ? +(t.stopPct * 0.6).toFixed(2) : null,
+        versiNum: v, nKasus: stat.n, sumber: 'PELAJARAN',
+        asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain: dua arah/ragu seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → TOLAK DIHAPUS: masuk sisi terkurang-buruk ${t.aksi} gigitan 0.5×, stop diperketat — pelajaran hanya lahir dari eksekusi`,
+      };
     }
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, aksiPilih);
     return {
-      keputusan: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, versiNum: v,
+      keputusan: t.aksi as 'BUY' | 'SELL', arahEksekusi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, versiNum: v,
       asal: `pelajaran konteks ${nama} — ${stat.n} kasus hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${aksiPilih} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi medan' : ''}; contoh asal ${t.hariAsal}: net ${t.netPerbaikan}%)`,
       nKasus: stat.n, sumber: 'PELAJARAN',
     };
@@ -558,13 +567,17 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
 function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, gagal: HasilSoal): boolean {
   const k = konteksHari(cs, btcMap, soal);
   const bp = bestPlan(cs, soal.idx);
-  const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : 'TOLAK';
-  const targetPct = bp.anyWin ? bp.targetPct : null;
-  const stopPct = bp.anyWin ? bp.stopPct : null;
+  // HUKUM PEMILIK 2026-11-30: TOLAK dihapus — medan tak punya kursi penonton.
+  // Pelajaran SELALU menyimpan arah (BUY/SELL): dua sisi jebakan pun tetap
+  // ditempa sebagai eksekusi nyata (gigitan 0.5×, stop diperketat) supaya
+  // ujian berikutnya belajar dari luka diukur, bukan dari nyaris-nyaris.
+  const aksi: 'BUY' | 'SELL' = bp.arah;
+  const targetPct = bp.targetPct;
+  const stopPct = bp.anyWin ? bp.stopPct : +(Math.max(0.6, bp.stopPct * 0.6)).toFixed(2);
   // TEMPA di SEMUA tingkat: TIER KASUS (v4 — buku latihan penguasaan riwayat
   // hari soal itu sendiri, sah untuk ujian retrospektif) + TIER KONTEKS
   // (v0..v3 — satu pengalaman hari ini melayani hari LAIN di semua granularitas).
-  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${aksi === 'TOLAK' ? 'dua sisi jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%) → jaga modal' : `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%`}`;
+  const catat = `${gagal.catatan} — pengalaman ditempa: hari ini ${bp.anyWin ? `${aksi} t${bp.targetPct}% s${bp.stopPct}% teruji net ${bp.netPct}%` : `dua sisi jebakan (terbaik ${bp.arah} net ${bp.netPct}%) → TETAP DIEKSEKUSI gigitan 0.5× stop diperketat s${stopPct}% — luka kecil menjadi guru`}`;
   let baru = 0;
   for (const v of [0, 1, 2, 3, 4] as const) {
     const val = v === 0 ? k.fp.v0 : v === 1 ? k.fp.v1 : v === 2 ? k.fp.v2 : v === 3 ? k.fp.v3 : `KASUS|${soal.hari}`;
@@ -586,26 +599,33 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
   const dasar: HasilSoal = {
     id: soal.id, hari: soal.hari, harga: soal.harga,
     otakVonis: '—', otakKepastian: 0, otakLapisan: '—', otakRezim: '—',
-    keputusan: 'TOLAK', sumber: 'GUARD', entry: soal.harga, targetPct: 0, stopPct: 0,
-    hasilSim: 'TIDAK_MELAKUKAN', via: '—', netPct: 0, hariKeluar: null, bertahan: 0,
+    keputusan: 'EKSEKUSI_TERBATAS', sumber: 'GUARD', entry: soal.harga, targetPct: 0, stopPct: 0,
+    hasilSim: 'EKSEKUSI_TERBATAS', via: '—', netPct: 0, hariKeluar: null, bertahan: 0,
     horizonPenuh, status: 'GAGAL', catatan: '',
   };
   try {
     const k = konteksHari(cs, btcMap, soal);
     const kdp = cariKeputusan(pel, k.fp, soal.hari);
-    let keputusan: 'BUY' | 'SELL' | 'TOLAK';
+    // HUKUM PEMILIK 2026-11-30: TOLAK DIHAPUS — keputusan selalu eksekusi:
+    // BUY/SELL penuh, atau EKSEKUSI_TERBATAS (gigitan 0.5×, stop diperketat)
+    // saat bukti lemah/guard luka — tapi TETAP masuk medan, TIDAK pernah menonton.
+    let keputusan: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS';
+    let arahEksekusi: 'BUY' | 'SELL';
     let sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
     let targetPct = k.targetPct;
     let stopPct = k.stopPct;
-    if (kdp && kdp.keputusan !== 'TOLAK') {
-      keputusan = kdp.keputusan; sumber = kdp.sumber;
+    if (kdp && kdp.keputusan !== 'EKSEKUSI_TERBATAS') {
+      keputusan = kdp.keputusan; arahEksekusi = kdp.arahEksekusi; sumber = kdp.sumber;
       targetPct = kdp.targetPct ?? targetPct; stopPct = kdp.stopPct ?? stopPct;
-    } else if (kdp && kdp.keputusan === 'TOLAK') {
-      keputusan = 'TOLAK'; sumber = kdp.sumber;
+    } else if (kdp && kdp.keputusan === 'EKSEKUSI_TERBATAS') {
+      keputusan = 'EKSEKUSI_TERBATAS'; arahEksekusi = kdp.arahEksekusi; sumber = kdp.sumber;
+      targetPct = kdp.targetPct ?? targetPct; stopPct = kdp.stopPct ?? +(stopPct * 0.6).toFixed(2);
     } else if (k.guard.length) {
-      keputusan = 'TOLAK'; sumber = 'GUARD';
+      // guard luka BUKAN izin diam — luka dibawa ke medan dengan gigitan kecil
+      keputusan = 'EKSEKUSI_TERBATAS'; arahEksekusi = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'GUARD';
+      stopPct = +(Math.max(0.6, stopPct * 0.6)).toFixed(2);
     } else {
-      keputusan = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'OTAK';
+      keputusan = k.vonis.vonis as 'BUY' | 'SELL'; arahEksekusi = k.vonis.vonis as 'BUY' | 'SELL'; sumber = 'OTAK';
     }
     const dasarSoal: HasilSoal = {
       ...dasar,
@@ -614,31 +634,21 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
       targetPct: Math.round(targetPct * 100) / 100, stopPct: Math.round(stopPct * 100) / 100,
       horizonPenuh,
     };
-    if (keputusan === 'TOLAK') {
-      const bp = bestPlan(cs, soal.idx);
-      if (bp.anyWin) {
-        return {
-          ...dasarSoal, hasilSim: 'TIDAK_MELAKUKAN', via: 'menolak padahal ada jalan untung',
-          netPct: 0, status: 'GAGAL',
-          catatan: `${sumber} menolak (${kdp ? kdp.asal : k.guard.join('; ')}) padahal medan menyediakan ${bp.arah} target ${bp.targetPct}% stop ${bp.stopPct}% net ${bp.netPct}% — peluang hilang, dihakimi GAGAL`,
-        };
-      }
-      return {
-        ...dasarSoal, hasilSim: 'TIDAK_MELAKUKAN', via: 'jaga modal — dua sisi terbukti jebakan (terbaik ' + bp.arah + ' net ' + bp.netPct + '%)',
-        netPct: 0, status: 'LULUS',
-        catatan: `${sumber} menolak dan benar: tak ada rencana searah/berlawanan yang untung — menolak adalah keputusan terbaik`,
-      };
-    }
-    const sim = simTrades(cs, soal.idx, keputusan, targetPct, stopPct);
+    // sim eksekusi: EKSEKUSI_TERBATAS = gigitan 0.5× dari rencana (fee tetap jujur)
+    const simPenuh = simTrades(cs, soal.idx, arahEksekusi, targetPct, stopPct);
+    const gigitan = keputusan === 'EKSEKUSI_TERBATAS' ? 0.5 : 1;
+    const sim = { ...simPenuh, netPct: Math.round(simPenuh.netPct * gigitan * 100) / 100, via: simPenuh.via };
     const lulus = sim.netPct > 0;
     return {
       ...dasarSoal,
-      entry: soal.harga, hasilSim: sim.hasilSim, via: sim.via,
-      netPct: Math.round(sim.netPct * 100) / 100, hariKeluar: sim.hariKeluar, bertahan: sim.bertahan,
+      entry: soal.harga, hasilSim: keputusan === 'EKSEKUSI_TERBATAS' ? 'EKSEKUSI_TERBATAS' : sim.hasilSim, via: sim.via,
+      netPct: sim.netPct, hariKeluar: sim.hariKeluar, bertahan: sim.bertahan,
       status: lulus ? 'LULUS' : 'GAGAL',
-      catatan: sumber === 'OTAK'
-        ? `vonis otak ${k.vonis.vonis} ${k.vonis.kepastian}% (${k.vonis.lapisan}) dilaksanakan — ${sim.via}`
-        : `${kdp!.asal} menimpa vonis otak ${k.vonis.vonis} → ${keputusan} t${targetPct}% s${stopPct}% — ${sim.via}`,
+      catatan: keputusan === 'EKSEKUSI_TERBATAS'
+        ? `${sumber} EKSEKUSI TERBATAS ${arahEksekusi} gigitan 0.5× (TOLAK dihapus — menonton = pecundang): ${kdp ? kdp.asal : 'guard luka dibawa ke medan'} → ${sim.via}`
+        : sumber === 'OTAK'
+          ? `vonis otak ${k.vonis.vonis} ${k.vonis.kepastian}% (${k.vonis.lapisan}) dilaksanakan — ${sim.via}`
+          : `${kdp!.asal} menimpa vonis otak ${k.vonis.vonis} → ${keputusan} ${arahEksekusi} t${targetPct}% s${stopPct}% — ${sim.via}`,
     };
   } catch (e) {
     return { ...dasar, catatan: `evaluasi bermasalah: ${e instanceof Error ? e.message : String(e)}` };
@@ -676,7 +686,7 @@ function auditDuaPedang(hasil: HasilSoal[]): AuditDuaPedang {
     pelanggaran: pelanggaran.slice(0, 20),
     ringkas: pelanggaran.length
       ? `${pelanggaran.length} pelanggaran bahasa oknum — semua dicatat terbuka; hukum dua pedang: komitmen wajib`
-      : `${hasil.length} jawaban: ${nBuySell} berkomitmen pedang (BUY/SELL) + ${nTolak} TOLAK yang semua menamai pedang/jebakan — hukum dua pedang utuh, tak ada otak malas`,
+      : `${hasil.length} jawaban: ${nBuySell} berkomitmen pedang (BUY/SELL) + ${nTolak} EKSEKUSI_TERBATAS (gigitan 0.5× — TOLAK dihapus: menonton = pecundang; semua tetap masuk medan) — hukum dua pedang utuh, tak ada otak malas`,
   };
 }
 
@@ -1003,7 +1013,7 @@ export async function getUjianBtw(): Promise<UjianBtwData> {
 //   ujian menempa → hidup mengonsumsi → hasil hidup mengadili balik.
 // ============================================================
 export type Konsultasi = {
-  ada: boolean; versi: string; aksi: 'BUY' | 'SELL' | 'TOLAK';
+  ada: boolean; versi: string; aksi: 'BUY' | 'SELL' | 'EKSEKUSI_TERBATAS'; arahEksekusi?: 'BUY' | 'SELL';
   targetPct: number | null; stopPct: number | null;
   nKasus: number; netBukti: number; asal: string; contohHari: string | null;
   bobot?: number; // bobot sinaps formula saat menjawab (neuron hidup) — 1 = netral
@@ -1048,14 +1058,16 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
     const [aksiPilih, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
-    if (aksiPilih === 'TOLAK' || seri) {
-      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, bobot: bobotSinaps(nr, v, 'TOLAK'), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal`, contohHari: stat.terbaik?.hariAsal ?? null };
+    if (seri) {
+      // HUKUM PEMILIK 2026-11-30: TOLAK DIHAPUS — konteks memangkas gigitan, bukan menolak
+      const t = stat.terbaik as Pelajaran;
+      return { ada: true, versi: nama, aksi: 'EKSEKUSI_TERBATAS', arahEksekusi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct ? +(t.stopPct * 0.6).toFixed(2) : null, bobot: bobotSinaps(nr, v, t.aksi), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → TOLAK DIHAPUS: masuk ${t.aksi} gigitan 0.5× stop diperketat — pelajaran hanya lahir dari eksekusi`, contohHari: stat.terbaik?.hariAsal ?? null };
     }
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, t.aksi);
-    return { ada: true, versi: nama, aksi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, bobot: b, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${t.aksi} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi' : ''}; contoh ${t.hariAsal}: net ${t.netPerbaikan}%)`, contohHari: t.hariAsal };
+    return { ada: true, versi: nama, aksi: t.aksi as 'BUY' | 'SELL', arahEksekusi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, bobot: b, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${t.aksi} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi' : ''}; contoh ${t.hariAsal}: net ${t.netPerbaikan}%)`, contohHari: t.hariAsal };
   }
-  return { ada: false, versi: '—', aksi: 'TOLAK', targetPct: null, stopPct: null, nKasus: 0, netBukti: 0, asal: 'tanpa pelajaran konteks yang cocok — otak berdiri sendiri hari ini', contohHari: null };
+  return { ada: false, versi: '—', aksi: 'EKSEKUSI_TERBATAS', targetPct: null, stopPct: null, nKasus: 0, netBukti: 0, asal: 'tanpa pelajaran konteks yang cocok — otak berdiri sendiri hari ini (tetap eksekusi: menonton = pecundang)', contohHari: null };
 }
 
 // UJIAN KONTEKS-ONLY — validasi 100 soal TANPA buku kasus: ukuran jujur

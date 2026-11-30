@@ -463,10 +463,13 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   const trigLvl = Math.max(kl.pool.level + 0.8 * atrV, entry + 0.25 * atrV);
   const eksekusi = umpanFlip
     ? { aksi: 'ENTRY' as const, targetPct: TARGET_DISIPLIN, stopPct: clamp(st.stopPct, 1.8, STOP_MAX), sumber: `${st.sumber} + tebal utk umpan-flip (AR-L4/L6)` }
+    // HUKUM PEMILIK 2026-11-30: WAIT DIHAPUS — dua jalur tak punya jam istirahat;
+    // pantulan kering / trigger tracker BUKAN alasan menunggu: masuk SISI KECIL
+    // sekarang di harga hidup (gigitan terbatas), tebal jika konfirmasi bervolume muncul.
     : tundaTrigger
-      ? { aksi: 'WAIT' as const, targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: trigLvl, sumber: 'order menunggu reclaim bervolume (AR-L7: pantulan kering rapuh)' }
+      ? { aksi: 'ENTRY' as const, targetPct: TARGET_DISIPLIN, stopPct: clamp(STOP_WAIT, 1.2, STOP_MAX), sumber: 'AR-L7-TANPA-MENUNGGU: pantulan kering tak lagi ditunggu — masuk sisi kecil sekarang (gigitan terbatas), luka kecil terukur jadi guru' }
       : kl.aksi === 'WAIT' && kl.triggerLevel
-        ? { aksi: 'WAIT' as const, targetPct: TARGET_DISIPLIN, stopPct: STOP_WAIT, triggerLevel: kl.triggerLevel, sumber: 'order menunggu di level konfirmasi tracker (AR-L1)' }
+        ? { aksi: 'ENTRY' as const, targetPct: TARGET_DISIPLIN, stopPct: clamp(STOP_WAIT, 1.2, STOP_MAX), sumber: `AR-L1-TANPA-MENUNGGU: order trigger level ${kl.triggerLevel.toPrecision(6)} dihapus — eksekusi langsung di harga hidup, sisi kecil (menonton = pecundang)` }
         : { aksi: 'ENTRY' as const, targetPct: TARGET_DISIPLIN, stopPct: st.stopPct, sumber: st.sumber };
   const searah = bukti
     .filter((b) => (arah === 'NAIK' ? b.vote === 'NAIK' : b.vote === 'TURUN'))

@@ -58,7 +58,7 @@ export type Warisan = ReturnType<typeof buildWarisan>;
 export type PraRegistrasi = { waktuKunci: string; horizon: string; feePct: number; netWajib: boolean; sumber: string; hash: string; nomor: number; cek: ('NAIK' | 'TURUN' | 'DATAR')[] };
 export type Pilihan = {
   hari: string; simbol: string; arah: 'BUY' | 'SELL'; keyakinan: number; rank: number; guard: string; guardAlasan: string | null;
-  amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak: { skor: number; kalimat: string } }; // yuzoka-5: gemetar sebelum bertarung
+  amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak: { skor: number; kalimat: string }; denyut: { bpm: number; kalimat: string } }; // yuzoka-5 + hukum pemilik 2026-11-30: amigdala WAJIB berdetak — jantung kencang, bukan ruang formal
   labelArah: string; // BUY (LONG) / SELL (SHORT) — hukum P-7 anti-label-telanjang
   naluri?: string; // yuzoka-4: indra pergeseran SEBELUM chart mengaku — dilarang stempel setelah kejadian
   kelaparan?: { menyala: boolean; alasan: string; hukuman: string }; // yuzoka-4: aliran kering diuji penuh, bukan diuji di kondisi aman
@@ -578,7 +578,7 @@ async function nilaiKemarin(cs: Candle[], cs60: Candle[]) {
   } catch { /* dompo event menyusul — dilarang menggagalkan penilaian */ }
   if (aktif.domino && aktif.domino.sikap !== 'TANPA_BUKTI') {
     const tanda = hasil.hasil === 'MENANG' && aktif.domino.sikap === 'SESELARAS' ? 'DOMINO TERBUKTI'
-      : hasil.hasil === 'KALAH' && (aktif.domino.sikap === 'KONFLIK' || aktif.domino.sikap === 'MENOLAK') ? 'DOMINO TEPAT' : 'DOMINO';
+      : hasil.hasil === 'KALAH' && (aktif.domino.sikap === 'KONFLIK' || aktif.domino.sikap === 'TERBATAS') ? 'DOMINO TEPAT' : 'DOMINO';
     toko.ingatan.unshift({ at: new Date().toISOString(), level: 'REZIM', kind: 'PELAJARAN', text: `${tanda} ${aktif.hari}: pelajaran konteks ujian (${aktif.domino.versi}: ${aktif.domino.aksiKonteks}, bukti net ${aktif.domino.netBukti}% dari ${aktif.domino.nKasus} hari lain, sikap ${aktif.domino.sikap}${aktif.domino.tindakan === 'ADOPSI_RENCANA' ? ', rencana diadopsi' : ''}) — rencana ${aktif.arah} ditutup ${hasil.hasil} net ${hasil.netPct}%; pengalaman hidup kini ditempa kembali di ujian berikutnya`, refs: aktif.hash.slice(0, 10) });
   }
   if (hasil.via.startsWith('stop') && hasil.pelajaran) {
@@ -702,9 +702,9 @@ async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
   if (domino.sikap === 'KONFLIK') {
     keyakinan -= domino.poin;
     debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${domino.konsultasi.asal} — vonis hidup ${arah} melawan pengalaman lintas-hari teruji; keyakinan dipangkas ${domino.poin} poin (efek domino ujian)` });
-  } else if (domino.sikap === 'MENOLAK') {
+  } else if (domino.sikap === 'TERBATAS') {
     keyakinan -= domino.poin;
-    debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${domino.konsultasi.asal} — pengalaman konteks bilang JAGA MODAL, vonis hidup ${arah} tetap dihitung; keyakinan dipangkas ${domino.poin} poin (efek domino ujian)` });
+    debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${domino.konsultasi.asal} — pengalaman konteks memangkas GIGITAN ke 0.5× (bukan menolak: TOLAK dihapus, menonton = pecundang), vonis hidup ${arah} tetap dieksekusi; keyakinan dipangkas ${domino.poin} poin (efek domino ujian)` });
   } else if (domino.sikap === 'SESELARAS') {
     debat.bertahan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${domino.konsultasi.asal} — pengalaman lintas-hari SEARAH vonis hidup; bukti ditempa ujian BTW, dipakai keputusan hidup` });
   }
@@ -989,7 +989,7 @@ async function pantauLiveInti(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: 
   } catch { /* dompo event menyusul */ }
   if (aktif.domino && aktif.domino.sikap !== 'TANPA_BUKTI') {
     const tanda = hasil === 'MENANG' && aktif.domino.sikap === 'SESELARAS' ? 'DOMINO TERBUKTI'
-      : hasil === 'KALAH' && (aktif.domino.sikap === 'KONFLIK' || aktif.domino.sikap === 'MENOLAK') ? 'DOMINO TEPAT' : 'DOMINO';
+      : hasil === 'KALAH' && (aktif.domino.sikap === 'KONFLIK' || aktif.domino.sikap === 'TERBATAS') ? 'DOMINO TEPAT' : 'DOMINO';
     toko.ingatan.unshift({ at: new Date().toISOString(), level: 'REZIM', kind: 'PELAJARAN', text: `${tanda} ${hari} zaman #${aktif.zaman}: pelajaran konteks ujian (${aktif.domino.versi}: ${aktif.domino.aksiKonteks}, bukti net ${aktif.domino.netBukti}% dari ${aktif.domino.nKasus} hari lain, sikap ${aktif.domino.sikap}) — rencana ${aktif.arah} ditutup ${hasil} net ${net}%; ditempa kembali di ujian berikutnya`, refs: aktif.hash.slice(0, 10) });
   }
   if (hasil === 'KALAH') {
@@ -1137,7 +1137,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   const debat = debatTimMerah({ ...f, m4hSkor: f.skor.m4h }, vonis.vonis, mem, warisan, kl);
   // DOMINO: pengalaman konteks ikut tampil di debat payload (penalti dihitung terpisah & transparan)
   if (dominoHidup.sikap === 'KONFLIK') debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${dominoHidup.konsultasi.asal} — vonis hidup ${vonis.vonis} melawan pengalaman lintas-hari teruji (efek domino ujian)` });
-  if (dominoHidup.sikap === 'MENOLAK') debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${dominoHidup.konsultasi.asal} — pengalaman konteks bilang JAGA MODAL (efek domino ujian)` });
+  if (dominoHidup.sikap === 'TERBATAS') debat.serangan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${dominoHidup.konsultasi.asal} — pengalaman konteks memangkas gigitan 0.5×, eksekusi TETAP JALAN (TOLAK dihapus — menonton = pecundang)` });
   if (dominoHidup.sikap === 'SESELARAS') debat.bertahan.push({ dari: 'PELAJARAN-KONTEKS', teks: `${dominoHidup.konsultasi.asal} — pengalaman lintas-hari SEARAH vonis hidup; bukti ditempa ujian, dipakai hidup` });
   const duties: BuktiDuty[] = [
     { name: 'Data cukup', pass: cs.length >= 120, note: `${cs.length} candle harian MEXC` },
@@ -1299,7 +1299,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   if (disiplinPotong > 0) potong('DISIPLIN-CUAN', disiplinPotong, 'ekspektansi 10 rencana terakhir negatif');
   // DOMINO: penalti keyakinan dari pelajaran konteks (sama dengan aturan kunciSlot)
   if (dominoHidup.sikap === 'KONFLIK' && dominoHidup.poin > 0) potong('PELAJARAN-KONTEKS', dominoHidup.poin, `${dominoHidup.konsultasi.asal} — melawan vonis hidup (efek domino ujian)`);
-  if (dominoHidup.sikap === 'MENOLAK' && dominoHidup.poin > 0) potong('PELAJARAN-KONTEKS', dominoHidup.poin, `${dominoHidup.konsultasi.asal} — pengalaman bilang jaga modal (efek domino ujian)`);
+  if (dominoHidup.sikap === 'TERBATAS' && dominoHidup.poin > 0) potong('PELAJARAN-KONTEKS', dominoHidup.poin, `${dominoHidup.konsultasi.asal} — gigitan dipangkas 0.5×, eksekusi tetap jalan (efek domino ujian)`);
   // OTAK SUMBER HIDUP — sumber melawan vonis / terbelah = penalti nyata (matriks DIPAKAI)
   if (sumber) {
     const netNaikSb = sumber.kesaksian.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
@@ -1367,6 +1367,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     (aktif?.guardLuka?.length ?? 0) * 18 + Math.min(30, penjaraHari * 4) + (lukaMaksUsd >= 60 ? 25 : 15) + (paksaFlag ? 12 : 0),
   ));
   const kalimatSesak = `TEKANAN SESAK ${skorSesak}/100 — hari ini bisa HANCUR TOTAL: $${lukaMaksUsd} darah sendiri diambang, $${darahTargetUsd} darah musuh ditunggu${penjaraHari ? `; ${penjaraHari} pelanggaran guard tercatat menunggu di penjara` : ''}${(aktif?.guardLuka?.length ?? 0) ? `; ${aktif?.guardLuka?.length} luka dibawa ke medan` : ''}. Gemetarlah sebelum klik — pikiran longgar adalah santapan candle; hanya yang benar-benar lapar yang keluar hidup-hidup`;
+// DENYUT AMIGDALA (hukum pemilik 2026-11-30: "amigdala tidak pernah berdetak kencang" —
+  // kini jantungnya DIUKUR dari data: sesak + luka + paksa + funding ekstrem = BPM; 60=mati, >130=hari bisa hancur)
+  const denyutBpm = Math.round(74 + skorSesak * 0.75 + (paksaFlag ? 22 : 0) + (aktif?.guardLuka?.length ?? 0) * 7 + (vonis.vonis === 'BUY' && fundingEkstrem ? 12 : 0));
+  const denyutKalimat = `JANTUNG ${denyutBpm} BPM ${denyutBpm >= 130 ? '— DETAK KENCANG: medan hari ini bisa menghancurkan posisi SEKALI klik salah; gemetar itu WAJIB' : denyutBpm >= 100 ? '— detak menanjak: darah diambang, fokus penuh' : '— detak siap tempur; jangan biarkan turun ke 60 (60 = menonton = pecundang)'}`;
   const pilihan: Pilihan = {
     hari, simbol: SIMBOL_LABEL, arah: vonis.vonis, keyakinan: Math.round(vonis.kepastian), rank: 1,
     labelArah: labelArahOf(vonis.vonis as 'BUY' | 'SELL'), garis,
@@ -1377,7 +1381,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     // diam: WAJIB dibangun sekarang (hukum main terus — suntikan v2/v3 menyala).
     guard: aktif ? (aktif.eksekusiPaksa ? 'EKSEKUSI-PAKSA' : 'LOLOS') : 'EKSEKUSI-PAKSA',
     guardAlasan: aktif ? (aktif.eksekusiPaksa && aktif.guardLuka?.length ? `luka dibawa ke medan (bukan izin diam): ${aktif.guardLuka.join('; ')}` : null) : (toko.guardTerakhir?.length ? `guard pernah menolak (${toko.guardTerakhir.join('; ')}) — TETAP bukan izin diam: slot kosong WAJIB dibangun sekarang, pedang mandiri menyala (suntikan v2/v3 siap)` : 'slot kosong WAJIB dibangun sekarang — TOLAK berarti takut, takut berarti setengah mati (hukum pemilik 2026-11-29)'),
-    amigdala: { sumpah, lukaMaksUsd, darahTargetUsd, duaJalur, eksekusiPaksa: paksaFlag, lukaGuard: aktif?.guardLuka ?? [], tekananSesak: { skor: skorSesak, kalimat: kalimatSesak } },
+    amigdala: { sumpah, lukaMaksUsd, darahTargetUsd, duaJalur, eksekusiPaksa: paksaFlag, lukaGuard: aktif?.guardLuka ?? [], tekananSesak: { skor: skorSesak, kalimat: kalimatSesak }, denyut: { bpm: denyutBpm, kalimat: denyutKalimat } },
     naluri: naluriArah,
     kelaparan: kelaparanArah,
     raw: { mom7: Math.round(f.mom7 * 100) / 100, mom30: Math.round(f.mom30 * 100) / 100, rsi: f.rsi, atrPct: f.atrPct, volSurge: Math.round(f.volSurge * 100) / 100, distHigh: Math.round(f.distHigh * 100) / 100, emaAlign: f.emaAlign, close: cs[cs.length - 1].c, m4h: Math.round((t24?.perubahan24jPct ?? 0) * 100) / 100, qv: t24 ? Math.round(t24.turnover24h / 1e6) : null },
