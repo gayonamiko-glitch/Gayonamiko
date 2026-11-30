@@ -25,6 +25,44 @@ if [ "$OK" = "1" ]; then
   if [ "$BUN_RSS_KB" -gt 3500000 ] 2>/dev/null; then
     echo "[$(TS)] PERINGATAN OOM: bun memakai ${BUN_RSS_KB}KB RAM — pantau kebocoran, siagakan pemulihan" >> "$LOG"
   fi
+  # futaka-2/3: ingatan pasar deterministik tiap denyut — tidak menunggu siapa pun
+  curl -s --max-time 10 http://localhost:3000/api/elsa 2>/dev/null | python3 -c '
+import json,sys,datetime
+try: m=json.load(sys.stdin).get("meta",{})
+except Exception: m={}
+rez=m.get("rezim")
+if isinstance(rez,dict): rez=rez.get("rezim","?")
+p=None
+try: p=float(str(m.get("harga","?")).replace(",",""))
+except Exception: pass
+prev=None
+try:
+    for l in reversed(open("/home/z/my-project/.zscripts/pasar-belajar.log").read().splitlines()):
+        if " harga=" in l:
+            prev=float(l.split(" harga=")[1].split(" ")[0]); break
+except Exception: pass
+ins=""
+if p and prev and prev>0: ins=" delta=%+.2f%%" % ((p-prev)/prev*100)
+try: sal=json.load(open("/home/z/my-project/db/elsa/dompet.json")).get("saldo","?")
+except Exception: sal="?"
+row="%s | harga=%s | ubah24j=%s | rezim=%s | dompet=%s%s\n" % (datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), m.get("harga","?"), m.get("perubahan24j","?"), rez if rez else "?", sal, ins)
+open("/home/z/my-project/.zscripts/pasar-belajar.log","a").write(row)
+' 2>/dev/null || true
+  # futaka-4/5: nadi pasar (60 dtk) + penempaa (15 mnt) — bila mati, dibangkitkan di sini
+  NADI_PID=""
+  [ -f /home/z/my-project/.zscripts/nadi-pasar.pid ] && NADI_PID=$(cat /home/z/my-project/.zscripts/nadi-pasar.pid 2>/dev/null)
+  if [ -z "$NADI_PID" ] || ! kill -0 "$NADI_PID" 2>/dev/null; then
+    echo "[$(TS)] nadi-pasar mati — dibangkitkan ulang (denyut 60 detik, fokus SNXX)" >> "$LOG"
+    nohup python3 /home/z/my-project/.zscripts/nadi-pasar.py >> /home/z/my-project/dev.log 2>&1 &
+    disown 2>/dev/null || true
+  fi
+  PEM_PID=""
+  [ -f /home/z/my-project/.zscripts/penempaa.pid ] && PEM_PID=$(cat /home/z/my-project/.zscripts/penempaa.pid 2>/dev/null)
+  if [ -z "$PEM_PID" ] || ! kill -0 "$PEM_PID" 2>/dev/null; then
+    echo "[$(TS)] penempaa mati — dibangkitkan ulang (penempaan 15 menit)" >> "$LOG"
+    nohup python3 /home/z/my-project/.zscripts/penempaa.py >> /home/z/my-project/dev.log 2>&1 &
+    disown 2>/dev/null || true
+  fi
   exit 0
 fi
 

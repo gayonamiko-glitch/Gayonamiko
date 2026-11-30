@@ -48,11 +48,17 @@ if git diff --cached --quiet; then
 else
   git commit -q -m "SSV sync $(date '+%F %T'): $KET"
 fi
-git fetch -q "$URL" main 2>/dev/null && git rebase -q FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null
-if git push -q "$URL" HEAD:main 2>/dev/null; then
+# remote sering ditulis sistem lain di detik yang sama -> balapan. Ulang hingga 4x.
+OK=0
+for i in 1 2 3 4; do
+  git fetch -q "$URL" main 2>/dev/null && git rebase -q FETCH_HEAD 2>/dev/null || git rebase --abort 2>/dev/null
+  if git push -q "$URL" HEAD:main 2>/dev/null; then OK=1; break; fi
+  sleep $((i * 3))
+done
+if [ "$OK" = 1 ]; then
   echo "PUSH OK -> SSV/ ($KET)"
   git log --oneline -1
 else
-  echo 'GAGAL: push tidak berhasil'
+  echo 'GAGAL: push tidak berhasil (4 percobaan)'
   exit 1
 fi

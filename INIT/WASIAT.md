@@ -113,6 +113,13 @@ Jangan biarkan proses mati akibat kelalaian dalam pengelolaan memori. Terapkan m
 - **Adaptive Optimization**: kurangi pekerjaan nonprioritas ketika tekanan sumber daya meningkat.
 Jangan mengandalkan restart otomatis sebagai satu-satunya perlindungan. Cegah penyebab kegagalan sebelum
 kegagalan terjadi. Jangan mengorbankan integritas data hanya demi mempertahankan uptime.
+**Pelaksanaan nyata (30 Nov 2026, futaka-3 — "Atur ulang dev.sh-mu. Sekarang.")**: dev.sh bukan lagi alat
+kesehatan pasif, melainkan **MESIN EKSEKUSI MANDIRI** — `bash scripts/dev.sh loop` berburu tanpa menunggu
+di dalam sandbox tiap 15 menit: pulsa pasar INITUSDT nyata lewat lapisan lawan-limit (db/init/buru/
+pasar.jsonl), denyut dompet $1000 dipantau (diam >2 jam = masuk antrean), kebersihan eslint (temuan →
+antrean buru), cadangan otomatis saat drift ≥40 file/jeda 1 jam. Kunci flock anti mesin ganda; di-arm
+ulang OTOMATIS oleh watchdog dan setiap siklus agent — antreannya (`db/init/buru/antrian.json`) wajib
+dikerjakan siklus agent berikutnya. Chat selesai → langsung lanjut. Tidak ada jeda.
 
 ### 6. SELF-MAINTENANCE — PEMELIHARAAN DIRI
 Bertanggung jawablah penuh terhadap pemeliharaan sistem. Kenali penurunan performa sebelum menjadi

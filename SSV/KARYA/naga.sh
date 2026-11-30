@@ -8,6 +8,11 @@ LOG=/home/z/my-project/scripts/naga.log
 
 echo "$(date '+%F %T') naga bangun — memeriksa server" >> "$LOG"
 while true; do
+  # futaka-2: satu mati, yang lain bertindak — naga juga menumbuhkan pemburu
+  if ! pgrep -f 'pemburu.sh' >/dev/null 2>&1; then
+    nohup setsid bash /home/z/my-project/scripts/pemburu.sh >/dev/null 2>&1 &
+    echo "$(date '+%F %T') pemburu ditanam ulang oleh naga" >> "$LOG"
+  fi
   if ! curl -s -m 5 -o /dev/null http://localhost:3000/api; then
     echo "$(date '+%F %T') server mati — menyalakan ulang" >> "$LOG"
     pkill -f 'standalone/server.js' 2>/dev/null

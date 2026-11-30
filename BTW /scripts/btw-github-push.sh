@@ -22,7 +22,7 @@ git fetch "https://x-access-token:${T}@github.com/gayonamiko-glitch/Gayonamiko.g
 mkdir -p "$DST/scripts"
 rsync -a --delete --exclude node_modules --exclude .next --exclude .git "$SRC/" "$DST/megasountpolia/"
 cp -r /home/z/my-project/scripts/rebuild "$DST/scripts/" 2>/dev/null
-cp /home/z/my-project/scripts/btw-server.sh /home/z/my-project/scripts/btw-github-push.sh /home/z/my-project/scripts/pemburu.sh /home/z/my-project/scripts/bangkit.sh "$DST/scripts/" 2>/dev/null
+cp /home/z/my-project/scripts/btw-server.sh /home/z/my-project/scripts/btw-github-push.sh /home/z/my-project/scripts/pemburu.sh /home/z/my-project/scripts/bangkit.sh /home/z/my-project/scripts/pengamat-pasar.sh "$DST/scripts/" 2>/dev/null
 cp /home/z/my-project/megasountpolia/dev.sh "$DST/megasountpolia/dev.sh" 2>/dev/null
 cp /home/z/my-project/download/RUNBOOK-ARENA-BTW.md "$DST/" 2>/dev/null
 # RIWAYAT & file lain di "BTW " di luar megasountpolia/scripts TIDAK dihapus (dipelihara manual)

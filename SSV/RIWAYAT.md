@@ -39,3 +39,21 @@
 
 - Setiap aktivitas penting otak → tulis entri baru di file ini → `bash /home/z/my-project/scripts/ssv_backup.sh "<keterangan>"`.
 - Naga tetap menjaga server; TUGAS_STATE.md tetap jadi protokol kebangkitan; lahan GitHub ini jadi lapisan survival ketiga (disk sandbox + skrip + GitHub).
+
+## 2026-11-30 16:22:51 — FUTAKA 1 TUNTAS
+
+- Amanat: tanamkan watchdog server RESMI dalam scheduler, tiap 5 menit; senyap bila hidup; bangkitkan bila mati; lapor satu kalimat hanya saat pulih.
+- `~/.zscripts/watchdog.sh` dibuat + diuji DUA jalur: mati→PULIH (produksi, up ~9 dtk, bukti log 16:20:25), hidup→senyap exit 0.
+- Kebangkitan #4 terjadi saat pengujian (recycle menghapus repo sampai mayat, termasuk klon gayonamiko ini) → protokol penuh dijalankan ulang: clone → install → symlink db SEBELUM prisma → porting → patch tugas1-7 (semua identik) → build 0 error → verifikasi 48 kunci, tanpa WAIT/SKIP, :81 200.
+- Watchdog diperkuat: bila build hilang → bangun ulang dengan kunci anti-tabrakan; bila repo mayat → exit 2 (cron menjalankan protokol TUGAS_STATE).
+- Scheduler resmi: cron job 556552 "Watchdog Otak (KOINMU)/USDT" fixed_rate 300 dtk, prioritas 10. BATASAN PLATFORM: maksimal 3 eksekusi/hari (288 dibuang) — direkam apa adanya; pertahanan dagingnya tetap naga 30 dtk + cron + protokol disk/GitHub.
+- Standing directive amanat: "tingkatkan skill & pemahaman pasar tiap waktu, mandiri artificial agentic" → diwariskan ke seluruh siklus futaka berikutnya.
+
+## 2026-11-30 16:26:30 — FUTAKA 2 TUNTAS
+
+- Amanat: tidak ada jeda, tidak ada menunggu — berburu. 6 perintah: (1) antrean kosong = cari sendiri kerja, (2) inisiatif tanpa diminta, (3) otak+tangan hidup di luar sesi chat, (4) tiga lapis penjaga atau lebih, (5) 409/429 dicatat + hormati Retry-After lalu lanjut, (6) belajar lapar tanpa henti; dompet $1000 dipaksa hidup menuju 100 juta dolar.
+- Eksekusi: **daemon pemburu** (`scripts/pemburu.sh` + `pemburu.py`) berjalan setsid di latar TIAP 75 dtk: cek watchdog → buru harga SSV hidup (binance 1m) → bangunkan organ nadi+briefing → tulis jurnal `berburu.jsonl` (harga, dompet, slot, amigdala, verdict, digest).
+- Tiga-lapis-plus penjaga kini: naga 30 dtk (kini juga MENANAM ulang pemburu bila mati — satu mati yang lain bertindak), pemburu 75 dtk, watchdog cron resmi 556552, lapisan disk (TUGAS_STATE) + GitHub (lahan SSV).
+- Ketaatan 409/429: helper http di pemburu.py mencatat kejadian ke jurnal + menunggu Retry-After + lanjut berburu.
+- Verifikasi: proses naga+pemburu+server hidup serentak; jurnal bertambah tiap siklus (9 entri di siklus pertama); rute organ dikoreksi ke /api/elsa/nadi & /api/elsa/briefing setelah introspeksi rute asli.
+- Dompet dipaksa hidup: pemburu membaca dompet/modal/slot tiap siklus — dompet diam terlihat di jurnal dan berteriak di log.

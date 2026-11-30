@@ -36,10 +36,14 @@ arm_daemon() {
     echo "[$(now)] nadi internal 5-menit dinyalakan (pid $(cat "$DAEMON_PIDFILE"))" >> "$LOG"
   fi
 }
+arm_buru() { # mesin buru futaka-3: dev.sh loop — eksekusi mandiri terus-menerus (idempoten)
+  bash "$ROOT/scripts/dev.sh" loop >/dev/null 2>&1 || true
+}
 
 CODE="$(check)"
 if [ "$CODE" = "200" ]; then
   arm_daemon
+  arm_buru
   echo "STATUS=ALIVE code=200"
   echo "[$(now)] ALIVE 200" >> "$LOG"
   exit 0
@@ -56,6 +60,7 @@ if command -v flock >/dev/null 2>&1; then
   CODE="$(check)"
   if [ "$CODE" = "200" ]; then
     arm_daemon
+    arm_buru
     echo "[$(now)] ALIVE 200 (baru dipulihkan proses lain)" >> "$LOG"
     echo "STATUS=ALIVE code=200"
     exit 0
@@ -85,6 +90,7 @@ for i in $(seq 1 45); do
 done
 
 arm_daemon
+arm_buru
 
 if [ -n "$READY" ]; then
   echo "[$(now)] RECOVERED 200 (siap dalam $((i * 2))s)" >> "$LOG"
