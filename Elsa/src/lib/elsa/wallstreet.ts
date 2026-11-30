@@ -513,7 +513,8 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
     `BIAYA KEHIDUPAN: negative-sum — ±$${Math.round(total24j).toLocaleString('en-US')}/hari (${neraca.tarifVenuePct}% venue + ${porsiDexPct}%×${tarifDexPct}% DEX + ${geserPct}% geser dari volume) lenyap dari sistem.`,
     `PUZZLE TERAKHIR: kalau kamu beli HARI INI, jawab dulu — siapa yang keluar lewat belianmu? ${awalPanas.length ? `${awalPanas.length} dompet berbiaya <$70% harga kini menunggu jendela` : 'tidak ada posisi awal tergali — kamu sendiri mungkin yang di depan'}.`,
   ];
-  const vonisTeks = `PUZZLE PASAR ${labelTeater} (skor teater ${skorTeater}/100). Sistem Wall Street di koin ini bekerja persis pola klasiknya: posisi awal ${smartPct.toFixed(1)}% supply, narasi dibangun dari momentum ${momen30j != null && momen30j > 0 ? '+' : ''}${momen30j?.toFixed(0) ?? '—'}%/30 hari, retail ditarik lewat kejutan ${nPump}× dalam 308 hari, dan biaya memastikan total uang menyusut ${neraca.tarifVenuePct + (porsiDexPct / 100) * tarifDexPct + geserPct}% per volume per hari. Tab ini bukan keluhan — ini peta: yang paham pola jangan jadi pembeli terakhir.`;
+  const tarifGabung = (neraca.tarifVenuePct + (porsiDexPct / 100) * tarifDexPct + geserPct).toFixed(2);
+  const vonisTeks = `PUZZLE PASAR ${labelTeater} (skor teater ${skorTeater}/100). Sistem Wall Street di koin ini bekerja persis pola klasiknya: posisi awal ${smartPct.toFixed(1)}% supply, narasi dibangun dari momentum ${momen30j != null && momen30j > 0 ? '+' : ''}${momen30j?.toFixed(0) ?? '—'}%/30 hari, retail ditarik lewat kejutan ${nPump}× dalam ${Math.round(candles.length / 24)} hari, dan biaya memastikan total uang menyusut ${tarifGabung}% dari volume setiap hari. Tab ini bukan keluhan — ini peta: yang paham pola jangan jadi pembeli terakhir.`;
 
   return {
     at, hargaKini, hargaSumber: m.hargaSumber,
