@@ -65,6 +65,14 @@ export type WallstreetPayload = {
     rumus: string;
   } | null;
   keluasanData: { kamiPunya: string[]; kamiTakLihat: string[] };
+  rencanaTempur: {
+    zonaAkumulasi: { rendah: number; tinggi: number; bukti: string[] } | null;
+    mainHariIni: { kesempatanPerHari: number; sasaranPct: number; rentangHarianPct: number; catatan: string };
+    sasaranEsok: { label: string; harga: number; dasar: string }[];
+    pasangMundur: { label: string; harga: number }[];
+    aturan: string[];
+    klaimKepastian: string[];
+  };
   jujur: string[];
 };
 
@@ -173,9 +181,11 @@ export async function getWallstreetPayload(): Promise<WallstreetPayload> {
 
   // ---------- TRANSFER KEKAYAAN: dari leg riwayat koin ini ----------
   let transferKekayaan: WallstreetPayload['transferKekayaan'] = null;
+  let tanggaPraduga: { label: string; harga: number; status: string }[] = [];
   try {
     const { getPradugaPayload } = await import('./praduga');
     const pr = await getPradugaPayload();
+    tanggaPraduga = pr.tangga.map((t) => ({ label: t.label, harga: t.harga, status: t.status }));
     const legNaikTuntas = pr.legs.filter((l) => l.arah === 'NAIK' && !l.hidup).slice(-1)[0];
     if (legNaikTuntas) {
       const tPuncak = Date.parse(`${legNaikTuntas.puncakAt}T00:00:00Z`);
@@ -205,6 +215,54 @@ export async function getWallstreetPayload(): Promise<WallstreetPayload> {
       ? 'SMART_DOMINAN'
       : 'NETRAL';
 
+  // ---------- RENCANA TEMPUR — hari ini & esok (futaka-8) ----------
+  // Semua zona/target dari DATA empiris koin ini: low riwayat, rentang
+  // harian nyata, tangga praduga, garis manipulasi. Bukan tembakan asal.
+  const d14 = dHar.slice(-14);
+  const low14 = Math.min(...d14.map((c) => c.l));
+  const rentangHarian = d14.map((c) => ((c.h - c.l) / c.o) * 100).sort((a, b) => a - b);
+  const rentangMedian = rentangHarian[Math.floor(rentangHarian.length / 2)] ?? 1;
+  const jam14 = jam.slice(-14 * 24);
+  const kesempatan = jam14.filter((c) => Math.abs((c.c - c.o) / c.o) * 100 >= 1).length / 14;
+  const sasaranPct = Math.max(0.6, rentangMedian * 0.5);
+  const zonaRendah = Math.min(low14, hargaKini * 0.985);
+  const zonaTinggi = zonaRendah * 1.04;
+  const diAtas = tanggaPraduga
+    .filter((t) => t.status === 'DIATAS')
+    .sort((a, b) => Math.abs(a.harga / hargaKini - 1) - Math.abs(b.harga / hargaKini - 1))
+    .slice(0, 3);
+  const diBawah = tanggaPraduga.filter((t) => t.status === 'DIBAWAH').slice(-2);
+  const rencanaTempur: WallstreetPayload['rencanaTempur'] = {
+    zonaAkumulasi: {
+      rendah: zonaRendah,
+      tinggi: zonaTinggi,
+      bukti: [
+        `low 14 hari riwayat: ${low14.toPrecision(4)}`,
+        `fase kini ${faseKini} (funding ${funding === null ? '—' : funding.toFixed(4) + '%'}, OI 24j ${oiDelta === null ? '—' : (oiDelta >= 0 ? '+' : '') + oiDelta.toFixed(1) + '%'})`,
+        `harga kini ${hargaKini.toPrecision(4)} = ${(hargaKini / zonaTinggi - 1) * 100 >= 0 ? 'di atas' : 'di dalam'} zona`,
+      ],
+    },
+    mainHariIni: {
+      kesempatanPerHari: Math.round(kesempatan * 10) / 10,
+      sasaranPct,
+      rentangHarianPct: rentangMedian,
+      catatan: `14 hari terakhir: rata-rata ${kesempatan.toFixed(1)} gerakan ≥1% per hari; rentang harian median ${rentangMedian.toFixed(1)}% — sasaran realistis per main ${(sasaranPct).toFixed(1)}% (setengah rentang), bukan dongeng ×10.`,
+    },
+    sasaranEsok: diAtas.map((t) => ({ label: t.label, harga: t.harga, dasar: `anak tangga praduga (${t.status}) — ETA & peluang ada di Peta Parabolik` })),
+    pasangMundur: diBawah.map((t) => ({ label: t.label, harga: t.harga })),
+    aturan: [
+      'Slot tempur tak pernah kosong — tapi satu slot = satu risiko terukur, bukan gelombang tanpa benteng.',
+      'Risiko maksimum per main: 1% dompet; stop di bawah zona akumulasi, bukan di tengah kepanikan.',
+      'Cuan dipasang di anak tangga, dipindah naik mengikuti tangga (trail) — jangan tamad ke tangga terakhir.',
+      'Kalau dipukul: luka dicatat jadi formula (kaji.log) — besok main lebih tajam, bukan lebih takut.',
+    ],
+    klaimKepastian: [
+      `SELAMA funding ${funding === null ? '—' : funding.toFixed(4) + '%'} (negatif = short membayar) & harga di zona ${zonaRendah.toPrecision(4)}–${zonaTinggi.toPrecision(4)}: penarikan turun adalah kesempatan akumulasi, bukan bencana — basis: fase ${faseKini}, OI ${oiDelta === null ? '—' : oiDelta.toFixed(1) + '%'}.`,
+      `Gerakan ≥3% dalam 1 jam dengan volume ≥2× baseline = garis bandar (empiris: ${garisTop.length} kejadian dalam 30 hari) — di situ ritel dipanen; kami tidak ikut memanen, kami menunggu kepalanya selesai.`,
+      `Naik sesungguhnya baru sah saat menembus anak tangga pertama ${diAtas[0] ? `${diAtas[0].harga.toPrecision(4)} (${diAtas[0].label})` : '—'}` + (diAtas[0] ? ' dengan volume >2× — di bawahnya semua naik cuma latihan.' : '.'),
+    ],
+  };
+
   const payload: WallstreetPayload = {
     at: new Date().toISOString(),
     simbol: SIMBOL,
@@ -230,6 +288,7 @@ export async function getWallstreetPayload(): Promise<WallstreetPayload> {
       kamiPunya: ['candle spot 1j-200h Bybit', 'ticker spot real-time (harga, spread, turnover)', 'funding & open interest perp Bybit', 'riwayat leg ≥2× koin ini'],
       kamiTakLihat: ['order book institusi & iceberg', 'dark pool', 'flow domestik 13F padanan kripto', 'chat privat & OTC desk bandar', 'data on-chain wallet whale besar'],
     },
+    rencanaTempur,
     jujur: [
       'Semua fase adalah PROXY statistik dari data publik — bukan titah dari dalam ruang rapat bandar.',
       'Skema 4 fase adalah pola berulang yang terdokumentasi, bukan janji bahwa hari ini pasti demikian.',

@@ -6353,6 +6353,14 @@ type WallData = {
   pintarVsBodoh: { verdict: string; fundingRatePct: number | null; oiValueUsd: number | null; oiDelta24hPct: number | null; agresi24jPct: number | null; dasar: string[] };
   garisManipulasi: WallGaris[];
   transferKekayaan: { legDasarAt: string; legPuncakAt: string; dasar: number; puncak: number; faktor: number; turnoverSetelahPuncakUsd: number | null; nilaiTertahanUsd: number | null; rumus: string } | null;
+  rencanaTempur: {
+    zonaAkumulasi: { rendah: number; tinggi: number; bukti: string[] } | null;
+    mainHariIni: { kesempatanPerHari: number; sasaranPct: number; rentangHarianPct: number; catatan: string };
+    sasaranEsok: { label: string; harga: number; dasar: string }[];
+    pasangMundur: { label: string; harga: number }[];
+    aturan: string[];
+    klaimKepastian: string[];
+  };
   keluasanData: { kamiPunya: string[]; kamiTakLihat: string[] };
   jujur: string[];
 };
@@ -6474,6 +6482,43 @@ function TabWallstreet() {
             ))}
           </div>
         )}
+      </div>
+
+      <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.07] p-4">
+        <div className="text-[13px] font-bold text-amber-300">RENCANA TEMPUR — HARI INI & ESOK (empiris, bukan tembakan)</div>
+        <div className="mt-2 grid gap-3 md:grid-cols-3">
+          {d.rencanaTempur.zonaAkumulasi && (
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] font-bold text-sky-300">ZONA AKUMULASI HARI INI</div>
+              <div className="mt-1 font-mono text-lg font-black text-neutral-100">{fmtP(d.rencanaTempur.zonaAkumulasi.rendah)} – {fmtP(d.rencanaTempur.zonaAkumulasi.tinggi)}</div>
+              <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-neutral-400">{d.rencanaTempur.zonaAkumulasi.bukti.map((b, i) => <li key={i}>▸ {b}</li>)}</ul>
+            </div>
+          )}
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-emerald-300">MAIN HARI INI — berapa kali & raup berapa</div>
+            <div className="mt-1 font-mono text-lg font-black text-neutral-100">{d.rencanaTempur.mainHariIni.kesempatanPerHari}× peluang · sasaran {d.rencanaTempur.mainHariIni.sasaranPct.toFixed(1)}%/main</div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-400">{d.rencanaTempur.mainHariIni.catatan}</p>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-fuchsia-300">SASARAN ESOK — anak tangga</div>
+            {d.rencanaTempur.sasaranEsok.length === 0 ? <p className="mt-1 text-[10px] text-neutral-500">Menunggu tangga praduga.</p> : (
+              <ul className="mt-1 space-y-0.5 font-mono text-[11px] text-neutral-200">
+                {d.rencanaTempur.sasaranEsok.map((s, i) => <li key={i}>▸ {s.harga.toPrecision ? fmtP(s.harga) : s.harga} · {s.label}</li>)}
+                {d.rencanaTempur.pasangMundur.map((s, i) => <li key={'p' + i} className="text-neutral-500">▸ pasang mundur {fmtP(s.harga)} · {s.label}</li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div>
+            <div className="text-[11px] font-bold text-neutral-200">ATURAN PERANG</div>
+            <ul className="mt-1 space-y-0.5 text-[11px] text-neutral-400">{d.rencanaTempur.aturan.map((a, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-red-400">▸</span><span>{a}</span></li>)}</ul>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold text-neutral-200">KLAIM KEPASTIAN (setiap klaim membawa buktinya)</div>
+            <ul className="mt-1 space-y-1 text-[11px] text-neutral-400">{d.rencanaTempur.klaimKepastian.map((k, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{k}</span></li>)}</ul>
+          </div>
+        </div>
       </div>
 
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
