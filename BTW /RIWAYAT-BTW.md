@@ -70,3 +70,9 @@ Status pemenuhan: watchdog btw-server.sh (pulih-sendiri, terbukti 3×), mirror +
 - Semua karya BTW hanya di folder ini. Jangan utak-atik folder lain (ACE, AIOT, dst).
 - Setiap aktivitas besar → tulis baris baru di RIWAYAT ini → commit → push.
 - Backup sebelum menghapus/mengganti; bukti sebelum klaim berhasil.
+
+## PUSH PERTAMA KE LAHAN INI (2026-11-30)
+- Commit fbb00f6 di main: seluruh proyek + db + patch rebuild 10–15 + runbook + riwayat ini masuk folder `BTW ` — terverifikasi 7 file kunci HTTP 200 via API.
+- Rebase di atas denyut otomatis repo (NADI-5M denyut ke-507 — repo ini juga berdenyut via workflows).
+- Mekanisme update rutin: `scripts/btw-github-push.sh` (sync satu sumber → rebase → push; token tak pernah dicetak).
+- Token & identitas lahan tercatat aman; folder lain (ACE, AIOT, BULLA, dst) tidak disentuh sama sekali.
