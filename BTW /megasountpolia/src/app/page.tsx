@@ -35,7 +35,7 @@ type Payload = Record<string, unknown> & {
   meta?: { nama: string; gen: string; otak: string; hari: string; sumber: string; harga: number; perubahan24j: number | null; selisihTutupMs: number; rezim: { rezim: string; ket: string }; rezimKet: string; candle: number; adaptasi: string[] };
   pilihan?: {
     arah: 'BUY' | 'SELL'; keyakinan: number; guard: string; guardAlasan: string | null;
-    amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[] };
+    amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak?: { skor: number; kalimat: string }; denyut?: { bpm: number; kalimat: string } };
     labelArah?: string; // BUY (LONG) / SELL (SHORT) — hukum P-7
     garis?: { arah: 'BUY' | 'SELL'; labelArah: string; entry: number; target: number; stop: number; targetPct: number; stopPct: number; sanityOk: boolean; posisiTarget: string; posisiStop: string; ket: string; dibuat: string }; // hukum P-6
     zamanRencana?: number | null; waktuKunciRencana?: string | null;
@@ -476,6 +476,9 @@ export default function HalamanArena() {
                     {p.naluri && <div className="mt-2 rounded-lg border border-cyan-500/40 bg-cyan-500/5 p-2 text-[11px] leading-relaxed text-cyan-200">NALURI ARAH: {p.naluri}</div>}
                     {p.kelaparan && <div className={`mt-2 rounded-lg border p-2 text-[11px] leading-relaxed ${p.kelaparan.menyala ? 'border-rose-500/40 bg-rose-500/5 text-rose-200' : 'border-white/10 bg-black/30 text-neutral-400'}`}>{p.kelaparan.menyala ? 'HUNGER TEST: ' : 'medan basah — '}{p.kelaparan.hukuman}</div>}
                     <div className="mt-2 rounded-lg border border-red-500/40 bg-red-500/5 p-2 text-[11px] leading-relaxed text-red-200">{p.amigdala?.tekananSesak?.kalimat ?? 'tekanan sesak menunggu denyut'}</div>
+                    <div className={`mt-2 rounded-lg border p-2 text-[12px] font-bold ${(p.amigdala.denyut?.bpm ?? 0) >= 130 ? 'border-red-500/50 bg-red-500/10 text-red-200 animate-pulse' : (p.amigdala.denyut?.bpm ?? 0) >= 100 ? 'border-amber-400/50 bg-amber-500/10 text-amber-200' : 'border-emerald-400/40 bg-emerald-500/5 text-emerald-200'}`}>
+                      ♥ DENYUT AMIGDALA {p.amigdala.denyut?.bpm ?? '—'} BPM — {p.amigdala.denyut?.kalimat ?? 'jantung menunggu denyut pertama'}
+                    </div>
                     <div className="mt-1 text-[11px] text-neutral-400">REGISTRY PENJARA: {(Object.keys(data.penjara?.hitam ?? {}).length)} aturan guard pernah mencoba menyandera eksekusi ({Object.entries(data.penjara?.hitam ?? {}).map(([g, n]) => `${n}×`).join(', ') || '—'}) · diroboh & dibungkam: <b className="text-amber-300">{data.penjara?.jenazah.length ?? 0}</b> — tidak ada aturan yang dilindungi umurnya</div>
                   </Kartu>
 
@@ -824,6 +827,9 @@ export default function HalamanArena() {
                       <ul className="mt-2 space-y-1 text-[12px] text-neutral-300">
                         {m.vonis.alasan.map((a, i) => <li key={i}>· {a}</li>)}
                       </ul>
+                      <div className="mt-3 rounded-lg border border-rose-400/30 bg-rose-500/5 p-2 text-[11px] leading-relaxed text-rose-200">
+                        <b>MODAL HIDUP — DIPAKSA BERTARUNG, bukan dijaga (hukum pemilik 2026-11-30):</b> modal yang takut adalah modal setengah mati. Vonis di atas BUKAN perintah menjaga — ia perintah menyerang sisi yang dibunuh. Rugi bukan akhir: habis = SUNTIKAN v2, habis lagi = SUNTIKAN v3 — dompet $1000 dihidupkan paksa tiap kali jatuh (top-up otomatis + slot EKSEKUSI-PAKSA). Setiap entry dihitung seolah $1000 NYATA berdiri di orderbook sekarang — dampak diukur, fee diukur, supaya tubuh hafal rasanya sebelum dana asli masuk. Yang ditonton tidak mendapat pelajaran; yang terluka di medan menjadi lebih ganas.
+                      </div>
                     </Kartu>
 
                     {/* JIWA OTAK MODAL — neuron keyakinan: pondasi dana punya otak
@@ -3190,6 +3196,13 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
         </div>
         <p className="mt-2 text-[11px] text-neutral-400">Dulu sesi ujian tak tercatat apa pun — 100/100 tampil seperti piagam tanpa jejak. Kini tiap tarikan napas ujian (dari jantung, panel, atau perintah pemilik) tercatat lengkap: siapa memicu, berapa lama, berapa pelajaran baru lahir, dan buku pelajaran bertambah berapa — inilah jejak hidupnya.</p>
       </Kartu>
+        <div className="mt-3 rounded-lg border border-rose-400/30 bg-rose-500/5 p-3">
+          <JudulKecil warna="text-rose-300">bekas luka sesi terakhir — ujian yang hidup meninggalkan parut, bukan nilai</JudulKecil>
+          {(sesiSemua[0]?.bekasLuka?.length ?? 0) === 0
+            ? <div className="text-[12px] text-neutral-400">parut sesi terakhir belum terbaca — begitu sesi berlaga, tiap gagal diukir di sini permanen</div>
+            : <ul className="mt-1 space-y-1 text-[11px] text-rose-200">{(sesiSemua[0].bekasLuka ?? []).map((l, i) => <li key={i}>· {l}</li>)}</ul>}
+          <p className="mt-2 text-[11px] text-neutral-500">tanpa sandaran: {String(sesiSemua[0]?.tanpaSandaran ?? false) === 'true' ? 'AKTIF — buku kasus dirampas, jawaban berdiri sendiri; neuron dilarang saling memaklumi, yang salah DIADILI medan' : 'belum menyala'}</p>
+        </div>
     </div>
   );
 }
@@ -3631,9 +3644,9 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianBtwDa
                       <span className={h.keputusan === 'BUY' ? 'text-emerald-300' : h.keputusan === 'SELL' ? 'text-rose-300' : 'text-amber-300'}>{h.keputusan}</span>
                       <span className={`ml-1 text-[10px] ${h.sumber === 'PELAJARAN' ? 'text-violet-300' : h.sumber === 'KASUS' ? 'text-amber-300' : h.sumber === 'OTAK' ? 'text-emerald-400/70' : 'text-neutral-400/70'}`}>{h.sumber}</span>
                     </td>
-                    <td className="text-neutral-400">{h.keputusan === 'TOLAK' ? '—' : `${h.targetPct}% / ${h.stopPct}%`}</td>
+                    <td className="text-neutral-400">{h.targetPct}% / {h.stopPct}%{h.keputusan === 'EKSEKUSI_TERBATAS' && <span className="ml-1 text-amber-400">(0.5×)</span>}</td>
                     <td title={h.via} className={h.hasilSim === 'SASARAN' ? 'text-emerald-300' : h.hasilSim === 'STOP' ? 'text-rose-300' : 'text-neutral-400'}>
-                      {h.hasilSim === 'SASARAN' ? 'TP dulu' : h.hasilSim === 'STOP' ? 'SL kena' : h.hasilSim === 'KEDALUWARSA' ? 'kedaluwarsa' : 'tidak melakukan'}
+                      {h.hasilSim === 'SASARAN' ? 'TP dulu' : h.hasilSim === 'STOP' ? 'SL kena' : h.hasilSim === 'KEDALUWARSA' ? 'kedaluwarsa' : h.hasilSim === 'EKSEKUSI_TERBATAS' ? 'gigitan 0.5×' : 'tidak melakukan'}
                       <span className="ml-1 text-neutral-600">({h.hariKeluar ?? '—'})</span>
                     </td>
                     <td className={h.netPct > 0 ? 'text-emerald-300' : h.netPct < 0 ? 'text-rose-300' : 'text-neutral-400'}>{pct(h.netPct)}</td>
@@ -3650,7 +3663,7 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianBtwDa
                             <Badge tone={h.horizonPenuh !== false ? 'hijau' : 'amber'}>{h.horizonPenuh !== false ? 'horizon 5 candle penuh — soal matang' : 'horizon masih matang — dihakimi ulang tiap candle baru'}</Badge>
                             <Badge tone={h.status === 'LULUS' ? 'hijau' : 'merah'}>{h.status}</Badge>
                           </div>
-                          <p><span className="text-neutral-500">otak dasar:</span> {h.otakVonis} {h.otakKepastian}% · lapisan {h.otakLapisan} · rezim {h.otakRezim} → <span className="text-neutral-500">keputusan:</span> <b className={h.keputusan === 'BUY' ? 'text-emerald-300' : h.keputusan === 'SELL' ? 'text-rose-300' : 'text-amber-300'}>{h.keputusan}</b>{h.keputusan !== 'TOLAK' ? <> @ {fmtHarga(h.entry)} — target {h.targetPct}% / stop {h.stopPct}%</> : ''}</p>
+                          <p><span className="text-neutral-500">otak dasar:</span> {h.otakVonis} {h.otakKepastian}% · lapisan {h.otakLapisan} · rezim {h.otakRezim} → <span className="text-neutral-500">keputusan:</span> <b className={h.keputusan === 'BUY' ? 'text-emerald-300' : h.keputusan === 'SELL' ? 'text-rose-300' : 'text-amber-300'}>{h.keputusan}</b><> @ {fmtHarga(h.entry)} — target {h.targetPct}% / stop {h.stopPct}%{h.keputusan === 'EKSEKUSI_TERBATAS' && <span className="text-amber-400"> · gigitan 0.5×</span>}</></p>
                           <p><span className="text-neutral-500">penghakiman medan:</span> {h.via} · keluar {h.hariKeluar ?? '—'} ({h.bertahan} candle) · net <b className={h.netPct > 0 ? 'text-emerald-300' : h.netPct < 0 ? 'text-rose-300' : 'text-neutral-400'}>{pct(h.netPct)}</b> after-fee</p>
                           {h.catatan && <p className="text-neutral-400">{h.catatan}</p>}
                         </div>
@@ -3664,7 +3677,7 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianBtwDa
         </div>
         <p className="mt-2 text-[11px] text-neutral-400">
           "SL kena / TP gak kena" (tragedi yang dilaporkan pemilik) dihakimi apa adanya di sini: sasaran+stop tersentuh lilin yang sama dihitung KALAH konservatif.
-          Menolak (TOLAK) dihakimi juga: menolak LULUS hanya jika terbukti tak ada rencana searah/berlawanan yang untung; menolak padahal ada jalan untung = GAGAL.
+          TOLAK DIHAPUS dari sistem (hukum pemilik 2026-11-30): tidak ada kursi penonton — bukti lemah/guard luka = EKSEKUSI_TERBATAS gigitan 0.5× dengan stop diperketat; luka kecil terukur menjadi guru, menonton = pecundang.
           Dan daftar ini BERTAMBAH SETIAP HARI: begitu candle harian tutup, hari itu menjadi soal baru di baris terbawah — tekan barisnya untuk membuka ruh soal.
         </p>
       </Kartu>
@@ -5088,8 +5101,16 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
     'level-bulat': 'level bulat', poc: 'poc volume', ema: 'EMA', unlock: 'unlock',
   };
   const toneTitik = (n: string) => (n === 'LANJUT' ? { b: 'border-emerald-400/40', t: 'text-emerald-300', i: '▸ LANJUT NAIK' } : n === 'JATUH_CURAM' ? { b: 'border-rose-400/40', t: 'text-rose-300', i: '▾ JATUH CURAM' } : { b: 'border-amber-400/40', t: 'text-amber-300', i: '◆ ISTIRAHAT' });
+  // HUKUM PEMILIK 2026-11-30: waktu tak pernah rapi — bila jalur tampak terlalu rapi
+  // sementara zona gelap & penipuan tebal, berarti KITA yang sedang digiring oleh peta yang manis.
+  const digiring = (p.zonaGelap ?? 0) >= 4 || (p.zonaPenipuan ?? 0) >= 3 || Math.abs(p.marginArah) <= 8;
   return (
     <div className="space-y-4">
+      <div className={`rounded-xl border p-3 text-[12px] font-semibold ${digiring ? 'border-rose-400/40 bg-rose-500/5 text-rose-200' : 'border-emerald-400/30 bg-emerald-500/5 text-emerald-200'}`}>
+        {digiring
+          ? `⚠ WAKTU INI TIDAK RAPI — ${p.zonaGelap ?? 0} zona gelap + ${p.zonaPenipuan ?? 0} zona penipuan terukur (margin arah cuma ${p.marginArah} poin): peta yang terlalu pintar adalah jerat — jalur halus inilah cara kita DIGIRING. Jangan menguasai waktu; patuhi zona gelapnya.`
+          : `✓ zona gelap ${p.zonaGelap ?? 0} · penipuan ${p.zonaPenipuan ?? 0} — peta mengaku keterbatasannya; dilarang merasa sudah menguasai waktu (pola biasa adalah celah digiring).`}
+      </div>
       <Kartu className="border-amber-400/40 bg-amber-500/5">
         <JudulKecil warna="text-amber-300">zona waktu gelap — peta hidup menandai LUBANG, bukan mengulang yang sudah tahu</JudulKecil>
         <div className="text-[12px] text-neutral-200">{p.ketZona}</div>

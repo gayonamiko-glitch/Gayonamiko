@@ -1108,14 +1108,24 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
     const [aksiPilih, stat] = urut[0];
     const seri = urut.length > 1 && Math.abs(urut[0][1].net - urut[1][1].net) < 1e-9;
     const nama = NAMA_VERSI[v];
-    if (aksiPilih === 'TOLAK' || seri) {
-      return { ada: true, versi: nama, aksi: 'TOLAK', targetPct: null, stopPct: null, bobot: bobotSinaps(nr, v, 'TOLAK'), nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain — dua arah/seri (bukti net ${stat.net.toFixed(1)}% berbobot sinaps) → jaga modal${ketBusuk}`, contohHari: stat.terbaik?.hariAsal ?? null };
+    // V313 PENGHAPUSAN TOLAK — konsultasi tak pernah lagi menyuruh menonton:
+    // bukti TOLAK (dosa lama) dibongkar ke sisi BUY/SELL bukti-terbaik;
+    // bila tidak ada bukti eksekusi sama sekali → ada:false (otak berdiri
+    // sendiri dan tetap menari). Seri bukan alasan menonton.
+    if (aksiPilih === 'TOLAK') {
+      const arahHidup = urut.filter(([a]) => a === 'BUY' || a === 'SELL');
+      if (arahHidup.length) {
+        const [aksiBaru, statBaru] = arahHidup[0];
+        const t2 = statBaru.terbaik as Pelajaran;
+        return { ada: true, versi: nama, aksi: t2.aksi as 'BUY' | 'SELL', targetPct: t2.targetPct, stopPct: t2.stopPct, bobot: bobotSinaps(nr, v, t2.aksi), nKasus: statBaru.n, netBukti: Math.round(statBaru.net * 100) / 100, asal: `pelajaran konteks ${nama}: dosa lama TOLAK dibongkar (V313) — dipilih sisi ${t2.aksi} bukti net terbaik ${statBaru.net.toFixed(1)}% dari ${statBaru.n} hari lain${ketBusuk}`, contohHari: t2.hariAsal };
+      }
+      continue; // tanpa bukti eksekusi apa pun → tingkat berikutnya / otak sendiri
     }
     const t = stat.terbaik as Pelajaran;
     const b = bobotSinaps(nr, v, t.aksi);
     return { ada: true, versi: nama, aksi: t.aksi as 'BUY' | 'SELL', targetPct: t.targetPct, stopPct: t.stopPct, bobot: b, nKasus: stat.n, netBukti: Math.round(stat.net * 100) / 100, asal: `pelajaran konteks ${nama}: ${stat.n} hari lain, aksi ${t.aksi} membuktiakan total net ${stat.net.toFixed(1)}% berbobot sinaps (sinaps v${v}|${t.aksi} ×${b}${b !== 1 ? ' — ditempa hasil dihakimi' : ''}; contoh ${t.hariAsal}: net ${t.netPerbaikan}%)${ketBusuk}`, contohHari: t.hariAsal };
   }
-  return { ada: false, versi: '—', aksi: 'TOLAK', targetPct: null, stopPct: null, nKasus: 0, netBukti: 0, asal: `tanpa pelajaran konteks yang cocok — otak berdiri sendiri hari ini${ketBusuk}`, contohHari: null };
+  return { ada: false, versi: '—', aksi: 'TIDAK_ADA_BUKTI_EKSEKUSI', targetPct: null, stopPct: null, nKasus: 0, netBukti: 0, asal: `tanpa pelajaran konteks yang cocok — otak berdiri sendiri hari ini dan TETAP MENARI (V313: menonton = pecundang)${ketBusuk}`, contohHari: null };
 }
 
 // UJIAN KONTEKS-ONLY — validasi 100 soal TANPA buku kasus: ukuran jujur

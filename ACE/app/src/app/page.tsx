@@ -6194,7 +6194,7 @@ function TabZonaGelap({ d }: { d: TZonaGelap }) {
           <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-3">
             <div className="text-[11px] text-neutral-400">jam UTC {String(z.jam).padStart(2, '0')}:00</div>
             <div className="text-lg font-bold text-zinc-200">gerak rata {z.rataGerakPct.toFixed(2)}%</div>
-            <div className="text-[11px] text-rose-300">{z.nEkstrem} ledak >3% dari {z.n} candle 1j</div>
+            <div className="text-[11px] text-rose-300">{z.nEkstrem} ledak &gt;3% dari {z.n} candle 1j</div>
           </div>
         ))}
       </div>
