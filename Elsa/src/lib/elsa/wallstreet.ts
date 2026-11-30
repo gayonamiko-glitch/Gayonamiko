@@ -91,6 +91,7 @@ export type WallstreetData = {
   faseAktif: { nomor: number; nama: string; alasan: string };
   smartDumb: SmartDumb;
   kejutan: Kejutan[]; totalKejutan: number; kejutan7hari: number;
+  kejutanSemua: Kejutan[];
   garis: string[];
   narasi: NarasiBaris[];
   petaEdge: BarisEdge[];
@@ -523,6 +524,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
     momen7jPct: momen7j, momen30jPct: momen30j,
     neraca, skema, faseAktif, smartDumb,
     kejutan: [...kejutan].reverse().slice(0, 12), totalKejutan: kejutan.length, kejutan7hari,
+    kejutanSemua: [...kejutan].reverse(),
     garis: [...garis].reverse().slice(0, 12),
     narasi, petaEdge, kacamata: k, asimetri,
     skorTeater, labelTeater,

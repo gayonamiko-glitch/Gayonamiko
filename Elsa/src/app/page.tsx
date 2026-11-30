@@ -14,6 +14,7 @@ import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
+import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import { Gerbang } from '@/components/elsa/gerbang';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
@@ -6490,13 +6491,16 @@ const wsFaseTone: Record<string, 'hijau' | 'amber' | 'netral' | 'ungu'> = {
 
 function TabWallstreet() {
   const [d, setD] = useState<WallstreetData | null>(null);
+  const [ops, setOps] = useState<OpsData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
   const muat = useCallback(async () => {
     try {
       const r = await fetch('/api/elsa/wallstreet');
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
-      setD(j as WallstreetData);
+      const jd = j as WallstreetData & { ops?: OpsData };
+      setD(jd);
+      setOps(jd.ops ?? null);
       setGagal(null);
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'wallstreet gagal dimuat');

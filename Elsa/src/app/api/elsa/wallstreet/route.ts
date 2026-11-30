@@ -1,10 +1,13 @@
 // ============================================================
-// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1, hukum 30)
+// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1 + wallstreet-ops-v1, hukum 30+31)
 // GET /api/elsa/wallstreet
 // Mesin buka tabir Wall Street: skema wealth transfer, smart vs dumb
 // money, narasi & promosi (the mentalist), garis manipulasi /
 // pump-and-dump dari 7.000+ candle jam-an, neraca negative-sum,
-// peta edge, kacamata pasar langsung (tape + dinding orderbook).
+// peta edge, kacamata pasar langsung (tape + dinding orderbook)
+// + LAPISAN OPERASI (hukum 31): zona bukti, perintah hari ini,
+// target harian, EV 3 strategi, bahan bakar parabolik, jadwal
+// D+1..D+7, gali orders & kelengkapan puzzle.
 // Bahan baku:
 //  - db/elsa/riwayat_jam.json      (candle 1j ELSA/USDT — Bybit)
 //  - db/elsa/dompet-hold.json      (100 dompet on-chain Base)
@@ -12,12 +15,13 @@
 //  - db/elsa/paus/dinding-senyap.json (dinding BID/ASK)
 //  - ticker venue bybit/gate/mexc (harga fresh)
 // Semua dihitung ulang TIAP PERMINTAAN · hukum 28 diwarisi: BUKTI
-// dari rantai/venue, ASUMSI diberi label. · hukum 30
+// dari rantai/venue, ASUMSI diberi label. · hukum 30+31
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
 import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding } from '@/lib/elsa/wallstreet';
+import { hitungOps } from '@/lib/elsa/wallstreet-ops';
 
 export const dynamic = 'force-dynamic';
 
@@ -144,7 +148,16 @@ export async function GET() {
       tape: tapeRaw?.cetakan ?? [], dinding: dindingRaw?.levels ?? [],
     });
 
-    return NextResponse.json({ ...d, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
+    // wallstreet-ops-v1 (hukum 31) — lapisan OPERASI: perintah hari ini,
+    // target harian, EV empiris, bahan bakar parabolik, jadwal D+1..D+7,
+    // gali orders — semua dari candle & rantai, nol tembakan.
+    const ops = hitungOps({
+      candles, wallets, rings,
+      hargaKini: harga, volume24j: vol24, supplyToken,
+      kejutanSemua: d.kejutanSemua, dinding: dindingRaw?.levels ?? [],
+    });
+
+    return NextResponse.json({ ...d, ops, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
