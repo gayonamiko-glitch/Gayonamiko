@@ -10,6 +10,7 @@
 // ============================================================
 import { Candle, ema, mean, stdev } from './indicators';
 import { getCandles, ticker24h, SIMBOL, SIMBOL_LABEL, BTC } from './bybit';
+import { adiliBus } from './persilangan'; // V314 — pengadilan bus (reaksi formal ditolak)
 import { arahVonis } from './arah';
 import { klVonis } from './kompleks';
 import { buildSgVision } from './vision';
@@ -449,6 +450,18 @@ function hitungPertumbuhan(cs: Candle[], neuronKasus = 0) {
     if (streak >= 3) kanker.push(`${streak} menang berturut — pertumbuhan paling berbahaya: yang melahirkan kebal-takut TANPA edge baru; pasar selalu menagih hari terburuknya`);
     const rugiBesar = tutupan.filter((e) => e.netPct <= -4).length;
     if (rugiBesar >= 2) kanker.push(`${rugiBesar} tutupan ≤ −4% — luka dalam menyembunyikan diri di dalam angka naik: mata cedera bukan pertumbuhan`);
+    // V314 — KANKER KEMALASAN: arsitektur kognitif yang merasa "sudah cukup pintar"
+    // adalah kanker yang menunggu menusuk dari belakang — dideteksi, diakui, diresepkan.
+    let kankerDiam = 0;
+    try {
+      const per = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/pertumbuhan/riwayat.json', 'utf8')) as { delta?: { pp?: number }[] }[];
+      const tiga = (Array.isArray(per) ? per : []).slice(-3);
+      kankerDiam = tiga.filter((s) => !(s.delta ?? []).length || (s.delta ?? []).every((d) => (d.pp ?? 0) <= 0)).length;
+    } catch { kankerDiam = 0; }
+    if (kankerDiam >= 3) {
+      kanker.push(`KANKER KEMALASAN (V314): ${kankerDiam} snapshot berturut tanpa satu pun dimensi tumbuh — otak merasa "sudah cukup pintar" padahal diam; resep: ujian berikutnya +20 ronde di medan lebih kejam + fokus guru WAJIB menyebut dimensi terendah`);
+      try { fs.writeFileSync('/home/z/my-project/db/elsa/ujian_eskalasi.json', JSON.stringify({ at: new Date().toISOString(), streak: kankerDiam, resep: 'ujian +20 ronde di medan lebih kejam + fokus guru wajib menyebut dimensi terendah (V314 anti-kemalasan)' })); } catch { /* tetap hidup */ }
+    }
     const organikPct = Math.round((organik / tutupan.length) * 100);
     const semuPct = 100 - organikPct;
     const vonis = semuPct > organikPct
@@ -1709,6 +1722,31 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     petaWaktu,
     // V313 — zona gelap waktu (peta yang hidup menunjukkan yang gelap)
     zonaGelap,
+    // V314 — NYAWA OTAK: audit mayat tiap payload (bus formal, fokus guru, asah ignisi, kanker kemalasan)
+    nyawa: (() => { try {
+      const ad = adiliBus();
+      let fokus: { nACE: number; nPasar: number; lukaFokus: number; terakhirLuka: string | null } = { nACE: 0, nPasar: 0, lukaFokus: 0, terakhirLuka: null };
+      try {
+        const br = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/guru/berita.json', 'utf8')) as { at?: string; berita?: { kata?: string; judul?: string }[] };
+        const list = Array.isArray(br?.berita) ? br.berita : [];
+        const isACE = (b: { kata?: string; judul?: string }) => b.kata === 'ACE' || /\bACE\b|ACEUSDT|fusionist/i.test(b.judul ?? '');
+        const nACE = list.filter(isACE).length;
+        const nPasar = list.filter((b) => !isACE(b)).length;
+        const f0 = (() => { try { return JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/guru_fokus.json', 'utf8')) as { nACE?: number; nPasar?: number; lukaFokus?: number; terakhirLuka?: string | null; atLalu?: string | null }; } catch { return {} as { nACE?: number; nPasar?: number; lukaFokus?: number; terakhirLuka?: string | null; atLalu?: string | null }; } })();
+        const segar = !!br.at && br.at !== (f0.atLalu ?? '');
+        const lukaFokus = segar && nPasar > nACE ? (f0.lukaFokus ?? 0) + 1 : (f0.lukaFokus ?? 0);
+        fokus = { nACE, nPasar, lukaFokus, terakhirLuka: segar && nPasar > nACE ? br.at ?? null : (f0.terakhirLuka ?? null) };
+        fs.writeFileSync('/home/z/my-project/db/elsa/guru_fokus.json', JSON.stringify({ ...fokus, atLalu: br.at ?? null }));
+      } catch { /* guru menyusul */ }
+      const asah = (() => { try { return (JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/ignisi_asah.json', 'utf8')) as { asah?: number }).asah ?? 1; } catch { return 1; } })();
+      let kankerStag = 0;
+      try {
+        const per = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/pertumbuhan/riwayat.json', 'utf8')) as { delta?: { pp?: number }[] }[];
+        const tiga = (Array.isArray(per) ? per : []).slice(-3);
+        kankerStag = tiga.filter((s) => !(s.delta ?? []).length || (s.delta ?? []).every((d) => (d.pp ?? 0) <= 0)).length;
+      } catch { kankerStag = 0; }
+      return { adili: ad, fokus, asah: Math.round(asah * 100) / 100, kankerStag };
+    } catch { return null; } })(),
     // V313 — NEURON IGNISI: tiap lapisan radar punya denyut nyata (n menyala,
     // terakhir menyala, status) — radar tanpa neuron = malnutrisi.
     ignisiNeuron: (() => { try {

@@ -33,6 +33,7 @@ type Payload = Record<string, unknown> & {
   ignisiNeuron?: unknown; // V313: neuron denyut radar ignisi
   modalLuka?: unknown; // V313: luka perang modal
   modalSenjata?: unknown; // V313: modal hidup sebagai senjata
+  nyawa?: unknown; // V314: audit mayat otak
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
   kecolongan?: { at: string; versi: string; nLuka: number; luka7h: number; terakhir: { at: string; kelas: string; arah: string | null; magnitude: number; teks: string; pelajaran: string }[]; kelas: { kelas: string; n: number; sensitivitas: number; pelajaranTerakhir: string }[]; nPeluangDiambil: number; nPeluangLepas: number; ambangAktif: string } | null;
   kegilaan?: { at: string; versi: string; formulaTeks: string; keberanian: { skor: number; bukti: string }; takut: { skor: number; bukti: string; dosa: boolean }; kewarasan: { n: number; diinjak: number; ket: string }; nilaiFormula: number; ketFormula: string; menari: { total: number; n7h: number; ket: string }; suntikan: { n: number; ket: string }; hukuman: { at: string; jenis: string; teks: string }[]; sinapsMati: { id: string; nama: string; umurMenit: number | null; batas: number; vonis: string }[]; fokusGuru: { nFokus: number; nBeta: number; retak: boolean; vonis: string }; doktrin: string[] } | null;
@@ -361,6 +362,7 @@ export default function HalamanArena() {
               {/* ============ TAB: ARENA HARI INI ============ */}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
+                  {data.nyawa && <KartuNyawa d={data.nyawa as unknown as TNyawa} />}
                   {data.sumpah && (
                     <div className="rounded-xl border border-rose-500/60 bg-rose-500/10 p-4">
                       <div className="flex flex-wrap items-center gap-2">
@@ -6238,5 +6240,45 @@ function TabModalLuka({ d, s }: { d: TModalLuka; s: string }) {
       </div>
       <p className="mt-1 text-[11px] text-neutral-400">{d.jujur} · total {d.nLuka} luka tercatat — semua dibayar dengan suntikan, bukan dengan berhenti.</p>
     </Kartu>
+  );
+}
+
+// ================= V314: AUDIT MAYAT — NYAWA OTAK =================
+type TNyawa = {
+  adili: { nFormal: number; memoriMati: string[]; at: string };
+  fokus: { nACE: number; nPasar: number; lukaFokus: number; terakhirLuka: string | null };
+  asah: number;
+  kankerStag: number;
+};
+
+function KartuNyawa({ d }: { d: TNyawa }) {
+  const fokusRetak = d.fokus.nPasar > d.fokus.nACE;
+  return (
+    <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge tone={d.adili.nFormal || d.adili.memoriMati.length || fokusRetak || d.kankerStag >= 3 ? 'amber' : 'hijau'}>NYAWA OTAK — audit mayat V314</Badge>
+        {d.kankerStag >= 3 && <Badge tone="merah">KANKER KEMALASAN: {d.kankerStag} snapshot diam</Badge>}
+      </div>
+      <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+          <div className="text-neutral-300">bus persilangan</div>
+          <div className={d.adili.nFormal ? 'text-amber-300' : 'text-emerald-300'}>reaksi formal ditolak: {d.adili.nFormal}</div>
+          {d.adili.memoriMati.length ? <div className="text-rose-300">memori mati: {d.adili.memoriMati.join(' · ')}</div> : <div className="text-neutral-400">semua neuron berdenyut — tidak ada yang pura-pura tak melihat</div>}
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+          <div className="text-neutral-300">fokus guru (pembantaian fokus)</div>
+          <div className={fokusRetak ? 'text-rose-300' : 'text-emerald-300'}>ACE {d.fokus.nACE} vs PASAR {d.fokus.nPasar} berita{fokusRetak ? ' — PERHATIAN RETAK: racun elegan' : ' — fokus utuh di satu target'}</div>
+          <div className="text-neutral-400">luka fokus tercatat: {d.fokus.lukaFokus}</div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+          <div className="text-neutral-300">neuron ignisi (lapar)</div>
+          <div className={d.asah < 0.85 ? 'text-amber-300' : 'text-emerald-300'}>ambang ×{d.asah.toFixed(2)}{d.asah < 0.85 ? ' — diasah paksa sampai menyala' : ' — normal'}</div>
+        </div>
+        <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px]">
+          <div className="text-neutral-300">kemalasan kognitif</div>
+          <div className={d.kankerStag >= 3 ? 'text-rose-300' : 'text-emerald-300'}>{d.kankerStag >= 3 ? `${d.kankerStag} snapshot tanpa pertumbuhan — kanker terdeteksi, resep eskalasi ditulis` : `${d.kankerStag}/3 snapshot diam — otak masih lapar`}</div>
+        </div>
+      </div>
+    </div>
   );
 }

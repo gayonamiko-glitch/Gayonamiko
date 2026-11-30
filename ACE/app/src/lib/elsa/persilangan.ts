@@ -59,6 +59,37 @@ function tulisJson(fp: string, v: unknown): void {
   } catch { /* gagal simpan — bus tetap hidup di memori ronde ini */ }
 }
 
+// V314 — PENGADILAN BUS: reaksi formal DITOLAK, memori mati DILAPORKAN.
+// Reaksi yang tidak mengutip satu pun angka bukti pengirim (kiriman.angka)
+// adalah basa-basi — "saling cuek" versi halus. Ditulis ulang sebagai
+// FORMAL-DITOLAK; luka tercatat. Neuron yang diam > 45 mnt (denyut 15 mnt × 3)
+// dilaporkan lintas bus — tidak ada memori mati yang berpura-pura tak terlihat.
+export function adiliBus(): { nFormal: number; memoriMati: string[]; at: string } {
+  const bus = bacaBus();
+  let nFormal = 0;
+  for (const r of bus.ronde ?? []) {
+    for (const k of r.kirim ?? []) {
+      if (!k.reaksi || k.reaksi.startsWith('FORMAL-DITOLAK')) continue;
+      const bukti = Array.isArray(k.angka) ? k.angka.filter(Boolean) : [];
+      if (!bukti.length) continue;
+      const gigit = bukti.some((a) => k.reaksi.includes(a));
+      if (!gigit) {
+        nFormal += 1;
+        k.reaksi = `FORMAL-DITOLAK V314: reaksi ${k.ke} tak mengutip satu pun angka bukti pengirim (${k.dari} → ${k.ke}) — basa-basi = cuek; reaksi asli: "${k.reaksi.slice(0, 90)}"`;
+      }
+    }
+  }
+  const kirimTerakhir: Record<string, string> = {};
+  for (const r of bus.ronde ?? []) for (const k of r.kirim ?? []) if (r.at) kirimTerakhir[k.dari] = r.at;
+  const now = Date.now();
+  const memoriMati = Object.entries(kirimTerakhir)
+    .filter(([, at]) => { const t = new Date(at).getTime(); return Number.isFinite(t) && now - t > 45 * 60 * 1000; })
+    .map(([d, at]) => `${d} (diam sejak ${at.slice(5, 16).replace('T', ' ')})`);
+  if (nFormal) tulisJson(FILE_BUS, bus);
+  return { nFormal, memoriMati, at: new Date().toISOString() };
+}
+
+
 export function bacaBus(): Bus {
   return bacaJson<Bus>(FILE_BUS, { v: 1, denyutKe: 0, atTerakhir: null, ronde: [] });
 }

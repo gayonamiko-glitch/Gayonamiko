@@ -47,6 +47,12 @@ import { catatOtonomi } from './otonomi';
 const DIR_IGN = '/home/z/my-project/db/elsa/paus';
 const FILE = `${DIR_IGN}/ignisi.json`;
 const PAUS_JIWA_FILE = '/home/z/my-project/db/elsa/paus/neuron.json';
+// V314 — NEURON LAPAR: lapisan yang tak menyala saat pasar bergerak = tumpul.
+// Ambang dipenggal ×0.93 tiap denyut buta (floor 0.6); pulih +0.04 tiap menyala.
+const FILE_ASAH = '/home/z/my-project/db/elsa/ignisi_asah.json';
+function bacaAsah(): number {
+  try { const a = JSON.parse(fs.readFileSync(FILE_ASAH, 'utf8')) as { asah?: number }; return typeof a.asah === 'number' ? Math.max(0.6, Math.min(1.2, a.asah)) : 1; } catch { return 1; }
+}
 
 export type NegaraIgnisi = 'TENANG' | 'MERANGKAK' | 'MENYALA' | 'PARABOLIK' | 'KONVERSI';
 export type ArahIgnisi = 'NAIK' | 'TURUN' | '—';
@@ -68,6 +74,7 @@ export type IgnisiData = {
   keyakinan: number; // 0..100
   harga: number; hargaAnchor: number | null; // harga saat MERANGKAK mulai
   lapisan: LapisanIgnisi[];
+  asah?: number; asahDiagnosis?: string | null; // V314 — neuron lapar
   nLapisanAktif: number;
   transisi: TransisiIgnisi[]; // terbaru dulu, cap 60
   latensiDeteksiMenit: number | null; // dari first-signal → MENYALA
@@ -245,10 +252,11 @@ async function denyutInti(): Promise<IgnisiData> {
   const arahVel: ArahIgnisi = menit.length >= 4 && menit[menit.length - 1].c > menit[menit.length - 4].o ? 'NAIK'
     : menit.length >= 4 && menit[menit.length - 1].c < menit[menit.length - 4].o ? 'TURUN' : '—';
 
+  const asah = bacaAsah(); // V314 — neuron lapar: ambang hidup, bukan angka mati
   // ---- L1 AKUMULASI SENYAP: harga merangkak + CVD searah + volume masih rendah ----
   const l1 = (() => {
-    const aktif = arahDrift !== '—' && arahCvd === arahDrift && Math.abs(driftMenitPct) >= 0.5
-      && volZ < 2.5 && Math.abs(cvdUsd) >= 500 && Math.abs(driftMenitPct) < 6;
+    const aktif = arahDrift !== '—' && arahCvd === arahDrift && Math.abs(driftMenitPct) >= 0.5 * asah
+      && volZ < 2.5 && Math.abs(cvdUsd) >= 500 * asah && Math.abs(driftMenitPct) < 6; // V314: ambang ×asah
     return {
       id: 'L1', nama: 'AKUMULASI SENYAP', aktif, arah: aktif ? arahDrift as ArahIgnisi : '—' as ArahIgnisi,
       kekuatan: aktif ? Math.min(1, Math.abs(driftMenitPct) / 3 * 0.7 + Math.abs(cvdUsd) / 4000 * 0.3) : 0,
@@ -259,7 +267,7 @@ async function denyutInti(): Promise<IgnisiData> {
 
   // ---- L2 PERCEPATAN VOLUME ----
   const l2 = (() => {
-    const aktif = volZ >= 3 && POI(volZ);
+    const aktif = volZ >= 3 * asah && POI(volZ); // V314: ambang ×asah
     return {
       id: 'L2', nama: 'PERCEPATAN VOLUME', aktif, arah: aktif ? arahVel : '—' as ArahIgnisi,
       kekuatan: aktif ? Math.min(1, volZ / 12) : 0,
@@ -354,6 +362,13 @@ async function denyutInti(): Promise<IgnisiData> {
 
   const lapisan = [l1, l2, l3, l4, l5, l6, l7, l8];
   const aktifArr = lapisan.filter((x) => x.aktif);
+  // V314 — HUNGER: denyut buta saat pasar bergerak → ambang diasah paksa;
+  // menyala lagi → ambang pulih perlahan. Neuron yang tak lapar bukan neuron.
+  if (!aktifArr.length && Math.abs(driftMenitPct) >= 0.5) {
+    try { fs.writeFileSync(FILE_ASAH, JSON.stringify({ asah: Math.max(0.6, asah * 0.93), at: new Date().toISOString(), gerak30mPct: Math.round(Math.abs(driftMenitPct) * 100) / 100, nAktif: 0 }, null, 1)); } catch { /* tetap hidup */ }
+  } else if (aktifArr.length && asah < 1) {
+    try { fs.writeFileSync(FILE_ASAH, JSON.stringify({ asah: Math.min(1, asah + 0.04), at: new Date().toISOString(), nAktif: aktifArr.length }, null, 1)); } catch { /* tetap hidup */ }
+  }
 
   // arah dominan: suara kekuatan tertimbang
   const suara = (a: ArahIgnisi) => aktifArr.filter((x) => x.arah === a).reduce((s, x) => s + x.kekuatan, 0);
@@ -440,6 +455,8 @@ async function denyutInti(): Promise<IgnisiData> {
   ];
 
   const data: IgnisiData = {
+    asah: Math.round(asah * 100) / 100,
+    asahDiagnosis: asah < 0.85 ? `ambang diasah ×${asah.toFixed(2)} — pasar bergerak tapi lapisan buta; neuron melaparkan diri sampai menyala lagi` : null,
     at: new Date().toISOString(), denyutKe: k.denyutKe,
     negara: k.negara, negaraSebelum: k.negaraSebelum, arah,
     keyakinan, harga, hargaAnchor: k.hargaAnchor,
