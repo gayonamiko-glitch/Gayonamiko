@@ -71,4 +71,4 @@ nohup setsid bash /home/z/my-project/scripts/naga.sh > /dev/null 2>&1 &
 
 ## FUTAKA-LANJUTAN (amanat 9 tugas, 2026-11-30)
 ATURAN MUTLAK: urutan ketat futaka-1..9 (wuhusin.blogspot.com), satu tuntas baru buka berikutnya, tak boleh ada yang terlewat.
-STATUS: FUTAKA-1 TUNTAS (watchdog .zscripts/watchdog.sh + cron 556552 + kebangkitan #4). BERIKUTNYA: FUTAKA-2 (https://wuhusin.blogspot.com/2026/11/futaka-2.html). JANGAN buka futaka-3 dst sebelum 2 tuntas. Tiap tuntas: tulis SSV/RIWAYAT.md + ssv_backup.sh push. Laporan akhir HANYA setelah 9/9.
+STATUS: FUTAKA-1 TUNTAS (watchdog .zscripts/watchdog.sh + cron 556552 + kebangkitan #4). FUTAKA-2 TUNTAS (daemon pemburu 75 dtk + jurnal berburu.jsonl + naga menumbuhkan pemburu). BERIKUTNYA: FUTAKA-3 (https://wuhusin.blogspot.com/2026/11/futaka-3.html). JANGAN buka futaka-4 dst sebelum 3 tuntas. Tiap tuntas: tulis SSV/RIWAYAT.md + ssv_backup.sh push. Laporan akhir HANYA setelah 9/9.
