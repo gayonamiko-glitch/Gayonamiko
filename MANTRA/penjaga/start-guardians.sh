@@ -3,8 +3,8 @@
 # PEMICU PENJAGA MANTRA — satu perintah, semuanya hidup.
 # Setiap sesi baru WAJIB menjalankan ini duluan (tanpa menunggu):
 #   bash /home/z/my-project/gayonamiko/MANTRA/penjaga/start-guardians.sh
-# Lapis 0: reviver kilat (12 dtk — bangkit sebelum tubuh dingin)
-# Lapis 1: daemon denyut (90 dtk) · Lapis 2: watchdog (5 mnt)
+# Lapis 0: reviver kilat (12 dtk) · Lapis 0.5: loop perburuan kontinu (30 dtk)
+# Lapis 1: daemon denyut (60 dtk) · Lapis 2: watchdog (5 mnt)
 # Lapis 2.5: detak 5-menit — jadwal berdenyut + BUKTI NYATA (detak-bukti.log)
 # Lapis 3: GitHub Actions di luar sandbox (5 mnt) — .github/workflows/mantra-denyut.yml
 # ============================================================
@@ -22,6 +22,15 @@ if ! hidup_reviver; then
   sleep 1; HIDUP=$((HIDUP+1)); echo "LAPIS 0 reviver kilat: DINYALAKAN (pid $(cat "$S/reviver-ulang.pid"))"
 else
   echo "LAPIS 0 reviver kilat: sudah hidup (pid $(cat "$S/reviver-ulang.pid"))"
+fi
+
+# LAPIS 0.5 — loop perburuan kontinu: studi pasar tiap 30 dtk (dev.sh --loop)
+hidup_loop() { kill -0 "$(cat /home/z/my-project/.zscripts/dev-loop.pid 2>/dev/null)" 2>/dev/null; }
+if ! hidup_loop; then
+  setsid nohup bash /home/z/my-project/gayonamiko/MANTRA/.zscripts/dev.sh --loop >/dev/null 2>&1 &
+  sleep 1; HIDUP=$((HIDUP+1)); echo "LAPIS 0.5 loop perburuan kontinu (30 dtk): DINYALAKAN (pid $(cat /home/z/my-project/.zscripts/dev-loop.pid))"
+else
+  echo "LAPIS 0.5 loop perburuan kontinu: sudah hidup (pid $(cat /home/z/my-project/.zscripts/dev-loop.pid))"
 fi
 
 if ! hidup_daemon; then
