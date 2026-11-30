@@ -1,30 +1,30 @@
 {
- "at": "2026-11-30T00:34:42Z",
- "detakKe": 204,
+ "at": "2026-11-30T01:35:57Z",
+ "detakKe": 216,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 922,
-   "teruji": 881,
-   "rata_maju5m": 0.0102,
+   "kejadian": 920,
+   "teruji": 878,
+   "rata_maju5m": 0.0027,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 447,
-   "teruji": 419,
-   "rata_maju5m": 0.0393,
+   "kejadian": 451,
+   "teruji": 425,
+   "rata_maju5m": 0.0487,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 282,
-   "teruji": 268,
-   "rata_maju5m": 0.1124,
+   "kejadian": 281,
+   "teruji": 269,
+   "rata_maju5m": 0.0947,
    "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 279,
-   "teruji": 262,
-   "rata_maju5m": -0.061,
+   "kejadian": 280,
+   "teruji": 263,
+   "rata_maju5m": -0.0424,
    "putusan": "LEMAH"
   },
   "funding_panas": {
@@ -34,9 +34,9 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1289,
-   "kejadian": 177,
-   "rasio": 0.137
+   "banding": 1304,
+   "kejadian": 170,
+   "rasio": 0.13
   },
   "jam_terbaik": [
    {
