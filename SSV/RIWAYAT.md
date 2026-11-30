@@ -1,0 +1,41 @@
+# RIWAYAT OTAK SSV — Buku Catatan Lahan
+
+> Aturan wasiat mandat #10 + perintah pemilik 2026-11-30: setiap update dan setiap kejadian penting DITULIS DI SINI dan di-push ke lahan. Urutan kronologis, terbaru di bawah.
+
+---
+
+## 2026-11-30 (sebelum siang) — Pembangunan Otak
+
+- Kebangkitan #1: repo hilang setelah recycle → clone ulang + porting + build.
+- Kebangkitan #2: proses mati → naga restart otomatis.
+- TUGAS 1–6 (enam amanat) selesai tuntas, masing-masing ter-commit di repo kerja:
+  1. TUNTAS (b82696e) — otak + UI
+  2. TUNTAS (448cfef)
+  3. TUNTAS (84d02c5)
+  4. TUNTAS (fefa15e)
+  5. TUNTAS (2383439)
+  6. TUNTAS (28464ee)
+- Build produksi + uji menyeluruh: payload 48 kunci, 12 sub-rute API 200, proxy preview :81 hidup.
+- Laporan enam amanat: `KARYA/LAPORAN-ENAM-TUGAS.md`.
+
+## 2026-11-30 (siang) — Kebangkitan #3 & Protokol Kebangkitan Penuh
+
+- Recycle menghapus repo + build (hanya skrip selamat) → protokol penuh dijalankan dari `scripts/`: clone → symlink db SEBELUM prisma (pelajaran baru) → porting kode/manual/data → patch tugas 1–6 ulang (semua masuk, jumlah patch identik) → build 0 error → naga nyala.
+- Verifikasi: 48 kunci, amigdala MEDAN-MAUT, profit-drive 2,58, badaiSolo 165/335, proxy :81 → 200.
+
+## 2026-11-30 (setelah siang) — Wasiat Jikuera + Hukum TANPA JALAN TENGAH
+
+- Wasiat pemilik dibaca utuh (blog yuyanaka, 10 mandat) → peta kepatuhan: `WASIAT-JIKUERA.md`.
+- PRINSIP SISTEM KELANGSUNGAN HIDUP (tidak ada jalan tengah) diterima sebagai **hukum besi**.
+- Patch `tugas7_prinsip.py` (7 titik, 0 gagal):
+  - `kompleks.ts`: klVonis → wrapper KL-TJT; WAIT/SKIP dipaksa ENTRY (arah aliran dasar bila tanpa sapuan, stop rapat ≤ 1,8%). Versi KL 1.2 → **1.3-TJT**.
+  - `arah.ts`: `+AR-L7-TUNDA` → `+AR-L7-HAJAR` (entry langsung).
+  - `guru.ts`: HUKUM TANPA JALAN TENGAH ditanam di doktrin (2 titik).
+  - `arena.ts`: versi otak ditandai KL-TJT.
+- Verifikasi: build 0 error; payload hidup tanpa `"WAIT"`/`"SKIP"`; uji sintetis `test_kltjt.ts` LULUS (tanpa sapuan → tetap ENTRY TURUN stop 1,80%, pelajaran KL-TJT).
+- Lahan GitHub dibangun: folder `SSV/` di repo privat `gayonamiko-glitch/Gayonamiko` (folder lain TIDAK disentuh). Skrip `scripts/ssv_backup.sh` siap untuk sinkron berulang (token dijaga, tak pernah ter-push).
+
+## Protokol Berjalan (aktif dari hari ini)
+
+- Setiap aktivitas penting otak → tulis entri baru di file ini → `bash /home/z/my-project/scripts/ssv_backup.sh "<keterangan>"`.
+- Naga tetap menjaga server; TUGAS_STATE.md tetap jadi protokol kebangkitan; lahan GitHub ini jadi lapisan survival ketiga (disk sandbox + skrip + GitHub).
