@@ -21,6 +21,7 @@ import type { NaluriTampil } from '@/lib/aiot/paus-naluri';
 import type { DompetData } from '@/lib/aiot/dompet';
 import type { NadiJiwaData } from '@/lib/aiot/nadi-jiwa';
 import type { PradugaData } from '@/lib/elsa/praduga';
+import type { PayloadDompetHold } from '@/lib/aiot/dompet-hold';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -170,6 +171,7 @@ const TABS = [
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'parabolik', label: 'Peta Parabolik' },
+  { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -653,6 +655,9 @@ export default function HalamanArena() {
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
               {tab === 'parabolik' && <TabPetaParabolik />}
+
+              {/* ============ TAB: DOMPET HOLD TOKEN — pemegang AIOT ============ */}
+              {tab === 'dompethold' && <TabDompetHold />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -2024,6 +2029,12 @@ const ENSIKLOPEDIA: EntriWiki[] = [
     kategori: 'Rekayasa',
     definisi: 'Organ SATU KOIN WAJIB (AIOT/USDT — perintah pemilik 2026-11-30, tanpa analisa koin lain) yang lahir dari luka leg parabolik yang tidak punya magnet maju: peta arah diam tepat saat pasar paling bicara, klaim hanya ×1.72 dari realisasi. Lima hukum perintahnya: H1 — dilarang menulis plafon/lantai, setiap leg ≥2x (naik & turun) wajib tangga scale-free Fibonacci yang berlanjut tanpa batas; H2 — tangga ditulis apa pun arah dominan; H3 — peluang hanya dari riwayat leg koin itu sendiri, sampel <3 = NULL jujur; H4 — meleset ≥1.5x dari klaim peta wajib diukir luka permanen per hari ekstrem; H5 — vonis teknis 1j dan vonis parabola harian ditulis berdua, boleh beda pendapat. Tab Peta Parabolik menampilkan bedah kejadian, dua otak, tangga tanpa plafon & tanpa lantai, tabel kalibrasi, dan luka terukir.',
     bukti: 'tab Peta Parabolik; lib/elsa/praduga.ts (PRADUGA_VERSI, KOIN_WAJIB AIOTUSDT); API /api/aiot/peta-parabolik (satu koin, ?koin= lain ditolak 403); gudang db/elsa/praduga.json (luka + denyut AIOT/USDT); kaki jenisMagnet praduga di Peta Waktu',
+  },
+  {
+    istilah: 'Dompet Hold Token (dompet-hold-v1)',
+    kategori: 'Rekayasa',
+    definisi: 'Organ pemegang koin (perintah pemilik 2026-11-30): daftar dompet yang memegang AIOT dari tertinggi ke terendah, lengkap price/holding/value/harga masuk. Kontrak digali dari Gate.io (AIOT=OKZOO di BSC, 0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5, 1 miliar pasokan); daftar pemegang + aliran 24 jam disapu dari OKLink BSC explorer tiap 10 menit via agent-browser (API mentahnya WAF-blocked dari server, maka dipanen lewat DOM yang halaman sendiri render — penggalian dari berbagai sumber sesuai amanat, bukan satu pintu); value dihitung ulang dari harga LIVE Gate.io tiap kali tab dibuka; harga masuk = inflow-weighted dari transfer yang tergali, atau VWAP 24 jam untuk dompet yang baru menimbun besar, atau NULL jujur — tidak ada angka karangan. Statistik konsentrasi top-10/top-50 lahir dari sumber yang sama.',
+    bukti: 'tab Dompet Hold Token; lib/aiot/dompet-hold.ts (DOMPET_HOLD_VERSI); API /api/aiot/dompet-hold; gudang db/aiot/dompet-hold/holders.json; sapu scripts/dompet-hold-sapu.mjs (loop 10 mnt, pid db/aiot/dompet-hold/pid, masuk rantai kebangkitan-total)',
   },
   {
     istilah: 'Dewan Arah (arah v1.11)',
@@ -6491,6 +6502,141 @@ function TabPetaParabolik() {
           {p.kejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
         </ul>
         <p className="mt-3 text-[10px] leading-relaxed text-neutral-500">{p.metode}</p>
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
+// TAB DOMPET HOLD TOKEN (dompet-hold-v1 · perintah pemilik 2026-11-30)
+// Daftar dompet pemegang AIOT dari tertinggi ke terendah — lengkap
+// price / holding / value / harga masuk. Sumber digali dari berbagai
+// jalur: OKLink BSC explorer (sapu agent-browser tiap 10 mnt, API mentah
+// WAF-blocked dielakkan lewat DOM yang halaman sendiri render) + harga
+// LIVE Gate.io. Harga masuk NULL jujur bila transfer belum tergali (J2).
+// ============================================================
+function TabDompetHold() {
+  const [data, setData] = useState<PayloadDompetHold | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/aiot/dompet-hold', { cache: 'no-store' });
+      const j = await r.json();
+      if (!j.dompet && j.gagal) setGagal(String(j.gagal));
+      else { setData(j as PayloadDompetHold); setGagal(null); }
+    } catch (e) { setGagal(e instanceof Error ? e.message : String(e)); }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const s = setInterval(() => { void muat(); }, 60_000);
+    return () => clearInterval(s);
+  }, [muat]);
+
+  if (!data && !gagal) {
+    return (
+      <Kartu>
+        <p className="text-sm text-neutral-300">organ dompet-hold membaca sapu holder BSC + harga live Gate.io…</p>
+        <div className="mt-2 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/2 animate-pulse rounded-full bg-cyan-400" /></div>
+      </Kartu>
+    );
+  }
+  if (!data) {
+    return (
+      <Kartu className="border-rose-500/40">
+        <p className="text-sm text-rose-300">organ dompet-hold: {gagal}</p>
+        <p className="mt-2 text-[12px] text-neutral-400">sapu holder berjalan tiap 10 menit — data pemegang akan muncul setelah sapu pertama selesai.</p>
+      </Kartu>
+    );
+  }
+
+  const fmtKoin = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const fmtUsd = (v: number) => {
+    if (Math.abs(v) >= 1e9) return `$${(v / 1e9).toFixed(2)}B`;
+    if (Math.abs(v) >= 1e6) return `$${(v / 1e6).toFixed(2)}M`;
+    if (Math.abs(v) >= 1e3) return `$${(v / 1e3).toFixed(1)}K`;
+    return `$${v.toFixed(2)}`;
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* ===== kepala organ + statistik ===== */}
+      <Kartu className="border-cyan-400/30">
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-cyan-300">dompet hold token — siapa memegang AIOT, berapa, di harga berapa</JudulKecil>
+          <Badge tone="ungu">{data.versi}</Badge>
+          <Badge tone="netral">{data.koin}</Badge>
+          <Badge tone="hijau">BSC · {data.kontrak.slice(0, 10)}…</Badge>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-6">
+          <div><p className="text-[10px] text-neutral-500">harga kini (live)</p><p className="font-mono text-[15px] font-bold text-amber-300">${fmtHarga(data.hargaKini)}</p></div>
+          <div><p className="text-[10px] text-neutral-500">total pemegang</p><p className="font-mono text-[15px] font-bold text-neutral-100">{data.totalPemegang ? data.totalPemegang.toLocaleString('en-US') : '—'}</p></div>
+          <div><p className="text-[10px] text-neutral-500">konsentrasi top 10</p><p className="font-mono text-[15px] font-bold text-rose-300">{data.konsentrasiTop10Pct !== null ? `${data.konsentrasiTop10Pct}%` : '—'}</p></div>
+          <div><p className="text-[10px] text-neutral-500">konsentrasi top 50</p><p className="font-mono text-[15px] font-bold text-amber-300">{data.konsentrasiTop50Pct !== null ? `${data.konsentrasiTop50Pct}%` : '—'}</p></div>
+          <div><p className="text-[10px] text-neutral-500">VWAP 24 jam</p><p className="font-mono text-[15px] font-bold text-neutral-100">${fmtHarga(data.vwap24j)}</p></div>
+          <div><p className="text-[10px] text-neutral-500">sapu terakhir</p><p className="text-[12px] text-neutral-300">{data.sapuAt ? new Date(data.sapuAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '—'}</p></div>
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-500">{data.sumber} · {data.nDigali} dompet teratas ditampilkan dari {data.totalPemegang ? data.totalPemegang.toLocaleString('en-US') : '?'} pemegang</p>
+      </Kartu>
+
+      {/* ===== tabel dompet tertinggi → terendah ===== */}
+      <Kartu>
+        <JudulKecil warna="text-cyan-300">daftar dompet pemegang — tertinggi ke terendah ({data.dompet.length} dompet)</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full min-w-[860px] text-left">
+            <thead>
+              <tr className="border-b border-white/10 text-[10px] uppercase tracking-wide text-neutral-500">
+                <th className="py-2 pr-2">#</th>
+                <th className="py-2 pr-3">dompet</th>
+                <th className="py-2 pr-3 text-right">holding (AIOT)</th>
+                <th className="py-2 pr-3 text-right">value (live)</th>
+                <th className="py-2 pr-3 text-right">% pasokan</th>
+                <th className="py-2 pr-3 text-right">aliran 24j</th>
+                <th className="py-2 pr-3 text-right">harga masuk</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.dompet.map((d) => {
+                const flowNaik = (d.perubahan24hKoin ?? 0) > 0;
+                const flowSedang = (d.perubahan24hKoin ?? 0) !== 0;
+                return (
+                  <tr key={d.alamat} className="border-b border-white/5 hover:bg-white/[0.03]">
+                    <td className="py-2 pr-2 font-mono text-[12px] text-neutral-500">{d.peringkat}</td>
+                    <td className="py-2 pr-3">
+                      <span className="font-mono text-[12px] text-neutral-200">{d.alamatPendek}</span>
+                      {d.label && <Badge tone="ungu">{d.label}</Badge>}
+                    </td>
+                    <td className="py-2 pr-3 text-right font-mono text-[12px] font-bold text-fuchsia-300">{fmtKoin(d.holding)}</td>
+                    <td className="py-2 pr-3 text-right font-mono text-[12px] font-bold text-amber-300">{fmtUsd(d.valueUsd)}</td>
+                    <td className="py-2 pr-3 text-right font-mono text-[12px] text-neutral-300">{d.pctPasokan !== null ? `${d.pctPasokan}%` : '—'}</td>
+                    <td className="py-2 pr-3 text-right font-mono text-[11px]">
+                      {flowSedang ? (
+                        <span className={flowNaik ? 'text-emerald-300' : 'text-rose-300'}>
+                          {flowNaik ? '+' : ''}{fmtKoin(d.perubahan24hKoin ?? 0)} {d.perubahan24hPct !== null ? `(${flowNaik ? '+' : ''}${d.perubahan24hPct}%)` : ''}
+                        </span>
+                      ) : <span className="text-neutral-600">0</span>}
+                    </td>
+                    <td className="py-2 pr-3 text-right">
+                      {d.hargaMasuk !== null ? (
+                        <span className="font-mono text-[12px] font-bold text-emerald-300" title={d.hargaMasukKet}>${fmtHarga(d.hargaMasuk)}</span>
+                      ) : (
+                        <span className="text-[10px] text-neutral-500" title={d.hargaMasukKet}>— belum tergali</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== kejujuran organ ===== */}
+      <Kartu>
+        <JudulKecil>kejujuran organ dompet-hold — dari mana angka lahir</JudulKecil>
+        <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-400">
+          {data.catatanKejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
+        </ul>
       </Kartu>
     </div>
   );
