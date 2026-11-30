@@ -1,5 +1,205 @@
 [
  {
+  "at": "2026-11-30T07:43:11.658Z",
+  "harga": 0.001852,
+  "chg24j": -8.41,
+  "ekuitas": 873.79,
+  "pnl": -12.62,
+  "delta": -0.09,
+  "hasil": "LOSS",
+  "beruntun": {
+   "loss": 0,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 38%",
+  "aksi": "belajar-paksa",
+  "dEkuitas": -0.94,
+  "hwm": 895.49,
+  "ddPct": 2.42,
+  "kompasPct": 0.000874
+ },
+ {
+  "at": "2026-11-30T07:42:09.823Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 38%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:41:11.633Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 38%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:40:09.861Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 33%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:39:11.731Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 33%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:38:09.755Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 38%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:37:11.527Z",
+  "harga": 0.001854,
+  "chg24j": -8.31,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 38%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:36:09.751Z",
+  "harga": 0.001854,
+  "chg24j": -8.53,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 33%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:35:11.576Z",
+  "harga": 0.001854,
+  "chg24j": -8.53,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 33%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
+  "at": "2026-11-30T07:34:09.752Z",
+  "harga": 0.001854,
+  "chg24j": -8.35,
+  "ekuitas": 874.73,
+  "pnl": -12.53,
+  "delta": 0,
+  "hasil": "DATAR",
+  "beruntun": {
+   "loss": 2,
+   "profit": 0
+  },
+  "posisi": "LONG",
+  "vonis": "BUY 33%",
+  "aksi": "pantau",
+  "dEkuitas": 0,
+  "hwm": 895.49,
+  "ddPct": 2.32,
+  "kompasPct": 0.000875
+ },
+ {
   "at": "2026-11-30T07:33:11.730Z",
   "harga": 0.001854,
   "chg24j": -8.35,
@@ -5793,205 +5993,5 @@
   "hwm": 802.4,
   "ddPct": 1.48,
   "kompasPct": 0.000791
- },
- {
-  "at": "2026-11-29T02:36:05.565Z",
-  "harga": 0.002087,
-  "chg24j": -6.29,
-  "ekuitas": 790.53,
-  "pnl": -20.95,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 2
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 46%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 1.48,
-  "kompasPct": 0.000791
- },
- {
-  "at": "2026-11-29T02:35:03.784Z",
-  "harga": 0.002087,
-  "chg24j": -6.54,
-  "ekuitas": 790.53,
-  "pnl": -20.95,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 2
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 46%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 1.48,
-  "kompasPct": 0.000791
- },
- {
-  "at": "2026-11-29T02:34:05.155Z",
-  "harga": 0.002087,
-  "chg24j": -6.54,
-  "ekuitas": 790.53,
-  "pnl": -20.95,
-  "delta": 0.31,
-  "hasil": "PROFIT",
-  "beruntun": {
-   "loss": 0,
-   "profit": 2
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 46%",
-  "aksi": "pantau",
-  "dEkuitas": 3.17,
-  "hwm": 802.4,
-  "ddPct": 1.48,
-  "kompasPct": 0.000791
- },
- {
-  "at": "2026-11-29T02:33:03.882Z",
-  "harga": 0.002095,
-  "chg24j": -6.68,
-  "ekuitas": 787.36,
-  "pnl": -21.26,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 1
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 46%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 1.87,
-  "kompasPct": 0.000787
- },
- {
-  "at": "2026-11-29T02:32:05.583Z",
-  "harga": 0.002095,
-  "chg24j": -6.68,
-  "ekuitas": 787.36,
-  "pnl": -21.26,
-  "delta": 0.24,
-  "hasil": "PROFIT",
-  "beruntun": {
-   "loss": 0,
-   "profit": 1
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 46%",
-  "aksi": "pantau",
-  "dEkuitas": 2.37,
-  "hwm": 802.4,
-  "ddPct": 1.87,
-  "kompasPct": 0.000787
- },
- {
-  "at": "2026-11-29T02:31:03.750Z",
-  "harga": 0.002101,
-  "chg24j": -6.41,
-  "ekuitas": 784.99,
-  "pnl": -21.5,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 2,
-   "profit": 0
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 52%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 2.17,
-  "kompasPct": 0.000785
- },
- {
-  "at": "2026-11-29T02:30:05.983Z",
-  "harga": 0.002101,
-  "chg24j": -6.41,
-  "ekuitas": 784.99,
-  "pnl": -21.5,
-  "delta": -0.16,
-  "hasil": "LOSS",
-  "beruntun": {
-   "loss": 2,
-   "profit": 0
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 52%",
-  "aksi": "pantau",
-  "dEkuitas": -1.58,
-  "hwm": 802.4,
-  "ddPct": 2.17,
-  "kompasPct": 0.000785
- },
- {
-  "at": "2026-11-29T02:29:03.729Z",
-  "harga": 0.002097,
-  "chg24j": -6.3,
-  "ekuitas": 786.57,
-  "pnl": -21.34,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 1,
-   "profit": 0
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 52%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 1.97,
-  "kompasPct": 0.000787
- },
- {
-  "at": "2026-11-29T02:28:05.249Z",
-  "harga": 0.002097,
-  "chg24j": -6.3,
-  "ekuitas": 786.57,
-  "pnl": -21.34,
-  "delta": -0.19,
-  "hasil": "LOSS",
-  "beruntun": {
-   "loss": 1,
-   "profit": 0
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 52%",
-  "aksi": "pantau",
-  "dEkuitas": -1.98,
-  "hwm": 802.4,
-  "ddPct": 1.97,
-  "kompasPct": 0.000787
- },
- {
-  "at": "2026-11-29T02:27:03.730Z",
-  "harga": 0.002092,
-  "chg24j": -6.73,
-  "ekuitas": 788.55,
-  "pnl": -21.15,
-  "delta": 0,
-  "hasil": "DATAR",
-  "beruntun": {
-   "loss": 0,
-   "profit": 1
-  },
-  "posisi": "SHORT",
-  "vonis": "SELL 52%",
-  "aksi": "pantau",
-  "dEkuitas": 0,
-  "hwm": 802.4,
-  "ddPct": 1.73,
-  "kompasPct": 0.000789
  }
 ]
