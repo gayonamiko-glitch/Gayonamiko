@@ -1,14 +1,14 @@
 {
- "at": "2026-11-30T02:52:37Z",
+ "at": "2026-11-30T02:57:43Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 53.1,
+ "masihNaikSkor": 53.8,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11691,
+ "harga": 0.11659,
  "puncak24j": 0.1211,
- "umurPuncakMenit": 1267.0,
- "drawdownPct": 3.46,
+ "umurPuncakMenit": 1272.2,
+ "drawdownPct": 3.72,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +11.6% (2026-11-29 10:41 UTC)",
@@ -22,13 +22,13 @@
   }
  ],
  "bukti": [
-  "momen5m -0.33%, 10/15 menit positif",
-  "puncak 24j 1267 mnt lalu, harga 3.5% di bawahnya",
-  "tarik-balik 3.5% dari puncak",
-  "imbang beli +5%",
-  "perubahan 24j +5.30%",
+  "momen5m +0.16%, 7/15 menit positif",
+  "puncak 24j 1272 mnt lalu, harga 3.7% di bawahnya",
+  "tarik-balik 3.7% dari puncak",
+  "imbang beli -39%",
+  "perubahan 24j +5.83%",
   "funding 0.005% — dingin",
-  "ritme menit naik 10/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": null
