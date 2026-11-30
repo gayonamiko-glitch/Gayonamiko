@@ -2031,10 +2031,10 @@ const ENSIKLOPEDIA: EntriWiki[] = [
     bukti: 'tab Peta Parabolik; lib/elsa/praduga.ts (PRADUGA_VERSI, KOIN_WAJIB AIOTUSDT); API /api/aiot/peta-parabolik (satu koin, ?koin= lain ditolak 403); gudang db/elsa/praduga.json (luka + denyut AIOT/USDT); kaki jenisMagnet praduga di Peta Waktu',
   },
   {
-    istilah: 'Dompet Hold Token (dompet-hold-v1)',
+    istilah: 'Dompet Hold Token (dompet-hold-v2 + intel-v2)',
     kategori: 'Rekayasa',
-    definisi: 'Organ pemegang koin (perintah pemilik 2026-11-30): daftar dompet yang memegang AIOT dari tertinggi ke terendah, lengkap price/holding/value/harga masuk. Kontrak digali dari Gate.io (AIOT=OKZOO di BSC, 0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5, 1 miliar pasokan); daftar pemegang + aliran 24 jam disapu dari OKLink BSC explorer tiap 10 menit via agent-browser (API mentahnya WAF-blocked dari server, maka dipanen lewat DOM yang halaman sendiri render — penggalian dari berbagai sumber sesuai amanat, bukan satu pintu); value dihitung ulang dari harga LIVE Gate.io tiap kali tab dibuka; harga masuk = inflow-weighted dari transfer yang tergali, atau VWAP 24 jam untuk dompet yang baru menimbun besar, atau NULL jujur — tidak ada angka karangan. Statistik konsentrasi top-10/top-50 lahir dari sumber yang sama.',
-    bukti: 'tab Dompet Hold Token; lib/aiot/dompet-hold.ts (DOMPET_HOLD_VERSI); API /api/aiot/dompet-hold; gudang db/aiot/dompet-hold/holders.json; sapu scripts/dompet-hold-sapu.mjs (loop 10 mnt, pid db/aiot/dompet-hold/pid, masuk rantai kebangkitan-total)',
+    definisi: 'Organ pemegang koin v2 (perintah pemilik 2026-11-30): daftar dompet pemegang AIOT tertinggi ke terendah, lengkap price/holding/value/harga masuk + LABEL BASIS tiap dompet (EOA perorangan / kontrak LP likuiditas / kontrak treasury-vesting perkiraan) + perilaku menahan (KOKOH/AKUMULASI/DISTRIBUSI/AKTIF) + UNTUNG/RUGI vs harga masuk + panel HARGA PANTAS (blend VWAP 24j 45% + median 30 hari 35% + median 90 hari 20% ± aliran holder, pita ±15%) + panel KUALITAS PENEGANG (sadar bermutu vs spesulatif, dari sebaran perilaku holding) + panel MENGAPA DITAHAN (faedah OKZOO: staking, pembayaran data lingkungan P-mini, governans, narasi DePIN AI di BNB Chain — mana FAKTA mana PERKIRAAN ditandai). Basis dompet dibaca langsung dari rantai: organ profil RPC publik BSC tiap 20 menit eth_getCode (EOA vs kontrak), balanceOf saldo segar (lebih fresh dari sapu), name() identifikasi (terbukti: Pancake LPs), heuristik LP AIOT+WBNB/USDT.',
+    bukti: 'tab Dompet Hold Token; lib/aiot/dompet-hold.ts (DOMPET_HOLD_VERSI) + lib/aiot/dompet-hold-intel.ts (INTEL_VERSI); API /api/aiot/dompet-hold; gudang db/aiot/dompet-hold/holders.json + profil.json; organ sapu scripts/dompet-hold-sapu.mjs (10 mnt) + organ profil scripts/dompet-hold-profil.mjs (20 mnt, RPC publik BSC); dua-duanya dijaga watchdog (dh_*/dhp_*) + kebangkitan-total',
   },
   {
     istilah: 'Dewan Arah (arah v1.11)',
@@ -6579,34 +6579,56 @@ function TabDompetHold() {
         <p className="mt-2 text-[11px] text-neutral-500">{data.sumber} · {data.nDigali} dompet teratas ditampilkan dari {data.totalPemegang ? data.totalPemegang.toLocaleString('en-US') : '?'} pemegang</p>
       </Kartu>
 
-      {/* ===== tabel dompet tertinggi → terendah ===== */}
+      {/* ===== tabel dompet tertinggi → terendah + label basis + perilaku ===== */}
       <Kartu>
-        <JudulKecil warna="text-cyan-300">daftar dompet pemegang — tertinggi ke terendah ({data.dompet.length} dompet)</JudulKecil>
+        <JudulKecil warna="text-cyan-300">daftar dompet pemegang — tertinggi ke terendah ({data.dompet.length} dompet) · tiap dompet BERLABEL</JudulKecil>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[860px] text-left">
+          <table className="w-full min-w-[1080px] text-left">
             <thead>
               <tr className="border-b border-white/10 text-[10px] uppercase tracking-wide text-neutral-500">
                 <th className="py-2 pr-2">#</th>
-                <th className="py-2 pr-3">dompet</th>
+                <th className="py-2 pr-3">dompet + basis</th>
                 <th className="py-2 pr-3 text-right">holding (AIOT)</th>
                 <th className="py-2 pr-3 text-right">value (live)</th>
                 <th className="py-2 pr-3 text-right">% pasokan</th>
                 <th className="py-2 pr-3 text-right">aliran 24j</th>
                 <th className="py-2 pr-3 text-right">harga masuk</th>
+                <th className="py-2 pr-3 text-right">untung/rugi</th>
+                <th className="py-2 pr-3">basis holder</th>
+                <th className="py-2 pr-3">perilaku / niat</th>
               </tr>
             </thead>
             <tbody>
               {data.dompet.map((d) => {
                 const flowNaik = (d.perubahan24hKoin ?? 0) > 0;
                 const flowSedang = (d.perubahan24hKoin ?? 0) !== 0;
+                const warnaBasis = d.basisTanda.startsWith('KONTRAK · LP') ? 'text-amber-300 bg-amber-400/10 border-amber-400/30'
+                  : d.basisTanda.startsWith('KONTRAK') ? 'text-rose-300 bg-rose-400/10 border-rose-400/30'
+                  : d.basisTanda.startsWith('EOA') ? 'text-cyan-300 bg-cyan-400/10 border-cyan-400/30'
+                  : 'text-neutral-400 bg-white/5 border-white/10';
+                const chipArah: Record<string, string> = {
+                  KOKOH: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30',
+                  AKUMULASI: 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30',
+                  DISTRIBUSI: 'text-rose-300 bg-rose-400/10 border-rose-400/30',
+                  AKTIF: 'text-amber-300 bg-amber-400/10 border-amber-400/30',
+                  INFRA: 'text-neutral-300 bg-white/5 border-white/10',
+                  PROYEK: 'text-fuchsia-300 bg-fuchsia-400/10 border-fuchsia-400/30',
+                  TAK_TAHU: 'text-neutral-400 bg-white/5 border-white/10',
+                };
                 return (
                   <tr key={d.alamat} className="border-b border-white/5 hover:bg-white/[0.03]">
                     <td className="py-2 pr-2 font-mono text-[12px] text-neutral-500">{d.peringkat}</td>
                     <td className="py-2 pr-3">
                       <span className="font-mono text-[12px] text-neutral-200">{d.alamatPendek}</span>
                       {d.label && <Badge tone="ungu">{d.label}</Badge>}
+                      <span className="mt-0.5 block text-[9px] text-neutral-600" title={`kontrak: ${data.kontrak}`}>{data.chain}</span>
                     </td>
-                    <td className="py-2 pr-3 text-right font-mono text-[12px] font-bold text-fuchsia-300">{fmtKoin(d.holding)}</td>
+                    <td className="py-2 pr-3 text-right">
+                      <span className="font-mono text-[12px] font-bold text-fuchsia-300">{fmtKoin(d.holding)}</span>
+                      {d.saldoRantai !== null && Math.abs(d.saldoRantai - d.holding) > 1 && (
+                        <span className="mt-0.5 block text-[9px] text-cyan-400" title="saldo segar dibaca langsung dari rantai BSC (lebih fresh dari sapu)">rantai: {fmtKoin(d.saldoRantai)}</span>
+                      )}
+                    </td>
                     <td className="py-2 pr-3 text-right font-mono text-[12px] font-bold text-amber-300">{fmtUsd(d.valueUsd)}</td>
                     <td className="py-2 pr-3 text-right font-mono text-[12px] text-neutral-300">{d.pctPasokan !== null ? `${d.pctPasokan}%` : '—'}</td>
                     <td className="py-2 pr-3 text-right font-mono text-[11px]">
@@ -6623,13 +6645,106 @@ function TabDompetHold() {
                         <span className="text-[10px] text-neutral-500" title={d.hargaMasukKet}>— belum tergali</span>
                       )}
                     </td>
+                    <td className="py-2 pr-3 text-right font-mono text-[11px]">
+                      {d.untungRugiPct !== null ? (
+                        <span className={d.untungRugiPct >= 0 ? 'text-emerald-300' : 'text-rose-300'} title="harga kini vs harga masuk dompet ini">
+                          {d.untungRugiPct >= 0 ? '+' : ''}{d.untungRugiPct}%
+                        </span>
+                      ) : <span className="text-neutral-600">—</span>}
+                    </td>
+                    <td className="py-2 pr-3">
+                      <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-semibold ${warnaBasis}`} title={d.basisKet}>{d.basisTanda}</span>
+                    </td>
+                    <td className="py-2 pr-3">
+                      <span className={`inline-block rounded border px-1.5 py-0.5 text-[10px] font-semibold ${chipArah[d.arah] || chipArah.TAK_TAHU}`} title={d.perilakuKet}>{d.arah}</span>
+                      <span className="mt-0.5 block max-w-[210px] truncate text-[9px] text-neutral-500" title={d.niatHold}>{d.niatHold}</span>
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
+        <p className="mt-2 text-[10px] text-neutral-500">arah chip: <span className="text-emerald-300">KOKOH/AKUMULASI</span> = menahan/menampung · <span className="text-rose-300">DISTRIBUSI</span> = melepas · <span className="text-amber-300">AKTIF</span> = cenderung flip · <span className="text-fuchsia-300">PROYEK</span> = kontrak treasury/vesing · <span className="text-neutral-300">INFRA</span> = pool likuiditas. Detail di tooltip.</p>
       </Kartu>
+
+      {/* ===== panel: KUALITAS PENEGANG — sadar bermutu atau spesulatif? ===== */}
+      {data.kualitas && (
+        <Kartu className={data.kualitas.verdictArah === 'BERMUTU' ? 'border-emerald-400/40' : data.kualitas.verdictArah === 'SPESULATIF' ? 'border-rose-400/40' : 'border-white/10'}>
+          <div className="flex flex-wrap items-center gap-3">
+            <JudulKecil warna="text-cyan-300">kualitas penegang — mereka sadar bermutu, atau sekadar buru untung?</JudulKecil>
+            <Badge tone={data.kualitas.verdictArah === 'BERMUTU' ? 'hijau' : data.kualitas.verdictArah === 'SPESULATIF' ? 'merah' : 'netral'}>{data.kualitas.verdictArah}</Badge>
+            <Badge tone="ungu">{data.intelVersi}</Badge>
+          </div>
+          <p className="mt-2 text-[13px] font-semibold text-neutral-100">{data.kualitas.verdict}</p>
+          <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-6">
+            <div><p className="text-[10px] text-neutral-500">diam kokoh (long-term)</p><p className="font-mono text-[15px] font-bold text-emerald-300">{data.kualitas.shareKokohPct}%</p></div>
+            <div><p className="text-[10px] text-neutral-500">sedang menampung</p><p className="font-mono text-[15px] font-bold text-cyan-300">{data.kualitas.shareAkumulasiPct}%</p></div>
+            <div><p className="text-[10px] text-neutral-500">sedang melepas</p><p className="font-mono text-[15px] font-bold text-rose-300">{data.kualitas.shareDistribusiPct}%</p></div>
+            <div><p className="text-[10px] text-neutral-500">di pool likuiditas</p><p className="font-mono text-[15px] font-bold text-amber-300">{data.kualitas.shareInfraPct}%</p></div>
+            <div><p className="text-[10px] text-neutral-500">EOA perorangan</p><p className="font-mono text-[15px] font-bold text-cyan-300">{data.kualitas.shareEoaPct}%</p></div>
+            <div><p className="text-[10px] text-neutral-500">smart contract</p><p className="font-mono text-[15px] font-bold text-fuchsia-300">{data.kualitas.shareKontrakPct}%</p></div>
+          </div>
+          <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2.5">
+            <p className="text-[11px] text-neutral-300">aliran bersih 24 jam holder besar (di luar infra/pool): <span className={data.kualitas.netflow24hKoin >= 0 ? 'font-mono font-bold text-emerald-300' : 'font-mono font-bold text-rose-300'}>{data.kualitas.netflow24hKoin >= 0 ? '+' : ''}{fmtKoin(data.kualitas.netflow24hKoin)} AIOT</span> — positif = timbunan besar sedang ditambah, negatif = sedang dikuras.</p>
+          </div>
+          <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-400">
+            {data.kualitas.bukti.map((b, i) => <li key={i} className="flex items-start gap-2"><span className="text-cyan-400">▸</span><span>{b}</span></li>)}
+          </ul>
+        </Kartu>
+      )}
+
+      {/* ===== panel: HARGA PANTAS — nilai wajar sebenarnya berapa ===== */}
+      {data.hargaPantas && data.hargaPantas.dasar !== null && (
+        <Kartu className={data.hargaPantas.zonaKini === 'MURAH' ? 'border-emerald-400/40' : data.hargaPantas.zonaKini === 'MAHAL' ? 'border-rose-400/40' : 'border-cyan-400/30'}>
+          <div className="flex flex-wrap items-center gap-3">
+            <JudulKecil warna="text-cyan-300">harga pantas — nilai wajar dari data, bukan janji</JudulKecil>
+            <Badge tone={data.hargaPantas.zonaKini === 'MURAH' ? 'hijau' : data.hargaPantas.zonaKini === 'MAHAL' ? 'merah' : 'netral'}>zona kini: {data.hargaPantas.zonaKini}</Badge>
+          </div>
+          <div className="mt-2 flex flex-wrap items-end gap-4">
+            <div>
+              <p className="text-[10px] text-neutral-500">nilai dasar</p>
+              <p className="font-mono text-[26px] font-black text-cyan-300">${fmtHarga(data.hargaPantas.dasar)}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-neutral-500">pita wajar (±15%)</p>
+              <p className="font-mono text-[14px] font-bold text-neutral-100">${fmtHarga(data.hargaPantas.bawah)} — ${fmtHarga(data.hargaPantas.atas)}</p>
+            </div>
+            <div>
+              <p className="text-[10px] text-neutral-500">harga kini</p>
+              <p className="font-mono text-[14px] font-bold text-amber-300">${fmtHarga(data.hargaKini)}</p>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">metode: {data.hargaPantas.metode}</p>
+          <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-400">
+            {data.hargaPantas.alasan.map((a, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{a}</span></li>)}
+          </ul>
+        </Kartu>
+      )}
+
+      {/* ===== panel: MENGAPA ORANG MENAHAN AIOT — faedah koin ===== */}
+      {data.mengapa && (
+        <Kartu className="border-fuchsia-400/30">
+          <JudulKecil warna="text-fuchsia-300">mengapa orang menahan AIOT (OKZOO) — faedah koin ini apa, siapa menahan untuk apa</JudulKecil>
+          <p className="mt-1 text-[12px] leading-snug text-neutral-300">{data.mengapa && 'OKZOO = jaringan data lingkungan terdesentralisasi skala kota (DePIN + AIoT) eksklusif di BNB Chain — mesin P-mini memungut data lingkungan hiperlokal, $AIOT bahan bakarnya.'}</p>
+          <div className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
+            {data.mengapa.faedah.map((f, i) => (
+              <div key={i} className="rounded-lg border border-fuchsia-400/20 bg-fuchsia-400/5 p-2">
+                <p className="text-[11px] leading-snug text-neutral-200"><span className="mr-1 text-fuchsia-400">◆</span>{f}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
+            {data.mengapa.kenapaHold.map((k, i) => (
+              <div key={i} className={`rounded-lg border p-2.5 ${k.jenis === 'JANGKA_PANJANG' ? 'border-emerald-400/30 bg-emerald-400/5' : k.jenis === 'FLIP' ? 'border-rose-400/30 bg-rose-400/5' : 'border-white/10 bg-black/20'}`}>
+                <p className={`text-[11px] font-bold ${k.jenis === 'JANGKA_PANJANG' ? 'text-emerald-300' : k.jenis === 'FLIP' ? 'text-rose-300' : 'text-neutral-300'}`}>{k.judul}</p>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{k.teks}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">sumber: {data.mengapa.sumber} · {data.profilAt ? `profil on-chain terakhir ${new Date(data.profilAt).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}` : 'profil on-chain menunggu organ'}</p>
+        </Kartu>
+      )}
 
       {/* ===== kejujuran organ ===== */}
       <Kartu>
