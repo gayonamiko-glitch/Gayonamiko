@@ -1,7 +1,10 @@
 // ============================================================
-// DOMPET HOLD TOKEN — lib dompet-hold-v1 (perintah pemilik 2026-11-30)
+// DOMPET HOLD TOKEN — lib dompet-hold-v2 (perintah pemilik 2026-11-30)
 // Tab: "Dompet Hold Token" — daftar SEMUA dompet pemegang AIOT dari
-// tertinggi ke terendah, lengkap price / holding / value / harga masuk.
+// tertinggi ke terendah, lengkap price / holding / value / harga masuk
+// + LABEL BASIS (EOA perorangan / kontrak LP / kontrak treasury) +
+// PERILAKU (kokoh/akumulasi/distribusi/flip) + HARGA PANTAS +
+// MENGAPA DITAHAN (faedah koin) + KUALITAS PENEGANG.
 //
 // RANTAI DATA (digali dari berbagai sumber, tanpa karangan):
 //   · kontrak & identitas: Gate.io currency API → AIOT (OKZOO) di BSC,
@@ -10,9 +13,14 @@
 //     OKLink BSC explorer — halaman merender datanya sendiri dengan
 //     header bertanda tangan; di-sapu via agent-browser DOM tiap 10 menit
 //     (scripts/dompet-hold-sapu.mjs) → gudang db/aiot/dompet-hold/holders.json
+//   · BASIS dompet (EOA vs KONTRAK) + saldo segar langsung rantai:
+//     RPC publik BSC rotasi (scripts/dompet-hold-profil.mjs tiap 20 mnt)
+//     → gudang db/aiot/dompet-hold/profil.json
 //   · harga kini LIVE + VWAP 24 jam: Gate.io AIOT/USDT
 //   · harga masuk (dia beli di harga berapa): inflow-weighted dari halaman
 //     transfer alamat bila digali; bila tidak → NULL jujur + ket (J5)
+//   · intelijen: lib dompet-hold-intel.ts (perilaku, kualitas, harga
+//     pantas, mengapa hold) — mana FAKTA dan mana PERKIRAAN ditandai
 //
 // KEJUJURAN:
 //   J1 value dihitung ulang dari harga LIVE Gate.io (bukan value sumber yang
@@ -21,12 +29,18 @@
 //      pernah dikarang; penggalian organ lanjut tiap sapu.
 //   J3 daftar = top N yang berhasil digali (paginasi eksplorator), total
 //      pemegang ditampilkan jujur dari sumber.
+//   J4 saldoRantai segar dari RPC; bila RPC gagal → pakai holding sapu
+//      + ket "salinan sapu", tidak pernah dikarang.
 // ============================================================
 import fs from 'fs';
 import path from 'path';
-import { SIMBOL, ticker24h, getCandles } from './gate';
+import { SIMBOL, ticker24h } from './gate';
+import {
+  INTEL_VERSI, perilakuDompet, labelBasis, hargaPantas, kualitasHolder, mengapaHold, penandaSumber,
+  type BarisDompet, type Perilaku, type IntelHargaPantas, type IntelKualitas, type IntelMengapa,
+} from './dompet-hold-intel';
 
-export const DOMPET_HOLD_VERSI = 'dompet-hold-v1';
+export const DOMPET_HOLD_VERSI = 'dompet-hold-v2';
 export const KONTRAK_AIOT = '0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5';
 
 type BarisSapuan = {
@@ -60,6 +74,8 @@ export type DompetHold = {
   alamatPendek: string;
   label: string | null;
   holding: number;
+  saldoRantai: number | null;    // J4: saldo segar langsung dari rantai BSC
+  sumberSaldo: 'RANTAI' | 'SAPU' | 'BELUM';
   valueUsd: number;              // J1: holding × harga LIVE Gate.io
   valueSumber: number | null;    // value versi OKLink saat sapu
   pctPasokan: number | null;
@@ -67,6 +83,13 @@ export type DompetHold = {
   perubahan24hPct: number | null;
   hargaMasuk: number | null;
   hargaMasukKet: string;
+  // label basis + perilaku (perintah pemilik: "perlu diberi label, bukan serta merta asal ada")
+  basisTanda: string;            // "EOA · PERORANGAN" | "KONTRAK · LP" | ...
+  basisKet: string;
+  arah: Perilaku['arah'];
+  niatHold: string;
+  perilakuKet: string;
+  untungRugiPct: number | null;  // harga kini vs harga masuk
 };
 
 export type PayloadDompetHold = {
@@ -86,6 +109,13 @@ export type PayloadDompetHold = {
   konsentrasiTop50Pct: number | null;
   catatanKejujuran: string[];
   dompet: DompetHold[];
+  // intelijen v2 (perintah pemilik 2026-11-30)
+  intelVersi: string;
+  profilAt: string | null;
+  kualitas: IntelKualitas | null;
+  hargaPantas: IntelHargaPantas | null;
+  mengapa: IntelMengapa | null;
+  sebaranBasis: { eoa: number; kontrak: number; lp: number; terprofil: number; total: number };
   gagal?: string;
 };
 
@@ -95,6 +125,15 @@ function bacaGudang(): GudangSapuan | null {
     if (!fs.existsSync(p)) return null;
     return JSON.parse(fs.readFileSync(p, 'utf8')) as GudangSapuan;
   } catch { return null; }
+}
+
+function bacaProfil(): { at: string | null; alamat: Record<string, { basis?: string; jenis?: string; saldoRantai?: number | null; namaKontrak?: string | null }> } {
+  try {
+    const p = path.join(process.cwd(), 'db', 'aiot', 'dompet-hold', 'profil.json');
+    if (!fs.existsSync(p)) return { at: null, alamat: {} };
+    const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+    return { at: j.at || null, alamat: j.alamat || {} };
+  } catch { return { at: null, alamat: {} }; }
 }
 
 function parseUbah24h(raw: string): { koin: number | null; pct: number | null } {
@@ -121,9 +160,9 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
   if (cache && Date.now() - cache.at < TTL) return cache.data;
 
   const g = bacaGudang();
-  const [tick, cs1h] = await Promise.all([
+  const prof = bacaProfil();
+  const [tick] = await Promise.all([
     ticker24h(SIMBOL).catch(() => null),
-    getCandles(SIMBOL, '3600', 24).catch(() => [] as Awaited<ReturnType<typeof getCandles>>),
   ]);
   const hargaKini = tick?.lastPrice ?? 0;
   const vwap24j = tick && tick.volume24h > 0 ? tick.turnover24h / tick.volume24h : null;
@@ -132,6 +171,8 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     'J1 value dihitung dari harga LIVE Gate.io saat tab dibuka — value kolom sumber (OKLink) tetap ditampilkan sebagai pembanding sapu 10-menit',
     'J2 harga masuk NULL = transfer dompet belum bisa digali dari explorer — tidak pernah dikarang; bila dompet baru menimbun besar dalam 24 jam, harga masuk memakai VWAP 24 jam pasar (sumber jujur, bukan karangan)',
     'J3 daftar = pemegang teratas yang berhasil disapu dari explorer BSC (paginasi) — total seluruh pemegang ditampilkan jujur dari sumber',
+    'J4 saldoRantai dibaca langsung dari BSC (RPC publik, organ profil tiap 20 mnt) — lebih segar dari sapu 10 mnt; bila RPC gagal ditandai salinan sapu',
+    'J5 label basis (EOA/KONTRAK/LP) dibaca dari kode kontrak on-chain — bukan tebakan; treasury/vesing masih PERKIRAAN pola, pastinya perlu audit',
   ];
 
   if (!g || !g.rows?.length) {
@@ -142,6 +183,8 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       sumber: 'OKLink BSC explorer (sapu agent-browser) + Gate.io live',
       konsentrasiTop10Pct: null, konsentrasiTop50Pct: null, catatanKejujuran: catatan,
       dompet: [], gagal: g?.gagal ?? 'sapu holder belum selesai — organ menyapu tiap 10 menit',
+      intelVersi: INTEL_VERSI, profilAt: prof.at, kualitas: null, hargaPantas: null, mengapa: null,
+      sebaranBasis: { eoa: 0, kontrak: 0, lp: 0, terprofil: 0, total: 0 },
     };
     cache = { at: Date.now(), data: kosong };
     return kosong;
@@ -155,6 +198,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     const pct = r.pctPasokan ? Number(r.pctPasokan) : null;
     const ubah = parseUbah24h(r.ubah24hRaw);
     const digali = g.hargaMasuk?.[r.alamat];
+    const pr = prof.alamat[String(r.alamat).toLowerCase()];
     let hargaMasuk: number | null = null;
     let ket = '';
     if (digali) {
@@ -166,12 +210,19 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     } else {
       ket = 'belum tergali — penggalian transfer lanjut tiap sapu (J2: tidak dikarang)';
     }
+    const lb = labelBasis({ alamat: r.alamat, holding, saldoRantai: null, perubahan24hKoin: ubah.koin, perubahan24hPct: ubah.pct, pctPasokan: pct, hargaMasuk, basis: pr?.basis ?? null, jenis: pr?.jenis ?? null, namaKontrak: pr?.namaKontrak ?? null });
+    const saldoRantai = pr?.saldoRantai != null && Number.isFinite(pr.saldoRantai) ? pr.saldoRantai : null;
+    const sumberSaldo: 'RANTAI' | 'SAPU' | 'BELUM' = saldoRantai !== null ? 'RANTAI' : 'SAPU';
+    const baris: BarisDompet = { alamat: r.alamat, holding, saldoRantai, perubahan24hKoin: ubah.koin, perubahan24hPct: ubah.pct, pctPasokan: pct, hargaMasuk, basis: pr?.basis ?? null, jenis: pr?.jenis ?? null, namaKontrak: pr?.namaKontrak ?? null };
+    const prl = perilakuDompet(baris, vwap24j);
     return {
       peringkat: i + 1,
       alamat: r.alamat,
       alamatPendek: pendekkanAlamat(r.alamat),
       label: r.label && r.label.length ? r.label : null,
       holding,
+      saldoRantai,
+      sumberSaldo,
       valueUsd: holding * hargaKini,
       valueSumber: r.valueSumber ? Number(r.valueSumber) : null,
       pctPasokan: pct !== null && Number.isFinite(pct) ? pct : null,
@@ -179,6 +230,12 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       perubahan24hPct: ubah.pct,
       hargaMasuk,
       hargaMasukKet: ket,
+      basisTanda: lb.tanda,
+      basisKet: lb.ket,
+      arah: prl.arah,
+      niatHold: prl.niat,
+      perilakuKet: prl.ket,
+      untungRugiPct: hargaMasuk !== null && hargaKini > 0 ? Math.round(((hargaKini - hargaMasuk) / hargaMasuk) * 1000) / 10 : null,
     };
   });
 
@@ -188,6 +245,23 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     const pasokan = top.reduce((s, d) => s + d.holding, 0) / 1_000_000_000 * 100;
     return Math.round(pasokan * 100) / 100;
   };
+
+  // ---- intelijen v2: kualitas penegang + harga pantas + mengapa hold ----
+  const netflow24h = dompet
+    .filter((d) => d.arah !== 'INFRA' && d.arah !== 'PROYEK') // aliran infrastruktur/pool bukan keputusan menahan
+    .reduce((s, d) => s + (d.perubahan24hKoin ?? 0), 0);
+  const totalHolding = dompet.reduce((s, d) => s + d.holding, 0);
+  const kual = kualitasHolder(dompet.map((d) => ({ holding: d.holding, perilaku: { arah: d.arah, niat: d.niatHold, ket: d.perilakuKet }, basis: d.basisTanda.startsWith('KONTRAK') ? 'KONTRAK' : d.basisTanda.startsWith('EOA') ? 'EOA' : null })));
+  kual.netflow24hKoin = netflow24h;
+  const pantas = await hargaPantas(hargaKini, vwap24j, netflow24h, totalHolding);
+  const alasan = mengapaHold(hargaKini, kual);
+
+  const sebaran = { eoa: 0, kontrak: 0, lp: 0, terprofil: 0, total: dompet.length };
+  for (const d of dompet) {
+    if (d.basisTanda.startsWith('EOA')) sebaran.eoa += 1;
+    else if (d.basisTanda.startsWith('KONTRAK')) { sebaran.kontrak += 1; if (d.basisTanda.includes('LP')) sebaran.lp += 1; }
+    if (!d.basisTanda.startsWith('TAK')) sebaran.terprofil += 1;
+  }
 
   const payload: PayloadDompetHold = {
     at: new Date().toISOString(),
@@ -201,11 +275,17 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     totalPemegang: g.totalPemegang ? Number(g.totalPemegang) : null,
     nDigali: g.nDigali,
     sapuAt: g.at,
-    sumber: 'OKLink BSC explorer (sapu agent-browser tiap 10 mnt) + Gate.io harga live',
+    sumber: 'OKLink BSC explorer (sapu agent-browser tiap 10 mnt) + RPC BSC saldo segar (profil 20 mnt) + Gate.io harga live',
     konsentrasiTop10Pct: konsentrasi(10),
     konsentrasiTop50Pct: konsentrasi(50),
-    catatanKejujuran: catatan,
+    catatanKejujuran: [...catatan, ...penandaSumber()],
     dompet,
+    intelVersi: INTEL_VERSI,
+    profilAt: prof.at,
+    kualitas: kual,
+    hargaPantas: pantas,
+    mengapa: alasan,
+    sebaranBasis: sebaran,
   };
   cache = { at: Date.now(), data: payload };
   return payload;

@@ -21,6 +21,8 @@ SUP_PIDF="$ROOT/db/aiot/dev-sh/pid"
 OTO_PIDF="$ROOT/db/aiot/otonom/pid"
 MEN_PIDF="$ROOT/db/aiot/menit/pid"
 NADI_PIDF="$ROOT/db/aiot/nadi/pid"
+DH_PIDF="$ROOT/db/aiot/dompet-hold/pid"
+DHP_PIDF="$ROOT/db/aiot/dompet-hold/pid-profil"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -122,6 +124,44 @@ nadi_nyalakan() {
   jlog "NADI-GAGAL" "nadi 5 menit tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+dh_alive() {
+  [ -f "$DH_PIDF" ] || return 1
+  local p; p="$(cat "$DH_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # gudang beku >30 menit walau pid hidup = zombie — dibunuh, kunci dipatahkan
+  # (sapu normal menulis tiap 10 menit; Chrome berat kerap dibantai OOM — organ ini wajib bangkit)
+  zombie_bunuh "$DH_PIDF" "$ROOT/db/aiot/dompet-hold/.lock" 1800 "$ROOT/db/aiot/dompet-hold/holders.json" && return 0
+  return 1
+}
+dh_nyalakan() {
+  # organ dompet-hold (perintah pemilik 2026-11-30): data pemegang AIOT wajib hidup
+  jlog "DH" "sapu dompet hold mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/dompet-hold/.lock" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/dompet-hold-sapu.sh >/dev/null 2>&1 & )
+  sleep 2
+  dh_alive && { jlog "DH-PULIH" "sapu dompet hold hidup kembali"; return 0; }
+  jlog "DH-GAGAL" "sapu dompet hold tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
+dhp_alive() {
+  [ -f "$DHP_PIDF" ] || return 1
+  local p; p="$(cat "$DHP_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # profil beku >70 menit walau pid hidup = zombie (siklus normal 20 menit)
+  zombie_bunuh "$DHP_PIDF" "$ROOT/db/aiot/dompet-hold/.lock-profil" 4200 "$ROOT/db/aiot/dompet-hold/profil.json" && return 0
+  return 1
+}
+dhp_nyalakan() {
+  # organ profil dompet-hold (perintah pemilik 2026-11-30): label basis EOA/KONTRAK
+  # + saldo segar dari rantai wajib hidup — "bukan serta merta asal ada"
+  jlog "DHP" "profil dompet hold mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/dompet-hold/.lock-profil" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/dompet-hold-profil.sh >/dev/null 2>&1 & )
+  sleep 2
+  dhp_alive && { jlog "DHP-PULIH" "profil dompet hold hidup kembali"; return 0; }
+  jlog "DHP-GAGAL" "profil dompet hold tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -204,6 +244,8 @@ while true; do
     oto_alive || oto_nyalakan   # denyut mandiri ikut diawasi — tanpa henti
     menit_alive || menit_nyalakan   # cron per menit wajib aktif — mandat pemilik 2026-11-27
     nadi_alive || nadi_nyalakan   # nadi 5 menit wajib berdetak — system directive pemilik 2026-11-27
+    dh_alive || dh_nyalakan       # sapu dompet hold wajib hidup — perintah pemilik 2026-11-30
+    dhp_alive || dhp_nyalakan     # profil basis holder wajib hidup — label EOA/KONTRAK perintah pemilik 2026-11-30
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
