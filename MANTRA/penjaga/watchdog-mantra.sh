@@ -36,8 +36,9 @@ while true; do
       setsid nohup bash "$S/$J.sh" >/dev/null 2>&1 &
     fi
   done
-  # kemandirian: tiap 3 patroli (±15 mnt) bukti hidup didorong ke repo
-  if [ $((PATROLI % 3)) -eq 0 ]; then
+  # kemandirian: tiap 2 patroli (±10 mnt) bukti hidup didorong ke repo —
+  # perintah pemilik 29-11: "tidak ada jeda" — salinan tak pernah basi
+  if [ $((PATROLI % 2)) -eq 0 ]; then
     bash "$DORONG" >> "$LOG" 2>&1 || true
   fi
   echo "[$T] penjaga: semua berjaga — lanjut patroli#$PATROLI" >> "$LOG"
