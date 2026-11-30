@@ -13,13 +13,30 @@ type CacheEntry = { at: number; data: Candle[] };
 const memCache = new Map<string, CacheEntry>();
 const TTL_MS = 90_000; // 90 detik
 
+// FUTAKA-2 hukum ke-5 — JANGAN TUNDUK: kena 429/409 -> catat, tunggu sesuai
+// Retry-After, lalu lanjut berburu. Limit hanyalah angin, bukan tembok.
+const MAKS_REBUT = 2; // setelah 2 rebutan, serahkan ke pemanggil — kalah tercatat, bukan diam
+async function fetchLawanLimit(url: string): Promise<Response> {
+  for (let rebut = 0; ; rebut++) {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.status !== 429 && res.status !== 409) return res;
+    const ra = Number(res.headers.get('retry-after') ?? 0);
+    const jedaDetik = ra > 0 ? ra : Math.min(2 * (rebut + 1), 8);
+    console.warn(
+      `[lawan-limit] ${res.status} ${url} — dicatat, tunggu ${jedaDetik}s, lanjut berburu (rebut ke-${rebut + 1}/${MAKS_REBUT})`,
+    );
+    if (rebut >= MAKS_REBUT) return res;
+    await new Promise((r) => setTimeout(r, jedaDetik * 1000));
+  }
+}
+
 function fileCachePath(key: string) {
   return `${process.env.INIT_DB_DIR ?? '/home/z/my-project/db'}/init_cache_${key.replace(/[^A-Z0-9]/gi, '_')}.json`; // env override khusus uji sandbox
 }
 
 async function klineBybit(category: 'spot', symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
   const url = `https://api.bybit.com/v5/market/kline?category=${category}&symbol=${symbol}&interval=${interval}&limit=${limit}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetchLawanLimit(url);
   if (!res.ok) throw new Error(`bybit ${res.status} ${symbol} ${interval}`);
   const j = await res.json();
   if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}: ${j.retMsg}`);
@@ -60,7 +77,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
 
 export async function ticker24h(symbol: string) {
   const url = `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${symbol}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  const res = await fetchLawanLimit(url);
   if (!res.ok) return null;
   const j = await res.json();
   const row = j.result?.list?.[0];

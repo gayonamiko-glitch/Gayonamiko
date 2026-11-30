@@ -20,8 +20,8 @@
 | No | Status | Bukti |
 |----|--------|-------|
 | 1 | TUNTAS 2026-11-30 | Watchdog Otak (KOINMU)/USDT legitimasi resmi: `.zscripts/watchdog.sh` ALIVE 200, nadi internal 5-menit hidup, cron Jaga-1 555886 (01/09/17 WIB) + Jaga-2 555885 (05:30/13:30/21:30 WIB) — platform 3 eksekusi/hari per job — + siklus harian 555884 dgn PULSA PASAR + WASIAT pasal 7D + RIWAYAT + backup e8b6b96fb |
-| 2 | MENUNGGU (tugas aktif) | — |
-| 3 | TERKUNCI (jangan dibuka) | — |
+| 2 | TUNTAS 2026-11-30 | Doktrin HANYA BERBURU tertanam 3 lapis: ① kode `fetchLawanLimit` bybit.ts (429/409 → catat + Retry-After + rebut; eslint bersih; smoke hidup harga 0.09563) ② LAMPIRAN FUTAKA di WASIAT.md (6 hukum + target 100jt + dompet $1000) ③ cron FUTAKA Buru Mandiri 556544 (07/15/23 WIB: pulsa pasar + denyut dompet + perbaikan mikro) |
+| 3 | MENUNGGU (tugas aktif) | — |
 | 4 | TERKUNCI | — |
 | 5 | TERKUNCI | — |
 | 6 | TERKUNCI | — |
