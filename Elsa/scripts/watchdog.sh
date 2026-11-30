@@ -60,6 +60,14 @@ satu_pemeriksaan() {
   # beberapa detik"). Senyap: status di db/elsa/mandiri/nadi-prev.json.
   bash scripts/nadi-prev.sh >> /tmp/elsa-nadi-prev.out 2>&1 || true
 
+  # V25 — PRADUGA-PARABOLIK TANPA PLAFON (hukum 25, luka praduga terbesar):
+  # tiap ±60 dtk jawab "APAKAH MASIH AKAN NAIK?" dari 8 rantai bukti —
+  # puncak DILARANG menjadi plafon; satu pintu bertekanan dengan detak cron.
+  if [ $(( $(date +%s) - $(cat /tmp/elsa-praduga.last 2>/dev/null || echo 0) )) -ge 55 ]; then
+    date +%s > /tmp/elsa-praduga.last 2>/dev/null || true
+    python3 scripts/praduga-parabolik.py >> /tmp/elsa-praduga.out 2>&1 || true
+  fi
+
   # mandat pemilik — kotak surat GitHub dicek tiap ±5 mnt (surat pemilik tak
   # boleh hilang oleh mirror sebelum terbaca; pasal 8 + mandat/README.md)
   CEK_LAST=$(cat /tmp/elsa-mandat-cek.last 2>/dev/null || echo 0)
@@ -235,6 +243,13 @@ sekali_cepat() {
   # V22 — NADI-PREV: denyut preview publik tiap detak cron (senyap — status
   # di db/elsa/mandiri/nadi-prev.json; dilarang menyentuh verdict hukum 20)
   bash scripts/nadi-prev.sh >> /tmp/elsa-nadi-prev.out 2>&1 || true
+
+  # V25 — PRADUGA-PARABOLIK di detak cron juga (satu pintu /tmp/elsa-praduga.last
+  # dengan denyut runtime — siapa pun tiba dulu yang menjawab)
+  if [ $(( $(date +%s) - $(cat /tmp/elsa-praduga.last 2>/dev/null || echo 0) )) -ge 55 ]; then
+    date +%s > /tmp/elsa-praduga.last 2>/dev/null || true
+    python3 scripts/praduga-parabolik.py >> /tmp/elsa-praduga.out 2>&1 || true
+  fi
 
   KODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL" 2>/dev/null || true)
   if [ "$KODE" != "200" ]; then
