@@ -32,7 +32,7 @@ export type Bensin = { skor: number; komponen: KomponenBensin[]; ket: string };
 
 export type KakiWaktu = {
   dari: number; ke: number; jarakPct: number;
-  jenisMagnet: 'likuidasi-short' | 'likuidasi-long' | 'portal-waktu' | 'resistensi' | 'level-bulat' | 'poc' | 'ema' | 'unlock';
+  jenisMagnet: 'likuidasi-short' | 'likuidasi-long' | 'portal-waktu' | 'resistensi' | 'level-bulat' | 'poc' | 'ema' | 'unlock' | 'praduga';
   peluang: number;            // per-kaki
   hari: number;               // durasi kaki ini
   hariKumulatif: number;      // hari sejak sekarang sampai TIBA di level ini
@@ -395,6 +395,30 @@ export async function getPetaWaktu(
     }
   }
 
+  // ---- I1 · TANGGA PRADUGA (hukum 25, praduga-v1) — leg hidup ≥2x WAJIB punya
+  // tangga scale-free Fibonacci TANPA PLAFON/TANPA LANTAI, di-append sebagai kaki
+  // berlabel jenisMagnet 'praduga'. Semua magnet lama adalah BEKAS yang menatap ke
+  // belakang; leg hidup tidak punya magnet maju — tangga ini magnet majunya.
+  try {
+    const { getPraduga } = await import('./praduga');
+    const pr = await getPraduga(SIMBOL);
+    const tambah: { t: { harga: number; jenis: string; rasio: number; jarakPct: number; etaHari: number; etaTanggal: string; peluang: number | null; peluangSumber: string }; arah: 'NAIK' | 'TURUN' }[] = [
+      ...pr.tanggaNaik.slice(0, 4).map((t) => ({ t, arah: 'NAIK' as const })),
+      ...pr.tanggaTurun.slice(0, 2).map((t) => ({ t, arah: 'TURUN' as const })),
+    ];
+    for (const { t, arah } of tambah) {
+      kaki.push({
+        dari: Math.round(harga * 1e7) / 1e7, ke: Math.round(t.harga * 1e7) / 1e7,
+        jarakPct: t.jarakPct, jenisMagnet: 'praduga',
+        peluang: t.peluang ?? 0.2, hari: Math.max(1, Math.round(t.etaHari)),
+        hariKumulatif: Math.max(1, Math.round(t.etaHari)),
+        tanggalKedatangan: t.etaTanggal, rentangTanggal: rentangTgl(Math.max(1, Math.round(t.etaHari))),
+        narasi: `tangga praduga (leg hidup ${arah === 'NAIK' ? (pr.legNaik ? `NAIK ×${pr.legNaik.faktor}` : 'NAIK') : (pr.legTurun ? `TURUN ×${pr.legTurun.faktor}` : 'TURUN')}): ${arah === 'NAIK' ? 'ekstensi tanpa plafon' : 'kejatuhan tanpa lantai'} — ${t.jenis} ×${t.rasio} · ${t.peluang === null ? 'peluang NULL (H3: sampel riwayat <3 leg — jujur)' : `peluang riwayat aset sendiri ${Math.round(t.peluang * 100)}% (${t.peluangSumber})`} · ETA decay 0.72`,
+        sumberBensin: ['praduga-v1 tangga scale-free (hukum 25)', 'candle venue nyata'],
+      });
+    }
+  } catch { /* praduga menyusul — jangan mematikan peta waktu */ }
+
   const narasiArah =
     arahDominan === 'NAIK'
       ? `arah yang sedang digerakan: NAIK (bensin ${bensin.naik.skor} vs ${bensin.turun.skor}) — sisi SHORT yang paling dulu berisiko dilikuidasi sepanjang jalur ini`
@@ -431,11 +455,12 @@ export async function getPetaWaktu(
     unlockGate,
     ujiMundur: umFinal,
     gelap,
-    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
+    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
       'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur',
+      'kaki tangga praduga (hukum 25) TANPA PLAFON/TANPA LANTAI: tinggi tidak pernah jadi alasan berhenti — satu-satunya peluang datang dari riwayat leg aset itu sendiri (NULL bila sampel <3)',
     ],
   };
   cache = { at: Date.now(), data };

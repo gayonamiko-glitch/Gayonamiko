@@ -11,6 +11,7 @@ import type { AliranData } from '@/lib/elsa/aliran';
 import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
+import type { PradugaData } from '@/lib/elsa/praduga';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
@@ -76,6 +77,7 @@ type Payload = Record<string, unknown> & {
   kasus?: Kasus[] | null;
   rekonsiliasiPaus?: string | null;
   petaWaktu?: PetaWaktuData | null;
+  praduga?: PradugaData | null;
   lintasan?: LintasanJiwa | null;
   ujianElsa?: UjianElsaData | null;
   otonomi?: OtonomiData | null;
@@ -185,6 +187,7 @@ const TABS = [
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
+  { id: 'praduga', label: 'Peta Parabolik' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1191,6 +1194,9 @@ export default function HalamanArena() {
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
+
+              {/* ============ TAB: PETA PARABOLIK (praduga-v1, hukum 25) ============ */}
+              {tab === 'praduga' && <TabPraduga fokus={data.praduga ?? null} teknisArah={data.vonis?.arah ?? null} teknisKepastian={data.vonis?.kepastian ?? null} />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -5879,6 +5885,7 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
     'likuidasi-short': 'likuidasi short', 'likuidasi-long': 'likuidasi long',
     'portal-waktu': 'portal waktu', resistensi: 'resistensi 90h',
     'level-bulat': 'level bulat', poc: 'poc volume', ema: 'EMA', unlock: 'unlock',
+    praduga: 'tangga praduga',
   };
   const toneTitik = (n: string) => (n === 'LANJUT' ? { b: 'border-emerald-400/40', t: 'text-emerald-300', i: '▸ LANJUT NAIK' } : n === 'JATUH_CURAM' ? { b: 'border-rose-400/40', t: 'text-rose-300', i: '▾ JATUH CURAM' } : { b: 'border-amber-400/40', t: 'text-amber-300', i: '◆ ISTIRAHAT' });
   return (
