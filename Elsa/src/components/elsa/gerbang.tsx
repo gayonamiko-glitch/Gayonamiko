@@ -120,13 +120,12 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // judul tab browser ikut tahap — jangan bocorkan nama laman sebelum lolos
-  useEffect(() => {
-    document.title =
-      tahap === 'lolos' ? 'MICAPROFITA · Arena ELSA — Cyborg Pemburu Profit Harian'
-      : tahap === 'kunci' || tahap === 'pindah' ? 'MICAPROFITA'
-      : 'Tab Baru';
-  }, [tahap]);
+  // judul tab browser ikut tahap — jangan bocorkan nama laman sebelum lolos.
+  // (dipakai sebagai <title> hoistable React 19 — cara deklaratif, bukan imperatif)
+  const judul =
+    tahap === 'lolos' ? 'MICAPROFITA · Arena ELSA — Cyborg Pemburu Profit Harian'
+    : tahap === 'kunci' || tahap === 'pindah' ? 'MICAPROFITA'
+    : 'Tab Baru';
 
   // strip pasar hidup untuk halaman mulai & tab venue (API publik organ)
   useEffect(() => {
@@ -177,8 +176,8 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     setSandi('');
   };
 
-  if (tahap === 'lolos') return <>{children}</>;
-  if (tahap === 'memuat') return <div className="min-h-screen bg-black" />;
+  if (tahap === 'lolos') return <><title>{judul}</title>{children}</>;
+  if (tahap === 'memuat') return <div className="min-h-screen bg-black"><title>{judul}</title></div>;
 
   const hasilCari = terakhir
     ? SITUS.filter((s) => (s.nama + ' ' + s.ringkas + ' ' + s.diskusi.join(' ')).toLowerCase().includes(terakhir.toLowerCase()))
@@ -329,6 +328,7 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-neutral-950 to-black p-3 sm:p-6">
+      <title>{judul}</title>
       <style>{`@keyframes goyang { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-7px); } 40%,80% { transform: translateX(7px); } }`}</style>
       <div className="flex h-[88vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 shadow-[0_25px_80px_rgba(0,0,0,0.7)]">
         {/* bilah judul jendela */}

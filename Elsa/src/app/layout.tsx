@@ -14,7 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Tab Baru",
+  // HUKUM 29 (gerbang): DILARANG menaruh <title> di sini — judul tab
+  // dikendalikan penuh oleh gerbang (src/components/elsa/gerbang.tsx)
+  // agar nama laman tak bocor sebelum pengunjung lolos.
   description: "penjelajah web — halaman mulai. Koin yang dipelajari: ELSA (HeyElsa) di Base. Bukan nasihat keuangan.",
   keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
   authors: [{ name: "Z.ai Team" }],
