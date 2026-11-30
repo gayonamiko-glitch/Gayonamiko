@@ -1,5 +1,5 @@
 
- GET /api/elsa 500 in 107ms (compile: 95ms, render: 11ms)
+ GET /api/elsa 500 in 64ms (compile: 60ms, render: 4ms)
 ⨯ ./src/lib/elsa/arena.ts:53:17652
 Parsing ecmascript source code failed
 [0m [90m 51 |[39m [36mexport[39m [36mconst[39m [33mGUARD_MC_MIN[39m [33m=[39m [35m0.38[39m[33m;[39m [90m// guard Monte Carlo: tangga target ≥ 38%[39m
@@ -18,7 +18,7 @@ Import trace:
     ./src/app/api/elsa/route.ts
 
 
- GET /api/elsa 500 in 33ms (compile: 27ms, render: 6ms)
+ GET /api/elsa 500 in 75ms (compile: 70ms, render: 5ms)
 ⨯ ./src/lib/elsa/arena.ts:53:17652
 Parsing ecmascript source code failed
 [0m [90m 51 |[39m [36mexport[39m [36mconst[39m [33mGUARD_MC_MIN[39m [33m=[39m [35m0.38[39m[33m;[39m [90m// guard Monte Carlo: tangga target ≥ 38%[39m
@@ -37,4 +37,4 @@ Import trace:
     ./src/app/api/elsa/route.ts
 
 
- GET /api/elsa 500 in 34ms (compile: 28ms, render: 6ms)
+ GET /api/elsa 500 in 68ms (compile: 64ms, render: 4ms)

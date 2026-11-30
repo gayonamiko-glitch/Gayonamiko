@@ -3496,3 +3496,11 @@
 {"at":"2026-11-30T09:06:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T09:07:54.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-11-30T09:08:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-11-30T09:10:02.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-11-30T09:11:08.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-11-30T09:12:14.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":3,"ambang":3}}
+{"at":"2026-11-30T09:12:14.000Z","peristiwa":"PULIHKAN","detail":{"kode":500,"sebab":" Import trace:   App Route:     ./src/lib/elsa/arena.ts     ./src/app/api/elsa/route.ts    GET /api/elsa 500 in 60ms (compile: 54ms, render: 6ms) "}}
+{"at":"2026-11-30T09:12:17.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-11-30T09:12:35.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":500,"lulus":false}}
+{"at":"2026-11-30T09:13:41.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-11-30T09:14:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
