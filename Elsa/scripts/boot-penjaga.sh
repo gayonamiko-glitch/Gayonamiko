@@ -118,4 +118,15 @@ fi
 bash "$ROOT/scripts/jangkar-pasang.sh" || true
 
 # ---------- selalu sukses: boot server tidak boleh terbentur ----------
+# ---------- 7. dompet-hold penambang: penambang dompet hold token (V27) ----------
+# mandat pemilik 2026-11-30: "tab DOMPET HOLD TOKEN ... harus digali dari beragam
+# sumber ... canggih fresh dan cepat selalu" — menambang Blockscout Base lewat
+# sesi browser (Cloudflare menolak curl 403) + ticker venue -> db/elsa/dompet-hold.json.
+if pgrep -f 'node .*scripts/dompet-hold-penambang\.mjs' >/dev/null 2>&1; then
+  log "DOMPET-HOLD-SKIP" "penambang sudah hidup — tidak digandakan"
+else
+  (setsid nohup node "$ROOT/scripts/dompet-hold-penambang.mjs" >> "$ROOT/db/elsa/mandiri/dompet-hold-penambang.log" 2>&1 &)
+  log "DOMPET-HOLD-DINYALAKAN" "penambang dompet hold token bangkit — Blockscout via sesi browser + harga venue (hukum 27)"
+fi
+
 exit 0

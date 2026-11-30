@@ -6445,6 +6445,133 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
 }
 
 // ============================================================
+// TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) — jawaban perintah
+// pemilik: "daftar semua wallet dari holding tertinggi hingga terendah,
+// lengkap price, holding, value — dan dia beli di harga berapa".
+// Sumber digali lintas medan: Blockscout Base lewat sesi browser
+// (Cloudflare menolak curl) + ticker venue bybit/gate/mexc.
+// Semua angka dari rantai & venue nyata; estimasi diberi label jujur.
+// ============================================================
+type DompetHoldData = {
+  at: string; disegarkan?: string; simbol: string; kontrak: string; rantai: string;
+  hargaKini: number | null; hargaSumber: string;
+  supplyToken: number; holdersTotal: number | null; volume24j: number | null;
+  nDompetTertambah: number; tercakupPctSupply: number | null; top10PctSupply: number;
+  nilaiTotalTerpantau: number; nAvgBuy: number; nUntung: number; nRugi: number;
+  holderUmur: number; costUmur: number; kejujuran: string[];
+  wallets: {
+    peringkat: number; alamat: string; alamatPendek: string; label: string | null; jenis: string;
+    holding: number; pctSupply: number | null; nilaiUsd: number | null;
+    avgBuy: number | null; avgBuyN: number; avgBuySumber: string; uPnlPct: number | null;
+  }[];
+};
+
+function TabDompetHold() {
+  const [d, setD] = useState<DompetHoldData | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/dompet-hold');
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
+      setD(j as DompetHoldData);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'dompet-hold gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 30000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const umur = (ms: number | undefined) => (ms === undefined || ms === null ? '—' : `${Math.max(0, Math.round(ms / 60000))} mnt`);
+  const jenisBadge = (j: string) => (j === 'KONTRAK' ? { tone: 'ungu' as const } : j === 'BAKAR' ? { tone: 'netral' as const } : { tone: 'hijau' as const });
+
+  return (
+    <div className="space-y-4">
+      <Kartu>
+        <JudulKecil warna="text-emerald-300">dompet hold token ELSA (HeyElsa · Base) — daftar wallet dari holding TERTINGGI ke TERENDAH · price · holding · value · dia beli di harga berapa</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">price kini (venue)</div>
+            <div className="text-xl font-black text-neutral-100">${d?.hargaKini ? fmtHarga(d.hargaKini) : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{d?.hargaSumber?.slice(0, 46) ?? '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">jumlah holder on-chain</div>
+            <div className="text-xl font-black text-cyan-300">{d?.holdersTotal?.toLocaleString('id-ID') ?? '—'}</div>
+            <div className="text-[10px] text-neutral-500">umur galian {umur(d?.holderUmur)}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">dompet terpantau</div>
+            <div className="text-xl font-black text-neutral-100">{d?.nDompetTertambah ?? '—'}</div>
+            <div className="text-[10px] text-neutral-500">mengungguli {d?.tercakupPctSupply != null ? `${d.tercakupPctSupply.toFixed(1)}% supply` : '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">konsentrasi top-10</div>
+            <div className="text-xl font-black text-amber-300">{d?.top10PctSupply != null ? `${d.top10PctSupply.toFixed(1)}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">supply {d?.supplyToken?.toLocaleString('id-ID') ?? '—'}</div>
+          </div>
+          <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">value total terpantau</div>
+            <div className="text-xl font-black text-emerald-300">${d ? Math.round(d.nilaiTotalTerpantau).toLocaleString('en-US') : '—'}</div>
+            <div className="text-[10px] text-neutral-500">holding × price SEKARANG</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">dompet untung / rugi (est. beli)</div>
+            <div className="text-xl font-black"><span className="text-emerald-300">{d?.nUntung ?? '—'}</span><span className="text-neutral-500"> / </span><span className="text-rose-300">{d?.nRugi ?? '—'}</span></div>
+            <div className="text-[10px] text-neutral-500">{d?.nAvgBuy ?? 0} dompet punya estimasi beli</div>
+          </div>
+        </div>
+        {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
+      </Kartu>
+
+      <Kartu className="border-emerald-400/30">
+        <JudulKecil warna="text-emerald-300">daftar dompet — holding tertinggi → terendah · harga beli = ESTIMASI dari transfer on-chain dompet itu sendiri (bukan pembukuan penuh; NULL = tidak cukup bukti, jujur)</JudulKecil>
+        <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[820px] text-left text-[12px]">
+            <thead className="bg-white/5 text-neutral-300">
+              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
+            </thead>
+            <tbody className="font-mono">
+              {(d?.wallets ?? []).map((w) => (
+                <tr key={w.alamat} className="border-t border-white/5">
+                  <td className="px-2 py-1.5 font-black text-neutral-500">{w.peringkat}</td>
+                  <td>
+                    <a href={`https://base.blockscout.com/address/${w.alamat}`} target="_blank" rel="noreferrer" className="font-bold text-neutral-100 hover:text-cyan-300">{w.alamatPendek}</a>
+                    {w.label && <span className="ml-1.5 font-sans text-[10px] text-cyan-300">· {w.label}</span>}
+                  </td>
+                  <td><Badge tone={jenisBadge(w.jenis).tone}>{w.jenis}</Badge></td>
+                  <td className="font-black text-neutral-100">{w.holding.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
+                  <td className="text-amber-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</td>
+                  <td className="text-emerald-300">${w.nilaiUsd != null ? Math.round(w.nilaiUsd).toLocaleString('en-US') : '—'}</td>
+                  <td className="text-neutral-200">{w.avgBuy ? <>${fmtHarga(w.avgBuy)} <span className="text-[10px] text-neutral-500">n={w.avgBuyN}</span></> : <span className="text-[11px] text-neutral-500">NULL jujur</span>}</td>
+                  <td className={w.uPnlPct == null ? 'text-neutral-500' : w.uPnlPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{w.uPnlPct != null ? `${w.uPnlPct > 0 ? '+' : ''}${w.uPnlPct.toFixed(0)}%` : '—'}</td>
+                </tr>
+              ))}
+              {d && d.wallets.length === 0 && <tr><td colSpan={8} className="px-2 py-3 text-neutral-500">penambang masih menggali rantai — daftar belum lahir, dilarang dikarang.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-500">segarkan harga tiap 30 detik · daftar holder segar maks 10 menit · umur galian cost basis {umur(d?.costUmur)} · kontrak <span className="font-mono">{d?.kontrak}</span> ({d?.rantai})</p>
+      </Kartu>
+
+      <Kartu className="border-amber-400/30">
+        <JudulKecil>kejujuran dompet hold token — batas medan & sumber</JudulKecil>
+        <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+          {(d?.kejujuran ?? []).map((c, i) => (
+            <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>
+          ))}
+        </ul>
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
 // PANEL OTAK LINTASAN (lintasan-v1) — jawaban keluhan pemilik:
 // "magnet ada kesekian, tapi mana DULU yang akan ditarik? lalu naik
 // atau turun? harusnya TAHU, bukan masih bertanya 'hmm naik turun ya'."

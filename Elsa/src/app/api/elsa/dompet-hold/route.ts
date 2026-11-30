@@ -43,7 +43,7 @@ export async function GET() {
   try {
     const raw = fs.readFileSync(DB, 'utf8');
     const cache = JSON.parse(raw) as {
-      at: string; kontrak: string; rantai: string; hargaSumber: string;
+      at: string; kontrak: string; rantai: string; hargaKini?: number | null; hargaSumber: string;
       supplyToken: number; holdersTotal: number | null; volume24j: number | null;
       nDompetTertambah: number; tercakupPctSupply: number | null; nilaiTotalTerpantau: number;
       top10PctSupply: number; nAvgBuy: number; nUntung: number; nRugi: number;
