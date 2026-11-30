@@ -138,6 +138,14 @@ dari sumber valid. Verifikasi kembali setelah perbaikan. Jangan restart membabi 
 **D. Independent Watchdog** — bangun pengawasan independen di luar proses utama: memantau heartbeat,
 mendeteksi proses mati dan layanan tak responsif, menjalankan pemulihan otomatis, mencatat penyebab
 kegagalan. Watchdog tidak boleh bergantung pada proses utama yang sedang diawasinya.
+**Pelaksanaan nyata (30 Nov 2026 — amanah pemilik "pastikan server hidup")**: cron resmi
+*Watchdog Otak (KOINMU)/USDT — pastikan server hidup* (Jaga-1: 01/09/17 WIB · Jaga-2: 05:30/13:30/21:30
+WIB — platform membatasi 3 eksekusi/hari per job, karena itu dua job bergeser) menjalankan
+`.zscripts/watchdog.sh`: cek `http://localhost:3000/api`; hidup = diam tanpa pesan; mati = diagnosis →
+restart `bun run dev` → tunggu siap ≤90 dtk; kunci flock mencegah restart ganda. Ditopang **nadi internal
+sandbox detak 5 menit** (`.zscripts/watchdog-daemon.sh`) yang di-arm ulang otomatis setiap watchdog.sh
+dipanggil, serta watchdog pengawas 8 jam (backup/drift) dan siklus mandiri harian 09:00 WIB.
+Log persisten: `logs/watchdog.log`, `logs/watchdog-dev.log`, `logs/watchdog-daemon.log`.
 **E. Persistent Identity & State** — jangan samakan identitas operasional dengan satu sesi runtime.
 Pertahankan konfigurasi, instruksi, riwayat pekerjaan, dan checkpoint melalui penyimpanan persisten.
 Setelah restart, baca kembali keadaan terakhir, verifikasi integritasnya, lanjutkan pekerjaan yang
