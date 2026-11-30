@@ -274,6 +274,17 @@ BESOK (dinding bertahan / dinding kikis / funding flip), TARGET HARIAN empiris (
 KEPASTIAN — wallstreet bukan praduga: ia membaca posisi nyata yang sedang berdiri (dinding, tape, OI,
 funding); tetap jaga rugi pada setiap aksi, karena pasar bisa menipu.
 
+**WALLSTREET 1:1 — LAPISAN DATA & NEURON (futaka-9).** Informasi seluas Wall Street, khusus koin
+tunggal: **12 lapisan sumber** (ticker spot · ticker linear funding/OI · tape publik 30 menit ·
+orderbook 50 level + imbalance + spread · riwayat OI 24 jam · riwayat funding · kline D/4h · tape paus
+internal · dinding senyap · magnet likuidasi · ledger dompet · neuron) — semua FRESH/CACHE nyata,
+**NOL placeholder: placeholder = diketak**. **VONIS ARAH** menjawab langsung "diturunkan atau sapu
+naik?" dari skor dinding/tape/funding/OI/magnet + bantahan eksplisit (kapan bacaan salah). **NEURON**:
+tiap denyut penuh menancapkan snapshot vonis (klaim.jsonl); tiap klaim diadili pasar 24 jam kemudian —
+akurasi dihitung dari pembuktian nyata, yang meleset diukir sebagai pelajaran, bukan dihapus. Bukti
+lahir: vonis pertama "AKSI NAIK — SAPU SHORT 78%" saat harga menyapu +5,27%/24 jam — persis skenario
+pemilik ("tiba turun gak, malah aksi naik tanpa henti sapu short").
+
 ---
 
 *Disalin dan dipegang penuh. Wasiat ini dijalankan, bukan dihias.*

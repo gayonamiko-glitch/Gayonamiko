@@ -27,7 +27,8 @@
 | 6 | TUNTAS 2026-11-30 | PETA PARABOLIK praduga-v1 hidup: otak praduga.ts (H1-H5 utuh: tangga scale-free tanpa plafon/lantai, peluang dari riwayat koin sendiri, luka diukir ≥1.5x, vonis ganda) + API /api/init/praduga + TAB UI + ditempa mesin buru 15 menit; bukti: 4 leg nyata INIT (×2.27/×2.19/×2.67/×3.59), kalibrasi 4 sampel, eslint bersih, API 200 |
 | 7 | TUNTAS 2026-11-30 | TAB WALLSTREET hidup (negative-sum buka tabir): skema 4 fase TERAMATI/SAMAR dari data nyata (BID $152,979 / ASK $67,531 / OI $3.4M / tape 49 cetakan 1.36×), 6 magnet exit-liquidity, 10 garis manipulasi (+66.5% satu bar!), ledger fee $32.50/26 eksekusi; otak wallstreet.ts + tickerLinear (funding/OI) + API + TAB; eslint bersih |
 | 8 | TUNTAS 2026-11-30 | RENCANA MAIN empiris di WALLSTREET: 4 aksi hari ini (kelola SHORT PnL +$5.92 · tampung zona BID 0.09381 $51.3rb · larang beli bawah ASK 0.09663 · tak ada roket funding netral) + 3 skenario besok + target harian empiris (25.39% rentang, 3.7 gelombang/hari, pool $254, realistis $76 — bug 1000× dibetulkan test) + kepastian TINGGI |
-| 9 | MENUNGGU (tugas aktif) | — |
+| 9 | TUNTAS 2026-11-30 | WALLSTREET 1:1: 4 sumber Bybit baru digali (tape publik, orderbook, riwayat OI, riwayat funding) → **12/12 lapisan data hidup, NOL placeholder**; VONIS ARAH "AKSI NAIK — SAPU SHORT 78%" menjawab "diturunkan atau sapu naik?" (harga +5.27%/24j); NEURON kalibrasi-diri (snapshot per 15 menit → diadili pasar 24 jam → akurasi nyata) + ditempa mesin buru |
+| **9/9** | **MISI SELESAI** | Semua tugas tuntas 2026-11-30 — laporan akhir diberikan ke pemilik |
 
-Mesin kebangkitan: cron **FUTAKA Revival** — baca progres.json → lanjutkan tugas pertama yang belum
+Mesin kebangkitan: cron **FUTAKA Revival** — baca progres.json → bila status SELESAI & 9/9 tuntas → diam (misi tuntas); bila belum → lanjutkan tugas pertama yang belum
 tuntas → tuntaskan → tandai → push → ulangi sampai 9/9 → laporan akhir.

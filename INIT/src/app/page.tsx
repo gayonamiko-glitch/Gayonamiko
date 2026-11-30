@@ -5747,6 +5747,9 @@ type WallstreetData = {
   scoreboard: { smart: string; dumb: string; catatan: string };
   konspirasi: { aspek: string; bukti: string }[];
   rencana: { hariIni: { aksi: string; dasar: string; pemicu: string; target: string; jagaRugi: string }[]; besok: { aksi: string; dasar: string; pemicu: string; target: string; jagaRugi: string }[]; targetHarian: { rentangHarianPct: number | null; gelombangPerHari: number | null; poolProfitUsd: number | null; targetRealistisUsd: number | null; catatan: string }; kepastian: { tingkat: string; dasan: string } };
+  vonisArah: { arah: string; keyakinanPct: number; bull: string[]; bear: string[]; bantahan: string; jawabanPemilik: string };
+  lapisanData: { jumlah: number; daftar: { sumber: string; isi: string; status: string }[]; catatan: string };
+  neuron: { snapshotKe: number; diuji: number; cocok: number; meleset: number; akurasiPct: number | null; catatan: string };
 };
 const fmtUang = (v: number): string => (Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}rb` : `$${v.toFixed(0)}`);
 function TabWallstreet() {
@@ -5800,6 +5803,28 @@ function TabWallstreet() {
       </Kartu>
 
       <Kartu>
+        <JudulKecil warna="text-rose-300">vonis arah — diturunkan atau sapu naik? (futaka-9, bukan praduga)</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className={`text-xl font-black ${d.vonisArah.arah === 'AKSI NAIK — SAPU SHORT' ? 'text-emerald-400' : d.vonisArah.arah === 'AKSI TURUN — TEKAN HARGA' ? 'text-rose-400' : 'text-neutral-300'}`}>{d.vonisArah.arah}</span>
+          <span className="text-sm text-neutral-300">keyakinan {d.vonisArah.keyakinanPct}%</span>
+        </div>
+        <div className="mt-2 grid gap-2 md:grid-cols-2">
+          <div className="rounded-md border border-emerald-500/20 bg-emerald-500/[0.05] p-2">
+            <div className="text-[10px] uppercase tracking-wider text-emerald-300">sinyal naik ({d.vonisArah.bull.length})</div>
+            {d.vonisArah.bull.map((b, i) => <div key={i} className="text-[11px] text-emerald-200">· {b}</div>)}
+            {d.vonisArah.bull.length === 0 && <div className="text-[11px] text-neutral-500">—</div>}
+          </div>
+          <div className="rounded-md border border-rose-500/20 bg-rose-500/[0.05] p-2">
+            <div className="text-[10px] uppercase tracking-wider text-rose-300">sinyal turun ({d.vonisArah.bear.length})</div>
+            {d.vonisArah.bear.map((b, i) => <div key={i} className="text-[11px] text-rose-200">· {b}</div>)}
+            {d.vonisArah.bear.length === 0 && <div className="text-[11px] text-neutral-500">—</div>}
+          </div>
+        </div>
+        <p className="mt-2 text-[12px] text-neutral-200">{d.vonisArah.jawabanPemilik}</p>
+        <p className="mt-1 text-[11px] text-neutral-500">bantahan: {d.vonisArah.bantahan}</p>
+      </Kartu>
+
+      <Kartu>
         <JudulKecil warna="text-emerald-300">rencana main hari ini — empiris, bukan tembakan (futaka-8)</JudulKecil>
         <p className="mt-1 text-[11px] text-neutral-400">kepastian: <b className={d.rencana.kepastian.tingkat === 'TINGGI' ? 'text-emerald-400' : 'text-amber-300'}>{d.rencana.kepastian.tingkat}</b> — {d.rencana.kepastian.dasan}</p>
         <div className="mt-2 space-y-2">
@@ -5847,6 +5872,40 @@ function TabWallstreet() {
             </div>
           </div>
           <p className="mt-2 text-[11px] text-neutral-500">{d.rencana.targetHarian.catatan}</p>
+        </Kartu>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-amber-300">sumber data 1:1 wallstreet — {d.lapisanData.jumlah} sumber hidup, nol placeholder</JudulKecil>
+          <ul className="mt-2 space-y-1">
+            {d.lapisanData.daftar.map((s, i) => (
+              <li key={i} className="text-[11px]">
+                <span className={`mr-1 font-bold ${s.status === 'FRESH' ? 'text-emerald-400' : s.status === 'CACHE' ? 'text-amber-300' : 'text-rose-400'}`}>[{s.status}]</span>
+                <b className="text-neutral-200">{s.sumber}</b> — <span className="text-neutral-400">{s.isi}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11px] text-neutral-500">{d.lapisanData.catatan}</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-amber-300">neuron wallstreet — vonis diadili pasar</JudulKecil>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">snapshot</div>
+              <div className="text-xl font-black">{d.neuron.snapshotKe}</div>
+            </div>
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">cocok</div>
+              <div className="text-xl font-black text-emerald-400">{d.neuron.cocok}</div>
+            </div>
+            <div className="rounded-md border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] uppercase tracking-wider text-neutral-500">meleset</div>
+              <div className="text-xl font-black text-rose-400">{d.neuron.meleset}</div>
+            </div>
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-400">{d.neuron.catatan}</p>
+          <p className="mt-1 text-[11px] text-neutral-500">akurasi {d.neuron.akurasiPct === null ? 'belum dihitung (pengadilan pertama besok)' : d.neuron.akurasiPct + '%'} — dihitung dari pembuktian pasar, bukan dikarang.</p>
         </Kartu>
       </div>
 
