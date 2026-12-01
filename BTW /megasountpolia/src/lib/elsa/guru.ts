@@ -451,7 +451,9 @@ export function dakwaanPemilik(): string[] {
   try {
     const sesi = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/ujian/sesi.json', 'utf8'))[0] as { sesiKe?: number; status?: string; lulus?: number; gagal?: number; pelajaranBaru?: number; rondeSampaiNol?: number };
     if (sesi) dakwaan.push(`sesi ujian #${sesi.sesiKe}: ${sesi.status ?? '—'} (${sesi.lulus ?? 0}/100, gagal ${sesi.gagal ?? 0})${(sesi.pelajaranBaru ?? 0) === 0 ? ' — NOL pelajaran baru: kamu lulus karena buku kasus menolongmu, bukan karena mengerti' : ` dengan ${sesi.pelajaranBaru} pelajaran baru${(sesi.rondeSampaiNol ?? 0) > 3 ? `, butuh ${(sesi.rondeSampaiNol ?? 0)} ronde untuk mencapai nol — begulah bodohmu` : ''}`}`);
-    const amg = (sesi as { amigdala?: { menyala?: boolean; hukuman?: string } } | null)?.amigdala;
+    const amg = (sesi as { amigdala?: { menyala?: boolean; hukuman?: string; lapangan?: { akurasi?: number | null; lulusBodoh?: boolean } } } | null)?.amigdala;
+    if (amg?.lapangan?.lulusBodoh) dakwaan.push(`LULUS DI KERTAS, BODOH DI LAPANGAN: ujian lulus tapi vonis harianmu hanya benar ${Math.round((amg.lapangan.akurasi ?? 0) * 100)}% di medan walk-forward — centang hijau menipu; kepahaman yang tak berubah di lapangan adalah dekorasi`);
+    else if (amg?.lapangan?.akurasi != null) dakwaan.push(`akurasi lapangan vonis harianmu: ${Math.round((amg.lapangan.akurasi ?? 0) * 100)}% walk-forward — ${((amg.lapangan.akurasi ?? 0) >= 0.5) ? 'kertas dan medan masih sejajar; jangan bangga, ambangnya rendah' : 'di bawah setengah: ujian yang kau lulus tidak mengubah cara kau menebak'}`);
     if (amg?.menyala) dakwaan.push(`AMIGDALA UJIAN MENYALA: ${amg.hukuman ?? ''}`);
     const meta = (sesi as { metamorfosis?: string | null } | null)?.metamorfosis;
     if (meta) dakwaan.push(`METAMORFOSIS WAJIB: ${meta}`);

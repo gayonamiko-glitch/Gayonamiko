@@ -180,6 +180,16 @@ export type AliranData = {
     dilatih: number; episodeKaskade: number;
   };
   hukum: { nama: string; n: number; rate: number; ket: string }[];
+  // STRESS-KERING (hukum pemilik 2026-11-30: ujian yang hidup menguji SAAT ALIRAN
+  // BENAR-BENAR KERING — likuiditas hilang, tiap keputusan menyakitkan — bukan
+  // hanya di jendela aman): prediksi arah diadili perjalanan 6 bar nyata, dipisah
+  // jendela kering (volume di bawah median) vs basah, gesekan kering DIPASANG ×2.
+  stressKering: {
+    barKering: number; barBasah: number;
+    arahAkurasiKering: number | null; arahAkurasiBasah: number | null;
+    ekskursiKeringPct: number | null; gesekanPutaranPct: number;
+    verdict: string;
+  };
   catatanJujur: string[];
   paham: {
     nVonis: number; diadili: number; benarArah: number | null; benarKorban: number | null; benarKorbanN: number;
@@ -231,6 +241,43 @@ export async function getAliranData(): Promise<AliranData> {
   for (let k = Math.max(0, i - 5); k <= i; k++) { lLiq += bars[k].liqLong; sLiq += bars[k].liqShort; }
   for (let k = Math.max(0, i - 23); k <= i; k++) { lLiq24 += bars[k].liqLong; sLiq24 += bars[k].liqShort; }
   const dominan = lLiq + sLiq > 0 ? (sLiq >= 2.5 * Math.max(lLiq, 1) ? 'SHORT' : lLiq >= 2.5 * Math.max(sLiq, 1) ? 'LONG' : null) : null;
+
+  // STRESS-KERING — ujian di jendela LIKUIDITAS KERING (hukum pemilik 2026-11-30:
+  // "ujian yang hidup harus memaksa bertahan saat aliran benar-benar kering, saat
+  // likuiditas menghilang, saat setiap keputusan terasa menyakitkan"). Bar kering =
+  // volume di bawah median 240 jam; prediksi arah diadili perjalanan 6 bar nyata;
+  // gesekan kering DIPASANG ×2 (slippage & spread menelan persis saat air surut).
+  const medianVol = (() => { const vs = [...bars.map((x) => x.v)].sort((p, q) => p - q); return vs[Math.floor((vs.length - 1) / 2)] || 0; })();
+  let keringN = 0, keringDinilai = 0, keringBenar = 0, keringExk = 0;
+  let basahN = 0, basahDinilai = 0, basahBenar = 0, basahExk = 0;
+  for (let k = 96; k < n - 6; k++) {
+    const xk = fiturLive(bars, k);
+    if (!xk) continue;
+    const sa = skor(model.ms, xk, 'ELSA');
+    if (Math.abs(sa - model.ms.thr) < 0.15) continue; // skor tanpa keyakinan — tidak boleh dinilai (bukan berpura-pura sulit)
+    const predNaik = sa > model.ms.thr;
+    const gerak = (bars[k + 6].c - bars[k].c) / bars[k].c;
+    const exk = Math.abs((bars[k + 6].h - bars[k + 6].l) / bars[k + 6].c);
+    const kering = bars[k].v < medianVol;
+    if (Math.abs(gerak) < 0.0015) { // gerak mikro = noise — diakui, bukan dihitung benar
+      if (kering) keringN++; else basahN++;
+      continue;
+    }
+    const benar = (gerak > 0) === predNaik;
+    if (kering) { keringN++; keringDinilai++; if (benar) keringBenar++; keringExk += exk; }
+    else { basahN++; basahDinilai++; if (benar) basahBenar++; basahExk += exk; }
+  }
+  const akKering = keringDinilai ? (keringBenar / keringDinilai) * 100 : null;
+  const akBasah = basahDinilai ? (basahBenar / basahDinilai) * 100 : null;
+  const exkKering = keringN ? (keringExk / keringN) * 100 : null;
+  const GESERAN = 0.32; // fee putaran 0.16% + gesekan kering ×2 = 0.32% per putaran
+  const stressVerdict = akKering === null
+    ? `jendela kering belum cukup diadili (${keringN} bar, ${keringDinilai} dinilai) — tidak diarang: ujian kering ditambah tiap denyut`
+    : akKering >= 60
+      ? `BERTAHAN SAAT AIR KERING: arah benar ${akKering.toFixed(0)}% di ${keringN} bar kering (vs ${akBasah?.toFixed(0) ?? '—'}% basah) — tapi gesekan ×2 tetap menelan ~${GESERAN}%/putaran saat likuiditas hilang: ego dilarang bangga dari angka basah`
+      : (akBasah !== null && akKering >= akBasah - 5)
+        ? `AIR KERING = MEDAN LEMAHKU: arah ${akKering.toFixed(0)}% di kering vs ${akBasah.toFixed(0)}% basah — kekuatanmu masih KAYA LIKUIDITAS, bukan akal; ujian kering menunggu menjamu`
+        : `STRATEGI MATI SAAT AIR KERING: arah hanya ${akKering.toFixed(0)}% di ${keringN} bar kering (basah ${akBasah?.toFixed(0) ?? '—'}%) — saat likuiditas menghilang, kau pertama yang disembelih; keputusan menyakitkan belum pernah benar-benar diuji`;
   // hukum yang dirujuk vonis ini — PRIORITAS: prediksi model kaskade dulu, baru dominan 6j
   const hukumRujuk: { nama: string; rate: number; n: number }[] = [];
   const korbanRate = (laporan.rerata as { korban: number }).korban;
@@ -254,6 +301,7 @@ export async function getAliranData(): Promise<AliranData> {
   if (korban) alasan.push(`MODEL KASKADE: sisi ${korban} berisiko dilikuidasi 6 jam ke depan (skor ${sK.toFixed(2)}, alarm ${alarmLevel})`);
   else alasan.push(`MODEL KASKADE: tanpa sisi yang menonjol — pasar bisa diam (skor ${sK.toFixed(2)})`);
   alasan.push(`MODEL ARAH: ${arah} (skor ${sA.toFixed(2)} — teruji sentuh-pertama hanya ~51% buta; pakai sebagai bias, bukan kepastian)`);
+  alasan.push(`STRESS-KERING: ${stressVerdict}`);
 
   // profil jam otak paham — dari stats jam yang sudah dihitung di atas
   perbaruiProfilJam({ nJam: n, funding: bars.map((x) => x.funding), liq24jLongUsd: lLiq24, liq24jShortUsd: sLiq24, jamNaik: bars.filter((x) => x.c > x.o).length });
@@ -312,6 +360,14 @@ export async function getAliranData(): Promise<AliranData> {
       dilatih: model.meta?.dilatih ?? 0, episodeKaskade: model.meta?.kaskade ?? 0,
     },
     hukum,
+    stressKering: {
+      barKering: keringN, barBasah: basahN,
+      arahAkurasiKering: akKering !== null ? Math.round(akKering * 10) / 10 : null,
+      arahAkurasiBasah: akBasah !== null ? Math.round(akBasah * 10) / 10 : null,
+      ekskursiKeringPct: exkKering !== null ? Math.round(exkKering * 100) / 100 : null,
+      gesekanPutaranPct: GESERAN,
+      verdict: stressVerdict,
+    },
     catatanJujur,
     paham: {
       nVonis: pahamData.rekam.nVonis, diadili: pahamData.rekam.diadili,

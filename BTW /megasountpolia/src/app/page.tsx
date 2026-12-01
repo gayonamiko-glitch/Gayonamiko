@@ -54,7 +54,7 @@ type Payload = Record<string, unknown> & {
     disiplinCuan: string | null;
   };
   mc?: { lintasan: number; langkah: number; seedHex: string; pTarget: number; pStop: number; pAmbisius: number; pNaik: number; medianaEkskursiPct: number; ket: string };
-  vonis?: { versi: string; vonis: string; arah: string; kepastian: number; skorArah: number; konsensus: number; lapisan: string; bukti: Bukti[]; buktiKunci: string[]; alasan: string[]; eksekusi: { aksi: string; targetPct: number; stopPct: number; sumber: string } };
+  vonis?: { versi: string; vonis: string; arah: string; kepastian: number; skorArah: number; konsensus: number; lapisan: string; bukti: Bukti[]; buktiKunci: string[]; alasan: string[]; eksekusi: { aksi: string; targetPct: number; stopPct: number; sumber: string }; naluri?: { level: string; teks: string; bukti: string[] } };
   kl?: { aksi: string; arah: string; pelajaran: string[]; alasan: string[]; pool: { jenis: string; side: string; level: number; sentuhan: number; swept: boolean; reclaimed: boolean; depthAtr: number; barsSince: number }; grab: { terjadi: boolean; post: string; cara: string }; gauntlet: { bullTrap: boolean; bearTrap: boolean; twoSisi: boolean; cara: string; deceitCount: number; deceitCara: string }; pd: { pump: boolean; pumpArah: string; pumpCara: string; dump: boolean; dumpCara: string; falseBreakout: boolean; fboCara: string; korbanPump: boolean }; aspek5: { stopHunt: boolean; falseBreakout: boolean; pumpDump: boolean; bearTrap: boolean; bullTrap: boolean; rangkaianUtuh: string } };
   bukuCuan?: { hari: number; entri: { hari: string; arah: string; hasil: string; via: string; netPct: number; r: number; rezim: string; keyakinan: number; zaman?: number }[]; berlangsung: { hari: string; arah: string; entry: number; target: number; stop: number; ambisius: number; hash: string; zaman?: number; waktuKunci?: string } | null; metrik: { netKumulatif: number; winRate: number | null; ekspektansi: number | null; maxDD: number; menang: number; kalah: number; kedaluwarsa: number; batal: number }; kejujuran: string; rezimRugi: Record<string, { rugi: number; total: number; eks: number }> };
   ledger?: { jumlah: number; verifikasi: { ok: boolean; jumlah: number }; terakhir: { hash: string; kunci: { nomor: number; simbol: string; arah: string; kepastian: number; waktu: string; prev: string } }[] };
@@ -436,6 +436,12 @@ export default function HalamanArena() {
                               <div className="mt-1 text-[11px] text-amber-200">suara melawan: {lawan.length} suara — terkuat {lawan[0].id} {lawan[0].label}: {lawan[0].cara}</div>
                             );
                           })()}
+                          {v.naluri && (
+                            <div className={`mt-2 rounded-lg border p-2 text-[11px] leading-relaxed ${v.naluri.level === 'BOHONG_MERAH' ? 'border-rose-500/40 bg-rose-500/10 text-rose-200' : v.naluri.level === 'BERBALIK_BAYANG' ? 'border-amber-500/40 bg-amber-500/10 text-amber-200' : 'border-cyan-500/30 bg-cyan-500/5 text-cyan-200'}`}>
+                              <b>AR-N1 NALURI PRA-KEJADIAN [{v.naluri.level}]:</b> {v.naluri.teks}
+                              {v.naluri.bukti.map((b, i) => <div key={i} className="mt-1 text-[10.5px] opacity-80">◦ {b}</div>)}
+                            </div>
+                          )}
                           {data.aliran?.vonis && (
                             <div className="mt-1 text-[11px] text-neutral-300">kaskade likuidasi 6j: korban {data.aliran.vonis.korban ?? '—'} (skor {data.aliran.vonis.skorKorban}, alarm {data.aliran.vonis.alarmLevel}) · bias arah {data.aliran.vonis.arah} (p {data.aliran.vonis.pArah})</div>
                           )}
@@ -4033,6 +4039,13 @@ function TabAliran({ a, paham }: { a: AliranData; paham: PahamData | null }) {
         <p className="mt-2 text-[11px] text-neutral-400">
           Protokol: soal = satu jam pasar nyata; model hanya boleh lihat data ≤ jam itu, dihakimi 6 jam berikutnya. Kalibrasi ronde-0 mengunci threshold; ronde 1-{ronde.length} = soal segar yang belum pernah dipakai (hukum anti-bocor: blok waktu 48 jam terpisah). Model produksi yang hidup di panel ini dilatih-ulang dengan seluruh masa lalu ({a.ujian.dilatih.toLocaleString('id-ID')} baris + {a.ujian.episodeKaskade.toLocaleString('id-ID')} episode kaskade) — walk-forward model guru di atas adalah uji kejujurannya.
         </p>
+        {a.stressKering && (
+          <div className={`mt-2 rounded-lg border p-2 ${a.stressKering.arahAkurasiKering !== null && a.stressKering.arahAkurasiKering < 50 ? 'border-rose-500/40 bg-rose-500/10' : 'border-amber-500/40 bg-amber-500/10'}`}>
+            <div className="text-[12px] font-black text-neutral-100">STRESS-KERING [{a.stressKering.barKering} bar kering vs {a.stressKering.barBasah} basah · gesekan kering ×{a.stressKering.gesekanPutaranPct / 0.16}]</div>
+            <div className="mt-1 text-[11px] text-neutral-200">{a.stressKering.verdict}</div>
+            <div className="mt-1 text-[10.5px] text-neutral-400">arah akurasi: kering <b className="text-amber-300">{a.stressKering.arahAkurasiKering !== null ? `${a.stressKering.arahAkurasiKering}%` : '—'}</b> vs basah <b className="text-emerald-300">{a.stressKering.arahAkurasiBasah !== null ? `${a.stressKering.arahAkurasiBasah}%` : '—'}</b> · ekskursi rata jendela kering {a.stressKering.ekskursiKeringPct ?? '—'}% — ujian di jendela air kering, bukan hanya kondisi aman</div>
+          </div>
+        )}
         <ul className="mt-2 space-y-1 text-[11px] text-neutral-300">
           {a.catatanJujur.map((s, i) => <li key={i}>· {s}</li>)}
         </ul>
@@ -4123,7 +4136,7 @@ const LAPISAN_WARNA: Record<string, string> = {
 // ============================================================
 type JantungPantau = { id: string; nama: string; file: string; jedaTargetMenit: number; detakKe: number; atTerakhir: string | null; umurMenit: number | null; hidup: boolean; alarm: string | null; aksiTeks: string };
 type BerkasGudang = { file: string; ukuranB: number; umurTulisMenit: number | null; makanSiapa: string; berdenyut: boolean };
-type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string };
+type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string; amigdala?: { tekanan: string; kacau: string[]; mayat: string[]; mayatPosisi?: string[]; tekananMendadak?: string[] } };
 type NadiPayload = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
 type BriefingBaris = { bagian: string; teks: string };
 type Briefing = { at: string; hari: string; fokus: string; judul: string; sikap: string; alasanSikap: string; baris: BriefingBaris[]; perintah: string; sumber: string[] };
@@ -4182,6 +4195,23 @@ function NadiHidup() {
             </div>
           ))}
         </div>
+        {t?.amigdala && (t.amigdala.mayatPosisi?.length || t.amigdala.tekananMendadak?.length || t.amigdala.kacau.length) && (
+          <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2">
+            <div className="text-[12px] font-black text-rose-200">{t.amigdala.tekanan}</div>
+            {t.amigdala.mayatPosisi?.length ? (
+              <>
+                <div className="mt-1 text-[11px] font-bold text-rose-300">MAYAT HIDUP PADA POSISI — kematian dini yang berpura-pura hidup:</div>
+                {t.amigdala.mayatPosisi.map((m, i) => <div key={i} className="mt-1 text-[11px] text-rose-100/90">☠ {m}</div>)}
+              </>
+            ) : null}
+            {t.amigdala.tekananMendadak?.length ? (
+              <>
+                <div className="mt-1 text-[11px] font-bold text-amber-300">TEKANAN MENDADAK — jantung yang berhenti tanpa pengumuman:</div>
+                {t.amigdala.tekananMendadak.map((m, i) => <div key={i} className="mt-1 text-[11px] text-amber-100/90">⚡ {m}</div>)}
+              </>
+            ) : null}
+          </div>
+        )}
         <div className="mt-2 flex items-center gap-2">
           <button onClick={paksa} disabled={busy} className="rounded-md border border-lime-400/30 bg-lime-500/10 px-2 py-1 text-[11px] text-lime-200 hover:bg-lime-500/20 disabled:opacity-50">{busy ? 'menggali…' : 'gali sekarang'}</button>
           <span className="text-[10px] text-neutral-500">nadi bekerja sendiri tiap 5 menit — tanpa menunggu halaman dibuka (keluhan pemilik: &quot;nadi gudang gak miliki neuron, amigdala mati&quot;)</span>
