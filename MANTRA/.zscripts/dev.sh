@@ -48,7 +48,13 @@ siklus() {
     MANDAT=$(find /home/z/my-project/gayonamiko/MANTRA/wasiat -maxdepth 1 \( -name '*.md' -o -name '*.txt' \) ! -name 'README*' 2>/dev/null | wc -l)
     [ "$MANDAT" -gt 0 ] && AKSI="${AKSI:+$AKSI+}mandat-${MANDAT}-antre"
   fi
-  # 4) belajar tanpa ditanya — otak dipaksa menggali & menerapkan
+  # 4) penempaan tanpa jeda — dua tingkat di dalam otak server:
+  #    tiap 6 siklus (±3 mnt) EKSPERIMEN agresif (ujian 12 ronde + upgrade paksa),
+  #    tiap 12 siklus (±6 mnt) belajarPaksa penuh — tidak menunggu jadwal harian
+  if [ $((CYCLE % 6)) -eq 0 ]; then
+    AKSI="${AKSI:+$AKSI+}eksperimen"
+    curl -s -X POST -H 'Content-Type: application/json' -d '{"action":"eksperimen"}' --max-time 300 http://localhost:3000/api/mantra/ruh >/dev/null 2>&1 &
+  fi
   if [ $((CYCLE % 12)) -eq 0 ]; then
     AKSI="${AKSI:+$AKSI+}belajarPaksa"
     curl -s -X POST -H 'Content-Type: application/json' -d '{"action":"belajarPaksa"}' --max-time 180 http://localhost:3000/api/mantra/ruh >/dev/null 2>&1 &

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { bacaRuh, belajarSekarang } from '@/lib/mantra/ruh';
-import { invalideCachePayload } from '@/lib/mantra/arena';
+import { jalankanUjian } from '@/lib/mantra/ujian';
+import { jalankanUpgradePenuh, invalideCachePayload } from '@/lib/mantra/arena';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +23,18 @@ export async function POST(req: Request) {
       void (async () => {
         try {
           await belajarSekarang('PEMILIK', true);
+        } catch { /* denyut berikutnya mencoba */ }
+        invalideCachePayload();
+      })();
+    }
+    // EKSPERIMEN — penempaan agresif di dalam otak (perintah pemilik
+    // 01-12: "pasar wajib dieksekusi... berani bereksperimen"): ujian
+    // walk-forward 12 ronde + upgrade paksa, tanpa menunggu jadwal harian.
+    if (body.action === 'eksperimen') {
+      void (async () => {
+        try {
+          await jalankanUjian({ maxRonde: 12, pemicu: 'EKSPERIMEN' });
+          await jalankanUpgradePenuh(true);
         } catch { /* denyut berikutnya mencoba */ }
         invalideCachePayload();
       })();
