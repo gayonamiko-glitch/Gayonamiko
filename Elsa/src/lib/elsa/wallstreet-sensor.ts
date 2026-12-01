@@ -96,13 +96,15 @@ export type PausKejadian = {
 export type PausSenso = {
   jendelaJam: number;
   dompetDipantau: number;
+  nKejadian: number;
+  nTanpaWaktu: number;
   netTokenJam: number; // tanpa vesting terjadwal
-  netToken6j: number;
-  netToken24j: number;
+  netTokenJendela: number;
   netUsdJam: number;
-  netUsd6j: number;
-  netUsd24j: number;
-  vestingKeluar24j: number; // klaim/unlock terjadwal — bukan distribusi
+  netUsdJendela: number;
+  brutoMasukJendela: number; // token — churn/rotasi, beda cerita dari neto
+  brutoKeluarJendela: number;
+  vestingKeluarJendela: number; // klaim/unlock terjadwal — bukan distribusi
   kejadianBesar: PausKejadian[]; // cetakan ≥ ambang
   sumber: string | null;
   dasar: 'BUKTI' | 'ASUMSI';
@@ -228,28 +230,35 @@ export function hitungSensor(m: MasukanSensor): SensorData {
       vesting: (k.label || '').toLowerCase().includes('sablier') || (k.label || '').toLowerCase().includes('vesting'),
     }));
     const j = m.pausJendelaJam;
-    const bawah = (jam: number) => m.kiniMs - jam * 36e5;
-    const neto = (jam: number, tanpaVesting: boolean) =>
-      kejadian
-        .filter((k) => k.t >= bawah(jam) && (!tanpaVesting || !k.vesting))
+    const bawah = m.kiniMs - j * 36e5;
+    const dalamJendela = kejadian.filter((k) => k.t >= bawah);
+    const nTanpaWaktu = kejadian.filter((k) => Number.isNaN(k.t)).length;
+    const neto = (jam: number | null, tanpaVesting: boolean) => {
+      const batas = jam == null ? bawah : m.kiniMs - jam * 36e5;
+      return kejadian
+        .filter((k) => k.t >= batas && (!tanpaVesting || !k.vesting))
         .reduce((t, k) => t + (k.arah === 'MASUK' ? k.token : -k.token), 0);
+    };
     const netTokenJam = neto(1, true);
-    const netToken6j = neto(Math.min(6, j), true);
-    const netToken24j = neto(Math.min(24, j), true);
-    const vestingKeluar24j = Math.abs(
-      kejadian.filter((k) => k.vesting && k.arah === 'KELUAR' && k.t >= bawah(Math.min(24, j))).reduce((t, k) => t - k.token, 0),
+    const netTokenJendela = neto(null, true);
+    const brutoMasuk = dalamJendela.filter((k) => k.arah === 'MASUK').reduce((t, k) => t + k.token, 0);
+    const brutoKeluar = dalamJendela.filter((k) => k.arah === 'KELUAR').reduce((t, k) => t + k.token, 0);
+    const vestingKeluarJendela = Math.abs(
+      dalamJendela.filter((k) => k.vesting && k.arah === 'KELUAR').reduce((t, k) => t - k.token, 0),
     );
     const besar = kejadian.filter((k) => k.usd >= m.ambangCetakanUsd);
     paus = {
       jendelaJam: j,
       dompetDipantau: m.pausDompet,
+      nKejadian: kejadian.length,
+      nTanpaWaktu,
       netTokenJam,
-      netToken6j,
-      netToken24j,
+      netTokenJendela,
       netUsdJam: netTokenJam * (harga ?? 0),
-      netUsd6j: netToken6j * (harga ?? 0),
-      netUsd24j: netToken24j * (harga ?? 0),
-      vestingKeluar24j,
+      netUsdJendela: netTokenJendela * (harga ?? 0),
+      brutoMasukJendela: brutoMasuk,
+      brutoKeluarJendela: brutoKeluar,
+      vestingKeluarJendela,
       kejadianBesar: [...besar].sort((a, b) => b.usd - a.usd).slice(0, 8),
       sumber: m.pausSumber,
       dasar: 'BUKTI',
@@ -281,10 +290,10 @@ export function hitungSensor(m: MasukanSensor): SensorData {
       taraf: 'AMBER',
     });
   if (paus) {
-    if (paus.netUsd24j < -50000)
-      bendera.push({ kode: 'PAUS_DISTRIBUSI', pesan: `paus keluar NETO $${Math.round(Math.abs(paus.netUsd24j)).toLocaleString('en-US')} dalam ${Math.min(24, paus.jendelaJam)}j (di luar vesting) — distribusi hidup, harga bagus bisa jadi pintu keluar mereka`, taraf: 'MERAH' });
-    else if (paus.netUsd24j > 50000)
-      bendera.push({ kode: 'PAUS_AKUMULASI', pesan: `paus masuk NETO +$${Math.round(paus.netUsd24j).toLocaleString('en-US')} dalam ${Math.min(24, paus.jendelaJam)}j (di luar vesting) — akumulasi terdeteksi langsung dari rantai`, taraf: 'MERAH' });
+    if (paus.netUsdJendela < -50000)
+      bendera.push({ kode: 'PAUS_DISTRIBUSI', pesan: `paus keluar NETO $${Math.round(Math.abs(paus.netUsdJendela)).toLocaleString('en-US')} dalam ${paus.jendelaJam.toFixed(1)}j (di luar vesting) — distribusi hidup, harga bagus bisa jadi pintu keluar mereka`, taraf: 'MERAH' });
+    else if (paus.netUsdJendela > 50000)
+      bendera.push({ kode: 'PAUS_AKUMULASI', pesan: `paus masuk NETO +$${Math.round(paus.netUsdJendela).toLocaleString('en-US')} dalam ${paus.jendelaJam.toFixed(1)}j (di luar vesting) — akumulasi terdeteksi langsung dari rantai`, taraf: 'MERAH' });
   }
   if (tekananJualPct != null && tekananJualPct > 58)
     bendera.push({ kode: 'DEX_TEKANAN_JUAL', pesan: `tape DEX 24j: ${tekananJualPct.toFixed(0)}% taker jual — ritel menyerah di rantai sementara harga dijaga; cium bau distribusi`, taraf: 'AMBER' });
@@ -296,7 +305,7 @@ export function hitungSensor(m: MasukanSensor): SensorData {
     putusan.push(`medan utama ELSA di rantai: ${utama.dex} ${utama.pool.slice(0, 10)}… — likuiditas $${Math.round(utama.likuiditas).toLocaleString('en-US')}, vol 24j $${Math.round(utama.vol24).toLocaleString('en-US')}${buys24 != null && sells24 != null ? `, taker ${((buys24 / (buys24 + sells24)) * 100).toFixed(0)}% beli / ${tekananJualPct?.toFixed(0)}% jual` : ''} (BUKTI DexScreener) — dulu buta total, kini terlihat.`);
   if (paus)
     putusan.push(
-      `radar ${paus.dompetDipantau} dompet terpasang langsung ke rantai Base (${paus.jendelaJam}j): neto ${paus.netToken24j >= 0 ? '+' : ''}${(paus.netToken24j / 1e6).toFixed(2)}jt ELSA ($${Math.round(paus.netUsd24j).toLocaleString('en-US')}) di luar vesting; klaim vesting terjadwal ${Math.abs(paus.vestingKeluar24j / 1e6).toFixed(2)}jt — dua aliran ini BEDA, jangan disamakan.`,
+      `radar ${paus.dompetDipantau} dompet terpasang langsung ke rantai Base (${paus.jendelaJam.toFixed(1)}j, ${paus.nKejadian} kejadian): neto ${paus.netTokenJendela >= 0 ? '+' : ''}${(paus.netTokenJendela / 1e6).toFixed(2)}jt ELSA ($${Math.round(paus.netUsdJendela).toLocaleString('en-US')}) di luar vesting — bruto masuk ${(paus.brutoMasukJendela / 1e6).toFixed(2)}jt vs bruto keluar ${(paus.brutoKeluarJendela / 1e6).toFixed(2)}jt; klaim vesting terjadwal ${(paus.vestingKeluarJendela / 1e6).toFixed(2)}jt — NETO kecil dengan BRUTO besar = rotasi antar dompet, bukan ketenangan.`,
     );
   if (dexPremiumPct != null && Math.abs(dexPremiumPct) > 0.3)
     putusan.push(`DEX ${dexPremiumPct > 0 ? 'mengawali' : 'kalah cepat'} ${Math.abs(dexPremiumPct).toFixed(2)}% vs median CEX — ${dexPremiumPct > 0 ? 'smart money jembatan membeli di rantai dulu, CEX menyusul' : 'CEX lebih tinggi: jual di CEX, beli di DEX = premium tanpa berani'} (BUKTI lintas pasar).`);

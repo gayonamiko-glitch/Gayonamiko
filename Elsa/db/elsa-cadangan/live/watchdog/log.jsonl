@@ -4528,3 +4528,5 @@
 {"at":"2026-12-01T02:17:11.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":504}}
 {"at":"2026-12-01T02:18:12.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T02:19:19.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-01T02:20:19.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T02:21:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
