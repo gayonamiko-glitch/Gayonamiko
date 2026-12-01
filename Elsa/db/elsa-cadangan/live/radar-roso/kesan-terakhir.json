@@ -1,7 +1,7 @@
 {
- "at": "2026-12-01T17:04:03.894Z",
+ "at": "2026-12-01T17:08:34.534Z",
  "payload": {
-  "at": "2026-12-01T17:04:03.894Z",
+  "at": "2026-12-01T17:08:34.534Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
   "hargaKini": 0.09116,
@@ -91,7 +91,7 @@
    "zona": {
     "bawah": 0.09116,
     "atas": 0.09563,
-    "magnet": "1 klaster likuidasi short terukur ≤6% di atas harga — p50 0.09116 · p75 0.09563: harga DIBAWA ke tempat bahan bakar paling gemuk",
+    "magnet": "1 klaster likuidasi short terukur ≤6% di atas harga — klaster di $0.09563, zona serok $0.09116–$0.09563: harga DIBAWA ke tempat bahan bakar paling gemuk",
     "dasar": "BUKTI"
    },
    "jalan": [
@@ -128,7 +128,7 @@
    ],
    "etaTeks": "ETA magnet: korban historis di klaster ini ditelan rata 1 jam sejak sentuh — sentuh zona bawah = jam pertama ignisi",
    "formulaTeks": "DORONG = 0.30·fuelAhead + 0.25·holdWall + 0.20·absorpsi + 0.25·bait; SERET = 0.35·fuelBelow + 0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual; SKOR = DORONG − SERET (−100..+100); arah diputus dari SKOR (≥+10 naik, ≤−10 turun); keyakinan = 45×|SKOR|/100 + 55×(sinyal BUKTI/8) — delapan sub-sinyal semuanya bisa dihitung ulang dari candle venue + funding/OI/LSR Bybit + dompet-hold on-chain. NOL indikator TA harga: teknik ini berbeda karena membaca BAHAN BAKAR LIKUIDASI, bukan bentuk harga.",
-   "vonisArah": "JAWABAN HARI INI: arus DIBAWA KE ATAS (SKOR +14 = DORONG 43 vs SERET 29) · keyakinan 41% (TERUKUR). Tujuan: $0.09116–$0.09563. 1 klaster likuidasi short terukur ≤6% di atas harga — p50 0.09116 · p75 0.09563: harga DIBAWA ke tempat bahan bakar paling gemuk. ETA magnet: korban historis di klaster ini ditelan rata 1 jam sejak sentuh — sentuh zona bawah = jam pertama ignisi. Ini bukan dugaan: 1 klaster likuidasi short + 10 dompet tahan 18.9% supply + absorpsi 4 kandel — arus dinaikkan MENUJU bahan bakarnya, sesuai tesis likuidasi terencana."
+   "vonisArah": "JAWABAN HARI INI: arus DIBAWA KE ATAS (SKOR +14 = DORONG 43 vs SERET 29) · keyakinan 41% (TERUKUR). Tujuan: $0.09116–$0.09563. 1 klaster likuidasi short terukur ≤6% di atas harga — klaster di $0.09563, zona serok $0.09116–$0.09563: harga DIBAWA ke tempat bahan bakar paling gemuk. ETA magnet: korban historis di klaster ini ditelan rata 1 jam sejak sentuh — sentuh zona bawah = jam pertama ignisi. Ini bukan dugaan: 1 klaster likuidasi short + 10 dompet tahan 18.9% supply + absorpsi 4 kandel — arus dinaikkan MENUJU bahan bakarnya, sesuai tesis likuidasi terencana."
   },
   "verdict": {
    "kode": "MERENCANAKAN",
@@ -218,9 +218,9 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1244ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 232ms — harga gelap rantai Base $0.1017 · likuiditas DEX $697rb · vol 24j $3.83jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 222ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 375ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 47ms — harga gelap rantai Base $0.1019 · likuiditas DEX $698rb · vol 24j $3.82jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 94ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] Bybit linear (funding/OI/LSR): MATI — dicatat, bukan disembunyikan"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
@@ -459,28 +459,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 1244,
+    "ms": 375,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-01T17:04:02.649Z"
+    "at": "2026-12-01T17:08:34.158Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 232,
-    "hasil": "harga gelap rantai Base $0.1017 · likuiditas DEX $697rb · vol 24j $3.83jt · 17 pool — di bawah permukaan venue",
+    "ms": 47,
+    "hasil": "harga gelap rantai Base $0.1019 · likuiditas DEX $698rb · vol 24j $3.82jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-01T17:04:02.651Z"
+    "at": "2026-12-01T17:08:34.159Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 222,
+    "ms": 94,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-01T17:04:02.652Z"
+    "at": "2026-12-01T17:08:34.161Z"
    },
    {
     "nama": "Bybit linear (funding/OI/LSR)",
@@ -489,7 +489,7 @@
     "ms": 0,
     "hasil": "venue menolak — komponen funding/OI ditandai ASUMSI, radar menolak mengarang",
     "rarity": 1,
-    "at": "2026-12-01T17:04:02.643Z"
+    "at": "2026-12-01T17:08:34.152Z"
    }
   ],
   "sumberSkor": 42,
