@@ -19,6 +19,7 @@ type Kebusukan = { penyembelihan: { tanggal: string; longUsd: number; shortUsd: 
 type Pilar = { no: number; nama: string; status: string; skor: number | null; bukti: string[]; hol: string[] };
 type Fasa = { kini: string; tahap: { nama: string; status: string; ket: string }[]; alasan: string };
 type Peringatan = { flag: string; level: string; ket: string };
+type Perisai = { vonis: string; protokol: string[]; ket: string };
 type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 type WallStreet = {
   koin: string; dihitungAt: string; hargaKini: number;
@@ -31,6 +32,7 @@ type WallStreet = {
   pilar: Pilar[];
   fasa: Fasa;
   peringatan: Peringatan[];
+  perisai: Perisai;
   flow: string[];
   timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
@@ -88,6 +90,16 @@ export default function TabWallstreet() {
             <span className="font-normal text-neutral-400">— {w.ket.slice(0, 90)}</span>
           </div>
         ))}
+      </div>
+
+      {/* PERISAI — vonis posisi & protokol anti-jebakan */}
+      <div className={`rounded-lg border p-4 ${d.perisai.vonis === 'DILARANG_MASUK' ? 'border-red-500/60 bg-red-500/10' : d.perisai.vonis === 'HATI-HATI' ? 'border-amber-500/50 bg-amber-500/10' : 'border-emerald-500/40 bg-emerald-500/[0.06]'}`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">Perisai — pengaman posisi profesional</div>
+          <div className={`text-lg font-black ${d.perisai.vonis === 'DILARANG_MASUK' ? 'text-red-300' : d.perisai.vonis === 'HATI-HATI' ? 'text-amber-300' : 'text-emerald-300'}`}>{d.perisai.vonis === 'DILARANG_MASUK' ? '⛔ DILARANG MASUK' : d.perisai.vonis === 'HATI-HATI' ? '⚠ HATI-HATI' : '✓ AMAN TERPANTAU'}</div>
+        </div>
+        <ul className="mt-2 space-y-0.5 text-xs text-neutral-300">{d.perisai.protokol.map((p, i) => <li key={i}>🛡 {p}</li>)}</ul>
+        <div className="mt-1 text-[10px] text-neutral-500">{d.perisai.ket}</div>
       </div>
 
       {/* MESIN FASA — alur mesin pemburu */}

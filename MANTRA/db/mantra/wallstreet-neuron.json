@@ -1,22 +1,15 @@
 {
- "bobot": {},
+ "bobot": {
+  "funding": 0.8999999999999999,
+  "netSpot": 0.8999999999999999,
+  "event": 0.8999999999999999
+ },
  "prediksi": [
   {
-   "at": "2026-12-01T13:18:23.280Z",
+   "at": "2026-12-01T16:06:34.460Z",
    "vonis": "MARKUP_SAPU_SHORT",
-   "keyakinan": 91,
-   "harga": 0.002192,
-   "fitur": [
-    "funding",
-    "netSpot",
-    "event"
-   ]
-  },
-  {
-   "at": "2026-12-01T13:42:45.153Z",
-   "vonis": "MARKUP_SAPU_SHORT",
-   "keyakinan": 91,
-   "harga": 0.00215,
+   "keyakinan": 87,
+   "harga": 0.002145,
    "fitur": [
     "funding",
     "netSpot",
@@ -24,5 +17,18 @@
    ]
   }
  ],
- "hasil": []
+ "hasil": [
+  {
+   "predVonis": "MARKUP_SAPU_SHORT",
+   "realVonis": "MARKDOWN",
+   "benar": false,
+   "at": "2026-12-01T16:06:34.222Z"
+  },
+  {
+   "predVonis": "MARKUP_SAPU_SHORT",
+   "realVonis": "DIAM_SEDAKAN",
+   "benar": false,
+   "at": "2026-12-01T16:06:34.222Z"
+  }
+ ]
 }
