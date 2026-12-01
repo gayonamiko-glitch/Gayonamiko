@@ -1,0 +1,17 @@
+{
+ "bobot": {},
+ "prediksi": [
+  {
+   "at": "2026-12-01T13:18:23.280Z",
+   "vonis": "MARKUP_SAPU_SHORT",
+   "keyakinan": 91,
+   "harga": 0.002192,
+   "fitur": [
+    "funding",
+    "netSpot",
+    "event"
+   ]
+  }
+ ],
+ "hasil": []
+}

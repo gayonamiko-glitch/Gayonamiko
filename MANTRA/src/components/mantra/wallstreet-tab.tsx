@@ -1,16 +1,29 @@
 'use client';
-// TAB WALLSTREET — pembuka tabir (perintah pemilik 01-12-2026).
+// TAB WALLSTREET v2 — pembuka tabir (perintah pemilik 01-12-2026).
 // Negative-sum · wealth transfer ritel→institusi · retail = exit liquidity ·
-// smart vs dumb money · garis manipulasi · kacamata pasar langsung.
+// smart vs dumb money · NEURON BANDAR (menebak aksi berikutnya & belajar) ·
+// daftar bandar berlabel niat · kebusukan terukur · garis manipulasi ·
+// kacamata pasar langsung. NOL placeholder.
 import { useEffect, useState } from 'react';
 
 type Garis = { tanggal: string; jenis: string; harga: number; perubahanPct: number | null; volZ: number | null; catatan: string };
 type Act = { akt: number; judul: string; status: string; bukti: string[] };
+type Neuron = { vonis: string; keyakinan: number; jejak: string[]; skorMarkdown: number; skorMarkup: number; fiturAktif: number; hitRate: string; prediksiTercatat: number; hasilDinilai: number; ket: string };
+type Bandar = {
+  cetakan: { waktu: string; venue: string; sisi: string; usd: number; harga: number; niat: string; dasarNiat: string }[];
+  niatJam: { jam: string; niat: string; dOiUsd: number | null; ket: string }[];
+  top20: { klasifikasi: string; cara: string; topLongSize: number | null; topShortSize: number | null; dTopLong: number | null; dTopShort: number | null } | null;
+  auditDana: { klaim: number; rVol24: number | null; rKedalaman: number | null; rOi: number | null; vonis: string; makna: string }[];
+};
+type Kebusukan = { penyembelihan: { tanggal: string; longUsd: number; shortUsd: number; harga: number }[]; garisN: number; catatan: string[] };
 type WallStreet = {
   koin: string; dihitungAt: string; hargaKini: number;
   frame: { jenis: string; ket: string; estBiayaHarianUsd: number | null; dasarBiaya: string };
   aktor: { smart: { label: string; bukti: string[] }; dumb: { label: string; bukti: string[] } };
   skema: Act[];
+  neuron: Neuron;
+  bandar: Bandar;
+  kebusukan: Kebusukan;
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
   garisManipulasi: Garis[];
   kacamata: string[];
@@ -20,6 +33,7 @@ type WallStreet = {
 const fmtH = (x: number): string => (x >= 1 ? x.toFixed(2) : x >= 0.01 ? x.toFixed(4) : x.toPrecision(3));
 const warnaStatus = (s: string) => (s === 'TERBUKTI' ? 'text-red-300 border-red-500/40 bg-red-500/10' : s === 'TERPANTAU' ? 'text-amber-300 border-amber-500/40 bg-amber-500/10' : 'text-neutral-400 border-white/10 bg-white/[0.02]');
 const warnaGaris = (j: string) => (j === 'PUMP' ? 'text-emerald-300' : j === 'DUMP' || j === 'PENYEMBELIHAN' ? 'text-red-300' : 'text-amber-300');
+const warnaNiat = (x: string) => (x === 'LONG_BARU' || x === 'TUTUP_SHORT' ? 'text-emerald-300' : x === 'SHORT_BARU' || x === 'TUTUP_LONG' ? 'text-red-300' : 'text-neutral-400');
 
 export default function TabWallstreet() {
   const [d, setD] = useState<WallStreet | null>(null);
@@ -27,17 +41,34 @@ export default function TabWallstreet() {
   useEffect(() => {
     const muat = () => fetch('/api/mantra/wallstreet').then((r) => r.json()).then((j: WallStreet) => { if (j.error) setErr(j.error); else { setD(j); setErr(null); } }).catch(() => {});
     muat();
-    const t = setInterval(muat, 60000);
+    const t = setInterval(muat, 45000);
     return () => clearInterval(t);
   }, []);
   if (err) return <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-300">Wallstreet: {err}</div>;
   if (!d) return <div className="p-4 text-sm text-neutral-500">membuka tabir pasar…</div>;
+  const nr = d.neuron;
   return (
     <div className="space-y-4">
       <div className="rounded-lg border border-red-500/40 bg-gradient-to-r from-red-950/60 to-neutral-950 p-4">
         <div className="text-xs font-bold tracking-widest text-red-300">WALLSTREET · SISTEM {d.frame.jenis.toUpperCase()} · {d.koin}</div>
         <div className="mt-1 text-sm text-neutral-200">{d.frame.ket}</div>
         <div className="mt-1 text-xs text-neutral-500">{d.frame.dasarBiaya} · harga kini {fmtH(d.hargaKini)} · dihitung {d.dihitungAt.slice(11, 19)} UTC {d.dariCache ? '· cache segar' : '· baru dibedah'}</div>
+      </div>
+
+      {/* NEURON BANDAR — menebak aksi berikutnya & belajar dari hasil */}
+      <div className="rounded-lg border border-fuchsia-500/40 bg-fuchsia-500/[0.05] p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Neuron Bandar — aksi berikutnya mereka apa?</div>
+          <div className="text-xs text-neutral-500">{nr.ket}</div>
+        </div>
+        <div className="mt-2 flex flex-wrap items-baseline gap-3">
+          <span className={`text-2xl font-black ${nr.vonis === 'MARKDOWN' ? 'text-red-300' : nr.vonis === 'MARKUP_SAPU_SHORT' ? 'text-emerald-300' : 'text-neutral-300'}`}>{nr.vonis === 'MARKDOWN' ? '▼ MARKDOWN — akan diturunkan' : nr.vonis === 'MARKUP_SAPU_SHORT' ? '▲ MARKUP SAPU SHORT — naik tanpa henti menyapu short' : nr.vonis === 'DISTRIBUSI' ? '⚠ DISTRIBUSI' : '— DIAM SEDAKAN'}</span>
+          <span className="text-sm text-neutral-400">keyakinan <b className="text-neutral-200">{nr.keyakinan}%</b> · skor ▼{nr.skorMarkdown} vs ▲{nr.skorMarkup} · {nr.fiturAktif} fitur hidup</span>
+        </div>
+        <ul className="mt-2 space-y-0.5 text-xs text-neutral-300">{nr.jejak.length ? nr.jejak.map((j, i) => <li key={i}>{j}</li>) : <li className="text-neutral-500">belum ada fitur di ambang — bandar diam, neuron diam jujur</li>}</ul>
+        <div className="mt-2 rounded border border-fuchsia-500/20 bg-black/30 p-2 text-xs text-neutral-400">
+          <b className="text-fuchsia-200">Belajar dari hasil:</b> hit-rate {nr.hitRate} · {nr.prediksiTercatat} prediksi tercatat · {nr.hasilDinilai} sudah dihakimi (ambang ±2% / 45 mnt) — bobot fitur naik-turun dari nyawa pasar sendiri
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -64,6 +95,70 @@ export default function TabWallstreet() {
             </div>
           ))}
         </div>
+      </div>
+
+      {/* DAFTAR BANDAR */}
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
+        <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">Daftar Bandar — siapa, kapan, apa niatnya (candle & ledger nyata)</div>
+        <div className="mt-2 grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div>
+            <div className="text-[10px] font-bold uppercase text-neutral-500">Cetakan Paus (berlabel niat)</div>
+            {d.bandar.cetakan.length ? (
+              <div className="mt-1 overflow-x-auto">
+                <table className="w-full min-w-[420px] text-xs">
+                  <thead><tr className="text-left text-neutral-500"><th className="py-1 pr-2">waktu</th><th className="py-1 pr-2">sisi</th><th className="py-1 pr-2">usd</th><th className="py-1 pr-2">harga</th><th className="py-1">niat</th></tr></thead>
+                  <tbody>{d.bandar.cetakan.map((c, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1 pr-2 text-neutral-400">{c.waktu}</td>
+                      <td className={`py-1 pr-2 font-bold ${c.sisi === 'TAKER_BELI' ? 'text-emerald-300' : 'text-red-300'}`}>{c.sisi === 'TAKER_BELI' ? 'BELI' : 'JUAL'}</td>
+                      <td className="py-1 pr-2 font-mono text-amber-200">${Math.round(c.usd).toLocaleString('id-ID')}</td>
+                      <td className="py-1 pr-2 font-mono">{fmtH(c.harga)}</td>
+                      <td className="py-1 text-neutral-500">{c.niat}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            ) : <div className="mt-1 text-xs text-neutral-500">belum ada cetakan di jendela radar — organ mencari terus</div>}
+            {d.bandar.top20 && (
+              <div className="mt-2 rounded border border-white/10 p-2 text-xs text-neutral-400">
+                <b className="text-neutral-200">Top-20 whale:</b> {d.bandar.top20.klasifikasi} — {d.bandar.top20.cara}<br />
+                ukuran long {d.bandar.top20.topLongSize === null ? '—' : `$${Math.round(d.bandar.top20.topLongSize / 1000)}rb`} · short {d.bandar.top20.topShortSize === null ? '—' : `$${Math.round(d.bandar.top20.topShortSize / 1000)}rb`} · Δ3j: long {d.bandar.top20.dTopLong ?? '—'}% / short {d.bandar.top20.dTopShort ?? '—'}%
+              </div>
+            )}
+          </div>
+          <div>
+            <div className="text-[10px] font-bold uppercase text-neutral-500">Niat per Jam (ledger bandar sendiri)</div>
+            {d.bandar.niatJam.length ? (
+              <ul className="mt-1 space-y-0.5 text-xs">
+                {d.bandar.niatJam.map((n, i) => (
+                  <li key={i} className="font-mono text-neutral-400">{n.jam} <b className={warnaNiat(n.niat)}>{n.niat}</b> ΔOI ${n.dOiUsd === null ? '—' : Math.round(n.dOiUsd).toLocaleString('id-ID')} <span className="text-neutral-600">{n.ket?.slice(0, 60)}</span></li>
+                ))}
+              </ul>
+            ) : <div className="mt-1 text-xs text-neutral-500">niat per jam belum terbaca — organ menunggu riwayat</div>}
+            {d.bandar.auditDana.length > 0 && (
+              <div className="mt-2">
+                <div className="text-[10px] font-bold uppercase text-neutral-500">Audit Dana — klaim vs kenyataan</div>
+                <ul className="mt-1 space-y-0.5 text-xs text-neutral-400">{d.bandar.auditDana.map((a, i) => (
+                  <li key={i}>klaim ${(a.klaim / 1e6).toFixed(1)}jt → vol {(a.rVol24 ?? 0).toFixed(2)}× · kedalaman {(a.rKedalaman ?? 0).toFixed(2)}× · OI {(a.rOi ?? 0).toFixed(2)}× — <b className={/PALSU|GAGAL|TIDAK|BOHONG/i.test(a.vonis) ? 'text-red-300' : 'text-emerald-300'}>{a.vonis}</b> {a.makna}</li>
+                ))}</ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* KEBUSUKAN */}
+      <div className="rounded-lg border border-red-500/30 bg-red-500/[0.04] p-4">
+        <div className="text-xs font-bold uppercase tracking-wider text-red-300">Kebusukan yang Terukur ({d.kebusukan.garisN} garis manipulasi tercatat)</div>
+        <ul className="mt-1 space-y-0.5 text-xs text-neutral-300">{d.kebusukan.catatan.map((c, i) => <li key={i}>· {c}</li>)}</ul>
+        {d.kebusukan.penyembelihan.length > 0 && (
+          <div className="mt-2 text-xs text-neutral-400">
+            <b className="text-red-200">Penyembelihan terstempel (likuidasi nyata):</b>
+            {d.kebusukan.penyembelihan.map((p, i) => (
+              <div key={i} className="font-mono">{p.tanggal} · long ${p.longUsd.toLocaleString('id-ID')} / short ${p.shortUsd.toLocaleString('id-ID')} · harga {fmtH(p.harga)}</div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

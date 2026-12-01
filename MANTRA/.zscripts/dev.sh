@@ -54,8 +54,12 @@ siklus() {
   if [ $((CYCLE % 6)) -eq 0 ]; then
     AKSI="${AKSI:+$AKSI+}eksperimen"
     curl -s -X POST -H 'Content-Type: application/json' -d '{"action":"eksperimen"}' --max-time 300 http://localhost:3000/api/mantra/ruh >/dev/null 2>&1 &
-    # peta parabolik + bedah wallstreet ikut segar tiap 3 mnt (snapshot menumpang dorong ke gudang)
+    # peta parabolik segar tiap 3 mnt (snapshot menumpang dorong ke gudang)
     curl -s --max-time 60 "http://localhost:3000/api/mantra/parabolik?paksa=1" >/dev/null 2>&1 &
+  fi
+  # bedah wallstreet + neuron bandar segar tiap 1 mnt (real-time, bukan "yang penting ada")
+  if [ $((CYCLE % 2)) -eq 0 ]; then
+    AKSI="${AKSI:+$AKSI+}wallstreet"
     curl -s --max-time 60 "http://localhost:3000/api/mantra/wallstreet?paksa=1" >/dev/null 2>&1 &
   fi
   if [ $((CYCLE % 12)) -eq 0 ]; then

@@ -1,19 +1,18 @@
 // ============================================================
-// WALLSTREET — tab pembuka tabir (perintah pemilik 01-12-2026).
-// Nama sistemnya: ZERO-SUM — lebih akurat NEGATIVE-SUM (fee/spread/
-// slippage memakan total). Isinya bedah kejam cara kerja pasar:
-//   ACT 1 AKUMULASI SUNYI  — institusi posisi dulu di harga rendah
-//   ACT 2 NARASI & PROMOSI — mentalist: jejak bait dibaca dari modal,
-//                            bukan dari koran (jujur bila tak terbaca)
-//   ACT 3 PINTU EXIT       — retail adalah exit liquidity; pool korban
-//                            leverage ditandai dari data nyata
-//   ACT 4 TRANSFER         — hitung siapa untung, siapa stuck, berapa
-//                            dimakan biaya (negative-sum)
-// Plus: GARIS MANIPULASI (pump/dump/distribusi dari candle + likuidasi
-// nyata) dan KACAMATA PASAR (aktivitas langsung).
-// SEMUA dari organ koin sendiri: payload arena (modal/paus), candle
-// harian riwayat_harian.json. Tidak ada angka karangan — yang tak
-// terbaca ditulis TIDAK TERBACA, bukan diarikan.
+// WALLSTREET v2 — tab pembuka tabir, setia 1:1 pada cara kerja
+// pasar sungguhan (perintah pemilik 01-12-2026): "harus kaya seperti
+// wallstreet, bukan yang penting ada". Khusus SATU koin: MANTRAUSDT.
+//   FRAME NEGATIVE-SUM · SKEMA 4 ACT · AKTOR SMART/DUMB
+//   NEURON BANDAR — menebak aksi bandar berikutnya (MARKDOWN:
+//     diturunkan / MARKUP_SAPU_SHORT: naik tanpa henti menyapu short /
+//     DIAM_SEDAKAN) dari fitur modal nyata, lalu BELAJAR: tiap
+//     prediksi dicatat, dihakimi 45 mnt kemudian, hit-rate per vonis
+//     + bobot fitur berevolusi di db.
+//   DAFTAR BANDAR — cetakan paus (berlabel NIAT), niat per jam,
+//     top-20, audit dana (klaim vs kenyataan = detektor kebusukan)
+//   KEBUSUKAN — garis manipulasi candle + penyembelihan liqReal
+//   KACAMATA LANGSUNG — dinding orderbook, kerumunan, ΔOI/ΔLSR
+// NOL PLACEHOLDER: yang tak terbaca ditulis "belum terbaca", bukan diarikan.
 // ============================================================
 import fs from 'fs';
 import { getArenaPayload } from './arena';
@@ -21,22 +20,37 @@ import { getArenaPayload } from './arena';
 const KOIN = 'MANTRAUSDT';
 const FILE_ORGAN = '/home/z/my-project/db/mantra/riwayat_harian.json';
 const FILE_STATE = '/home/z/my-project/gayonamiko/MANTRA/db/mantra/wallstreet.json';
+const FILE_NEURON = '/home/z/my-project/gayonamiko/MANTRA/db/mantra/wallstreet-neuron.json';
 const TTL_MS = 10 * 60 * 1000;
 const TAKER_BPS = 5; // asumsi terbuka: fee taker ~5 bps (ditandai asumsi, bukan fakta venue)
+const AMBANG_HASIL = 2.0; // % pergerakan yang dianggap realisasi vonis neuron
+const USIA_HAKIM_MS = 45 * 60 * 1000;
 
 type Candle = { t: number; o: number; h: number; l: number; c: number; v: number };
 type Lose = Record<string, unknown>;
 
-export type GarisManipulasi = { tanggal: string; jenis: 'PUMP' | 'DUMP' | 'DISTRIBUSI' | 'AKUMULASI' | 'PENYEMBELIHAN'; harga: number; perubahanPct: number | null; volZ: number | null; catatan: string };
-export type ActSkema = { akt: number; judul: string; status: 'TERBUKTI' | 'TERPANTAU' | 'TIDAK_TERBACA'; bukti: string[] };
+export type GarisManipulasi = { tanggal: string; jenis: string; harga: number; perubahanPct: number | null; volZ: number | null; catatan: string };
+export type ActSkema = { akt: number; judul: string; status: string; bukti: string[] };
+export type NeuronBandar = {
+  vonis: string; keyakinan: number; jejak: string[];
+  skorMarkdown: number; skorMarkup: number;
+  fiturAktif: number; hitRate: string; prediksiTercatat: number; hasilDinilai: number; ket: string;
+};
+export type BandarRegister = {
+  cetakan: { waktu: string; venue: string; sisi: string; usd: number; harga: number; niat: string; dasarNiat: string }[];
+  niatJam: { jam: string; niat: string; dOiUsd: number | null; ket: string }[];
+  top20: { klasifikasi: string; cara: string; topLongSize: number | null; topShortSize: number | null; dTopLong: number | null; dTopShort: number | null } | null;
+  auditDana: { klaim: number; rVol24: number | null; rKedalaman: number | null; rOi: number | null; vonis: string; makna: string }[];
+};
+export type Kebusukan = { penyembelihan: { tanggal: string; longUsd: number; shortUsd: number; harga: number }[]; garisN: number; catatan: string[] };
 export type WallStreetData = {
   koin: string; dihitungAt: string; hargaKini: number;
   frame: { jenis: string; ket: string; estBiayaHarianUsd: number | null; dasarBiaya: string };
-  aktor: {
-    smart: { label: string; bukti: string[] };
-    dumb: { label: string; bukti: string[] };
-  };
+  aktor: { smart: { label: string; bukti: string[] }; dumb: { label: string; bukti: string[] } };
   skema: ActSkema[];
+  neuron: NeuronBandar;
+  bandar: BandarRegister;
+  kebusukan: Kebusukan;
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
   garisManipulasi: GarisManipulasi[];
   kacamata: string[];
@@ -53,6 +67,73 @@ function bacaCandle(): Candle[] {
   } catch { return []; }
 }
 
+// ================= NEURON BANDAR — otak menebak & belajar =================
+type NeuronState = {
+  bobot: Record<string, number>;
+  prediksi: { at: string; vonis: string; keyakinan: number; harga: number; fitur: string[] }[];
+  hasil: { predVonis: string; realVonis: string; benar: boolean; at: string }[];
+};
+function bacaNeuron(): NeuronState {
+  try {
+    const j = JSON.parse(fs.readFileSync(FILE_NEURON, 'utf8')) as Partial<NeuronState>;
+    return { bobot: j.bobot ?? {}, prediksi: j.prediksi ?? [], hasil: j.hasil ?? [] };
+  } catch { return { bobot: {}, prediksi: [], hasil: [] }; }
+}
+function tulisNeuron(s: NeuronState): void {
+  try { fs.writeFileSync(FILE_NEURON, JSON.stringify(s, null, 1)); } catch { /* denyut berikutnya mencoba */ }
+}
+const bobotF = (s: NeuronState, k: string): number => s.bobot[k] ?? 1.0;
+
+// nilai prediksi lama terhadap harga kini (45 mnt) → hasil + evolusi bobot
+function hakimNeuron(s: NeuronState, hargaKini: number): { catatan: string[]; hitRate: string } {
+  const catatan: string[] = [];
+  const kini = Date.now();
+  const sisa: NeuronState['prediksi'] = [];
+  for (const p of s.prediksi) {
+    const usia = kini - new Date(p.at).getTime();
+    if (usia < USIA_HAKIM_MS) { sisa.push(p); continue; }
+    const dPct = p.harga > 0 ? ((hargaKini - p.harga) / p.harga) * 100 : 0;
+    const real = dPct >= AMBANG_HASIL ? 'MARKUP_SAPU_SHORT' : dPct <= -AMBANG_HASIL ? 'MARKDOWN' : 'DIAM_SEDAKAN';
+    const benar = p.vonis === real;
+    s.hasil.push({ predVonis: p.vonis, realVonis: real, benar, at: new Date().toISOString() });
+    const arah = benar ? 0.05 : -0.05;
+    for (const f of p.fitur) s.bobot[f] = Math.min(2.0, Math.max(0.3, bobotF(s, f) + arah));
+    if (s.hasil.length <= 200) catatan.push(`hakim: prediksi ${p.vonis} (${p.keyakinan}%) vs realisasi ${real} (Δ${dPct.toFixed(1)}%) → ${benar ? 'TEPAT' : 'MELESET'}`);
+  }
+  s.prediksi = sisa;
+  s.hasil = s.hasil.slice(-200);
+  const per: Record<string, { b: number; t: number }> = {};
+  for (const h of s.hasil) { const e = per[h.predVonis] ?? (per[h.predVonis] = { b: 0, t: 0 }); e.t++; if (h.benar) e.b++; }
+  const hitRate = Object.entries(per).map(([k, v]) => `${k} ${v.b}/${v.t} (${Math.round((v.b / v.t) * 100)}%)`).join(' · ') || 'belum ada hasil dinilai';
+  return { catatan, hitRate };
+}
+
+// fitur → vonis aksi bandar berikutnya (semua fitur dari data nyata)
+function neuronBandar(f: { funding: number | null; akunRasio: number | null; netSpot: number | null; whaleKlas: string | null; dTopLong: number | null; dTopShort: number | null; dOi: number | null; basisPct: number | null; niatTerakhir: string | null; dumpBaru: boolean; pumpBaru: boolean; poolLongJarak: number | null; poolShortJarak: number | null; }, s: NeuronState): { vonis: string; keyakinan: number; jejak: string[]; skorMarkdown: number; skorMarkup: number; fiturAktif: number } {
+  const bukti: { fitur: string; arah: 'MARKDOWN' | 'MARKUP_SAPU_SHORT'; w: number; teks: string }[] = [];
+  const add = (fitur: string, arah: 'MARKDOWN' | 'MARKUP_SAPU_SHORT' | null, teks: string) => { if (arah) bukti.push({ fitur, arah, w: bobotF(s, fitur), teks }); };
+  if (f.funding !== null) add('funding', f.funding > 0.0003 ? 'MARKDOWN' : f.funding < -0.0003 ? 'MARKUP_SAPU_SHORT' : null, `funding ${f.funding >= 0 ? '+' : ''}${(f.funding * 100).toFixed(4)}% → kerumunan ${f.funding > 0 ? 'condong long (makanan markdown)' : 'condong short (bahan bakar sapu short)'}`);
+  if (f.akunRasio !== null) add('kerumunan', f.akunRasio > 1.15 ? 'MARKDOWN' : f.akunRasio < 0.85 ? 'MARKUP_SAPU_SHORT' : null, `rasio akun long ${f.akunRasio.toFixed(2)}× → ${f.akunRasio > 1.15 ? 'kerumunan numpuk long' : f.akunRasio < 0.85 ? 'kerumunan numpuk short' : 'seimbang'}`);
+  if (f.netSpot !== null && Math.abs(f.netSpot) > 100) add('netSpot', f.netSpot > 0 ? 'MARKUP_SAPU_SHORT' : 'MARKDOWN', `paus net spot ${f.netSpot > 0 ? '+' : ''}$${Math.round(f.netSpot).toLocaleString('id-ID')} → ${f.netSpot > 0 ? 'penimbunan (beban terangkat)' : 'pelepasan (beban ditambah)'}`);
+  if (f.whaleKlas === 'JEBAKAN') add('whaleKlas', 'MARKDOWN', 'radar menandai top-20 JEBAKAN');
+  if (f.whaleKlas === 'MENGUMPULKAN') add('whaleKlas', 'MARKUP_SAPU_SHORT', 'radar menandai top-20 MENGUMPULKAN');
+  if (f.dTopLong !== null && Math.abs(f.dTopLong) > 3) add('dTop', f.dTopLong > 0 ? 'MARKUP_SAPU_SHORT' : 'MARKDOWN', `Δ top-20 long ${f.dTopLong > 0 ? '+' : ''}${f.dTopLong}% dalam ~3 jam`);
+  if (f.dTopShort !== null && Math.abs(f.dTopShort) > 3) add('dTop', f.dTopShort < 0 ? 'MARKDOWN' : 'MARKUP_SAPU_SHORT', `Δ top-20 short ${f.dTopShort > 0 ? '+' : ''}${f.dTopShort}% dalam ~3 jam (short ${f.dTopShort > 0 ? 'ditambah → bisa jadi bahan bakar sapu' : 'diturunkan'})`);
+  if (f.dOi !== null && Math.abs(f.dOi) > 500) add('dOi', f.dOi > 0 ? 'MARKDOWN' : 'MARKUP_SAPU_SHORT', `ΔOI 6 jam ${f.dOi > 0 ? '+' : ''}$${Math.round(f.dOi).toLocaleString('id-ID')} → ${f.dOi > 0 ? 'posisi baru mengalir masuk (bahan liq)' : 'posisi ditutup (meja dikeringkan)'}`);
+  if (f.niatTerakhir) add('niatJam', f.niatTerakhir === 'LONG_BARU' ? 'MARKDOWN' : f.niatTerakhir === 'SHORT_BARU' ? 'MARKUP_SAPU_SHORT' : null, `niat bandar jam terakhir: ${f.niatTerakhir}`);
+  if (f.dumpBaru) add('event', 'MARKUP_SAPU_SHORT', 'dump besar ≤5 hari — sedakan/sapu pantulan adalah pola lanjutan klasik');
+  if (f.pumpBaru) add('event', 'MARKDOWN', 'pump besar ≤5 hari — distribusi di puncak adalah pola lanjutan klasik');
+  if (f.poolShortJarak !== null && f.poolShortJarak < 8) add('pool', 'MARKUP_SAPU_SHORT', `pool likuidasi short hanya ${f.poolShortJarak.toFixed(1)}% di atas — magnet sapu terdekat`);
+  if (f.poolLongJarak !== null && f.poolLongJarak < 8) add('pool', 'MARKDOWN', `pool likuidasi long hanya ${f.poolLongJarak.toFixed(1)}% di bawah — magnet penyembelihan terdekat`);
+  const skorM = bukti.filter((b) => b.arah === 'MARKDOWN').reduce((a, b) => a + b.w, 0);
+  const skorU = bukti.filter((b) => b.arah === 'MARKUP_SAPU_SHORT').reduce((a, b) => a + b.w, 0);
+  const gap = Math.abs(skorM - skorU);
+  const vonis = gap < 0.75 ? 'DIAM_SEDAKAN' : skorM > skorU ? 'MARKDOWN' : 'MARKUP_SAPU_SHORT';
+  const keyakinan = Math.min(95, Math.round(35 + gap * 22 + Math.min(20, bukti.length * 3)));
+  const jejak = bukti.map((b) => `${b.arah === 'MARKDOWN' ? '▼' : '▲'} [${b.fitur} ×${b.w.toFixed(2)}] ${b.teks}`);
+  return { vonis, keyakinan, jejak, skorMarkdown: Math.round(skorM * 100) / 100, skorMarkup: Math.round(skorU * 100) / 100, fiturAktif: bukti.length };
+}
+
 // ---------- GARIS MANIPULASI: pump/dump/distribusi dari candle nyata ----------
 function garisDariCandle(cs: Candle[], jendela = 200): GarisManipulasi[] {
   const w = cs.slice(-jendela);
@@ -66,8 +147,7 @@ function garisDariCandle(cs: Candle[], jendela = 200): GarisManipulasi[] {
     const r = ((c.c - p.c) / p.c) * 100;
     const zv = z(c.v);
     if (Math.abs(r) >= 10 && zv >= 1.5) {
-      const jenis: GarisManipulasi['jenis'] = r > 0 ? 'PUMP' : 'DUMP';
-      out.push({ tanggal: new Date(c.t).toISOString().slice(0, 10), jenis, harga: c.c, perubahanPct: Math.round(r * 10) / 10, volZ: zv, catatan: `${jenis === 'PUMP' ? 'lonjakan' : 'kejatuhan'} ${r.toFixed(1)}% satu hari dengan volume ${zv}σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil` });
+      out.push({ tanggal: new Date(c.t).toISOString().slice(0, 10), jenis: r > 0 ? 'PUMP' : 'DUMP', harga: c.c, perubahanPct: Math.round(r * 10) / 10, volZ: zv, catatan: `${r > 0 ? 'lonjakan' : 'kejatuhan'} ${r.toFixed(1)}% satu hari dengan volume ${zv}σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil` });
     } else if (i >= 2) {
       const q = w[i - 2], rPrev = ((p.c - q.c) / q.c) * 100;
       if (Math.abs(rPrev) >= 10 && zv >= 1 && Math.abs(r) < 2) {
@@ -90,15 +170,16 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   const p = (await getArenaPayload()) as unknown as Lose;
   const modal = ((p.modal ?? {}) as Lose);
   const paus = ((p.paus ?? {}) as Lose);
-  const harga = angka(modal.harga as Lose ?? {}, 'spot') ?? angka(p, 'harga') ?? 0;
   const metaHarga = ((modal.harga ?? {}) as Lose);
   const meta = ((p.meta ?? {}) as Lose);
-  const spot = angka(metaHarga, 'spot') ?? angka(meta, 'harga') ?? harga;
+  const spot = angka(metaHarga, 'spot') ?? angka(meta, 'harga') ?? 0;
   const perp = angka(metaHarga, 'perp') ?? null;
   const basisPct = angka(metaHarga, 'basisPct');
   const oi = ((modal.oi ?? {}) as Lose);
-  const oiSek = angka(oi, 'oiUsd');
+  const pasar = ((paus.pasar ?? {}) as Lose);
+  const oiSek = angka(oi, 'oiUsd') ?? angka(pasar, 'oiUsdBybit');
   const riwayatOi = Array.isArray(oi.riwayat) ? (oi.riwayat as { at: number; oi: number }[]) : [];
+  const dOi = riwayatOi.length >= 2 ? riwayatOi[riwayatOi.length - 1].oi - riwayatOi[Math.max(0, riwayatOi.length - 7)].oi : null;
   const orang = ((modal.orang ?? {}) as Lose);
   const rasioLong = angka(orang, 'rasioLong');
   const whale = ((modal.whaleTop ?? {}) as Lose);
@@ -109,18 +190,13 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   const korban = ((modal.korban ?? {}) as Lose);
   const korbanBerikut = Array.isArray(korban.berikutnya) ? (korban.berikutnya as { sisi: string; jarakPct: number; harga: number; usd: number; narasi: string }[]) : [];
   const funding = ((modal.funding ?? {}) as Lose);
-  const fundSek = angka(funding, 'sekarang');
+  // satuan diseragamkan ke desimal: organ modal = desimal, organ paus = persen
+  const fundPausPct = angka(pasar, 'fundingPct');
+  const fundSek = angka(funding, 'sekarang') ?? (fundPausPct !== null ? fundPausPct / 100 : null);
   const fundTinggi = funding.tinggi === true;
-  const tape = ((modal.tape ?? {}) as Lose);
-  const net = ((paus.net ?? {}) as Lose);
-  const netSpot = angka(net, 'netSpotUsd');
-  const sisiPenempatan = teks(net, 'sisiPenempatan');
-  const pasar = ((paus.pasar ?? {}) as Lose);
-  const fundPctPaus = angka(pasar, 'fundingPct');
-  const oiBybit = angka(pasar, 'oiUsdBybit');
+  const sisiBayar = teks(pasar, 'sisiBayar');
   const vol24jFut = angka(pasar, 'vol24jFuturesUsd');
   const vol24jSpot = angka(pasar, 'vol24jSpotUsd');
-  const sisiBayar = teks(pasar, 'sisiBayar');
   const jejak = ((paus.jejak ?? {}) as Lose);
   const liq24j = ((jejak.liq24j ?? {}) as Lose);
   const liqLongUsd = angka(liq24j, 'longUsd');
@@ -128,13 +204,25 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   const polaNama = teks(pola, 'nama');
   const polaVonis = teks(pola, 'vonis');
   const polaBukti = Array.isArray(pola.bukti) ? (pola.bukti as string[]) : [];
-  const nCetakan = Array.isArray(paus.cetakan) ? (paus.cetakan as Lose[]).length : 0;
+  const net = ((paus.net ?? {}) as Lose);
+  const netSpot = angka(net, 'netSpotUsd');
+  const sisiPenempatan = teks(net, 'sisiPenempatan');
+  const kerumunan = ((paus.kerumunan ?? {}) as Lose);
+  const akunRasio = angka(kerumunan, 'akunRasio');
+  const posisiRasio = angka(kerumunan, 'posisiRasio');
+  const dinding = Array.isArray(paus.dindingMentah) ? (paus.dindingMentah as { venue: string; sisi: string; levels: { p: number; usd: number }[] }[]) : [];
+  const cetakanRaw = Array.isArray(paus.cetakan) ? (paus.cetakan as { t: number; waktu: string; venue: string; sisi: string; usd: number; harga: number; niat: string; dasarNiat: string }[]) : [];
+  const niatJamRaw = Array.isArray(paus.niatJam) ? (paus.niatJam as { jam: string; niat: string; dOiUsd: number; ket: string }[]) : [];
+  const auditRaw = Array.isArray(paus.auditDana) ? (paus.auditDana as { klaim: number; rVol24: number; rKedalaman: number; rOi: number; vonis: string; makna: string }[]) : [];
+  const liqReal = Array.isArray(modal.liqReal) ? (modal.liqReal as { at: number; longUsd: number; shortUsd: number; harga: number }[]) : [];
+  const naluri = (paus.naluri ?? null) as Lose | null;
+  const naluriNama = naluri ? (teks(naluri, 'nama') ?? teks(naluri, 'vonis')) : null;
 
   const catatanJujur: string[] = [
     `fee taker diasumsikan ${TAKER_BPS} bps (estimasi terbuka, bukan fakta venue) — biaya nyata per trader berbeda menurut tier`,
     'umpan narasi (berita/influencer/media) TIDAK terbaca langsung dari organ data ini — yang dibaca adalah jejak MODAL-nya; narasi koran tidak diarikan',
-    'semua angka dari organ koin ini sendiri: payload arena (modal/paus, Bybit×Gate dsb.) + candle harian riwayat_harian.json',
-    'zero-sum antar trader di perp minus fee; di spot transfer terjadi lewat harga — kerumunan yang masuk belakangan membayar dengan harga, bukan dengan invoice',
+    'semua angka dari organ koin ini sendiri: payload arena (modal/paus — OI Bybit, rasio akun, funding, likuidasi nyata, cetakan paus, audit dana) + candle harian organ',
+    'NEURON BANDAR: tiap prediksi dicatat & dihakimi 45 mnt kemudian (ambang ±2%); bobot fitur berevolusi dari hasil — hit-rate dilaporkan apa adanya',
   ];
 
   // FRAME NEGATIVE-SUM
@@ -151,34 +239,35 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   if (netSpot !== null) smartBukti.push(`paus net spot ${netSpot >= 0 ? '+' : ''}$${Math.round(netSpot).toLocaleString('id-ID')} (sisi penempatan ${sisiPenempatan ?? '—'}) dalam jendela radar`);
   if (whaleKlas) smartBukti.push(`klasifikasi top-20 whale: ${whaleKlas} — ${whaleCara}`);
   if (dTopLong !== null || dTopShort !== null) smartBukti.push(`Δ top-20 ~3 jam: long ${dTopLong ?? '—'}% · short ${dTopShort ?? '—'}%`);
-  if (nCetakan) smartBukti.push(`${nCetakan} cetakan paus tercatat di radar (batas ukuran ambang organ)`);
+  if (cetakanRaw.length) smartBukti.push(`${cetakanRaw.length} cetakan paus tercatat (tiap cetakan berlabel NIAT — lihat Daftar Bandar)`);
   if (polaNama) smartBukti.push(`pola terbaca: ${polaNama} — vonis radar: ${polaVonis ?? '—'}`);
+  if (naluriNama) smartBukti.push(`naluri predator: ${naluriNama}`);
   const dumbBukti: string[] = [];
   if (rasioLong !== null) dumbBukti.push(`rasio akun long ${rasioLong.toFixed(2)}× — kerumunan ${rasioLong > 1.15 ? 'menumpuk di sisi long (umpan exit terbaik ada di bawah)' : rasioLong < 0.85 ? 'menumpuk di sisi short (umpan exit terbaik ada di atas)' : 'seimbang'}`);
-  if (fundSek !== null) dumbBukti.push(`funding ${fundSek >= 0 ? '+' : ''}${(fundSek * 100).toFixed(4)}% ${fundTinggi ? '(TINGGI)' : ''} — ${sisiBayar ?? 'sisi pembayar —'} : ${fundSek > 0 ? 'yang bermimpi naik membayar sewa ke yang diam menahan' : 'yang panik turun membayar ke yang menunggu'}`);
+  if (akunRasio !== null && rasioLong === null) dumbBukti.push(`kerumunan (Bybit): rasio akun long ${akunRasio.toFixed(2)}× · posisi ${posisiRasio === null ? '—' : posisiRasio.toFixed(2) + '×'}`);
+  if (fundSek !== null) dumbBukti.push(`funding ${fundSek >= 0 ? '+' : ''}${(fundSek * 100).toFixed(4)}% ${fundTinggi ? '(TINGGI)' : ''} — ${sisiBayar ?? 'sisi pembayar —'}: ${fundSek > 0 ? 'yang bermimpi naik membayar sewa ke yang diam menahan' : 'yang panik turun membayar ke yang menunggu'}`);
   if (korbanBerikut.length) dumbBukti.push(`pool exit liquidity terdekat: ${korbanBerikut.slice(0, 2).map((k) => `${k.sisi} @ ${k.harga} (${k.jarakPct > 0 ? '+' : ''}${k.jarakPct.toFixed(1)}%, $${Math.round(k.usd).toLocaleString('id-ID')})`).join(' · ')}`);
-  // fallback: organ modal diam → baca dari organ paus (tetap data nyata, bukan karangan)
   if (!dumbBukti.length) {
-    if (fundPctPaus !== null) dumbBukti.push(`funding (radar paus) ${fundPctPaus >= 0 ? '+' : ''}${fundPctPaus.toFixed(4)}% · sisi bayar: ${sisiBayar ?? '—'}`);
-    if (liqLongUsd !== null && (liqLongUsd + (angka(liq24j, 'shortUsd') ?? 0)) > 0) dumbBukti.push(`kerumunan sudah membayar: $${Math.round(liqLongUsd).toLocaleString('id-ID')} long + $${Math.round(angka(liq24j, 'shortUsd') ?? 0).toLocaleString('id-ID')} short dilikuidasi 24 jam — posisi yang dipaksakan menutup rugi`);
-    if (oiBybit !== null) dumbBukti.push(`OI Bybit $${(oiBybit / 1e6).toFixed(1)} jt — ukuran panggung yang disewa kerumunan`);
+    if (liqLongUsd !== null && (liqLongUsd + (angka(liq24j, 'shortUsd') ?? 0)) > 0) dumbBukti.push(`kerumunan sudah membayar: $${Math.round(liqLongUsd).toLocaleString('id-ID')} long + $${Math.round(angka(liq24j, 'shortUsd') ?? 0).toLocaleString('id-ID')} short dilikuidasi 24 jam`);
+    if (oiSek !== null) dumbBukti.push(`OI $${(oiSek / 1e6).toFixed(1)} jt — ukuran panggung yang disewa kerumunan`);
   }
 
   // SKEMA 4 ACT
   const skema: ActSkema[] = [
     {
-      akt: 1, judul: 'AKUMULASI SUNYI — pihak besar posisi dulu, di harga rendah', status: netSpot !== null && Math.abs(netSpot) > 0 ? (netSpot > 0 ? 'TERBUKTI' : 'TERPANTAU') : 'TIDAK_TERBACA',
+      akt: 1, judul: 'AKUMULASI SUNYI — pihak besar posisi dulu, di harga rendah', status: netSpot !== null && Math.abs(netSpot) > 0 ? (netSpot > 0 ? 'TERBUKTI' : 'TERPANTAU') : 'TERPANTAU',
       bukti: [
-        netSpot !== null ? `net spot paus ${netSpot >= 0 ? '+' : ''}$${Math.round(netSpot).toLocaleString('id-ID')} — ${netSpot > 0 ? 'penimbunan terbaca' : ' pelepasan terbaca; akumulasi bisa lewat perp juga — status dipantau, bukan diarikan'}` : 'net spot paus tidak terbaca di jendela radar',
-        whaleKlas === 'MENGUMPULKAN' ? 'top-20 terbaca MENGUMPULKAN' : `top-20: ${whaleKlas ?? '—'}`,
-        riwayatOi.length >= 2 ? `OI Bybit riwayat ${riwayatOi.length} titik: ${riwayatOi[0].oi === riwayatOi[riwayatOi.length - 1].oi ? 'stabil' : `dari ${riwayatOi[0].oi} ke ${riwayatOi[riwayatOi.length - 1].oi}`}` : 'riwayat OI belum cukup',
+        netSpot !== null ? `net spot paus ${netSpot >= 0 ? '+' : ''}$${Math.round(netSpot).toLocaleString('id-ID')} — ${netSpot > 0 ? 'penimbunan terbaca' : 'pelepasan terbaca; akumulasi bisa lewat perp juga — dipantau, bukan diarikan'}` : 'net spot paus belum terbaca di jendela radar',
+        whaleKlas === 'MENGUMPULKAN' ? 'top-20 terbaca MENGUMPULKAN' : `top-20: ${whaleKlas ?? 'belum terbaca'}`,
+        cetakanRaw.length ? `${cetakanRaw.length} cetakan berlabel niat: ${cetakanRaw.slice(-3).map((c) => `${c.sisi === 'TAKER_BELI' ? 'beli' : 'jual'} $${Math.round(c.usd).toLocaleString('id-ID')} (${(c.niat ?? '—').slice(0, 24)})`).join(' · ')}` : 'cetakan belum terbaca',
+        dOi !== null ? `ΔOI 6 jam ${dOi >= 0 ? '+' : ''}$${Math.round(dOi).toLocaleString('id-ID')}` : 'ΔOI menunggu riwayat',
       ],
     },
     {
       akt: 2, judul: 'NARASI & PROMOSI — bait dibentuk supaya kerumunan datang', status: 'TERPANTAU',
       bukti: [
-        `catatan mentalist: bait tidak selalu koran — funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} dan rasio akun long ${rasioLong ?? '—'} adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)`,
-        riwayatOi.length >= 4 ? `pertumbuhan OI + perubahan rasio akun = promosi efektif tanpa satu kata pun di media` : 'jejak pertumbuhan kerumunan menunggu riwayat lebih panjang',
+        `catatan mentalist: bait tidak selalu koran — funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} dan rasio akun ${akunRasio ?? rasioLong ?? '—'} adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)`,
+        niatJamRaw.length ? `niat per jam bandar: ${niatJamRaw.slice(-4).map((n) => `${n.jam} ${n.niat}`).join(' · ')} — promosi yang berhasil terlihat di sini, bukan di Telegram` : 'niat per jam belum terbaca',
         `pola radar: ${polaNama ?? '—'}${polaBukti.length ? ' · bukti: ' + polaBukti.slice(0, 2).join(' | ') : ''}`,
       ],
     },
@@ -188,7 +277,7 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
         ...korbanBerikut.slice(0, 2).map((k) => `pool ${k.sisi} @ ${k.harga} (${k.jarakPct > 0 ? '+' : ''}${k.jarakPct.toFixed(1)}%): $${Math.round(k.usd).toLocaleString('id-ID')} menunggu disapu — ${k.narasi?.slice(0, 90) ?? ''}`),
         !korbanBerikut.length && liqLongUsd !== null ? `pool yang sudah disapu 24 jam: long $${Math.round(liqLongUsd).toLocaleString('id-ID')} / short $${Math.round(angka(liq24j, 'shortUsd') ?? 0).toLocaleString('id-ID')} — exit liquidity bukan teori, ini tagihan` : '',
         basisPct !== null ? `basis perp−spot ${basisPct >= 0 ? '+' : ''}${basisPct.toFixed(2)}% — ${basisPct > 0.3 ? 'premium: exit di perp lebih mahal bagi kerumunan' : basisPct < -0.3 ? 'diskon: tekanan keluar terbaca' : 'sehat'}` : 'basis tak terbaca',
-        fundPctPaus !== null ? `funding ${fundPctPaus >= 0 ? '+' : ''}${fundPctPaus.toFixed(4)}% (${sisiBayar ?? '—'}) — arah kerumunan terbaca dari siapa yang membayar sewa` : 'funding tak terbaca',
+        fundSek !== null ? `funding ${fundSek >= 0 ? '+' : ''}${(fundSek * 100).toFixed(4)}% (${sisiBayar ?? '—'}) — arah kerumunan terbaca dari siapa yang membayar sewa` : 'funding tak terbaca',
       ].filter(Boolean),
     },
     {
@@ -196,36 +285,90 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
       bukti: [
         estBiaya !== null ? `est. fee harian ±$${estBiaya.toLocaleString('id-ID')} keluar dari sistem (negative-sum) — sebelum pintu untung/rugi dibagi` : '—',
         liqLongUsd !== null && (liqLongUsd + (angka(liq24j, 'shortUsd') ?? 0)) > 0 ? `likuidasi 24 jam = transfer paksa: posisi kerumunan ditutup rugi, sisi lawan menampung` : '—',
-        sisiPenempatan ? `paus menempatkan diri di sisi ${sisiPenempatan} — kerumunan (rasio long ${rasioLong ?? '—'}) berdiri di ${rasioLong !== null && rasioLong > 1.15 ? 'sisi berlawanan' : 'sisi yang sama (transfer menunggu)'}` : '—',
+        sisiPenempatan ? `paus menempatkan diri di sisi ${sisiPenempatan} — kerumunan (rasio ${akunRasio ?? rasioLong ?? '—'}) ${akunRasio !== null && akunRasio > 1.15 ? 'berdiri di sisi berlawanan' : 'menunggu penentuan sisi transfer'}` : '—',
         'harga akhir leg turun ×62.81 (peta parabolik) = transfer terbesar yang pernah dicatat koin ini: yang menahan di $0.057–$0.116 membayar dengan harga, bukan fee',
       ],
     },
   ];
 
-  // KACAMATA LANGSUNG
-  const kacamata: string[] = [
-    `harga: spot ${spot} · perp ${perp ?? '—'} · basis ${basisPct === null ? '—' : `${basisPct >= 0 ? '+' : ''}${basisPct.toFixed(2)}%`}`,
-    `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} (${fundTinggi ? 'TINGGI' : 'normal'}) · sisi bayar: ${sisiBayar ?? '—'}`,
-    `OI $${oiSek === null ? '—' : (oiSek / 1e6).toFixed(1) + ' jt'} · vol24j futures ${vol24jFut === null ? '—' : `$${(vol24jFut / 1e6).toFixed(1)} jt`} · spot ${vol24jSpot === null ? '—' : `$${(vol24jSpot / 1e6).toFixed(1)} jt`}`,
-    `tape: whale beli $${Math.round(angka(tape, 'whaleBeliUsd') ?? 0).toLocaleString('id-ID')} vs jual $${Math.round(angka(tape, 'whaleJualUsd') ?? 0).toLocaleString('id-ID')} · cetakan paus $${Math.round(angka(jejak, 'cetakanPausUsd') ?? 0).toLocaleString('id-ID')} · taker futures 24j $${Math.round(angka(jejak, 'takerFutures24jUsd') ?? 0).toLocaleString('id-ID')}`,
-    `top-20 whale: ${whaleKlas ?? '—'} · Δlong ${dTopLong ?? '—'}% · Δshort ${dTopShort ?? '—'}%`,
-    polaNama ? `pola formasi: ${polaNama} → ${polaVonis ?? '—'}` : 'pola formasi: belum terbaca',
-    korbanBerikut.length ? `korban berikutnya: ${korbanBerikut.slice(0, 2).map((k) => `${k.sisi} @ ${k.harga} (${k.jarakPct > 0 ? '+' : ''}${k.jarakPct.toFixed(1)}%)`).join(' · ')}` : 'korban berikutnya: —',
-  ];
-
+  // NEURON BANDAR — menebak & belajar
+  const nState = bacaNeuron();
+  const hakim = hakimNeuron(nState, spot || 0);
   const cs = bacaCandle();
   const garis = garisDariCandle(cs);
-  if (garis.some((g) => g.jenis === 'PENYEMBELIHAN') === false) { /* penyembelihan dari liqReal menyusul bila organ mengisi */ }
-  catatanJujur.push(`garis manipulasi dihitung dari ${cs.length} candle harian: ambang gerak ≥10% + volume ≥1.5σ; distribusi = volume ≥1σ setelah gerak besar dengan harga diam`);
+  const hariIni = Date.now();
+  const dumpBaru = garis.some((g) => g.jenis === 'DUMP' && hariIni - new Date(g.tanggal).getTime() < 5 * 86400000);
+  const pumpBaru = garis.some((g) => g.jenis === 'PUMP' && hariIni - new Date(g.tanggal).getTime() < 5 * 86400000);
+  const poolLong = korbanBerikut.find((k) => k.sisi === 'long' && k.jarakPct < 0);
+  const poolShort = korbanBerikut.find((k) => k.sisi === 'short' && k.jarakPct > 0);
+  const niatTerakhir = niatJamRaw.length ? niatJamRaw[niatJamRaw.length - 1].niat : null;
+  const n = neuronBandar({ funding: fundSek, akunRasio: akunRasio ?? rasioLong, netSpot, whaleKlas, dTopLong, dTopShort, dOi, basisPct, niatTerakhir, dumpBaru, pumpBaru, poolLongJarak: poolLong ? Math.abs(poolLong.jarakPct) : null, poolShortJarak: poolShort ? poolShort.jarakPct : null }, nState);
+  const predTerakhir = nState.prediksi[nState.prediksi.length - 1];
+  if (!predTerakhir || predTerakhir.vonis !== n.vonis || hariIni - new Date(predTerakhir.at).getTime() > 20 * 60 * 1000) {
+    nState.prediksi.push({ at: new Date().toISOString(), vonis: n.vonis, keyakinan: n.keyakinan, harga: spot || 0, fitur: [...new Set(n.jejak.map((j) => (j.match(/\[(\w+)/) ?? [])[1]).filter((x): x is string => !!x))] });
+    nState.prediksi = nState.prediksi.slice(-60);
+  }
+  tulisNeuron(nState);
+  const neuron: NeuronBandar = {
+    vonis: n.vonis, keyakinan: n.keyakinan, jejak: n.jejak,
+    skorMarkdown: n.skorMarkdown, skorMarkup: n.skorMarkup, fiturAktif: n.fiturAktif,
+    hitRate: hakim.hitRate, prediksiTercatat: nState.prediksi.length, hasilDinilai: nState.hasil.length,
+    ket: `fitur hidup: ${n.fiturAktif} · bobot fitur berevolusi dari hasil nyata · hakim ±${AMBANG_HASIL}% per ${USIA_HAKIM_MS / 60000} mnt`,
+  };
+  catatanJujur.push(...hakim.catatan.slice(0, 4));
+
+  // DAFTAR BANDAR + KEBUSUKAN
+  const bandar: BandarRegister = {
+    cetakan: cetakanRaw.slice(-8).reverse().map((c) => ({ waktu: c.waktu ?? new Date(c.t).toISOString().slice(0, 16).replace('T', ' '), venue: c.venue, sisi: c.sisi, usd: c.usd, harga: c.harga, niat: c.niat ?? '—', dasarNiat: c.dasarNiat ?? '' })),
+    niatJam: niatJamRaw.slice(-6).reverse().map((x) => ({ jam: x.jam, niat: x.niat, dOiUsd: typeof x.dOiUsd === 'number' ? x.dOiUsd : null, ket: x.ket ?? '' })),
+    top20: whaleKlas ? { klasifikasi: whaleKlas, cara: whaleCara, topLongSize: angka(whale, 'topLongSize'), topShortSize: angka(whale, 'topShortSize'), dTopLong, dTopShort } : null,
+    auditDana: auditRaw.slice(0, 5).map((a) => ({ klaim: a.klaim, rVol24: typeof a.rVol24 === 'number' ? a.rVol24 : null, rKedalaman: typeof a.rKedalaman === 'number' ? a.rKedalaman : null, rOi: typeof a.rOi === 'number' ? a.rOi : null, vonis: a.vonis ?? '—', makna: a.makna ?? '' })),
+  };
+  const perHariLiq = new Map<string, { l: number; s: number; harga: number }>();
+  for (const l of liqReal) {
+    const d = new Date(l.at).toISOString().slice(0, 10);
+    const e = perHariLiq.get(d) ?? { l: 0, s: 0, harga: l.harga };
+    e.l += l.longUsd; e.s += l.shortUsd; perHariLiq.set(d, e);
+  }
+  const penyembelihan = [...perHariLiq.entries()].sort((a, b) => (b[1].l + b[1].s) - (a[1].l + a[1].s)).slice(0, 5).map(([d, v]) => ({ tanggal: d, longUsd: Math.round(v.l), shortUsd: Math.round(v.s), harga: v.harga }));
+  const kebusukan: Kebusukan = {
+    penyembelihan,
+    garisN: garis.length,
+    catatan: [
+      whaleKlas === 'JEBAKAN' ? 'radar menandai JEBAKAN pada top-20: ' + whaleCara : '',
+      ...auditRaw.filter((a) => /PALSU|GAGAL|BOHONG|TIDAK/i.test(a.vonis ?? '')).map((a) => `audit dana: klaim $${Math.round(a.klaim / 1e6)}jt → rasio vol24 ${(a.rVol24 ?? 0).toFixed(2)}× · kedalaman ${(a.rKedalaman ?? 0).toFixed(2)}× · OI ${(a.rOi ?? 0).toFixed(2)}× → ${a.vonis}: ${a.makna}`),
+      fundSek !== null && Math.abs(fundSek) > 0.001 ? `funding ekstrem ${(fundSek * 100).toFixed(3)}% — mekanik pemerasan sewa antar sisi` : '',
+      'kebusukan ditulis hanya yang TERUKUR dari data; rumor tidak dibeli',
+    ].filter(Boolean),
+  };
+
+  // KACAMATA v2
+  const dindingTerbesar = dinding.flatMap((s) => (s.levels ?? []).slice(0, 20).map((l) => ({ ...l, sisi: s.sisi, venue: s.venue }))).sort((a, b) => b.usd - a.usd).slice(0, 2);
+  const lsrMod = ((modal.lsRasio ?? {}) as Lose);
+  const lsrSejarah = Array.isArray(lsrMod.sejarah) ? (lsrMod.sejarah as { buy: number; sell: number }[]) : [];
+  const dLsr = lsrSejarah.length >= 2 ? lsrSejarah[lsrSejarah.length - 1].buy - lsrSejarah[lsrSejarah.length - 2].buy : null;
+  const kacamata: string[] = [
+    `harga: spot ${spot || '—'} · perp ${perp ?? '—'} · basis ${basisPct === null ? '—' : `${basisPct >= 0 ? '+' : ''}${basisPct.toFixed(2)}%`}`,
+    `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} (${fundTinggi ? 'TINGGI' : 'normal'}) · sisi bayar: ${sisiBayar ?? '—'}`,
+    `OI $${oiSek === null ? '—' : (oiSek / 1e6).toFixed(1) + ' jt'} (Δ6j ${dOi === null ? '—' : `${dOi >= 0 ? '+' : ''}$${Math.round(dOi).toLocaleString('id-ID')}`}) · ΔLSR ${dLsr === null ? '—' : (dLsr >= 0 ? '+' : '') + dLsr.toFixed(3)} · vol24j futures ${vol24jFut === null ? '—' : `$${(vol24jFut / 1e6).toFixed(1)} jt`} · spot ${vol24jSpot === null ? '—' : `$${(vol24jSpot / 1e6).toFixed(1)} jt`}`,
+    `dinding orderbook: ${dindingTerbesar.length ? dindingTerbesar.map((d) => `${d.sisi} ${fmtH(d.p)} $${Math.round(d.usd / 1000)}rb (${d.venue})`).join(' vs ') : 'belum terbaca'}`,
+    `kerumunan: akun long ${akunRasio === null ? '—' : akunRasio.toFixed(2) + '×'} · posisi ${posisiRasio === null ? '—' : posisiRasio.toFixed(2) + '×'} · paus: ${sisiPenempatan ?? '—'}`,
+    `top-20 whale: ${whaleKlas ?? '—'} · Δlong ${dTopLong ?? '—'}% · Δshort ${dTopShort ?? '—'}%`,
+    polaNama ? `pola formasi: ${polaNama} → ${polaVonis ?? '—'}` : '',
+    naluriNama ? `naluri predator: ${naluriNama}` : '',
+    korbanBerikut.length ? `korban berikutnya: ${korbanBerikut.slice(0, 2).map((k) => `${k.sisi} @ ${k.harga} (${k.jarakPct > 0 ? '+' : ''}${k.jarakPct.toFixed(1)}%)`).join(' · ')}` : '',
+    niatJamRaw.length ? `niat jam terakhir: ${niatJamRaw.slice(-2).map((x) => `${x.jam} ${x.niat} (ΔOI $${Math.round((x.dOiUsd ?? 0) / 1000)}rb)`).join(' · ')}` : '',
+  ].filter(Boolean);
+  catatanJujur.push(`garis manipulasi dari ${cs.length} candle harian: gerak ≥10% + volume ≥1.5σ; distribusi = volume ≥1σ setelah gerak besar dengan harga diam; penyembelihan dari liqReal (likuidasi nyata terstempel)`);
 
   const data: WallStreetData = {
-    koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spot,
+    koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spot || 0,
     frame, aktor: { smart: { label: 'SMART MONEY (yang punya posisi dulu & data lebih dalam)', bukti: smartBukti.length ? smartBukti : ['tidak terbaca di jendela ini'] }, dumb: { label: 'DUMB MONEY (kerumunan yang datang belakangan)', bukti: dumbBukti.length ? dumbBukti : ['tidak terbaca di jendela ini'] } },
-    skema,
+    skema, neuron, bandar, kebusukan,
     narasi: { terbacaLangsung: false, catatanMentalist: [
-      `funding ${(fundSek ?? 0) * 100 >= 0 ? '+' : ''}${((fundSek ?? 0) * 100).toFixed(4)}% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan`,
-      `rasio akun long ${rasioLong ?? '—'} = hasil akhir promosi: berapa banyak yang percaya`,
-      `OI ${oiSek === null ? '—' : '$' + (oiSek / 1e6).toFixed(1) + ' jt'} = ukuran panggung yang dibayar kerumunan`,
+      `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan`,
+      `rasio akun long ${akunRasio ?? rasioLong ?? '—'} = hasil akhir promosi: berapa banyak yang percaya`,
+      `niat per jam bandar = janji yang mereka tulis sendiri di ledger — ${niatJamRaw.length ? 'terbaca' : 'menunggu organ mengisi'}`,
       'koran dan influencer tidak dibaca di sini — bukan karena tidak ada, tapi karena bacaannya tak bisa diverifikasi; jejak modal tidak bisa berbohong',
     ] },
     garisManipulasi: garis,
@@ -238,3 +381,5 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   } catch { /* denyut berikutnya mencoba */ }
   return { data, dariCache: false };
 }
+
+function fmtH(x: number): string { return x >= 1 ? x.toFixed(2) : x >= 0.01 ? x.toFixed(4) : x.toPrecision(3); }
