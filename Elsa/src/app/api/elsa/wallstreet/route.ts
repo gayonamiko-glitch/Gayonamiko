@@ -20,15 +20,30 @@
 //  - db/elsa/wallstreet/narasi.json (kejadian narasi + jadwal unlock tergali)
 //  - ticker venue bybit/gate/mexc (harga fresh)
 //  - Bybit linear ELSAUSDT: funding history + open interest + LSR akun
+// + SENSOR DALAM (hukum 33, jawaban "masih bisa kena jebakana"):
+//  - harga = MEDIAN semua venue + premium/spread per venue (satu tape
+//    tidak bisa menipu lagi)
+//  - DEX FLOW Base: DexScreener semua pool + GeckoTerminal tape cetakan
+//    live (medan utama PancakeSwap yang dulu buta total)
+//  - PAUS LANGSUNG: eth_getLogs rantai Base 24 jam dua arah untuk 100
+//    dompet terpantau — vesting terjadwal dipisah dari distribusi hidup
+//  - SENSUS SUMBER: tiap sumber punya status/umur/SLA — sumber mati
+//    atau usang DINYATAKAN, bukan disembunyikan
 // Semua dihitung ulang TIAP PERMINTAAN · hukum 28 diwarisi: BUKTI
 // dari rantai/venue, SUMBER publik dilabeli, ASUMSI diberi label.
-// · hukum 30+31+32
+// · hukum 30+31+32+33
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
 import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding, type NarasiJadwal, type DerivatifJ } from '@/lib/elsa/wallstreet';
 import { hitungOps } from '@/lib/elsa/wallstreet-ops';
+import {
+  hitungSensor,
+  type VenueSenso,
+  type DexPoolJ,
+  type DexCetakanJ,
+} from '@/lib/elsa/wallstreet-sensor';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,32 +53,183 @@ const F_TAPE = '/home/z/my-project/db/elsa/paus/tape.json';
 const F_DINDING = '/home/z/my-project/db/elsa/paus/dinding-senyap.json';
 const F_NARASI = '/home/z/my-project/db/elsa/wallstreet/narasi.json';
 
-async function hargaVenue(): Promise<{ harga: number | null; sumber: string }> {
-  const sumber: { nama: string; harga: number }[] = [];
-  const ambil = async (nama: string, url: string, pilih: (j: unknown) => number) => {
+// ---- hukum 33: cache TTL — sumber dalam jangan dipukul tiap detik ----
+const cacheTTL = new Map<string, { at: number; val: unknown }>();
+async function berTTL<T>(kunci: string, ttlMs: number, fn: () => Promise<T>): Promise<T> {
+  const c = cacheTTL.get(kunci);
+  if (c && Date.now() - c.at < ttlMs) return c.val as T;
+  const val = await fn();
+  cacheTTL.set(kunci, { at: Date.now(), val });
+  return val;
+}
+
+const medianAngka = (xs: number[]): number | null => {
+  const s = [...xs].filter((x) => x > 0).sort((a, b) => a - b);
+  if (!s.length) return null;
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+
+// hukum 33: harga jangkar = MEDIAN semua venue + premium per venue —
+// tape satu venue tidak bisa menipu organ lagi (dulu: venue pertama).
+async function hargaSemuaVenue(): Promise<{
+  venue: VenueSenso[]; venueMati: string[]; harga: number | null; sumber: string;
+}> {
+  return berTTL('venue-semua', 20000, async () => {
+    const venue: VenueSenso[] = [];
+    const venueMati: string[] = [];
+    const ambil = async (
+      nama: string,
+      url: string,
+      pilih: (j: unknown) => { harga: number; bid?: number; ask?: number; vol24?: number },
+    ) => {
+      try {
+        const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
+        const j = await r.json();
+        const p = pilih(j);
+        if (p.harga > 0)
+          venue.push({
+            venue: nama, harga: p.harga, bid: p.bid ?? null, ask: p.ask ?? null,
+            spreadPct: p.bid && p.ask ? ((p.ask - p.bid) / p.harga) * 100 : null,
+            vol24: p.vol24 ?? null, premiumPct: null,
+          });
+        else venueMati.push(nama);
+      } catch {
+        venueMati.push(nama); // census menyatakannya, bukan diam
+      }
+    };
+    await ambil('bybit', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => {
+      const k = j as { result?: { list?: { lastPrice?: string; bid1Price?: string; ask1Price?: string; turnover24h?: string }[] } };
+      const x = k?.result?.list?.[0];
+      return { harga: parseFloat(x?.lastPrice ?? '0'), bid: parseFloat(x?.bid1Price ?? '') || undefined, ask: parseFloat(x?.ask1Price ?? '') || undefined, vol24: parseFloat(x?.turnover24h ?? '') || undefined };
+    });
+    await ambil('gate', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => {
+      const k = (j as { last?: string; highest_bid?: string; lowest_ask?: string; quote_volume?: string }[]) ?? [];
+      const x = Array.isArray(k) ? k[0] : undefined;
+      return { harga: parseFloat(x?.last ?? '0'), bid: parseFloat(x?.highest_bid ?? '') || undefined, ask: parseFloat(x?.lowest_ask ?? '') || undefined, vol24: parseFloat(x?.quote_volume ?? '') || undefined };
+    });
+    await ambil('mexc', 'https://api.mexc.com/api/v3/ticker/price?symbol=ELSAUSDT', (j) => {
+      const k = j as { price?: string };
+      return { harga: parseFloat(k?.price ?? '0') };
+    });
+    const harga = medianAngka(venue.map((v) => v.harga as number));
+    const sumber = venue.length
+      ? `${venue.map((v) => `${v.venue} $${v.harga}`).join(' · ')} — jangkar MEDIAN ${venue.length} venue (hukum 33)`
+      : 'venue semua menolak — harga dari candle terakhir';
+    return { venue, venueMati, harga, sumber };
+  });
+}
+
+// ---- hukum 33: DEX FLOW (medan utama ELSA di rantai Base) ----
+async function dexPasar(): Promise<{ pools: DexPoolJ[]; cetakan: DexCetakanJ[]; sumber: string | null }> {
+  return berTTL('dex-pasar', 45000, async () => {
+    const pools: DexPoolJ[] = [];
+    let sumber: string | null = null;
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
-      const j = await r.json();
-      const p = pilih(j);
-      if (p > 0) sumber.push({ nama, harga: p });
-    } catch { /* venue gagal — berikutnya */ }
-  };
-  await ambil('bybit', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => {
-    const k = j as { result?: { list?: { lastPrice?: string }[] } };
-    return parseFloat(k?.result?.list?.[0]?.lastPrice ?? '0');
+      const r = await fetch('https://api.dexscreener.com/latest/dex/tokens/0x29cC30f9D113B356Ce408667aa6433589CeCBDcA', { signal: AbortSignal.timeout(12000) });
+      const j = (await r.json()) as {
+        pairs?: { dexId: string; pairAddress: string; priceUsd?: string; liquidity?: { usd?: number }; volume?: { h24?: number }; txns?: { h24?: { buys?: number; sells?: number } } }[];
+      };
+      for (const p of j.pairs ?? []) {
+        const liq = p.liquidity?.usd ?? 0;
+        if (liq < 1000) continue; // debu tak layak radar
+        pools.push({
+          dex: p.dexId, pool: p.pairAddress, harga: parseFloat(p.priceUsd ?? '0') || 0,
+          likuiditas: liq, vol24: p.volume?.h24 ?? 0,
+          buys24: p.txns?.h24?.buys ?? null, sells24: p.txns?.h24?.sells ?? null,
+        });
+      }
+      if (pools.length) sumber = `DexScreener ${pools.length} pool Base (BUKTI)`;
+    } catch { /* census menyatakannya */ }
+    const cetakan: DexCetakanJ[] = [];
+    let gecko = '';
+    const utama = [...pools].sort((a, b) => b.likuiditas - a.likuiditas)[0];
+    if (utama) {
+      try {
+        const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${utama.pool}/trades?trade_volume_in_usd_greater_than=300`, {
+          headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(12000),
+        });
+        const j = (await r.json()) as { data?: { attributes: { block_timestamp: string; kind: string; volume_usd: string; price_usd?: string } }[] };
+        for (const t of (j.data ?? []).reverse().slice(-120)) {
+          const a = t.attributes;
+          cetakan.push({
+            t: new Date(a.block_timestamp).getTime(),
+            sisi: a.kind === 'buy' ? 'BELI' : 'JUAL',
+            usd: parseFloat(a.volume_usd) || 0,
+            harga: parseFloat(a.price_usd ?? '0') || 0,
+          });
+        }
+        gecko = ` + GeckoTerminal tape ${cetakan.length} cetakan ≥$300 (BUKTI)`;
+      } catch { gecko = ' + tape DEX menolak'; }
+    }
+    return { pools, cetakan, sumber: sumber ? sumber + gecko : null };
   });
-  await ambil('gate', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => {
-    const k = j as { last?: string }[];
-    return parseFloat(Array.isArray(k) ? k[0]?.last ?? '0' : '0');
+}
+
+// ---- hukum 33: PAUS LANGSUNG — eth_getLogs rantai Base, jendela 24 jam,
+// dua arah, 100 dompet terpantau; vesting terjadwal dipisah di organ ----
+const TOPIC_TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+async function rpcBase(method: string, params: unknown[]): Promise<unknown> {
+  for (const rpc of ['https://base.publicnode.com', 'https://mainnet.base.org']) {
+    try {
+      const r = await fetch(rpc, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const j = (await r.json()) as { result?: unknown; error?: { message?: string } };
+      if (j.error) continue;
+      return j.result ?? null;
+    } catch { /* rpc berikutnya */ }
+  }
+  return null;
+}
+async function pausLangsung(dompet: { alamat: string; label: string | null }[]): Promise<{
+  kejadian: { t: number; alamat: string; arah: 'MASUK' | 'KELUAR'; token: number; label: string }[] | null;
+  jendelaJam: number; dompetDipantau: number; sumber: string | null;
+}> {
+  return berTTL('paus-live', 120000, async () => {
+    try {
+      const labelMap = new Map(dompet.map((d) => [d.alamat.toLowerCase(), d.label ?? '']));
+      const terpantau = [...labelMap.keys()];
+      const pad = (a: string) => '0x' + '0'.repeat(24) + a.replace(/^0x/, '');
+      const bN = await rpcBase('eth_blockNumber', []);
+      const latest = typeof bN === 'string' ? parseInt(bN, 16) : null;
+      if (!latest || !terpantau.length) throw new Error('blok tak terbaca');
+      const dari = '0x' + (latest - 43200).toString(16); // 24 jam @ 2s/blok
+      const ambil = async (sisi: 'from' | 'to') => {
+        const topics: (string | string[] | null)[] =
+          sisi === 'from' ? [TOPIC_TRANSFER, terpantau.map(pad)] : [TOPIC_TRANSFER, null, terpantau.map(pad)];
+        const res = await rpcBase('eth_getLogs', [{
+          address: '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA',
+          fromBlock: dari, toBlock: 'latest', topics,
+        }]);
+        return Array.isArray(res) ? (res as { topics: string[]; data: string; timeStamp: string }[]) : [];
+      };
+      const [dariLogs, keLogs] = await Promise.all([ambil('from'), ambil('to')]);
+      const kejadian: { t: number; alamat: string; arah: 'MASUK' | 'KELUAR'; token: number; label: string }[] = [];
+      const pukul = (logs: typeof dariLogs, arah: 'MASUK' | 'KELUAR', idx: number) => {
+        for (const l of logs) {
+          const alamat = '0x' + (l.topics[idx]?.slice(26) ?? '');
+          const token = Number(BigInt(l.data || '0x0') / 10n ** 15n) / 1000; // 18 desimal
+          if (!alamat || alamat === '0x' || !(token > 0)) continue;
+          kejadian.push({ t: parseInt(l.timeStamp, 16) * 1000, alamat, arah, token, label: labelMap.get(alamat.toLowerCase()) ?? '' });
+        }
+      };
+      pukul(dariLogs, 'KELUAR', 1);
+      pukul(keLogs, 'MASUK', 2);
+      return {
+        kejadian,
+        jendelaJam: 24,
+        dompetDipantau: terpantau.length,
+        sumber: kejadian.length
+          ? `eth_getLogs rantai Base: ${kejadian.length} kejadian transfer ${terpantau.length} dompet, jendela 24 jam (BUKTI rantai — publicnode)`
+          : 'eth_getLogs jawab kosong — paus diam di jendela ini (BUKTI rantai)',
+      };
+    } catch {
+      return { kejadian: null, jendelaJam: 24, dompetDipantau: 0, sumber: null };
+    }
   });
-  await ambil('mexc', 'https://api.mexc.com/api/v3/ticker/price?symbol=ELSAUSDT', (j) => {
-    const k = j as { price?: string };
-    return parseFloat(k?.price ?? '0');
-  });
-  return {
-    harga: sumber.length ? sumber[0].harga : null,
-    sumber: sumber.length ? sumber.map((s) => `${s.nama} $${s.harga}`).join(' · ') : 'venue semua menolak — harga dari candle terakhir',
-  };
 }
 
 function baca<T>(f: string, gagal: string[]): T | null {
@@ -173,17 +339,12 @@ export async function GET() {
     const supplyToken = dompetRaw?.supplyToken ?? 0;
     const volume24j = dompetRaw?.volume24j ?? null;
 
-    // harga fresh — dan volume24j dari ticker venue kalau cache penambang kosong
-    const { harga, sumber } = await hargaVenue();
+    // hukum 33: harga jangkar MEDIAN semua venue + sensor dalam (DEX + paus live)
+    const { venue, venueMati, harga, sumber } = await hargaSemuaVenue();
+    const dex = await dexPasar();
+    const paus = await pausLangsung((dompetRaw?.wallets ?? []).map((w) => ({ alamat: w.alamat, label: w.label })));
     let vol24 = volume24j;
-    if (!vol24) {
-      try {
-        const r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', { signal: AbortSignal.timeout(10000) });
-        const j = (await r.json()) as { result?: { list?: { turnover24h?: string }[] } };
-        const t = parseFloat(j?.result?.list?.[0]?.turnover24h ?? '0');
-        if (t > 0) vol24 = t;
-      } catch { /* biarkan null — jujur */ }
-    }
+    if (!vol24) vol24 = venue.reduce((mx, v) => Math.max(mx, v.vol24 ?? 0), 0) || null;
 
     // sikap holder (dompet-sikap-v1, hukum 28) — sumber ring smart/dumb
     const dompetBaku: DompetBaku[] = (dompetRaw?.wallets ?? []).map((w, i) => ({
