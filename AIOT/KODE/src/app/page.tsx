@@ -24,6 +24,7 @@ import type { PradugaData } from '@/lib/elsa/praduga';
 import type { PayloadDompetHold } from '@/lib/aiot/dompet-hold';
 import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
 import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
+import type { PayloadTempur } from '@/lib/aiot/wallstreet-tempur';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -6928,6 +6929,153 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
 }
 
 // ============================================================
+// TEMPUR KARTU (v4 · perintah pemilik 2026-12-01): wallstreet
+// tidak boleh hanya kasih info — harus bilang HARUS GIMANA:
+// hari ini lakukan apa, harga segitu ditampakan naik, akumulasi
+// sebab dinaikan di kemudian hari, ambil untung di mana, berapa
+// kali peluang per hari — SEMUA EMPIRIS (zigzag candle 1h,
+// klaster swing, backtest 90 hari), bukan tembakan asal.
+// ============================================================
+function TempurKartu({ tempur }: { tempur: PayloadTempur | null }) {
+  if (!tempur) {
+    return (
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">rencana tempur — organ belum melapor</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-400">
+          organ wallstreet-tempur (siklus 10 menit) belum menulis tempur.json — watchdog TP_* menjaganya; nol angka dikarang, menunggu candle &amp; backtest nyata.
+        </p>
+      </Kartu>
+    );
+  }
+  const d = tempur.d;
+  const fmtH = (v: number | null | undefined) => (v != null ? `$${v.toPrecision(4)}` : '—');
+  const aksiCls = d.aksi.startsWith('AKUMULASI_ZONA') ? 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30'
+    : d.aksi.startsWith('AMBIL') ? 'text-rose-300 bg-rose-400/10 border-rose-400/30'
+    : d.aksi.startsWith('TAHAN') || d.aksi.startsWith('AKUMULASI_BERTAHAP') ? 'text-amber-300 bg-amber-400/10 border-amber-400/30'
+    : 'text-neutral-300 bg-white/5 border-white/15';
+  const bt = d.backtest;
+  const rb = bt.rebound;
+  return (
+    <Kartu className="border-amber-400/60 bg-gradient-to-br from-amber-400/5 to-transparent">
+      <div className="flex flex-wrap items-center gap-2">
+        <JudulKecil warna="text-amber-300">rencana tempur hari ini — kita ikut masuk ambil untung, bukan ambil tembak-tembakan (empiris: candle 1h + backtest {bt.jendelaHari} hari)</JudulKecil>
+        <Badge tone="amber">aksi: {d.aksi}</Badge>
+        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${aksiCls}`}>keyakinan {d.keyakinanPct}%</span>
+        <span className={`rounded-full border px-2 py-0.5 text-[10px] ${tempur.basi ? 'text-rose-300 border-rose-400/30' : 'text-neutral-400 border-white/15'}`}>
+          organ {tempur.basi ? 'BASI' : `hidup ${tempur.umurMenit ?? '—'} mnt`}
+        </span>
+      </div>
+
+      {/* perintah tempur — satu kalimat, harga nyata */}
+      <div className="mt-3 rounded-xl border border-amber-400/30 bg-amber-400/5 p-3">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400/80">perintah tempur</p>
+        <p className="mt-1 font-mono text-[13.5px] font-semibold leading-snug text-amber-200">{d.perintahTempur}</p>
+        <p className="mt-2 text-[11.5px] leading-snug text-neutral-300">{d.aksiKet}</p>
+      </div>
+
+      {/* angka tempur inti */}
+      <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+        <div className="rounded-lg border border-emerald-400/25 bg-emerald-400/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-emerald-300/80">zona masuk (beli)</p>
+          <p className="font-mono text-[14px] font-bold text-emerald-200">{d.zonaMasuk ? `${fmtH(d.zonaMasuk.bawah)}–${fmtH(d.zonaMasuk.atas)}` : '—'}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">{d.zonaMasuk?.dasar ?? 'klaster dukung swing nyata'}</p>
+        </div>
+        <div className="rounded-lg border border-rose-400/25 bg-rose-400/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-rose-300/80">zona ambil untung</p>
+          <p className="font-mono text-[14px] font-bold text-rose-200">{d.zonaTarget ? `${fmtH(d.zonaTarget.bawah)}–${fmtH(d.zonaTarget.atas)}` : '—'}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">{d.zonaTarget?.dasar ?? 'klaster tahan swing nyata'}</p>
+        </div>
+        <div className="rounded-lg border border-amber-400/25 bg-amber-400/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-amber-300/80">di zona → naik ≥2%</p>
+          <p className="font-mono text-[14px] font-bold text-amber-200">{rb?.probabilitasPct != null ? `${rb.probabilitasPct}%` : '—'}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">median naik saat rebound: {rb?.medianNaikPct != null ? `${rb.medianNaikPct}%` : '—'} (backtest {bt.kena} hari sentuh)</p>
+        </div>
+        <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">ritme ditampakan</p>
+          <p className="font-mono text-[14px] font-bold text-neutral-100">{d.ritme.rataTarikNaik != null ? `${d.ritme.rataTarikNaik}x naik` : '—'} / {d.ritme.rataTarikTurun != null ? `${d.ritme.rataTarikTurun}x turun` : '—'}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">per hari (zigzag ≥{d.ritme.ambangSwingPct}%, {d.ritme.hariDiamat} hari diukur); hari ini berjalan: {d.ritme.kiniNaik}x/{d.ritme.kiniTurun}x</p>
+        </div>
+        <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">median range harian</p>
+          <p className="font-mono text-[14px] font-bold text-neutral-100">{d.ritme.medRangePct != null ? `${d.ritme.medRangePct}%` : '—'}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">rata-rata {d.ritme.rataRangePct != null ? `${d.ritme.rataRangePct}%` : '—'} — pasar nyaris selalu menyentuh salah satu zona</p>
+        </div>
+        <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+          <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">harga pantas (jangkar)</p>
+          <p className="font-mono text-[14px] font-bold text-neutral-100">{fmtH(d.hargaPantas)}</p>
+          <p className="mt-0.5 text-[9.5px] text-neutral-400">pita {d.pita ? `${fmtH(d.pita.bawah)}–${fmtH(d.pita.atas)}` : '—'} · VWAP24j {fmtH(d.vwap24j)}</p>
+        </div>
+      </div>
+
+      {/* skenario hari ini: jika → aksi */}
+      <div className="mt-3 grid gap-2 md:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">skenario hari ini — jika → aksi</p>
+          <ul className="mt-2 space-y-1.5">
+            {d.rencanaHariIni.skenario.map((s, i) => (
+              <li key={i} className="text-[11.5px] leading-snug text-neutral-300">
+                <span className="font-semibold text-neutral-100">JIKA {s.jika}</span>
+                <span className="text-amber-300"> → </span>
+                {s.aksi}
+                <span className="ml-1 rounded border border-white/15 px-1 text-[9px] text-neutral-400">{s.sumber}</span>
+              </li>
+            ))}
+          </ul>
+          {d.rencanaHariIni.targetHarian.length > 0 && (
+            <div className="mt-2 border-t border-white/10 pt-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">target harian (empiris)</p>
+              {d.rencanaHariIni.targetHarian.map((t, i) => (
+                <p key={i} className="mt-1 text-[11.5px] text-neutral-300">
+                  <span className="font-mono font-bold text-amber-200">{fmtH(t.harga)}</span> — {t.label} <span className="text-[9.5px] text-neutral-500">({t.bukti})</span>
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">manfaatkan di hari mendatang (trigger terukur)</p>
+          <ul className="mt-2 space-y-1.5">
+            {d.rencanaMendatang.map((m, i) => (
+              <li key={i} className="text-[11.5px] leading-snug text-neutral-300">
+                <span className="rounded bg-amber-400/10 px-1 font-bold text-amber-300">{m.hari}</span>{' '}
+                <span className="text-neutral-100">{m.skenario}</span> — {m.aksi}
+                <div className="mt-0.5 text-[9.5px] text-neutral-500">trigger FAKTA: {m.trigger} · {m.sumber}</div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* bukti empiris + jebakan */}
+      <div className="mt-3 grid gap-2 md:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">bukti empiris perintah (FAKTA candle, bukan karangan)</p>
+          <ul className="mt-2 space-y-1">
+            {d.bukti.map((b, i) => (
+              <li key={i} className="text-[11px] leading-snug text-neutral-300">
+                <span className={`mr-1 rounded px-1 text-[9px] font-bold ${b.sumber === 'FAKTA' ? 'bg-emerald-400/10 text-emerald-300' : 'bg-amber-400/10 text-amber-300'}`}>{b.sumber}</span>
+                {b.teks}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-xl border border-rose-400/20 bg-rose-400/[0.03] p-3">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300/80">jebakan yang dihindari (sensor live)</p>
+          <ul className="mt-2 space-y-1">
+            {d.jebakanHindari.map((j, i) => (
+              <li key={i} className="text-[11px] leading-snug text-neutral-300">
+                <span className="mr-1 rounded bg-rose-400/10 px-1 text-[9px] font-bold text-rose-300">{j.level}</span>
+                {j.teks}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Kartu>
+  );
+}
+
+// ============================================================
 // TAB WALLSTREET (wallstreet-v1 · perintah pemilik 2026-11-30)
 // Buka tabir arena: zero-sum yang sebenarnya NEGATIVE-SUM.
 // Skema 5 fase (akumulasi senyap → narasi → ritel masuk →
@@ -6984,6 +7132,8 @@ function TabWallstreet() {
 
   return (
     <div className="space-y-4">
+      {/* ===== v4: RENCANA TEMPUR — hari ini lakukan apa, manfaatkan di hari mendatang (empiris, bukan tembakan asal) ===== */}
+      <TempurKartu tempur={data.tempur} />
       {/* ===== kepala: hukum paling telanjang — negative-sum ===== */}
       <Kartu className="border-amber-400/40">
         <div className="flex flex-wrap items-center gap-3">

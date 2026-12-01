@@ -55,6 +55,11 @@ nyalakan "dompet-hold-usia.sh" "db/aiot/dompet-hold/pid-usia" "db/aiot/dompet-ho
 # berita/makro tiap 5 mnt — "kita pemilik wallstreet, infrastrukturnya wajib
 # lebih dalam — tidak boleh kebobolan informasi"
 nyalakan "wallstreet-sensor.sh" "db/aiot/wallstreet/pid" "db/aiot/wallstreet/.lock" "sensor intelijen wallstreet"
+# organ wallstreet-tempur (perintah pemilik 2026-12-01): RENCANA MAIN EMPIRIS —
+# ritme harian zigzag, klaster dukung/tahan, backtest 90 hari, probabilitas
+# rebound, rencana hari ini + D+1..D+3 + perintah tempur. "kita ikut masuk
+# ambil untung bukan ambil tembak-tembakan — itulah fungsi wallstreet"
+nyalakan "wallstreet-tempur.sh" "db/aiot/wallstreet/tempur.pid" "db/aiot/wallstreet/tempur.lock" "organ rencana tempur wallstreet"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -70,6 +75,7 @@ cek "db/aiot/dompet-hold/pid-profil" x x "profil-dompet-hold"
 cek "db/aiot/dompet-hold/pid-pendalaman" x x "pendalaman-dompet-hold"
 cek "db/aiot/dompet-hold/pid-usia" x x "usia-rantai-dompet-hold"
 cek "db/aiot/wallstreet/pid" x x "sensor-wallstreet"
+cek "db/aiot/wallstreet/tempur.pid" x x "tempur-wallstreet"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do

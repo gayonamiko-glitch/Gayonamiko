@@ -32,6 +32,7 @@ import { getCandles, ticker24h, SIMBOL } from './gate';
 import { analisisDompetHold, type DompetHold } from './dompet-hold';
 import { FAKTA_PASAR } from './dompet-hold-intel';
 import { hitungIntel, type PayloadIntel } from './wallstreet-intel';
+import { bacaTempur, type PayloadTempur } from './wallstreet-tempur';
 
 export const WALLSTREET_VERSI = 'wallstreet-v3';
 const FEE_TAKER_SISI = 0.001; // 0.1% per sisi (Gate.io spot taker standar; lab pakai 0.1%+0.1%)
@@ -163,6 +164,8 @@ export type PayloadWallstreet = {
   asimetri: SkorSkala;          // Asymmetry Score
   // v3: lapisan intelijen derivatif/buku/berita/makro dari organ wallstreet-sensor
   intel: PayloadIntel | null;
+  // v4: organ tempur — rencana main empiris (ritme/zona/backtest/rencana hari ini+D+1..3)
+  tempur: PayloadTempur | null;
   timeline: { acara: AcaraTimeline[]; ket: string };
   aliran: { kelas: BarisAliran[]; divergensi: string | null; ket: string };
   peringatan: FlagPeringatan[]; // Warning Flags
@@ -236,6 +239,9 @@ export async function analisisWallstreet(): Promise<PayloadWallstreet> {
 
   // ===== v3: lapisan intelijen sensor (derivatif/buku/berita/makro) =====
   const intel = hitungIntel(hargaKini, vwap24j);
+
+  // ===== v4: organ tempur — RENCANA MAIN EMPIRIS (ritme/zona/backtest/rencana) =====
+  const tempur = bacaTempur();
 
   // ===== matematika negative-sum =====
   const perdarahanHarian = turnover !== null ? turnover * FEE_TAKER_SISI * 2 : null;
@@ -780,6 +786,7 @@ export async function analisisWallstreet(): Promise<PayloadWallstreet> {
 
   const kejujuran: string[] = [
     'W1 semua angka di tab ini lahir dari organ nyata: sapu holder BSC (OKLink DOM), saldo segar RPC BSC, pendalaman transfer explorer, candle Gate.io — tidak ada satu pun dikarang',
+    'W1b RENCANA TEMPUR (kartu paling atas) = ritme harian zigzag dari candle 1h, klaster dukung/tahan dari swing nyata, probabilitas dari backtest 90 hari candle harian — FAKTA HISTORIS; rencana ke depan = PERKIRAAN dengan trigger terukur, bukan tembakan asal',
     'W2 narasi di panel mentalist BUKAN karangan kami — itu pemetaan cerita struktural yang data sedang mengundang, dengan REALITAnya ditempel dari angka; status SEDANG_DIJUAL/SIAP_DIJUAL/KEDALAMAN',
     'W3 ledger transfer hanya memakai dompet yang harga belinya TERGALI (bukan perkiraan) dan menyingkirkan pool LP + treasury (mereka bukan pembeli ritel yang bermain skema)',
     `W4 matematika negative-sum memakai fee taker Gate.io ${FEE_TAKER_SISI * 100}%/sisi (standar spot); fee discount/maker bisa lebih murah — spread & slippage BELUM termasuk, perdarahan nyata lebih besar dari angka`,
@@ -810,13 +817,14 @@ export async function analisisWallstreet(): Promise<PayloadWallstreet> {
     exitLiquidity,
     asimetri,
     intel,
+    tempur,
     timeline,
     aliran,
     peringatan,
     kakiEkstrem: kaki.slice(0, 10),
     kacamata,
     kejujuran,
-    sumber: 'sapu holder BSC OKLink (10 mnt) + RPC BSC (20 mnt) + pendalaman transfer + candle harian Gate.io 90 hari + ticker live + sensor derivatif/buku/tape/BingX/MEXC/FNG/RSS 5 menit (wallstreet-sensor)',
+    sumber: 'sapu holder BSC OKLink (10 mnt) + RPC BSC (20 mnt) + pendalaman transfer + candle harian Gate.io 90 hari + ticker live + sensor derivatif/buku/tape/BingX/MEXC/FNG/RSS 5 menit (wallstreet-sensor) + organ tempur candle 1h/1d + backtest 90 hari (wallstreet-tempur, 10 mnt)',
   };
   cache = { at: Date.now(), data: payload };
   return payload;
