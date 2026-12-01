@@ -33,6 +33,8 @@ const ORGAN = [
   { nama: 'wallstreet-kejutan', skrip: 'scripts/wallstreet-kejutan.sh', pidFile: 'db/aiot/wallstreet/kejutan.pid', siklusDetik: 600 },
   { nama: 'automata-repair', skrip: 'scripts/automata-repair.sh', pidFile: 'db/aiot/automata/pid', siklusDetik: 300 },
   { nama: 'pemanas-rute', skrip: 'scripts/pemanas-rute.sh', pidFile: 'db/aiot/automata/pid-pemanas', siklusDetik: 240 },
+  { nama: 'radar-roso', skrip: 'scripts/radar-roso.sh', pidFile: 'db/aiot/radar-roso/pid', siklusDetik: 300 },
+  { nama: 'radar-roso-likuidasi', skrip: 'scripts/radar-roso-likuidasi.sh', pidFile: 'db/aiot/radar-roso/pid-likuidasi', siklusDetik: 60 },
 ];
 
 function pidHidup(pidFile) {

@@ -1,14 +1,14 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-01T13:42:04.353Z",
+ "at": "2026-12-01T16:14:12.037Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 4214,
-  "at": "2026-12-01T13:42:00+00:00",
-  "umurDetik": 4
+  "denyutKe": 4366,
+  "at": "2026-12-01T16:14:00+00:00",
+  "umurDetik": 12
  },
  "organ": [
   {
@@ -24,7 +24,7 @@
    "skrip": "scripts/watchdog.sh",
    "pidFile": "db/aiot/watchdog/pid",
    "siklusDetik": 45,
-   "pid": 866,
+   "pid": 25444,
    "hidup": true
   },
   {
@@ -120,7 +120,7 @@
    "skrip": "scripts/automata-repair.sh",
    "pidFile": "db/aiot/automata/pid",
    "siklusDetik": 300,
-   "pid": 21105,
+   "pid": 26442,
    "hidup": true
   },
   {
@@ -130,10 +130,26 @@
    "siklusDetik": 240,
    "pid": 21121,
    "hidup": true
+  },
+  {
+   "nama": "radar-roso",
+   "skrip": "scripts/radar-roso.sh",
+   "pidFile": "db/aiot/radar-roso/pid",
+   "siklusDetik": 300,
+   "pid": 9537,
+   "hidup": true
+  },
+  {
+   "nama": "radar-roso-likuidasi",
+   "skrip": "scripts/radar-roso-likuidasi.sh",
+   "pidFile": "db/aiot/radar-roso/pid-likuidasi",
+   "siklusDetik": 60,
+   "pid": 10655,
+   "hidup": true
   }
  ],
- "organHidup": 15,
- "organTotal": 15,
+ "organHidup": 17,
+ "organTotal": 17,
  "perbaikan": [],
  "wajibBaca": [
   "db/aiot/automata/WASIAT-ABADI.md",
