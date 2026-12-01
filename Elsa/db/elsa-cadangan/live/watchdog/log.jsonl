@@ -5334,3 +5334,8 @@
 {"at":"2026-12-01T15:48:27.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T15:49:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T15:50:30.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T15:51:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T15:52:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T15:52:32.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":660}}
+{"at":"2026-12-01T15:53:45.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-01T15:54:51.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}

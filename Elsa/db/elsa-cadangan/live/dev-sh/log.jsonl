@@ -13457,3 +13457,14 @@
 {"at":"2026-12-01T15:50:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":40,"node_rss_mb":0,"uptime_detik":628,"mode":"dev.sh"}}
 {"at":"2026-12-01T15:50:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":42,"node_rss_mb":0,"uptime_detik":659,"mode":"dev.sh"}}
 {"at":"2026-12-01T15:51:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":41,"node_rss_mb":0,"uptime_detik":689,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:51:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":42,"node_rss_mb":0,"uptime_detik":719,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:52:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":43,"node_rss_mb":0,"uptime_detik":750,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:52:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":780,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:53:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":811,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:53:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":842,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:53:41.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-01T15:53:41.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" Caused by:     0: Looking up data for TaskId 71095 from database failed     1: Unable to open static sorted file referenced from 00046200.meta     2: Unable to open static sorted file 00046196.sst     3: No such file or directory (os error 2) ","restart_ke":1}}
+{"at":"2026-12-01T15:53:41.000Z","peristiwa":"MULAI","detail":{"pid":27820,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T15:53:49.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
+{"at":"2026-12-01T15:53:49.000Z","peristiwa":"MULAI","detail":{"pid":27989,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T15:53:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
