@@ -1,8 +1,3 @@
-{"at": "2026-11-30T18:14:00+00:00", "menitKe": 3046, "jenis": "observasi", "harga": 0.0868, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -5.284, "pnlPct": -0.961, "progresTargetPct": 56.5, "lompatPctSejakLalu": 0.0}
-{"at": "2026-11-30T18:15:00+00:00", "menitKe": 3047, "jenis": "observasi", "harga": 0.087, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -4.0286, "pnlPct": -0.732, "progresTargetPct": 43.1, "lompatPctSejakLalu": 0.23}
-{"at": "2026-11-30T18:16:00+00:00", "menitKe": 3048, "jenis": "observasi", "harga": 0.087, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -4.0286, "pnlPct": -0.732, "progresTargetPct": 43.1, "lompatPctSejakLalu": 0.0}
-{"at": "2026-11-30T18:17:00+00:00", "menitKe": 3049, "jenis": "observasi", "harga": 0.08716, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -3.0243, "pnlPct": -0.55, "progresTargetPct": 32.3, "lompatPctSejakLalu": 0.184}
-{"at": "2026-11-30T18:18:00+00:00", "menitKe": 3050, "jenis": "observasi", "harga": 0.08711, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -3.3381, "pnlPct": -0.607, "progresTargetPct": 35.7, "lompatPctSejakLalu": -0.057}
 {"at": "2026-11-30T18:18:00+00:00", "jenis": "konteks", "spot": 0.087, "perp": 0.08711, "ubah24jPct": -4.46, "lsrAkun": 0.565, "funding": 5e-05, "oiUsd": 324709}
 {"at": "2026-11-30T18:19:00+00:00", "menitKe": 3051, "jenis": "observasi", "harga": 0.08711, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -3.3381, "pnlPct": -0.607, "progresTargetPct": 35.7, "lompatPctSejakLalu": 0.0}
 {"at": "2026-11-30T18:20:00+00:00", "menitKe": 3052, "jenis": "observasi", "harga": 0.08711, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -3.3381, "pnlPct": -0.607, "progresTargetPct": 35.7, "lompatPctSejakLalu": 0.0}
@@ -1998,3 +1993,8 @@
 {"at": "2026-12-01T21:58:00+00:00", "jenis": "konteks", "spot": 0.08307, "perp": 0.08323, "ubah24jPct": -2.6, "lsrAkun": 0.548, "funding": 5e-05, "oiUsd": 318353}
 {"at": "2026-12-01T21:59:00+00:00", "menitKe": 4711, "jenis": "observasi", "harga": 0.08323, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": 0.3049, "pnlPct": 0.063, "progresTargetPct": -2.9, "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-01T22:00:00+00:00", "menitKe": 4712, "jenis": "observasi", "harga": 0.08323, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": 0.3049, "pnlPct": 0.063, "progresTargetPct": -2.9, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-01T22:01:00+00:00", "menitKe": 4713, "jenis": "observasi", "harga": 0.08305, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.7424, "pnlPct": -0.153, "progresTargetPct": 6.9, "lompatPctSejakLalu": -0.216}
+{"at": "2026-12-01T22:02:00+00:00", "menitKe": 4714, "jenis": "observasi", "harga": 0.08305, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.7424, "pnlPct": -0.153, "progresTargetPct": 6.9, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-01T22:03:00+00:00", "menitKe": 4715, "jenis": "observasi", "harga": 0.08315, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.1606, "pnlPct": -0.033, "progresTargetPct": 1.5, "lompatPctSejakLalu": 0.12}
+{"at": "2026-12-01T22:03:00+00:00", "jenis": "konteks", "spot": 0.08295, "perp": 0.08315, "ubah24jPct": -2.54, "lsrAkun": 0.548, "funding": 5e-05, "oiUsd": 318025}
+{"at": "2026-12-01T22:04:00+00:00", "menitKe": 4716, "jenis": "observasi", "harga": 0.08315, "arah": "TURUN", "posisi": "SHORT", "pnlUsd": -0.1606, "pnlPct": -0.033, "progresTargetPct": 1.5, "lompatPctSejakLalu": 0.0}
