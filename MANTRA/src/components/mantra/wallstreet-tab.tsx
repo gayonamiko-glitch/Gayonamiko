@@ -20,6 +20,7 @@ type Pilar = { no: number; nama: string; status: string; skor: number | null; bu
 type Fasa = { kini: string; tahap: { nama: string; status: string; ket: string }[]; alasan: string };
 type Peringatan = { flag: string; level: string; ket: string };
 type Perisai = { vonis: string; protokol: string[]; ket: string };
+type Rencana = { arah: string; beli: string[]; target: string[]; statistik: string[]; ukuranBiaya: string[]; protokol: string[]; besok: string[]; ket: string };
 type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 type WallStreet = {
   koin: string; dihitungAt: string; hargaKini: number;
@@ -33,6 +34,7 @@ type WallStreet = {
   fasa: Fasa;
   peringatan: Peringatan[];
   perisai: Perisai;
+  rencana: Rencana;
   flow: string[];
   timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
@@ -100,6 +102,43 @@ export default function TabWallstreet() {
         </div>
         <ul className="mt-2 space-y-0.5 text-xs text-neutral-300">{d.perisai.protokol.map((p, i) => <li key={i}>🛡 {p}</li>)}</ul>
         <div className="mt-1 text-[10px] text-neutral-500">{d.perisai.ket}</div>
+      </div>
+
+      {/* PETA SERANGAN — rencana operasi empiris */}
+      <div className="rounded-lg border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.06] to-transparent p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-amber-300">Peta Serangan — rencana operasi (empiris, bukan tembakan)</div>
+          <div className="text-sm font-black text-amber-200">{d.rencana.arah}</div>
+        </div>
+        <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+          <div className="rounded-md border border-emerald-500/30 bg-emerald-500/[0.04] p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Beli / Akumulasi — hari ini & besok</div>
+            <ul className="mt-1 space-y-0.5 text-xs text-neutral-300">{d.rencana.beli.map((b, i) => <li key={i}>🟢 {b}</li>)}</ul>
+          </div>
+          <div className="rounded-md border border-red-500/30 bg-red-500/[0.04] p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-red-300">Target — ambil profit di sini</div>
+            <ul className="mt-1 space-y-0.5 text-xs text-neutral-300">{d.rencana.target.map((b, i) => <li key={i}>🎯 {b}</li>)}</ul>
+          </div>
+        </div>
+        <div className="mt-2 rounded-md border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">Berapa kali & berapa — statistik kerja harian</div>
+          <ul className="mt-1 space-y-0.5 text-xs text-neutral-400">{d.rencana.statistik.map((b, i) => <li key={i}>· {b}</li>)}</ul>
+        </div>
+        <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+          <div className="rounded-md border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">Ukuran & biaya</div>
+            <ul className="mt-1 space-y-0.5 text-xs text-neutral-400">{d.rencana.ukuranBiaya.map((b, i) => <li key={i}>· {b}</li>)}</ul>
+          </div>
+          <div className="rounded-md border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">Protokol level → aksi</div>
+            <ul className="mt-1 space-y-0.5 text-xs text-neutral-400">{d.rencana.protokol.map((b, i) => <li key={i}>→ {b}</li>)}</ul>
+          </div>
+        </div>
+        <div className="mt-2 rounded-md border border-sky-500/25 bg-sky-500/[0.04] p-3">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">Besok — manfaatkan hari mendatang</div>
+          <ul className="mt-1 space-y-0.5 text-xs text-neutral-300">{d.rencana.besok.map((b, i) => <li key={i}>▸ {b}</li>)}</ul>
+        </div>
+        <div className="mt-1 text-[10px] text-neutral-500">{d.rencana.ket}</div>
       </div>
 
       {/* MESIN FASA — alur mesin pemburu */}

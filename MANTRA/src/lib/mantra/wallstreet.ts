@@ -48,6 +48,7 @@ export type Pilar = { no: number; nama: string; status: string; skor: number | n
 export type FasaData = { kini: string; tahap: { nama: string; status: string; ket: string }[]; alasan: string };
 export type Peringatan = { flag: string; level: string; ket: string };
 export type Perisai = { vonis: string; protokol: string[]; ket: string };
+export type Rencana = { arah: string; beli: string[]; target: string[]; statistik: string[]; ukuranBiaya: string[]; protokol: string[]; besok: string[]; ket: string };
 export type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 export type WallStreetData = {
   koin: string; dihitungAt: string; hargaKini: number;
@@ -61,6 +62,7 @@ export type WallStreetData = {
   fasa: FasaData;
   peringatan: Peringatan[];
   perisai: Perisai;
+  rencana: Rencana;
   flow: string[];
   timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
@@ -225,6 +227,50 @@ function garisDariCandle(cs: Candle[], jendela = 200): GarisManipulasi[] {
   return out.slice(-12);
 }
 
+// ---------- MESIN EMPIRIS — sebab-akibat dari sejarah koin sendiri ----------
+function median(xs: number[]): number | null {
+  if (!xs.length) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+// level pivot: puncak/lembah lokal 90 hari, diklaster ±1.5%, dihitung berapa kali harga berhenti
+function pivotLevel(cs: Candle[], spot: number, jendela = 90): { atas: { harga: number; sentuhan: number }[]; bawah: { harga: number; sentuhan: number }[] } {
+  const w = cs.slice(-jendela);
+  const pivots: number[] = [];
+  for (let i = 2; i < w.length - 2; i++) {
+    const c = w[i];
+    if (c.h >= w[i - 1].h && c.h >= w[i - 2].h && c.h >= w[i + 1].h && c.h >= w[i + 2].h) pivots.push(c.h);
+    if (c.l <= w[i - 1].l && c.l <= w[i - 2].l && c.l <= w[i + 1].l && c.l <= w[i + 2].l) pivots.push(c.l);
+  }
+  const klaster: { harga: number; sentuhan: number }[] = [];
+  for (const p of pivots.sort((a, b) => a - b)) {
+    const k = klaster.find((c) => Math.abs(p / c.harga - 1) <= 0.015);
+    if (k) { k.harga = (k.harga * k.sentuhan + p) / (k.sentuhan + 1); k.sentuhan++; }
+    else klaster.push({ harga: p, sentuhan: 1 });
+  }
+  const atas = klaster.filter((k) => k.harga > spot).sort((a, b) => a.harga - b.harga);
+  const bawah = klaster.filter((k) => k.harga <= spot).sort((a, b) => b.harga - a.harga);
+  return { atas, bawah };
+}
+// statistik: apa yang terjadi SETELAH pump/dump besar di sejarah koin ini (median 1 & 3 hari, win-rate)
+function statSetelah(cs: Candle[], arah: 'PUMP' | 'DUMP', ambang = 6, zMin = 1.2): { n: number; med1: number | null; med3: number | null; win3: number | null } {
+  const w = cs;
+  const vols = w.map((c) => c.v);
+  const mean = vols.reduce((a, b) => a + b, 0) / (vols.length || 1);
+  const sd = Math.sqrt(vols.reduce((a, b) => a + (b - mean) ** 2, 0) / (vols.length || 1)) || 1;
+  const r1s: number[] = [], r3s: number[] = [];
+  for (let i = 1; i < w.length - 3; i++) {
+    const r = ((w[i].c - w[i - 1].c) / w[i - 1].c) * 100;
+    const zv = (w[i].v - mean) / sd;
+    if (arah === 'PUMP' ? r >= ambang && zv >= zMin : r <= -ambang && zv >= zMin) {
+      r1s.push(((w[i + 1].c - w[i].c) / w[i].c) * 100);
+      r3s.push(((w[i + 3].c - w[i].c) / w[i].c) * 100);
+    }
+  }
+  return { n: r3s.length, med1: median(r1s), med3: median(r3s), win3: r3s.length ? r3s.filter((x) => x > 0).length / r3s.length : null };
+}
+
 // ---------- MESIN ----------
 export async function hitungWallstreet(paksa = false): Promise<{ data: WallStreetData; dariCache: boolean }> {
   try {
@@ -234,7 +280,16 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
     }
   } catch { /* hitung baru */ }
 
-  const p = (await getArenaPayload()) as unknown as Lose;
+  let p: Lose;
+  let organError: string | null = null;
+  try {
+    p = (await getArenaPayload()) as unknown as Lose;
+  } catch (eOrgan) {
+    // venue mengamuk (403/rate-limit) → Tab Wall Street TIDAK ikut mati:
+    // organ modal/paus buta, tapi candle lokal + denyut langsung + arsip tetap hidup.
+    organError = eOrgan instanceof Error ? eOrgan.message : 'organ gagal';
+    p = {} as Lose;
+  }
   const modal = ((p.modal ?? {}) as Lose);
   const paus = ((p.paus ?? {}) as Lose);
   const metaHarga = ((modal.harga ?? {}) as Lose);
@@ -388,6 +443,7 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
     ket: `fitur hidup: ${n.fiturAktif} · bobot fitur berevolusi dari hasil nyata · hakim ±${AMBANG_HASIL}% per ${USIA_HAKIM_MS / 60000} mnt`,
   };
   catatanJujur.push(...hakim.catatan.slice(0, 4));
+  if (organError) catatanJujur.push(`VENUE MENGAUMUK saat bedah ini (${organError}) — organ modal/paus BUTA; PETA SERANGAN tetap hidup dari ${cs.length} candle lokal + denyut langsung + arsip jejak; bedahan organ penuh menunggu venue jinak kembali`);
 
   // ===== TUJUH PILAR (perintah pemilik 01-12-2026) — semua skor dari organ nyata =====
   const tape = ((modal.tape ?? {}) as Lose);
@@ -545,6 +601,67 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   if (!protokol.length) protokol.push('ukuran kecil, stop tegas, jangan menambah posisi saat fasa tidak jelas');
   const perisai: Perisai = { vonis: vonisPerisai, protokol, ket: `${nMerah} flag MERAH · ${nAmber} AMBER · exit-liq ${p5} · behavioral ${p6} · fasa ${fasa.kini} — vonis gabungan aturan keras, bukan feeling` };
 
+  // ===== PETA SERANGAN — rencana operasi EMPIRIS: hari ini main gimana, besok akumulasi di mana =====
+  const spotE = spot || (cs.length ? cs[cs.length - 1].c : 0); // organ buta → harga darurat dari candle terakhir
+  const pivA = pivotLevel(cs, spotE).atas;
+  const pivB = pivotLevel(cs, spotE).bawah;
+  const statPump = statSetelah(cs, 'PUMP');
+  const statDump = statSetelah(cs, 'DUMP');
+  const w30 = cs.slice(-30);
+  const avgRange = w30.length ? +(w30.reduce((a, c) => a + ((c.h - c.l) / c.c) * 100, 0) / w30.length).toFixed(1) : null;
+  const moves30 = cs.slice(-31).map((c, i, arr) => (i ? Math.abs((c.c - arr[i - 1].c) / arr[i - 1].c) * 100 : 0)).slice(1);
+  const medMove = median(moves30);
+  const naik30 = w30.length > 1 ? Math.round((w30.filter((c, i, arr) => i > 0 && c.c > arr[i - 1].c).length / (w30.length - 1)) * 100) : null;
+  let pvW = 0, vvW = 0;
+  for (const c of w30) { pvW += ((c.h + c.l + c.c) / 3) * c.v; vvW += c.v; }
+  const vwap30 = vvW > 0 ? pvW / vvW : null;
+  const feeRT = 2 * (TAKER_BPS / 10000) * 100;
+  const netHarian = medMove !== null ? +(medMove - feeRT).toFixed(2) : null;
+  const lintasan = avgRange !== null ? Math.max(1, Math.round(avgRange / 2)) : null;
+  const plafon = lintasan !== null && netHarian !== null ? +(lintasan * netHarian).toFixed(1) : null;
+  const clip = kedB !== null && kedA !== null ? Math.round(Math.min(kedB, kedA) * 0.5 / 1000) * 1000 : null;
+  const fmtP = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1)}%`;
+  const arahR = n.vonis === 'MARKUP_SAPU_SHORT' ? `BELI DI SAPU — neuron ${n.keyakinan}% menandai markup untuk menyapu short` : n.vonis === 'MARKDOWN' ? `SISI JUAL / TAHAN — neuron ${n.keyakinan}% menandai markdown` : 'DIAM & AKUMULASI — sedakan; kerja hanya di zona, bukan di tengah';
+  const sup = pivB[0], res = pivA[0];
+  const beli: string[] = [];
+  if (sup) beli.push(`zona beli/akumulasi: $${fmtH(sup.harga)} (${(((spotE - sup.harga) / Math.max(spotE, 1e-12)) * 100).toFixed(1)}% di bawah) — pivot terbukti ${sup.sentuhan}× harga berhenti di sana`);
+  if (poolLong) beli.push(`magnet di bawah: pool long $${Math.round(poolLong.usd).toLocaleString('id-ID')} @ ${fmtH(poolLong.harga)} — harga sering DITARIK ke sini dulu sebelum markup (sapu lalu naik)`);
+  if (dumpBaru && statDump.n > 0 && statDump.med3 !== null) beli.push(statDump.med3 >= 0
+    ? `empiris setelah dump ≥6%+volume (n=${statDump.n}): median pantulan ${fmtP(statDump.med3)} dalam 3 hari, win ${Math.round((statDump.win3 ?? 0) * 100)}% — beli BERTAHAP di zona, bukan sekali tembak`
+    : `empiris setelah dump ≥6%+volume (n=${statDump.n}): sejarah koin ini dump BERLANJUT median ${fmtP(statDump.med3)} dalam 3 hari, win ${Math.round((statDump.win3 ?? 0) * 100)}% — JANGAN menebak pantulan; masuk hanya setelah tape segar beli-dominan + support bertahan`);
+  if (vwap30 && spot) beli.push(`patokan akumulasi: di bawah VWAP-30 $${fmtH(vwap30)} = di bawah biaya rata-rata pasar 30 hari — beli lebih murah dari yang menahan`);
+  const target: string[] = [];
+  if (res) target.push(`target markup 1: $${fmtH(res.harga)} (${fmtP(((res.harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — ${res.sentuhan}× uji sejarah; ambil PROFIT PARTIAL di sini`);
+  if (pivA[1]) target.push(`target markup 2: $${fmtH(pivA[1].harga)} (${fmtP(((pivA[1].harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — ${pivA[1].sentuhan}× uji; sisa posisi, stop dinaikkan di bawahnya`);
+  if (poolShort) target.push(`magnet sapu di atas: pool short $${Math.round(poolShort.usd).toLocaleString('id-ID')} @ ${fmtH(poolShort.harga)} — lonjakan akhir sering didorong sampai sini (short dipaksa beli di puncak)`);
+  if (pumpBaru && statPump.n > 0 && statPump.med3 !== null) target.push(`empiris setelah pump (n=${statPump.n}): median ${fmtP(statPump.med3)} dalam 3 hari, win ${Math.round((statPump.win3 ?? 0) * 100)}% — ${statPump.med3 < 0 ? 'JANGAN beli di puncak pump; distribusi berikutnya dominan' : 'lanjutan terbatas, bukan peluang ngebut'}`);
+  if (n.vonis === 'MARKDOWN' && sup) target.push(`sisi jual/short: target turun support $${fmtH(sup.harga)} — magnet pool long di bawah adalah alasan turun`);
+  const statistik: string[] = [
+    `median gerak harian: ${medMove === null ? '—' : medMove.toFixed(2) + '%'} · rentang rata-rata ${avgRange === null ? '—' : avgRange + '%'} per hari ≈ ${lintasan === null ? '—' : lintasan + ' lintasan ±2%'} — kerja bandar punya JADWAL, bukan acak`,
+    `hari naik 30 hari terakhir: ${naik30 === null ? '—' : naik30 + '%'} — ${naik30 !== null ? (naik30 < 45 ? 'meja condong turun' : naik30 > 55 ? 'meja condong naik' : 'meja dua arah') : ''}`,
+    `kejadian besar 200 hari: ${statPump.n} pump · ${statDump.n} dump (≥6% + volume 1.2σ) — median 3 hari setelahnya: pump ${statPump.med3 === null ? '—' : fmtP(statPump.med3)} · dump ${statDump.med3 === null ? '—' : fmtP(statDump.med3)}`,
+    `PLAFON TEORI: ${lintasan === null ? '—' : lintasan + ' lintasan'} × ${netHarian === null ? '—' : netHarian + '% net'} ≈ ${plafon === null ? '—' : plafon + '%/hari'} — realistis ambil 30-40% plafon (timing & biaya); lebih = mengikuti hari gila`,
+  ];
+  const ukuranBiaya: string[] = [
+    `maks ukuran per tembakan ≈ $${clip === null ? '—' : clip.toLocaleString('id-ID')} (½ kedalaman 2% venue) — di atas itu KAMU yang memindahkan harga, bukan mengikuti`,
+    `fee pergi-pulang taker ${feeRT.toFixed(2)}% — target < 0.5% TIDAK layak diambil taker; pakai maker/limit`,
+    `sebelum masuk cek PERISAI: vonis ${vonisPerisai} — protokol perisai menimpa rencana ini saat bahaya`,
+  ];
+  const protokolR: string[] = [];
+  if (sup) protokolR.push(`jika $${fmtH(sup.harga)} tersentuh + tape segar beli-dominan → masuk bertahap (clip 1 = 50% ukuran maks)`);
+  if (res) protokolR.push(`jika $${fmtH(res.harga)} tersentuh → ambil partial; sisanya stop dinaikkan di bawah target 2`);
+  if (poolShort) protokolR.push(`jika pool short @ ${fmtH(poolShort.harga)} tersentuh → profit penuh; magnet sapu biasanya UJUNG gerak, bukan awal`);
+  if (poolLong) protokolR.push(`jika pool long @ ${fmtH(poolLong.harga)} tersentuh → JANGAN tambah long; tunggu sapu selesai (tape berbalik beli)`);
+  protokolR.push('setiap masuk wajib stop tegas di bawah support terdekat −1% — disengat = hukuman kecil, bukan pembunuhan');
+  const besok: string[] = [];
+  if (pilar1.skor !== null && pilar1.skor >= 25 && vwap30) besok.push(`akumulasi besok tetap hidup: positioning skor ${pilar1.skor} — beli di bawah VWAP-30 $${fmtH(vwap30)}, bukan di atasnya`);
+  if (sup && pivB[1]) besok.push(`besok uji support $${fmtH(sup.harga)} (${sup.sentuhan}× sejarah) — jebol → level berikutnya $${fmtH(pivB[1].harga)} (${pivB[1].sentuhan}×)`);
+  if (dumpBaru && statDump.med3 !== null) besok.push(statDump.med3 >= 0
+    ? `jendela pantulan pasca-dump: median ${fmtP(statDump.med3)} 3 hari — besok ±2 hari adalah jendela kerjanya`
+    : `pasca-dump: sejarah median ${fmtP(statDump.med3)} 3 hari (dump berlanjut) — besok jendela SISI JUAL; pantulan menunggu bukti tape berbalik`);
+  if (!besok.length) besok.push('besok: ikuti neuron & fasa kini — tanpa level hidup, tinggal di sisi selamat');
+  const rencana: Rencana = { arah: arahR, beli, target, statistik, ukuranBiaya, protokol: protokolR, besok, ket: `semua level = pivot empiris ${cs.length} candle + magnet likuidasi organ; semua probabilitas = sejarah koin ini sendiri (n dilaporkan apa adanya) — bukan peta parabolik praduga` };
+
 
   const bandar: BandarRegister = {
     cetakan: cetakanRaw.slice(-8).reverse().map((c) => ({ waktu: c.waktu ?? new Date(c.t).toISOString().slice(0, 16).replace('T', ' '), venue: c.venue, sisi: c.sisi, usd: c.usd, harga: c.harga, niat: c.niat ?? '—', dasarNiat: c.dasarNiat ?? '' })),
@@ -597,9 +714,9 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   catatanJujur.push('LUMBUNG JEJAK: tiap bedah mengarsip satu titik (harga/funding/OI/akunRasio/netSpot/pressure/vonis) — timeline & neuron makin dalam seiring arsip tumbuh');
 
   const data: WallStreetData = {
-    koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spot || 0,
+    koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spotE || 0,
     frame, aktor: { smart: { label: 'SMART MONEY (yang punya posisi dulu & data lebih dalam)', bukti: smartBukti.length ? smartBukti : ['tidak terbaca di jendela ini'] }, dumb: { label: 'DUMB MONEY (kerumunan yang datang belakangan)', bukti: dumbBukti.length ? dumbBukti : ['tidak terbaca di jendela ini'] } },
-    skema, neuron, bandar, kebusukan, pilar, fasa, peringatan, perisai, flow, timeline,
+    skema, neuron, bandar, kebusukan, pilar, fasa, peringatan, perisai, rencana, flow, timeline,
     narasi: { terbacaLangsung: false, catatanMentalist: [
       `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan`,
       `rasio akun long ${akunRasio ?? rasioLong ?? '—'} = hasil akhir promosi: berapa banyak yang percaya`,
@@ -610,14 +727,18 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
     kacamata,
     catatanJujur,
   };
-  try {
-    vault.push({ ts: new Date().toISOString(), harga: spot || 0, funding: fundSek, oi: dy.oiKini ?? oiSek, akunRasio: akunRasio ?? rasioLong, netSpot, whaleShare, pressure: pressureFresh, vonis: n.vonis, fasa: fasa.kini });
-    tulisVault(vault.slice(-3000));
-  } catch { /* arsip berikutnya mencoba */ }
-  try {
-    fs.mkdirSync(FILE_STATE.slice(0, FILE_STATE.lastIndexOf('/')), { recursive: true });
-    fs.writeFileSync(FILE_STATE, JSON.stringify({ dihitungAt: data.dihitungAt, data }, null, 1));
-  } catch { /* denyut berikutnya mencoba */ }
+  if (!organError) {
+    try {
+      vault.push({ ts: new Date().toISOString(), harga: spot || 0, funding: fundSek, oi: dy.oiKini ?? oiSek, akunRasio: akunRasio ?? rasioLong, netSpot, whaleShare, pressure: pressureFresh, vonis: n.vonis, fasa: fasa.kini });
+      tulisVault(vault.slice(-3000));
+    } catch { /* arsip berikutnya mencoba */ }
+  }
+  if (!organError) {
+    try {
+      fs.mkdirSync(FILE_STATE.slice(0, FILE_STATE.lastIndexOf('/')), { recursive: true });
+      fs.writeFileSync(FILE_STATE, JSON.stringify({ dihitungAt: data.dihitungAt, data }, null, 1));
+    } catch { /* denyut berikutnya mencoba */ }
+  }
   return { data, dariCache: false };
 }
 
