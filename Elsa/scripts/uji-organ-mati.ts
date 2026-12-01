@@ -5,6 +5,7 @@
 import { getModalPayload, getModalRingkas } from '../src/lib/elsa/modal';
 import { getPausData } from '../src/lib/elsa/paus';
 import { getPetaWaktu } from '../src/lib/elsa/peta-waktu';
+import { getCandles, SIMBOL } from '../src/lib/elsa/bybit';
 
 async function coba(nama: string, fn: () => Promise<unknown>) {
   const t0 = Date.now();
@@ -24,9 +25,12 @@ async function main() {
   await coba('getModalRingkas', () => getModalRingkas());
   const paus = await coba('getPausData', () => getPausData());
   if (modal) {
-    await coba('getPetaWaktu(dgn modal)', () =>
-      getPetaWaktu([], modal as never, null as never, null as never, 'NAIK', 60)
-    );
+    const cs = await coba('getCandles ELSAUSDT D', () => getCandles(SIMBOL, 'D', 200));
+    if (cs && (cs as unknown[]).length) {
+      await coba('getPetaWaktu(dgn modal+candle)', () =>
+        getPetaWaktu(cs as never, modal as never, null as never, null as never, 'NAIK', 60)
+      );
+    }
   }
   process.exit(0);
 }
