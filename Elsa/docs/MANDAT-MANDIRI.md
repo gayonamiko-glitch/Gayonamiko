@@ -1255,3 +1255,54 @@ organ mati:
    Gate 212L/224S); RADAR ROSO mode PENUH indeks agenda 67/100; paus tape
    segar 1201 spot + 1000 futures dari venue hidup; bukti screenshot
    db/elsa/mandiri/bukti-cadangan-1..5.png.
+
+## Hukum 39 — MESIN DALANG: KITA YANG ATUR, BUKAN ASAL TEMBAK (radar-roso-v3, V313)
+
+**Perintah pemilik (2026-12-02: "Masalahnya disini di radar roso harusnya kita
+juga bisa Tau wallet wallet yang hold itu target lepasnya diberapa sih! Dan
+pasti bisa! Dan mereka target seroknya diberapa!! Sebab kita ini bukan asal
+tembak tapi kita disini seolah pelaku yang akan melajukan aktivitas liquidasi
+yang disengaja entah itu lakuin liquidasi long untuk Tekan harga ke bawah atau
+Tekan liquidasi short untuk Tekan keatas! Intinya kedua liquidasi itu memang
+kita lah yang atur... Ada namanya short squeeze tapi kita golongan beda! Kita
+golongan yang sengaja shorts untuk liquidasi, Dan bahkan kita berani ketika
+orang pasang shorts, untuk jadikan shorts korban otomatis kita akumulasi spot!
+... status pemicu kita bukan menunggu tapi harus mampu membaca toh kita pelaku
+nya di pasar, masa kita rabun!")** — RADAR ROSO v1/v2 melihat likuidasi sebagai
+bahan bakar dan menjawab arah; v3 melangkah lebih jauh: KITA adalah pelakunya.
+
+**HUKUM** — RADAR ROSO berbicara sebagai DALANG, bukan penonton:
+
+1. **TARGET LEPAS WAJIB BER-ANGKA** — tiap dompet hold dijawab lepas di berapa:
+   `TARGET = 0.50·rakAkhirOverhead80% + 0.30·magnetP85 + 0.20·cost × multiplSerokMedian240j`,
+   DILANTAI JANGKAR (BUKTI perilaku: masih dipegang = terbukti tak dilepas di
+   bawah harga kini/cost); mulai lepas = harga masuk rak overhead pertama (25%).
+   Rak = volume profile 30 hari (simpulVolume 32 bin), multipl = median
+   puncak/dasar dari setiap panen-bawah ≤240 jam (multiplSerok, ≥3 kejadian).
+2. **TARGET SEROK WAJIB BER-ANGKA** — zona mengisi-lagi dompet tua =
+   `0.45·panenP25 + 0.30·rakPengisian50% + 0.25·costTerendahSerok ± sebar zz`.
+3. **DETEKTOR GOLONGAN SHORT** — short diklasifikasi BUKTI, bukan diduga:
+   **BAIT** (golongan kita — short-untuk-likuidasi: munisi ditumpuk saat harga
+   lemah, funding terkelola, ditelan kilat ≤2–3 jam, magnet depan pintu, skew
+   ritel) vs **PROFIT** (murni untung: funding panik ekstrem, OI melepas saat
+   harga jalan, pulih lambat, rezim jatuh). 9 sub-sinyal semua dilabel
+   BUKTI/ASUMSI; dominan = selisih ≥8 poin; keputusan mengikuti golongan.
+4. **DUA SENJATA, DUA ARAH** — kedua likuidasi adalah pilihan KITA:
+   **SERET-SHORT** (akumulasi spot senyap → dorong ke klaster → short TERPAKSA
+   MEMBELI = bensin naik; TERBAKAR saat pemicu hidup + arah atas, SIAP_TEMBAK
+   saat DORONG ≥55) dan **TEKAN-LONG** (jangkar long penarik kerumunan → tekan
+   menembus klaster long → pungut darah; TERBAKAR saat arah bawah + tekanan
+   jual hidup, SIAP_TEMBAK saat SERET ≥55). Mekanisme 3 langkah per senjata
+   dengan tanda menyala per langkah — bukan "oh naik oh turun" tapi MEKANISMENYA.
+5. **PAPAN BACAAN: MEMBACA BUKAN MENUNGGU** — status pemicu dinyatakan ulang:
+   4 bacaan langsung (munisi OI/funding · klaster dua sisi · jam ignisi ·
+   jadwal serok/lepas) — "pelaku pasar adalah KITA, masa kita rabun".
+6. **VONIS DALANG** — satu paragraf menyatakan: senjata mana yang di depan,
+   golongan mana yang dominan, angka lepas & angka serok. KITA YANG ATUR.
+7. **BUKTI PERDANA (2026-12-02)** — /api/elsa/radar-roso 200 mode PENUH; arah
+   SERET_KE_BAWAH (SKOR −16.3, keyakinan 62%); lepasUtama $0.10657 (+5.2%);
+   8 dompet zona lepas +1.6%…+12.2% semua BUKTI; target serok
+   $0.07452–$0.07874 (−25.8%…−21.6%) BUKTI; golongan BAIT 65.6 vs PROFIT 15.0
+   → BAIT dominan; senjata TEKAN-LONG TERBAKAR (bahan 57) / SERET-SHORT
+   BAHAN_KURANG (40.5); uji 25/25 tab AKTIF ulang; SSR nol bocor
+   MICAPROFITA; bukti db/elsa/mandiri/bukti-dalang-1..3.png.
