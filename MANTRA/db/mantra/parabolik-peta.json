@@ -1,0 +1,164 @@
+{
+ "dihitungAt": "2026-12-01T12:48:43.111Z",
+ "peta": {
+  "koin": "MANTRAUSDT",
+  "dihitungAt": "2026-12-01T12:48:43.111Z",
+  "hargaKini": 0.002267,
+  "jendela": {
+   "dari": "2026-05-15",
+   "sampai": "2026-11-30",
+   "nCandle": 200
+  },
+  "legsHidup": [
+   {
+    "arah": "TURUN",
+    "dasarT": 1795392000000,
+    "dasarH": 0.11569,
+    "puncakT": 1795910400000,
+    "puncakH": 0.001842,
+    "faktor": 62.806731813246465,
+    "status": "HIDUP",
+    "retracePct": 25.352877307274685
+   }
+  ],
+  "legsSelesai": [
+   {
+    "arah": "TURUN",
+    "dasarT": 1793836800000,
+    "dasarH": 0.12175,
+    "puncakT": 1795046400000,
+    "puncakH": 0.05517,
+    "faktor": 2.206815298169295,
+    "status": "SELESAI",
+    "retracePct": 52.12978067790468
+   },
+   {
+    "arah": "NAIK",
+    "dasarT": 1795046400000,
+    "dasarH": 0.05517,
+    "puncakT": 1795392000000,
+    "puncakH": 0.11569,
+    "faktor": 2.096972992568425,
+    "status": "SELESAI",
+    "retracePct": 28.922119457170027
+   }
+  ],
+  "tangga": [
+   {
+    "harga": 0.057845,
+    "label": "×0.5 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.04419358,
+    "label": "×0.382 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.02730284,
+    "label": "×0.236 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.01689074,
+    "label": "×0.146 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.01029641,
+    "label": "×0.089 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.00636295,
+    "label": "×0.055 dari dasar jatuh",
+    "jenis": "dasar-fibo-turun-terlewati",
+    "peluang": null,
+    "etaHari": null,
+    "catatan": "sudah terlewati oleh kejatuhan ini (harga kini lebih dalam) — jejak leg, bukan target"
+   },
+   {
+    "harga": 0.00144781,
+    "label": "×0.786 ekstensi dasar",
+    "jenis": "ekstensi-dasar",
+    "peluang": null,
+    "etaHari": 6.5,
+    "catatan": "di bawah dasar leg — tidak ada riwayat sedalam ini; ditulis karena tanpa lantai"
+   },
+   {
+    "harga": 0.00113836,
+    "label": "×0.618 ekstensi dasar",
+    "jenis": "ekstensi-dasar",
+    "peluang": null,
+    "etaHari": 11.1,
+    "catatan": "di bawah dasar leg — tidak ada riwayat sedalam ini; ditulis karena tanpa lantai"
+   },
+   {
+    "harga": 0.000921,
+    "label": "×0.5 ekstensi dasar",
+    "jenis": "ekstensi-dasar",
+    "peluang": null,
+    "etaHari": 14.5,
+    "catatan": "di bawah dasar leg — tidak ada riwayat sedalam ini; ditulis karena tanpa lantai"
+   }
+  ],
+  "kalibrasi": {
+   "nLegNaik": 1,
+   "nLegTurun": 1,
+   "nChain": 0,
+   "cukupSampel": false,
+   "baseRateNaik": {
+    "×2": null,
+    "×3": null,
+    "×5": null,
+    "×8": null,
+    "×13": null,
+    "×21": null,
+    "×34": null
+   },
+   "baseRateTurun": {
+    "×0.5": null,
+    "×0.382": null,
+    "×0.236": null,
+    "×0.146": null,
+    "×0.089": null,
+    "×0.055": null
+   },
+   "chainHit": {
+    "×1.272": null,
+    "×1.618": null,
+    "×2.618": null
+   },
+   "catatan": "kalibrasi masih menunggu sampel (leg naik 1, leg turun 1 — butuh ≥3 per arah)"
+  },
+  "luka": [],
+  "vonisParabola": {
+   "arah": "BOCAH_DUA_SISI",
+   "alasan": "leg turun hidup, sinyal campur (pantul 25.4%, momentum 0.7%)"
+  },
+  "vonisTeknis": {
+   "arah": "BUY",
+   "keyakinan": 50
+  },
+  "catatanJujur": [
+   "semua angka dari candle harian nyata MANTRAUSDT (200 candle, 2026-05-15 → 2026-11-30) · harga kini 0.002267 dari denyut hidup",
+   "ETA memakai asumsi parabola melambat (decay 0.72 per anak tangga) · ekstensi ekstrem tetap ditulis walau peluangnya nol (hukum anti-kecolongan) · dua vonis boleh berbeda dan tidak saling menutupi",
+   "belum ada luka ≥1.5× yang terukur sejak praduga-v1 lahir — klaim kini dicatat tiap leg supaya kecolongan berikutnya TERUKIR, bukan tersembunyi"
+  ]
+ }
+}

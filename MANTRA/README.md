@@ -4,15 +4,15 @@
 <!-- STATUS-AWAL -->
 ## 🔥 Status Hidup — diperbarui penjaga (kemandirian penuh, tanpa preview)
 
-**Terakhir segar: 01-12-2026 14:56 WIB · sumber kebenaran: bukti di repo ini sendiri.**
+**Terakhir segar: 01-12-2026 15:07 WIB · sumber kebenaran: bukti di repo ini sendiri.**
 
 | | |
 | --- | --- |
 | **Koin fokus** | MANTRAUSDT (satu-satunya) |
 | **Cron otak** | per-menit, in-process server — 300 detak tercatat (`db/mantra/cron-otak.json`) |
-| **Harga** | 0.002234 (24j 20.63%) |
-| **Ekuitas** | $687.35 · PnL bersih -31.27% |
-| **Vonis terakhir** | SELL 52% · posisi SHORT |
+| **Harga** | 0.002222 (24j 18.7%) |
+| **Ekuitas** | $691.19 · PnL bersih -30.88% |
+| **Vonis terakhir** | SELL 48% · posisi SHORT |
 | **Hasil terakhir** | DATAR (+0) — beruntun L1/P0 |
 | **Aksi otak** | pantau — 3 loss beruntun = belajar paksa otomatis |
 | **Server** | HIDUP · penjaga patroli 5 mnt · bukti didorong tiap ±15 mnt |
