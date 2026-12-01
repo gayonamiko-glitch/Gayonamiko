@@ -65,6 +65,7 @@ export interface RadarPayload {
     kejadianUtama: { arah: string; liqUsd: number; at: string; mpDeltaPct: number } | null;
     bakarBahan: { aktif: boolean; oiDelta12jPct: number; hargaDelta12jPct: number; ket?: string } | null;
   };
+  arus?: ArusKetentuan;
   deret: {
     h1: { t: number; oi: number | null; liq: number; mp: number | null }[];
     m5: { t: number; oi: number | null; liq: number; mp: number | null }[];
@@ -79,6 +80,34 @@ export interface RadarPayload {
 }
 
 export type TahapAgenda = 'MENYIAPKAN' | 'MEREDAH' | 'MENARIK-PEMUAT' | 'SEROK' | 'SELESAI' | 'TANPA-BUKTI';
+
+export interface FaktorArah {
+  nama: string;
+  arah: string;
+  bobot: number;
+  ket: string;
+}
+
+// MESIN ARAH — jawaban pemilik: arus dibawa ke mana hari ini.
+// Organ (scripts/radar-roso.mjs, fungsi mesinArah) menghitung dari FAKTA;
+// arah = LAWAN sisi ramai (FAKE LIQUIDATION AGENDA). Jawaban SELALU ada:
+// KE ATAS / KE BAWAH / CONDONG-ATAS / CONDONG-BAWAH — tidak pernah kosong.
+export interface ArusKetentuan {
+  arah: 'KE ATAS' | 'KE BAWAH' | 'CONDONG-ATAS' | 'CONDONG-BAWAH' | 'TANPA-DATA' | string;
+  teknik: string | null;
+  narasi: string;
+  kepercayaan: number;
+  bbm: number;
+  tekananAtas: number;
+  tekananBawah: number;
+  totalBobot?: number;
+  faktor: FaktorArah[];
+  pemicuBalik: string[];
+  jendelaFunding: { at: string; intervalJam: number; dalamMenit: number } | null;
+  strip?: Record<string, number | null>;
+  jenis?: string;
+  at?: string;
+}
 
 export interface StrategiAgenda {
   tahap: TahapAgenda;

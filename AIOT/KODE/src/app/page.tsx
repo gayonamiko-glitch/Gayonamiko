@@ -8009,6 +8009,11 @@ function TabRadarRoso() {
     const s = setInterval(() => { void muat(); }, 60_000);
     return () => clearInterval(s);
   }, [muat]);
+  const [kini, setKini] = useState(() => Date.now());
+  useEffect(() => {
+    const s = setInterval(() => setKini(Date.now()), 15000);
+    return () => clearInterval(s);
+  }, []);
 
   const fmtUsd = (n: number | null | undefined) => (n == null ? '?' : '$' + Math.round(n).toLocaleString('en-US'));
   const fmtKoin = (n: number | null | undefined) => (n == null ? '?' : Math.round(n).toLocaleString('en-US'));
@@ -8034,6 +8039,58 @@ function TabRadarRoso() {
 
   return (
     <div className="space-y-4">
+      {/* ===== MESIN ARAH — JAWABAN: arus hari ini dibawa ke mana ===== */}
+      {d.arus && d.arus.arah !== 'TANPA-DATA' && (() => {
+        const ar = d.arus;
+        const naik = ar.arah.includes('ATAS');
+        const penuh = ar.arah.startsWith('KE ');
+        const jf = ar.jendelaFunding;
+        const sisaMenit = jf ? Math.max(0, Math.round((Date.parse(jf.at) - kini) / 60000)) : null;
+        return (
+          <Kartu className={penuh ? (naik ? 'border-emerald-400/60 bg-emerald-500/5' : 'border-rose-500/60 bg-rose-500/5') : naik ? 'border-emerald-400/25' : 'border-rose-500/25'}>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-[260px] flex-1">
+                <JudulKecil>mesin arah — JAWABAN: arus hari ini dibawa ke mana (dihitung, bukan diraba)</JudulKecil>
+                <div className={`mt-1 text-3xl font-black ${naik ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {naik ? '▲' : '▼'} {penuh ? `ARUS DIBAWA ${ar.arah}` : `CONDONG ${ar.arah.replace('CONDONG-', 'KE ')}`}
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  {ar.teknik && <span className={`rounded-lg border px-2.5 py-1 text-[12px] font-black ${naik ? 'border-emerald-400/50 text-emerald-300' : 'border-rose-500/50 text-rose-300'}`}>TEKNIK: {ar.teknik}</span>}
+                  <span className="rounded-lg border border-white/10 px-2 py-1 text-[11px] text-neutral-300">kepercayaan {ar.kepercayaan}%</span>
+                  <span className="rounded-lg border border-white/10 px-2 py-1 text-[11px] text-neutral-300">BBM likuidasi {ar.bbm}%</span>
+                  {jf && sisaMenit != null && <span className="rounded-lg border border-amber-400/40 px-2 py-1 text-[11px] text-amber-300">jendela funding {new Date(jf.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB (+{sisaMenit} mnt)</span>}
+                </div>
+                <p className="mt-2 text-[12px] leading-snug text-neutral-200">{ar.narasi}</p>
+                <p className="mt-1 text-[10px] text-neutral-500">{ar.jenis}</p>
+              </div>
+              <GaugeArc pct={ar.kepercayaan} label="kepercayaan arah" sub={`tekanan atas ${ar.tekananAtas} vs bawah ${ar.tekananBawah} · BBM ${ar.bbm}%`} />
+            </div>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-[11px]">
+                <thead><tr className="text-neutral-500"><th className="py-1 pr-2">faktor</th><th className="py-1 pr-2">arah</th><th className="py-1 pr-2">bobot</th><th className="py-1">apa yang terbaca (FAKTA sumber nyata)</th></tr></thead>
+                <tbody className="text-neutral-300">
+                  {ar.faktor.map((f, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1 pr-2 font-bold text-neutral-200">{f.nama}</td>
+                      <td className={`py-1 pr-2 font-bold ${f.arah === 'ATAS' ? 'text-emerald-300' : f.arah === 'BAWAH' ? 'text-rose-300' : 'text-neutral-400'}`}>{f.arah}</td>
+                      <td className="py-1 pr-2 font-mono">{f.bobot}</td>
+                      <td className="py-1 text-neutral-400">{f.ket}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-3 rounded-lg border border-white/10 bg-black/20 p-2">
+              <p className="text-[11px] font-bold text-neutral-300">pemicu pembalik — jawaban ini berubah seketika bila:</p>
+              <ul className="mt-1 space-y-0.5 text-[10.5px] leading-snug text-neutral-400">
+                {ar.pemicuBalik.map((p, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{p}</span></li>)}
+              </ul>
+            </div>
+            <p className="mt-2 text-[10px] leading-snug text-neutral-500">formula diungkap: arus = LAWAN sisi ramai — funding (18) + rasio akun (15) + skew top-trader (15) + serapan taker (12) + likuidasi riil 24j (10) + dompet serok (12) + arus on-chain (8) + momentum (5). BBM = posisi OI 45% + magnitudo funding 25% + ekstremitas skew 30%. Input FAKTA, bobot PERKIRAAN terkendali — likuidasi short = mesin pendorong harga ke atas, likuidasi long = alat menekan + pengisi dompet serok.</p>
+          </Kartu>
+        );
+      })()}
+
       {/* ===== vonis agenda ===== */}
       <Kartu className={ag.verdict === 'AGENDA' ? 'border-rose-500/50' : ag.verdict === 'CAMPURAN' ? 'border-amber-400/40' : ''}>
         <div className="flex flex-wrap items-start justify-between gap-4">

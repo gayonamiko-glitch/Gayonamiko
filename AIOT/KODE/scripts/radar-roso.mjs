@@ -226,6 +226,195 @@ function penungguSerok(pausD, profilD, holdersD, mark) {
 }
 
 // ============================================================
+// MESIN ARAH — formula jawaban pemilik: ARUS DIBAWA KE MANA?
+// Mandat pemilik 2026-12-01:
+//   "harusnya bisa dihitung, bisa diformulakan, bisa terdeteksi
+//    bahwa arus akan dibawa ke mana — dinaikkan atau diturunkan —
+//    dan ini berbeda tekniknya, berdasarkan kenyataan di mana
+//    adalah aksi likuidasi terencana."
+// Prinsip FAKE LIQUIDATION AGENDA: pembuat pasar memanen SISI YANG
+// RAMAI. Sisi ramai diberanakkan dulu (OI naik sambil harga ditahan),
+// lalu arus dibawa ke LAWAN sisi ramai — likuidasi sisi ramai itulah
+// MESIN penggerak harga (likuidasi short = alat memanjangkan harga
+// ke atas; likuidasi long = alat menekan harga + mengisi dompet serok).
+// INPUT = FAKTA sumber nyata. BOBOT = PERKIRAAN-TERKENDALI, angkanya
+// diungkap apa adanya di UI — radar yang sembunyi bobotnya bohong.
+// ============================================================
+function mesinArah(stats5, harga, penunggu, onchain, kejadian, mark) {
+  const strip = {
+    lsrAkun: null, lsrTaker: null, topLongSize: null, topShortSize: null,
+    takerSkew1j: null, mp24Pct: null, spanJam: null, oiPos24jPct: null,
+    liqShort24Usd: null, liqLong24Usd: null, wsKejadian: 0,
+  };
+  const TANPA = { arah: 'TANPA-DATA', kepercayaan: 0, bbm: 0, teknik: null, narasi: 'statistik kontrak belum terkumpul — organ masih mengambil sinyal pertama', faktor: [], pemicuBalik: [], tekananAtas: 0, tekananBawah: 0, jendelaFunding: null, strip, jenis: 'TANPA-INPUT' };
+  if (!stats5 || stats5.length < 6) return TANPA;
+
+  const potong = (v) => Math.max(-1, Math.min(1, v));
+  const F = { atas: 0, bawah: 0 };
+  const faktor = [];
+  const terakhir = stats5[stats5.length - 1];
+  const s24 = stats5.slice(-Math.min(stats5.length, 288));
+  const spanJam = Math.round(((s24.length * 5) / 60) * 10) / 10;
+  const medA = (a) => { const s = a.filter((x) => x != null).sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+
+  // ---- F1 FUNDING (bobot 18): siapa yang membayar = sisi ramai = mangsa ----
+  const fk = harga.fundingKini;
+  if (fk != null) {
+    const k = potong(-fk / 0.001) * 18;
+    if (k > 0) { F.atas += k; faktor.push({ nama: 'FUNDING', arah: 'ATAS', bobot: Math.round(k), ket: `funding ${(fk * 100).toFixed(4)}% — SHORT ramai membayar long: sisi pendek penuh, itu mangsa yang disiapkan` }); }
+    else if (k < 0) { F.bawah += -k; faktor.push({ nama: 'FUNDING', arah: 'BAWAH', bobot: Math.round(-k), ket: `funding ${(fk * 100).toFixed(4)}% — LONG ramai membayar short: sisi panjang penuh, itu mangsa yang disiapkan` }); }
+    else faktor.push({ nama: 'FUNDING', arah: 'NETRAL', bobot: 0, ket: `funding ${(fk * 100).toFixed(4)}% — klaster belum condong` });
+  }
+
+  // ---- F2 RASIO AKUN KERUMUNAN (bobot 15) ----
+  const lsrA = terakhir.lsrA;
+  const lsrAmed = medA(s24.map((b) => b.lsrA));
+  if (lsrA != null) {
+    const k = potong((1 - lsrA) / 0.5) * 15;
+    const ket = `akun long:short ${lsrA.toFixed(2)} (median ${spanJam}j: ${lsrAmed != null ? lsrAmed.toFixed(2) : '?'})`;
+    if (k > 0) { F.atas += k; faktor.push({ nama: 'RASIO-AKUN', arah: 'ATAS', bobot: Math.round(k), ket: `${ket} — kerumunan condong SHORT: sisi yang diberanakkan untuk diperpanjang` }); }
+    else if (k < 0) { F.bawah += -k; faktor.push({ nama: 'RASIO-AKUN', arah: 'BAWAH', bobot: Math.round(-k), ket: `${ket} — kerumunan condong LONG: sisi yang diberanakkan untuk diredah` }); }
+    else faktor.push({ nama: 'RASIO-AKUN', arah: 'NETRAL', bobot: 0, ket: `${ket} — seimbang` });
+  }
+
+  // ---- F3 SKEW TRADER TOP (bobot 15): tangan besar menyimpan sisi penuh ----
+  const topL = terakhir.topL || 0, topS = terakhir.topS || 0;
+  let skewTop = null;
+  if (topL + topS > 0) {
+    skewTop = topS / Math.max(topL, 1);
+    const k = potong((skewTop - 1) / 0.5) * 15;
+    if (k > 0) { F.atas += k; faktor.push({ nama: 'TOP-TRADER', arah: 'ATAS', bobot: Math.round(k), ket: `posisi top: short ${Math.round(topS).toLocaleString('en')} vs long ${Math.round(topL).toLocaleString('en')} (skew ${skewTop.toFixed(2)}) — tangan besar menyimpan sisi pendek: persiapan panen atas` }); }
+    else if (k < 0) { F.bawah += -k; faktor.push({ nama: 'TOP-TRADER', arah: 'BAWAH', bobot: Math.round(-k), ket: `posisi top: long ${Math.round(topL).toLocaleString('en')} vs short ${Math.round(topS).toLocaleString('en')} (skew ${(1 / Math.max(skewTop, 0.001)).toFixed(2)}) — tangan besar menyimpan sisi panjang: persiapan panen bawah` }); }
+    else faktor.push({ nama: 'TOP-TRADER', arah: 'NETRAL', bobot: 0, ket: `posisi top seimbang (skew ${skewTop.toFixed(2)})` });
+  }
+
+  // ---- F4 SERAPAN TAKER 1 JAM (bobot 12): tukar agresif diserap diam-diam ----
+  const ekor12 = stats5.slice(-12);
+  const ltk = ekor12.reduce((s, x) => s + (x.ltk || 0), 0);
+  const stk = ekor12.reduce((s, x) => s + (x.stk || 0), 0);
+  const tSkew = ltk + stk > 0 ? ltk / (ltk + stk) : null;
+  strip.takerSkew1j = tSkew != null ? Number(tSkew.toFixed(3)) : null;
+  if (tSkew != null) {
+    const k = potong((0.5 - tSkew) / 0.2) * 12;
+    if (k > 0) { F.atas += k; faktor.push({ nama: 'SERAPAN-TAKER', arah: 'ATAS', bobot: Math.round(k), ket: `taker jual ${((1 - tSkew) * 100).toFixed(0)}% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas` }); }
+    else if (k < 0) { F.bawah += -k; faktor.push({ nama: 'SERAPAN-TAKER', arah: 'BAWAH', bobot: Math.round(-k), ket: `taker beli ${(tSkew * 100).toFixed(0)}% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan` }); }
+    else faktor.push({ nama: 'SERAPAN-TAKER', arah: 'NETRAL', bobot: 0, ket: 'arus taker seimbang dalam 1 jam' });
+  }
+
+  // ---- F5 LIKUIDASI RIIL 24 JAM (bobot 10): arah panen yang sudah berjalan ----
+  // Gate contract_stats (ll/sl) + pendengar WS Binance per order (FAKTA).
+  // BUY = posisi SHORT likuidasi (bahan bakar naik); SELL = posisi LONG likuidasi.
+  let ll24 = s24.reduce((a, b) => a + (b.ll || 0), 0);
+  let sl24 = s24.reduce((a, b) => a + (b.sl || 0), 0);
+  let wsBuy = 0, wsSell = 0, wsN = 0;
+  try {
+    const isi = fs.readFileSync(path.join(DBR, 'likuidasi.jsonl'), 'utf8').trim();
+    if (isi) {
+      const batas = Date.now() - 86400000;
+      for (const l of isi.split('\n').slice(-600)) {
+        try {
+          const o = JSON.parse(l);
+          if (Date.parse(o.at) < batas) continue;
+          const usd = (Number(o.qty) || 0) * (Number(o.harga) || 0);
+          wsN++;
+          if (o.sisi === 'BUY') wsBuy += usd; else if (o.sisi === 'SELL') wsSell += usd;
+        } catch { /* baris rusak dibuang */ }
+      }
+    }
+  } catch { /* file belum ada = belum ada kejadian */ }
+  const liqShort24 = sl24 + wsBuy;
+  const liqLong24 = ll24 + wsSell;
+  strip.liqShort24Usd = Math.round(liqShort24);
+  strip.liqLong24Usd = Math.round(liqLong24);
+  strip.wsKejadian = wsN;
+  if (liqShort24 > liqLong24 * 1.5 && liqShort24 > 100) { F.atas += 10; faktor.push({ nama: 'PANEN-BERJALAN', arah: 'ATAS', bobot: 10, ket: `likuidasi short riil ${Math.round(liqShort24).toLocaleString('en')} USD vs long ${Math.round(liqLong24).toLocaleString('en')} USD dalam ${spanJam}j (WS Binance ${wsN} order) — mesin panen atas SEDANG HIDUP, arah diperpanjang untuk menyambungnya` }); }
+  else if (liqLong24 > liqShort24 * 1.5 && liqLong24 > 100) { F.bawah += 10; faktor.push({ nama: 'PANEN-BERJALAN', arah: 'BAWAH', bobot: 10, ket: `likuidasi long riil ${Math.round(liqLong24).toLocaleString('en')} USD vs short ${Math.round(liqShort24).toLocaleString('en')} USD dalam ${spanJam}j (WS Binance ${wsN} order) — mesin redah SEDANG HIDUP` }); }
+
+  // ---- F6 DOMPET SEROK + ARUS ON-CHAIN (bobot 12+8): persiapan hari serok ----
+  const serokUsd = (penunggu || []).reduce((a, b) => a + (b.netoMasukUsd || 0), 0);
+  const neto = onchain?.netoUsd;
+  if (serokUsd > 0) { F.atas += potong(serokUsd / 8000) * 12; faktor.push({ nama: 'DOMPET-SEROK', arah: 'ATAS', bobot: Math.round(potong(serokUsd / 8000) * 12), ket: `${penunggu.length} dompet menumpuk neto ${Math.round(serokUsd).toLocaleString('en')} USD & belum mencairkan — persiapan hari serok: pemegang sudah sadar lebih dulu` }); }
+  if (neto != null && neto > 2000) { F.atas += potong(neto / 15000) * 8; faktor.push({ nama: 'ARUS-ONCHAIN', arah: 'ATAS', bobot: Math.round(potong(neto / 15000) * 8), ket: `neto on-chain (di luar vesting & LP) +${Math.round(neto).toLocaleString('en')} USD — uang besar masuk lebih dulu dari narasi` }); }
+  else if (neto != null && neto < -2000) { F.bawah += potong(-neto / 15000) * 8; faktor.push({ nama: 'ARUS-ONCHAIN', arah: 'BAWAH', bobot: Math.round(potong(-neto / 15000) * 8), ket: `neto on-chain ${Math.round(neto).toLocaleString('en')} USD — uang besar keluar lebih dulu dari narasi` }); }
+
+  // ---- F7 MOMENTUM HARGA (bobot 5): arah yang diperpanjang terus diperpanjang ----
+  const mp24 = s24[0].mp && terakhir.mp ? ((terakhir.mp - s24[0].mp) / s24[0].mp) * 100 : null;
+  strip.mp24Pct = mp24 != null ? Number(mp24.toFixed(2)) : null;
+  if (mp24 != null && Math.abs(mp24) >= 6) {
+    const dom = mp24 > 0 ? 'atas' : 'bawah';
+    F[dom === 'atas' ? 'atas' : 'bawah'] += 5;
+    faktor.push({ nama: 'MOMENTUM', arah: dom.toUpperCase(), bobot: 5, ket: `harga ${mp24 >= 0 ? '+' : ''}${mp24.toFixed(1)}% dalam ${spanJam}j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis` });
+  }
+
+  // ---- BBM: berapa banyak amunisi leverage yang siap terkoyak ----
+  const oiKini = terakhir.oi;
+  const oiArr = s24.map((b) => b.oi).filter((x) => x != null);
+  let oiPos = 0.5;
+  if (oiKini != null && oiArr.length > 4) {
+    const oiMin = Math.min(...oiArr), oiMax = Math.max(...oiArr);
+    if (oiMax > oiMin) oiPos = Math.max(0, Math.min(1, (oiKini - oiMin) / (oiMax - oiMin)));
+  }
+  const fundMag = fk != null ? Math.min(1, Math.abs(fk) / 0.001) : 0;
+  const skewExt = Math.max(Math.abs((lsrA ?? 1) - 1) / 0.5, skewTop != null ? Math.abs(skewTop - 1) / 0.5 : 0, tSkew != null ? Math.abs(tSkew - 0.5) / 0.2 : 0);
+  const bbm = Math.round(Math.max(0, Math.min(1, 0.45 * oiPos + 0.25 * fundMag + 0.3 * Math.min(1, skewExt))) * 100);
+  strip.lsrAkun = lsrA; strip.lsrTaker = terakhir.lsrT ?? null;
+  strip.topLongSize = Math.round(topL); strip.topShortSize = Math.round(topS);
+  strip.spanJam = spanJam;
+  strip.oiPos24jPct = Math.round(oiPos * 100);
+
+  // ---- VONIS: arus = lawan sisi ramai ----
+  const arus = F.atas - F.bawah;
+  const totalW = F.atas + F.bawah;
+  let arah, teknik, narasi;
+  if (arus >= 10) {
+    arah = 'KE ATAS'; teknik = 'PANEN-SHORT';
+    narasi = 'SHORT YANG DIPASANG MEMANG DIKEHENDAKI TERLIQUIDASI — likuidasi short adalah mesin pendorong harga ke atas. Sisi pendek penuh (lihat faktor), maka arus dibawa KE ATAS untuk memanen mereka.';
+  } else if (arus <= -10) {
+    arah = 'KE BAWAH'; teknik = 'PANEN-LONG';
+    narasi = 'LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.';
+  } else {
+    arah = arus >= 0 ? 'CONDONG-ATAS' : 'CONDONG-BAWAH';
+    teknik = arus >= 0 ? 'PANEN-SHORT (persiapan)' : 'PANEN-LONG (persiapan)';
+    narasi = `sisi condong ${arus >= 0 ? 'atas' : 'bawah'} tapi BBM ${bbm}% — muatan belum penuh. JAWABAN TETAP ADA: condong ${arus >= 0 ? 'ATAS' : 'BAWAH'}; berpindah penuh begitu BBM >55 atau pemicu balik menyala.`;
+  }
+  const kepercayaan = Math.round(Math.min(93, (Math.min(1, Math.abs(arus) / 40) * 55) + bbm * 0.45));
+
+  // ---- jendela funding berikutnya: likuidasi terencana gedor di situ ----
+  // FAKTA kontrak: Gate AIOT_USDT funding tiap 4 jam (bukti fundingRiwayat, langkah 14400 dtk)
+  let jendelaFunding = null;
+  try {
+    const riw = harga.fundingRiwayat || [];
+    const langkah = riw.length >= 2 ? riw[riw.length - 1].t - riw[riw.length - 2].t : 14400;
+    if (langkah > 0) {
+      const tf = Math.ceil(Date.now() / 1000 / langkah) * langkah;
+      jendelaFunding = { at: new Date(tf * 1000).toISOString(), intervalJam: Math.round(langkah / 3600), dalamMenit: Math.max(0, Math.round((tf * 1000 - Date.now()) / 60000)) };
+    }
+  } catch { /* jendela tak boleh merusak vonis */ }
+
+  // ---- pemicu balik: apa yang membalikkan jawaban ini ----
+  const pemicuBalik = [];
+  pemicuBalik.push(`funding berbalik ${fk != null && fk < 0 ? 'positif melewati +0.03%' : 'negatif melewati −0.03%'} → teknik seketika berubah ${fk != null && fk < 0 ? 'ke PANEN-LONG' : 'ke PANEN-SHORT'}`);
+  if (lsrA != null) pemicuBalik.push(lsrA < 1 ? 'rasio akun menembus >1.5 (long ramai) → arah dibalik ke BAWAH' : 'rasio akun turun <0.7 (short ramai) → arah dibalik ke ATAS');
+  if (skewTop != null) pemicuBalik.push(skewTop > 1 ? `top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH` : 'top short menembus 1.25× top long → sisi penuh pindah ke bawah → waspadai dorongan ATAS');
+  pemicuBalik.push('dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama');
+  pemicuBalik.push('OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda');
+  if (jendelaFunding) pemicuBalik.push(`jendela funding berikutnya ${new Date(jendelaFunding.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB (+${jendelaFunding.dalamMenit} mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini`);
+
+  return {
+    arah, teknik, narasi,
+    kepercayaan, bbm,
+    tekananAtas: Math.round(F.atas), tekananBawah: Math.round(F.bawah),
+    totalBobot: Math.round(totalW),
+    faktor,
+    pemicuBalik,
+    jendelaFunding,
+    strip,
+    jenis: 'PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)',
+    at: new Date().toISOString(),
+  };
+}
+
+// ============================================================
 async function satuSiklus() {
   const sumber = {};
   let stats5 = [], stats1h = [], fut = null, tick = null, spot = null, bingx = null, fundingHist = [];
@@ -282,6 +471,15 @@ async function satuSiklus() {
   const verdict = utama ? utama.verdict : bakar.aktif ? 'CAMPURAN' : 'KECELAKAAN';
 
   const penunggu = penungguSerok(pausD, profilD, holdersD, mark);
+  const onchain = {
+    netoKoin: pausD?.neto?.koin ?? null,
+    netoUsd: pausD?.neto?.usd ?? null,
+    vestingKeluarUsd: pausD?.vesting?.keluarUsd ?? null,
+    kanalKet: pausD?.kanal?.ket ?? null,
+    jumlahDompet: pausD?.jumlahDompet ?? null,
+  };
+  // MESIN ARAH — jawaban pemilik: arus dibawa ke mana hari ini
+  const arus = mesinArah(stats5, harga, penunggu, onchain, kejadian, mark);
 
   const payload = {
     versi: 'radar-roso-v1',
@@ -294,15 +492,10 @@ async function satuSiklus() {
       kejadianUtama: utama,
       bakarBahan: bakar,
     },
+    arus,
     kejadian,
     penungguSerok: penunggu,
-    onchain: {
-      netoKoin: pausD?.neto?.koin ?? null,
-      netoUsd: pausD?.neto?.usd ?? null,
-      vestingKeluarUsd: pausD?.vesting?.keluarUsd ?? null,
-      kanalKet: pausD?.kanal?.ket ?? null,
-      jumlahDompet: pausD?.jumlahDompet ?? null,
-    },
+    onchain,
     deret: {
       h1: stats1h.slice(-48).map((b) => ({ t: b.t, oi: b.oi, liq: Math.round((b.ll || 0) + (b.sl || 0)), mp: b.mp })),
       m5: stats5.slice(-48).map((b) => ({ t: b.t, oi: b.oi, liq: Math.round((b.ll || 0) + (b.sl || 0)), mp: b.mp })),
@@ -318,9 +511,31 @@ async function satuSiklus() {
   };
   fs.writeFileSync(path.join(DBR, 'radar.json'), JSON.stringify(payload, null, 1));
 
-  const ringkas = `${verdict} skor=${skorAgenda} bakarBahan=${bakar.aktif ? 'AKTIF' : 'tidak'} kejadian24j=${e24.length} serok=${penunggu.length} oiUsd=${harga.oiUsd ?? '?'} mp=${mark ?? '?'}`;
-  jlog(bakar.aktif || verdict === 'AGENDA' ? 'RADAR-ROSO-ALARM' : 'RADAR-ROSO', ringkas);
+  const ringkas = `${verdict} skor=${skorAgenda} bakarBahan=${bakar.aktif ? 'AKTIF' : 'tidak'} kejadian24j=${e24.length} serok=${penunggu.length} oiUsd=${harga.oiUsd ?? '?'} mp=${mark ?? '?'} | ARUS=${arus.arah} teknik=${arus.teknik ?? '?'} kepercayaan=${arus.kepercayaan}% bbm=${arus.bbm}% (A${arus.tekananAtas}/B${arus.tekananBawah})`;
+  jlog(bakar.aktif || verdict === 'AGENDA' || arus.kepercayaan >= 60 ? 'RADAR-ROSO-ALARM' : 'RADAR-ROSO', ringkas);
   console.log(ringkas);
+}
+
+// ---- anti dobel licik: pindai /proc, siapa pun yang berjalan duluan yang pegang ----
+// File pid kecolongan balapan lahir (dua organ lahir dalam detik sama = dobel
+// yang saling menimpa radar.json). Pindai /proc/*\/cmdline: kalau ada proses
+// node lain dengan script ini, yang lahir kedua pamit sendiri. Setiap siklus
+// pid file dicek: kalau digantikan proses lain, keluar — tidak pernah dobel.
+function prosesLainScriptSama() {
+  const nm = 'radar-roso.mjs';
+  const lain = [];
+  try {
+    for (const d of fs.readdirSync('/proc')) {
+      if (!/^\d+$/.test(d)) continue;
+      const pid = Number(d);
+      if (pid === process.pid) continue;
+      try {
+        const cmd = fs.readFileSync(`/proc/${d}/cmdline`, 'utf8');
+        if (cmd.includes(nm)) lain.push(pid);
+      } catch { /* proses sudah hilang */ }
+    }
+  } catch { /* /proc tak terbaca — jatuh ke penjaga pid file saja */ }
+  return lain;
 }
 
 async function utama() {
@@ -333,12 +548,20 @@ async function utama() {
     if (Number.isFinite(lama) && lama > 0 && lama !== process.pid) {
       try { process.kill(lama, 0); return; } catch { /* pid lama sudah mati — lanjut */ }
     }
+    const lain = prosesLainScriptSama();
+    if (lain.length > 0) { jlog('TOLAK-LAHIR', `proses lain ${lain.join(',')} sudah memegang radar-roso.mjs — keluar agar tak dobel`); return; }
     fs.writeFileSync(p, String(process.pid));
   } catch { /* pid tak boleh menggagalkan radar */ }
-  jlog('LAHIR', 'radar roso menyala — pengendus niat likuidasi (FAKE LIQUIDATION AGENDA, perintah pemilik 2026-12-01)');
+  jlog('LAHIR', 'radar roso menyala — pengendus niat likuidasi + MESIN ARAH (FAKE LIQUIDATION AGENDA, perintah pemilik 2026-12-01)');
   while (true) {
-    try { await satuSiklus(); }
-    catch (e) { jlog('GAGAL', String(e.message || e).slice(0, 200)); }
+    try {
+      try {
+        const p = path.join(DBR, 'pid');
+        const kini = parseInt(fs.readFileSync(p, 'utf8').trim(), 10);
+        if (kini !== process.pid) { jlog('MATI-SOPAN', `pid file digantikan proses ${kini} — keluar, tidak pernah dobel`); process.exit(0); }
+      } catch { /* pid file hilang = tulis lagi */ fs.writeFileSync(path.join(DBR, 'pid'), String(process.pid)); }
+      await satuSiklus();
+    } catch (e) { jlog('GAGAL', String(e.message || e).slice(0, 200)); }
     await new Promise((r) => setTimeout(r, SIKLUS));
   }
 }

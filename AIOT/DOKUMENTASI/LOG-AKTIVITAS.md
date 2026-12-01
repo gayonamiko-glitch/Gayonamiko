@@ -79,3 +79,4 @@
 - 2026-12-01T13:43:09+00:00 — AUTOMATA REPAIR: wasiat abadi anti-deprecation + automata-repair + pemanas-rute + nadi-mini + tahan-sinyal (layar tak pernah kosong) — ujian pemilik 2026-12-01
 - 2026-12-01T16:15:22+00:00 — Denyut otonom: karya baru disinkronkan ke lahan (otomatis, tanpa aba-aba)
 - 2026-12-01T16:17:55+00:00 — RADAR ROSO: tab pengendus niat likuidasi — formula FAKE LIQUIDATION AGENDA (skor ALP, pipeline MENYIAPKAN/MEREDAH/MENARIK-PEMUAT/SEROK/SELESAI), pendengar WS likuidasi langsung, dompet penunggu serok, 17 organ diawasi
+- 2026-12-01T17:12:45+00:00 — RADAR ROSO: MESIN ARAH kepastian arah — formula arus=lawan sisi ramai (funding/LSR/top-trader/taker/likuidasi riil/serok/onchain/momentum) + BBM + jendela funding + pemicu balik; anti-dobel /proc; UI kartu jawaban di puncak tab
