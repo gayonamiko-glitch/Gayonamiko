@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T09:20:01.564Z",
+ "at": "2026-12-01T11:05:00.768Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "ABU-ABU — DATA KURANG",
@@ -8,16 +8,16 @@
  "fase": "SUNYI",
  "hidup": false,
  "umurJam": 0,
- "lompatanPct": 2.76,
- "rokJam": -2.39,
+ "lompatanPct": 0.08,
+ "rokJam": -9.49,
  "analog": null,
  "bukti": [
-  "lompatan +2.76% dari dasar 0.0812400 dalam 0 jam",
-  "ROC 6j -2.39% · kaki percepatan 1 · puncak tinggi beruntun 0",
-  "volume tidak mengembang",
-  "pelacak: 262 kejadian parabolik riwayat (median +7.84%, p90 +21.16%, median umur 25 jam)",
-  "konteks kini: perubahan 24j -5.29% (dibaca tanpa filter ketakutan)"
+  "lompatan +0.08% dari dasar 0.0761600 dalam 0 jam",
+  "ROC 6j -9.49% · kaki percepatan 1 · puncak tinggi beruntun 0",
+  "volume MENGEMBANG (median 6j ≥ 1.3× median 24j)",
+  "pelacak: 263 kejadian parabolik riwayat (median +7.78%, p90 +21.16%, median umur 25 jam)",
+  "konteks kini: perubahan 24j -12.72% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [],
- "kedaluwarsa": "2026-12-01T09:30:01.564Z"
+ "kedaluwarsa": "2026-12-01T11:15:00.768Z"
 }

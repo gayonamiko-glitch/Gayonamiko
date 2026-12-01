@@ -60,6 +60,16 @@ nyalakan "wallstreet-sensor.sh" "db/aiot/wallstreet/pid" "db/aiot/wallstreet/.lo
 # rebound, rencana hari ini + D+1..D+3 + perintah tempur. "kita ikut masuk
 # ambil untung bukan ambil tembak-tembakan — itulah fungsi wallstreet"
 nyalakan "wallstreet-tempur.sh" "db/aiot/wallstreet/tempur.pid" "db/aiot/wallstreet/tempur.lock" "organ rencana tempur wallstreet"
+# organ wallstreet-paus (perintah pemilik 2026-12-01 via template yuyanaka):
+# PAUS LANGSUNG — radar on-chain eth_getLogs BSC: neto di luar vesting & LP,
+# bruto masuk/keluar, "neto kecil + bruto besar = rotasi antar dompet, bukan
+# ketenangan", kejadian MASUK/KELUAR per dompet, bukti interval blok terukur
+nyalakan "wallstreet-paus.sh" "db/aiot/wallstreet/paus.pid" "db/aiot/wallstreet/.paus-lock" "radar paus on-chain wallstreet"
+# organ wallstreet-kejutan (perintah pemilik 2026-12-01 via template):
+# OPERASI HARI INI — peta harga dari bukti (dinding live + persentil
+# DUMP&PUMP), zona akumulasi/lepas, waktu subur, EV 3 strategi diuji pada
+# kejutan nyata, ekspektasi per $1.000 — angka, bukan motivasi
+nyalakan "wallstreet-kejutan.sh" "db/aiot/wallstreet/kejutan.pid" "db/aiot/wallstreet/.kejutan-lock" "mesin kejutan operasi wallstreet"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -76,6 +86,8 @@ cek "db/aiot/dompet-hold/pid-pendalaman" x x "pendalaman-dompet-hold"
 cek "db/aiot/dompet-hold/pid-usia" x x "usia-rantai-dompet-hold"
 cek "db/aiot/wallstreet/pid" x x "sensor-wallstreet"
 cek "db/aiot/wallstreet/tempur.pid" x x "tempur-wallstreet"
+cek "db/aiot/wallstreet/paus.pid" x x "paus-onchain-wallstreet"
+cek "db/aiot/wallstreet/kejutan.pid" x x "kejutan-operasi-wallstreet"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do

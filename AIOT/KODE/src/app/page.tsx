@@ -25,6 +25,7 @@ import type { PayloadDompetHold } from '@/lib/aiot/dompet-hold';
 import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
 import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
 import type { PayloadTempur } from '@/lib/aiot/wallstreet-tempur';
+import type { PayloadOperasi } from '@/lib/aiot/wallstreet-kejutan';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -6929,6 +6930,267 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
 }
 
 // ============================================================
+// OPERASI WALLSTREET (v1 · perintah pemilik 2026-12-01 via template
+// yuyanaka: "Ada yang kurang di wallstreet kita harusnya ada ini"):
+//   1 PAUS LANGSUNG — radar on-chain eth_getLogs BSC: neto (di luar
+//     vesting), bruto masuk/keluar, "neto kecil + bruto besar =
+//     rotasi antar dompet, bukan ketenangan", kejadian MASUK/KELUAR
+//     per dompet, bukti interval blok terukur.
+//   2 OPERASI HARI INI — status SIAGA/AKUMULASI/LEPAS, peta harga
+//     dari bukti (dinding ASK/BID live, zona lepas/akumulasi
+//     persentil DUMP&PUMP terukur, lantai 20 hari), aksi hari ini
+//     angka bukan motivasi (bid band, amunisi, jam subur, jeda
+//     median), ENTRY/STOP/T1/T2/TRIGGER/PEMBATALAN.
+//   3 zona bukti: biaya beli sisi pintar + hitungan akumulator
+//     on-chain; zona lepas = tiket exit liquidity.
+//   4 EKSPEKTASI empiris: peluang/hari × median swing × tangkap
+//     (ASUMSI) − biaya round-trip → per $1.000 + lose streak.
+//   5 EV EMPIRIS 3 strategi diuji pada kejutan nyata (nol tembakan):
+//     siklus penuh / pungut panik / diam saja (kontrol).
+// Organ: scripts/wallstreet-paus.mjs + wallstreet-kejutan.mjs
+// (eth_getLogs BSC + candle Gate.io, siklus 10 menit, dijaga
+// watchdog PA_*/KE_* + kebangkitan-total). Lib hanya membaca.
+// ============================================================
+function OperasiWallstreet() {
+  const [op, setOp] = useState<PayloadOperasi | null>(null);
+  const muatOp = useCallback(async () => {
+    try { const r = await fetch('/api/aiot/wallstreet/operasi', { cache: 'no-store' }); setOp(await r.json()); } catch {}
+  }, []);
+  useEffect(() => { void muatOp(); const s = setInterval(() => { void muatOp(); }, 60_000); return () => clearInterval(s); }, [muatOp]);
+
+  if (!op || (!op.kejutan && !op.paus)) {
+    return (
+      <Kartu className="border-amber-400/40">
+        <JudulKecil warna="text-amber-300">operasi wall street — organ paus/kejutan belum melapor</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-400">
+          organ wallstreet-paus (eth_getLogs BSC) + wallstreet-kejutan (candle Gate.io) belum menulis data — watchdog PA_*/KE_* menjaganya; nol angka dikarang, menunggu rantai &amp; candle nyata.
+        </p>
+      </Kartu>
+    );
+  }
+  const k = op.kejutan; const p = op.paus;
+  const fmtH = (v: number | null | undefined) => (v != null ? `$${v.toPrecision(4)}` : '—');
+  const fmtUsd2 = (v: number | null) => (v == null ? '—' : Math.abs(v) >= 1000 ? `$${(v / 1000).toFixed(1)}K` : `$${v.toFixed(0)}`);
+  const fmtJt = (v: number) => (Math.abs(v) >= 1e6 ? `${(v / 1e6).toFixed(2)}jt` : `${(v / 1e3).toFixed(1)}rb`);
+  const pendek = (a: string) => (a && a.length >= 12 ? `${a.slice(0, 10)}…${a.slice(-4)}` : a);
+  const statusCls = k?.aksiHariIni.status === 'AKUMULASI' ? 'text-emerald-300 bg-emerald-400/10 border-emerald-400/30'
+    : k?.aksiHariIni.status === 'LEPAS' ? 'text-rose-300 bg-rose-400/10 border-rose-400/30'
+    : 'text-amber-300 bg-amber-400/10 border-amber-400/30';
+  const netoCls = p ? (p.neto.koin >= 0 ? 'text-emerald-300' : 'text-rose-300') : 'text-neutral-300';
+  const evCls = (v: number | null) => (v == null ? 'text-neutral-400' : v >= 0 ? 'text-emerald-300' : 'text-rose-300');
+
+  return (
+    <div className="space-y-4">
+      {/* ===== 1. PAUS LANGSUNG — radar on-chain (eth_getLogs BSC) ===== */}
+      {p && (
+        <Kartu className="border-violet-400/50 bg-gradient-to-br from-violet-500/5 to-transparent">
+          <div className="flex flex-wrap items-center gap-2">
+            <JudulKecil warna="text-violet-300">paus langsung — radar {p.jumlahDompet} dompet terpasang ke rantai BSC ({p.rentang.jam} jam)</JudulKecil>
+            <Badge tone="ungu">eth_getLogs · blok {p.rentang.blokDari.toLocaleString('en-US')}→{p.rentang.blokSampai.toLocaleString('en-US')}</Badge>
+            <span className={`rounded-full border px-2 py-0.5 text-[10px] ${p.basi ? 'text-rose-300 border-rose-400/30' : 'text-neutral-400 border-white/15'}`}>
+              organ {p.basi ? 'BASI' : `hidup ${p.umurMenit ?? '—'} mnt`}
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-4">
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2">
+              <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">neto (di luar vesting)</p>
+              <p className={`font-mono text-[15px] font-bold ${netoCls}`}>
+                {p.neto.koin >= 0 ? '+' : ''}{fmtJt(p.neto.koin)} <span className="text-[11px]">({fmtUsd2(p.neto.usd)})</span>
+              </p>
+            </div>
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2">
+              <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">bruto masuk / keluar</p>
+              <p className="font-mono text-[15px] font-bold text-neutral-100">
+                {fmtJt(p.bruto.masukKoin)} / {fmtJt(p.bruto.keluarKoin)} <span className="text-[11px] text-neutral-400">({fmtUsd2(p.bruto.masukUsd)} / {fmtUsd2(p.bruto.keluarUsd)})</span>
+              </p>
+            </div>
+            <div className="rounded-lg border border-amber-400/25 bg-amber-400/5 p-2">
+              <p className="text-[9.5px] uppercase tracking-wide text-amber-300/80">vesting terjadwal keluar</p>
+              <p className="font-mono text-[15px] font-bold text-amber-200">{fmtJt(p.vesting.keluarKoin)} <span className="text-[11px]">({fmtUsd2(p.vesting.keluarUsd)})</span></p>
+              <p className="mt-0.5 text-[9px] leading-snug text-neutral-400">beda aliran — jangan disamakan distribusi</p>
+            </div>
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2">
+              <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">kejadian (paus/vesting/dex)</p>
+              <p className="font-mono text-[15px] font-bold text-neutral-100">{p.kanal.paus} / {p.kanal.vesting} / {p.kanal.dex}</p>
+              <p className="mt-0.5 text-[9px] text-neutral-400">{p.kejadianPaus} kejadian paus murni · {p.bukti.kejadianTransferRantai} transfer rantai</p>
+            </div>
+          </div>
+          <div className={`mt-2 rounded-lg border p-2.5 ${p.rotasi.ya ? 'border-violet-400/40 bg-violet-500/10' : 'border-white/10 bg-black/20'}`}>
+            <p className="text-[11.5px] leading-snug text-neutral-200"><b className="text-violet-300">{p.rotasi.ya ? 'rotasi antar dompet:' : 'baca aliran:'}</b> {p.rotasi.ket}</p>
+            <p className="mt-1 text-[10px] text-neutral-500">{p.kanal.ket}</p>
+          </div>
+          {p.eventList.length > 0 && (
+            <div className="mt-2 grid gap-1 md:grid-cols-2">
+              {p.eventList.slice(0, 6).map((e, i) => (
+                <div key={i} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-2 py-1.5">
+                  <span className={`rounded px-1 py-0.5 font-mono text-[9px] font-bold ${e.arah === 'MASUK' ? 'bg-emerald-400/20 text-emerald-200' : 'bg-rose-400/20 text-rose-200'}`}>{e.arah}</span>
+                  <span className={`rounded px-1 py-0.5 font-mono text-[8.5px] ${e.kanal === 'PAUS' ? 'bg-violet-400/20 text-violet-200' : e.kanal === 'VESTING' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-400'}`}>{e.kanal}</span>
+                  <span className="font-mono text-[10.5px] text-neutral-200">{fmtJt(e.koin)} koin <span className="text-neutral-400">· {fmtUsd2(e.usd)}</span></span>
+                  <span className="ml-auto font-mono text-[9.5px] text-neutral-400">{pendek(e.dompet)} ← {pendek(e.lawan)} · {e.jam} UTC</span>
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="mt-2 text-[10px] text-neutral-500">eth_getLogs rantai BSC: {p.bukti.kejadianTransferRantai} kejadian transfer {p.jumlahDompet} dompet, jendela {p.rentang.jam} jam ({p.rentang.chunk} chunk ok, {p.rentang.chunkGagal} gagal; interval blok terukur {p.bukti.intervalBlokDet}s — BUKTI rantai publicnode) · harga Gate ${p.hargaGate?.toPrecision(4) ?? '—'}</p>
+        </Kartu>
+      )}
+
+      {/* ===== 2. OPERASI HARI INI — angka, bukan motivasi ===== */}
+      {k && (
+        <Kartu className="border-amber-400/60 bg-gradient-to-br from-amber-400/5 to-transparent">
+          <div className="flex flex-wrap items-center gap-2">
+            <JudulKecil warna="text-amber-300">operasi hari ini — jawaban "hari ini kita lakukan apa": perintah EMPIRIS bukan tembakan asal — kita ikut mainkan pasar dan ambil untungnya</JudulKecil>
+            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-black ${statusCls}`}>{k.aksiHariIni.status}</span>
+            <Badge tone="amber">{k.kejutan.n} kejutan/{k.kejutan.jendelaHari} hari · ambang {k.ambangKejutanPct}% vol ≥2×</Badge>
+            <span className={`rounded-full border px-2 py-0.5 text-[10px] ${k.basi ? 'text-rose-300 border-rose-400/30' : 'text-neutral-400 border-white/15'}`}>
+              organ {k.basi ? 'BASI' : `hidup ${k.umurMenit ?? '—'} mnt`}
+            </span>
+          </div>
+          <p className="mt-1.5 text-[11.5px] leading-snug text-neutral-300">{k.aksiHariIni.ket}</p>
+          <p className="mt-1 rounded-lg border border-amber-400/25 bg-amber-400/5 p-2 text-[11.5px] italic leading-snug text-amber-200/90">"{k.aksiHariIni.kutipan}"</p>
+
+          {/* peta harga dari bukti */}
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400/80">peta harga dari bukti — dari puncak ke lantai</p>
+              <table className="mt-1.5 w-full border-collapse text-[11px]">
+                <tbody>
+                  {[
+                    { l: 'dinding ASK terbesar (live)', v: fmtH(k.peta.dindingAsk?.harga), s: `${fmtUsd2(k.peta.dindingAsk?.usd ?? null)}`, cls: 'text-rose-200' },
+                    { l: 'zona lepas · p50', v: fmtH(k.peta.zonaLepas?.atas), s: `${k.zonaBukti.lepas?.nPuncak ?? 0} puncak terukur`, cls: 'text-rose-200' },
+                    { l: 'zona lepas · p25', v: fmtH(k.peta.zonaLepas?.bawah), s: 'di situ distribusi mulai', cls: 'text-rose-200' },
+                    { l: 'HARGA KINI', v: fmtH(k.peta.hargaKini), s: 'kita di sini', cls: 'text-amber-300 font-black' },
+                    { l: 'dinding BID terbesar (live)', v: fmtH(k.peta.dindingBid?.harga), s: `${fmtUsd2(k.peta.dindingBid?.usd ?? null)}`, cls: 'text-emerald-200' },
+                    { l: 'zona akumulasi · p50', v: fmtH(k.peta.zonaAkum?.atas), s: `${k.zonaBukti.akumulasi?.nDasar ?? 0} dasar terukur`, cls: 'text-emerald-200' },
+                    { l: 'zona akumulasi · p25', v: fmtH(k.peta.zonaAkum?.bawah), s: 'etalase diskon panik', cls: 'text-emerald-200' },
+                    { l: 'lantai 20 hari', v: fmtH(k.peta.lantai20), s: 'terendah candle', cls: 'text-neutral-200' },
+                  ].map((r, i) => (
+                    <tr key={i} className={r.l.startsWith('HARGA') ? 'bg-amber-400/10' : ''}>
+                      <td className="border-b border-white/5 py-1 pl-1 text-neutral-300">{r.l}</td>
+                      <td className={`border-b border-white/5 py-1 text-right font-mono ${r.cls}`}>{r.v ?? '—'}</td>
+                      <td className="border-b border-white/5 py-1 pl-2 text-right text-[9.5px] text-neutral-500">{r.s}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">{k.peta.ket}</p>
+            </div>
+
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-amber-400/80">aksi hari ini — angka, bukan motivasi</p>
+              <ol className="mt-1.5 space-y-1 text-[11px] leading-snug text-neutral-200">
+                {k.aksiHariIni.langkah.map((s, i) => <li key={i} className="flex gap-1.5"><span className="font-mono font-bold text-amber-400">{i + 1}.</span><span>{s}</span></li>)}
+              </ol>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {[
+                  { l: 'ENTRY', v: k.aksiHariIni.entry, cls: 'border-emerald-400/40 text-emerald-200' },
+                  { l: 'STOP', v: k.aksiHariIni.stop, cls: 'border-rose-400/40 text-rose-200' },
+                  { l: 'TARGET 1', v: k.aksiHariIni.target1, cls: 'border-amber-400/40 text-amber-200' },
+                  { l: 'TARGET 2', v: k.aksiHariIni.target2, cls: 'border-amber-400/40 text-amber-200' },
+                ].map((x, i) => (
+                  <div key={i} className={`rounded-lg border bg-black/30 p-1.5 ${x.cls}`}>
+                    <p className="text-[9px] font-bold tracking-wide">{x.l}</p>
+                    <p className="font-mono text-[10.5px] leading-snug">{x.v ?? '—'}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-1.5 space-y-1">
+                <p className="rounded-lg border border-emerald-400/30 bg-emerald-400/5 p-1.5 text-[10.5px] leading-snug text-neutral-200"><b className="text-emerald-300">TRIGGER JALAN</b> · {k.aksiHariIni.trigger}</p>
+                <p className="rounded-lg border border-rose-400/30 bg-rose-400/5 p-1.5 text-[10.5px] leading-snug text-neutral-200"><b className="text-rose-300">PEMBATALAN</b> · {k.aksiHariIni.pembatalan}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* zona bukti */}
+          <div className="mt-3 grid gap-2 md:grid-cols-2">
+            {k.zonaBukti.akumulasi && (
+              <div className="rounded-xl border border-emerald-400/35 bg-emerald-400/5 p-2.5">
+                <p className="text-[11px] font-black text-emerald-300">zona akumulasi — dasar-dasar DUMP terdahulu (p25–p50)</p>
+                <p className="mt-0.5 font-mono text-[14px] font-bold text-emerald-200">{k.zonaBukti.akumulasi.band}</p>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-300">{k.zonaBukti.akumulasi.ket} <b className="text-emerald-300">BUKTI</b></p>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-200"><b className="text-emerald-300">biaya beli sisi pintar:</b> ${k.zonaBukti.akumulasi.hargaPintar.toPrecision(4)} median terukur ({k.zonaBukti.akumulasi.akumulator}) — kita tidak beli jauh di atas mereka <b className="text-emerald-300">BUKTI</b></p>
+              </div>
+            )}
+            {k.zonaBukti.lepas && (
+              <div className="rounded-xl border border-rose-400/35 bg-rose-400/5 p-2.5">
+                <p className="text-[11px] font-black text-rose-300">zona lepas — puncak-puncak PUMP terdahulu di atas harga kini</p>
+                <p className="mt-0.5 font-mono text-[14px] font-bold text-rose-200">{k.zonaBukti.lepas.band}</p>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-300">{k.zonaBukti.lepas.ket} <b className="text-rose-300">BUKTI</b></p>
+              </div>
+            )}
+          </div>
+        </Kartu>
+      )}
+
+      {/* ===== 3. EKSPEKTASI + EV EMPIRIS ===== */}
+      {k && k.ekspektasi.peluangPerHari != null && (
+        <Kartu className="border-white/15">
+          <div className="flex flex-wrap items-center gap-2">
+            <JudulKecil warna="text-neutral-100">ekspektasi &amp; EV empiris — matematika untung, bukan mimpi</JudulKecil>
+            <Badge tone="netral">nol tembakan — diuji pada kejutan nyata</Badge>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-5">
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2"><p className="text-[9.5px] text-neutral-400">peluang / hari (empiris)</p><p className="font-mono text-[16px] font-bold text-neutral-100">{k.ekspektasi.peluangPerHari}×</p></div>
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2"><p className="text-[9.5px] text-neutral-400">median swing kejutan</p><p className="font-mono text-[16px] font-bold text-neutral-100">{k.ekspektasi.medianSwingPct}%</p></div>
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2"><p className="text-[9.5px] text-neutral-400">neto per peluang (tangkap {k.ekspektasi.tangkapPct}% − biaya)</p><p className="font-mono text-[16px] font-bold text-emerald-300">+{k.ekspektasi.netoPerPeluangPct}%</p></div>
+            <div className="rounded-lg border border-white/15 bg-black/20 p-2"><p className="text-[9.5px] text-neutral-400">ekspektasi / hari</p><p className="font-mono text-[16px] font-bold text-emerald-300">+{k.ekspektasi.ekspektasiPerHariPct}%</p></div>
+            <div className="rounded-lg border border-amber-400/30 bg-amber-400/5 p-2"><p className="text-[9.5px] text-amber-300/80">per $1.000 modal</p><p className="font-mono text-[16px] font-bold text-amber-300">${k.ekspektasi.per1000Usd}</p></div>
+          </div>
+          <p className="mt-2 text-[10.5px] leading-snug text-neutral-300">{k.ekspektasi.formula}</p>
+          <p className="mt-1 text-[10.5px] font-semibold leading-snug text-amber-200">{k.ekspektasi.loseStreak}</p>
+
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-[11px]">
+              <thead>
+                <tr className="text-left text-neutral-400">
+                  <th className="border-b border-white/10 py-1 pr-2">strategi</th>
+                  <th className="border-b border-white/10 py-1 pr-2">kasus</th>
+                  <th className="border-b border-white/10 py-1 pr-2">win</th>
+                  <th className="border-b border-white/10 py-1 pr-2">median untung</th>
+                  <th className="border-b border-white/10 py-1 pr-2">median rugi</th>
+                  <th className="border-b border-white/10 py-1 pr-2">EV/siklus</th>
+                  <th className="border-b border-white/10 py-1">catatan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="border-b border-white/5 py-1.5 pr-2 text-neutral-100">siklus penuh — beli dasar dump, jual puncak pump berikutnya (≤72 jam)</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">{k.ev.siklus.kasus}</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">{k.ev.siklus.winPct}%</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-emerald-300">+{k.ev.siklus.medianUntungPct ?? '—'}%</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-rose-300">{k.ev.siklus.medianRugiPct ?? '—'}%</td>
+                  <td className={`border-b border-white/5 py-1.5 pr-2 font-mono font-bold ${evCls(k.ev.siklus.evPct)}`}>{k.ev.siklus.evPct != null && k.ev.siklus.evPct >= 0 ? '+' : ''}{k.ev.siklus.evPct ?? '—'}%</td>
+                  <td className="border-b border-white/5 py-1.5 text-[10px] leading-snug text-neutral-400">{k.ev.siklus.catatan}</td>
+                </tr>
+                <tr>
+                  <td className="border-b border-white/5 py-1.5 pr-2 text-neutral-100">pungut panik — beli dasar dump, lepas di pantulan 24 jam</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">{k.ev.pungut.kasus}</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">{k.ev.pungut.winPct}%</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-emerald-300">+{k.ev.pungut.medianUntungPct ?? '—'}%</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-rose-300">{k.ev.pungut.medianRugiPct ?? '—'}%</td>
+                  <td className={`border-b border-white/5 py-1.5 pr-2 font-mono font-bold ${evCls(k.ev.pungut.evPct)}`}>{k.ev.pungut.evPct != null && k.ev.pungut.evPct >= 0 ? '+' : ''}{k.ev.pungut.evPct ?? '—'}%</td>
+                  <td className="border-b border-white/5 py-1.5 text-[10px] leading-snug text-neutral-400">{k.ev.pungut.catatan} {k.ev.ket}</td>
+                </tr>
+                <tr>
+                  <td className="border-b border-white/5 py-1.5 pr-2 text-neutral-100">diam saja — pegang lewat pump seperti ritel</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">{k.ev.diam.kasus}</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono">—</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-neutral-400">—</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-neutral-400">—</td>
+                  <td className="border-b border-white/5 py-1.5 pr-2 font-mono text-neutral-500">—</td>
+                  <td className="border-b border-white/5 py-1.5 text-[10px] leading-snug text-neutral-400">{k.ev.diam.catatan} median {k.ev.diam.medianUbahPct ?? '—'}% / 72 jam.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">tangkap {k.ekspektasi.tangkapPct}% = ASUMSI (separuh median swing — kita bukan bot colocated); biaya {k.ekspektasi.biayaRTPct}% round-trip = FAKTA fee taker + spread buku live; EV = median untung × P(win) + median rugi × P(loss), diuji pada pasangan dump→pump nyata.</p>
+        </Kartu>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
 // TEMPUR KARTU (v4 · perintah pemilik 2026-12-01): wallstreet
 // tidak boleh hanya kasih info — harus bilang HARUS GIMANA:
 // hari ini lakukan apa, harga segitu ditampakan naik, akumulasi
@@ -7212,6 +7474,8 @@ function TabWallstreet() {
 
   return (
     <div className="space-y-4">
+      {/* ===== OPERASI HARI INI + PAUS LANGSUNG (template pemilik 2026-12-01: eth_getLogs, peta harga bukti, EV 3 strategi, ekspektasi per $1.000) ===== */}
+      <OperasiWallstreet />
       {/* ===== v4: RENCANA TEMPUR — hari ini lakukan apa, manfaatkan di hari mendatang (empiris, bukan tembakan asal) ===== */}
       <TempurKartu tempur={data.tempur} />
       {/* ===== kepala: hukum paling telanjang — negative-sum ===== */}

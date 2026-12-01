@@ -27,6 +27,8 @@ DHD_PIDF="$ROOT/db/aiot/dompet-hold/pid-pendalaman"
 DHU_PIDF="$ROOT/db/aiot/dompet-hold/pid-usia"
 WS_PIDF="$ROOT/db/aiot/wallstreet/pid"
 TP_PIDF="$ROOT/db/aiot/wallstreet/tempur.pid"
+PA_PIDF="$ROOT/db/aiot/wallstreet/paus.pid"
+KE_PIDF="$ROOT/db/aiot/wallstreet/kejutan.pid"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -259,6 +261,52 @@ tp_nyalakan() {
   jlog "TP-GAGAL" "organ tempur wallstreet tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+pa_alive() {
+  [ -f "$PA_PIDF" ] || return 1
+  local p; p="$(cat "$PA_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # radar paus beku >30 menit walau pid hidup = zombie (siklus normal 10 mnt)
+  if [ -f "$ROOT/db/aiot/wallstreet/paus.json" ]; then
+    zombie_bunuh "$PA_PIDF" "$ROOT/db/aiot/wallstreet/.paus-lock" 1800 "$ROOT/db/aiot/wallstreet/paus.json" && return 0
+    return 1
+  fi
+  return 0
+}
+pa_nyalakan() {
+  # organ wallstreet-paus (perintah pemilik 2026-12-01 via template): PAUS
+  # LANGSUNG — radar on-chain eth_getLogs: neto di luar vesting, bruto
+  # masuk/keluar, "neto kecil + bruto besar = rotasi antar dompet"
+  jlog "PA" "radar paus on-chain mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/wallstreet/.paus-lock" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/wallstreet-paus.sh >/dev/null 2>&1 & )
+  sleep 2
+  pa_alive && { jlog "PA-PULIH" "radar paus on-chain hidup kembali"; return 0; }
+  jlog "PA-GAGAL" "radar paus on-chain tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
+ke_alive() {
+  [ -f "$KE_PIDF" ] || return 1
+  local p; p="$(cat "$KE_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # mesin kejutan beku >30 menit walau pid hidup = zombie (siklus normal 10 mnt)
+  if [ -f "$ROOT/db/aiot/wallstreet/kejutan.json" ]; then
+    zombie_bunuh "$KE_PIDF" "$ROOT/db/aiot/wallstreet/.kejutan-lock" 1800 "$ROOT/db/aiot/wallstreet/kejutan.json" && return 0
+    return 1
+  fi
+  return 0
+}
+ke_nyalakan() {
+  # organ wallstreet-kejutan (perintah pemilik 2026-12-01 via template):
+  # OPERASI HARI INI — peta harga bukti, zona akumulasi/lepas, waktu
+  # subur, EV 3 strategi, ekspektasi per $1.000 — angka bukan motivasi
+  jlog "KE" "mesin kejutan mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/wallstreet/.kejutan-lock" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/wallstreet-kejutan.sh >/dev/null 2>&1 & )
+  sleep 2
+  ke_alive && { jlog "KE-PULIH" "mesin kejutan hidup kembali"; return 0; }
+  jlog "KE-GAGAL" "mesin kejutan tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -347,6 +395,8 @@ while true; do
     dhu_alive || dhu_nyalakan     # usia rantai (getLogs): dari-kapan + VWAP beli wajib hidup — transparansi perintah pemilik 2026-12-01
     ws_alive || ws_nyalakan       # sensor wallstreet: derivatif/buku/tape/berita/makro wajib hidup — perintah pemilik 2026-12-01
     tp_alive || tp_nyalakan       # organ tempur wallstreet: rencana main empiris (ritme/zona/backtest/rencana) wajib hidup — perintah pemilik 2026-12-01
+    pa_alive || pa_nyalakan       # radar paus on-chain (eth_getLogs: neto/bruto/rotasi antar dompet) wajib hidup — template pemilik 2026-12-01
+    ke_alive || ke_nyalakan       # mesin kejutan (peta harga bukti/EV 3 strategi/ekspektasi per $1.000) wajib hidup — template pemilik 2026-12-01
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
