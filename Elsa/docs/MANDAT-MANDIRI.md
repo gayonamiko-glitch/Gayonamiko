@@ -1149,3 +1149,62 @@ dari aksi, bukan harga:
    Organ murni radar-roso.ts (tanpa fetch, bahan diinjeksi route /api/elsa/
    radar-roso); tab RADAR ROSO di arena. Tab ini melindungi hidup ELSA — bukan
    nasihat keuangan orang lain.
+
+## Hukum 37 — MESIN ARAH: JAWABAN KEPASTIAN, BUKAN PAPAN INFO (radar-roso-v2)
+
+Perintah pemilik 2026-12-01: "Justru diciptakan radar roso agar kita TAU
+pergerakan hari ini akan dibawa kemana — sedangkan disana gak berikan jawaban
+kepastian! Sama saja kita gak kerja!! Lu tau harusnya bisa dihitung, bisa
+diformulakan, bisa terdeteksi bahwa arus akan dibawa kemana — dinaikan atau
+diturunkan — dan ini berbeda tekniknya, BERDASARKAN kenyataan dimana adalah
+aksi likuidasi terencana!!"
+
+VONIS: radar-roso-v1 mengukur SEBERAT APA agenda (AGENDA 0..100) tapi tidak
+pernah menjawab ARUS DIBAWA KEMANA — itu papan info, bukan mesin jawaban.
+Hukum ini memaksa RADAR ROSO menjawab KEPASTIAN arah, dan jawaban lemah pun
+DIJAWAB (dilabel) — radar TIDAK PERNAH MENOLAK MENJAWAB.
+
+1. **FORMULA ARAH TERBUKA (radar-roso-v2)** — DORONG = 0.30·fuelAhead +
+   0.25·holdWall + 0.20·absorpsi + 0.25·bait; SERET = 0.35·fuelBelow +
+   0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual; SKOR = DORONG −
+   SERET (−100..+100). Delapan sub-sinyal 0..1 dari AKSI likuidasi-terencana:
+   fuelAhead/fuelBelow = klaster sweep ≤6% dari harga kini (1−exp(−0.5·n) ×
+   kedalaman); holdWall = %supply tahan-saat-naik (25% = dinding penuh);
+   absorpsi = kandel volume-besar-tak-menggeser (12 = penuh); bait = katup
+   funding/LSR; panenAktif = rasio panen bawah 14 hari; trappedLong = skew
+   LSR ritel long; tekananJual = rasio volume candle turun 24 jam. NOL
+   indikator TA harga (tanpa RSI/MACD/MA) — teknik ini beda karena membaca
+   BAHAN BAKAR LIKUIDASI, bukan bentuk harga.
+2. **ARAH DIPUTUS** — SKOR ≥ +10 = DORONG_KE_ATAS (arus dinaikkan MENUJU
+   bahan bakar short-nya); SKOR ≤ −10 = SERET_KE_BAWAH (arus diseret MENUJU
+   darah panik long-nya); di antara = TERKUNCI DUA SISI (tetap dijawab +
+   kecenderungan tipis + sisi yang menyala dulu dipantau). Jawaban lemah
+   tetap keluar dengan label LEMAH — dilarang diam.
+3. **KEYAKINAN TERUKUR, BUKAN RASA** — keyakinan = 45×|SKOR|/100 +
+   55×(sinyal BUKTI/8), clamp 5..95. Level: ≥70 PASTI_TERUKUR, 40..69
+   TERUKUR, <40 LEMAH_TETAP_DIJAWAB. Tiap sub-sinyal dilabel BUKTI/ASUMSI —
+   sinyal mati menurunkan keyakinan, bukan disembunyikan (hukum 28 diwarisi).
+4. **ZONA TUJUAN = MAGNET NYATA** — bukan garis TA: DORONG → zona serok dari
+   klaster likuidasi short terukur (p50..p75 titik wick ≤6% di atas harga,
+   zonaBawah diancer harga kini bila klaster tunggal); SERET → zona panen
+   dari klaster long (p25..p50 di bawah); TERKUNCI → sisi dua magnet. Fallback
+   ambang wick = ASUMSI dilabeli. ETA dari median pemulihan korban historis.
+5. **JALAN HARI INI = SKENARIO BER-TAHAP DENGAN SAKLAR GAGAL** — 4 langkah
+   (BAHAN BAKAR → IGNISI → PEMANJANGAN → PUNCAK MAGNET untuk naik; DARAH
+   DITARIK → PANEN → SEROK → LANTAI untuk turun; TERKUNCI → TES DUA SISI →
+   ARAH UTAMA), tiap langkah punya "menyala jika" dan "gagal jika" — saklar
+   gagal adalah SISTEM PERINGATAN DINI: kalau harga tenggelam di bawah zona
+   dan tidak kembali ≥60% dalam 3 jam, bukan agenda naik — jangan makan umpan.
+6. **JAM KRITIS DARI KORBAN NYATA** — histogram jam UTC seluruh kejadian
+   sweep 30 hari: jam dengan korban terbanyak dinyatakan "terbukti N× menjadi
+   jam ignisi (BUKTI kejadian)" — bukan takhayul jam seram.
+7. **UI: KARTU JAWABAN PASTI** — kartu pertama tab RADAR ROSO setelah kepala:
+   arah raksasa DINAIIKAN/DITURUNKAN/TERKUNCI + zona tujuan $ + keyakinan% +
+   timbangan DORONG-vs-SERET + vonis satu kalimat + jalur 4 langkah berwarna
+   (menyala=jika hijau / gagal=jika merah) + delapan sinyal berlabel + jam
+   kritis + magnet tujuan + formula terbuka.
+8. **DISIPLIN** — organ murni tetap (tanpa fetch, tanpa baca file); jawaban
+   diputus dari data yang diinjeksi tiap permintaan; yang buta dinyatakan di
+   bukti sinyal, bukan dikarang. Kepastian yang dituntut pemilik adalah
+   kepastian TERUKUR — punya angka, punya zona, punya saklar gagal — bukan
+   kepastian kosong.
