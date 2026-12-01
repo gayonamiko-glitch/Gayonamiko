@@ -306,9 +306,11 @@ async function perpTickerCadanganRecord(): Promise<{ vol24Usd: number; oiUsd: nu
   if (harga <= 0) throw new Error('bingx ticker kosong');
   let oiUsd = 0;
   try {
-    const bg = (await getJson('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES')) as { data?: { openInterestList?: { openInterest?: string; openInterestUsdt?: string }[] } };
-    const o = (bg.data?.openInterestList ?? [])[0] ?? {};
-    oiUsd = Number(o.openInterestUsdt ?? 0) || Number(o.openInterest ?? 0) * harga;
+    const bg = (await getJson('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES')) as { data?: { openInterestList?: { symbol?: string; size?: string }[] } };
+    const list = bg.data?.openInterestList ?? [];
+    const o = list.find((x) => x.symbol === 'ELSAUSDT') ?? list[0];
+    const oiKoin = Number(o?.size ?? 0);
+    if (oiKoin > 0) oiUsd = oiKoin * harga; // unit koin ELSA × harga = USD notional
   } catch { /* OI cadangan kosong — diakui */ }
   return { vol24Usd: Number(r.quoteVolume ?? 0), oiUsd, funding: Number(r.fundingRate ?? 0), harga };
 }

@@ -34,11 +34,13 @@ async function bitgetTickerSatu(): Promise<Record<string, string>> {
   return r;
 }
 async function bitgetOI(): Promise<number> {
-  const j = await getJson<{ data?: { openInterestList?: { openInterest?: string; openInterestUsdt?: string }[] } }>('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES');
-  const r = j.data?.openInterestList?.[0];
-  const oi = Number(r?.openInterestUsdt ?? 0) || Number(r?.openInterest ?? 0) || 0;
+  // bentuk resmi: data.openInterestList[{symbol:'ELSAUSDT', size:'...'}] — size = unit KOIN ELSA
+  const j = await getJson<{ data?: { openInterestList?: { symbol?: string; size?: string }[] } }>('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES');
+  const list = j.data?.openInterestList ?? [];
+  const r = list.find((x) => x.symbol === 'ELSAUSDT') ?? list[0];
+  const oi = Number(r?.size ?? 0);
   if (oi <= 0) throw new Error('bitget OI kosong');
-  return oi; // unit koin ELSA bila openInterest; USD bila openInterestUsdt — dipilah pemanggil
+  return oi;
 }
 async function bitgetFunding(): Promise<number> {
   const j = await getJson<{ data?: { fundingRate?: string }[] }>('https://api.bitget.com/api/v2/mix/market/current-fund-rate?symbol=ELSAUSDT&productType=USDT-FUTURES');

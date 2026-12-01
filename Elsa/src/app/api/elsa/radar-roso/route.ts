@@ -14,6 +14,8 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungRoso, type RosoData, type SumberPesan, type DerivRoso } from '@/lib/elsa/radar-roso';
 import type { CandleJ } from '@/lib/elsa/wallstreet';
+// LAPISAN PASAR CADANGAN (v1) — candle & derivatif segar bila Bybit menolak
+import { perpKlinesCadangan } from '@/lib/elsa/pasar-cadangan';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,7 +54,12 @@ async function candleRoso(): Promise<{ data: CandleJ[]; sumber: string }> {
       .sort((a, b) => a.t - b.t);
     if (data.length) sumber = `Bybit kline 1j fresh ${data.length} candle`;
   } catch {
-    sumber = 'Bybit kline menolak';
+    // LAPISAN PASAR CADANGAN (v1): Bybit menolak — candle 1j SEGAR dari BingX/Bitget
+    try {
+      const cad = await perpKlinesCadangan('60', 1000);
+      if (cad.length) { data = cad; sumber = `LAPISAN PASAR CADANGAN (Bybit ditolak): kline 1j fresh ${cad.length} candle BingX/Bitget`; }
+    } catch { /* cache miner menyusul */ }
+    if (!data.length) sumber = 'Bybit kline menolak';
   }
   const cache = bacaJson<{ data?: CandleJ[] }>(F_CANDLE);
   const cs = cache?.data ?? [];
@@ -108,7 +115,49 @@ async function derivatifRoso(): Promise<{ deriv: DerivRoso | null; oiSeries: { t
       oiSeries: oiL.map((x) => ({ t: Number(x.timestamp), oi: parseFloat(x.openInterest) })).filter((p) => p.oi > 0),
     };
   } catch {
-    return { deriv: null, oiSeries: [] };
+    // LAPISAN PASAR CADANGAN (v1): Bybit menolak — funding dari BingX,
+    // OI dari Bitget, LSR dari Gate akun NYATA; sejarah Bybit diakui tak ada
+    try {
+      const deriv: DerivRoso = {
+        oi: null, oiDelta7dPct: null,
+        fundingKini: null, fundingMean: null, fundingMin: null, fundingMax: null,
+        lsrBuy: null, lsrSell: null,
+        sumber: 'LAPISAN PASAR CADANGAN (Bybit ditolak): ',
+      };
+      const catatan: string[] = [];
+      try {
+        const j = await fetch('https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=ELSA-USDT&limit=32', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { data?: { fundingRate?: string }[] };
+        const rates = (j.data ?? []).map((x) => parseFloat(x.fundingRate ?? 'nan')).filter((x) => !Number.isNaN(x));
+        if (rates.length) {
+          deriv.fundingKini = rates[rates.length - 1];
+          deriv.fundingMean = rates.reduce((s, x) => s + x, 0) / rates.length;
+          deriv.fundingMin = Math.min(...rates);
+          deriv.fundingMax = Math.max(...rates);
+          catatan.push(`funding BingX ${rates.length} titik`);
+        }
+      } catch { /* diakui */ }
+      try {
+        const j = await fetch('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { data?: { openInterestList?: { symbol?: string; size?: string }[] } };
+        const list = j.data?.openInterestList ?? [];
+        const o = list.find((x) => x.symbol === 'ELSAUSDT') ?? list[0];
+        const oiKoin = Number(o?.size ?? 0);
+        if (oiKoin > 0) { deriv.oi = Math.round(oiKoin); catatan.push('OI Bitget (unit koin ELSA)'); }
+      } catch { /* diakui */ }
+      try {
+        const j = await fetch('https://api.gateio.ws/api/v4/futures/usdt/contracts/ELSA_USDT', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { long_users?: string | number; short_users?: string | number };
+        const lo = Number(j.long_users ?? 0), sh = Number(j.short_users ?? 0);
+        if (lo + sh > 0) {
+          deriv.lsrBuy = (lo / (lo + sh)) * 100;
+          deriv.lsrSell = (sh / (lo + sh)) * 100;
+          catatan.push(`LSR akun NYATA Gate (${lo}L/${sh}S)`);
+        }
+      } catch { /* diakui */ }
+      if (!catatan.length) return { deriv: null, oiSeries: [] };
+      deriv.sumber += catatan.join(', ') + ' — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka)';
+      return { deriv, oiSeries: [] };
+    } catch {
+      return { deriv: null, oiSeries: [] };
+    }
   }
 }
 
@@ -187,13 +236,13 @@ export async function GET() {
     const sumberLangka: SumberPesan[] = [...probes];
     if (dRes.deriv) {
       sumberLangka.push({
-        nama: 'Bybit linear (funding/OI/LSR)', jenis: 'TERANG', status: 'HIDUP', ms: 0,
+        nama: 'venue derivatif (funding/OI/LSR)', jenis: 'TERANG', status: 'HIDUP', ms: 0,
         hasil: `${dRes.deriv.sumber} — whisper leverage venue`, rarity: 1, at: at0,
       });
     } else {
       sumberLangka.push({
-        nama: 'Bybit linear (funding/OI/LSR)', jenis: 'TERANG', status: 'MATI', ms: 0,
-        hasil: 'venue menolak — komponen funding/OI ditandai ASUMSI, radar menolak mengarang', rarity: 1, at: at0,
+        nama: 'venue derivatif (funding/OI/LSR)', jenis: 'TERANG', status: 'MATI', ms: 0,
+        hasil: 'semua venue menolak — komponen funding/OI ditandai ASUMSI, radar menolak mengarang', rarity: 1, at: at0,
       });
     }
 
