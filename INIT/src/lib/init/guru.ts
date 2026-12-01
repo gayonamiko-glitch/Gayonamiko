@@ -551,5 +551,6 @@ export async function denyutGuruLatar(): Promise<void> {
     void berita;
   } catch (e) {
     console.error('[guru-latar] denyut gagal:', e instanceof Error ? e.message : e);
+    if (e instanceof Error && e.stack) console.error('[guru-latar] stack:', e.stack.split('\n').slice(0, 6).join(' | '));
   }
 }
