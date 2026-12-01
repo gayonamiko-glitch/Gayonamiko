@@ -16,6 +16,7 @@ import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
+import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -6492,20 +6493,198 @@ const wsFaseTone: Record<string, 'hijau' | 'amber' | 'netral' | 'ungu'> = {
   SUDAH: 'hijau', SEDANG: 'amber', MENUNGGU: 'netral', SIAP_MENUNGGU: 'ungu',
 };
 
+function RencanaTempur({ t }: { t: TempurData | null }) {
+  if (!t) return null;
+  const modeTone = t.mode === 'DI_ZONA_MASUK' ? 'hijau' : t.mode === 'DI_ZONA_UNTUNG' ? 'amber' : 'netral';
+  const jamMed = t.siklus.jamMedian ? `${Math.round(t.siklus.jamMedian)} jam` : '—';
+  return (
+    <Kartu className="border-emerald-400/40 bg-gradient-to-r from-emerald-500/[0.07] to-transparent">
+      <JudulKecil warna="text-emerald-300">RENCANA TEMPUR HARIAN — kita ikut masuk ambil untung, bukan ambil tembak-tembakan (empiris: candle 1h + backtest {t.hariDiukur} hari sentuhan zona)</JudulKecil>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <Badge tone={modeTone}>{t.modeNama}</Badge>
+        <Badge tone="netral">keyakinan {t.keyakinanPct}%</Badge>
+        <Badge tone="netral">{t.operasi.beliX}x beli + {t.operasi.jualX}x jual hari ini</Badge>
+      </div>
+      <p className="mt-3 text-[13px] font-black leading-snug text-emerald-200">PERINTAH TEMPUR: {t.perintah.judul}</p>
+      <p className="mt-1 text-[12px] leading-snug text-amber-200/90">{t.perintah.buas}</p>
+      <ul className="mt-2 space-y-1">
+        {t.perintah.baris.map((b, i) => (
+          <li key={i} className="flex items-start gap-2 text-[11.5px] leading-snug text-neutral-300">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" /><span>{b}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* kartu zona — FAKTA HISTORIS */}
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">zona masuk (beli)</div>
+          <div className="mt-1 text-[17px] font-black text-emerald-300">{fmtHarga(t.zonaMasuk.rendah)}–{fmtHarga(t.zonaMasuk.tinggi)}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.zonaMasuk.catatan}</div>
+        </div>
+        <div className="rounded-xl border border-amber-400/30 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">zona ambil untung</div>
+          <div className="mt-1 text-[17px] font-black text-amber-300">{fmtHarga(t.zonaTarget.rendah)}–{fmtHarga(t.zonaTarget.tinggi)}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.zonaTarget.catatan}</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">di zona → naik ≥2%</div>
+          <div className="mt-1 text-[17px] font-black text-neutral-100">{t.sentuh.reboundGe2Pct.toFixed(0)}%</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">median naik saat rebound: +{t.sentuh.reboundMedianPct.toFixed(1)}% (backtest {t.sentuh.nSentuh} sentuhan / {t.hariDiukur} hari)</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">ritme ditampakan</div>
+          <div className="mt-1 text-[17px] font-black text-neutral-100">{t.ritme.naikPerHari.toFixed(1)}x naik / {t.ritme.turunPerHari.toFixed(1)}x turun</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">per hari (zigzag ≥{t.ritme.zzPct}%, {t.ritme.hariDiukur} hari diukur); hari ini berjalan: {t.ritme.hariIniNaik}x/{t.ritme.hariIniTurun}x</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">median range harian</div>
+          <div className="mt-1 text-[17px] font-black text-neutral-100">{t.rangeHarian.medianPct.toFixed(1)}%</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">rata-rata {t.rangeHarian.rataPct.toFixed(1)}% — pasar nyaris selalu menyentuh salah satu zona</div>
+        </div>
+        <div className="rounded-xl border border-cyan-400/30 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">harga pantas (jangkar)</div>
+          <div className="mt-1 text-[17px] font-black text-cyan-300">{t.masukRata ? fmtHarga(t.masukRata) : '—'}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">masuk rata tertimbang ({t.bobotModal.join('/')}) · VWAP24j {t.vwap24j ? fmtHarga(t.vwap24j) : '—'} · jangkar cost basis on-chain</div>
+        </div>
+      </div>
+
+      {/* mesin untung — dipotong biaya negative-sum */}
+      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">raup / siklus</div>
+          <div className="mt-1 text-[17px] font-black text-emerald-300">+{t.siklus.netPct.toFixed(1)}% net</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">bruto +{t.siklus.brutoPct.toFixed(1)}% − biaya {t.siklus.biayaPct.toFixed(2)}% · ±{jamMed}</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">floor rebound</div>
+          <div className="mt-1 text-[17px] font-black text-neutral-100">+{t.ev.floorNetPct.toFixed(1)}%</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">bila hanya rebound ≥2% lalu lepas — sudah net biaya</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">EV / sentuhan zona</div>
+          <div className="mt-1 text-[17px] font-black text-cyan-300">+{t.ev.perSentuhanPct.toFixed(1)}%</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">PERKIRAAN TERUKUR: pRebound×floor + pTarget×sisa — bukan janji</div>
+        </div>
+      </div>
+
+      {/* tangga beli & jual — harga FAKTA dari klaster */}
+      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-emerald-300">tangga beli — harga FAKTA dari klaster dukung</div>
+          <table className="mt-2 w-full text-left text-[11.5px]">
+            <thead><tr className="text-[10px] uppercase tracking-wider text-neutral-500"><th className="pb-1">level</th><th className="pb-1">harga</th><th className="pb-1">alokasi modal</th><th className="pb-1">jarak dari kini</th></tr></thead>
+            <tbody>
+              {t.tanggaBeli.map((b) => (
+                <tr key={b.level} className="border-t border-white/[0.05]">
+                  <td className="py-1.5 font-black text-emerald-300">BELI {b.level}</td>
+                  <td className="py-1.5 font-bold text-neutral-100">{fmtHarga(b.harga)}</td>
+                  <td className="py-1.5 text-neutral-300">{b.alokasiPct}% modal</td>
+                  <td className="py-1.5 text-rose-300">{b.jarakPct.toFixed(1)}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-1.5 text-[10px] leading-snug text-neutral-500">{t.tanggaBeli[0]?.catatan}</p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-amber-300">tangga jual — harga FAKTA dari klaster tahan</div>
+          <table className="mt-2 w-full text-left text-[11.5px]">
+            <thead><tr className="text-[10px] uppercase tracking-wider text-neutral-500"><th className="pb-1">level</th><th className="pb-1">harga</th><th className="pb-1">alokasi posisi</th><th className="pb-1">raup net</th></tr></thead>
+            <tbody>
+              {t.tanggaJual.map((b) => (
+                <tr key={b.level} className="border-t border-white/[0.05]">
+                  <td className="py-1.5 font-black text-amber-300">JUAL {b.level}</td>
+                  <td className="py-1.5 font-bold text-neutral-100">{fmtHarga(b.harga)}</td>
+                  <td className="py-1.5 text-neutral-300">{b.alokasiPct}% posisi</td>
+                  <td className="py-1.5 text-emerald-300">{b.raupNetPct != null ? `+${b.raupNetPct.toFixed(1)}%` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-1.5 text-[10px] leading-snug text-neutral-500">{t.tanggaJual[0]?.catatan}</p>
+        </div>
+      </div>
+
+      {/* operasi + peluang + stop mental */}
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">operasi hari ini</div>
+          <div className="mt-1 text-[15px] font-black text-neutral-100">{t.operasi.beliX}x beli + {t.operasi.jualX}x jual</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.operasi.teks}</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">peluang sentuh zona masuk</div>
+          <div className="mt-1 text-[15px] font-black text-neutral-100">{t.sentuh.peluangPct.toFixed(0)}%</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">FAKTA {t.sentuh.hariSentuh}/{t.sentuh.hariDiukur} hari historis menyentuh zona ({t.sentuh.nSentuh} sentuhan)</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">stop mental</div>
+          <div className="mt-1 text-[15px] font-black text-rose-300">{t.stopMental ? fmtHarga(t.stopMental.harga) : '—'}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.stopMental?.catatan ?? '—'}</div>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">naik ke target</div>
+          <div className="mt-1 text-[15px] font-black text-neutral-100">{t.sentuh.keTargetPct.toFixed(0)}% ≤{t.sentuh.keTargetJamMedian ? `${Math.round(t.sentuh.keTargetJamMedian)} jam` : '—'}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">riwayat sentuhan zona masuk yang berhasil mencapai zona ambil untung dalam 48 jam</div>
+        </div>
+      </div>
+
+      {/* skenario hari ini — jika → aksi */}
+      <div className="mt-4">
+        <JudulKecil>skenario hari ini — jika → aksi</JudulKecil>
+        <div className="mt-2 space-y-2">
+          {t.skenario.map((s, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded bg-white/5 px-2 py-1 text-[10px] font-black tracking-wider text-neutral-300">JIKA</span>
+                <span className="min-w-[220px] flex-1 text-[12px] text-neutral-200">{s.kalau}</span>
+                <span className="rounded bg-emerald-500/15 px-2 py-1 text-[10px] font-black tracking-wider text-emerald-300">→ {s.aksi}</span>
+              </div>
+              <div className="mt-1.5 flex items-start justify-between gap-2">
+                <span className="text-[11px] leading-snug text-neutral-400">{s.detail}</span>
+                {wsDasarChip(s.dasar)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* target harian empiris */}
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">target harian (empiris) — sasaran naik</div>
+          <div className="mt-1 text-[15px] font-black text-emerald-300">{fmtHarga(t.targetHarian.atas)}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.targetHarian.teksAtas}</div>
+        </div>
+        <div className="rounded-xl border border-rose-400/25 bg-black/30 p-3">
+          <div className="text-[11px] font-bold text-neutral-300">target harian (empiris) — lantai</div>
+          <div className="mt-1 text-[15px] font-black text-rose-300">{fmtHarga(t.targetHarian.bawah)}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.targetHarian.teksBawah}</div>
+        </div>
+      </div>
+
+      <p className="mt-3 text-[10.5px] leading-snug text-neutral-500">{t.vonis}</p>
+    </Kartu>
+  );
+}
+
 function TabWallstreet() {
   const [d, setD] = useState<WallstreetData | null>(null);
   const [ops, setOps] = useState<OpsData | null>(null);
   const [sensor, setSensor] = useState<SensorData | null>(null);
+  const [tempur, setTempur] = useState<TempurData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
   const muat = useCallback(async () => {
     try {
       const r = await fetch('/api/elsa/wallstreet');
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
-      const jd = j as WallstreetData & { ops?: OpsData; sensor?: SensorData };
+      const jd = j as WallstreetData & { ops?: OpsData; sensor?: SensorData; tempur?: TempurData };
       setD(jd);
       setOps(jd.ops ?? null);
       setSensor(jd.sensor ?? null);
+      setTempur(jd.tempur ?? null);
       setGagal(null);
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'wallstreet gagal dimuat');
@@ -6572,6 +6751,9 @@ function TabWallstreet() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">mesin menolak berbohong: {gagal} — tidak ada angka karangan di tab Wall Street.</p>}
       </Kartu>
+
+      {/* ====== RENCANA TEMPUR HARIAN (wallstreet-tempur-v1, hukum 34) ====== */}
+      <RencanaTempur t={tempur} />
 
       {/* ====== BENDERA PERINGATAN (wallstreet-v2, hukum 32) ====== */}
       {(d?.bendera?.length ?? 0) > 0 && (
