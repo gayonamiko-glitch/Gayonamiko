@@ -240,6 +240,35 @@ export function mulaiNadi(): void {
   g.__elsaNadiTimer = setInterval(() => { void denyutNadi(); }, JEDA_MS);
 }
 
+
+// ARITMIA NADI (perintah pemilik 2026-12-01: "nadi hidup merasakan denyut tak
+// beraturan, tekanan mendadak, dan tanda kematian dini; gudang membedakan
+// stok bernyawa dari mayat hidup"): interval antar-denyut diukur — ritme
+// beraturan yang tenang justru dicurigai; gudang diperiksa stok mayatnya.
+export function aritmiaNadi() {
+  let iv: number[] = [];
+  let gudangMayat: { berkas: string; umurJam: number }[] = [];
+  try {
+    const d = JSON.parse(fs.readFileSync(FILE_DENYUT, 'utf8')) as { riwayat?: { at?: string }[]; terkini?: { gudang?: { file?: string; umur?: number }[] } };
+    const r = (d.riwayat ?? []).filter((x) => x.at).map((x) => Date.parse(x.at as string)).sort((a, b) => a - b);
+    for (let i = 1; i < r.length; i++) iv.push((r[i] - r[i - 1]) / 60_000);
+    const g = d.terkini?.gudang ?? [];
+    gudangMayat = g.filter((b) => (b.umur ?? 0) > 24 * 60).map((b) => ({ berkas: (b.file ?? '—').split('/').slice(-2).join('/'), umurJam: Math.round((b.umur ?? 0) / 60 * 10) / 10 }));
+  } catch { /* nadi belum berdenyut */ }
+  const rata = iv.length ? iv.reduce((s, x) => s + x, 0) / iv.length : null;
+  const std = iv.length > 1 && rata ? Math.sqrt(iv.reduce((s, x) => s + (x - rata) ** 2, 0) / iv.length) : null;
+  const aritmia = std !== null && rata ? std > rata * 0.5 : null;
+  const medianIv = iv.length ? [...iv].sort((a, b) => a - b)[Math.floor(iv.length / 2)] : null;
+  const tekananMendadak = iv.length && medianIv ? iv[iv.length - 1] < medianIv * 0.3 : null;
+  const peringatan = aritmia
+    ? `ARITMIA TERUKUR: interval denyut tak beraturan (rata ${rata?.toFixed(1)} mnt, std ${std?.toFixed(1)} mnt) — nadi yang selalu rapi adalah nadi yang mati tenang; detak tak beraturan = sistem hidup di medan nyata`
+    : tekananMendadak
+      ? 'TEKANAN MENDADAK: denyut terakhir jauh lebih cepat dari median — jantung mendeteksi sesuatu; angka rapi jangan menenangkan'
+      : gudangMayat.length
+        ? `GUDANG MEMEGANG MAYAT-HIDUP: ${gudangMayat.map((m) => `${m.berkas} (${m.umurJam} jam tanpa disentuh)`).join(', ')} — stok ini masih menampilkan angka tapi tak lagi bernyawa; buang atau hidupkan`
+        : 'ritme denyut masih beraturan & gudang bersih — TAPI justru saat tenang bahaya mengendap: nadi wajib curiga pada ketenangan sendiri';
+  return { aritmia, intervalRataMenit: rata !== null ? Math.round(rata * 10) / 10 : null, intervalStdMenit: std !== null ? Math.round(std * 10) / 10 : null, tekananMendadak, nDenyut: iv.length, mayatHidup: gudangMayat, peringatan, at: new Date().toISOString() };
+}
 export function bacaNadiGudang(): NadiGudangData {
   const d = baca<NadiGudangData>(FILE_DENYUT);
   if (d) return d;

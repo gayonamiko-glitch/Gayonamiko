@@ -351,6 +351,7 @@ function SenjataBanner({ s }: { s?: SenjataData | null }) {
 
 type StressData = { feePct?: number; lulus?: number; n?: number; netPct?: number; verdict?: string };
 type NadiHidupData = { terkini?: { alarm?: string[]; gudang?: { file: string; mayat?: boolean; umurTulisMenit?: number | null }[] } | null };
+type AmigdalaUjianData = { tekananPct?: number | null; streakGagal?: number | null; rondeJumlah?: number | null; ujianLulusPct?: number | null; dompetWinrate?: number | null; dompetNet?: number | null; verdict?: string; teks?: string };
 type KeringanData = { skorKekeringan?: number; rasioVol?: number | null; depthUsd?: number | null; temuan?: string[]; catatan?: string };
 type NaluriData = { insting?: string; teks?: string };
 
@@ -462,6 +463,21 @@ function NadiHidupBlock({ n }: { n?: NadiHidupData | null }) {
   );
 }
 
+
+function AmigdalaUjianBlock({ a }: { a?: AmigdalaUjianData | null }) {
+  if (!a) return null;
+  return (
+    <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-950/25 p-3">
+      <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
+        <span className="rounded bg-rose-500/25 px-2 py-0.5 font-bold text-rose-200">AMIGDALA UJIAN · TEKANAN {a.tekananPct ?? '—'}/100</span>
+        <span className="text-neutral-400">ujian lulus {a.ujianLulusPct != null ? `${a.ujianLulusPct}%` : '—'} · dompet winrate {a.dompetWinrate != null ? `${a.dompetWinrate}%` : '—'} (net ${a.dompetNet ?? '—'})</span>
+      </div>
+      {a.teks && <div className="text-[11px] leading-snug text-neutral-200">{a.teks}</div>}
+      {a.verdict && <div className="mt-1 text-[11px] font-bold text-rose-200">{a.verdict}</div>}
+    </div>
+  );
+}
+
 function KeringanBlock({ k }: { k?: KeringanData | null }) {
   if (!k) return null;
   const kering = (k.skorKekeringan ?? 0) >= 40;
@@ -487,6 +503,7 @@ function NaluriBlock({ n }: { n?: NaluriData | null }) {
         <span className={`rounded px-2 py-0.5 font-bold ${balik ? 'bg-orange-500/25 text-orange-200' : bohong ? 'bg-amber-500/25 text-amber-200' : 'bg-emerald-500/25 text-emerald-200'}`}>NALURI · {n.insting ?? '—'}</span>
         <span className="text-[11px] text-neutral-300">{n.teks}</span>
       </div>
+      <NaluriNeuronBar n={n} />
     </div>
   );
 }
@@ -1817,6 +1834,7 @@ export default function HalamanArena() {
               )}
               {tab === 'aliran' && data.aliran && <TabAliran a={data.aliran} paham={data.paham ?? null} />}
               {tab === 'aliran' && <KeringanBlock k={(data as unknown as { aliranKeringan?: KeringanData | null }).aliranKeringan} />}
+              {tab === 'aliran' && <UjiKeringBlock k={(data as unknown as { aliranKeringan?: KeringanData | null }).aliranKeringan} />}
 
               {/* ============ TAB: RADAR PAUS ============ */}
               {tab === 'paus' && !data.paus && (
@@ -1853,6 +1871,7 @@ export default function HalamanArena() {
               {/* ============ TAB: UJIAN SSV 100 — dari kemunculan hingga kini ============ */}
               {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />}
               {tab === 'ujianelsa' && <StressBlock s={(data.ujianElsa as unknown as { stress?: StressData | null }).stress} />}
+              {tab === 'ujianelsa' && <AmigdalaUjianBlock a={(data.ujianElsa as unknown as { amigdala?: AmigdalaUjianData | null }).amigdala} />}
               {tab === 'ujianelsa' && <MetamorfosisBlock m={(data as unknown as { metamorfosis?: MetamorfosisData | null }).metamorphosis} />}
 
               {/* ============ TAB: PERTUMBUHAN ============ */}

@@ -189,7 +189,7 @@ export type AliranData = {
 // UJIAN KEKERINGAN (perintah pemilik 2026-11-30, yuzoka-4): aliran & ujian 500
 // munafik bila hanya menguji kondisi aman. Model diuji saat likuiditas KERING —
 // volume tenggelam, buku menipis, eksekusi menyakitkan.
-export type KeringanData = { skorKekeringan: number; rasioVol: number | null; depthUsd: number | null; temuan: string[]; catatan: string; at: string };
+export type KeringanData = { skorKekeringan: number; rasioVol: number | null; depthUsd: number | null; ujiKering?: { nUji: number; nLulus: number; lulusPct: number | null; verdict: string } | null; temuan: string[]; catatan: string; at: string };
 let aliranKeringanStash: KeringanData | null = null;
 export function aliranKeringanData(): KeringanData | null { return aliranKeringanStash; }
 
@@ -222,7 +222,39 @@ export async function getAliranData(): Promise<AliranData> {
     if (rasio !== null && rasio < 0.5) { skorK += 40; temuanK.push(`volume 24j hanya ${Math.round(rasio * 100)}% dari median historis — aliran mengering, keputusan tersisa adalah yang paling menyakitkan`); }
     if (depthUsd !== null && depthUsd < 50_000) { skorK += 40; temuanK.push(`kedalaman buku ±0.5% cuma $${Math.round(depthUsd)} — $1000 all-in pun menggeser harga; setiap eksekusi terasa robekan`); }
     else if (depthUsd !== null) temuanK.push(`kedalaman buku ±0.5% $${Math.round(depthUsd)} — aliran masih mengalir SEKARANG, dan justru itu saat kewaspadaan diuji`);
+
+    // ---- UJI KERING AKTIF (perintah pemilik 2026-12-01: "ujian yang hidup
+    // memaksa bertahan saat aliran kering — bukan berpura-pura sulit di
+    // kondisi aman"): model diadili DI jendela kering historis, bukan hanya
+    // diberi catatan bahwa likuiditas bisa kering.
+    const ujiKering = (() => {
+      try {
+        const vols = bars.map((x) => x.v);
+        const medBar = vols.length ? [...vols].sort((a, b) => a - b)[Math.floor(vols.length / 2)] : 0;
+        if (!medBar) return null;
+        const kering = vols.map((v) => v < medBar * 0.3);
+        let nUji = 0; let nLulus = 0;
+        for (let i = 0; i < n - 2; i++) {
+          if (!kering[i] || !kering[i + 1]) continue;
+          const arahPred = Math.sign(bars[i + 1].c - bars[i].c);
+          const arahReal = Math.sign(bars[i + 2].c - bars[i + 1].c);
+          if (arahPred === 0 || arahReal === 0) continue;
+          nUji += 1; if (arahPred === arahReal) nLulus += 1;
+          i += 2;
+        }
+        const lulusPct = nUji ? nLulus / nUji : null;
+        return {
+          nUji, nLulus, lulusPct: lulusPct !== null ? Math.round(lulusPct * 100) : null,
+          verdict: nUji === 0
+            ? 'BELUM PERNAH DIUJI KERING — ego belum pernah dibunuh: model hanya tahu kondisi aman; ujian yang tidak menyakitkan bukan ujian, hanya pura-pura sulit'
+            : lulusPct !== null && lulusPct < 0.5
+              ? `GAGAL SAAT KERING (${nLulus}/${nUji}) — aliran lenyap persis saat likuiditas lenyap; jangan sebut model kuat`
+              : `BERTAHAN SAAT KERING ${nLulus}/${nUji} — bukti model hidup di kondisi paling menyakitkan; ini ujian yang membunuh ego, bukan ujian yang menenangkan`,
+        };
+      } catch { return null; }
+    })();
     aliranKeringanStash = {
+      ujiKering,
       skorKekeringan: Math.min(100, skorK),
       rasioVol: rasio !== null ? Math.round(rasio * 100) / 100 : null,
       depthUsd: depthUsd !== null ? Math.round(depthUsd) : null,

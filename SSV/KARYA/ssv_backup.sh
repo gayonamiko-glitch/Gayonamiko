@@ -34,6 +34,7 @@ rm -rf SSV/OTAK/src
 cp -r "$M/src" SSV/OTAK/src 2>/dev/null
 cp "$M/package.json" "$M/next.config.ts" "$M/prisma/schema.prisma" SSV/OTAK/ 2>/dev/null
 cp "$M"/db/elsa/*.json SSV/OTAK/state/ 2>/dev/null
+mkdir -p SSV/OTAK/state/aliran && cp "$M"/db/aliran/*.json SSV/OTAK/state/aliran/ 2>/dev/null
 
 # --- pagar keamanan: satu token pun tak boleh lolos ---
 if grep -rl "$T" SSV/ >/dev/null 2>&1; then

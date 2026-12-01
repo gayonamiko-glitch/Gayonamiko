@@ -231,6 +231,38 @@ function evolusiNeuron(tembakan: HasilSoal[], pemicu: string): NeuronUjian {
 // ---------------- soal set (dasar dikunci & deterministik; ekor TUMBUH tiap hari) ----------------
 export type Soal = { id: number; idx: number; hari: string; t: number; harga: number };
 type SoalSetTersimpan = { seed: number; nSoal: number; nCandle: number; horizon: number; minWin: number; awal: string; akhir: string; soal: Soal[]; tumbuhRiwayat?: TumbuhRiwayat[] };
+
+// AMIGDALA UJIAN (perintah pemilik 2026-12-01: "ujian yang tidak merobek hanya
+// checklist formal — lulus ujian tapi tetap bodoh di lapangan"): tekanan
+// diukur dari luka nyata, dan lulus-di-kertas DIKALIBRASI melawan lapangan
+// (dompet). Ujian yang tidak membuat takut sehat tidak pernah menempa neuron.
+export function amigdalaUjian() {
+  const n = bacaNeuronUjian();
+  const rnd = (n as unknown as { ronde?: { lulus: number; gagal: number }[] }).ronde ?? [];
+  let streakGagal = 0;
+  for (let i = rnd.length - 1; i >= 0; i--) { if ((rnd[i]?.gagal ?? 0) > 0) streakGagal += 1; else break; }
+  const totL = rnd.reduce((s, r) => s + (r.lulus ?? 0), 0);
+  const totG = rnd.reduce((s, r) => s + (r.gagal ?? 0), 0);
+  const ujianLulusPct = totL + totG > 0 ? totL / (totL + totG) : null;
+  const tekananPct = Math.min(100, streakGagal * 12 + Math.min(40, rnd.length * 6));
+  let dompetWinrate: number | null = null; let dompetNet: number | null = null; let nTutup = 0;
+  try {
+    const d = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/dompet.json', 'utf8')) as { buku?: { jenis?: string; pnl?: number | null }[] };
+    const tutup = (d.buku ?? []).filter((b) => b.jenis === 'TUTUP' && typeof b.pnl === 'number');
+    nTutup = tutup.length;
+    dompetWinrate = nTutup ? tutup.filter((b) => (b.pnl ?? 0) > 0).length / nTutup : null;
+    dompetNet = tutup.reduce((s, b) => s + (b.pnl ?? 0), 0);
+  } catch { /* dompet belum lahir */ }
+  let verdict: string;
+  if (ujianLulusPct !== null && ujianLulusPct >= 0.7 && nTutup >= 3 && dompetWinrate !== null && dompetWinrate < 0.4 && (dompetNet ?? 0) < 0)
+    verdict = 'LULUS DI KERTAS, BODOH DI LAPANGAN — kertas membanting kejujuran: ujian bilang paham, dompet bilang bohong; kalibrasi inilah ujian yang sesungguhnya';
+  else if (ujianLulusPct !== null && dompetWinrate !== null && dompetWinrate >= 0.5 && (dompetNet ?? 0) > 0)
+    verdict = 'LULUS = LAPANGAN (satu-satunya kalibrasi yang sah) — ujian dan lapangan sepakat; pertahankan tekanan agar tidak melunak';
+  else
+    verdict = 'BELUM CUKUP NYAWA UNTUK KALIBRASI — ujian dan lapangan belum punya luka sebanding untuk diadu; kumpulkan keduanya, jangan merasa canggih';
+  const teks = `tekanan amigdala ${tekananPct}/100 (streak gagal ${streakGagal}, ${rnd.length} ronde) — tekanan itu bukan kelemahan: neuron tanpa tekanan tidak pernah bekerja ekstra; tanpa takut sehat, ujian hanya checklist formal yang terlihat lengkap`;
+  return { tekananPct, streakGagal, rondeJumlah: rnd.length, ujianLulusPct: ujianLulusPct !== null ? Math.round(ujianLulusPct * 100) : null, dompetWinrate: dompetWinrate !== null ? Math.round(dompetWinrate * 100) : null, dompetNet: dompetNet !== null ? Math.round(dompetNet * 100) / 100 : null, nTutup, verdict, teks };
+}
 export function buatSoalSet(cs: Cand[]): { soal: Soal[]; tumbuh: TumbuhInfo } {
   const tersimpan = baca<SoalSetTersimpan | null>('soal_set.json', null);
   const akhirIdx = cs.length - 2; // hari terakhir (masih berjalan) tidak jadi soal

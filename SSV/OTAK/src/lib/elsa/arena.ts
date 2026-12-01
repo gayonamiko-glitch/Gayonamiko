@@ -23,7 +23,7 @@ import { getSumberData, type SumberData } from './sumber';
 import { auditSelaras } from './selarasa';
 import { getPetaWaktu, kumpulkanMagnet, dedupMagnets, type PetaWaktuData } from './peta-waktu';
 import { denyutLintasan, bacaLintasanJiwa, type LintasanJiwa } from './lintasan';
-import { getUjianElsa, type UjianElsaData } from './ujian';
+import { getUjianElsa, amigdalaUjian, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { bacaPertumbuhanPayload } from './pertumbuhan';
@@ -1212,6 +1212,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   let ujianElsa: UjianElsaData | null = null;
   try {
     ujianElsa = await getUjianElsa();
+    try { (ujianElsa as unknown as { amigdala?: unknown }).amigdala = amigdalaUjian(); } catch { /* amigdala belum bisa disambung */ }
   } catch {
     ujianElsa = null;
   }

@@ -7,14 +7,14 @@
 // POST { action: 'denyutPaksa' } → gali SEKARANG (perintah pemilik).
 // ============================================================
 import { NextResponse } from 'next/server';
-import { bacaNadiGudang, denyutNadi } from '@/lib/elsa/nadi';
+import { bacaNadiGudang, denyutNadi, aritmiaNadi } from '@/lib/elsa/nadi';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const data = bacaNadiGudang();
-    return NextResponse.json(data);
+    const data = bacaNadiGudang() as unknown as Record<string, unknown>;
+    return NextResponse.json({ ...data, aritmia: aritmiaNadi() });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'nadi gagal dibaca — coba lagi' },

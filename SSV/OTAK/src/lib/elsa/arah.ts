@@ -22,6 +22,45 @@ import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
+import fs from 'fs';
+
+// NEURON NALURI (perintah pemilik 2026-12-01: "insting harus merasakan
+// pergeseran SEBELUM chart mengakuinya — bukan stempel setelah kejadian"):
+// klaim insting dicatat waktu+harga; saat chart akhirnya berbalik, lead-time
+// diukur. Meleset juga dicatat — naluri yang tak pernah diadili = naluri mati.
+const FILE_NALURI = '/home/z/my-project/db/elsa/arah/naluri.json';
+function naluriAkuntansi(insting: string, arah: string, harga: number | null) {
+  const baca = (): { lastClaim: { insting: string; arah: string; at: number; harga: number | null } | null; nDeteksi: number; nKonfirmasi: number; nMeleset: number; leads: number[] } => {
+    try { return JSON.parse(fs.readFileSync(FILE_NALURI, 'utf8')) as { lastClaim: { insting: string; arah: string; at: number; harga: number | null } | null; nDeteksi: number; nKonfirmasi: number; nMeleset: number; leads: number[] }; } catch { return { lastClaim: null, nDeteksi: 0, nKonfirmasi: 0, nMeleset: 0, leads: [] }; }
+  };
+  const st = baca();
+  const now = Date.now();
+  let kejadian = '';
+  if (insting !== 'SAH') {
+    st.nDeteksi += 1;
+    if (!st.lastClaim || st.lastClaim.insting !== insting || st.lastClaim.arah !== arah || now - st.lastClaim.at > 5 * 60_000) {
+      st.lastClaim = { insting, arah, at: now, harga };
+      kejadian = insting === 'MULAI_BERBALIK' ? 'KLAIM BARU: berbalik SEBELUM chart mengakui — dicatat waktu & harga untuk diadili' : 'KLAIM: vonis mungkin masih bohong — radar pasang tinggi';
+    }
+  } else if (st.lastClaim) {
+    if (st.lastClaim.arah !== arah) {
+      const lead = Math.round((now - st.lastClaim.at) / 60_000);
+      st.nKonfirmasi += 1; st.leads.push(lead); st.lastClaim = null;
+      kejadian = `KONFIRMASI: chart baru sekarang mengakui — insting mencium dulu ${lead} mnt sebelumnya; lead ini bukti naluri hidup`;
+    } else {
+      st.nMeleset += 1; st.lastClaim = null;
+      kejadian = 'MELESET: insting menyala tapi arah bertahan — diadili dan dicatat; naluri yang tak pernah diadili adalah naluri mati';
+    }
+  }
+  try { fs.writeFileSync(FILE_NALURI, JSON.stringify(st, null, 1)); } catch { /* gudang penuh */ }
+  const total = st.nKonfirmasi + st.nMeleset;
+  const leadRata = st.leads.length ? Math.round(st.leads.reduce((s, x) => s + x, 0) / st.leads.length) : null;
+  return { nDeteksi: st.nDeteksi, nKonfirmasi: st.nKonfirmasi, nMeleset: st.nMeleset, leadRataMenit: leadRata, akurasiPct: total ? Math.round((st.nKonfirmasi / total) * 100) : null,
+    teks: total
+      ? `insting mencium SEBELUM chart ${st.nKonfirmasi}/${total}× (lead rata ${leadRata ?? '—'} mnt)${st.nMeleset ? ` · meleset ${st.nMeleset}×` : ''} — naluri diukur dari nyawa, bukan stempel setelah kejadian`
+      : 'belum ada klaim naluri yang cukup umur untuk diadili chart — radar SEBELUM-kejadian tetap menyala, bukan konfirmasi keterlambatan' + (kejadian ? '' : ''),
+    kejadian };
+}
 export const ARAH_BRAIN_VERSI = '1.12';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
@@ -496,7 +535,7 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
       ? `vonis ${arah} MUNGKIN masih bohong: ${lawanKuat ? 'ada dewan berkekuatan nyata melawan arah ini' : 'kepastian di bawah 55%'} — radar pasang tinggi, jangan meminumnya sebagai kepastian`
       : `arah ${arah} didukung konsisten lintas bukti — bukan konfirmasi keterlambatan; tetap diadili tiap denyut`;
   return {
-    naluri: { insting, teks: naluriTeks },
+    naluri: (() => { try { return { insting, teks: naluriTeks, neuron: naluriAkuntansi(insting, arah, (cs[cs.length - 1] as unknown as { c?: number } | undefined)?.c ?? null) }; } catch { return { insting, teks: naluriTeks }; } })(),
     versi, vonis, arah, kepastian, skorArah, bukti, buktiKunci: searah, eksekusi, lapisan, konsensus, alasan,
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, aspek5: kl.aspek5, poolLevel: kl.pool.level, poolSide: kl.pool.side, poolSwept: kl.pool.swept, alasan: kl.alasan, grab: kl.grab, pd: kl.pd, gauntlet: kl.gauntlet },
   };
