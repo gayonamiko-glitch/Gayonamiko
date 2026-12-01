@@ -7007,6 +7007,86 @@ function TempurKartu({ tempur }: { tempur: PayloadTempur | null }) {
         </div>
       </div>
 
+      {/* MESIN UNTUNG v5 — jawaban langsung: berapa kali operasi & raup berapa */}
+      {d.mesinUntung?.aktif && (() => {
+        const m = d.mesinUntung;
+        return (
+          <div className="mt-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.04] p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">mesin untung — berapa kali operasi &amp; raup berapa (dipotong biaya negative-sum, bukan angka impian)</p>
+              <Badge tone="hijau">raup/siklus +{m.untungNetPct}% net</Badge>
+              <Badge tone="amber">floor rebound +{m.raupHarianMinPct}%</Badge>
+              <Badge tone="ungu">EV/sentuhan +{m.evSiklusPct ?? '—'}%</Badge>
+            </div>
+            <div className="mt-2 grid gap-2 md:grid-cols-2">
+              <div className="rounded-lg border border-white/10 bg-black/20 p-2">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">tangga beli — harga FAKTA dari klaster dukung</p>
+                <table className="mt-1 w-full text-[11.5px]">
+                  <tbody>
+                    {m.tanggaBeli.map((r, i) => (
+                      <tr key={i} className="border-t border-white/5">
+                        <td className="py-0.5 font-bold text-emerald-300">{r.tahap}</td>
+                        <td className="py-0.5 font-mono text-neutral-100">{fmtH(r.harga)}</td>
+                        <td className="py-0.5 text-neutral-400">{r.alokasiPct}% modal</td>
+                        <td className="py-0.5 text-neutral-400">{r.jarakDariKiniPct != null ? `${r.jarakDariKiniPct > 0 ? '+' : ''}${r.jarakDariKiniPct}% dari kini` : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-black/20 p-2">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300/80">tangga jual — harga FAKTA dari klaster tahan</p>
+                <table className="mt-1 w-full text-[11.5px]">
+                  <tbody>
+                    {m.tanggaJual.map((r, i) => (
+                      <tr key={i} className="border-t border-white/5">
+                        <td className="py-0.5 font-bold text-rose-300">{r.tahap}</td>
+                        <td className="py-0.5 font-mono text-neutral-100">{fmtH(r.harga)}</td>
+                        <td className="py-0.5 text-neutral-400">{r.alokasiPct}% posisi</td>
+                        <td className="py-0.5 font-semibold text-emerald-300">+{r.untungNetPct != null ? r.untungNetPct : '—'}% net</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+              <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">operasi hari ini</p>
+                <p className="font-mono text-[14px] font-bold text-neutral-100">{m.opBeliHariIni}x beli + {m.opJualHariIni}x jual</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">ritme empiris {d.ritme.rataTarikTurun != null ? `${d.ritme.rataTarikTurun}x turun` : '—'} / {d.ritme.rataTarikNaik != null ? `${d.ritme.rataTarikNaik}x naik` : '—'} per hari</p>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">peluang sentuh zona masuk</p>
+                <p className="font-mono text-[14px] font-bold text-neutral-100">{m.peluangSentuhHariIniPct != null ? `${m.peluangSentuhHariIniPct}%` : '—'}</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">FAKTA {bt.kena}/{bt.jendelaHari} hari historis menyentuh zona</p>
+              </div>
+              <div className="rounded-lg border border-amber-400/25 bg-amber-400/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-amber-300/80">target raupan per siklus</p>
+                <p className="font-mono text-[14px] font-bold text-amber-200">+{m.raupHarianSasaranPct}% net</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">bruto +{m.untungBrutoPct}% − biaya {m.biayaPct}% (fee 0,2% + spread) · ≤48 jam</p>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">harga masuk rata tertimbang</p>
+                <p className="font-mono text-[14px] font-bold text-neutral-100">{fmtH(m.hargaMasukRata)}</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">30/30/40% — semua untung dihitung dari sini</p>
+              </div>
+              <div className="rounded-lg border border-rose-400/25 bg-rose-400/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-rose-300/80">stop mental</p>
+                <p className="font-mono text-[14px] font-bold text-rose-200">{fmtH(m.stopHarga)}</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">rugi {m.rugiStopPct}% dari masuk rata — diakui apa adanya; BELI 3 batal bila dukung pecah</p>
+              </div>
+              <div className="rounded-lg border border-white/15 bg-white/5 p-2">
+                <p className="text-[9.5px] uppercase tracking-wide text-neutral-400">EV per sentuhan zona</p>
+                <p className="font-mono text-[14px] font-bold text-neutral-100">{m.evSiklusPct != null ? `+${m.evSiklusPct}%` : '—'}</p>
+                <p className="mt-0.5 text-[9.5px] text-neutral-400">PERKIRAAN TERUKUR: pRebound×floor + pTarget×sisa — bukan janji</p>
+              </div>
+            </div>
+            <p className="mt-2 text-[11px] leading-snug text-neutral-300">{m.ket}</p>
+          </div>
+        );
+      })()}
+
       {/* skenario hari ini: jika → aksi */}
       <div className="mt-3 grid gap-2 md:grid-cols-2">
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">

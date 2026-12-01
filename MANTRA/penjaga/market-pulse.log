@@ -748,3 +748,26 @@
 [2026-12-01 07:15:48] pulse: harga=$0.002202 delta=-1.1e-05 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 72% | tick -1.1e-05 vs posisi SHORT → untung-terukur (gap 31s)
 [2026-12-01 07:16:19] pulse: harga=$0.002202 delta=0.0 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 72% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
 [2026-12-01 07:16:50] pulse: harga=$0.002202 delta=0.0 chg24j=18.7% ekuitas=$694.47 pnl=-30.55% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:17:15] pulse: harga=$0.002202 delta=0.0 chg24j=18.7% ekuitas=$694.47 pnl=-30.55% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 25s)
+[2026-12-01 07:17:21] pulse: harga=$0.002209 delta=7e-06 chg24j=18.7% ekuitas=$694.47 pnl=-30.55% posisi=SHORT vonis=SELL 67% | tick +7e-06 vs posisi SHORT → tekanan/loss (gap 6s)
+[2026-12-01 07:17:52] pulse: harga=$0.002209 delta=0.0 chg24j=18.7% ekuitas=$694.47 pnl=-30.55% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:18:24] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:18:55] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:19:27] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:19:58] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:20:29] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:21:01] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:21:32] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:22:03] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:22:16] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:22:18] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:22:34] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:23:06] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:23:37] pulse: harga=$0.00219 delta=-1.9e-05 chg24j=None% ekuitas=$701.94 pnl=-29.81% posisi=SHORT vonis=SELL 69% | tick -1.9e-05 vs posisi SHORT → untung-terukur (gap 344s)
+[2026-12-01 07:24:08] pulse: harga=$0.00219 delta=0.0 chg24j=None% ekuitas=$701.94 pnl=-29.81% posisi=SHORT vonis=SELL 69% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:24:39] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:25:10] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:25:41] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:26:12] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:26:44] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:27:15] pulse: harga=$0.00219 delta=0.0 chg24j=18.12% ekuitas=$700.57 pnl=-29.94% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)

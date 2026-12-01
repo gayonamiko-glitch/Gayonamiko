@@ -380,6 +380,61 @@ async function siklus() {
     });
   }
 
+  // ===== MESIN UNTUNG (PROFIT ENGINE v5 · perintah pemilik:
+  // "intinya kita harus ambil profit — berapa Kali, target harian
+  // raup itu berapa sebenarnya") — tangga harga nyata dari klaster
+  // FAKTA; raup dipotong biaya negative-sum (fee taker 0,1%/sisi
+  // dari lab + spread buku sensor FAKTA); EV ditimbang dari
+  // probabilitas backtest; rugi stop diakui apa adanya. =====
+  let mesinUntung = null;
+  if (zMasuk.atas && zTarget.bawah && hargaKini > 0) {
+    const spreadPct = buku?.spreadPct != null && isFinite(Number(buku.spreadPct)) ? Math.max(0, Number(buku.spreadPct)) : 0.1;
+    const biaya = Math.round((0.2 + spreadPct) * 100) / 100; // fee taker 0,1% × sisi × 2 (FAKTA lab W4) + spread buku (FAKTA sensor)
+    const tanggaBeli = [
+      { tahap: 'BELI 1', harga: r4(zMasuk.atas), alokasiPct: 30 },
+      { tahap: 'BELI 2', harga: r4((zMasuk.bawah + zMasuk.atas) / 2), alokasiPct: 30 },
+      { tahap: 'BELI 3', harga: r4(zMasuk.bawah), alokasiPct: 40 },
+    ].map((r) => ({ ...r, jarakDariKiniPct: r1(((r.harga - hargaKini) / hargaKini) * 100) }));
+    const hargaMasukRata = tanggaBeli.reduce((s, r) => s + r.harga * r.alokasiPct, 0) / tanggaBeli.reduce((s, r) => s + r.alokasiPct, 0);
+    const tahan2 = tahan[1] || null;
+    const jual3Harga = (tahan2 && tahan2.center > zTarget.atas * 1.01) ? tahan2.center
+      : (pita && pita.atas > zTarget.atas ? pita.atas : zTarget.atas * 1.06);
+    const tanggaJual = [
+      { tahap: 'JUAL 1', harga: r4(zTarget.bawah), alokasiPct: 40, catatan: 'di bawah tahan terdekat — sebelum dinding distribusi' },
+      { tahap: 'JUAL 2', harga: r4(zTarget.atas), alokasiPct: 30, catatan: 'puncak zona ambil untung' },
+      { tahap: 'JUAL 3', harga: r4(jual3Harga), alokasiPct: 30, catatan: 'sisa lari — hanya bila tahan ditembus bervolume' },
+    ].filter((r) => r.harga !== null && r.harga > zTarget.bawah * 0.999)
+      .sort((a, b) => a.harga - b.harga) // tangga jual wajib menaik — tidak ada anak tangga mundur
+      .map((r) => ({ ...r, untungNetPct: r1(((r.harga - hargaMasukRata) / hargaMasukRata) * 100 - biaya) }));
+    const untungBrutoPct = r1(((zTarget.bawah - hargaMasukRata) / hargaMasukRata) * 100);
+    const untungNetPct = r1(untungBrutoPct - biaya);
+    const raupMinPct = r1(Math.max(0, 2 - biaya));
+    const pSentuh = backtest.jendelaHari > 0 ? Math.round((backtest.kena / backtest.jendelaHari) * 100) : null;
+    const pTarget = backtest.probabilitasPct;
+    const pRebound = backtest.rebound?.probabilitasPct ?? null;
+    const pT = pTarget != null ? Math.min(pTarget, pRebound ?? pTarget) : null;
+    const evPct = pT != null && pRebound != null
+      ? r1((pRebound / 100) * raupMinPct + (pT / 100) * (untungNetPct - raupMinPct))
+      : null;
+    const stopHarga = dukung[1] ? r4(dukung[1].bawah * 0.99) : r4(zMasuk.bawah * 0.96);
+    const rugiStopPct = r1(((stopHarga - hargaMasukRata) / hargaMasukRata) * 100);
+    const opJual = Math.max(2, Math.min(3, Math.ceil(rataNaik ?? 3)));
+    mesinUntung = {
+      aktif: true,
+      hargaMasukRata: r4(hargaMasukRata),
+      opBeliHariIni: tanggaBeli.length,
+      opJualHariIni: opJual,
+      peluangSentuhHariIniPct: pSentuh,
+      tanggaBeli, tanggaJual,
+      untungBrutoPct, biayaPct: biaya, untungNetPct,
+      raupHarianSasaranPct: untungNetPct,
+      raupHarianMinPct: raupMinPct,
+      evSiklusPct: evPct,
+      stopHarga, rugiStopPct,
+      ket: `operasi: ${tanggaBeli.length} tangga beli (30/30/40%) + ${opJual} kali jual di target — raup per siklus penuh (masuk zona → ambil untung): +${untungNetPct}% NET biaya (bruto +${untungBrutoPct}% − fee 0,2% − spread ${Math.round(spreadPct * 1000) / 1000}%); floor harian bila hanya rebound ≥2%: +${raupMinPct}%; peluang harga menyentuh zona masuk hari ini ${pSentuh ?? '—'}% (FAKTA ${backtest.kena}/${backtest.jendelaHari} hari diuji); sampai target ${pTarget ?? '—'}%, rebound kecil ${pRebound ?? '—'}%; EV per sentuhan ≈ +${evPct ?? '—'}% — PERKIRAAN TERUKUR (pRebound×floor + pTarget×sisa raup), bukan janji; stop mental ${r4(stopHarga)} = rugi ${rugiStopPct}% dari harga masuk rata ${r4(hargaMasukRata)} — rugi diakui apa adanya; BELI 3 dibatalkan bila dukung pecah; harga tak pernah masuk zona = raup 0 (dilarang mengejar harga tengah).`,
+    };
+  }
+
   // ===== rencana mendatang D+1..D+3 =====
   const rencanaMendatang = [];
   if (zMasuk.atas && zTarget.bawah) {
@@ -426,11 +481,12 @@ async function siklus() {
 
   // ===== perintah tempur (satu kalimat) =====
   const fmtH = (v) => `$${v !== null && v !== undefined ? r4(v) : '—'}`;
+  const opsTxt = mesinUntung ? `; operasi: ${mesinUntung.opBeliHariIni} tangga beli + ${mesinUntung.opJualHariIni} kali jual — raup per siklus +${mesinUntung.untungNetPct}% NET biaya, floor rebound +${mesinUntung.raupHarianMinPct}%, stop ${fmtH(mesinUntung.stopHarga)}` : '';
   let perintahTempur = 'sensor belum cukup — perintah menunggu candle & zona tuntas';
   if (aksi === 'AKUMULASI_ZONA') {
     perintahTempur = `AKUMULASI di ${fmtH(zMasuk.bawah)}–${fmtH(zMasuk.atas)} (bertahap), sasaran ambil untung ${fmtH(zTarget.bawah)}–${fmtH(zTarget.atas)}; ritme empiris: harga ditampakan naik ${rataNaik !== null ? r1(rataNaik) : '—'}x/hari (median range ${medRange !== null ? r1(medRange) + '%' : '—'}); riwayat ${backtest.jendelaHari} hari: ${backtest.kena} hari kena zona masuk, ${backtest.rebound?.probabilitasPct ?? '—'}% di antaranya ditampakan naik ≥2% (median ${backtest.rebound?.medianNaikPct ?? '—'}%), ${backtest.sampaiTarget} sampai zona target ≤48 jam (${backtest.probabilitasPct ?? '—'}%)`;
   } else if (aksi === 'AKUMULASI_BERTAHAP') {
-    perintahTempur = `TAHAN + TANGGA BELI di ${fmtH(zMasuk.bawah)}–${fmtH(zMasuk.atas)} — jangan kejar harga tengah; ambil untung di ${fmtH(zTarget.bawah)}–${fmtH(zTarget.atas)}; ritme: naik ${rataNaik !== null ? r1(rataNaik) : '—'}x/hari, turun ${rataTurun !== null ? r1(rataTurun) : '—'}x/hari, median range ${medRange !== null ? r1(medRange) + '%' : '—'}; bila masuk zona: ${backtest.rebound?.probabilitasPct ?? '—'}% peluang ditampakan naik ≥2% (median ${backtest.rebound?.medianNaikPct ?? '—'}%), sampai target ${backtest.probabilitasPct ?? '—'}% (${backtest.kena} hari diuji)`;
+    perintahTempur = `TAHAN + TANGGA BELI di ${fmtH(zMasuk.bawah)}–${fmtH(zMasuk.atas)} — jangan kejar harga tengah; ambil untung di ${fmtH(zTarget.bawah)}–${fmtH(zTarget.atas)}; ritme: naik ${rataNaik !== null ? r1(rataNaik) : '—'}x/hari, turun ${rataTurun !== null ? r1(rataTurun) : '—'}x/hari, median range ${medRange !== null ? r1(medRange) + '%' : '—'}; bila masuk zona: ${backtest.rebound?.probabilitasPct ?? '—'}% peluang ditampakan naik ≥2% (median ${backtest.rebound?.medianNaikPct ?? '—'}%), sampai target ${backtest.probabilitasPct ?? '—'}% (${backtest.kena} hari diuji)${opsTxt}`;
   } else if (aksi === 'AMBIL_UNTUNG_SEBAGIAN') {
     perintahTempur = `JUAL SEBAGIAN di ${fmtH(zTarget.bawah)}–${fmtH(zTarget.atas)} — harga sudah di zona tahan; sisakan 40–50% untuk naik lanjut bila ${fmtH(zTarget.atas)} ditembus bervolume; pembeli ulang di ${fmtH(zMasuk.atas)} bila diturunkan`;
   } else if (aksi === 'TUNGGU') {
@@ -450,7 +506,7 @@ async function siklus() {
 
   const at = new Date().toISOString();
   const payload = {
-    versi: 'wallstreet-tempur-v1',
+    versi: 'wallstreet-tempur-v5-mesin-untung',
     at,
     sumber,
     d: {
@@ -472,7 +528,7 @@ async function siklus() {
       zonaTarget: zTarget.bawah ? { bawah: zTarget.bawah, atas: zTarget.atas, dasar: 'klaster tahan × pita harga pantas-atas (FAKTA HISTORIS)' } : null,
       backtest,
       aksi, aksiKet,
-      rencanaHariIni, rencanaMendatang,
+      rencanaHariIni, rencanaMendatang, mesinUntung,
       perintahTempur, keyakinanPct: keyakinan,
       bukti, jebakanHindari,
       sensor: sensor ? { at: sensor.at, umurMenit: sensor.umurMenit, basi: sensor.basi } : { at: null, umurMenit: null, basi: true },
@@ -482,7 +538,7 @@ async function siklus() {
   const tmp = F_TEMPUR + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(payload));
   fs.renameSync(tmp, F_TEMPUR);
-  log(`tempur tuntas: aksi=${aksi} zonaMasuk=${zMasuk.bawah}-${zMasuk.atas} target=${zTarget.bawah}-${zTarget.atas} prob=${backtest.probabilitasPct}% ritme naik=${rataNaik}/hari`);
+  log(`tempur tuntas: aksi=${aksi} zonaMasuk=${zMasuk.bawah}-${zMasuk.atas} target=${zTarget.bawah}-${zTarget.atas} prob=${backtest.probabilitasPct}% ritme naik=${rataNaik}/hari mesin=${mesinUntung ? `raup${mesinUntung.untungNetPct}%/siklus ops${mesinUntung.opBeliHariIni}b+${mesinUntung.opJualHariIni}j` : 'NULL'}`);
 }
 
 async function utama() {
