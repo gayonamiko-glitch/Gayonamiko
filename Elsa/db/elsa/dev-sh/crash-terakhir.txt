@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 25ms (compile: 4ms, render: 21ms)
- GET /api/elsa 200 in 23ms (compile: 3ms, render: 20ms)
- GET /api/elsa 200 in 26ms (compile: 4ms, render: 22ms)
- GET /api/elsa 200 in 31ms (compile: 1876µs, render: 29ms)
- GET /api/elsa 200 in 90ms (compile: 1884µs, render: 88ms)
- GET /api/elsa/ujian-mandiri 200 in 81ms (compile: 5ms, render: 77ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 145ms (compile: 82ms, render: 63ms)
- POST /api/elsa/guru 500 in 2.2s (compile: 4ms, render: 2.2s)
- GET /api/elsa 200 in 29ms (compile: 3ms, render: 26ms)
- GET /api/elsa 200 in 40ms (compile: 5ms, render: 35ms)
- GET /api/elsa 200 in 21ms (compile: 1787µs, render: 19ms)
- GET /api/elsa 200 in 37ms (compile: 4ms, render: 33ms)
- GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa/ujian-mandiri 200 in 19ms (compile: 1316µs, render: 18ms)
+ POST /api/elsa 200 in 383ms (compile: 1211µs, render: 382ms)
+ GET /api/elsa 200 in 1661ms (compile: 2ms, render: 1659ms)
+ GET /api/elsa 200 in 22ms (compile: 1970µs, render: 20ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, render: 20ms)
+ GET /api/elsa 200 in 59ms (compile: 20ms, render: 39ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 20ms (compile: 1640µs, render: 18ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, render: 21ms)
+ GET /api/elsa 200 in 26ms (compile: 2ms, render: 23ms)
  GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
- GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)
- GET /api/elsa/ujian-mandiri 200 in 30ms (compile: 3ms, render: 27ms)
- GET /api/elsa/wallstreet 200 in 2.9s (compile: 5ms, render: 2.9s)
- GET /api/elsa 200 in 97ms (compile: 22ms, render: 75ms)
+ GET /api/elsa 200 in 21ms (compile: 1912µs, render: 19ms)
+ GET /api/elsa 200 in 23ms (compile: 1903µs, render: 21ms)
+ GET /api/elsa 200 in 23ms (compile: 1813µs, render: 21ms)
+ GET /api/elsa 200 in 71ms (compile: 2ms, render: 69ms)
+ GET /api/elsa/ujian-mandiri 200 in 495ms (compile: 26ms, render: 469ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 39ms (compile: 14ms, render: 25ms)
+ POST /api/elsa/guru 500 in 5.4s (compile: 6ms, render: 5.4s)
