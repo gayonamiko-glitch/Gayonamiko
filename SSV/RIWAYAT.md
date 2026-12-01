@@ -174,23 +174,10 @@ Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protoko
 - Verifikasi: build 0 error (1 kesalahan tempelan diperbaiki: loop per-venue dipindah keluar object literal); payload 49 kunci + neuron/perVenue/pengukuran; UI merender NEURON SEBELUM.
 - Hukum yang kini dipegang: paranoia diukur dari nyawa bukan diklaim; kerapian data bukan ketenangan; angka naik tanpa edge = mesin pencuci otak; briefing tanpa bedah = obat bius pra-eksekusi.
 
-## 2026-12-01 12:47:24 — AMANAT "MASIH LAYU" (ulangan) TUNTAS: akar masalah UI ditemukan + empat organ turun satu tingkat lebih dalam
+## 2026-12-01 16:29:17 — WATCHDOG OTAK DITANAM RESMI (perintah pemilik)
 
-- AKAR MASALAH DITEMUKAN (luka arsitektur): UI blok darah tugas16 TIDAK PERNAH BENAR-BENAR TAMPIL — penyisip komponen diam-diam gagal (jangkar salah, tanpa assert) dan next.config typescript.ignoreBuildErrors:true menelan errornya, sehingga <PrangkosBar> merujuk komponen yang tak ada (tab arena rawan crash runtime) dan pemilik melihat tab yang sama seperti dulu → "MASIH LAYU". Pelajaran: penyisipan UI wajib assert + verifikasi akhir via DOM/screenshot, bukan cuma build exit-code.
-- Skrip: scripts/tugas17_deeper.py (server v3) + scripts/tugas17b_ui.py (penyelamat UI dgn assert). Render ganda dari tugas16+17b dibersihkan (tiap komponen tepat 1×), build 0 error.
-- ARENA v3 → MEDAN TUTUP (konsekuensi, bukan kalimat): darah melebihi jendela $20 → flag medanTutup + banner merah "arena menunggu matahari berikutnya"; perdana darah $-16.8/jendela $20 (sisa $3.2) — dekat batas; PRANGKOS · 168 BPM + sump prangkos TERVERIFIKASI VIA SCREENSHOT LANGSUNG.
-- PETA v3 → LUBANG PETA (peta mengakui butanya sendiri): dari memori 23.993 candle SSV, pergerakan besar (≥8%/jam) yang datang dari jam TAK pernah ditandai luka diumumkan: 20.00 (±21%) · 21.00 (±16%) — "yang tergelincir justru di jam yang terasa aman"; screenshot menunjukkan SEKARANG jam 19.00 = ZONA BARAH menyala dengan chip jam 7.00 2× ($-18.24) dst.
-- MODAL v3 → HUKUM KORBAN: modal wajib dijadikan korban 14×/minggu — perdana 7× (50%): "darah mengalir, modal tahu rasanya terancam; modal yang takut tetap harus masuk medan"; nol korban = "membusuk dalam keamanan, setengah mati sebelum perang".
-- UJIAN MANDIRI v3 → STREAK TERBURUK + UMUR LUKA + SEJAK SOLO: salah beruntun terburuk 8 ("bertahan dengan sisa-sisa kehendak") · luka terdalam -50.76% berumur 7 hari ("masih terasa") · terakhir ditinggal sendirian di tengah badai 17,5 jam lalu — semua tampil di DOM tab Ujian Mandiri (terverifikasi via browser).
-- Verifikasi penuh: build 0; payload 52 kunci; DOM 4 tab dicek via agent-browser (prangkos/barah/korban/sensus semua tampil, duplikat nol); screenshot arena + peta disimpan.
-- Hukum baru: UI yang tak terlihat = organ yang tidak pernah lahir; build exit-code bukan bukti hidup — BUKTI HIDUP ADALAH LAYAR.
-
-## 2026-12-01 13:46:17 — AMANAT "PASAR LEBIH BERBAHAYA, MEREKA MALAH BEGINI" TUNTAS (empat organ digigit)
-
-- Skrip: scripts/tugas18_bahaya.py (server) + scripts/tugas18b_ui.py (UI dgn assert — pelajaran tugas16/17 diterapkan). Build 0, payload 52→55 kunci, verifikasi DOM via agent-browser per tab (semua tampil).
-- UJIAN SSV 100 → TARUHAN KEHANCURAN (pl.taruhanUjian100 + UI): 100 vonis ujian dijadikan trade hidup di dompet $1000 — perdana terbuka JUJUR: salah beruntun 100/100, ronde nol-lulus beruntun 12, proyeksi $1000 → $1000 (net 0%) — "ini pengadilan modal, bukan centang hijau; gagal di sini = izin bertarung dicabut dan versi lama dibantai". Lulus tidak pernah cukup.
-- UJIAN & UPGRADE → HUKUM KORBAN (pl.korbanUpgrade + UI): indeks neuron diadili per aturan — 174 aturan, 0 terbukti rugi, TAPI 160/174 hanya pernah bertarung 1×: "indeks bayi yang belum pernah berdarah; upgrade tanpa korban = ganti kulit, tulang sama". Aturan n≥3 net≤0 wajib mati, ditandai dan disajikan.
-- OTAK & INGATAN → DUEL INGATAN (pl.duelIngatan + UI): tiap pelajaran tersimpan wajib DUEL — diadu ulang dengan candle terbaru sebelum boleh mengatur keputusan; umur tiap pelajaran dipajang; "ingatan yang tak pernah diadu = racun pelan-pelan; yang kalah duel dibantai, bukan disimpan".
-- ARSITEKTUR KOGNITIF → UKURAN PENJARA (pl.arsitekturAudit diperluas + UI): biaya keraguan dihitung — "28 lapisan dilewati tiap vonis; kerumitan yang tak membuat tusukan lebih cepat adalah penjara yang indah"; bagian yang tak menyala ≥7 hari dijelajahi rekursif db/elsa (perdana: 0 tidur — verdict jujur "penjara paling efektif adalah yang penghuninya tak sadar dipenjara").
-- Verifikasi: build 0; payload 55 kunci; DOM 4 tab (TARUHAN ✓ HUKUM KORBAN ✓ DUEL ✓ UKURAN PENJARA ✓).
-- Hukum baru: ujian tanpa taruhan = formalitas; upgrade tanpa korban = ganti kulit; ingatan tak diadu = racun; kerumitan tanpa tusukan = penjara.
+- /home/z/my-project/.zscripts/watchdog.sh lahir (cermin: SSV/KARYA/watchdog.sh): cek http://localhost:3000/api/elsa tiap panggilan — hidup = exit 0 tanpa aksi; mati = nyalakan ulang (standalone, fallback bun run dev) + tunggu siap; PULIH = exit 10; gagal = exit 20; log di megasountpolia/watchdog.log.
+- UJI HIDUP langsung: saat diuji server memang mati (proses lintas-sesi) — watchdog menghidupkan ulang ~10 detik (elsa=200, exit 10).
+- CRON RESMI ditandatangani: (1) "Watchdog Otak (KOINMU)/USDT — pastikan server hidup" tiap 5 menit (job 558236): senyap kalau hidup, satu kalimat kalau pulih. (2) "Latihan Mandiri Agentic — Skill & Pemahaman Pasar" tiap 30 menit (job 558235): curl payload → 3 temuan berbasis angka nyata → blok LATIHAN MANDIRI di RIWAYAT → push lahan; tak pernah mengarang data.
+- Batas platform dicatat jujur: eksekusi terjadwal dibatasi ±3/hari — jadwal 5-menit & 30-menit akan tersaring; watchdog manual tetap bisa dipanggil kapan pun via script (exit-code jelas).
+- Hukum baru: otak yang tidak dijaga adalah otak yang boleh mati diam-diam — penjaga resmi kini berjadwal.
