@@ -143,6 +143,7 @@ export type SenyapData = {
 export type ParanoiaPaus = {
   skor: number; arah: string; verdict: string;
   cetakanPanas: number; bangkai: number; bukti: string[];
+  umpan: { n: number; bukti: string[] }; // UMPAN — jejak telat: perjalanan harganya sudah dilewati; mengikuti = disembelih (hukum pemilik 2026-11-30)
 };
 // INDEKS RACUN (hukum pemilik 2026-11-29: matriks sumber dilarang menyembunyikan
 // pisau) — wash trading (turnover vs OI), spoofing (volume/jam vs kedalaman),
@@ -918,10 +919,22 @@ export async function getPausData(): Promise<PausData> {
     if (data.kerumunan.tersedia && data.kerumunan.akunLongPct !== null && data.kerumunan.akunLongPct > 70) { skor += 10; buktiP.push(`kerumunan ${Math.round(data.kerumunan.akunLongPct)}% long — eceran tergelincir serumpun: makanan paus`); }
     if (Math.abs(data.pasar.fundingPct) > 0.05) { skor += 10; buktiP.push(`funding ${data.pasar.fundingPct}% (${data.pasar.sisiBayar} bayar) — melebihi batas sehat`); }
     const arah = shortBaruPanas > longBaruPanas * 1.2 ? 'DISTRIBUSI/TEKANAN SHORT TERBENTUK' : longBaruPanas > shortBaruPanas * 1.2 ? 'AKUMULASI TERBENTUK' : 'SEPI — TETAP PARANOIA';
+    // 3) UMPAN — kejadian yang tampil TELAT (hukum pemilik 2026-11-30: "saat ia
+    // finally menampilkan whale, bangkai pasar sudah lama dingin, dan kita adalah
+    // bangkai berikutnya yang dijadikan umpan"). Jejak yang perjalanan harganya
+    // SUDAH DILEWATI ke arahnya diberi vonis jujur: UMPAN — dilarang dikejar.
+    const umpamBukti: string[] = [];
+    for (const c of data.cetakan) {
+      if (c.darah === 'PANAS') continue;
+      const jalan = ((harga - c.harga) / c.harga) * 100;
+      const dilewati = c.sisi === 'TAKER_BELI' ? jalan : -jalan;
+      if (dilewati >= 1.8) umpamBukti.push(`${c.venue} ${c.niat} $${Math.round(c.usd)} @ ${c.harga.toPrecision(6)} (${(c.darah ?? 'dingin').toLowerCase()}): harga kini ${harga.toPrecision(6)} — ${dilewati.toFixed(1)}% sudah DILEWATI ke arahnya; mengikuti jejak ini = disembelih di tepian. UMPAN, bukan sinyal`);
+    }
+    const umpam = { n: umpamBukti.length, bukti: umpamBukti.slice(0, 3) };
     data.paranoia = {
       skor: Math.min(100, Math.round(skor)), arah,
-      verdict: panas.length ? `predator mencium ${panas.length} jejak panas — arah ${arah}; kejar saat panas, jangan menyembah yang dingin` : 'kesunyian pun diadili: tanpa jejak panas, radar menolak memberi rasa aman palsu',
-      cetakanPanas: panas.length, bangkai, bukti: buktiP,
+      verdict: (panas.length ? `predator mencium ${panas.length} jejak panas — arah ${arah}; kejar saat panas, jangan menyembah yang dingin` : 'kesunyian pun diadili: tanpa jejak panas, radar menolak memberi rasa aman palsu') + (umpam.n ? ` · ${umpam.n} jejak telat DITANDA UMPAN — perjalanan sudah dilewati, dilarang dikejar` : ''),
+      cetakanPanas: panas.length, bangkai, bukti: buktiP, umpan: umpam,
     };
   }
 

@@ -510,6 +510,20 @@ export function dakwaanPemilik(): string[] {
       if (mati.length) dakwaan.push(`ingatan mati diam-diam di bus bersama: ${mati.join(' · ')} — satu bagian lupa, yang lain tak peduli; neuron wajib saling mengasah sampai tajam`);
     } catch { /* bus belum ada */ }
   } catch { /* formula tak terbaca */ }
+  // DARAH DUEL PAUS (hukum pemilik 2026-11-30): kalibrasi darahmu sendiri — radar
+  // yang menyembah bangkai dingin = radar yang telat; angkanya diakui terbuka.
+  try {
+    const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/paus/neuron.json', 'utf8')) as { kalibrasi?: { nTerjawab?: number; nBenar?: number; akurasi?: number } };
+    const k = j.kalibrasi;
+    if (k && (k.nTerjawab ?? 0) > 0) dakwaan.push(`kalibrasi duel paus-mu: ${k.nBenar}/${k.nTerjawab} duel benar (akurasi ${Math.round((k.akurasi ?? 0) * 100)}%) — ${((k.akurasi ?? 0) < 0.5) ? 'arah darahmu lebih sering SALAH daripada benar: jangan kejar jejak yang sudah dingin, biar medan yang bicara dulu' : 'akurasi bukan izin sombong — medan berubah wujud lebih cepat daripada egomu'}`);
+  } catch { /* radar belum menghitung */ }
+  // ENTRY TERAKHIR DIBEDAH KONKRET (bukan generik): angka, waktu, arah — kesalahan
+  // sesi sebelumnya adalah dakwaan sesi ini.
+  try {
+    const d = JSON.parse(fs.readFileSync('/home/z/my-project/db/dompet.json', 'utf8')) as { buku?: { jenis?: string; at?: string; arah?: string; harga?: number }[] };
+    const buka = (d.buku ?? []).filter((e) => e.jenis === 'BUKA')[0];
+    if (buka) dakwaan.push(`entry terakhirmu: ${(buka.arah ?? '?')} @ $${(buka.harga ?? 0).toPrecision(6)} pada ${(buka.at ?? '').slice(5, 16).replace('T', ' ')} — bedahkan SEKARANG: itu mengikuti jejak PANAS radar, atau kamu mengejar UMPAN yang sudah dingin?`);
+  } catch { /* dompet tak terbaca */ }
   if (!dakwaan.length) dakwaan.push('belum ada dakwaan terbaca dari data — bukan berarti bersih: itu berarti medan belum cukup lama mengadilimu');
   return dakwaan.slice(0, 7);
 }

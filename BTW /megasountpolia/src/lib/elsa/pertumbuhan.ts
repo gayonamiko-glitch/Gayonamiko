@@ -279,6 +279,11 @@ export async function denyutPertumbuhan(): Promise<Snapshot | null> {
       detakKe: (baca<NeuronPertumbuhan>(FILE_NEURON)?.detakKe ?? 0) + 1,
       agi, dimensi, delta, naik, turun, direktif, cerita,
     };
+    // PENGADILAN PERTUMBUHAN — dihitung SEBELUM snapshot disimpan (bug ditemukan
+    // pemilik 2026-11-30: dulu vonis dihitung SETELAH file ditulis sehingga UI
+    // hanya melihat angka dangkal tanpa vonis = mesin pencuci otak; kini vonis
+    // ikut tersimpan & tampil: organik vs semu, racun, metastasis).
+    snap.adili = adiliPertumbuhan(agi);
     const neuron: NeuronPertumbuhan = { v: 1, detakKe: snap.detakKe, atTerakhir: snap.at, terkini: snap };
     tulis(FILE_NEURON, neuron);
     const riwayat = baca<Snapshot[]>(FILE_RIWAYAT) ?? [];
@@ -289,7 +294,6 @@ export async function denyutPertumbuhan(): Promise<Snapshot | null> {
       hasil: `snapshot ke-${snap.detakKe}: AGI ${agi.toFixed(2)}% (${agi >= (lama?.agi ?? agi) ? 'tumbuh/stabil' : 'memundur'}) — ${naik.length} naik, ${turun.length} turun`,
       bukti: `${dimensi.map((d) => `${d.id} ${(d.nilai * 100).toFixed(0)}%`).join(' · ')}`,
     });
-    snap.adili = adiliPertumbuhan(agi); // pengadilan pertumbuhan: organik vs semu
     // JARINGAN NEURON SALING MENGOREKSI (hukum pemilik yuzoka-3): vonis pengadilan
     // dipancarkan ke bus bersama — guru mengadili malas, dompet mengoreksi ukuran,
     // arena menyesuaikan agresi. Koreksi yang tak diwariskan = kanker metastasis.

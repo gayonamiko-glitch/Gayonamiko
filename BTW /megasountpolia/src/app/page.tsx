@@ -19,7 +19,7 @@ import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
 import type { DenyutData, Detak } from '@/lib/elsa/denyut';
 import type { OtonomiData, EntriOtonomi } from '@/lib/elsa/otonomi';
 import type { BarisUjianMandiri } from '@/lib/elsa/arena';
-import type { PausData } from '@/lib/elsa/paus';
+import type { PausData, RacunPaus } from '@/lib/elsa/paus';
 import type { IgnisiData } from '@/lib/elsa/ignisi';
 import type { Kasus } from '@/lib/elsa/kasus';
 import type { DompetData } from '@/lib/elsa/dompet';
@@ -73,6 +73,7 @@ type Payload = Record<string, unknown> & {
   aliran?: AliranData | null;
   paham?: PahamData | null;
   sumber?: SumberData | null;
+  racunPaus?: RacunPaus | null;
   paus?: PausData | null;
   ignisi?: IgnisiData | null;
   kasus?: Kasus[] | null;
@@ -2789,7 +2790,16 @@ function TabPaus({ p }: { p: PausData }) {
           <div className="mt-1 text-[12px] text-neutral-200">{p.paranoia?.verdict}</div>
           <div className="mt-1 text-[11px] text-neutral-300">cetakan PANAS (&lt;5 mnt): <b className="text-red-300">{p.paranoia?.cetakanPanas ?? 0}</b> · bangkai dingin/busuk: <b className="text-neutral-400">{p.paranoia?.bangkai ?? 0}</b> — yang dingin DILARANG disembah</div>
           {(p.paranoia?.bukti ?? []).map((b, i) => <div key={i} className="mt-1 text-[11px] text-neutral-400">• {b}</div>)}
+          {(p.paranoia?.umpan?.n ?? 0) > 0 && <div className="mt-2 text-[12px] font-black text-rose-300">☠ UMPAN TERTANDA: {p.paranoia.umpan.n} jejak telat — perjalanan harganya sudah dilewati; mengikuti = disembelih di tepian</div>}
+          {(p.paranoia?.umpan?.bukti ?? []).map((b, i) => <div key={i} className="mt-1 text-[11px] text-rose-200/80">☠ {b}</div>)}
         </Kartu>
+        {p.racunPaus && (
+          <div className="mt-2 rounded-lg border border-rose-500/30 bg-rose-500/5 p-2">
+            <JudulKecil warna="text-rose-300">indeks racun dana — pisau di leher, dipetakan bukan disembunyikan</JudulKecil>
+            <div className="text-[12px] font-black text-rose-200">skor racun {p.racunPaus.skorRacun}/100 · wash-trading {p.racunPaus.washPct}% · spoof {p.racunPaus.spoofIndeks} · cuci lintas-venue {p.racunPaus.cuciLintasPct !== null ? `${p.racunPaus.cuciLintasPct}%` : '—'}{p.racunPaus.pisauLeher ? ' · ⚠ PISAU MENEMPEL DI LEHER: likuiditas BERSIH tak sanggup menampung posisi $1000 — ketebalan buku adalah ilusi' : ''}</div>
+            {(p.racunPaus.bukti ?? []).map((b, i) => <div key={i} className="mt-1 text-[11px] text-neutral-300">• {b}</div>)}
+          </div>
+        )}
         <JudulKecil warna="text-amber-300">cetakan paus terbesar di jendela ({p.cetakan.length}) — SPOT/FUTURES × niat · dengan UMUR DARAH</JudulKecil>
         <div className="max-h-[420px] overflow-auto rounded-lg border border-white/10">
           <table className="w-full min-w-[720px] text-left text-[11.5px]">
@@ -4120,7 +4130,7 @@ type Briefing = { at: string; hari: string; fokus: string; judul: string; sikap:
 type BriefingPayload = { terkini: Briefing | null; riwayat: Briefing[]; statistik: { jumlah: number; sikapTerakhir: string; umurMenit: number | null } };
 type DimensiG = { id: string; label: string; nilai: number; bukti: string };
 type DirektifG = { id: string; label: string; mengapa: string; ukur: string; potensiPp: number };
-type SnapshotG = { at: string; detakKe: number; agi: number; dimensi: DimensiG[]; delta: { id: string; label: string; pp: number }[]; naik: string[]; turun: string[]; direktif: DirektifG[]; cerita: string };
+type SnapshotG = { at: string; detakKe: number; agi: number; dimensi: DimensiG[]; delta: { id: string; label: string; pp: number }[]; naik: string[]; turun: string[]; direktif: DirektifG[]; cerita: string; adili?: { verdict: string; racun: { overleverage: number; fomo: number; hoki: number }; metastasis: number; bukti: string[] } };
 type PertumbuhanPayload = { neuron: { detakKe: number; atTerakhir: string | null; terkini: SnapshotG | null } | null; riwayat: SnapshotG[]; statistik: { umurMenit: number | null; dimensiTerlemah: string | null } };
 type KirimanP = { id: string; dari: string; ke: string; jenis: string; isi: string; angka: string[]; reaksi: string };
 type PersilanganPayload = { denyutKe: number; atTerakhir: string | null; rondeTerakhir: { ke: number; at: string; kirim: KirimanP[]; cerita: string } | null; ronde: { ke: number; at: string; kirim: KirimanP[]; cerita: string }[]; statistik: { totalKirim: number; neuronPengirim: number; neuronPenerima: number } };
@@ -4294,6 +4304,13 @@ function PertumbuhanHidup() {
       {t ? (
         <div className="space-y-2">
           <p className="text-[12px] text-neutral-300">{t.cerita}</p>
+          {t.adili && (
+            <div className={`rounded-lg border p-2 ${t.adili.metastasis >= 3 ? 'border-rose-500/40 bg-rose-500/10' : t.adili.metastasis >= 1 ? 'border-amber-500/40 bg-amber-500/10' : 'border-emerald-500/40 bg-emerald-500/10'}`}>
+              <div className="text-[12px] font-black text-neutral-100">VONIS: {t.adili.verdict}</div>
+              <div className="mt-1 text-[11px] text-neutral-300">racun: overleverage <b className="text-rose-300">{t.adili.racun.overleverage}/100</b> · FOMO <b className="text-amber-300">{t.adili.racun.fomo}/100</b> · hoki <b className="text-violet-300">{t.adili.racun.hoki}/100</b> · metastasis stadium <b className="text-rose-300">{t.adili.metastasis}/4</b></div>
+              {t.adili.bukti.map((b, i) => <div key={i} className="mt-1 text-[10.5px] text-neutral-400">• {b}</div>)}
+            </div>
+          )}
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {t.dimensi.map((d) => (
               <div key={d.id} className="rounded-lg border border-white/10 bg-black/30 p-2">

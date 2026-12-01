@@ -29,7 +29,7 @@ import { getUjianBtw, type UjianBtwData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { catatOtonomi, bacaOtonomi } from './otonomi';
-import { getPausData, type PausData } from './paus';
+import { getPausData, indeksRacun, type PausData } from './paus';
 import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
@@ -1639,6 +1639,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     modal,
     aliran,
     sumber,
+    // INDEKS RACUN AKHIRNYA DIPAKAI (hukum pemilik 2026-11-30: matriks dilarang
+    // menyembunyikan pisau — wash/spoof/cuci-lintas dipetakan & PISAU DI LEHER
+    // diberi vonis, bukan disembunyikan di balik angka yang terlihat logis)
+    racunPaus: paus ? indeksRacun(paus, sumber?.dislokasiHargaPct ?? null) : null,
     paus,
     ignisi,
     kasus: kasusHidup,
