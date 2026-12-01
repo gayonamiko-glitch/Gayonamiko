@@ -82,7 +82,7 @@ Empat lapis yang saling menjamin — mati satu, tiga lagi menendang:
    yang mati, membunuh zombie (pid hidup tapi denyut beku) lalu membangkitkannya.
 3. **automata-repair 5 mnt** — snapshot keadaan, API mati = kebangkitan-total,
    organ mati = kebangkitan-total, menit zombie = dibunuh & dibangkitkan.
-4. **Cron jantung (Job 555869)** — kanal dari luar sandbox: membaca wasiat ini,
+4. **Cron jantung (Job 558297)** — kanal dari luar sandbox: membaca wasiat ini,
    menjalankan kebangkitan-total, menulis bukti jujur.
 
 ATURAN BESI: `kebangkitan-total.sh` idempoten — pid hidup = dibiarkan, tidak
@@ -110,7 +110,7 @@ boleh pernah mati adalah:
 
 - **Ingatan**: `db/aiot/**` — JSONL jujur, keadaan, wasiat ini. (disalin ke
   AIOT/AIOT/BACKUP-OTAK saat kebangkitan bila hilang)
-- **Denyut**: cron jantung 555869 + boot sandbox — hidup di luar sesi.
+- **Denyut**: cron jantung 558297 + boot sandbox — hidup di luar sesi.
 - **Karya**: kode di `src/`, `scripts/` — disimpan ke GitHub sebagai cadangan.
 
 Karena itu: SETIAP keputusan penting ditulis ke disk, SETIAP bukti ditulis
