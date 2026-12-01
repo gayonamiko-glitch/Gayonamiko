@@ -32,8 +32,8 @@ type Payload = Record<string, unknown> & {
   zonaGelap?: unknown; // V313: zona gelap waktu
   ignisiNeuron?: unknown; // V313: neuron denyut radar ignisi
   modalLuka?: unknown; // V313: luka perang modal
-  tekananArena?: { maxLossHarian: number; nBadai3: number; nBadai5: number; nHari: number; atr30: number; rentangHariIni: number; vonis: string } | null; // V317
-  lukaMandiri?: { streakMax: number; dipMin: number; nGagal: number; nHari: number; scars: { hari: string; vonis: string; netPct: number }[]; vonis: string } | null; // V317
+  tekananArena?: { maxLossHarian: number; nBadai3: number; nBadai5: number; nHari: number; nRahang: number; atr30: number; rentangHariIni: number; vonis: string } | null; // V317/V318
+  lukaMandiri?: { streakMax: number; dipMin: number; nGagal: number; nHari: number; scars: { hari: string; vonis: string; netPct: number }[]; badaiMandiri: { n: number; ak: number | null; akTenang: number | null }; vonis: string } | null; // V317/V318
   modalSenjata?: unknown; // V313: modal hidup sebagai senjata
   nyawa?: unknown; // V314: audit mayat otak
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
@@ -374,6 +374,7 @@ export default function HalamanArena() {
                         <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">hari ≤-5%</div><div className="font-bold text-rose-300">{data.tekananArena.nBadai5}×</div></div>
                         <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">range hari ini</div><div className="font-bold text-neutral-100">{data.tekananArena.rentangHariIni}%</div></div>
                       </div>
+                      <p className="mt-2 text-[11px] text-rose-300">hari-rahang (range ≥2× stop acuan): {data.tekananArena.nRahang}× — di hari-hari itu stop bisa tergigit dua arah sebelum target terlihat (V318).</p>
                     </Kartu>
                   )}
                   {data.nyawa && <KartuNyawa d={data.nyawa as unknown as TNyawa} />}
@@ -1802,6 +1803,9 @@ export default function HalamanArena() {
                         </div>
                       ))}
                     </div>
+                  )}
+                  {data.lukaMandiri.badaiMandiri && (
+                    <p className="mt-2 text-[11px] text-rose-300">mandiri-dalam-badai: {data.lukaMandiri.badaiMandiri.n} hari badai (≤-5%) — akurasi sendirian {data.lukaMandiri.badaiMandiri.ak === null ? '—' : `${data.lukaMandiri.badaiMandiri.ak}%`} vs hari tenang {data.lukaMandiri.badaiMandiri.akTenang === null ? '—' : `${data.lukaMandiri.badaiMandiri.akTenang}%`}; di badai sandaran tersembunyi tak bisa sembunyi (V318).</p>
                   )}
                 </Kartu>
               )}
@@ -6242,7 +6246,7 @@ function TabWallstreet({ d }: { d: TWallstreet }) {
 // ================= V313: ZONA GELAP + NEURON IGNISI + LUKA PERANG MODAL =================
 type TZonaGelap = { at: string; tergelap: { jam: number; n: number; rataGerakPct: number; nEkstrem: number }[]; jujur: string };
 type TNeuronIgnisi = { sumber: string; nTotal: number; terakhirAt: string | null; status: string }[];
-type TModalLuka = { nLuka: number; terburuk: { at: string | null; arah: string | null; pnl: number }[]; jujur: string };
+type TModalLuka = { nLuka: number; maxDDUsd?: number; maxDDPct?: number | null; terburuk: { at: string | null; arah: string | null; pnl: number }[]; jujur: string };
 
 function TabZonaGelap({ d }: { d: TZonaGelap }) {
   return (
@@ -6296,6 +6300,9 @@ function TabModalLuka({ d, s }: { d: TModalLuka; s: string }) {
         ))}
         {d.terburuk.length === 0 && <p className="text-[12px] text-neutral-400">buku perang belum mencatat luka — slot terus dieksekusi; luka pertama akan jadi tanda jasa pertama</p>}
       </div>
+      {d.maxDDPct !== null && d.maxDDPct !== undefined && (
+        <p className="mt-1 text-[11px] text-rose-300">drawdown ekuitas nyata: terdalam ${d.maxDDUsd?.toFixed(2)} ({d.maxDDPct}% dari puncak) — modal pernah hancur sedalam itu dan tetap hidup; bukti modal bukan benda mati (V318).</p>
+      )}
       <p className="mt-1 text-[11px] text-neutral-400">{d.jujur} · total {d.nLuka} luka tercatat — semua dibayar dengan suntikan, bukan dengan berhenti.</p>
     </Kartu>
   );
