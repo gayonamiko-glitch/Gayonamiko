@@ -6498,15 +6498,17 @@ const wsFaseTone: Record<string, 'hijau' | 'amber' | 'netral' | 'ungu'> = {
 function TabWallstreet() {
   const [d, setD] = useState<WallstreetData | null>(null);
   const [ops, setOps] = useState<OpsData | null>(null);
+  const [sensor, setSensor] = useState<SensorData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
   const muat = useCallback(async () => {
     try {
       const r = await fetch('/api/elsa/wallstreet');
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
-      const jd = j as WallstreetData & { ops?: OpsData };
+      const jd = j as WallstreetData & { ops?: OpsData; sensor?: SensorData };
       setD(jd);
       setOps(jd.ops ?? null);
+      setSensor(jd.sensor ?? null);
       setGagal(null);
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'wallstreet gagal dimuat');
@@ -6588,6 +6590,167 @@ function TabWallstreet() {
             </div>
           ))}
         </div>
+      )}
+
+      {/* ====== SENSOR DALAM (wallstreet-sensor-v1, hukum 33) — anti-kejebakan ====== */}
+      {sensor && (
+        <Kartu className="border-fuchsia-400/40 bg-gradient-to-r from-fuchsia-500/[0.06] to-transparent">
+          <JudulKecil warna="text-fuchsia-300">SENSOR DALAM — infrastruktur anti-kejebakan (hukum 33): harga = MEDIAN semua venue (satu tape tak bisa menipu), medan DEX rantai Base dibuka, radar 100 paus terpasang LANGSUNG ke rantai, dan tak ada sumber mati/usang yang lolos dalam diam.</JudulKecil>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <Badge tone={sensor.sensusSkor >= 85 ? 'hijau' : sensor.sensusSkor >= 60 ? 'amber' : 'merah'}>SENSUS SUMBER {sensor.sensusSkor}/100</Badge>
+            <Badge tone="netral">{sensor.sensus.length} mata terpasang</Badge>
+            {sensor.sensusButa.length > 0 && <Badge tone="merah">{sensor.sensusButa.length} mata buta — dinyatakan</Badge>}
+            {sensor.bentrok.venueJanggal && <Badge tone="amber">venue janggal: {sensor.bentrok.venueJanggal}</Badge>}
+          </div>
+          {sensor.bendera.length > 0 && (
+            <div className="mt-2 space-y-1.5">
+              {sensor.bendera.map((b) => (
+                <div key={b.kode} className={`rounded-lg border px-3 py-2 text-[11.5px] leading-snug ${b.taraf === 'MERAH' ? 'border-rose-500/60 bg-rose-500/[0.08] text-rose-200' : 'border-amber-400/50 bg-amber-500/[0.07] text-amber-200'}`}>
+                  <span className="font-black">{b.kode}</span> — {b.pesan}
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
+            {/* SENSUS SUMBER */}
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] font-bold tracking-wide text-neutral-200">SENSUS SUMBER — tiap mata dinilai, tidak ada yang diam</div>
+              <div className="mt-2 space-y-1">
+                {sensor.sensus.map((s) => (
+                  <div key={s.nama} className="flex items-start justify-between gap-2 border-b border-white/[0.04] pb-1 last:border-0">
+                    <div className="min-w-0">
+                      <div className="truncate text-[11.5px] text-neutral-200">{s.nama}</div>
+                      <div className="text-[10px] text-neutral-500">memberi makan: {s.memberiMakan} · {s.catatan}</div>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <Badge tone={s.status === 'HIDUP' ? 'hijau' : s.status === 'MATI' ? 'merah' : s.status === 'USANG' ? 'amber' : 'ungu'}>{s.status}</Badge>
+                      <div className="mt-0.5 text-[9.5px] text-neutral-500">{s.umurJam != null ? `umur ${s.umurJam >= 1 ? s.umurJam.toFixed(1) + 'j' : (s.umurJam * 60).toFixed(0) + 'm'}` : 'umur —'}{s.slaJam != null ? ` · SLA ${s.slaJam}j` : ''}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            {/* BENTROK & PREMIUM VENUE */}
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] font-bold tracking-wide text-neutral-200">BENTROK &amp; PREMIUM VENUE — jangkar median, bukan venue pertama</div>
+              <div className="mt-2 space-y-1.5">
+                {sensor.venue.map((v) => {
+                  const p = v.premiumPct ?? 0;
+                  return (
+                    <div key={v.venue} className="flex items-center justify-between gap-2 border-b border-white/[0.04] pb-1 last:border-0">
+                      <div className="text-[11.5px] text-neutral-200">{v.venue}</div>
+                      <div className="flex items-center gap-2 text-[11px]">
+                        <span className="text-neutral-100">${fmtHarga(v.harga)}</span>
+                        {v.spreadPct != null && <span className="text-neutral-500">spread {v.spreadPct.toFixed(2)}%</span>}
+                        {v.vol24 != null && <span className="text-neutral-500">vol ${Math.round(v.vol24 / 1000)}k</span>}
+                        <span className={`w-16 text-right font-bold ${p > 0.05 ? 'text-emerald-300' : p < -0.05 ? 'text-rose-300' : 'text-neutral-400'}`}>{p > 0 ? '+' : ''}{p.toFixed(3)}%</span>
+                      </div>
+                    </div>
+                  );
+                })}
+                {sensor.dex.hargaDex != null && (
+                  <div className="flex items-center justify-between gap-2 border-t border-white/10 pt-1.5">
+                    <div className="text-[11.5px] text-fuchsia-300">DEX rantai (pool utama)</div>
+                    <div className="flex items-center gap-2 text-[11px]">
+                      <span className="text-neutral-100">${fmtHarga(sensor.dex.hargaDex)}</span>
+                      <span className={`w-16 text-right font-bold ${sensor.bentrok.dexPremiumPct != null && sensor.bentrok.dexPremiumPct > 0.05 ? 'text-emerald-300' : sensor.bentrok.dexPremiumPct != null && sensor.bentrok.dexPremiumPct < -0.05 ? 'text-rose-300' : 'text-neutral-400'}`}>{sensor.bentrok.dexPremiumPct != null ? (sensor.bentrok.dexPremiumPct > 0 ? '+' : '') + sensor.bentrok.dexPremiumPct.toFixed(3) + '%' : '—'}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <p className="mt-2 text-[11px] leading-snug text-neutral-400">{sensor.bentrok.putusan} <span className="text-neutral-600">({sensor.bentrok.dasar})</span></p>
+            </div>
+            {/* DEX FLOW */}
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] font-bold tracking-wide text-neutral-200">DEX FLOW — medan utama di rantai Base yang dulu buta total</div>
+              {sensor.dex.pools.length > 0 ? (
+                <>
+                  <div className="mt-2 grid grid-cols-3 gap-2">
+                    <div className="rounded border border-white/10 bg-black/40 p-2">
+                      <div className="text-[10px] text-neutral-400">likuiditas utama</div>
+                      <div className="text-[14px] font-black text-neutral-100">${Math.round((sensor.dex.likuiditasUtama ?? 0) / 1000).toLocaleString('en-US')}k</div>
+                    </div>
+                    <div className="rounded border border-white/10 bg-black/40 p-2">
+                      <div className="text-[10px] text-neutral-400">vol 24j semua pool</div>
+                      <div className="text-[14px] font-black text-neutral-100">${Math.round(sensor.dex.vol24 / 1e6 * 10) / 10}jt</div>
+                    </div>
+                    <div className="rounded border border-white/10 bg-black/40 p-2">
+                      <div className="text-[10px] text-neutral-400">taker pool utama 24j</div>
+                      <div className="text-[14px] font-black">
+                        <span className="text-emerald-300">{sensor.dex.buys24 != null && sensor.dex.sells24 != null ? ((sensor.dex.buys24 / (sensor.dex.buys24 + sensor.dex.sells24)) * 100).toFixed(0) : '—'}% beli</span>
+                        <span className="text-neutral-600"> / </span>
+                        <span className="text-rose-300">{sensor.dex.tekananJualPct != null ? sensor.dex.tekananJualPct.toFixed(0) : '—'}% jual</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-2 space-y-0.5">
+                    {sensor.dex.pools.slice(0, 3).map((p) => (
+                      <div key={p.pool} className="flex items-center justify-between gap-2 text-[10.5px]">
+                        <span className="truncate text-neutral-300">{p.dex} {p.pool.slice(0, 8)}…{p.pool.slice(-4)}</span>
+                        <span className="shrink-0 text-neutral-500">liq ${Math.round(p.likuiditas / 1000).toLocaleString('en-US')}k · vol ${Math.round(p.vol24 / 1000).toLocaleString('en-US')}k{p.buys24 != null && p.sells24 != null ? ` · ${p.buys24}/${p.sells24}` : ''}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {sensor.dex.cetakan.length > 0 && (
+                    <div className="mt-2 border-t border-white/10 pt-1.5">
+                      <div className="text-[10px] text-neutral-400">cetakan segar ≥$300 ({sensor.dex.cetakan.length}) — ketidakseimbangan ${Math.round((sensor.dex.ketidakSeimbanganCetakanUsd ?? 0)).toLocaleString('en-US')}</div>
+                      {sensor.dex.cetakan.slice(-5).reverse().map((c, i) => (
+                        <div key={`${c.t}-${i}`} className="flex items-center justify-between gap-2 text-[10.5px]">
+                          <span className={c.sisi === 'BELI' ? 'font-bold text-emerald-300' : 'font-bold text-rose-300'}>{c.sisi}</span>
+                          <span className="text-neutral-300">${Math.round(c.usd).toLocaleString('en-US')}</span>
+                          <span className="text-neutral-500">{wsJam(c.t).slice(-9)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <p className="mt-2 text-[11px] text-amber-300">DexScreener menolak — medan rantai buta, DINYATAKAN di sensus. Tidak ada karangan.</p>
+              )}
+            </div>
+            {/* PAUS LANGSUNG */}
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] font-bold tracking-wide text-neutral-200">PAUS LANGSUNG — radar {sensor.paus?.dompetDipantau ?? 0} dompet terpasang ke rantai Base ({sensor.paus ? sensor.paus.jendelaJam.toFixed(1) : '—'} jam)</div>
+              {sensor.paus ? (
+                <>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="rounded border border-white/10 bg-black/40 p-2">
+                      <div className="text-[10px] text-neutral-400">neto (di luar vesting)</div>
+                      <div className={`text-[15px] font-black ${sensor.paus.netUsdJendela > 10000 ? 'text-emerald-300' : sensor.paus.netUsdJendela < -10000 ? 'text-rose-300' : 'text-neutral-200'}`}>
+                        {sensor.paus.netTokenJendela >= 0 ? '+' : ''}{(sensor.paus.netTokenJendela / 1e6).toFixed(2)}jt <span className="text-[10px] font-normal text-neutral-500">(${Math.round(sensor.paus.netUsdJendela).toLocaleString('en-US')})</span>
+                      </div>
+                    </div>
+                    <div className="rounded border border-white/10 bg-black/40 p-2">
+                      <div className="text-[10px] text-neutral-400">bruto masuk / keluar</div>
+                      <div className="text-[15px] font-black text-neutral-100">{(sensor.paus.brutoMasukJendela / 1e6).toFixed(2)}jt <span className="text-neutral-600">/</span> {(sensor.paus.brutoKeluarJendela / 1e6).toFixed(2)}jt</div>
+                      <div className="text-[9.5px] text-neutral-500">neto kecil + bruto besar = rotasi antar dompet, bukan ketenangan</div>
+                    </div>
+                  </div>
+                  <div className="mt-1 text-[10px] text-neutral-500">1 jam terakhir: {sensor.paus.netTokenJam >= 0 ? '+' : ''}{(sensor.paus.netTokenJam / 1e6).toFixed(3)}jt · vesting terjadwal keluar: {(sensor.paus.vestingKeluarJendela / 1e6).toFixed(2)}jt (beda aliran — jangan disamakan distribusi) · {sensor.paus.nKejadian} kejadian</div>
+                  <div className="mt-1.5 space-y-0.5">
+                    {sensor.paus.kejadianBesar.slice(0, 6).map((k, i) => (
+                      <div key={`${k.alamat}-${k.t}-${i}`} className="flex items-center justify-between gap-2 text-[10.5px]">
+                        <span className={k.arah === 'MASUK' ? 'font-bold text-emerald-300' : 'font-bold text-rose-300'}>{k.arah}</span>
+                        <span className="truncate text-neutral-300">{k.label !== 'tak bernama' ? k.label : `${k.alamat.slice(0, 8)}…${k.alamat.slice(-4)}`}</span>
+                        <span className="shrink-0 text-neutral-400">{(k.token / 1e6).toFixed(2)}jt · ${Math.round(k.usd).toLocaleString('en-US')} · {wsJam(k.t).slice(-9)}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-1.5 text-[9.5px] text-neutral-600">{sensor.paus.sumber}</div>
+                </>
+              ) : (
+                <p className="mt-2 text-[11px] text-rose-300">radar rantai buta (rpc menolak) — JUJUR dinyatakan: jangan bertarung dengan mata tertutup; kurangi ukuran sampai radar hidup.</p>
+              )}
+            </div>
+          </div>
+          {sensor.putusan.length > 0 && (
+            <div className="mt-3 space-y-1 border-t border-white/10 pt-2">
+              {sensor.putusan.map((p, i) => (
+                <p key={i} className="text-[11.5px] leading-snug text-neutral-300"><span className="font-black text-fuchsia-300">PUTUSAN SENSOR:</span> {p}</p>
+              ))}
+            </div>
+          )}
+        </Kartu>
       )}
 
       {/* ====== TUJUH PILAR — dilahirkan dengan darah (wallstreet-v2, hukum 32) ====== */}

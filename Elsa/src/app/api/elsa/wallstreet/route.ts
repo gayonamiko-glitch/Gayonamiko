@@ -260,7 +260,7 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
       const pukul = (logs: typeof dariLogs, arah: 'MASUK' | 'KELUAR', idx: number) => {
         for (const l of logs) {
           const alamat = '0x' + (l.topics[idx]?.slice(26) ?? '');
-          const token = Number(BigInt(l.data || '0x0') / 10n ** 15n) / 1000; // 18 desimal
+          const token = Number(BigInt(l.data || '0x0') / BigInt(10) ** BigInt(15)) / 1000; // 18 desimal
           if (!alamat || alamat === '0x' || !(token > 0)) continue;
           // publicnode kirim blockTimestamp(ms) dalam HEX — parse hex, lalu
           // normalisasi detik↔ms; tanpa waktu = jujur masuk nTanpaWaktu
@@ -367,7 +367,7 @@ export async function GET() {
     const gagal: string[] = [];
     const candleRaw = baca<{ data?: { t: number; o: number; h: number; l: number; c: number; v: number }[] }>(F_CANDLE, gagal);
     const dompetRaw = baca<{
-      supplyToken: number; volume24j?: number | null;
+      at?: string; supplyToken: number; volume24j?: number | null;
       wallets?: { alamat: string; label: string | null; jenis: string; holding: number; pctSupply: number | null; avgBuy: number | null; uPnlPct: number | null; netTransferTerlihat?: { masuk?: number; keluar?: number } | null }[];
     }>(F_DOMPET, gagal);
     const tapeRaw = baca<{ cetakan?: PrintTape[] }>(F_TAPE, gagal);
