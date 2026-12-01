@@ -949,3 +949,50 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
    pemburu 5 tahap, aliran modal + timeline narasi + jadwal unlock + dua skor senjata) di atas
    lapisan ops hukum 31; label dasar 4 warna: BUKTI (hijau) / SUMBER (biru) / TERGALI (ungu) /
    ASUMSI (amber). Bukti tangkapan db/elsa/mandiri/bukti-wallstreet*.png; OTAK_VERSI V306.
+
+## Hukum 33 — SENSOR DALAM: INFRASTRUKTUR ANTI-KEJEBAKAN (wallstreet-sensor-v1)
+
+Jawaban perintah pemilik 2026-12-01: "masih bisa kena jebakana — sumber kita
+kurang dalam atau aktivitas kita didalam wallstreet kurang professional; kita
+kan harus untung, masa di wallstreet kita rugi? Kan kita pemilik wallstreet!!
+Tingkatkan infrastructure nya lebih a1 lagi masa kita kejebolan informasi!"
+Diagnosis benar: organ v1+v2 bisa tertipu lewat 4 lubang buta. Hukum ini
+menutupnya — tidak ada lagi informasi yang lolos dalam diam:
+
+1. **HARGA JANGKAR = MEDIAN SEMUA VENUE** — dulu venue pertama yang menjawab
+   dipakai mentah (tape satu venue bisa dilukis sendirian). Kini bybit/gate/
+   mexc diambil SEMUA dengan bid/ask/vol24, harga jangkar = median, premium
+   per venue + spread antar venue dipasang; selisih >1% = bendera
+   TAPE_BENTROK — "ada yang dilukis; eksekusi di venue terdalam, jangan
+   kejar tape liar". Satu tape tidak bisa menipu pemilik lagi.
+2. **DEX FLOW WAJIB TERLIHAT** — medan utama ELSA adalah rantai Base
+   (PancakeSwap dll.), bukan CEX: likuiditas utama ±$663rb, vol 24j ±$4.9jt,
+   ±49rb txn/hari — dan organ lama buta total. Kini DexScreener semua pool +
+   GeckoTerminal tape cetakan ≥$300 (stale-while-error); taker beli/jual per
+   pool, ketidakseimbangan cetakan segar, premium DEX vs CEX = jejak
+   positioning smart money jembatan (DEX mengawali).
+3. **PAUS LANGSUNG DARI RANTAI** — eth_getLogs Transfer ELSA rantai Base,
+   100 dompet terpantau, dua arah (FROM/TO), jendela 6 jam. Interval blok
+   Base (0.2 detik) DIUKUR langsung — 43.200 blok hanya 2,4 jam, jangan
+   pernah menebak blok/jam; rentang ≤50rb blok per panggilan (limit
+   publicnode) dipotong chunk 3×36rb; timestamp hex rpc dinormalisasi
+   detik↔ms (publicnode kirim hex meski nama field "Ms"). NETO vs BRUTO
+   dipisah — neto kecil + bruto besar = rotasi antar dompet, bukan
+   ketenangan; vesting terjadwal (Sablier) dipisah dari distribusi hidup —
+   dua aliran, dua makna, jangan disamakan.
+4. **SENSUS SUMBER: SUMBER MATI/USANG DINYATAKAN, BUKAN DISEMBUNYIKAN** —
+   tiap sumber punya status HIDUP/USANG/LAPAR/MATI + umur + SLA + apa yang
+   ia beri makan; skor kesehatan 0..100; mata buta dinyatakan terang-terangan
+   dan menyuruh kurangi ukuran. Kejebakan = percaya data busuk; kini busuk
+   dicium sebelum ditelan.
+5. **BENDERA SENSOR 7 + PUTUSAN SENSOR**: SUMBER_MATI (merah) · DATA_USANG
+   (amber) · TAPE_BENTROK (amber) · DEX_MENGAWALI (|premium|>1.5%) ·
+   PAUS_DISTRIBUSI / PAUS_AKUMULASI (neto melewati ±$50rb di luar vesting,
+   merah) · DEX_TEKANAN_JUAL (>58% taker jual) + PUTUSAN SENSOR berbukti
+   satu kalimat per temuan — buas, licik, dan jujur pada bukti.
+6. **ANTI-MATI SENSOR** — TTL cache (venue 20 dtk / DEX 45 dtk / paus 120
+   dtk) + stale-while-error (gagal sekali = pakai cache terakhir, bukan
+   buta) + fallback RPC kedua; sensor tidak boleh mati karena 429 sekali.
+7. **ORGAN MURNI DIWARISI** — wallstreet-sensor.ts tidak membaca file dan
+   tidak fetch; bahan baku diinjeksi route (hukum 28: BUKTI dari rantai/
+   venue, ASUMSI dilabeli).
