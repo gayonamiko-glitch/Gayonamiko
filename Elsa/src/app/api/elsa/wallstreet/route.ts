@@ -144,29 +144,47 @@ async function dexPasar(): Promise<{ pools: DexPoolJ[]; cetakan: DexCetakanJ[]; 
     let gecko = '';
     const utama = [...pools].sort((a, b) => b.likuiditas - a.likuiditas)[0];
     if (utama) {
-      try {
-        const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${utama.pool}/trades?trade_volume_in_usd_greater_than=300`, {
-          headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(12000),
-        });
-        const j = (await r.json()) as { data?: { attributes: { block_timestamp: string; kind: string; volume_usd: string; price_usd?: string } }[] };
-        for (const t of (j.data ?? []).reverse().slice(-120)) {
-          const a = t.attributes;
-          cetakan.push({
-            t: new Date(a.block_timestamp).getTime(),
-            sisi: a.kind === 'buy' ? 'BELI' : 'JUAL',
-            usd: parseFloat(a.volume_usd) || 0,
-            harga: parseFloat(a.price_usd ?? '0') || 0,
-          });
-        }
-        gecko = ` + GeckoTerminal tape ${cetakan.length} cetakan ≥$300 (BUKTI)`;
-      } catch { gecko = ' + tape DEX menolak'; }
+      cetakan.push(...(await tapeGecko(utama.pool)));
+      gecko = cetakan.length
+        ? ` + GeckoTerminal tape ${cetakan.length} cetakan ≥$300 (BUKTI)`
+        : ' + tape DEX kosong/menolak (census menyatakannya)';
     }
     return { pools, cetakan, sumber: sumber ? sumber + gecko : null };
   });
 }
 
-// ---- hukum 33: PAUS LANGSUNG — eth_getLogs rantai Base, jendela 24 jam,
-// dua arah, 100 dompet terpantau; vesting terjadwal dipisah di organ ----
+// tape GeckoTerminal: gagal = pakai cache terakhir (stale lebih jujur daripada
+// buta), sukses baru menimpa cache — sensor tidak boleh MATI karena 429 sekali
+async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
+  const kunci = 'gecko-tape';
+  const c = cacheTTL.get(kunci);
+  try {
+    const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${pool}/trades?trade_volume_in_usd_greater_than=300`, {
+      headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (ELSA-wallstreet-sensor)' },
+      signal: AbortSignal.timeout(12000),
+    });
+    const j = (await r.json()) as { data?: { attributes: { block_timestamp: string; kind: string; volume_usd: string; price_usd?: string } }[]; errors?: unknown };
+    if (j.errors) throw new Error('gecko error');
+    const cetakan: DexCetakanJ[] = (j.data ?? [])
+      .reverse()
+      .slice(-120)
+      .map((t) => ({
+        t: new Date(t.attributes.block_timestamp).getTime(),
+        sisi: t.attributes.kind === 'buy' ? ('BELI' as const) : ('JUAL' as const),
+        usd: parseFloat(t.attributes.volume_usd) || 0,
+        harga: parseFloat(t.attributes.price_usd ?? '0') || 0,
+      }))
+      .filter((x) => x.t > 0);
+    if (cetakan.length) cacheTTL.set(kunci, { at: Date.now(), val: cetakan });
+    return cetakan.length ? cetakan : ((c?.val as DexCetakanJ[]) ?? []);
+  } catch {
+    return (c?.val as DexCetakanJ[]) ?? [];
+  }
+}
+
+// ---- hukum 33: PAUS LANGSUNG — eth_getLogs rantai Base, jendela 6 jam
+// terukur (interval blok dinamis), dua arah, 100 dompet terpantau;
+// vesting terjadwal dipisah dari distribusi hidup di organ ----
 const TOPIC_TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
 async function rpcBase(method: string, params: unknown[]): Promise<unknown> {
   for (const rpc of ['https://base.publicnode.com', 'https://mainnet.base.org']) {
@@ -196,15 +214,46 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
       const bN = await rpcBase('eth_blockNumber', []);
       const latest = typeof bN === 'string' ? parseInt(bN, 16) : null;
       if (!latest || !terpantau.length) throw new Error('blok tak terbaca');
-      const dari = '0x' + (latest - 43200).toString(16); // 24 jam @ 2s/blok
+      // ukur interval blok real (Base 0.2 detik — jangan pernah menebak blok/jam)
+      const tsOf = (b: unknown) => {
+        const r = b as { timestamp?: string } | null;
+        return r?.timestamp ? parseInt(r.timestamp, 16) : null;
+      };
+      const [b0, b1] = await Promise.all([
+        rpcBase('eth_getBlockByNumber', ['0x' + latest.toString(16), false]),
+        rpcBase('eth_getBlockByNumber', ['0x' + Math.max(0, latest - 21600).toString(16), false]),
+      ]);
+      const t0 = tsOf(b0);
+      const t1 = tsOf(b1);
+      if (!t0 || !t1 || t0 <= t1) throw new Error('interval blok tak terukur');
+      const interval = (t0 - t1) / 21600; // detik per blok, terukur
+      const jendelaJam = 6;
+      const blocks = Math.round((jendelaJam * 3600) / interval);
+      // publicnode membatasi rentang ≤50000 blok — 6 jam ≈108rb blok dipotong
+      // 3×36rb; chunk yang gagal dilewati (parsial jujur, bukan karangan)
+      const CHUNK = 36000;
+      const batasBawah = Math.max(0, latest - blocks);
+      const rentang: [number, number][] = [];
+      for (let hi = latest; hi > batasBawah && rentang.length < 10; ) {
+        const lo = Math.max(hi - CHUNK, batasBawah);
+        rentang.push([lo, hi]);
+        if (lo <= batasBawah) break;
+        hi = lo;
+      }
       const ambil = async (sisi: 'from' | 'to') => {
         const topics: (string | string[] | null)[] =
           sisi === 'from' ? [TOPIC_TRANSFER, terpantau.map(pad)] : [TOPIC_TRANSFER, null, terpantau.map(pad)];
-        const res = await rpcBase('eth_getLogs', [{
-          address: '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA',
-          fromBlock: dari, toBlock: 'latest', topics,
-        }]);
-        return Array.isArray(res) ? (res as { topics: string[]; data: string; timeStamp: string }[]) : [];
+        const potongan = await Promise.all(
+          rentang.map(([lo, hi]) =>
+            rpcBase('eth_getLogs', [{
+              address: '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA',
+              fromBlock: '0x' + lo.toString(16), toBlock: '0x' + hi.toString(16), topics,
+            }]),
+          ),
+        );
+        return potongan.flatMap((res) =>
+          Array.isArray(res) ? (res as { topics: string[]; data: string; blockTimestamp?: string; blockTimestampMs?: string }[]) : [],
+        );
       };
       const [dariLogs, keLogs] = await Promise.all([ambil('from'), ambil('to')]);
       const kejadian: { t: number; alamat: string; arah: 'MASUK' | 'KELUAR'; token: number; label: string }[] = [];
@@ -213,21 +262,24 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
           const alamat = '0x' + (l.topics[idx]?.slice(26) ?? '');
           const token = Number(BigInt(l.data || '0x0') / 10n ** 15n) / 1000; // 18 desimal
           if (!alamat || alamat === '0x' || !(token > 0)) continue;
-          kejadian.push({ t: parseInt(l.timeStamp, 16) * 1000, alamat, arah, token, label: labelMap.get(alamat.toLowerCase()) ?? '' });
+          const t = l.blockTimestampMs
+            ? parseInt(l.blockTimestampMs, 10)
+            : l.blockTimestamp
+              ? parseInt(l.blockTimestamp, 16) * 1000
+              : NaN; // jujur: tanpa waktu = tak masuk jendela, dihitung nTanpaWaktu
+          kejadian.push({ t, alamat, arah, token, label: labelMap.get(alamat.toLowerCase()) ?? '' });
         }
       };
       pukul(dariLogs, 'KELUAR', 1);
       pukul(keLogs, 'MASUK', 2);
       return {
         kejadian,
-        jendelaJam: 24,
+        jendelaJam,
         dompetDipantau: terpantau.length,
-        sumber: kejadian.length
-          ? `eth_getLogs rantai Base: ${kejadian.length} kejadian transfer ${terpantau.length} dompet, jendela 24 jam (BUKTI rantai — publicnode)`
-          : 'eth_getLogs jawab kosong — paus diam di jendela ini (BUKTI rantai)',
+        sumber: `eth_getLogs rantai Base: ${kejadian.length} kejadian transfer ${terpantau.length} dompet, jendela ${jendelaJam} jam (interval blok terukur ${interval.toFixed(2)}s — BUKTI rantai publicnode)`,
       };
     } catch {
-      return { kejadian: null, jendelaJam: 24, dompetDipantau: 0, sumber: null };
+      return { kejadian: null, jendelaJam: 6, dompetDipantau: 0, sumber: null };
     }
   });
 }

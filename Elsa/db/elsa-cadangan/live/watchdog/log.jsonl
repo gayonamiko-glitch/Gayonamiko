@@ -4530,3 +4530,5 @@
 {"at":"2026-12-01T02:19:19.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
 {"at":"2026-12-01T02:20:19.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T02:21:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T02:22:21.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T02:23:22.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
