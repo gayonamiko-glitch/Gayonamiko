@@ -1,10 +1,10 @@
 {
- "at": "2026-12-01T16:14:23.552Z",
+ "at": "2026-12-01T16:15:32.149Z",
  "payload": {
-  "at": "2026-12-01T16:14:23.552Z",
+  "at": "2026-12-01T16:15:32.149Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
-  "hargaKini": 0.10244,
+  "hargaKini": 0.10225,
   "agenda": 55.31072727272728,
   "verdict": {
    "kode": "MERENCANAKAN",
@@ -60,7 +60,7 @@
     "dasar": "CAMPURAN",
     "bukti": [
      "12 dompet TAHAN-SAAT-NAIK menguasai 20.70% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik \"redah koin, harga naik tetep hold\"",
-     "— dompet AKUMULASI-DIAM menunggu galian aliran; 86 dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)",
+     "AKUMULASI-DIAM belum terukur (aliran transfer belum tergalu); 86 dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)",
      "aliran transfer belum tergalu — klasifikasi dari cost basis vs harga (BUKTI beli rata on-chain); aliran menyusul saat penambang kembali"
     ],
     "buas": "Mereka tidak lupa keluar karena lupa — mereka menunggu hari likuidasi orang lain menjadi jendela serok."
@@ -95,9 +95,9 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1235ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 58ms — harga gelap rantai Base $0.1023 · likuiditas DEX $699rb · vol 24j $3.86jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 126ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 598ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 42ms — harga gelap rantai Base $0.1021 · likuiditas DEX $699rb · vol 24j $3.86jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 101ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] Bybit linear (funding/OI/LSR): HIDUP 0ms — Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
@@ -336,28 +336,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 1235,
+    "ms": 598,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-01T16:14:22.316Z"
+    "at": "2026-12-01T16:15:31.550Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 58,
-    "hasil": "harga gelap rantai Base $0.1023 · likuiditas DEX $699rb · vol 24j $3.86jt · 17 pool — di bawah permukaan venue",
+    "ms": 42,
+    "hasil": "harga gelap rantai Base $0.1021 · likuiditas DEX $699rb · vol 24j $3.86jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-01T16:14:22.318Z"
+    "at": "2026-12-01T16:15:31.552Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 126,
+    "ms": 101,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-01T16:14:22.319Z"
+    "at": "2026-12-01T16:15:31.553Z"
    },
    {
     "nama": "Bybit linear (funding/OI/LSR)",
@@ -366,7 +366,7 @@
     "ms": 0,
     "hasil": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue",
     "rarity": 1,
-    "at": "2026-12-01T16:14:22.304Z"
+    "at": "2026-12-01T16:15:31.538Z"
    }
   ],
   "sumberSkor": 48,

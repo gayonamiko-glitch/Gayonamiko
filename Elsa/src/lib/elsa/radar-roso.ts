@@ -335,7 +335,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
       `${tahan.length} dompet TAHAN-SAAT-NAIK menguasai ${supplyTahanPct.toFixed(2)}% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik "redah koin, harga naik tetep hold"`,
       aliranTergalu
         ? `${akum.length} dompet AKUMULASI-DIAM menguasai ${supplyAkumPct.toFixed(2)}% supply — pengisian senyap sebelum hari serok`
-        : `${akum.length ? akum.length : '—'} dompet AKUMULASI-DIAM menunggu galian aliran; ${belumDigali} dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)`,
+        : `AKUMULASI-DIAM belum terukur (aliran transfer belum tergalu); ${belumDigali} dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)`,
       tanggaTeks,
     ],
     buas: 'Mereka tidak lupa keluar karena lupa — mereka menunggu hari likuidasi orang lain menjadi jendela serok.',
