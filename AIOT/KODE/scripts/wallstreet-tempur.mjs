@@ -57,6 +57,15 @@ const BIN_KLASTER = 0.02;   // 2% bin utk klaster dukung/tahan
 
 fs.mkdirSync(DIR, { recursive: true });
 fs.writeFileSync(F_PID, String(process.pid));
+// kunci anti-kembar: bila proses lain masih hidup memegang lock ini, kembar ditolak
+try {
+  const lockPid = Number(fs.readFileSync(F_LOCK, 'utf8').trim());
+  if (lockPid && lockPid !== process.pid && process.kill(lockPid, 0)) {
+    log(`tempur lain hidup (pid ${lockPid}) — lahir kembar ditolak`);
+    process.exit(0);
+  }
+} catch {}
+try { fs.writeFileSync(F_LOCK, String(process.pid)); } catch {}
 
 function log(s) {
   const b = `${new Date().toISOString()} ${s}`;
