@@ -3839,6 +3839,37 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianElsaD
         </Kartu>
       )}
 
+      {/* DUEL NEURON V305 — janji banner "ujian diadili DUEL NEURON" WAJIB punya bukti di tab ini:
+          otak asli lawan pelajaran lama disidang di candle nyata; yang kalah ditempa luka — bukan saling memaklumi.
+          (celah ditutup keluhan pemilik 2026-12-01: data duel ada di payload tapi tak pernah dipamerkan = checklist formal) */}
+      {u.duelNeuron && (
+        <Kartu className={u.duelNeuron.otakDibantai > 0 ? 'border-fuchsia-500/40 bg-fuchsia-500/[0.05]' : 'border-white/10'}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-fuchsia-300">duel neuron — otak lawan pelajaran disidang di candle nyata</JudulKecil>
+            <Badge tone={u.duelNeuron.nDuel > 0 ? (u.duelNeuron.otakDibantai > 0 ? 'merah' : 'hijau') : 'netral'}>{u.duelNeuron.nDuel} duel disidang</Badge>
+          </div>
+          <div className="mt-1.5 grid gap-2 text-[12px] sm:grid-cols-2">
+            <div className={`rounded-lg border p-2 ${u.duelNeuron.otakDibantai > 0 ? 'border-rose-500/40 bg-rose-500/[0.07]' : 'border-white/10 bg-black/30'}`}>
+              <div className="font-semibold text-neutral-200">otak DIBANTAI pelajaran</div>
+              <div className="text-xl font-black text-rose-300">{u.duelNeuron.otakDibantai}×</div>
+              <div className="text-[10px] text-neutral-500">vonis sendiri lebih lemah dari pengalaman lintas-hari di konteks itu — otak WAJIB menerima luka, bukan mencari alasan</div>
+            </div>
+            <div className={`rounded-lg border p-2 ${u.duelNeuron.pelajaranDibantai > 0 ? 'border-amber-400/40 bg-amber-500/[0.07]' : 'border-white/10 bg-black/30'}`}>
+              <div className="font-semibold text-neutral-200">pelajaran DIBANTAI otak</div>
+              <div className="text-xl font-black text-amber-300">{u.duelNeuron.pelajaranDibantai}×</div>
+              <div className="text-[10px] text-neutral-500">ingatan lama menimpa vonis yang ternyata benar — ingatan wajib merobek dirinya, bukan dihormati selamanya</div>
+            </div>
+          </div>
+          <p className="mt-2 text-[12px] font-semibold leading-snug text-neutral-100">{u.duelNeuron.ringkas}</p>
+          {u.duelNeuron.contoh.length > 0 && (
+            <ul className="mt-1.5 space-y-0.5 font-mono text-[10.5px] text-neutral-400">
+              {u.duelNeuron.contoh.slice(0, 6).map((c, i) => <li key={i}>· {c}</li>)}
+            </ul>
+          )}
+          <p className="mt-2 text-[10px] text-neutral-500">duel ini sidang NYATA: otak dan pelajaran sama-sama menjawab soal riwayat yang sama, TP/SL-nya dihakimi candle yang sama — yang kalah ditempa bekas luka permanen (V305); dua neuron yang saling memaklumi adalah neuron yang sama-sama mati.</p>
+        </Kartu>
+      )}
+
       <PapanOtonomi otonomi={otonomi} denyut={denyut} />
 
       <Kartu>
