@@ -107,3 +107,5 @@ Bukti nyata perjalanan proyek. **Aturan: setiap perkembangan = 1 commit ke GitHu
 - 2026-12-01T17:12:45+00:00 — RADAR ROSO: MESIN ARAH kepastian arah — formula arus=lawan sisi ramai (funding/LSR/top-trader/taker/likuidasi riil/serok/onchain/momentum) + BBM + jendela funding + pemicu balik; anti-dobel /proc; UI kartu jawaban di puncak tab
 - 2026-12-01T17:14:05+00:00 — MESIN ARAH v2: cron jantung baru 558297 (baca wasiat + organ radar-roso masuk daftar), salinan otak diperbarui (PASAL 8 + mesin arah)
 - 2026-12-01T17:14:31+00:00 — WASIAT: tugas tertunda (wallstreet lapis4 blogspot buyiki + dompet hold v3) tercatat — mesin arah dikunci
+- 2026-12-01T18:36:19+00:00 — UJIAN SEMUA TAB 2026-12-02: 24/24 tab AKTIF (verifikasi data + browser). Akar kematian Peta Waktu ditambal: gate.ts timeout+retry+fallback disk kadaluarsa, pelebur sisa gabungSisa (tab tak mati mundur), gawang internal arena.ts, kesegaran data per-organ di keadaan.json + nadi-mini telat:0, uji permanen scripts/uji-semua-tab.py
+- 2026-12-01T18:36:41+00:00 — Denyut otonom: karya baru disinkronkan ke lahan (otomatis, tanpa aba-aba)

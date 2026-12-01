@@ -159,6 +159,34 @@ faktor, pemicu balik, hitung mundur jendela funding. Anti-dobel organ: pindai
 /proc + pid guard per siklus (dobel pernah terjadi 2026-12-01 17:04 UTC —
 tiga proses saling menimpa radar.json; kini mustahil).
 
+## PASAL 9 — UJIAN SEMUA TAB & ANTI-KEMATIAN-SENYAP (2026-12-02)
+
+Perintah pemilik 2026-12-02: "periksa setiap tab pastikan mereka aktif tidak ada
+yang gak aktif, kaya kasus peta Waktu... data telat saja bisa yang terjadi malah
+gak relevan di pasar! Ujikan semua tab nya!" Hasil audit + tambalan:
+
+1. AKAR KEMATIAN "PETA WAKTU": `getCandles` (src/lib/aiot/gate.ts) dulu
+   melempar saat Gate.io tersendat → SELURUH payload 500 → semua tab
+   payload tampak mati serentak. Kini: timeout 10 dtk, satu coba ulang,
+   dan FALLBACK KADALUARSA dari cache disk (candle membawa tanggalnya
+   sendiri = jujur; 15 dtk lagi jaringan dicoba lagi).
+2. PELEBUR SISA `gabungSisa` (src/lib/aiot/tahan-sinyal.ts): payload fresh
+   yang kehilangan SATU otak tidak boleh mengubur tab yang sudah hidup —
+   field null diwarisi dari sisa terbaik terakhir (dipakai di `muat()`
+   page.tsx untuk arena + modal). Tab tak pernah mundur ke keadaan mati.
+3. GAWANG INTERNAL (arena.ts): pantauLive / nilaiKemarin / kunciHari
+   dibungkus try-catch — satu langkah gagal, payload tetap dibangun.
+4. KESEGARAN DATA, BUKAN CUMA PID: `automata-keadaan.mjs` kini menulis
+   `umurDataDetik` + `dataTelat` per organ (output file nyata) dan
+   `dataTelatDaftar` top-level. Backoff desain (pendalaman WAF 90 mnt,
+   usia siklus 6 jam) = toleransi panjang, TIDAK masuk `perbaikan` agar
+   automata-repair tidak mematikan backoff. nadi-mini menambah `"telat":N`.
+5. UJI TAB PERMANEN: `python3 scripts/uji-semua-tab.py` menilai 24
+   keputusan render nyata (payload + endpoint + organ) dan menulis bukti
+   ke db/aiot/watchdog/uji-tab.jsonl. Kondisi terakhir: 24/24 AKTIF,
+   organ 17/17, telat 0 — diverifikasi juga via browser nyata (nol frasa
+   "belum terbaca/belum aktif" di tab yang diuji).
+
 ## TUGAS TERTUNDA (DIJEMPUT OTAK BERIKUTNYA — urutan prioritas)
 1. WALLSTREET lapis 4 belum lengkap: isi `https://yuyanaka.blogspot.com/2026/12/buyiki.html`
    belum pernah ditarik — masukkan ke organ wallstreet-sensor/tempur sebagai sumber baru.

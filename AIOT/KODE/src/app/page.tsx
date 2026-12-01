@@ -27,7 +27,7 @@ import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
 import type { PayloadTempur } from '@/lib/aiot/wallstreet-tempur';
 import type { PayloadOperasi } from '@/lib/aiot/wallstreet-kejutan';
 import type { RadarPayload } from '@/lib/aiot/radar-roso';
-import { bacaSisa, simpanSisa } from '@/lib/aiot/tahan-sinyal';
+import { bacaSisa, simpanSisa, gabungSisa } from '@/lib/aiot/tahan-sinyal';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -222,8 +222,12 @@ export default function HalamanArena() {
       const j = (await r.json()) as Payload;
       if (j.error) setErr(String(j.error));
       else {
-        simpanSisa('arena', j);
-        setData(j);
+        // PELEBUR SISA (ujian pemilik 2026-12-02 "peta Waktu gak aktif"): otak
+        // yang batal sekejap di payload fresh tidak boleh mengubur tab yang
+        // sudah hidup — null diwarisi dari sisa terbaik terakhir.
+        const gabung = gabungSisa<Payload>(sisaArena?.data ?? null, j);
+        simpanSisa('arena', gabung);
+        setData(gabung);
         setErr(null);
       }
     } catch (e) {
@@ -233,8 +237,9 @@ export default function HalamanArena() {
       const r2 = await fetch('/api/aiot/modal', { cache: 'no-store' });
       const j2 = (await r2.json()) as ModalFull & { error?: string };
       if (!j2.error) {
-        simpanSisa('modal', j2);
-        setModalData(j2);
+        const gabungModal = gabungSisa<ModalFull>(sisaModal?.data ?? null, j2);
+        simpanSisa('modal', gabungModal);
+        setModalData(gabungModal);
       }
     } catch {
       /* sisa modal tetap terpajang — otak modal menyusul di poll berikutnya */
