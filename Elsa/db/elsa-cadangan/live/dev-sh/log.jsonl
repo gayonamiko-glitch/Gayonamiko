@@ -13498,3 +13498,5 @@
 {"at":"2026-12-01T16:12:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":22,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-12-01T16:12:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms) [?25h 4ms)  GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms) error: script "dev" was terminated by signal SIGTERM (Polite quit request) [?25h ","restart_ke":1}}
 {"at":"2026-12-01T16:12:57.000Z","peristiwa":"MULAI","detail":{"pid":25806,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T16:13:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh"}}
+{"at":"2026-12-01T16:13:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":62,"mode":"dev.sh"}}
