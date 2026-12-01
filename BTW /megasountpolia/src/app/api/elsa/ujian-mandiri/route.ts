@@ -6,7 +6,7 @@
 // bertambah satu baris setiap hari candle tutup) tanpa dipangkas.
 // ============================================================
 import { NextResponse } from 'next/server';
-import { bacaDenyutPenuh } from '@/lib/elsa/denyut';
+import { bacaDenyutPenuh, bacaLukaMandiri, bacaSandaranAudit } from '@/lib/elsa/denyut';
 import { bacaLukaUjian, bacaSesiUjian } from '@/lib/elsa/ujian';
 
 export const dynamic = 'force-dynamic';
@@ -19,6 +19,8 @@ export async function GET() {
       riwayatSemua,
       daftarSemua,
       daftarJumlah: daftarSemua.length,
+      lukaMandiri: bacaLukaMandiri(daftarSemua),
+      sandaranAudit: bacaSandaranAudit(daftarSemua),
       sesiUjianElsa: bacaSesiUjian(),
       lukaUjian: bacaLukaUjian(),
     });

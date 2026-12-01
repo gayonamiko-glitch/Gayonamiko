@@ -35,7 +35,7 @@ type Payload = Record<string, unknown> & {
   meta?: { nama: string; gen: string; otak: string; hari: string; sumber: string; harga: number; perubahan24j: number | null; selisihTutupMs: number; rezim: { rezim: string; ket: string }; rezimKet: string; candle: number; adaptasi: string[] };
   pilihan?: {
     arah: 'BUY' | 'SELL'; keyakinan: number; guard: string; guardAlasan: string | null;
-    amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak?: { skor: number; kalimat: string }; denyut?: { bpm: number; kalimat: string } };
+    amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak?: { skor: number; kalimat: string }; denyut?: { bpm: number; kalimat: string }; hariMati?: string };
     labelArah?: string; // BUY (LONG) / SELL (SHORT) — hukum P-7
     garis?: { arah: 'BUY' | 'SELL'; labelArah: string; entry: number; target: number; stop: number; targetPct: number; stopPct: number; sanityOk: boolean; posisiTarget: string; posisiStop: string; ket: string; dibuat: string }; // hukum P-6
     zamanRencana?: number | null; waktuKunciRencana?: string | null;
@@ -146,6 +146,8 @@ type JiwaModalData = {
   keyakinanTerbuka: JiwaKeyakinan[];
   keyakinanSelesai: JiwaKeyakinan[];
   kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number };
+  hukumBertarung?: string;
+  lapar?: { lukaDitampung: number; nSelesai: number; hariSejakLuka: number | null; verdict: string };
   kepahaman: { kunci: string; judul: string; n: number; benar: number; akurasi: number }[];
   modulasi: { jenis: string; skorSebelum: number; skorSesudah: number; akurasiAturan: number | null; nAturan: number; efek: 'DORONG' | 'DISKON' | 'BIASA'; ket: string } | null;
   kesaksian: { dari: string; vote: 'NAIK' | 'TURUN' | 'NETRAL'; kekuatan: number; cara: string }[];
@@ -483,6 +485,7 @@ export default function HalamanArena() {
                     {p.naluri && <div className="mt-2 rounded-lg border border-cyan-500/40 bg-cyan-500/5 p-2 text-[11px] leading-relaxed text-cyan-200">NALURI ARAH: {p.naluri}</div>}
                     {p.kelaparan && <div className={`mt-2 rounded-lg border p-2 text-[11px] leading-relaxed ${p.kelaparan.menyala ? 'border-rose-500/40 bg-rose-500/5 text-rose-200' : 'border-white/10 bg-black/30 text-neutral-400'}`}>{p.kelaparan.menyala ? 'HUNGER TEST: ' : 'medan basah — '}{p.kelaparan.hukuman}</div>}
                     <div className="mt-2 rounded-lg border border-red-500/40 bg-red-500/5 p-2 text-[11px] leading-relaxed text-red-200">{p.amigdala?.tekananSesak?.kalimat ?? 'tekanan sesak menunggu denyut'}</div>
+                    {p.amigdala.hariMati && <div className="mt-2 rounded-lg border border-neutral-600 bg-black/40 p-2 text-[11px] font-bold leading-relaxed text-neutral-100">☠ {p.amigdala.hariMati}</div>}
                     <div className={`mt-2 rounded-lg border p-2 text-[12px] font-bold ${(p.amigdala.denyut?.bpm ?? 0) >= 130 ? 'border-red-500/50 bg-red-500/10 text-red-200 animate-pulse' : (p.amigdala.denyut?.bpm ?? 0) >= 100 ? 'border-amber-400/50 bg-amber-500/10 text-amber-200' : 'border-emerald-400/40 bg-emerald-500/5 text-emerald-200'}`}>
                       ♥ DENYUT AMIGDALA {p.amigdala.denyut?.bpm ?? '—'} BPM — {p.amigdala.denyut?.kalimat ?? 'jantung menunggu denyut pertama'}
                     </div>
@@ -920,6 +923,9 @@ export default function HalamanArena() {
                               </div>
                               {j.hukumBertarung && (
                                 <div className="mb-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-[11px] leading-relaxed text-amber-200">HUKUM: {j.hukumBertarung}</div>
+                              )}
+                              {j.lapar && (
+                                <div className="mb-2 rounded-lg border border-rose-500/40 bg-rose-500/5 p-2 text-[11px] leading-relaxed text-rose-200"><b>LAPAR MODAL:</b> {j.lapar.verdict} — luka ditampung <b>{j.lapar.lukaDitampung}</b> dari {j.lapar.nSelesai} aduan · hari sejak luka terakhir: <b>{j.lapar.hariSejakLuka ?? 'belum pernah berdarah'}</b></div>
                               )}
                               {j.modulasi && (
                                 <div className={`mb-2 rounded-lg border p-2 ${j.modulasi.efek === 'DORONG' ? 'border-emerald-500/40 bg-emerald-500/5' : j.modulasi.efek === 'DISKON' ? 'border-rose-500/40 bg-rose-500/5' : 'border-white/10 bg-black/20'}`}>
@@ -3017,6 +3023,8 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
   const [sesiSemua, setSesiSemua] = useState<SesiUjian[]>([]);
   const [daftarSemua, setDaftarSemua] = useState<BarisUjianMandiri[]>([]);
   const [lukaUjian, setLukaUjian] = useState<{ at: string; jenis: string; teks: string; larangan: string; tingkat: number }[]>([]);
+  const [lukaMandiri, setLukaMandiri] = useState<{ hari: string; vonis: string; kepastian: number; harga: number; tutup: number; netPct: number; bekas: string }[]>([]);
+  const [sandaranAudit, setSandaranAudit] = useState<{ klaim: string; bukti: string[]; antiMemaklumi: string } | null>(null);
   const [kini, setKini] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setKini(Date.now()), 1000);
@@ -3025,11 +3033,13 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
   useEffect(() => {
     // RUH — diary penuh denyut + sesi + DAFTAR PENUH hari diadili (memori
     // penuh sejak listing, bertambah satu baris tiap hari — bukan jendela 200)
-    fetch('/api/elsa/ujian-mandiri').then((r) => r.json()).then((j: { riwayatSemua?: Detak[]; sesiUjianElsa?: SesiUjian[]; daftarSemua?: BarisUjianMandiri[]; lukaUjian?: { at: string; jenis: string; teks: string; larangan: string; tingkat: number }[] }) => {
+    fetch('/api/elsa/ujian-mandiri').then((r) => r.json()).then((j: { riwayatSemua?: Detak[]; sesiUjianElsa?: SesiUjian[]; daftarSemua?: BarisUjianMandiri[]; lukaUjian?: { at: string; jenis: string; teks: string; larangan: string; tingkat: number }[]; lukaMandiri?: { hari: string; vonis: string; kepastian: number; harga: number; tutup: number; netPct: number; bekas: string }[]; sandaranAudit?: { klaim: string; bukti: string[]; antiMemaklumi: string } }) => {
       setDetakSemua(j.riwayatSemua ?? []);
       setSesiSemua(j.sesiUjianElsa ?? []);
       setDaftarSemua(j.daftarSemua ?? []);
       setLukaUjian(j.lukaUjian ?? []);
+      setLukaMandiri(j.lukaMandiri ?? []);
+      setSandaranAudit(j.sandaranAudit ?? null);
     }).catch(() => { /* keadaan dari payload tetap tampil */ });
   }, []);
   const semua: BarisUjianMandiri[] = daftarSemua.length ? daftarSemua : (u.semua ?? []);
@@ -3041,6 +3051,19 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
   const berlagar = denyut?.status === 'BERLAGA';
   return (
     <div className="space-y-4">
+      <Kartu className="border-red-600/40 bg-red-600/5">
+        <JudulKecil warna="text-red-300">bekas luka MANDIRI — pukulan langsung dari medan buta (bukan soal, bukan centang hijau)</JudulKecil>
+        {lukaMandiri.length === 0 ? <div className="text-[12px] text-neutral-400">belum ada bekas mandiri — setiap hari vonis salah menambah SATU bekas di sini tanpa alasan dan tanpa pembenaran</div> : lukaMandiri.slice(0, 6).map((l, i) => (
+          <div key={i} className="mt-2 rounded-lg border border-red-500/30 bg-black/20 p-2 text-[11px] text-neutral-200"><b className="text-red-300">{l.hari} · {l.vonis} (kepastian {l.kepastian}%)</b> — {l.bekas}</div>
+        ))}
+        {sandaranAudit && (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-[11px] leading-relaxed text-amber-200">
+            <b>AUDIT SANDARAN TERSEMBUNYI:</b> {sandaranAudit.klaim}
+            <ul className="mt-1 list-disc pl-4 text-neutral-300">{sandaranAudit.bukti.map((s, i) => <li key={i}>{s}</li>)}</ul>
+            <div className="mt-1 text-rose-200">{sandaranAudit.antiMemaklumi}</div>
+          </div>
+        )}
+      </Kartu>
       <Kartu className="border-rose-500/40 bg-rose-500/5">
         <JudulKecil warna="text-rose-300">bekas luka ujian — nilai berlalu, luka yang menyelamatkan</JudulKecil>
         {lukaUjian.length === 0 ? <div className="text-[12px] text-neutral-400">belum ada luka — neuron belum pernah dipukul medan; ujian tanpa luka = ujian yang belum hidup</div> : lukaUjian.slice(0, 8).map((l, i) => (

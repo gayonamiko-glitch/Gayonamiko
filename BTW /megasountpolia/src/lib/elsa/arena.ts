@@ -58,7 +58,7 @@ export type Warisan = ReturnType<typeof buildWarisan>;
 export type PraRegistrasi = { waktuKunci: string; horizon: string; feePct: number; netWajib: boolean; sumber: string; hash: string; nomor: number; cek: ('NAIK' | 'TURUN' | 'DATAR')[] };
 export type Pilihan = {
   hari: string; simbol: string; arah: 'BUY' | 'SELL'; keyakinan: number; rank: number; guard: string; guardAlasan: string | null;
-  amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak: { skor: number; kalimat: string }; denyut: { bpm: number; kalimat: string } }; // yuzoka-5 + hukum pemilik 2026-11-30: amigdala WAJIB berdetak — jantung kencang, bukan ruang formal
+  amigdala: { sumpah: string; lukaMaksUsd: number; darahTargetUsd: number; duaJalur: string; eksekusiPaksa: boolean; lukaGuard: string[]; tekananSesak: { skor: number; kalimat: string }; denyut: { bpm: number; kalimat: string }; hariMati: string }; // yuzoka-5 + hukum pemilik 2026-11-30: amigdala WAJIB berdetak — jantung kencang, bukan ruang formal + R9 HARI MATI (menang mutlak atau mati)
   labelArah: string; // BUY (LONG) / SELL (SHORT) — hukum P-7 anti-label-telanjang
   naluri?: string; // yuzoka-4: indra pergeseran SEBELUM chart mengaku — dilarang stempel setelah kejadian
   kelaparan?: { menyala: boolean; alasan: string; hukuman: string }; // yuzoka-4: aliran kering diuji penuh, bukan diuji di kondisi aman
@@ -1371,6 +1371,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   // kini jantungnya DIUKUR dari data: sesak + luka + paksa + funding ekstrem = BPM; 60=mati, >130=hari bisa hancur)
   const denyutBpm = Math.round(74 + skorSesak * 0.75 + (paksaFlag ? 22 : 0) + (aktif?.guardLuka?.length ?? 0) * 7 + (vonis.vonis === 'BUY' && fundingEkstrem ? 12 : 0));
   const denyutKalimat = `JANTUNG ${denyutBpm} BPM ${denyutBpm >= 130 ? '— DETAK KENCANG: medan hari ini bisa menghancurkan posisi SEKALI klik salah; gemetar itu WAJIB' : denyutBpm >= 100 ? '— detak menanjak: darah diambang, fokus penuh' : '— detak siap tempur; jangan biarkan turun ke 60 (60 = menonton = pecundang)'}`;
+  // HARI MATI (R9: "hari ini harus menang mutlak atau mati") — ambang darah hari
+  // ini: 3× luka satu posisi. Lewat ambang = hari dinyatakan MATI, bekas terukir.
+  const batasHariMati = Math.round(lukaMaksUsd * 3 * 10) / 10;
+  const kalimatHariMati = `HARI MATI: bila total darah tumpah hari ini mencapai $${batasHariMati} (3× luka satu posisi), hari ini DINYATAKAN MATI — pedang dirampas sampai besok, dan angka itu terukir permanen di bekas luka arena. Menang mutlak atau mati — tidak ada hari rata-rata`;
   const pilihan: Pilihan = {
     hari, simbol: SIMBOL_LABEL, arah: vonis.vonis, keyakinan: Math.round(vonis.kepastian), rank: 1,
     labelArah: labelArahOf(vonis.vonis as 'BUY' | 'SELL'), garis,
@@ -1381,7 +1385,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     // diam: WAJIB dibangun sekarang (hukum main terus — suntikan v2/v3 menyala).
     guard: aktif ? (aktif.eksekusiPaksa ? 'EKSEKUSI-PAKSA' : 'LOLOS') : 'EKSEKUSI-PAKSA',
     guardAlasan: aktif ? (aktif.eksekusiPaksa && aktif.guardLuka?.length ? `luka dibawa ke medan (bukan izin diam): ${aktif.guardLuka.join('; ')}` : null) : (toko.guardTerakhir?.length ? `guard pernah menolak (${toko.guardTerakhir.join('; ')}) — TETAP bukan izin diam: slot kosong WAJIB dibangun sekarang, pedang mandiri menyala (suntikan v2/v3 siap)` : 'slot kosong WAJIB dibangun sekarang — TOLAK berarti takut, takut berarti setengah mati (hukum pemilik 2026-11-29)'),
-    amigdala: { sumpah, lukaMaksUsd, darahTargetUsd, duaJalur, eksekusiPaksa: paksaFlag, lukaGuard: aktif?.guardLuka ?? [], tekananSesak: { skor: skorSesak, kalimat: kalimatSesak }, denyut: { bpm: denyutBpm, kalimat: denyutKalimat } },
+    amigdala: { sumpah, lukaMaksUsd, darahTargetUsd, duaJalur, eksekusiPaksa: paksaFlag, lukaGuard: aktif?.guardLuka ?? [], tekananSesak: { skor: skorSesak, kalimat: kalimatSesak }, denyut: { bpm: denyutBpm, kalimat: denyutKalimat }, hariMati: kalimatHariMati },
     naluri: naluriArah,
     kelaparan: kelaparanArah,
     raw: { mom7: Math.round(f.mom7 * 100) / 100, mom30: Math.round(f.mom30 * 100) / 100, rsi: f.rsi, atrPct: f.atrPct, volSurge: Math.round(f.volSurge * 100) / 100, distHigh: Math.round(f.distHigh * 100) / 100, emaAlign: f.emaAlign, close: cs[cs.length - 1].c, m4h: Math.round((t24?.perubahan24jPct ?? 0) * 100) / 100, qv: t24 ? Math.round(t24.turnover24h / 1e6) : null },
