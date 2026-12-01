@@ -13491,3 +13491,10 @@
 {"at":"2026-12-01T16:09:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-01T16:10:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":59,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-01T16:10:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":59,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T16:11:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":59,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T16:11:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":61,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T16:12:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T16:12:54.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-01T16:12:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":22,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-01T16:12:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms) [?25h 4ms)  GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms) error: script "dev" was terminated by signal SIGTERM (Polite quit request) [?25h ","restart_ke":1}}
+{"at":"2026-12-01T16:12:57.000Z","peristiwa":"MULAI","detail":{"pid":25806,"heap_cap_mb":1024,"port":3000}}

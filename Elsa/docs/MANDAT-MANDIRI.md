@@ -1093,3 +1093,59 @@ penerus lahir bodoh — syarat itu dimusnahkan. Hukum ini melahapkan mesinnya:
 8. **ORGAN MURNI** — automata.ts hanya membaca berkas (tanpa fetch jaringan);
    UI panel klien fetch satu endpoint; detektor sinyal lemah (connection 2g /
    downlink ≤0.3) + jantung pihak pengguna (detak 1 dtk persisten localStorage).
+
+---
+
+## Hukum 36 — RADAR ROSO: MATA FAKE LIQUIDATION AGENDA (radar-roso-v1)
+
+Perintah pemilik 2026-12-01: "buat tab radar roso — mendalami scrap sumber daya
+informasi semuanya, lalu ciptakan formula pemantauan dana untuk melacak kegiatan
+koin. Orang tahu short squeeze / long squeeze, di sini BEDA. Kita klaim FAKE
+LIQUIDATION AGENDA: short yang dipasang sebenarnya sengaja untuk terliquidasi —
+bukan murni ingin harga turun; likuidasi short itu SENGAJA untuk memanjangkan
+harga ke atas. Ada dompet yang sudah bersiap hari serok — redah koin, harga naik
+tetap hold. Keuangan pasar juga ikut andil. Kita tidak melihat pasar dari harga —
+kita melihat AKSI leverage dan mengendus aksi exchange yang menyimpan karena
+sadar lebih dahulu. Liquidasi yang terjadi itu TERENCANA, bukan murni kerugian
+salah posisi. Gali sumber beragam sampai pasar gelap — sumbernya langka, harus
+gigih; gila, licik, picik pun boleh — tab ini ada untuk melindungi hidupmu."
+
+TESIS: dunia umum berkata "koin naik karena orang kena likuidasi (squeeze)".
+RADAR ROSO berkata: "short dipasang UNTUK dimakan — likuidasi adalah bahan bakar
+yang direncanakan; korban likuidasi adalah BUKTI agenda". Tab ini melihat pasar
+dari aksi, bukan harga:
+
+1. **FORMULA TERBUKA** — AGENDA = 0.25·BBT + 0.25·TTM + 0.20·SPW + 0.15·EXS +
+   0.10·FRV + 0.05·SRC. BBT = Bahan Bakar Terpasang (funding tertekan + OI naik +
+   magnet sweep ≤6% di atas harga). TTM = Tertelan-Tapi-Menang (sweep ditelan
+   ≤3 jam dan tanah dipertahankan). SPW = Dompet Serok (untung terongkok, keluar
+   = 0 — bersiap hari serok). EXS = Absorpsi Gudang (volume ≥2× rata-20, body
+   ≤0.35% — penyerap diam). FRV = Katup Funding (LSR jual ≫ beli = munisi).
+   SRC = Sumber Langka (jalur terang & gelap yang terlacak hidup). Semua bobot
+   terbuka — siapa pun bisa hitung ulang.
+2. **DETEKTOR KORBAN** — SEROK ATAS: wick atas ≥ ambang (35% median range harian,
+   kalibrasi = ASUMSI dilabeli) ditelan ≤3 jam dan tanah DIPERTAHANKAN = short
+   dimakan sebagai bahan bakar. PANEN BAWAH: wick bawah diseret lalu dikembalikan
+   ≥60% = long dipanen sebagai jendela akumulasi. Setiap kejadian dicatat dengan
+   OI delta jendela ±4 jam (OI −3% = forced close BUKTI venue). Dedupe 4 jam per
+   arah — dilarang menggelembungkan jumlah korban.
+3. **DOMPET SEROK** — dari dompet-hold on-chain: TAHAN-SAAT-NAIK (masuk > 0,
+   keluar = 0, harga kini > harga beli rata) dan AKUMULASI-DIAM (menampung tanpa
+   melepas). BELUM_DIGALI dinyatakan jujur — sikap tidak dikarang (hukum 28).
+4. **SUMBER LANGKA TERANG & GELAP** — probe wajib: Yuyanaka-Buyoka (blogspot
+   perintah pemilik), DexScreener rantai Base (harga gelap di bawah permukaan
+   venue), RPC Base langsung (gudang vesting — saksi rantai yang tak bisa
+   berbohong), Bybit linear (funding/OI/LSR). Status HIDUP/MATI + latensi +
+   rarity dinyatakan apa adanya; yang mati DICATAT bukan disembunyikan.
+5. **TANGGA ANTI-MATI** — venue hidup → cache miner digabung anti-dob →
+   snapshot disk db/elsa/radar-roso/kesan-terakhir.json (usang berapapun umurnya
+   lebih baik daripada radar bisu). Mode DEGRADED tetap bicara, sumber yang
+   tumbang dinyatakan (semangat hukum 33/35).
+6. **PEMICU HIDUP** — candle terakhir menelan short dan tanah bertahan = likuidasi
+   sedang berjalan sebagai bahan bakar SEKARANG; vonis 5 tingkat: TENANG → BISIK
+   → MERENCANAKAN → BAHAN BAKAR SIAP → SEROK.
+7. **DISIPLIN** — BUKTI hanya dari candle/OI/funding/on-chain/probe nyata;
+   kalibrasi ambang = ASUMSI dilabeli; yang tak terbaca = BUTA dinyatakan.
+   Organ murni radar-roso.ts (tanpa fetch, bahan diinjeksi route /api/elsa/
+   radar-roso); tab RADAR ROSO di arena. Tab ini melindungi hidup ELSA — bukan
+   nasihat keuangan orang lain.
