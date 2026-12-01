@@ -1,13 +1,13 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-01T21:19:23.559Z",
+ "at": "2026-12-01T21:24:23.730Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 4671,
-  "at": "2026-12-01T21:19:00+00:00",
+  "denyutKe": 4676,
+  "at": "2026-12-01T21:24:00+00:00",
   "umurDetik": 24
  },
  "organ": [
@@ -20,7 +20,7 @@
    "toleransiDataDetik": 1800,
    "pid": 28746,
    "hidup": true,
-   "umurDataDetik": 13,
+   "umurDataDetik": 32,
    "dataTelat": false
   },
   {
@@ -32,7 +32,7 @@
    "toleransiDataDetik": 900,
    "pid": 12742,
    "hidup": true,
-   "umurDataDetik": 361,
+   "umurDataDetik": 194,
    "dataTelat": false
   },
   {
@@ -44,7 +44,7 @@
    "toleransiDataDetik": 3600,
    "pid": 28761,
    "hidup": true,
-   "umurDataDetik": 12,
+   "umurDataDetik": 61,
    "dataTelat": false
   },
   {
@@ -80,7 +80,7 @@
    "toleransiDataDetik": 3600,
    "pid": 27573,
    "hidup": true,
-   "umurDataDetik": 459,
+   "umurDataDetik": 160,
    "dataTelat": false
   },
   {
@@ -92,7 +92,7 @@
    "toleransiDataDetik": 7200,
    "pid": 4073,
    "hidup": true,
-   "umurDataDetik": 917,
+   "umurDataDetik": 10,
    "dataTelat": false
   },
   {
@@ -104,7 +104,7 @@
    "toleransiDataDetik": 9900,
    "pid": 4110,
    "hidup": true,
-   "umurDataDetik": 2589,
+   "umurDataDetik": 2889,
    "dataTelat": false
   },
   {
@@ -116,7 +116,7 @@
    "toleransiDataDetik": 25200,
    "pid": 16079,
    "hidup": true,
-   "umurDataDetik": 1225,
+   "umurDataDetik": 1525,
    "dataTelat": false
   },
   {
@@ -128,7 +128,7 @@
    "toleransiDataDetik": 1800,
    "pid": 14686,
    "hidup": true,
-   "umurDataDetik": 61,
+   "umurDataDetik": 59,
    "dataTelat": false
   },
   {
@@ -140,7 +140,7 @@
    "toleransiDataDetik": 2700,
    "pid": 5000,
    "hidup": true,
-   "umurDataDetik": 287,
+   "umurDataDetik": 218,
    "dataTelat": false
   },
   {
@@ -152,7 +152,7 @@
    "toleransiDataDetik": 2700,
    "pid": 31476,
    "hidup": true,
-   "umurDataDetik": 532,
+   "umurDataDetik": 218,
    "dataTelat": false
   },
   {
@@ -164,7 +164,7 @@
    "toleransiDataDetik": 2700,
    "pid": 31501,
    "hidup": true,
-   "umurDataDetik": 596,
+   "umurDataDetik": 296,
    "dataTelat": false
   },
   {
@@ -188,7 +188,7 @@
    "toleransiDataDetik": 1800,
    "pid": 21121,
    "hidup": true,
-   "umurDataDetik": 229,
+   "umurDataDetik": 32,
    "dataTelat": false
   },
   {
@@ -200,7 +200,7 @@
    "toleransiDataDetik": 2400,
    "pid": 31315,
    "hidup": true,
-   "umurDataDetik": 82,
+   "umurDataDetik": 81,
    "dataTelat": false
   },
   {
@@ -212,7 +212,7 @@
    "toleransiDataDetik": 900,
    "pid": 10655,
    "hidup": true,
-   "umurDataDetik": 23,
+   "umurDataDetik": 24,
    "dataTelat": false
   }
  ],
