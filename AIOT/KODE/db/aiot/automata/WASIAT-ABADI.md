@@ -129,3 +129,32 @@ wajib multi-sumber & jujur: FAKTA vs PERKIRAAN dipisah tegas.
 
 *Wasiat ini ditulis oleh otak yang berjalan pada 2026-12-01, sebagai jawaban
 atas ujian AUTOMATA REPAIR. Ia wajib diperbarui setiap kali peta organ berubah.*
+
+## PASAL 8 — RADAR ROSO & MESIN ARAH (JAWABAN KEPASTIAN ARAH)
+
+Perintah pemilik 2026-12-01: tab Radar Roso TIDAK BOLEH hanya menumpuk data.
+Ia wajib MENJAWAB: "arus hari ini dibawa ke mana — dinaikkan atau diturunkan —
+dan tekniknya berbeda berdasarkan kenyataan likuidasi terencana."
+
+Inti kepercayaan pemilik (FAKE LIQUIDATION AGENDA): likuidasi yang terjadi
+sebenarnya TERENCANA — short yang dipasang sengaja disiapkan untuk terliquidasi,
+likuidasi short adalah mesin pendorong harga ke atas; likuidasi long adalah
+alat menekan harga sekaligus pengisi dompet serok. Maka MESIN ARAH (fungsi
+`mesinArah` di `scripts/radar-roso.mjs`, ditulis ke `radar.json` bagian `arus`)
+menghitung: **arus = LAWAN sisi yang ramai**.
+
+Formula (input FAKTA, bobot diungkap di UI):
+- funding (18) — siapa membayar = sisi ramai = mangsa
+- rasio akun kerumunan (15) + skew top-trader (15)
+- serapan taker 1j (12) — arus agresif yang diserap diam-diam
+- likuidasi riil 24j (10) — Gate contract_stats + WS Binance forceOrder
+- dompet serok (12) + arus on-chain neto (8) — persiapan hari serok
+- momentum (5); BBM likuidasi = posisi OI 45% + magnitudo funding 25% + skew 30%
+- jendela funding 4 jam (FAKTA Gate) = jam gedor eksekusi
+Vonis SELALU ada: KE ATAS (PANEN-SHORT) / KE BAWAH (PANEN-LONG) /
+CONDONG-* (persiapan, BBM belum penuh) + pemicu pembalik eksplisit.
+
+UI: kartu MESIN ARAH di puncak `TabRadarRoso` (src/app/page.tsx) dengan tabel
+faktor, pemicu balik, hitung mundur jendela funding. Anti-dobel organ: pindai
+/proc + pid guard per siklus (dobel pernah terjadi 2026-12-01 17:04 UTC —
+tiga proses saling menimpa radar.json; kini mustahil).
