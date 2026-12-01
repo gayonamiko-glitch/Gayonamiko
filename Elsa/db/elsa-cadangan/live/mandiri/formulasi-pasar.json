@@ -1,8 +1,8 @@
 {
- "at": "2026-12-01T19:17:41Z",
+ "at": "2026-12-01T19:18:29Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10365,
+  "harga": 0.10359,
   "ubah24jPct": 0.0,
   "oi": 698092,
   "oiD24Pct": 11.51,
@@ -18,9 +18,9 @@
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
   "bijiMC": "MENANG",
-  "pTargetPct": 78.0,
+  "pTargetPct": 78.1,
   "pStopPct": 77.9,
-  "edgeMC": 0.1,
+  "edgeMC": 0.2,
   "takut": 41.0,
   "organHidup": 55,
   "organBahaya": 6
@@ -31,24 +31,24 @@
   "qty": 5882.75,
   "entry": 0.1040037,
   "tp": 0.1102712,
-  "hargaKini": 0.10365,
-  "pnlMengambangUsd": -2.08,
-  "roePct": -0.34,
-  "ekuitasHidupUsd": 610.36,
+  "hargaKini": 0.10359,
+  "pnlMengambangUsd": -2.43,
+  "roePct": -0.4,
+  "ekuitasHidupUsd": 610.01,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10365 (+0.00% 24j). Vonis BUY/NAIK kepastian 43. OI 698092 (+11.51% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.03%). Monte Carlo pTarget 78% vs pStop 78% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $610.36 (-39.0% dari bibit $1000). Posisi LONG PnL $-2.08 ROE -0.34% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +63.8%).",
+  "bacaan": "Harga 0.10359 (+0.00% 24j). Vonis BUY/NAIK kepastian 43. OI 698092 (+11.51% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.03%). Monte Carlo pTarget 78% vs pStop 78% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $610.01 (-39.0% dari bibit $1000). Posisi LONG PnL $-2.43 ROE -0.40% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +63.9%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 610.36,
+  "ekuitas": 610.01,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 63.84,
-  "cuanTotalPct": -38.96,
+  "persenKeTonggak": 63.93,
+  "cuanTotalPct": -39.0,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
