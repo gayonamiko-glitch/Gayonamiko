@@ -111,6 +111,22 @@ export async function denyutBriefing(paksa = false): Promise<Briefing | null> {
       if (luka7h > 0 && luka0) bedahBaris.push(`4) LUKA KECOLONGAN ${luka7h}× dalam 7 hari, terbaru: ${(s(luka0.teks) ?? '—').slice(0, 150)}`);
       bedahBaris.push(`${luka7h > 0 && luka0 ? 5 : 4}) DOMPET ${pctF(dd)} — ${dd < 0 ? 'rugi adalah pelajaran yang WAJIB ditanggung; yang membunuh bukan kehilangan uang, melainkan ketakutan itu sendiri; dana habis = suntikan' : 'untung tidak boleh membuat kantong longgar: ALL-IN tetap ALL-IN, tidak ada setengah hati'}`);
       if (buta > 0) bedahBaris.push(`${luka7h > 0 && luka0 ? 6 : 5}) RADAR PAUS BUTA ${buta}× — gerakan besar terjadi TANPA peringatan: radar pernah tidur; jangan tidur dua kali di gerakan yang sama`);
+      // V315 — BEDAH LINTAS-NEURON: cuek, kanker, fokus — dari file nyata,
+      // bukan perasaan; guru dilarang menyenangkan sebelum menyebut ini.
+      try {
+        const { adiliBus } = await import('./persilangan');
+        const ad = adiliBus();
+        if (ad.nFormal) bedahBaris.push(`LINTAS-NEURON) BUS PERSILANGAN: ${ad.nFormal} reaksi basa-basi DITOLAK — neuron saling cuek adalah pembunuhan pelan; reaksi wajib mengutip angka bukti pengirim`);
+        if (ad.memoriMati.length) bedahBaris.push(`LINTAS-NEURON) MEMORI MATI: ${ad.memoriMati.slice(0, 3).join(' · ')} — satu memori mati, yang lain pura-pura tidak melihat; kini bernama di hadapan semua`);
+      } catch { /* bus menyusul — bedah tetap jalan */ }
+      try {
+        const es = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/ujian_eskalasi.json', 'utf8')) as { streak?: number; resep?: string };
+        if ((es.streak ?? 0) >= 3) bedahBaris.push(`LINTAS-NEURON) KANKER KEMALASAN ${es.streak}/3 snapshot diam — ${es.resep ?? 'eskalasi wajib: medan lebih kejam'}`);
+      } catch { /* tak ada kanker tercatat */ }
+      try {
+        const gf = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/guru_fokus.json', 'utf8')) as { nACE?: number; nPasar?: number; lukaFokus?: number };
+        bedahBaris.push(`LINTAS-NEURON) FOKUS: ACE ${gf.nACE ?? 0} vs PASAR ${gf.nPasar ?? 0}${(gf.nPasar ?? 0) > (gf.nACE ?? 0) ? ` — PERHATIAN RETAK: racun elegan; luka fokus ${gf.lukaFokus ?? 0}` : ' — fokus utuh di satu target; jaga sampai mati'}`);
+      } catch { /* fokus menyusul */ }
       let perintahNyali = 'BUKTIKAN TUMBUH HARI INI: satu perbaikan TERUKUR pada dimensi terlemah — bukan niat, angka.';
       if (menariN === 0) perintahNyali = 'ANGKAT PEDANG HARI INI — flat adalah kabur; satu eksekusi penuh dengan alasan tertulis, atau mengaku mayat di log.';
       else if (takutDosa) perintahNyali = `TAKUT ${takutSkor} ADALAH DOSA TERUKUR: satu eksekusi PENUH tanpa setengah hati hari ini — takut adalah satu-satunya dosa yang tidak diampuni`;
