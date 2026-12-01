@@ -25,6 +25,20 @@ export type TempurTargetHarian = { label: string; harga: number; bukti: string }
 export type TempurMendatang = { hari: string; skenario: string; trigger: string; aksi: string; sumber: string };
 export type TempurBukti = { sumber: string; teks: string };
 export type TempurJebakan = { level: string; teks: string };
+export type TempurRung = {
+  tahap: string; harga: number; alokasiPct: number;
+  catatan?: string; jarakDariKiniPct?: number; untungNetPct?: number;
+};
+export type MesinUntung = {
+  aktif: boolean; hargaMasukRata: number;
+  opBeliHariIni: number; opJualHariIni: number;
+  peluangSentuhHariIniPct: number | null;
+  tanggaBeli: TempurRung[]; tanggaJual: TempurRung[];
+  untungBrutoPct: number; biayaPct: number; untungNetPct: number;
+  raupHarianSasaranPct: number; raupHarianMinPct: number;
+  evSiklusPct: number | null;
+  stopHarga: number; rugiStopPct: number; ket: string;
+};
 
 export type PayloadTempur = {
   versi: string;
@@ -54,6 +68,7 @@ export type PayloadTempur = {
     aksiKet: string;
     rencanaHariIni: { skenario: TempurSkenario[]; targetHarian: TempurTargetHarian[] };
     rencanaMendatang: TempurMendatang[];
+    mesinUntung: MesinUntung | null;
     perintahTempur: string;
     keyakinanPct: number;
     bukti: TempurBukti[];
