@@ -25,6 +25,8 @@ import fs from 'fs';
 // neuron, bodoh karena gak ada otak") — neuron keyakinan + kalibrasi
 // mandiri + kepahaman tertambang + modulasi vonis + kesaksian AR-E11
 import { denyutModal, hitungModulasiVonis, type ModalJiwa } from './modal-jiwa';
+// DOKTRIN VENA MULTI-SUMBER (Batch D): Bybit memblokir IP ≠ organ mati.
+import { ticker24h as ticker24hMulti, getCandles } from './bybit';
 
 const BASE = 'https://api.bybit.com';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -202,39 +204,112 @@ function tulisJson(fp: string, v: unknown) {
 }
 
 // ---------------- fetcher Bybit ----------------
+// HUKUM VENA (Batch D — tidak ada mati sejati): setiap jawaban Bybit
+// yang pernah HIDUP disimpan (memori + file). Saat Bybit 403/mati,
+// jawaban beku terakhir dialirkan — organ melambat, tidak mati.
+// "Satu vena tersumbat bukan alasan jantung berhenti."
+let bekuAktifFlag = false;
+export function modalBekuAktif(): boolean { return bekuAktifFlag; }
+function bekupath(url: string): string {
+  const h = url.split('?')[0].replace(/[^A-Za-z0-9]/g, '_').slice(-60);
+  return `/home/z/my-project/db/elsa_modal_getjson/${h}.json`;
+}
+const memGJ = new Map<string, { retCode: number; result: Record<string, unknown> }>();
 async function getJson(url: string): Promise<{ retCode: number; result: Record<string, unknown> }> {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`bybit ${res.status}`);
-  const j = await res.json();
-  if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}: ${j.retMsg}`);
-  return j;
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (res.ok) {
+      const j = (await res.json()) as { retCode: number; result: Record<string, unknown> };
+      if (j.retCode === 0 && j.result) {
+        memGJ.set(url, j);
+        try {
+          fs.mkdirSync('/home/z/my-project/db/elsa_modal_getjson', { recursive: true });
+          fs.writeFileSync(bekupath(url), JSON.stringify({ at: Date.now(), j }));
+        } catch { /* abai */ }
+        return j;
+      }
+    }
+  } catch { /* vena bybit sumbat — lanjut ke beku */ }
+  // beku: jawaban terakhir yang pernah hidup
+  const m = memGJ.get(url);
+  if (m) { bekuAktifFlag = true; return m; }
+  try {
+    const f = JSON.parse(fs.readFileSync(bekupath(url), 'utf8')) as { j: { retCode: number; result: Record<string, unknown> } };
+    if (f?.j?.result) { bekuAktifFlag = true; return f.j; }
+  } catch { /* tidak ada memori sama sekali */ }
+  throw new Error(`bybit vena mati total & tanpa memori: ${url.split('?')[0]}`);
 }
 
 async function tickerLinear() {
-  const j = await getJson(`${BASE}/v5/market/tickers?category=linear&symbol=SEIUSDT`);
-  const r = (j.result.list as Record<string, string>[])[0];
-  return {
-    lastPrice: Number(r.lastPrice),
-    prevPrice24h: Number(r.prevPrice24h),
-    high24h: Number(r.highPrice24h),
-    low24h: Number(r.lowPrice24h),
-    price24hPcnt: Number(r.price24hPcnt) * 100,
-    turnover24h: Number(r.turnover24h),
-    volume24h: Number(r.volume24h),
-    openInterest: Number(r.openInterest),
-    fundingRate: Number(r.fundingRate),
-    nextFundingTime: Number(r.nextFundingTime),
-  };
+  try {
+    const j = await getJson(`${BASE}/v5/market/tickers?category=linear&symbol=SEIUSDT`);
+    const r = (j.result.list as Record<string, string>[])[0];
+    return {
+      lastPrice: Number(r.lastPrice),
+      prevPrice24h: Number(r.prevPrice24h),
+      high24h: Number(r.highPrice24h),
+      low24h: Number(r.lowPrice24h),
+      price24hPcnt: Number(r.price24hPcnt) * 100,
+      turnover24h: Number(r.turnover24h),
+      volume24h: Number(r.volume24h),
+      openInterest: Number(r.openInterest),
+      fundingRate: Number(r.fundingRate),
+      nextFundingTime: Number(r.nextFundingTime),
+    };
+  } catch {
+    // VENA DARURAT: venue kedua (Gate perp) — data NYATA venue yang sama
+    try {
+      const res = await fetch(`${GATE}/tickers?contract=${GATE_KONTRAK}`, { cache: 'no-store' });
+      const j = (await res.json()) as Record<string, string | number>[];
+      const r = Array.isArray(j) ? j[0] : undefined;
+      if (r && Number(r.last) > 0) {
+        bekuAktifFlag = true;
+        const last = Number(r.last);
+        const oi = Number(r.open_interest ?? 0);
+        // kontrak Gate: 1 size = quanto multiplier SEI; OI size → koin → USD kasar
+        const oiCoin = oi * 10;
+        return {
+          lastPrice: last,
+          prevPrice24h: Number(r.trade_size24h) > 0 ? last : last,
+          high24h: Number(r.high_24h ?? last),
+          low24h: Number(r.low_24h ?? last),
+          price24hPcnt: Number(r.change_percentage ?? 0),
+          turnover24h: Number(r.volume_24h ?? 0) * 10 * last,
+          volume24h: Number(r.volume_24h ?? 0) * 10,
+          openInterest: oiCoin,
+          fundingRate: Number(r.funding_rate ?? 0),
+          nextFundingTime: Date.now() + 8 * 3_600_000,
+        };
+      }
+    } catch { /* gate juga sumbat */ }
+    // pintu terakhir: ticker multi-vena spot (okx/binance/gate/kucoin)
+    const t = await ticker24hMulti('SEIUSDT');
+    if (!t) throw new Error('linear: semua vena mati');
+    bekuAktifFlag = true;
+    return {
+      lastPrice: t.lastPrice, prevPrice24h: t.prevPrice24h, high24h: t.high24h, low24h: t.low24h,
+      price24hPcnt: t.perubahan24jPct, turnover24h: t.turnover24h, volume24h: t.volume24h,
+      openInterest: 0, fundingRate: 0, nextFundingTime: 0,
+    };
+  }
 }
 
 async function tickerSpot() {
-  const j = await getJson(`${BASE}/v5/market/tickers?category=spot&symbol=SEIUSDT`);
-  const r = (j.result.list as Record<string, string>[])[0];
-  return {
-    lastPrice: Number(r.lastPrice),
-    turnover24h: Number(r.turnover24h),
-    volume24h: Number(r.volume24h),
-  };
+  try {
+    const j = await getJson(`${BASE}/v5/market/tickers?category=spot&symbol=SEIUSDT`);
+    const r = (j.result.list as Record<string, string>[])[0];
+    return {
+      lastPrice: Number(r.lastPrice),
+      turnover24h: Number(r.turnover24h),
+      volume24h: Number(r.volume24h),
+    };
+  } catch {
+    // VENA DARURAT multi-sumber: harga SPOT nyata dari OKX/Binance/Gate/KuCoin
+    const t = await ticker24hMulti('SEIUSDT');
+    if (!t) throw new Error('spot: semua vena mati');
+    bekuAktifFlag = true;
+    return { lastPrice: t.lastPrice, turnover24h: t.turnover24h, volume24h: t.volume24h };
+  }
 }
 
 async function fundingHistory(limit = 24) {
@@ -267,7 +342,8 @@ async function trades(category: 'linear' | 'spot', limit = 1000): Promise<Trade[
 // hanya mengembalikan potongan beberapa menit; whale print jarang muncul)
 const JENDELA_TAPE_MS = 30 * 60_000;
 async function tradesMemori(category: 'linear' | 'spot', limit = 1000): Promise<Trade[]> {
-  const fresh = await trades(category, limit);
+  // vena beku: trade gagal ≠ tape mati — memori 30 menit tetap dialirkan
+  const fresh = await trades(category, limit).catch(() => [] as Trade[]);
   const bufKey = `tape_${category}`;
   const semua = bacaJson<Record<string, Trade[]>>(FILE_TAPE, {});
   const lama = semua[bufKey] ?? [];
@@ -289,11 +365,18 @@ async function tradesMemori(category: 'linear' | 'spot', limit = 1000): Promise<
 }
 
 async function klineLinear(interval: '60' | 'D', limit: number): Promise<Candle[]> {
-  const j = await getJson(`${BASE}/v5/market/kline?category=linear&symbol=SEIUSDT&interval=${interval}&limit=${limit}`);
-  const list = (j.result.list as string[][]) ?? [];
-  return list
-    .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
-    .sort((a, b) => a.t - b.t);
+  try {
+    const j = await getJson(`${BASE}/v5/market/kline?category=linear&symbol=SEIUSDT&interval=${interval}&limit=${limit}`);
+    const list = (j.result.list as string[][]) ?? [];
+    return list
+      .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
+      .sort((a, b) => a.t - b.t);
+  } catch {
+    // VENA DARURAT: lilin spot multi-sumber (okx/binance) — struktur pasar nyata
+    const cs = await getCandles('SEIUSDT', interval === 'D' ? 'D' : '60', limit).catch(() => [] as Candle[]);
+    if (cs.length) bekuAktifFlag = true;
+    return cs;
+  }
 }
 
 // ---------------- fetcher Gate.io (venue kedua SEI perp —
@@ -1522,11 +1605,14 @@ export async function getModalPayload(): Promise<ModalData> {
   ];
 
   const [tl, ts, fh, ar, perpT, spotT, perp1h, gk, gs15, gs1h, oi1h, ar1h] = await Promise.all([
-    tickerLinear(), tickerSpot(), fundingHistory(24), accountRatio(7),
+    tickerLinear(), tickerSpot(), fundingHistory(24).catch(() => []), accountRatio(7).catch(() => []),
     tradesMemori('linear', 1000), tradesMemori('spot', 1000), klineLinear('60', 200),
     gateKontrak().catch(() => null), gateStats('15m'), gateStats('1h'),
     oiHistoryBybit(48), accountRatio1h(24),
   ]);
+  if (bekuAktifFlag) {
+    catatan.push('VENA BEKU AKTIF: Bybit sedang memblokir akses otak (403) — organ ini tetap HIDUP memakai vena darurat (Gate/OKX/Binance/KuCoin) atau jawaban terakhir yang pernah hidup. Data melambat, tapi otak TIDAK MATI.');
+  }
 
   // taker imbalance dari trade terakhir
   const imb = (ts: Trade[]) => {

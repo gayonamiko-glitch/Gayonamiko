@@ -194,131 +194,56 @@ async function getJson(url: string): Promise<{ retCode: number; result: Record<s
 }
 
 async function tickerLinear() {
-  try {
-    const j = await getJson(`${BASE}/v5/market/tickers?category=linear&symbol=INITUSDT`);
-    const r = (j.result.list as Record<string, string>[])[0];
-    return {
-      lastPrice: Number(r.lastPrice),
-      prevPrice24h: Number(r.prevPrice24h),
-      high24h: Number(r.highPrice24h),
-      low24h: Number(r.lowPrice24h),
-      price24hPcnt: Number(r.price24hPcnt) * 100,
-      turnover24h: Number(r.turnover24h),
-      volume24h: Number(r.volume24h),
-      openInterest: Number(r.openInterest),
-      fundingRate: Number(r.fundingRate),
-      nextFundingTime: Number(r.nextFundingTime),
-    };
-  } catch {
-    // futaka-10 hukum 5: bybit diblokir CDN — pintu darurat gate futures dibuka (data nyata, jujur)
-    console.warn('[lawan-tembok] modal: bybit linear gagal — pintu darurat gate futures dibuka');
-    const res = await fetch(`${GATE}/tickers?contract=${GATE_KONTRAK}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`gate ${res.status}`);
-    const j = (await res.json()) as Record<string, string>[];
-    const r = Array.isArray(j) ? j[0] : null;
-    if (!r) throw new Error('gate tickers kosong');
-    const pct = Number(r.change_percentage ?? 0);
-    const last = Number(r.last ?? 0);
-    return {
-      lastPrice: last,
-      prevPrice24h: pct <= -100 ? 0 : last / (1 + pct / 100),
-      high24h: Number(r.high_24h ?? 0),
-      low24h: Number(r.low_24h ?? 0),
-      price24hPcnt: pct,
-      turnover24h: Number(r.volume_24h_quote ?? 0),
-      volume24h: Number(r.volume_24h_base ?? 0),
-      openInterest: Number(r.total_size ?? 0), // kontrak (gate: total_size; koin/kontrak = quanto)
-      fundingRate: Number(r.funding_rate ?? 0),
-      nextFundingTime: 0,
-    };
-  }
+  const j = await getJson(`${BASE}/v5/market/tickers?category=linear&symbol=INITUSDT`);
+  const r = (j.result.list as Record<string, string>[])[0];
+  return {
+    lastPrice: Number(r.lastPrice),
+    prevPrice24h: Number(r.prevPrice24h),
+    high24h: Number(r.highPrice24h),
+    low24h: Number(r.lowPrice24h),
+    price24hPcnt: Number(r.price24hPcnt) * 100,
+    turnover24h: Number(r.turnover24h),
+    volume24h: Number(r.volume24h),
+    openInterest: Number(r.openInterest),
+    fundingRate: Number(r.fundingRate),
+    nextFundingTime: Number(r.nextFundingTime),
+  };
 }
 
 async function tickerSpot() {
-  try {
-    const j = await getJson(`${BASE}/v5/market/tickers?category=spot&symbol=INITUSDT`);
-    const r = (j.result.list as Record<string, string>[])[0];
-    return {
-      lastPrice: Number(r.lastPrice),
-      turnover24h: Number(r.turnover24h),
-      volume24h: Number(r.volume24h),
-    };
-  } catch {
-    console.warn('[lawan-tembok] modal: bybit spot gagal — pintu darurat gate spot dibuka');
-    const res = await fetch(`https://api.gateio.ws/api/v4/spot/tickers?currency_pair=INIT_USDT`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`gate ${res.status}`);
-    const j = (await res.json()) as Record<string, string>[];
-    const r = Array.isArray(j) ? j[0] : null;
-    if (!r) throw new Error('gate spot kosong');
-    return {
-      lastPrice: Number(r.last ?? 0),
-      turnover24h: Number(r.quote_volume ?? 0),
-      volume24h: Number(r.base_volume ?? 0),
-    };
-  }
+  const j = await getJson(`${BASE}/v5/market/tickers?category=spot&symbol=INITUSDT`);
+  const r = (j.result.list as Record<string, string>[])[0];
+  return {
+    lastPrice: Number(r.lastPrice),
+    turnover24h: Number(r.turnover24h),
+    volume24h: Number(r.volume24h),
+  };
 }
 
 async function fundingHistory(limit = 24) {
-  try {
-    const j = await getJson(`${BASE}/v5/market/funding/history?category=linear&symbol=INITUSDT&limit=${limit}`);
-    const list = (j.result.list as Record<string, string>[]) ?? [];
-    return list
-      .map((r) => ({ at: Number(r.fundingRateTimestamp), rate: Number(r.fundingRate) }))
-      .sort((a, b) => a.at - b.at);
-  } catch {
-    console.warn('[lawan-tembok] modal: bybit funding gagal — pintu darurat gate funding dibuka');
-    const res = await fetch(`${GATE}/funding_rate?contract=${GATE_KONTRAK}&limit=${limit}`, { cache: 'no-store' });
-    if (!res.ok) return [];
-    const j = (await res.json()) as { r: string; t: number }[];
-    return (Array.isArray(j) ? j : [])
-      .map((r) => ({ at: Number(r.t) * 1000, rate: Number(r.r) }))
-      .filter((x) => Number.isFinite(x.rate))
-      .sort((a, b) => a.at - b.at);
-  }
+  const j = await getJson(`${BASE}/v5/market/funding/history?category=linear&symbol=INITUSDT&limit=${limit}`);
+  const list = (j.result.list as Record<string, string>[]) ?? [];
+  return list
+    .map((r) => ({ at: Number(r.fundingRateTimestamp), rate: Number(r.fundingRate) }))
+    .sort((a, b) => a.at - b.at);
 }
 
 async function accountRatio(limit = 7) {
-  try {
-    const j = await getJson(`${BASE}/v5/market/account-ratio?category=linear&symbol=INITUSDT&period=1d&limit=${limit}`);
-    const list = (j.result.list as Record<string, string>[]) ?? [];
-    return list
-      .map((r) => ({ at: Number(r.timestamp), buy: Number(r.buyRatio), sell: Number(r.sellRatio) }))
-      .sort((a, b) => a.at - b.at);
-  } catch {
-    // tak ada padanan 1:1 di gate — jujur kosong (UI sudah null-safe), bukan angka karangan
-    console.warn('[lawan-tembok] modal: bybit account-ratio gagal — rasio jujur kosong');
-    return [];
-  }
+  const j = await getJson(`${BASE}/v5/market/account-ratio?category=linear&symbol=INITUSDT&period=1d&limit=${limit}`);
+  const list = (j.result.list as Record<string, string>[]) ?? [];
+  return list
+    .map((r) => ({ at: Number(r.timestamp), buy: Number(r.buyRatio), sell: Number(r.sellRatio) }))
+    .sort((a, b) => a.at - b.at);
 }
 
 type Trade = { at: number; side: 'Buy' | 'Sell'; size: number; price: number };
 async function trades(category: 'linear' | 'spot', limit = 1000): Promise<Trade[]> {
-  try {
-    const j = await getJson(`${BASE}/v5/market/recent-trade?category=${category}&symbol=INITUSDT&limit=${limit}`);
-    const list = (j.result.list as Record<string, string>[]) ?? [];
-    return list
-      .map((r) => ({ at: Number(r.time), side: (r.side === 'Sell' ? 'Sell' : 'Buy') as 'Buy' | 'Sell', size: Number(r.size), price: Number(r.price) }))
-      .filter((t) => Number.isFinite(t.price) && Number.isFinite(t.size))
-      .sort((a, b) => a.at - b.at);
-  } catch {
-    console.warn(`[lawan-tembok] modal: bybit trades ${category} gagal — pintu darurat gate trades dibuka`);
-    if (category === 'linear') {
-      const res = await fetch(`${GATE}/trades?contract=${GATE_KONTRAK}&limit=${limit}`, { cache: 'no-store' });
-      if (!res.ok) return [];
-      const j = (await res.json()) as { create_time_ms: number; size: number; price: string }[];
-      return (Array.isArray(j) ? j : [])
-        .map((r) => ({ at: Math.round(Number(r.create_time_ms)), side: (Number(r.size) < 0 ? 'Sell' : 'Buy') as 'Buy' | 'Sell', size: Math.abs(Number(r.size)), price: Number(r.price) }))
-        .filter((t) => Number.isFinite(t.price) && Number.isFinite(t.size) && t.size > 0)
-        .sort((a, b) => a.at - b.at);
-    }
-    const res = await fetch(`https://api.gateio.ws/api/v4/spot/trades?currency_pair=INIT_USDT&limit=${limit}`, { cache: 'no-store' });
-    if (!res.ok) return [];
-    const j = (await res.json()) as { create_time_ms: string; side: string; amount: string; price: string }[];
-    return (Array.isArray(j) ? j : [])
-      .map((r) => ({ at: Math.round(Number(r.create_time_ms)), side: (r.side === 'sell' ? 'Sell' : 'Buy') as 'Buy' | 'Sell', size: Number(r.amount), price: Number(r.price) }))
-      .filter((t) => Number.isFinite(t.price) && Number.isFinite(t.size))
-      .sort((a, b) => a.at - b.at);
-  }
+  const j = await getJson(`${BASE}/v5/market/recent-trade?category=${category}&symbol=INITUSDT&limit=${limit}`);
+  const list = (j.result.list as Record<string, string>[]) ?? [];
+  return list
+    .map((r) => ({ at: Number(r.time), side: (r.side === 'Sell' ? 'Sell' : 'Buy') as 'Buy' | 'Sell', size: Number(r.size), price: Number(r.price) }))
+    .filter((t) => Number.isFinite(t.price) && Number.isFinite(t.size))
+    .sort((a, b) => a.at - b.at);
 }
 
 // TAPE MEMORI — akumulasi trade 30 menit terakhir (koin tipis: 1 poll Bybit
@@ -347,22 +272,11 @@ async function tradesMemori(category: 'linear' | 'spot', limit = 1000): Promise<
 }
 
 async function klineLinear(interval: '60' | 'D', limit: number): Promise<Candle[]> {
-  try {
-    const j = await getJson(`${BASE}/v5/market/kline?category=linear&symbol=INITUSDT&interval=${interval}&limit=${limit}`);
-    const list = (j.result.list as string[][]) ?? [];
-    return list
-      .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
-      .sort((a, b) => a.t - b.t);
-  } catch {
-    console.warn('[lawan-tembok] modal: bybit kline linear gagal — pintu darurat gate candlesticks dibuka');
-    const res = await fetch(`${GATE}/candlesticks?contract=${GATE_KONTRAK}&interval=${interval === 'D' ? '1d' : '1h'}&limit=${limit}`, { cache: 'no-store' });
-    if (!res.ok) return [];
-    const j = (await res.json()) as { o: string; v: number; t: number; c: string; l: string; h: string }[];
-    return (Array.isArray(j) ? j : [])
-      .map((r) => ({ t: Number(r.t) * 1000, o: Number(r.o), h: Number(r.h), l: Number(r.l), c: Number(r.c), v: Number(r.v) }))
-      .filter((c) => Number.isFinite(c.t) && Number.isFinite(c.c))
-      .sort((a, b) => a.t - b.t);
-  }
+  const j = await getJson(`${BASE}/v5/market/kline?category=linear&symbol=INITUSDT&interval=${interval}&limit=${limit}`);
+  const list = (j.result.list as string[][]) ?? [];
+  return list
+    .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
+    .sort((a, b) => a.t - b.t);
 }
 
 // ---------------- fetcher Gate.io (venue kedua INIT perp —

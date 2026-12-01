@@ -1,50 +1,50 @@
 {
   "koin": "INITUSDT",
-  "dibuat": "2026-12-01T23:26:47.409Z",
+  "dibuat": "2026-12-01T08:03:32.076Z",
   "sumber": "candle harian nyata koin ini (Bybit v5, ≤200 hari) — praduga-v1 futaka-6",
   "candle": 200,
-  "hargaKini": 0.09738,
+  "hargaKini": 0.0951,
   "legs": [
     {
       "arah": "NAIK",
       "mulaiTanggal": "2026-10-23",
-      "mulaiHarga": 0.11402,
+      "mulaiHarga": 0.11279,
       "ekstrimTanggal": "2026-10-28",
-      "ekstrimHarga": 0.25852,
-      "faktor": 2.2673215225399055,
+      "ekstrimHarga": 0.256,
+      "faktor": 2.2697047610603778,
       "hidup": false
     },
     {
       "arah": "TURUN",
       "mulaiTanggal": "2026-10-28",
-      "mulaiHarga": 0.25852,
+      "mulaiHarga": 0.256,
       "ekstrimTanggal": "2026-11-08",
-      "ekstrimHarga": 0.11665,
-      "faktor": 2.216202314616374,
+      "ekstrimHarga": 0.11708,
+      "faktor": 2.186539118551418,
       "hidup": false
     },
     {
       "arah": "NAIK",
       "mulaiTanggal": "2026-11-08",
-      "mulaiHarga": 0.11665,
-      "ekstrimTanggal": "2026-11-11",
-      "ekstrimHarga": 0.3111,
-      "faktor": 2.666952421774539,
+      "mulaiHarga": 0.11708,
+      "ekstrimTanggal": "2026-11-10",
+      "ekstrimHarga": 0.31204,
+      "faktor": 2.665186197471814,
       "hidup": false
     },
     {
       "arah": "TURUN",
-      "mulaiTanggal": "2026-11-11",
-      "mulaiHarga": 0.3111,
-      "ekstrimTanggal": "2026-11-24",
-      "ekstrimHarga": 0.07827,
-      "faktor": 3.974702951322345,
+      "mulaiTanggal": "2026-11-10",
+      "mulaiHarga": 0.31204,
+      "ekstrimTanggal": "2026-11-17",
+      "ekstrimHarga": 0.08699,
+      "faktor": 3.587078974594781,
       "hidup": false
     }
   ],
   "legHidup": null,
   "retracementPct": null,
-  "momentum7dPct": 12.96,
+  "momentum7dPct": 12,
   "tangga": [],
   "kalibrasi": {
     "sampel": 4,
@@ -77,7 +77,7 @@
   "vonis": {
     "parabola": "BOCAH_DUA_SISI",
     "dasan": "tidak sedang berada dalam leg ≥2x — tangga akan lahir otomatis begitu leg baru terbentuk (H1)",
-    "teknis": "bacaan teknis jangka pendek: harga 0.09738 · momentum 7d 12.96% · retracement leg — — vonis ini boleh berbeda dari vonis parabola (H5), keduanya tampil bersama"
+    "teknis": "bacaan teknis jangka pendek: harga 0.0951 · momentum 7d 12.00% · retracement leg — — vonis ini boleh berbeda dari vonis parabola (H5), keduanya tampil bersama"
   },
   "luka": []
 }
