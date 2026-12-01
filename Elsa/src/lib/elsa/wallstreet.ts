@@ -621,6 +621,366 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
   const tarifGabung = (neraca.tarifVenuePct + (porsiDexPct / 100) * tarifDexPct + geserPct).toFixed(2);
   const vonisTeks = `PUZZLE PASAR ${labelTeater} (skor teater ${skorTeater}/100). Sistem Wall Street di koin ini bekerja persis pola klasiknya: posisi awal ${smartPct.toFixed(1)}% supply, narasi dibangun dari momentum ${momen30j != null && momen30j > 0 ? '+' : ''}${momen30j?.toFixed(0) ?? '—'}%/30 hari, retail ditarik lewat kejutan ${nPump}× dalam ${Math.round(candles.length / 24)} hari, dan biaya memastikan total uang menyusut ${tarifGabung}% dari volume setiap hari. Tab ini bukan keluhan — ini peta: yang paham pola jangan jadi pembeli terakhir.`;
 
+  // ============================================================
+  // 10) WALLSTREET-V2 — TUJUH PILAR + MESIN PEMBURU + SENJATA (hukum 32)
+  //     "dilahirkan dengan darah": jangan bermoral — pasar memang licik;
+  //     satu-satunya kewajiban tab ini adalah JUJUR PADA BUKTI.
+  // ============================================================
+  const dar = m.derivatif ?? null;
+  const nj = m.narasiJadwal ?? null;
+
+  // ---- biaya beli terbobot semua dompet tergali + premium harga kini
+  const bobotSemua = denganAvg.reduce((s, w) => s + w.holding, 0);
+  const biayaTerbobot = bobotSemua > 0 ? denganAvg.reduce((s, w) => s + w.avgBuy! * w.holding, 0) / bobotSemua : null;
+  const premiumPct = biayaTerbobot && h > 0 ? ((h - biayaTerbobot) / biayaTerbobot) * 100 : null;
+  const biayaSmartTerbobot = biayaTerbobot ? { nilai: biayaTerbobot, premiumPct } : null;
+
+  // ---- 10a) ALIRAN MODAL: dashboard smart money vs retail FLOW per ring
+  const kelompokFlow: { kunci: string; nama: string; sisi: AliranBaris['sisi']; ring: string[] }[] = [
+    { kunci: 'TERKUNCI', nama: 'vesting + treasury + infra (sisi terkunci)', sisi: 'PINTAR', ring: ['VESTING_TERKUNCI', 'TREASURY_MULTISIG', 'INFRA_PROTOKOL'] },
+    { kunci: 'RUMAH', nama: 'pool likuiditas (the house — menang dua sisi)', sisi: 'RUMAH', ring: ['LIKUIDITAS_POOL'] },
+    { kunci: 'AKUMULATOR', nama: 'akumulator sabar', sisi: 'PINTAR', ring: ['AKUMULASI_SABAR'] },
+    { kunci: 'PENGAPUNG', nama: 'pengapung diam (tak terlihat)', sisi: 'PINTAR', ring: ['DIAM_TAK_TERLIHAT'] },
+    { kunci: 'CEPAT', nama: 'rotasi flip + distribusi (sisi cepat)', sisi: 'CEPAT', ring: ['ROTASI_FLIP', 'DISTRIBUSI'] },
+    { kunci: 'GELAP', nama: 'belum digali (gelap)', sisi: 'GELAP', ring: ['BELUM_DIGALI'] },
+  ];
+  const aliranBaris: AliranBaris[] = kelompokFlow.map((g) => {
+    const ws = m.wallets.filter((w) => g.ring.includes(w.ring ?? 'BELUM_DIGALI'));
+    const masuk = ws.reduce((s, w) => s + (w.netTransferTerlihat?.masuk ?? 0), 0);
+    const keluar = ws.reduce((s, w) => s + (w.netTransferTerlihat?.keluar ?? 0), 0);
+    return {
+      kunci: g.kunci, nama: g.nama, sisi: g.sisi,
+      pctSupply: ws.reduce((s, w) => s + (w.pctSupply ?? 0), 0), n: ws.length,
+      masukToken: masuk, keluarToken: keluar, netoToken: masuk - keluar,
+      netoUsd: h > 0 ? (masuk - keluar) * h : null,
+      dasar: 'BUKTI' as DasarJ,
+    };
+  });
+  const netoPintar = aliranBaris.filter((b) => b.sisi === 'PINTAR').reduce((s, b) => s + b.netoToken, 0);
+  const netoCepat = aliranBaris.filter((b) => b.sisi === 'CEPAT').reduce((s, b) => s + b.netoToken, 0);
+
+  // ---- 10b) TIMELINE NARASI: tanggal kejadian vs tanggal harga bergerak (ukuran LAG)
+  const candleTerdekat = (t: number): CandleJ | null => {
+    let best: CandleJ | null = null; let bestD = Infinity;
+    for (const c of candles) { const d = Math.abs(c.t - t); if (d < bestD) { bestD = d; best = c; } }
+    return bestD <= 48 * 36e5 ? best : null;
+  };
+  const timelineNarasi: TimelineBaris[] = [];
+  for (const kej of nj?.kejadian ?? []) {
+    const tMs = kej.t ? Date.parse(kej.t) : NaN;
+    const cc = !Number.isNaN(tMs) ? candleTerdekat(tMs) : null;
+    if (!cc) {
+      timelineNarasi.push({
+        t: kej.t, jenis: kej.jenis, judul: kej.judul, sumber: kej.sumber,
+        harga: null, gerakPct: null, lagHari: null, arahLag: 'TANPA_DATA', dasar: 'SUMBER',
+        catatan: `${kej.catatan}${kej.t ? ' — di luar cakupan candle venue (pra-candle: koin belum bisa dijualbeli di venue terpantau)' : ' — tanpa tanggal terverifikasi (jujur, bukan karangan)'}`,
+      });
+      continue;
+    }
+    const jendela = candles.filter((c) => c.t >= tMs - 72 * 36e5 && c.t <= tMs + 72 * 36e5);
+    if (jendela.length < 4) {
+      timelineNarasi.push({
+        t: kej.t, jenis: kej.jenis, judul: kej.judul, sumber: kej.sumber,
+        harga: cc.c, gerakPct: null, lagHari: null, arahLag: 'TANPA_DATA', dasar: 'SUMBER',
+        catatan: `${kej.catatan} — jendela ±72 jam tidak cukup candle untuk mengukur gerak`,
+      });
+      continue;
+    }
+    const dasarC = jendela[0].c;
+    let ekstrem = jendela[0]; let move = 0;
+    for (const c of jendela) {
+      const mv = (c.c - dasarC) / dasarC;
+      if (Math.abs(mv) > Math.abs(move)) { move = mv; ekstrem = c; }
+    }
+    const lagHari = Math.round(((tMs - ekstrem.t) / 864e5) * 10) / 10;
+    timelineNarasi.push({
+      t: kej.t, jenis: kej.jenis, judul: kej.judul, sumber: kej.sumber,
+      harga: cc.c, gerakPct: move * 100, lagHari,
+      arahLag: Math.abs(lagHari) <= 1.5 ? 'BARENG' : lagHari > 0 ? 'HARGA_DAHULU' : 'NARASI_DAHULU',
+      dasar: 'SUMBER', catatan: kej.catatan,
+    });
+  }
+  const lagList = timelineNarasi.filter((x) => x.lagHari != null).map((x) => x.lagHari!);
+  const lagMedian = median(lagList);
+
+  // ---- 10c) UNLOCK TERGALI — pintu keluar terjadwal (SUMBER publik)
+  const jadwalMs = (nj?.unlock ?? [])
+    .map((u) => ({ ...u, ms: Date.parse(u.t) }))
+    .filter((u) => !Number.isNaN(u.ms))
+    .sort((a, b) => a.ms - b.ms);
+  const dekat = jadwalMs.find((u) => u.ms > nowMs) ?? null;
+  const hariLagi = dekat ? Math.ceil((dekat.ms - nowMs) / 864e5) : null;
+  const sum12 = jadwalMs.filter((u) => u.ms > nowMs && u.ms <= nowMs + 365 * 864e5).reduce((s, u) => s + u.jumlah, 0);
+  const unlockInfo: UnlockInfo = {
+    terdekat: dekat ? { t: dekat.t, jumlah: dekat.jumlah, pct: dekat.pct, komponen: dekat.komponen } : null,
+    hariLagi,
+    jadwal: nj?.unlock ?? [],
+    sum12Bulan: sum12,
+    pctSum12Bulan: m.supplyToken > 0 ? (sum12 / m.supplyToken) * 100 : 0,
+    sirkulasiPct: nj?.sirkulasiPct ?? null,
+    alokasi: nj?.alokasi ?? [],
+    sumber: nj?.sumber ?? 'belum tergali',
+    teks: dekat
+      ? `pintu keluar terjadwal terdekat: ${(dekat.jumlah / 1e6).toFixed(2)}jt ELSA (${dekat.pct}% supply) dalam ${hariLagi} hari (${dekat.t}) — ${dekat.komponen}; 12 bulan ke depan ±${(sum12 / 1e6).toFixed(0)}jt ELSA (${((sum12 / m.supplyToken) * 100).toFixed(1)}% supply). Jadwal buka = jadwal exit terjadwal; angka SUMBER publik — verifikasi per-tranche Sablier tetap gali order #1.`
+      : 'jadwal unlock belum tergali — yang tidak tahu jadwalnya menyangga keluarnya orang lain tanpa sadar.',
+  };
+
+  // ---- 10d) derivatif perp ringkas
+  const oi = dar?.oi ?? null;
+  const oiDelta = dar?.oiDelta7dPct ?? null;
+  const fundMean = dar?.fundingMean ?? null;
+  const fundKini = dar?.fundingKini ?? null;
+  const lsrB = dar?.lsrBuy ?? null;
+  const lsrS = dar?.lsrSell ?? null;
+  const lsrSkew = lsrB != null && lsrS != null ? lsrB - lsrS : null;
+  const suhuTurnover = volume24j && h > 0 && m.supplyToken > 0 ? ((volume24j / h) / m.supplyToken) * 100 : null;
+  const volRasio24 = volume24j && volMed30h > 0 ? volume24j / (volMed30h * 24) : null;
+
+  // ---- 10e) helper skor pilar/senjata (formula terbuka)
+  const gapJamKj: number[] = [];
+  for (let i = 1; i < kejutan.length; i++) gapJamKj.push((kejutan[i].t - kejutan[i - 1].t) / 36e5);
+  const medianGapKj = median(gapJamKj);
+  const sk = (label: string, nilai: string, dasar: DasarJ, bobot: number, s: number): PilarKomponen =>
+    ({ label, nilai, dasar, bobotPct: bobot, skor: Math.max(0, Math.min(100, Math.round(s))) });
+  const gabung = (komp: PilarKomponen[]): number => {
+    const bt = komp.reduce((s, c) => s + c.bobotPct, 0) || 1;
+    return Math.round(komp.reduce((s, c) => s + c.skor * c.bobotPct, 0) / bt);
+  };
+
+  // PILAR 1 · POSITIONING ADVANTAGE — siapa yang sudah berdarah di bawah
+  const top10Pct = m.wallets.slice(0, 10).reduce((s, w) => s + (w.pctSupply ?? 0), 0);
+  const kunciSmart = pctV + pctTre + pctInfra;
+  const kP1: PilarKomponen[] = [
+    sk('supply sisi terkunci (vesting + treasury + infra)', `${kunciSmart.toFixed(1)}% supply`, 'BUKTI', 35, kunciSmart * 1.35),
+    sk('dompet tergali berbiaya <70% harga kini (masuk duluan)', `${awalPanas.length} dompet · ${pctAwal.toFixed(1)}% supply`, 'BUKTI', 25, pctAwal * 8),
+    sk('konsentrasi top-10 dompet', `${top10Pct.toFixed(1)}% supply`, 'BUKTI', 15, top10Pct * 6.7),
+    sk('terkunci Sablier (jadwal buka = jadwal exit mereka)', `${pctV.toFixed(1)}% supply`, 'BUKTI', 15, pctV * 1.45),
+    sk('block trade / dark pool / OTC — visibilitas kita', 'NOL — bagian medan ini buta; yang tak terlihat bukan berarti tidak ada', 'ASUMSI', 10, 0),
+  ];
+  const p1Skor = gabung(kP1);
+  const pilar1: Pilar = {
+    nomor: 1, kunci: 'POSITIONING', nama: 'Positioning Advantage — siapa yang sudah berdarah di bawah',
+    skor: p1Skor, label: p1Skor >= 75 ? 'MEREKA SUDAH DUDUK' : p1Skor >= 45 ? 'SEBAGIAN DUDUK' : 'MEDAN SEIMBANG',
+    vonis: `Yang berdarah di bawah tidak tersembunyi: ${awalPanas.length} dompet tergali berbiaya di bawah 70% harga kini memegang ${pctAwal.toFixed(1)}% supply, ditambah ${kunciSmart.toFixed(1)}% terkunci di vesting/treasury/infra. Setiap pembeli hari ini membeli dari level yang mereka anggap hadiah — ${premiumPct != null ? `premium harga kini vs biaya terbobot +${premiumPct.toFixed(0)}%` : 'biaya terbobot belum terbaca'}. Tidak tahu siapa sudah masuk = tidak tahu siapa yang menunggu keluar; itu resep jadi mangsa.`,
+    komponen: kP1,
+  };
+
+  // PILAR 2 · INFORMATION ASYMMETRY — senjata paling sunyi
+  const derVis = dar ? ((fundMean != null ? 34 : 0) + (oi != null ? 33 : 0) + (lsrB != null ? 33 : 0)) : 0;
+  const kelData = (denganAvg.length / Math.max(1, m.wallets.length)) * 60 + (m.tape.length ? 15 : 0) + (m.dinding.length ? 15 : 0) + (m.rings.length ? 10 : 0);
+  const narasiTergali = timelineNarasi.filter((x) => x.t).length;
+  const kP2: PilarKomponen[] = [
+    sk('kelengkapan data kita sendiri (cost basis + tape + dinding + ring)', `${denganAvg.length}/${m.wallets.length} dompet berbiaya tergali`, 'BUKTI', 25, kelData),
+    sk('visibilitas derivatif (funding + OI + LSR)', dar ? `terbaca dari ${dar.sumber.split(':')[0]}` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 25, derVis),
+    sk('narasi tergali ber-tanggal', `${narasiTergali} kejadian tergali`, nj ? 'SUMBER' : 'ASUMSI', 20, nj ? Math.min(100, (narasiTergali / 6) * 100) : 0),
+    sk('ketoksikan aliran order (imbalance tape)', `imbalance ${k.imbansPct > 0 ? '+' : ''}${k.imbansPct.toFixed(0)}% · ${k.nPrint} cetakan`, 'BUKTI', 15, Math.abs(k.imbansPct) * 2),
+    sk('insider / regulatory filing / OTC feed', 'NOL — sebagian informasi hanya milik meja, tidak pernah sampai ke layar ritel', 'ASUMSI', 15, 0),
+  ];
+  const p2Skor = gabung(kP2);
+  const pilar2: Pilar = {
+    nomor: 2, kunci: 'ASIMETRI_INFO', nama: 'Information Asymmetry — siapa tahu duluan, siapa tahu lebih lengkap',
+    skor: p2Skor, label: p2Skor >= 75 ? 'JURANG LEBAR' : p2Skor >= 45 ? 'BERJURANG' : 'SETENGAH TERBUKA',
+    vonis: `Asimetri tidak pernah nol — yang bisa dilakukan adalah memperkecil jurang. Kita membaca tape per cetakan dan rantai per transfer (${denganAvg.length} cost basis), derivatif ${dar ? 'terbaca (funding/OI/LSR)' : 'belum terbaca'} — tapi OTC, filing, dan perjanjian lintas meja tetap gelap. Pihak vesting tahu jadwal bukanya sendiri; publik tahu setelah token bergerak. Di pasar ini yang telat satu langkah bukan kalah tipis — ia bahan bakar.`,
+    komponen: kP2,
+  };
+
+  // PILAR 3 · NARRATIVE ENGINEERING — narasi adalah senjata, bukan harapan
+  const tgeHarga = candles.length ? candles[0].c : null;
+  const praTgeTergali = tgeHarga ? denganAvg.filter((w) => w.avgBuy! <= tgeHarga).length : 0;
+  const mesinNarasiAda = (nj?.kejadian ?? []).some((x) => x.jenis === 'PROGRAM');
+  const pumpDistRate = nPump > 0 ? (nPumpDist / nPump) * 100 : 0;
+  const kP3: PilarKomponen[] = [
+    sk('urutan presale → announce → TGE (akumulasi SEBELUM narasi publik)', nj ? `${(nj.kejadian ?? []).filter((x) => x.jenis === 'PRA_TGE').length} pra-TGE · announce ${timelineNarasi.filter((x) => x.jenis === 'NARASI' && x.t && Date.parse(x.t) < (tgeHarga ? candles[0].t : Infinity)).length} sebelum candle pertama` : 'belum tergali', nj ? 'SUMBER' : 'ASUMSI', 35, nj ? 100 : 0),
+    sk('lag median narasi vs harga (berita/KOL matang)', lagList.length ? `median ${lagMedian > 0 ? '+' : ''}${lagMedian.toFixed(1)} hari (${lagMedian > 0 ? 'harga bergerak DULU — narasi mengejar' : 'narasi memimpin — era listing'})` : 'belum bisa diukur', nj ? 'SUMBER' : 'ASUMSI', 25, lagList.length ? (lagMedian > 0 ? Math.min(100, 40 + lagMedian * 15) : 35) : 0),
+    sk('mesin narasi dibayar dari supply (program kreator)', mesinNarasiAda ? 'ADA — 0.25% supply untuk 500 kreator teratas' : 'tidak tergali', 'SUMBER', 20, mesinNarasiAda ? 100 : 0),
+    sk('kejutan sebagai iklan gratis (pump berakhir distribusi)', `${nPumpDist}/${nPump} pump → distribusi (${pumpDistRate.toFixed(0)}%)`, 'BUKTI', 20, pumpDistRate),
+  ];
+  const p3Skor = gabung(kP3);
+  const pilar3: Pilar = {
+    nomor: 3, kunci: 'NARASI_ENG', nama: 'Narrative Engineering — narasi muncul SETELAH posisi selesai dibangun',
+    skor: p3Skor, label: p3Skor >= 75 ? 'NASKAH TERTULIS' : p3Skor >= 45 ? 'NARASI BERBAYAR' : 'NARASI SEIMBANG',
+    vonis: `Rekonstruksi naskah dari tanggal: pre-sale ${'08–09 Jan'} → announce Bybit ${'18 Jan'} → TGE+MEXC+Alpha ${'20 Jan'} → HTX+Gate ${'23 Jan'} — akumulasi dulu, narasi kemudian, pembeli terakhir setelahnya. ${mesinNarasiAda ? 'Program kreator 0.25% supply membuktikan narasi bukan kebetulan: ia dibayar.' : ''} Kalau masih percaya narasi sebagai sinyal awal, kamu sudah kalah sebelum bertarung — ${lagList.length ? `lag median ${lagMedian.toFixed(1)} hari (${lagMedian > 0 ? 'harga bergerak dulu, narasi mengejar' : 'narasi ditembak sebelum publik bisa beli'})` : 'tanggal menunjukkan urutannya'}.`,
+    komponen: kP3,
+  };
+
+  // PILAR 4 · CAPITAL FLOW MAPPING — jejak darah yang tidak bisa dibohongi
+  const netoPintarPct = m.supplyToken > 0 ? (netoPintar / m.supplyToken) * 100 : 0;
+  const kP4: PilarKomponen[] = [
+    sk('aliran on-chain sisi pintar (neto masuk−keluar terlihat)', `${(netoPintar / 1e6).toFixed(1)}jt ELSA (${netoPintarPct > 0 ? '+' : ''}${netoPintarPct.toFixed(2)}% supply) = ${netoPintar >= 0 ? 'masih menimbun/beli' : 'sedang melepas'}`, 'BUKTI', 30, Math.max(0, Math.min(100, 50 + netoPintarPct * 40))),
+    sk('derivatif: OI + arah funding', oi != null ? `OI ${(oi / 1e6).toFixed(1)}jt ELSA (${((oi / m.supplyToken) * 100).toFixed(1)}% supply)${oiDelta != null ? ` · 7 hari ${oiDelta > 0 ? '+' : ''}${oiDelta.toFixed(1)}%` : ''} · funding mean ${fundMean != null ? `${(fundMean * 100).toFixed(3)}%` : '—'}` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 25, oi != null ? Math.max(0, Math.min(100, 55 + (oiDelta ?? 0) + (fundMean != null && fundMean > 0 ? 15 : -15))) : 0),
+    sk('kemiringan akun ritel perp (LSR)', lsrB != null ? `beli ${lsrB.toFixed(1)}% vs jual ${lsrS!.toFixed(1)}% (skew ${lsrSkew! > 0 ? '+' : ''}${lsrSkew!.toFixed(1)}%)` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 25, lsrSkew != null ? Math.min(100, Math.abs(lsrSkew) * 2.5) : 0),
+    sk('volume venue vs median harian 30 hari', volRasio24 != null ? `${volRasio24.toFixed(1)}× median` : '—', 'BUKTI', 20, (volRasio24 ?? 0) * 40),
+  ];
+  const p4Skor = gabung(kP4);
+  const pilar4: Pilar = {
+    nomor: 4, kunci: 'ALIRAN_MODAL', nama: 'Capital Flow Mapping — uang masuk dan keluar dari mana',
+    skor: p4Skor, label: p4Skor >= 75 ? 'JEJAK MENGENDAP' : p4Skor >= 45 ? 'JEJAK TERBACA' : 'ALIRAN TIPIS',
+    vonis: `Jejak darah: sisi pintar neto ${(netoPintar / 1e6).toFixed(1)}jt ELSA (${netoPintar >= 0 ? 'menimbun, belum jual' : 'melepas'}) vs sisi cepat ${(netoCepat / 1e6).toFixed(1)}jt ELSA. ${oi != null ? `Perp memegang ${(oi / 1e6).toFixed(1)}jt ELSA (${((oi / m.supplyToken) * 100).toFixed(1)}% supply) — ${oiDelta != null && oiDelta > 0 ? 'posisi leverage bertambah' : 'posisi leverage menyusut'}; funding mean ${(fundMean! * 100).toFixed(3)}% per interval.` : ''} ${lsrB != null ? `Akun ritel ${lsrS!.toFixed(0)}% jual — kerumunan memungut di sisi yang berbeda dari orang besar; aliran modal tidak pernah bohong, hanya orang yang membacanya yang sering buta.` : ''}`,
+    komponen: kP4,
+  };
+
+  // PILAR 5 · EXIT LIQUIDITY DETECTION — mencium bau distribusi sebelum harga jatuh
+  const divergensi = momen7j != null && momen7j > 0 && volRasio24 != null && volRasio24 < 1;
+  const kP5: PilarKomponen[] = [
+    sk('premium harga kini vs biaya beli terbobot on-chain', premiumPct != null ? `+${premiumPct.toFixed(1)}% (biaya terbobot $${biayaTerbobot!.toPrecision(3)})` : '—', 'BUKTI', 30, (premiumPct ?? 0) * 60),
+    sk('sisi cepat flip + distribusi', `${(pctFlip + pctDist).toFixed(1)}% supply`, 'BUKTI', 20, (pctFlip + pctDist) * 8),
+    sk('pump historis berakhir distribusi (retrace ≥15%)', `${nPumpDist}/${nPump} (${pumpDistRate.toFixed(0)}%)`, 'BUKTI', 20, pumpDistRate),
+    sk('unlock terjadwal ≤45 hari', dekat ? `${(dekat.jumlah / 1e6).toFixed(1)}jt (${dekat.pct}%) dalam ${hariLagi} hari` : 'tidak terjadwal', 'SUMBER', 15, dekat && hariLagi != null ? Math.min(100, 60 + (45 - Math.min(45, hariLagi)) * 1.5) : 15),
+    sk('divergensi harga vs volume (markup tanpa bahan bakar)', divergensi ? `harga +${momen7j!.toFixed(1)}% (7 hari) dengan volume ${volRasio24!.toFixed(1)}× median — markup kering` : `volume ${volRasio24 != null ? `${volRasio24.toFixed(1)}× median` : '—'}, momen 7 hari ${momen7j != null ? (momen7j >= 0 ? '+' : '') + momen7j.toFixed(1) + '%' : '—'}`, 'BUKTI', 15, divergensi ? 100 : ((volRasio24 ?? 1) < 0.8 ? 60 : 30)),
+  ];
+  const p5Skor = gabung(kP5);
+  const pilar5: Pilar = {
+    nomor: 5, kunci: 'EXIT_LIQ', nama: 'Exit Liquidity Detection — fase harga indah, orang besar pergi senyap',
+    skor: p5Skor, label: p5Skor >= 75 ? 'PINTU KELUAR TERBUKA' : p5Skor >= 45 ? 'JENDELA MENGINTIP' : 'MEJA MASIH DIBANGUN',
+    vonis: `Tiket keluar mereka sudah dicetak: premium ${premiumPct != null ? `+${premiumPct.toFixed(0)}%` : '—'} di atas biaya terbobot, ${(pctFlip + pctDist).toFixed(1)}% supply sedang flip/distribusi, ${nPumpDist}/${nPump} pump historis berakhir retrace ≥15%, ${dekat ? `dan ${(dekat.jumlah / 1e6).toFixed(1)}jt ELSA (${dekat.pct}% supply) dibuka ${hariLagi} hari lagi — jadwal exit yang tercantum rapi` : 'jadwal unlock belum tergali'}. ${divergensi ? 'Markup jalan tanpa bahan bakar volume — inilah fase harga terlihat paling indah sementara tas besar dikosongkan.' : 'Volume masih menemani harga — distribusi besar belum terbaca, tapi jendela tidak pernah menunggu siapa pun.'}`,
+    komponen: kP5,
+  };
+
+  // PILAR 6 · BEHAVIORAL TRAP — emosi manusia = bahan bakar termurah
+  const fundRatio = fundMean != null ? fundMean / 5e-5 : null;
+  const kP6: PilarKomponen[] = [
+    sk('suhu spektrasi (turnover supply 24 jam)', suhuTurnover != null ? `${suhuTurnover.toFixed(1)}% supply berpindah tangan sehari` : '—', 'BUKTI', 25, (suhuTurnover ?? 0) * 4),
+    sk('kemiringan akun perp ritel (FOMO/ketakutan ekstrem)', lsrB != null ? `beli ${lsrB.toFixed(1)}% vs jual ${lsrS!.toFixed(1)}%` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 20, lsrSkew != null ? (Math.abs(lsrSkew) >= 15 ? 95 : Math.abs(lsrSkew) >= 8 ? 60 : 30) : 0),
+    sk('funding vs baseline (panas leverage)', fundRatio != null ? `mean ${(fundMean! * 100).toFixed(3)}% = ${fundRatio.toFixed(1)}× baseline${dar && dar.fundingMin != null && dar.fundingMin < 0 ? ` · pernah negatif ${(dar.fundingMin * 100).toFixed(3)}% (squeeze pernah menyala)` : ''}` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 20, fundRatio != null ? Math.min(100, fundRatio * 40 + (dar && dar.fundingMin != null && dar.fundingMin < 0 ? 20 : 0)) : 0),
+    sk('kejutan emosional 7 hari (jaring FOMO)', `${kejutan7hari} kejutan`, 'BUKTI', 20, Math.min(100, kejutan7hari * 35)),
+    sk('simpangan harga 7 hari (euforia/panik harga)', momen7j != null ? `${momen7j >= 0 ? '+' : ''}${momen7j.toFixed(1)}%` : '—', 'BUKTI', 15, Math.min(100, Math.abs(momen7j ?? 0) * 3)),
+  ];
+  const p6Skor = gabung(kP6);
+  const pilar6: Pilar = {
+    nomor: 6, kunci: 'BEHAVIORAL', nama: 'Behavioral Trap — FOMO & overconfidence, bahan bakar termurah smart money',
+    skor: p6Skor, label: p6Skor >= 75 ? 'PERANGKAT EMOSI MENYALA' : p6Skor >= 45 ? 'EMOSI TERUKUR' : 'KEPALA DINGIN',
+    vonis: `${suhuTurnover != null ? `Supply berpindah tangan ${suhuTurnover.toFixed(1)}% sehari — ` : ''}${lsrB != null ? `akun ritel di perp ${lsrS!.toFixed(0)}% jual (skew ${lsrSkew! < 0 ? 'ketakutan' : 'euforia'} ${Math.abs(lsrSkew!).toFixed(0)} poin) — ` : ''}${kejutan7hari > 0 ? `${kejutan7hari} kejutan seminggu ini sedang memanggil FOMO.` : 'medan emosional sedang sejuk — tunggu jaringnya menyala.'} Perilaku manusia adalah bahan bakar termurah: setiap gelombang takut dan lapar adalah likuiditas bagi yang menyusun naskahnya.`,
+    komponen: kP6,
+  };
+
+  // PILAR 7 · COST STRUCTURE — mengapa total kue selalu menyusut
+  const rtPct = tarifVenuePct + (porsiDexPct / 100) * tarifDexPct + geserPct * 2;
+  const fundTahunan = fundMean != null ? fundMean * 6 * 365 * 100 : null;
+  const kP7: PilarKomponen[] = [
+    sk('biaya round-trip gabungan (venue + DEX + geser)', `${rtPct.toFixed(2)}% setiap bolak-balik`, 'ASUMSI', 30, rtPct * 300),
+    sk('total biaya sistem per hari', volume24j ? `$${Math.round(total24j).toLocaleString('en-US')} lenyap dari volume $${Math.round(volume24j).toLocaleString('en-US')}` : 'volume belum terbaca', 'BUKTI', 25, volume24j ? Math.min(100, (total24j / volume24j) * 100 * 330) : 40),
+    sk('biaya funding tahunan untuk holder perp', fundTahunan != null ? `${fundTahunan.toFixed(1)}%/tahun (mean ${fundMean! * 100 < 0 ? 'shorts' : 'longs'} membayar)` : 'belum terbaca', dar ? 'BUKTI' : 'ASUMSI', 25, fundTahunan != null ? Math.min(100, fundTahunan * 4) : 0),
+    sk('opportunity cost (median jeda antar kejutan)', `${kejutan.length > 1 ? `±${Math.round(medianGapKj)} jam` : '—'} — waktu menunggu juga biaya`, 'BUKTI', 20, 50),
+  ];
+  const p7Skor = gabung(kP7);
+  const pilar7: Pilar = {
+    nomor: 7, kunci: 'COST', nama: 'Cost Structure — fee, spread, slippage, funding, opportunity cost',
+    skor: p7Skor, label: p7Skor >= 75 ? 'TOL HEBOH' : p7Skor >= 45 ? 'TOL BERAT' : 'TOL RINGAN',
+    vonis: `Setiap $100.000 yang berpindah tangan, ±$${(rtPct * 1000).toFixed(0)} lenyap ke fee/spread/slippage sebelum siapa pun merasakannya. ${volume24j ? `Skala hari ini: $${Math.round(total24j).toLocaleString('en-US')}/hari dibakar dari volume $${Math.round(volume24j).toLocaleString('en-US')}.` : ''} ${fundTahunan != null ? `Holder perp membayar ±${fundTahunan.toFixed(1)}%/tahun funding — menyimpan keyakinan juga berbayar.` : ''} Inilah kenapa sistem ini bukan zero-sum tapi NEGATIVE-sum: bahkan pihak yang menang membayar biaya kekalahan orang lain.`,
+    komponen: kP7,
+  };
+  const pilar: Pilar[] = [pilar1, pilar2, pilar3, pilar4, pilar5, pilar6, pilar7];
+
+  // ---- 10f) MESIN PEMBURU 5 TAHAP — alur mesin pemburu, tahap per tahap
+  const mesin: MesinTahap[] = [
+    {
+      nomor: 1, kunci: 'POSITIONING_DINI', nama: 'TAHAP 1 · DETEKSI POSITIONING DINI — memburu siapa yang sudah berdarah di bawah',
+      status: 'SUDAH', tanggal: 'pra-TGE · pre-sale 08–09 Jan 2026, supply terkunci sejak TGE 20 Jan',
+      bukti: [
+        { label: 'pre-sale pra-TGE (posisi dibangun sebelum publik bisa jual-beli)', nilai: 'BitMart 08–09 Jan 2026', dasar: 'SUMBER' },
+        { label: 'supply terkunci on-chain (vesting + treasury + infra)', nilai: `${kunciSmart.toFixed(1)}% supply`, dasar: 'BUKTI' },
+        { label: 'dompet berbiaya ≤ harga TGE', nilai: `${praTgeTergali} dompet tergali (cost basis on-chain)`, dasar: 'BUKTI' },
+        { label: 'konsentrasi top-10', nilai: `${top10Pct.toFixed(1)}% supply`, dasar: 'BUKTI' },
+      ],
+    },
+    {
+      nomor: 2, kunci: 'NARASI_BENTUK', nama: 'TAHAP 2 · DETEKSI PEMBENTUKAN NARASI — cerita ditembak sebelum publik bisa beli',
+      status: nj ? 'SUDAH' : 'MENUNGGU', tanggal: '18 Jan (announce Bybit) → 20 Jan (TGE + MEXC + Binance Alpha) → 22 Jan (perp) → 23 Jan (HTX + Gate)',
+      bukti: [
+        { label: 'urutan kejadian tergali', nilai: nj ? `${narasiTergali} kejadian ber-tanggal di timeline` : 'belum tergali', dasar: nj ? 'SUMBER' : 'ASUMSI' },
+        { label: 'mesin narasi dibayar', nilai: mesinNarasiAda ? 'program kreator 0.25% supply (500 kreator)' : 'tidak tergali', dasar: 'SUMBER' },
+        { label: 'iklan gratis berjalan', nilai: `${kejutan7hari} kejutan 7 hari · ${nPump} kejutan sepanjang ${Math.round(candles.length / 24)} hari`, dasar: 'BUKTI' },
+      ],
+    },
+    {
+      nomor: 3, kunci: 'RETAIL_INFLOW', nama: 'TAHAP 3 · KONFIRMASI RETAIL INFLOW — mengukur gelombang uang ritel masuk',
+      status: k.tekanKini === 'BELI_DOMINAN' || kejutan7hari > 0 ? 'SEDANG' : telatStuck.length > 0 ? 'SUDAH' : 'MENUNGGU',
+      tanggal: 'terukur live dari tape per cetakan + LSR perp + dompet telat',
+      bukti: [
+        { label: 'tekan taker terkini', nilai: `${k.tekanKini.replace('_', ' ')} (imbalance ${k.imbansPct > 0 ? '+' : ''}${k.imbansPct.toFixed(0)}%, ${k.nPrint} cetakan)`, dasar: 'BUKTI' },
+        { label: 'pembeli telat (biaya ±15% harga kini)', nilai: `${telatStuck.length} dompet · ${(holdingTelat / 1e6).toFixed(1)}jt ELSA`, dasar: 'BUKTI' },
+        { label: 'akun ritel perp', nilai: lsrB != null ? `beli ${lsrB.toFixed(1)}% / jual ${lsrS!.toFixed(1)}%` : 'belum terbaca', dasar: dar ? 'BUKTI' : 'ASUMSI' },
+        { label: 'mom 7 hari', nilai: momen7j != null ? `${momen7j >= 0 ? '+' : ''}${momen7j.toFixed(1)}%` : '—', dasar: 'BUKTI' },
+      ],
+    },
+    {
+      nomor: 4, kunci: 'DISTRIBUSI_EXIT', nama: 'TAHAP 4 · FASE DISTRIBUSI / EXIT — mencium pintu keluar sebelum pintu ditutup',
+      status: pctFlip + pctDist > 5 || (dekat != null) ? 'SEDANG' : 'MENUNGGU',
+      tanggal: dekat ? `unlock ${dekat.t} (${hariLagi} hari lagi) + distribusi on-chain berjalan` : 'terukur dari transfer on-chain',
+      bukti: [
+        { label: 'sisi cepat flip + distribusi', nilai: `${(pctFlip + pctDist).toFixed(1)}% supply`, dasar: 'BUKTI' },
+        { label: 'transfer keluar terbesar terlihat', nilai: keluarTerbesar.length ? keluarTerbesar.map((w) => `${(w.label ?? w.alamat.slice(0, 8))}: −${(w.netTransferTerlihat!.keluar / 1e6).toFixed(1)}jt`).join(' · ') : '—', dasar: 'BUKTI' },
+        { label: 'unlock terjadwal', nilai: dekat ? `${(dekat.jumlah / 1e6).toFixed(1)}jt (${dekat.pct}%) dalam ${hariLagi} hari` : 'belum tergali', dasar: 'SUMBER' },
+        { label: 'dinding ASK terkikis (absorption)', nilai: `${k.nTerkikis} dinding terkikis`, dasar: 'BUKTI' },
+      ],
+    },
+    {
+      nomor: 5, kunci: 'STUCK_CAPITULATION', nama: 'TAHAP 5 · RETAIL STUCK / CAPITULATION — menghitung yang tertinggal di puncak',
+      status: medianRugi <= -30 || (lsrSkew != null && lsrSkew <= -15) ? 'SUDAH' : rugi.length > 0 ? 'SEDANG' : 'MENUNGGU',
+      tanggal: 'terukur dari PnL dompet on-chain + akun perp',
+      bukti: [
+        { label: 'dompet rugi vs untung', nilai: `${rugi.length} rugi (median ${medianRugi.toFixed(1)}%) · ${untung.length} untung`, dasar: 'BUKTI' },
+        { label: 'akun ritel perp (capitulation?)', nilai: lsrB != null ? `skew ${lsrSkew! > 0 ? '+' : ''}${lsrSkew!.toFixed(1)} poin (${lsrSkew! <= -15 ? 'capitulation zone' : 'belum capitulasi'})` : 'belum terbaca', dasar: dar ? 'BUKTI' : 'ASUMSI' },
+        { label: 'nasib dump historis', nilai: kejutan.some((x) => x.jenis === 'DUMP') ? 'panik retail dipungut di dasar dump (lihat garis manipulasi)' : 'belum ada dump besar', dasar: 'BUKTI' },
+      ],
+    },
+  ];
+
+  // ---- 10g) SENJATA: Exit Liquidity Score + Asymmetry Score + Bendera
+  const exitLiq: SkorSenjata = {
+    skor: p5Skor,
+    label: p5Skor >= 75 ? 'PINTU KELUAR TERBUKA' : p5Skor >= 45 ? 'JENDELA MENGINTIP' : 'MEJA MASIH DIBANGUN',
+    komponen: kP5,
+    vonis: `EXIT LIQUIDITY SCORE ${p5Skor}/100 — ${p5Skor >= 75 ? 'harga sedang indah-indahnya DAN tas besar sedang dikosongkan: ini definisi wajah exit liquidity. Jangan jadi pembeli di fase ini.' : p5Skor >= 45 ? 'jendela distribusi mengintip: premium ada, unlock mendekat, sebagian sisi cepat sudah bergerak — berdiri di sisi yang keluar duluan, bukan yang menyangga.' : 'bukti distribusi masih tipis — meja belum selesai dibangun, tapi skor ini bisa menyala dalam satu sesi kejutan.'}`,
+  };
+  const asimSkor: SkorSenjata = {
+    skor: p2Skor,
+    label: p2Skor >= 75 ? 'JURANG LEBAR' : p2Skor >= 45 ? 'BERJURANG' : 'SETENGAH TERBUKA',
+    komponen: kP2,
+    vonis: `ASYMMETRY SCORE ${p2Skor}/100 — ${p2Skor >= 75 ? 'medan sangat timpang: sisi yang tahu berada jauh di depan; ikut sisi yang tahu, jangan sisi yang berharap.' : p2Skor >= 45 ? 'asimetri sedang: data kita menutup sebagian jurang, tapi OTC/filing/dark pool tetap milik meja.' : 'jurang relatif terbuka — keunggulan relatif kita paling tinggi di kondisi medan ini.'}`,
+  };
+  const bendera: Bendera[] = [
+    {
+      kunci: 'PUMP_DUMP', nama: 'risiko pump-and-dump',
+      level: kejutan7hari >= 2 ? 'MERAH' : kejutan7hari === 1 ? 'KUNING' : 'HIJAU',
+      teks: `${kejutan7hari} kejutan dalam 7 hari (${kejutan.length} sepanjang ${Math.round(candles.length / 24)} hari); historis ${nPumpDist}/${nPump} pump berakhir distribusi (retrace ≥15%) — di float tipis, setiap pump berlebihan adalah etalase keluar`,
+      dasar: 'BUKTI',
+    },
+    {
+      kunci: 'DISTRIBUSI', nama: 'fase distribusi',
+      level: faseNomor === 4 ? 'MERAH' : pctFlip + pctDist > 8 ? 'KUNING' : 'HIJAU',
+      teks: `${(pctFlip + pctDist).toFixed(1)}% supply terbukti flip/distribusi${keluarTerbesar.length ? ` · keluar terbesar: ${keluarTerbesar[0].label ?? keluarTerbesar[0].alamat.slice(0, 10)} −${(keluarTerbesar[0].netTransferTerlihat!.keluar / 1e6).toFixed(1)}jt ELSA` : ''} — fase aktif skema: ${faseNomor}/5`,
+      dasar: 'BUKTI',
+    },
+    {
+      kunci: 'EUFORIA', nama: 'euforia ritel ekstrem',
+      level: (suhuTurnover ?? 0) >= 20 && (premiumPct ?? 0) >= 40 ? 'MERAH' : (suhuTurnover ?? 0) >= 12 || (premiumPct ?? 0) >= 30 ? 'KUNING' : 'HIJAU',
+      teks: `turnover ${suhuTurnover != null ? `${suhuTurnover.toFixed(1)}% supply/hari` : '—'} + premium ${premiumPct != null ? `+${premiumPct.toFixed(0)}%` : '—'} vs biaya terbobot${(suhuTurnover ?? 0) >= 12 ? ' — ramai ramai harga indah: hati-hati, ini jam-jam favorit distribusi' : ' — emosi belum membakar'}`,
+      dasar: 'BUKTI',
+    },
+    {
+      kunci: 'SQUEEZE', nama: 'bahan bakar short-squeeze',
+      level: lsrSkew != null && lsrSkew <= -15 ? 'MERAH' : lsrSkew != null && lsrSkew <= -8 ? 'KUNING' : 'HIJAU',
+      teks: lsrB != null
+        ? `akun ritel perp ${lsrS!.toFixed(1)}% jual vs ${lsrB.toFixed(1)}% beli (skew ${lsrSkew!.toFixed(1)}) — kerumunan kebanyakan SHORT${fundMean != null ? `, funding mean ${(fundMean * 100).toFixed(3)}%/interval` : ''}: jika harga dinaikkan, stop short ritel adalah bensin yang menaikkan lebih jauh — squeeze memaksa pasar melawan keyakinan kerumunan`
+        : 'LSR belum terbaca — squeeze tidak bisa diukur jujur',
+      dasar: dar ? 'BUKTI' : 'ASUMSI',
+    },
+    {
+      kunci: 'UNLOCK', nama: 'pintu keluar terjadwal (vesting)',
+      level: hariLagi != null && hariLagi <= 14 ? 'MERAH' : dekat != null && (hariLagi ?? 999) <= 45 ? 'KUNING' : 'HIJAU',
+      teks: unlockInfo.teks,
+      dasar: 'SUMBER',
+    },
+  ];
+
+  const aliranModal: AliranModalJ = {
+    baris: aliranBaris,
+    netoPintarToken: netoPintar, netoCepatToken: netoCepat,
+    derivatif: dar,
+    teks: `Sisi pintar neto ${(netoPintar / 1e6).toFixed(1)}jt ELSA (${netoPintarPct >= 0 ? '+' : ''}${netoPintarPct.toFixed(2)}% supply) vs sisi cepat ${(netoCepat / 1e6).toFixed(1)}jt ELSA. ${oi != null ? `Perp: OI ${(oi / 1e6).toFixed(1)}jt ELSA${oiDelta != null ? ` (${oiDelta > 0 ? '+' : ''}${oiDelta.toFixed(1)}% 7 hari)` : ''}, funding ${fundKini != null ? `${(fundKini * 100).toFixed(3)}% kini` : '—'} / mean ${fundMean != null ? `${(fundMean * 100).toFixed(3)}%` : '—'}.` : 'Derivatif belum terbaca.'} ${lsrB != null ? `Akun ritel: ${lsrB.toFixed(1)}% beli vs ${lsrS!.toFixed(1)}% jual.` : ''} — Aliran modal adalah jejak darah yang tidak bisa dibohongi; yang bisa bohong hanya cara bacanya.`,
+  };
+
   return {
     at, hargaKini, hargaSumber: m.hargaSumber,
     volume24j, supplyToken: m.supplyToken,
@@ -633,5 +993,8 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
     narasi, petaEdge, kacamata: k, asimetri,
     skorTeater, labelTeater,
     vonis: { teks: vonisTeks, puzzle },
+    // v2 (hukum 32)
+    pilar, mesin, aliranModal, timelineNarasi, unlock: unlockInfo,
+    exitLiq, asimSkor, bendera, biayaSmartTerbobot,
   };
 }
