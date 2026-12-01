@@ -11280,3 +11280,10 @@
 {"at":"2026-12-01T01:28:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":28918,"mode":"dev.sh"}}
 {"at":"2026-12-01T01:29:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":28948,"mode":"dev.sh"}}
 {"at":"2026-12-01T01:29:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":28979,"mode":"dev.sh"}}
+{"at":"2026-12-01T01:30:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":29009,"mode":"dev.sh"}}
+{"at":"2026-12-01T01:30:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":29039,"mode":"dev.sh"}}
+{"at":"2026-12-01T01:31:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":29064,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-01T01:31:04.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-01T01:31:04.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   413 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 2.7s (compile: 1602µs, render: 2.7s)  GET /api/elsa 200 in 112ms (compile: 52ms, render: 60ms","restart_ke":1}}
+{"at":"2026-12-01T01:31:04.000Z","peristiwa":"MULAI","detail":{"pid":20475,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T01:31:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":39,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
