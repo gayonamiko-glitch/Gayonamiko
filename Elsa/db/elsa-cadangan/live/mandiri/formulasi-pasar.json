@@ -1,8 +1,8 @@
 {
- "at": "2026-12-01T12:25:37Z",
+ "at": "2026-12-01T12:30:26Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10243,
+  "harga": 0.10103,
   "ubah24jPct": -8.58,
   "oi": 657572,
   "oiD24Pct": 11.41,
@@ -11,16 +11,16 @@
   "whaleTopSharePct": 49.0,
   "whaleDeltaPct": -0.64,
   "takerImbMa3": 0.2068,
-  "vonis": "BUY",
-  "arah": "NAIK",
-  "kepastian": 47,
+  "vonis": "SELL",
+  "arah": "TURUN",
+  "kepastian": 66,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
   "bijiMC": "MENANG",
-  "pTargetPct": 78.2,
-  "pStopPct": 78.0,
-  "edgeMC": 0.2,
+  "pTargetPct": 80.4,
+  "pStopPct": 76.0,
+  "edgeMC": 4.4,
   "takut": 41.0,
   "organHidup": 58,
   "organBahaya": 5
@@ -31,24 +31,24 @@
   "qty": 5932.34,
   "entry": 0.1013813,
   "tp": 0.1052792,
-  "hargaKini": 0.10243,
-  "pnlMengambangUsd": 6.22,
-  "roePct": 1.03,
-  "ekuitasHidupUsd": 606.75,
+  "hargaKini": 0.10103,
+  "pnlMengambangUsd": -2.08,
+  "roePct": -0.35,
+  "ekuitasHidupUsd": 598.45,
   "sisaMenujuTpPct": 0.0,
-  "statusVsVonis": "SELARAS"
+  "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10243 (-8.58% 24j). Vonis BUY/NAIK kepastian 47. OI 657572 (+11.41% 24j), funding 0.0050%, loncih long 48% vs whale top-share 49% (delta -0.64%). Monte Carlo pTarget 78% vs pStop 78% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $606.75 (-39.3% dari bibit $1000). Posisi LONG PnL $+6.22 ROE +1.03% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +64.8%).",
-  "putusan": "SABAR-PELIHARA",
+  "bacaan": "Harga 0.10103 (-8.58% 24j). Vonis SELL/TURUN kepastian 66. OI 657572 (+11.41% 24j), funding 0.0050%, loncih long 48% vs whale top-share 49% (delta -0.64%). Monte Carlo pTarget 80% vs pStop 76% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $598.45 (-40.2% dari bibit $1000). Posisi LONG PnL $-2.08 ROE -0.35% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +67.1%).",
+  "putusan": "KENCENGBAN-TUTUP",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 606.75,
+  "ekuitas": 598.45,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 64.81,
-  "cuanTotalPct": -39.32,
+  "persenKeTonggak": 67.1,
+  "cuanTotalPct": -40.16,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
