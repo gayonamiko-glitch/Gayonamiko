@@ -184,14 +184,26 @@ function bacaUsia(): { at: string | null; mintBlock: number | null; alamat: Reco
 }
 
 function parseUbah24h(raw: string): { koin: number | null; pct: number | null } {
-  // contoh bentuk: "-24,000,000 -10.17 %" · "+ 156,743.18238928 0.10 %" · "0 0%"
-  const bersih = (raw || '').replace(/[+\s]/g, '');
-  const angka = bersih.match(/(-?[\d,]+\.?\d*)/g) || [];
-  const koin = angka[0] !== undefined ? Number(angka[0].replace(/,/g, '')) : null;
-  const pct = angka[1] !== undefined ? Number(angka[1].replace(/,/g, '')) : null;
+  // contoh bentuk: "-24,000,000 -10.17 %" · "+ 156,743.18238928 0.10 %" · "0 0%" · "+ 10,000,000 992.93 %"
+  // FIX 2026-12-01: dulu seluruh string dilucuti spasi lalu di-match satu regex —
+  // akibatnya "10,000,000 992.93 %" menyatu jadi 10000000992.93 (angka bohong).
+  // Kini token per token: tanda bare (+/-) menempel ke angka berikutnya.
+  const tokens = (raw || '').split(/\s+/).filter(Boolean);
+  const angka: number[] = [];
+  let tanda = 1;
+  for (const t of tokens) {
+    if (t === '+') { tanda = 1; continue; }
+    if (t === '-') { tanda = -1; continue; }
+    const m = t.match(/^(-)?([\d,]+\.?\d*)%?$/);
+    if (!m) continue;
+    const n = Number(m[2].replace(/,/g, '')) * (m[1] ? -1 : tanda);
+    tanda = 1;
+    if (Number.isFinite(n)) angka.push(n);
+    if (angka.length >= 2) break;
+  }
   return {
-    koin: koin !== null && Number.isFinite(koin) ? koin : null,
-    pct: pct !== null && Number.isFinite(pct) ? pct : null,
+    koin: angka.length >= 1 ? angka[0] : null,
+    pct: angka.length >= 2 ? angka[1] : null,
   };
 }
 

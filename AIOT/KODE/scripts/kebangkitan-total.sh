@@ -51,6 +51,10 @@ nyalakan "dompet-hold-pendalaman.sh" "db/aiot/dompet-hold/pid-pendalaman" "db/ai
 # organ usia rantai (perintah pemilik 2026-12-01): DARI KAPAN + VWAP HARGA BELI
 # langsung dari rantai BSC via eth_getLogs — bebas WAF explorer, checkpoint blok
 nyalakan "dompet-hold-usia.sh" "db/aiot/dompet-hold/pid-usia" "db/aiot/dompet-hold/.lock-usia" "usia rantai dompet hold (dari-kapan + VWAP beli)"
+# organ wallstreet-sensor (perintah pemilik 2026-12-01): derivatif/buku/tape/
+# berita/makro tiap 5 mnt — "kita pemilik wallstreet, infrastrukturnya wajib
+# lebih dalam — tidak boleh kebobolan informasi"
+nyalakan "wallstreet-sensor.sh" "db/aiot/wallstreet/pid" "db/aiot/wallstreet/.lock" "sensor intelijen wallstreet"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -65,6 +69,7 @@ cek "db/aiot/dompet-hold/pid" x x "sapu-dompet-hold"
 cek "db/aiot/dompet-hold/pid-profil" x x "profil-dompet-hold"
 cek "db/aiot/dompet-hold/pid-pendalaman" x x "pendalaman-dompet-hold"
 cek "db/aiot/dompet-hold/pid-usia" x x "usia-rantai-dompet-hold"
+cek "db/aiot/wallstreet/pid" x x "sensor-wallstreet"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do

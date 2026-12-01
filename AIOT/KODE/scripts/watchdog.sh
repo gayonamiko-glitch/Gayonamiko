@@ -25,6 +25,7 @@ DH_PIDF="$ROOT/db/aiot/dompet-hold/pid"
 DHP_PIDF="$ROOT/db/aiot/dompet-hold/pid-profil"
 DHD_PIDF="$ROOT/db/aiot/dompet-hold/pid-pendalaman"
 DHU_PIDF="$ROOT/db/aiot/dompet-hold/pid-usia"
+WS_PIDF="$ROOT/db/aiot/wallstreet/pid"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -211,6 +212,28 @@ dhu_nyalakan() {
   jlog "DHU-GAGAL" "organ usia rantai tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+ws_alive() {
+  [ -f "$WS_PIDF" ] || return 1
+  local p; p="$(cat "$WS_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # sensor beku >20 menit walau pid hidup = zombie (siklus normal 5 mnt)
+  if [ -f "$ROOT/db/aiot/wallstreet/sensor.json" ]; then
+    zombie_bunuh "$WS_PIDF" "$ROOT/db/aiot/wallstreet/.lock" 1200 "$ROOT/db/aiot/wallstreet/sensor.json" && return 0
+    return 1
+  fi
+  return 0
+}
+ws_nyalakan() {
+  # organ wallstreet-sensor (perintah pemilik 2026-12-01): derivatif/buku/tape/
+  # berita/makro — tab Wall Street tidak boleh kebobolan informasi
+  jlog "WS" "sensor wallstreet mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/wallstreet/.lock" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/wallstreet-sensor.sh >/dev/null 2>&1 & )
+  sleep 2
+  ws_alive && { jlog "WS-PULIH" "sensor wallstreet hidup kembali"; return 0; }
+  jlog "WS-GAGAL" "sensor wallstreet tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -297,6 +320,7 @@ while true; do
     dhp_alive || dhp_nyalakan     # profil basis holder wajib hidup — label EOA/KONTRAK perintah pemilik 2026-11-30
     dhd_alive || dhd_nyalakan     # pendalaman siapa/dari-kapan/harga-beli wajib hidup — transparansi perintah pemilik 2026-11-30
     dhu_alive || dhu_nyalakan     # usia rantai (getLogs): dari-kapan + VWAP beli wajib hidup — transparansi perintah pemilik 2026-12-01
+    ws_alive || ws_nyalakan       # sensor wallstreet: derivatif/buku/tape/berita/makro wajib hidup — perintah pemilik 2026-12-01
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
