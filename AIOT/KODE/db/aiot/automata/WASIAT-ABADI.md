@@ -64,6 +64,8 @@ berlanjut tanpa jeda. Model boleh berganti — sistem tidak pernah mati.
 | wallstreet-tempur | scripts/wallstreet-tempur.sh | 10 mnt | db/aiot/wallstreet/tempur.json |
 | wallstreet-paus | scripts/wallstreet-paus.sh | 10 mnt | db/aiot/wallstreet/paus.json |
 | wallstreet-kejutan | scripts/wallstreet-kejutan.sh | 10 mnt | db/aiot/wallstreet/kejutan.json |
+| radar-roso | scripts/radar-roso.sh | 5 mnt | db/aiot/radar-roso/radar.json |
+| radar-roso-likuidasi (WS) | scripts/radar-roso-likuidasi.sh | realtime | db/aiot/radar-roso/likuidasi-nadi.json |
 | **automata-repair** | scripts/automata-repair.sh | 5 mnt | db/aiot/automata/bukti.jsonl |
 | **pemanas-rute** | scripts/pemanas-rute.sh | 4 mnt | db/aiot/automata/pemanas.jsonl |
 

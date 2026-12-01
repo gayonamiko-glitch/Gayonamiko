@@ -26,6 +26,7 @@ import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
 import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
 import type { PayloadTempur } from '@/lib/aiot/wallstreet-tempur';
 import type { PayloadOperasi } from '@/lib/aiot/wallstreet-kejutan';
+import type { RadarPayload } from '@/lib/aiot/radar-roso';
 import { bacaSisa, simpanSisa } from '@/lib/aiot/tahan-sinyal';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
@@ -178,6 +179,7 @@ const TABS = [
   { id: 'parabolik', label: 'Peta Parabolik' },
   { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'wallstreet', label: 'Wall Street' },
+  { id: 'radarroso', label: 'Radar Roso' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -678,6 +680,7 @@ export default function HalamanArena() {
 
               {/* ============ TAB: WALLSTREET — buka tabir arena ============ */}
               {tab === 'wallstreet' && <TabWallstreet />}
+              {tab === 'radarroso' && <TabRadarRoso />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -7966,6 +7969,239 @@ function TabWallstreet() {
           {data.kejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
         </ul>
         <p className="mt-2 text-[10px] text-neutral-500">sumber: {data.sumber} · diperbarui {new Date(data.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
+// TAB RADAR ROSO — pengendus niat likuidasi (FAKE LIQUIDATION
+// AGENDA, perintah pemilik 2026-12-01). Tab ini tidak melihat
+// harga — ia melihat AKSI: leverage yang dikumpulkan, sisi yang
+// dipenuhi, likuidasi yang dipicu, dompet yang menunggu serok,
+// dan simpanan yang sadar lebih dulu. "Licik picik gak masalah
+// sebab memang itulah tab ini ada untuk melindungi hidupmu."
+// Sinyal lemah: data sisa dilukis dulu dari localStorage —
+// layar tidak pernah kosong (wasiat abadi pasal 5).
+// ============================================================
+function TabRadarRoso() {
+  const [d, setD] = useState<RadarPayload | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [sisaUmur, setSisaUmur] = useState<number | null>(null);
+
+  const muat = useCallback(async () => {
+    const sisa = bacaSisa<RadarPayload>('radarroso');
+    if (sisa) { setD((v) => v ?? sisa.data); setSisaUmur(sisa.umurMenit); }
+    try {
+      const r = await fetch('/api/aiot/radar-roso', { cache: 'no-store' });
+      const j = (await r.json()) as RadarPayload & { error?: string };
+      if (j && 'error' in j && j.error) { setErr(String(j.error)); return; }
+      simpanSisa('radarroso', j);
+      setD(j as RadarPayload);
+      setErr(null);
+      setSisaUmur(null);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'radar roso gagal dibaca');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const s = setInterval(() => { void muat(); }, 60_000);
+    return () => clearInterval(s);
+  }, [muat]);
+
+  const fmtUsd = (n: number | null | undefined) => (n == null ? '?' : '$' + Math.round(n).toLocaleString('en-US'));
+  const fmtKoin = (n: number | null | undefined) => (n == null ? '?' : Math.round(n).toLocaleString('en-US'));
+  const jam = (iso: string | null) => (iso ? new Date(iso).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '?');
+  const vKelas = (v: string) => (v === 'AGENDA' ? 'border-rose-500/50 bg-rose-500/15 text-rose-300' : v === 'CAMPURAN' ? 'border-amber-400/40 bg-amber-500/10 text-amber-300' : 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300');
+  const aKelas = (a: string) => (a === 'SHORT-SQUEEZE' ? 'text-rose-300' : a === 'LONG-SQUEEZE' ? 'text-sky-300' : 'text-neutral-300');
+
+  if (!d && !err) {
+    return (
+      <Kartu>
+        <p className="text-sm text-neutral-300">radar roso membuka tabir: mengendus bakar-bahan leverage, klaster likuidasi, dan dompet yang menunggu serok…</p>
+        <div className="mt-2 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/2 animate-pulse rounded-full bg-fuchsia-400" /></div>
+      </Kartu>
+    );
+  }
+  if (!d) {
+    return <Kartu className="border-rose-500/40"><p className="text-sm text-rose-300">radar roso gagal dibaca: {err}</p></Kartu>;
+  }
+
+  const ag = d.agenda;
+  const oiDeret = d.deret.h1.map((x) => x.oi || 0);
+  const liqDeret = d.deret.m5.map((x) => x.liq);
+
+  return (
+    <div className="space-y-4">
+      {/* ===== vonis agenda ===== */}
+      <Kartu className={ag.verdict === 'AGENDA' ? 'border-rose-500/50' : ag.verdict === 'CAMPURAN' ? 'border-amber-400/40' : ''}>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-[240px] flex-1">
+            <JudulKecil>vonis radar roso — FAKE LIQUIDATION AGENDA</JudulKecil>
+            <div className={`mt-1 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-black ${vKelas(ag.verdict)}`}>
+              {ag.verdict === 'AGENDA' ? 'AGENDA — LIKUIDASI TERENCANA' : ag.verdict === 'CAMPURAN' ? 'CAMPURAN — BAKAR-BAHAN DIINTAI' : 'KECELAKAAN — SALAH POSISI'}
+            </div>
+            <div className="mt-2 text-[12px] leading-snug text-neutral-400">{ag.klaim}</div>
+            {ag.kejadianUtama && (
+              <div className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2 text-[11px] text-neutral-300">
+                kejadian utama 24 jam: <span className={aKelas(ag.kejadianUtama.arah)}>{ag.kejadianUtama.arah}</span> {fmtUsd(ag.kejadianUtama.liqUsd)} terlikuidasi @ {jam(ag.kejadianUtama.at)} WIB — harga {ag.kejadianUtama.mpDeltaPct >= 0 ? '+' : ''}{ag.kejadianUtama.mpDeltaPct}%
+              </div>
+            )}
+            {sisaUmur != null && <p className="mt-2 text-[10px] text-fuchsia-300">menampilkan radar sisa {sisaUmur} mnt lalu — sinyal lemah, layar tetap hidup</p>}
+          </div>
+          <GaugeArc pct={ag.skor} label="skor agenda" sub={`0 = kecelakaan · 100 = terencana penuh`} />
+        </div>
+      </Kartu>
+
+      {/* ===== tahapan agenda + AKSI HARI INI (lapisan strategis) ===== */}
+      {d.strategi && (
+        <Kartu className={d.strategi.tahap === 'SEROK' ? 'border-rose-500/60 bg-rose-500/5' : d.strategi.tahap === 'MEREDAH' ? 'border-sky-400/40 bg-sky-500/5' : ''}>
+          <JudulKecil>tahapan agenda — dari menyiapkan muatan sampai serok</JudulKecil>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {d.strategi.urutan.map((t) => {
+              const aktif = t === d.strategi?.tahap;
+              return (
+                <span key={t} className={`rounded-full border px-2.5 py-1 text-[11px] font-bold ${aktif ? (t === 'SEROK' ? 'border-rose-500/60 bg-rose-500/15 text-rose-300' : 'border-fuchsia-400/50 bg-fuchsia-500/10 text-fuchsia-300') : 'border-white/10 text-neutral-500'}`}>
+                  {aktif ? '▸ ' : ''}{t}
+                </span>
+              );
+            })}
+            {d.strategi.tahap === 'TANPA-BUKTI' && <span className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] font-bold text-neutral-400">▸ TANPA-BUKTI</span>}
+          </div>
+          <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-400">
+            {d.strategi.bukti.map((b, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-fuchsia-400">▸</span><span>{b}</span></li>)}
+          </ul>
+          <p className="mt-2 text-[11px] leading-snug text-neutral-400"><span className="text-neutral-500">klaster: </span>{d.strategi.klasterKet}</p>
+          <div className="mt-2 rounded-lg border border-amber-400/30 bg-amber-500/5 p-2">
+            <p className="text-[11px] font-black text-amber-300">AKSI HARI INI — dari aksi, bukan dari harga</p>
+            <ul className="mt-1 space-y-1 text-[11px] leading-snug text-neutral-300">
+              {d.strategi.aksiHariIni.map((a, i) => <li key={i} className="flex items-start gap-1.5"><span className="text-amber-400">▸</span><span>{a}</span></li>)}
+            </ul>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-neutral-500">
+            <span className={`rounded border px-1.5 py-0.5 ${d.strategi.pendengar.keadaan === 'MENDENGAR' ? 'border-emerald-400/30 text-emerald-300' : 'border-rose-500/40 text-rose-300'}`}>pendengar likuidasi WS: {d.strategi.pendengar.keadaan} · kejadian AIOT {d.strategi.pendengar.kejadianAIOT}</span>
+            <span className="rounded border border-amber-400/30 px-1.5 py-0.5 text-amber-300">lapisan strategis: PERKIRAAN terkendali dari FAKTA organ</span>
+          </div>
+          {d.strategi.kejadianWs.length > 0 && (
+            <div className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2">
+              <p className="text-[10px] font-bold text-neutral-400">kejadian likuidasi LANGSUNG (per order, WS Binance):</p>
+              <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+                {d.strategi.kejadianWs.slice(0, 8).map((k, i) => (
+                  <li key={i}>{new Date(k.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' })} — sisi {k.sisi} {k.qty} @ ${k.harga.toFixed(5)}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Kartu>
+      )}
+
+      {/* ===== bakar-bahan saat ini ===== */}
+      <Kartu className={ag.bakarBahan?.aktif ? 'border-rose-500/50 bg-rose-500/5' : ''}>
+        <JudulKecil>bakar-bahan leverage — OI dikumpulkan saat harga diam?</JudulKecil>
+        <div className={`mt-1 text-sm font-bold ${ag.bakarBahan?.aktif ? 'text-rose-300' : 'text-neutral-300'}`}>
+          {ag.bakarBahan?.aktif ? 'AKTIF — BAHAN BAKAR SEDANG DIKUMPULKAN. Kalungkan mata: likuidasi berikutnya bukan kebetulan.' : 'tidak aktif — tanpa pola penumpukan leverage diam-diam'}
+        </div>
+        {ag.bakarBahan?.oiDelta12jPct != null && (
+          <p className="mt-1 text-[11px] text-neutral-400">OI {ag.bakarBahan.oiDelta12jPct >= 0 ? '+' : ''}{ag.bakarBahan.oiDelta12jPct}% · harga {ag.bakarBahan.hargaDelta12jPct >= 0 ? '+' : ''}{ag.bakarBahan.hargaDelta12jPct}% dalam 12 jam terakhir</p>
+        )}
+      </Kartu>
+
+      {/* ===== strip pasar derivatif ===== */}
+      <div className="grid gap-3 md:grid-cols-4">
+        <Kartu><JudulKecil>mark price</JudulKecil><div className="text-lg font-bold text-neutral-100">{fmtUsd(d.harga.mark)}</div></Kartu>
+        <Kartu><JudulKecil>open interest</JudulKecil><div className="text-lg font-bold text-neutral-100">{fmtUsd(d.harga.oiUsd)}</div></Kartu>
+        <Kartu><JudulKecil>funding kini</JudulKecil><div className={`text-lg font-bold ${((d.harga.fundingKini ?? 0) >= 0) ? 'text-emerald-300' : 'text-rose-300'}`}>{d.harga.fundingKini != null ? ((d.harga.fundingKini * 100).toFixed(4) + '%') : '?'}</div></Kartu>
+        <Kartu><JudulKecil>OI BingX (silang)</JudulKecil><div className="text-lg font-bold text-neutral-100">{fmtUsd(d.harga.bingxOiUsd)}</div></Kartu>
+      </div>
+
+      {/* ===== deret OI + likuidasi ===== */}
+      <Kartu>
+        <JudulKecil>denyut OI 48 jam (per jam) — naik tanpa harga naik = bakar-bahan</JudulKecil>
+        <GrafikGaris data={oiDeret} label="OI USD (Gate futures)" warna="#e879f9" />
+      </Kartu>
+      <Kartu>
+        <JudulKecil>hujan likuidasi 4 jam (per 5 menit) — USD</JudulKecil>
+        <GrafikBatang data={liqDeret} label="likuidasi USD per bar 5m" satuan="USD" />
+      </Kartu>
+
+      {/* ===== kejadian likuidasi + bukti agenda ===== */}
+      <Kartu>
+        <JudulKecil>kejadian likuidasi & vonis — kecelakaan atau terencana?</JudulKecil>
+        {d.kejadian.length === 0 ? (
+          <p className="mt-2 text-[12px] text-neutral-400">belum ada kaskade di atas ambang {fmtUsd(d.jujur?.ambangKaskade5mUsd)} (5 mnt) / {fmtUsd(d.jujur?.ambangKaskade1hUsd)} (1 jam) — pasar tenang, radar tetap menyala</p>
+        ) : (
+          <div className="mt-2 space-y-2">
+            {d.kejadian.map((k, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span className="text-neutral-500">{jam(k.at)} WIB</span>
+                  <span className={`font-bold ${aKelas(k.arah)}`}>{k.arah}</span>
+                  <span className="text-neutral-300">{fmtUsd(k.liqUsd)} (L {fmtUsd(k.liqLongUsd)} / S {fmtUsd(k.liqShortUsd)})</span>
+                  <span className="text-neutral-500">harga {k.mpDeltaPct >= 0 ? '+' : ''}{k.mpDeltaPct}% · OI pre {k.oiDeltaPrePct >= 0 ? '+' : ''}{k.oiDeltaPrePct}% · OI pasca −{k.oiDropPostPct}%</span>
+                  <span className={`rounded border px-1.5 py-0.5 font-bold ${vKelas(k.verdict)}`}>{k.verdict} {k.skor}</span>
+                </div>
+                {k.bukti.length > 0 && (
+                  <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-neutral-400">
+                    {k.bukti.map((b, j) => <li key={j} className="flex items-start gap-1"><span className="text-fuchsia-400">▸</span><span>{b}</span></li>)}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </Kartu>
+
+      {/* ===== penunggu serok ===== */}
+      <Kartu>
+        <JudulKecil>dompet menunggu serok — menumpuk & belum mencairkan (on-chain BSC)</JudulKecil>
+        {d.penungguSerok.length === 0 ? (
+          <p className="mt-2 text-[12px] text-neutral-400">belum ada dompet paus neto-masuk ≥$500 di jendela radar — pengendus tetap memindai</p>
+        ) : (
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-[11px]">
+              <thead><tr className="text-neutral-500"><th className="py-1 pr-2">dompet</th><th className="py-1 pr-2">neto masuk</th><th className="py-1 pr-2">saldo kini</th><th className="py-1 pr-2">nilai</th><th className="py-1 pr-2">ubah 24j</th><th className="py-1 pr-2">jenis</th><th className="py-1">status</th></tr></thead>
+              <tbody className="text-neutral-300">
+                {d.penungguSerok.map((w, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="py-1 pr-2 font-mono text-[10px] text-neutral-400">{w.dompet.slice(0, 8)}…{w.dompet.slice(-6)}</td>
+                    <td className="py-1 pr-2">{fmtKoin(w.netoMasukKoin)} AIOT ({fmtUsd(w.netoMasukUsd)})</td>
+                    <td className="py-1 pr-2">{w.saldoKini != null ? fmtKoin(w.saldoKini) : '?'}</td>
+                    <td className="py-1 pr-2">{fmtUsd(w.nilaiKiniUsd)}</td>
+                    <td className={`py-1 pr-2 ${((w.ubah24Pct ?? 0) > 0) ? 'text-emerald-300' : ((w.ubah24Pct ?? 0) < 0) ? 'text-rose-300' : 'text-neutral-400'}`}>{w.ubah24Pct != null ? `${w.ubah24Pct >= 0 ? '+' : ''}${w.ubah24Pct}%` : '?'}</td>
+                    <td className="py-1 pr-2 text-neutral-500">{w.jenis}</td>
+                    <td className="py-1 text-amber-300">{w.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {d.onchain?.netoUsd != null && (
+          <p className="mt-2 text-[10px] text-neutral-500">neto on-chain di luar vesting &amp; LP: {fmtKoin(d.onchain.netoKoin)} AIOT ({fmtUsd(d.onchain.netoUsd)}) · {d.onchain.kanalKet ?? ''}</p>
+        )}
+      </Kartu>
+
+      {/* ===== kejujuran radar ===== */}
+      <Kartu>
+        <JudulKecil>kejujuran radar roso — FAKTA vs PERKIRAAN</JudulKecil>
+        <div className="mt-2 grid gap-2 text-[11px] md:grid-cols-2">
+          <div className="rounded-lg border border-emerald-400/20 bg-emerald-500/5 p-2">
+            <p className="font-bold text-emerald-300">FAKTA (sumber langsung)</p>
+            <ul className="mt-1 space-y-0.5 text-neutral-400">{(d.jujur?.fakta ?? []).map((c, i) => <li key={i}>▸ {c}</li>)}</ul>
+          </div>
+          <div className="rounded-lg border border-amber-400/20 bg-amber-500/5 p-2">
+            <p className="font-bold text-amber-300">PERKIRAAN (heuristik — bukan isi kepala)</p>
+            <ul className="mt-1 space-y-0.5 text-neutral-400">{(d.jujur?.perkiraan ?? []).map((c, i) => <li key={i}>▸ {c}</li>)}</ul>
+          </div>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {Object.entries(d.sumber ?? {}).map(([nama, s]) => (
+            <span key={nama} className={`rounded border px-1.5 py-0.5 text-[10px] ${s.status === 'HIDUP' ? 'border-emerald-400/30 text-emerald-300' : 'border-rose-500/40 text-rose-300'}`}>{nama} {s.status}{s.ms ? ` ${s.ms}ms` : ''}</span>
+          ))}
+          {(d.jujur?.gagal ?? []).length > 0 && <span className="rounded border border-rose-500/40 px-1.5 py-0.5 text-[10px] text-rose-300">gagal: {d.jujur.gagal.join(', ')}</span>}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">radar diperbarui {new Date(d.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · organ radar-roso menyala tiap 5 menit di latar — tak menunggu siapa pun</p>
       </Kartu>
     </div>
   );
