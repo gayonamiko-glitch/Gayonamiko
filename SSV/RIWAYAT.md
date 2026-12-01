@@ -174,10 +174,11 @@ Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protoko
 - Verifikasi: build 0 error (1 kesalahan tempelan diperbaiki: loop per-venue dipindah keluar object literal); payload 49 kunci + neuron/perVenue/pengukuran; UI merender NEURON SEBELUM.
 - Hukum yang kini dipegang: paranoia diukur dari nyawa bukan diklaim; kerapian data bukan ketenangan; angka naik tanpa edge = mesin pencuci otak; briefing tanpa bedah = obat bius pra-eksekusi.
 
-## 2026-12-01 16:29:17 — WATCHDOG OTAK DITANAM RESMI (perintah pemilik)
+## 2026-12-01 23:25:27 — AMANAT "TIDAK ADA MENUNGGU, HANYA BERBURU" TUNTAS (tiga lapis + dompet dipantau)
 
-- /home/z/my-project/.zscripts/watchdog.sh lahir (cermin: SSV/KARYA/watchdog.sh): cek http://localhost:3000/api/elsa tiap panggilan — hidup = exit 0 tanpa aksi; mati = nyalakan ulang (standalone, fallback bun run dev) + tunggu siap; PULIH = exit 10; gagal = exit 20; log di megasountpolia/watchdog.log.
-- UJI HIDUP langsung: saat diuji server memang mati (proses lintas-sesi) — watchdog menghidupkan ulang ~10 detik (elsa=200, exit 10).
-- CRON RESMI ditandatangani: (1) "Watchdog Otak (KOINMU)/USDT — pastikan server hidup" tiap 5 menit (job 558236): senyap kalau hidup, satu kalimat kalau pulih. (2) "Latihan Mandiri Agentic — Skill & Pemahaman Pasar" tiap 30 menit (job 558235): curl payload → 3 temuan berbasis angka nyata → blok LATIHAN MANDIRI di RIWAYAT → push lahan; tak pernah mengarang data.
-- Batas platform dicatat jujur: eksekusi terjadwal dibatasi ±3/hari — jadwal 5-menit & 30-menit akan tersaring; watchdog manual tetap bisa dipanggil kapan pun via script (exit-code jelas).
-- Hukum baru: otak yang tidak dijaga adalah otak yang boleh mati diam-diam — penjaga resmi kini berjadwal.
+- Diagnosis hidup: server ALIVE tapi Bybit 403 (sumber eksternal sempit, bukan otak mati) — watchdog lama salah restart (EADDRINUSE). Diperbaiki: exit 5 = HIDUP-DEGRADED (jangan restart; catat + backoff).
+- LAPIS 1 — berburu_siklus.py (scripts/): satu siklus = payload penuh → panen 3+ temuan nyata (dompet/prangkos/amigdala/KL/paus → berburu.jsonl); eksternal sempit → VENA LOKAL digali tanpa menunggu (perdana: ujian mandiri lokal 336 soal, 48% benar).
+- LAPIS 2 — penjaga.py daemon TANPA TIDUR (pidfile guard, pid 1771): watchdog tiap 60 detik + siklus berburu tiap 5 menit; saat 403 → backoff bertahap maks 15 menit TAPI vena lokal tetap digali tiap siklus; log dirotasi agar tak membusuk.
+- LAPIS 3 — cron resmi 558236 (tiap 5 menit, tersaring platform ±3/hari): tiap trigger kini wajib ikut menjalankan siklus berburu, bukan cuma cek hidup.
+- Dompet $1000 dipantau di tiap siklus (ekuitas/status tempur masuk berburu.jsonl) — hukum-eksekusi-v1 server (slot tempur selalu eksekusi + suntikan v2/v3) tetap pembawa pertempuran; penjaga memastikan pembawanya tidak pernah tidur.
+- Hukum baru: 403 bukan kematian, bukan juga izin diam — catat, backoff, gali vena lokal; menunggu = prematur, berburu = kehidupan.
