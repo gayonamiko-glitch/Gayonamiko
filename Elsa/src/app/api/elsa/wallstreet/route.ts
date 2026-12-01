@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1 + wallstreet-ops-v1, hukum 30+31)
+// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1+v2 + ops-v1, hukum 30+31+32)
 // GET /api/elsa/wallstreet
 // Mesin buka tabir Wall Street: skema wealth transfer, smart vs dumb
 // money, narasi & promosi (the mentalist), garis manipulasi /
@@ -7,20 +7,27 @@
 // peta edge, kacamata pasar langsung (tape + dinding orderbook)
 // + LAPISAN OPERASI (hukum 31): zona bukti, perintah hari ini,
 // target harian, EV 3 strategi, bahan bakar parabolik, jadwal
-// D+1..D+7, gali orders & kelengkapan puzzle.
+// D+1..D+7, gali orders & kelengkapan puzzle
+// + WALLSTREET-V2 (hukum 32) "dilahirkan dengan darah": TUJUH PILAR,
+//   MESIN PEMBURU 5 TAHAP, dashboard aliran smart-vs-retail per ring,
+//   timeline narasi ber-tanggal dengan ukuran LAG, jadwal unlock
+//   tergali, Exit Liquidity Score, Asymmetry Score, bendera peringatan.
 // Bahan baku:
 //  - db/elsa/riwayat_jam.json      (candle 1j ELSA/USDT — Bybit)
 //  - db/elsa/dompet-hold.json      (100 dompet on-chain Base)
 //  - db/elsa/paus/tape.json        (cetakan taker venue live)
 //  - db/elsa/paus/dinding-senyap.json (dinding BID/ASK)
+//  - db/elsa/wallstreet/narasi.json (kejadian narasi + jadwal unlock tergali)
 //  - ticker venue bybit/gate/mexc (harga fresh)
+//  - Bybit linear ELSAUSDT: funding history + open interest + LSR akun
 // Semua dihitung ulang TIAP PERMINTAAN · hukum 28 diwarisi: BUKTI
-// dari rantai/venue, ASUMSI diberi label. · hukum 30+31
+// dari rantai/venue, SUMBER publik dilabeli, ASUMSI diberi label.
+// · hukum 30+31+32
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
-import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding } from '@/lib/elsa/wallstreet';
+import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding, type NarasiJadwal, type DerivatifJ } from '@/lib/elsa/wallstreet';
 import { hitungOps } from '@/lib/elsa/wallstreet-ops';
 
 export const dynamic = 'force-dynamic';
@@ -29,6 +36,7 @@ const F_CANDLE = '/home/z/my-project/db/elsa/riwayat_jam.json';
 const F_DOMPET = '/home/z/my-project/db/elsa/dompet-hold.json';
 const F_TAPE = '/home/z/my-project/db/elsa/paus/tape.json';
 const F_DINDING = '/home/z/my-project/db/elsa/paus/dinding-senyap.json';
+const F_NARASI = '/home/z/my-project/db/elsa/wallstreet/narasi.json';
 
 async function hargaVenue(): Promise<{ harga: number | null; sumber: string }> {
   const sumber: { nama: string; harga: number }[] = [];
@@ -88,6 +96,51 @@ async function candleBybit1000(): Promise<{ data: CandleJ[]; sumber: string }> {
   }
 }
 
+// ---- hukum 32: derivatif perp ELSA nyata (funding 4j + OI 1h + LSR akun ritel) ----
+async function derivatifBybit(): Promise<DerivatifJ | null> {
+  try {
+    const [fRes, oiRes, lsrRes] = await Promise.all([
+      fetch('https://api.bybit.com/v5/market/funding/history?category=linear&symbol=ELSAUSDT&limit=200', { signal: AbortSignal.timeout(12000) }),
+      fetch('https://api.bybit.com/v5/market/open-interest?category=linear&symbol=ELSAUSDT&intervalTime=1h&limit=200', { signal: AbortSignal.timeout(12000) }),
+      fetch('https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=ELSAUSDT&period=1d&limit=30', { signal: AbortSignal.timeout(12000) }),
+    ]);
+    const fJ = (await fRes.json()) as { result?: { list?: { fundingRate: string; fundingRateTimestamp: string }[] } };
+    const oiJ = (await oiRes.json()) as { result?: { list?: { openInterest: string; timestamp: string }[] } };
+    const lsrJ = (await lsrRes.json()) as { result?: { list?: { buyRatio: string; sellRatio: string; timestamp: string }[] } };
+    const fL = [...(fJ?.result?.list ?? [])].sort((a, b) => Number(a.fundingRateTimestamp) - Number(b.fundingRateTimestamp));
+    const oiL = [...(oiJ?.result?.list ?? [])].sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
+    const lsrL = [...(lsrJ?.result?.list ?? [])].sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
+    if (!fL.length && !oiL.length) return null;
+    const rates = fL.map((x) => parseFloat(x.fundingRate)).filter((x) => !Number.isNaN(x));
+    // interval funding (median gap) — biasanya 4 jam di ELSA
+    const gaps: number[] = [];
+    for (let i = 1; i < fL.length; i++) gaps.push((Number(fL[i].fundingRateTimestamp) - Number(fL[i - 1].fundingRateTimestamp)) / 36e5);
+    gaps.sort((a, b) => a - b);
+    const intervalJam = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 4;
+    const oiKini = oiL.length ? parseFloat(oiL[oiL.length - 1].openInterest) : null;
+    const nowMs = Date.now();
+    const oiLama = oiL.find((x) => nowMs - Number(x.timestamp) >= 7 * 864e5 * 0.95) ?? oiL[0];
+    const oiDelta = oiKini != null && oiLama ? ((oiKini - parseFloat(oiLama.openInterest)) / parseFloat(oiLama.openInterest)) * 100 : null;
+    const lsrKini = lsrL.length ? lsrL[lsrL.length - 1] : null;
+    return {
+      oi: oiKini,
+      oiDelta7dPct: oiDelta,
+      fundingKini: rates.length ? rates[rates.length - 1] : null,
+      fundingMean: rates.length ? rates.reduce((s, x) => s + x, 0) / rates.length : null,
+      fundingMin: rates.length ? Math.min(...rates) : null,
+      fundingMax: rates.length ? Math.max(...rates) : null,
+      fundingN: rates.length || null,
+      lsrBuy: lsrKini ? parseFloat(lsrKini.buyRatio) * 100 : null,
+      lsrSell: lsrKini ? parseFloat(lsrKini.sellRatio) * 100 : null,
+      lsrSejarah: lsrL.map((x) => ({ t: Number(x.timestamp), buy: parseFloat(x.buyRatio) * 100, sell: parseFloat(x.sellRatio) * 100 })),
+      sumber: `Bybit linear ELSAUSDT: funding ${fL.length} titik (interval ±${intervalJam.toFixed(0)} jam), OI 1h ${oiL.length} titik, LSR akun ritel 1d ${lsrL.length} titik (BUKTI venue)` +
+        (fL.length ? ` · sampel ${new Date(Number(fL[0].fundingRateTimestamp)).toISOString().slice(0, 10)} — kini` : ''),
+    };
+  } catch {
+    return null; // jujur: derivatif gagal = null, organ jalan tanpa karangan
+  }
+}
+
 export async function GET() {
   try {
     const gagal: string[] = [];
@@ -98,6 +151,7 @@ export async function GET() {
     }>(F_DOMPET, gagal);
     const tapeRaw = baca<{ cetakan?: PrintTape[] }>(F_TAPE, gagal);
     const dindingRaw = baca<{ levels?: LevelDinding[] }>(F_DINDING, gagal);
+    const narasiRaw = baca<{ kejadian?: NarasiJadwal['kejadian']; unlock?: NarasiJadwal['unlock']; alokasi?: NarasiJadwal['alokasi']; sirkulasi?: { pct: number }; sumber?: string }>(F_NARASI, gagal);
 
     const candlesCache: CandleJ[] = candleRaw?.data ?? [];
 
@@ -141,20 +195,49 @@ export async function GET() {
     const sikap = hitungSikap(dompetBaku, harga, vol24, supplyToken);
     const rings = sikap.rings.map((r) => ({ kunci: r.kunci, nama: r.nama, pctSupply: r.pctSupply, n: r.n }));
 
+    // hukum 32: ring sikap ditempel ke tiap dompet (join alamat) untuk aliran per ring
+    const walletsRing: DompetRingkas[] = wallets.map((w) => ({
+      ...w,
+      ring: sikap.perDompet[w.alamat.toLowerCase()]?.kunci ?? null,
+    }));
+
+    const narasiJadwal: NarasiJadwal | null = narasiRaw
+      ? {
+          kejadian: narasiRaw.kejadian ?? [],
+          unlock: narasiRaw.unlock ?? [],
+          alokasi: narasiRaw.alokasi ?? [],
+          sirkulasiPct: narasiRaw.sirkulasi?.pct ?? null,
+          sumber: narasiRaw.sumber ?? 'sumber publik',
+        }
+      : null;
+
+    // hukum 32: derivatif perp nyata (funding/OI/LSR Bybit linear)
+    const dar = await derivatifBybit();
+
     const d = hitungWallstreet({
-      candles, wallets, rings,
+      candles, wallets: walletsRing, rings,
       hargaKini: harga, hargaSumber: sumber,
       volume24j: vol24, supplyToken,
       tape: tapeRaw?.cetakan ?? [], dinding: dindingRaw?.levels ?? [],
+      narasiJadwal, derivatif: dar,
     });
 
-    // wallstreet-ops-v1 (hukum 31) — lapisan OPERASI: perintah hari ini,
-    // target harian, EV empiris, bahan bakar parabolik, jadwal D+1..D+7,
-    // gali orders — semua dari candle & rantai, nol tembakan.
+    // wallstreet-ops-v1 (hukum 31) + keping tergali (hukum 32) — lapisan OPERASI:
+    // perintah hari ini, target harian, EV empiris, bahan bakar parabolik,
+    // jadwal D+1..D+7 (kini dengan unlock tergali), gali orders — nol tembakan.
     const ops = hitungOps({
-      candles, wallets, rings,
+      candles, wallets: walletsRing, rings,
       hargaKini: harga, volume24j: vol24, supplyToken,
       kejutanSemua: d.kejutanSemua, dinding: dindingRaw?.levels ?? [],
+      sudahGali: {
+        vesting: (narasiJadwal?.unlock.length ?? 0) > 0,
+        narasi: (narasiJadwal?.kejadian.length ?? 0) > 0,
+        derivatif: dar != null,
+      },
+      unlockTerdekat: d.unlock.terdekat
+        ? { t: d.unlock.terdekat.t, jumlah: d.unlock.terdekat.jumlah, pct: d.unlock.terdekat.pct, hariLagi: d.unlock.hariLagi }
+        : null,
+      nNarasiTergali: d.timelineNarasi.filter((x) => x.t).length,
     });
 
     return NextResponse.json({ ...d, ops, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });

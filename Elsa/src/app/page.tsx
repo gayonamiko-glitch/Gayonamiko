@@ -6481,10 +6481,14 @@ const wsJam = (t: number) => {
   const d = new Date(t);
   return `${d.getUTCDate()} ${WS_BULAN[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UTC`;
 };
-const wsDasarChip = (dasar: 'BUKTI' | 'ASUMSI') =>
+const wsDasarChip = (dasar: 'BUKTI' | 'ASUMSI' | 'SUMBER' | 'TERGALI') =>
   dasar === 'BUKTI'
     ? <span className="shrink-0 rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-emerald-300">BUKTI</span>
-    : <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-amber-300">ASUMSI</span>;
+    : dasar === 'SUMBER'
+      ? <span className="shrink-0 rounded bg-sky-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-sky-300">SUMBER</span>
+      : dasar === 'TERGALI'
+        ? <span className="shrink-0 rounded bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-violet-300">TERGALI</span>
+        : <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-amber-300">ASUMSI</span>;
 const wsFaseTone: Record<string, 'hijau' | 'amber' | 'netral' | 'ungu'> = {
   SUDAH: 'hijau', SEDANG: 'amber', MENUNGGU: 'netral', SIAP_MENUNGGU: 'ungu',
 };
@@ -6567,6 +6571,77 @@ function TabWallstreet() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">mesin menolak berbohong: {gagal} — tidak ada angka karangan di tab Wall Street.</p>}
       </Kartu>
+
+      {/* ====== BENDERA PERINGATAN (wallstreet-v2, hukum 32) ====== */}
+      {(d?.bendera?.length ?? 0) > 0 && (
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          {d!.bendera.map((b) => (
+            <div key={b.kunci} className={`rounded-xl border p-3 ${b.level === 'MERAH' ? 'border-rose-500/60 bg-rose-500/[0.08]' : b.level === 'KUNING' ? 'border-amber-400/50 bg-amber-500/[0.07]' : 'border-emerald-400/30 bg-emerald-500/[0.04]'}`}>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[12px] font-bold text-neutral-100">{b.nama}</span>
+                <Badge tone={b.level === 'MERAH' ? 'merah' : b.level === 'KUNING' ? 'amber' : 'hijau'}>{b.level}</Badge>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-snug text-neutral-300">{b.teks}</p>
+              <div className="mt-1.5">{wsDasarChip(b.dasar)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* ====== TUJUH PILAR — dilahirkan dengan darah (wallstreet-v2, hukum 32) ====== */}
+      {(d?.pilar?.length ?? 0) > 0 && (
+        <Kartu className="border-rose-500/40 bg-gradient-to-r from-rose-500/[0.06] to-transparent">
+          <JudulKecil warna="text-rose-300">tujuh pilar wallstreet — dilahirkan dengan darah: positioning · asimetri informasi · narasi · aliran modal · exit liquidity · jebakan perilaku · struktur biaya. Jangan bermoral — jujur pada bukti.</JudulKecil>
+          <div className="mt-3 space-y-2.5">
+            {d!.pilar.map((p) => (
+              <div key={p.kunci} className="rounded-lg border border-white/10 bg-black/30 p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[10px] text-neutral-500">P{p.nomor}</span>
+                  <span className="text-[13px] font-bold text-neutral-100">{p.nama}</span>
+                  <Badge tone={p.skor >= 75 ? 'merah' : p.skor >= 45 ? 'amber' : 'hijau'}>{p.label}</Badge>
+                  <span className={`ml-auto text-2xl font-black ${p.skor >= 75 ? 'text-rose-300' : p.skor >= 45 ? 'text-amber-300' : 'text-emerald-300'}`}>{p.skor}<span className="text-[11px] font-semibold text-neutral-500">/100</span></span>
+                </div>
+                <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${p.skor >= 75 ? 'bg-rose-500' : p.skor >= 45 ? 'bg-amber-400' : 'bg-emerald-500'}`} style={{ width: `${p.skor}%` }} /></div>
+                <p className="mt-2 text-[12px] leading-snug text-neutral-300">{p.vonis}</p>
+                <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+                  {p.komponen.map((c, i) => (
+                    <li key={i} className="flex items-start gap-1.5 text-[10.5px] leading-snug text-neutral-400">
+                      {wsDasarChip(c.dasar)}
+                      <span className="min-w-0"><span className="font-semibold text-neutral-300">{c.label}</span> = <span className="font-mono text-amber-200">{c.nilai}</span> · skor {c.skor} (bobot {c.bobotPct}%)</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
+
+      {/* ====== MESIN PEMBURU 5 TAHAP (wallstreet-v2, hukum 32) ====== */}
+      {(d?.mesin?.length ?? 0) > 0 && (
+        <Kartu className="border-amber-400/30">
+          <JudulKecil warna="text-amber-300">mesin pemburu — alur kerja Wall Street klasik: positioning dini → narasi dibentuk → ritel masuk → distribusi/exit → stuck/capitulation (mana yang sudah, sedang, menunggu — dijawab data, bukan doa)</JudulKecil>
+          <div className="mt-3 space-y-2">
+            {d!.mesin.map((m) => (
+              <div key={m.kunci} className={`rounded-lg border p-3 ${m.status === 'SUDAH' ? 'border-rose-400/40 bg-rose-500/[0.05]' : m.status === 'SEDANG' ? 'border-amber-400/40 bg-amber-500/[0.05]' : 'border-white/10 bg-black/20'}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone={m.status === 'SUDAH' ? 'merah' : m.status === 'SEDANG' ? 'amber' : 'netral'}>{m.status}</Badge>
+                  <span className="text-[13px] font-bold text-neutral-100">{m.nama}</span>
+                </div>
+                <div className="mt-1 text-[11px] text-amber-200/90">▸ {m.tanggal}</div>
+                <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+                  {m.bukti.map((b, i) => (
+                    <li key={i} className="flex items-start gap-1.5 text-[10.5px] leading-snug text-neutral-400">
+                      {wsDasarChip(b.dasar)}
+                      <span><span className="font-semibold text-neutral-300">{b.label}:</span> <span className="font-mono text-amber-200">{b.nilai}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
 
       {/* ====== OPERASI HARI INI + MENDATANG (wallstreet-ops-v1, hukum 31) ====== */}
       {ops && (() => {
