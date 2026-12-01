@@ -725,3 +725,26 @@
 [2026-12-01 07:05:50] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 32s)
 [2026-12-01 07:06:21] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
 [2026-12-01 07:06:55] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 33s)
+[2026-12-01 07:07:11] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 16s)
+[2026-12-01 07:07:12] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 1s)
+[2026-12-01 07:07:26] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 13s)
+[2026-12-01 07:07:57] pulse: harga=$0.002265 delta=0.0 chg24j=21.709999999999997% ekuitas=$682.79 pnl=-31.72% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:08:30] pulse: harga=$0.002267 delta=2e-06 chg24j=21.82% ekuitas=$682.18 pnl=-31.78% posisi=SHORT vonis=SELL 52% | tick +2e-06 vs posisi SHORT → tekanan/loss (gap 32s)
+[2026-12-01 07:09:01] pulse: harga=$0.002267 delta=0.0 chg24j=21.82% ekuitas=$682.18 pnl=-31.78% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:09:33] pulse: harga=$0.002267 delta=0.0 chg24j=21.490000000000002% ekuitas=$684.01 pnl=-31.6% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 32s)
+[2026-12-01 07:10:04] pulse: harga=$0.002267 delta=0.0 chg24j=21.490000000000002% ekuitas=$684.01 pnl=-31.6% posisi=SHORT vonis=SELL 52% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:10:36] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:11:08] pulse: harga=$0.002233 delta=-3.4e-05 chg24j=None% ekuitas=$687.05 pnl=-31.3% posisi=SHORT vonis=SELL 58% | tick -3.4e-05 vs posisi SHORT → untung-terukur (gap 63s)
+[2026-12-01 07:11:39] pulse: harga=$0.002233 delta=0.0 chg24j=None% ekuitas=$687.05 pnl=-31.3% posisi=SHORT vonis=SELL 58% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:12:10] pulse: harga=$0.002233 delta=0.0 chg24j=None% ekuitas=$687.05 pnl=-31.3% posisi=SHORT vonis=SELL 62% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:12:13] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:12:14] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:12:41] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:13:12] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
+[2026-12-01 07:13:43] pulse: harga=$0.002213 delta=-2e-05 chg24j=None% ekuitas=$693.19 pnl=-30.68% posisi=SHORT vonis=SELL 72% | tick -2e-05 vs posisi SHORT → untung-terukur (gap 93s)
+[2026-12-01 07:14:14] pulse: harga=$0.002213 delta=0.0 chg24j=None% ekuitas=$693.19 pnl=-30.68% posisi=SHORT vonis=SELL 72% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:14:45] pulse: harga=$0.002213 delta=0.0 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:15:16] pulse: harga=$0.002213 delta=0.0 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:15:48] pulse: harga=$0.002202 delta=-1.1e-05 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 72% | tick -1.1e-05 vs posisi SHORT → untung-terukur (gap 31s)
+[2026-12-01 07:16:19] pulse: harga=$0.002202 delta=0.0 chg24j=18.32% ekuitas=$696.72 pnl=-30.33% posisi=SHORT vonis=SELL 72% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
+[2026-12-01 07:16:50] pulse: harga=$0.002202 delta=0.0 chg24j=18.7% ekuitas=$694.47 pnl=-30.55% posisi=SHORT vonis=SELL 67% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
