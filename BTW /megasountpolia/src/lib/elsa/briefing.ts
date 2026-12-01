@@ -24,7 +24,7 @@ import { catatOtonomi } from './otonomi';
 const DIR_BRF = '/home/z/my-project/db/elsa/briefing';
 const FILE_TERKINI = `${DIR_BRF}/terkini.json`;
 const FILE_RIWAYAT = `${DIR_BRF}/riwayat.json`;
-const JEDA_MS = 20 * 60_000;
+const JEDA_MS = 5 * 60_000; // futaka-R10: briefing tiap 5 menit — 20 menit = menunggu, dan menunggu = membunuh
 const CAP_RIWAYAT = 60;
 
 export type BriefingBaris = { bagian: string; teks: string };

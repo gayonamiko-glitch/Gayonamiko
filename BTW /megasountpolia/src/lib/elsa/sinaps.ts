@@ -56,6 +56,7 @@ export type SinapsData = {
     organTotal: number; organHidup: number; organAktif: number;
     denyut24j: number; denyutTotal: number;
     harga: number | null; vonis: string; labelArah: string; keyakinan: number; guard: string;
+    rombak: string; // R10: vonis rombak — lapisan mati/IDLE tidak dilindungi umurnya
   };
 };
 
@@ -570,6 +571,16 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
   });
 
   const vonisV = str(p.vonis ? rec(p.vonis)?.vonis : arah);
+  // AUDIT ROMBAK (R10: arsitektur yang dilindungi umurnya adalah penjara yang
+  // indah) — lapisan tanpa denyut dinamai, dihukum, dan dijadwalkan dibungkam;
+  // permukaan wajib sederhana: satu arah, satu kepastian, satu SL/TP.
+  const organMatiNama = organ.filter((o) => o.status === 'MATI' || o.status === 'BLOKIR').map((o) => o.nama);
+  const organIdleN = organ.filter((o) => o.status === 'IDLE').length;
+  const vonisRombak = organMatiNama.length
+    ? `AUDIT ROMBAK: ${organMatiNama.length} lapisan tanpa denyut (${organMatiNama.slice(0, 4).join(', ')}${organMatiNama.length > 4 ? ', …' : ''})${organIdleN ? ` + ${organIdleN} IDLE` : ''} — VONIS: mati DIBUNGKAM di rombak berikutnya; TIDAK ADA bagian yang dilindungi umurnya. Permukaan wajib sederhana: satu arah, satu kepastian, satu SL/TP — lapisan hanya boleh hidup kalau ia pernah mengubah vonis`
+    : organIdleN > 0
+      ? `AUDIT ROMBAK: ${organIdleN} lapisan IDLE menunggu data — diawasi ketat tiap 30 detik; arsitektur yang dilindungi umurnya adalah penjara yang indah`
+      : 'AUDIT ROMBAK: semua lapisan berdenyut — audit tetap berjalan; rombak total WAJIB bila medan membuktikan arsitektur salah';
   const statistikUjung: SinapsData['statistik'] = {
     organTotal: organ.length,
     organHidup: organ.filter((o) => o.status !== 'MATI').length,
@@ -580,6 +591,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
     labelArah: str(pil?.labelArah) ?? '—',
     keyakinan: keyakinan ?? 0,
     guard: guard ?? '—',
+    rombak: vonisRombak,
   };
   return { organ, statistikUjung };
 }
