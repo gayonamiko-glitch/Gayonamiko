@@ -43,6 +43,10 @@ export type BandarRegister = {
   auditDana: { klaim: number; rVol24: number | null; rKedalaman: number | null; rOi: number | null; vonis: string; makna: string }[];
 };
 export type Kebusukan = { penyembelihan: { tanggal: string; longUsd: number; shortUsd: number; harga: number }[]; garisN: number; catatan: string[] };
+export type Pilar = { no: number; nama: string; status: string; skor: number | null; bukti: string[]; hol: string[] };
+export type FasaData = { kini: string; tahap: { nama: string; status: string; ket: string }[]; alasan: string };
+export type Peringatan = { flag: string; level: string; ket: string };
+export type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 export type WallStreetData = {
   koin: string; dihitungAt: string; hargaKini: number;
   frame: { jenis: string; ket: string; estBiayaHarianUsd: number | null; dasarBiaya: string };
@@ -51,6 +55,11 @@ export type WallStreetData = {
   neuron: NeuronBandar;
   bandar: BandarRegister;
   kebusukan: Kebusukan;
+  pilar: Pilar[];
+  fasa: FasaData;
+  peringatan: Peringatan[];
+  flow: string[];
+  timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
   garisManipulasi: GarisManipulasi[];
   kacamata: string[];
@@ -317,7 +326,131 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   };
   catatanJujur.push(...hakim.catatan.slice(0, 4));
 
-  // DAFTAR BANDAR + KEBUSUKAN
+  // ===== TUJUH PILAR (perintah pemilik 01-12-2026) — semua skor dari organ nyata =====
+  const tape = ((modal.tape ?? {}) as Lose);
+  const tapeBeli = angka(tape, 'beliUsd') ?? 0;
+  const tapeJual = angka(tape, 'jualUsd') ?? 0;
+  const whaleBeli = angka(tape, 'whaleBeliUsd') ?? 0;
+  const whaleJual = angka(tape, 'whaleJualUsd') ?? 0;
+  const akumulasiSkor = angka(modal, 'akumulasiSkor');
+  const akumulasiKlas = teks(modal, 'akumulasiKlasifikasi');
+  const mom24 = angka(metaHarga, 'perubahan24jPct');
+  const kedB = angka(pasar, 'kedalamanBid2pctUsd');
+  const kedA = angka(pasar, 'kedalamanAsk2pctUsd');
+  const sinyalRaw = Array.isArray(paus.sinyal) ? (paus.sinyal as { sumber: string; umurMenit: number | null; catatan: string }[]) : [];
+  const umurTercepat = sinyalRaw.map((s) => s.umurMenit).filter((x): x is number => x !== null).sort((a, b) => a - b)[0] ?? null;
+  const kerumunanJam = Array.isArray(kerumunan.jam) ? (kerumunan.jam as { t: number; akunRasio: number | null }[]) : [];
+  const akunRasioTrend = (() => { const v = kerumunanJam.map((x) => x.akunRasio).filter((x): x is number => x !== null); return v.length >= 2 ? v[v.length - 1] - v[0] : null; })();
+  const rendah30 = cs.length >= 30 ? Math.min(...cs.slice(-30).map((c) => c.l)) : null;
+  const cetakanAkum = cetakanRaw.filter((c) => c.sisi === 'TAKER_BELI').length;
+  const cetakanDist = cetakanRaw.filter((c) => c.sisi === 'TAKER_JUAL').length;
+
+  // PILAR 1 — POSITIONING ADVANTAGE: siapa yang sudah berdarah di bawah
+  let p1 = 0; const p1b: string[] = [];
+  if (netSpot !== null && netSpot > 0) { p1 += 30; p1b.push(`paus net spot +$${Math.round(netSpot).toLocaleString('id-ID')} — penimbunan hidup`); }
+  if (cetakanAkum >= 3) { p1 += 20; p1b.push(`${cetakanAkum}/${cetakanRaw.length} cetakan paus = AKUMULASI (beli taker)`); }
+  if (whaleKlas === 'MENGUMPULKAN') { p1 += 25; p1b.push('radar top-20: MENGUMPULKAN'); }
+  if (akumulasiSkor !== null) { p1 += Math.min(15, akumulasiSkor / 5); p1b.push(`akumulasi senyap organ modal: ${akumulasiKlas ?? '—'} (skor ${akumulasiSkor})`); }
+  if (rendah30 !== null && spot > 0 && spot / rendah30 <= 1.3) { p1 += 10; p1b.push(`harga hanya ${(spot / rendah30).toFixed(2)}× dari low 30 hari — posisi masih murah`); }
+  const pilar1: Pilar = { no: 1, nama: 'Positioning Advantage — siapa yang sudah masuk lebih dulu di harga rendah', status: p1 >= 55 ? 'TERBUKTI' : p1 >= 25 ? 'TERPANTAU' : 'BELUM_TERBACA', skor: Math.min(100, Math.round(p1)), bukti: p1b.length ? p1b : ['belum ada jejak penempatan di jendela radar'], hol: ['dark pool, block trade, dan options positioning TIDAK terbaca dari organ ini — ditandai, tidak diarikan'] };
+
+  // PILAR 2 — INFORMATION ASYMMETRY: siapa lihat data lebih cepat & lengkap
+  const totTape = tapeBeli + tapeJual;
+  const whaleShare = totTape > 0 ? (whaleBeli + whaleJual) / totTape : null;
+  let p2 = 0; const p2b: string[] = [];
+  if (whaleShare !== null && totTape > 0) { p2 += Math.round(whaleShare * 60); p2b.push(`paus menguasai ${(whaleShare * 100).toFixed(0)}% taker flow di jendela tape (${(totTape / 1e6).toFixed(1)} jt$) — sisanya kerumunan`); }
+  if (umurTercepat !== null) { p2b.push(`organ tercepat kita: ${umurTercepat} mnt umur data (${sinyalRaw.length} sumber) — gap informasi ${umurTercepat <= 5 ? 'kecil untuk kita, besar untuk yang lambat' : 'masih lebar'}`); }
+  if (fundSek !== null && Math.abs(fundSek) > 0.003) { p2 += 15; p2b.push(`funding ekstrem ${(fundSek * 100).toFixed(3)}% — tekanan yang kerumunan jarang sadari`); }
+  if (basisPct !== null && Math.abs(basisPct) > 0.3) { p2 += 10; p2b.push(`basis ${basisPct.toFixed(2)}% — premium/diskon tersembunyi di antara venue`); }
+  if (korbanBerikut.length) { p2 += 10; p2b.push('peta pool likuidasi leverage terbaca — kita tahu di mana mayat berjatuhan, kerumunan tidak'); }
+  const pilar2: Pilar = { no: 2, nama: 'Information Asymmetry — senjata paling sunyi', status: p2 >= 50 ? 'ASIMETRI_TINGGI' : p2 >= 25 ? 'ASIMETRI_SEDANG' : 'ASIMETRI_RENDAH', skor: Math.min(100, p2), bukti: p2b.length ? p2b : ['tape & sinyal belum cukup untuk menimbang asimetri'], hol: ['news flow, insider, regulatory filing tidak terbaca langsung — hanya proxy modal; order flow toxicity dihitung dari share paus, bukan VPIN penuh'] };
+
+  // PILAR 3 — NARRATIVE ENGINEERING: narasi muncul SETELAH smart money selesai
+  const timeline: TimelineNarasi[] = [];
+  for (const g of garis) if (g.jenis !== 'DISTRIBUSI') timeline.push({ waktu: g.tanggal, jenis: 'HARGA', ket: `${g.jenis} ${g.perubahanPct}% (vol ${g.volZ}σ) — harga bergerak dulu` });
+  const riwayatOrang = Array.isArray(orang.riwayat) ? (orang.riwayat as { at: number; long: number; short: number }[]) : [];
+  for (let i = 1; i < riwayatOrang.length; i++) {
+    const a = riwayatOrang[i - 1], b = riwayatOrang[i];
+    if (a.long > 0) { const d = ((b.long - a.long) / a.long) * 100; if (Math.abs(d) >= 8) timeline.push({ waktu: new Date(b.at).toISOString().slice(0, 10), jenis: 'KERUMUNAN', ket: `akun long ${d > 0 ? '+' : ''}${d.toFixed(0)}% — kerumunan ${d > 0 ? 'didatangkan' : 'kabur'} setelah harga sudah ${d > 0 ? 'bergerak' : 'jatuh'}` }); }
+  }
+  if (kerumunanJam.length >= 2 && akunRasioTrend !== null && Math.abs(akunRasioTrend) >= 0.08) timeline.push({ waktu: new Date().toISOString().slice(0, 10), jenis: 'KERUMUNAN', ket: `rasio akun long bergeser ${akunRasioTrend > 0 ? '+' : ''}${akunRasioTrend.toFixed(2)}× dalam jendela radar — giringan hidup` });
+  timeline.sort((x, y) => x.waktu.localeCompare(y.waktu));
+  const hargaPertama = timeline.find((t) => t.jenis === 'HARGA');
+  const kerumunanPertama = timeline.find((t) => t.jenis === 'KERUMUNAN');
+  const lagNarasi = hargaPertama && kerumunanPertama ? Math.max(0, Math.round((new Date(kerumunanPertama.waktu).getTime() - new Date(hargaPertama.waktu).getTime()) / 86400000)) : null;
+  const pilar3: Pilar = { no: 3, nama: 'Narrative Engineering — narasi selalu telat dari modal', status: lagNarasi === null ? 'MENUNGGU_JEJAK' : lagNarasi >= 1 ? 'TERBUKTI' : 'TERPANTAU', skor: lagNarasi, bukti: lagNarasi === null ? ['riwayat akun belum cukup panjang untuk mengukur jeda narasi'] : [`harga bergerak ${hargaPertama?.waktu} — kerumunan baru tiba ${kerumunanPertama?.waktu} (jeda ${lagNarasi} hari): narasi datang SETELAH pintu sudah terbentang`, ...timeline.slice(-3).map((t) => `${t.waktu} ${t.jenis}: ${t.ket}`)], hol: ['influencer/media/KOL tidak terbaca langsung — timeline ini dari LEDGER (akun & candle), bukan Telegram; koran tidak diarikan'] };
+
+  // PILAR 4 — CAPITAL FLOW MAPPING: jejak darah yang tidak bisa dibohongi
+  const smartNet = (netSpot ?? 0) + (whaleBeli - whaleJual);
+  const crowdNet = (tapeBeli - tapeJual) - (whaleBeli - whaleJual);
+  const fundTransfer = fundSek !== null && oiSek !== null ? Math.abs(fundSek) * oiSek * 3 : null;
+  const flow: string[] = [
+    `SMART MONEY: net $${Math.round(smartNet).toLocaleString('id-ID')} (spot paus ${netSpot === null ? '—' : `${netSpot >= 0 ? '+' : ''}$${Math.round(netSpot).toLocaleString('id-ID')}`} + tape paus ${whaleBeli - whaleJual >= 0 ? '+' : ''}$${Math.round(whaleBeli - whaleJual).toLocaleString('id-ID')})`,
+    `KERUMUNAN: net $${Math.round(crowdNet).toLocaleString('id-ID')} (taker total ${tapeBeli - tapeJual >= 0 ? '+' : ''}$${Math.round(tapeBeli - tapeJual).toLocaleString('id-ID')} dikurangi bagian paus) — ${crowdNet * smartNet < 0 ? 'BERLAWANAN arah: satu sisi membeli kepanikan sisi lain' : 'sekoneer arah (meja belum berbalik)'}`,
+    `venue: spot ${vol24jSpot === null ? '—' : `$${(vol24jSpot / 1e6).toFixed(1)} jt`}/hari vs futures ${vol24jFut === null ? '—' : `$${(vol24jFut / 1e6).toFixed(1)} jt`}/hari — ${vol24jFut !== null && vol24jSpot !== null ? `perp ${(vol24jFut / Math.max(vol24jSpot, 1)).toFixed(1)}× spot: panggung utama manipulasi ada di futures` : '—'}`,
+    `sewa berjalan: ${fundTransfer === null ? '—' : `$${Math.round(fundTransfer).toLocaleString('id-ID')}/hari`} dipindahkan antar sisi via funding (OI ${oiSek === null ? '—' : `$${(oiSek / 1e6).toFixed(1)} jt`} × rate × 3)`,
+    niatJamRaw.length ? `niat bandar 6 jam terakhir: ${niatJamRaw.slice(-6).map((x) => `${x.jam} ${x.niat}`).join(' · ')}` : 'niat per jam: menunggu organ',
+  ];
+
+  // PILAR 5 — EXIT LIQUIDITY DETECTION: harga indah, pintu sudah menganga
+  let p5 = 20; const p5b: string[] = [];
+  if (akunRasio !== null) { if (akunRasio > 1.3) { p5 += 30; p5b.push(`rasio akun long ${akunRasio.toFixed(2)}× — kerumunan EUPHORIA, makanan markdown siap`); } else if (akunRasio > 1.15) { p5 += 20; p5b.push(`kerumunan condong long ${akunRasio.toFixed(2)}×`); } else if (akunRasio < 0.85) { p5 += 15; p5b.push(`kerumunan condong short ${akunRasio.toFixed(2)}× — umpan exit ada di atas`); } else p5b.push(`kerumunan seimbang ${akunRasio.toFixed(2)}×`); }
+  if (fundSek !== null && fundSek > 0.0003) { p5 += 10; p5b.push('funding positif — long membayar sewa untuk menahan pintu yang akan disapu'); }
+  if (poolLong) { p5 += Math.abs(poolLong.jarakPct) < 2 ? 30 : Math.abs(poolLong.jarakPct) < 5 ? 20 : 8; p5b.push(`pool long $${Math.round(poolLong.usd).toLocaleString('id-ID')} hanya ${Math.abs(poolLong.jarakPct).toFixed(1)}% di bawah — mayat sudah dipesan tempatnya`); }
+  const distBaru = garis.some((g) => g.jenis === 'DISTRIBUSI' && hariIni - new Date(g.tanggal).getTime() < 7 * 86400000);
+  if (distBaru) { p5 += 15; p5b.push('hari DISTRIBUSI ≤7 hari — volume besar, harga diam: tukar tangan sedang jalan'); }
+  if (whaleJual > whaleBeli * 1.2 && totTape > 0) { p5 += 10; p5b.push(`tape paus: jual $${Math.round(whaleJual).toLocaleString('id-ID')} > beli $${Math.round(whaleBeli).toLocaleString('id-ID')} — melepas pelan-pelan`); }
+  if (netSpot !== null && netSpot > 0) { p5 -= 10; p5b.push('tapi paus masih menimbun spot — pintu belum dibuka penuh'); }
+  p5 = Math.max(0, Math.min(100, p5));
+  const pilar5: Pilar = { no: 5, nama: 'Exit Liquidity Detection — kapan institusi melepas', status: p5 >= 70 ? 'BAHAYA' : p5 >= 45 ? 'WASPADA' : 'TERPANTAU', skor: p5, bukti: p5b.length ? p5b : ['sinyal distribusi belum terbaca'], hol: ['spoofing (dinding yang muncul-hilang) butuh snapshot orderbook historis — organ hanya menyimpan potret kini; divergence dihitung dari candle+tape, bukan footprint penuh'] };
+
+  // PILAR 6 — BEHAVIORAL TRAP: FOMO & overconfidence sebagai bahan bakar
+  let p6 = 0; const p6b: string[] = [];
+  if (akunRasio !== null) { p6 += Math.min(30, Math.round(Math.abs(akunRasio - 1) * 50)); p6b.push(`deviasi kerumunan dari seimbang: ${(Math.abs(akunRasio - 1) * 100).toFixed(0)}% — ${Math.abs(akunRasio - 1) > 0.3 ? 'posisi ekstrem, bahan bakar melimpah' : 'masih separuh sadar'}`); }
+  if (fundSek !== null && Math.abs(fundSek) > 0.003) { p6 += 20; p6b.push(`funding ${(fundSek * 100).toFixed(3)}% — ${fundSek > 0 ? 'FOMO long membayar demi mimpi' : 'ketakutan short membayar demi mimpi'}`); }
+  if (pumpBaru) { p6 += 25; p6b.push('pump ≤5 hari — momen FOMO klasik: kerumunan mengejar kereta yang sudah lewat'); }
+  if (mom24 !== null && mom24 > 8) { p6 += 15; p6b.push(`24 jam +${mom24.toFixed(1)}% — momentum yang digiring di berita tidak resmi`); }
+  if (dumpBaru) p6b.push('dump ≤5 hari — sisi takut sedang dibayar juga: dua arah emosi, dua arah bahan bakar');
+  const pilar6: Pilar = { no: 6, nama: 'Behavioral Trap — perilaku manusia, bahan bakar paling murah', status: p6 >= 55 ? 'TERNYALA' : p6 >= 30 ? 'SEDIH' : 'TENANG', skor: Math.min(100, p6), bukti: p6b.length ? p6b : ['emosi kerumunan belum terbaca di jendela ini'], hol: ['social volume spike (X/Reddit/Telegram) tidak terbaca dari organ ini — perilaku ditimbang dari posisi & sewa, bukan dari retweet'] };
+
+  // PILAR 7 — COST STRUCTURE: mengapa kue selalu menyusut
+  const kedAvg = kedB !== null && kedA !== null ? (kedB + kedA) / 2 : null;
+  const impact = vol24jFut !== null && kedAvg !== null && kedAvg > 0 ? Math.min(10, vol24jFut / kedAvg) : null;
+  const feeCost = estBiaya ?? 0;
+  const spreadCost = basisPct !== null && vol24jFut !== null ? Math.round((Math.abs(basisPct) / 100) * vol24jFut * 0.5) : 0;
+  const slipCost = vol24jFut !== null && impact !== null ? Math.round(vol24jFut * impact * 0.0001) : 0;
+  const totalBiayaHarian = feeCost + (fundTransfer ?? 0) + spreadCost + slipCost;
+  const pilar7: Pilar = { no: 7, nama: 'Cost Structure — mesin penyusut kue negative-sum', status: totalBiayaHarian > 0 ? 'HIDUP' : 'MENUNGGU', skor: totalBiayaHarian || null, bukti: [
+    `fee taker est. $${feeCost.toLocaleString('id-ID')}/hari (${TAKER_BPS} bps × vol futures)`,
+    `sewa funding $${fundTransfer === null ? '—' : Math.round(fundTransfer).toLocaleString('id-ID')}/hari — berpindah antar sisi, tapi selalu dibayar oleh sisi yang lebih banyak`,
+    `spread (basis) est. $${spreadCost.toLocaleString('id-ID')}/hari · slippage est. $${slipCost.toLocaleString('id-ID')}/hari (impact ${impact === null ? '—' : impact.toFixed(2)}× kedalaman 2%)`,
+    `TOTAL est. $${Math.round(totalBiayaHarian).toLocaleString('id-ID')}/hari lenyap dari meja — sebelum siapa pun menang, sistem sudah memunguti`,
+  ], hol: ['opportunity cost (yield yang hilang karena uang tertahan) tidak terukur dari organ ini — ditandai, bukan diarikan; semua est memakai asumsi terbuka'] };
+
+  const pilar: Pilar[] = [pilar1, pilar2, pilar3, pilar5, pilar6, pilar7];
+  pilar.splice(3, 0, { ...pilar2, no: 4, nama: 'Capital Flow Mapping — aliran modal smart vs ritel', status: 'HIDUP', skor: null, bukti: flow, hol: ['volume profile by entity hanya tersedia sebagai share paus di tape — breakdown per entitas penuh tidak diumumkan venue'] });
+
+  // ===== MESIN FASA — deteksi dini → narasi → inflow → distribusi → capitulasi =====
+  const fasaTahap: FasaData['tahap'] = [
+    { nama: '1. POSITIONING DINI', status: pilar1.status === 'TERBUKTI' ? 'BERLANGSUNG' : pilar1.status === 'TERPANTAU' ? 'SAMAR' : 'MENUNGGU', ket: pilar1.bukti[0] ?? '' },
+    { nama: '2. NARASI DIBENTUK', status: pumpBaru || (akunRasioTrend !== null && akunRasioTrend > 0.08) ? 'BERLANGSUNG' : 'MENUNGGU', ket: pumpBaru ? 'pump ≤5 hari — cerita sedang dijual setelah fakta' : 'belum ada lonjakan giringan di ledger' },
+    { nama: '3. INFLOW RITEL', status: akunRasio !== null && akunRasio > 1.15 && (dOi === null || dOi > 0) ? 'BERLANGSUNG' : 'MENUNGGU', ket: akunRasio !== null ? `akun long ${akunRasio.toFixed(2)}× · ΔOI ${dOi === null ? '—' : `${dOi >= 0 ? '+' : ''}$${Math.round(dOi).toLocaleString('id-ID')}`}` : 'kerumunan belum terbaca' },
+    { nama: '4. DISTRIBUSI / EXIT', status: distBaru || whaleKlas === 'JEBAKAN' || (whaleJual > whaleBeli * 1.2 && totTape > 0) ? 'BERLANGSUNG' : 'MENUNGGU', ket: distBaru ? 'hari distribusi terdeteksi' : whaleKlas === 'JEBAKAN' ? 'radar menandai JEBAKAN' : 'pintu belum diadukan terbuka' },
+    { nama: '5. STUCK / CAPITULASI', status: dumpBaru ? 'TERLEWATI' : liqLongUsd !== null && liqLongUsd > 5000 ? 'BERLANGSUNG' : 'MENUNGGU', ket: dumpBaru ? 'dump ≤5 hari — yang terlambat sudah dibayar dengan harga' : 'belum ada penyembelihan besar di jendela' },
+  ];
+  const idxKini = fasaTahap.map((t) => t.status === 'BERLANGSUNG' || t.status === 'TERLEWATI').lastIndexOf(true);
+  const fasa: FasaData = { kini: idxKini >= 0 ? fasaTahap[idxKini].nama : '1. POSITIONING DINI', tahap: fasaTahap, alasan: idxKini >= 0 ? `${fasaTahap[idxKini].ket} — mesin fasa menunjuk tahap ini sebagai yang paling hidup di bukti kini` : 'semua tahap menunggu bukti lebih kuat' };
+
+  // ===== WARNING FLAGS =====
+  const peringatan: Peringatan[] = [];
+  if (pumpBaru && p6 >= 50) peringatan.push({ flag: 'RISIKO PUMP-AND-DUMP', level: 'MERAH', ket: `pump ≤5 hari + behavioral ${p6} — pola 11-22→11-26 (pump +23.8% lalu dump −97%) adalah preseden nyata koin ini` });
+  if (fasa.kini.startsWith('4.')) peringatan.push({ flag: 'FASE DISTRIBUSI', level: 'MERAH', ket: fasa.alasan });
+  if (akunRasio !== null && akunRasio > 1.3) peringatan.push({ flag: 'EUPHORIA RITEL EKSTREM', level: 'AMBER', ket: `akun long ${akunRasio.toFixed(2)}× — bahan bakar markdown paling murah sudah penuh` });
+  if (n.vonis === 'MARKUP_SAPU_SHORT') peringatan.push({ flag: 'SAPU SHORT (SQUEEZE)', level: 'AMBER', ket: `neuron ${n.keyakinan}% — kerumunan short adalah bahan bakar naik tanpa henti` });
+  if (poolLong && Math.abs(poolLong.jarakPct) < 3) peringatan.push({ flag: 'PENYEMBELIHAN MENDEKAT', level: 'MERAH', ket: `pool long $${Math.round(poolLong.usd).toLocaleString('id-ID')} hanya ${Math.abs(poolLong.jarakPct).toFixed(1)}% di bawah harga` });
+  if (!peringatan.length) peringatan.push({ flag: 'TIDAK ADA', level: 'HIJAU', ket: 'belum ada pola berbahaya di ambang — bukan berarti aman, hanya belum nyala' });
+
+
   const bandar: BandarRegister = {
     cetakan: cetakanRaw.slice(-8).reverse().map((c) => ({ waktu: c.waktu ?? new Date(c.t).toISOString().slice(0, 16).replace('T', ' '), venue: c.venue, sisi: c.sisi, usd: c.usd, harga: c.harga, niat: c.niat ?? '—', dasarNiat: c.dasarNiat ?? '' })),
     niatJam: niatJamRaw.slice(-6).reverse().map((x) => ({ jam: x.jam, niat: x.niat, dOiUsd: typeof x.dOiUsd === 'number' ? x.dOiUsd : null, ket: x.ket ?? '' })),
@@ -364,7 +497,7 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   const data: WallStreetData = {
     koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spot || 0,
     frame, aktor: { smart: { label: 'SMART MONEY (yang punya posisi dulu & data lebih dalam)', bukti: smartBukti.length ? smartBukti : ['tidak terbaca di jendela ini'] }, dumb: { label: 'DUMB MONEY (kerumunan yang datang belakangan)', bukti: dumbBukti.length ? dumbBukti : ['tidak terbaca di jendela ini'] } },
-    skema, neuron, bandar, kebusukan,
+    skema, neuron, bandar, kebusukan, pilar, fasa, peringatan, flow, timeline,
     narasi: { terbacaLangsung: false, catatanMentalist: [
       `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan`,
       `rasio akun long ${akunRasio ?? rasioLong ?? '—'} = hasil akhir promosi: berapa banyak yang percaya`,

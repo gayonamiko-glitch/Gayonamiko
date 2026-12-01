@@ -16,6 +16,10 @@ type Bandar = {
   auditDana: { klaim: number; rVol24: number | null; rKedalaman: number | null; rOi: number | null; vonis: string; makna: string }[];
 };
 type Kebusukan = { penyembelihan: { tanggal: string; longUsd: number; shortUsd: number; harga: number }[]; garisN: number; catatan: string[] };
+type Pilar = { no: number; nama: string; status: string; skor: number | null; bukti: string[]; hol: string[] };
+type Fasa = { kini: string; tahap: { nama: string; status: string; ket: string }[]; alasan: string };
+type Peringatan = { flag: string; level: string; ket: string };
+type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 type WallStreet = {
   koin: string; dihitungAt: string; hargaKini: number;
   frame: { jenis: string; ket: string; estBiayaHarianUsd: number | null; dasarBiaya: string };
@@ -24,6 +28,11 @@ type WallStreet = {
   neuron: Neuron;
   bandar: Bandar;
   kebusukan: Kebusukan;
+  pilar: Pilar[];
+  fasa: Fasa;
+  peringatan: Peringatan[];
+  flow: string[];
+  timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
   garisManipulasi: Garis[];
   kacamata: string[];
@@ -68,6 +77,53 @@ export default function TabWallstreet() {
         <ul className="mt-2 space-y-0.5 text-xs text-neutral-300">{nr.jejak.length ? nr.jejak.map((j, i) => <li key={i}>{j}</li>) : <li className="text-neutral-500">belum ada fitur di ambang — bandar diam, neuron diam jujur</li>}</ul>
         <div className="mt-2 rounded border border-fuchsia-500/20 bg-black/30 p-2 text-xs text-neutral-400">
           <b className="text-fuchsia-200">Belajar dari hasil:</b> hit-rate {nr.hitRate} · {nr.prediksiTercatat} prediksi tercatat · {nr.hasilDinilai} sudah dihakimi (ambang ±2% / 45 mnt) — bobot fitur naik-turun dari nyawa pasar sendiri
+        </div>
+      </div>
+
+      {/* WARNING FLAGS */}
+      <div className="flex flex-wrap gap-2">
+        {d.peringatan.map((w, i) => (
+          <div key={i} className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-bold ${w.level === 'MERAH' ? 'border-red-500/60 bg-red-500/15 text-red-300 animate-pulse' : w.level === 'AMBER' ? 'border-amber-500/50 bg-amber-500/10 text-amber-300' : 'border-emerald-500/30 bg-emerald-500/5 text-emerald-300'}`}>
+            {w.level === 'MERAH' ? '◆' : w.level === 'AMBER' ? '◇' : '✓'} {w.flag}
+            <span className="font-normal text-neutral-400">— {w.ket.slice(0, 90)}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* MESIN FASA — alur mesin pemburu */}
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">Mesin Fasa — dari deteksi dini sampai capitulasi</div>
+          <div className="text-xs font-bold text-red-300">FASE KINI: {d.fasa.kini}</div>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {d.fasa.tahap.map((t, i) => (
+            <div key={i} className={`rounded border px-2 py-1 text-[11px] font-bold ${t.status === 'BERLANGSUNG' ? 'border-red-500/60 bg-red-500/15 text-red-300' : t.status === 'TERLEWATI' ? 'border-neutral-500/40 bg-neutral-500/10 text-neutral-400 line-through' : t.status === 'SAMAR' ? 'border-amber-500/40 bg-amber-500/10 text-amber-300/80' : 'border-white/10 bg-black/20 text-neutral-500'}`} title={t.ket}>
+              {t.nama} · {t.status}
+            </div>
+          ))}
+        </div>
+        <div className="mt-1 text-xs text-neutral-500">{d.fasa.alasan}</div>
+      </div>
+
+      {/* TUJUH PILAR */}
+      <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
+        <div className="text-xs font-bold uppercase tracking-wider text-neutral-300">Tujuh Pilar — tak boleh longgar, semua berskor dari organ nyata</div>
+        <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+          {d.pilar.map((p) => (
+            <div key={p.no} className="rounded-md border border-white/10 bg-black/30 p-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <div className="text-xs font-bold text-neutral-200">P{p.no} · {p.nama}</div>
+                <span className="text-[10px] font-bold text-amber-300">{p.status}</span>
+              </div>
+              {p.skor !== null && (
+                <div className="mt-1 h-1.5 w-full rounded bg-white/5"><div className="h-1.5 rounded bg-gradient-to-r from-red-600 to-amber-400" style={{ width: `${Math.min(100, Math.max(2, typeof p.skor === 'number' && p.skor <= 100 ? p.skor : Math.min(100, p.skor)))}%` }} /></div>
+              )}
+              {p.skor !== null && <div className="mt-0.5 text-right text-[10px] text-neutral-500">skor {p.skor}{p.no === 3 ? ' (hari jeda narasi vs harga)' : p.no === 7 ? ' ($/hari)' : '/100'}</div>}
+              <ul className="mt-1 space-y-0.5 text-xs text-neutral-400">{p.bukti.map((b, i) => <li key={i}>· {b}</li>)}</ul>
+              <ul className="mt-1 space-y-0.5 text-[10px] italic text-neutral-600">{p.hol.map((h, i) => <li key={i}>batas: {h}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </div>
 
