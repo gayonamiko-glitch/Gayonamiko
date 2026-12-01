@@ -1,13 +1,13 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-01T17:09:14.186Z",
+ "at": "2026-12-01T17:14:14.388Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 4421,
-  "at": "2026-12-01T17:09:00+00:00",
+  "denyutKe": 4426,
+  "at": "2026-12-01T17:14:00+00:00",
   "umurDetik": 14
  },
  "organ": [

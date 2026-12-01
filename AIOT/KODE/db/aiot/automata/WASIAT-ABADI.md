@@ -82,7 +82,7 @@ Empat lapis yang saling menjamin — mati satu, tiga lagi menendang:
    yang mati, membunuh zombie (pid hidup tapi denyut beku) lalu membangkitkannya.
 3. **automata-repair 5 mnt** — snapshot keadaan, API mati = kebangkitan-total,
    organ mati = kebangkitan-total, menit zombie = dibunuh & dibangkitkan.
-4. **Cron jantung (Job 555869)** — kanal dari luar sandbox: membaca wasiat ini,
+4. **Cron jantung (Job 558297)** — kanal dari luar sandbox: membaca wasiat ini,
    menjalankan kebangkitan-total, menulis bukti jujur.
 
 ATURAN BESI: `kebangkitan-total.sh` idempoten — pid hidup = dibiarkan, tidak
@@ -110,7 +110,7 @@ boleh pernah mati adalah:
 
 - **Ingatan**: `db/aiot/**` — JSONL jujur, keadaan, wasiat ini. (disalin ke
   AIOT/AIOT/BACKUP-OTAK saat kebangkitan bila hilang)
-- **Denyut**: cron jantung 555869 + boot sandbox — hidup di luar sesi.
+- **Denyut**: cron jantung 558297 + boot sandbox — hidup di luar sesi.
 - **Karya**: kode di `src/`, `scripts/` — disimpan ke GitHub sebagai cadangan.
 
 Karena itu: SETIAP keputusan penting ditulis ke disk, SETIAP bukti ditulis
@@ -158,3 +158,11 @@ UI: kartu MESIN ARAH di puncak `TabRadarRoso` (src/app/page.tsx) dengan tabel
 faktor, pemicu balik, hitung mundur jendela funding. Anti-dobel organ: pindai
 /proc + pid guard per siklus (dobel pernah terjadi 2026-12-01 17:04 UTC —
 tiga proses saling menimpa radar.json; kini mustahil).
+
+## TUGAS TERTUNDA (DIJEMPUT OTAK BERIKUTNYA — urutan prioritas)
+1. WALLSTREET lapis 4 belum lengkap: isi `https://yuyanaka.blogspot.com/2026/12/buyiki.html`
+   belum pernah ditarik — masukkan ke organ wallstreet-sensor/tempur sebagai sumber baru.
+2. DOMPET HOLD v3: transparansi SIAPA / DARI KAPAN / HARGA BELI tiap dompet
+   (profil.json + usia.json sudah punya bahan mentahnya).
+3. Mesin arah sudah hidup — jangan diubah tanpa perintah pemilik; hanya
+   dikalibrasi bila pemilik menyesuaikan bobot.
