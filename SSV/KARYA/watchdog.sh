@@ -4,10 +4,16 @@
 LOG=/home/z/my-project/megasountpolia/watchdog.log
 M=/home/z/my-project/megasountpolia
 C=$(curl -s -m 8 -o /dev/null -w '%{http_code}' http://localhost:3000/api/elsa)
+B=$(curl -s -m 8 http://localhost:3000/api/elsa | head -c 200)
 if [ "$C" = "200" ]; then
   echo "$(date '+%F %T') HIDUP (elsa=200)" >> "$LOG"
   exit 0
 fi
+case "$B" in
+  *bybit*)
+    echo "$(date '+%F %T') HIDUP-DEGRADED (elsa=$C, sumber Bybit sempit — otak tetap hidup, jangan restart)" >> "$LOG"
+    exit 5 ;;
+esac
 echo "$(date '+%F %T') MATI (elsa=$C) — menyalakan ulang" >> "$LOG"
 cd "$M" || exit 20
 [ "$(ls node_modules 2>/dev/null | wc -l)" -lt 5 ] && bun install >> "$LOG" 2>&1
