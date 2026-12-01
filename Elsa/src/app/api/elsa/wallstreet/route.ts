@@ -262,13 +262,14 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
           const alamat = '0x' + (l.topics[idx]?.slice(26) ?? '');
           const token = Number(BigInt(l.data || '0x0') / 10n ** 15n) / 1000; // 18 desimal
           if (!alamat || alamat === '0x' || !(token > 0)) continue;
-          const tMentah = l.blockTimestampMs
-            ? parseInt(l.blockTimestampMs, 10)
-            : l.blockTimestamp
-              ? parseInt(l.blockTimestamp, 16) * 1000
-              : NaN;
-          // normalisasi: beberapa rpc kirim detik meski namanya Ms
-          const t = tMentah > 1e12 ? tMentah : tMentah > 1e9 ? tMentah * 1000 : NaN;
+          // publicnode kirim blockTimestamp(ms) dalam HEX — parse hex, lalu
+          // normalisasi detik↔ms; tanpa waktu = jujur masuk nTanpaWaktu
+          const ambilT = (v: string | undefined): number => {
+            if (!v) return NaN;
+            const n = v.startsWith('0x') ? parseInt(v, 16) : parseInt(v, 10);
+            return n > 1e12 ? n : n > 1e9 ? n * 1000 : NaN;
+          };
+          const t = ambilT(l.blockTimestampMs) || ambilT(l.blockTimestamp && l.blockTimestamp.startsWith('0x') ? l.blockTimestamp : undefined);
           kejadian.push({ t, alamat, arah, token, label: labelMap.get(alamat.toLowerCase()) ?? '' });
         }
       };

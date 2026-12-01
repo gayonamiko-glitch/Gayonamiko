@@ -15,6 +15,7 @@ import type { PradugaData } from '@/lib/elsa/praduga';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
+import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import { Gerbang } from '@/components/elsa/gerbang';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
