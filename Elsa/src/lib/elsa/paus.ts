@@ -44,6 +44,9 @@
 import fs from 'fs';
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
 import { denyutPredator, type PredatorData } from './paus-predator';
+// LAPISAN PASAR CADANGAN (v1): Bybit menolak (403) ≠ radar buta — tape segar
+// dari BingX/MEXC, orderbook Gate, ticker Bitget/BingX. Jejak paus terus dibaca.
+import { perpTradesCadangan, spotTradesCadangan, spotOrderbookCadangan, perpOrderbookCadangan } from './pasar-cadangan';
 
 export type { PausJiwa } from './paus-jiwa';
 export type { PredatorData } from './paus-predator';
@@ -162,9 +165,23 @@ async function getJson(url: string): Promise<unknown> {
 }
 type TradeB = { price: number; size: number; side: 'Buy' | 'Sell'; time: number; src?: string };
 async function bybitTrades(category: 'spot' | 'linear'): Promise<TradeB[]> {
-  const j = (await getJson(`${BYBIT}/recent-trade?category=${category}&symbol=${SIMBOL}&limit=1000`)) as { retCode: number; result?: { list?: { price: string; size: string; side: string; time: string }[] } };
-  if (j.retCode !== 0 || !j.result?.list) return [];
-  return j.result.list.map((t) => ({ price: Number(t.price), size: Number(t.size), side: t.side as 'Buy' | 'Sell', time: Number(t.time), src: category === 'spot' ? 'bybit-spot' : 'bybit-linear' }));
+  try {
+    const j = (await getJson(`${BYBIT}/recent-trade?category=${category}&symbol=${SIMBOL}&limit=1000`)) as { retCode: number; result?: { list?: { price: string; size: string; side: string; time: string }[] } };
+    if (j.retCode !== 0 || !j.result?.list) return [];
+    return j.result.list.map((t) => ({ price: Number(t.price), size: Number(t.size), side: t.side as 'Buy' | 'Sell', time: Number(t.time), src: category === 'spot' ? 'bybit-spot' : 'bybit-linear' }));
+  } catch {
+    // LAPISAN PASAR CADANGAN — tape segar dari venue lain (taker = FAKTA yang sama)
+    try {
+      if (category === 'linear') {
+        const cad = await perpTradesCadangan(1000);
+        return cad.map((t) => ({ price: t.price, size: t.size, side: t.side, time: t.at, src: 'bingx-perp' }));
+      }
+      const cad = await spotTradesCadangan(1000);
+      return cad.map((t) => ({ price: t.price, size: t.size, side: t.side, time: t.at, src: t.src ?? 'mexc-spot' }));
+    } catch {
+      return [];
+    }
+  }
 }
 async function gateSpotTrades(): Promise<TradeB[]> {
   // Gate spot: side = sisi TAKER (dokumen v4) — memperkaya jendela cetakan spot
@@ -173,18 +190,28 @@ async function gateSpotTrades(): Promise<TradeB[]> {
 }
 type BukuB = { bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number };
 async function bybitOrderbook(category: 'spot' | 'linear'): Promise<BukuB> {
-  const atMs = Date.now();
-  const j = (await getJson(`${BYBIT}/orderbook?category=${category}&symbol=${SIMBOL}&limit=200`)) as { retCode: number; result?: { b: string[][]; a: string[][] } };
-  const bids = (j.result?.b ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
-  const asks = (j.result?.a ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
-  if (!bids.length || !asks.length) return { bid: 0, ask: 0, bidLv: [], askLv: [], atMs };
-  const mid = (bids[0][0] + asks[0][0]) / 2;
-  const lv = (rows: [number, number][]) => rows.map(([p, q]) => ({ p, usd: p * q }));
-  return {
-    bid: bids.filter(([p]) => p >= mid * 0.98).reduce((s, [p, q]) => s + p * q, 0),
-    ask: asks.filter(([p]) => p <= mid * 1.02).reduce((s, [p, q]) => s + p * q, 0),
-    bidLv: lv(bids), askLv: lv(asks), atMs,
-  };
+  try {
+    const atMs = Date.now();
+    const j = (await getJson(`${BYBIT}/orderbook?category=${category}&symbol=${SIMBOL}&limit=200`)) as { retCode: number; result?: { b: string[][]; a: string[][] } };
+    const bids = (j.result?.b ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
+    const asks = (j.result?.a ?? []).map(([p, s]) => [Number(p), Number(s)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
+    if (!bids.length || !asks.length) return { bid: 0, ask: 0, bidLv: [], askLv: [], atMs };
+    const mid = (bids[0][0] + asks[0][0]) / 2;
+    const lv = (rows: [number, number][]) => rows.map(([p, q]) => ({ p, usd: p * q }));
+    return {
+      bid: bids.filter(([p]) => p >= mid * 0.98).reduce((s, [p, q]) => s + p * q, 0),
+      ask: asks.filter(([p]) => p <= mid * 1.02).reduce((s, [p, q]) => s + p * q, 0),
+      bidLv: lv(bids), askLv: lv(asks), atMs,
+    };
+  } catch {
+    // LAPISAN PASAR CADANGAN — dinding dibaca di Gate (kebenaran yang sama)
+    try {
+      const cad = category === 'spot' ? await spotOrderbookCadangan() : await perpOrderbookCadangan();
+      return { bid: cad.bid, ask: cad.ask, bidLv: cad.bidLv, askLv: cad.askLv, atMs: cad.atMs };
+    } catch {
+      return { bid: 0, ask: 0, bidLv: [], askLv: [], atMs: Date.now() };
+    }
+  }
 }
 async function gateOrderbook(): Promise<{ bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number }> {
   // Gate futures v4 order_book: bentuk resmi [{ p: "0.07", s: "118" }] —
@@ -241,12 +268,46 @@ async function bybitKerumunan(): Promise<Kerumunan> {
   }
 }
 async function bybitTicker(category: 'spot' | 'linear'): Promise<Record<string, number>> {
-  const j = (await getJson(`${BYBIT}/tickers?category=${category}&symbol=${SIMBOL}`)) as { result?: { list?: Record<string, string>[] } };
-  const r = j.result?.list?.[0] ?? {};
-  const num = (k: string) => Number(r[k]) || 0;
-  return category === 'spot'
-    ? { vol24Usd: num('turnover24h'), harga: num('lastPrice') }
-    : { vol24Usd: num('turnover24h'), oiUsd: num('openInterestValue'), funding: num('fundingRate'), harga: num('lastPrice') };
+  try {
+    const j = (await getJson(`${BYBIT}/tickers?category=${category}&symbol=${SIMBOL}`)) as { result?: { list?: Record<string, string>[] } };
+    const r = j.result?.list?.[0] ?? {};
+    const num = (k: string) => Number(r[k]) || 0;
+    return category === 'spot'
+      ? { vol24Usd: num('turnover24h'), harga: num('lastPrice') }
+      : { vol24Usd: num('turnover24h'), oiUsd: num('openInterestValue'), funding: num('fundingRate'), harga: num('lastPrice') };
+  } catch {
+    // LAPISAN PASAR CADANGAN — ticker segar dari venue lain
+    try {
+      if (category === 'spot') {
+        const cad = await spotTradesCadanganTicker();
+        return { vol24Usd: cad.vol24Usd, harga: cad.harga };
+      }
+      const cad = await perpTickerCadanganRecord();
+      return { vol24Usd: cad.vol24Usd, oiUsd: cad.oiUsd, funding: cad.funding, harga: cad.harga };
+    } catch {
+      return category === 'spot' ? { vol24Usd: 0, harga: 0 } : { vol24Usd: 0, oiUsd: 0, funding: 0, harga: 0 };
+    }
+  }
+}
+// cadangan ticker untuk radar paus (bentuk Record<string, number>)
+async function spotTradesCadanganTicker(): Promise<{ vol24Usd: number; harga: number }> {
+  const j = (await getJson('https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT')) as { lastPrice?: string; quoteVolume?: string };
+  const harga = Number(j.lastPrice ?? 0);
+  if (harga <= 0) throw new Error('mexc ticker kosong');
+  return { vol24Usd: Number(j.quoteVolume ?? 0), harga };
+}
+async function perpTickerCadanganRecord(): Promise<{ vol24Usd: number; oiUsd: number; funding: number; harga: number }> {
+  const bx = (await getJson('https://open-api.bingx.com/openApi/swap/v2/quote/ticker?symbol=ELSA-USDT')) as { data?: { lastPrice?: string; quoteVolume?: string; fundingRate?: string }[] };
+  const r = (bx.data ?? [])[0] ?? {};
+  const harga = Number(r.lastPrice ?? 0);
+  if (harga <= 0) throw new Error('bingx ticker kosong');
+  let oiUsd = 0;
+  try {
+    const bg = (await getJson('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES')) as { data?: { openInterestList?: { openInterest?: string; openInterestUsdt?: string }[] } };
+    const o = (bg.data?.openInterestList ?? [])[0] ?? {};
+    oiUsd = Number(o.openInterestUsdt ?? 0) || Number(o.openInterest ?? 0) * harga;
+  } catch { /* OI cadangan kosong — diakui */ }
+  return { vol24Usd: Number(r.quoteVolume ?? 0), oiUsd, funding: Number(r.fundingRate ?? 0), harga };
 }
 type StatG = Record<string, number | string>;
 async function gateStats(): Promise<StatG[]> {
