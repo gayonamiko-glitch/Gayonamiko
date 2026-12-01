@@ -174,7 +174,7 @@ async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
         usd: parseFloat(t.attributes.volume_usd) || 0,
         harga: parseFloat(t.attributes.price_usd ?? '0') || 0,
       }))
-      .filter((x) => x.t > 0);
+      .filter((x) => x.t > 0 && x.usd > 0); // cetakan tanpa volume = debu, buang
     if (cetakan.length) cacheTTL.set(kunci, { at: Date.now(), val: cetakan });
     return cetakan.length ? cetakan : ((c?.val as DexCetakanJ[]) ?? []);
   } catch {
