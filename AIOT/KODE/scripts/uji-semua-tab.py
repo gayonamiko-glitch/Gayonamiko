@@ -72,6 +72,8 @@ def uji_fetch(tab, path, cek):
 
 uji_fetch('parabolik', '/api/aiot/peta-parabolik', lambda s, j: (
     s == 200 and nn(j.get('praduga')), f'status={s} praduga={"ada" if j.get("praduga") else "kosong"}'))
+uji_fetch('modal', '/api/aiot/modal', lambda s, j: (
+    s == 200 and nn(j.get('funding')) and nn(j.get('oi')), f"status={s} funding={'ada' if j.get('funding') else 'kosong'} oi={'ada' if j.get('oi') else 'kosong'}"))
 uji_fetch('dompethold', '/api/aiot/dompet-hold', lambda s, j: (
     s == 200 and len(j.get('dompet') or []) > 0 and nn(j.get('totalPemegang')),
     f"status={s} dompet={len(j.get('dompet') or [])} totalPemegang={j.get('totalPemegang')} sapuAt={j.get('sapuAt')}"))
