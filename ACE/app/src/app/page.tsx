@@ -32,6 +32,8 @@ type Payload = Record<string, unknown> & {
   zonaGelap?: unknown; // V313: zona gelap waktu
   ignisiNeuron?: unknown; // V313: neuron denyut radar ignisi
   modalLuka?: unknown; // V313: luka perang modal
+  tekananArena?: { maxLossHarian: number; nBadai3: number; nBadai5: number; nHari: number; atr30: number; rentangHariIni: number; vonis: string } | null; // V317
+  lukaMandiri?: { streakMax: number; dipMin: number; nGagal: number; nHari: number; scars: { hari: string; vonis: string; netPct: number }[]; vonis: string } | null; // V317
   modalSenjata?: unknown; // V313: modal hidup sebagai senjata
   nyawa?: unknown; // V314: audit mayat otak
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
@@ -362,6 +364,18 @@ export default function HalamanArena() {
               {/* ============ TAB: ARENA HARI INI ============ */}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
+                  {data.tekananArena && (
+                    <Kartu className="border-rose-500/50">
+                      <JudulKecil warna="text-rose-300">tekanan arena — gemetar dulu, baru klik (V317)</JudulKecil>
+                      <p className="text-[13px] font-semibold text-neutral-200">{data.tekananArena.vonis}</p>
+                      <div className="mt-2 grid grid-cols-4 gap-2 text-[11px]">
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">terburuk sehari</div><div className="font-bold text-rose-300">{data.tekananArena.maxLossHarian}%</div></div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">hari ≤-3%</div><div className="font-bold text-neutral-100">{data.tekananArena.nBadai3}×</div></div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">hari ≤-5%</div><div className="font-bold text-rose-300">{data.tekananArena.nBadai5}×</div></div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">range hari ini</div><div className="font-bold text-neutral-100">{data.tekananArena.rentangHariIni}%</div></div>
+                      </div>
+                    </Kartu>
+                  )}
                   {data.nyawa && <KartuNyawa d={data.nyawa as unknown as TNyawa} />}
                   {data.sumpah && (
                     <div className="rounded-xl border border-rose-500/60 bg-rose-500/10 p-4">
@@ -1774,6 +1788,23 @@ export default function HalamanArena() {
 
               {/* ============ TAB: UJIAN MANDIRI — organ hidup berdenyut ============ */}
               {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} paham={data.paham ?? null} />}
+              {tab === 'ujian' && data.lukaMandiri && (
+                <Kartu className="border-rose-500/50">
+                  <JudulKecil warna="text-rose-300">luka mandiri — bekas luka, bukan centang hijau (V317)</JudulKecil>
+                  <p className="text-[13px] font-semibold text-neutral-200">{data.lukaMandiri.vonis}</p>
+                  {data.lukaMandiri.scars.length > 0 && (
+                    <div className="mt-2 space-y-1">
+                      <div className="text-[11px] font-bold text-rose-300">bekas luka permanen — hari-hari yang membuatmu hampir hancur:</div>
+                      {data.lukaMandiri.scars.map((s) => (
+                        <div key={s.hari} className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2 py-1 text-[11px]">
+                          <span className="text-neutral-300">{s.hari} · {s.vonis}</span>
+                          <span className="text-rose-300">{s.netPct >= 0 ? '+' : ''}{s.netPct}%</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </Kartu>
+              )}
 
               {/* ============ TAB: UJIAN ACE 100 — dari kemunculan hingga kini ============ */}
               {tab === 'ujianelsa' && data.ujianElsa && (

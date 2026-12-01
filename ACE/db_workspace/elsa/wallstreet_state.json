@@ -1,129 +1,115 @@
 {
- "at": "2026-12-01T05:39:38.794Z",
+ "at": "2026-12-01T07:53:14.027Z",
  "koin": "ACEUSDT",
- "harga": 0.07668,
- "perubahan24jPct": -0.05729,
- "turnover24j": 6543009.0691,
- "biaya24jUsd": 7197.30997601,
+ "harga": 0.07913,
+ "perubahan24jPct": 0.02288,
+ "turnover24j": 6411726.9817,
+ "biaya24jUsd": 7052.899679870001,
  "kacamata": {
   "n": 200,
-  "beliUsd": 553.832992,
-  "jualUsd": 1718.499542,
-  "agresiBeliPct": 24.372884853480688,
+  "beliUsd": 2022.6347109999997,
+  "jualUsd": 1161.928518,
+  "agresiBeliPct": 63.51372434941847,
   "cetakBesar": [
    {
-    "jam": "12-01 05:38",
-    "sisi": "TAKER JUAL",
-    "usd": 100.002672,
-    "harga": 0.07656
+    "jam": "12-01 07:52",
+    "sisi": "TAKER BELI",
+    "usd": 100.002342,
+    "harga": 0.07926
    },
    {
-    "jam": "12-01 05:38",
-    "sisi": "TAKER JUAL",
-    "usd": 100.0013,
-    "harga": 0.0766
+    "jam": "12-01 07:52",
+    "sisi": "TAKER BELI",
+    "usd": 99.999627,
+    "harga": 0.07917
    },
    {
-    "jam": "12-01 05:38",
-    "sisi": "TAKER JUAL",
-    "usd": 83.27994600000001,
-    "harga": 0.07653
+    "jam": "12-01 07:52",
+    "sisi": "TAKER BELI",
+    "usd": 99.99910499999999,
+    "harga": 0.07927
    },
    {
-    "jam": "12-01 05:37",
-    "sisi": "TAKER JUAL",
-    "usd": 70.447488,
-    "harga": 0.07664
+    "jam": "12-01 07:52",
+    "sisi": "TAKER BELI",
+    "usd": 99.99792000000001,
+    "harga": 0.0792
    },
    {
-    "jam": "12-01 05:37",
-    "sisi": "TAKER JUAL",
-    "usd": 70.447488,
-    "harga": 0.07664
+    "jam": "12-01 07:52",
+    "sisi": "TAKER BELI",
+    "usd": 99.99765,
+    "harga": 0.07925
    }
   ],
-  "jujur": "200 cetakan terakhir (12-01 05:39 s/d 12-01 05:36) — jendela kecil, bukan gambaran sehari penuh"
+  "jujur": "200 cetakan terakhir (12-01 07:53 s/d 12-01 07:52) — jendela kecil, bukan gambaran sehari penuh"
  },
  "skema": {
   "oi": {
    "kini": {
-    "jam": "12-01 05:35",
-    "oi": 38169007.2
+    "jam": "12-01 07:50",
+    "oi": 39937749.2
    },
-   "dPetang": -0.4160678984614148,
-   "resep": "OI & harga seimbang — tidak ada pergolakan besar di derivatif"
+   "dPetang": 3.286436088297405,
+   "resep": "OI naik + harga naik — DANA BARU MENGEJAR (kelakuan ritel masuk terlambat: bahan bakar exit liquidity)"
   },
   "funding": {
-   "kini": -0.00115114,
-   "rata3": -0.00101607,
+   "kini": -0.00493896,
+   "rata3": -0.00223596,
    "kerumunan": "FUNDING NEGATIF TAJAM — short ramai membayar long; bahan bakar SHORT SQUEEZE terkumpul"
   },
   "barPump": [
    {
-    "jam": "11-29 07:00",
-    "perubahanPct": 7.1411221763420185,
-    "volUsd": 2833409.308224,
-    "spikeVol": 9.759605477527257
-   },
-   {
     "jam": "11-29 08:00",
     "perubahanPct": -3.729313080934027,
     "volUsd": 1300854.3462180002,
-    "spikeVol": 4.654334020741358
+    "spikeVol": 4.960994441353068
    },
    {
     "jam": "11-29 12:00",
     "perubahanPct": 3.3985213450989704,
     "volUsd": 1069986.988798,
-    "spikeVol": 3.7497240618688497
+    "spikeVol": 3.9967823848998623
    }
   ],
   "garis": [
    {
-    "jam": "11-29 07:00",
-    "teks": "POLA: bar 1j naik 7.1% dengan volume 9.8× median — cetakan besar sekitar jam ini: tidak ada di jendela cetakan terbatas"
-   },
-   {
     "jam": "11-29 08:00",
-    "teks": "POLA: bar 1j turun 3.7% dengan volume 4.7× median — cetakan besar sekitar jam ini: tidak ada di jendela cetakan terbatas"
+    "teks": "POLA: bar 1j turun 3.7% dengan volume 5.0× median — cetakan besar sekitar jam ini: tidak ada di jendela cetakan terbatas"
    },
    {
     "jam": "11-29 12:00",
-    "teks": "POLA: bar 1j naik 3.4% dengan volume 3.7× median — cetakan besar sekitar jam ini: tidak ada di jendela cetakan terbatas"
+    "teks": "POLA: bar 1j naik 3.4% dengan volume 4.0× median — cetakan besar sekitar jam ini: tidak ada di jendela cetakan terbatas"
    }
   ]
  },
  "mental": [
   {
-   "teks": "narasi panik/kabur sedang dijual ke ritel",
-   "bukti": "harga -5.7% 24j + funding -0.00115114"
-  },
-  {
    "teks": "narasi \"momentum kuat\" punya bahan bakar nyata",
-   "bukti": "2 bar pump 1j volume >3× median"
+   "bukti": "1 bar pump 1j volume >3× median"
   },
   {
    "teks": "biaya membocorkan total keringan sistem — negative-sum, siapa cepat dia dapat",
-   "bukti": "estimasi biaya dua kaki 24j ≈ $7197 dari turnover $6543009"
+   "bukti": "estimasi biaya dua kaki 24j ≈ $7053 dari turnover $6411727"
   }
  ],
  "vonis": {
-  "label": "SMART_MONEY_MENGUMPULKAN",
-  "ket": "harga -5.7% 24j + funding negatif tajam: short ramai justru saat harga jatuh — dana besar menyedot panik ritel di turunan (wealth transfer sedang jalan)"
+  "label": "POMPA_TERLIHAT_TELANJANG",
+  "ket": "agresi beli taker 64% + 1 bar pump terdeteksi — momentum dibeli cepat; awasi siapa menutup dulu"
  },
  "versi": "v2",
- "basisPerpIndex": -0.15624999999999364,
+ "basisPerpIndex": -1.1492816989381516,
  "tembok": {
   "bidTerbesar": {
-   "harga": 0.07389,
-   "qtyUsd": 12237.403185
+   "harga": 0.07821,
+   "qtyUsd": 4650.702903
   },
   "askTerbesar": {
-   "harga": 0.0771,
-   "qtyUsd": 1047.3264
+   "harga": 0.08008,
+   "qtyUsd": 3802.8790799999997
   },
-  "imbPct": 54.00209018478077,
-  "teks": "tembok beli terbesar 0.0738900 = $12237 · tembok jual terbesar 0.0771000 = $1047 · imbalance bid-ask 54.0% (penawaran lebih gemuk di bawah — lantai riil)"
+  "imbPct": 21.418843113600026,
+  "teks": "tembok beli terbesar 0.0782100 = $4651 · tembok jual terbesar 0.0800800 = $3803 · imbalance bid-ask 21.4% (penawaran lebih gemuk di bawah — lantai riil)"
  },
  "lsRatio": {
   "nilai": null,
@@ -162,78 +148,78 @@
   }
  ],
  "prediksi": {
-  "peluangDiturunkan": 0.3272467617296693,
-  "peluangSweepNaik": 0.6727532382703307,
+  "peluangDiturunkan": 0,
+  "peluangSweepNaik": 1,
   "skenarioMenang": "NAIK_SAPU_SHORT",
   "faktor": [
    {
     "nama": "funding",
     "arah": "SAPU_SHORT",
-    "bobot": 16.115959999999998,
-    "bukti": "funding -0.0011511 negatif — short ramai; bahan bakar squeeze terkumpul"
+    "bobot": 35,
+    "bukti": "funding -0.0049390 negatif — short ramai; bahan bakar squeeze terkumpul"
    },
    {
     "nama": "orderbook",
     "arah": "SAPU_SHORT",
-    "bobot": 25,
-    "bukti": "imbalance bid +54.0% — lantai beli lebih gemuk"
+    "bobot": 13.386776946000017,
+    "bukti": "imbalance bid +21.4% — lantai beli lebih gemuk"
    },
    {
     "nama": "penyerapan",
-    "arah": "DITURUNKAN",
-    "bobot": 20,
-    "bukti": "harga -5.7% 24j tanpa penyerapan berarti (taker beli 24%)"
+    "arah": "NETRAL",
+    "bobot": 0,
+    "bukti": "harga 24j 2.3% — tidak ada tekanan ekstrem"
    },
    {
     "nama": "OI",
     "arah": "NETRAL",
     "bobot": 0,
-    "bukti": "OI Δ45mnt -0.4% tenang"
+    "bukti": "OI Δ45mnt 3.3% tenang"
    }
   ],
   "jujur": "peluang = bobot faktor data NYATA saat ini (funding 35 · orderbook 25 · penyerapan 20 · OI 20), bukan janji; kalibrasi tiap siklus 2 menit"
  },
  "rencanaMain": {
-  "vwap24j": 0.08212137159027316,
-  "poc48j": 0.08822,
+  "vwap24j": 0.08106655681725809,
+  "poc48j": 0.08588,
   "rendah24j": 0.0728,
-  "tinggi24j": 0.08149,
-  "rentang24jPct": 11.332811684924366,
-  "jendelaPerHari": 1.5,
-  "targetHarianPct": 6.799687010954619,
+  "tinggi24j": 0.0808,
+  "rentang24jPct": 10.109945659042072,
+  "jendelaPerHari": 1,
+  "targetHarianPct": 6.065967395425243,
   "zonaAkumulasi": [
    0.0729456,
-   0.08954329999999999
+   0.08716819999999999
   ],
   "zonaTarik": [
    0.0729456,
-   0.08088955101641906
+   0.07985055846499922
   ],
   "zonaDorong": [
-   0.08253197844822452,
-   0.08149
+   0.08147188960134437,
+   0.0808
   ],
-  "entri": 0.07668,
+  "entri": 0.07913,
   "stop": 0.07170800000000001,
-  "target": 0.08201098922411226,
-  "rr": 1.072202177013732,
+  "target": 0.08113594480067218,
+  "rr": 0.2702701159622982,
   "esok": "HARI MENDATANG: selama funding tetap negatif + OI bertahan, pola pengumpulan berlanjut — dorongan naik paling mungkin terjadi setelah agresi beli >60% muncul bersama bar volume >3× median. Bila funding membalik positif sementara harga berbawah VWAP, pola berubah menjadi distribusi — geser peran jadi penjual di kekuatan.",
   "catatanEmpiris": [
    {
     "teks": "zona akumulasi dibaca dari titik volume terbesar 48j (POC) + rendah 24j",
-    "bukti": "POC 0.088220 · rendah24j 0.072800 · vonis: SMART_MONEY_MENGUMPULKAN"
+    "bukti": "POC 0.085880 · rendah24j 0.072800 · vonis: POMPA_TERLIHAT_TELANJANG"
    },
    {
     "teks": "zona tarik = area di bawah VWAP 24j tempat panik ritel dilepas",
-    "bukti": "VWAP 0.082121 · funding -0.0011511 (kerumunan: FUNDING NEGATIF TAJAM — short ramai memb...)"
+    "bukti": "VWAP 0.081067 · funding -0.0049390 (kerumunan: FUNDING NEGATIF TAJAM — short ramai memb...)"
    },
    {
     "teks": "zona dorong = kembali ke atas VWAP menuju tinggi 24j",
-    "bukti": "tinggi24j 0.081490 · agresi beli taker 24%"
+    "bukti": "tinggi24j 0.080800 · agresi beli taker 64%"
    },
    {
     "teks": "jendela momentum per hari dihitung dari riwayat 48 jam, bukan dirasa",
-    "bukti": "3 bar pump / 2 hari ≈ 1.5 jendela/hari"
+    "bukti": "2 bar pump / 2 hari ≈ 1.0 jendela/hari"
    }
   ]
  }

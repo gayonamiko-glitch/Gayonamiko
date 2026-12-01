@@ -20,6 +20,7 @@
 // apa adanya, tidak dihaluskan.
 // ============================================================
 import { Candle, ema, mean } from './indicators';
+import { getCandles, SIMBOL } from './bybit';
 import type { ModalData } from './modal';
 import type { SumberData } from './sumber';
 import type { AliranData } from './aliran';
@@ -78,16 +79,31 @@ export type ZonaJam = {
 //  - GELAP: n < 8 = data belum terjamah — dinyatakan JUJUR, bukan dikarang
 async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: string; zonaKet: string }> {
   const kosong: ZonaJam[] = [];
+  // V317 — RAHANG-WAKTU: Binance sering tak terjangkau di sandbox sehingga
+  // zona gelap selalu "gagal diambil" — kini ada napas kedua: candle 1h Bybit.
+  // giring tanpa taker-buy disubstitusi kelangkaan volume, jujur dilabel.
+  let bars: { t: number; o: number; h: number; l: number; c: number; v: number; tb: number | null }[] = [];
   try {
     const r = await fetch('https://fapi.binance.com/fapi/v1/klines?symbol=ACEUSDT&interval=1h&limit=1000', { signal: AbortSignal.timeout(12000), cache: 'no-store' });
     if (!r.ok) throw new Error(`binance ${r.status}`);
     const kl = (await r.json()) as string[][];
-    const per: Record<number, { n: number; mv: number[]; up: number; tipu: number; giring: number }> = {};
-    for (let h = 0; h < 24; h++) per[h] = { n: 0, mv: [], up: 0, tipu: 0, giring: 0 };
-    let prev: { h: number; l: number } | null = null;
-    for (const k of (Array.isArray(kl) ? kl : [])) {
-      const t = Number(k[0]), o = Number(k[1]), h = Number(k[2]), l = Number(k[3]), c = Number(k[4]), v = Number(k[5]);
-      const tb = Number(k[9] ?? 0);
+    bars = (Array.isArray(kl) ? kl : []).map((k) => ({ t: Number(k[0]), o: Number(k[1]), h: Number(k[2]), l: Number(k[3]), c: Number(k[4]), v: Number(k[5]), tb: Number(k[9] ?? 0) }));
+  } catch {
+    try {
+      const cs1h = await getCandles(SIMBOL, '60', 1000);
+      bars = cs1h.map((c) => ({ t: c.t, o: c.o, h: c.h, l: c.l, c: c.c, v: c.v, tb: null }));
+    } catch {
+      return { zonaJam: kosong, jendelaTempur: 'zona jam gagal diambil kali ini — jujur dilaporkan, menyusul denyut berikutnya', zonaKet: 'kedua sumber 1h (Binance & Bybit) tak terjangkau' };
+    }
+  }
+  try {
+  const per: Record<number, { n: number; mv: number[]; up: number; tipu: number; giring: number }> = {};
+  for (let h = 0; h < 24; h++) per[h] = { n: 0, mv: [], up: 0, tipu: 0, giring: 0 };
+  let prev: { h: number; l: number } | null = null;
+  const vMean = bars.length ? bars.reduce((a, b) => a + b.v, 0) / bars.length : 0;
+  for (const b of bars) {
+      const t = b.t, o = b.o, h = b.h, l = b.l, c = b.c, v = b.v;
+      const tb = b.tb;
       if (!t || !Number.isFinite(c) || c <= 0) continue;
       const hr = new Date(t).getUTCHours();
       const p = per[hr];
@@ -98,8 +114,13 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
       if (prev) {
         if ((o > prev.h && c < prev.h) || (o < prev.l && c > prev.l)) p.tipu += 1;
       }
-      const share = v > 0 ? tb / v : 0.5;
-      if (Math.abs(dPct) >= 0.4 && ((dPct > 0 && share < 0.42) || (dPct < 0 && share > 0.58))) p.giring += 1;
+      if (tb === null) {
+        // V317 fallback Bybit: bergerak besar dengan volume kering = gerakan tanpa kerumunan
+        if (Math.abs(dPct) >= 0.4 && vMean > 0 && v < vMean * 0.6) p.giring += 1;
+      } else {
+        const share = v > 0 ? tb / v : 0.5;
+        if (Math.abs(dPct) >= 0.4 && ((dPct > 0 && share < 0.42) || (dPct < 0 && share > 0.58))) p.giring += 1;
+      }
       prev = { h, l };
     }
     const zonaJam: ZonaJam[] = [];
