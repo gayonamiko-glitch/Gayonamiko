@@ -158,3 +158,11 @@ UI: kartu MESIN ARAH di puncak `TabRadarRoso` (src/app/page.tsx) dengan tabel
 faktor, pemicu balik, hitung mundur jendela funding. Anti-dobel organ: pindai
 /proc + pid guard per siklus (dobel pernah terjadi 2026-12-01 17:04 UTC —
 tiga proses saling menimpa radar.json; kini mustahil).
+
+## TUGAS TERTUNDA (DIJEMPUT OTAK BERIKUTNYA — urutan prioritas)
+1. WALLSTREET lapis 4 belum lengkap: isi `https://yuyanaka.blogspot.com/2026/12/buyiki.html`
+   belum pernah ditarik — masukkan ke organ wallstreet-sensor/tempur sebagai sumber baru.
+2. DOMPET HOLD v3: transparansi SIAPA / DARI KAPAN / HARGA BELI tiap dompet
+   (profil.json + usia.json sudah punya bahan mentahnya).
+3. Mesin arah sudah hidup — jangan diubah tanpa perintah pemilik; hanya
+   dikalibrasi bila pemilik menyesuaikan bobot.
