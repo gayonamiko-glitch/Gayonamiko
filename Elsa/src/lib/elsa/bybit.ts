@@ -46,16 +46,34 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
   } catch {
     /* abai */
   }
-  const data = await klineBybit('spot', symbol, interval, limit);
-  memCache.set(key, { at: Date.now(), data });
   try {
-    const fs = await import('fs');
-    fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
-    fs.writeFileSync(fileCachePath(key), JSON.stringify({ at: Date.now(), data }));
-  } catch {
-    /* abai */
+    const data = await klineBybit('spot', symbol, interval, limit);
+    memCache.set(key, { at: Date.now(), data });
+    try {
+      const fs = await import('fs');
+      fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
+      fs.writeFileSync(fileCachePath(key), JSON.stringify({ at: Date.now(), data }));
+    } catch {
+      /* abai */
+    }
+    return data;
+  } catch (e) {
+    // ANTI-MATI (semangat hukum 33): venue menolak (403/timeout) BUKAN alasan
+    // arena mati total — jatuh ke cache file USANG berapapun umurnya; candle
+    // kemarin lebih baik daripada organ 500. Lempar bila cache pun tak ada.
+    try {
+      const fs = await import('fs');
+      const fp = fileCachePath(key);
+      if (fs.existsSync(fp)) {
+        const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
+        console.warn(`[bybit-anti-mati] ${symbol} ${interval} gagal (${e instanceof Error ? e.message : String(e)}) — pakai cache usang ${Math.round((Date.now() - j.at) / 60000)} mnt`);
+        return j.data;
+      }
+    } catch {
+      /* lempar di bawah */
+    }
+    throw e;
   }
-  return data;
 }
 
 export async function ticker24h(symbol: string) {

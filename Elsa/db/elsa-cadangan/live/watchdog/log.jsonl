@@ -5019,3 +5019,6 @@
 {"at":"2026-12-01T10:30:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T10:31:51.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
 {"at":"2026-12-01T10:32:58.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-12-01T10:33:59.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T10:35:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T10:36:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

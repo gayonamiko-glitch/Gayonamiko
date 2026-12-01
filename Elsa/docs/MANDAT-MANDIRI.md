@@ -996,3 +996,51 @@ menutupnya — tidak ada lagi informasi yang lolos dalam diam:
 7. **ORGAN MURNI DIWARISI** — wallstreet-sensor.ts tidak membaca file dan
    tidak fetch; bahan baku diinjeksi route (hukum 28: BUKTI dari rantai/
    venue, ASUMSI dilabeli).
+
+## Hukum 34 — RENCANA TEMPUR HARIAN: TANGGA BELI/JUAL + MESIN UNTUNG NET (wallstreet-tempur-v1)
+
+Jawaban perintah pemilik 2026-12-01 (yuyanaka.blogspot.com/2026/12/buyoka.html):
+"Ada yang kurang di wallstreet. Kita kekurangan ini, harusnya ini ada" — dengan
+naskah RENCANA TEMPUR HARIAN lengkap: rencana tempur hari ini (kita ikut masuk
+ambil untung, bukan ambil tembak-tembakan — empiris candle 1h + backtest),
+perintah tempur (TAHAN + TANGGA BELI di zona — jangan kejar harga tengah),
+zona masuk = klaster dukung × pita harga pantas-bawah, zona ambil untung =
+klaster tahan × pita harga pantas-atas, mesin untung (berapa kali operasi &
+raup berapa — dipotong biaya negative-sum, bukan angka impian), tangga beli &
+jual 3 level dengan alokasi, harga masuk rata tertimbang, stop mental, EV per
+sentuhan (pRebound×floor + pTarget×sisa), skenario hari ini jika→aksi, target
+harian empiris atas/bawah. Tab WALLSTREET v1+v2+ops+sensor kaya informasi tapi
+belum memberi RENCANA yang bisa dieksekusi HARI INI angka-per-angka. Hukum ini
+melahapkannya:
+
+1. **TANGGA BELI/JUAL 3 LEVEL — HARGA FAKTA DARI KLASTER** — klaster swing
+   low/high 315 hari candle 1h + dinding BID/ASK live digabung (≤1,2% satu
+   klaster); seleksi TERDEKAT-dulu dengan jeda minimal 2,5% antar level +
+   jangkar terkuat sebagai level terdalam; alokasi modal 50/30/20 (ASUMSI
+   disiplin), alokasi posisi 40/35/25; raup net per level jual dihitung dari
+   masuk rata tertimbang − biaya round-trip.
+2. **ZONA = KLASTER × PITA HARGA PANTAS** — zona masuk dari klaster dukung,
+   dicatat pita harga pantas-bawah/atas dari cost basis on-chain (dompet-sikap
+   median–terbobot); harga di atas pita = premium dinyatakan: "zona menuntut
+   kesabaran, dilarang kejar".
+3. **RITME DITAMPAKAN EMPIRIS** — kaki zigzag ≥zz% (zz = median range harian
+   ×0,5, jepit 1,0–4,0%) dihitung per hari dari 314 hari: 0,6x naik / 0,6x
+   turun per hari + hari ini berjalan; median & rata-rata range harian —
+   "pasar nyaris selalu menyentuh salah satu zona".
+4. **BACKTEST SENTUHAN ZONA** — tiap penurunan fresh ke zona masuk diadili
+   48 jam: peluang rebound ≥2%, median rebound, peluang sampai zona target,
+   median jam ke target; peluang harga menyentuh zona masuk hari ini =
+   FAKTA X/X hari diuji.
+5. **MESIN UNTUNG NET NEGATIVE-SUM** — raup/siklus = bruto − biaya (fee
+   0,1%×2 + spread/geser 0,30% ASUMSI tarif venue); floor rebound net;
+   EV per sentuhan = pRebound×floor + pTarget×sisa — PERKIRAAN TERUKUR,
+   bukan janji; harga tak pernah masuk zona = raup 0.
+6. **STOP MENTAL + SKENARIO JIKA→AKSI** — stop 1,5% di bawah dukung terdalam
+   (rugi dari masuk rata diakui apa adanya; BELI 3 batal bila dukung pecah);
+   3 skenario harian (turun ke zona → BELI TAHAP 1; naik ke zona untung →
+   JUAL SEBAGIAN; tetap tengah → TAHAN) masing-masing berbukti.
+7. **ANTI-MATI ARENA (tameng tambahan, semangat hukum 33)** — Bybit menolak
+   403 BTCUSDT D dan /api/elsa mati 500 total: dilarang. getCandles kini
+   stale-while-error (cache file berapapun umurnya + jejak console), BTC
+   iklim diambil non-fatal (beta 0, arena hidup) — satu sumber konteks tidak
+   boleh lagi membunuh jantung.
