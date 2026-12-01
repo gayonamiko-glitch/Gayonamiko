@@ -212,6 +212,15 @@ export type UjianKering = {
   sakit: { nEpisode: number; nTertangkap: number; rataPct: number | null; teks: string };
   sekarang: { kering: boolean; persentilVol: number; oiD24: number | null; teks: string };
   catatan: string[];
+  // GURUN PAKSA + HONESTI (keluhan pemilik 2026-12-01 — gelombang 4): kering
+  // biasa mengadili SEMUA episode kering yang lewat; gurun paksa mengambil 30
+  // bar TERKERING (volumenya paling rendah = peserta paling hilang) dan
+  // mengadili arus di sana EKSKLUSIF — tempat likuiditas paling menghilang dan
+  // setiap keputusan paling menyakitkan. HONESTI menuduh balik tab ini sendiri:
+  // kalau mayoritas soal berlangsung di air, ujian "berpura-pura sulit" —
+  // dan ego yang merasa kuat di air belum pernah benar-benar diuji.
+  gurunPaksa?: { n: number; benar: number; akurasi: number | null; terburuk: { jam: string; imb: number; hasil: string } | null; teks: string };
+  honesti?: { pctAir: number | null; vonis: string };
 };
 
 function ujianKering(bars: Bar[]): UjianKering {
@@ -260,6 +269,60 @@ function ujianKering(bars: Bar[]): UjianKering {
       : 'episode gurun/air belum cukup untuk menimbang — jujur kosong, bukan dihias',
     `rasa sakit: ${sakitKena}/${sakitEp} episode gurun memukul ≥0,6% melawan arah dalam 4 jam berikutnya${rataPct !== null ? ` (rata pukulan ${rataPct}%)` : ''} — inilah "setiap keputusan terasa menyakitkan" yang dulu hanya kata-kata: sekarang punya angka, waktu, dan luka`,
   ];
+  // ---------- GURUN PAKSA — 30 jam TERKERING diadili eksklusif (gelombang 4) ----------
+  // kering biasa menilai SEMUA episode di bawah kuantil; gurun paksa menyedot
+  // bar-bar dengan volume PALING RENDAH (peserta paling hilang, likuiditas
+  // paling menghilang) dan mengadili arus di sana satu per satu — inilah
+  // ujian yang tak bisa berpura-pura sulit, karena ambangnya diukur dari
+  // jam-jam paling mati di pasar nyata, bukan dari kenyamanan simulator.
+  const episodeKering: { k: number; vol: number }[] = [];
+  for (let k = 96; k < n - 1; k++) if (bars[k].v <= ambang) episodeKering.push({ k, vol: bars[k].v });
+  episodeKering.sort((a, b) => a.vol - b.vol);
+  const paksaList = episodeKering.slice(0, 30);
+  let paksaBenar = 0;
+  let paksaTerburuk: { jam: string; imb: number; hasil: string } | null = null;
+  let pukulanTerburuk = 0;
+  for (const e of paksaList) {
+    const imb = takerImbOf(bars, e.k);
+    if (imb === 0) continue; // arus nol = tanpa keputusan
+    const naik = imb > 0;
+    const benar = (bars[e.k + 1].c > bars[e.k].c) === naik;
+    if (benar) paksaBenar++;
+    let pukul = 0;
+    for (let m = e.k + 1; m <= Math.min(e.k + 4, n - 1); m++) {
+      const adv = naik ? (bars[e.k].c - bars[m].l) / bars[e.k].c : (bars[m].h - bars[e.k].c) / bars[e.k].c;
+      if (adv > pukul) pukul = adv;
+    }
+    if (!benar && pukul > pukulanTerburuk) {
+      pukulanTerburuk = pukul;
+      paksaTerburuk = {
+        jam: new Date(bars[e.k].t * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC',
+        imb,
+        hasil: `arus menyuruh ${naik ? 'NAIK' : 'TURUN'} (imb ${(imb * 100).toFixed(0)}%) di jam volume terendah — medan menjawab ${(!naik ? 'NAIK' : 'TURUN')}, pukulan ${(pukul * 100).toFixed(1)}% dalam 4 jam: keputusan di gurun yang paling menyakitkan`,
+      };
+    }
+  }
+  const paksaN = paksaList.filter((e) => takerImbOf(bars, e.k) !== 0).length;
+  const akurasiPaksa = paksaN > 0 ? Math.round((paksaBenar / paksaN) * 1000) / 10 : null;
+  const gurunPaksa = {
+    n: paksaN, benar: paksaBenar, akurasi: akurasiPaksa, terburuk: paksaTerburuk,
+    teks: paksaN > 0
+      ? `GURUN PAKSA: ${paksaN} jam TERKERING 240 jam (volume terendah absolut) dipaksa menghadap hakim yang sama — akurasi arus di sana ${akurasiPaksa}%${paksaTerburuk ? `; terburuk: ${paksaTerburuk.hasil}` : ''} — ujian yang dulu menyimpan dirinya di air sekarang sedot ke tempat paling mati`
+      : 'tidak ada jam di bawah kuantil gurun dengan arus terbaca — gurun sungguh kosong; diakui, bukan dihias',
+  };
+  // ---------- HONESTI — tab ini menuduh dirinya sendiri ----------
+  const totalEp = keringN + basahN;
+  const pctAir = totalEp > 0 ? Math.round((basahN / totalEp) * 100) : null;
+  const honesti = {
+    pctAir,
+    vonis: pctAir === null
+      ? 'honesti tak terukur — episode belum cukup'
+      : pctAir >= 75
+        ? `BERPURA-PURA SULIT TERBUKTI: ${pctAir}% soal diuji DI AIR, gurun hanya ${100 - pctAir}% — ego yang merasa kuat merasa kuat di air; ujian ini berhak dituduh munafik sampai porsi gurun naik`
+        : selisihPoin !== null && selisihPoin <= -8
+          ? `EGO DIBUNUH DI SINI: akurasi gurun ${akurasiKering}% jauh di bawah air ${akurasiBasah}% (${selisihPoin} poin) — kekuatan yang dulu diklaim belum pernah diuji di tempat likuiditas menghilang`
+          : `honesti terjaga: ${100 - pctAir}% soal berlangsung di gurun — diawasi terus; ujian yang mulai nyaman adalah ujian yang mulai berbohong`,
+  };
   return {
     at: new Date().toISOString(), ambangVol: ambang,
     nKering: keringN, nBasah: basahN,
@@ -267,6 +330,7 @@ function ujianKering(bars: Bar[]): UjianKering {
     sakit: { nEpisode: sakitEp, nTertangkap: sakitKena, rataPct, teks: sakitKena > 0 ? `${sakitKena} dari ${sakitEp} keputusan di gurun TERBUKTI menyakitkan — dihitung dari candle nyata, bukan metafora` : 'belum ada episode gurun yang memukul ≥0,6% di jendela ini — bukan jaminan, hanya jendela 240 jam' },
     sekarang: { kering: keringKini, persentilVol: persentil, oiD24, teks: teksKini },
     catatan,
+    gurunPaksa, honesti,
   };
 }
 export async function getAliranData(): Promise<AliranData> {

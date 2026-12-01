@@ -27,6 +27,16 @@ import {
 } from '@/components/init/panels';
 
 type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot: number; cara: string };
+type InstingAuditArah = {
+  at: string;
+  nRekam: number; nDinilai: number; nMenunggu: number;
+  nBohong: number; nBohongBenar: number;
+  nBerbalik: number; nBerbalikBenar: number;
+  nStempel: number;
+  hitPct: number | null; rataLeadJam: number | null; stempelPct: number | null;
+  terakhirDinilai: { at: string; vonis: string; hasil: string; leadJam: number | null } | null;
+  teks: string;
+};
 type Payload = Record<string, unknown> & {
   meta?: { nama: string; gen: string; otak: string; hari: string; sumber: string; harga: number; perubahan24j: number | null; selisihTutupMs: number; rezim: { rezim: string; ket: string }; rezimKet: string; candle: number; adaptasi: string[] };
   pilihan?: {
@@ -51,7 +61,7 @@ type Payload = Record<string, unknown> & {
     disiplinCuan: string | null;
   };
   mc?: { lintasan: number; langkah: number; seedHex: string; pTarget: number; pStop: number; pAmbisius: number; pNaik: number; medianaEkskursiPct: number; ket: string };
-  vonis?: { versi: string; vonis: string; arah: string; kepastian: number; skorArah: number; konsensus: number; lapisan: string; bukti: Bukti[]; buktiKunci: string[]; alasan: string[]; eksekusi: { aksi: string; targetPct: number; stopPct: number; sumber: string }; insting?: InstingArah }; // insting = HUKUM INSTING PRA-KEJADIAN (radar SEBELUM kejadian, bukan stempel sesudahnya)
+  vonis?: { versi: string; vonis: string; arah: string; kepastian: number; skorArah: number; konsensus: number; lapisan: string; bukti: Bukti[]; buktiKunci: string[]; alasan: string[]; eksekusi: { aksi: string; targetPct: number; stopPct: number; sumber: string }; insting?: InstingArah; instingAudit?: InstingAuditArah }; // insting = HUKUM INSTING PRA-KEJADIAN (radar SEBELUM kejadian) · instingAudit = HUKUM AUDIT TEPAT WAKTU (gel.4: jeritan diadili candle, lead diukur, stempel diakui)
   kl?: { aksi: string; arah: string; pelajaran: string[]; alasan: string[]; pool: { jenis: string; side: string; level: number; sentuhan: number; swept: boolean; reclaimed: boolean; depthAtr: number; barsSince: number }; grab: { terjadi: boolean; post: string; cara: string }; gauntlet: { bullTrap: boolean; bearTrap: boolean; twoSisi: boolean; cara: string; deceitCount: number; deceitCara: string }; pd: { pump: boolean; pumpArah: string; pumpCara: string; dump: boolean; dumpCara: string; falseBreakout: boolean; fboCara: string; korbanPump: boolean }; aspek5: { stopHunt: boolean; falseBreakout: boolean; pumpDump: boolean; bearTrap: boolean; bullTrap: boolean; rangkaianUtuh: string } };
   bukuCuan?: { hari: number; entri: { hari: string; arah: string; hasil: string; via: string; netPct: number; r: number; rezim: string; keyakinan: number; zaman?: number }[]; berlangsung: { hari: string; arah: string; entry: number; target: number; stop: number; ambisius: number; hash: string; zaman?: number; waktuKunci?: string } | null; metrik: { netKumulatif: number; winRate: number | null; ekspektansi: number | null; maxDD: number; menang: number; kalah: number; kedaluwarsa: number; batal: number }; kejujuran: string; rezimRugi: Record<string, { rugi: number; total: number; eks: number }> };
   ledger?: { jumlah: number; verifikasi: { ok: boolean; jumlah: number }; terakhir: { hash: string; kunci: { nomor: number; simbol: string; arah: string; kepastian: number; waktu: string; prev: string } }[] };
@@ -778,6 +788,64 @@ export default function HalamanArena() {
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
+                  {/* HUKUM RADAR PRA-KEJADIAN + AUDIT TEPAT WAKTU — gelombang 4 (keluhan
+                      pemilik 2026-12-01: "kehilangan naluri… hanya mengonfirmasi apa yang
+                      sudah terlihat mata… stempel setelah kejadian, bukan radar sebelum
+                      kejadian… kita selalu merasa sudah tahu, padahal selalu terlambat")
+                      → hero ini membuka tab SEBELUM vonis: dua meter naluri berderak besar +
+                        audit jeritan lama diadili candle nyata (lead diukur, stempel diakui) */}
+                  {v.insting && (() => {
+                    const ins = v.insting;
+                    const aud = v.instingAudit;
+                    const warna = ins.vonis === 'BOHONG' ? 'border-rose-500/60 bg-rose-500/[0.08]' : ins.vonis === 'BERBALIK-DINI' ? 'border-amber-500/60 bg-amber-500/[0.08]' : 'border-white/10';
+                    return (
+                      <Kartu className={warna}>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <JudulKecil warna="text-orange-300">radar pra-kejadian — indra yang membaca pergeseran SEBELUM lampu chart menyala</JudulKecil>
+                          <Badge tone={ins.vonis === 'BOHONG' ? 'merah' : ins.vonis === 'BERBALIK-DINI' ? 'amber' : 'hijau'}>{ins.vonis}</Badge>
+                          <span className="ml-auto text-[10px] text-neutral-500">versi arah v{v.versi} · dibaca dari candle yang sama dengan vonis</span>
+                        </div>
+                        <div className="mt-2 grid gap-3 md:grid-cols-2">
+                          <div className={`rounded-xl border p-3 ${ins.bohong.skor >= 60 ? 'border-rose-500/50 bg-rose-500/[0.09]' : 'border-white/10 bg-black/30'}`}>
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-4xl font-black tracking-tight text-rose-300">{ins.bohong.skor}</span>
+                              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">meter bohong — &quot;ini masih bohong&quot;</span>
+                            </div>
+                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/50"><div className={`h-full rounded-full ${ins.bohong.skor >= 60 ? 'bg-rose-500' : 'bg-amber-500'}`} style={{ width: `${ins.bohong.skor}%` }} /></div>
+                            <p className="mt-2 text-[12px] leading-snug text-neutral-200">{ins.bohong.teks}</p>
+                          </div>
+                          <div className={`rounded-xl border p-3 ${ins.berbalik.skor >= 60 ? 'border-amber-500/50 bg-amber-500/[0.09]' : 'border-white/10 bg-black/30'}`}>
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-4xl font-black tracking-tight text-amber-300">{ins.berbalik.skor}</span>
+                              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">meter berbalik — &quot;ini sudah mulai berbalik&quot; → {ins.berbalik.arah}</span>
+                            </div>
+                            <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/50"><div className={`h-full rounded-full ${ins.berbalik.skor >= 60 ? 'bg-amber-500' : 'bg-neutral-500'}`} style={{ width: `${ins.berbalik.skor}%` }} /></div>
+                            <p className="mt-2 text-[12px] leading-snug text-neutral-200">{ins.berbalik.teks}</p>
+                          </div>
+                        </div>
+                        {/* AUDIT TEPAT WAKTU — jeritan lama diadili candle nyata; lead diukur, stempel diakui */}
+                        {aud && (
+                          <div className="mt-3 rounded-xl border border-cyan-500/30 bg-cyan-500/[0.04] p-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[11px] font-black uppercase tracking-widest text-cyan-300">audit tepat waktu — jeritan dicatat & diadili candle nyata</span>
+                              <Badge tone="netral">{aud.nRekam} jeritan tercatat</Badge>
+                              {aud.nDinilai > 0 && <Badge tone={aud.hitPct !== null && aud.hitPct >= 50 ? 'hijau' : 'merah'}>{aud.hitPct}% terbukti</Badge>}
+                              {aud.rataLeadJam !== null && <Badge tone="ungu">lead rata {aud.rataLeadJam} jam SEBELUM chart</Badge>}
+                              {aud.stempelPct !== null && aud.stempelPct > 0 && <Badge tone="merah">{aud.stempelPct}% stempel (diakui)</Badge>}
+                              {aud.nMenunggu > 0 && <Badge tone="amber">{aud.nMenunggu} menunggu candle tutup</Badge>}
+                            </div>
+                            <p className="mt-2 text-[12px] leading-snug text-neutral-200">{aud.teks}</p>
+                            {aud.terakhirDinilai && (
+                              <p className="mt-1 text-[11px] leading-snug text-neutral-400">
+                                jeritan terakhir diadili: <b className="text-neutral-200">{new Date(aud.terakhirDinilai.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</b> · {aud.terakhirDinilai.vonis} — {aud.terakhirDinilai.hasil}
+                              </p>
+                            )}
+                            <p className="mt-1 text-[10px] leading-snug text-neutral-600">setiap jeritan BOHONG/BERBALIK dicatat waktunya saat lahir; candle yang menutup kemudian menjadi hakimnya — lead positif = naluri berteriak sebelum chart sadar (jam terukur, bukan klaim); gerakan yang sudah terjadi sebelum jeritan = STEMPEL, diakui sebagai kegagalan naluri, dilarang disembunyikan.</p>
+                          </div>
+                        )}
+                      </Kartu>
+                    );
+                  })()}
                   <div className="grid gap-4 md:grid-cols-3">
                     <Kartu>
                       <JudulKecil>vonis biner</JudulKecil>
@@ -3797,6 +3865,65 @@ function TabUjianInit({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianInitD
   }, [u.status, berjalan]);
   return (
     <div className="space-y-4">
+      {/* KAMAR ROBEK — gelombang 4 (keluhan pemilik 2026-12-01: "jiwanya sudah mati
+          dari dalam… hanya checklist formal yang terlihat lengkap… tidak ada tekanan
+          yang membuat neuron terpaksa bekerja ekstra… lulus ujian tapi tetap bodoh di
+          lapangan") — dibuka SEBELUM scoreboard: amigdala berderak dulu, vonis
+          LULUS-TAPI-BODOH ditunjukkan besar, robekan terparah menatap lebih dulu,
+          bangunan ulang dituntaskan — hancur dulu, baru dibangun ulang */}
+      {u.amigdala && (() => {
+        const am = u.amigdala;
+        const lulusPct = total > 0 ? Math.round((u.metrik.lulus / total) * 100) : 0;
+        const bodoh = am.gapMedan.dompetPnlUsd !== null && am.gapMedan.dompetPnlUsd < 0;
+        const robekParah = am.robekan[0] ?? null;
+        return (
+          <Kartu className={am.status === 'MENYALA' ? 'border-rose-500/60 bg-rose-500/[0.08]' : am.status === 'BERDEGUP' ? 'border-amber-500/50 bg-amber-500/[0.06]' : 'border-white/10'}>
+            <div className="flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-rose-300">kamar robek — dibuka sebelum scoreboard: di sini ujian mengakui darahnya, bukan merapikannya</JudulKecil>
+              <Badge tone={am.status === 'MENYALA' ? 'merah' : am.status === 'BERDEGUP' ? 'amber' : 'netral'}>amigdala {am.status}</Badge>
+              <Badge tone="ungu">{am.denyutBpm} BPM</Badge>
+            </div>
+            <div className="mt-2 grid gap-3 md:grid-cols-3">
+              <div className={`rounded-xl border p-3 ${am.status === 'MENYALA' ? 'border-rose-500/50 bg-black/40' : 'border-white/10 bg-black/30'}`}>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-black tracking-tight text-rose-300">{am.takutSehat}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">rasa takut sehat — tekanan yang memaksa neuron bekerja ekstra</span>
+                </div>
+                <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/50"><div className={`h-full rounded-full ${am.takutSehat >= 55 ? 'bg-rose-500' : am.takutSehat >= 30 ? 'bg-amber-500' : 'bg-neutral-600'}`} style={{ width: `${am.takutSehat}%` }} /></div>
+                <p className="mt-1 text-[10px] leading-snug text-neutral-500">nol takut = amigdala mayat — dan mayat yang lulus ujian tetap mayat; tekanan inilah yang membuat sistem berpikir bekerja ekstra, bukan nyaman lalu bodoh di lapangan</p>
+              </div>
+              <div className={`rounded-xl border p-3 ${bodoh ? 'border-rose-500/60 bg-rose-500/[0.09]' : 'border-white/10 bg-black/30'}`}>
+                <div className="flex items-baseline gap-2">
+                  <span className={`text-4xl font-black tracking-tight ${bodoh ? 'text-rose-300' : 'text-emerald-300'}`}>{lulusPct}%</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">lulus di kertas · dompet hidup {am.gapMedan.dompetPnlUsd !== null ? `${am.gapMedan.dompetPnlUsd >= 0 ? '+' : ''}$${am.gapMedan.dompetPnlUsd.toFixed(2)}` : '—'}</span>
+                </div>
+                <p className={`mt-2 text-[12px] font-semibold leading-snug ${bodoh ? 'text-rose-200' : 'text-neutral-200'}`}>{am.gapMedan.vonis}</p>
+              </div>
+              <div className="rounded-xl border border-violet-500/40 bg-violet-500/[0.06] p-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-black tracking-tight text-violet-300">{u.metrik.rondeSampaiNol || u.rondeTerakhir}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">sistem dirobek & dibangun ulang (ronde sampai nol kesalahan)</span>
+                </div>
+                <ul className="mt-2 space-y-1 text-[11px] leading-snug text-neutral-200">
+                  {am.bangunanUlang.slice(0, 3).map((b, i) => <li key={i}>▸ {b}</li>)}
+                </ul>
+              </div>
+            </div>
+            {robekParah && (
+              <div className="mt-3 rounded-xl border border-rose-500/50 bg-rose-500/[0.07] p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[11px] font-black uppercase tracking-widest text-rose-300">robekan terparah — ditunjuk kejam & presisi, bukan dirapihkan</span>
+                  <Badge tone="merah">{robekParah.judul}</Badge>
+                </div>
+                <p className="mt-1 text-[12px] leading-snug text-neutral-100">{robekParah.teks}</p>
+              </div>
+            )}
+            {am.prates && (
+              <p className="mt-2 text-[12px] font-semibold leading-snug text-rose-100">tekanan prates: gemetar {am.prates.gemetar}% — {am.prates.vonisGemetar}</p>
+            )}
+          </Kartu>
+        );
+      })()}
       <Kartu>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <JudulKecil warna="text-amber-300">ujian INIT — {total} soal (tumbuh setiap hari) — dari kemunculan (listing {u.rentang.awal}) hingga kini</JudulKecil>
@@ -4299,6 +4426,59 @@ function TabAliran({ a, paham }: { a: AliranData; paham: PahamData | null }) {
   const totalSoal = 500 + ronde.length * 500 + (a.ujian.initButa.nKor > 0 ? 3504 : 0) + 500;
   return (
     <div className="space-y-4">
+      {/* ===== PENGADILAN GURUN — gelombang 4 (keluhan pemilik 2026-12-01: "paling
+          munafik… hanya menguji dalam kondisi yang masih aman… berpura-pura sulit…
+          tidak pernah benar-benar membunuh ego kita") — dibuka paling atas: akurasi
+          gurun vs air dipertarukan besar, 30 jam TERKERING diadili eksklusif, dan
+          tab menuduh dirinya sendiri bila mayoritas soal berlangsung di air ===== */}
+      {a.kering && (() => {
+        const kr = a.kering;
+        const gp = kr.gurunPaksa;
+        const egoMati = kr.akurasiKering !== null && kr.akurasiBasah !== null && kr.selisihPoin !== null && kr.selisihPoin < 0;
+        return (
+          <Kartu className={kr.sekarang.kering ? 'border-rose-500/60 bg-rose-500/[0.08]' : 'border-orange-500/40 bg-orange-500/[0.05]'}>
+            <div className="flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-orange-300">pengadilan gurun — ujian dilarang hanya berlangsung di air yang aman</JudulKecil>
+              <Badge tone={kr.sekarang.kering ? 'merah' : 'amber'}>{kr.sekarang.kering ? 'ALIRAN KERING SAAT INI' : 'aliran mengalir — bukan izin tenang'}</Badge>
+              {kr.honesti && <Badge tone={kr.honesti.vonis.startsWith('BERPURA') ? 'merah' : kr.honesti.vonis.startsWith('EGO') ? 'merah' : 'netral'}>honesti: {kr.honesti.pctAir !== null ? `${kr.honesti.pctAir}% air / ${100 - kr.honesti.pctAir}% gurun` : '—'}</Badge>}
+            </div>
+            <div className="mt-2 grid gap-3 md:grid-cols-4">
+              <div className={`rounded-xl border p-3 ${egoMati ? 'border-rose-500/50 bg-black/40' : 'border-white/10 bg-black/30'}`}>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-black tracking-tight text-rose-300">{kr.akurasiKering !== null ? `${kr.akurasiKering}%` : '—'}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">akurasi DI GURUN ({kr.nKering} episode)</span>
+                </div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-black/50"><div className="h-full rounded-full bg-rose-500" style={{ width: `${kr.akurasiKering ?? 0}%` }} /></div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-black tracking-tight text-cyan-300">{kr.akurasiBasah !== null ? `${kr.akurasiBasah}%` : '—'}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">akurasi DI AIR ({kr.nBasah} episode)</span>
+                </div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-black/50"><div className="h-full rounded-full bg-cyan-500" style={{ width: `${kr.akurasiBasah ?? 0}%` }} /></div>
+              </div>
+              <div className={`rounded-xl border p-3 ${egoMati ? 'border-rose-500/60 bg-rose-500/[0.09]' : 'border-white/10 bg-black/30'}`}>
+                <div className="flex items-baseline gap-2">
+                  <span className={`text-4xl font-black tracking-tight ${egoMati ? 'text-rose-300' : 'text-neutral-200'}`}>{kr.selisihPoin !== null ? `${kr.selisihPoin > 0 ? '+' : ''}${kr.selisihPoin}` : '—'}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">poin gurun vs air — ego dibunuh di angka ini</span>
+                </div>
+                <p className="mt-1 text-[11px] leading-snug text-neutral-300">{egoMati ? 'yang merasa kuat di air belum pernah diuji di tempat likuiditas menghilang' : 'arus tidak lebih buruk di gurun — dicatat apa adanya, dilarang jadi papan iklan'}</p>
+              </div>
+              <div className="rounded-xl border border-orange-500/40 bg-black/40 p-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-4xl font-black tracking-tight text-orange-300">{gp ? `${gp.akurasi !== null ? `${gp.akurasi}%` : '—'}` : '—'}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400">gurun paksa — {gp ? `${gp.n} jam TERKERING diadili eksklusif` : '—'}</span>
+                </div>
+                <p className="mt-1 text-[11px] leading-snug text-neutral-300">{gp?.terburuk ? `terburuk: ${gp.terburuk.hasil}` : 'belum ada episode terburuk di jendela ini'}</p>
+              </div>
+            </div>
+            {kr.honesti && (
+              <p className={`mt-2 text-[12px] font-semibold leading-snug ${kr.honesti.vonis.startsWith('BERPURA') || kr.honesti.vonis.startsWith('EGO') ? 'text-rose-200' : 'text-neutral-200'}`}>{kr.honesti.vonis}</p>
+            )}
+            <p className="mt-1 text-[10px] leading-snug text-neutral-500">HUKUM PENGADILAN GURUN: ujian yang hidup memaksa bertahan saat aliran kering, likuiditas menghilang, dan setiap keputusan menyakitkan — ambangnya diukur dari jam-jam paling mati pasar nyata, bukan dari kenyamanan simulator; ego yang lulus di air belum diuji apa-apa.</p>
+          </Kartu>
+        );
+      })()}
       {/* ===== banner vonis kaskade (time traveler) ===== */}
       <Kartu className={a.vonis.alarm ? (a.vonis.korban === 'SHORT' ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-rose-400/40 bg-rose-500/5') : ''}>
         <div className="flex flex-wrap items-center gap-2">
@@ -4573,7 +4753,7 @@ type BerkasGudang = { file: string; ukuranB: number; umurTulisMenit: number | nu
 type KematianDiniN = { id: string; judul: string; teks: string; parah: number; sisi: string };
 type StokKelasN = { bernyawa: number; sedakan: number; mayatHidup: number; mati: number; teks: string; mayatDaftar: string[] };
 type JedaNadiN = { rataJedaMenit: number | null; maxJedaMenit: number | null; teks: string };
-type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string; kematianDini?: KematianDiniN[]; stok?: StokKelasN; jeda?: JedaNadiN };
+type DenyutNadi = { at: string; detakKe: number; jantung: JantungPantau[]; gudang: BerkasGudang[]; alarm: string[]; cerita: string; kematianDini?: KematianDiniN[]; stok?: StokKelasN; jeda?: JedaNadiN; aritmia?: { cv: number | null; level: 'METRONOM' | 'TIDAK-BERATURAN' | 'PENGUNGKAP'; teks: string }; tekananMendadak?: { pct: number | null; arah: 'NAIK' | 'TURUN' | null; jam: string | null; teks: string }; ekg?: { jedaMenit: number[]; rataMenit: number | null } };
 type NadiPayload = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
 type BriefingBaris = { bagian: string; teks: string };
 type Briefing = { at: string; hari: string; fokus: string; judul: string; sikap: string; alasanSikap: string; baris: BriefingBaris[]; perintah: string; sumber: string[] };
@@ -4617,9 +4797,51 @@ function NadiHidup() {
   };
   return (
     <>
+      {/* PERINGATAN KEMATIAN DINI — banner merah berdenyut paling atas (gelombang 4:
+          keluhan pemilik "ia menenangkan, padahal justru saat itulah bahaya sedang
+          mengendap" — bahaya DILARANG tampil rapi di bawah daftar; ia berteriak dulu) */}
+      {(t?.kematianDini?.[0]?.parah ?? 0) >= 0.7 && t?.kematianDini?.[0] && (
+        <div className="rounded-xl border border-rose-500/70 bg-rose-500/[0.14] p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="relative flex h-3 w-3"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" /><span className="relative inline-flex h-3 w-3 rounded-full bg-rose-500" /></span>
+            <span className="text-lg font-black tracking-tight text-rose-200">PERINGATAN KEMATIAN DINI — {t.kematianDini[0].judul} ({(t.kematianDini[0].parah * 100).toFixed(0)}%)</span>
+            <Badge tone="merah">{t.kematianDini[0].sisi}</Badge>
+          </div>
+          <p className="mt-1 text-[13px] leading-snug text-rose-100">{t.kematianDini[0].teks}</p>
+          <p className="mt-1 text-[10px] text-rose-300/80">nadi mengetuk SEBELUM palu jatuh — yang menenangkan saat darah keluar itu bukan nadi, itu obat bius</p>
+        </div>
+      )}
       <Kartu>
         <JudulKecil warna="text-lime-300">nadi hidup — galian ke-{t?.detakKe ?? nadi?.detakKe ?? 0} · {t?.jantung.filter((j) => j.hidup).length ?? '…'}/{t?.jantung.length ?? '…'} jantung hidup</JudulKecil>
         <p className="mb-2 text-[12px] text-neutral-300">{t?.cerita ?? 'nadi menggali gudang tiap 5 menit — galian pertama menyusul…'}</p>
+        {/* EKG NADI — gelombang 4: denyut tidak beraturan DIUKUR dari jeda nyata, bukan diklaim */}
+        {t?.ekg && t.ekg.jedaMenit.length >= 3 && (() => {
+          const j = t.ekg!.jedaMenit;
+          const mx = Math.max(...j), mn = Math.min(...j);
+          const w = 560, h = 88;
+          const pts = j.map((v, i) => `${((i / Math.max(1, j.length - 1)) * (w - 8) + 4).toFixed(1)},${(h - 10 - ((v - mn) / Math.max(1e-9, mx - mn)) * (h - 22)).toFixed(1)}`).join(' ');
+          const bergolak = t.aritmia?.level === 'PENGUNGKAP' || t.aritmia?.level === 'TIDAK-BERATURAN';
+          return (
+            <div className={`mt-1 rounded-lg border p-2 ${bergolak ? 'border-rose-500/40 bg-rose-500/[0.05]' : 'border-white/10 bg-black/30'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-lime-300">ekg nadi — jeda antar-galian nyata (24 detak terakhir)</span>
+                {t.aritmia && <Badge tone={t.aritmia.level === 'PENGUNGKAP' ? 'merah' : t.aritmia.level === 'METRONOM' ? 'amber' : 'netral'}>aritmia {t.aritmia.level}{t.aritmia.cv !== null ? ` CV ${(t.aritmia.cv * 100).toFixed(0)}%` : ''}</Badge>}
+                {t.ekg.rataMenit !== null && <span className="text-[10px] text-neutral-500">rata {t.ekg.rataMenit} mnt · rentang {mn.toFixed(1)}–{mx.toFixed(1)} mnt</span>}
+              </div>
+              <svg viewBox={`0 0 ${w} ${h}`} className="mt-1 h-20 w-full" preserveAspectRatio="none">
+                <polyline points={pts} fill="none" stroke={bergolak ? '#f43f5e' : '#a3e635'} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+              </svg>
+              <p className="mt-1 text-[11px] leading-snug text-neutral-400">{t.aritmia?.teks ?? ''}</p>
+            </div>
+          );
+        })()}
+        {/* TEKANAN MENDADAK — gelombang 4: amplitudo candle 5m terbesar DI ANTARA dua galian */}
+        {t?.tekananMendadak && (
+          <div className={`mt-2 rounded-lg border p-2 ${t.tekananMendadak.pct !== null && t.tekananMendadak.pct >= 1.2 ? 'border-rose-500/50 bg-rose-500/[0.07]' : 'border-white/10 bg-black/30'}`}>
+            <div className="text-[10px] font-bold uppercase tracking-widest text-rose-300">tekanan mendadak di antara dua galian — diukur dari candle 5m nyata</div>
+            <p className="mt-0.5 text-[12px] leading-snug text-neutral-200">{t.tekananMendadak.teks}</p>
+          </div>
+        )}
         {t?.jeda && <p className="mb-2 text-[11px] leading-snug text-neutral-400"><b>irama denyut:</b> {t.jeda.teks}</p>}
         <div className="grid gap-2 md:grid-cols-2">
           {(t?.jantung ?? []).map((j) => (
