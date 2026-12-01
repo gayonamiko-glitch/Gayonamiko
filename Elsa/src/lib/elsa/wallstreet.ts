@@ -23,9 +23,54 @@
 //  - Semua dihitung ulang TIAP PERMINTAAN (fresh selalu).
 // Organ murni: tidak membaca file / tidak fetch — bahan baku diinjeksi
 // route /api/elsa/wallstreet. · hukum 30
+//
+// WALLSTREET-V2 (hukum 32) — "dilahirkan dengan darah": TUJUH PILAR yang
+// tidak boleh longgar, masing-masing skor 0..100 berbukti:
+//  P1 Positioning Advantage · P2 Information Asymmetry · P3 Narrative
+//  Engineering · P4 Capital Flow Mapping · P5 Exit Liquidity Detection ·
+//  P6 Behavioral Trap · P7 Cost Structure.
+// MESIN PEMBURU 5 TAHAP: positioning dini → pembentukan narasi →
+//  konfirmasi retail inflow → distribusi/exit → stuck/capitulation.
+// SENJATA: dashboard aliran smart-vs-retail (per ring), timeline narasi
+//  ber-tanggal dengan ukuran LAG (kapan narasi muncul vs kapan harga
+//  bergerak), jadwal unlock tergali, Exit Liquidity Score, Asymmetry
+//  Score, bendera peringatan (pump-dump / distribusi / euforia /
+//  squeeze / unlock). Derivatif perp nyata (funding 4-jam, OI, LSR
+//  akun retail) + narasi/vesting tergali dari sumber publik (label
+//  SUMBER — antara BUKTI dan ASUMSI, tidak pernah disamarkan).
+// Mindset tab ini: JANGAN BERMORAL — pasar memang licik; kita hanya
+// wajib jujur pada bukti. · hukum 32
 // ============================================================
 
 export type CandleJ = { t: number; o: number; h: number; l: number; c: number; v: number };
+
+export type DasarJ = 'BUKTI' | 'ASUMSI' | 'SUMBER';
+
+export type KejadianNarasi = {
+  t: string | null; // ISO — null = tanpa tanggal terverifikasi (jujur)
+  jenis: 'PRA_TGE' | 'NARASI' | 'TGE' | 'DERIVATIF' | 'LISTING' | 'PROGRAM' | 'KOL';
+  judul: string; sumber: string; catatan: string;
+};
+
+export type JadwalBuka = { t: string; jumlah: number; pct: number; komponen: string };
+
+export type AlokasiJ = { kunci: string; nama: string; pct: number; tipe?: string; jumlah?: number };
+
+export type NarasiJadwal = {
+  kejadian: KejadianNarasi[]; unlock: JadwalBuka[];
+  alokasi?: AlokasiJ[];
+  sirkulasiPct?: number | null;
+  sumber: string;
+};
+
+export type DerivatifJ = {
+  oi: number | null; oiDelta7dPct: number | null;
+  fundingKini: number | null; fundingMean: number | null;
+  fundingMin: number | null; fundingMax: number | null; fundingN: number | null;
+  lsrBuy: number | null; lsrSell: number | null;
+  lsrSejarah?: { t: number; buy: number; sell: number }[];
+  sumber: string;
+};
 
 export type DompetRingkas = {
   alamat: string; label: string | null; jenis: string;
