@@ -80,6 +80,14 @@ export type DenyutNadi = {
   kematianDini?: KematianDini[]; // tanda kematian dini pada POSISI hidup — sebelum mayatnya jadi
   stok?: StokKelas; // gudang: stok bernyawa vs mayat hidup
   jeda?: JedaNadi; // denyut tak beraturan — tekanan mendadak terbaca dari jeda
+  // HUKUM NADI GEL.4 (keluhan pemilik 2026-12-01): "terlalu tenang dan
+  // 'teratur'… nadi yang hidup harus bisa merasakan denyut yang tidak beraturan,
+  // tekanan mendadak… ia menenangkan, padahal justru saat itulah bahaya sedang
+  // mengendap" — kini aritmia DIUKUR (CV jeda), tekanan mendadak antara dua
+  // galian DIUKUR dari candle 5m nyata, dan EKG ditulis untuk waveform UI.
+  aritmia?: AritmiaNadi;
+  tekananMendadak?: TekananNadi;
+  ekg?: { jedaMenit: number[]; rataMenit: number | null };
 };
 export type NadiGudangData = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
 
@@ -87,6 +95,9 @@ export type NadiGudangData = { at: string; detakKe: number; atTerakhir: string |
 export type KematianDini = { id: string; judul: string; teks: string; parah: number; sisi: string };
 export type StokKelas = { bernyawa: number; sedakan: number; mayatHidup: number; mati: number; teks: string; mayatDaftar: string[] };
 export type JedaNadi = { rataJedaMenit: number | null; maxJedaMenit: number | null; teks: string };
+// GEL.4 — aritmia + tekanan mendadak (denyut tidak beraturan diukur, bukan diklaim)
+export type AritmiaNadi = { cv: number | null; level: 'METRONOM' | 'TIDAK-BERATURAN' | 'PENGUNGKAP'; teks: string };
+export type TekananNadi = { pct: number | null; arah: 'NAIK' | 'TURUN' | null; jam: string | null; teks: string };
 
 // harga hidup — 1 candle 60m Bybit, mark untuk mengukur posisi (bukan tebakan)
 async function hargaHidup(): Promise<number | null> {
@@ -190,6 +201,50 @@ function jedaNadiDari(riwayat: DenyutNadi[]): JedaNadi {
     ? `denyut TAK BERATURAN: rata jeda ${rata.toFixed(1)} mnt, terpanjang ${max.toFixed(1)} mnt — nadi yang selalu rapat dan rapi itu METRONOM, bukan jantung; jeda yang memanjang = tekanan mendadak yang nyata (jantung tersendat saat medan berat), dan saat itulah bahaya mengendap diam-diam`
     : `denyut rata ${rata.toFixed(1)} mnt · terpanjang ${max.toFixed(1)} mnt — irama stabil HARI INI, tapi stabil bukan kata "aman": tekanan mendadak datang tanpa janji, dan nadi tidak menandatangani kata itu`;
   return { rataJedaMenit: Math.round(rata * 10) / 10, maxJedaMenit: Math.round(max * 10) / 10, teks };
+}
+
+// GEL.4 — ARITMIA: CV (deviasi/rata) jeda terakhir. METRONOM = terlalu rapi =
+// gejala (jantung yang tak pernah merasakan tekanan); PENGUNGKAP = lonjakan
+// tekanan mendadak nyata. Jantung yang hidup memang TIDAK rapi.
+function aritmiaDari(jedaMenit: number[]): AritmiaNadi {
+  if (jedaMenit.length < 5) return { cv: null, level: 'TIDAK-BERATURAN', teks: 'riwayat jeda belum cukup untuk mengukur aritmia — denyut berikutnya menulis sejarah' };
+  const rata = jedaMenit.reduce((s, v) => s + v, 0) / jedaMenit.length;
+  const sd = Math.sqrt(jedaMenit.reduce((s, v) => s + (v - rata) ** 2, 0) / jedaMenit.length);
+  const cv = rata > 0 ? Math.round((sd / rata) * 100) / 100 : null;
+  const level: AritmiaNadi['level'] = cv === null ? 'TIDAK-BERATURAN' : cv < 0.10 ? 'METRONOM' : cv <= 0.35 ? 'TIDAK-BERATURAN' : 'PENGUNGKAP';
+  const teks = level === 'METRONOM'
+    ? `aritmia ${(cv * 100).toFixed(0)}% — denyut TERLALU rapi: jantung yang selalu rapat itu METRONOM, bukan organ hidup; medan nyata menekan denyut mendadak dan metronom tak pernah merasakannya — diakui sebagai GEJALA, bukan capaian`
+    : level === 'PENGUNGKAP'
+      ? `aritmia ${(cv * 100).toFixed(0)}% — TAK BERATURAN BERAT: jeda melompat ${Math.min(...jedaMenit).toFixed(1)}–${Math.max(...jedaMenit).toFixed(1)} mnt; tekanan mendadak nyata menghantam jantung — di sinilah bahaya mengendap, dan nadi TIDAK menenangkan`
+      : `aritmia ${(cv * 100).toFixed(0)}% — denyut tak beraturan hidup: jeda bergerak, tekanan terasa; jantung yang hidup memang tidak rapi`;
+  return { cv, level, teks };
+}
+
+// GEL.4 — TEKANAN MENDADAK: amplitudo candle 5m TERBESAR di antara dua galian.
+// Denyut 5 menit hampir melesat ledakan yang terjadi di sela-sela detak —
+// kini diukur dari candle Bybit nyata, bukan diklaim.
+async function tekananMendadakOf(atTerakhir: string | null, now: number): Promise<TekananNadi> {
+  try {
+    const cs = await getCandles(SIMBOL, '5', 96);
+    const batas = atTerakhir ? Date.parse(atTerakhir) : now - 30 * 60_000;
+    const sejak = cs.filter((c) => c.t >= batas);
+    if (!sejak.length) return { pct: null, arah: null, jam: null, teks: 'belum ada candle 5m sejak denyut terakhir — denyut ini datang segera setelah sebelumnya; tekanan diukur di galian berikutnya' };
+    let terbaik = sejak[0];
+    let terbesar = -1;
+    for (const c of sejak) {
+      const amp = (c.h - c.l) / Math.max(c.c, 1e-12);
+      if (amp > terbesar) { terbesar = amp; terbaik = c; }
+    }
+    const arah: 'NAIK' | 'TURUN' = terbaik.c >= terbaik.o ? 'NAIK' : 'TURUN';
+    const pct = Math.round(terbesar * 1000) / 10;
+    const menitSejak = Math.round((now - terbaik.t) / 60000);
+    const teks = pct >= 1.2
+      ? `TEKANAN MENDADAK ${arah} ${pct}% (${new Date(terbaik.t).toISOString().slice(11, 16)} UTC · ${menitSejak} mnt lalu) terjadi DI ANTARA dua galian — denyut 5 menit hampir melesatkannya; inilah tekanan yang dulu tak pernah terasa karena tab terlalu tenang, kini DIUKUR dari candle nyata antara dua detak`
+      : `tekanan di antara dua galian: amplitudo terbesar ${pct}% arah ${arah} (${menitSejak} mnt lalu) — tenang TIDAK ditandatangani nadi: tekanan berikutnya datang tanpa janji`;
+    return { pct, arah, jam: new Date(terbaik.t).toISOString(), teks };
+  } catch {
+    return { pct: null, arah: null, jam: null, teks: 'tekanan mendadak tak terukur denyut ini — data 5m gagal diambil (diakui, bukan dihias)' };
+  }
 }
 
 // JANTUNG registry — file state + toleransi telat (menit)
@@ -309,6 +364,13 @@ export async function denyutNadi(): Promise<DenyutNadi | null> {
     const kematianDini = deteksiKematianDini(now, mark);
     const stok = kelasStok(gudang);
     const jeda = jedaNadiDari(lama?.riwayat ?? []);
+    // GEL.4 — aritmia diukur + tekanan mendadak antara dua galian + EKG untuk waveform
+    const tArr = (lama?.riwayat ?? []).map((r) => Date.parse(r.at)).filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
+    const jedaEkg: number[] = [];
+    for (let i = 1; i < tArr.length; i++) jedaEkg.push((tArr[i] - tArr[i - 1]) / 60000);
+    const ekgList = jedaEkg.slice(-24);
+    const aritmia = aritmiaDari(ekgList);
+    const tekananMendadak = await tekananMendadakOf(lama?.atTerakhir ?? null, now);
     const nHidup = jantung.filter((j) => j.hidup).length;
     const nGudangHidup = gudang.filter((g) => g.berdenyut).length;
     const parahMaks = kematianDini[0]?.parah ?? 0;
@@ -318,7 +380,7 @@ export async function denyutNadi(): Promise<DenyutNadi | null> {
     const cerita = alarm.length
       ? `${parahMaks >= 0.7 ? 'JANGAN TENANG — ' : ''}galian ke-${detakKe}: ${nHidup}/${jantung.length} jantung hidup, ${nGudangHidup}/${gudang.length} berkas gudang berdenyut 24 jam — ${alarm.length} AMIGDALA TIDUR: ${alarm.map((a) => a.split(':')[0].replace('AMIGDALA TIDUR: ', '')).join(', ')}.${akhiran} Nadi yang bekerja adalah vitamin otak: tanpa galian ini kecolongan datang diam-diam.`
       : `${parahMaks >= 0.7 ? 'JANGAN TENANG — ' : ''}galian ke-${detakKe}: SEMUA ${jantung.length}/${jantung.length} jantung hidup · ${nGudangHidup}/${gudang.length} berkas gudang berdenyut — amigdala tiap organ menyala;${akhiran}`;
-    const denyut: DenyutNadi = { at: new Date(now).toISOString(), detakKe, jantung, gudang, alarm, cerita, kematianDini, stok, jeda };
+    const denyut: DenyutNadi = { at: new Date(now).toISOString(), detakKe, jantung, gudang, alarm, cerita, kematianDini, stok, jeda, aritmia, tekananMendadak, ekg: { jedaMenit: ekgList, rataMenit: ekgList.length ? Math.round((ekgList.reduce((s, v) => s + v, 0) / ekgList.length) * 10) / 10 : null } };
     const data: NadiGudangData = {
       at: denyut.at, detakKe, atTerakhir: denyut.at, terkini: denyut,
       riwayat: [denyut, ...(lama?.riwayat ?? [])].slice(0, CAP_RIWAYAT),
@@ -355,6 +417,8 @@ export function bacaNadiGudang(): NadiGudangData {
     kematianDini: deteksiKematianDini(now, null), // tanpa mark hidup di jalur sinkron — fallback teks jantung dompet
     stok: kelasStok(gudang),
     jeda: { rataJedaMenit: null, maxJedaMenit: null, teks: 'riwayat denyut belum cukup untuk mengukur irama — galian pertama menulis sejarah' },
+    aritmia: { cv: null, level: 'TIDAK-BERATURAN', teks: 'aritmia belum terukur — galian pertama menulis sejarah' },
+    tekananMendadak: { pct: null, arah: null, jam: null, teks: 'tekanan mendadak belum terukur — jalur sinkron tak menunggu jaringan; galian asinkron berikutnya mengukurnya dari candle 5m nyata' },
     cerita: 'nadi belum berdenyut jadwal — galian pertama langsung saat dibaca (jujur dilabel)',
   };
   return { at: denyut.at, detakKe: 0, atTerakhir: null, terkini: denyut, riwayat: [denyut] };

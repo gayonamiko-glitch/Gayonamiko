@@ -18,11 +18,12 @@
 // melonjak +37% — kecolongan struktural yang kini ditutup)
 // + ketua dewan bersertifikat. Vonis wajib biner: BUY atau SELL.
 // ============================================================
+import fs from 'fs';
 import { clamp, sgn } from './indicators';
 import { klVonis } from './kompleks';
 import type { SumberKesaksian } from './sumber';
 
-export const ARAH_BRAIN_VERSI = '1.12';
+export const ARAH_BRAIN_VERSI = '1.13';
 const TARGET_DISIPLIN = 2.2;
 const STOP_MIN = 1.2;
 const STOP_MAX = 2.6;
@@ -435,6 +436,151 @@ function instingVonis(cs: import('./indicators').Candle[], kl: ReturnType<typeof
   };
 }
 
+// ============================================================
+// HUKUM AUDIT TEPAT WAKTU (keluhan pemilik 2026-12-01 — gelombang 4):
+// "Kepastian Arah kehilangan naluri… hanya mengonfirmasi apa yang sudah
+// terlihat mata… stempel setelah kejadian, bukan radar sebelum kejadian…
+// kita selalu merasa sudah tahu, padahal selalu terlambat."
+// → setiap jeritan insting HIDUP DICATAT (waktu + skor + vonis + harga)
+//   ke db/init/arah/insting.json. Saat jeritan berikutnya dihitung, jeritan
+//   lama DIADILI candle yang telah menutup sejak panggilannya:
+//   • BOHONG dianggap BENAR bila harga merosot MELAWAN arah vonis ≥ ambang
+//     (maks(1,5%, 0,5 ATR)) dalam 3 candle — kebohongan yang diendus radar
+//     akhirnya terbongkar di medan.
+//   • BERBALIK-DINI dianggap BENAR bila harga bergerak ke arah berbaliknya
+//     ≥ ambang dalam 3 candle — pembalikan disedot SEBELUM chart menjelaskan.
+//   • TEPAT WAKTU (lead) = waktu jeritan vs candle konfirmasi. Lead positif
+//     = radar berteriak SEBELUM chart sadar (jam terukur, bukan klaim);
+//     lead ≤ 0 diakui jujur: stempel, bukan radar.
+//   • STAMPEL = gerakan ≥ ambang SUDAH terjadi SEBELUM jeritan (mencari ke
+//     belakang ≤ 2 candle) — radar datang ke pemakaman; dihitung & diakui
+//     sebagai kegagalan naluri, dilarang disembunyikan.
+//   Jeritan HIDUP tak diadili (tanpa peringatan, tanpa dakwaan). Setiap
+//   jeritan yang belum cukup candle ditandai MENUNGGU — jujur, bukan dihias.
+// ============================================================
+export type AuditInsting = {
+  at: string;
+  nRekam: number; nDinilai: number; nMenunggu: number;
+  nBohong: number; nBohongBenar: number;
+  nBerbalik: number; nBerbalikBenar: number;
+  nStempel: number;
+  hitPct: number | null;
+  rataLeadJam: number | null;
+  stempelPct: number | null;
+  terakhirDinilai: { at: string; vonis: string; hasil: string; leadJam: number | null } | null;
+  teks: string;
+};
+
+const DIR_ARAH = '/home/z/my-project/db/init/arah';
+const FILE_INSTING = `${DIR_ARAH}/insting.json`;
+type RekamInsting = {
+  at: string; vonis: InstingArah['vonis']; bohong: number; berbalik: number;
+  arahVonis: 'NAIK' | 'TURUN'; arahBerbalik: 'NAIK' | 'TURUN'; harga: number;
+};
+
+function bacaRekamInsting(): RekamInsting[] {
+  try {
+    if (!fs.existsSync(FILE_INSTING)) return [];
+    const d = JSON.parse(fs.readFileSync(FILE_INSTING, 'utf8')) as RekamInsting[];
+    return Array.isArray(d) ? d : [];
+  } catch { return []; }
+}
+
+function tulisRekamInsting(r: RekamInsting[]): void {
+  try {
+    fs.mkdirSync(DIR_ARAH, { recursive: true });
+    fs.writeFileSync(FILE_INSTING, JSON.stringify(r.slice(-160)));
+  } catch { /* abai — denyut berikutnya menulis lagi */ }
+}
+
+function auditInstingOrgan(
+  cs: import('./indicators').Candle[],
+  insting: InstingArah,
+  arahV: 'NAIK' | 'TURUN',
+  hargaKini: number,
+): AuditInsting {
+  const rekam = bacaRekamInsting();
+  const baru: RekamInsting = {
+    at: insting.at, vonis: insting.vonis, bohong: insting.bohong.skor, berbalik: insting.berbalik.skor,
+    arahVonis: arahV, arahBerbalik: insting.berbalik.arah, harga: hargaKini,
+  };
+  // dedupe: tak ada dua jeritan dalam 45 menit — radar berdenyut, bukan banjir log
+  const atBaru = Date.parse(baru.at);
+  const terlaluDekat = rekam.some((r) => Math.abs(atBaru - Date.parse(r.at)) < 45 * 60_000);
+  if (!terlaluDekat) rekam.push(baru);
+  tulisRekamInsting(rekam);
+
+  // ambang = maks(1,5%, 0,5 ATR) — kebisingan harian tak boleh dihitung naluri
+  const n = cs.length;
+  let atr = 0;
+  for (let i = Math.max(1, n - 14); i < n; i++) {
+    const hi = cs[i].h, lo = cs[i - 1].l;
+    atr += hi - lo;
+  }
+  const atrRata = atr / Math.max(1, Math.min(13, n - 1));
+  const ambang = Math.max(0.015, 0.5 * (atrRata / Math.max(hargaKini, 1e-9)));
+
+  let nDinilai = 0, nBenar = 0, nStempel = 0, nMenunggu = 0;
+  let nBohong = 0, nBohongBenar = 0, nBerbalik = 0, nBerbalikBenar = 0;
+  const leadJam: number[] = [];
+  let terakhirDinilai: AuditInsting['terakhirDinilai'] = null;
+  for (const r of rekam) {
+    if (r.vonis === 'HIDUP') continue; // tanpa peringatan = tanpa dakwaan
+    const tCall = Date.parse(r.at);
+    if (!Number.isFinite(tCall)) continue;
+    const harga = r.harga > 0 ? r.harga : hargaKini;
+    // pergerakan sesuai dakwaan:
+    const melawan = (ts: import('./indicators').Candle[]) =>
+      r.vonis === 'BOHONG'
+        ? (r.arahVonis === 'NAIK' ? (harga - Math.min(...ts.map((c) => c.l))) / harga : (Math.max(...ts.map((c) => c.h)) - harga) / harga)
+        : (r.arahBerbalik === 'NAIK' ? (Math.max(...ts.map((c) => c.h)) - harga) / harga : (harga - Math.min(...ts.map((c) => c.l))) / harga);
+    // candle SETELAH jeritan (window 3) — konfirmasi
+    const sesudah = cs.filter((c) => c.t >= tCall && c.t <= tCall + 3 * 86_400_000);
+    const sebelum = cs.filter((c) => c.t < tCall && c.t >= tCall - 2 * 86_400_000);
+    if (sesudah.length < 2) { nMenunggu++; continue; } // belum cukup medan menutup — MENUNGGU
+    nDinilai++;
+    let konfirmTs: number | null = null;
+    for (let i = 0; i < sesudah.length; i++) {
+      if (melawan([sesudah[i]]) >= ambang) { konfirmTs = sesudah[i].t; break; }
+    }
+    const sudahStempel = sebelum.length > 0 && melawan(sebelum) >= ambang;
+    if (sudahStempel) nStempel++;
+    const benar = konfirmTs !== null;
+    if (benar) {
+      nBenar++;
+      if (r.vonis === 'BOHONG') nBohongBenar++; else nBerbalikBenar++;
+      if (konfirmTs !== null && konfirmTs > tCall) leadJam.push((konfirmTs - tCall) / 3_600_000);
+    }
+    if (r.vonis === 'BOHONG') nBohong++; else nBerbalik++;
+    terakhirDinilai = {
+      at: r.at, vonis: r.vonis,
+      hasil: benar
+        ? `TERBUKTI ${r.vonis === 'BOHONG' ? 'kebohongan terbongkar' : 'pembalikan datang'} — jeritan lebih dulu ${leadJam.length ? `${leadJam[leadJam.length - 1].toFixed(1)} jam` : '—'}`
+        : sudahStempel
+          ? 'STEMPEL: gerakan sudah terjadi sebelum jeritan — radar datang ke pemakaman'
+          : `TAK TERBUKTI dalam jendela 3 candle — naluri menuduh tanpa bukti medan, dicatat sebagai salah` ,
+      leadJam: leadJam.length ? leadJam[leadJam.length - 1] : null,
+    };
+  }
+  const hitPct = nDinilai > 0 ? Math.round((nBenar / nDinilai) * 100) : null;
+  const rataLead = leadJam.length ? Math.round((leadJam.reduce((s, v) => s + v, 0) / leadJam.length) * 10) / 10 : null;
+  const stempelPct = nDinilai > 0 ? Math.round((nStempel / nDinilai) * 100) : null;
+  const teks = nDinilai === 0
+    ? nMenunggu > 0
+      ? `${nMenunggu} jeritan tercatat menunggu candle menutup — audit tepat waktu akan mengadilinya otomatis; radar yang belum diadili belum boleh disebut radar`
+      : rekam.length > 0
+        ? `${rekam.length} jeritan tercatat dan semuanya HIDUP (tanpa peringatan, tanpa dakwaan) — jeritan BOHONG/BERBALIK pertama yang menyala akan dicatat waktunya dan diadili candle nyata; "kita selalu terlambat" kini punya jam pembuktian`
+        : 'belum ada jeritan tercatat — dari denyut berikutnya, SETIAP jeritan bohong/berbalik dicatat waktunya dan diadili candle nyata: "kita selalu terlambat" kini punya jam pembuktian'
+    : `audit tepat waktu: ${nBenar}/${nDinilai} jeritan terbukti (${hitPct}%)${rataLead !== null ? ` · rata-rata berteriak ${rataLead} jam SEBELUM chart mengaku` : ''}${stempelPct !== null && stempelPct > 0 ? ` · ${stempelPct}% stempel setelah kejadian (diakui, dilarang disembunyikan)` : ''} — naluri yang diadili candle nyata, bukan merasa sudah tahu`;
+  return {
+    at: new Date().toISOString(),
+    nRekam: rekam.length, nDinilai, nMenunggu,
+    nBohong, nBohongBenar, nBerbalik, nBerbalikBenar,
+    nStempel, hitPct, rataLeadJam: rataLead, stempelPct,
+    terakhirDinilai, teks,
+  };
+}
+
 export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], ignisiVoto?: SumberKesaksian[], denganInsting?: boolean) {
   const kl = klVonis(cs);
   const f = kl.fitur;
@@ -553,6 +699,9 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // HUKUM INSTING PRA-KEJADIAN — hanya di keputusan HIDUP (flag); ujian/riwayat
   // tetap murni candle tanpa bocor. Indra membaca yang lampu chart belum tunjukkan.
   const insting = denganInsting === true ? instingVonis(cs, kl, f, arah) : null;
+  // HUKUM AUDIT TEPAT WAKTU — jeritan lama diadili candle nyata; yang baru dicatat.
+  // "Kita selalu terlambat" kini punya jam pembuktian: lead terukur, stempel diakui.
+  const instingAudit = denganInsting === true && insting ? auditInstingOrgan(cs, insting, arah, entry) : null;
   const vonis = arah === 'NAIK' ? 'BUY' : 'SELL';
   const st = eksekusiStop(kl, arah, entry, atrV);
   const trigLvl = Math.max(kl.pool.level + 0.8 * atrV, entry + 0.25 * atrV);
@@ -577,6 +726,7 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   return {
     versi, vonis, arah, kepastian, skorArah, bukti, buktiKunci: searah, eksekusi, lapisan, konsensus, alasan,
     ...(insting ? { insting } : {}),
+    ...(instingAudit ? { instingAudit } : {}),
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, aspek5: kl.aspek5, poolLevel: kl.pool.level, poolSide: kl.pool.side, poolSwept: kl.pool.swept, alasan: kl.alasan, grab: kl.grab, pd: kl.pd, gauntlet: kl.gauntlet },
   };
 }
