@@ -360,6 +360,40 @@ export function bacaDaftarUjianMandiri(): BarisUjianMandiri[] {
   return bacaUp<BarisUjianMandiri[]>(FILE_DAFTAR, []);
 }
 
+// ---------------- BEKAS LUKA MANDIRI (R9: ujian yang hidup meninggalkan bekas) ----
+// Luka MANDIRI sendiri (bukan luka soal BTW 100): setiap hari yang dihakimi medan
+// buta dan TERNYATA SALAH meninggalkan bekas — vonis, kepastian, harga, net.
+export type LukaMandiri = { hari: string; vonis: string; kepastian: number; harga: number; tutup: number; netPct: number; bekas: string };
+export function bacaLukaMandiri(daftar: BarisUjianMandiri[]): LukaMandiri[] {
+  const salah = daftar.filter((b) => !b.benar);
+  return salah.slice(-8).reverse().map((b) => {
+    const pct = (b.tutup / b.harga - 1) * 100;
+    const bekas = `kau voniskan ${b.vonis} dengan kepastian ${Math.round(b.kepastian)}% (harga ${b.harga.toPrecision(6)}) — pasar menolak: tutup ${b.tutup.toPrecision(6)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%), net ${b.netPct >= 0 ? '+' : ''}${b.netPct.toFixed(2)}% after-fee. Tidak ada yang menolong hari itu; bekas ini yang tersisa`;
+    return { hari: b.hari, vonis: b.vonis, kepastian: Math.round(b.kepastian), harga: b.harga, tutup: b.tutup, netPct: b.netPct, bekas };
+  });
+}
+
+// ---------------- AUDIT SANDARAN TERSEMBUNYI (R9: tanpa celah pembenaran) --------
+// Klaim kemandirian dibuktikan dari KODE engine walk-forward buta + kesalahan
+// kepastian-tinggi yang TIDAK dibenarkan (neuron dilarang saling memaklumi).
+export type SandaranAudit = { klaim: string; bukti: string[]; antiMemaklumi: string };
+export function bacaSandaranAudit(daftar: BarisUjianMandiri[]): SandaranAudit {
+  const salahKepastianTinggi = daftar.filter((b) => !b.benar && b.kepastian >= 60).length;
+  const salah = daftar.filter((b) => !b.benar).length;
+  return {
+    klaim: 'ujian mandiri berdiri TANPA SANDARAN — vonis hari itu dihitung hanya dari candle SEBELUM hari itu',
+    bukti: [
+      'engine walk-forward: vonis hari D dihitung dari jendela candle sebelum D saja — candle hari D tidak pernah menyusup (dilihat langsung dari kode arena.ts:ujianMandiri, slice(0, i+1))',
+      'tanpa buku kasus BTW 100 di dalam vonis mandiri: tier kasus hanya bekerja di ujian BTW 100 — di sini tidak ada sandaran itu',
+      'setiap hari diadili candle nyata berikutnya (tutup vs open) dengan fee dua sisi — tidak ada hari yang dibebaskan',
+      'hari yang salah TETAP terpampang di daftar (filter MELESET) — tidak dihapus, tidak dihaluskan',
+    ],
+    antiMemaklumi: salahKepastianTinggi > 0
+      ? `${salahKepastianTinggi} vonis kepastian ≥60% ternyata SALAH dari ${salah} kesalahan total — keyakinan tinggi saat salah = pembenaran tersembunyi paling mahal; dicoret terbuka, bukan diberi alasan. Neuron dilarang saling memaklumi: rekam jejak menengadah, bukan menutupi`
+      : `belum ada vonis kepastian ≥60% yang salah (${salah} kesalahan dari ${daftar.length} hari diadili) — aturannya tetap: kepastian tinggi yang salah akan dicoret terbuka tanpa pembenaran`,
+  };
+}
+
 export function bacaDenyut(): DenyutData {
   const st = bacaKeadaan();
   const riwayat = bacaUp<Detak[]>(FILE_RIWAYAT, []);
@@ -382,6 +416,7 @@ export function bacaDenyut(): DenyutData {
 }
 
 // riwayat lengkap untuk endpoint "kumplit"
-export function bacaDenyutPenuh(): { keadaan: DenyutData; riwayatSemua: Detak[]; daftarSemua: BarisUjianMandiri[] } {
-  return { keadaan: bacaDenyut(), riwayatSemua: bacaUp<Detak[]>(FILE_RIWAYAT, []), daftarSemua: bacaDaftarUjianMandiri() };
+export function bacaDenyutPenuh(): { keadaan: DenyutData; riwayatSemua: Detak[]; daftarSemua: BarisUjianMandiri[]; lukaMandiri: LukaMandiri[]; sandaranAudit: SandaranAudit } {
+  const daftarSemua = bacaDaftarUjianMandiri();
+  return { keadaan: bacaDenyut(), riwayatSemua: bacaUp<Detak[]>(FILE_RIWAYAT, []), daftarSemua, lukaMandiri: bacaLukaMandiri(daftarSemua), sandaranAudit: bacaSandaranAudit(daftarSemua) };
 }

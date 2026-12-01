@@ -76,6 +76,7 @@ export type ModalJiwa = {
   keyakinanSelesai: KeyakinanModal[];
   kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number };
   hukumBertarung?: string; // HUKUM PEMILIK yuzoka1: modal yang takut = setengah mati — modal WAJIB bertarung
+  lapar?: { lukaDitampung: number; nSelesai: number; hariSejakLuka: number | null; verdict: string }; // R9: modal tak boleh merasa aman terlalu lama
   kepahaman: { kunci: string; judul: string; n: number; benar: number; akurasi: number }[];
   modulasi: ModulasiVonis | null;
   kesaksian: KesaksianModal[];
@@ -320,6 +321,25 @@ export async function denyutModal(m: MasukanJiwa): Promise<ModalJiwa> {
   const nTerjawab = st.selesai.length;
   const nBenar = st.selesai.filter((b) => b.status === 'DITEPATI').length;
 
+  // LAPAR (R9 hukum pemilik: modal tak boleh merasa aman terlalu lama) — luka
+  // nyata yang DITAMPUNG dari kalibrasi: GAGAL/MELEWAT = bekas; hari sejak luka
+  // terakhir mengukur seberapa lama modal sudah merasa aman (aman = setengah mati).
+  const lukaList = st.selesai.filter((b) => b.status === 'GAGAL' || b.status === 'MELEWAT');
+  const lukaTerakhirAt = lukaList[0]?.dijawabAt ?? null;
+  const hariSejakLuka = lukaTerakhirAt ? Math.floor((now - Date.parse(lukaTerakhirAt)) / 86_400_000) : null;
+  const lapar = {
+    lukaDitampung: lukaList.length,
+    nSelesai: st.selesai.length,
+    hariSejakLuka,
+    verdict: st.selesai.length === 0
+      ? 'modal belum pernah diadili medan — belum pernah benar-benar hidup; pedang mandiri wajib membukakan slot dan membiarkan luka terukur'
+      : hariSejakLuka === null
+        ? `${st.selesai.length} janji selesai tanpa SATU pun luka — modal yang tak pernah terluka adalah modal yang tidak pernah benar-benar hidup; dilarang merasa aman`
+        : hariSejakLuka >= 2
+          ? `modal merasa aman ${hariSejakLuka} hari sejak luka terakhir (${lukaList.length} luka ditampung dari ${st.selesai.length} aduan) — aman terlalu lama = modal mulai mati; lapar harus dijaga`
+          : `luka terakhir ${hariSejakLuka === 0 ? 'hari ini' : 'kemarin'} — modal masih basah darah: ${lukaList.length} luka ditampung, tumbuh lebih ganas dari bekasnya (${st.selesai.length - lukaList.length} aduan menepat)`,
+  };
+
   // 5) VITAMIN — kesaksian ke dewan AR-E11 (top-2 keyakinan + reputasi)
   const kesaksian: KesaksianModal[] = [];
   const urut = [...st.terbuka].sort((a, b) => b.keyakinan - a.keyakinan).slice(0, 2);
@@ -347,6 +367,7 @@ export async function denyutModal(m: MasukanJiwa): Promise<ModalJiwa> {
     keyakinanTerbuka: st.terbuka,
     keyakinanSelesai: st.selesai.slice(0, 12),
     kalibrasi: { nTerjawab, nBenar, akurasi: nTerjawab > 0 ? nBenar / nTerjawab : 0 },
+    lapar,
     kepahaman,
     modulasi: m.vonis.modulasi,
     kesaksian,
