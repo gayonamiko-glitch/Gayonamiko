@@ -23,6 +23,7 @@ import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/mantra/panels';
 import TabParabolik from '@/components/mantra/parabolik-tab';
+import TabWallstreet from '@/components/mantra/wallstreet-tab';
 
 type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot: number; cara: string };
 type Payload = Record<string, unknown> & {
@@ -174,6 +175,7 @@ const TABS = [
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'parabolik', label: 'Peta Parabolik' },
+  { id: 'wallstreet', label: 'Wallstreet' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -686,6 +688,7 @@ export default function HalamanArena() {
               )}
 
               {tab === 'parabolik' && <TabParabolik />}
+              {tab === 'wallstreet' && <TabWallstreet />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">

@@ -1,0 +1,182 @@
+{
+ "dihitungAt": "2026-12-01T12:59:36.620Z",
+ "data": {
+  "koin": "MANTRAUSDT",
+  "dihitungAt": "2026-12-01T12:59:36.620Z",
+  "hargaKini": 0.002197,
+  "frame": {
+   "jenis": "NEGATIVE-SUM",
+   "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $6.879 likuidasi short dalam 24 jam terakhir",
+   "estBiayaHarianUsd": 1000,
+   "dasar": "fee 5 bps × vol24j futures $2.1 jt (asumsi terbuka)"
+  },
+  "aktor": {
+   "smart": {
+    "label": "SMART MONEY (yang punya posisi dulu & data lebih dalam)",
+    "bukti": [
+     "paus net spot +$3.026 (sisi penempatan SEIMBANG) dalam jendela radar",
+     "20 cetakan paus tercatat di radar (batas ukuran ambang organ)",
+     "pola terbaca: SPOT DIBELI + SHORT DIPASANG (HEDGED) — vonis radar: PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT."
+    ]
+   },
+   "dumb": {
+    "label": "DUMB MONEY (kerumunan yang datang belakangan)",
+    "bukti": [
+     "funding (radar paus) -0.3250% · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
+     "kerumunan sudah membayar: $2.075 long + $6.879 short dilikuidasi 24 jam — posisi yang dipaksakan menutup rugi",
+     "OI Bybit $0.0 jt — ukuran panggung yang disewa kerumunan"
+    ]
+   }
+  },
+  "skema": [
+   {
+    "akt": 1,
+    "judul": "AKUMULASI SUNYI — pihak besar posisi dulu, di harga rendah",
+    "status": "TERBUKTI",
+    "bukti": [
+     "net spot paus +$3.026 — penimbunan terbaca",
+     "top-20: —",
+     "riwayat OI belum cukup"
+    ]
+   },
+   {
+    "akt": 2,
+    "judul": "NARASI & PROMOSI — bait dibentuk supaya kerumunan datang",
+    "status": "TERPANTAU",
+    "bukti": [
+     "catatan mentalist: bait tidak selalu koran — funding — dan rasio akun long — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
+     "jejak pertumbuhan kerumunan menunggu riwayat lebih panjang",
+     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$3.026 (jendela 412 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$13.487)"
+    ]
+   },
+   {
+    "akt": 3,
+    "judul": "PINTU EXIT — retail adalah exit liquidity",
+    "status": "TERBUKTI",
+    "bukti": [
+     "pool yang sudah disapu 24 jam: long $2.075 / short $6.879 — exit liquidity bukan teori, ini tagihan",
+     "basis tak terbaca",
+     "funding -0.3250% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
+    ]
+   },
+   {
+    "akt": 4,
+    "judul": "TRANSFER — siapa untung, siapa stuck, berapa dimakan biaya",
+    "status": "TERPANTAU",
+    "bukti": [
+     "est. fee harian ±$1.000 keluar dari sistem (negative-sum) — sebelum pintu untung/rugi dibagi",
+     "likuidasi 24 jam = transfer paksa: posisi kerumunan ditutup rugi, sisi lawan menampung",
+     "paus menempatkan diri di sisi SEIMBANG — kerumunan (rasio long —) berdiri di sisi yang sama (transfer menunggu)",
+     "harga akhir leg turun ×62.81 (peta parabolik) = transfer terbesar yang pernah dicatat koin ini: yang menahan di $0.057–$0.116 membayar dengan harga, bukan fee"
+    ]
+   }
+  ],
+  "narasi": {
+   "terbacaLangsung": false,
+   "catatanMentalist": [
+    "funding +0.0000% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan",
+    "rasio akun long — = hasil akhir promosi: berapa banyak yang percaya",
+    "OI — = ukuran panggung yang dibayar kerumunan",
+    "koran dan influencer tidak dibaca di sini — bukan karena tidak ada, tapi karena bacaannya tak bisa diverifikasi; jejak modal tidak bisa berbohong"
+   ]
+  },
+  "garisManipulasi": [
+   {
+    "tanggal": "2026-11-04",
+    "jenis": "PUMP",
+    "harga": 0.10434,
+    "perubahanPct": 60.2,
+    "volZ": 2.4,
+    "catatan": "lonjakan 60.2% satu hari dengan volume 2.4σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-05",
+    "jenis": "DUMP",
+    "harga": 0.0828,
+    "perubahanPct": -20.6,
+    "volZ": 4.7,
+    "catatan": "kejatuhan -20.6% satu hari dengan volume 4.7σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-06",
+    "jenis": "DISTRIBUSI",
+    "harga": 0.0825,
+    "perubahanPct": -0.4,
+    "volZ": 1.1,
+    "catatan": "setelah gerak -20.6%, harga diam -0.4% tapi volume 1.1σ — tukar tangan besar: yang punya posisi lepas ke yang lari di belakang"
+   },
+   {
+    "tanggal": "2026-11-20",
+    "jenis": "PUMP",
+    "harga": 0.0667,
+    "perubahanPct": 17.7,
+    "volZ": 2.7,
+    "catatan": "lonjakan 17.7% satu hari dengan volume 2.7σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-21",
+    "jenis": "DISTRIBUSI",
+    "harga": 0.06782,
+    "perubahanPct": 1.7,
+    "volZ": 1.4,
+    "catatan": "setelah gerak 17.7%, harga diam 1.7% tapi volume 1.4σ — tukar tangan besar: yang punya posisi lepas ke yang lari di belakang"
+   },
+   {
+    "tanggal": "2026-11-22",
+    "jenis": "PUMP",
+    "harga": 0.08393,
+    "perubahanPct": 23.8,
+    "volZ": 3,
+    "catatan": "lonjakan 23.8% satu hari dengan volume 3σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-23",
+    "jenis": "PUMP",
+    "harga": 0.09943,
+    "perubahanPct": 18.5,
+    "volZ": 4.1,
+    "catatan": "lonjakan 18.5% satu hari dengan volume 4.1σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-26",
+    "jenis": "DUMP",
+    "harga": 0.002506,
+    "perubahanPct": -97,
+    "volZ": 7.6,
+    "catatan": "kejatuhan -97.0% satu hari dengan volume 7.6σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-27",
+    "jenis": "DUMP",
+    "harga": 0.002251,
+    "perubahanPct": -10.2,
+    "volZ": 3.1,
+    "catatan": "kejatuhan -10.2% satu hari dengan volume 3.1σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   },
+   {
+    "tanggal": "2026-11-30",
+    "jenis": "PUMP",
+    "harga": 0.002309,
+    "perubahanPct": 21.3,
+    "volZ": 4.9,
+    "catatan": "lonjakan 21.3% satu hari dengan volume 4.9σ di atas rata-rata — tanda tangan aktivitas besar, bukan kerumunan kecil"
+   }
+  ],
+  "kacamata": [
+   "harga: spot 0.002197 · perp — · basis —",
+   "funding — (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
+   "OI $— · vol24j futures $2.1 jt · spot $0.4 jt",
+   "tape: whale beli $0 vs jual $0 · cetakan paus $14.950 · taker futures 24j $1.991.034",
+   "top-20 whale: — · Δlong —% · Δshort —%",
+   "pola formasi: SPOT DIBELI + SHORT DIPASANG (HEDGED) → PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT.",
+   "korban berikutnya: —"
+  ],
+  "catatanJujur": [
+   "fee taker diasumsikan 5 bps (estimasi terbuka, bukan fakta venue) — biaya nyata per trader berbeda menurut tier",
+   "umpan narasi (berita/influencer/media) TIDAK terbaca langsung dari organ data ini — yang dibaca adalah jejak MODAL-nya; narasi koran tidak diarikan",
+   "semua angka dari organ koin ini sendiri: payload arena (modal/paus, Bybit×Gate dsb.) + candle harian riwayat_harian.json",
+   "zero-sum antar trader di perp minus fee; di spot transfer terjadi lewat harga — kerumunan yang masuk belakangan membayar dengan harga, bukan dengan invoice",
+   "garis manipulasi dihitung dari 315 candle harian: ambang gerak ≥10% + volume ≥1.5σ; distribusi = volume ≥1σ setelah gerak besar dengan harga diam"
+  ]
+ }
+}

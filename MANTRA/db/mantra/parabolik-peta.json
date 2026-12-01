@@ -1,9 +1,9 @@
 {
- "dihitungAt": "2026-12-01T12:49:19.257Z",
+ "dihitungAt": "2026-12-01T12:52:27.030Z",
  "peta": {
   "koin": "MANTRAUSDT",
-  "dihitungAt": "2026-12-01T12:49:19.257Z",
-  "hargaKini": 0.002267,
+  "dihitungAt": "2026-12-01T12:52:27.030Z",
+  "hargaKini": 0.002234,
   "jendela": {
    "dari": "2026-05-15",
    "sampai": "2026-11-30",
@@ -149,14 +149,14 @@
   "luka": [],
   "vonisParabola": {
    "arah": "BOCAH_DUA_SISI",
-   "alasan": "leg turun hidup, sinyal campur (pantul 25.4%, momentum 0.7%)"
+   "alasan": "leg turun hidup, sinyal campur (pantul 25.4%, momentum -0.8%)"
   },
   "vonisTeknis": {
    "arah": "BUY",
-   "keyakinan": 50
+   "keyakinan": 51
   },
   "catatanJujur": [
-   "semua angka dari candle harian nyata MANTRAUSDT (200 candle, 2026-05-15 → 2026-11-30) · harga kini 0.002267 dari denyut hidup",
+   "semua angka dari candle harian nyata MANTRAUSDT (200 candle, 2026-05-15 → 2026-11-30) · harga kini 0.002234 dari denyut hidup",
    "ETA memakai asumsi parabola melambat (decay 0.72 per anak tangga) · ekstensi ekstrem tetap ditulis walau peluangnya nol (hukum anti-kecolongan) · dua vonis boleh berbeda dan tidak saling menutupi",
    "belum ada luka ≥1.5× yang terukur sejak praduga-v1 lahir — klaim kini dicatat tiap leg supaya kecolongan berikutnya TERUKIR, bukan tersembunyi"
   ]
