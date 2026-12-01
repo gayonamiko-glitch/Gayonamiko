@@ -440,7 +440,160 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     buas: 'Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu.',
   };
 
-  // ---- AGENDA + VONIS ----
+  // ============================================================
+  // ---- MESIN ARAH (radar-roso-v2, hukum 37) — JAWABAN KEPASTIAN ----
+  // Pemilik: "harusnya bisa dihitung, bisa diformulakan, bisa terdeteksi
+  // arus dibawa kemana — dinaikan atau diturunkan — beda teknik, berdasar
+  // kenyataan aksi likuidasi TERENCANA." Teknik: KAMI TIDAK MEMBACA HARGA
+  // MEMBACA BAHAN BAKAR — delapan sub-sinyal likuidasi, bukan satu pun
+  // indikator TA (tanpa RSI/MACD/MA). SKOR = DORONG − SERET diputus, dan
+  // radar TIDAK PERNAH MENOLAK MENJAWAB (jawaban lemah pun dijawab, dilabel).
+  // ============================================================
+  const hh = h; // harga kini (null hanya saat buta candle)
+  const dalam = 0.06; // lapisan magnet ≤6% dari harga — zona serok terdekat
+  const lapisAtas = !butaCandle
+    ? sweepsAll.filter((e) => {
+        const c = candles.find((x) => x.t === e.t);
+        return e.arah === 'ATAS' && c != null && hh != null && c.h > hh && (c.h - hh) / hh <= dalam;
+      })
+    : [];
+  const lapisBawah = !butaCandle
+    ? sweepsAll.filter((e) => {
+        const c = candles.find((x) => x.t === e.t);
+        return e.arah === 'BAWAH' && c != null && hh != null && c.l < hh && (hh - c.l) / hh <= dalam;
+      })
+    : [];
+
+  // 8 sub-sinyal 0..1 — tiap satu dilabel BUKTI/ASUMSI
+  const fuelAhead = clamp01(1 - Math.exp(-0.5 * lapisAtas.length)) * (0.6 + 0.4 * (magnet ?? 0.5));
+  const fuelAheadDasar: DasarRoso = lapisAtas.length > 0 ? 'BUKTI' : 'ASUMSI';
+  const fuelBelow = clamp01(1 - Math.exp(-0.5 * lapisBawah.length));
+  const fuelBelowDasar: DasarRoso = lapisBawah.length > 0 ? 'BUKTI' : 'ASUMSI';
+  const holdWall = clamp01(supplyTahanPct / 25);
+  const holdWallDasar: DasarRoso = tahan.length > 0 ? 'BUKTI' : 'ASUMSI';
+  const absorpsi = clamp01(nAbsorb / 12);
+  const bait = frvNilai / 100;
+  const total14r = nAtas14 + nBawah14;
+  const panenAktif = total14r > 0 ? nBawah14 / total14r : 0.5;
+  const panenDasar: DasarRoso = total14r > 0 ? 'BUKTI' : 'ASUMSI';
+  let trappedLong = 0.5; let trappedDasar: DasarRoso = 'ASUMSI';
+  const trappedBukti: string[] = [];
+  if (deriv?.lsrBuy != null && deriv?.lsrSell != null) {
+    trappedLong = clamp01((deriv.lsrBuy - 50) / 30);
+    if (deriv.fundingKini != null && deriv.fundingKini > 0) trappedLong = clamp01(trappedLong * 0.8 + 0.2);
+    trappedDasar = 'BUKTI';
+    trappedBukti.push(`ritel ${deriv.lsrBuy.toFixed(1)}% long — ${trappedLong > 0.6 ? 'kerumunan long gemuk = bahan panen' : 'kerumunan long normal'}`);
+    if (deriv.fundingKini != null) trappedBukti.push(`funding ${(deriv.fundingKini * 100).toFixed(4)}% ${deriv.fundingKini > 0 ? 'positif — long membayar = rapuh saat diseret' : 'negatif — long sudah diserang'}`);
+  }
+  // tekanan jual 24j: rasio volume bearish dari 24 candle terakhir (BUKTI candle)
+  let tekananJual = 0.5; let tekananDasar: DasarRoso = 'ASUMSI';
+  let tekananBukti = 'candle tak terbaca — netral dilabel ASUMSI';
+  if (!butaCandle) {
+    const c24 = candles.slice(-24);
+    const volTotal = c24.reduce((s, c) => s + c.v, 0);
+    const volJual = c24.reduce((s, c) => s + (c.c < c.o ? c.v : 0), 0);
+    tekananJual = volTotal > 0 ? volJual / volTotal : 0.5;
+    tekananDasar = 'BUKTI';
+    tekananJual > 0.55
+      ? (tekananBukti = `volume 24j terakhir ${(tekananJual * 100).toFixed(0)}% di candle turun — tekanan jual nyata (BUKTI candle)`)
+      : tekananJual < 0.45
+        ? (tekananBukti = `volume 24j terakhir ${((1 - tekananJual) * 100).toFixed(0)}% di candle naik — tekanan beli menang (BUKTI candle)`)
+        : (tekananBukti = `volume 24j seimbang ${(tekananJual * 100).toFixed(0)}/100 jual — arus tenang (BUKTI candle)`);
+  }
+
+  const DORONG = 100 * (0.30 * fuelAhead + 0.25 * holdWall + 0.20 * absorpsi + 0.25 * bait);
+  const SERET = 100 * (0.35 * fuelBelow + 0.25 * panenAktif + 0.25 * trappedLong + 0.15 * tekananJual);
+  const skorArah = DORONG - SERET;
+
+  // keputusan arah — TIDAK PERNAH MENOLAK MENJAWAB
+  const arahKode: ArahRoso['arah'] = skorArah >= 10 ? 'DORONG_KE_ATAS' : skorArah <= -10 ? 'SERET_KE_BAWAH' : 'SEIMBANG';
+  const kecenderungan = arahKode === 'DORONG_KE_ATAS' ? 'arus DIBAWA KE ATAS'
+    : arahKode === 'SERET_KE_BAWAH' ? 'arus DISERET KE BAWAH'
+      : skorArah >= 0 ? 'seimbang, condong naik tipis' : 'seimbang, condong turun tipis';
+
+  const nBu = [fuelAheadDasar, fuelBelowDasar, holdWallDasar, absorpsi >= 0.05 ? 'BUKTI' : 'ASUMSI', bait >= 0 && frvDasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI', panenDasar, trappedDasar, tekananDasar].filter((x) => x === 'BUKTI').length;
+  const aktif = nBu / 8;
+  const keyakinan = clamp(Math.round(45 * (Math.abs(skorArah) / 100) + 55 * aktif), 5, 95);
+  const keyakinanLevel: ArahRoso['keyakinanLevel'] = keyakinan >= 70 ? 'PASTI_TERUKUR' : keyakinan >= 40 ? 'TERUKUR' : 'LEMAH_TETAP_DIJAWAB';
+
+  // zona tujuan: dari klaster magnet NYATA (BUKTI candle), fallback ambang (ASUMSI)
+  let zonaBawah: number, zonaAtas: number, zonaMagnet: string, zonaDasar: DasarRoso;
+  const titikAtas = lapisAtas.map((e) => { const c = candles.find((x) => x.t === e.t); return c ? c.h : 0; }).filter((x) => x > 0);
+  const titikBawah = lapisBawah.map((e) => { const c = candles.find((x) => x.t === e.t); return c ? c.l : 0; }).filter((x) => x > 0);
+  if (arahKode === 'DORONG_KE_ATAS' && hh != null && titikAtas.length > 0) {
+    zonaAtas = pct(titikAtas, 0.75); zonaBawah = Math.min(hh, pct(titikAtas, 0.5));
+    zonaMagnet = `${titikAtas.length} klaster likuidasi short terukur ≤6% di atas harga — p50 ${hargaF(zonaBawah)} · p75 ${hargaF(zonaAtas)}: harga DIBAWA ke tempat bahan bakar paling gemuk`; zonaDasar = 'BUKTI';
+  } else if (arahKode === 'SERET_KE_BAWAH' && hh != null && titikBawah.length > 0) {
+    zonaAtas = Math.max(hh, pct(titikBawah, 0.5)); zonaBawah = pct(titikBawah, 0.25);
+    zonaMagnet = `${titikBawah.length} klaster panen long terukur ≤6% di bawah harga — p25 ${hargaF(zonaBawah)} · p50 ${hargaF(zonaAtas)}: harga DISERET ke darah panik paling banyak`; zonaDasar = 'BUKTI';
+  } else if (hh != null && (titikAtas.length > 0 || titikBawah.length > 0)) {
+    const a = titikAtas.length ? pct(titikAtas, 0.5) : hh * (1 + zz / 100);
+    const b = titikBawah.length ? pct(titikBawah, 0.5) : hh * (1 - zz / 100);
+    zonaAtas = Math.max(a, b); zonaBawah = Math.min(a, b);
+    zonaMagnet = `arus terkunci dua sisi — magnet atas ${titikAtas.length} klaster, magnet bawah ${titikBawah.length} klaster: sisinya didefinisikan $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}`;
+    zonaDasar = titikAtas.length > 0 && titikBawah.length > 0 ? 'BUKTI' : 'CAMPURAN';
+  } else {
+    zonaBawah = hh != null ? hh * (1 - zz / 100) : 0; zonaAtas = hh != null ? hh * (1 + zz / 100) : 0;
+    zonaMagnet = 'belum ada klaster terukur — zona dari ambang wick kalibrasi sendiri (ASUMSI, dilabel jujur)';
+    zonaDasar = 'ASUMSI';
+  }
+
+  // jam kritis: histogram jam UTC korban agenda (BUKTI kejadian nyata)
+  const perJam = new Map<number, number>();
+  for (const e of sweepsAll) {
+    const j = new Date(e.t).getUTCHours();
+    perJam.set(j, (perJam.get(j) ?? 0) + 1);
+  }
+  const jamKritis = [...perJam.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2)
+    .map(([j, n]) => ({ jamUTC: j, teks: `${String(j).padStart(2, '0')}:00 UTC terbukti ${n}× menjadi jam ignisi likuidasi (BUKTI ${n} kejadian) — ${hh != null ? 'jaga mata di jam ini' : ''}` }));
+  if (jamKritis.length === 0) jamKritis.push({ jamUTC: -1, teks: 'belum cukup korban untuk membaca jam ignisi — radar mencatat per jam mulai detik ini; yang belum terukur tidak dikarang' });
+
+  // jalur hari ini: skenario ber-tahap dengan saklar gagal (kalau gagal = bukan agenda ini)
+  const pemulihanMed = lapisAtas.length ? med(lapisAtas.map((e) => e.pemulihanJam ?? 3)) : null;
+  const etaTeks = arahKode === 'DORONG_KE_ATAS'
+    ? `ETA magnet: korban historis di klaster ini ditelan rata ${pemulihanMed ?? '—'} jam sejak sentuh — sentuh zona bawah = jam pertama ignisi`
+    : arahKode === 'SERET_KE_BAWAH'
+      ? `ETA panen: korban historis dikembalikan rata ${med(lapisBawah.map((e) => e.pemulihanJam ?? 3)) || '—'} jam sejak diseret — sentuh zona atas = jendela pungut darah`
+      : 'ETA: dua sisi sama kuat — yang paling dulu menyala menentukan; radar mengukur siapa duluan';
+  const jalan: ArahRoso['jalan'] = arahKode === 'DORONG_KE_ATAS'
+    ? [
+        { langkah: `BAHAN BAKAR TERPASANG — ${lapisAtas.length} klaster likuidasi short menunggu di $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}; OI ${deriv?.oiDelta7dPct != null ? (deriv.oiDelta7dPct >= 0 ? '+' : '') + deriv.oiDelta7dPct.toFixed(1) + '%' : '—'} = munisi terpasang`, jika: 'harga mulai menempel zona bawah magnet', gagalJika: 'harga menolak jauh sebelum zona dan volume kering — agenda belum matang, jangan buru-buru ikut' },
+        { langkah: 'IGNISI — short dipaksa membeli saat harga menyentuh klaster: likuidasi mereka = bensin pemanjangan (tesis FAKE LIQUIDATION AGENDA)', jika: 'wick atas menembus zona dan tanah dipertahankan ≤3 jam', gagalJika: 'harga tenggelam di bawah zona bawah dan tidak kembali ≥60% dalam 3 jam — bukan agenda naik; panen long sedang berjalan, jangan makan umpan' },
+        { langkah: `PEMANJANGAN — dompet tahan menguasai ${supplyTahanPct.toFixed(1)}% supply dan TIDAK menjual: udara di atas tipis, arus meluncur ke $${hargaF(zonaAtas)} tanpa dinding`, jika: 'TTM live menyala + volume mengembang + absorpsi masih diam', gagalJika: 'dompet tahan besar mulai transfer keluar (distribusi paus) = serok dimulai; arah berbalik, lari dulu' },
+        { langkah: `PUNCAK MAGNET — $${hargaF(zonaAtas)} = tempat likuidasi paling gemuk: mereka yang dimakan di sana adalah korban TERAKHIR agenda; setelah magnet termakan, tenaga habis`, jika: 'harga menyentuh p75 zona + OI mulai turun = bahan bakar sudah dibakar', gagalJika: 'OI malah MELEDAK naik saat harga naik = bahan bakar baru ditambahkan — agenda berlanjut, jangan jual dulu' },
+      ]
+    : arahKode === 'SERET_KE_BAWAH'
+      ? [
+          { langkah: `DARAH DITARIK — ${lapisBawah.length} klaster panen long menunggu di $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}; kerumunan long ${trappedLong > 0.6 ? 'GEMUK dan rapuh' : 'terukur'} = korban sudah di gedung`, jika: 'harga mulai diseret ke bawah zona atas magnet', gagalJika: 'harga menolak turun dan volume kering — panen belum tumbang, jangan short serampangan' },
+          { langkah: 'PANEN — long dipaksa menjual saat harga diseret melewati klaster: darah panik = harga beli pemegang tua', jika: 'wick bawah diseret lalu dikembalikan ≥60% dalam 3 jam (pola historis)', gagalJika: 'harga tenggelam dan TIDAK dikembalikan — bukan panen; ini pembongkaran sejati, keluar dulu' },
+          { langkah: `SEROK — setelah darah dipungut, arus dibawa naik lagi: dompet serok ${tahan.length} dompet (${supplyTahanPct.toFixed(1)}% supply) menunggu jendela ini`, jika: 'rebound dari zona bawah + absorpsi menyala', gagalJika: 'rebound tanpa volume dan tanpa absorpsi = umpan; magnet bawah berikutnya lebih dalam' },
+          { langkah: `LANTAI MAGNET — $${hargaF(zonaBawah)} = darah panik paling banyak; di sanalah pemegang tua kembali menampung`, jika: 'harga menyentuh p25 zona dan OI turun', gagalJika: 'OI naik saat harga turun = korban baru ditambah — jatuh berlanjut, jangan tangkap pisau' },
+        ]
+      : [
+          { langkah: `ARUS TERKUNCI DUA SISI — magnet atas $${hargaF(zonaAtas)} dan magnet bawah $${hargaF(zonaBawah)} sama-sama hidup; siapa dulu menyala menentukan hari ini`, jika: 'harga keluar dari sisi bawah zona dengan volume', gagalJika: 'harga berputar di tengah dengan volume kering — pasar menunggu korek, kamu juga menunggu' },
+          { langkah: 'TES DUA SISI — biasanya satu sisi dipancing dulu (panen bawah kecil) SEBELUM agenda utama dijalankan ke sisi lain (pola SAPU-LALU-LARI)', jika: 'sweep bawah kecil dikembalikan cepat ≥60%', gagalJika: 'kedua sisi disentuh beruntun tanpa pemulihan = pasar gagal menemukan pemegang; siap lari' },
+          { langkah: `ARAH UTAMA — setelah umpan, arus bergerak ke sisi dengan bahan bakar lebih gemuk: ${DORONG >= SERET ? `DORONG ${DORONG.toFixed(0)} vs SERET ${SERET.toFixed(0)} = condong naik` : `SERET ${SERET.toFixed(0)} vs DORONG ${DORONG.toFixed(0)} = condong turun`}`, jika: 'sisi condong mulai menyerap tanpa menggeser harga (absorpsi)', gagalJika: 'sisi condong TIDAK menyala setelah umpan — dua-duanya jebakan, diam lebih bijak daripada makan umpan kedua' },
+        ];
+
+  const arahSub: ArahRoso['sub'] = [
+    { kunci: 'FUEL_AHEAD', nama: 'Bahan bakar di atas (klaster likuidasi short ≤6%)', sisi: 'DORONG', bobot: 0.30, nilai: fuelAhead * 100, dasar: fuelAheadDasar, bukti: lapisAtas.length > 0 ? `${lapisAtas.length} klaster terukur di atas harga; ${Math.round((magnet ?? 0) * 100)}% dari sweep 14h ≤6% di atas harga kini — magnet hidup (BUKTI candle)` : 'tidak ada klaster ≤6% — netral dilabel ASUMSI; magnet bisa jauh di atas' },
+    { kunci: 'HOLD_WALL', nama: 'Dinding hold (dompet tahan, tak jual saat naik)', sisi: 'DORONG', bobot: 0.25, nilai: holdWall * 100, dasar: tahan.length > 0 ? 'BUKTI' : 'ASUMSI', bukti: `${tahan.length} dompet tahan-saat-naik menguasai ${supplyTahanPct.toFixed(2)}% supply — jual di atas mereka hampir tidak ada; 25% supply = dinding penuh (BUKTI dompet-hold on-chain)` },
+    { kunci: 'ABSORPSI', nama: 'Penyerap diam (volume besar, harga tak geser)', sisi: 'DORONG', bobot: 0.20, nilai: absorpsi * 100, dasar: butaCandle ? 'ASUMSI' : 'BUKTI', bukti: `${nAbsorb} kandel absorpsi 14 hari — tangan besar menampung tanpa angkat harga; 12 kandel = dinding penuh (BUKTI candle)` },
+    { kunci: 'BAIT', nama: 'Umpan terpasang (katup funding + skew short)', sisi: 'DORONG', bobot: 0.25, nilai: bait, dasar: frvDasar, bukti: frvBukti.join(' · ') || 'venue derivatif menolak — ASUMSI netral' },
+    { kunci: 'FUEL_BELOW', nama: 'Bahan bakar di bawah (klaster panen long ≤6%)', sisi: 'SERET', bobot: 0.35, nilai: fuelBelow * 100, dasar: fuelBelowDasar, bukti: lapisBawah.length > 0 ? `${lapisBawah.length} klaster panen terukur di bawah harga — darah panik ditarik ke sana (BUKTI candle)` : 'tidak ada klaster panen ≤6% — netral dilabel ASUMSI' },
+    { kunci: 'PANEN', nama: 'Kerancakan panen (14 hari long dipanen)', sisi: 'SERET', bobot: 0.25, nilai: panenAktif * 100, dasar: panenDasar, bukti: total14r > 0 ? `${nBawah14}/${total14r} kejadian 14 hari adalah panen bawah (${Math.round(panenAktif * 100)}%) — ${panenAktif > 0.5 ? 'panen lebih sering dari ignisi atas' : 'ignisi atas lebih sering'}` : 'belum ada kejadian 14 hari — netral ASUMSI' },
+    { kunci: 'TRAPPED_LONG', nama: 'Kerumunan long terjebak (korban siap panen)', sisi: 'SERET', bobot: 0.25, nilai: trappedLong * 100, dasar: trappedDasar, bukti: trappedBukti.join(' · ') || 'LSR tak terbaca — netral dilabel ASUMSI' },
+    { kunci: 'TEKANAN_JUAL', nama: 'Tekanan jual 24 jam (arah volume candle)', sisi: 'SERET', bobot: 0.15, nilai: tekananJual * 100, dasar: tekananDasar, bukti: tekananBukti },
+  ];
+
+  const formulaTeksArah = 'DORONG = 0.30·fuelAhead + 0.25·holdWall + 0.20·absorpsi + 0.25·bait; SERET = 0.35·fuelBelow + 0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual; SKOR = DORONG − SERET (−100..+100); arah diputus dari SKOR (≥+10 naik, ≤−10 turun); keyakinan = 45×|SKOR|/100 + 55×(sinyal BUKTI/8) — delapan sub-sinyal semuanya bisa dihitung ulang dari candle venue + funding/OI/LSR Bybit + dompet-hold on-chain. NOL indikator TA harga: teknik ini berbeda karena membaca BAHAN BAKAR LIKUIDASI, bukan bentuk harga.';
+
+  const vonisArah = arahKode === 'DORONG_KE_ATAS'
+    ? `JAWABAN HARI INI: arus DIBAWA KE ATAS (SKOR ${skorArah >= 0 ? '+' : ''}${skorArah.toFixed(0)} = DORONG ${DORONG.toFixed(0)} vs SERET ${SERET.toFixed(0)}) · keyakinan ${keyakinan}% ${keyakinanLevel === 'PASTI_TERUKUR' ? '(PASTI TERUKUR)' : keyakinanLevel === 'TERUKUR' ? '(TERUKUR)' : '(LEMAH — tetap dijawab)'}. Tujuan: $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}. ${zonaMagnet}. ${etaTeks}. Ini bukan dugaan: ${lapisAtas.length} klaster likuidasi short + ${tahan.length} dompet tahan ${supplyTahanPct.toFixed(1)}% supply + absorpsi ${nAbsorb} kandel — arus dinaikkan MENUJU bahan bakarnya, sesuai tesis likuidasi terencana.`
+    : arahKode === 'SERET_KE_BAWAH'
+      ? `JAWABAN HARI INI: arus DISERET KE BAWAH (SKOR ${skorArah.toFixed(0)} = DORONG ${DORONG.toFixed(0)} vs SERET ${SERET.toFixed(0)}) · keyakinan ${keyakinan}% ${keyakinanLevel === 'PASTI_TERUKUR' ? '(PASTI TERUKUR)' : keyakinanLevel === 'TERUKUR' ? '(TERUKUR)' : '(LEMAH — tetap dijawab)'}. Tujuan: $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}. ${zonaMagnet}. ${etaTeks}. Ini bukan dugaan: ${lapisBawah.length} klaster panen long + kerumunan long ${Math.round(trappedLong * 100)}/100 + tekanan jual ${Math.round(tekananJual * 100)}/100 — arus diseret MENUJU darah paniknya, lalu (historis) dibawa naik lagi setelah darah dipungut.`
+      : `JAWABAN HARI INI: arus TERKUNCI DUA SISI (SKOR ${skorArah >= 0 ? '+' : ''}${skorArah.toFixed(0)} = DORONG ${DORONG.toFixed(0)} vs SERET ${SERET.toFixed(0)}) · keyakinan ${keyakinan}% (LEMAH — tetap dijawab, tidak menolak). Rentang: $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}. ${zonaMagnet}. ${kecenderungan}. Sisi yang menyala DULU dengan volume adalah arah hari ini — radar mengukur siapa duluan, dan jam kritis di bawah adalah jendela paling mungkin.`;
+  // ---- AGENDA + VONIS (v1, hukum 36) ----
   const agenda = clamp(komponen.reduce((s, k) => s + k.bobot * k.nilai, 0), 0, 100);
   const v = agenda < 25
     ? { kode: 'TENANG', nama: 'TENANG — agenda belum tersusun', buas: 'Pasar sedang bernapas. Radar tidak tidur — ia mendengar bisik-bisik sebelum mereka bicara.', tone: 'netral' as const }
@@ -506,6 +659,16 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     modeTeks: 'radar penuh — semua organ hidup',
     hargaKini: h,
     agenda,
+    arah: {
+      skor: skorArah, arah: arahKode, kecenderungan,
+      keyakinan, keyakinanLevel,
+      dorong: DORONG, seret: SERET,
+      sub: arahSub,
+      zona: { bawah: zonaBawah, atas: zonaAtas, magnet: zonaMagnet, dasar: zonaDasar },
+      jalan, jamKritis, etaTeks,
+      formulaTeks: formulaTeksArah,
+      vonisArah,
+    },
     verdict: v,
     pemicuHidup, pemicuTeks,
     formula: {

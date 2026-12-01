@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 20ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 50ms (compile: 2ms, render: 48ms)
- GET /api/elsa/ujian-mandiri 200 in 53ms (compile: 1944µs, render: 51ms)
- POST /api/elsa 200 in 372ms (compile: 3ms, render: 369ms)
- GET /api/elsa 200 in 1918ms (compile: 3ms, render: 1915ms)
- GET /api/elsa 200 in 1265ms (compile: 1782µs, render: 1263ms)
- GET /api/elsa 200 in 19ms (compile: 1903µs, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1857µs, render: 16ms)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 21ms (compile: 1593µs, render: 20ms)
- GET /api/elsa 200 in 21ms (compile: 3ms, render: 18ms)
- GET /api/elsa 200 in 20ms (compile: 1610µs, render: 19ms)
- GET /api/elsa 200 in 18ms (compile: 1631µs, render: 16ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 21ms (compile: 1861µs, render: 19ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 25ms (compile: 2ms, render: 23ms)
- GET /api/elsa 200 in 20ms (compile: 1937µs, render: 18ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 23ms (compile: 1977µs, render: 21ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 21ms (compile: 4ms, render: 18ms)
- GET /api/elsa 200 in 23ms (compile: 4ms, render: 19ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms)
- GET /api/elsa 200 in 26ms (compile: 1807µs, render: 24ms)
- GET /api/elsa/ujian-mandiri 200 in 89ms (compile: 1656µs, render: 87ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 20ms)
- GET /api/elsa 200 in 23ms (compile: 1783µs, render: 21ms)
- GET /api/elsa 200 in 19ms (compile: 1989µs, render: 17ms)
- GET /api/elsa 200 in 19ms (compile: 1903µs, render: 17ms)
- POST /api/elsa/guru 200 in 9.9s (compile: 66ms, render: 9.8s)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 26ms (compile: 2ms, render: 24ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms)
-[?25h
-4ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms)
-error: script "dev" was terminated by signal SIGTERM (Polite quit request)
-[?25h
+ GET /api/elsa 200 in 17ms (compile: 1804µs, render: 15ms)
+[bybit-anti-mati] ELSAUSDT D gagal (bybit 403 ELSAUSDT D) — pakai cache usang 24 mnt
+ GET /api/elsa 200 in 16ms (compile: 1785µs, render: 14ms)
+[bybit-anti-mati] ELSAUSDT D gagal (bybit 403 ELSAUSDT D) — pakai cache usang 24 mnt
+ GET /api/elsa/ujian-mandiri 200 in 23ms (compile: 1662µs, render: 21ms)
+ POST /api/elsa 200 in 349ms (compile: 1556µs, render: 348ms)
+[bybit-anti-mati] ELSAUSDT D gagal (bybit 403 ELSAUSDT D) — pakai cache usang 24 mnt
+[bybit-anti-mati] ELSAUSDT D gagal (bybit 403 ELSAUSDT D) — pakai cache usang 24 mnt
+⨯ ./src/lib/elsa/radar-roso.ts:633:9
+Ecmascript file had an error
+[0m [90m 631 |[39m   }[33m;[39m
+ [90m 632 |[39m
+[31m[1m>[22m[39m[90m 633 |[39m   [36mconst[39m absorpsi [33m=[39m {
+ [90m     |[39m         [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 634 |[39m     nKandel[33m:[39m nAbsorb[33m,[39m hariDiukur[33m,[39m contoh[33m:[39m contohAbsorb[33m,[39m
+ [90m 635 |[39m     teks[33m:[39m [32m`${nAbsorb} kandel absorpsi dalam ${hariDiukur} hari — gudang/exchange menampung diam-diam; mereka menyimpan karena sadar lebih dahulu.`[39m[33m,[39m
+ [90m 636 |[39m   }[33m;[39m[0m
+
+the name `absorpsi` is defined multiple times
+
+Import trace:
+  App Route:
+    ./src/lib/elsa/radar-roso.ts
+    ./src/app/api/elsa/radar-roso/route.ts
+
+
+ GET /api/elsa/radar-roso 500 in 2.4s (compile: 2.4s, render: 7ms)
+ GET /api/elsa 500 in 314ms (compile: 309ms, render: 5ms)
+ GET /api/elsa 500 in 2.0s (compile: 1928ms, render: 95ms)
+ GET /api/elsa 500 in 18ms (compile: 12ms, render: 6ms)
+ GET /api/elsa 500 in 29ms (compile: 22ms, render: 7ms)
+ GET /api/elsa 500 in 18ms (compile: 12ms, render: 6ms)
+ GET /api/elsa 500 in 19ms (compile: 14ms, render: 5ms)
+ GET /api/elsa 500 in 18ms (compile: 12ms, render: 6ms)
+ GET /api/elsa 500 in 18ms (compile: 13ms, render: 6ms)
+ GET /api/elsa 500 in 22ms (compile: 13ms, render: 9ms)
+ GET /api/elsa 500 in 19ms (compile: 13ms, render: 5ms)
+ GET /api/elsa 500 in 175ms (compile: 170ms, render: 5ms)
+ GET /api/elsa 500 in 181ms (compile: 175ms, render: 6ms)
+ GET /api/elsa 500 in 16ms (compile: 11ms, render: 4ms)
