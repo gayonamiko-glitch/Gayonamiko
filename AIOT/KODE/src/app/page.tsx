@@ -23,6 +23,7 @@ import type { NadiJiwaData } from '@/lib/aiot/nadi-jiwa';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { PayloadDompetHold } from '@/lib/aiot/dompet-hold';
 import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
+import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -7006,6 +7007,35 @@ function TabWallstreet() {
         </div>
       </Kartu>
 
+      {/* ===== 7 PILAR — tujuh pilar yang tidak boleh longgar ===== */}
+      <Kartu className="border-rose-400/30">
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-rose-300">tujuh pilar wall street — tidak boleh longgar, masing-masing diadili dari angka organ nyata (0–100)</JudulKecil>
+          <Badge tone="merah">mesin pemburu: positioning dini → narasi → ritel masuk → distribusi → hunian</Badge>
+        </div>
+        <div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-4">
+          {data.pilar.map((p) => (
+            <div key={p.id} className={`rounded-xl border p-2.5 ${p.level === 'MEMANAS' ? 'border-rose-400/50 bg-rose-500/5' : p.level === 'SEDANG' ? 'border-amber-400/40 bg-amber-500/5' : 'border-white/10 bg-black/20'}`}>
+              <div className="flex items-center justify-between gap-1">
+                <span className="text-[11px] font-black tracking-tight text-neutral-100">{p.nama}</span>
+                <span className={`rounded px-1 py-0.5 text-[8.5px] font-bold ${p.level === 'MEMANAS' ? 'bg-rose-400/20 text-rose-200' : p.level === 'SEDANG' ? 'bg-amber-400/20 text-amber-200' : 'bg-white/10 text-neutral-400'}`}>{p.level}</span>
+              </div>
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <div className={`h-full rounded-full ${p.skor >= 55 ? 'bg-rose-400' : p.skor >= 30 ? 'bg-amber-400' : 'bg-neutral-500'}`} style={{ width: `${Math.min(100, p.skor)}%` }} />
+                </div>
+                <span className="font-mono text-[10px] font-bold text-neutral-300">{p.skor}</span>
+              </div>
+              <p className="mt-1.5 text-[9.5px] leading-snug text-neutral-400">{p.inti}</p>
+              <ul className="mt-1.5 space-y-0.5 text-[9px] leading-snug text-neutral-500">
+                {p.bukti.map((b, i) => <li key={i} className={p.level !== 'SENYAP' ? 'text-neutral-300' : ''}>▸ {b}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">skor pilar = PERKIRAAN TERUKUR (W7): komposit sinyal nyata — share akumulasi/distribusi holder, konsentrasi, posisi pita, rasio volume, netflow kantong, liputan harga-masuk. Pilar memanas ≠ suran menjual — pilar = kacamata, bukan tombol.</p>
+      </Kartu>
+
       {/* ===== skema 5 fase ===== */}
       <Kartu>
         <div className="flex flex-wrap items-center gap-3">
@@ -7028,6 +7058,58 @@ function TabWallstreet() {
           ))}
         </div>
         <p className="mt-2 text-[10px] text-neutral-500">fase = PERKIRAAN terukur dari sinyal nyata (posisi harga di pita 30 hari, rasio volume vs 20 hari, netflow holder besar, kaki ekstrem) — skor semua di bawah ambang dinyatakan DIAM, tidak dipaksakan narasi.</p>
+      </Kartu>
+
+      {/* ===== SENJATA: Exit Liquidity Score + Asymmetry Score + Warning Flags ===== */}
+      <Kartu className="border-amber-400/40">
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-amber-300">senjata yang diwajibkan — skor, bukan sekadar angka</JudulKecil>
+          <Badge tone="amber">mencium distribusi sebelum harga jatuh</Badge>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {/* exit liquidity score */}
+          <div className={`rounded-xl border p-3 ${data.exitLiquidity.skor >= 50 ? 'border-rose-400/50 bg-rose-500/5' : data.exitLiquidity.skor >= 25 ? 'border-amber-400/40 bg-amber-500/5' : 'border-emerald-400/30 bg-emerald-500/5'}`}>
+            <div className="flex items-center justify-between">
+              <strong className="text-[12.5px] text-neutral-100">EXIT LIQUIDITY SCORE</strong>
+              <span className={`rounded px-2 py-0.5 text-[10px] font-black ${data.exitLiquidity.skor >= 50 ? 'bg-rose-400 text-black' : data.exitLiquidity.skor >= 25 ? 'bg-amber-400 text-black' : 'bg-emerald-400 text-black'}`}>{data.exitLiquidity.label} · {data.exitLiquidity.skor}/100</span>
+            </div>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10">
+              <div className={`h-full rounded-full ${data.exitLiquidity.skor >= 50 ? 'bg-rose-400' : data.exitLiquidity.skor >= 25 ? 'bg-amber-400' : 'bg-emerald-400'}`} style={{ width: `${Math.min(100, data.exitLiquidity.skor)}%` }} />
+            </div>
+            <p className="mt-2 text-[10.5px] leading-snug text-neutral-300">{data.exitLiquidity.ket}</p>
+            <p className="mt-1 text-[9px] text-neutral-500">komposit: share distribusi 35 · netflow negatif 20 · posisi pita atas 20 · kaki pump 15 · divergensi harga-timbunan 10</p>
+          </div>
+          {/* asymmetry score */}
+          <div className={`rounded-xl border p-3 ${data.asimetri.skor >= 60 ? 'border-rose-400/50 bg-rose-500/5' : data.asimetri.skor >= 35 ? 'border-amber-400/40 bg-amber-500/5' : 'border-emerald-400/30 bg-emerald-500/5'}`}>
+            <div className="flex items-center justify-between">
+              <strong className="text-[12.5px] text-neutral-100">ASYMMETRY SCORE</strong>
+              <span className={`rounded px-2 py-0.5 text-[10px] font-black ${data.asimetri.skor >= 60 ? 'bg-rose-400 text-black' : data.asimetri.skor >= 35 ? 'bg-amber-400 text-black' : 'bg-emerald-400 text-black'}`}>{data.asimetri.label} · {data.asimetri.skor}/100</span>
+            </div>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/10">
+              <div className={`h-full rounded-full ${data.asimetri.skor >= 60 ? 'bg-rose-400' : data.asimetri.skor >= 35 ? 'bg-amber-400' : 'bg-emerald-400'}`} style={{ width: `${Math.min(100, data.asimetri.skor)}%` }} />
+            </div>
+            <p className="mt-2 text-[10.5px] leading-snug text-neutral-300">{data.asimetri.ket}</p>
+            <p className="mt-1 text-[9px] text-neutral-500">diukur dari sisi gelap nyata: % harga-masuk belum tergali + 6 kantong buta struktural + konsentrasi tangan besar</p>
+          </div>
+        </div>
+        {/* warning flags */}
+        <div className="mt-3">
+          <p className="text-[11px] font-bold uppercase tracking-wide text-rose-300">warning flags — menyala otomatis</p>
+          <div className="mt-1.5 grid gap-2 md:grid-cols-2">
+            {data.peringatan.map((f, i) => (
+              <div key={i} className={`rounded-xl border p-2.5 ${f.level === 'BAHAYA' ? 'border-rose-400/60 bg-rose-500/10' : f.level === 'WASPADA' ? 'border-amber-400/50 bg-amber-500/5' : f.level === 'AMAN' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-white/10 bg-black/20 opacity-80'}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className={`rounded px-1.5 py-0.5 text-[9px] font-black ${f.level === 'BAHAYA' ? 'bg-rose-400 text-black' : f.level === 'WASPADA' ? 'bg-amber-400 text-black' : f.level === 'AMAN' ? 'bg-emerald-400/80 text-black' : 'bg-white/10 text-neutral-400'}`}>{f.level}</span>
+                  <span className="text-[12px] font-bold text-neutral-100">{f.flag}</span>
+                </div>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-300">{f.ket}</p>
+                <ul className="mt-1 space-y-0.5 text-[9px] leading-snug text-neutral-500">
+                  {f.bukti.slice(0, 3).map((b, j) => <li key={j}>▸ {b}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
       </Kartu>
 
       {/* ===== buku transfer kekayaan ===== */}
@@ -7088,6 +7170,36 @@ function TabWallstreet() {
         <p className="mt-2 text-[10px] text-neutral-500">{data.ledger.ket} · pool LP &amp; treasury tidak masuk ledger (bukan pembeli ritel) · ruang antara untung dan rugi itulah yang mengalir ke yang punya posisi lebih dulu. Chip sumber: <span className="rounded bg-emerald-400/20 px-1 font-bold text-emerald-200">MURNI</span> = VWAP transfer masuk tergali · <span className="rounded bg-amber-400/20 px-1 font-bold text-amber-200">KASAR</span> = rata campuran transfer · <span className="rounded bg-white/10 px-1 font-bold text-neutral-300">24J</span> = estimasi dompet yang baru masuk dalam 24 jam (di VWAP pasar).</p>
       </Kartu>
 
+      {/* ===== SMART MONEY vs RETAIL FLOW DASHBOARD ===== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">smart money vs retail flow — aliran modal 24 jam per ukuran kantong (jejak darah yang tidak bisa dibohongi)</JudulKecil>
+        <div className="mt-2 grid gap-2 md:grid-cols-3">
+          {data.aliran.kelas.map((k) => {
+            const pos = k.netflow24hKoin >= 0;
+            const maks = Math.max(...data.aliran.kelas.map((x) => Math.abs(x.netflow24hKoin)), 1);
+            const lebar = Math.max(3, (Math.abs(k.netflow24hKoin) / maks) * 100);
+            return (
+              <div key={k.kelas} className={`rounded-xl border p-3 ${k.kelas === 'SMART' ? 'border-emerald-400/40 bg-emerald-500/5' : k.kelas === 'TENGAH' ? 'border-amber-400/30 bg-black/30' : 'border-rose-400/40 bg-rose-500/5'}`}>
+                <div className="flex items-center justify-between">
+                  <span className={`text-[12px] font-black ${k.kelas === 'SMART' ? 'text-emerald-300' : k.kelas === 'TENGAH' ? 'text-amber-300' : 'text-rose-300'}`}>{k.kelas === 'SMART' ? 'SMART MONEY' : k.kelas === 'TENGAH' ? 'KELAS TENGAH' : 'RITEL'}</span>
+                  <span className="font-mono text-[10px] text-neutral-400">{k.kriteria}</span>
+                </div>
+                <p className="mt-1 font-mono text-[16px] font-black text-neutral-100">{pos ? '+' : ''}{fmtKoin(k.netflow24hKoin)} <span className="text-[11px] text-neutral-400">AIOT / 24j</span></p>
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+                  <div className={`h-full rounded-full ${pos ? 'bg-emerald-400' : 'bg-rose-400'}`} style={{ width: `${lebar}%` }} />
+                </div>
+                <p className="mt-1.5 text-[10px] text-neutral-400">{k.n} dompet · share holding {k.shareHoldingPct}% dari non-infra</p>
+                <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">{k.ket}</p>
+              </div>
+            );
+          })}
+        </div>
+        {data.aliran.divergensi && (
+          <p className={`mt-2 rounded-lg border p-2 text-[11px] ${data.aliran.divergensi.startsWith('DIVERGENSI') ? 'border-rose-400/40 bg-rose-500/5 text-rose-200' : 'border-white/10 bg-black/30 text-neutral-300'}`}><b>{data.aliran.divergensi.startsWith('DIVERGENSI') ? '⚡ ' : '› '}</b>{data.aliran.divergensi}</p>
+        )}
+        <p className="mt-2 text-[10px] text-neutral-500">{data.aliran.ket}</p>
+      </Kartu>
+
       {/* ===== dua kelas uang ===== */}
       {data.duaKelas && (
         <Kartu>
@@ -7107,6 +7219,27 @@ function TabWallstreet() {
           <p className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] text-neutral-300"><b className="text-cyan-300">verdict:</b> {data.duaKelas.verdict}</p>
         </Kartu>
       )}
+
+      {/* ===== NARRATIVE TIMELINE — kapan harga bergerak vs kapan narasi berbunyi ===== */}
+      <Kartu className="border-violet-400/30">
+        <div className="flex flex-wrap items-center gap-3">
+          <JudulKecil warna="text-violet-300">narrative timeline — kapan harga sudah bergerak vs kapan narasi baru berbunyi</JudulKecil>
+          <Badge tone="ungu">harga dulu, cerita menyusul</Badge>
+        </div>
+        <div className="mt-2 grid gap-1.5 md:grid-cols-2">
+          {data.timeline.acara.map((a, i) => (
+            <div key={i} className="flex items-start gap-2 rounded-lg border border-white/10 bg-black/25 p-2">
+              <span className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 font-mono text-[9px] font-black ${a.jenis === 'HARGA' ? 'bg-amber-400/20 text-amber-200' : a.jenis === 'FAKTA' ? 'bg-cyan-400/20 text-cyan-200' : 'bg-violet-400/25 text-violet-200'}`}>{a.jenis}</span>
+              <span className="shrink-0 font-mono text-[10px] font-bold text-neutral-400">{a.tgl === 'KINI' ? 'KINI' : a.tgl}</span>
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold leading-tight text-neutral-100">{a.judul}</p>
+                <p className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{a.ket}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{data.timeline.ket}</p>
+      </Kartu>
 
       {/* ===== the mentalist ===== */}
       <Kartu className="border-violet-400/30">
@@ -7186,6 +7319,130 @@ function TabWallstreet() {
         </div>
         <p className="mt-2 text-[10px] text-neutral-500">edge pihak profesional = riset lebih dalam, keunggulan modal, keluasan akses data, dan kecepatan. Tab ini menutup selisihnya sejauh rantai mengizinkan — sisanya dipetakan jujur di kolom TERSEMBUNYI, bukan disembunyikan.</p>
       </Kartu>
+
+      {/* ===== dinding intelijen v3 — derivatif/buku/tape/berita/makro (organ sensor 5 menit) ===== */}
+      {data.intel && (() => { const it: PayloadIntel = data.intel; return (
+        <Kartu className="border-amber-400/40">
+          <JudulKecil warna="text-amber-300">dinding intelijen wallstreet v3 — derivatif · buku · tape · berita · makro (semua API publik tanpa kunci; MATI tetap ditulis MATI)</JudulKecil>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+            {Object.entries(it.keadaan).map(([k, v]) => (
+              <span key={k} className={`rounded border px-1.5 py-0.5 font-mono ${v.status === 'HIDUP' ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300' : 'border-rose-400/40 bg-rose-400/10 text-rose-300'}`}>{k}:{v.status}{v.ms != null ? ` ${v.ms}ms` : ''}</span>
+            ))}
+            <span className={it.segar ? 'font-bold text-emerald-300' : 'font-bold text-rose-300'}>· umur data {Math.floor(it.usiaDetik / 60)} mnt {it.segar ? '(SEGAR)' : '(BASI >30 mnt — jangan diadili)'}</span>
+          </div>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            {/* --- derivatif: posisi yang dulu tak terbaca --- */}
+            <div className="rounded-xl border border-amber-400/30 bg-black/30 p-3 md:col-span-2 xl:col-span-3">
+              <p className="text-[12px] font-bold text-amber-300">DERIVATIF — OI · funding · LSR · top trader · liquidasi (Gate.io futures + BingX)</p>
+              <div className="mt-2 grid gap-x-6 gap-y-1 font-mono text-[11px] text-neutral-200 sm:grid-cols-2 xl:grid-cols-4">
+                <p>OI Gate: <b className="text-amber-200">${it.derivatif.oiGateUsd != null ? it.derivatif.oiGateUsd.toLocaleString('en-US') : '—'}</b> ({it.derivatif.oiGateKoin != null ? it.derivatif.oiGateKoin.toLocaleString('en-US') : '—'} koin)</p>
+                <p>OI BingX: <b className="text-amber-200">{it.derivatif.oiBingxKoin != null ? it.derivatif.oiBingxKoin.toLocaleString('en-US') : '—'}</b> koin · total ≈ ${it.derivatif.oiTotalUsd != null ? it.derivatif.oiTotalUsd.toLocaleString('en-US') : '—'}</p>
+                <p>ΔOI 1j {it.derivatif.oiDelta1jPct != null ? `${it.derivatif.oiDelta1jPct >= 0 ? '+' : ''}${it.derivatif.oiDelta1jPct}%` : '—'} · sesi {it.derivatif.oiDeltaSesiPct != null ? `${it.derivatif.oiDeltaSesiPct >= 0 ? '+' : ''}${it.derivatif.oiDeltaSesiPct}%` : '—'} · 24j <b className={it.derivatif.oiDelta24jPct != null && it.derivatif.oiDelta24jPct < 0 ? 'text-rose-300' : 'text-emerald-300'}>{it.derivatif.oiDelta24jPct != null ? `${it.derivatif.oiDelta24jPct >= 0 ? '+' : ''}${it.derivatif.oiDelta24jPct}%` : '— (deret terkumpul)'}</b></p>
+                <p>funding kini <b className="text-amber-200">{it.derivatif.fundingInd != null ? `${(it.derivatif.fundingInd * 100).toFixed(4)}%/${it.derivatif.fundingIntervalJam ?? '?'}j` : '—'}</b> · rata 24j {it.derivatif.fundingRata24jPct != null ? `${it.derivatif.fundingRata24jPct.toFixed(4)}%` : '—'} · kum 7h {it.derivatif.fundingKum7hariPct != null ? `${it.derivatif.fundingKum7hariPct.toFixed(3)}%` : '—'} · trend {it.derivatif.fundingTrend ?? '—'}</p>
+                <p>biaya funding long: <b className={it.derivatif.biayaFundingHarianPct != null && it.derivatif.biayaFundingHarianPct > 0.1 ? 'text-rose-300' : 'text-neutral-200'}>{it.derivatif.biayaFundingHarianPct != null ? `${it.derivatif.biayaFundingHarianPct.toFixed(3)}%/hari` : '—'}</b></p>
+                <p>LSR taker <b className="text-amber-200">{it.derivatif.lsrTaker?.toFixed(2) ?? '—'}</b> · akun {it.derivatif.lsrAkun?.toFixed(2) ?? '—'} · trend {it.derivatif.lsrTrend ?? '—'}</p>
+                <p>taker long share: {it.derivatif.takerLongSharePct != null ? `${it.derivatif.takerLongSharePct}%` : '—'} · user long {it.derivatif.longUsers ?? '—'} / short {it.derivatif.shortUsers ?? '—'}</p>
+                <p>top trader: long {it.derivatif.topLongKoin != null ? it.derivatif.topLongKoin.toLocaleString('en-US') : '—'} vs short {it.derivatif.topShortKoin != null ? it.derivatif.topShortKoin.toLocaleString('en-US') : '—'} (rasio {it.derivatif.topRasio?.toFixed(2) ?? '—'})</p>
+                <p>liquidasi {it.derivatif.jendelaLiqJam ?? '—'} jam: <b className="text-rose-300">${it.derivatif.liqJendelaUsd != null ? it.derivatif.liqJendelaUsd.toLocaleString('en-US') : '—'}</b></p>
+                <p>premium BingX <b className={it.derivatif.premiumBingxPct != null && Math.abs(it.derivatif.premiumBingxPct) >= 1 ? 'text-amber-300' : 'text-neutral-200'}>{it.derivatif.premiumBingxPct != null ? `${it.derivatif.premiumBingxPct >= 0 ? '+' : ''}${it.derivatif.premiumBingxPct}%` : '—'}</b> · MEXC {it.derivatif.premiumMexcPct != null ? `${it.derivatif.premiumMexcPct >= 0 ? '+' : ''}${it.derivatif.premiumMexcPct}%` : '—'}</p>
+                <p>BingX 24j: {it.derivatif.chgBingx24jPct != null ? `${it.derivatif.chgBingx24jPct >= 0 ? '+' : ''}${it.derivatif.chgBingx24jPct}%` : '—'}</p>
+              </div>
+              <p className="mt-2 text-[11px] leading-snug text-amber-200">vonis: {it.derivatif.verdict}</p>
+            </div>
+
+            {/* --- buku spot --- */}
+            <div className="rounded-xl border border-cyan-400/30 bg-black/30 p-3">
+              <p className="text-[12px] font-bold text-cyan-300">BUKU SPOT — kedalaman &amp; slippage nyata (Gate 100 level)</p>
+              {it.buku ? (
+                <>
+                  <div className="mt-2 space-y-1 font-mono text-[11px] text-neutral-200">
+                    <p>mid ${fmtHarga(it.buku.mid)} · spread {it.buku.spreadPct}% · imb bid-ask <b className={it.buku.imbPct != null && it.buku.imbPct < -30 ? 'text-rose-300' : 'text-neutral-200'}>{it.buku.imbPct != null ? `${it.buku.imbPct > 0 ? '+' : ''}${it.buku.imbPct}%` : '—'}</b></p>
+                    <p>kedalaman ±1%: bid <b>${it.buku.bidUsd1pct.toLocaleString('en-US')}</b> vs ask <b className={it.buku.askUsd1pct >= 2.5 * it.buku.bidUsd1pct ? 'text-rose-300' : 'text-neutral-200'}>${it.buku.askUsd1pct.toLocaleString('en-US')}</b></p>
+                    <p>dinding ask: ${it.buku.dindingAskUsd != null ? it.buku.dindingAskUsd.toLocaleString('en-US') : '—'} @ {it.buku.dindingAskHarga != null ? `$${fmtHarga(it.buku.dindingAskHarga)}` : '—'} · dinding bid: ${it.buku.dindingBidUsd != null ? it.buku.dindingBidUsd.toLocaleString('en-US') : '—'} @ {it.buku.dindingBidHarga != null ? `$${fmtHarga(it.buku.dindingBidHarga)}` : '—'}</p>
+                    {it.buku.slippage.map((s) => (
+                      <p key={s.usd}>slippage ${s.usd.toLocaleString('en-US')}: {s.cukup ? <span>beli <b className="text-rose-300">{s.beliPct != null ? `+${s.beliPct.toFixed(2)}%` : '—'}</b> · jual {s.jualPct != null ? `${s.jualPct.toFixed(2)}%` : '—'}</span> : <b className="text-rose-300">kedalaman tak cukup dilayani buku ini</b>}</p>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{it.buku.ket}</p>
+                </>
+              ) : <p className="mt-2 text-[11px] text-rose-300">order book MATI siklus ini</p>}
+            </div>
+
+            {/* --- tape: paus vs ritel --- */}
+            <div className="rounded-xl border border-violet-400/30 bg-black/30 p-3">
+              <p className="text-[12px] font-bold text-violet-300">TAPE — paus vs ritel dari eksekusi nyata (≥$2.000 paus, &lt;$200 ritel)</p>
+              {it.aliranTrades ? (
+                <>
+                  <div className="mt-2 space-y-1 font-mono text-[11px] text-neutral-200">
+                    <p>{it.aliranTrades.nTrades} trade dalam {it.aliranTrades.jendelaMenit ?? '—'} mnt · paus {it.aliranTrades.nPaus} ({it.aliranTrades.sharePausUsdPct ?? 0}% nilai) · ritel {it.aliranTrades.shareRitelCountPct ?? '—'}% jumlah</p>
+                    <p>paus: beli <b className="text-emerald-300">${it.aliranTrades.pausBeliUsd.toLocaleString('en-US')}</b> / jual <b className="text-rose-300">${it.aliranTrades.pausJualUsd.toLocaleString('en-US')}</b></p>
+                    <p>ritel: beli ${it.aliranTrades.ritelBeliUsd.toLocaleString('en-US')} / jual ${it.aliranTrades.ritelJualUsd.toLocaleString('en-US')}</p>
+                    {it.aliranTrades.terbesar && <p>terbesar: ${it.aliranTrades.terbesar.usd.toLocaleString('en-US')} ({it.aliranTrades.terbesar.sisi})</p>}
+                  </div>
+                  <p className="mt-2 text-[10.5px] leading-snug text-violet-200">{it.aliranTrades.verdict}</p>
+                </>
+              ) : <p className="mt-2 text-[11px] text-rose-300">tape MATI siklus ini</p>}
+            </div>
+
+            {/* --- divergensi --- */}
+            <div className="rounded-xl border border-rose-400/30 bg-black/30 p-3">
+              <p className="text-[12px] font-bold text-rose-300">DIVERGENSI — harga vs OI vs holding top-116 (24 jam)</p>
+              <div className="mt-2 space-y-1 font-mono text-[11px] text-neutral-200">
+                {it.divergensi.bukti.map((b, i) => <p key={i}>▸ {b}</p>)}
+                {it.divergensi.bukti.length === 0 && <p>deret waktu masih terkumpul — dihitung tiap siklus</p>}
+              </div>
+              <p className="mt-2 text-[10.5px] leading-snug text-rose-200">{it.divergensi.verdict}</p>
+            </div>
+
+            {/* --- berita: narasi nyata --- */}
+            <div className="rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+              <p className="text-[12px] font-bold text-emerald-300">BERITA — narasi nyata dari kanal utama ({it.berita.sumber}, {it.berita.jumTotal} judul terkini)</p>
+              {it.berita.itemAIOT.length > 0 ? (
+                <ul className="mt-2 space-y-1 font-mono text-[10.5px] leading-snug text-neutral-200">
+                  {it.berita.itemAIOT.map((b, i) => (
+                    <li key={i}>▸ [{b.umurJam != null ? `${b.umurJam.toFixed(0)}jam` : '?'}] {b.judul}</li>
+                  ))}
+                </ul>
+              ) : <p className="mt-2 font-mono text-[11px] text-neutral-400">0 sebutan AIOT/OKZOO — kanal utama SUNYI tentang koin kita</p>}
+              {it.berita.topUmum.length > 0 && (
+                <details className="mt-1.5"><summary className="cursor-pointer text-[10px] text-neutral-500">suasana umum pasar ({it.berita.topUmum.length} judul)</summary>
+                  <ul className="mt-1 space-y-0.5 text-[9.5px] text-neutral-500">{it.berita.topUmum.map((b, i) => <li key={i}>▸ {b.judul}</li>)}</ul>
+                </details>
+              )}
+              <p className="mt-2 text-[10.5px] leading-snug text-emerald-200">{it.berita.ket}</p>
+            </div>
+
+            {/* --- makro --- */}
+            <div className="rounded-xl border border-orange-400/30 bg-black/30 p-3">
+              <p className="text-[12px] font-bold text-orange-300">MAKRO — Fear &amp; Greed Index 30 hari (alternative.me)</p>
+              <div className="mt-2 font-mono text-[11px] text-neutral-200">
+                <p>kini <b className={it.makro.fngKini != null && (it.makro.fngKini <= 20 || it.makro.fngKini >= 75) ? 'text-amber-300' : 'text-neutral-200'}>{it.makro.fngKini ?? '—'} {it.makro.fngKlas ?? ''}</b></p>
+                <p>rata 7 hari {it.makro.fngRata7 ?? '—'} · trend {it.makro.fngTrend ?? '—'}</p>
+              </div>
+              <p className="mt-2 text-[10.5px] leading-snug text-orange-200">{it.makro.verdict}</p>
+            </div>
+          </div>
+
+          {it.flagBaru.length > 0 && (
+            <div className="mt-3">
+              <p className="text-[12px] font-bold text-rose-300">flag intelijen baru — sensor yang mencium bau sebelum harga jatuh</p>
+              <div className="mt-1.5 space-y-1.5">
+                {it.flagBaru.map((f, i) => (
+                  <div key={i} className={`rounded-lg border p-2 ${f.level === 'BAHAYA' ? 'border-rose-500/50 bg-rose-500/10' : 'border-amber-400/40 bg-amber-400/5'}`}>
+                    <p className="text-[11.5px] font-bold"><span className={`mr-1.5 rounded px-1.5 py-0.5 text-[9px] ${f.level === 'BAHAYA' ? 'bg-rose-400/20 text-rose-300' : 'bg-amber-400/20 text-amber-300'}`}>{f.level}</span>{f.flag}</p>
+                    <p className="mt-1 text-[11px] leading-snug text-neutral-300">{f.ket}</p>
+                    <ul className="mt-1 space-y-0.5 text-[9.5px] text-neutral-500">{f.bukti.map((b, j) => <li key={j}>▸ {b}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <p className="mt-3 text-[10px] leading-snug text-neutral-500">kejujuran lapisan intel: {it.kejuhuran.join(' · ')}</p>
+          <p className="mt-1 text-[10px] text-neutral-500">sumber: {it.sumber} · snapshot {new Date(it.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</p>
+        </Kartu>
+      ); })()}
 
       {/* ===== kejujuran organ ===== */}
       <Kartu>
