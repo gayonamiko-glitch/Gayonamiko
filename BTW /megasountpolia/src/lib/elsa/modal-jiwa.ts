@@ -74,9 +74,8 @@ export type ModalJiwa = {
   at: string; denyutKe: number;
   keyakinanTerbuka: KeyakinanModal[];
   keyakinanSelesai: KeyakinanModal[];
-  kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number 
+  kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number };
   hukumBertarung?: string; // HUKUM PEMILIK yuzoka1: modal yang takut = setengah mati — modal WAJIB bertarung
-};
   kepahaman: { kunci: string; judul: string; n: number; benar: number; akurasi: number }[];
   modulasi: ModulasiVonis | null;
   kesaksian: KesaksianModal[];
