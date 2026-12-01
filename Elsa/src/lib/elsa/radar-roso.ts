@@ -190,7 +190,7 @@ function hitungSweep(candles: CandleJ[], zz: number, oiSeries: { t: number; oi: 
     tadi.push({ arah: e.arah, t: e.t, d: e.depthPct });
     hasil.push(e);
   }
-  return hasil.sort((a, b) => b.t - a.t).slice(0, 14); // terbaru dulu
+  return hasil.sort((a, b) => b.t - a.t);
 }
 
 // ---- komponen: dasar BUKTI/CAMPURAN/ASUMSI dihitung dari kehidupan data ----
@@ -227,10 +227,11 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const hariDiukur = Math.max(1, Math.min(30, Math.floor(candles.length / 24)));
 
   // ---- 1) DETEKTOR SWEEP ----
-  const sweeps = butaCandle ? [] : hitungSweep(candles, zz, m.oiSeries);
+  const sweepsAll = butaCandle ? [] : hitungSweep(candles, zz, m.oiSeries);
+  const sweeps = sweepsAll.slice(0, 14); // tampilan: 14 terbaru; hitungan dari daftar penuh
   const batas14 = Date.now() - 14 * 864e5;
-  const nAtas14 = sweeps.filter((e) => e.arah === 'ATAS' && e.t >= batas14).length;
-  const nBawah14 = sweeps.filter((e) => e.arah === 'BAWAH' && e.t >= batas14).length;
+  const nAtas14 = sweepsAll.filter((e) => e.arah === 'ATAS' && e.t >= batas14).length;
+  const nBawah14 = sweepsAll.filter((e) => e.arah === 'BAWAH' && e.t >= batas14).length;
 
   // pemicu hidup: 2 candle terakhir menyusun sweep ATAS = likuidasi berjalan sekarang
   let pemicuHidup = false;
@@ -250,7 +251,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     ? clamp01((deriv.fundingMean - deriv.fundingKini) / Math.abs(deriv.fundingMax - deriv.fundingMin))
     : null;
   const oiRise = deriv?.oiDelta7dPct != null ? clamp01(deriv.oiDelta7dPct / 25) : null;
-  const atas14 = sweeps.filter((e) => e.arah === 'ATAS' && e.t >= batas14);
+  const atas14 = sweepsAll.filter((e) => e.arah === 'ATAS' && e.t >= batas14);
   const magnet = h != null && atas14.length > 0
     ? atas14.filter((e) => {
         const c = candles.find((x) => x.t === e.t);
@@ -292,8 +293,10 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     },
   ];
 
-  // TTM
-  const ttmNilai = butaCandle ? 0 : Math.min(100, (nAtas14 + nBawah14) * 11 + (sweeps.length && med(sweeps.map((e) => e.pemulihanJam ?? 3)) <= 2 ? 15 : 0));
+  // TTM — skala per-hari supaya pasar aktif tak selalu mentok 100
+  const total14 = nAtas14 + nBawah14;
+  const perHariSweep = total14 / 14;
+  const ttmNilai = butaCandle ? 0 : Math.min(100, perHariSweep * 50 + (sweepsAll.length && med(sweepsAll.map((e) => e.pemulihanJam ?? 3)) <= 2 ? 15 : 0));
   komponen[1] = {
     kunci: 'TTM', nama: 'Tertelan-Tapi-Menang (likuidasi ditelan ≤3 jam)', nilai: ttmNilai, bobot: 0.25,
     dasar: butaCandle ? 'ASUMSI' : 'BUKTI',
@@ -304,23 +307,36 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     buas: 'Likuidasi yang ditelan cepat dan tanahnya bertahan bukan kekalahan posisi — itu eksekusi yang dijadwalkan.',
   };
 
-  // SPW — dompet serok dari bukti on-chain (penambang dompet-hold)
+  // SPW — dompet serok, DUA TANGGA (masing-masing dilabeli jujur):
+  //   tangga 1 (BUKTI transfer): masuk > 0 & keluar = 0 dari penambang aliran
+  //   tangga 2 (CAMPURAN cost-basis): aliran belum tergalu, tapi cost basis
+  //     vs harga terukur — untung terongkok & TAK dilepas = tahan saat naik
   const nonKontrak = m.dompet.filter((w) => w.jenis !== 'KONTRAK' && !/sablier|pool|safe|lock/i.test(w.label ?? ''));
   const masukW = (w: DompetRoso) => w.netTransferTerlihat?.masuk ?? 0;
   const keluarW = (w: DompetRoso) => w.netTransferTerlihat?.keluar ?? 0;
-  const tahan = nonKontrak.filter((w) => masukW(w) > 0 && keluarW(w) === 0 && w.avgBuy != null && h != null && h > w.avgBuy);
-  const akum = nonKontrak.filter((w) => masukW(w) > 0 && keluarW(w) === 0 && !(w.avgBuy != null && h != null && h > w.avgBuy));
+  const aliranTergalu = nonKontrak.some((w) => masukW(w) > 0 || keluarW(w) > 0);
+  const tahan = aliranTergalu
+    ? nonKontrak.filter((w) => masukW(w) > 0 && keluarW(w) === 0 && w.avgBuy != null && h != null && h > w.avgBuy)
+    : nonKontrak.filter((w) => w.avgBuy != null && h != null && h > w.avgBuy);
+  const akum = aliranTergalu
+    ? nonKontrak.filter((w) => masukW(w) > 0 && keluarW(w) === 0 && !(w.avgBuy != null && h != null && h > w.avgBuy))
+    : [];
   const belumDigali = m.dompet.filter((w) => masukW(w) === 0 && keluarW(w) === 0 && w.avgBuy == null).length;
   const supplyTahanPct = tahan.reduce((s, w) => s + (w.pctSupply ?? 0), 0);
   const supplyAkumPct = akum.reduce((s, w) => s + (w.pctSupply ?? 0), 0);
-  const spwNilai = Math.min(100, supplyTahanPct * 22 + supplyAkumPct * 9 + tahan.length * 3);
+  const spwNilai = Math.min(100, supplyTahanPct * 18 + supplyAkumPct * 7 + tahan.length * 2);
+  const tanggaTeks = aliranTergalu
+    ? 'klasifikasi dari BUKTI transfer on-chain (masuk/keluar penambang)'
+    : 'aliran transfer belum tergalu — klasifikasi dari cost basis vs harga (BUKTI beli rata on-chain); aliran menyusul saat penambang kembali';
   komponen[2] = {
     kunci: 'SPW', nama: 'Dompet Serok (untung terongkok, tak jual)', nilai: spwNilai, bobot: 0.20,
-    dasar: belumDigali > nonKontrak.length ? 'CAMPURAN' : 'BUKTI',
+    dasar: aliranTergalu ? (belumDigali > nonKontrak.length ? 'CAMPURAN' : 'BUKTI') : 'CAMPURAN',
     bukti: [
-      `${tahan.length} dompet TAHAN-SAAT-NAIK (masuk > 0, keluar = 0, harga kini > harga beli rata) menguasai ${supplyTahanPct.toFixed(2)}% supply — persis tesis pemilik: "redah koin, harga naik tetap hold"`,
-      `${akum.length} dompet AKUMULASI-DIAM menguasai ${supplyAkumPct.toFixed(2)}% supply — pengisian senyap sebelum hari serok`,
-      `${belumDigali} dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)`,
+      `${tahan.length} dompet TAHAN-SAAT-NAIK menguasai ${supplyTahanPct.toFixed(2)}% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik "redah koin, harga naik tetep hold"`,
+      aliranTergalu
+        ? `${akum.length} dompet AKUMULASI-DIAM menguasai ${supplyAkumPct.toFixed(2)}% supply — pengisian senyap sebelum hari serok`
+        : `${akum.length ? akum.length : '—'} dompet AKUMULASI-DIAM menunggu galian aliran; ${belumDigali} dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)`,
+      tanggaTeks,
     ],
     buas: 'Mereka tidak lupa keluar karena lupa — mereka menunggu hari likuidasi orang lain menjadi jendela serok.',
   };
@@ -420,7 +436,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
       pctSupply: w.pctSupply,
       uPnlPct: w.uPnlPct,
       catatan: tahan.includes(w)
-        ? `untung ${(w.uPnlPct ?? 0).toFixed(1)}% terongkok dan TIDAK JUAL — menunggu hari serok; keluar terlihat = 0`
+        ? `untung ${(w.uPnlPct ?? ((h != null && w.avgBuy ? ((h - w.avgBuy) / w.avgBuy) * 100 : 0))).toFixed(1)}% terongkok dan TIDAK dilepas — menunggu hari serok`
         : 'terus menampung tanpa melepas — pengisian senyap sebelum hari serok',
     }));
 
