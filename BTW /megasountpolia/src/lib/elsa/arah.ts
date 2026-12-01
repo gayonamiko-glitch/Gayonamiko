@@ -459,6 +459,40 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   }
   kepastian = Math.round(clamp(kepastian, 5, 97));
   const vonis = arah === 'NAIK' ? 'BUY' : 'SELL';
+  // AR-N1 NALURI PRA-KEJADIAN (hukum pemilik 2026-11-30: "indra merasakan
+  // pergeseran arah SEBELUM jelas di chart — bukan stempel setelah kejadian;
+  // tidak ada insting 'ini masih bohong' / 'ini mulai berbalik'"). Tiga sensor
+  // insting murni-candle (legal di ujian, tanpa bocor masa depan):
+  const nalBukti: string[] = [];
+  let nalMelawan = 0; // poin sensor yang melawan vonis
+  // 1) DESELERASI — momentum utama besar tapi napas terakhir megap/mundur:
+  const deselerasi = arah === 'NAIK'
+    ? f.mom3Atr < Math.max(0.2, f.mom12Atr * 0.25)
+    : f.mom3Atr > Math.min(-0.2, f.mom12Atr * 0.25);
+  if (deselerasi) { nalMelawan += 1; nalBukti.push(`deselerasi: momentum 12-bar ${f.mom12Atr.toFixed(2)} ATR tapi 3-bar ${f.mom3Atr.toFixed(2)} ATR — pelari megap, arah lama mulai berbohong`); }
+  // 2) KONSSENSUS TERLALU RAPI SAAT UANG MENYUSUT — semua sisi setuju ketika jejak
+  //    uang menghilang = konfirmasi SETELAH kejadian, bukan radar
+  const konsensusRapi = konsensus >= 0.75 && f.lastVolZ <= -0.5;
+  if (konsensusRapi) { nalMelawan += 1; nalBukti.push(`konsensus ${(konsensus * 100).toFixed(0)}% terlalu rapi sementara volume z ${f.lastVolZ.toFixed(2)} menyusut — arah yang disepakati semua sisi biasanya SUDAH SELESAI: itu stempel, bukan radar`); }
+  // 3) SUMBAN REJEKSI DI UJUNG PERJALANAN — harga masih searah, tapi sumbu
+  //    melawan menebal dekat ekstrem 20-bar: pembalik dipencet diam-diam
+  const hi20 = Math.max(...cs.slice(-20).map((c) => c.h));
+  const lo20 = Math.min(...cs.slice(-20).map((c) => c.l));
+  const ran = Math.max(hi20 - lo20, 1e-12);
+  const sumbanMelawan = arah === 'NAIK'
+    ? (cs[n - 1].h - Math.max(cs[n - 1].o, cs[n - 1].c)) / ran
+    : (Math.min(cs[n - 1].o, cs[n - 1].c) - cs[n - 1].l) / ran;
+  const diUjung = arah === 'NAIK' ? cs[n - 1].c >= lo20 + ran * 0.7 : cs[n - 1].c <= hi20 - ran * 0.7;
+  if (diUjung && sumbanMelawan >= 0.45) { nalMelawan += 1; nalBukti.push(`sumban melawan ${(sumbanMelawan * 100).toFixed(0)}% rentang 20-bar dekat ekstrem — penolakan beruntun: arah mulai berbalik di bayangan`); }
+  const naluri = {
+    level: nalMelawan >= 2 ? 'BOHONG_MERAH' : nalMelawan === 1 ? 'BERBALIK_BAYANG' : 'HIDUP',
+    teks: nalMelawan >= 2
+      ? `INSTING: ${nalMelawan} sensor bilang vonis ${vonis} SEDANG BERBOHONG — kepastian ${kepastian}% adalah stempel pasca-kejadian; sisakan peluru, jangan memeluk arah yang berbohong`
+      : nalMelawan === 1
+        ? `INSTING WASPADA: ${nalBukti[0]} — arah masih jalan, tapi bayangan pembalik sudah muncul; stop ditarik mendekat`
+        : 'insting senyap — naluri TETAP menyala tiap denyut: pembalik tidak diumumkan, ia dipencet diam-diam',
+    bukti: nalBukti,
+  };
   const st = eksekusiStop(kl, arah, entry, atrV);
   const trigLvl = Math.max(kl.pool.level + 0.8 * atrV, entry + 0.25 * atrV);
   const eksekusi = umpanFlip
@@ -481,9 +515,10 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
     ...searah,
     `jejak 5 aspek: bullTrap=${kl.aspek5.bullTrap ? 'YA' : 'n'} bearTrap=${kl.aspek5.bearTrap ? 'YA' : 'n'} pumpDump=${kl.aspek5.pumpDump ? 'YA' : 'n'} falseBreakout=${kl.aspek5.falseBreakout ? 'YA' : 'n'} stopHunt=${kl.aspek5.stopHunt ? 'YA' : 'n'}`,
     kl.aspek5.rangkaianUtuh ? `rangkaian: ${kl.aspek5.rangkaianUtuh}` : 'rangkaian belum utuh',
+    `AR-N1 NALURI PRA-KEJADIAN [${naluri.level}]: ${naluri.teks}`,
   ];
   return {
-    versi, vonis, arah, kepastian, skorArah, bukti, buktiKunci: searah, eksekusi, lapisan, konsensus, alasan,
+    versi, vonis, arah, kepastian, skorArah, bukti, buktiKunci: searah, eksekusi, lapisan, konsensus, alasan, naluri,
     kl: { aksi: kl.aksi, arah: kl.arah, pelajaran: kl.pelajaranAktif, aspek5: kl.aspek5, poolLevel: kl.pool.level, poolSide: kl.pool.side, poolSwept: kl.pool.swept, alasan: kl.alasan, grab: kl.grab, pd: kl.pd, gauntlet: kl.gauntlet },
   };
 }

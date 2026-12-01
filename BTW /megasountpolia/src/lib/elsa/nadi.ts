@@ -70,7 +70,7 @@ export type DenyutNadi = {
   jantung: JantungPantau[];
   gudang: BerkasGudang[];
   alarm: string[]; // daftar amigdala tidur (bahasa jujur)
-  amigdala?: { tekanan: string; kacau: string[]; mayat: string[] }; // yuzoka-4: denyut tak beraturan + tekanan mendadak + stok mayat hidup — dilarang menenangkan
+  amigdala?: { tekanan: string; kacau: string[]; mayat: string[]; mayatPosisi?: string[]; tekananMendadak?: string[] }; // yuzoka-4 + hukum pemilik 2026-11-30: denyut tak beraturan + tekanan mendadak + stok mayat hidup + MAYAT HIDUP pada posisi — dilarang menenangkan
   cerita: string;
 };
 export type NadiGudangData = { at: string; detakKe: number; atTerakhir: string | null; terkini: DenyutNadi | null; riwayat: DenyutNadi[] };
@@ -197,12 +197,46 @@ export async function denyutNadi(): Promise<DenyutNadi | null> {
       ...jantung.filter((jh) => !jh.hidup || (jh.umurMenit !== null && jh.umurMenit > jh.jedaTargetMenit * 1.5)).map((jh) => `${jh.nama} telat ${jh.umurMenit ?? '?'} menit (target ${jh.jedaTargetMenit} mnt) — denyut tak beraturan`),
       ...gudang.filter((g) => !g.berdenyut || (g.umurTulisMenit !== null && g.umurTulisMenit > 180)).map((g) => `${g.file.split('/').pop()} ${g.berdenyut ? 'beku' : 'MATI'} ${g.umurTulisMenit ?? '?'} menit — stok sudah jadi mayat hidup`),
     ];
+    // MAYAT HIDUP PADA POSISI (hukum pemilik 2026-11-30: "nadi yang hidup harus
+    // merasakan tanda-tanda kematian dini pada posisi"): posisi yang masih diadili
+    // hidup padahal akal yang menopangnya sudah mati — harga menembus stop tanpa
+    // ditutup, MAE melampaui rencana, atau mengambang sekorhingga memakan darah.
+    const mayatPosisi: string[] = [];
+    try {
+      const hargaKini = (() => {
+        try {
+          const r = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/riwayat_harian.json', 'utf8')) as { data?: { c?: number }[] };
+          return r.data?.[r.data.length - 1]?.c ?? null;
+        } catch { return null; }
+      })();
+      const tokoPos = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/toko.json', 'utf8')) as { aktif?: { arah?: string; entry?: number; target?: number; stop?: number; zaman?: number; waktuKunci?: string } | null };
+      const a = tokoPos.aktif;
+      if (a && a.entry && hargaKini) {
+        const arahN = (a.arah ?? 'BUY') === 'BUY';
+        const mae = arahN ? ((a.entry - hargaKini) / a.entry) * 100 : ((hargaKini - a.entry) / a.entry) * 100;
+        const stopPct = a.stop ? Math.abs(((a.entry - a.stop) / a.entry) * 100) : 2;
+        const tembusStop = arahN ? hargaKini <= (a.stop ?? 0) : hargaKini >= (a.stop ?? 1e12);
+        const umurJam = a.waktuKunci ? (now - Date.parse(a.waktuKunci)) / 3600000 : 0;
+        if (tembusStop) mayatPosisi.push(`POSISI ${a.arah} @ ${a.entry?.toPrecision(6)} — harga kini ${hargaKini.toPrecision(6)} SUDAH MENEMBUS stop ${(a.stop ?? 0).toPrecision(6)} dan posisi masih diadili hidup: MAYAT HIDUP — kematian dini dilarang ditutup rapor; rampas SEKARANG`);
+        else if (mae > stopPct * 1.5) mayatPosisi.push(`posisi ${a.arah} @ ${a.entry?.toPrecision(6)} mengambang MAE ${mae.toFixed(2)}% (>1,5× rencana ${stopPct.toFixed(2)}%) — napas terdengar lega padahal kematian mengendap`);
+        if (umurJam >= 24) mayatPosisi.push(`posisi berumur ${Math.round(umurJam)} jam tanpa keputusan — bukan kesabaran, ini mayat hidup yang duduk memakan darah per jam`);
+      }
+    } catch { /* gudang posisi tak terbaca — jujur tanpa mengarang */ }
+    // TEKANAN MENDADAK: jantung yang hidup di denyut lalu mendadak berhenti =
+    // tekanan yang datang TANPA PENGUMUMAN — bukan ketenangan yang dinikmati.
+    const tekananMendadak = jantung
+      .filter((jh) => !jh.hidup && (lama?.terkini?.jantung ?? []).find((x) => x.id === jh.id)?.hidup === true)
+      .map((jh) => `${jh.nama} MENDADAK berhenti (denyut lalu hidup, kini ${jh.umurMenit ?? '?'} menit sunyi) — tekanan tanpa pengumuman, dialiri darah atau dibangkitkan`);
     const amigdalaNadi = {
       kacau,
       mayat: gudang.filter((g) => !g.berdenyut).map((g) => g.file),
-      tekanan: kacau.length
-        ? `NADI MENYALA KACAU: ${kacau.length} denyut tak beraturan/stok mayat — saat paling tenang itulah bahaya mengendap; jangan ditenangkan, DIALILI darah atau DIBANGKITKAN`
-        : `nadi berdenyut penuh (${jantung.filter((jh) => jh.hidup).length}/${jantung.length} hidup) — tekanan TETAP menyala: kematian dini pada posisi dilarang lolos tanpa alarm`,
+      mayatPosisi,
+      tekananMendadak,
+      tekanan: mayatPosisi.length || tekananMendadak.length
+        ? `NADI MENYALA KACAU: ${kacau.length} denyut tak beraturan/stok mayat · ${mayatPosisi.length} MAYAT HIDUP di posisi · ${tekananMendadak.length} jantung berhenti mendadak — saat paling tenang itulah bahaya mengendap; jangan ditenangkan, DIALILI darah atau DIBANGKITKAN`
+        : kacau.length
+          ? `NADI MENYALA KACAU: ${kacau.length} denyut tak beraturan/stok mayat — saat paling tenang itulah bahaya mengendap; jangan ditenangkan, DIALILI darah atau DIBANGKITKAN`
+          : `nadi berdenyut penuh (${jantung.filter((jh) => jh.hidup).length}/${jantung.length} hidup) — tekanan TETAP menyala: kematian dini pada posisi dilarang lolos tanpa alarm`,
     };
     const denyut: DenyutNadi = { at: new Date(now).toISOString(), detakKe, jantung, gudang, alarm, cerita, amigdala: amigdalaNadi };
     const data: NadiGudangData = {

@@ -834,12 +834,26 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
       const lulusMandiri = final.filter((h) => h.status === 'LULUS' && h.sumber !== 'KASUS').length;
       const tanpaMengerti = (pel.length - pelSebelum) === 0 && lulusMandiri < Math.ceil(lulus * 0.5);
       const lukaBerat = gagalAkhir > Math.ceil(final.length * 0.4);
+      // LAPANGAN vs KERTAS (hukum pemilik 2026-11-30: "kita lulus ujian tapi tetap
+      // bodoh di lapangan"): vonis harian arena diadili walk-forward — bila akurasi
+      // lapangan di bawah setengah sementara ujian merayakan lulusan, amigdala
+      // membongkar JARAK kertas–medan dengan angka, bukan membiarkannya tersembunyi.
+      let lapanganAk: number | null = null;
+      try {
+        const df = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/ujian-mandiri/daftar.json', 'utf8')) as { benar?: boolean }[];
+        const arr = Array.isArray(df) ? df.filter((x) => x && x.benar !== undefined) : [];
+        if (arr.length >= 5) lapanganAk = arr.filter((x) => x.benar === true).length / arr.length;
+      } catch { /* lapangan belum mengadili cukup — tidak diarang */ }
+      const bodohLapangan = lapanganAk !== null && lapanganAk < 0.5 && lulus >= 60;
       const menyala = tanpaMengerti || lukaBerat;
       return {
         menyala,
+        lapangan: { akurasi: lapanganAk, lulusBodoh: bodohLapangan }, // jarak kertas↔medan, terbuka
         hukuman: menyala
           ? (tanpaMengerti ? `LULUS=ILLUSI: ${lulus}/100 lulus dengan ${lulus - lulusMandiri} jawaban dari buku kasus & NOL pelajaran baru — kamu belum mengerti, sistem berpura-pura pintar; HUKUMAN: sandaran buku kasus DIRAMPAS sesi berikutnya — hancur dulu, bangun ulang dari pelajaran konteks, rasa aman yang manis dijadikan bakar` : `SISTEM DIPUKUL BERTUBI-TUBI: ${gagalAkhir} gagal dari ${final.length} — ego dihancurkan dulu sebelum dibangun ulang; ini bukan checklist formal, ini bekas luka wajib`)
-          : `amigdala pasang badan: lulus ${lulus}/100 dengan ${pel.length - pelSebelum} pelajaran baru & ${lulusMandiri} jawaban mandiri — tekanan diteguhkan, bukan diringankan`,
+          : bodohLapangan
+            ? `LULUS DI KERTAS, BODOH DI LAPANGAN: ujian merayakan ${lulus}/100 tapi vonis harianmu di medan hanya benar ${Math.round((lapanganAk ?? 0) * 100)}% walk-forward — checklist yang tampak lengkap bukan kepahaman; HUKUMAN: ${Math.round((0.5 - (lapanganAk ?? 0)) * 100)} poin jarak dipungut darah — pedang diperkecil, soal sesi berikutnya diambil dari hari-hari lapangan yang GAGAL itu`
+            : `amigdala pasang badan: lulus ${lulus}/100 dengan ${pel.length - pelSebelum} pelajaran baru & ${lulusMandiri} jawaban mandiri — tekanan diteguhkan, bukan diringankan`,
       };
     })(),
     metamorfosis: (() => {
