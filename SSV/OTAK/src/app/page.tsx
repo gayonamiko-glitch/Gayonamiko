@@ -723,6 +723,7 @@ export default function HalamanArena() {
                       <div className="mt-1 text-sm font-semibold text-rose-100">{data.amigdala.teks}</div>
                       {data.modalAncaman?.verdict && <div className="mt-1 text-xs text-rose-200/90">{data.modalAncaman.verdict}</div>}
                       <div className="mt-1 text-xs text-rose-200/70">pasar hanya ada dua jalur: membunuh atau dibunuh — menonton = pecundang. Slot tempur TIDAK KENAL TOLAK/WAIT: modal habis? SUNTIKAN v2/v3 menunggu. Tiap entry dihitung berdampak nyata: dampak sendiri &amp; slippage kita dicatat di buku.{data.gemetar?.teks ? ` · ${data.gemetar.teks}` : ''}</div>
+                  <PrangkosBar p={(data as unknown as { prangkos?: { darahHariIni?: number; jendelaDarahUsd?: number; darahSisa?: number; sump?: string; kalimat?: string } | null }).prangkos} a={data.amigdala} />
                     </div>
                   )}
                   {data.selaras && data.selaras.statusUmum !== 'SELARAS' && (
@@ -1012,6 +1013,7 @@ export default function HalamanArena() {
               {/* ============ TAB: KEPASTIAN ARAH ============ */}
               {tab === 'peta' && data.petaWaktu && <TabPeta p={data.petaWaktu} l={data.lintasan ?? null} />}
               {tab === 'peta' && data.petaWaktu && <ZonaGelapBlock z={(data.petaWaktu as unknown as { zonaGelap?: ZonaGelapData | null }).zonaGelap} />}
+              {tab === 'peta' && data.petaWaktu && <BarahBlock b={(data.petaWaktu as unknown as { barah?: { jamRank?: { jam: number; n: number; usd: number }[]; jamSekarang?: number; barahKini?: boolean; teks?: string } | null }).barah} />}
               {tab === 'peta' && !data.petaWaktu && (
                 <Kartu><p className="text-sm text-neutral-400">otak peta waktu belum terbaca — menunggu data likuidasi/funding/unlock hidup…</p></Kartu>
               )}
@@ -1092,6 +1094,7 @@ export default function HalamanArena() {
 
               {/* ============ TAB: FUNDAMEN MODAL ============ */}
               {tab === 'modal' && modalData && <SenjataBanner s={(modalData as unknown as { senjata?: SenjataData | null }).senjata} />}
+              {tab === 'modal' && <DarahBlock d={(data as unknown as { darah?: { darahHariIni?: number; jendelaDarahUsd?: number; darahTotal?: number; takut?: number; verdict?: string } | null }).darah} />}
               {tab === 'modal' && !modalData && (
                 <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
                   <p className="text-sm text-neutral-300">Otak modal sedang menyaring futures, likuidasi &amp; whale SSV…</p>
@@ -1867,6 +1870,7 @@ export default function HalamanArena() {
               {tab === 'ujian' && data.ujian && <TabUjianMandiri u={data.ujian} denyut={data.ujianDenyut ?? null} paham={data.paham ?? null} />}
               {tab === 'ujian' && <BekasLukaBlock b={(data as unknown as { bekasLuka?: BekasLukaData | null }).bekasLuka} />}
               {tab === 'ujian' && <BadaiSoloBlock b={(data as unknown as { badaiSolo?: { lulus?: number; n?: number; akurasi?: number | null; netPct?: number; verdict?: string } | null }).badaiSolo} />}
+              {tab === 'ujian' && <SandaranBlock s={(data as unknown as { sandaran?: { akurasiSolo?: number | null; akurasiDibantu?: number | null; ketergantunganPct?: number | null; terdalam?: { hari?: string; vonis?: string; lukaPct?: number } | null; verdict?: string; teks?: string } | null }).sandaran} />}
 
               {/* ============ TAB: UJIAN SSV 100 — dari kemunculan hingga kini ============ */}
               {tab === 'ujianelsa' && data.ujianElsa && <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />}
