@@ -12147,3 +12147,12 @@
 {"at":"2026-12-01T07:21:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":58,"node_rss_mb":0,"uptime_detik":11,"mode":"dev.sh"}}
 {"at":"2026-12-01T07:21:28.000Z","peristiwa":"BERHENTI","detail":{"pid":"8590","cara":"graceful"}}
 {"at":"2026-12-01T07:21:31.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 500 in 7ms (compile: 3ms, render: 5ms)  GET /api/elsa 500 in 18ms (compile: 4ms, render: 14ms)  GET /api/elsa 500 in 13ms (compile: 1778µs, render: 11ms)  GET /api/elsa 500 in 49ms (compile: 1741µs, render: 48ms)  GET /api/elsa 500 in 13ms (co"}}
+{"at":"2026-12-01T07:26:31.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 500 in 7ms (compile: 3ms, render: 5ms)  GET /api/elsa 500 in 18ms (compile: 4ms, render: 14ms)  GET /api/elsa 500 in 13ms (compile: 1778µs, render: 11ms)  GET /api/elsa 500 in 49ms (compile: 1741µs, render: 48ms)  GET /api/elsa 500 in 13ms (co","restart_ke":0}}
+{"at":"2026-12-01T07:26:31.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-01T07:26:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:27:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:27:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:28:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:28:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:29:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:29:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
