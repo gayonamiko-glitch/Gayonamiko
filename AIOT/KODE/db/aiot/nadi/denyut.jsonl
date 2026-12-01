@@ -1197,3 +1197,13 @@
 {"at":"2026-12-01T11:00:00+00:00","denyutKe":807,"status":"HIDUP","app":"HIDUP","menit":4052,"otonom":1714,"harga":0.07703,"ujian":"LULUS_SEMPURNA"}
 {"at": "2026-12-01T11:05:00+00:00", "denyutKe": 808, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
 {"at":"2026-12-01T11:05:00+00:00","denyutKe":808,"status":"HIDUP","app":"HIDUP","menit":4056,"otonom":1718,"harga":0.07638,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-01T11:10:00+00:00", "denyutKe": 809, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
+{"at":"2026-12-01T11:10:00+00:00","denyutKe":809,"status":"HIDUP","app":"HIDUP","menit":4061,"otonom":1723,"harga":0.07634,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-01T11:15:00+00:00", "denyutKe": 810, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
+{"at":"2026-12-01T11:15:00+00:00","denyutKe":810,"status":"HIDUP","app":"HIDUP","menit":4067,"otonom":1728,"harga":0.076,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-01T11:20:00+00:00", "denyutKe": 811, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
+{"at":"2026-12-01T11:20:00+00:00","denyutKe":811,"status":"HIDUP","app":"HIDUP","menit":4072,"otonom":1733,"harga":0.07597,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-01T11:25:00+00:00", "denyutKe": 812, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
+{"at":"2026-12-01T11:25:00+00:00","denyutKe":812,"status":"HIDUP","app":"HIDUP","menit":4076,"otonom":1738,"harga":0.07568,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-01T11:30:00+00:00", "denyutKe": 813, "jenis": "PRADUGA-PARABOLIK", "jawaban": "ABU-ABU — DATA KURANG", "keyakinan": 35, "fase": "SUNYI", "sumber": "nadi-5menit"}
+{"at":"2026-12-01T11:30:00+00:00","denyutKe":813,"status":"HIDUP","app":"HIDUP","menit":4082,"otonom":1743,"harga":0.0758,"ujian":"LULUS_SEMPURNA"}
