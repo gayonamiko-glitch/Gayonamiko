@@ -202,24 +202,30 @@ export async function denyutPertumbuhan(): Promise<Snapshot | null> {
     // memuntahkan angka naik-turun dangkal = mesin pencuci otak. Bedah di sini:
     // ORGANIK (dibangun edge tajam) vs SEMU (over-trading/FOMO) vs KEBERUNTUNGAN
     // (segelintir pedang menang yang belum ditagih pasar).
-    const kualitas: KualitasG = (() => {
+    const kualitas = (() => {
       const bukti: string[] = [];
       let verdict = 'BELUM TERUKUR — terlalu sedikit pedang untuk dibedah jujur';
       try {
-        const d = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/dompet.json', 'utf8')) as { buku?: { jenis?: string; pnl?: number | null; netPct?: number | null; fee?: number | null; at?: string }[] };
+        const d = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/dompet.json', 'utf8')) as { buku?: { jenis?: string; pnl?: number | null; netPct?: number | null; fee?: number | null; at?: string }[]; posisi?: { notionalAwal?: number } | null };
         const tutup = (d.buku ?? []).filter((b) => b.jenis === 'TUTUP' && typeof b.pnl === 'number');
         const n24 = tutup.filter((b) => b.at && Date.now() - Date.parse(b.at) < 24 * 3_600_000).length;
         const net = tutup.reduce((s, b) => s + (b.pnl ?? 0), 0);
         const fee = tutup.reduce((s, b) => s + (b.fee ?? 0), 0);
         const wr = tutup.length ? tutup.filter((b) => (b.pnl ?? 0) > 0).length / tutup.length : null;
         bukti.push(`nTutup=${tutup.length}`, `winrate=${wr !== null ? `${Math.round(wr * 100)}%` : '—'}`, `net=$${net.toFixed(2)}`, `fee=$${fee.toFixed(2)}`, `main24j=${n24}`);
+        const binsK = new Map<string, number>();
+        for (const b2 of tutup) { const k2 = b2.at ? b2.at.slice(0, 16) : ''; if (k2) binsK.set(k2, (binsK.get(k2) ?? 0) + 1); }
+        const fomoCluster = [...binsK.values()].filter((n2) => n2 >= 2).length;
+        const posK = (d as { posisi?: { notionalAwal?: number } | null }).posisi;
+        const levK = posK?.notionalAwal ? posK.notionalAwal / 1000 : null;
+        bukti.push(`fomoCluster=${fomoCluster}`, `leverageProxy=${levK !== null ? `${Math.round(levK * 100)}%` : '—'}`);
         if (tutup.length < 3) verdict = 'BELUM TERUKUR — terlalu sedikit pedang untuk dibedah jujur; jangan merasa tumbuh dari vacum';
         else if (n24 >= 5 && wr !== null && wr < 0.5) verdict = 'SEMU — over-trading/FOMO: frekuensi membengkak sementara winrate tenggelam; angka yang naik jika ada = pinjaman sebelum likuidasi';
         else if (tutup.length <= 3 && net > 15) verdict = 'KEBERUNTUNGAN — segelintir pedang menang belum ditagih pasar; jangan disalahartikan sebagai edge';
         else if (wr !== null && wr >= 0.55 && net > 0) verdict = 'ORGANIK — dibangun edge: winrate sehat, net positif setelah fee; pertumbuhan ini sah dan bisa diandalkan';
         else verdict = 'CAMPURAN/RAWAN — diambang antara edge dan kebiasaan; bedah terus, jangan beri pembenaran beracun';
       } catch { /* dompet belum lahir — jujur belum terukur */ }
-      return { verdict, bukti, at: new Date().toISOString() };
+      return { verdict, bukti, pengukuran: { fomoCluster: bukti.find((x) => x.startsWith('fomoCluster='))?.split('=')[1] ?? null, leverageProxy: bukti.find((x) => x.startsWith('leverageProxy='))?.split('=')[1] ?? null }, at: new Date().toISOString() };
     })();
     const delta = lama
       ? dimensi.map((d) => {

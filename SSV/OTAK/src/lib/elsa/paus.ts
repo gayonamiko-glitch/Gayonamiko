@@ -570,6 +570,34 @@ export type ParanoiaData = {
   tingkat: number; cvdUsd: number; dHargaPct: number | null; oiDeltaPct: number | null;
   umurCetakanTerbesarMenit: number | null; sinyal: string[]; at: string;
 };
+
+// NEURON SEBELUM (amanat pemilik 2026-12-01: "radar paus harus mencium SEBELUM
+// cetakan besar, bukan menampilkan bangkai dingin"): tiap deteksi senyap
+// diadili dari nyawa — cetakan datang SETELAH deteksi (SEBELUM, lead terukur)
+// atau SETELAHNYA (TERLAMBAT = bangkai dingin dijadikan sinyal, dicatat).
+const FILE_NEURON_PAUS = '/home/z/my-project/db/elsa/paus/paranoia.json';
+function paranoiaNeuronAkuntansi(senyapAt: string | null, senyapAda: boolean, cetakanT: number | null) {
+  const baca = (): { nDeteksi: number; nSebelum: number; nTerlambat: number; leads: number[]; lastCetakanT: number | null } => {
+    try { return JSON.parse(fs.readFileSync(FILE_NEURON_PAUS, 'utf8')) as { nDeteksi: number; nSebelum: number; nTerlambat: number; leads: number[]; lastCetakanT: number | null }; } catch { return { nDeteksi: 0, nSebelum: 0, nTerlambat: 0, leads: [], lastCetakanT: null }; }
+  };
+  const st = baca();
+  if (senyapAda) st.nDeteksi += 1;
+  const senyapMs = senyapAt ? Date.parse(senyapAt) : null;
+  if (senyapAda && senyapMs && cetakanT && st.lastCetakanT !== cetakanT) {
+    if (cetakanT > senyapMs && cetakanT - senyapMs < 6 * 3_600_000) { st.nSebelum += 1; st.leads.push(Math.round((cetakanT - senyapMs) / 60_000)); }
+    else if (cetakanT <= senyapMs) st.nTerlambat += 1; // mencium SETELAH bangkai dingin = umpan
+    st.lastCetakanT = cetakanT;
+  }
+  try { fs.writeFileSync(FILE_NEURON_PAUS, JSON.stringify(st, null, 1)); } catch { /* gudang penuh */ }
+  const total = st.nSebelum + st.nTerlambat;
+  const leadRata = st.leads.length ? Math.round(st.leads.reduce((s, x) => s + x, 0) / st.leads.length) : null;
+  return { nDeteksi: st.nDeteksi, nSebelum: st.nSebelum, nTerlambat: st.nTerlambat, leadRataMenit: leadRata, akurasi: total ? Math.round((st.nSebelum / total) * 100) : null,
+    teks: total
+      ? `mencium SEBELUM cetakan ${st.nSebelum}/${total}× (lead rata ${leadRata ?? '—'} mnt)${st.nTerlambat ? ` · TERLAMBAT ${st.nTerlambat}× — bangkai dingin tak boleh dijadikan sinyal` : ''} — paranoia diukur dari nyawa, bukan diklaim`
+      : 'belum ada cetakan untuk mengadili deteksi senyap — radar wajib mencium SEBELUM, bukan menampilkan bangkai dingin; paranoia tetap menyala' };
+}
+let pausNeuronStash: ReturnType<typeof paranoiaNeuronAkuntansi> | null = null;
+export function pausNeuronData() { return pausNeuronStash; }
 let pausParanoiaStash: ParanoiaData | null = null;
 export function pausParanoiaData(): ParanoiaData | null { return pausParanoiaStash; }
 
@@ -827,6 +855,8 @@ export async function getPausData(): Promise<PausData> {
     ...senyap.jujur,
   ];
 
+  // NEURON SEBELUM — akuntansi lead-time diadili tiap denyut (senyap vs cetakan)
+  try { pausNeuronStash = paranoiaNeuronAkuntansi((senyap as { at?: string } | null)?.at ?? null, ((senyap as { temuan?: unknown[] } | null)?.temuan?.length ?? 0) > 0, (cetakan ?? []).length ? Math.max(...(cetakan ?? []).map((c: { t: number }) => c.t)) : null); } catch { /* senyap belum lahir */ }
   const data: PausData = {
     at: new Date().toISOString(), harga,
     jendela: { spotMenit: spotC.menit, futuresMenit: futC.menit, spotTrades: spot.length, futuresTrades: fut.length },

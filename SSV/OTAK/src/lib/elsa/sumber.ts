@@ -526,6 +526,10 @@ export async function getSumberData(): Promise<SumberData> {
   // menyembunyikan pisau di balik deretan angka yang "terlihat logis". Skor racun
   // dihitung dari anomali NYATA antar-venue, bukan dari rasa.
   const racun = (() => {
+    const perVenue = ((tickers ?? []) as { venue?: string; deviasiPct?: number; vol24Usd?: number; sharePct?: number }[]).map((t) => {
+      const dev = typeof t.deviasiPct === 'number' ? t.deviasiPct : null;
+      return { venue: t.venue ?? '—', deviasiPct: dev, vol24Usd: t.vol24Usd ?? null, sharePct: t.sharePct ?? null, tercura: dev !== null && Math.abs(dev) >= 3 };
+    });
     const temuan: string[] = [];
     let skor = 0;
     const dlok = typeof dislokasi === 'number' ? Math.abs(dislokasi) : null;
@@ -537,7 +541,9 @@ export async function getSumberData(): Promise<SumberData> {
     const tb = typeof deksTekananBeliPct === 'number' ? deksTekananBeliPct : null;
     if (tb !== null && (tb >= 85 || tb <= 15)) { skor += 15; temuan.push(`tekanan DEX ${tb.toFixed(0)}% ${tb >= 85 ? 'beli' : 'jual'} SATU ARAH ekstrem — pasar yang terlalu searah adalah umpan bagi taker sisi berlawanan`); }
     skor = Math.min(100, Math.round(skor));
+    for (const pv of perVenue) if (pv.tercura) temuan.push(`venue ${pv.venue} dislokasi ${(pv.deviasiPct ?? 0).toFixed(2)}% dari median — pencucian likuiditas/arbitrase anomali: harga sana bisa digosok dana kecil tanpa jejak`);
     return {
+      perVenue,
       skorRacun: skor,
       tingkat: skor >= 60 ? 'BERACUN' : skor >= 30 ? 'TERCURA' : 'STERIL-TERSANGKA',
       temuan,

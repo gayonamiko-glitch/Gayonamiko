@@ -196,6 +196,14 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
     // 2026-11-26: "ujian mandiri masih tak miliki neuron… harusnya kuasai
     // pahami koin yang dituju"). Gagal tambang tak boleh mematikan jantung.
     try { belajarDariUjianMandiri(u.semua, cs); } catch { /* tambang berikutnya */ }
+    // V315 — KAWAT NYAWA: BRIEFING WAJIB BERNAPAS di tiap denyut — cache
+    // pernah beku 5 hari (26-11) tanpa satu pun neuron sadar; nadi hanya
+    // menonton. Kini tiap denyut penuh briefing menyegarkan diri bila
+    // kedaluwarsa (jeda 20 mnt dijaga di dalam, tanpa spam).
+    try {
+      const bf = await import('./briefing');
+      void bf.denyutBriefing(false).catch(() => null); // fire-and-forget — tak menahan detak
+    } catch { /* briefing menyusul */ }
     // DAFTAR TUMBUH — semua hari yang pernah diadili disimpan kumplit dan
     // bertambah satu baris setiap hari candle tutup (hukum pemilik: list
     // terpampang kumplit, setiap harinya bertambah — ujian sedang berlangsung)

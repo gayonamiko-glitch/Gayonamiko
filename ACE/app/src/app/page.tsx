@@ -68,7 +68,7 @@ type Payload = Record<string, unknown> & {
   sellOn?: boolean;
   ujian?: { n: number; akurasi: number; netTotal: number; brier: number; gates: { id: string; label: string; pass: boolean; detail: string }[]; A: { n: number; akurasi: number }; B: { n: number; akurasi: number }; terakhir: { hari: string; vonis: string; kepastian: number; benar: boolean; netPct: number }[]; semua: { hari: string; vonis: 'BUY' | 'SELL'; kepastian: number; benar: boolean; netPct: number; harga: number; tutup: number; streak: number }[]; streak: { kini: number; terpanjang: number }; luka?: { nLewati: number; ketLewati: string; kelas: { kelas: string; n: number }[]; kelasTerlemah: string | null; ketergantunganYakin: number; ketKetergantungan: string; nLukaKumulatif: number; terdalam: { hari: string; vonis: string; kepastian: number; netPct: number } | null; butir: { hari: string; vonis: string; kepastian: number; netPct: number }[] } | null } | null; // V307
   ujianDenyut?: DenyutData | null;
-  pertumbuhan?: { agiPct: number; P: number; G: number; A: number; rank: { id: string; name: string; desc: string }; kurikulum: { id: string; lever: string; label: string; why: string; action: string; dAgiPp: number }[]; akurasi: number; ekspektansi: number; kualitas?: { organikPct: number | null; semuPct: number | null; nDinilai: number; rincian: { id: string; n: number }[]; kanker: string[]; vonis: string } | null };
+  pertumbuhan?: { agiPct: number; P: number; G: number; A: number; rank: { id: string; name: string; desc: string }; kurikulum: { id: string; lever: string; label: string; why: string; action: string; dAgiPp: number }[]; akurasi: number; ekspektansi: number; kualitas?: { organikPct: number | null; semuPct: number | null; nDinilai: number; rincian: { id: string; n: number }[]; kanker: string[]; vonis: string; suntikAudit?: { totalSetoran: number; ekuitas: number; netBuku: number; suntikanN: number; label: string } | null } | null };
   riwayatPertumbuhan?: { day: string; net: number; eq: number }[];
   doktrin?: { modul: { id: string; label: string; short: string; sections: number }[]; totalSeksi: number; papers: number };
   chart?: { t: string; o: number; h: number; l: number; c: number; v: number }[];
@@ -1839,6 +1839,9 @@ export default function HalamanArena() {
                             <div className="flex items-center gap-2"><span className="w-20 text-[11px] text-emerald-300">organik</span><div className="h-2.5 flex-1 rounded-full bg-black/40"><div className="h-full rounded-full bg-emerald-500/70" style={{ width: `${k.organikPct}%` }} /></div><span className="text-[11px] text-neutral-400">{k.organikPct}%</span></div>
                             <div className="flex items-center gap-2"><span className="w-20 text-[11px] text-rose-300">semu</span><div className="h-2.5 flex-1 rounded-full bg-black/40"><div className="h-full rounded-full bg-rose-500/70" style={{ width: `${k.semuPct ?? 0}%` }} /></div><span className="text-[11px] text-neutral-400">{k.semuPct}%</span></div>
                           </div>
+                        )}
+                        {k.suntikAudit && (
+                          <p className={`mt-2 text-[11px] leading-relaxed ${k.suntikAudit.ekuitas >= k.suntikAudit.totalSetoran ? 'text-emerald-300' : 'text-amber-300'}`}><b>AUDIT SUNTIKAN vs EDGE (V315):</b> {k.suntikAudit.label}</p>
                         )}
                         {k.kanker.length > 0 && (
                           <div className="mt-2 space-y-1">

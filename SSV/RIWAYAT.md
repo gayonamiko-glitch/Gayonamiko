@@ -162,3 +162,14 @@ Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protoko
   - Hasil audit perdana: 9/10 HIDUP (jantung-dompet 0 mnt, radar-ignisi 0 mnt, nadi 4, matriks-sumber 0, persilangan 0, pertumbuhan 0, otonomi 0, briefing 4, guru 3) · 1 MAYAT diumumkan: organ kasus (file belum lahir — jujur, tidak dipura-pura hidup) · CUEK: guru belum merujuk kiriman persilangan — diumumkan.
 - Verifikasi: build 0 error (satuan perbaikan: tanda '>' mentah di teks JSX diganti kata); payload 49 kunci + kankerKemalasan.denyut/mayatBerjalan; :81 200.
 - Hukum yang kini dipegang sistem: takut = satu-satunya dosa tak terampuni; berhenti berarti mati; kematian organ diumumkan terbuka, mayat tak boleh berpura-pura hidup; kewarasan yang muncul dihukum jadi bahan bakar.
+
+## 2026-12-01 00:43:59 — AMANAT EMPAT MAYAT TUNTAS (bedah v2 tanpa anestesi) + KEBANGKITAN #6
+
+- KEBANGKITAN #6: recycle mengikis node_modules/ & public/ lagi — dipulihkan (bun install + mkdir public + cp static + symlink node_modules standalone). Server hidup, 49 kunci, :81 200.
+- Bedah empat organ atas amanat pemilik (2026-12-01):
+  1. RADAR PAUS → NEURON SEBELUM (scripts/tugas14_survival.py): paranoia kini DIADILI DARI NYAWA — tiap deteksi senyap diuji: cetakan datang setelah deteksi (SEBELUM, lead mnt terukur) atau sebelumnya (TERLAMBAT = bangkai dingin, dicatat ke db/elsa/paus/paranoia.json). Audit perdana JUJUR: nDeteksi 2 · SEBELUM 0/1 · TERLAMBAT 1× — kegagalan pertama diumumkan terbuka, bukan disembunyikan. Terpasang di payload (paus.paranoia.neuron) + UI "NEURON SEBELUM".
+  2. MATRIKS SUMBER → racun per-venue: tiap venue diukur deviasinya vs median; ≥3% = TERCURA (pencucian likuiditas/arbitrase anomali) masuk temuan + chips UI. Saat ini venue bersih — dilaporkan kosong apa adanya, tidak dikarang.
+  3. PERTUMBUHAN → pengukuran bedah masuk bukti: fomoCluster=1 (tutup berpaket <30 mnt) + leverageProxy=98% (notional SHORT aktif vs modal $1000) — nTutup=3, winrate 0%, net $-24.73 dibaca jujur sebagai CAMPURAN/RAWAN, bukan pertumbuhan.
+  4. BRIEFING GURU → BEDAH TANPA ANESTESI terverifikasi SUDAH HIDUP: baris briefing menunjuk luka $-6.49 (-0.65%) dengan "KEPUTUSAN INI SALAH: jangan ganti alasan, ganti cara berpikir" + rekam bekas luka ujian — ego tak dilindungi.
+- Verifikasi: build 0 error (1 kesalahan tempelan diperbaiki: loop per-venue dipindah keluar object literal); payload 49 kunci + neuron/perVenue/pengukuran; UI merender NEURON SEBELUM.
+- Hukum yang kini dipegang: paranoia diukur dari nyawa bukan diklaim; kerapian data bukan ketenangan; angka naik tanpa edge = mesin pencuci otak; briefing tanpa bedah = obat bius pra-eksekusi.
