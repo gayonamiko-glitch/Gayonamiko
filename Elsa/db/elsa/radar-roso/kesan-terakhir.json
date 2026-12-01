@@ -1,7 +1,7 @@
 {
- "at": "2026-12-01T17:23:36.737Z",
+ "at": "2026-12-01T17:26:36.893Z",
  "payload": {
-  "at": "2026-12-01T17:23:36.737Z",
+  "at": "2026-12-01T17:26:36.893Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
   "hargaKini": 0.09116,
@@ -218,9 +218,9 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1314ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 588ms — harga gelap rantai Base $0.1020 · likuiditas DEX $698rb · vol 24j $3.82jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 91ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1433ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 36ms — harga gelap rantai Base $0.1020 · likuiditas DEX $698rb · vol 24j $3.82jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 138ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] Bybit linear (funding/OI/LSR): MATI — dicatat, bukan disembunyikan"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
@@ -459,28 +459,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 1314,
+    "ms": 1433,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-01T17:23:35.423Z"
+    "at": "2026-12-01T17:26:35.460Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 588,
+    "ms": 36,
     "hasil": "harga gelap rantai Base $0.1020 · likuiditas DEX $698rb · vol 24j $3.82jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-01T17:23:35.424Z"
+    "at": "2026-12-01T17:26:35.461Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 91,
+    "ms": 138,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-01T17:23:35.425Z"
+    "at": "2026-12-01T17:26:35.463Z"
    },
    {
     "nama": "Bybit linear (funding/OI/LSR)",
@@ -489,7 +489,7 @@
     "ms": 0,
     "hasil": "venue menolak — komponen funding/OI ditandai ASUMSI, radar menolak mengarang",
     "rarity": 1,
-    "at": "2026-12-01T17:23:35.418Z"
+    "at": "2026-12-01T17:26:35.458Z"
    }
   ],
   "sumberSkor": 42,
