@@ -28,6 +28,8 @@ git config core.fileMode false
 bash /home/z/my-project/gayonamiko/MANTRA/penjaga/perbarui-readme.sh >> "$LOG" 2>&1 || true
 git add MANTRA/db/mantra/cron-otak.json MANTRA/db/mantra/otonomi.json MANTRA/db/mantra/ruh MANTRA/db/mantra/riwayat_jam.json MANTRA/db/mantra/sumber_denyut.json MANTRA/laman-status 2>/dev/null || true
 git add -A MANTRA 2>/dev/null || true
+# jejak perburuan dipaksa masuk (.gitignore menolak *.log — jejak wajib terlihat)
+git add -f MANTRA/penjaga/market-pulse.log MANTRA/penjaga/dev-siklus.log 2>/dev/null || true
 if ! git diff --cached --quiet; then
   git commit -q -m "mantra: bukti hidup (cron-otak + keadaan) — dorong penjaga $(date -u '+%F %T')"
   for i in 1 2 3; do
