@@ -22,6 +22,7 @@
 //     rantai, venue, pencarian); tak ada tautan karangan.
 // ============================================================
 import React, { useEffect, useRef, useState } from 'react';
+import { RangkaIsi } from './rangka';
 
 type Tahap = 'memuat' | 'browser' | 'pindah' | 'kunci' | 'lolos';
 
@@ -176,8 +177,10 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     setSandi('');
   };
 
+  // tahan-lemot: tahap 'memuat' TIDAK lagi layar hitam — jendela
+  // penjelajah penuh tetap dirender dari SSR (lihat tubuh di bawah),
+  // isi kerangka menyusul instan sebelum JavaScript tiba.
   if (tahap === 'lolos') return <><title>{judul}</title>{children}</>;
-  if (tahap === 'memuat') return <div className="min-h-screen bg-black"><title>{judul}</title></div>;
 
   const hasilCari = terakhir
     ? SITUS.filter((s) => (s.nama + ' ' + s.ringkas + ' ' + s.diskusi.join(' ')).toLowerCase().includes(terakhir.toLowerCase()))
@@ -389,12 +392,14 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
           ))}
         </div>
 
-        {/* kandang halaman */}
+        {/* kandang halaman — memuat = rangka instan dari SSR, nol hitam */}
         <div className="min-h-0 flex-1 overflow-y-auto bg-neutral-900/80">
           {tahap === 'pindah' ? (
             <div className="flex h-full items-center justify-center">
               <div className="h-12 w-12 animate-spin rounded-full border-2 border-white/10 border-t-white/70" />
             </div>
+          ) : tahap === 'memuat' ? (
+            <RangkaIsi />
           ) : isiAktif}
         </div>
       </div>
