@@ -120,6 +120,9 @@ export type UjianElsaData = {
   hasil: HasilSoal[];
   pelajaranSampel: Pelajaran[];
   tekan: TekanData; // V305 — pengadilan ujian: sempurna=curiga, autopsi sumber/rezim/kekeringan, amigdala hari ini
+  kalibrasiMedan?: { lulusKertas: number | null; lulusMedan: number | null; gap: number | null; nKertas: number; nMedan: number; vonis: string } | null; // V316 — lulus di kertas vs hidup di medan
+  hariTerburuk?: { hari: string; n: number; lulus: number; gagal: number; netSum: number }[] | null; // V316 — ronde kejam: hari yang membuat ujian berdarah
+  hariTanpaDarah?: boolean; // V316 — true = TIDAK ADA hari gagal: soal tak pernah menggigit
   jujur: string[];
 };
 

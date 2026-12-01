@@ -1779,6 +1779,30 @@ export default function HalamanArena() {
               {tab === 'ujianelsa' && data.ujianElsa && (
                 <>
                   <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />
+                  {data.ujianElsa.kalibrasiMedan && (
+                    <Kartu className={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'border-rose-500/50' : 'border-cyan-500/30'}>
+                      <JudulKecil warna={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'text-rose-300' : 'text-cyan-300'}>kalibrasi kertas-vs-medan — ujian menagih lapangan (V316)</JudulKecil>
+                      <p className="text-[13px] font-semibold text-neutral-200">{data.ujianElsa.kalibrasiMedan.vonis}</p>
+                      <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">kertas</div><div className="font-bold text-neutral-100">{data.ujianElsa.kalibrasiMedan.lulusKertas === null ? '—' : `${Math.round(data.ujianElsa.kalibrasiMedan.lulusKertas * 100)}%`}<span className="text-neutral-500"> · n{data.ujianElsa.kalibrasiMedan.nKertas}</span></div></div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">medan (dompet)</div><div className="font-bold text-neutral-100">{data.ujianElsa.kalibrasiMedan.lulusMedan === null ? '—' : `${Math.round(data.ujianElsa.kalibrasiMedan.lulusMedan * 100)}%`}<span className="text-neutral-500"> · n{data.ujianElsa.kalibrasiMedan.nMedan}</span></div></div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">gap</div><div className={`font-bold ${data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 ? 'text-rose-300' : 'text-emerald-300'}`}>{data.ujianElsa.kalibrasiMedan.gap === null ? '—' : `${Math.round(data.ujianElsa.kalibrasiMedan.gap * 100)}pp`}</div></div>
+                      </div>
+                      {data.ujianElsa.hariTerburuk && data.ujianElsa.hariTerburuk.length > 0 && (
+                        <div className="mt-2">
+                          <div className="text-[11px] font-bold text-rose-300">{data.ujianElsa.hariTanpaDarah ? 'TAK ADA HARI GAGAL — ujian tak pernah berdarah (107/107 lulus): soal tak pernah menggigit; hari ber-net terkecil:' : 'ronde kejam — hari yang membuat ujian berdarah:'}</div>
+                          <div className="mt-1 space-y-1">
+                            {data.ujianElsa.hariTerburuk.map((h) => (
+                              <div key={h.hari} className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2 py-1 text-[11px]">
+                                <span className="text-neutral-300">{h.hari}</span>
+                                <span className="text-neutral-400">{h.lulus}/{h.n} lulus · net {h.netSum >= 0 ? '+' : ''}{h.netSum}%</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </Kartu>
+                  )}
                   {data.ujianMetamorfosis && (
                     <Kartu className={data.ujianMetamorfosis.status === 'METAMORFOSIS' ? 'border-emerald-500/50' : data.ujianMetamorfosis.potongPoin > 0 ? 'border-rose-500/50' : 'border-white/10'}>
                       <JudulKecil warna={data.ujianMetamorfosis.status === 'METAMORFOSIS' ? 'text-emerald-300' : data.ujianMetamorfosis.potongPoin > 0 ? 'text-rose-300' : 'text-neutral-300'}>metamorfosis — lulus saja tidak cukup, yang dituntut pembantaian versi lama (V308)</JudulKecil>
