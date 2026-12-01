@@ -52,7 +52,7 @@ const GUDANG = 'github gayonamiko-glitch/Gayonamiko — folder Elsa/ (scripts/gi
 export const GARIS_KETURUNAN: { v: string; nama: string; hukum: string; bukti: string }[] = [
   { v: 'V301-ELSA', nama: 'inkarnasi praduga — OTAK PRADUGA PARABOLIK lahir, FOKUS SATU KOIN (hukum 15)', hukum: '≤27', bukti: 'arena.ts segmen lama · riwayat' },
   { v: 'V302-ELSA', nama: 'dompet-sikap-v1 — otak sikap holder dari transfer on-chain', hukum: '28', bukti: 'scripts/patch-otak-versi-v302.py' },
-  { v: 'V303-ELSA', nama: 'gerbang-v1 — gerbang pengunjung MICAPROFITA', hukum: '29', bukti: 'scripts/patch-otak-versi-v303.py' },
+  { v: 'V303-ELSA', nama: 'gerbang-v1 — gerbang pengunjung dua-kunci (laman terkunci)', hukum: '29', bukti: 'scripts/patch-otak-versi-v303.py' },
   { v: 'V304-ELSA', nama: 'wallstreet-v1 — tab WALLSTREET negative-sum', hukum: '30', bukti: 'scripts/patch-otak-versi-v304.py' },
   { v: 'V305-ELSA', nama: 'wallstreet-ops-v1 — operasi: perintah beli/lepas empiris', hukum: '31', bukti: 'scripts/patch-otak-versi-v305.py' },
   { v: 'V306-ELSA', nama: 'wallstreet-v2 — dilahirkan dengan darah: tujuh pilar', hukum: '32', bukti: 'scripts/patch-otak-versi-v306.py' },
@@ -228,7 +228,6 @@ function skorAntiDeprekasi(organ: Organ[], inkarnasi: Inkarnasi | null): { total
 export type AutomataData = {
   waktu: string;
   otakVersi: string;
-  otakVersiPenuh: string;
   automataVersi: string;
   jantung: { detakKe: number; denyutAt: string; umurMenit: number | null };
   garisKeturunan: { v: string; nama: string; hukum: string; bukti: string }[];
@@ -249,7 +248,6 @@ export function bacaAutomata(): AutomataData {
   return {
     waktu: new Date().toISOString(),
     otakVersi,
-    otakVersiPenuh: OTAK_VERSI,
     automataVersi: AUTOMATA_VERSI,
     jantung: {
       detakKe: inkarnasi.detakKe,

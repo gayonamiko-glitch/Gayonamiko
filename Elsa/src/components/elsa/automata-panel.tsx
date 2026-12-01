@@ -27,7 +27,6 @@ type Organ = { kunci: string; nama: string; berkas: string; umurMenit: number | 
 type AutomataData = {
   waktu: string;
   otakVersi: string;
-  otakVersiPenuh: string;
   automataVersi: string;
   jantung: { detakKe: number; denyutAt: string; umurMenit: number | null };
   garisKeturunan: { v: string; nama: string; hukum: string; bukti: string }[];
