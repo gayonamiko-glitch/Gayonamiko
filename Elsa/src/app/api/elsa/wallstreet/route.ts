@@ -38,6 +38,7 @@ import fs from 'node:fs';
 import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
 import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding, type NarasiJadwal, type DerivatifJ } from '@/lib/elsa/wallstreet';
 import { hitungOps } from '@/lib/elsa/wallstreet-ops';
+import { hitungTempur } from '@/lib/elsa/wallstreet-tempur';
 import {
   hitungSensor,
   type VenueSenso,
@@ -499,6 +500,27 @@ export async function GET() {
       nNarasiTergali: d.timelineNarasi.filter((x) => x.t).length,
     });
 
+    // ---- hukum 34: RENCANA TEMPUR HARIAN — tangga beli/jual + ritme zigzag
+    // + backtest sentuhan zona + mesin untung net + skenario jika→aksi
+    // (jawaban "ada yang kurang di wallstreet — harusnya ini ada") ----
+    const pitaPantas = {
+      bawah: sikap.hargaPantas.medianCost != null && sikap.hargaPantas.weightedCost != null
+        ? Math.min(sikap.hargaPantas.medianCost, sikap.hargaPantas.weightedCost)
+        : (sikap.hargaPantas.weightedCost ?? sikap.hargaPantas.medianCost ?? null),
+      atas: sikap.hargaPantas.medianCost != null && sikap.hargaPantas.weightedCost != null
+        ? Math.max(sikap.hargaPantas.medianCost, sikap.hargaPantas.weightedCost)
+        : null,
+      jangkar: sikap.hargaPantas.weightedCost ?? sikap.hargaPantas.medianCost ?? null,
+    };
+    const tempur = candles.length >= 50 && harga && harga > 0
+      ? hitungTempur({
+          candles, hargaKini: harga,
+          dinding: dindingRaw?.levels ?? [],
+          pitaPantas,
+          biayaRoundTripPct: 0.30, // ASUMSI warisan ops hukum 31
+        })
+      : null;
+
     // ---- hukum 33: SENSUS SUMBER + SENSOR DALAM — tak ada sumber mati/usang
     // yang lolos dalam diam; harga jangkar median, DEX flow, paus langsung ----
     const kiniMs = Date.now();
@@ -526,7 +548,7 @@ export async function GET() {
       ambangCetakanUsd: 2000,
     });
 
-    return NextResponse.json({ ...d, ops, sensor, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
+    return NextResponse.json({ ...d, ops, tempur, sensor, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
