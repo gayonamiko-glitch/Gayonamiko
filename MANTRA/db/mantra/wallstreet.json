@@ -1,12 +1,12 @@
 {
- "dihitungAt": "2026-12-01T12:59:36.620Z",
+ "dihitungAt": "2026-12-01T13:02:31.502Z",
  "data": {
   "koin": "MANTRAUSDT",
-  "dihitungAt": "2026-12-01T12:59:36.620Z",
-  "hargaKini": 0.002197,
+  "dihitungAt": "2026-12-01T13:02:31.502Z",
+  "hargaKini": 0.002206,
   "frame": {
    "jenis": "NEGATIVE-SUM",
-   "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $6.879 likuidasi short dalam 24 jam terakhir",
+   "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $15.564 likuidasi short dalam 24 jam terakhir",
    "estBiayaHarianUsd": 1000,
    "dasar": "fee 5 bps × vol24j futures $2.1 jt (asumsi terbuka)"
   },
@@ -14,7 +14,7 @@
    "smart": {
     "label": "SMART MONEY (yang punya posisi dulu & data lebih dalam)",
     "bukti": [
-     "paus net spot +$3.026 (sisi penempatan SEIMBANG) dalam jendela radar",
+     "paus net spot +$3.026 (sisi penempatan SHORT) dalam jendela radar",
      "20 cetakan paus tercatat di radar (batas ukuran ambang organ)",
      "pola terbaca: SPOT DIBELI + SHORT DIPASANG (HEDGED) — vonis radar: PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT."
     ]
@@ -22,8 +22,8 @@
    "dumb": {
     "label": "DUMB MONEY (kerumunan yang datang belakangan)",
     "bukti": [
-     "funding (radar paus) -0.3250% · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
-     "kerumunan sudah membayar: $2.075 long + $6.879 short dilikuidasi 24 jam — posisi yang dipaksakan menutup rugi",
+     "funding (radar paus) -0.3560% · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
+     "kerumunan sudah membayar: $2.075 long + $15.564 short dilikuidasi 24 jam — posisi yang dipaksakan menutup rugi",
      "OI Bybit $0.0 jt — ukuran panggung yang disewa kerumunan"
     ]
    }
@@ -46,7 +46,7 @@
     "bukti": [
      "catatan mentalist: bait tidak selalu koran — funding — dan rasio akun long — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
      "jejak pertumbuhan kerumunan menunggu riwayat lebih panjang",
-     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$3.026 (jendela 412 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$13.487)"
+     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$3.026 (jendela 410 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$0)"
     ]
    },
    {
@@ -54,9 +54,9 @@
     "judul": "PINTU EXIT — retail adalah exit liquidity",
     "status": "TERBUKTI",
     "bukti": [
-     "pool yang sudah disapu 24 jam: long $2.075 / short $6.879 — exit liquidity bukan teori, ini tagihan",
+     "pool yang sudah disapu 24 jam: long $2.075 / short $15.564 — exit liquidity bukan teori, ini tagihan",
      "basis tak terbaca",
-     "funding -0.3250% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
+     "funding -0.3560% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
     ]
    },
    {
@@ -66,7 +66,7 @@
     "bukti": [
      "est. fee harian ±$1.000 keluar dari sistem (negative-sum) — sebelum pintu untung/rugi dibagi",
      "likuidasi 24 jam = transfer paksa: posisi kerumunan ditutup rugi, sisi lawan menampung",
-     "paus menempatkan diri di sisi SEIMBANG — kerumunan (rasio long —) berdiri di sisi yang sama (transfer menunggu)",
+     "paus menempatkan diri di sisi SHORT — kerumunan (rasio long —) berdiri di sisi yang sama (transfer menunggu)",
      "harga akhir leg turun ×62.81 (peta parabolik) = transfer terbesar yang pernah dicatat koin ini: yang menahan di $0.057–$0.116 membayar dengan harga, bukan fee"
     ]
    }
@@ -163,10 +163,10 @@
    }
   ],
   "kacamata": [
-   "harga: spot 0.002197 · perp — · basis —",
+   "harga: spot 0.002206 · perp — · basis —",
    "funding — (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
    "OI $— · vol24j futures $2.1 jt · spot $0.4 jt",
-   "tape: whale beli $0 vs jual $0 · cetakan paus $14.950 · taker futures 24j $1.991.034",
+   "tape: whale beli $0 vs jual $0 · cetakan paus $14.950 · taker futures 24j $2.052.483",
    "top-20 whale: — · Δlong —% · Δshort —%",
    "pola formasi: SPOT DIBELI + SHORT DIPASANG (HEDGED) → PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT.",
    "korban berikutnya: —"
