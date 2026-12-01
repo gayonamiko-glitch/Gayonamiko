@@ -1,14 +1,14 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-01T16:14:12.037Z",
+ "at": "2026-12-01T16:17:30.967Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 4366,
-  "at": "2026-12-01T16:14:00+00:00",
-  "umurDetik": 12
+  "denyutKe": 4369,
+  "at": "2026-12-01T16:17:00+00:00",
+  "umurDetik": 31
  },
  "organ": [
   {
@@ -24,7 +24,7 @@
    "skrip": "scripts/watchdog.sh",
    "pidFile": "db/aiot/watchdog/pid",
    "siklusDetik": 45,
-   "pid": 25444,
+   "pid": 12742,
    "hidup": true
   },
   {

@@ -1,10 +1,10 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-01T16:14:58.127Z",
+ "at": "2026-12-01T16:15:38.329Z",
  "harga": {
-  "mark": 0.08162,
-  "spotLast": 0.08155,
-  "chg24Pct": -8.43,
+  "mark": 0.08146,
+  "spotLast": 0.08136,
+  "chg24Pct": -8.64,
   "oiKoin": 321877.014,
   "oiUsd": 321877.014,
   "fundingKini": 0.00005,
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 107118.95828,
-  "bingxOiUsd": 8743.0493748136
+  "bingxOiUsd": 8725.910341488801
  },
  "agenda": {
   "skor": 40,
@@ -299,7 +299,7 @@
    "jenis": "PERORANGAN",
    "status": "MENUNGGU-SEROK (belum ada keluar sama sekali)",
    "terakhirAt": "2026-12-01T14:04:05.050Z",
-   "nilaiKiniUsd": 18507
+   "nilaiKiniUsd": 18471
   }
  ],
  "onchain": {
@@ -894,31 +894,31 @@
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 72
-  },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 229
-  },
-  "gateSpot": {
-   "status": "HIDUP",
-   "ms": 233
+   "ms": 79
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 233
+   "ms": 226
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 241
+   "ms": 232
+  },
+  "gateTickerFut": {
+   "status": "HIDUP",
+   "ms": 237
+  },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 313
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 403
+   "ms": 409
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 428
+   "ms": 442
   }
  },
  "jujur": {
