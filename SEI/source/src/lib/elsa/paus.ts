@@ -153,11 +153,37 @@ export type PausData = {
 };
 
 // ---------------- jaringan ----------------
-async function getJson(url: string): Promise<unknown> {
-  const r = await fetch(url, { signal: AbortSignal.timeout(12000), cache: 'no-store' });
-  if (!r.ok) throw new Error(`radar-paus ${r.status} ${url.slice(0, 60)}`);
-  return r.json();
+// HUKUM VENA (sesi anti-menunggu): jawaban Bybit yang pernah HIDUP disimpan
+// per-URL (memori + file). Bybit 403/mati ≠ radar buta — jawaban beku
+// dialirkan, dan vena darurat Gate/multi-sumber mengambil alih yang segar.
+let bekuFlag = false;
+function bekupathPaus(url: string): string {
+  const h = url.split('?')[0].replace(/[^A-Za-z0-9]/g, '_').slice(-60);
+  return `/home/z/my-project/db/elsa_paus_getjson/${h}.json`;
 }
+const memPausGJ = new Map<string, unknown>();
+async function getJson(url: string): Promise<unknown> {
+  try {
+    const r = await fetch(url, { signal: AbortSignal.timeout(12000), cache: 'no-store' });
+    if (r.ok) {
+      const j = await r.json();
+      memPausGJ.set(url, j);
+      try {
+        fs.mkdirSync('/home/z/my-project/db/elsa_paus_getjson', { recursive: true });
+        fs.writeFileSync(bekupathPaus(url), JSON.stringify({ at: Date.now(), j }));
+      } catch { /* abai */ }
+      return j;
+    }
+  } catch { /* vena sumbat — lanjut beku */ }
+  const m = memPausGJ.get(url);
+  if (m !== undefined) { bekuFlag = true; return m; }
+  try {
+    const f = JSON.parse(fs.readFileSync(bekupathPaus(url), 'utf8')) as { j: unknown };
+    if (f?.j !== undefined) { bekuFlag = true; return f.j; }
+  } catch { /* tidak ada memori */ }
+  throw new Error(`radar-paus vena mati & tanpa memori: ${url.slice(0, 60)}`);
+}
+import { ticker24h as ticker24hMulti } from './bybit';
 type TradeB = { price: number; size: number; side: 'Buy' | 'Sell'; time: number; src?: string };
 async function bybitTrades(category: 'spot' | 'linear'): Promise<TradeB[]> {
   const j = (await getJson(`${BYBIT}/recent-trade?category=${category}&symbol=${SIMBOL}&limit=1000`)) as { retCode: number; result?: { list?: { price: string; size: string; side: string; time: string }[] } };
@@ -239,12 +265,33 @@ async function bybitKerumunan(): Promise<Kerumunan> {
   }
 }
 async function bybitTicker(category: 'spot' | 'linear'): Promise<Record<string, number>> {
-  const j = (await getJson(`${BYBIT}/tickers?category=${category}&symbol=${SIMBOL}`)) as { result?: { list?: Record<string, string>[] } };
-  const r = j.result?.list?.[0] ?? {};
-  const num = (k: string) => Number(r[k]) || 0;
-  return category === 'spot'
-    ? { vol24Usd: num('turnover24h'), harga: num('lastPrice') }
-    : { vol24Usd: num('turnover24h'), oiUsd: num('openInterestValue'), funding: num('fundingRate'), harga: num('lastPrice') };
+  try {
+    const j = (await getJson(`${BYBIT}/tickers?category=${category}&symbol=${SIMBOL}`)) as { result?: { list?: Record<string, string>[] } };
+    const r = j.result?.list?.[0] ?? {};
+    const num = (k: string) => Number(r[k]) || 0;
+    return category === 'spot'
+      ? { vol24Usd: num('turnover24h'), harga: num('lastPrice') }
+      : { vol24Usd: num('turnover24h'), oiUsd: num('openInterestValue'), funding: num('fundingRate'), harga: num('lastPrice') };
+  } catch {
+    // VENA DARURAT: venue kedua (Gate perp) dulu, lalu multi-vena spot
+    if (category === 'linear') {
+      try {
+        const j = (await getJson(`${GATE}/tickers?contract=${KONTRAK}`)) as Record<string, string | number>[];
+        const r = Array.isArray(j) ? j[0] : undefined;
+        if (r && Number(r.last) > 0) {
+          bekuFlag = true;
+          const last = Number(r.last);
+          return { vol24Usd: Number(r.volume_24h ?? 0) * 10 * last, oiUsd: Number(r.open_interest ?? 0) * 10 * last, funding: Number(r.funding_rate ?? 0), harga: last };
+        }
+      } catch { /* lanjut */ }
+    }
+    const t = await ticker24hMulti(SIMBOL);
+    if (!t || !Number.isFinite(t.lastPrice) || t.lastPrice <= 0) throw new Error('radar-paus: semua vena ticker mati');
+    bekuFlag = true;
+    return category === 'spot'
+      ? { vol24Usd: t.turnover24h, harga: t.lastPrice }
+      : { vol24Usd: t.turnover24h, oiUsd: 0, funding: 0, harga: t.lastPrice };
+  }
 }
 type StatG = Record<string, number | string>;
 async function gateStats(): Promise<StatG[]> {
@@ -724,9 +771,14 @@ function sinyalKualitas(
 
 export async function getPausData(): Promise<PausData> {
   if (cachePaus && Date.now() - cachePaus.at < 60_000) return cachePaus.data;
+  const kosongBuku = () => ({ bid: 0, ask: 0, bidLv: [] as LevelBuku[], askLv: [] as LevelBuku[], atMs: Date.now() });
   const [spotBy, fut, tickSpot, tickFut, bookSpot, bookFut, gateBook, stats, candG, spotGate, kerumunan] = await Promise.all([
-    bybitTrades('spot'), bybitTrades('linear'), bybitTicker('spot'), bybitTicker('linear'),
-    bybitOrderbook('spot'), bybitOrderbook('linear'), gateOrderbook(), gateStats(), gateCandles(), gateSpotTrades(),
+    bybitTrades('spot').catch(() => { bekuFlag = true; return [] as TradeB[]; }),
+    bybitTrades('linear').catch(() => { bekuFlag = true; return [] as TradeB[]; }),
+    bybitTicker('spot'), bybitTicker('linear'),
+    bybitOrderbook('spot').catch(() => { bekuFlag = true; return kosongBuku(); }),
+    bybitOrderbook('linear').catch(() => { bekuFlag = true; return kosongBuku(); }),
+    gateOrderbook(), gateStats(), gateCandles(), gateSpotTrades(),
     bybitKerumunan(),
   ]);
   const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot Bybit + Gate
@@ -957,6 +1009,7 @@ export async function getPausData(): Promise<PausData> {
     ...senyap.jujur,
   ];
   jujur.push(...saraf.jujur); // V5 — kejujuran saraf pemangsa diakui terbuka
+  if (bekuFlag) jujur.push('VENA DARURAT AKTIF: Bybit memblokir akses radar (403) — radar paus tetap MENYALA dari Gate + vena multi-sumber (OKX/Binance/Gate/KuCoin) atau jawaban terakhir yang pernah hidup; jendela Bybit yang kosong diakui terbuka, bukan dipura-purakan.');
 
   const data: PausData = {
     at: new Date().toISOString(), harga,

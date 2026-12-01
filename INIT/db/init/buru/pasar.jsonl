@@ -307,10 +307,3 @@
 {"waktu":"2026-12-01T08:04:32.225Z","harga":0.09516,"chg24jPct":4.62,"high24j":0.10133,"low24j":0.08811,"volume24h":4161090.9,"dompet":{"arah":"SHORT","entry":0.0967634,"qty":15114.59,"notionalAwal":1462.54,"target":0.0866002,"stop":0.09920488,"pnlUnrealized":24.2347,"pnlPct":1.657}}
 {"waktu":"2026-12-01T08:05:32.327Z","harga":0.09523,"chg24jPct":4.46,"high24j":0.10133,"low24j":0.08811,"volume24h":4160390.5,"dompet":{"arah":"SHORT","entry":0.0967634,"qty":15114.59,"notionalAwal":1462.54,"target":0.0866002,"stop":0.09920488,"pnlUnrealized":23.1767,"pnlPct":1.585}}
 {"waktu":"2026-12-01T08:06:32.427Z","harga":0.09518,"chg24jPct":4.33,"high24j":0.10133,"low24j":0.08811,"volume24h":4158980.4,"dompet":{"arah":"SHORT","entry":0.0967634,"qty":15114.59,"notionalAwal":1462.54,"target":0.0866002,"stop":0.09920488,"pnlUnrealized":23.9324,"pnlPct":1.636}}
-{"waktu":"2026-12-01T16:00:57.875Z","harga":0.09552,"chg24jPct":-0.76,"high24j":0.09984,"low24j":0.09115,"volume24h":2924505.3,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:01:58.004Z","harga":0.09561,"chg24jPct":-0.97,"high24j":0.09984,"low24j":0.09115,"volume24h":2929784.5,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:02:57.962Z","harga":0.09535,"chg24jPct":-1.45,"high24j":0.09984,"low24j":0.09115,"volume24h":2927505.2,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:02:58.120Z","harga":0.09535,"chg24jPct":-1.45,"high24j":0.09984,"low24j":0.09115,"volume24h":2927505.2,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:03:58.222Z","harga":0.09529,"chg24jPct":-2.04,"high24j":0.09984,"low24j":0.09115,"volume24h":2920623.7,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:04:58.329Z","harga":0.09515,"chg24jPct":-2.07,"high24j":0.09984,"low24j":0.09115,"volume24h":2919534.4,"dompet":{"posisi":null,"saldo":1507.01}}
-{"waktu":"2026-12-01T16:05:58.430Z","harga":0.09502,"chg24jPct":-2.28,"high24j":0.09984,"low24j":0.09115,"volume24h":2920358.4,"dompet":{"posisi":null,"saldo":1507.01}}

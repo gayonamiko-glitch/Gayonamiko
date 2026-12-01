@@ -33,7 +33,6 @@ export async function GET() {
     h: denyut ? 1 : 0,
     dk: (denyut?.denyutKe as number | undefined) ?? null,
     organ: `${(keadaan?.organHidup as number | undefined) ?? '?'}/${(keadaan?.organTotal as number | undefined) ?? '?'}`,
-    telat: (keadaan?.dataTelatJumlah as number | undefined) ?? 0,
     api: (server.api as number | undefined) ?? null,
     keadaanAt: (keadaan?.at as string | undefined) ?? null,
     at: new Date().toISOString(),

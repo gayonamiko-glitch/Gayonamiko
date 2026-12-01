@@ -2,6 +2,17 @@
 // MICAPROFITA-SEI · lapisan data — Bybit v5 publik (spot).
 // Koin tunggal: SEIUSDT. Konteks pasar: BTCUSDT (iklim, bukan
 // koin tempur kedua). Cache memori + file agar hemat rate-limit.
+//
+// ============================================================
+// DOKTRIN VENA MULTI-SUMBER (tidak ada mati sejati — Batch D):
+// Bybit tetap RATU — vena utama tetap Bybit, selalu dicoba pertama.
+// Tapi saat Bybit memblokir IP (403 geo/edge) atau mati total,
+// otak TIDAK BOLEH mati ikut-ikutan. Rantai darurat:
+//   bybit → bytick (cermin Bybit) → OKX → Binance → Gate → KuCoin
+// Semua untuk pasangan yang sama (SEIUSDT/BTCUSDT), harga pasar
+// nyata, sumber dicatat jujur. Lapis terakhir: cache beku — data
+// terakhir yang pernah hidup tetap dialirkan daripada otak 500.
+// "Satu vena tersumbat bukan alasan jantung berhenti."
 // ============================================================
 import fs from 'fs';
 import { Candle } from './indicators';
@@ -45,25 +56,88 @@ async function berburuFetch(url: string): Promise<Response> {
 }
 
 type CacheEntry = { at: number; data: Candle[] };
+type TickerEntry = { at: number; data: Ticker24 };
+type Ticker24 = {
+  lastPrice: number; prevPrice24h: number; high24h: number; low24h: number;
+  volume24h: number; turnover24h: number; perubahan24jPct: number; sumber: string;
+};
 const memCache = new Map<string, CacheEntry>();
+const memTicker = new Map<string, TickerEntry>();
 const TTL_MS = 90_000; // 90 detik
+
+// jejak vena terakhir yang berhasil — audit jujur siapa yang menghidupi otak
+const venaLilin = new Map<string, { sumber: string; at: number }>();
+const venaTicker = new Map<string, { sumber: string; at: number }>();
+export function statusVena(): { lilin: { jalur: string; sumber: string; usiaDetik: number }[]; ticker: { jalur: string; sumber: string; usiaDetik: number }[] } {
+  const mk = (m: Map<string, { sumber: string; at: number }>) =>
+    [...m.entries()].map(([jalur, v]) => ({ jalur, sumber: v.sumber, usiaDetik: Math.round((Date.now() - v.at) / 1000) }));
+  return { lilin: mk(venaLilin), ticker: mk(venaTicker) };
+}
 
 function fileCachePath(key: string) {
   return `${process.env.ELSA_DB_DIR ?? '/home/z/my-project/db'}/elsa_cache_${key.replace(/[^A-Z0-9]/gi, '_')}.json`; // env override khusus uji sandbox
+}
+
+async function ambilJsonAman(url: string, timeoutMs = 9000): Promise<unknown | null> {
+  try {
+    const sig = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined;
+    const res = await fetch(url, { cache: 'no-store', signal: sig });
+    if (!res.ok) return null;
+    return (await res.json()) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+// ---------- vena lilin (candle) ----------
+const BAR_OKX: Record<string, string> = { D: '1D', '240': '4H', '60': '1H' };
+const BAR_BIN: Record<string, string> = { D: '1d', '240': '4h', '60': '1h' };
+function simbolAlt(symbol: string): string {
+  return symbol.endsWith('USDT') ? `${symbol.slice(0, -4)}-USDT` : symbol;
+}
+type BarisLilin = string[];
+function dariBybitLike(list: BarisLilin[]): Candle[] {
+  return list.map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) })).sort((a, b) => a.t - b.t);
 }
 
 async function klineBybit(category: 'spot', symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
   const url = `https://api.bybit.com/v5/market/kline?category=${category}&symbol=${symbol}&interval=${interval}&limit=${limit}`;
   const res = await berburuFetch(url);
   if (!res.ok) throw new Error(`bybit ${res.status} ${symbol} ${interval}`);
-  const j = await res.json();
+  const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { list?: BarisLilin[] } };
   if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}: ${j.retMsg}`);
-  const list: string[][] = j.result?.list ?? [];
-  // Bybit: terbaru dulu -> urutkan naik
-  const cs: Candle[] = list
-    .map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
-    .sort((a, b) => a.t - b.t);
-  return cs;
+  return dariBybitLike(j.result?.list ?? []);
+}
+
+async function klineBytick(symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
+  const j = (await ambilJsonAman(`https://api.bytick.com/v5/market/kline?category=spot&symbol=${symbol}&interval=${interval}&limit=${limit}`)) as
+    | { retCode?: number; result?: { list?: BarisLilin[] } }
+    | null;
+  const list = j && j.retCode === 0 ? j.result?.list ?? [] : [];
+  if (!list.length) throw new Error('bytick kosong');
+  return dariBybitLike(list);
+}
+
+async function klineOkx(symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
+  const bar = BAR_OKX[interval];
+  const lim = Math.min(300, Math.max(2, limit)); // OKX cap 300
+  const j = (await ambilJsonAman(`https://www.okx.com/api/v5/market/candles?instId=${simbolAlt(symbol)}&bar=${bar}&limit=${lim}`)) as
+    | { code?: string; data?: BarisLilin[] }
+    | null;
+  const list = j && j.code === '0' ? j.data ?? [] : [];
+  if (!list.length) throw new Error('okx kosong');
+  // OKX: terbaru dulu; kolom [ts,o,h,l,c,vol,...]
+  return list.map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) })).sort((a, b) => a.t - b.t);
+}
+
+async function klineBinance(symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
+  const bar = BAR_BIN[interval];
+  const j = (await ambilJsonAman(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${bar}&limit=${Math.min(1000, Math.max(2, limit))}`)) as
+    | BarisLilin[]
+    | null;
+  if (!Array.isArray(j) || !j.length) throw new Error('binance kosong');
+  // Binance: terlama dulu
+  return j.map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) })).sort((a, b) => a.t - b.t);
 }
 
 export async function getCandles(symbol: string, interval: 'D' | '240' | '60', limit = 200): Promise<Candle[]> {
@@ -81,25 +155,50 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
   } catch {
     /* abai */
   }
-  const data = await klineBybit('spot', symbol, interval, limit);
-  memCache.set(key, { at: Date.now(), data });
-  try {
-    const fs = await import('fs');
-    fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
-    fs.writeFileSync(fileCachePath(key), JSON.stringify({ at: Date.now(), data }));
-  } catch {
-    /* abai */
+  // RANTAI VENA: bybit dulu (ratu), lalu pintu darurat
+  const rantai: { nama: string; ambil: () => Promise<Candle[]> }[] = [
+    { nama: 'bybit', ambil: () => klineBybit('spot', symbol, interval, limit) },
+    { nama: 'bytick', ambil: () => klineBytick(symbol, interval, limit) },
+    { nama: 'okx', ambil: () => klineOkx(symbol, interval, limit) },
+    { nama: 'binance', ambil: () => klineBinance(symbol, interval, limit) },
+  ];
+  for (const v of rantai) {
+    const data = await v.ambil().catch(() => null);
+    if (data && data.length) {
+      venaLilin.set(key, { sumber: v.nama, at: Date.now() });
+      memCache.set(key, { at: Date.now(), data });
+      try {
+        const fs = await import('fs');
+        fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
+        fs.writeFileSync(fileCachePath(key), JSON.stringify({ at: Date.now(), data }));
+      } catch {
+        /* abai */
+      }
+      return data;
+    }
   }
-  return data;
+  // SEMUA vena mati → CACHE BEKU: data terakhir yang pernah hidup
+  // tetap dialirkan. Otak melambat, bukan berhenti.
+  try {
+    const fp = fileCachePath(key);
+    const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
+    if (j.data?.length) {
+      venaLilin.set(key, { sumber: 'cache-beku', at: Date.now() });
+      return j.data;
+    }
+  } catch {
+    /* tidak ada apa-apa — baru layak gagal */
+  }
+  throw new Error(`semua vena lilin mati ${symbol} ${interval}`);
 }
 
-export async function ticker24h(symbol: string) {
-  const url = `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${symbol}`;
-  const res = await berburuFetch(url);
-  if (!res.ok) return null;
-  const j = await res.json();
+// ---------- vena ticker ----------
+async function tickerBybitLike(host: string, symbol: string, nama: string): Promise<Ticker24> {
+  const res = await berburuFetch(`https://${host}/v5/market/tickers?category=spot&symbol=${symbol}`);
+  if (!res.ok) throw new Error(`${nama} ${res.status}`);
+  const j = (await res.json()) as { retCode?: number; result?: { list?: Record<string, string>[] } };
   const row = j.result?.list?.[0];
-  if (!row) return null;
+  if (!row) throw new Error(`${nama} kosong`);
   return {
     lastPrice: Number(row.lastPrice),
     prevPrice24h: Number(row.prevPrice24h),
@@ -108,7 +207,131 @@ export async function ticker24h(symbol: string) {
     volume24h: Number(row.volume24h),
     turnover24h: Number(row.turnover24h),
     perubahan24jPct: Number(row.price24hPcnt) * 100,
+    sumber: nama,
   };
+}
+async function tickerOkx(symbol: string): Promise<Ticker24> {
+  const j = (await ambilJsonAman(`https://www.okx.com/api/v5/market/ticker?instId=${simbolAlt(symbol)}`)) as
+    | { code?: string; data?: { last: string; open24h: string; high24h: string; low24h: string; vol24h: string; volCcy24h: string }[] }
+    | null;
+  const row = j && j.code === '0' ? j.data?.[0] : undefined;
+  if (!row) throw new Error('okx ticker kosong');
+  const last = Number(row.last);
+  const open = Number(row.open24h);
+  return {
+    lastPrice: last,
+    prevPrice24h: open,
+    high24h: Number(row.high24h),
+    low24h: Number(row.low24h),
+    volume24h: Number(row.vol24h),
+    turnover24h: Number(row.volCcy24h),
+    perubahan24jPct: open > 0 ? ((last - open) / open) * 100 : 0,
+    sumber: 'okx',
+  };
+}
+async function tickerBinance(symbol: string): Promise<Ticker24> {
+  const j = (await ambilJsonAman(`https://api.binance.com/api/v3/ticker/24hr?symbol=${symbol}`)) as
+    | { lastPrice?: string; openPrice?: string; highPrice?: string; lowPrice?: string; volume?: string; quoteVolume?: string; priceChangePercent?: string }
+    | null;
+  if (!j || !j.lastPrice) throw new Error('binance ticker kosong');
+  return {
+    lastPrice: Number(j.lastPrice),
+    prevPrice24h: Number(j.openPrice),
+    high24h: Number(j.highPrice),
+    low24h: Number(j.lowPrice),
+    volume24h: Number(j.volume),
+    turnover24h: Number(j.quoteVolume),
+    perubahan24jPct: Number(j.priceChangePercent),
+    sumber: 'binance',
+  };
+}
+async function tickerGate(symbol: string): Promise<Ticker24> {
+  const pasangan = simbolAlt(symbol);
+  const j = (await ambilJsonAman(`https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${pasangan}`)) as
+    | { last?: string; change_percentage?: string; high_24h?: string; low_24h?: string; base_volume?: string; quote_volume?: string }[]
+    | null;
+  const row = j?.[0];
+  if (!row?.last) throw new Error('gate ticker kosong');
+  const chg = Number(row.change_percentage ?? 0);
+  const last = Number(row.last);
+  return {
+    lastPrice: last,
+    prevPrice24h: last / (1 + chg / 100),
+    high24h: Number(row.high_24h ?? last),
+    low24h: Number(row.low_24h ?? last),
+    volume24h: Number(row.base_volume ?? 0),
+    turnover24h: Number(row.quote_volume ?? 0),
+    perubahan24jPct: chg,
+    sumber: 'gate',
+  };
+}
+async function tickerKucoin(symbol: string): Promise<Ticker24> {
+  const pasangan = `${symbol.slice(0, -4)}-${symbol.slice(-4)}`;
+  const j = (await ambilJsonAman(`https://api.kucoin.com/api/v1/market/stats?symbol=${pasangan}`)) as
+    | { data?: { last?: string; changeRate?: string; high?: string; low?: string; vol?: string; volValue?: string } }
+    | null;
+  const row = j?.data;
+  if (!row?.last) throw new Error('kucoin ticker kosong');
+  const rate = Number(row.changeRate ?? 0) * 100;
+  const last = Number(row.last);
+  return {
+    lastPrice: last,
+    prevPrice24h: last / (1 + rate / 100),
+    high24h: Number(row.high ?? last),
+    low24h: Number(row.low ?? last),
+    volume24h: Number(row.vol ?? 0),
+    turnover24h: Number(row.volValue ?? 0),
+    perubahan24jPct: rate,
+    sumber: 'kucoin',
+  };
+}
+
+export async function ticker24h(symbol: string): Promise<Ticker24 | null> {
+  const hit = memTicker.get(symbol);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
+  // cache file segar
+  const fpTick = fileCachePath(`ticker_${symbol}`);
+  try {
+    if (fs.existsSync(fpTick)) {
+      const j = JSON.parse(fs.readFileSync(fpTick, 'utf8')) as TickerEntry;
+      if (Date.now() - j.at < TTL_MS) return j.data;
+    }
+  } catch {
+    /* abai */
+  }
+  const rantai: { nama: string; ambil: () => Promise<Ticker24> }[] = [
+    { nama: 'bybit', ambil: () => tickerBybitLike('api.bybit.com', symbol, 'bybit') },
+    { nama: 'bytick', ambil: () => tickerBybitLike('api.bytick.com', symbol, 'bytick') },
+    { nama: 'okx', ambil: () => tickerOkx(symbol) },
+    { nama: 'binance', ambil: () => tickerBinance(symbol) },
+    { nama: 'gate', ambil: () => tickerGate(symbol) },
+    { nama: 'kucoin', ambil: () => tickerKucoin(symbol) },
+  ];
+  for (const v of rantai) {
+    const data = await v.ambil().catch(() => null);
+    if (data && Number.isFinite(data.lastPrice) && data.lastPrice > 0) {
+      venaTicker.set(symbol, { sumber: v.nama, at: Date.now() });
+      memTicker.set(symbol, { at: Date.now(), data });
+      try {
+        fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
+        fs.writeFileSync(fpTick, JSON.stringify({ at: Date.now(), data }));
+      } catch {
+        /* abai */
+      }
+      return data;
+    }
+  }
+  // semua vena mati → cache beku ticker
+  try {
+    const j = JSON.parse(fs.readFileSync(fpTick, 'utf8')) as TickerEntry;
+    if (j.data) {
+      venaTicker.set(symbol, { sumber: 'cache-beku', at: Date.now() });
+      return { ...j.data, sumber: 'cache-beku' };
+    }
+  } catch {
+    /* tidak ada apa-apa */
+  }
+  return null;
 }
 
 export function fmtHarga(v: number | null | undefined): string {

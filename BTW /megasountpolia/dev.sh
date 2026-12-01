@@ -14,13 +14,6 @@ hidupkan() {
   pkill -f "standalone/server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null; pkill -f "bun run dev" 2>/dev/null
   sleep 1
   cd "$APP" || return 1
-  # TAHAN-BANTING (R10): recycle sandbox bisa MENGHAPUS node_modules & .next —
-  # pasang ulang dependensi & bangun ulang standalone sebelum menyerah, tanpa tangan manusia.
-  [ -f node_modules/.bin/next ] || bun install --silent >> "$LOG/server.log" 2>&1
-  if [ ! -f "$APP/.next/standalone/server.js" ] && [ -f node_modules/.bin/next ]; then
-    echo "$(date '+%F %T') dev: .next hilang → bangun ulang standalone" >> "$LOG/dev.log"
-    bun run build >> "$LOG/build-devsh.log" 2>&1
-  fi
   if [ -f "$APP/.next/standalone/server.js" ]; then NODE_ENV=production nohup bun .next/standalone/server.js >> "$LOG/server.log" 2>&1 &; else nohup bun run dev >> "$LOG/server.log" 2>&1 &; fi
   for i in $(seq 1 45); do
     sleep 2
