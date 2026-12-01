@@ -13468,3 +13468,13 @@
 {"at":"2026-12-01T15:53:49.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
 {"at":"2026-12-01T15:53:49.000Z","peristiwa":"MULAI","detail":{"pid":27989,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-01T15:53:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-01T15:55:57.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-01T15:58:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":0}}
+{"at":"2026-12-01T15:58:57.000Z","peristiwa":"MULAI","detail":{"pid":5891,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T15:59:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":24,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-01T15:59:05.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":1}}
+{"at":"2026-12-01T15:59:05.000Z","peristiwa":"MULAI","detail":{"pid":6448,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T15:59:13.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
+{"at":"2026-12-01T15:59:13.000Z","peristiwa":"MULAI","detail":{"pid":6936,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T15:59:21.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-01T15:59:25.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
