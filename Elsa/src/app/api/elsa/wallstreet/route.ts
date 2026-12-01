@@ -173,17 +173,22 @@ async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
       headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (ELSA-wallstreet-sensor)' },
       signal: AbortSignal.timeout(12000),
     });
-    const j = (await r.json()) as { data?: { attributes: { block_timestamp: string; kind: string; volume_usd: string; price_usd?: string } }[]; errors?: unknown };
+    const j = (await r.json()) as { data?: { attributes: { block_timestamp: string; kind: string; volume_in_usd: string; price_from_in_usd?: string; price_to_in_usd?: string } }[]; errors?: unknown };
     if (j.errors) throw new Error('gecko error');
     const cetakan: DexCetakanJ[] = (j.data ?? [])
       .reverse()
       .slice(-120)
-      .map((t) => ({
-        t: new Date(t.attributes.block_timestamp).getTime(),
-        sisi: t.attributes.kind === 'buy' ? ('BELI' as const) : ('JUAL' as const),
-        usd: parseFloat(t.attributes.volume_usd) || 0,
-        harga: parseFloat(t.attributes.price_usd ?? '0') || 0,
-      }))
+      .map((t) => {
+        const a = t.attributes;
+        // harga ELSA per cetakan: beli (USDC→ELSA) = harga token tujuan,
+        // jual (ELSA→USDC) = harga token sumber
+        return {
+          t: new Date(a.block_timestamp).getTime(),
+          sisi: a.kind === 'buy' ? ('BELI' as const) : ('JUAL' as const),
+          usd: parseFloat(a.volume_in_usd) || 0,
+          harga: parseFloat((a.kind === 'buy' ? a.price_to_in_usd : a.price_from_in_usd) ?? '0') || 0,
+        };
+      })
       .filter((x) => x.t > 0 && x.usd > 0); // cetakan tanpa volume = debu, buang
     if (cetakan.length) {
       cacheTTL.set(kunci, { at: Date.now(), val: cetakan });
