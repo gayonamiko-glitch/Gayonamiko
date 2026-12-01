@@ -4825,3 +4825,11 @@
 {"at":"2026-12-01T07:17:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T07:18:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T07:19:15.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-01T07:20:21.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-12-01T07:21:28.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":3,"ambang":3}}
+{"at":"2026-12-01T07:21:28.000Z","peristiwa":"PULIHKAN","detail":{"kode":500,"sebab":" GET /api/elsa 500 in 16ms (compile: 10ms, render: 6ms)  GET /api/elsa 500 in 25ms (compile: 7ms, render: 17ms)  GET /api/elsa 500 in 20ms (compile: 10ms, render: 10ms)  GET /api/elsa 500 in 7ms (compile: 3ms, render: 5ms)  GET /api/elsa 500 in 18ms (compile: "}}
+{"at":"2026-12-01T07:21:31.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-01T07:21:39.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-01T07:22:45.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-01T07:23:51.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-12-01T07:24:52.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
