@@ -1,9 +1,9 @@
 {
- "dihitungAt": "2026-12-01T13:18:56.598Z",
+ "dihitungAt": "2026-12-01T13:27:41.406Z",
  "data": {
   "koin": "MANTRAUSDT",
-  "dihitungAt": "2026-12-01T13:18:56.598Z",
-  "hargaKini": 0.002192,
+  "dihitungAt": "2026-12-01T13:27:41.406Z",
+  "hargaKini": 0.002187,
   "frame": {
    "jenis": "NEGATIVE-SUM",
    "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $15.564 likuidasi short dalam 24 jam terakhir",
@@ -22,7 +22,7 @@
    "dumb": {
     "label": "DUMB MONEY (kerumunan yang datang belakangan)",
     "bukti": [
-     "funding -0.3768%  — SHORT yang membayar LONG (kerumunan condong short): yang panik turun membayar ke yang menunggu"
+     "funding -0.3892%  — SHORT yang membayar LONG (kerumunan condong short): yang panik turun membayar ke yang menunggu"
     ]
    }
   },
@@ -43,9 +43,9 @@
     "judul": "NARASI & PROMOSI — bait dibentuk supaya kerumunan datang",
     "status": "TERPANTAU",
     "bukti": [
-     "catatan mentalist: bait tidak selalu koran — funding -0.3768% dan rasio akun — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
+     "catatan mentalist: bait tidak selalu koran — funding -0.3892% dan rasio akun — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
      "niat per jam bandar: 15.00 DATAR · 14.00 DATAR · 13.00 TUTUP_LONG · 12.00 DATAR — promosi yang berhasil terlihat di sini, bukan di Telegram",
-     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$4.367 (jendela 393 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$0)"
+     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$4.367 (jendela 392 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$0)"
     ]
    },
    {
@@ -55,7 +55,7 @@
     "bukti": [
      "pool yang sudah disapu 24 jam: long $2.075 / short $15.564 — exit liquidity bukan teori, ini tagihan",
      "basis tak terbaca",
-     "funding -0.3768% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
+     "funding -0.3892% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
     ]
    },
    {
@@ -74,7 +74,7 @@
    "vonis": "MARKUP_SAPU_SHORT",
    "keyakinan": 91,
    "jejak": [
-    "▲ [funding ×1.00] funding -0.3768% → kerumunan condong short (bahan bakar sapu short)",
+    "▲ [funding ×1.00] funding -0.3892% → kerumunan condong short (bahan bakar sapu short)",
     "▲ [netSpot ×1.00] paus net spot +$4.367 → penimbunan (beban terangkat)",
     "▲ [event ×1.00] dump besar ≤5 hari — sedakan/sapu pantulan adalah pola lanjutan klasik",
     "▼ [event ×1.00] pump besar ≤5 hari — distribusi di puncak adalah pola lanjutan klasik"
@@ -205,7 +205,7 @@
     {
      "klaim": 100000,
      "rVol24": 0.04,
-     "rKedalaman": 173,
+     "rKedalaman": 137,
      "rOi": 0.4,
      "vonis": "MENGGESER PASAR BESAR",
      "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
@@ -213,7 +213,7 @@
     {
      "klaim": 500000,
      "rVol24": 0.2,
-     "rKedalaman": 865,
+     "rKedalaman": 684,
      "rOi": 1.8,
      "vonis": "MENGGESER PASAR BESAR",
      "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
@@ -221,26 +221,26 @@
     {
      "klaim": 1000000,
      "rVol24": 0.4,
-     "rKedalaman": 1729,
+     "rKedalaman": 1368,
      "rOi": 3.7,
-     "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
-     "makna": "melebihi kapasitas pasar MANTRA ini (0.4× volume 24 jam, 1.729× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
+     "vonis": "MENGGESER PASAR BESAR",
+     "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
     },
     {
      "klaim": 10000000,
      "rVol24": 3.99,
-     "rKedalaman": 17293,
-     "rOi": 36.9,
+     "rKedalaman": 13683,
+     "rOi": 36.7,
      "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
-     "makna": "melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 17.293× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
+     "makna": "melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 13.683× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
     },
     {
      "klaim": 100000000,
-     "rVol24": 39.94,
-     "rKedalaman": 172926,
-     "rOi": 369.1,
+     "rVol24": 39.88,
+     "rKedalaman": 136832,
+     "rOi": 367.2,
      "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
-     "makna": "melebihi kapasitas pasar MANTRA ini (39.9× volume 24 jam, 172.926× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
+     "makna": "melebihi kapasitas pasar MANTRA ini (39.9× volume 24 jam, 136.832× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
     }
    ]
   },
@@ -248,17 +248,16 @@
    "penyembelihan": [],
    "garisN": 10,
    "catatan": [
-    "audit dana: klaim $1jt → rasio vol24 0.40× · kedalaman 1729.00× · OI 3.70× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (0.4× volume 24 jam, 1.729× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
-    "audit dana: klaim $10jt → rasio vol24 3.99× · kedalaman 17293.00× · OI 36.90× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 17.293× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
-    "audit dana: klaim $100jt → rasio vol24 39.94× · kedalaman 172926.00× · OI 369.10× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (39.9× volume 24 jam, 172.926× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
-    "funding ekstrem -0.377% — mekanik pemerasan sewa antar sisi",
+    "audit dana: klaim $10jt → rasio vol24 3.99× · kedalaman 13683.00× · OI 36.70× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 13.683× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
+    "audit dana: klaim $100jt → rasio vol24 39.88× · kedalaman 136832.00× · OI 367.20× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (39.9× volume 24 jam, 136.832× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
+    "funding ekstrem -0.389% — mekanik pemerasan sewa antar sisi",
     "kebusukan ditulis hanya yang TERUKUR dari data; rumor tidak dibeli"
    ]
   },
   "narasi": {
    "terbacaLangsung": false,
    "catatanMentalist": [
-    "funding -0.3768% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan",
+    "funding -0.3892% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan",
     "rasio akun long — = hasil akhir promosi: berapa banyak yang percaya",
     "niat per jam bandar = janji yang mereka tulis sendiri di ledger — terbaca",
     "koran dan influencer tidak dibaca di sini — bukan karena tidak ada, tapi karena bacaannya tak bisa diverifikasi; jejak modal tidak bisa berbohong"
@@ -347,10 +346,10 @@
    }
   ],
   "kacamata": [
-   "harga: spot 0.002192 · perp — · basis —",
-   "funding -0.3768% (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
+   "harga: spot 0.002187 · perp — · basis —",
+   "funding -0.3892% (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
    "OI $0.0 jt (Δ6j —) · ΔLSR — · vol24j futures $2.1 jt · spot $0.4 jt",
-   "dinding orderbook: ASK 0.00217 $3rb (GATE-FUT) vs BID 0.00216 $2rb (GATE-FUT)",
+   "dinding orderbook: ASK 0.00220 $4rb (GATE-FUT) vs ASK 0.00219 $3rb (GATE-FUT)",
    "kerumunan: akun long — · posisi — · paus: SHORT",
    "top-20 whale: — · Δlong —% · Δshort —%",
    "pola formasi: SPOT DIBELI + SHORT DIPASANG (HEDGED) → PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT.",
