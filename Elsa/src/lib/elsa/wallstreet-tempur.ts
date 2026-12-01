@@ -141,37 +141,35 @@ export function hitungTempur(m: MasukanTempur): TempurData {
   const klasterDukungSemua = klasterkan(swingDukung).filter((k) => k.harga > 0);
   const klasterTahanSemua = klasterkan(swingTahan).filter((k) => k.harga > h);
 
-  // pilih 3 level terkuat lalu urutkan harga
-  const pilih3 = (arr: KlasterLevel[]): KlasterLevel[] =>
-    [...arr].sort((a, b) => b.kekuatan - a.kekuatan).slice(0, 3).sort((a, b) => b.harga - a.harga);
-
-  const dukung = pilih3(klasterDukungSemua);
-  const pitaB = m.pitaPantas.bawah;
-  const pitaA = m.pitaPantas.atas;
-  if (dukung.length < 3) {
-    if (pitaB && pitaB < h * 0.99 && !dukung.some((k) => Math.abs(k.harga - pitaB) / pitaB < 0.012))
-      dukung.push({ harga: pitaB, kekuatan: 2, jenis: 'SWING', n: 1, dasar: 'BUKTI' });
-    if (lantai30 > 0 && !dukung.some((k) => Math.abs(k.harga - lantai30) / lantai30 < 0.012))
-      dukung.push({ harga: lantai30, kekuatan: 1.5, jenis: 'SWING', n: 1, dasar: 'BUKTI' });
-    while (dukung.length < 3) {
-      const dasar = dukung[dukung.length - 1]?.harga ?? h * 0.95;
-      dukung.push({ harga: dasar * 0.94, kekuatan: 0.5, jenis: 'SWING', n: 0, dasar: 'ASUMSI' });
+  // pilih tangga: TERDEKAT dahulu (dengan jeda minimal 2,5% antar level) +
+  // jangkar terkuat sebagai level paling dalam — tangga yang bisa dieksekusi
+  const pilihTangga = (arr: KlasterLevel[], diBawah: boolean, hargaRef: number): KlasterLevel[] => {
+    const urut = [...arr].sort((a, b) => (diBawah ? b.harga - a.harga : a.harga - b.harga));
+    const hasil: KlasterLevel[] = [];
+    for (const k of urut) {
+      if (!hasil.length) { hasil.push(k); continue; }
+      const jarak = Math.abs(k.harga - hasil[hasil.length - 1].harga) / hasil[hasil.length - 1].harga;
+      if (jarak >= 0.025) hasil.push(k);
+      if (hasil.length === 3) break;
     }
-  }
-  const L = dukung.sort((a, b) => b.harga - a.harga).slice(0, 3); // L1 > L2 > L3
-
-  const tahan = pilih3(klasterTahanSemua);
-  if (tahan.length < 3) {
-    const puncak30 = candles.slice(-720).map((c) => c.h).filter((x) => x > h);
-    const dasar30 = puncak30.length ? Math.max(...puncak30) : h * 1.08;
-    if (!tahan.some((k) => Math.abs(k.harga - dasar30) / dasar30 < 0.012))
-      tahan.push({ harga: dasar30, kekuatan: 1.5, jenis: 'SWING', n: 1, dasar: 'BUKTI' });
-    while (tahan.length < 3) {
-      const dasar = tahan[tahan.length - 1]?.harga ?? h * 1.03;
-      tahan.push({ harga: dasar * 1.06, kekuatan: 0.5, jenis: 'SWING', n: 0, dasar: 'ASUMSI' });
+    if (hasil.length < 3) {
+      const terkuat = [...arr].sort((a, b) => b.kekuatan - a.kekuatan);
+      for (const k of terkuat) {
+        if (hasil.some((x) => Math.abs(x.harga - k.harga) / x.harga < 0.025)) continue;
+        const jarak = Math.abs(k.harga - hasil[hasil.length - 1].harga) / hasil[hasil.length - 1].harga;
+        if (jarak >= 0.025) { hasil.push(k); break; }
+      }
     }
-  }
-  const T = tahan.sort((a, b) => a.harga - b.harga).slice(0, 3); // T1 < T2 < T3
+    while (hasil.length < 3) {
+      const dasar = hasil[hasil.length - 1]?.harga ?? (diBawah ? hargaRef * 0.95 : hargaRef * 1.05);
+      hasil.push({ harga: diBawah ? dasar * 0.94 : dasar * 1.06, kekuatan: 0.5, jenis: 'SWING', n: 0, dasar: 'ASUMSI' });
+    }
+    return hasil.slice(0, 3);
+  };
+
+  const L = pilihTangga(klasterDukungSemua, true, h).sort((a, b) => b.harga - a.harga); // L1 > L2 > L3
+
+  const T = pilihTangga(klasterTahanSemua, false, h).sort((a, b) => a.harga - b.harga); // T1 < T2 < T3
 
   // ---------- 3) ZONA MASUK = klaster dukung × pita pantas-bawah ----------
   const masukTinggi = pitaB && pitaB < h && pitaB < L[0].harga ? pitaB : L[0].harga;
