@@ -10,12 +10,11 @@
 name: mantra-denyut-luar (penjaga MANTRA di luar sandbox)
 on:
   schedule:
-    # MERECAH TIRANI JADWAL (perintah pemilik 01-12: "cron jangan berjam-jam;
-    # kalau kena limit, karena kode belum direcah"). KUOTA = menit-RUN, bukan
-    # interval: job ramping ini ~1-2 mnt/run → */5 = 288 run/hari ≈ 430-860
-    # mnt/bln — AMAN di bawah 2000 mnt repo private. Matematika lama
-    # (8640 mnt/bln) salah hitung: menganggap tiap run menyala 30 mnt.
-    - cron: '*/5 * * * *'
+    # KUOTA DIHITUNG, BUKAN DITAKUTI (hukum 11/12): repo private = 2000 mnt
+    # Actions/bln. */5 = 288 run/hari ≈ 8640 mnt/bln → QUOTA BOMB mati hari ke-7
+    # (semua guard mati bersama). */25 = 58 run/hari ≈ 1740 mnt/bln → lulus
+    # SEBULAN penuh. Padat-yang-mati-dalam-7-hari = palsu-dense = menipu pemilik.
+    - cron: '*/25 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -25,7 +24,7 @@ concurrency:
 jobs:
   denyut:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Ambil lahan
         uses: actions/checkout@v4
