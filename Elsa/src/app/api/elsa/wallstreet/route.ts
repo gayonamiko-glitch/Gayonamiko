@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1+v2 + ops-v1, hukum 30+31+32)
+// MICAPROFITA-ELSA · API WALLSTREET (wallstreet-v1+v2 + ops-v1 + SENSOR DALAM, hukum 30..33)
 // GET /api/elsa/wallstreet
 // Mesin buka tabir Wall Street: skema wealth transfer, smart vs dumb
 // money, narasi & promosi (the mentalist), garis manipulasi /
