@@ -74,6 +74,7 @@ export type UpgradeData = {
   pelajaranJumlah: number;
   nV0: number; nV1: number; nV2: number; nV3: number;
   hukumUpgrade?: string; // yuzoka-6: upgrade yang tidak merobek adalah upgrade yang berbohong
+  pembantaian?: { at: string; dihukum: string; bukti: string; vonis: string }[]; // R10: bukti apa yang DIPAKSA MATI oleh luka terakhir
   neuronSampel: ({ kunci: string } & NeuronEntry)[];
   umpanBalik: DominoEvent[];
 };
@@ -218,9 +219,21 @@ export function bacaUpgradeData(): UpgradeData {
     : umurNeuronJ > 24
       ? `HUKUM MEROBEK: neuron terakhir dibangun ${Math.round(umurNeuronJ)} jam lalu TANPA pembantaiannya — upgrade yang tidak merobek adalah upgrade yang berbohong; tulang rapuh yang sama dilarang menyamar jadi versi baru`
       : `UPGRADE SEGAR DARI LUKA: neuron ${Math.round(umurNeuronJ)} jam — versi lama sudah dipaksa mati saat versi ini dibangun`;
+  // PEMBANTAIAN (R10): daftar VERSI yang dipaksa mati oleh bukti medan — upgrade
+  // yang tak merobek = ganti kulit; robekan harus terlihat, bukan disembunyikan.
+  const pembantaian = bacaUp<DominoEvent[]>('domino.json', [])
+    .filter((e) => e.tindakan === 'PENALTI_KEYAKINAN' || e.sikapSaatKunci === 'KONFLIK' || e.hasil.toUpperCase().includes('GAGAL') || e.netPct < 0)
+    .slice(0, 6)
+    .map((e) => ({
+      at: e.at,
+      dihukum: `konteks ${e.konteksAksi} (formula ${e.versi}, sikap ${e.sikapSaatKunci})`,
+      bukti: `${e.hari} ${e.arah} → ${e.hasil} net ${e.netPct >= 0 ? '+' : ''}${e.netPct}% — bukti medan ${e.nKasus} kasus net ${e.netBukti}%`,
+      vonis: e.tindakan,
+    }));
   return {
     at: new Date().toISOString(),
     hukumUpgrade,
+    pembantaian,
     neuron,
     segar: !!neuron && neuron.sourceJumlah === pel.length,
     pelajaranJumlah: pel.length,
