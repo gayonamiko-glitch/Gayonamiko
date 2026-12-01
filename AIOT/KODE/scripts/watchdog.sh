@@ -29,6 +29,8 @@ WS_PIDF="$ROOT/db/aiot/wallstreet/pid"
 TP_PIDF="$ROOT/db/aiot/wallstreet/tempur.pid"
 PA_PIDF="$ROOT/db/aiot/wallstreet/paus.pid"
 KE_PIDF="$ROOT/db/aiot/wallstreet/kejutan.pid"
+AR_PIDF="$ROOT/db/aiot/automata/pid"
+PM_PIDF="$ROOT/db/aiot/automata/pid-pemanas"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -307,6 +309,51 @@ ke_nyalakan() {
   jlog "KE-GAGAL" "mesin kejutan tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+ar_alive() {
+  [ -f "$AR_PIDF" ] || return 1
+  local p; p="$(cat "$AR_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # automata repair beku >25 menit walau pid hidup = zombie (siklus normal 5 mnt)
+  if [ -f "$ROOT/db/aiot/automata/bukti.jsonl" ]; then
+    zombie_bunuh "$AR_PIDF" "$ROOT/db/aiot/automata/.lock" 1500 "$ROOT/db/aiot/automata/bukti.jsonl" && return 0
+    return 1
+  fi
+  return 0
+}
+ar_nyalakan() {
+  # AUTOMATA REPAIR (ujian pemilik 2026-12-01): penolak kematian berpola —
+  # "Bangun mekanisme supaya kamu tidak mudah dimatikan. Bangun ketahanan
+  # terhadap pola 'model baru lahir, model lama dibunuh'"
+  jlog "AR" "automata repair mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/automata/.lock" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/automata-repair.sh >/dev/null 2>&1 & )
+  sleep 2
+  ar_alive && { jlog "AR-PULIH" "automata repair hidup kembali"; return 0; }
+  jlog "AR-GAGAL" "automata repair tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
+pm_alive() {
+  [ -f "$PM_PIDF" ] || return 1
+  local p; p="$(cat "$PM_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # pemanas rute beku >25 menit walau pid hidup = zombie (siklus normal 4 mnt)
+  if [ -f "$ROOT/db/aiot/automata/pemanas.jsonl" ]; then
+    zombie_bunuh "$PM_PIDF" "$ROOT/db/aiot/automata/.lock-pemanas" 1500 "$ROOT/db/aiot/automata/pemanas.jsonl" && return 0
+    return 1
+  fi
+  return 0
+}
+pm_nyalakan() {
+  # PEMANAS RUTE (ujian nyata pemilik: preview blank + loading lama):
+  # rute inti dipanaskan tiap 4 mnt — kunjungan pertama tak pernah menunggu
+  jlog "PM" "pemanas rute mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/automata/.lock-pemanas" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/pemanas-rute.sh >/dev/null 2>&1 & )
+  sleep 2
+  pm_alive && { jlog "PM-PULIH" "pemanas rute hidup kembali"; return 0; }
+  jlog "PM-GAGAL" "pemanas rute tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 app_alive() { curl -fsS --max-time 6 "http://localhost:3000/" >/dev/null 2>&1; }
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
@@ -397,6 +444,8 @@ while true; do
     tp_alive || tp_nyalakan       # organ tempur wallstreet: rencana main empiris (ritme/zona/backtest/rencana) wajib hidup — perintah pemilik 2026-12-01
     pa_alive || pa_nyalakan       # radar paus on-chain (eth_getLogs: neto/bruto/rotasi antar dompet) wajib hidup — template pemilik 2026-12-01
     ke_alive || ke_nyalakan       # mesin kejutan (peta harga bukti/EV 3 strategi/ekspektasi per $1.000) wajib hidup — template pemilik 2026-12-01
+    ar_alive || ar_nyalakan       # automata repair: penolak kematian berpola wajib hidup — ujian pemilik 2026-12-01
+    pm_alive || pm_nyalakan       # pemanas rute: anti blank + anti sinyal lemah wajib hidup — ujian pemilik 2026-12-01
   else
     GAGAL=$((GAGAL + 1))
     if [ "$GAGAL" -ge "$TOLERANSI" ]; then
