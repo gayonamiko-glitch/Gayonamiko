@@ -8297,6 +8297,129 @@ function TabRadarRoso() {
         );
       })()}
 
+      {/* ===== OTAK DALANG — MEKANIK DALANG (perintah pemilik 2026-12-02) ===== */}
+      {d.dalang && (() => {
+        const dl = d.dalang;
+        const naik = dl.vonis.dorong.toUpperCase().includes('NAIK');
+        const pN = (p: string) =>
+          p === 'TERBAKAR' ? 'border-rose-500/60 bg-rose-500/15 text-rose-300'
+            : p === 'TERSENJATA' ? 'border-amber-400/50 bg-amber-500/10 text-amber-300'
+              : p === 'MENDEKAT' ? 'border-sky-400/40 bg-sky-500/10 text-sky-300'
+                : 'border-white/10 text-neutral-500';
+        const sKelas = (s: string) => s === 'MENCAIR' ? 'text-rose-300' : s === 'MENAMBAH' ? 'text-emerald-300' : 'text-neutral-400';
+        return (
+          <>
+            {/* --- vonis dalang: kita yang atur likuidasi --- */}
+            <Kartu className={naik ? 'border-emerald-400/60 bg-emerald-500/5' : 'border-rose-500/60 bg-rose-500/5'}>
+              <JudulKecil>otak dalang — VONIS: likuidasi mana yang kita atur hari ini</JudulKecil>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <span className={`text-3xl font-black ${naik ? 'text-emerald-400' : 'text-rose-400'}`}>{naik ? '▲' : '▼'} {dl.vonis.dorong}</span>
+                <span className={`rounded-lg border px-2.5 py-1 text-[12px] font-black ${naik ? 'border-emerald-400/50 text-emerald-300' : 'border-rose-500/50 text-rose-300'}`}>{dl.vonis.teknik}</span>
+                {dl.vonis.targetSerok && (
+                  <span className="rounded-lg border border-fuchsia-400/50 bg-fuchsia-500/10 px-2.5 py-1 text-[12px] font-black text-fuchsia-300">
+                    TARGET SEROK: ${dl.vonis.targetSerok.harga} ({(dl.vonis.targetSerok.jarakPct ?? 0) >= 0 ? '+' : ''}{dl.vonis.targetSerok.jarakPct ?? 0}%) · amunisi ${dl.vonis.targetSerok.fuelUsd?.toLocaleString('en-US')}
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 text-[12px] leading-snug text-neutral-200">{dl.vonis.alasan}</p>
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+                {dl.vonis.pemicuTerbakar.map((p, i) => <span key={i} className="rounded border border-rose-500/50 px-1.5 py-0.5 font-bold text-rose-300">TERBAKAR: {p}</span>)}
+                {dl.vonis.pemicuTersenjata.map((p, i) => <span key={i} className="rounded border border-amber-400/40 px-1.5 py-0.5 text-amber-300">TERSENJATA: {p}</span>)}
+              </div>
+              <p className="mt-2 text-[10px] text-neutral-500">{dl.klaim}</p>
+            </Kartu>
+
+            {/* --- magnet likuidasi: klaster harga bahan bakar --- */}
+            <Kartu>
+              <JudulKecil>magnet likuidasi — klaster harga bahan bakar (formula F1: episode OI × tangga leverage diungkap)</JudulKecil>
+              <div className="mt-2 grid gap-3 md:grid-cols-2">
+                {[
+                  { judul: 'KLASTER ATAS — likuidasi SHORT (bahan bakar NAIK)', daftar: dl.magnet.klasterAtas, total: dl.magnet.amunisiAtasUsd, kelas: 'text-emerald-300', bar: 'bg-emerald-400' },
+                  { judul: 'KLASTER BAWAH — likuidasi LONG (bahan bakar TURUN)', daftar: dl.magnet.klasterBawah, total: dl.magnet.amunisiBawahUsd, kelas: 'text-sky-300', bar: 'bg-sky-400' },
+                ].map((sisi) => (
+                  <div key={sisi.judul} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                    <p className={`text-[11px] font-bold ${sisi.kelas}`}>{sisi.judul}</p>
+                    <p className="mt-0.5 text-[10px] text-neutral-500">total amunisi ${sisi.total.toLocaleString('en-US')} · {dl.magnet.episode} episode OI tumbuh &gt;1%</p>
+                    {sisi.daftar.length > 0 ? (
+                      <table className="mt-1.5 w-full text-left text-[10px]">
+                        <thead><tr className="text-neutral-500"><th className="py-0.5 pr-2">harga</th><th className="py-0.5 pr-2">jarak</th><th className="py-0.5">amunisi USD</th></tr></thead>
+                        <tbody className="text-neutral-300">
+                          {sisi.daftar.map((k, i) => (
+                            <tr key={i} className="border-t border-white/5">
+                              <td className="py-0.5 pr-2 font-mono">{k.harga}</td>
+                              <td className={`py-0.5 pr-2 ${k.jarakPct! >= 0 ? 'text-emerald-300' : 'text-sky-300'}`}>{k.jarakPct! >= 0 ? '+' : ''}{k.jarakPct}%</td>
+                              <td className="py-0.5">
+                                <div className="flex items-center gap-1.5">
+                                  <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10"><div className={`h-full ${sisi.bar}`} style={{ width: `${Math.min(100, (k.fuelUsd / Math.max(sisi.total, 1)) * 100)}%` }} /></div>
+                                  <span>${k.fuelUsd.toLocaleString('en-US')}</span>
+                                </div>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : <p className="mt-1 text-[10px] text-neutral-500">{dl.magnet.catatan ?? 'belum ada klaster — menunggu episode posisi baru'}</p>}
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-[10px] text-neutral-500">liqPrice = entry×(1±0.9/L), L∈&#123;3x,5x,10x,25x&#125; bobot &#123;0.30,0.35,0.25,0.10&#125; diungkap · POC volume 458 hari: ${dl.profilVolume?.poc ?? '?'} (volume ${dl.profilVolume ? (dl.profilVolume.pocVolUsd / 1e6).toFixed(0) + 'jt' : '?'} USD — di situ pasokan paling banyak dibeli)</p>
+            </Kartu>
+
+            {/* --- papan pemicu: dibaca, bukan ditunggu --- */}
+            <Kartu>
+              <JudulKecil>papan pemicu AKTIF — status dibaca tiap siklus (bukan menunggu, perintah pemilik)</JudulKecil>
+              <table className="mt-2 w-full text-left text-[11px]">
+                <thead><tr className="text-neutral-500"><th className="py-1 pr-2">pemicu</th><th className="py-1 pr-2">ambang</th><th className="py-1 pr-2">nilai kini</th><th className="py-1 pr-2">status</th><th className="py-1">arah</th></tr></thead>
+                <tbody className="text-neutral-300">
+                  {dl.pemicu.map((p, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1 pr-2"><span className="font-bold">{p.nama}</span><span className="block text-[9.5px] text-neutral-500">{p.kondisi}</span></td>
+                      <td className="py-1 pr-2 font-mono text-[10px]">{p.ambang}</td>
+                      <td className="py-1 pr-2 font-mono text-[10px]">{p.nilai}</td>
+                      <td className="py-1 pr-2"><span className={`rounded border px-1.5 py-0.5 text-[10px] font-black ${pN(p.status)}`}>{p.status}</span></td>
+                      <td className="py-1 text-[10px] font-bold">{p.arah}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </Kartu>
+
+            {/* --- tangga lepas dompet: diberapa mereka lepas, diberapa mereka serok --- */}
+            <Kartu>
+              <JudulKecil>target lepas dompet besar — diberapa mereka lepas &amp; diberapa mereka serok (formula F2)</JudulKecil>
+              <p className="mt-1 text-[10px] text-neutral-500">{dl.tanggaLepas.jenis}</p>
+              <table className="mt-1.5 w-full text-left text-[10.5px]">
+                <thead><tr className="text-neutral-500"><th className="py-1 pr-2">#</th><th className="py-1 pr-2">dompet</th><th className="py-1 pr-2">saldo</th><th className="py-1 pr-2">%pasokan</th><th className="py-1 pr-2">24j</th><th className="py-1 pr-2">target lepas</th><th className="py-1 pr-2">jarak</th><th className="py-1">tangga</th></tr></thead>
+                <tbody className="text-neutral-300">
+                  {dl.tanggaLepas.baris.slice(0, 10).map((b) => (
+                    <tr key={b.alamat} className="border-t border-white/5">
+                      <td className="py-1 pr-2 text-neutral-500">{b.peringkat}</td>
+                      <td className="py-1 pr-2 font-mono text-[9.5px]">{b.alamat.slice(0, 8)}…{b.alamat.slice(-5)}</td>
+                      <td className="py-1 pr-2">{(b.saldoKoin / 1e6).toFixed(1)}jt</td>
+                      <td className="py-1 pr-2">{b.pctPasokan}%</td>
+                      <td className={`py-1 pr-2 ${sKelas(b.status)}`}>{b.status}{b.pct24 != null ? ` ${b.pct24 > 0 ? '+' : ''}${b.pct24}%` : ''}</td>
+                      <td className="py-1 pr-2 font-mono font-bold text-fuchsia-300">{b.targetLepasUtama ? `$${b.targetLepasUtama.harga}` : 'NULL'}</td>
+                      <td className="py-1 pr-2">{b.targetLepasUtama ? `+${b.targetLepasUtama.jarakPct}%` : '-'}</td>
+                      <td className="py-1 text-[9.5px] text-neutral-500">{b.tangga.map((t) => t.harga).join(' · ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-2 text-[10px] leading-snug text-neutral-500">
+                basis rantai (dariKapan/harga-beli) NULL dulu — usia rantai parsial; begitu kanal usia mengisi tanggal masuk, tangga otomatis naik kelas ke FAKTA-BASIS-RANTAI × tangga cuan ×&#123;1.5,2,3,5,10&#125;.
+                diskriminasi kini: <span className="font-bold text-amber-300">{dl.diskriminasi.jenis}</span> — skor korbanShort {dl.diskriminasi.skor.korbanShort} · untungShort {dl.diskriminasi.skor.untungShort} · korbanLong {dl.diskriminasi.skor.korbanLong} · untungLong {dl.diskriminasi.skor.untungLong}
+              </p>
+              {dl.diskriminasi.bukti.length > 0 && (
+                <ul className="mt-1 space-y-0.5 text-[10.5px] leading-snug text-neutral-400">
+                  {dl.diskriminasi.bukti.map((b, i) => <li key={i} className="flex items-start gap-1"><span className="text-fuchsia-400">▸</span><span>{b}</span></li>)}
+                </ul>
+              )}
+              <p className="mt-1.5 text-[10px] text-neutral-500">FAKTA dalang: {dl.jujur.fakta.join(' · ')} · PERKIRAAN diungkap: {dl.jujur.perkiraan.join(' · ')}</p>
+            </Kartu>
+          </>
+        );
+      })()}
+
       {/* ===== kejujuran radar ===== */}
       <Kartu>
         <JudulKecil>kejujuran radar roso — FAKTA vs PERKIRAAN</JudulKecil>

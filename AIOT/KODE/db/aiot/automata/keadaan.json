@@ -1,14 +1,14 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-01T21:24:23.730Z",
+ "at": "2026-12-01T23:19:27.878Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 4676,
-  "at": "2026-12-01T21:24:00+00:00",
-  "umurDetik": 24
+  "denyutKe": 4791,
+  "at": "2026-12-01T23:19:00+00:00",
+  "umurDetik": 28
  },
  "organ": [
   {
@@ -20,7 +20,7 @@
    "toleransiDataDetik": 1800,
    "pid": 28746,
    "hidup": true,
-   "umurDataDetik": 32,
+   "umurDataDetik": 24,
    "dataTelat": false
   },
   {
@@ -32,7 +32,7 @@
    "toleransiDataDetik": 900,
    "pid": 12742,
    "hidup": true,
-   "umurDataDetik": 194,
+   "umurDataDetik": 103,
    "dataTelat": false
   },
   {
@@ -44,7 +44,7 @@
    "toleransiDataDetik": 3600,
    "pid": 28761,
    "hidup": true,
-   "umurDataDetik": 61,
+   "umurDataDetik": 41,
    "dataTelat": false
   },
   {
@@ -56,7 +56,7 @@
    "toleransiDataDetik": 900,
    "pid": 29290,
    "hidup": true,
-   "umurDataDetik": 23,
+   "umurDataDetik": 27,
    "dataTelat": false
   },
   {
@@ -68,7 +68,7 @@
    "toleransiDataDetik": 3600,
    "pid": 28886,
    "hidup": true,
-   "umurDataDetik": 263,
+   "umurDataDetik": 266,
    "dataTelat": false
   },
   {
@@ -80,7 +80,7 @@
    "toleransiDataDetik": 3600,
    "pid": 27573,
    "hidup": true,
-   "umurDataDetik": 160,
+   "umurDataDetik": 463,
    "dataTelat": false
   },
   {
@@ -92,7 +92,7 @@
    "toleransiDataDetik": 7200,
    "pid": 4073,
    "hidup": true,
-   "umurDataDetik": 10,
+   "umurDataDetik": 736,
    "dataTelat": false
   },
   {
@@ -104,7 +104,7 @@
    "toleransiDataDetik": 9900,
    "pid": 4110,
    "hidup": true,
-   "umurDataDetik": 2889,
+   "umurDataDetik": 4235,
    "dataTelat": false
   },
   {
@@ -116,7 +116,7 @@
    "toleransiDataDetik": 25200,
    "pid": 16079,
    "hidup": true,
-   "umurDataDetik": 1525,
+   "umurDataDetik": 342,
    "dataTelat": false
   },
   {
@@ -128,7 +128,7 @@
    "toleransiDataDetik": 1800,
    "pid": 14686,
    "hidup": true,
-   "umurDataDetik": 59,
+   "umurDataDetik": 14,
    "dataTelat": false
   },
   {
@@ -140,7 +140,7 @@
    "toleransiDataDetik": 2700,
    "pid": 5000,
    "hidup": true,
-   "umurDataDetik": 218,
+   "umurDataDetik": 284,
    "dataTelat": false
   },
   {
@@ -152,7 +152,7 @@
    "toleransiDataDetik": 2700,
    "pid": 31476,
    "hidup": true,
-   "umurDataDetik": 218,
+   "umurDataDetik": 301,
    "dataTelat": false
   },
   {
@@ -164,7 +164,7 @@
    "toleransiDataDetik": 2700,
    "pid": 31501,
    "hidup": true,
-   "umurDataDetik": 296,
+   "umurDataDetik": 594,
    "dataTelat": false
   },
   {
@@ -188,7 +188,7 @@
    "toleransiDataDetik": 1800,
    "pid": 21121,
    "hidup": true,
-   "umurDataDetik": 32,
+   "umurDataDetik": 227,
    "dataTelat": false
   },
   {
@@ -200,7 +200,7 @@
    "toleransiDataDetik": 2400,
    "pid": 31315,
    "hidup": true,
-   "umurDataDetik": 81,
+   "umurDataDetik": 73,
    "dataTelat": false
   },
   {
@@ -212,12 +212,24 @@
    "toleransiDataDetik": 900,
    "pid": 10655,
    "hidup": true,
-   "umurDataDetik": 24,
+   "umurDataDetik": 27,
+   "dataTelat": false
+  },
+  {
+   "nama": "radar-roso-dalang",
+   "skrip": "scripts/radar-roso-dalang.sh",
+   "pidFile": "db/aiot/radar-roso/pid-dalang",
+   "siklusDetik": 300,
+   "output": "db/aiot/radar-roso/dalang.json",
+   "toleransiDataDetik": 2400,
+   "pid": 6658,
+   "hidup": true,
+   "umurDataDetik": 265,
    "dataTelat": false
   }
  ],
- "organHidup": 17,
- "organTotal": 17,
+ "organHidup": 18,
+ "organTotal": 18,
  "dataTelatDaftar": [],
  "dataTelatJumlah": 0,
  "perbaikan": [],
