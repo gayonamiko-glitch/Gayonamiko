@@ -1,8 +1,8 @@
 {
- "at": "2026-12-01T19:43:50Z",
+ "at": "2026-12-01T19:48:49Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10262,
+  "harga": 0.10265,
   "ubah24jPct": 0.0,
   "oi": 698092,
   "oiD24Pct": 11.51,
@@ -19,10 +19,10 @@
   "poolLevel": 0,
   "bijiMC": "MENANG",
   "pTargetPct": 78.2,
-  "pStopPct": 78.1,
-  "edgeMC": 0.1,
+  "pStopPct": 78.0,
+  "edgeMC": 0.2,
   "takut": 41.0,
-  "organHidup": 55,
+  "organHidup": 56,
   "organBahaya": 6
  },
  "posisi": {
@@ -31,24 +31,24 @@
   "qty": 5882.75,
   "entry": 0.1040037,
   "tp": 0.1102712,
-  "hargaKini": 0.10262,
-  "pnlMengambangUsd": -8.14,
-  "roePct": -1.33,
-  "ekuitasHidupUsd": 604.3,
+  "hargaKini": 0.10265,
+  "pnlMengambangUsd": -7.96,
+  "roePct": -1.3,
+  "ekuitasHidupUsd": 604.48,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10262 (+0.00% 24j). Vonis BUY/NAIK kepastian 38. OI 698092 (+11.51% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.03%). Monte Carlo pTarget 78% vs pStop 78% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $604.30 (-39.6% dari bibit $1000). Posisi LONG PnL $-8.14 ROE -1.33% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +65.5%).",
+  "bacaan": "Harga 0.10265 (+0.00% 24j). Vonis BUY/NAIK kepastian 38. OI 698092 (+11.51% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.03%). Monte Carlo pTarget 78% vs pStop 78% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $604.48 (-39.6% dari bibit $1000). Posisi LONG PnL $-7.96 ROE -1.30% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +65.4%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 604.3,
+  "ekuitas": 604.48,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 65.48,
-  "cuanTotalPct": -39.57,
+  "persenKeTonggak": 65.43,
+  "cuanTotalPct": -39.55,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
