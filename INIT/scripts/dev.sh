@@ -69,14 +69,30 @@ buru_antri() { # tulis temuan ke antrean buru (dedupe) — dibaca siklus agent b
  ' >/dev/null 2>&1 || true
 }
 
+buru_jalankan() { # skrip buru + 1 coba ulang: kegagalan transien (jaringan/API sesekali) tak layak masuk antrian
+  local skrip="$1" nama="$2" tugas="$3"
+  if bun "$skrip" >> "$BURU_LOG" 2>&1; then
+    log "  $nama: OK"
+    return 0
+  fi
+  log "  WARN $nama gagal — coba ulang 1x dalam 8 dtk (dugaan transien)"
+  sleep 8
+  if bun "$skrip" >> "$BURU_LOG" 2>&1; then
+    log "  $nama: OK (coba ulang ke-2)"
+    return 0
+  fi
+  log "  WARN $nama gagal 2x — masuk antrean"
+  buru_antri "$tugas"
+  return 1
+}
+
 buru_ringan() { # denyut tiap MENIT — ringan, tanpa eslint (futaka-4: setiap menit harus ada yang aktif)
   if [ "$mode" = "lean" ]; then
     log "BURU ditunda (lean): tekanan memori ${ram_free}MB"
     return 0
   fi
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/buru-pasar.ts >> "$BURU_LOG" 2>&1 \
-      || { log "  WARN buru-pasar gagal — ditulis ke antrean"; buru_antri "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    buru_jalankan scripts/buru-pasar.ts "buru-pasar" "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"
   fi
 }
 
@@ -92,15 +108,15 @@ buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
   fi
   # 2b) peta parabolik praduga-v1: tempa ulang + snapshot klaim (futaka-6)
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/praduga-simpan.ts >> "$BURU_LOG" 2>&1 \
-      && log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)" \
-      || { log "  WARN praduga-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    if buru_jalankan scripts/praduga-simpan.ts "peta parabolik" "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; then
+      log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)"
+    fi
   fi
   # 2c) neuron wallstreet: snapshot vonis arah + pengadilan 24 jam (futaka-9)
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/wallstreet-simpan.ts >> "$BURU_LOG" 2>&1 \
-      && log "  neuron wallstreet: snapshot + pengadilan (neuron.json)" \
-      || { log "  WARN wallstreet-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: wallstreet-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    if buru_jalankan scripts/wallstreet-simpan.ts "neuron wallstreet" "dev.sh buru: wallstreet-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; then
+      log "  neuron wallstreet: snapshot + pengadilan (neuron.json)"
+    fi
   fi
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   now_ep="$(date +%s)"
