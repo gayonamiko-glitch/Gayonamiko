@@ -471,7 +471,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const fuelBelowDasar: DasarRoso = lapisBawah.length > 0 ? 'BUKTI' : 'ASUMSI';
   const holdWall = clamp01(supplyTahanPct / 25);
   const holdWallDasar: DasarRoso = tahan.length > 0 ? 'BUKTI' : 'ASUMSI';
-  const absorpsi = clamp01(nAbsorb / 12);
+  const absorpsiSinyal = clamp01(nAbsorb / 12);
   const bait = frvNilai / 100;
   const total14r = nAtas14 + nBawah14;
   const panenAktif = total14r > 0 ? nBawah14 / total14r : 0.5;
@@ -501,7 +501,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
         : (tekananBukti = `volume 24j seimbang ${(tekananJual * 100).toFixed(0)}/100 jual — arus tenang (BUKTI candle)`);
   }
 
-  const DORONG = 100 * (0.30 * fuelAhead + 0.25 * holdWall + 0.20 * absorpsi + 0.25 * bait);
+  const DORONG = 100 * (0.30 * fuelAhead + 0.25 * holdWall + 0.20 * absorpsiSinyal + 0.25 * bait);
   const SERET = 100 * (0.35 * fuelBelow + 0.25 * panenAktif + 0.25 * trappedLong + 0.15 * tekananJual);
   const skorArah = DORONG - SERET;
 
@@ -511,7 +511,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     : arahKode === 'SERET_KE_BAWAH' ? 'arus DISERET KE BAWAH'
       : skorArah >= 0 ? 'seimbang, condong naik tipis' : 'seimbang, condong turun tipis';
 
-  const nBu = [fuelAheadDasar, fuelBelowDasar, holdWallDasar, absorpsi >= 0.05 ? 'BUKTI' : 'ASUMSI', bait >= 0 && frvDasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI', panenDasar, trappedDasar, tekananDasar].filter((x) => x === 'BUKTI').length;
+  const nBu = [fuelAheadDasar, fuelBelowDasar, holdWallDasar, absorpsiSinyal >= 0.05 ? 'BUKTI' : 'ASUMSI', bait >= 0 && frvDasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI', panenDasar, trappedDasar, tekananDasar].filter((x) => x === 'BUKTI').length;
   const aktif = nBu / 8;
   const keyakinan = clamp(Math.round(45 * (Math.abs(skorArah) / 100) + 55 * aktif), 5, 95);
   const keyakinanLevel: ArahRoso['keyakinanLevel'] = keyakinan >= 70 ? 'PASTI_TERUKUR' : keyakinan >= 40 ? 'TERUKUR' : 'LEMAH_TETAP_DIJAWAB';
@@ -522,10 +522,10 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const titikBawah = lapisBawah.map((e) => { const c = candles.find((x) => x.t === e.t); return c ? c.l : 0; }).filter((x) => x > 0);
   if (arahKode === 'DORONG_KE_ATAS' && hh != null && titikAtas.length > 0) {
     zonaAtas = pct(titikAtas, 0.75); zonaBawah = Math.min(hh, pct(titikAtas, 0.5));
-    zonaMagnet = `${titikAtas.length} klaster likuidasi short terukur ≤6% di atas harga — p50 ${hargaF(zonaBawah)} · p75 ${hargaF(zonaAtas)}: harga DIBAWA ke tempat bahan bakar paling gemuk`; zonaDasar = 'BUKTI';
+    zonaMagnet = `${titikAtas.length} klaster likuidasi short terukur ≤6% di atas harga — klaster di $${hargaF(pct(titikAtas, 0.5))}${titikAtas.length > 1 ? ` sampai $${hargaF(zonaAtas)}` : ''}, zona serok $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}: harga DIBAWA ke tempat bahan bakar paling gemuk`; zonaDasar = 'BUKTI';
   } else if (arahKode === 'SERET_KE_BAWAH' && hh != null && titikBawah.length > 0) {
     zonaAtas = Math.max(hh, pct(titikBawah, 0.5)); zonaBawah = pct(titikBawah, 0.25);
-    zonaMagnet = `${titikBawah.length} klaster panen long terukur ≤6% di bawah harga — p25 ${hargaF(zonaBawah)} · p50 ${hargaF(zonaAtas)}: harga DISERET ke darah panik paling banyak`; zonaDasar = 'BUKTI';
+    zonaMagnet = `${titikBawah.length} klaster panen long terukur ≤6% di bawah harga — klaster di $${hargaF(pct(titikBawah, 0.5))}, zona panen $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}: harga DISERET ke darah panik paling banyak`; zonaDasar = 'BUKTI';
   } else if (hh != null && (titikAtas.length > 0 || titikBawah.length > 0)) {
     const a = titikAtas.length ? pct(titikAtas, 0.5) : hh * (1 + zz / 100);
     const b = titikBawah.length ? pct(titikBawah, 0.5) : hh * (1 - zz / 100);
@@ -578,7 +578,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const arahSub: ArahRoso['sub'] = [
     { kunci: 'FUEL_AHEAD', nama: 'Bahan bakar di atas (klaster likuidasi short ≤6%)', sisi: 'DORONG', bobot: 0.30, nilai: fuelAhead * 100, dasar: fuelAheadDasar, bukti: lapisAtas.length > 0 ? `${lapisAtas.length} klaster terukur di atas harga; ${Math.round((magnet ?? 0) * 100)}% dari sweep 14h ≤6% di atas harga kini — magnet hidup (BUKTI candle)` : 'tidak ada klaster ≤6% — netral dilabel ASUMSI; magnet bisa jauh di atas' },
     { kunci: 'HOLD_WALL', nama: 'Dinding hold (dompet tahan, tak jual saat naik)', sisi: 'DORONG', bobot: 0.25, nilai: holdWall * 100, dasar: tahan.length > 0 ? 'BUKTI' : 'ASUMSI', bukti: `${tahan.length} dompet tahan-saat-naik menguasai ${supplyTahanPct.toFixed(2)}% supply — jual di atas mereka hampir tidak ada; 25% supply = dinding penuh (BUKTI dompet-hold on-chain)` },
-    { kunci: 'ABSORPSI', nama: 'Penyerap diam (volume besar, harga tak geser)', sisi: 'DORONG', bobot: 0.20, nilai: absorpsi * 100, dasar: butaCandle ? 'ASUMSI' : 'BUKTI', bukti: `${nAbsorb} kandel absorpsi 14 hari — tangan besar menampung tanpa angkat harga; 12 kandel = dinding penuh (BUKTI candle)` },
+    { kunci: 'ABSORPSI', nama: 'Penyerap diam (volume besar, harga tak geser)', sisi: 'DORONG', bobot: 0.20, nilai: absorpsiSinyal * 100, dasar: butaCandle ? 'ASUMSI' : 'BUKTI', bukti: `${nAbsorb} kandel absorpsi 14 hari — tangan besar menampung tanpa angkat harga; 12 kandel = dinding penuh (BUKTI candle)` },
     { kunci: 'BAIT', nama: 'Umpan terpasang (katup funding + skew short)', sisi: 'DORONG', bobot: 0.25, nilai: bait, dasar: frvDasar, bukti: frvBukti.join(' · ') || 'venue derivatif menolak — ASUMSI netral' },
     { kunci: 'FUEL_BELOW', nama: 'Bahan bakar di bawah (klaster panen long ≤6%)', sisi: 'SERET', bobot: 0.35, nilai: fuelBelow * 100, dasar: fuelBelowDasar, bukti: lapisBawah.length > 0 ? `${lapisBawah.length} klaster panen terukur di bawah harga — darah panik ditarik ke sana (BUKTI candle)` : 'tidak ada klaster panen ≤6% — netral dilabel ASUMSI' },
     { kunci: 'PANEN', nama: 'Kerancakan panen (14 hari long dipanen)', sisi: 'SERET', bobot: 0.25, nilai: panenAktif * 100, dasar: panenDasar, bukti: total14r > 0 ? `${nBawah14}/${total14r} kejadian 14 hari adalah panen bawah (${Math.round(panenAktif * 100)}%) — ${panenAktif > 0.5 ? 'panen lebih sering dari ignisi atas' : 'ignisi atas lebih sering'}` : 'belum ada kejadian 14 hari — netral ASUMSI' },

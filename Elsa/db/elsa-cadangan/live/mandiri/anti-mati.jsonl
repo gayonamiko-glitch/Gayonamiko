@@ -1046,3 +1046,6 @@
 {"at":"2026-12-01T17:01:12.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-01T17:01:12.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":25906,"rss_mb":1554}}
 {"at":"2026-12-01T17:01:20.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-01T17:02:49.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":23402,"umur_detik":89,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-01T17:03:18.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":23402,"umur_detik":118,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-01T17:03:46.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":23402,"umur_detik":146,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
