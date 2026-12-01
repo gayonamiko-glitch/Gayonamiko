@@ -101,12 +101,73 @@ export type ArahRoso = {
   vonisArah: string;
 };
 
+// ============================================================
+// ---- MESIN DALANG (radar-roso-v3, hukum 39) — KITA YANG ATUR ----
+// Perintah pemilik 2026-12-02:
+//   "wallet yang hold itu target lepasnya diberapa sih! Dan target
+//    seroknya diberapa! Dan pasti bisa!" · "kita bukan asal tembak —
+//    kita pelaku yang melancarkan likuidasi yang disengaja: likuidasi
+//    long untuk tekan harga ke bawah, likuidasi short untuk tekan ke
+//    atas — kedua likuidasi itu KITA yang atur" · "ada namanya short
+//    squeeze tapi kita golongan beda! Kita golongan yang sengaja
+//    short untuk likuidasi, dan kita berani jadikan short orang
+//    korban — akumulasi spot sehingga harga naik" · "status pemicu
+//    kita bukan menunggu tapi harus mampu MEMBACA — toh kita
+//    pelakunya di pasar, masa kita rabun"
+// ============================================================
+export type TargetLepasDompet = {
+  alamatPendek: string; label: string | null; sikap: string;
+  holding: number; pctSupply: number | null;
+  costBasis: number | null;
+  targetLepasDari: number | null; targetLepasKe: number | null;
+  jarakPct: number | null;
+  dasar: DasarRoso; rantaian: string;
+};
+
+export type TargetSerokZona = {
+  dari: number; ke: number; dasar: DasarRoso; rantaian: string;
+};
+
+export type GolonganSub = {
+  kunci: string; nama: string; sisi: 'BAIT' | 'PROFIT';
+  bobot: number; nilai: number; dasar: DasarRoso; bukti: string;
+};
+
+export type GolonganRoso = {
+  bait: number; profit: number;
+  dominan: 'BAIT' | 'PROFIT' | 'DUA_GOLONGAN';
+  keputusan: string; buas: string;
+  sub: GolonganSub[];
+};
+
+export type SenjataDalang = {
+  kode: 'SERET_SHORT' | 'TEKAN_LONG';
+  nama: string; tesis: string;
+  status: 'TERBAKAR' | 'SIAP_TEMBAK' | 'BAHAN_KURANG';
+  bahan: number;
+  pemicuHargaDari: number | null; pemicuHargaKe: number | null;
+  mekanisme: { langkah: string; tanda: string }[];
+  bukti: string[];
+};
+
+export type DalangRoso = {
+  vonis: string;
+  lepasUtama: number | null;
+  targetLepas: TargetLepasDompet[];
+  targetSerok: TargetSerokZona | null;
+  golongan: GolonganRoso;
+  senjata: SenjataDalang[];
+  papanBacaan: string[];
+  formulaTeks: string;
+};
+
 export type RosoData = {
   at: string;
   mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
   hargaKini: number | null;
   agenda: number;
   arah: ArahRoso;
+  dalang: DalangRoso;
   verdict: { kode: string; nama: string; buas: string; tone: 'hijau' | 'amber' | 'merah' | 'ungu' | 'netral' };
   pemicuHidup: boolean; pemicuTeks: string;
   formula: { nama: string; teks: string; bobot: string[] };
@@ -231,6 +292,39 @@ function dasarDari(sub: ('BUKTI' | null)[]): DasarRoso {
   if (n === 0) return 'ASUMSI';
   if (n === sub.length) return 'BUKTI';
   return 'CAMPURAN';
+}
+
+// node volume per rak harga (BUKTI candle) — rak terberat = tempat ukuran
+// besar benar-benar bisa dilepas / ditampung, bukan garis TA karangan
+function simpulVolume(candles: CandleJ[], bins = 32): { p: number; v: number }[] {
+  if (!candles.length) return [];
+  const lo = Math.min(...candles.map((c) => c.l));
+  const hi = Math.max(...candles.map((c) => c.h));
+  if (!(hi > lo)) return [];
+  const rak = new Array<number>(bins).fill(0);
+  const lebar = (hi - lo) / bins;
+  for (const c of candles) {
+    const mid = (c.h + c.l + c.c) / 3;
+    rak[clamp(Math.floor((mid - lo) / lebar), 0, bins - 1)] += c.v;
+  }
+  return rak.map((v, i) => ({ p: lo + lebar * (i + 0.5), v }));
+}
+
+// MULTIPL SEROK (BUKTI candle): dari setiap dasar panen-bawah, berapa ×
+// harga mengangkat ke puncak berikutnya (≤96 jam) — median kebiasaan serok
+function multiplSerok(candles: CandleJ[], ev: SerokEvent[]): number | null {
+  const rasio: number[] = [];
+  for (const e of ev) {
+    if (e.arah !== 'BAWAH') continue;
+    const i = candles.findIndex((x) => x.t === e.t);
+    if (i < 0) continue;
+    const dasar = candles[i].l;
+    if (dasar <= 0 || i + 2 >= candles.length) continue;
+    const puncak = Math.max(...candles.slice(i + 1, Math.min(i + 97, candles.length)).map((x) => x.h));
+    if (puncak > dasar) rasio.push(puncak / dasar);
+  }
+  if (rasio.length < 3) return null;
+  return med(rasio);
 }
 
 export function hitungRoso(m: MasukanRoso): RosoData {
