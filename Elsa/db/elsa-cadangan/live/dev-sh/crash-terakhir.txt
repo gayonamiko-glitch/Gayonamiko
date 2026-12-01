@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 18ms (compile: 1842µs, render: 16ms)
- GET /api/elsa 200 in 21ms (compile: 1617µs, render: 20ms)
- GET /api/elsa/ujian-mandiri 200 in 17ms (compile: 1290µs, render: 15ms)
- POST /api/elsa 200 in 258ms (compile: 1221µs, render: 257ms)
- GET /api/elsa 200 in 1496ms (compile: 1998µs, render: 1494ms)
- GET /api/elsa 200 in 23ms (compile: 1877µs, render: 21ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, render: 22ms)
- GET /api/elsa 200 in 28ms (compile: 1774µs, render: 26ms)
- GET /api/elsa 200 in 20ms (compile: 1775µs, render: 18ms)
- GET /api/elsa 200 in 18ms (compile: 1737µs, render: 17ms)
- GET /api/elsa 200 in 24ms (compile: 1768µs, render: 22ms)
- GET /api/elsa 200 in 22ms (compile: 1761µs, render: 20ms)
- GET /api/elsa/ujian-mandiri 200 in 21ms (compile: 1559µs, render: 20ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 20ms (compile: 1690µs, render: 19ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 2.7s (compile: 1602µs, render: 2.7s)
- GET /api/elsa 200 in 112ms (compile: 52ms, render: 60ms)
- GET /api/elsa 200 in 25ms (compile: 1924µs, render: 23ms)
- GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)
+ POST /api/elsa 200 in 277ms (compile: 1237µs, render: 276ms)
+⨯ ./src/lib/elsa/wallstreet-sensor.ts:213:182
+Parsing ecmascript source code failed
+[0m [90m 211 |[39m         [33m:[39m spreadPct [33m!=[39m [36mnull[39m [33m&&[39m spreadPct [33m>[39m [35m1[39m
+ [90m 212 |[39m           [33m?[39m [32m`tape BENTROK antar venue (selisih ${spreadPct.toFixed(2)}%) — ada yang dilukis atau jembatan harga patah; eksekusi di venue terdalam, jangan kejar tape yang liar`[39m
+[31m[1m>[22m[39m[90m 213 |[39m           [33m:[39m [32m`tape antar venue sejajar (selisih ${spreadPct != null ? spreadPct.toFixed(2) : '?'}%) — harga median ${median ? `$${median.toPrecision(5)}` : '?'} layak jadi jangkar`[39m[33m;[39m
+ [90m     |[39m                                                                                                                                                                                      [31m[1m^[22m[39m
+ [90m 214 |[39m     dasar[33m:[39m aktif[33m.[39mlength [33m>=[39m [35m2[39m [33m?[39m [32m'BUKTI'[39m [33m:[39m [32m'ASUMSI'[39m[33m,[39m
+ [90m 215 |[39m   }[33m;[39m
+ [90m 216 |[39m[0m
+
+Expected ',', got ';'
+
+Import trace:
+  App Route:
+    ./src/lib/elsa/wallstreet-sensor.ts
+    ./src/app/api/elsa/wallstreet/route.ts
+
+
+ GET /api/elsa 500 in 224ms (compile: 141ms, render: 83ms)
+ GET /api/elsa/wallstreet 500 in 2.6s (compile: 2.6s, render: 6ms)
+ GET /api/elsa 500 in 18ms (compile: 10ms, render: 8ms)
+ GET /api/elsa 500 in 12ms (compile: 7ms, render: 5ms)
+ GET /api/elsa 500 in 13ms (compile: 7ms, render: 6ms)
+ GET /api/elsa 500 in 11ms (compile: 6ms, render: 5ms)
+ GET /api/elsa 500 in 13ms (compile: 7ms, render: 6ms)
+ GET /api/elsa 500 in 14ms (compile: 7ms, render: 7ms)
+ GET /api/elsa 500 in 13ms (compile: 7ms, render: 6ms)
+ GET /api/elsa 500 in 14ms (compile: 8ms, render: 6ms)
+ GET /api/elsa 500 in 18ms (compile: 13ms, render: 5ms)
+ GET /api/elsa 500 in 10ms (compile: 5ms, render: 5ms)
+ GET /api/elsa 500 in 19ms (compile: 11ms, render: 8ms)
+ GET /api/elsa 500 in 12ms (compile: 7ms, render: 5ms)
+ GET /api/elsa 500 in 11ms (compile: 6ms, render: 5ms)
+ GET /api/elsa 500 in 10ms (compile: 5ms, render: 4ms)
+ GET /api/elsa 500 in 12ms (compile: 6ms, render: 6ms)
+ GET /api/elsa 500 in 12ms (compile: 7ms, render: 5ms)
+ GET /api/elsa 500 in 10ms (compile: 5ms, render: 4ms)
+ GET /api/elsa 500 in 9ms (compile: 5ms, render: 4ms)
+ GET /api/elsa 500 in 15ms (compile: 11ms, render: 4ms)

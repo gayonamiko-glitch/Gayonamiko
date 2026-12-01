@@ -401,7 +401,34 @@ export async function GET() {
       nNarasiTergali: d.timelineNarasi.filter((x) => x.t).length,
     });
 
-    return NextResponse.json({ ...d, ops, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
+    // ---- hukum 33: SENSUS SUMBER + SENSOR DALAM — tak ada sumber mati/usang
+    // yang lolos dalam diam; harga jangkar median, DEX flow, paus langsung ----
+    const kiniMs = Date.now();
+    const umurJamDari = (t: number | null | undefined) => (t && t > 0 ? Math.max(0, (kiniMs - t) / 36e5) : null);
+    const tMax = (arr: { t: number }[]) => (arr.length ? Math.max(...arr.map((x) => x.t)) : null);
+    const sumberLokal = [
+      { nama: 'cache candle penambang (riwayat_jam.json)', umurJam: umurJamDari(candlesCache.at(-1)?.t), slaJam: 26, memberiMakan: 'sejarah 300+ hari kejutan/distribusi', hidup: candlesCache.length > 0, catatan: candlesCache.length ? 'ditempa kline venue segar saat API — usang tidak membahayakan jendela 30 hari' : 'kosong', dasar: 'BUKTI' as const },
+      { nama: 'kline venue segar (Bybit 1j ×1000)', umurJam: umurJamDari(freshK.at(-1)?.t), slaJam: 2, memberiMakan: 'detektor pump/dump + zona bukti ops', hidup: freshK.length > 0, catatan: freshK.length ? 'jendela 41 hari hidup' : 'menolak — detektor jalan dari cache', dasar: 'BUKTI' as const },
+      { nama: 'dompet-hold.json (penambang Blockscout)', umurJam: umurJamDari(dompetRaw?.at ? Date.parse(dompetRaw.at) : null), slaJam: 26, memberiMakan: 'cost basis 100 paus + ring sikap holder', hidup: !!dompetRaw, catatan: dompetRaw ? `mined ${dompetRaw.at}` : 'tak terbaca', dasar: 'BUKTI' as const },
+      { nama: 'tape venue (paus/tape.json)', umurJam: umurJamDari(tMax(tapeRaw?.cetakan ?? [])), slaJam: 0.5, memberiMakan: 'ketoksikan tape + kacamata pasar', hidup: (tapeRaw?.cetakan?.length ?? 0) > 0, catatan: (tapeRaw?.cetakan?.length ?? 0) > 0 ? 'daemon live' : 'kosong', dasar: 'BUKTI' as const },
+      { nama: 'dinding orderbook (dinding-senyap.json)', umurJam: umurJamDari(tMax(dindingRaw?.levels ?? [])), slaJam: 1, memberiMakan: 'dinding BID/ASK lintas venue', hidup: (dindingRaw?.levels?.length ?? 0) > 0, catatan: (dindingRaw?.levels?.length ?? 0) > 0 ? 'daemon live' : 'kosong', dasar: 'BUKTI' as const },
+      { nama: 'narasi tergali (wallstreet/narasi.json)', umurJam: null, slaJam: null, memberiMakan: 'timeline narasi + jadwal unlock', hidup: !!narasiRaw, catatan: narasiRaw ? 'digali manual — daemon narasi belum ada, tetap LAPAR' : 'tak terbaca', dasar: 'SUMBER' as const, lapar: true },
+      { nama: 'derivatif Bybit linear (funding/OI/LSR)', umurJam: 0, slaJam: 2, memberiMakan: 'P4 aliran derivatif + P6 skew ritel', hidup: dar != null, catatan: dar ? 'live fetch venue' : 'menolak — organ jalan tanpa karangan', dasar: 'BUKTI' as const },
+      ...venue.map((v) => ({ nama: `ticker ${v.venue}`, umurJam: 0, slaJam: 0.5, memberiMakan: 'harga jangkar median + premium venue', hidup: true, catatan: `last $${v.harga}${v.vol24 ? ` · vol24 $${Math.round(v.vol24).toLocaleString('en-US')}` : ''}`, dasar: 'BUKTI' as const })),
+      ...venueMati.map((n) => ({ nama: `ticker ${n}`, umurJam: null, slaJam: 0.5, memberiMakan: 'harga jangkar median + premium venue', hidup: false, catatan: 'menolak/timeout — census menyatakannya, median lanjut tanpa tape ini', dasar: 'BUKTI' as const })),
+      { nama: 'dexscreener (pool Base)', umurJam: 0, slaJam: 1, memberiMakan: 'DEX flow: likuiditas/vol/taker per pool', hidup: dex.pools.length > 0, catatan: dex.sumber ?? 'menolak — medan rantai buta', dasar: 'BUKTI' as const },
+      { nama: 'geckoterminal (tape cetakan DEX)', umurJam: umurJamDari(dex.cetakan.at(-1)?.t), slaJam: 1, memberiMakan: 'cetakan beli/jual DEX live ≥$300', hidup: dex.cetakan.length > 0, catatan: dex.cetakan.length ? `${dex.cetakan.length} cetakan segar` : 'menolak/kosong', dasar: 'BUKTI' as const },
+      { nama: 'base rpc (transfer paus live)', umurJam: 0, slaJam: 0.25, memberiMakan: 'posisi 100 paus 24 jam langsung rantai', hidup: paus.sumber != null, catatan: paus.sumber ?? 'rpc menolak — radar rantai buta (JUJUR, bukan karangan)', dasar: 'BUKTI' as const },
+    ];
+    const sensor = hitungSensor({
+      kiniMs, hargaKini: harga,
+      sumberLokal, venue,
+      dexPools: dex.pools, dexCetakan: dex.cetakan, dexSumber: dex.sumber,
+      pausKejadian: paus.kejadian, pausJendelaJam: paus.jendelaJam, pausDompet: paus.dompetDipantau, pausSumber: paus.sumber,
+      ambangCetakanUsd: 2000,
+    });
+
+    return NextResponse.json({ ...d, ops, sensor, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },

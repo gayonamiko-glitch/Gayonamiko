@@ -210,7 +210,7 @@ export function hitungSensor(m: MasukanSensor): SensorData {
         ? 'hanya satu venue menjawab — tape tunggal, rawan dilukis; seluruh angka harga ditandai ASUMSI'
         : spreadPct != null && spreadPct > 1
           ? `tape BENTROK antar venue (selisih ${spreadPct.toFixed(2)}%) — ada yang dilukis atau jembatan harga patah; eksekusi di venue terdalam, jangan kejar tape yang liar`
-          : `tape antar venue sejajar (selisih ${spreadPct != null ? spreadPct.toFixed(2) : '?'}%) — harga median ${median ? `$${median.toPrecision(5)}` : '?'} layak jadi jangkar`;
+          : `tape antar venue sejajar (selisih ${spreadPct != null ? spreadPct.toFixed(2) : '?'}%) — harga median ${median ? `$${median.toPrecision(5)}` : '?'} layak jadi jangkar`,
     dasar: aktif.length >= 2 ? 'BUKTI' : 'ASUMSI',
   };
 
