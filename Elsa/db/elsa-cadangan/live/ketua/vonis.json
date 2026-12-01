@@ -1,79 +1,7 @@
 {
- "at": "2026-12-01T05:57:02.081Z",
- "sig": "BUY|66|0.11307|0.1155575|0.1108086",
+ "at": "2026-12-01T06:01:47.191Z",
+ "sig": "BUY|65|0.1123|0.1147706|0.110054",
  "riwayat": [
-  {
-   "at": "2026-12-01T05:10:50.882Z",
-   "sig": "BUY|42|0.1091|0.1115002|0.106918",
-   "arah": "BUY",
-   "keyakinan": 42,
-   "guard": "EKSEKUSI",
-   "entry": 0.1091,
-   "target": 0.1115002,
-   "targetPct": 2.2,
-   "stop": 0.106918,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-01T05:12:31.823Z",
-   "sig": "BUY|60|0.10923|0.1116331|0.1070454",
-   "arah": "BUY",
-   "keyakinan": 60,
-   "guard": "EKSEKUSI",
-   "entry": 0.10923,
-   "target": 0.1116331,
-   "targetPct": 2.2,
-   "stop": 0.1070454,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-01T05:14:13.752Z",
-   "sig": "BUY|62|0.10934|0.1117455|0.1071532",
-   "arah": "BUY",
-   "keyakinan": 62,
-   "guard": "EKSEKUSI",
-   "entry": 0.10934,
-   "target": 0.1117455,
-   "targetPct": 2.2,
-   "stop": 0.1071532,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-01T05:15:17.407Z",
-   "sig": "BUY|60|0.10934|0.1117455|0.1071532",
-   "arah": "BUY",
-   "keyakinan": 60,
-   "guard": "EKSEKUSI",
-   "entry": 0.10934,
-   "target": 0.1117455,
-   "targetPct": 2.2,
-   "stop": 0.1071532,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-01T05:15:55.667Z",
-   "sig": "BUY|62|0.10944|0.1118477|0.1072512",
-   "arah": "BUY",
-   "keyakinan": 62,
-   "guard": "EKSEKUSI",
-   "entry": 0.10944,
-   "target": 0.1118477,
-   "targetPct": 2.2,
-   "stop": 0.1072512,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-01T05:17:36.091Z",
-   "sig": "BUY|62|0.10925|0.1116535|0.107065",
-   "arah": "BUY",
-   "keyakinan": 62,
-   "guard": "EKSEKUSI",
-   "entry": 0.10925,
-   "target": 0.1116535,
-   "targetPct": 2.2,
-   "stop": 0.107065,
-   "stopPct": 2
-  },
   {
    "at": "2026-12-01T05:20:08.179Z",
    "sig": "BUY|42|0.10912|0.1115206|0.1069376",
@@ -480,6 +408,78 @@
    "target": 0.1155575,
    "targetPct": 2.2,
    "stop": 0.1108086,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T05:58:07.069Z",
+   "sig": "BUY|68|0.11307|0.1155575|0.1108086",
+   "arah": "BUY",
+   "keyakinan": 68,
+   "guard": "EKSEKUSI",
+   "entry": 0.11307,
+   "target": 0.1155575,
+   "targetPct": 2.2,
+   "stop": 0.1108086,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T05:58:38.694Z",
+   "sig": "BUY|71|0.1135|0.115997|0.11123",
+   "arah": "BUY",
+   "keyakinan": 71,
+   "guard": "EKSEKUSI",
+   "entry": 0.1135,
+   "target": 0.115997,
+   "targetPct": 2.2,
+   "stop": 0.11123,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T05:59:41.833Z",
+   "sig": "BUY|68|0.1135|0.115997|0.11123",
+   "arah": "BUY",
+   "keyakinan": 68,
+   "guard": "EKSEKUSI",
+   "entry": 0.1135,
+   "target": 0.115997,
+   "targetPct": 2.2,
+   "stop": 0.11123,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T06:00:09.491Z",
+   "sig": "BUY|68|0.11331|0.1158028|0.1110438",
+   "arah": "BUY",
+   "keyakinan": 68,
+   "guard": "EKSEKUSI",
+   "entry": 0.11331,
+   "target": 0.1158028,
+   "targetPct": 2.2,
+   "stop": 0.1110438,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T06:01:27.736Z",
+   "sig": "BUY|66|0.11331|0.1158028|0.1110438",
+   "arah": "BUY",
+   "keyakinan": 66,
+   "guard": "EKSEKUSI",
+   "entry": 0.11331,
+   "target": 0.1158028,
+   "targetPct": 2.2,
+   "stop": 0.1110438,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-01T06:01:47.191Z",
+   "sig": "BUY|65|0.1123|0.1147706|0.110054",
+   "arah": "BUY",
+   "keyakinan": 65,
+   "guard": "EKSEKUSI",
+   "entry": 0.1123,
+   "target": 0.1147706,
+   "targetPct": 2.2,
+   "stop": 0.110054,
    "stopPct": 2
   }
  ]
