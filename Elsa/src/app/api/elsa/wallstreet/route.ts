@@ -134,9 +134,10 @@ async function hargaSemuaVenue(): Promise<{
   });
 }
 
-// ---- hukum 33: DEX FLOW (medan utama ELSA di rantai Base) ----
-async function dexPasar(): Promise<{ pools: DexPoolJ[]; cetakan: DexCetakanJ[]; sumber: string | null }> {
-  return berTTL('dex-pasar', 45000, async () => {
+// ---- hukum 33: DEX FLOW (medan utama ELSA di rantai Base) — pool saja;
+// tape gecko dijalankan terpisah supaya kegagalannya tidak tertanam di cache ----
+async function dexPasar(): Promise<{ pools: DexPoolJ[]; sumber: string | null }> {
+  return berTTL('dex-pool', 45000, async () => {
     const pools: DexPoolJ[] = [];
     let sumber: string | null = null;
     try {
@@ -155,25 +156,17 @@ async function dexPasar(): Promise<{ pools: DexPoolJ[]; cetakan: DexCetakanJ[]; 
       }
       if (pools.length) sumber = `DexScreener ${pools.length} pool Base (BUKTI)`;
     } catch { /* census menyatakannya */ }
-    const cetakan: DexCetakanJ[] = [];
-    let gecko = '';
-    const utama = [...pools].sort((a, b) => b.likuiditas - a.likuiditas)[0];
-    if (utama) {
-      cetakan.push(...(await tapeGecko(utama.pool)));
-      gecko = cetakan.length
-        ? ` + GeckoTerminal tape ${cetakan.length} cetakan ≥$300 (BUKTI)`
-        : ' + tape DEX kosong/menolak (census menyatakannya)';
-    }
-    return { pools, cetakan, sumber: sumber ? sumber + gecko : null };
+    return { pools, sumber };
   });
 }
 
-// tape GeckoTerminal: gagal = pakai cache terakhir (memori, lalu disk —
-// stale lebih jujur daripada buta), sukses baru menimpa — sensor tidak
-// boleh MATI karena 429 sekali atau restart server
+// tape GeckoTerminal: TTL sendiri 20 dtk (kegagalan tak tertanam lama);
+// gagal = pakai cache memori lalu cadangan DISK — stale lebih jujur daripada
+// buta; sukses menimpa memori+disk. Sensor tidak boleh MATI karena 429/restart
 async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
   const kunci = 'gecko-tape';
   const c = cacheTTL.get(kunci);
+  if (c && Date.now() - c.at < 20000) return c.val as DexCetakanJ[];
   const disk = cadanganDisk(kunci);
   try {
     const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${pool}/trades?trade_volume_in_usd_greater_than=300`, {
@@ -197,8 +190,10 @@ async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
       simpanDisk(kunci, cetakan);
       return cetakan;
     }
-    return cetakan.length ? cetakan : ((c?.val as DexCetakanJ[]) ?? ((disk?.val as DexCetakanJ[]) ?? []));
-  } catch {
+    if (c) return c.val as DexCetakanJ[]; // kosong aneh — pakai yang terakhir
+    return (disk?.val as DexCetakanJ[]) ?? [];
+  } catch (e) {
+    console.error('[gecko-tape] gagal:', e instanceof Error ? `${e.message}` : e, '| cause:', (e as { cause?: { message?: string } })?.cause?.message ?? '-');
     return (c?.val as DexCetakanJ[]) ?? ((disk?.val as DexCetakanJ[]) ?? []);
   }
 }
@@ -433,6 +428,13 @@ export async function GET() {
     // hukum 33: harga jangkar MEDIAN semua venue + sensor dalam (DEX + paus live)
     const { venue, venueMati, harga, sumber } = await hargaSemuaVenue();
     const dex = await dexPasar();
+    const utamaDex = [...dex.pools].sort((a, b) => b.likuiditas - a.likuiditas)[0];
+    const cetakanDex = utamaDex ? await tapeGecko(utamaDex.pool) : [];
+    const dexSumber = dex.sumber
+      ? dex.sumber + (cetakanDex.length
+        ? ` + GeckoTerminal tape ${cetakanDex.length} cetakan ≥$300 (BUKTI)`
+        : ' + tape DEX kosong/menolak (census menyatakannya)')
+      : null;
     const paus = await pausLangsung((dompetRaw?.wallets ?? []).map((w) => ({ alamat: w.alamat, label: w.label })));
     let vol24 = volume24j;
     if (!vol24) vol24 = venue.reduce((mx, v) => Math.max(mx, v.vol24 ?? 0), 0) || null;
@@ -507,14 +509,14 @@ export async function GET() {
       { nama: 'derivatif Bybit linear (funding/OI/LSR)', umurJam: 0, slaJam: 2, memberiMakan: 'P4 aliran derivatif + P6 skew ritel', hidup: dar != null, catatan: dar ? 'live fetch venue' : 'menolak — organ jalan tanpa karangan', dasar: 'BUKTI' as const },
       ...venue.map((v) => ({ nama: `ticker ${v.venue}`, umurJam: 0, slaJam: 0.5, memberiMakan: 'harga jangkar median + premium venue', hidup: true, catatan: `last $${v.harga}${v.vol24 ? ` · vol24 $${Math.round(v.vol24).toLocaleString('en-US')}` : ''}`, dasar: 'BUKTI' as const })),
       ...venueMati.map((n) => ({ nama: `ticker ${n}`, umurJam: null, slaJam: 0.5, memberiMakan: 'harga jangkar median + premium venue', hidup: false, catatan: 'menolak/timeout — census menyatakannya, median lanjut tanpa tape ini', dasar: 'BUKTI' as const })),
-      { nama: 'dexscreener (pool Base)', umurJam: 0, slaJam: 1, memberiMakan: 'DEX flow: likuiditas/vol/taker per pool', hidup: dex.pools.length > 0, catatan: dex.sumber ?? 'menolak — medan rantai buta', dasar: 'BUKTI' as const },
-      { nama: 'geckoterminal (tape cetakan DEX)', umurJam: umurJamDari(dex.cetakan.at(-1)?.t), slaJam: 1, memberiMakan: 'cetakan beli/jual DEX live ≥$300', hidup: dex.cetakan.length > 0, catatan: dex.cetakan.length ? `${dex.cetakan.length} cetakan segar` : 'menolak/kosong', dasar: 'BUKTI' as const },
+      { nama: 'dexscreener (pool Base)', umurJam: 0, slaJam: 1, memberiMakan: 'DEX flow: likuiditas/vol/taker per pool', hidup: dex.pools.length > 0, catatan: dexSumber ?? 'menolak — medan rantai buta', dasar: 'BUKTI' as const },
+      { nama: 'geckoterminal (tape cetakan DEX)', umurJam: umurJamDari(cetakanDex.at(-1)?.t), slaJam: 1, memberiMakan: 'cetakan beli/jual DEX live ≥$300', hidup: cetakanDex.length > 0, catatan: cetakanDex.length ? `${cetakanDex.length} cetakan segar` : 'menolak/kosong', dasar: 'BUKTI' as const },
       { nama: 'base rpc (transfer paus live)', umurJam: 0, slaJam: 0.25, memberiMakan: 'posisi 100 paus 24 jam langsung rantai', hidup: paus.sumber != null, catatan: paus.sumber ?? 'rpc menolak — radar rantai buta (JUJUR, bukan karangan)', dasar: 'BUKTI' as const },
     ];
     const sensor = hitungSensor({
       kiniMs, hargaKini: harga,
       sumberLokal, venue,
-      dexPools: dex.pools, dexCetakan: dex.cetakan, dexSumber: dex.sumber,
+      dexPools: dex.pools, dexCetakan: cetakanDex, dexSumber,
       pausKejadian: paus.kejadian, pausJendelaJam: paus.jendelaJam, pausDompet: paus.dompetDipantau, pausSumber: paus.sumber,
       ambangCetakanUsd: 2000,
     });
