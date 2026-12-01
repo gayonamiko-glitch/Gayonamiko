@@ -1,8 +1,8 @@
 {
- "at": "2026-12-01T12:45:59.147Z",
- "atTerakhir": "2026-12-01T12:45:59.147Z",
- "detakKe": 14501,
- "aksiTeks": "runtime #390 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push YA-denyut10 · kode 200 · heap 48%",
+ "at": "2026-12-01T12:51:07.784Z",
+ "atTerakhir": "2026-12-01T12:51:07.784Z",
+ "detakKe": 14517,
+ "aksiTeks": "runtime #405 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push TIDAK · kode 200 · heap 50%",
  "sasaran": "pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI",
  "kategori": "PASAL-WASIAT",
  "detail": "Kenali penurunan performa sebelum menjadi kerusakan; perbaiki kelemahan sebelum menjadi kegagalan.",
@@ -12,7 +12,7 @@
  "kodeHttp": 200,
  "ujianHttp": 200,
  "umurPushJam": "0.1",
- "push": "YA-denyut10",
+ "push": "TIDAK",
  "sumber": "RUNTIME-V14",
  "ramKetat": false
 }
