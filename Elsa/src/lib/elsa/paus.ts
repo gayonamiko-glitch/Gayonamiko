@@ -58,6 +58,8 @@ const KONTRAK = 'ELSA_USDT';
 const MULTIPLIER_GATE = 10; // 1 kontrak Gate = 10 ELSA (quanto_multiplier resmi)
 const AMBANG_MIN_USD = 500; // untuk koin sekecil ELSA, cetakan $500 sudah menonjol (contoh pemilik: 3.5rb USD)
 const AMBANG_KALI_MEDIAN = 15; // atau ≥ 15× ukuran trade tipikal di jendela itu
+// LAPISAN PASAR CADANGAN — label sumber dinding/ticker diisi fetcher saat Bybit menolak
+let bookSumber: { spot: string; fut: string } = { spot: 'BYBIT-SPOT', fut: 'BYBIT-FUT' };
 
 // ---------------- tipe ----------------
 export type CetakanPaus = {
@@ -207,6 +209,7 @@ async function bybitOrderbook(category: 'spot' | 'linear'): Promise<BukuB> {
     // LAPISAN PASAR CADANGAN — dinding dibaca di Gate (kebenaran yang sama)
     try {
       const cad = category === 'spot' ? await spotOrderbookCadangan() : await perpOrderbookCadangan();
+      bookSumber[category] = category === 'spot' ? 'GATE-SPOT' : 'GATE-FUT';
       return { bid: cad.bid, ask: cad.ask, bidLv: cad.bidLv, askLv: cad.askLv, atMs: cad.atMs };
     } catch {
       return { bid: 0, ask: 0, bidLv: [], askLv: [], atMs: Date.now() };
@@ -627,13 +630,21 @@ function sinyalKualitas(
 
 export async function getPausData(): Promise<PausData> {
   if (cachePaus && Date.now() - cachePaus.at < 60_000) return cachePaus.data;
+  // LAPISAN PASAR CADANGAN: label sumber hidup — jujur dari mana tiap lapisan dibaca
+  bookSumber = { spot: 'BYBIT-SPOT', fut: 'BYBIT-FUT' };
   const [spotBy, fut, tickSpot, tickFut, bookSpot, bookFut, gateBook, stats, candG, spotGate, kerumunan] = await Promise.all([
-    bybitTrades('spot'), bybitTrades('linear'), bybitTicker('spot'), bybitTicker('linear'),
-    bybitOrderbook('spot'), bybitOrderbook('linear'), gateOrderbook(), gateStats(), gateCandles(), gateSpotTrades(),
+    bybitTrades('spot').catch(() => [] as TradeB[]), bybitTrades('linear').catch(() => [] as TradeB[]),
+    bybitTicker('spot').catch(() => ({ vol24Usd: 0, harga: 0 })), bybitTicker('linear').catch(() => ({ vol24Usd: 0, oiUsd: 0, funding: 0, harga: 0 })),
+    bybitOrderbook('spot').catch(() => ({ bid: 0, ask: 0, bidLv: [] as LevelBuku[], askLv: [] as LevelBuku[], atMs: Date.now() })),
+    bybitOrderbook('linear').catch(() => ({ bid: 0, ask: 0, bidLv: [] as LevelBuku[], askLv: [] as LevelBuku[], atMs: Date.now() })),
+    gateOrderbook().catch(() => ({ bid: 0, ask: 0, bidLv: [] as LevelBuku[], askLv: [] as LevelBuku[], atMs: Date.now() })),
+    gateStats().catch(() => [] as StatG[]), gateCandles().catch(() => new Map<number, number>()), gateSpotTrades().catch(() => [] as TradeB[]),
     bybitKerumunan(),
   ]);
-  const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot Bybit + Gate
-  const harga = tickFut.harga || tickSpot.harga;
+  const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot (Bybit/Gate/MEXC sesuai yang hidup)
+  const gateBookMid = gateBook.bidLv.length && gateBook.askLv.length ? (gateBook.bidLv[0].p + gateBook.askLv[0].p) / 2 : 0;
+  const harga = tickFut.harga || tickSpot.harga || gateBookMid;
+  const venueBybitMati = bookSumber.spot !== 'BYBIT-SPOT' || bookSumber.fut !== 'BYBIT-FUT' || spot.some((t) => t.src?.includes('bingx') || t.src?.includes('mexc')) || fut.some((t) => t.src?.includes('bingx'));
   const now = Date.now();
 
   // ---- 1) CETAKAN PAUS dari jendela trade terakhir (sisi taker = FAKTA) ----
@@ -840,6 +851,7 @@ export async function getPausData(): Promise<PausData> {
   if (senyap.skor >= 15) vonis.push(`SENYAP (skor ${senyap.skor}/100, condong ${senyap.arahDominan}): ${senyap.vonis}`);
 
   const jujur = [
+    ...(venueBybitMati ? ['LAPISAN PASAR CADANGAN AKTIF (BUKTI): Bybit menolak di jaringan ini (403) — tape dari venue hidup lain (BingX perp / MEXC / Gate spot, dilabel src di tiap cetakan), dinding dari Gate, ticker Bitget/BingX; semua angka tetap taker NYATA venue masing-masing, TIDAK ADA yang dikarang.'] : []),
     'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
     'DINDING PAUS: orderbook 3 venue dibaca LEVEL-LEVEL; dinding besar dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR = terduga bait) — bukti medan "siapa makan siapa", bukan sekadar jumlah ±2%.',
     'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ELSA sering kosong — kalau kosong, radar bilang kosong.',
@@ -857,8 +869,8 @@ export async function getPausData(): Promise<PausData> {
     jendela: { spotMenit: spotC.menit, futuresMenit: futC.menit, spotTrades: spot.length, futuresTrades: fut.length },
     ambang: { spotUsd: Math.round(spotC.ambang), futuresUsd: Math.round(futC.ambang), pausUsd: Math.round(pausUsd), dasar: `cetakan ≥ $${AMBANG_MIN_USD.toLocaleString('id-ID')} atau ≥ ${AMBANG_KALI_MEDIAN}× median; KELAS PAUS (jiwa) ≥ $${Math.round(pausUsd).toLocaleString('id-ID')} (15× median $${medianSemua.toFixed(0)}, clamp $2000–8000)` },
     dindingMentah: [
-      { venue: 'BYBIT-SPOT', sisi: 'BID' as const, levels: bookSpot.bidLv }, { venue: 'BYBIT-SPOT', sisi: 'ASK' as const, levels: bookSpot.askLv },
-      { venue: 'BYBIT-FUT', sisi: 'BID' as const, levels: bookFut.bidLv }, { venue: 'BYBIT-FUT', sisi: 'ASK' as const, levels: bookFut.askLv },
+      { venue: bookSumber.spot, sisi: 'BID' as const, levels: bookSpot.bidLv }, { venue: bookSumber.spot, sisi: 'ASK' as const, levels: bookSpot.askLv },
+      { venue: bookSumber.fut, sisi: 'BID' as const, levels: bookFut.bidLv }, { venue: bookSumber.fut, sisi: 'ASK' as const, levels: bookFut.askLv },
       { venue: 'GATE-FUT', sisi: 'BID' as const, levels: gateBook.bidLv }, { venue: 'GATE-FUT', sisi: 'ASK' as const, levels: gateBook.askLv },
     ],
     kerumunan, sinyal: sinyalKualitas(spot, fut, stats, kerumunan, bookFut.atMs, harga),
