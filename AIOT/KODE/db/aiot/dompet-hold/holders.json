@@ -1,6 +1,6 @@
 {
  "versi": "dompet-hold-v1",
- "at": "2026-12-01T11:00:26.984Z",
+ "at": "2026-12-01T11:20:27.158Z",
  "kontrak": "0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5",
  "chain": "BSC",
  "simbol": "AIOT",
@@ -14,7 +14,7 @@
    "alamat": "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c",
    "label": null,
    "holding": "211916667",
-   "valueSumber": "16204644.46",
+   "valueSumber": "16116414.48",
    "pctPasokan": "21.19",
    "ubah24hRaw": "-24,000,000 -10.17 %"
   },
@@ -23,16 +23,16 @@
    "alamat": "0xe6908e9a94a1c6cd71583832734703521577cdbd",
    "label": null,
    "holding": "161539003.14151803",
-   "valueSumber": "12352412.62",
+   "valueSumber": "12285157.02",
    "pctPasokan": "16.15",
-   "ubah24hRaw": "-54,583.14645513 -0.03 %"
+   "ubah24hRaw": "+ 88,992.5056512 0.06 %"
   },
   {
    "peringkat": 3,
    "alamat": "0xdfc551421725c663edff9cf331318ab31df7851c",
    "label": null,
    "holding": "100000000",
-   "valueSumber": "7646705.98",
+   "valueSumber": "7605071.70",
    "pctPasokan": "10",
    "ubah24hRaw": "-10,000,000 -9.09 %"
   },
@@ -41,7 +41,7 @@
    "alamat": "0xa8c91a938293b4e32fefda9f272e76c762d5d526",
    "label": null,
    "holding": "75333334",
-   "valueSumber": "5760518.56",
+   "valueSumber": "5729154.07",
    "pctPasokan": "7.53",
    "ubah24hRaw": "-8,000,000 -9.60 %"
   },
@@ -50,7 +50,7 @@
    "alamat": "0x48a54b212898f34f0b34a4ad56933df1229bba8a",
    "label": null,
    "holding": "42500000",
-   "valueSumber": "3249850.04",
+   "valueSumber": "3232155.47",
    "pctPasokan": "4.25",
    "ubah24hRaw": "-20,000,000 -32.00 %"
   },
@@ -59,7 +59,7 @@
    "alamat": "0x192af20f5bfbcef880af27ec51b5c1ca5346307d",
    "label": null,
    "holding": "40000000.95654245",
-   "valueSumber": "3058682.47",
+   "valueSumber": "3042028.75",
    "pctPasokan": "4",
    "ubah24hRaw": "-10,000,000 -20.00 %"
   },
@@ -67,17 +67,17 @@
    "peringkat": 7,
    "alamat": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
    "label": null,
-   "holding": "37482879.37611811",
-   "valueSumber": "2866205.58",
+   "holding": "37484054.44876793",
+   "valueSumber": "2850689.22",
    "pctPasokan": "3.74",
-   "ubah24hRaw": "-118,931.70137714 -0.32 %"
+   "ubah24hRaw": "-128,816.98838222 -0.34 %"
   },
   {
    "peringkat": 8,
    "alamat": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
    "label": null,
    "holding": "32699840",
-   "valueSumber": "2500460.62",
+   "valueSumber": "2486846.28",
    "pctPasokan": "3.26",
    "ubah24hRaw": "0 0%"
   },
@@ -85,17 +85,17 @@
    "peringkat": 9,
    "alamat": "0xb433ae7e7011a2fb9a4bbb86140e0f653dcfcfba",
    "label": null,
-   "holding": "25928644.65747885",
-   "valueSumber": "1982687.22",
+   "holding": "25938121.96243078",
+   "valueSumber": "1972612.77",
    "pctPasokan": "2.59",
-   "ubah24hRaw": "+ 107,055.35815468 0.42 %"
+   "ubah24hRaw": "+ 205,752.79502899 0.80 %"
   },
   {
    "peringkat": 10,
    "alamat": "0xe7d0dc7b9ea56831804d4a29af06e322d61c849f",
    "label": null,
    "holding": "24000000",
-   "valueSumber": "1835209.44",
+   "valueSumber": "1825217.21",
    "pctPasokan": "2.4",
    "ubah24hRaw": "0 0%"
   },
@@ -104,7 +104,7 @@
    "alamat": "0x5822460ad5e1f1d96282efb583ed133427365817",
    "label": null,
    "holding": "22252222",
-   "valueSumber": "1701561.99",
+   "valueSumber": "1692297.44",
    "pctPasokan": "2.22",
    "ubah24hRaw": "0 0%"
   },
@@ -113,7 +113,7 @@
    "alamat": "0xa175de51934bbc40a0d5483d610e29d6e5599ed5",
    "label": null,
    "holding": "21000000",
-   "valueSumber": "1605808.26",
+   "valueSumber": "1597065.06",
    "pctPasokan": "2.1",
    "ubah24hRaw": "-4,000,000 -16.00 %"
   },
@@ -122,7 +122,7 @@
    "alamat": "0x4c31fe79290706e7ec04973bf46f11473c4b7cdb",
    "label": null,
    "holding": "20760501.095577",
-   "valueSumber": "1587494.48",
+   "valueSumber": "1578850.99",
    "pctPasokan": "2.07",
    "ubah24hRaw": "+ 20,686,599.68857 27,992.16 %"
   },
@@ -131,7 +131,7 @@
    "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
    "label": null,
    "holding": "19221310.97610135",
-   "valueSumber": "1469797.14",
+   "valueSumber": "1461794.48",
    "pctPasokan": "1.92",
    "ubah24hRaw": "+ 1,189,748.84423754 6.60 %"
   },
@@ -140,7 +140,7 @@
    "alamat": "0x218f94312a8a3ab93cd018838e7e0fea6917a213",
    "label": null,
    "holding": "16661666",
-   "valueSumber": "1274068.61",
+   "valueSumber": "1267131.65",
    "pctPasokan": "1.66",
    "ubah24hRaw": "0 0%"
   },
@@ -149,7 +149,7 @@
    "alamat": "0x340d3dc2c2fae19d3369b13e329276f02843f9fa",
    "label": null,
    "holding": "11007125",
-   "valueSumber": "841682.49",
+   "valueSumber": "837099.75",
    "pctPasokan": "1.1",
    "ubah24hRaw": "+ 10,000,000 992.93 %"
   },
@@ -158,7 +158,7 @@
    "alamat": "0x12749c9de6d875f7d155cd942428f9cb5456bed0",
    "label": null,
    "holding": "10796282.30285076",
-   "valueSumber": "825559.96",
+   "valueSumber": "821065.01",
    "pctPasokan": "1.07",
    "ubah24hRaw": "0 0%"
   },
@@ -167,16 +167,16 @@
    "alamat": "0xb0b1177e8b32bfb9744c50f1350c6a614cc1aa77",
    "label": null,
    "holding": "10005947.91103025",
-   "valueSumber": "765125.42",
+   "valueSumber": "760959.51",
    "pctPasokan": "1",
-   "ubah24hRaw": "+ 2,848.84872901 0.03 %"
+   "ubah24hRaw": "+ 3,941.12822901 0.04 %"
   },
   {
    "peringkat": 19,
    "alamat": "0x5d08b57b5bf452da4e53076dfa8fcdecb2a9b6a3",
    "label": null,
    "holding": "10000020",
-   "valueSumber": "764672.13",
+   "valueSumber": "760508.69",
    "pctPasokan": "1",
    "ubah24hRaw": "0 0%"
   },
@@ -185,7 +185,7 @@
    "alamat": "0x83045a075832afc8e2332e564f0152eb873a8130",
    "label": null,
    "holding": "9282835.823373",
-   "valueSumber": "709831.16",
+   "valueSumber": "705966.32",
    "pctPasokan": "0.92",
    "ubah24hRaw": "-3,009,998 -24.49 %"
   },
@@ -194,7 +194,7 @@
    "alamat": "0xffaf3b8c0a85efa7da7a88afff3277d565b29f04",
    "label": null,
    "holding": "5000000",
-   "valueSumber": "382369.86",
+   "valueSumber": "380472.13",
    "pctPasokan": "0.5",
    "ubah24hRaw": "0 0%"
   },
@@ -203,7 +203,7 @@
    "alamat": "0xbde2ef62cb24d693fb220fffc9d0fdc1b496908a",
    "label": null,
    "holding": "5000000",
-   "valueSumber": "382369.86",
+   "valueSumber": "380472.13",
    "pctPasokan": "0.5",
    "ubah24hRaw": "0 0%"
   },
@@ -212,7 +212,7 @@
    "alamat": "0x3f115937be036dae23d792e9a5dd08dc422d61a6",
    "label": null,
    "holding": "4001000",
-   "valueSumber": "305972.36",
+   "valueSumber": "304453.80",
    "pctPasokan": "0.4",
    "ubah24hRaw": "0 0%"
   },
@@ -221,7 +221,7 @@
    "alamat": "0x4ff0a588e32b024955618401820873dd69739245",
    "label": null,
    "holding": "2500155.42",
-   "valueSumber": "191196.81",
+   "valueSumber": "190247.89",
    "pctPasokan": "0.25",
    "ubah24hRaw": "-1,000,000 -28.57 %"
   },
@@ -230,7 +230,7 @@
    "alamat": "0x1a432c93789097b2cb7de4002579ac439d0c1d5b",
    "label": null,
    "holding": "2234509.13290995",
-   "valueSumber": "170881.79",
+   "valueSumber": "170033.69",
    "pctPasokan": "0.22",
    "ubah24hRaw": "-0.00009999 0.00 %"
   },
@@ -239,7 +239,7 @@
    "alamat": "0xa81d29fc6c506e8d52b9d6eb9430be072c591cce",
    "label": null,
    "holding": "2164950.74",
-   "valueSumber": "165562.38",
+   "valueSumber": "164740.68",
    "pctPasokan": "0.21",
    "ubah24hRaw": "-19,829,755.32 -90.16 %"
   },
@@ -248,7 +248,7 @@
    "alamat": "0xdd0529834ae2064f8ac3087c8b13fd7c041d8c97",
    "label": null,
    "holding": "2085488.92025077",
-   "valueSumber": "159485.62",
+   "valueSumber": "158694.08",
    "pctPasokan": "0.2",
    "ubah24hRaw": "+ 100,910.727192 5.08 %"
   },
@@ -257,7 +257,7 @@
    "alamat": "0x5274f198da8fd86cdb0cab349a6e1c13da0f39b3",
    "label": null,
    "holding": "2008422.42508244",
-   "valueSumber": "153592.04",
+   "valueSumber": "152829.75",
    "pctPasokan": "0.2",
    "ubah24hRaw": "0 0%"
   },
@@ -266,7 +266,7 @@
    "alamat": "0xd1d484771c04e61b3e11b9441e2d38ecb13dee5b",
    "label": null,
    "holding": "2000001",
-   "valueSumber": "152948.02",
+   "valueSumber": "152188.93",
    "pctPasokan": "0.2",
    "ubah24hRaw": "0 0%"
   },
@@ -275,7 +275,7 @@
    "alamat": "0xb062765fd4d35277ecb720ee5e6fe454bd6da7c7",
    "label": null,
    "holding": "2000000",
-   "valueSumber": "152947.94",
+   "valueSumber": "152188.85",
    "pctPasokan": "0.2",
    "ubah24hRaw": "0 0%"
   },
@@ -284,16 +284,16 @@
    "alamat": "0x0d0707963952f2fba59dd06f2b425ace40b492fe",
    "label": null,
    "holding": "1740854.01648178",
-   "valueSumber": "133130.02",
+   "valueSumber": "132469.29",
    "pctPasokan": "0.17",
-   "ubah24hRaw": "-8,527.45999999 -0.49 %"
+   "ubah24hRaw": "-9,597.32405907 -0.55 %"
   },
   {
    "peringkat": 32,
    "alamat": "0xb743d3f5e241b842a92cd16ded1344ba8749453e",
    "label": null,
    "holding": "1504661.89159719",
-   "valueSumber": "115067.47",
+   "valueSumber": "114496.38",
    "pctPasokan": "0.15",
    "ubah24hRaw": "-567,190.92072098 -27.38 %"
   },
@@ -302,7 +302,7 @@
    "alamat": "0xc3cbcaebb391573e2d2b2c95e2d5fac9e6437aba",
    "label": null,
    "holding": "1286186",
-   "valueSumber": "98359.75",
+   "valueSumber": "97871.59",
    "pctPasokan": "0.12",
    "ubah24hRaw": "-330,100 -20.42 %"
   },
@@ -311,7 +311,7 @@
    "alamat": "0x4982085c9e2f89f2ecb8131eca71afad896e89cb",
    "label": null,
    "holding": "928673.21615744",
-   "valueSumber": "71019.33",
+   "valueSumber": "70666.86",
    "pctPasokan": "0.09",
    "ubah24hRaw": "+ 1,839.40438969 0.20 %"
   },
@@ -320,7 +320,7 @@
    "alamat": "0x7afef7433caa761c91052c9a962f58d900cc0124",
    "label": null,
    "holding": "700000",
-   "valueSumber": "53531.78",
+   "valueSumber": "53266.10",
    "pctPasokan": "0.06",
    "ubah24hRaw": "+ 200,000 40.00 %"
   },
@@ -329,7 +329,7 @@
    "alamat": "0xec204711aa3f5cc5185935875136e6658c70c9f6",
    "label": null,
    "holding": "500000",
-   "valueSumber": "38236.99",
+   "valueSumber": "38047.21",
    "pctPasokan": "0.05",
    "ubah24hRaw": "0 0%"
   },
@@ -338,7 +338,7 @@
    "alamat": "0x822b253e6673bd0e24172b5815fa4b633bb6d69f",
    "label": null,
    "holding": "494681.73935743",
-   "valueSumber": "37830.28",
+   "valueSumber": "37642.52",
    "pctPasokan": "0.04",
    "ubah24hRaw": "-6,000,000 -92.38 %"
   },
@@ -347,7 +347,7 @@
    "alamat": "0x00dcc57badbfaa2861f073b937f3a657f2aaa998",
    "label": null,
    "holding": "421546.02600419",
-   "valueSumber": "32237.30",
+   "valueSumber": "32077.30",
    "pctPasokan": "0.04",
    "ubah24hRaw": "+ 4,029.70900926 0.97 %"
   },
@@ -356,7 +356,7 @@
    "alamat": "0xdeb28c06ee611c037a05105848765c792f60127e",
    "label": null,
    "holding": "343063.27329953",
-   "valueSumber": "26235.41",
+   "valueSumber": "26105.20",
    "pctPasokan": "0.03",
    "ubah24hRaw": "0 0%"
   },
@@ -365,7 +365,7 @@
    "alamat": "0xa1b6480e48a800dd3b3d950d48a049a8d0e06e01",
    "label": null,
    "holding": "338457.3376939",
-   "valueSumber": "25883.18",
+   "valueSumber": "25754.72",
    "pctPasokan": "0.03",
    "ubah24hRaw": "-30,000 -8.14 %"
   },
@@ -374,7 +374,7 @@
    "alamat": "0x6771b99a766444ae3f8e650474d8c70d13d59389",
    "label": null,
    "holding": "320000",
-   "valueSumber": "24471.67",
+   "valueSumber": "24350.22",
    "pctPasokan": "0.03",
    "ubah24hRaw": "0 0%"
   },
@@ -383,7 +383,7 @@
    "alamat": "0xefbe446ebfdd3a7af1818e2525b55dfe3ddd4799",
    "label": null,
    "holding": "300413.03",
-   "valueSumber": "22973.78",
+   "valueSumber": "22859.76",
    "pctPasokan": "0.03",
    "ubah24hRaw": "0 0%"
   },
@@ -392,7 +392,7 @@
    "alamat": "0x78b0ce16db26e3eea80be7cb123c9322cbbfb8d5",
    "label": null,
    "holding": "295580.70549118",
-   "valueSumber": "22604.23",
+   "valueSumber": "22492.04",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -401,7 +401,7 @@
    "alamat": "0x9d171f36482678de68499c4438cac2bcf730a9af",
    "label": null,
    "holding": "282242.2104889",
-   "valueSumber": "21584.18",
+   "valueSumber": "21477.06",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -410,34 +410,34 @@
    "alamat": "0x7799aa82f1605adb620b0c9080d64415ae401d7f",
    "label": null,
    "holding": "279241.3136689",
-   "valueSumber": "21354.69",
+   "valueSumber": "21248.71",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
   {
    "peringkat": 46,
-   "alamat": "0xf4f62f840f623d1a3bf7a1812f7fd69003e3dc78",
+   "alamat": "0x7eb8317c77de6fb2e6e3495cffaaa29fee0af69a",
    "label": null,
-   "holding": "273970.27993287",
-   "valueSumber": "20951.60",
+   "holding": "275741.54900221",
+   "valueSumber": "20982.39",
    "pctPasokan": "0.02",
-   "ubah24hRaw": "-121,951 -30.80 %"
+   "ubah24hRaw": "-32,706.32872882 -11.08 %"
   },
   {
    "peringkat": 47,
-   "alamat": "0x7eb8317c77de6fb2e6e3495cffaaa29fee0af69a",
+   "alamat": "0xf4f62f840f623d1a3bf7a1812f7fd69003e3dc78",
    "label": null,
-   "holding": "266109.8615642",
-   "valueSumber": "20350.48",
+   "holding": "273970.27993287",
+   "valueSumber": "20847.61",
    "pctPasokan": "0.02",
-   "ubah24hRaw": "-10,763.7782911 -3.65 %"
+   "ubah24hRaw": "-121,951 -30.80 %"
   },
   {
    "peringkat": 48,
    "alamat": "0xe65cefa35735e3b293fc459173e2edc8149c3b85",
    "label": null,
    "holding": "260000.89441826",
-   "valueSumber": "19883.30",
+   "valueSumber": "19784.62",
    "pctPasokan": "0.02",
    "ubah24hRaw": "-10,730 -3.96 %"
   },
@@ -446,7 +446,7 @@
    "alamat": "0x9a3065de246f41683a292c6ebf68eadbfa84f7ba",
    "label": null,
    "holding": "256646.64705788",
-   "valueSumber": "19626.79",
+   "valueSumber": "19529.38",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -455,7 +455,7 @@
    "alamat": "0xc922de3a2bf44adba9cfdc6a30f871ea6dbbff5c",
    "label": null,
    "holding": "251849.17247951",
-   "valueSumber": "19259.91",
+   "valueSumber": "19164.32",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -464,7 +464,7 @@
    "alamat": "0xd4acd38de8f461cba9d7f5742ca115da4ad3d96f",
    "label": null,
    "holding": "241273.91831031",
-   "valueSumber": "18451.17",
+   "valueSumber": "18359.60",
    "pctPasokan": "0.02",
    "ubah24hRaw": "+ 61,239.55761132 34.02 %"
   },
@@ -473,7 +473,7 @@
    "alamat": "0xb3aa11b53dd5f050f165e01937fda89b9cbd3376",
    "label": null,
    "holding": "238924.45073193",
-   "valueSumber": "18271.50",
+   "valueSumber": "18180.82",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -482,7 +482,7 @@
    "alamat": "0xf7964a05404c17794f7a9c83c1e7bedcd03f7211",
    "label": null,
    "holding": "237354.26189946",
-   "valueSumber": "18151.42",
+   "valueSumber": "18061.34",
    "pctPasokan": "0.02",
    "ubah24hRaw": "-100 -0.04 %"
   },
@@ -491,7 +491,7 @@
    "alamat": "0x48199799c2b5821e06cf19d96fe21ca93a7faa79",
    "label": null,
    "holding": "225694.55695272",
-   "valueSumber": "17259.76",
+   "valueSumber": "17174.10",
    "pctPasokan": "0.02",
    "ubah24hRaw": "+ 465.1453518 0.21 %"
   },
@@ -500,7 +500,7 @@
    "alamat": "0xc84eae73417e40d91c7e5360e5975e18551e1f26",
    "label": null,
    "holding": "220951.65837948",
-   "valueSumber": "16897.05",
+   "valueSumber": "16813.19",
    "pctPasokan": "0.02",
    "ubah24hRaw": "-1,000 -0.45 %"
   },
@@ -509,7 +509,7 @@
    "alamat": "0xf679d0823d1253a2b5f6a9f4209d3b1a5b26b254",
    "label": null,
    "holding": "220060.09491728",
-   "valueSumber": "16828.87",
+   "valueSumber": "16745.35",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -518,7 +518,7 @@
    "alamat": "0xc5b80b0da14c88eafaced547973d4b3b6ce091ef",
    "label": null,
    "holding": "218000",
-   "valueSumber": "16671.33",
+   "valueSumber": "16588.58",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -527,7 +527,7 @@
    "alamat": "0x4229409d13d5dc7d50b2a250b6e4a90b93aa5e5a",
    "label": null,
    "holding": "210139.58920751",
-   "valueSumber": "16070.21",
+   "valueSumber": "15990.45",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -536,7 +536,7 @@
    "alamat": "0xd2b147fe21eed092e6e1fe5b83b8fefb69429a3d",
    "label": null,
    "holding": "205922.35873321",
-   "valueSumber": "15747.70",
+   "valueSumber": "15669.54",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -545,7 +545,7 @@
    "alamat": "0x0d2cee24777a172a9e58a5a2e8ba28fc7b4417c0",
    "label": null,
    "holding": "200376.88097548",
-   "valueSumber": "15323.62",
+   "valueSumber": "15247.56",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -554,7 +554,7 @@
    "alamat": "0xe47b65389a8dad780413a5f82bf486f4c7e9e76a",
    "label": null,
    "holding": "200000",
-   "valueSumber": "15294.79",
+   "valueSumber": "15218.89",
    "pctPasokan": "0.02",
    "ubah24hRaw": "0 0%"
   },
@@ -563,7 +563,7 @@
    "alamat": "0x61085a41ca3d0bae8a8af067aa871bd167b099a4",
    "label": null,
    "holding": "198735.23752552",
-   "valueSumber": "15198.07",
+   "valueSumber": "15122.64",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 2,953.06228432 1.51 %"
   },
@@ -572,7 +572,7 @@
    "alamat": "0x1546f58a6293c14e1e23577474264442949815b5",
    "label": null,
    "holding": "198000",
-   "valueSumber": "15141.85",
+   "valueSumber": "15066.70",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -581,7 +581,7 @@
    "alamat": "0xcc01295b5e7f892347a5d4a597863c930ca95399",
    "label": null,
    "holding": "196948.3255408",
-   "valueSumber": "15061.42",
+   "valueSumber": "14986.67",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 513.88237896 0.26 %"
   },
@@ -590,7 +590,7 @@
    "alamat": "0xc037a180b8e0355d31ae342c23e39daea82a013e",
    "label": null,
    "holding": "183637.45481705",
-   "valueSumber": "14043.49",
+   "valueSumber": "13973.79",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -599,7 +599,7 @@
    "alamat": "0x810fba0d693c3104fb2b7cf9540aa41b165b41cc",
    "label": null,
    "holding": "183020.49887187",
-   "valueSumber": "13996.30",
+   "valueSumber": "13926.84",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -608,7 +608,7 @@
    "alamat": "0x1586e64f49b5052650d97b5719e5ee56d392822f",
    "label": null,
    "holding": "180483.8148228",
-   "valueSumber": "13802.31",
+   "valueSumber": "13733.81",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -617,7 +617,7 @@
    "alamat": "0x9329a305aa8a9a31c8f1e790c99880e79cf24166",
    "label": null,
    "holding": "179567.54759921",
-   "valueSumber": "13732.24",
+   "valueSumber": "13664.09",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -626,7 +626,7 @@
    "alamat": "0x422965b9514fff24ef2f2f42205779a40ef6284f",
    "label": null,
    "holding": "179453.09831942",
-   "valueSumber": "13724.21",
+   "valueSumber": "13655.38",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 179,453.09831942 100.00 %"
   },
@@ -635,7 +635,7 @@
    "alamat": "0x58f6bda670d887c5856edd881266ca70b5fe780c",
    "label": null,
    "holding": "177851.97795929",
-   "valueSumber": "13601.76",
+   "valueSumber": "13533.54",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -643,17 +643,17 @@
    "peringkat": 71,
    "alamat": "0x7817dbf38e9d1c95671625f0052c147864692fe0",
    "label": null,
-   "holding": "173879.44934869",
-   "valueSumber": "13297.95",
+   "holding": "175000.62639043",
+   "valueSumber": "13316.57",
    "pctPasokan": "0.01",
-   "ubah24hRaw": "+ 33,728.31095165 26.16 %"
+   "ubah24hRaw": "0 0%"
   },
   {
    "peringkat": 72,
    "alamat": "0x218fb96be671348d59ffa79675aea6f3541b8ed1",
    "label": null,
    "holding": "171836.29216606",
-   "valueSumber": "13141.70",
+   "valueSumber": "13075.78",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 161,836.29216606 1,618.36 %"
   },
@@ -662,7 +662,7 @@
    "alamat": "0xe18adde059e4b33deba880e2a8bb17e2ba31bf4e",
    "label": null,
    "holding": "169254.52013546",
-   "valueSumber": "12944.25",
+   "valueSumber": "12879.33",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 186.0517233 0.11 %"
   },
@@ -671,7 +671,7 @@
    "alamat": "0x427510ccb7404abff2b915cab71797177b4188da",
    "label": null,
    "holding": "165710.94732319",
-   "valueSumber": "12673.24",
+   "valueSumber": "12609.68",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -680,7 +680,7 @@
    "alamat": "0x0faeb60e1b406c2f84454f169a2512a5792e1aa8",
    "label": null,
    "holding": "165629.28050437",
-   "valueSumber": "12667.00",
+   "valueSumber": "12603.46",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 33,066.94398796 24.94 %"
   },
@@ -689,7 +689,7 @@
    "alamat": "0x73909d14694364213390ca631fccef702b808d45",
    "label": null,
    "holding": "165153.75158028",
-   "valueSumber": "12630.63",
+   "valueSumber": "12567.28",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 27,663.27820477 20.12 %"
   },
@@ -698,7 +698,7 @@
    "alamat": "0x9204c8a961206c3b68ba11a123ceb2d60b42e809",
    "label": null,
    "holding": "161693.4116176",
-   "valueSumber": "12365.99",
+   "valueSumber": "12303.97",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-3,800 -2.30 %"
   },
@@ -707,7 +707,7 @@
    "alamat": "0xc1026a223b9e76b768f2f0fe262d7a5158362bc1",
    "label": null,
    "holding": "158355.63676474",
-   "valueSumber": "12110.72",
+   "valueSumber": "12049.98",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-20,683.96832273 -11.55 %"
   },
@@ -716,7 +716,7 @@
    "alamat": "0x06d5b707f025e2fff3cf8827879cb186d79bbb83",
    "label": null,
    "holding": "158151.84127303",
-   "valueSumber": "12095.14",
+   "valueSumber": "12034.47",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -725,7 +725,7 @@
    "alamat": "0x2838247f65661192dd513c5b1637235044d83202",
    "label": null,
    "holding": "156184.45023082",
-   "valueSumber": "11944.67",
+   "valueSumber": "11884.77",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-50 -0.03 %"
   },
@@ -734,7 +734,7 @@
    "alamat": "0xdf90902b20bc6834130443e322c8341c2cd76c0f",
    "label": null,
    "holding": "154020",
-   "valueSumber": "11779.14",
+   "valueSumber": "11720.06",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 54,350 54.53 %"
   },
@@ -743,7 +743,7 @@
    "alamat": "0x5008d01d5d79c4fd010639a0e64acf59c79c3440",
    "label": null,
    "holding": "151283",
-   "valueSumber": "11569.82",
+   "valueSumber": "11511.79",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 141,283 1,412.83 %"
   },
@@ -752,7 +752,7 @@
    "alamat": "0x40180d7db5fc4f1cedbb43ece89d559a6d19dd65",
    "label": null,
    "holding": "149013.12",
-   "valueSumber": "11396.22",
+   "valueSumber": "11339.07",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 38,013.11999999 34.25 %"
   },
@@ -761,7 +761,7 @@
    "alamat": "0x576eb865959149fe977589705226eb113cc81644",
    "label": null,
    "holding": "147310.74428592",
-   "valueSumber": "11266.03",
+   "valueSumber": "11209.53",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 595.92179836 0.41 %"
   },
@@ -770,7 +770,7 @@
    "alamat": "0xbe0e46a1b6d6b3cbce351c02729042e310951751",
    "label": null,
    "holding": "146520.76056047",
-   "valueSumber": "11205.61",
+   "valueSumber": "11149.41",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 11,455.35219961 8.48 %"
   },
@@ -779,7 +779,7 @@
    "alamat": "0xc24fa7883ff4b32c2877cffa443a4808a7df1c0d",
    "label": null,
    "holding": "145350.48538657",
-   "valueSumber": "11116.11",
+   "valueSumber": "11060.36",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 63,979.69451368 78.63 %"
   },
@@ -788,7 +788,7 @@
    "alamat": "0x4b326a3ed5c930469726d7795ba7b44fcfff4292",
    "label": null,
    "holding": "144486.51749373",
-   "valueSumber": "11050.04",
+   "valueSumber": "10994.62",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-10,667.66 -6.88 %"
   },
@@ -797,7 +797,7 @@
    "alamat": "0x537f572e9502bd2ec5d46c7ae917992cac96474f",
    "label": null,
    "holding": "143519.51153421",
-   "valueSumber": "10976.08",
+   "valueSumber": "10921.03",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 22,003.42422547 18.11 %"
   },
@@ -806,16 +806,16 @@
    "alamat": "0xad4257baf1aa69d2c6155b58ef52d038d21799e7",
    "label": null,
    "holding": "139392.04522277",
-   "valueSumber": "10660.42",
+   "valueSumber": "10606.96",
    "pctPasokan": "0.01",
-   "ubah24hRaw": "0 0%"
+   "ubah24hRaw": "+ 16,957.05853677 13.85 %"
   },
   {
    "peringkat": 90,
    "alamat": "0x6e4c05f77243c4ad77da3b0c850137107dda55f9",
    "label": null,
    "holding": "139198",
-   "valueSumber": "10645.58",
+   "valueSumber": "10592.19",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -824,7 +824,7 @@
    "alamat": "0x57feef3d0bc4a97ce2c98def5cebbac71c3f373f",
    "label": null,
    "holding": "139166",
-   "valueSumber": "10643.14",
+   "valueSumber": "10589.76",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -833,7 +833,7 @@
    "alamat": "0x8e7eb61b67b7a4441699da9afa91210625094537",
    "label": null,
    "holding": "138695.0142454",
-   "valueSumber": "10607.12",
+   "valueSumber": "10553.92",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -842,7 +842,7 @@
    "alamat": "0x6c29a927c71f76cc1597651beec7b45820de7d15",
    "label": null,
    "holding": "138323",
-   "valueSumber": "10574.96",
+   "valueSumber": "10526.36",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 20,323 17.22 %"
   },
@@ -851,7 +851,7 @@
    "alamat": "0xaa0172f03592d4bfa34e940135c80471a335d22f",
    "label": null,
    "holding": "137385.71645136",
-   "valueSumber": "10503.30",
+   "valueSumber": "10455.04",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -860,7 +860,7 @@
    "alamat": "0x8e3bf95e75da77bdb20935aef94a21598a37f363",
    "label": null,
    "holding": "136057.8",
-   "valueSumber": "10401.78",
+   "valueSumber": "10353.98",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 26,057.79999999 23.69 %"
   },
@@ -869,7 +869,7 @@
    "alamat": "0x73379dc6ad36e003288a3603802b8b7f4dbf8824",
    "label": null,
    "holding": "135763",
-   "valueSumber": "10379.24",
+   "valueSumber": "10331.55",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 125,763 1,257.63 %"
   },
@@ -878,7 +878,7 @@
    "alamat": "0xe66178fa94e24987c588b9621be1d480b784c57b",
    "label": null,
    "holding": "135172.31246588",
-   "valueSumber": "10334.08",
+   "valueSumber": "10286.60",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 2,076.37736523 1.56 %"
   },
@@ -887,7 +887,7 @@
    "alamat": "0x24b4a9e03bd0f579cbd268dc075da0cac4dc988d",
    "label": null,
    "holding": "133721.11",
-   "valueSumber": "10223.14",
+   "valueSumber": "10176.16",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 23,721.10999999 21.56 %"
   },
@@ -896,7 +896,7 @@
    "alamat": "0x3883012c8bc69725b3c3d9a60ed16325bb9244cf",
    "label": null,
    "holding": "132925.58819193",
-   "valueSumber": "10162.32",
+   "valueSumber": "10115.62",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -905,7 +905,7 @@
    "alamat": "0x3d68b75b9e466789b354db681762848218680d7d",
    "label": null,
    "holding": "132568",
-   "valueSumber": "10134.98",
+   "valueSumber": "10088.41",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 122,568 1,225.68 %"
   },
@@ -914,7 +914,7 @@
    "alamat": "0x7b28f6e12e925ca64518fc056849f98498629bcf",
    "label": null,
    "holding": "131966",
-   "valueSumber": "10088.96",
+   "valueSumber": "10042.60",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 121,966 1,219.66 %"
   },
@@ -923,7 +923,7 @@
    "alamat": "0xf859b9f1ad9a4fc005e7295bade0efdf700db0ea",
    "label": null,
    "holding": "131626",
-   "valueSumber": "10062.96",
+   "valueSumber": "10016.72",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 21,626 19.66 %"
   },
@@ -932,7 +932,7 @@
    "alamat": "0xb69376b3435857fbaf4de9f37081e0ce9ac0fe25",
    "label": null,
    "holding": "129861.2",
-   "valueSumber": "9928.04",
+   "valueSumber": "9882.42",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 29,861.19999999 29.86 %"
   },
@@ -941,7 +941,7 @@
    "alamat": "0x0791937690277ba3c460021d6d25cf710150168a",
    "label": null,
    "holding": "129096",
-   "valueSumber": "9869.54",
+   "valueSumber": "9824.19",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-4,001,000 -96.87 %"
   },
@@ -950,7 +950,7 @@
    "alamat": "0x98fed459cb22f2b5cc3c907615bba7e5aed9a707",
    "label": null,
    "holding": "127500.04169346",
-   "valueSumber": "9747.53",
+   "valueSumber": "9702.74",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-132,635.16759254 -50.99 %"
   },
@@ -959,7 +959,7 @@
    "alamat": "0xeacb50a28630a4c44a884158ee85cbc10d2b3f10",
    "label": null,
    "holding": "125011.29367502",
-   "valueSumber": "9557.26",
+   "valueSumber": "9513.34",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-1,648 -1.30 %"
   },
@@ -968,7 +968,7 @@
    "alamat": "0x5929b0514dfeb8210438f7a22242c20856329288",
    "label": null,
    "holding": "123006.03524369",
-   "valueSumber": "9403.96",
+   "valueSumber": "9360.74",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 33,334.7389966 37.17 %"
   },
@@ -977,7 +977,7 @@
    "alamat": "0x197f60c2e9261c04fd933ad8dcba26051fabadc5",
    "label": null,
    "holding": "122868",
-   "valueSumber": "9393.41",
+   "valueSumber": "9350.24",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 112,868 1,128.68 %"
   },
@@ -986,7 +986,7 @@
    "alamat": "0xcc0965af61efcbcd770f2f308b26972402480a60",
    "label": null,
    "holding": "122668",
-   "valueSumber": "9378.11",
+   "valueSumber": "9335.02",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -995,7 +995,7 @@
    "alamat": "0x1126f5d0878c52b3c427f428b6bd1e4f2872f0d9",
    "label": null,
    "holding": "121677.68990373",
-   "valueSumber": "9302.40",
+   "valueSumber": "9259.66",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -1004,7 +1004,7 @@
    "alamat": "0x77636f9d76dc89233ab3724a94b1f5ea8d42d0af",
    "label": null,
    "holding": "121206.10547171",
-   "valueSumber": "9266.35",
+   "valueSumber": "9223.77",
    "pctPasokan": "0.01",
    "ubah24hRaw": "-37,921.32774939 -23.83 %"
   },
@@ -1013,7 +1013,7 @@
    "alamat": "0x8a64df9127aaae276a14c15d349c39cb65ca1860",
    "label": null,
    "holding": "121010.8",
-   "valueSumber": "9251.42",
+   "valueSumber": "9208.91",
    "pctPasokan": "0.01",
    "ubah24hRaw": "+ 20,010.8 19.81 %"
   },
@@ -1022,7 +1022,7 @@
    "alamat": "0x85fbda9c55ddf97060a31f7c69e76a73ba12201c",
    "label": null,
    "holding": "120294.34",
-   "valueSumber": "9196.65",
+   "valueSumber": "9154.38",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -1031,7 +1031,7 @@
    "alamat": "0xef0494df178ecc8a74c08923b0605b8b4fee95cb",
    "label": null,
    "holding": "116987.65742005",
-   "valueSumber": "8943.85",
+   "valueSumber": "8902.75",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -1040,7 +1040,7 @@
    "alamat": "0x6bc6e4eb05825176166fd226015c2852d9d19db8",
    "label": null,
    "holding": "116071.47088883",
-   "valueSumber": "8873.80",
+   "valueSumber": "8833.02",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   },
@@ -1049,7 +1049,7 @@
    "alamat": "0xa47a0ff49ff874bc294e34a20ef26f3e0e5ab4ac",
    "label": null,
    "holding": "115009.68974736",
-   "valueSumber": "8792.63",
+   "valueSumber": "8752.22",
    "pctPasokan": "0.01",
    "ubah24hRaw": "0 0%"
   }
