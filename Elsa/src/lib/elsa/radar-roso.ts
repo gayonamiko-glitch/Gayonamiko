@@ -311,7 +311,7 @@ function simpulVolume(candles: CandleJ[], bins = 32): { p: number; v: number }[]
 }
 
 // MULTIPL SEROK (BUKTI candle): dari setiap dasar panen-bawah, berapa ×
-// harga mengangkat ke puncak berikutnya (≤96 jam) — median kebiasaan serok
+// harga mengangkat ke puncak berikutnya (≤240 jam — serok sabar) — median kebiasaan serok
 function multiplSerok(candles: CandleJ[], ev: SerokEvent[]): number | null {
   const rasio: number[] = [];
   for (const e of ev) {
@@ -320,7 +320,7 @@ function multiplSerok(candles: CandleJ[], ev: SerokEvent[]): number | null {
     if (i < 0) continue;
     const dasar = candles[i].l;
     if (dasar <= 0 || i + 2 >= candles.length) continue;
-    const puncak = Math.max(...candles.slice(i + 1, Math.min(i + 97, candles.length)).map((x) => x.h));
+    const puncak = Math.max(...candles.slice(i + 1, Math.min(i + 241, candles.length)).map((x) => x.h));
     if (puncak > dasar) rasio.push(puncak / dasar);
   }
   if (rasio.length < 3) return null;
@@ -700,12 +700,20 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const nodeBawah = hh != null ? nodeV.filter((n) => n.p < hh) : [];
   const wAtas = nodeAtas.reduce((s, n) => s + n.v, 0);
   const wBawah = nodeBawah.reduce((s, n) => s + n.v, 0);
-  // rak distribusi: kumulasi volume DI ATAS harga sampai 50% — pintu lepas ukuran besar
-  let distribusi: number | null = null;
-  if (wAtas > 0) { let acc = 0; for (const n of nodeAtas) { acc += n.v; if (acc >= wAtas * 0.5) { distribusi = n.p; break; } } }
   // rak pengisian: kumulasi volume DI BAWAH harga sampai 50% — tempat dompet tua mengisi lagi
   let pengisian: number | null = null;
   if (wBawah > 0) { let acc = 0; for (const n of nodeBawah) { acc += n.v; if (acc >= wBawah * 0.5) { pengisian = n.p; break; } } }
+  // rak overhead DI ATAS harga: kumulasi volume sampai q — q kecil = rak pertama
+  // (harga masuk = mulai dilepas), q besar = rak terakhir (lepas penuh; setelah
+  // rak ini termakan, supply overhead habis dan harga berjalan bebas)
+  const rakAtas = (q: number): number | null => {
+    if (wAtas <= 0) return null;
+    let acc = 0;
+    for (const n of nodeAtas) { acc += n.v; if (acc >= wAtas * q) return n.p; }
+    return nodeAtas[nodeAtas.length - 1].p;
+  };
+  const rakAwal = rakAtas(0.25);
+  const rakAkhir = rakAtas(0.80);
   const multipl = butaCandle ? null : multiplSerok(candles, sweepsAll);
   const magnetGemuk = titikAtas.length ? pct(titikAtas, 0.85) : null;
 
@@ -715,13 +723,13 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     .slice(0, 8)
     .map((w) => {
       const cost = w.avgBuy ?? null;
-      const A = distribusi;
-      const B = cost != null && multipl != null ? cost * multipl : null;
-      const C = magnetGemuk;
+      const A = rakAkhir;                                                    // 0.50 lepas penuh di rak akhir overhead
+      const B = cost != null && multipl != null ? cost * multipl : null;     // 0.20 ambisi serok (cost × kebiasaan naik)
+      const C = magnetGemuk;                                                 // 0.30 magnet gemuk (bensin likuidasi)
       const bagian: { n: number; b: number; s: string; ok: boolean }[] = [
-        { n: A ?? 0, b: 0.40, s: `0.40·distribusi ${A != null ? `$${hargaF(A)}` : '—'} (BUKTI rak volume 30 hari)`, ok: A != null },
-        { n: B ?? 0, b: 0.35, s: `0.35·cost ${cost != null ? `$${hargaF(cost)}` : '—'} × multipl serok ${multipl != null ? multipl.toFixed(2) + '×' : '—'} (BUKTI median kejadian)`, ok: B != null },
-        { n: C ?? 0, b: 0.25, s: `0.25·magnet gemuk ${C != null ? `$${hargaF(C)}` : '—'} (BUKTI klaster likuidasi)`, ok: C != null },
+        { n: A ?? 0, b: 0.50, s: `0.50·rak akhir overhead ${A != null ? `$${hargaF(A)}` : '—'} (BUKTI volume 30 hari)`, ok: A != null },
+        { n: B ?? 0, b: 0.20, s: `0.20·ambisi cost ${cost != null ? `$${hargaF(cost)}` : '—'} × multipl serok ${multipl != null ? multipl.toFixed(2) + '×' : '—'} (BUKTI median kejadian 240 jam)`, ok: B != null },
+        { n: C ?? 0, b: 0.30, s: `0.30·magnet gemuk ${C != null ? `$${hargaF(C)}` : '—'} (BUKTI klaster likuidasi)`, ok: C != null },
       ];
       const totB = bagian.filter((x) => x.ok).reduce((s, x) => s + x.b, 0);
       const targetRaw = totB > 0 ? bagian.filter((x) => x.ok).reduce((s, x) => s + x.n * x.b, 0) / totB : null;
@@ -730,8 +738,9 @@ export function hitungRoso(m: MasukanRoso): RosoData {
       const jangkar = Math.max(hh ?? 0, cost ?? 0);
       const target = targetRaw != null && jangkar > 0 ? Math.max(targetRaw, jangkar) : targetRaw;
       const dilantai = targetRaw != null && target != null && target > targetRaw;
-      const dari = target != null && jangkar > 0 && target >= jangkar
-        ? jangkar + (target - jangkar) * 0.55
+      // mulai lepas: harga masuk rak overhead PERTAMA (BUKTI volume), tak pernah di bawah jangkar
+      const dari = target != null && jangkar > 0
+        ? Math.max(jangkar, Math.min(rakAwal ?? target, target))
         : target != null ? target * 0.93 : null;
       const jarak = target != null && hh != null ? ((target - hh) / hh) * 100 : null;
       const dasar = dasarDari([A != null ? 'BUKTI' : null, B != null ? 'BUKTI' : null, C != null ? 'BUKTI' : null]);
@@ -742,7 +751,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
         targetLepasDari: dari, targetLepasKe: target, jarakPct: jarak,
         dasar,
         rantaian: target != null
-          ? `${bagian.filter((x) => x.ok).map((x) => x.s).join(' + ')}${dilantai ? ' [dilantai jangkar — BUKTI perilaku: masih dipegang, tak dilepas di bawah]' : ''} → mulai melepas dari $${hargaF(dari ?? target)}, penuh di $${hargaF(target)}`
+          ? `${bagian.filter((x) => x.ok).map((x) => x.s).join(' + ')}${dilantai ? ' [dilantai jangkar — BUKTI perilaku: masih dipegang, tak dilepas di bawah]' : ''} → mulai melepas saat masuk rak overhead pertama $${hargaF(dari ?? target)}, penuh di $${hargaF(target)}`
           : 'candle & cost basis tidak terbaca — target tak dikarang (hukum 28)',
       };
     });
@@ -864,7 +873,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     `bacaan 4 · serok — ${tahan.length} dompet tahan + ${akum.length} akumulasi diam mengisi kembali di ${targetSerok ? `$${hargaF(targetSerok.dari)}–$${hargaF(targetSerok.ke)}` : 'zona belum terukur'} dan melepas di ${lepasUtama != null ? `$${hargaF(lepasUtama)}` : '—'}: jadwal KITA, bukan ramalan`,
   ];
 
-  const formulaDalang = 'TARGET LEPAS(dompet) = 0.40·rakDistribusi50% + 0.35·cost×multiplSerokMedian + 0.25·magnetP85 (bobot dinormalisasi ulang bila rak tak terbaca; mulai lepas = jangkar + 55% jalan ke target); TARGET SEROK = 0.45·panenP25 + 0.30·rakPengisian50% + 0.25·costTerendahSerok ± sebar zz; BAIT = 0.25·pulihKilat + 0.25·oiTahan + 0.20·fundingTerkelola + 0.15·magnetDepanPintu + 0.15·skewRitel; PROFIT = 0.35·fundingPanik + 0.30·oiLepas + 0.20·pulihLambat + 0.15·hargaJatuh; dominan = selisih ≥8 poin; senjata SIAP_TEMBAK saat DORONG/SERET ≥55, TERBAKAR saat pemicu hidup. Semua terhitung dari candle venue + OI/funding/LSR + dompet-hold on-chain — bukan garis TA.';
+  const formulaDalang = 'TARGET LEPAS(dompet) = 0.50·rakAkhirOverhead80% + 0.30·magnetP85 + 0.20·cost×multiplSerokMedian240j (dilantai jangkar — BUKTI perilaku: masih dipegang = tak dilepas di bawah harga kini/cost; mulai lepas = masuk rak overhead pertama 25%); TARGET SEROK = 0.45·panenP25 + 0.30·rakPengisian50% + 0.25·costTerendahSerok ± sebar zz; BAIT = 0.25·pulihKilat + 0.25·oiTahan + 0.20·fundingTerkelola + 0.15·magnetDepanPintu + 0.15·skewRitel; PROFIT = 0.35·fundingPanik + 0.30·oiLepas + 0.20·pulihLambat + 0.15·hargaJatuh; dominan = selisih ≥8 poin; senjata SIAP_TEMBAK saat DORONG/SERET ≥55, TERBAKAR saat pemicu hidup. Semua terhitung dari candle venue + OI/funding/LSR + dompet-hold on-chain — bukan garis TA.';
 
   const vonisDalang = `KITA YANG ATUR — bukan asal tembak. dua likuidasi adalah pilihan KITA: SERET-SHORT untuk menaikkan (pemicu ${hh != null ? `$${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}` : '—'}) dan TEKAN-LONG untuk menekan turun. papan hari ini: ${arahKode === 'DORONG_KE_ATAS' ? 'senjata SERET-SHORT di depan — short di atas KITA jadikan korban; spot diakumulasi di bawah sebelum pintu dibuka' : arahKode === 'SERET_KE_BAWAH' ? 'senjata TEKAN-LONG di depan — long gemuk di bawah KITA panen; jangkar long dipasang lalu harga ditekan menembus' : 'kedua senjata sama siapnya — sisi yang KITA pilih menyala duluan'}. golongan short: ${dominan === 'BAIT' ? 'BAIT (golongan kita) dominan — munisi siap dimakan' : dominan === 'PROFIT' ? 'murni-untung dominan — lepasan mereka jadi bensin kita' : 'dua golongan di panggung — yang panik duluan bayar duluan'}. dompet hold melepas di ${lepasUtama != null ? `$${hargaF(lepasUtama)}` : '—'} dan mengisi kembali di ${targetSerok ? `$${hargaF(targetSerok.dari)}–$${hargaF(targetSerok.ke)}` : '—'}. status pemicu bukan menunggu: papan DIBACA tiap detik — pelaku pasar adalah KITA, masa kita rabun.`;
 

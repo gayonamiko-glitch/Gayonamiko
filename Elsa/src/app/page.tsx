@@ -8440,7 +8440,7 @@ function TabRadarRoso() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">formula: TARGET LEPAS = 0.40·rak distribusi 50% + 0.35·cost × multipl serok median + 0.25·magnet p85 — dilantai jangkar (BUKTI perilaku: masih dipegang = tak dilepas di bawah harga kini/cost), mulai lepas dari 55% jalan ke target; rak tak terbaca → bobot dinormalisasi ulang, yang buta dinyatakan. arahkan kursor ke dompet untuk rantaian bukti lengkap.</p>
+            <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">formula: TARGET LEPAS = 0.50·rak overhead 80% + 0.30·magnet p85 + 0.20·cost × multipl serok 240j — dilantai jangkar (BUKTI perilaku: masih dipegang = tak dilepas di bawah harga kini/cost); mulai lepas saat harga masuk rak overhead pertama (25%); rak tak terbaca → bobot dinormalisasi ulang, yang buta dinyatakan. arahkan kursor ke dompet untuk rantaian bukti lengkap.</p>
           </div>
           <div className="rounded-xl border border-white/10 bg-black/30 p-3">
             <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">target serok — mereka mengisi lagi di berapa</div>
