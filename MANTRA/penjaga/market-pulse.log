@@ -873,3 +873,4 @@
 [2026-12-01 12:47:21] pulse: harga=$0.002238 delta=0.0 chg24j=19.05% ekuitas=$656.18 pnl=-34.38% posisi=LONG vonis=BUY 56% | tick +0.0 vs posisi LONG → tekanan/loss (gap 1s)
 [2026-12-01 12:47:47] pulse: harga=$0.002238 delta=0.0 chg24j=19.05% ekuitas=$656.18 pnl=-34.38% posisi=LONG vonis=BUY 56% | tick +0.0 vs posisi LONG → tekanan/loss (gap 26s)
 [2026-12-01 12:48:18] pulse: harga=$0.002238 delta=0.0 chg24j=19.05% ekuitas=$656.18 pnl=-34.38% posisi=LONG vonis=BUY 56% | tick +0.0 vs posisi LONG → tekanan/loss (gap 31s)
+[2026-12-01 12:48:50] pulse: harga=$0.002267 delta=2.9e-05 chg24j=20.16% ekuitas=$663.21 pnl=-33.68% posisi=LONG vonis=BUY 44% | tick +2.9e-05 vs posisi LONG → untung-terukur (gap 31s)
