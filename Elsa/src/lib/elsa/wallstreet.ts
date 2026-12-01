@@ -77,6 +77,7 @@ export type DompetRingkas = {
   holding: number; pctSupply: number | null;
   avgBuy: number | null; uPnlPct: number | null;
   netTransferTerlihat?: { masuk: number; keluar: number } | null;
+  ring?: string | null; // kunci sikap dari dompet-sikap (join di route)
 };
 
 export type RingRingkas = { kunci: string; nama: string; pctSupply: number; n: number };
@@ -126,6 +127,51 @@ export type Kacamata = {
 
 export type NarasiBaris = { jualan: string; jawaban: string; dasar: 'BUKTI' | 'ASUMSI' };
 
+// ---- senjata wallstreet-v2 (hukum 32) ----
+export type PilarKomponen = { label: string; nilai: string; dasar: DasarJ; bobotPct: number; skor: number };
+export type Pilar = {
+  nomor: number; kunci: string; nama: string;
+  skor: number; label: string; vonis: string;
+  komponen: PilarKomponen[];
+};
+export type MesinTahap = {
+  nomor: number; kunci: string; nama: string;
+  status: 'SUDAH' | 'SEDANG' | 'MENUNGGU'; tanggal: string;
+  bukti: { label: string; nilai: string; dasar: DasarJ }[];
+};
+export type AliranBaris = {
+  kunci: string; nama: string; sisi: 'PINTAR' | 'RUMAH' | 'CEPAT' | 'GELAP';
+  pctSupply: number; n: number;
+  masukToken: number; keluarToken: number; netoToken: number; netoUsd: number | null;
+  dasar: DasarJ;
+};
+export type TimelineBaris = {
+  t: string | null; jenis: string; judul: string; sumber: string;
+  harga: number | null; gerakPct: number | null; lagHari: number | null;
+  arahLag: 'HARGA_DAHULU' | 'NARASI_DAHULU' | 'BARENG' | 'TANPA_DATA';
+  dasar: DasarJ; catatan: string;
+};
+export type SkorSenjata = {
+  skor: number; label: string; vonis: string;
+  komponen: PilarKomponen[];
+};
+export type UnlockInfo = {
+  terdekat: JadwalBuka | null; hariLagi: number | null;
+  jadwal: JadwalBuka[]; sum12Bulan: number; pctSum12Bulan: number;
+  sirkulasiPct: number | null; alokasi: AlokasiJ[]; sumber: string;
+  teks: string;
+};
+export type Bendera = {
+  kunci: string; nama: string; level: 'MERAH' | 'KUNING' | 'HIJAU';
+  teks: string; dasar: DasarJ;
+};
+export type AliranModalJ = {
+  baris: AliranBaris[];
+  netoPintarToken: number; netoCepatToken: number;
+  derivatif: DerivatifJ | null;
+  teks: string;
+};
+
 export type WallstreetData = {
   at: string; hargaKini: number | null; hargaSumber: string;
   volume24j: number | null; supplyToken: number;
@@ -144,6 +190,16 @@ export type WallstreetData = {
   asimetri: { kunci: string; nama: string; buktiElsa: string; dasar: 'BUKTI' | 'ASUMSI' }[];
   skorTeater: number; labelTeater: string;
   vonis: { teks: string; puzzle: string[] };
+  // ---- v2 (hukum 32): tujuh pilar + mesin pemburu + senjata ----
+  pilar: Pilar[];
+  mesin: MesinTahap[];
+  aliranModal: AliranModalJ;
+  timelineNarasi: TimelineBaris[];
+  unlock: UnlockInfo;
+  exitLiq: SkorSenjata;
+  asimSkor: SkorSenjata;
+  bendera: Bendera[];
+  biayaSmartTerbobot: { nilai: number; premiumPct: number | null } | null;
 };
 
 export type MasukanWallstreet = {
@@ -153,6 +209,9 @@ export type MasukanWallstreet = {
   hargaKini: number | null; hargaSumber: string;
   volume24j: number | null; supplyToken: number;
   tape: PrintTape[]; dinding: LevelDinding[];
+  // v2: narasi tergali + derivatif perp (opsional — organ jalan tanpa keduanya, jujur label TANPA_DATA)
+  narasiJadwal?: NarasiJadwal | null;
+  derivatif?: DerivatifJ | null;
 };
 
 // ---- ambang detektor kejutan (kalibrasi 30-11-2026 vs 7.386 candle jam-an) ----
