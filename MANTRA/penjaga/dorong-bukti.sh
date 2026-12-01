@@ -3,7 +3,7 @@
 # PENJAGA BUKTI — mendorong bukti hidup ke repo (kemandirian):
 # laman-status/index.html di gh-pages membaca cron-otak.json dkk
 # dari raw.githubusercontent — data segar = bukti hidup segar.
-# Dipanggil watchdog tiap 3 patroli (±15 menit). Konflik rebase
+# Dipanggil watchdog tiap 2 patroli (±10 menit). Konflik rebase
 # dijawab otomatis (versi local menang untuk db bukti).
 # ============================================================
 set -u
@@ -17,6 +17,11 @@ rsync -a --delete --exclude node_modules --exclude .next --exclude .git \
 # 28-11-2026: "yang setiap 5 menit nampak jelas bukti nyata bukan sekadar
 # ucapan") — log penjaga lain tetap dikecualikan agar repo ramping.
 rsync -a /home/z/my-project/gayonamiko/MANTRA/penjaga/detak-bukti.log "$KLON/MANTRA/penjaga/detak-bukti.log" 2>/dev/null || true
+# JEJAK PERBURUAN: pulse pasar 30-detikan + siklus kerja mandiri ikut ke gudang
+# (perintah pemilik 30-11: "Gue tidak melihat satupun jejak bahwa ia hidup di
+# sini") — jejak perburuan wajib terlihat di repo, bukan tersembunyi di sandbox.
+rsync -a /home/z/my-project/.zscripts/market-pulse.log "$KLON/MANTRA/penjaga/market-pulse.log" 2>/dev/null || true
+rsync -a /home/z/my-project/.zscripts/dev-siklus.log "$KLON/MANTRA/penjaga/dev-siklus.log" 2>/dev/null || true
 cd "$KLON" || exit 0
 git config core.fileMode false
 # status hidup di README diperbarui sebelum didorong (halaman depan lapak)
