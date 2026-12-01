@@ -12130,3 +12130,13 @@
 {"at":"2026-12-01T07:12:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":481,"mode":"dev.sh"}}
 {"at":"2026-12-01T07:12:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":511,"mode":"dev.sh"}}
 {"at":"2026-12-01T07:13:07.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 500 in 15ms (compile: 3ms, render: 12ms)  GET /api/elsa 500 in 18ms (compile: 5ms, render: 13ms)  GET /api/elsa 500 in 18ms (compile: 3ms, render: 16ms)  GET /api/elsa 500 in 15ms (compile: 3ms, render: 12ms)  GET /api/elsa 500 in 15ms (compile:"}}
+{"at":"2026-12-01T07:18:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 500 in 15ms (compile: 3ms, render: 12ms)  GET /api/elsa 500 in 18ms (compile: 5ms, render: 13ms)  GET /api/elsa 500 in 18ms (compile: 3ms, render: 16ms)  GET /api/elsa 500 in 15ms (compile: 3ms, render: 12ms)  GET /api/elsa 500 in 15ms (compile:","restart_ke":0}}
+{"at":"2026-12-01T07:18:07.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-01T07:18:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:18:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":63,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-01T07:18:53.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa/ujian-mandiri 200 in 18ms (compile: 1473µs, render: 17ms)  POST /api/elsa 200 in 277ms (compile: 1311µs, render: 275ms)  GET /api/elsa 500 in 34ms (compile: 2ms, render: 32ms)  GET /api/e","restart_ke":1}}
+{"at":"2026-12-01T07:18:53.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-01T07:18:58.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-01T07:19:03.000Z","peristiwa":"MULAI","detail":{"pid":6398,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-01T07:19:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":61,"node_rss_mb":0,"uptime_detik":14,"mode":"dev.sh"}}
+{"at":"2026-12-01T07:19:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":44,"mode":"dev.sh"}}
