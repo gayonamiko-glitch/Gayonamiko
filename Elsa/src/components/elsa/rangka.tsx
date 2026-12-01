@@ -47,6 +47,11 @@ export function RangkaLaman() {
         <div className="flex items-center gap-2 pt-1 text-[11px] text-neutral-500">
           <span className="h-3 w-3 animate-spin rounded-full border border-white/20 border-t-neutral-300" />
           <span>memuat halaman…</span>
+          {/* automata-v1 (hukum 35): bila sinyal terlalu lemot untuk menyelesaikan
+              pemuatan, pemilik tetap punya pintu informasi — tanpa satu pun kata rahasia */}
+          <a href="/bertahan" className="ml-2 font-bold text-cyan-300/80 underline hover:text-cyan-200">
+            sinyal lemot? buka pintu bertahan
+          </a>
         </div>
       </div>
     </div>

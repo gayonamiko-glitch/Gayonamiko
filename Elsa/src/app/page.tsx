@@ -35,6 +35,7 @@ import type { DompetData } from '@/lib/elsa/dompet';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/elsa/panels';
+import PanelAutomata from '@/components/elsa/automata-panel'; // automata-v1 (hukum 35) — mesin penolak kematian pola deprecation
 
 type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot: number; cara: string };
 type RekamNaluriUI = { at: string; hari: string; zaman: number; insting: 'JUJUR' | 'BOHONG' | 'BERBALIK'; tekananBohong: number; tekananBerbalik: number; arahVonis: string; arahGerakHarga: string; harga: number; atrPct: number; cara: string; status: string; dijawabAt?: string; bukti?: string };
@@ -191,6 +192,7 @@ const TABS = [
   { id: 'arena', label: 'Arena Hari Ini' },
   { id: 'wiki', label: 'Wiki' },
   { id: 'wasiat', label: 'WASIAT' },
+  { id: 'automata', label: 'AUTOMATA REPAIR' },
   { id: 'dompet', label: 'Dompet $1000' },
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
@@ -912,6 +914,7 @@ function AplikasiUtama() {
 
               {/* ============ TAB: ARENA HARI INI ============ */}
               {tab === 'wiki' && <PanelWiki />}
+              {tab === 'automata' && <PanelAutomata />}
               {tab === 'arena' && meta && p && (
                 <div className="space-y-4">
                   {/* V9 JIWA ARENA — medan perang hidup: detak amigdala, dana yang bisa

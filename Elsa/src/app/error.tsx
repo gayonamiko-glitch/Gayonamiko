@@ -17,6 +17,11 @@ export default function Galat({ reset }: { error: Error & { digest?: string }; r
         >
           COBA LAGI
         </button>
+        {/* automata-v1 (hukum 35): pintu bertahan — informasi penting mengalir
+            tanpa JavaScript bila laman penuh tersandung */}
+        <a href="/bertahan" className="mt-3 block text-[11px] font-bold text-cyan-300 underline hover:text-cyan-200">
+          PINTU BERTAHAN — status hidup tanpa JavaScript → /bertahan
+        </a>
       </div>
     </div>
   );

@@ -20,6 +20,11 @@ export default function GalatGlobal({ reset }: { error: Error & { digest?: strin
             >
               COBA LAGI
             </button>
+            {/* automata-v1 (hukum 35): pintu bertahan terdalam — link <a> asli
+                yang bekerja meski React penuh gagal hidup */}
+            <a href="/bertahan" style={{ display: 'block', marginTop: 14, fontSize: 11, fontWeight: 700, color: '#67e8f9' }}>
+              PINTU BERTAHAN — status hidup tanpa JavaScript → /bertahan
+            </a>
           </div>
         </div>
       </body>
