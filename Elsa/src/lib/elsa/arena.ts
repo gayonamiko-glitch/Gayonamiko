@@ -1610,7 +1610,8 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   const payload = {
     meta: {
       nama: 'MICAPROFITA · ARENA ELSA',
-      gen: GEN, otak: OTAK_VERSI, hari, sumber: 'data hidup Bybit v5 spot (ELSAUSDT)',
+      gen: GEN, otak: OTAK_VERSI, hari,
+      sumber: 'data hidup Bybit v5 spot (ELSAUSDT) · LAPISAN PASAR CADANGAN aktif otomatis bila Bybit menolak — venue segar Bitget/BingX/MEXC/Gate/Toobit, tidak ada data basi dikarang segar',
       harga: cs[cs.length - 1].c, perubahan24j: t24?.perubahan24jPct ?? null,
       selisihTutupMs: (() => { const next = new Date(dayOf(cs[cs.length - 1].t) + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1); return next.getTime() - Date.now(); })(),
       rezim, rezimKet: rezim.ket, candle: cs.length, adaptasi: toko.genome.v2,

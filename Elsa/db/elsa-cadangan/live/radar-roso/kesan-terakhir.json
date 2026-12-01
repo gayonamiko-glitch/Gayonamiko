@@ -1,19 +1,19 @@
 {
- "at": "2026-12-01T18:40:07.336Z",
+ "at": "2026-12-01T18:42:14.044Z",
  "payload": {
-  "at": "2026-12-01T18:40:07.336Z",
+  "at": "2026-12-01T18:42:14.044Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
-  "hargaKini": 0.10337,
-  "agenda": 66.8113350583894,
+  "hargaKini": 0.10339,
+  "agenda": 66.84791100830275,
   "arah": {
-   "skor": 8.736109089195914,
+   "skor": 8.82776787949922,
    "arah": "SEIMBANG",
    "kecenderungan": "seimbang, condong naik tipis",
    "keyakinan": 59,
    "keyakinanLevel": "TERUKUR",
-   "dorong": 49.5570723883157,
-   "seret": 40.82096329911979,
+   "dorong": 49.64851226309906,
+   "seret": 40.82074438359984,
    "sub": [
     {
      "kunci": "FUEL_AHEAD",
@@ -47,9 +47,9 @@
      "nama": "Umpan terpasang (katup funding + skew short)",
      "sisi": "DORONG",
      "bobot": 0.25,
-     "nilai": 0.3391558606661581,
+     "nilai": 0.34281345565749244,
      "dasar": "BUKTI",
-     "bukti": "LSR akun ritel: beli 48.7% vs jual 51.3% — selisih 2.5 poin (kerumunan dipancing short = munisi likuidasi) · funding NEGATIF — short membayar long: bait sedang dipasang"
+     "bukti": "LSR akun ritel: beli 48.6% vs jual 51.4% — selisih 2.8 poin (kerumunan dipancing short = munisi likuidasi) · funding NEGATIF — short membayar long: bait sedang dipasang"
     },
     {
      "kunci": "FUEL_BELOW",
@@ -76,14 +76,14 @@
      "bobot": 0.25,
      "nilai": 0,
      "dasar": "BUKTI",
-     "bukti": "ritel 48.7% long — kerumunan long normal · funding -0.0351% negatif — long sudah diserang"
+     "bukti": "ritel 48.6% long — kerumunan long normal · funding -0.0351% negatif — long sudah diserang"
     },
     {
      "kunci": "TEKANAN_JUAL",
      "nama": "Tekanan jual 24 jam (arah volume candle)",
      "sisi": "SERET",
      "bobot": 0.15,
-     "nilai": 60.919468071390085,
+     "nilai": 60.91800863459043,
      "dasar": "BUKTI",
      "bukti": "volume 24j terakhir 61% di candle turun — tekanan jual nyata (BUKTI candle)"
     }
@@ -198,11 +198,11 @@
    {
     "kunci": "FRV",
     "nama": "Katup Funding (kerumunan dipancing short)",
-    "nilai": 33.91558606661581,
+    "nilai": 34.28134556574924,
     "bobot": 0.1,
     "dasar": "BUKTI",
     "bukti": [
-     "LSR akun ritel: beli 48.7% vs jual 51.3% — selisih 2.5 poin (kerumunan dipancing short = munisi likuidasi)",
+     "LSR akun ritel: beli 48.6% vs jual 51.4% — selisih 2.8 poin (kerumunan dipancing short = munisi likuidasi)",
      "funding NEGATIF — short membayar long: bait sedang dipasang"
     ],
     "buas": "Bait paling murah adalah opini orang lain — funding negatif berarti pasukan korban sudah naik ke atas panggung."
@@ -214,10 +214,10 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1090ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 91ms — harga gelap rantai Base $0.1030 · likuiditas DEX $702rb · vol 24j $3.74jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 168ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
-     "[TERANG] venue derivatif (funding/OI/LSR): HIDUP 0ms — LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, LSR akun NYATA Gate (213L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka) — whisper leverage venue"
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 1151ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 42ms — harga gelap rantai Base $0.1030 · likuiditas DEX $701rb · vol 24j $3.74jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 92ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] venue derivatif (funding/OI/LSR): HIDUP 0ms — LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, OI Bitget (unit koin ELSA), LSR akun NYATA Gate (212L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka) — whisper leverage venue"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
    }
@@ -453,43 +453,43 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 1090,
+    "ms": 1151,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-01T18:40:06.245Z"
+    "at": "2026-12-01T18:42:12.893Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 91,
-    "hasil": "harga gelap rantai Base $0.1030 · likuiditas DEX $702rb · vol 24j $3.74jt · 17 pool — di bawah permukaan venue",
+    "ms": 42,
+    "hasil": "harga gelap rantai Base $0.1030 · likuiditas DEX $701rb · vol 24j $3.74jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-01T18:40:06.247Z"
+    "at": "2026-12-01T18:42:12.895Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 168,
+    "ms": 92,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-01T18:40:06.248Z"
+    "at": "2026-12-01T18:42:12.896Z"
    },
    {
     "nama": "venue derivatif (funding/OI/LSR)",
     "jenis": "TERANG",
     "status": "HIDUP",
     "ms": 0,
-    "hasil": "LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, LSR akun NYATA Gate (213L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka) — whisper leverage venue",
+    "hasil": "LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, OI Bitget (unit koin ELSA), LSR akun NYATA Gate (212L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka) — whisper leverage venue",
     "rarity": 1,
-    "at": "2026-12-01T18:40:06.242Z"
+    "at": "2026-12-01T18:42:12.886Z"
    }
   ],
   "sumberSkor": 48,
   "nadi": {
    "candles": "7570 candle 1j (±30 hari)",
-   "derivatif": "LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, LSR akun NYATA Gate (213L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka)",
+   "derivatif": "LAPISAN PASAR CADANGAN (Bybit ditolak): funding BingX 32 titik, OI Bitget (unit koin ELSA), LSR akun NYATA Gate (212L/224S) — BUKTI venue hidup, unit dilabel; sejarah 7d Bybit diakui tak ada (terbuka)",
    "dompet": "db/elsa/dompet-hold.json · 100 dompet tergalu on-chain (supply 1000jt)"
   },
   "vonis": "RADAR ROSO — AGENDA 67/100 · BAHAN BAKAR SIAP — tunggu pemicu. Komponen: bahan bakar 56 · ditelan-tapi-menang 100 · dompet serok 100 · absorpsi 14 · katup funding 34 · sumber langka 48. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. Likuidasi direncanakan. Short yang dilihat orang sebagai \"posisi menang\" adalah kayu bakar yang sudah disusun. Tinggal korek."
