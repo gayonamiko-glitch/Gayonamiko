@@ -16,6 +16,8 @@
 // ============================================================
 import fs from 'fs';
 import { getArenaPayload } from './arena';
+import { buildTempur, type Tempur } from './tempur';
+export type { Tempur };
 
 const KOIN = 'MANTRAUSDT';
 const FILE_ORGAN = '/home/z/my-project/db/mantra/riwayat_harian.json';
@@ -63,6 +65,7 @@ export type WallStreetData = {
   peringatan: Peringatan[];
   perisai: Perisai;
   rencana: Rencana;
+  tempur: Tempur;
   flow: string[];
   timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
@@ -668,6 +671,9 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   if (!besok.length) besok.push('besok: ikuti neuron & fasa kini — tanpa level hidup, tinggal di sisi selamat');
   const rencana: Rencana = { arah: arahR, beli, target, statistik, ukuranBiaya, protokol: protokolR, besok, ket: `semua level = pivot empiris ${cs.length} candle + magnet likuidasi organ; semua probabilitas = sejarah koin ini sendiri (n dilaporkan apa adanya) — bukan peta parabolik praduga` };
 
+  // ===== RENCANA TEMPUR HARIAN — tangga operasi + peluang backtest (template Buyoka, angka nyata) =====
+  const tempur = buildTempur({ spotE, pivB, pivAdekat, rendah30, vwap30, nVonis: n.vonis, nKeyakinan: n.keyakinan, umurTercepat, organError, basisPct, cs });
+
 
   const bandar: BandarRegister = {
     cetakan: cetakanRaw.slice(-8).reverse().map((c) => ({ waktu: c.waktu ?? new Date(c.t).toISOString().slice(0, 16).replace('T', ' '), venue: c.venue, sisi: c.sisi, usd: c.usd, harga: c.harga, niat: c.niat ?? '—', dasarNiat: c.dasarNiat ?? '' })),
@@ -718,11 +724,12 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   catatanJujur.push('DENYUT LANGSUNG: tape spot Bybit + funding/OI Gate dibaca LANGSUNG saat bedah (umur detik, bukan cache) — sumber: ' + (dy.sumber.join(', ') || 'venue gagal diakses, fallback ke organ'));
   catatanJujur.push('tape perp Gate membutuhkan kredensial (INVALID_CREDENTIALS pada endpoint publik /trades) — TIDAK dibeli, ditandai jujur; tape kerumunan sementara dari spot Bybit');
   catatanJujur.push('LUMBUNG JEJAK: tiap bedah mengarsip satu titik (harga/funding/OI/akunRasio/netSpot/pressure/vonis) — timeline & neuron makin dalam seiring arsip tumbuh');
+  catatanJujur.push(`RENCANA TEMPUR: tangga harga dijangkar rezim kini (klaster harian + pita ritme-7 hari); ritme zigzag & peluang sentuh di-backtest dari arsip 1j organ (${tempur.ritme.era}) — EV = pRebound×floor + pTarget×sisa, PERKIRAAN TERUKUR bukan janji`);
 
   const data: WallStreetData = {
     koin: KOIN, dihitungAt: new Date().toISOString(), hargaKini: spotE || 0,
     frame, aktor: { smart: { label: 'SMART MONEY (yang punya posisi dulu & data lebih dalam)', bukti: smartBukti.length ? smartBukti : ['tidak terbaca di jendela ini'] }, dumb: { label: 'DUMB MONEY (kerumunan yang datang belakangan)', bukti: dumbBukti.length ? dumbBukti : ['tidak terbaca di jendela ini'] } },
-    skema, neuron, bandar, kebusukan, pilar, fasa, peringatan, perisai, rencana, flow, timeline,
+    skema, neuron, bandar, kebusukan, pilar, fasa, peringatan, perisai, rencana, tempur, flow, timeline,
     narasi: { terbacaLangsung: false, catatanMentalist: [
       `funding ${fundSek === null ? '—' : `${(fundSek * 100).toFixed(4)}%`} = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan`,
       `rasio akun long ${akunRasio ?? rasioLong ?? '—'} = hasil akhir promosi: berapa banyak yang percaya`,

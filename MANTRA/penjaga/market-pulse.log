@@ -1004,3 +1004,4 @@
 [2026-12-01 13:49:01] pulse: harga=$0.002177 delta=0.0 chg24j=16.04% ekuitas=$637.88 pnl=-36.21% posisi=SHORT vonis=SELL 42% | tick +0.0 vs posisi SHORT → tekanan/loss (gap 31s)
 [2026-12-01 13:49:41] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan
 [2026-12-01 16:06:13] pulse: harga=$0.002145 delta=-3.2e-05 chg24j=9.610000000000001% ekuitas=$641.2 pnl=-35.88% posisi=SHORT vonis=SELL 51% | tick -3.2e-05 vs posisi SHORT → untung-terukur (gap 8232s)
+[2026-12-01 23:16:39] pulse: server tak terjangkau (HTTP Error 500: Internal Server Error) — watchdog yang membangunkan

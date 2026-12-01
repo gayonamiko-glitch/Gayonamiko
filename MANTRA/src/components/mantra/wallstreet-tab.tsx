@@ -21,6 +21,24 @@ type Fasa = { kini: string; tahap: { nama: string; status: string; ket: string }
 type Peringatan = { flag: string; level: string; ket: string };
 type Perisai = { vonis: string; protokol: string[]; ket: string };
 type Rencana = { arah: string; beli: string[]; target: string[]; statistik: string[]; ukuranBiaya: string[]; protokol: string[]; besok: string[]; ket: string };
+type Tangga = { level: string; harga: number; alokasi: number; jarak: number; sumber: string };
+type Tempur = {
+  aksi: string; keyakinan: number; organUmurMnt: number | null; organButa: boolean;
+  perintah: string;
+  zonaMasuk: [number, number] | null; zonaTarget: [number, number] | null;
+  ritme: { naik: number | null; turun: number | null; zigzagThr: number; era: string; medianRange: number | null; meanRange: number | null; kiniRange: number | null; kiniTurun: number | null };
+  pSentuh: number | null; sentuhFakta: string | null;
+  pNaik2: number | null; medianRebound: number | null; pSampaiTarget: number | null; jamSampai: number | null;
+  pSentuhNaik: number | null; sentuhNaikFakta: string | null;
+  beli: Tangga[]; jual: Tangga[];
+  masukRata: number | null; raupBruto: number | null; biaya: number | null; raupNet: number | null;
+  floorRebound: number | null; ev: number | null;
+  stop: number | null; stopPct: number | null;
+  targetAtas: number | null; targetBawah: number | null;
+  vwap30: number | null; pitaBawah: number | null; pitaAtas: number | null;
+  skenario: { jika: string; aksi: string; dasar: string }[];
+  catatan: string[]; nHariJam: number | null; umurJamHari: number | null;
+};
 type TimelineNarasi = { waktu: string; jenis: string; ket: string };
 type WallStreet = {
   koin: string; dihitungAt: string; hargaKini: number;
@@ -35,6 +53,7 @@ type WallStreet = {
   peringatan: Peringatan[];
   perisai: Perisai;
   rencana: Rencana;
+  tempur: Tempur;
   flow: string[];
   timeline: TimelineNarasi[];
   narasi: { terbacaLangsung: boolean; catatanMentalist: string[] };
@@ -102,6 +121,93 @@ export default function TabWallstreet() {
         </div>
         <ul className="mt-2 space-y-0.5 text-xs text-neutral-300">{d.perisai.protokol.map((p, i) => <li key={i}>🛡 {p}</li>)}</ul>
         <div className="mt-1 text-[10px] text-neutral-500">{d.perisai.ket}</div>
+      </div>
+
+      {/* RENCANA TEMPUR HARIAN — tangga operasi + peluang backtest (Buyoka) */}
+      <div className="rounded-lg border border-sky-500/40 bg-gradient-to-br from-sky-500/[0.07] to-transparent p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="text-xs font-bold uppercase tracking-wider text-sky-300">Rencana Tempur Harian — ikut masuk ambil untung, bukan tembakan</div>
+          <div className="text-[10px] text-neutral-400">keyakinan {d.tempur.keyakinan}% · organ {d.tempur.organUmurMnt === null ? '—' : d.tempur.organUmurMnt + ' mnt'}{d.tempur.organButa ? ' · organ buta (venue mengamuk)' : ''}</div>
+        </div>
+        <div className="mt-1 text-sm font-black text-sky-200">{d.tempur.aksi}</div>
+        <p className="mt-1 text-xs leading-relaxed text-neutral-300">{d.tempur.perintah}</p>
+        <div className="mt-2 grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <div className="rounded-md border border-emerald-500/30 bg-emerald-500/[0.05] p-2">
+            <div className="text-[10px] uppercase tracking-wider text-emerald-300">Zona masuk (beli)</div>
+            <div className="text-sm font-bold text-emerald-200">${fmtH(d.tempur.zonaMasuk[0])}–${fmtH(d.tempur.zonaMasuk[1])}</div>
+            <div className="text-[10px] text-neutral-500">klaster dukung × pita ritme (FAKTA HISTORIS)</div>
+          </div>
+          <div className="rounded-md border border-red-500/30 bg-red-500/[0.05] p-2">
+            <div className="text-[10px] uppercase tracking-wider text-red-300">Zona ambil untung</div>
+            <div className="text-sm font-bold text-red-200">${fmtH(d.tempur.zonaTarget[0])}–${fmtH(d.tempur.zonaTarget[1])}</div>
+            <div className="text-[10px] text-neutral-500">klaster tahan × target ritme (FAKTA HISTORIS)</div>
+          </div>
+          <div className="rounded-md border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] uppercase tracking-wider text-neutral-400">Di zona → naik ≥2%</div>
+            <div className="text-sm font-bold text-neutral-200">{d.tempur.pNaik2 ?? '—'}% · median {d.tempur.medianRebound ?? '—'}%</div>
+            <div className="text-[10px] text-neutral-500">sampai target {d.tempur.pSampaiTarget ?? '—'}% ({d.tempur.jamSampai === null ? '≤' : 'median ' + d.tempur.jamSampai} jam)</div>
+          </div>
+          <div className="rounded-md border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] uppercase tracking-wider text-neutral-400">Ritme ditampakan</div>
+            <div className="text-sm font-bold text-neutral-200">{d.tempur.ritme.naik ?? '—'}× naik / {d.tempur.ritme.turun ?? '—'}× turun</div>
+            <div className="text-[10px] text-neutral-500">zigzag ≥{d.tempur.ritme.zigzagThr}% per hari · {d.tempur.ritme.era}</div>
+          </div>
+        </div>
+        <div className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Tangga beli — harga FAKTA klaster dukung / pita ritme</div>
+            <table className="mt-1 w-full text-xs">
+              <thead><tr className="text-neutral-500"><th className="text-left font-normal">Level</th><th className="text-left font-normal">Harga</th><th className="text-left font-normal">Alokasi</th><th className="text-left font-normal">Jarak</th><th className="text-left font-normal">Dasar</th></tr></thead>
+              <tbody>{d.tempur.beli.map((b) => (
+                <tr key={b.level} className="border-t border-white/5">
+                  <td className="py-0.5 text-emerald-300">{b.level}</td>
+                  <td className="text-neutral-200">${fmtH(b.harga)}</td>
+                  <td className="text-neutral-300">{b.alokasi}% modal</td>
+                  <td className={b.jarak <= 0 ? 'text-emerald-300' : 'text-neutral-400'}>{b.jarak}%</td>
+                  <td className="text-[10px] text-neutral-500">{b.sumber}</td>
+                </tr>))}</tbody>
+            </table>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-red-300">Tangga jual — harga FAKTA klaster tahan / target ritme</div>
+            <table className="mt-1 w-full text-xs">
+              <thead><tr className="text-neutral-500"><th className="text-left font-normal">Level</th><th className="text-left font-normal">Harga</th><th className="text-left font-normal">Alokasi</th><th className="text-left font-normal">Raup net</th><th className="text-left font-normal">Dasar</th></tr></thead>
+              <tbody>{d.tempur.jual.map((b) => (
+                <tr key={b.level} className="border-t border-white/5">
+                  <td className="py-0.5 text-red-300">{b.level}</td>
+                  <td className="text-neutral-200">${fmtH(b.harga)}</td>
+                  <td className="text-neutral-300">{b.alokasi}% posisi</td>
+                  <td className="text-amber-300">+{Math.round(((b.harga / (d.tempur.masukRata ?? 1)) - 1) * 1000) / 10 - d.tempur.biaya}%</td>
+                  <td className="text-[10px] text-neutral-500">{b.sumber}</td>
+                </tr>))}</tbody>
+            </table>
+          </div>
+        </div>
+        <div className="mt-2 rounded-md border border-amber-500/30 bg-amber-500/[0.05] p-3">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">Mesin untung — dipotong biaya negative-sum, bukan angka impian</div>
+          <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-neutral-300 lg:grid-cols-3">
+            <div>raup/siklus: <b className="text-amber-200">+{d.tempur.raupNet}% net</b> (bruto +{d.tempur.raupBruto}% − biaya {d.tempur.biaya}%)</div>
+            <div>floor rebound: <b className="text-amber-200">+{d.tempur.floorRebound}%</b></div>
+            <div>EV/sentuhan: <b className="text-amber-200">+{d.tempur.ev ?? '—'}%</b> — PERKIRAAN TERUKUR (pRebound×floor + pTarget×sisa)</div>
+            <div>harga masuk rata: <b>${fmtH(d.tempur.masukRata ?? 0)}</b> (50/30/20%) — semua untung dihitung dari sini</div>
+            <div>stop mental: <b className="text-red-300">${fmtH(d.tempur.stop ?? 0)}</b> ({d.tempur.stopPct}% dari masuk rata) — BELI 3 batal bila dukung pecah</div>
+            <div>peluang sentuh: masuk {d.tempur.pSentuh ?? '—'}% · target {d.tempur.pSentuhNaik ?? '—'}% ({d.tempur.sentuhFakta})</div>
+          </div>
+        </div>
+        <div className="mt-2 rounded-md border border-white/10 bg-white/[0.02] p-3">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">Skenario hari ini — jika → aksi</div>
+          <ul className="mt-1 space-y-1 text-xs">{d.tempur.skenario.map((s, i) => (
+            <li key={i}><b className="text-sky-300">JIKA</b> {s.jika} → <b className="text-amber-200">{s.aksi}</b> <span className="text-[10px] text-neutral-500">({s.dasar})</span></li>))}</ul>
+        </div>
+        <div className="mt-2 grid grid-cols-1 gap-2 text-xs text-neutral-300 lg:grid-cols-2">
+          <div className="rounded-md border border-white/10 bg-black/30 p-2">
+            <b className="text-neutral-200">Target harian (empiris 7 hari kini):</b> atas ${fmtH(d.tempur.targetAtas)} · lantai ${fmtH(d.tempur.targetBawah)} — median range kini {d.tempur.ritme.kiniRange === null ? '—' : d.tempur.ritme.kiniRange.toFixed(1) + '%'} · tarikan turun rata {d.tempur.ritme.kiniTurun === null ? '—' : d.tempur.ritme.kiniTurun.toFixed(1) + '%'}
+          </div>
+          <div className="rounded-md border border-white/10 bg-black/30 p-2">
+            <b className="text-neutral-200">Harga pantas (jangkar):</b> VWAP-30 ${fmtH(d.tempur.vwap30 ?? 0)} · pita ${fmtH(d.tempur.pitaBawah ?? 0)}–${fmtH(d.tempur.pitaAtas ?? 0)} — beli di bawah pita = lebih murah dari biaya rata pasar
+          </div>
+        </div>
+        {d.tempur.catatan.map((c, i) => <div key={i} className="mt-1 text-[10px] text-neutral-500">{c}</div>)}
       </div>
 
       {/* PETA SERANGAN — rencana operasi empiris */}
