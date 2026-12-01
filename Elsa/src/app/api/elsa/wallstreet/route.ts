@@ -63,6 +63,21 @@ async function berTTL<T>(kunci: string, ttlMs: number, fn: () => Promise<T>): Pr
   return val;
 }
 
+// cadangan DISK — cache in-memori mati saat restart/hot-reload; sensor anti-mati
+// harus punya ingatan tahan-banting di db/elsa/wallstreet/cache-*.json
+const DIR_CACHE = '/home/z/my-project/db/elsa/wallstreet';
+function cadanganDisk(kunci: string): { at: number; val: unknown } | null {
+  try {
+    return JSON.parse(fs.readFileSync(`${DIR_CACHE}/cache-${kunci}.json`, 'utf8')) as { at: number; val: unknown };
+  } catch { return null; }
+}
+function simpanDisk(kunci: string, val: unknown) {
+  try {
+    fs.mkdirSync(DIR_CACHE, { recursive: true });
+    fs.writeFileSync(`${DIR_CACHE}/cache-${kunci}.json`, JSON.stringify({ at: Date.now(), val }));
+  } catch { /* disk penuh — hidup tanpa cadangan, jujur */ }
+}
+
 const medianAngka = (xs: number[]): number | null => {
   const s = [...xs].filter((x) => x > 0).sort((a, b) => a - b);
   if (!s.length) return null;
@@ -153,11 +168,13 @@ async function dexPasar(): Promise<{ pools: DexPoolJ[]; cetakan: DexCetakanJ[]; 
   });
 }
 
-// tape GeckoTerminal: gagal = pakai cache terakhir (stale lebih jujur daripada
-// buta), sukses baru menimpa cache — sensor tidak boleh MATI karena 429 sekali
+// tape GeckoTerminal: gagal = pakai cache terakhir (memori, lalu disk —
+// stale lebih jujur daripada buta), sukses baru menimpa — sensor tidak
+// boleh MATI karena 429 sekali atau restart server
 async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
   const kunci = 'gecko-tape';
   const c = cacheTTL.get(kunci);
+  const disk = cadanganDisk(kunci);
   try {
     const r = await fetch(`https://api.geckoterminal.com/api/v2/networks/base/pools/${pool}/trades?trade_volume_in_usd_greater_than=300`, {
       headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (ELSA-wallstreet-sensor)' },
@@ -175,10 +192,14 @@ async function tapeGecko(pool: string): Promise<DexCetakanJ[]> {
         harga: parseFloat(t.attributes.price_usd ?? '0') || 0,
       }))
       .filter((x) => x.t > 0 && x.usd > 0); // cetakan tanpa volume = debu, buang
-    if (cetakan.length) cacheTTL.set(kunci, { at: Date.now(), val: cetakan });
-    return cetakan.length ? cetakan : ((c?.val as DexCetakanJ[]) ?? []);
+    if (cetakan.length) {
+      cacheTTL.set(kunci, { at: Date.now(), val: cetakan });
+      simpanDisk(kunci, cetakan);
+      return cetakan;
+    }
+    return cetakan.length ? cetakan : ((c?.val as DexCetakanJ[]) ?? ((disk?.val as DexCetakanJ[]) ?? []));
   } catch {
-    return (c?.val as DexCetakanJ[]) ?? [];
+    return (c?.val as DexCetakanJ[]) ?? ((disk?.val as DexCetakanJ[]) ?? []);
   }
 }
 
@@ -275,13 +296,28 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
       };
       pukul(dariLogs, 'KELUAR', 1);
       pukul(keLogs, 'MASUK', 2);
-      return {
+      const hasil = {
         kejadian,
         jendelaJam,
         dompetDipantau: terpantau.length,
         sumber: `eth_getLogs rantai Base: ${kejadian.length} kejadian transfer ${terpantau.length} dompet, jendela ${jendelaJam} jam (interval blok terukur ${interval.toFixed(2)}s — BUKTI rantai publicnode)`,
       };
+      simpanDisk('paus-live', hasil);
+      return hasil;
     } catch {
+      // rpc menolak — pakai cadangan disk berumur (dilabeli USANG jujur),
+      // bukan langsung buta; tanpa cadangan = null (JUJUR di sensus)
+      const d = cadanganDisk('paus-live');
+      if (d && d.val && typeof d.val === 'object' && 'kejadian' in (d.val as Record<string, unknown>)) {
+        const v = d.val as { kejadian: { t: number; alamat: string; arah: 'MASUK' | 'KELUAR'; token: number; label: string }[]; jendelaJam: number; dompetDipantau: number };
+        const umurMnt = Math.round((Date.now() - d.at) / 60000);
+        return {
+          kejadian: v.kejadian,
+          jendelaJam: v.jendelaJam,
+          dompetDipantau: v.dompetDipantau,
+          sumber: `CADANGAN DISK umur ${umurMnt} menit (rpc menolak, live gagal) — ${v.kejadian.length} kejadian transfer ${v.dompetDipantau} dompet (USANG jujur, bukan karangan)`,
+        };
+      }
       return { kejadian: null, jendelaJam: 6, dompetDipantau: 0, sumber: null };
     }
   });
