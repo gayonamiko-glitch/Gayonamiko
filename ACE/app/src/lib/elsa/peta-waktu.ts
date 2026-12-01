@@ -66,6 +66,7 @@ export type BarisUjiMundur = {
 export type ZonaJam = {
   jam: number; n: number; moveMean: number; upRate: number;
   penipuanRate: number; giringRate: number;
+  merayapRate: number; // V318 — pergerakan besar lahir di volume kering: merayap tanpa suara
   status: 'TERANG' | 'REDUP' | 'GELAP' | 'PENIPU'; catatan: string;
 };
 
@@ -98,7 +99,7 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
   }
   try {
   const per: Record<number, { n: number; mv: number[]; up: number; tipu: number; giring: number }> = {};
-  for (let h = 0; h < 24; h++) per[h] = { n: 0, mv: [], up: 0, tipu: 0, giring: 0 };
+  for (let h = 0; h < 24; h++) per[h] = { n: 0, mv: [], up: 0, tipu: 0, giring: 0, merayap: 0 };
   let prev: { h: number; l: number } | null = null;
   const vMean = bars.length ? bars.reduce((a, b) => a + b.v, 0) / bars.length : 0;
   for (const b of bars) {
@@ -121,6 +122,7 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
         const share = v > 0 ? tb / v : 0.5;
         if (Math.abs(dPct) >= 0.4 && ((dPct > 0 && share < 0.42) || (dPct < 0 && share > 0.58))) p.giring += 1;
       }
+      if (Math.abs(dPct) >= 0.4 && vMean > 0 && v < vMean * 0.6) p.merayap += 1; // V318 — merayap: besar tapi kering
       prev = { h, l };
     }
     const zonaJam: ZonaJam[] = [];
@@ -131,6 +133,7 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
       const upRate = n ? p.up / n : 0;
       const penipuanRate = n ? p.tipu / n : 0;
       const giringRate = n ? p.giring / n : 0;
+      const merayapRate = n ? p.merayap / n : 0;
       const status: ZonaJam['status'] = n < 8 ? 'GELAP' : penipuanRate >= 0.5 ? 'PENIPU' : (n >= 15 && penipuanRate < 0.35) ? 'TERANG' : 'REDUP';
       const catatan = status === 'GELAP'
         ? `data tipis (n=${n}) — ZONA GELAP: belum terjamah logika; di sini kita paling gampang DIGIRING — ukuran kecil, mata terbuka`
@@ -139,13 +142,15 @@ async function zonaJamHidup(): Promise<{ zonaJam: ZonaJam[]; jendelaTempur: stri
           : status === 'TERANG'
             ? `pola paling terbaca (penipuan ${(penipuanRate * 100).toFixed(0)}%, n=${n}) — jendela tempur utama`
             : `redup (penipuan ${(penipuanRate * 100).toFixed(0)}%, n=${n}) — pola ada tapi tidak stabil`;
-      if (giringRate >= 0.15) zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, status, catatan: `${catatan} · GIRING ${(giringRate * 100).toFixed(0)}%: harga bergerak tanpa kerumunan ikut — digiring` });
-      else zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, status, catatan });
+      const catatanAkhir = merayapRate >= 0.15 ? `${catatan} · MERAYAP ${(merayapRate * 100).toFixed(0)}%: pergerakan besar lahir di volume kering — merayap tanpa suara, jebakan dipasang diam-diam` : catatan;
+      if (giringRate >= 0.15) zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, merayapRate: Math.round(merayapRate * 100) / 100, status, catatan: `${catatanAkhir} · GIRING ${(giringRate * 100).toFixed(0)}%: harga bergerak tanpa kerumunan ikut — digiring` });
+      else zonaJam.push({ jam: h, n, moveMean: Math.round(moveMean * 100) / 100, upRate: Math.round(upRate * 100) / 100, penipuanRate: Math.round(penipuanRate * 100) / 100, giringRate: Math.round(giringRate * 100) / 100, merayapRate: Math.round(merayapRate * 100) / 100, status, catatan: catatanAkhir });
     }
     const terang = zonaJam.filter((z) => z.status === 'TERANG').map((z) => `${z.jam}:00`);
     const penipu = zonaJam.filter((z) => z.status === 'PENIPU').map((z) => `${z.jam}:00`);
     const gelap = zonaJam.filter((z) => z.status === 'GELAP').map((z) => `${z.jam}:00`);
-    const jendelaTempur = `jendela TERANG (${terang.join(', ') || '—'} UTC): pola biasa masih boleh dipakai · jam PENIPU (${penipu.join(', ') || '—'}): logika biasa DILARANG — di sana pasar memancing likuiditas · zona GELAP (${gelap.join(', ') || '—'}): data belum terjamah — masuk hanya dengan ukuran kecil & kesadaran bisa digiring`;
+    const merayapJam = zonaJam.filter((z) => z.merayapRate >= 0.15).map((z) => `${z.jam}:00`);
+    const jendelaTempur = `jendela TERANG (${terang.join(', ') || '—'} UTC): pola biasa masih boleh dipakai · jam PENIPU (${penipu.join(', ') || '—'}): logika biasa DILARANG — di sana pasar memancing likuiditas · zona GELAP (${gelap.join(', ') || '—'}): data belum terjamah — masuk hanya dengan ukuran kecil & kesadaran bisa digiring · jam MERAYAP (${merayapJam.join(', ') || '—'}): pergerakan besar merayap tanpa suara — di sanalah jebakan dipasang jauh sebelumnya`;
     const zonaKet = 'zona jam = statistik jam-of-day dari riwayat 1 jam ACE nyata (Binance perp, ~41 hari, UTC) — GELAP berarti data TIDAK CUKUP atau pola belum terbaca (dinyatakan JUJUR, bukan kosong); PENIPU = jam mancing; GIRING = harga bergerak tanpa taker mengikuti';
     return { zonaJam, jendelaTempur, zonaKet };
   } catch {
@@ -364,6 +369,7 @@ export async function getPetaWaktu(
   vonisKepastian: number,
 ): Promise<PetaWaktuData> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
+  if (!cs || !cs.length) throw new Error('peta: candle harian tak tersedia — jujur dilaporkan'); // V318b pagar
   const harga = cs[cs.length - 1].c;
   const bensin = hitungBensin(modal, sumber, aliran, cs, vonisArah, vonisKepastian);
   const kecepatan = modelKecepatan(cs, modal, bensin.naik.skor, bensin.turun.skor);

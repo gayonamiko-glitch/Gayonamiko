@@ -24,7 +24,14 @@ function fileCachePath(key: string) {
 
 async function klineBybit(category: 'spot' | 'linear', symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
   const url = `https://api.bybit.com/v5/market/kline?category=${category}&symbol=${symbol}&interval=${interval}&limit=${limit}`;
-  const res = await fetch(url, { cache: 'no-store' });
+  // V318b — napas kedua: badai fetch saat restart tak boleh mengembalikan kegagalan sekali jalan
+  let res: Response | null = null;
+  for (let a = 0; a < 2; a++) {
+    try { res = await fetch(url, { cache: 'no-store' }); if (res.ok) break; } catch { res = null; }
+    if (a === 0) await new Promise((r) => setTimeout(r, 700));
+  }
+  if (!res || !res.ok) throw new Error(`bybit gagal 2× ${symbol} ${interval}`);
+  void 0;
   if (!res.ok) throw new Error(`bybit ${res.status} ${symbol} ${interval}`);
   const j = await res.json();
   if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}: ${j.retMsg}`);
