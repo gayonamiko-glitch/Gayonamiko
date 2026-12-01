@@ -28,7 +28,7 @@ import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tin
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
 import { bacaPertumbuhanPayload } from './pertumbuhan';
 import { catatOtonomi, bacaOtonomi } from './otonomi';
-import { getPausData, pausParanoiaData, type PausData } from './paus';
+import { getPausData, pausParanoiaData, pausNeuronData, type PausData } from './paus';
 import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, ignisiNeuronRapor, type IgnisiData } from './ignisi';
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
@@ -1692,7 +1692,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
         cuek = 'guru tak merujuk kiriman persilangan di pemahaman terbaru — NEURON CUEK = kecolongan';
       }
     } catch { /* pemahaman belum lahir */ }
-    try { const psP = pl.paus as Record<string, unknown> | undefined; if (psP) psP.paranoia = pausParanoiaData(); } catch { /* paus belum siap */ }
+    try { const psP = pl.paus as Record<string, unknown> | undefined; const par = pausParanoiaData(); if (psP && par) psP.paranoia = { ...par, neuron: pausNeuronData() } as unknown as typeof par; else if (psP) psP.paranoia = par; } catch { /* paus belum siap */ }
     try { pl.pertumbuhanKualitas = bacaPertumbuhanPayload().neuron?.terkini?.kualitas ?? null; } catch { /* snapshot belum lahir */ }
     try { pl.aliranKeringan = aliranKeringanData(); } catch { /* aliran belum denyut */ }
 

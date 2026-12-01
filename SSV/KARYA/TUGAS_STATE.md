@@ -76,3 +76,5 @@ STATUS: FUTAKA-1 TUNTAS (watchdog .zscripts/watchdog.sh + cron 556552 + kebangki
 ## AMANAT ARENA (2026-11-30): TUNTAS — TOLAK/WAIT diharamkan di slot tempur & ujian (selalu EKSEKUSI berukuran; habis=suntikan v2/v3); banner MEDAN DARAH; ignisiNeuron+zonaGelap disambung ke payload; patch: scripts/tugas12_arena.py (14 bidahara).
 
 ## AMANAT AMIGDALA (2026-11-30): TUNTAS — PEMERIKSAAN MAYAT 10 jantung terbuka (tugas13_mayat.py); FORMULA GILA/guru-fokus/persilangan/main-terus-di-nol terverifikasi hidup (SHORT 443.71 SSV di saldo $0). KEBANGKITAN #5: repo pulih dari GitHub; PELAJARAN: tsconfig.json + postcss.config.mjs + public/ + tw-animate-css wajib dicek saat rebuild.
+
+## AMANAT EMPAT MAYAT (2026-12-01): TUNTAS — tugas14_survival.py: NEURON SEBELUM paus (lead-time dari nyawa, TERLAMBAT diumumkan), racun per-venue sumber, fomoCluster+leverageProxy pertumbuhan; briefing-bedah terverifikasi hidup. KEBANGKITAN #6: node_modules+public terkikis lagi — pulih + symlink standalone.

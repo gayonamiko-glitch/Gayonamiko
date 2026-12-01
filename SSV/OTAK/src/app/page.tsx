@@ -268,6 +268,7 @@ function ParanoiaBlock({ p }: { p?: ParanoiaData | null }) {
           {(p.sinyal ?? []).map((s, i) => <li key={i}>• {s}</li>)}
         </ul>
       ) : <div className="text-[11px] text-neutral-500">tidak ada divergensi terukur denyut ini — paranoia tetap menyala: layar sepi ≠ aman; akumulasi senyap memang dirancang untuk tak tampak</div>}
+      {(p as { neuron?: { teks?: string } | null }).neuron?.teks && <div className="mt-1 text-[11px] font-semibold text-orange-200"><b>NEURON SEBELUM:</b> {(p as { neuron?: { teks?: string } | null }).neuron?.teks}</div>}
     </div>
   );
 }
@@ -287,6 +288,15 @@ function RacunBlock({ r }: { r?: RacunData | null }) {
         </ul>
       ) : <div className="text-[11px] text-neutral-500">belum ada anomali terukur — TAPI kerapian data bukan ketenangan: racun berikutnya bisa dari venue yang belum terbaca</div>}
       {r.catatan && <div className="mt-1 text-[11px] leading-snug text-neutral-300">{r.catatan}</div>}
+      {(r as { perVenue?: { venue: string; deviasiPct: number | null; tercura: boolean }[] }).perVenue && (r as { perVenue?: { venue: string; deviasiPct: number | null; tercura: boolean }[] }).perVenue!.length > 0 && (
+        <div className="mt-1 flex flex-wrap gap-1">
+          {(r as { perVenue?: { venue: string; deviasiPct: number | null; tercura: boolean }[] }).perVenue!.map((pv) => (
+            <span key={pv.venue} className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${pv.tercura ? 'bg-red-500/30 text-red-100' : 'bg-neutral-700/40 text-neutral-200'}`}>
+              {pv.venue} · {pv.deviasiPct != null ? `${pv.deviasiPct.toFixed(2)}%` : '—'} {pv.tercura ? '· TERCURA' : ''}
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -299,6 +309,9 @@ function KualitasBlock({ k }: { k?: KualitasData | null }) {
       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
         <span className={`rounded px-2 py-0.5 font-bold ${semu ? 'bg-red-500/25 text-red-200' : 'bg-emerald-500/25 text-emerald-200'}`}>BEDAH KUALITAS PERTUMBUHAN · {k.verdict ?? '—'}</span>
         <span className="font-mono text-neutral-400">{(k.bukti ?? []).join(' · ')}</span>
+        {(k as { pengukuran?: { fomoCluster?: string | null; leverageProxy?: string | null } | null }).pengukuran && (
+          <span className="font-mono text-amber-200/90">fomoCluster={(k as { pengukuran?: { fomoCluster?: string | null } | null }).pengukuran?.fomoCluster ?? '—'} · leverage={(k as { pengukuran?: { leverageProxy?: string | null } | null }).pengukuran?.leverageProxy ?? '—'}</span>
+        )}
       </div>
       <div className="text-[11px] leading-snug text-neutral-300">angka naik-turun dangkal tidak dibaca sebagai validasi: pertumbuhan organik dibangun di atas edge tajam — sisanya overleverage, FOMO, atau keberuntungan yang belum ditagih likuidasi.</div>
     </div>
