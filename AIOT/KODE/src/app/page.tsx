@@ -8182,6 +8182,59 @@ function TabRadarRoso() {
         )}
       </Kartu>
 
+      {/* ===== tahapan agenda + aksi hari ini (fusi dua otak) ===== */}
+      {(() => {
+        const st = d.strategi;
+        if (!st) return null;
+        return (
+          <Kartu>
+            <JudulKecil>tahapan agenda panen — pipeline FAKE LIQUIDATION AGENDA</JudulKecil>
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+              {st.urutan.map((t) => (
+                <span key={t} className={`rounded border px-2 py-1 font-bold ${t === st.tahap ? 'border-fuchsia-400/60 bg-fuchsia-500/15 text-fuchsia-300' : 'border-white/10 text-neutral-500'}`}>{t}</span>
+              ))}
+            </div>
+            <p className="mt-2 text-[12px] text-neutral-200">tahap kini: <span className="font-black text-fuchsia-300">{st.tahap}</span> <span className="text-[10px] text-neutral-500">({st.jenis})</span></p>
+            {st.bukti.length > 0 && (
+              <ul className="mt-1 space-y-0.5 text-[11px] leading-snug text-neutral-400">
+                {st.bukti.map((b, i) => <li key={i} className="flex items-start gap-1"><span className="text-fuchsia-400">▸</span><span>{b}</span></li>)}
+              </ul>
+            )}
+            <div className="mt-2 rounded-lg border border-amber-400/25 bg-amber-400/5 p-2">
+              <JudulKecil>aksi hari ini — dari radar, bukan motivasi</JudulKecil>
+              <ul className="mt-1 space-y-1 text-[11.5px] leading-snug text-neutral-200">
+                {st.aksiHariIni.map((a, i) => <li key={i} className="flex items-start gap-1.5"><span className="font-mono font-bold text-amber-400">{i + 1}.</span><span>{a}</span></li>)}
+              </ul>
+            </div>
+            <p className="mt-2 text-[11px] text-neutral-400">{st.klasterKet}</p>
+            <div className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span className="text-neutral-400">pendengar likuidasi langsung (WS Binance forceOrder):</span>
+                <span className={`rounded border px-1.5 py-0.5 font-bold ${st.pendengar.keadaan === 'MENDENGAR' ? 'border-emerald-400/40 text-emerald-300' : 'border-rose-500/40 text-rose-300'}`}>{st.pendengar.keadaan}</span>
+                <span className="text-neutral-500">kejadian AIOT terekam: {st.pendengar.kejadianAIOT}</span>
+              </div>
+              {st.kejadianWs.length > 0 ? (
+                <table className="mt-1.5 w-full text-left text-[10px]">
+                  <thead><tr className="text-neutral-500"><th className="py-0.5 pr-2">waktu</th><th className="py-0.5 pr-2">sisi</th><th className="py-0.5 pr-2">harga</th><th className="py-0.5">qty</th></tr></thead>
+                  <tbody className="text-neutral-300">
+                    {st.kejadianWs.slice(0, 8).map((w, i) => (
+                      <tr key={i} className="border-t border-white/5">
+                        <td className="py-0.5 pr-2">{new Date(w.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })}</td>
+                        <td className={`py-0.5 pr-2 font-bold ${w.sisi === 'SELL' ? 'text-sky-300' : 'text-rose-300'}`}>{w.sisi} <span className="font-normal text-neutral-500">{w.sisi === 'SELL' ? '(long likuidasi)' : '(short likuidasi)'}</span></td>
+                        <td className="py-0.5 pr-2">{w.harga}</td>
+                        <td className="py-0.5">{w.qty}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <p className="mt-1 text-[10px] text-neutral-500">belum ada likuidasi AIOT lewat arus paksa sejak pendengar menyala — mendengar pun adalah kerja nyata</p>
+              )}
+            </div>
+          </Kartu>
+        );
+      })()}
+
       {/* ===== kejujuran radar ===== */}
       <Kartu>
         <JudulKecil>kejujuran radar roso — FAKTA vs PERKIRAAN</JudulKecil>

@@ -47,7 +47,7 @@ berlanjut tanpa jeda. Model boleh berganti — sistem tidak pernah mati.
 6. **SATU KOIN** — semua pandangan mengunci ke AIOT/USDT. Tidak ada pencarian
    koin lain di UI.
 
-## PASAL 3 — PETA ORGAN (15 ORGAN + 2 PENJAGA)
+## PASAL 3 — PETA ORGAN (17 ORGAN + 2 PENJAGA)
 
 | Organ | Skrip | Siklus | Bukti hidup |
 | --- | --- | --- | --- |
@@ -64,10 +64,10 @@ berlanjut tanpa jeda. Model boleh berganti — sistem tidak pernah mati.
 | wallstreet-tempur | scripts/wallstreet-tempur.sh | 10 mnt | db/aiot/wallstreet/tempur.json |
 | wallstreet-paus | scripts/wallstreet-paus.sh | 10 mnt | db/aiot/wallstreet/paus.json |
 | wallstreet-kejutan | scripts/wallstreet-kejutan.sh | 10 mnt | db/aiot/wallstreet/kejutan.json |
-| radar-roso | scripts/radar-roso.sh | 5 mnt | db/aiot/radar-roso/radar.json |
-| radar-roso-likuidasi (WS) | scripts/radar-roso-likuidasi.sh | realtime | db/aiot/radar-roso/likuidasi-nadi.json |
 | **automata-repair** | scripts/automata-repair.sh | 5 mnt | db/aiot/automata/bukti.jsonl |
 | **pemanas-rute** | scripts/pemanas-rute.sh | 4 mnt | db/aiot/automata/pemanas.jsonl |
+| **radar-roso** | scripts/radar-roso.sh | 5 mnt | db/aiot/radar-roso/radar.json |
+| **radar-roso-likuidasi (WS)** | scripts/radar-roso-likuidasi.sh | realtime | db/aiot/radar-roso/likuidasi-nadi.json |
 
 Snapshot gabungan terbaru SEMUA organ: `db/aiot/automata/keadaan.json`.
 Status 10 pasal wasiat: API `/api/aiot/wasiat` (sumber: bukti disk, bukan klaim).
