@@ -622,9 +622,13 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   const clip = kedB !== null && kedA !== null ? Math.round(Math.min(kedB, kedA) * 0.5 / 1000) * 1000 : null;
   const fmtP = (x: number) => `${x >= 0 ? '+' : ''}${x.toFixed(1)}%`;
   const arahR = n.vonis === 'MARKUP_SAPU_SHORT' ? `BELI DI SAPU — neuron ${n.keyakinan}% menandai markup untuk menyapu short` : n.vonis === 'MARKDOWN' ? `SISI JUAL / TAHAN — neuron ${n.keyakinan}% menandai markdown` : 'DIAM & AKUMULASI — sedakan; kerja hanya di zona, bukan di tengah';
-  const sup = pivB[0], res = pivA[0];
+  // pisahkan resistance DEKAT (target harian) dari resistance ANTIK (peninggalan crash 62×)
+  const pivAdekat = pivA.filter((k) => (k.harga - spotE) / Math.max(spotE, 1e-12) <= 0.25);
+  const pivAantik = pivA.filter((k) => (k.harga - spotE) / Math.max(spotE, 1e-12) > 0.25);
+  const sup = pivB[0], res = pivAdekat[0];
   const beli: string[] = [];
   if (sup) beli.push(`zona beli/akumulasi: $${fmtH(sup.harga)} (${(((spotE - sup.harga) / Math.max(spotE, 1e-12)) * 100).toFixed(1)}% di bawah) — pivot terbukti ${sup.sentuhan}× harga berhenti di sana`);
+  if (!sup && rendah30 !== null) beli.push(`harga kini di DASAR 90 hari — tidak ada pivot di bawah; zona akumulasi pakai low-30 hari $${fmtH(rendah30)}${vwap30 ? ` dan VWAP-30 $${fmtH(vwap30)}` : ''} — beli di dalam rentang itu, bukan di atasnya`);
   if (poolLong) beli.push(`magnet di bawah: pool long $${Math.round(poolLong.usd).toLocaleString('id-ID')} @ ${fmtH(poolLong.harga)} — harga sering DITARIK ke sini dulu sebelum markup (sapu lalu naik)`);
   if (dumpBaru && statDump.n > 0 && statDump.med3 !== null) beli.push(statDump.med3 >= 0
     ? `empiris setelah dump ≥6%+volume (n=${statDump.n}): median pantulan ${fmtP(statDump.med3)} dalam 3 hari, win ${Math.round((statDump.win3 ?? 0) * 100)}% — beli BERTAHAP di zona, bukan sekali tembak`
@@ -632,9 +636,11 @@ export async function hitungWallstreet(paksa = false): Promise<{ data: WallStree
   if (vwap30 && spot) beli.push(`patokan akumulasi: di bawah VWAP-30 $${fmtH(vwap30)} = di bawah biaya rata-rata pasar 30 hari — beli lebih murah dari yang menahan`);
   const target: string[] = [];
   if (res) target.push(`target markup 1: $${fmtH(res.harga)} (${fmtP(((res.harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — ${res.sentuhan}× uji sejarah; ambil PROFIT PARTIAL di sini`);
-  if (pivA[1]) target.push(`target markup 2: $${fmtH(pivA[1].harga)} (${fmtP(((pivA[1].harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — ${pivA[1].sentuhan}× uji; sisa posisi, stop dinaikkan di bawahnya`);
+  if (pivAdekat[1]) target.push(`target markup 2: $${fmtH(pivAdekat[1].harga)} (${fmtP(((pivAdekat[1].harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — ${pivAdekat[1].sentuhan}× uji; sisa posisi, stop dinaikkan di bawahnya`);
+  if (!res && avgRange !== null) target.push(`tidak ada resistance dekat (pasar di dasar free-fall) — target harian berbasis RENTANG: ${fmtP(avgRange * 0.5)} ≈ $${fmtH(spotE * (1 + (avgRange * 0.5) / 100))} per lintasan; ambil per lintasan, bukan menunggu level lama`);
   if (poolShort) target.push(`magnet sapu di atas: pool short $${Math.round(poolShort.usd).toLocaleString('id-ID')} @ ${fmtH(poolShort.harga)} — lonjakan akhir sering didorong sampai sini (short dipaksa beli di puncak)`);
   if (pumpBaru && statPump.n > 0 && statPump.med3 !== null) target.push(`empiris setelah pump (n=${statPump.n}): median ${fmtP(statPump.med3)} dalam 3 hari, win ${Math.round((statPump.win3 ?? 0) * 100)}% — ${statPump.med3 < 0 ? 'JANGAN beli di puncak pump; distribusi berikutnya dominan' : 'lanjutan terbatas, bukan peluang ngebut'}`);
+  if (pivAantik[0]) target.push(`resistance ANTIK $${fmtH(pivAantik[0].harga)} (${fmtP(((pivAantik[0].harga - spotE) / Math.max(spotE, 1e-12)) * 100)}) — sisa sejarah crash 62×; bukan target harian, hanya tanda batas dunia lama`);
   if (n.vonis === 'MARKDOWN' && sup) target.push(`sisi jual/short: target turun support $${fmtH(sup.harga)} — magnet pool long di bawah adalah alasan turun`);
   const statistik: string[] = [
     `median gerak harian: ${medMove === null ? '—' : medMove.toFixed(2) + '%'} · rentang rata-rata ${avgRange === null ? '—' : avgRange + '%'} per hari ≈ ${lintasan === null ? '—' : lintasan + ' lintasan ±2%'} — kerja bandar punya JADWAL, bukan acak`,
