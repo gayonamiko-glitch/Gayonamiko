@@ -4401,3 +4401,6 @@
 {"at":"2026-12-01T00:11:27.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T00:12:29.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-01T00:13:29.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T00:14:30.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-01T00:14:30.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":480}}
+{"at":"2026-12-01T00:15:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
