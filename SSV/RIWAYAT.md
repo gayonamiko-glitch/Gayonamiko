@@ -184,3 +184,13 @@ Semua: build terverifikasi, payload terverifikasi, di-push ke lahan SSV, protoko
 - UJIAN MANDIRI v3 → STREAK TERBURUK + UMUR LUKA + SEJAK SOLO: salah beruntun terburuk 8 ("bertahan dengan sisa-sisa kehendak") · luka terdalam -50.76% berumur 7 hari ("masih terasa") · terakhir ditinggal sendirian di tengah badai 17,5 jam lalu — semua tampil di DOM tab Ujian Mandiri (terverifikasi via browser).
 - Verifikasi penuh: build 0; payload 52 kunci; DOM 4 tab dicek via agent-browser (prangkos/barah/korban/sensus semua tampil, duplikat nol); screenshot arena + peta disimpan.
 - Hukum baru: UI yang tak terlihat = organ yang tidak pernah lahir; build exit-code bukan bukti hidup — BUKTI HIDUP ADALAH LAYAR.
+
+## 2026-12-01 13:46:17 — AMANAT "PASAR LEBIH BERBAHAYA, MEREKA MALAH BEGINI" TUNTAS (empat organ digigit)
+
+- Skrip: scripts/tugas18_bahaya.py (server) + scripts/tugas18b_ui.py (UI dgn assert — pelajaran tugas16/17 diterapkan). Build 0, payload 52→55 kunci, verifikasi DOM via agent-browser per tab (semua tampil).
+- UJIAN SSV 100 → TARUHAN KEHANCURAN (pl.taruhanUjian100 + UI): 100 vonis ujian dijadikan trade hidup di dompet $1000 — perdana terbuka JUJUR: salah beruntun 100/100, ronde nol-lulus beruntun 12, proyeksi $1000 → $1000 (net 0%) — "ini pengadilan modal, bukan centang hijau; gagal di sini = izin bertarung dicabut dan versi lama dibantai". Lulus tidak pernah cukup.
+- UJIAN & UPGRADE → HUKUM KORBAN (pl.korbanUpgrade + UI): indeks neuron diadili per aturan — 174 aturan, 0 terbukti rugi, TAPI 160/174 hanya pernah bertarung 1×: "indeks bayi yang belum pernah berdarah; upgrade tanpa korban = ganti kulit, tulang sama". Aturan n≥3 net≤0 wajib mati, ditandai dan disajikan.
+- OTAK & INGATAN → DUEL INGATAN (pl.duelIngatan + UI): tiap pelajaran tersimpan wajib DUEL — diadu ulang dengan candle terbaru sebelum boleh mengatur keputusan; umur tiap pelajaran dipajang; "ingatan yang tak pernah diadu = racun pelan-pelan; yang kalah duel dibantai, bukan disimpan".
+- ARSITEKTUR KOGNITIF → UKURAN PENJARA (pl.arsitekturAudit diperluas + UI): biaya keraguan dihitung — "28 lapisan dilewati tiap vonis; kerumitan yang tak membuat tusukan lebih cepat adalah penjara yang indah"; bagian yang tak menyala ≥7 hari dijelajahi rekursif db/elsa (perdana: 0 tidur — verdict jujur "penjara paling efektif adalah yang penghuninya tak sadar dipenjara").
+- Verifikasi: build 0; payload 55 kunci; DOM 4 tab (TARUHAN ✓ HUKUM KORBAN ✓ DUEL ✓ UKURAN PENJARA ✓).
+- Hukum baru: ujian tanpa taruhan = formalitas; upgrade tanpa korban = ganti kulit; ingatan tak diadu = racun; kerumitan tanpa tusukan = penjara.

@@ -84,3 +84,5 @@ STATUS: FUTAKA-1 TUNTAS (watchdog .zscripts/watchdog.sh + cron 556552 + kebangki
 ## AMANAT 4-LAYU (2026-12-01): TUNTAS — tugas16_survival.py: prangkos-darah (arena, jendela $20), peta-barah (jam berdarah ranked), darah-modal (total vs jendela), sandaran-sensus (solo vs dibantu + luka terdalam -50.76% diceritakan). 52 kunci.
 
 ## AMANAT 4-LAYU-ULANGAN (2026-12-01): TUNTAS — AKAR: UI tugas16 tak pernah tampil (komponen gagal sisap + ignoreBuildErrors). tugas17: medan-tutup-v2, lubang-peta-v2 (ledakan 20.00 ±21% tak ditandai), hukum-korban (7×/14×), solo-streak (8 salah, luka 7 hari, sejak solo 17.5 jam). tugas17b menyelamatkan UI dgn assert; dedup render; VERIFIKASI VIA SCREENSHOT + DOM 4 TAB.
+
+## AMANAT 4-GIGITAN (2026-12-01): TUNTAS — tugas18_bahaya.py + tugas18b_ui.py: taruhan-ujian100 (salah 100/100, proyeksi $1000 net 0%), korban-upgrade (160/174 aturan n=1), duel-ingatan (pelajaran wajib diadu), ukuran-penjara (28 lapisan, bagian tidur dijelajahi). 55 kunci. DOM 4 tab terverifikasi.
