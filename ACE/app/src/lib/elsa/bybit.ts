@@ -2,7 +2,7 @@
 // MICAPROFITA-ACE · lapisan data — Bybit v5 publik (perp linear).
 // Koin tunggal: ACEUSDT. Konteks pasar: BTCUSDT (iklim, bukan
 // koin tempur kedua). Cache memori + file agar hemat rate-limit.
-// KETIDAKCOCOKAN TEKNIS (port ACE→ACE, diakui jujur): Bybit spot
+// KETIDAKCOCOKAN TEKNIS (port ELSA→ACE, diakui jujur): Bybit spot
 // TIDAK mendaftar ACEUSDT (uji API: retCode 10001 "Not supported
 // symbols") — sumber candle & ticker koin tempur dipindah ke
 // kategori linear (perp ACEUSDT), parser & pipeline identik;
