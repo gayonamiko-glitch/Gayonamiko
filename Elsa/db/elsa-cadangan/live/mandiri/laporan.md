@@ -1,29 +1,29 @@
 # LAPORAN SIKLUS MANDIRI — ELSA (otomatis, tiap denyut)
 
-**Diperbarui:** 2026-12-01 18:46:09 UTC · **denyut ke-15665** · sasaran: [ORGAN-BAHAYA] dompet.json
+**Diperbarui:** 2026-12-01 18:51:11 UTC · **denyut ke-15681** · sasaran: [PASAL-WASIAT] pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI
 
 ## Kerja dalam denyut ini (organ dipaksa berpikir & menulis bukti)
 | organ | HTTP | bukti tulis |
 |---|---|---|
-| guru | 200 | TULIS-BARU |
+| briefing | 200 | TULIS-BARU |
 
 ## Kondisi arsitektur (diadili dari payload hidup)
-- organ: **55/64 hidup** · BAHAYA **6** · MALAS **3**
-- wasiat: dilanggar 0 · alarm total 1 · detak wasiat ke-116
-- push GitHub terakhir: 2026-12-01T18:46:09.000Z (kode/docs berubah → segera; karya mengendap >3 jam → segera; tiap 10 denyut → bukti denyut)
+- organ: **56/64 hidup** · BAHAYA **6** · MALAS **2**
+- wasiat: dilanggar 1 · alarm total 1 · detak wasiat ke-117
+- push GitHub terakhir: 2026-12-01T18:48:40.000Z (kode/docs berubah → segera; karya mengendap >3 jam → segera; tiap 10 denyut → bukti denyut)
 
 ## 12 denyut terakhir (riwayat jujur)
 | denyut | at UTC | sasaran | kode | ujian | kerja | push |
 |---|---|---|---|---|---|---|
-| #15655 | 2026-12-01T18:42:29 | upgrade | 200 | 200 | TULIS-BARU | YA-kode |
-| #15656 | 2026-12-01T18:42:55 | guru | 200 | 200 | TULIS-BARU | YA-kode |
-| #15657 | 2026-12-01T18:43:16 | briefing | 200 | 200 | TULIS-BARU | YA-kode |
-| #15658 | 2026-12-01T18:43:32 | persilangan | 200 | 200 | TULIS-BARU | YA-kode |
-| #15659 | 2026-12-01T18:43:48 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
-| #15660 | 2026-12-01T18:44:16 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
-| #15661 | 2026-12-01T18:44:43 | guru | 200 | 200 | TULIS-BARU | YA-denyut10 |
-| #15662 | 2026-12-01T18:45:02 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
-| #15663 | 2026-12-01T18:45:18 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
-| #15664 | 2026-12-01T18:45:36 | pertumbuhan | 200 | 200 | TULIS-BARU | YA-kode |
-| #15665 | 2026-12-01T18:46:04 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
-| #15666 | 2026-12-01T18:46:09 | dompet.json | 200 | 200 | guru/TULIS-BARU | YA-kode |
+| #15670 | 2026-12-01T18:47:30 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
+| #15671 | 2026-12-01T18:47:58 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
+| #15672 | 2026-12-01T18:48:25 | guru | 200 | 200 | TULIS-BARU | YA-denyut10 |
+| #15673 | 2026-12-01T18:48:44 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
+| #15674 | 2026-12-01T18:49:00 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
+| #15675 | 2026-12-01T18:49:16 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
+| #15676 | 2026-12-01T18:49:44 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
+| #15677 | 2026-12-01T18:50:11 | guru | 200 | 200 | TULIS-BARU | TIDAK |
+| #15678 | 2026-12-01T18:50:30 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
+| #15679 | 2026-12-01T18:50:46 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
+| #15680 | 2026-12-01T18:51:02 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
+| #15681 | 2026-12-01T18:51:11 | pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI | 200 | 200 | briefing/TULIS-BARU | TIDAK |
