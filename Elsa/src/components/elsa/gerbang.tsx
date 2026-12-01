@@ -22,6 +22,7 @@
 //     rantai, venue, pencarian); tak ada tautan karangan.
 // ============================================================
 import React, { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { RangkaIsi } from './rangka';
 
 type Tahap = 'memuat' | 'browser' | 'pindah' | 'kunci' | 'lolos';
@@ -98,6 +99,12 @@ const SITUS: Situs[] = [
 const CATATAN_SIKAP = 'indeks suhu & umur diskusi = bacaan editorial halaman ini, bukan angka rantai.';
 
 export function Gerbang({ children }: { children: React.ReactNode }) {
+  // automata-v1 (hukum 35): PINTU BERTAHAN — /bertahan dilewati gerbang
+  // tanpa syarat: pintu darurat hanya membawa informasi (tanpa satu pun
+  // kata rahasia), supaya sinyal 15 kb/detik sekalipun pemilik tetap
+  // menerima status hidup. Gerbang penuh tetap menjaga arena.
+  const pathname = usePathname();
+  const pintuBertahan = typeof pathname === 'string' && pathname.startsWith('/bertahan');
   const [tahap, setTahap] = useState<Tahap>('memuat');
   const [aktif, setAktif] = useState('pencarian');
   const [query, setQuery] = useState('');
@@ -180,6 +187,7 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
   // tahan-lemot: tahap 'memuat' TIDAK lagi layar hitam — jendela
   // penjelajah penuh tetap dirender dari SSR (lihat tubuh di bawah),
   // isi kerangka menyusul instan sebelum JavaScript tiba.
+  if (pintuBertahan) return <><title>{'ELSA · Pintu Bertahan'}</title>{children}</>;
   if (tahap === 'lolos') return <><title>{judul}</title>{children}</>;
 
   const hasilCari = terakhir
