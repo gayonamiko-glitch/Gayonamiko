@@ -6544,8 +6544,8 @@ function RencanaTempur({ t }: { t: TempurData | null }) {
         </div>
         <div className="rounded-xl border border-cyan-400/30 bg-black/30 p-3">
           <div className="text-[11px] font-bold text-neutral-300">harga pantas (jangkar)</div>
-          <div className="mt-1 text-[17px] font-black text-cyan-300">{t.masukRata ? fmtHarga(t.masukRata) : '—'}</div>
-          <div className="mt-1 text-[10px] leading-snug text-neutral-500">masuk rata tertimbang ({t.bobotModal.join('/')}) · VWAP24j {t.vwap24j ? fmtHarga(t.vwap24j) : '—'} · jangkar cost basis on-chain</div>
+          <div className="mt-1 text-[17px] font-black text-cyan-300">{t.pitaPantas.bawah && t.pitaPantas.atas ? `${fmtHarga(t.pitaPantas.bawah)}–${fmtHarga(t.pitaPantas.atas)}` : t.pitaPantas.jangkar ? fmtHarga(t.pitaPantas.jangkar) : '—'}</div>
+          <div className="mt-1 text-[10px] leading-snug text-neutral-500">pita cost basis on-chain (median–terbobot) · VWAP24j {t.vwap24j ? fmtHarga(t.vwap24j) : '—'} · masuk rata tertimbang {t.masukRata ? fmtHarga(t.masukRata) : '—'} ({t.bobotModal.join('/')})</div>
         </div>
       </div>
 

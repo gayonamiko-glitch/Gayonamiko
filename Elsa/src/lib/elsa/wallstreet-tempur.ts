@@ -56,6 +56,7 @@ export type TempurData = {
   modeNama: string; buas: string;
   keyakinanPct: number;
   hariDiukur: number;
+  pitaPantas: { bawah: number | null; atas: number | null; jangkar: number | null };
   klasterDukung: KlasterLevel[]; klasterTahan: KlasterLevel[];
   zonaMasuk: ZonaTempur; zonaTarget: ZonaTempur;
   tanggaBeli: LevelTangga[]; tanggaJual: LevelTangga[];
@@ -172,12 +173,14 @@ export function hitungTempur(m: MasukanTempur): TempurData {
   const T = pilihTangga(klasterTahanSemua, false, h).sort((a, b) => a.harga - b.harga); // T1 < T2 < T3
 
   // ---------- 3) ZONA MASUK = klaster dukung × pita pantas-bawah ----------
-  const masukTinggi = pitaB && pitaB < h && pitaB < L[0].harga ? pitaB : L[0].harga;
+  const pitaB = m.pitaPantas.bawah;
+  const pitaA = m.pitaPantas.atas;
+  const masukTinggi = L[0].harga;
   const masukRendah = Math.min(L[1].harga, masukTinggi * 0.97);
   const zonaMasuk: ZonaTempur = {
     rendah: masukRendah, tinggi: masukTinggi,
     dasar: L[0].dasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI',
-    catatan: `tepi atas = ${pitaB && pitaB < h && pitaB < L[0].harga ? `pita harga pantas-bawah ${rp(pitaB)} (cost basis on-chain)` : `klaster dukung terdekat ${rp(L[0].harga)} (${L[0].n} sentuhan${L[0].jenis === 'DINDING' ? ' + dinding BID live' : ''})`}; tepi bawah = klaster berikut ${rp(masukRendah)}. FAKTA HISTORIS candle 1h${pitaB && pitaB < h && pitaB < L[0].harga ? ' × cost basis dompet' : ''}.`,
+    catatan: `klaster dukung terdekat ${rp(L[0].harga)} (${L[0].n} sentuhan${L[0].jenis === 'DINDING' ? ' + dinding BID live' : ''}) × klaster berikut ${rp(masukRendah)}; pita harga pantas-bawah ${pitaB ? rp(pitaB) : '—'} dari cost basis on-chain${pitaB && pitaB < masukTinggi * 0.98 ? ' — harga kini masih premium di atas nilai pantas: zona menuntut kesabaran, dilarang kejar' : ''}. FAKTA HISTORIS candle 1h.`,
   };
 
   // ---------- 4) ZONA UNTUNG = klaster tahan × pita pantas-atas ----------
@@ -188,7 +191,7 @@ export function hitungTempur(m: MasukanTempur): TempurData {
     rendah: targetRendah,
     tinggi: Math.max(targetTinggi0, targetRendah * 1.02),
     dasar: T[0].dasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI',
-    catatan: `tepi bawah = ${pitaA && pitaA > h && pitaA < T[0].harga ? `pita harga pantas-atas ${rp(pitaA)} (cost basis on-chain)` : `klaster tahan terdekat ${rp(T[0].harga)} (${T[0].n} sentuhan${T[0].jenis === 'DINDING' ? ' + dinding ASK live' : ''})`}; tepi atas = ${rp(Math.max(targetTinggi0, targetRendah * 1.02))}. FAKTA HISTORIS candle 1h — di sinilah teater biasanya habis dan distribusi mulai.`,
+    catatan: `klaster tahan terdekat ${rp(T[0].harga)} (${T[0].n} sentuhan${T[0].jenis === 'DINDING' ? ' + dinding ASK live' : ''}) × klaster berikut ${rp(Math.max(targetTinggi0, targetRendah * 1.02))}; pita harga pantas-atas ${pitaA ? rp(pitaA) : '—'}${pitaA && pitaA > h ? ' ikut menjangkar' : ' — harga kini di atas pita pantas (premium), klaster tahan yang memerintah'}. FAKTA HISTORIS candle 1h — di sinilah teater biasanya habis dan distribusi mulai.`,
   };
 
   // ---------- 5) TANGGA BELI & JUAL (alokasi bertahap = ASUMSI disiplin) ----------
@@ -384,6 +387,7 @@ export function hitungTempur(m: MasukanTempur): TempurData {
 
   return {
     at, mode, modeNama, buas, keyakinanPct: keyakinan, hariDiukur,
+    pitaPantas: { bawah: m.pitaPantas.bawah, atas: m.pitaPantas.atas, jangkar: m.pitaPantas.jangkar },
     klasterDukung: L, klasterTahan: T,
     zonaMasuk, zonaTarget, tanggaBeli, tanggaJual,
     masukRata, bobotModal, stopMental, vwap24j,
