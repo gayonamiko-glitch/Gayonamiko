@@ -76,11 +76,37 @@ export type SerokDompet = {
   holding: number; pctSupply: number | null; uPnlPct: number | null; catatan: string;
 };
 
+// ---- MESIN ARAH (radar-roso-v2, hukum 37) — JAWABAN KEPASTIAN ----
+// Perintah pemilik: "harusnya bisa dihitung, bisa diformulakan, bisa
+// terdeteksi bahwa arus akan dibawa kemana — dinaikan atau diturunkan.
+// Tekniknya BERBEDA karena berdasar kenyataan aksi likuidasi terencana."
+//   DORONG (0..100) = 100×(0.30·fuelAhead + 0.25·holdWall + 0.20·absorpsi + 0.25·bait)
+//   SERET (0..100)  = 100×(0.35·fuelBelow + 0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual)
+//   SKOR = DORONG − SERET (−100..+100) → arah DIPUTUS, tidak pernah menolak menjawab
+// Zona tujuan dihitung dari klaster magnet sweep nyata (BUKTI candle),
+// bukan garis TA: harga DIBAWA ke tempat likuidasi paling gemuk.
+export type ArahRoso = {
+  skor: number;
+  arah: 'DORONG_KE_ATAS' | 'SERET_KE_BAWAH' | 'SEIMBANG';
+  kecenderungan: string;
+  keyakinan: number;
+  keyakinanLevel: 'PASTI_TERUKUR' | 'TERUKUR' | 'LEMAH_TETAP_DIJAWAB';
+  dorong: number; seret: number;
+  sub: { kunci: string; nama: string; sisi: 'DORONG' | 'SERET'; bobot: number; nilai: number; dasar: DasarRoso; bukti: string }[];
+  zona: { bawah: number; atas: number; magnet: string; dasar: DasarRoso };
+  jalan: { langkah: string; jika: string; gagalJika: string }[];
+  jamKritis: { jamUTC: number; teks: string }[];
+  etaTeks: string;
+  formulaTeks: string;
+  vonisArah: string;
+};
+
 export type RosoData = {
   at: string;
   mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
   hargaKini: number | null;
   agenda: number;
+  arah: ArahRoso;
   verdict: { kode: string; nama: string; buas: string; tone: 'hijau' | 'amber' | 'merah' | 'ungu' | 'netral' };
   pemicuHidup: boolean; pemicuTeks: string;
   formula: { nama: string; teks: string; bobot: string[] };
@@ -115,6 +141,12 @@ const med = (xs: number[]): number => {
   const s = [...xs].sort((a, b) => a - b);
   return s[Math.floor(s.length / 2)];
 };
+const pct = (xs: number[], p: number): number => {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[clamp(Math.round((s.length - 1) * p), 0, s.length - 1)];
+};
+const hargaF = (x: number): string => (x >= 1 ? x.toFixed(4) : x.toFixed(5).replace(/0+$/, '').replace(/\.$/, ''));
 
 // OI delta di sekitar jam kejadian (jendela ±4 jam) — BUKTI venue bila ada
 function oiDeltaSekitar(oiSeries: { t: number; oi: number }[], t: number): number | null {
