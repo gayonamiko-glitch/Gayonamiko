@@ -1625,3 +1625,270 @@
 {"at":"2026-12-01T16:01:01.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
 {"at":"2026-12-01T16:01:06.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
 {"at":"2026-12-01T16:01:07.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:01:13.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:01:14.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:01:17.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:01:17.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:17.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:17.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:17.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:18.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:01:18.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:01:21.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:01:40.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:01:40.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:40.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:40.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:40.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:01:41.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:01:41.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:01:44.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:02:03.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:03.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:03.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:03.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:03.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:04.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:02:04.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:25.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:26.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:26.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:26.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:26.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:26.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:27.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:02:27.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:31.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:43.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:49.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:50.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:02:50.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:02:54.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:02:55.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:01.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:12.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:12.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:12.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:12.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:12.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:03:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:17.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:03:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:36.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:36.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:36.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:37.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:03:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:03:40.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:03:59.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:03:59.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:59.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:59.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:03:59.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:00.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:04:00.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:03.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:07.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:13.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:19.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:22.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:23.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:04:23.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:26.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:26.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:30.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:32.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:38.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:44.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:45.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:04:45.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:45.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:45.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:45.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:04:46.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:04:46.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:04:50.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:50.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:04:56.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:02.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:08.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:09.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:05:09.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:05:13.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:14.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:05:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:31.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:32.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:05:32.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:05:36.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:05:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:05:54.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:54.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:55.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:55.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:05:56.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:05:56.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:05:59.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:18.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:18.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:18.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:18.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:18.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:22.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:06:22.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:25.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:30.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:31.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:37.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:37.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:37.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:38.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:38.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-01T16:06:41.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:41.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:41.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:41.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:41.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:42.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-01T16:06:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-01T16:06:43.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-01T16:06:43.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:43.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:43.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-01T16:06:44.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-01T16:06:44.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}

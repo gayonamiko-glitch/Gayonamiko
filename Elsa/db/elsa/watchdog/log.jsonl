@@ -5350,3 +5350,8 @@
 {"at":"2026-12-01T15:59:28.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
 {"at":"2026-12-01T15:59:36.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
 {"at":"2026-12-01T16:00:42.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-01T16:01:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-01T16:02:54.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-01T16:02:54.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"sh: 1: next: not found "}}
+{"at":"2026-12-01T16:02:54.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-12-01T16:06:26.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
