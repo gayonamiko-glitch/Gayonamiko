@@ -1,4 +1,3 @@
-{"at":"2026-11-30T14:01:48+00:00","jenis":"LAHIR","pesan":"anjing penjaga menyala — independen, interval 45s, toleransi 3x gagal — sistem pembangkang kematian (amanat 2026-11-29)"}
 {"at":"2026-11-30T14:02:33+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
 {"at":"2026-11-30T14:02:35+00:00","jenis":"DHD","pesan":"pendalaman dompet hold mati — menyalakan ulang secara independen"}
 {"at":"2026-11-30T14:02:37+00:00","jenis":"ZOMBIE","pesan":"pid 26952 hidup tapi denyut beku 1796047357dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
@@ -198,3 +197,4 @@
 {"at":"2026-12-01T06:21:43+00:00","jenis":"LAHIR","pesan":"anjing penjaga menyala — independen, interval 45s, toleransi 3x gagal — sistem pembangkang kematian (amanat 2026-11-29)"}
 {"at":"2026-12-01T06:22:28+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
 {"at":"2026-12-01T06:29:32+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-10) — aplikasi & API menjawab"}
+{"at":"2026-12-01T06:37:17+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-20) — aplikasi & API menjawab"}
