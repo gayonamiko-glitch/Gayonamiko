@@ -1208,3 +1208,50 @@ DIJAWAB (dilabel) — radar TIDAK PERNAH MENOLAK MENJAWAB.
    bukti sinyal, bukan dikarang. Kepastian yang dituntut pemilik adalah
    kepastian TERUKUR — punya angka, punya zona, punya saklar gagal — bukan
    kepastian kosong.
+
+## Hukum 38 — LAPISAN PASAR CADANGAN: SATU VENUE MENOLAK ≠ ORGAN MATI (pasar-cadangan-v1, V312)
+
+**Bukti luka (2026-12-02, keluhan pemilik: "periksa setiap tab pastikan mereka
+aktif tidak ada yang gak aktif, kaya kasus peta Waktu saat ini gak aktif —
+aktifkan itu fatal!! Kita harus bisa terima informasi Dan olah dengan sangat
+luas Dan cepat!! Ingat ini pasar, data telat saja malah gak relevan — ujikan
+semua tab nya!!")** — Bybit API kembalikan **403** (geo-blok jaringan runtime).
+Satu venue menolak → `getModalPayload` melempar → **4 organ mati serentak**:
+modal NULL, petaWaktu NULL, lintasan NULL, paus NULL; tab Fundamen Modal/Peta
+Waktu/Radar Paus + pilar derivatif WALLSTREET (P4 aliran derivatif, P6 skew
+ritel) + sinyal mesin arah RADAR ROSO jatuh ke ASUMSI/buta. Ini pola
+pembunuhan senyap: organ tidak dibunuh serangannya, ia bunuh diri karena
+hanya percaya satu pintu.
+
+**HUKUM** — informasi WAJIB terus mengalir; satu sumber mati BUKAN alasan
+organ mati:
+
+1. **SATU Lapisan PASAR CADANGAN** (`src/lib/elsa/pasar-cadangan.ts`) — venue
+   teruji hidup (BUKTI endpoint 2026-12-02): **Bitget** (ticker perp, OI unit
+   koin via `openInterestList[].size` filter symbol, funding kini), **BingX**
+   (ticker, trades 500, kline 200, funding history 32), **Toobit** (ticker,
+   kline), **MEXC** (spot ticker/trades/klines), **Gate** (spot/perp ticker,
+   orderbook, candles). Setiap fetcher: timeout keras + label sumber jujur.
+2. **SEGAR SEBELUM USANG** — `bybit.ts` jatuh ke venue cadangan SEGAR DULU;
+   cache usang hanya lapisan terakhir (data basi = racun: "data telat saja
+   malah gak relevan di pasar").
+3. **PER-SUMBER, BUKAN ALL-OR-NOTHING** — `getModalPayload`: tiap anggota
+   `Promise.all` dibungkus `amanCadangan(primer, cadangan, statis)`; OI tak
+   terbaca → lanjut memori terakhir (kontinuitas), NOL DILARANG meracuni
+   delta; label sumber aktif ditulis di `meta.sumber` + catatan.
+4. **LABEL JUJUR** — data cadangan selalu dilabel (BUKTI venue hidup, unit
+   dilabel: koin vs USD); yang tak tersedia dari venue cadangan (sejarah LSR
+   1d Bybit, oiDelta7d) dinyatakan TERBUKA, bukan dikarang.
+5. **PENYEBARAN WAJIB** — semua organ yang menyentuh Bybit wajib ber-lapis:
+   modal, paus (tape BingX/MEXC + dinding Gate + ticker Bitget/BingX),
+   ignisi (1m MEXC + OI Bitget + funding BingX), dompet (sapu buku Gate),
+   api wallstreet + radar-roso (derivatif cadangan funding BingX/OI
+   Bitget/LSR akun NYATA Gate + kline 1j fresh BingX/Bitget 1000 candle).
+6. **UJI TAB WAJIB** — setiap kali organ baru dilahirkan: UJI SEMUA TAB di
+   preview (bukan cuma tab barunya) — satu tab mati adalah luka sistemik,
+   bukan kecelakaan lokal.
+7. **BUKTI PEMULIHAN** — 25/25 tab AKTIF; organ NULL nol; WALLSTREET P4/P6
+   ASUMSI→BUKTI (skor 100/70, OI 13.7jt ELSA, funding BingX 32 titik, LSR
+   Gate 212L/224S); RADAR ROSO mode PENUH indeks agenda 67/100; paus tape
+   segar 1201 spot + 1000 futures dari venue hidup; bukti screenshot
+   db/elsa/mandiri/bukti-cadangan-1..5.png.
