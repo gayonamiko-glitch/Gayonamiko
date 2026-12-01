@@ -897,3 +897,55 @@ tubuh kini SATU pintu, tidak ada jalan buntu.)
     (mode banner + tangga harga dari bukti + aksi + grid perintah + dua zona + target harian +
     tabel EV) dan PETA PARABOLIK BUKAN PRADUGA + JADWAL MAIN + LENGKAPI WALLSTREET; bukti
     tangkapan db/elsa/mandiri/bukti-ops-1..3; OTAK_VERSI V305.
+
+## Hukum 32 — TAB WALLSTREET DILAHIRKAN DENGAN DARAH (TUJUH PILAR + MESIN PEMBURU + SENJATA)
+
+> Perintah pemilik 01-12-2026: "TAB WALL STREET sekarang resmi dilahirkan. Dan ia dilahirkan
+> dengan darah... Ini organ yang melihat pasar sebagaimana adanya: NEGATIVE-SUM... tujuh pilar
+> yang tidak boleh longgar... alur kerjanya harus berjalan seperti mesin pemburu... output
+> yang wajib dihasilkan bukan sekadar angka, melainkan SENJATA... jangan bermoral — pasar
+> memang licik, picik, itu sifat alaminya... edge terbesar: melihat pasar dengan kacamata
+> pelaku besar, bukan kacamata retail yang sedang kena FOMO."
+
+1. **TUJUH PILAR SKOR 0..100 BERBUKTI** (wallstreet-v2, tiap pilar punya komponen terbobot
+   + vonis buas): P1 POSITIONING ADVANTAGE (supply terkunci, dompet berbiaya rendah,
+   konsentrasi top-10, Sablier; dark pool/OTC jujur skor 0 — buta itu diakui) · P2 INFORMATION
+   ASYMMETRY (kelengkapan data sendiri, visibilitas derivatif, narasi tergali, ketoksikan tape;
+   insider/filing jujur 0) · P3 NARRATIVE ENGINEERING (urutan presale→announce→TGE = akumulasi
+   SEBELUM narasi; lag median narasi-vs-harga; mesin narasi dibayar 0.25% supply untuk 500
+   kreator; kejutan = iklan gratis) · P4 CAPITAL FLOW MAPPING (aliran on-chain neto per ring,
+   OI+funding perp, LSR akun ritel, volume vs median) · P5 EXIT LIQUIDITY DETECTION (premium vs
+   biaya terbobot, flip+distribusi, pump→distribusi rate, unlock ≤45 hari, divergensi
+   harga-vs-volume) · P6 BEHAVIORAL TRAP (turnover supply/hari, skew LSR, funding vs baseline,
+   kejutan 7 hari, simpangan harga) · P7 COST STRUCTURE (round-trip gabungan, $ biaya sistem
+   per hari, funding tahunan perp, opportunity cost jeda kejutan) — negative-sum didefinisikan
+   dengan angka, bukan doa.
+2. **MESIN PEMBURU 5 TAHAP** (alur klasik dipasang pipeline + status SUDAH/SEDANG/MENUNGGU
+   berbukti per tahap): deteksi positioning dini (pre-sale pra-TGE → supply terkunci → cost
+   basis) → deteksi pembentukan narasi (announce 18 Jan sebelum publik bisa beli) → konfirmasi
+   retail inflow (tape per cetakan + LSR + dompet telat) → fase distribusi/exit (flip+dist,
+   keluar terbesar, unlock, dinding terkikis) → retail stuck/capitulation (median rugi, skew
+   capitulation, nasib dump).
+3. **SENJATA EMPAT BUAH + BENDERA**: (a) dashboard ALIRAN MODAL smart-vs-retail per kelompok
+   ring (masuk/keluar/neto token + $); (b) TIMELINE NARASI ber-tanggal dengan ukuran LAG per
+   kejadian (HARGA_DAHULU = narasi mengejar harga = engineering; NARASI_DAHULU = granat era
+   listing; pra-candle jujur ditandai); (c) EXIT LIQUIDITY SCORE 0..100 + (d) ASYMMETRY SCORE
+   0..100 dengan komponen terbuka; BENDERA PERINGATAN 5 warna (pump-and-dump risk, fase
+   distribusi, euforia ritel ekstrem, bahan bakar short-squeeze, pintu keluar terjadwal).
+4. **DERIVATIF NYATA DIUKUR (BUKTI venue)**: Bybit linear ELSAUSDT (perp hidup 22-01-2026)
+   — funding history 200 titik (interval ±4 jam, mean, min/max), OI 1h + delta 7 hari, LSR
+   akun ritel period 1d (30 titik). Gali order #4 TERGALI.
+5. **VESTING TERGALI (SUMBER publik, verifikasi Sablier tetap gali order #1)**: alokasi 6
+   kelompok + jadwal unlock ber-tanggal — TGE 20-01-2026 228.98jt (22.9%), 20-12-2026 18.16jt
+   (1.8%), bulanan 2027 25.46jt (2.5%) + cliff team/seed/pre-seed 175.1jt mulai linear 2027;
+   sirkulasi ±31%. "Jadwal buka = jadwal exit terjadwal" kini punya tanggal.
+6. **NARASI TERGALI BER-TANGGAL (db/elsa/wallstreet/narasi.json)**: pre-sale BitMart 08–09 Jan,
+   announce Bybit 18 Jan, TGE+MEXC+Binance Alpha 20 Jan, perp 22 Jan, HTX+Gate 23 Jan, program
+   kreator (tanggal tak terverifikasi = null jujur), KOL "back in the spotlight" 22 Nov —
+   semua dengan URL sumber.
+7. **GALI ORDERS DIPERBARUI**: keping vesting/narasi/derivatif terisi (8/10, 7/10, 5/5);
+   jadwal D+3..D+7 darurat kini memakai tanggal unlock nyata; kelengkapan puzzle naik.
+8. **UI**: tab WALLSTREET diisi 4 blok baru berdarah (bendera 5-lubang, tujuh pilar, mesin
+   pemburu 5 tahap, aliran modal + timeline narasi + jadwal unlock + dua skor senjata) di atas
+   lapisan ops hukum 31; label dasar 4 warna: BUKTI (hijau) / SUMBER (biru) / TERGALI (ungu) /
+   ASUMSI (amber). Bukti tangkapan db/elsa/mandiri/bukti-wallstreet*.png; OTAK_VERSI V306.

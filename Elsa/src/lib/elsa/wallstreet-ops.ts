@@ -502,8 +502,9 @@ export function hitungOps(m: MasukanOps): OpsData {
       apa: 'jadwal buka vesting Sablier per tranche (tanggal + jumlah)',
       kenapa: `${pctV.toFixed(1)}% supply punya jadwal exit terjadwal — siapa yang tidak tahu jadwalnya akan jadi penyangga keluarnya orang lain`,
       siapa: sg.vesting
-        ? `TERGALI dari sumber publik${m.unlockTerdekat ? ` — terdekat ${(m.unlockTerdekat.jumlah / 1e6).toFixed(1)}jt (${m.unlockTerdekat.pct}%) ${m.unlockTerdekat.hariLagi != null ? `dalam ${m.unlockTerdekat.hariLagi} hari` : `pada ${m.unlockTerdekat.t}`}; verifikasi per-tranche dari kontrak SablierLockup masih terbuka`
-          : 'tergali (sumber publik) — verifikasi kontrak masih terbuka'}
+        ? (m.unlockTerdekat
+          ? `TERGALI dari sumber publik — terdekat ${(m.unlockTerdekat.jumlah / 1e6).toFixed(1)}jt (${m.unlockTerdekat.pct}%) ${m.unlockTerdekat.hariLagi != null ? `dalam ${m.unlockTerdekat.hariLagi} hari` : `pada ${m.unlockTerdekat.t}`}; verifikasi per-tranche dari kontrak SablierLockup masih terbuka`
+          : 'TERGALI dari sumber publik — verifikasi kontrak masih terbuka')
         : 'penambang baca kontrak SablierLockup di Base (blockscout: streams per penerima)',
       dasar: sg.vesting ? 'TERGALI' : 'BUKTI',
     },
@@ -543,7 +544,7 @@ export function hitungOps(m: MasukanOps): OpsData {
     { nama: 'cost basis dompet on-chain', bobot: 20, terkumpul: Math.round((avgBuyN / Math.max(1, m.wallets.length)) * 20), dasar: 'BUKTI', catatan: `${avgBuyN}/${m.wallets.length} dompet punya estimasi biaya beli` },
     { nama: 'tape + dinding orderbook live', bobot: 20, terkumpul: m.dinding.length ? 20 : 8, dasar: 'BUKTI', catatan: `${m.dinding.length} level dinding terpantau` },
     { nama: 'sikap & ring holder', bobot: 15, terkumpul: m.rings.length ? 15 : 0, dasar: 'BUKTI', catatan: `${m.rings.length} ring terkomposisi` },
-    { nama: 'jadwal vesting per tranche', bobot: 10, terkumpul: sg.vesting ? 8 : 0, dasar: 'SUMBER', catatan: sg.vesting ? `tergali dari sumber publik (terdekat ${m.unlockTerdekat ? `${m.unlockTerdekat.hariLagi != null ? `${m.unlockTerdekat.hariLagi} hari lagi` : m.unlockTerdekat.t}, ${(m.unlockTerdekat.jumlah / 1e6).toFixed(1)}jt = ${m.unlockTerdekat.pct}% supply) — 8/10, penuh setelah Sablier terverifikasi` : 'tergali'}` : 'belum digali — gali order #1' },
+    { nama: 'jadwal vesting per tranche', bobot: 10, terkumpul: sg.vesting ? 8 : 0, dasar: 'SUMBER', catatan: sg.vesting ? (m.unlockTerdekat ? `tergali dari sumber publik (terdekat ${m.unlockTerdekat.hariLagi != null ? `${m.unlockTerdekat.hariLagi} hari lagi` : m.unlockTerdekat.t}, ${(m.unlockTerdekat.jumlah / 1e6).toFixed(1)}jt = ${m.unlockTerdekat.pct}% supply) — 8/10, penuh setelah Sablier terverifikasi` : 'tergali dari sumber publik — 8/10, penuh setelah Sablier terverifikasi') : 'belum digali — gali order #1' },
     { nama: 'index narasi media', bobot: 10, terkumpul: sg.narasi ? 7 : 0, dasar: 'SUMBER', catatan: sg.narasi ? `${m.nNarasiTergali ?? 0} kejadian ber-tanggal masuk timeline (7/10 — cakupan KOL harian lanjut)` : 'belum digali — gali order #3' },
     { nama: 'derivatif (funding + OI)', bobot: 5, terkumpul: sg.derivatif ? 5 : 0, dasar: 'BUKTI', catatan: sg.derivatif ? 'TERGALI — Bybit linear ELSAUSDT (perp hidup sejak 22-01-2026): funding + OI + LSR diukur live' : 'belum digali — gali order #4' },
     { nama: 'OTC & dark pool', bobot: 5, terkumpul: 0, dasar: 'BUKTI', catatan: 'jujur: tidak akan pernah tergali penuh — dipantau dari jejaknya saja' },

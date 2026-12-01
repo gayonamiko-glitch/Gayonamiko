@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 19ms (compile: 1778µs, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1751µs, render: 17ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1737µs, render: 16ms)
- GET /api/elsa 200 in 19ms (compile: 1850µs, render: 17ms)
- GET /api/elsa 200 in 19ms (compile: 1953µs, render: 17ms)
- GET /api/elsa 200 in 19ms (compile: 1611µs, render: 18ms)
- GET /api/elsa/ujian-mandiri 200 in 20ms (compile: 1621µs, render: 18ms)
- POST /api/elsa/pertumbuhan 200 in 42ms (compile: 1421µs, render: 40ms)
- GET /api/elsa 200 in 17ms (compile: 1460µs, render: 16ms)
- GET /api/elsa 200 in 17ms (compile: 1483µs, render: 16ms)
- GET /api/elsa 200 in 19ms (compile: 1701µs, render: 18ms)
- GET /api/elsa/ujian-mandiri 200 in 29ms (compile: 1499µs, render: 28ms)
- POST /api/elsa/briefing 200 in 50ms (compile: 1617µs, render: 48ms)
- GET /api/elsa 200 in 74ms (compile: 16ms, render: 58ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 20ms)
- GET /api/elsa 200 in 17ms (compile: 1723µs, render: 16ms)
- GET /api/elsa 200 in 17ms (compile: 1714µs, render: 15ms)
- GET /api/elsa 200 in 19ms (compile: 1965µs, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1871µs, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1837µs, render: 16ms)
- GET /api/elsa 200 in 17ms (compile: 1805µs, render: 16ms)
-
-
-#
-# Fatal process out of memory: VirtualAddressSubspace::FreePages
-#
------ Native stack trace -----
-
- 1: 0x9f17a1  [next-server (v16.1.3)]
- 2: 0x27e8885 v8::base::FatalOOM(v8::base::OOMType, char const*) [next-server (v16.1.3)]
- 3: 0x27f9650 v8::base::VirtualAddressSubspace::FreeSubspace(v8::base::VirtualAddressSubspace*) [next-server (v16.1.3)]
- 4: 0xf88d18  [next-server (v16.1.3)]
- 5: 0xfaf5bb  [next-server (v16.1.3)]
- 6: 0xf4f7a0  [next-server (v16.1.3)]
- 7: 0xf5024d  [next-server (v16.1.3)]
- 8: 0xf50d29  [next-server (v16.1.3)]
- 9: 0xf551a0  [next-server (v16.1.3)]
-10: 0x19f36b1  [next-server (v16.1.3)]
+ GET /api/elsa 200 in 18ms (compile: 1842µs, render: 16ms)
+ GET /api/elsa 200 in 21ms (compile: 1617µs, render: 20ms)
+ GET /api/elsa/ujian-mandiri 200 in 17ms (compile: 1290µs, render: 15ms)
+ POST /api/elsa 200 in 258ms (compile: 1221µs, render: 257ms)
+ GET /api/elsa 200 in 1496ms (compile: 1998µs, render: 1494ms)
+ GET /api/elsa 200 in 23ms (compile: 1877µs, render: 21ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 28ms (compile: 1774µs, render: 26ms)
+ GET /api/elsa 200 in 20ms (compile: 1775µs, render: 18ms)
+ GET /api/elsa 200 in 18ms (compile: 1737µs, render: 17ms)
+ GET /api/elsa 200 in 24ms (compile: 1768µs, render: 22ms)
+ GET /api/elsa 200 in 22ms (compile: 1761µs, render: 20ms)
+ GET /api/elsa/ujian-mandiri 200 in 21ms (compile: 1559µs, render: 20ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 20ms (compile: 1690µs, render: 19ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ POST /api/elsa/guru 500 in 2.7s (compile: 1602µs, render: 2.7s)
+ GET /api/elsa 200 in 112ms (compile: 52ms, render: 60ms)
+ GET /api/elsa 200 in 25ms (compile: 1924µs, render: 23ms)
+ GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)
