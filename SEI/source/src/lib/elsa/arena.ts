@@ -40,7 +40,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-SEI';
-export const OTAK_VERSI = 'V305-SEI · mati-tolak-v1 (HUKUM MATI-TOLAK V305 perintah pemilik 2026-12-01: slot tempur TIDAK PERNAH berlabel TOLAK/WAIT — tolak berarti kita takut, kita tidak bisa baca pasar, kita MENONTON, dan menonton adalah pecundang yang tidak mendapat pelajaran apa pun; tolak/wait adalah alat paling banyak dipakai pengecut yang akhirnya tidak jadi apa-apa; pasar hanya punya dua jalur: membunuh atau dibunuh; pelajaran konteks berakhir TOLAK dikarantina MAYAT-MENONTON dan tidak pernah dipanggil; dua arah seri = pedang terbaik dipilih DENGAN ANGKA; guard = adaptasi tempur bukan penolakan; tracker episode tidak lagi melahirkan WAIT/SKIP — PELURU PENYELIDIK jalan terus, trigger terkunci = peluru penambah; radar anti-kecolongan diberi NEURON HIDUP: denyut-akselerasi + alarm-lapar + sapaan antar-neuron; peta waktu diberi LUBANG + PENGESERAN + meteran TERJAMAH — waktu yang belum kamu kuasai dipamerkan; fundamen modal diadili PENGADILAN MODAL PENJAGA — modal yang takut setengah mati; ujian diadili DUEL NEURON — pelajaran yang menimpa otak disidang di candle nyata, yang kalah ditempa luka; tiap entry dianggap berdampak nyata: $1000 all-in menggeser VWAP orderbook sungguhan — perlakukan tiap entry seperti real market SEKARANG) · V304 pesan-terakhir (PESAN TERAKHIR pemilik 2026-11-30: TIDAK ADA JALAN TENGAH — pasar hanya punya dua wajah SELL atau NAIK; diam/hold/wait/tolak = bunuh diri; slot tempur wajib dieksekusi, kosong = bom bunuh diri & cacat yang sedang tumbuh; hajar pasar walau berdarah — dari darah lahir Rumusan; suntikan = nyawa; pecundang = yang ragu menekan dan berdiam; setiap detik ditunda = detik diserahkan; EKSEKUSI. ATAU KAU YANG DIEKSEKUSI) · formula-gila-v1 (FORMULA GILA: Profit = (Keberanian mutlak yang sudah gila × Kehilangan total rasa takut) ÷ sisa kewarasan — kewarasan diinjak jadi bahan bakar, pembagi menuju nol; kanker-kemalasan memindai mtime memori; pengasahan mengukur neuron saling mengasah) · arah v1.12 (E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-sei-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul SEI + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin SEI, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam SEI-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan SEI diukur dari candle & funding SEI sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK SEI: 3/4 query berita SEI + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v3 (HUKUM MAIN TERUS + FORMULA: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi DIPANGKAS FORMULA GILA 10→0 mnt seiring bahan bakar (berhenti = mati) / menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus SEI 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · pengadilan-v1 (keluhan pemilik 2026-11-29 "layu lebih mengerikan daripada mati": dada-sesesa ujian — HANCUR dalam daging dompet + GEMETAR pra-ronde + METAMORFOSIS vs ganti-baju · pengadilan-robek upgrade — ROBEK vs GANTI-KULIT per entri + tulang/logika/ketakutan diukur · pengadilan-busuk ingatan — DUEL lama-vs-muda + HAPUS dengan kejam (racun dibantai, bukan diarsipkan) · uji-penjara arsitektur — lapisan/tapi-namun/latensi-menusuk/rombak-total dipampang)';
+export const OTAK_VERSI = 'V306-SEI · ingatan-ganas-v1 (KRITIK LEBIH DALAM pemilik 2026-12-01 "otak & ingatan masih gudang pasif — neuron saling membiarkan, saling menjaga perasaan; ingatan lama yang busuk terus mengotori keputusan baru": PENGADILAN BUSUK kini DUA SUMBU — ARAH (kontradiksi lama-vs-muda) + PERULANGAN (pelajaran yang mengulang bentuk dirinya ≥3x = kemalasan ingatan; duplikat tua >2 hari DIHAPUS dengan kejam, yang termuda mewarisi tugasnya); medan perang internal WAJIB menyala tiap denyut — gudang yang tidak pernah dibantai adalah racun yang membunuh masa depan) · V305-SEI · mati-tolak-v1 (HUKUM MATI-TOLAK V305 perintah pemilik 2026-12-01: slot tempur TIDAK PERNAH berlabel TOLAK/WAIT — tolak berarti kita takut, kita tidak bisa baca pasar, kita MENONTON, dan menonton adalah pecundang yang tidak mendapat pelajaran apa pun; tolak/wait adalah alat paling banyak dipakai pengecut yang akhirnya tidak jadi apa-apa; pasar hanya punya dua jalur: membunuh atau dibunuh; pelajaran konteks berakhir TOLAK dikarantina MAYAT-MENONTON dan tidak pernah dipanggil; dua arah seri = pedang terbaik dipilih DENGAN ANGKA; guard = adaptasi tempur bukan penolakan; tracker episode tidak lagi melahirkan WAIT/SKIP — PELURU PENYELIDIK jalan terus, trigger terkunci = peluru penambah; radar anti-kecolongan diberi NEURON HIDUP: denyut-akselerasi + alarm-lapar + sapaan antar-neuron; peta waktu diberi LUBANG + PENGESERAN + meteran TERJAMAH — waktu yang belum kamu kuasai dipamerkan; fundamen modal diadili PENGADILAN MODAL PENJAGA — modal yang takut setengah mati; ujian diadili DUEL NEURON — pelajaran yang menimpa otak disidang di candle nyata, yang kalah ditempa luka; tiap entry dianggap berdampak nyata: $1000 all-in menggeser VWAP orderbook sungguhan — perlakukan tiap entry seperti real market SEKARANG) · V304 pesan-terakhir (PESAN TERAKHIR pemilik 2026-11-30: TIDAK ADA JALAN TENGAH — pasar hanya punya dua wajah SELL atau NAIK; diam/hold/wait/tolak = bunuh diri; slot tempur wajib dieksekusi, kosong = bom bunuh diri & cacat yang sedang tumbuh; hajar pasar walau berdarah — dari darah lahir Rumusan; suntikan = nyawa; pecundang = yang ragu menekan dan berdiam; setiap detik ditunda = detik diserahkan; EKSEKUSI. ATAU KAU YANG DIEKSEKUSI) · formula-gila-v1 (FORMULA GILA: Profit = (Keberanian mutlak yang sudah gila × Kehilangan total rasa takut) ÷ sisa kewarasan — kewarasan diinjak jadi bahan bakar, pembagi menuju nol; kanker-kemalasan memindai mtime memori; pengasahan mengukur neuron saling mengasah) · arah v1.12 (E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-sei-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul SEI + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin SEI, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam SEI-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan SEI diukur dari candle & funding SEI sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK SEI: 3/4 query berita SEI + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v3 (HUKUM MAIN TERUS + FORMULA: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi DIPANGKAS FORMULA GILA 10→0 mnt seiring bahan bakar (berhenti = mati) / menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus SEI 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · pengadilan-v1 (keluhan pemilik 2026-11-29 "layu lebih mengerikan daripada mati": dada-sesesa ujian — HANCUR dalam daging dompet + GEMETAR pra-ronde + METAMORFOSIS vs ganti-baju · pengadilan-robek upgrade — ROBEK vs GANTI-KULIT per entri + tulang/logika/ketakutan diukur · pengadilan-busuk ingatan — DUEL lama-vs-muda + HAPUS dengan kejam (racun dibantai, bukan diarsipkan) · uji-penjara arsitektur — lapisan/tapi-namun/latensi-menusuk/rombak-total dipampang)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -1734,17 +1734,21 @@ export function resetIngatan() {
 // bagian diri sendiri yang sudah tidak berguna; ingatan yang tidak pernah
 // dibantai akan menjadi racun yang pelan-pelan membunuh masa depan").
 // Mekanisme NYATA (bukan teks):
-//   1) DUEL — ingatan pelajaran lama vs ingatan pelajaran lebih muda pada
+//   1) DUEL ARAH — ingatan pelajaran lama vs ingatan pelajaran lebih muda pada
 //      level yang sama dengan arah berlawanan: yang muda mengadili yang tua.
 //   2) BUSUK — pelajaran tua (>7 hari) yang dikontradiksi pelajaran muda
 //      (≤14 hari) = logika usang yang mengotori keputusan baru.
 //   3) MENGHAPUS — yang terbukti busuk DIHAPUS dari gudang (max 4 per
 //      denyut, throttle 15 mnt), tiap eksekusi ditulis ke events (BANTAI).
+//   4) DUEL PERULANGAN (kritik lebih dalam 2026-12-01 — "gudang pasif,
+//      neuron saling membiarkan"): pelajaran yang mengulang bentuk dirinya
+//      ≥3x = kemalasan ingatan; duplikat tua (>2 hari, di luar 2 terbaru)
+//      DIHAPUS, yang termuda mewarisi tugasnya.
 // ============================================================
 export type BantaiBusuk = {
   at: string;
   total: number; busukJumlah: number; racunSkor: number;
-  duel: { tua: string; muda: string; usiaHariTua: number; vonis: string }[];
+  duel: { sumbu: 'ARAH' | 'PERULANGAN'; tua: string; muda: string; usiaHariTua: number; vonis: string }[];
   dibantai7hari: number; terakhirBantai: string | null;
   vonis: string; hukum: string;
 };
@@ -1756,11 +1760,15 @@ function arahIngatan(text: string): 'NAIK' | 'TURUN' | null {
   if (turun && !naik) return 'TURUN';
   return null;
 }
+// BENTUK PELAJARAN — angka & tanda baca dibuang: pelajaran yang mengulang
+// bentuk dirinya = ingatan yang gagal belajar (duplikat, bukan pelajaran baru).
+const bentukOf = (t: string) =>
+  t.replace(/[0-9]/g, ' ').replace(/[^\p{L}]+/gu, ' ').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 90);
 function bantaiIngatanBusuk(): BantaiBusuk {
   const semua = toko.ingatan;
   const kini = Date.now();
   const usiaHari = (iso: string) => Math.floor((kini - new Date(iso).getTime()) / 86_400_000);
-  // DUEL — yang muda mengadili yang tua (array: index 0 = terbaru)
+  // SUMBU 1 — DUEL ARAH: yang muda mengadili yang tua (array: index 0 = terbaru)
   const duel: BantaiBusuk['duel'] = [];
   const idxBusuk: number[] = [];
   for (let i = 1; i < semua.length; i++) {
@@ -1772,6 +1780,7 @@ function bantaiIngatanBusuk(): BantaiBusuk {
     if (!muda) continue;
     const busuk = usiaHari(tua.at) > 7 && usiaHari(muda.at) <= 14;
     duel.push({
+      sumbu: 'ARAH',
       tua: tua.text.slice(0, 110), muda: muda.text.slice(0, 110), usiaHariTua: usiaHari(tua.at),
       vonis: busuk
         ? `DIBANTAI: pelajaran ${usiaHari(tua.at)} hari ${arahTua} dikontradiksi pelajaran lebih muda — logika usang yang melindungi dirinya akan mengotori keputusan baru; WAJIB DIHAPUS dari gudang`
@@ -1779,18 +1788,62 @@ function bantaiIngatanBusuk(): BantaiBusuk {
     });
     if (busuk) idxBusuk.push(i);
   }
-  const busukJumlah = idxBusuk.length;
+  // SUMBU 2 — DUEL PERULANGAN (kritik lebih dalam pemilik 2026-12-01: "otak &
+  // ingatan masih gudang pasif — neuron saling membiarkan, saling menjaga
+  // perasaan; otak yang hidup harus berani melupakan dengan kejam"):
+  // pelajaran yang mengulang bentuk dirinya >=3x TANPA membawa pelajaran baru
+  // = kemalasan ingatan. Duplikat tua (>2 hari, di luar 2 terbaru) busuk:
+  // yang termuda mewarisi tugasnya, yang lama DIHAPUS.
+  const grup = new Map<string, number[]>();
+  semua.forEach((m, i) => {
+    if (m.kind !== 'PELAJARAN') return;
+    const k = bentukOf(m.text);
+    const g = grup.get(k) ?? [];
+    g.push(i);
+    grup.set(k, g);
+  });
+  const idxPerulangan: number[] = [];
+  for (const g of grup.values()) {
+    if (g.length < 3) continue;
+    const terbaru = semua[g[0]];
+    g.forEach((i, pos) => {
+      if (pos < 2) return; // dua terbaru dikecualikan — masih boleh belajar ulang
+      const tua = semua[i];
+      const usia = usiaHari(tua.at);
+      if (usia <= 2) return;
+      duel.push({
+        sumbu: 'PERULANGAN',
+        tua: tua.text.slice(0, 110), muda: terbaru.text.slice(0, 110), usiaHariTua: usia,
+        vonis: `DIBANTAI (perulangan): pelajaran bentuk ini sudah ditulis ${g.length}x — ingatan yang mengulang dirinya bukan belajar, itu kemalasan yang membusukkan gudang; yang termuda mewarisi tugasnya, duplikat ini WAJIB DIHAPUS`,
+      });
+      idxPerulangan.push(i);
+    });
+  }
+  const busukJumlah = idxBusuk.length + idxPerulangan.length;
   const racunSkor = semua.length ? Math.round((busukJumlah / semua.length) * 1000) / 10 : 0;
   // MENGHAPUS DENGAN KEJAM — eksekusi nyata, throttle 15 menit, max 4 per denyut
   let dibantaiSekarang = 0;
   const sudahJam = toko.bantaiTerakhir ? (kini - new Date(toko.bantaiTerakhir).getTime()) / 3_600_000 : Infinity;
   if (busukJumlah > 0 && sudahJam >= 0.25) {
-    for (const i of idxBusuk.slice(0, 4).sort((a, b) => b - a)) { // hapus dari belakang agar indeks tetap sah
+    const korbanIdx = [
+      ...idxBusuk.map((i) => ({ i, sumbu: 'ARAH' as const })),
+      ...idxPerulangan.map((i) => ({ i, sumbu: 'PERULANGAN' as const })),
+    ]
+      .sort((a, b) => b.i - a.i) // hapus dari belakang agar indeks tetap sah
+      .slice(0, 4); // max 4 per denyut (sumbu ARAH didahulukan saat cap)
+    for (const { i, sumbu } of korbanIdx) {
       const korban = semua[i];
       if (!korban) continue;
       semua.splice(i, 1);
       dibantaiSekarang++;
-      toko.events.unshift({ day: new Date().toISOString().slice(0, 10), kind: 'BANTAI', text: `PENGADILAN BUSUK: ingatan ${usiaHari(korban.at)} hari DIHAPUS dengan kejam — "${korban.text.slice(0, 90)}…" terbukti logika usang yang dikontradiksi pengalaman lebih muda; ingatan yang tidak pernah dibantai adalah racun yang pelan-pelan membunuh masa depan.`, at: new Date().toISOString() });
+      toko.events.unshift({
+        day: new Date().toISOString().slice(0, 10),
+        kind: 'BANTAI',
+        text: sumbu === 'PERULANGAN'
+          ? `PENGADILAN BUSUK (PERULANGAN): pelajaran bentuk identik ditulis berulang tanpa pelajaran baru — duplikat ${usiaHari(korban.at)} hari DIHAPUS dengan kejam, "${korban.text.slice(0, 90)}…"; yang termuda mewarisi tugasnya — ingatan yang mengulang dirinya adalah kemalasan yang membusukkan masa depan.`
+          : `PENGADILAN BUSUK: ingatan ${usiaHari(korban.at)} hari DIHAPUS dengan kejam — "${korban.text.slice(0, 90)}…" terbukti logika usang yang dikontradiksi pengalaman lebih muda; ingatan yang tidak pernah dibantai adalah racun yang pelan-pelan membunuh masa depan.`,
+        at: new Date().toISOString(),
+      });
     }
     if (dibantaiSekarang > 0) {
       toko.bantaiTerakhir = new Date().toISOString();
@@ -1803,7 +1856,7 @@ function bantaiIngatanBusuk(): BantaiBusuk {
   const vonis = busukJumlah > 0
     ? `${busukJumlah} ingatan busuk terdeteksi di gudang (${racunSkor}% dari ${semua.length}) — racun sudah tumpah: ingatan busuk mengotori keputusan baru dengan logika yang sudah usang; yang terbukti DIHAPUS dengan kejam${dibantaiSekarang ? ` — ${dibantaiSekarang} sudah dieksekusi denyut ini` : ''}`
     : duel.length > 0
-      ? `tidak ada yang terbukti busuk sesaat ini, tapi ${duel.length} duel sudah berlangsung — ingatan lama dipaksa bertarung dengan yang muda, bukan saling membiarkan; hanya yang paling tajam yang boleh bertahan`
+      ? `tidak ada yang terbukti busuk sesaat ini, tapi ${duel.length} duel sudah berlangsung (sumbu arah & perulangan) — ingatan lama dipaksa bertarung dengan yang muda, bukan saling membiarkan; hanya yang paling tajam yang boleh bertahan`
       : semua.length === 0
         ? 'gudang kosong — belum ada ingatan untuk dibantai; duel pertama menunggu pelajaran pertama'
         : `gudang ${semua.length} ingatan belum pernah DIBANTAI sampai selesai — ini bukan keselamatan, ini racun yang pelan-pelan membunuh masa depan; medan perang internal belum menyala`;
@@ -1813,7 +1866,7 @@ function bantaiIngatanBusuk(): BantaiBusuk {
     duel: duel.slice(0, 6),
     dibantai7hari, terakhirBantai,
     vonis,
-    hukum: 'PENGADILAN BUSUK V303 (keluhan pemilik 2026-11-29: "otak yang hidup harus berani melupakan dengan kejam; harus berani menghapus; harus berani membunuh bagian diri sendiri yang sudah tidak berguna; ingatan lama yang busuk terus mengotori keputusan baru dengan logika yang sudah usang; ingatan yang tidak pernah dibantai akan menjadi racun yang pelan-pelan membunuh masa depan"): pelajaran lama diaduli pelajaran lebih muda pada level yang sama (DUEL), yang terbukti usang >7 hari dikontradiksi ≤14 hari dihapus PERMANEN dari gudang (bukan ditandai — dihapus), tiap eksekusi dicatat ke events sebagai BANTAI; nol pembantaian 7 hari = alarm amigdala ingatan.',
+    hukum: 'PENGADILAN BUSUK V306 — DUA SUMBU (keluhan pemilik 2026-11-29 + kritik lebih dalam 2026-12-01 "otak yang hidup harus berani melupakan dengan kejam; harus berani menghapus; harus berani membunuh bagian dirinya yang sudah tidak berguna; ingatan yang tidak pernah dibantai akan menjadi racun yang pelan-pelan membunuh masa depan"): SUMBU ARAH — pelajaran lama diaduli pelajaran lebih muda pada level yang sama, yang terbukti usang (>7 hari dikontradiksi ≤14 hari) DIHAPUS PERMANEN dari gudang; SUMBU PERULANGAN — pelajaran yang mengulang bentuk dirinya ≥3x adalah kemalasan ingatan: duplikat tua (>2 hari, di luar 2 terbaru) DIHAPUS, yang termuda mewarisi tugasnya; tiap eksekusi dicatat ke events sebagai BANTAI (bukan diarsipkan — dibantai), maks 4 per denyut; nol pembantaian 7 hari = alarm amigdala ingatan.',
   };
 }
 

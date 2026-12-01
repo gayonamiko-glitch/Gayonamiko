@@ -40,7 +40,7 @@ type FormulaGilaUI = {
 };
 type KankerKemalasanUI = { at: string; kankerJumlah: number; mayatJumlah: number; organ: { nama: string; diamJam: number | null; vonis: string; ket: string }[]; hukum: string };
 type PengasahanUI = { at: string; kirimanTotal: number; reaksiMengasah: number; indeks: number; reaksiKosong: { dari: string; ke: string; cuplik: string }[]; hukum: string };
-type BantaiUI = { at: string; total: number; busukJumlah: number; racunSkor: number; duel: { tua: string; muda: string; usiaHariTua: number; vonis: string }[]; dibantai7hari: number; terakhirBantai: string | null; vonis: string; hukum: string };
+type BantaiUI = { at: string; total: number; busukJumlah: number; racunSkor: number; duel: { sumbu: 'ARAH' | 'PERULANGAN'; tua: string; muda: string; usiaHariTua: number; vonis: string }[]; dibantai7hari: number; terakhirBantai: string | null; vonis: string; hukum: string };
 type PenjaraUI = { at: string; lapisan: { jumlah: number; rincian: string[] }; tapiNamun: { jumlah: number; rincian: { dari: string; poin: number; teks: string }[]; peringatanSelaras: number }; kecepatan: { latensiMenit: number | null; rekalkHariIni: number; zamanAktif: number | null; vonis: string }; rombak: { nama: string; alasan: string }[]; vonis: string; hukum: string };
 type PembantaianFokusUI = {
   at: string; target: string; kontenDiperiksa: number; berisiSei: number; retakJumlah: number;
@@ -1773,15 +1773,18 @@ export default function HalamanArena() {
                       </div>
                       <p className="mb-2 text-[12px] font-semibold leading-snug text-neutral-100">{data.bantai.vonis}</p>
                       {data.bantai.busukJumlah > 0 && data.bantai.dibantai7hari === 0 && (
-                        <p className="mb-2 rounded-md border border-amber-400/40 bg-amber-500/[0.08] p-2 text-[12px] font-semibold text-amber-200">ALARM AMIGDALA INGATAN: ada racun yang terbukti busuk tapi belum dieksekusi — denyut berikutnya WAJIB menghapusnya; ingatan yang dilindungi karena sudah lama ada adalah racun yang pelan-pelan membunuh masa depan.</p>
+                        <p className="mb-2 rounded-md border border-amber-400/40 bg-amber-500/[0.08] p-2 text-[12px] font-semibold text-amber-200">ALARM AMIGDALA INGATAN: ada racun yang terbukti busuk (sumbu arah atau perulangan) tapi belum dieksekusi — denyut berikutnya WAJIB menghapusnya; ingatan yang dilindungi karena sudah lama ada adalah racun yang pelan-pelan membunuh masa depan.</p>
                       )}
                       {data.bantai.duel.length > 0 && (
                         <div className="space-y-1 text-[11px]">
                           <div className="text-[11px] font-bold uppercase tracking-wider text-cyan-300">duel memori — hanya yang paling tajam yang boleh bertahan</div>
                           {data.bantai.duel.map((dd, i) => (
                             <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2">
-                              <div className="font-mono text-[10px] text-neutral-500">usia tua: {dd.usiaHariTua} hari</div>
-                              <p className="text-neutral-300">lama: {dd.tua}</p>
+                              <div className="flex items-center gap-2">
+                                <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold ${dd.sumbu === 'PERULANGAN' ? 'bg-fuchsia-500/20 text-fuchsia-200' : 'bg-cyan-500/15 text-cyan-200'}`}>{dd.sumbu ?? 'ARAH'}</span>
+                                <span className="font-mono text-[10px] text-neutral-500">usia tua: {dd.usiaHariTua} hari</span>
+                              </div>
+                              <p className="mt-1 text-neutral-300">lama: {dd.tua}</p>
                               <p className="text-neutral-400">muda (pengadil): {dd.muda}</p>
                               <p className={`mt-0.5 font-semibold ${dd.vonis.startsWith('DIBANTAI') ? 'text-rose-300' : 'text-lime-300'}`}>{dd.vonis}</p>
                             </div>

@@ -26,6 +26,7 @@ import type { PayloadWallstreet } from '@/lib/aiot/wallstreet';
 import type { PayloadIntel } from '@/lib/aiot/wallstreet-intel';
 import type { PayloadTempur } from '@/lib/aiot/wallstreet-tempur';
 import type { PayloadOperasi } from '@/lib/aiot/wallstreet-kejutan';
+import { bacaSisa, simpanSisa } from '@/lib/aiot/tahan-sinyal';
 import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/aiot/panels';
@@ -207,11 +208,19 @@ export default function HalamanArena() {
 
   const muat = useCallback(async () => {
     setBerjalan(true);
+    // AUTOMATA REPAIR (ujian pemilik 2026-12-01, sinyal 15 kb/dtk): lukis
+    // dulu sisa data terakhir dari localStorage — layar TIDAK PERNAH KOSONG
+    // walau jaringan lambat/mati. Jaringan hanya menyegarkan.
+    const sisaArena = bacaSisa<Payload>('arena');
+    if (sisaArena) setData((v) => v ?? sisaArena.data);
+    const sisaModal = bacaSisa<ModalFull>('modal');
+    if (sisaModal) setModalData((v) => v ?? sisaModal.data);
     try {
       const r = await fetch('/api/aiot', { cache: 'no-store' });
       const j = (await r.json()) as Payload;
       if (j.error) setErr(String(j.error));
       else {
+        simpanSisa('arena', j);
         setData(j);
         setErr(null);
       }
@@ -221,9 +230,12 @@ export default function HalamanArena() {
     try {
       const r2 = await fetch('/api/aiot/modal', { cache: 'no-store' });
       const j2 = (await r2.json()) as ModalFull & { error?: string };
-      if (!j2.error) setModalData(j2);
+      if (!j2.error) {
+        simpanSisa('modal', j2);
+        setModalData(j2);
+      }
     } catch {
-      /* otak modal menyusul di poll berikutnya */
+      /* sisa modal tetap terpajang — otak modal menyusul di poll berikutnya */
     }
     setBerjalan(false);
   }, []);
@@ -2158,9 +2170,14 @@ function TabWasiat() {
   const [err, setErr] = useState<string | null>(null);
 
   const muat = useCallback(async () => {
+    // AUTOMATA REPAIR: bukti wasiat sisa dilukis dulu dari localStorage —
+    // sinyal lemah menghadirkan data terakhir, bukan layar kosong.
+    const sisa = bacaSisa<WasiatPayload>('wasiat');
+    if (sisa) setW((v) => v ?? sisa.data);
     try {
       const r = await fetch('/api/aiot/wasiat', { cache: 'no-store' });
       const j = (await r.json()) as WasiatPayload;
+      simpanSisa('wasiat', j);
       setW(j);
       setErr(null);
     } catch (e) {
@@ -7431,11 +7448,15 @@ function TabWallstreet() {
   const [gagal, setGagal] = useState<string | null>(null);
 
   const muat = useCallback(async () => {
+    // AUTOMATA REPAIR: intel wallstreet sisa dilukis dulu — mata pasar tetap
+    // terbuka walau sinyal lemah (ujian nyata pemilik 15 kb/dtk).
+    const sisa = bacaSisa<PayloadWallstreet>('wallstreet');
+    if (sisa) setData((v) => v ?? sisa.data);
     try {
       const r = await fetch('/api/aiot/wallstreet', { cache: 'no-store' });
       const j = await r.json();
       if (!j.tahapan && j.gagal) setGagal(String(j.gagal));
-      else { setData(j as PayloadWallstreet); setGagal(null); }
+      else { simpanSisa('wallstreet', j); setData(j as PayloadWallstreet); setGagal(null); }
     } catch (e) { setGagal(e instanceof Error ? e.message : String(e)); }
   }, []);
   useEffect(() => {
