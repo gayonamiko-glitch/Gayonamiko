@@ -53,6 +53,10 @@ export async function GET() {
       { status: 200 },
     );
   }
+  // OTAK DALANG (perintah pemilik 2026-12-02): MEKANIK DALANG — target lepas
+  // dompet + target serok + diskriminasi umpan/untung + papan pemicu.
+  // Belum berdenyut = field null jujur, BUKAN data karangan.
+  const dalang = bacaJson<Record<string, unknown>>(path.join(RADAR, 'dalang.json'));
   const nadiL = bacaJson<{ keadaan?: string; kejadianAIOT?: number; at?: string }>(path.join(RADAR, 'likuidasi-nadi.json'));
   const pendengar = {
     keadaan: nadiL?.keadaan ?? 'TANPA-NADI (pendengar likuidasi belum lahir)',
@@ -67,7 +71,8 @@ export async function GET() {
   }));
   try {
     const payload = tambahStrategis(radar, pendengar, kejadianWs);
-    const res = NextResponse.json(payload);
+    const denganDalang = { ...payload, dalang };
+    const res = NextResponse.json(denganDalang);
     res.headers.set('Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
     return res;
   } catch (e) {

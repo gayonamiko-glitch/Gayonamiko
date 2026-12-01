@@ -75,6 +75,8 @@ export interface RadarPayload {
   onchain: { netoKoin: number; netoUsd: number; vestingKeluarUsd?: number | null; kanalKet?: string } | null;
   jujur: { fakta: string[]; perkiraan: string[]; gagal: string[]; ambangKaskade5mUsd: number; ambangKaskade1hUsd: number } | null;
   sumber: Record<string, { status: string; ms?: number }>;
+  // ==== otak dalang (perintah pemilik 2026-12-02, dari dalang.json) ====
+  dalang?: DalangPayload | null;
   // ==== lapisan strategis (ditambahkan route dari lib ini + pendengar WS) ====
   strategi?: StrategiAgenda;
 }
@@ -118,6 +120,97 @@ export interface StrategiAgenda {
   pendengar: { keadaan: string; kejadianAIOT: number; at: string | null; jenis: 'FAKTA' };
   kejadianWs: { at: string; sisi: string; harga: number; qty: number }[];
   jenis: 'PERKIRAAN-TERKENDALI'; // turunan dari FAKTA, bobot tetap terdokumen
+}
+
+// ============================================================
+// OTAK DALANG (perintah pemilik 2026-12-02) — MEKANIK DALANG:
+// kita pelaku yang mengatur likuidasi long (tekan harga) & short
+// (dorong harga). Target lepas dompet + target serok + diskriminasi
+// umpan/untung + papan pemicu. Semua bobot/asumsi diungkap.
+// ============================================================
+export interface KlasterLikuidasi {
+  harga: number;
+  fuelUsd: number;
+  arah: string;
+  jarakPct?: number;
+}
+
+export interface MagnetLikuidasi {
+  klasterAtas: KlasterLikuidasi[];
+  klasterBawah: KlasterLikuidasi[];
+  magnetAtas: KlasterLikuidasi | null;
+  magnetBawah: KlasterLikuidasi | null;
+  episode: number;
+  amunisiAtasUsd: number;
+  amunisiBawahUsd: number;
+  catatan: string | null;
+}
+
+export interface BarisTanggaLepas {
+  peringkat: number;
+  alamat: string;
+  saldoKoin: number;
+  pctPasokan: number | null;
+  nilaiUsd: number;
+  status: string;
+  delta24: number | null;
+  pct24: number | null;
+  dariKapan: string | null;
+  basis: number | null;
+  jenisTangga: string;
+  targetLepasUtama: { k: number; harga: number; jarakPct: number } | null;
+  tangga: { k: number; harga: number }[];
+}
+
+export interface DiskriminasiDalang {
+  jenis: string;
+  skor: { korbanShort: number; untungShort: number; korbanLong: number; untungLong: number };
+  oiDelta12jPct: number | null;
+  mpDelta12jPct: number | null;
+  takerSkew1j: number | null;
+  bukti: string[];
+  teknik: string;
+}
+
+export interface PemicuDalang {
+  nama: string;
+  kondisi: string;
+  ambang: string;
+  nilai: string;
+  status: string;
+  arah: string;
+}
+
+export interface VonisDalang {
+  dorong: string;
+  teknik: string;
+  alasan: string;
+  targetSerok: KlasterLikuidasi | null;
+  fuelUsd: number | null;
+  pemicuTerbakar: string[];
+  pemicuTersenjata: string[];
+  koinsidenTangga: number;
+  arusV1: { arah?: string; kepercayaan?: number; bbm?: number; tekananAtas?: number; tekananBawah?: number };
+  at?: string;
+}
+
+export interface DalangPayload {
+  versi: string;
+  at: string;
+  klaim: string;
+  mark: number;
+  magnet: MagnetLikuidasi;
+  profilVolume: { poc: number; pocVolUsd: number; emberDiAtasHarga: { harga: number; volUsd: number }[] } | null;
+  tanggaLepas: {
+    jumlahDompet: number;
+    baris: BarisTanggaLepas[];
+    jangkarPsikologis: number[];
+    jenis: string;
+  };
+  diskriminasi: DiskriminasiDalang;
+  pemicu: PemicuDalang[];
+  vonis: VonisDalang;
+  jujur: { fakta: string[]; perkiraan: string[]; gagal: string[] };
 }
 
 const URUTAN: TahapAgenda[] = ['MENYIAPKAN', 'MEREDAH', 'MENARIK-PEMUAT', 'SEROK', 'SELESAI'];

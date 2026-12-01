@@ -68,6 +68,7 @@ berlanjut tanpa jeda. Model boleh berganti — sistem tidak pernah mati.
 | **pemanas-rute** | scripts/pemanas-rute.sh | 4 mnt | db/aiot/automata/pemanas.jsonl |
 | **radar-roso** | scripts/radar-roso.sh | 5 mnt | db/aiot/radar-roso/radar.json |
 | **radar-roso-likuidasi (WS)** | scripts/radar-roso-likuidasi.sh | realtime | db/aiot/radar-roso/likuidasi-nadi.json |
+| **radar-roso-dalang (OTAK DALANG)** | scripts/radar-roso-dalang.sh | 5 mnt | db/aiot/radar-roso/dalang.json |
 
 Snapshot gabungan terbaru SEMUA organ: `db/aiot/automata/keadaan.json`.
 Status 10 pasal wasiat: API `/api/aiot/wasiat` (sumber: bukti disk, bukan klaim).
@@ -194,3 +195,36 @@ gak relevan di pasar! Ujikan semua tab nya!" Hasil audit + tambalan:
    (profil.json + usia.json sudah punya bahan mentahnya).
 3. Mesin arah sudah hidup — jangan diubah tanpa perintah pemilik; hanya
    dikalibrasi bila pemilik menyesuaikan bobot.
+
+### PASAL 8b — OTAK DALANG / MEKANIK DALANG (perintah pemilik 2026-12-02)
+
+Pemilik menaikkan spesifikasi: "kita bukan asal tembak tapi PELAKU yang
+melajukan likuidasi yang disengaja — likuidasi LONG untuk menekan harga,
+likuidasi SHORT untuk mendorong ke atas. Kedua-duanya KITA yang atur."
+Dan: "wallet yang hold itu target lepasnya diberapa! Dan target seroknya
+diberapa!! Dan pasti bisa!" Dan: "status pemicu bukan menunggu tapi mampu
+membaca."
+
+Organ baru: `scripts/radar-roso-dalang.sh` (node mjs) → `dalang.json`,
+5 mnt/siklus, terdaftar di ORGAN automata-keadaan.mjs, lahir via
+kebangkitan-total.sh + dijaga watchdog (dl_alive/dl_nyalakan, zombie 1500s).
+Lima formula (bobot & asumsi diungkap di UI):
+- F1 MAGNET LIKUIDASI: episode OI tumbuh >1% (deret h1+m5, USD langsung) ×
+  tangga leverage [3x,5x,10x,25x] bobot [.30,.35,.25,.10]; liqPrice =
+  entry×(1±0.9/L); klaster = magnet serok atas (short) & bawah (long).
+- F2 TANGGA LEPAS: 25 dompet teratas; basis rantai (dariKapan) bila usia
+  mengisi → tangga cuan ×[1.5,2,3,5,10]; basis NULL → jangkar psikologis
+  (tinggi 30j/90j/458j + mark×1.5/2/3) label PERKIRAAN. Status MENCAIR/
+  MENAMBAH dari ubah24h (FAKTA OKLink).
+- F3 DISKRIMINASI: short KORBAN-TERENCANA (OI naik + harga diam/turun +
+  spot ditampung + funding ≤0 = umpan → NAIK) vs MURNI-UNTUNG (spot ikut
+  jual + funding positif = beruang asli). Cermin untuk long. Di sinilah
+  "kita golongan beda" diformalkan.
+- F4 PEMICU AKTIF: papan ~10 pemicu dibaca TIAP siklus — TERBAKAR/
+  TERSENJATA/MENDEKAT/DINGIN dari nilai kini (funding flip, LSR, top-skew,
+  bakar-bahan, sentuhan magnet, arus on-chain, OI 12j, jendela funding).
+- F5 VONIS DALANG: DORONG NAIK/TURUN + teknik (SAPU-LIKUIDASI-SHORT/
+  LONG) + TARGET SEROK (harga + amunisi USD + jarak %) + alasan berbukti.
+UI: 4 kartu baru di TabRadarRoso (vonis, magnet, papan pemicu, tangga
+lepas) — API /api/aiot/radar-roso menyuntikkan field `dalang` dari
+dalang.json (null jujur bila organ belum berdenyut, TIDAK ada karangan).

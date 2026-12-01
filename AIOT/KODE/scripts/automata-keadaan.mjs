@@ -40,6 +40,9 @@ const ORGAN = [
   { nama: 'pemanas-rute', skrip: 'scripts/pemanas-rute.sh', pidFile: 'db/aiot/automata/pid-pemanas', siklusDetik: 240, output: 'db/aiot/automata/pemanas.jsonl', toleransiDataDetik: 1800 },
   { nama: 'radar-roso', skrip: 'scripts/radar-roso.sh', pidFile: 'db/aiot/radar-roso/pid', siklusDetik: 300, output: 'db/aiot/radar-roso/radar.json', toleransiDataDetik: 2400 },
   { nama: 'radar-roso-likuidasi', skrip: 'scripts/radar-roso-likuidasi.sh', pidFile: 'db/aiot/radar-roso/pid-likuidasi', siklusDetik: 60, output: 'db/aiot/radar-roso/likuidasi-nadi.json', toleransiDataDetik: 900 },
+  // otak dalang (perintah pemilik 2026-12-02): MEKANIK DALANG — target lepas
+  // dompet, target serok (magnet likuidasi), diskriminasi umpan/untung, papan pemicu
+  { nama: 'radar-roso-dalang', skrip: 'scripts/radar-roso-dalang.sh', pidFile: 'db/aiot/radar-roso/pid-dalang', siklusDetik: 300, output: 'db/aiot/radar-roso/dalang.json', toleransiDataDetik: 2400 },
 ];
 
 function pidHidup(pidFile) {

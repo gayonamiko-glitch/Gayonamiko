@@ -87,6 +87,11 @@ nyalakan "radar-roso.sh" "db/aiot/radar-roso/pid" "db/aiot/radar-roso/.lock" "ra
 # WebSocket Binance !forceOrder@arr — setiap likuidasi paksa AIOTUSDT per
 # ORDER tercatat realtime; REST Binance ban IP tapi WS justru dianjurkan
 nyalakan "radar-roso-likuidasi.sh" "db/aiot/radar-roso/pid-likuidasi" "db/aiot/radar-roso/.lock-likuidasi" "pendengar likuidasi langsung (WS Binance)"
+# organ radar-roso-dalang (perintah pemilik 2026-12-02): OTAK DALANG —
+# MEKANIK DALANG: target lepas dompet (diberapa mereka lepas!), target serok
+# (magnet likuidasi dari klaster OI), diskriminasi umpan vs untung-murni,
+# papan pemicu dibaca tiap siklus (bukan menunggu)
+nyalakan "radar-roso-dalang.sh" "db/aiot/radar-roso/pid-dalang" "db/aiot/radar-roso/.lock-dalang" "otak dalang (mekanik dalang radar roso)"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -109,6 +114,7 @@ cek "db/aiot/automata/pid" x x "automata-repair"
 cek "db/aiot/automata/pid-pemanas" x x "pemanas-rute"
 cek "db/aiot/radar-roso/pid" x x "radar-roso"
 cek "db/aiot/radar-roso/pid-likuidasi" x x "radar-roso-likuidasi"
+cek "db/aiot/radar-roso/pid-dalang" x x "radar-roso-dalang"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do
