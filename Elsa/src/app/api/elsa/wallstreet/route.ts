@@ -262,11 +262,13 @@ async function pausLangsung(dompet: { alamat: string; label: string | null }[]):
           const alamat = '0x' + (l.topics[idx]?.slice(26) ?? '');
           const token = Number(BigInt(l.data || '0x0') / 10n ** 15n) / 1000; // 18 desimal
           if (!alamat || alamat === '0x' || !(token > 0)) continue;
-          const t = l.blockTimestampMs
+          const tMentah = l.blockTimestampMs
             ? parseInt(l.blockTimestampMs, 10)
             : l.blockTimestamp
               ? parseInt(l.blockTimestamp, 16) * 1000
-              : NaN; // jujur: tanpa waktu = tak masuk jendela, dihitung nTanpaWaktu
+              : NaN;
+          // normalisasi: beberapa rpc kirim detik meski namanya Ms
+          const t = tMentah > 1e12 ? tMentah : tMentah > 1e9 ? tMentah * 1000 : NaN;
           kejadian.push({ t, alamat, arah, token, label: labelMap.get(alamat.toLowerCase()) ?? '' });
         }
       };
