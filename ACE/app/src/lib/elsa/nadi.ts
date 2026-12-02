@@ -25,7 +25,7 @@ import { catatOtonomi } from './otonomi';
 
 const DIR_NADI = '/home/z/my-project/db/elsa/nadi-gudang';
 const FILE_DENYUT = `${DIR_NADI}/denyut.json`;
-const JEDA_MS = 3 * 60_000; // V320 anti-jeda: 5→3 mnt
+const JEDA_MS = 5 * 60_000;
 const CAP_RIWAYAT = 120;
 
 type Rec = Record<string, unknown>;

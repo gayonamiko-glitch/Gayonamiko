@@ -48,24 +48,6 @@ async function klineBybit(category: 'spot', symbol: string, interval: 'D' | '240
   return cs;
 }
 
-// futaka-10: pintu darurat candlestick Gate.io (spot) — bentuk baris:
-// [t_detik, volume_base, close, high, low, open, quote_volume, closed] (naik oleh waktu)
-async function klineGate(symbol: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
-  const iv = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
-  const url = `${GATE_BASE}/spot/candlesticks?currency_pair=${gatePair(symbol)}&interval=${iv}&limit=${limit}`;
-  const res = await fetchLawanLimit(url);
-  if (!res.ok) throw new Error(`gate ${res.status} ${symbol} ${interval}`);
-  const j = (await res.json()) as string[][];
-  const list = Array.isArray(j) ? j : [];
-  if (list.length === 0) throw new Error('gate kline kosong');
-  return list
-    .map((r) => ({
-      t: Number(r[0]) * 1000, o: Number(r[5]), h: Number(r[3]), l: Number(r[4]), c: Number(r[2]), v: Number(r[1]),
-    }))
-    .filter((c) => Number.isFinite(c.t) && Number.isFinite(c.c))
-    .sort((a, b) => a.t - b.t);
-}
-
 export async function getCandles(symbol: string, interval: 'D' | '240' | '60', limit = 200): Promise<Candle[]> {
   const key = `${symbol}_${interval}_${limit}`;
   const hit = memCache.get(key);
@@ -81,16 +63,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
   } catch {
     /* abai */
   }
-  // futaka-10 hukum 5: bybit diblokir CDN = bukan alasan buta — pintu darurat gate-spot
-  let data: Candle[];
-  try {
-    data = await klineBybit('spot', symbol, interval, limit);
-  } catch (e) {
-    console.warn(
-      `[lawan-tembok] bybit kline ${symbol} ${interval} gagal (${e instanceof Error ? e.message : 'err'}) — pintu darurat gate-spot dibuka`,
-    );
-    data = await klineGate(symbol, interval, limit);
-  }
+  const data = await klineBybit('spot', symbol, interval, limit);
   memCache.set(key, { at: Date.now(), data });
   try {
     const fs = await import('fs');
@@ -105,55 +78,19 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
 export async function ticker24h(symbol: string) {
   const url = `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${symbol}`;
   const res = await fetchLawanLimit(url);
-  if (res.ok) {
-    const j = await res.json();
-    const row = j.result?.list?.[0];
-    if (row) {
-      return {
-        lastPrice: Number(row.lastPrice),
-        prevPrice24h: Number(row.prevPrice24h),
-        high24h: Number(row.highPrice24h),
-        low24h: Number(row.lowPrice24h),
-        volume24h: Number(row.volume24h),
-        turnover24h: Number(row.turnover24h),
-        perubahan24jPct: Number(row.price24hPcnt) * 100,
-        venue: 'bybit-spot',
-      };
-    }
-  }
-  return gateTicker(symbol);
-}
-
-// FUTAKA-10 hukum 5 — JANGAN TUNDUK pada tembok jaringan: api.bybit.com bisa diblokir CDN
-// (403 CloudFront, terbukti 2026-12-01 23:24Z; bytick ikut 403, OKX tak punya INIT).
-// Celah dibuka: Gate.io sebagai pintu darurat — data tetap nyata, venue dicatat jujur,
-// bukan angka karangan. (futaka-10: "Limit hanyalah angin, bukan tembok.")
-const GATE_BASE = 'https://api.gateio.ws/api/v4';
-const gatePair = (symbol: string) => symbol.replace(/USDT$/, '_USDT');
-
-async function gateTicker(symbol: string) {
-  try {
-    const res = await fetchLawanLimit(`${GATE_BASE}/spot/tickers?currency_pair=${gatePair(symbol)}`);
-    if (!res.ok) return null;
-    const j = await res.json();
-    const row = Array.isArray(j) ? j[0] : null;
-    if (!row || !row.last) return null;
-    const pct = Number(row.change_percentage ?? 0);
-    const last = Number(row.last);
-    console.warn(`[lawan-tembok] bybit ${symbol} gagal (CDN/403?) — pintu darurat gate-spot dibuka`);
-    return {
-      lastPrice: last,
-      prevPrice24h: pct <= -100 ? 0 : last / (1 + pct / 100),
-      high24h: Number(row.high_24h ?? 0),
-      low24h: Number(row.low_24h ?? 0),
-      volume24h: Number(row.base_volume ?? 0),
-      turnover24h: Number(row.quote_volume ?? 0),
-      perubahan24jPct: pct,
-      venue: 'gate-spot',
-    };
-  } catch {
-    return null;
-  }
+  if (!res.ok) return null;
+  const j = await res.json();
+  const row = j.result?.list?.[0];
+  if (!row) return null;
+  return {
+    lastPrice: Number(row.lastPrice),
+    prevPrice24h: Number(row.prevPrice24h),
+    high24h: Number(row.highPrice24h),
+    low24h: Number(row.lowPrice24h),
+    volume24h: Number(row.volume24h),
+    turnover24h: Number(row.turnover24h),
+    perubahan24jPct: Number(row.price24hPcnt) * 100,
+  };
 }
 
 export async function tickerLinear(symbol: string) {

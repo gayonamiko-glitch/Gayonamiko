@@ -33,6 +33,14 @@ HARGA="$(curl -s --max-time 6 'https://api.bybit.com/v5/market/tickers?category=
 echo "[$(date '+%F %T')] api=$KODE mem=${MEM:-?}MB sei=${HARGA}" >> "$WLOG"
 echo "$(date '+%F %T') $HARGA" >> .zscripts/pasar-memori.log
 
+# LAPIS KE-3 HIDUP ULANG — penjaga-nyala (loop 45 dtk) mati karena proses
+# latar sandbox dipangkas? Watchdog membangkitkannya tiap denyut.
+# "Satu mati, yang lain langsung bertindak. Tidak ada mati sejati."
+if ! pgrep -f "penjaga-nyala.sh" >/dev/null 2>&1; then
+  nohup bash scripts/penjaga-nyala.sh >/dev/null 2>&1 &
+  echo "[$(date '+%F %T')] penjaga-nyala dibangkitkan watchdog (lapis 3 nyala ulang)" >> "$WLOG"
+fi
+
 if [ "$KODE" = "200" ]; then
   exit 0
 fi

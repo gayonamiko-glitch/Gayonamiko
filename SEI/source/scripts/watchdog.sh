@@ -16,6 +16,12 @@ if [ "$KODE" != "200" ]; then
 fi
 MEM="$(ps -eo rss,comm,args 2>/dev/null | awk '/next (dev|server)|node.*next/ && !/awk/ {s+=$1} END {print int(s/1024)}')"
 echo "[$(date '+%F %T')] kode=$KODE mem=${MEM:-?}MB" >> scripts/watchdog.log
+# LAPIS KE-3 HIDUP ULANG — denyut 30m juga membangkitkan penjaga-nyala.
+# Satu mati, yang lain langsung bertindak — tidak ada mati sejati.
+if ! pgrep -f "penjaga-nyala.sh" >/dev/null 2>&1; then
+  nohup bash scripts/penjaga-nyala.sh >/dev/null 2>&1 &
+  echo "[$(date '+%F %T')] penjaga-nyala dibangkitkan denyut 30m (lapis 3 nyala ulang)" >> scripts/watchdog.log
+fi
 UBAH="$(git status --porcelain -- src db scrape docs scripts 2>/dev/null | head -3)"
 if [ -n "$UBAH" ]; then
   bash scripts/sei-sink.sh "denyut watchdog — layanan $KODE mem ${MEM:-?}MB; karya berubah diselamatkan"

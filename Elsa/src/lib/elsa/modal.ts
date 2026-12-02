@@ -25,10 +25,6 @@ import fs from 'fs';
 // neuron, bodoh karena gak ada otak") — neuron keyakinan + kalibrasi
 // mandiri + kepahaman tertambang + modulasi vonis + kesaksian AR-E11
 import { denyutModal, hitungModulasiVonis, type ModalJiwa } from './modal-jiwa';
-// LAPISAN PASAR CADANGAN (v1): Bybit menolak (403/geo-blok) BUKAN alasan
-// organ mati — harga/OI/funding/tape/kline segar dari venue lain yang
-// teruji hidup. Satu sumber mati ≠ empat organ mati.
-import { perpTickerCadangan, spotTickerCadangan, perpKlinesCadangan, perpTradesCadangan, spotTradesCadangan, fundingHistoryCadangan, amanCadangan } from './pasar-cadangan';
 
 const BASE = 'https://api.bybit.com';
 const GATE = 'https://api.gateio.ws/api/v4/futures/usdt';
@@ -253,14 +249,7 @@ async function trades(category: 'linear' | 'spot', limit = 1000): Promise<Trade[
 // hanya mengembalikan potongan beberapa menit; whale print jarang muncul)
 const JENDELA_TAPE_MS = 30 * 60_000;
 async function tradesMemori(category: 'linear' | 'spot', limit = 1000): Promise<Trade[]> {
-  // LAPISAN PASAR CADANGAN: tape segar dari venue lain bila Bybit menolak —
-  // taker flow dari BingX/MEXC/Gate = kebenaran yang sama; memori tetap akumula.
-  const fresh = await trades(category, limit).catch(async () => {
-    try {
-      const cad = category === 'linear' ? await perpTradesCadangan(limit) : await spotTradesCadangan(limit);
-      return cad.map((t) => ({ at: t.at, side: t.side, size: t.size, price: t.price }));
-    } catch { return []; }
-  });
+  const fresh = await trades(category, limit);
   const bufKey = `tape_${category}`;
   const semua = bacaJson<Record<string, Trade[]>>(FILE_TAPE, {});
   const lama = semua[bufKey] ?? [];
@@ -1421,30 +1410,12 @@ export async function getModalPayload(): Promise<ModalData> {
     'PORTAL WAKTU: prediksi likuidasi memakai peta likuidasi + probabilitas jalan-acak (sigma 24 jam dari kline perp) + model kaskade domino — dihitung dari kondisi SEKARANG untuk harga yang BELUM terjadi.',
   ];
 
-  const [tlR, tsR, fhR, arR, perpT, spotT, perp1hR, gk, gs15, gs1h, oi1hR, ar1hR] = await Promise.all([
-    // LAPISAN PASAR CADANGAN per-sumber: satu venue menolak ≠ organ mati
-    amanCadangan(tickerLinear, perpTickerCadangan, null),
-    amanCadangan(tickerSpot, () => spotTickerCadangan('ELSAUSDT'), null),
-    amanCadangan(() => fundingHistory(24), () => fundingHistoryCadangan(24), null),
-    amanCadangan(() => accountRatio(7), async () => [] as { at: number; buy: number; sell: number }[], null),
-    tradesMemori('linear', 1000), tradesMemori('spot', 1000),
-    amanCadangan(() => klineLinear('60', 200), () => perpKlinesCadangan('60', 200), null),
+  const [tl, ts, fh, ar, perpT, spotT, perp1h, gk, gs15, gs1h, oi1h, ar1h] = await Promise.all([
+    tickerLinear(), tickerSpot(), fundingHistory(24), accountRatio(7),
+    tradesMemori('linear', 1000), tradesMemori('spot', 1000), klineLinear('60', 200),
     gateKontrak().catch(() => null), gateStats('15m'), gateStats('1h'),
-    amanCadangan(() => oiHistoryBybit(48), async () => [] as { at: number; oi: number }[], null),
-    amanCadangan(() => accountRatio1h(24), async () => [] as { at: number; buy: number }[], null),
+    oiHistoryBybit(48), accountRatio1h(24),
   ]);
-  const tl = tlR.data ?? { lastPrice: 0, prevPrice24h: 0, high24h: 0, low24h: 0, price24hPcnt: 0, turnover24h: 0, volume24h: 0, openInterest: 0, fundingRate: 0, nextFundingTime: 0 };
-  const ts = tsR.data ?? { lastPrice: 0, turnover24h: 0, volume24h: 0 };
-  const fh = fhR.data ?? [];
-  const ar = arR.data ?? [];
-  const perp1h = perp1hR.data ?? [];
-  const oi1h = oi1hR.data ?? [];
-  const ar1h = ar1hR.data ?? [];
-  const sumberPerpLabel = tlR.sumber === 'primer' ? null : (tlR.data as { sumber?: string } | null)?.sumber ?? null;
-  const sumberSpotLabel = tsR.sumber === 'primer' ? null : (tsR.data as { sumber?: string } | null)?.sumber ?? null;
-  if (sumberPerpLabel || sumberSpotLabel) {
-    catatan.push(`LAPISAN PASAR CADANGAN AKTIF (BUKTI, bukan karangan): Bybit menolak di jaringan ini — perp: ${sumberPerpLabel ?? 'bybit'}, spot: ${sumberSpotLabel ?? 'bybit'}; kline perp sumber ${perp1hR.sumber}; semua angka tetap dari venue hidup, tidak ada yang dikarang.`);
-  }
 
   // taker imbalance dari trade terakhir
   const imb = (ts: Trade[]) => {
@@ -1457,17 +1428,11 @@ export async function getModalPayload(): Promise<ModalData> {
 
   // snapshot harga & basis
   const hargaSpot = ts.lastPrice || tl.lastPrice;
-  const hargaPerp = tl.lastPrice || (await gatePerpTicker())?.last || hargaSpot;
+  const hargaPerp = tl.lastPrice;
   const basisPct = hargaSpot > 0 ? ((hargaPerp - hargaSpot) / hargaSpot) * 100 : 0;
 
-  // memori OI — LAPISAN CADANGAN: bila OI tak terbaca dari venue manapun,
-  // lanjutkan nilai memori terakhir (kontinuitas) — JANGAN catat nol yang
-  // meracuni delta (pasar tak hilang hanya karena satu venue menolak).
-  const histOISebelumnya = bacaJson<SnapOI[]>(FILE_HIST, []);
-  const oiSekarang = tl.openInterest > 0
-    ? tl.openInterest
-    : (histOISebelumnya.length && histOISebelumnya[histOISebelumnya.length - 1].oi > 0 ? histOISebelumnya[histOISebelumnya.length - 1].oi : 0);
-  const mem = catatOI({ oi: oiSekarang, price: hargaPerp, funding: tl.fundingRate });
+  // memori OI
+  const mem = catatOI({ oi: tl.openInterest, price: hargaPerp, funding: tl.fundingRate });
   const histOI = bacaJson<SnapOI[]>(FILE_HIST, []);
   const d1 = deltaDariMemori(histOI, 60 * 60_000);
   const d4 = deltaDariMemori(histOI, 4 * 60 * 60_000);
@@ -1572,7 +1537,7 @@ export async function getModalPayload(): Promise<ModalData> {
 
   const sensus = hitungSensus({
     hargaPerp,
-    bybitOI: oiSekarang, bybitVol: tl.turnover24h, bybitSpotVol: ts.turnover24h,
+    bybitOI: tl.openInterest, bybitVol: tl.turnover24h, bybitSpotVol: ts.turnover24h,
     bybitRatioBuy: lsTerakhir ? lsTerakhir.buy : null, bybitRatioSell: lsTerakhir ? lsTerakhir.sell : null,
     gateOI: gpt && gpt.totalSize > 0 ? gpt.totalSize * quanto : (gs1hLast?.oi ? gs1hLast.oi * (gk?.quanto ?? 10) : null),
     gateVol: gpt?.vol24j ?? null, gateFunding: gpt?.funding ?? null,
@@ -1668,12 +1633,10 @@ export async function getModalPayload(): Promise<ModalData> {
 
   const data: ModalData = {
     at: new Date().toISOString(),
-    meta: { sumber: sumberPerpLabel || sumberSpotLabel
-      ? `Bybit v5 publik ditolak jaringan ini — LAPISAN PASAR CADANGAN v1 aktif: ${[sumberPerpLabel, sumberSpotLabel].filter(Boolean).join(' + ')} + Gate.io contract stats ELSA_USDT (jumlah akun, top-20 whale, likuidasi nyata)`
-      : 'Bybit v5 publik (perp+spot ELSAUSDT) + Gate.io contract stats ELSA_USDT (jumlah akun, top-20 whale, likuidasi nyata)', catatan },
+    meta: { sumber: 'Bybit v5 publik (perp+spot ELSAUSDT) + Gate.io contract stats ELSA_USDT (jumlah akun, top-20 whale, likuidasi nyata)', catatan },
     harga: { spot: hargaSpot, perp: hargaPerp, basisPct: Math.round(basisPct * 1000) / 1000, perubahan24jPct: Math.round(tl.price24hPcnt * 100) / 100, high24h: tl.high24h, low24h: tl.low24h },
     oi: {
-      sekarang: oiSekarang, oiUsd: Math.round(oiSekarang * hargaPerp),
+      sekarang: tl.openInterest, oiUsd: Math.round(tl.openInterest * hargaPerp),
       delta1j: d1OI === null ? null : Math.round(d1OI * 100) / 100,
       delta4j: d4OI === null ? null : Math.round(d4OI * 100) / 100,
       delta24j: d24OI === null ? null : Math.round(d24OI * 100) / 100,
@@ -1681,7 +1644,7 @@ export async function getModalPayload(): Promise<ModalData> {
       hargaDelta4j: d4.harga === null ? null : Math.round(d4.harga * 100) / 100,
       hargaDelta24j: d24.harga === null ? null : Math.round(d24.harga * 100) / 100,
       jumlahSampel: histOI.length + oi1h.length,
-      keterangan: `open interest saat ini ${oiSekarang.toLocaleString('id-ID')} ELSA ≈ ${fmtUsd(oiSekarang * hargaPerp)} · riwayat resmi Bybit ${oi1h.length} titik (1 jam) + memori otak ${histOI.length} sampel`,
+      keterangan: `open interest saat ini ${tl.openInterest.toLocaleString('id-ID')} ELSA ≈ ${fmtUsd(tl.openInterest * hargaPerp)} · riwayat resmi Bybit ${oi1h.length} titik (1 jam) + memori otak ${histOI.length} sampel`,
       riwayat: oi1h,
     },
     orang: {

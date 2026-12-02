@@ -1076,21 +1076,17 @@ export function bacaPelajaranSemua(): Pelajaran[] {
 // ingatan >45 hari dan tak pernah terbukti memperbaiki diadili BUSUK dan
 // dimusnahkan dari konsultasi. Ingatan yang tidak pernah dibantai adalah
 // racun yang pelan-pelan membunuh masa depan.
-export function pengadilanMemori(): { at: string; total: number; busuk: number[]; duel: number[]; hidup: number; vonis: string } {
+export function pengadilanMemori(): { at: string; total: number; busuk: number[]; hidup: number; vonis: string } {
   const pel = bacaPelajaranSemua();
   const umur = (hariAsal: string) => Math.floor((Date.now() - Date.parse(`${hariAsal}T00:00:00Z`)) / 86400000);
   const busuk = pel.filter((p) => umur(p.hariAsal) >= 45 && p.netPerbaikan <= 0).map((p) => p.id);
-  // V319 — DUEL MEMORI: ingatan lama dipaksa bertarung vs medan kini. Yang
-  // terluka (usang 14-44 hari TANPA satu bukti memperbaiki) masih boleh
-  // bertarung — tapi masuk antrean pembantaian: pulih atau dibantai.
-  const duel = pel.filter((p) => umur(p.hariAsal) >= 14 && umur(p.hariAsal) < 45 && p.netPerbaikan <= 0).map((p) => p.id);
-  const hidup = pel.length - busuk.length - duel.length;
+  const hidup = pel.length - busuk.length;
   const vonis = busuk.length
-    ? `${busuk.length} ingatan BUSUK diadili (usang >45 hari DAN tak pernah terbukti memperbaiki) dan DIMUSNAHKAN dari konsultasi — logika usang tidak boleh mengotori keputusan baru; ${duel.length} terluka di duel (antrean bantai bila tak pulih); ${hidup} ingatan hidup tetap bertarung. Berani melupakan dengan kejam: itulah syarat otak tetap muda.`
+    ? `${busuk.length} ingatan BUSUK diadili (usang >45 hari DAN tak pernah terbukti memperbaiki) dan DIMUSNAHKAN dari konsultasi — logika usang tidak boleh mengotori keputusan baru; ${hidup} ingatan hidup tetap bertarung. Berani melupakan dengan kejam: itulah syarat otak tetap muda.`
     : pel.length
-      ? `${pel.length} ingatan diadili — ${duel.length} TERLUKA DI DUEL (usang 14-44 hari tanpa satu bukti memperbaiki: pulih atau dibantai), ${hidup} sehat dan bertarung; pengadilan tetap berjalan: yang usang tanpa bukti akan dibantai saat denyut berikutnya.`
+      ? `${pel.length} ingatan diadili — semua masih hidup (baru atau pernah terbukti); pengadilan tetap berjalan: yang usang tanpa bukti akan dibantai saat denyut berikutnya.`
       : 'gudang ingatan masih kosong — belum ada yang diadili; pengadilan tetap berdiri untuk ingatan pertama';
-  const hasil = { at: new Date().toISOString(), total: pel.length, busuk, duel, hidup, vonis };
+  const hasil = { at: new Date().toISOString(), total: pel.length, busuk, hidup, vonis };
   try { fs.mkdirSync(DIR_UJIAN, { recursive: true }); fs.writeFileSync(`${DIR_UJIAN}/pengadilan.json`, JSON.stringify(hasil, null, 1)); } catch { /* tulis menyusul */ }
   return hasil;
 }
