@@ -272,10 +272,13 @@ async function ambilCMC(): Promise<{ unlock: UnlockData; cexDex: CexDexData; sup
     selfReported: !!u.selfReported,
     sumber: 'CMC tokenUnlockLatest (data unlock setara Tokenomist, self-reported)',
   };
+  const cexVol = num(d.cexVolume);
+  const dexVol = num(d.dexVolume);
   const cexDex: CexDexData = {
-    cexUsd: num(d.cexVolume), dexUsd: num(d.dexVolume),
-    dexSharePct: num(d.cexVolume) && num(d.dexVolume) ? ((num(d.dexVolume) ?? 0) / ((num(d.cexVolume) ?? 0) + (num(d.dexVolume) ?? 0))) * 100 : null,
-    sumber: 'CMC data-api volume split CEX vs DEX',
+    cexUsd: cexVol,
+    dexUsd: dexVol && dexVol > 0 ? dexVol : null, // 0 dari CMC = split DEX TIDAK DIBERIKAN, bukan nol sungguhan — jujur
+    dexSharePct: cexVol && dexVol ? (dexVol / (cexVol + dexVol)) * 100 : null,
+    sumber: dexVol ? 'CMC data-api volume split CEX vs DEX' : 'CMC hanya cex — split DEX tak disediakan utk SEI (dicoba isi dari DEXScreener di denyut PB-06)',
   };
   return {
     unlock, cexDex,
@@ -474,6 +477,22 @@ async function bybitBukuSumber(category: 'spot' | 'linear', venue: string): Prom
   return { venue, bidLv: lv(j.result?.b), askLv: lv(j.result?.a) };
 }
 
+// PB-06 — vena buku tambahan: bybit 403 di IP sandbox tidak boleh membuat
+// deteksi dinding-hantu buta. OKX books + Gate order book = mata kedua & ketiga.
+async function okxBukuSumber(venue: string): Promise<BukuSumber> {
+  const j = (await getJson('https://www.okx.com/api/v5/market/books?instId=SEI-USDT&sz=100', 9000)) as { code?: string; data?: { bids?: string[][]; asks?: string[][] }[] };
+  const d = j?.data?.[0];
+  if (!d) throw new Error('okx-buku kosong');
+  const lv = (rows?: string[][]) => (rows ?? []).map((r) => ({ p: Number(r[0]), usd: Number(r[0]) * Number(r[1]) })).filter((x) => x.p > 0 && x.usd > 0);
+  return { venue, bidLv: lv(d.bids), askLv: lv(d.asks) };
+}
+async function gateBukuSumber(venue: string): Promise<BukuSumber> {
+  const j = (await getJson('https://api.gateio.ws/api/v4/spot/order_book?currency_pair=SEI_USDT&limit=100', 9000)) as { bids?: string[][]; asks?: string[][] };
+  const lv = (rows?: string[][]) => (rows ?? []).map((r) => ({ p: Number(r[0]), usd: Number(r[0]) * Number(r[1]) })).filter((x) => x.p > 0 && x.usd > 0);
+  if (!lv(j.bids).length && !lv(j.asks).length) throw new Error('gate-buku kosong');
+  return { venue, bidLv: lv(j.bids), askLv: lv(j.asks) };
+}
+
 // DINDING HANTU — spoofing: dinding besar di ronda lalu hilang/empes di ronda kini
 // (bukan dimakan jadi transaksi: harga kini masih dekat dindingnya, artinya
 // pesanan itu DITARIK — pesanan yang tak berniat dieksekusi).
@@ -612,13 +631,33 @@ export async function getSumberData(): Promise<SumberData> {
       if (!t) throw new Error('bybit: ticker kosong');
       return t;
     }),
-    ukur(store, 'bybit-buku', async () => [
-      await bybitBukuSumber('spot', 'Bybit-SPOT'),
-      await bybitBukuSumber('linear', 'Bybit-LINEAR'),
-    ]),
+    ukur(store, 'buku-vena', async () => {
+      // PB-06: vena bergilir — yang mati dilewati, yang hidup menyumbang buku.
+      const hasil: BukuSumber[] = [];
+      try { hasil.push(await bybitBukuSumber('spot', 'Bybit-SPOT')); } catch {}
+      try { hasil.push(await bybitBukuSumber('linear', 'Bybit-LINEAR')); } catch {}
+      try { hasil.push(await okxBukuSumber('OKX-SPOT')); } catch {}
+      try { hasil.push(await gateBukuSumber('GATE-SPOT')); } catch {}
+      if (!hasil.length) throw new Error('semua vena buku (bybit/okx/gate) gelap');
+      return hasil;
+    }),
   ]);
   // V3 — dinding hantu diadili SEBELUM store disimpan (ingatan spoofing ikut persist)
   const { hantu: dindingHantu } = adiliDindingHantu(store, bukuKini ?? [], Date.now());
+  // PB-06 — dexSharePct dari vena nyata: bila CMC tak menyediakan split DEX,
+  // DEXScreener menyumbang volume DEX 24j nyata (jumlah pool SEI) → porsi DEX hidup.
+  if (cmc && !(cmc.cexDex.dexUsd != null && cmc.cexDex.dexUsd > 0) && ds?.length) {
+    const dexUsd = ds.reduce((s, x) => s + (x.vol24Usd || 0), 0);
+    if (dexUsd > 0) {
+      const cexUsd = cmc.cexDex.cexUsd ?? 0;
+      cmc.cexDex = {
+        cexUsd,
+        dexUsd,
+        dexSharePct: cexUsd + dexUsd > 0 ? (dexUsd / (cexUsd + dexUsd)) * 100 : null,
+        sumber: `CMC cex $${Math.round(cexUsd).toLocaleString('id-ID')} + DEXScreener dex $${Math.round(dexUsd).toLocaleString('id-ID')} (${ds.length} pool SEI) — vena gabungan PB-06`,
+      };
+    }
+  }
   store.updateTerakhir = new Date().toISOString();
   await simpanDenyut(store);
   // supply: gabung CMC (unlock & self-reported) + CoinGecko (harga & FDV)
