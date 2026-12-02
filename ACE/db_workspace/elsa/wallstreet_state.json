@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T03:08:52.136Z",
+ "at": "2026-12-02T03:11:19.860Z",
  "koin": "ACEUSDT",
  "harga": 0,
  "perubahan24jPct": null,
@@ -52,32 +52,32 @@
  "sumberNeuron": [
   {
    "sumber": "ticker",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   },
   {
    "sumber": "recent-trade",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   },
   {
    "sumber": "open-interest",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   },
   {
    "sumber": "funding",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   },
   {
    "sumber": "orderbook",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   },
   {
    "sumber": "kline-60m",
-   "umurDtk": 48110,
+   "umurDtk": 48258,
    "status": "BASIL (belum segar)"
   }
  ],
