@@ -11,6 +11,7 @@ import type { AliranData } from '@/lib/elsa/aliran';
 import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
+import type { BelajarData } from '@/lib/elsa/belajar';
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
 import type { UjianElsaData, SesiUjian } from '@/lib/elsa/ujian';
 import type { UpgradeData, DominoAktif } from '@/lib/elsa/upgrade';
@@ -115,6 +116,7 @@ type Payload = Record<string, unknown> & {
   pengasahan?: PengasahanUI | null;
   bantai?: BantaiUI | null;
   penjara?: PenjaraUI | null;
+  belajar?: BelajarData | null;
 };
 
 type ModalFull = {
@@ -1682,6 +1684,53 @@ export default function HalamanArena() {
                       <div className="text-sm text-neutral-300">ekspektansi R {data.pertumbuhan.ekspektansi}</div>
                     </Kartu>
                   </div>
+                  {data.belajar && (
+                    <Kartu className={data.belajar.pasar.nSampel < 10 && data.belajar.berburu.nBaris === 0 ? 'border-amber-400/40' : 'border-cyan-400/30'}>
+                      <JudulKecil warna="text-cyan-300">KOMPILASI BELAJAR — dari log jadi pemahaman (selesai belajar, langsung terapkan)</JudulKecil>
+                      <div className="mb-2 flex flex-wrap gap-1.5">
+                        <span className="rounded bg-cyan-500/20 px-2 py-0.5 text-[11px] font-bold text-cyan-200">sampel pasar: {data.belajar.pasar.nSampel}</span>
+                        <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] text-neutral-200">audit organ: {data.belajar.berburu.nBaris}</span>
+                        <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] text-neutral-200">telaah kaji: {data.belajar.kaji.nBaris}</span>
+                        {data.belajar.pasar.hargaAkhir !== null && <span className="rounded bg-emerald-500/20 px-2 py-0.5 text-[11px] text-emerald-200">SEI ${data.belajar.pasar.hargaAkhir} ({((data.belajar.pasar.pcnt24jAkhir ?? 0) * 100).toFixed(2)}% 24j)</span>}
+                        {data.belajar.pasar.anomali8.length > 0 && <span className="rounded bg-rose-500/20 px-2 py-0.5 text-[11px] font-bold text-rose-200">membakar &gt;8%: {data.belajar.pasar.anomali8.length}×</span>}
+                      </div>
+                      <p className="mb-2 text-[12px] font-semibold leading-snug text-neutral-100">{data.belajar.vonis}</p>
+                      <div className="grid gap-2 text-[11.5px] lg:grid-cols-3">
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">distribusi ketegangan |24 jam|</div>
+                          {data.belajar.pasar.sebarJemaah.map((s) => (
+                            <div key={s.label} className="flex items-center justify-between">
+                              <span className="text-neutral-400">{s.label}</span>
+                              <span className="font-bold text-neutral-200">{s.n}</span>
+                            </div>
+                          ))}
+                          {data.belajar.pasar.jamPalingBergolak.length > 0 && (
+                            <div className="mt-1 text-neutral-400">jam paling bergolak: {data.belajar.pasar.jamPalingBergolak.map((j) => `${j.jam}h(${j.anomali}×)`).join(' · ')}</div>
+                          )}
+                          {data.belajar.pasar.anomali4.slice(0, 3).map((a) => <div key={a} className="text-amber-300">· {a}</div>)}
+                        </div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">audit organ bergilir (berburu)</div>
+                          {data.belajar.berburu.perOrgan.map((o) => (
+                            <div key={o.organ} className="flex items-center justify-between">
+                              <span className="text-neutral-400">{o.organ}</span>
+                              <span className={`font-bold ${o.rewel > 0 ? 'text-rose-300' : 'text-neutral-200'}`}>{o.n}{o.rewel > 0 ? ` · rewel ${o.rewel}` : ''}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                          <div className="mb-1 text-[10px] uppercase tracking-widest text-neutral-500">sebab loss — digali sampai ke akar (kaji)</div>
+                          {data.belajar.kaji.sebab.length ? data.belajar.kaji.sebab.map((s) => (
+                            <div key={s.label} className="flex items-center justify-between gap-2">
+                              <span className="text-neutral-400">{s.label}</span>
+                              <span className="font-bold text-neutral-200">{s.n}</span>
+                            </div>
+                          )) : <div className="text-neutral-500">belum ada sebab loss terekam di jendela ini</div>}
+                          <div className="mt-1 text-neutral-400">baris loss terdeteksi: {data.belajar.kaji.nLoss}</div>
+                        </div>
+                      </div>
+                    </Kartu>
+                  )}
                   <div className="grid gap-4 lg:grid-cols-2">
                     <Kartu>
                       <JudulKecil>kurikulum pertumbuhan (teratas dulu)</JudulKecil>

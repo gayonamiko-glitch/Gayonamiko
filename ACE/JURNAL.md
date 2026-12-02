@@ -49,5 +49,3 @@
 - 2026-12-01 05:40:18 push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh
 - 2026-12-01 07:53:50 push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh
 - 2026-12-01 12:43:49 push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh
-- 2026-12-02 00:55:34 push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh
-- 2026-12-02 00:56:43 push ACE — app (tanpa build/cache candle), db workspace, scripts+kit revive, download/catatan, .zscripts watchdog · folder lahan lain tidak disentuh

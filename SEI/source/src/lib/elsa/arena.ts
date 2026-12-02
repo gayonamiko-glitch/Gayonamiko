@@ -33,6 +33,7 @@ import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
 import { denyutFormulaGila, bacaKankerKemalasan, bacaPengasahan, type FormulaGila, type KankerKemalasan, type Pengasahan } from './formula';
+import { kompilasiBelajar } from './belajar';
 
 // ---------------- konstanta doktrin ----------------
 export const FEE_PER_SIDE_PCT = 0.2; // fee 0,2% × 2 = 0,4% round-trip (hukum sumber)
@@ -1662,6 +1663,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     pengasahan,
     bantai: bantaiBusuk,
     penjara,
+    belajar: kompilasiBelajar(),
     doktrin: { modul: DOCTRINE.MODULS.map((m) => ({ id: m.id, label: m.label, short: m.short, tagline: (m as { tagline?: string }).tagline ?? '', sections: (m.sections as unknown[]).length })), totalSeksi: DOCTRINE.MODULS.reduce((s, m) => s + m.sections.length, 0), papers: DOCTRINE.PAPERS.length },
     chart: cs.slice(-90).map((c) => ({ t: dayOf(c.t), o: c.o, h: c.h, l: c.l, c: c.c, v: c.v })),
   };

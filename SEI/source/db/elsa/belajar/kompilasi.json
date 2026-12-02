@@ -1,0 +1,69 @@
+{
+ "at": "2026-12-02T01:00:38.051Z",
+ "versi": "belajar-v1",
+ "pasar": {
+  "nSampel": 1,
+  "hargaAkhir": 0.03634,
+  "hargaMin": 0.03634,
+  "hargaMax": 0.03634,
+  "pcnt24jAkhir": -0.00384,
+  "sebarJemaah": [
+   {
+    "label": "tenang |24j|≤2%",
+    "n": 1
+   },
+   {
+    "label": "bergolak 2–4%",
+    "n": 0
+   },
+   {
+    "label": "membara 4–8%",
+    "n": 0
+   },
+   {
+    "label": "membakar >8%",
+    "n": 0
+   }
+  ],
+  "jamPalingBergolak": [],
+  "anomali4": [],
+  "anomali8": []
+ },
+ "berburu": {
+  "nBaris": 0,
+  "perOrgan": [
+   {
+    "organ": "otak",
+    "n": 0,
+    "rewel": 0
+   },
+   {
+    "organ": "modal",
+    "n": 0,
+    "rewel": 0
+   },
+   {
+    "organ": "nadi",
+    "n": 0,
+    "rewel": 0
+   },
+   {
+    "organ": "ujian",
+    "n": 0,
+    "rewel": 0
+   },
+   {
+    "organ": "briefing",
+    "n": 0,
+    "rewel": 0
+   }
+  ],
+  "organTerparah": null
+ },
+ "kaji": {
+  "nBaris": 0,
+  "nLoss": 0,
+  "sebab": []
+ },
+ "vonis": "gudang belajar MASIH KOSONG — dilaporkan apa adanya, bukan dikarang: daemon jaga baru menyala dan menulis memori pasar tiap menit; siklus berikutnya kompilasi ini wajib sudah berisi sampel nyata"
+}
