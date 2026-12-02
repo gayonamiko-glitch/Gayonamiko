@@ -1,17 +1,56 @@
 {
- "bobot": {},
+ "bobot": {
+  "funding": 0.8499999999999999,
+  "netSpot": 0.8499999999999999,
+  "event": 0.8999999999999999
+ },
  "prediksi": [
   {
-   "at": "2026-12-01T13:18:23.280Z",
-   "vonis": "MARKUP_SAPU_SHORT",
-   "keyakinan": 91,
-   "harga": 0.002192,
+   "at": "2026-12-02T05:24:17.361Z",
+   "vonis": "MARKDOWN",
+   "keyakinan": 58,
+   "harga": 0,
    "fitur": [
-    "funding",
-    "netSpot",
     "event"
    ]
   }
  ],
- "hasil": []
+ "hasil": [
+  {
+   "predVonis": "MARKUP_SAPU_SHORT",
+   "realVonis": "MARKDOWN",
+   "benar": false,
+   "at": "2026-12-01T16:06:34.222Z"
+  },
+  {
+   "predVonis": "MARKUP_SAPU_SHORT",
+   "realVonis": "DIAM_SEDAKAN",
+   "benar": false,
+   "at": "2026-12-01T16:06:34.222Z"
+  },
+  {
+   "predVonis": "MARKUP_SAPU_SHORT",
+   "realVonis": "MARKDOWN",
+   "benar": false,
+   "at": "2026-12-01T17:06:12.250Z"
+  },
+  {
+   "predVonis": "DIAM_SEDAKAN",
+   "realVonis": "DIAM_SEDAKAN",
+   "benar": true,
+   "at": "2026-12-01T23:16:52.249Z"
+  },
+  {
+   "predVonis": "DIAM_SEDAKAN",
+   "realVonis": "DIAM_SEDAKAN",
+   "benar": true,
+   "at": "2026-12-02T00:56:21.546Z"
+  },
+  {
+   "predVonis": "MARKDOWN",
+   "realVonis": "DIAM_SEDAKAN",
+   "benar": false,
+   "at": "2026-12-02T05:24:17.112Z"
+  }
+ ]
 }
