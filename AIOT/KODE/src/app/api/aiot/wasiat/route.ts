@@ -324,7 +324,7 @@ export async function GET() {
           : 'WASIAT BOCOR — PERBAIKAN WAJIB',
   };
 
-  return NextResponse.json({
+  const res = NextResponse.json({
     at: now,
     server: {
       status: dev?.status ?? 'tanpa-bukti',
@@ -349,4 +349,7 @@ export async function GET() {
     wdLog: wdLog.slice(-4),
     ringkas,
   });
+  // sinyal lemah: 10 dtk cukup segar, 60 dtk boleh diambil dari cache
+  res.headers.set('Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
+  return res;
 }
