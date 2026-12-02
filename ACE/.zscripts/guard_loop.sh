@@ -8,8 +8,18 @@
 # Sandbox recycle membunuh loop ini → lapisan-3 (cron platform)
 # yang menghidupkan ulang semuanya.
 # ============================================================
+# V321c — kunci eksklusif ganda: flock terbukti bocor (2 guard pegang lock
+# bersamaan saat spawn hampir serentak). Kini pidfile di dalam direktori
+# mkdir-atomik: bila pemilik pid masih hidup → keluar; bila mayat → sapu dan pegang.
+MTX=/home/z/my-project/.zscripts/guard.mtx
+if [ -d "$MTX" ]; then
+  if kill -0 "$(cat "$MTX/pid" 2>/dev/null)" 2>/dev/null; then exit 0; fi
+  rm -rf "$MTX"
+fi
+mkdir "$MTX" 2>/dev/null || exit 0
+echo $$ > "$MTX/pid"
 exec 9>/home/z/my-project/.zscripts/guard.lock
-flock -n 9 || exit 0  # sudah ada penjaga hidup — tidak boleh ganda
+flock -n 9 || exit 0  # lapis kedua, tetap dipasang
 LOG=/home/z/my-project/watchdog_otak.log
 echo "[$(date '+%F %T')] guard-60dtk ter-armed (lapisan-2)" >> "$LOG"
 while true; do
