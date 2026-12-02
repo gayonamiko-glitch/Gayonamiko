@@ -4,3 +4,4 @@
 - 2026-11-30 17:20:04 · [IKUT_ARUS] d30m +1.92% — arus naik: profit diproteksi trail, jangan buru-balik · posisi hidup: pengawal aktif: SHORT uPnl -7.85 USD (-0.84%) — jarak TP 2.81% / SL -1.17%; sent
 - 2026-11-30 17:20:04 · [RAWAT_LOKA] uPnl -7.85 USD — luka dibukukan jadi pelajaran: catat sebab di kaji.log, jangan balas dendam tanpa formula · posisi hidup: pengawal aktif: SHORT uPnl -7.85 USD (-0.84%) — jarak TP 2.81% / SL -1.17%; sent
 - 2026-12-02 01:29:09 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 2/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung
+- 2026-12-02 01:59:28 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 1/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung
