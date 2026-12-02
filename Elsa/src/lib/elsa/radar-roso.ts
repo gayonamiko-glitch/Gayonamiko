@@ -961,8 +961,9 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     { kunci: 'SEROK_INTAI', nama: 'serok mengintai — absorpsi + dinding tahan tak goyah', tahap: 'SEROK', bobot: 0.08, nilai: serokNilai * 100, dasar: serokDasar,
       bukti: `${nAbsorb} kandel absorpsi 14 hari + ${tahan.length} dompet tahan (${supplyTahanPct.toFixed(1)}% supply) tidak goyah — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain)` },
   ];
+  // nilai sub sudah skala 0..100 → Σ(bobot·nilai)/Σbobot langsung 0..100 (tanpa ×100 lagi)
   const wTot = sikSub.reduce((s, x) => s + x.bobot, 0);
-  const skorFakeLong = clamp(100 * sikSub.reduce((s, x) => s + x.bobot * x.nilai, 0) / wTot, 0, 100);
+  const skorFakeLong = clamp(sikSub.reduce((s, x) => s + x.bobot * x.nilai, 0) / wTot, 0, 100);
   const skorFakeDasar = dasarDari(sikSub.map((x) => (x.dasar === 'BUKTI' ? 'BUKTI' : null)));
 
   // FASE DIPUTUS — tangga kondisi; jawaban lemah pun dijawab (hukum 37 diwarisi)
