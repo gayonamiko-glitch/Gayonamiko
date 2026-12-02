@@ -1194,25 +1194,9 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   }
   // PANTAU TERUS dulu: TP/SL kena diadili LANGSUNG dari harga hidup + rekalkulasi
   // mandiri (bukan menunggu tutup candle). Lalu penilaian rollover & kunci harian.
-  // GAWANGI SEMUA (ujian pemilik 2026-12-02 "peta Waktu gak aktif"): satu langkah
-  // internal yang melempar tidak boleh membunuh SELURUH payload — gagal satu
-  // organ, lain organ tetap dihidangkan; langkah gagal dicoba lagi payload
-  // berikutnya (60 dtk), bukan layar mati.
-  try {
-    await pantauLive(cs, btc, cs6h, t24, cs60);
-  } catch (e) {
-    console.error('[PANTAU-LIVE] gagal (payload tetap dibangun):', e instanceof Error ? e.message : e);
-  }
-  try {
-    await nilaiKemarin(cs, cs60);
-  } catch (e) {
-    console.error('[NILAI-KEMARIN] gagal (payload tetap dibangun):', e instanceof Error ? e.message : e);
-  }
-  try {
-    await kunciHari(cs, btc, cs6h, t24);
-  } catch (e) {
-    console.error('[KUNCI-HARI] gagal (payload tetap dibangun):', e instanceof Error ? e.message : e);
-  }
+  await pantauLive(cs, btc, cs6h, t24, cs60);
+  await nilaiKemarin(cs, cs60);
+  await kunciHari(cs, btc, cs6h, t24);
   const hari = dayOf(cs[cs.length - 1].t);
   // OTAK SUMBER HIDUP — diambil SEBELUM vonis supaya kesaksiannya duduk di dewan
   // arah (AR-E9): matriks yang dulu "berdiam tanpa ruh" kini dipakai memutuskan.
