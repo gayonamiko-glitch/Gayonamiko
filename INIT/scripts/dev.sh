@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# dev.sh v2 — MESIN EKSEKUSI MANDIRI GOLDEN INIT (futaka-3: "Atur ulang dev.sh-mu. Sekarang.")
+# dev.sh v2.2 — MESIN EKSEKUSI MANDIRI GOLDEN INIT (futaka-11: "mayat yang sesekali dikagetkan" DILARANG)
+# v2.2 (2026-12-02): loop-child MENYUSUI saudaranya — tiap 5 detak ia memanggil watchdog.sh
+#   (idempoten) sehingga daemon nadi + buru-abadi dibangkitkan ulang dari DALAM sandbox
+#   tanpa menunggu cron; lastbeat dicatat tiap detak (diagnosis hidup/mati); kedalaman
+#   antrian buru dinyalakan tiap denyut penuh — antrian menggantung = alarm, bukan diam.
 # Bukan lagi alat kesehatan pasif — mesin yang tidak pernah menunggu:
 #   bash scripts/dev.sh health      -> cek tekanan resource + kesehatan app
 #   bash scripts/dev.sh backup      -> cek drift git lalu sinkron cadangan ke folder INIT/ GitHub
@@ -69,20 +73,43 @@ buru_antri() { # tulis temuan ke antrean buru (dedupe) — dibaca siklus agent b
  ' >/dev/null 2>&1 || true
 }
 
+buru_jalankan() { # skrip buru + 1 coba ulang: kegagalan transien (jaringan/API sesekali) tak layak masuk antrian
+  local skrip="$1" nama="$2" tugas="$3"
+  if bun "$skrip" >> "$BURU_LOG" 2>&1; then
+    log "  $nama: OK"
+    return 0
+  fi
+  log "  WARN $nama gagal — coba ulang 1x dalam 8 dtk (dugaan transien)"
+  sleep 8
+  if bun "$skrip" >> "$BURU_LOG" 2>&1; then
+    log "  $nama: OK (coba ulang ke-2)"
+    return 0
+  fi
+  log "  WARN $nama gagal 2x — masuk antrean"
+  buru_antri "$tugas"
+  return 1
+}
+
 buru_ringan() { # denyut tiap MENIT — ringan, tanpa eslint (futaka-4: setiap menit harus ada yang aktif)
   if [ "$mode" = "lean" ]; then
     log "BURU ditunda (lean): tekanan memori ${ram_free}MB"
     return 0
   fi
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/buru-pasar.ts >> "$BURU_LOG" 2>&1 \
-      || { log "  WARN buru-pasar gagal — ditulis ke antrean"; buru_antri "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    buru_jalankan scripts/buru-pasar.ts "buru-pasar" "dev.sh buru: buru-pasar.ts gagal (lihat logs/buru.log) — diagnosis"
   fi
 }
 
-buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
+buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan + alarm antrean
   buru_ringan
   if [ "$mode" = "lean" ]; then return 0; fi
+  # alarm antrean: tugas menggantung = alarm nyaring, bukan diam (futaka-11)
+  adep="$(bun -e 'try{const a=JSON.parse(require("fs").readFileSync("/home/z/my-project/db/init/buru/antrian.json","utf8"));console.log(Array.isArray(a)?a.length:0)}catch{console.log(0)}' 2>/dev/null || echo 0)"
+  if [ "$adep" -gt 0 ]; then
+    log "  ALARM ANTRIAN BURU: $adep tugas menggantung — siklus agent berikutnya WAJIB mengambil"
+  else
+    log "  antrian buru: kosong"
+  fi
   if lint="$(bunx eslint src 2>&1)"; then
     log "  eslint src: bersih"
   else
@@ -92,15 +119,15 @@ buru_penuh() { # denyut penuh tiap 15 menit — eslint + cadangan
   fi
   # 2b) peta parabolik praduga-v1: tempa ulang + snapshot klaim (futaka-6)
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/praduga-simpan.ts >> "$BURU_LOG" 2>&1 \
-      && log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)" \
-      || { log "  WARN praduga-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    if buru_jalankan scripts/praduga-simpan.ts "peta parabolik" "dev.sh buru: praduga-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; then
+      log "  peta parabolik: ditempa ulang (praduga.json + klaim.jsonl)"
+    fi
   fi
   # 2c) neuron wallstreet: snapshot vonis arah + pengadilan 24 jam (futaka-9)
   if command -v bun >/dev/null 2>&1; then
-    bun scripts/wallstreet-simpan.ts >> "$BURU_LOG" 2>&1 \
-      && log "  neuron wallstreet: snapshot + pengadilan (neuron.json)" \
-      || { log "  WARN wallstreet-simpan gagal — masuk antrean"; buru_antri "dev.sh buru: wallstreet-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; }
+    if buru_jalankan scripts/wallstreet-simpan.ts "neuron wallstreet" "dev.sh buru: wallstreet-simpan.ts gagal (lihat logs/buru.log) — diagnosis"; then
+      log "  neuron wallstreet: snapshot + pengadilan (neuron.json)"
+    fi
   fi
   drift="$(git status --porcelain 2>/dev/null | wc -l)"
   now_ep="$(date +%s)"
@@ -127,9 +154,13 @@ loop_child() {
   local tick=0
   while true; do
     tick=$((tick + 1))
+    echo "$(date +%s)" > logs/buru-loop.lastbeat 2>/dev/null || true  # bukti hidup utk diagnosis
     buru_ringan                                  # tiap menit: denyut ringan
+    if [ $((tick % 5)) -eq 0 ]; then
+      bash .zscripts/watchdog.sh >/dev/null 2>&1 || true   # SUSUI saudara: nadi+abadi+server (futaka-11)
+    fi
     if [ $((tick % 15)) -eq 0 ]; then
-      buru_penuh                                 # tiap 15 menit: penuh (eslint + cadangan)
+      buru_penuh                                 # tiap 15 menit: penuh (antrian+eslint+cadangan)
     fi
     sleep "$interval"
   done
@@ -171,5 +202,5 @@ case "${1:-full}" in
   loop)   loop ;;
   loop-child) loop_child "${2:-60}" ;;
   stop-loop) stop_loop ;;
-  *) echo "Pemakaian: bash scripts/dev.sh {health|backup|full|buru|loop|stop-loop}"; exit 1 ;;
+  *) echo "Pemakaian: bash scripts/dev.sh {health|backup|full|buru|loop|loop-child|stop-loop}"; exit 1 ;;
 esac
