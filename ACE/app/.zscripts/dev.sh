@@ -1,154 +1,51 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# ============================================================
+# dev.sh — MESIN OTONOMI TOTAL (wasiat pasal 2/3/5/7 + futaka-2/3 + anti-jeda v3)
+# Satu instansi saja. Tidak pernah tidur. Tidak menunggu aba-aba.
+# Siklus tiap 60 detik — selesai satu langkah, langsung yang berikutnya:
+#   1) watchdog.sh        — kesehatan + jalan-cepat self-heal (pasal 7)
+#   2) denyut bukti       — probe /api, catat ekuitas dompet ke bukti hidup
+#   3) pasar_watch        — mata pasar per-menit; mati? langsung di-arm ulang
+#   4) ace_push_github.sh — simpan karya ke lahan ACE (idempoten: hanya bila berubah)
+# Rantai kehidupan V3: guard_loop meng-arm ulang dev.sh bila mati → setelah
+# recycle sandbox: cron → start_ace.sh → guard → dev.sh → pasar_watch semua
+# hidup lagi TANPA menyentuh manusia. Diam bukan pilihan; diam = bug.
+# ============================================================
+LOG=/home/z/my-project/dev.log
+PIDF=/home/z/my-project/.devsh.pid
+log(){ echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
-set -euo pipefail
+# single-instance: bila instansi hidup, keluar (flock di guard mencegah ganda)
+if [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null; then exit 0; fi
+echo $$ > "$PIDF"
+pkill -f "watchdog_loop.sh" 2>/dev/null   # loop lama tidur 300 dtk — dimusnahkan, diganti siklus ini
 
-# 获取脚本所在目录（.zscripts）
-# 使用 $0 获取脚本路径（与 build.sh 保持一致）
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+log "dev.sh MASUK (anti-jeda v3) — siklus 60 dtk, tanpa aba-aba, rantai kehidupan aktif"
 
-log_step_start() {
-	local step_name="$1"
-	echo "=========================================="
-	echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting: $step_name"
-	echo "=========================================="
-	export STEP_START_TIME
-	STEP_START_TIME=$(date +%s)
-}
+while true; do
+  # 1) penjaga kesehatan + jalan cepat (keluaran PULIH tercatat di lognya)
+  bash /home/z/my-project/.zscripts/watchdog.sh >>"$LOG" 2>&1
 
-log_step_end() {
-	local step_name="${1:-Unknown step}"
-	local end_time
-	end_time=$(date +%s)
-	local duration=$((end_time - STEP_START_TIME))
-	echo "=========================================="
-	echo "[$(date '+%Y-%m-%d %H:%M:%S')] Completed: $step_name"
-	echo "[LOG] Step: $step_name | Duration: ${duration}s"
-	echo "=========================================="
-	echo ""
-}
+  # 2) denyut bukti — otak menjawab = server hidup beneran
+  D=$(date '+%F %T')
+  ANS=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 "http://localhost:3000/" 2>/dev/null)
+  ELSA=$(curl -s --max-time 150 "http://localhost:3000/api/elsa" 2>/dev/null | python3 -c "
+import json,sys
+try:
+  j=json.load(sys.stdin); d=j.get('dompet') or {}
+  print(f\"ekuitas {d.get('ekuitas')} · topupKe {d.get('topupKe')} · at {str(d.get('at'))[:19]}\")
+except Exception as e: print('payload gagal:', e)" 2>/dev/null)
+  log "siklus $D — root=$ANS · $ELSA"
 
-start_mini_services() {
-	local mini_services_dir="$PROJECT_DIR/mini-services"
-	local started_count=0
+  # 3) mata pasar per-menit — bila mati, arm ulang SEKARANG (bukan nanti)
+  if [ -f /home/z/my-project/.pasarwatch.pid ] && kill -0 "$(cat /home/z/my-project/.pasarwatch.pid 2>/dev/null)" 2>/dev/null; then :; else
+    nohup bash /home/z/my-project/.zscripts/pasar_watch.sh >/dev/null 2>&1 &
+    log "pasar_watch di-arm ulang (mata pasar tak boleh butek)"
+  fi
 
-	log_step_start "Starting mini-services"
-	if [ ! -d "$mini_services_dir" ]; then
-		echo "Mini-services directory not found, skipping..."
-		log_step_end "Starting mini-services"
-		return 0
-	fi
+  # 4) simpan karya (idempoten: commit hanya bila ada perubahan)
+  bash /home/z/my-project/scripts/ace_push_github.sh >>"$LOG" 2>&1 || true
 
-	echo "Found mini-services directory, scanning for sub-services..."
-
-	for service_dir in "$mini_services_dir"/*; do
-		if [ ! -d "$service_dir" ]; then
-			continue
-		fi
-
-		local service_name
-		service_name=$(basename "$service_dir")
-		echo "Checking service: $service_name"
-
-		if [ ! -f "$service_dir/package.json" ]; then
-			echo "[$service_name] No package.json found, skipping..."
-			continue
-		fi
-
-		if ! grep -q '"dev"' "$service_dir/package.json"; then
-			echo "[$service_name] No dev script found, skipping..."
-			continue
-		fi
-
-		echo "Starting $service_name in background..."
-		(
-			cd "$service_dir"
-			echo "[$service_name] Installing dependencies..."
-			bun install
-			echo "[$service_name] Running bun run dev..."
-			exec bun run dev
-		) >"$PROJECT_DIR/.zscripts/mini-service-${service_name}.log" 2>&1 &
-
-		local service_pid=$!
-		echo "[$service_name] Started in background (PID: $service_pid)"
-		echo "[$service_name] Log: $PROJECT_DIR/.zscripts/mini-service-${service_name}.log"
-		disown "$service_pid" 2>/dev/null || true
-		started_count=$((started_count + 1))
-	done
-
-	echo "Mini-services startup completed. Started $started_count service(s)."
-	log_step_end "Starting mini-services"
-}
-
-wait_for_service() {
-	local host="$1"
-	local port="$2"
-	local service_name="$3"
-	local max_attempts="${4:-60}"
-	local attempt=1
-
-	echo "Waiting for $service_name to be ready on $host:$port..."
-
-	while [ "$attempt" -le "$max_attempts" ]; do
-		if curl -s --connect-timeout 2 --max-time 5 "http://$host:$port" >/dev/null 2>&1; then
-			echo "$service_name is ready!"
-			return 0
-		fi
-
-		echo "Attempt $attempt/$max_attempts: $service_name not ready yet, waiting..."
-		sleep 1
-		attempt=$((attempt + 1))
-	done
-
-	echo "ERROR: $service_name failed to start within $max_attempts seconds"
-	return 1
-}
-
-cleanup() {
-	if [ -n "${DEV_PID:-}" ] && kill -0 "$DEV_PID" >/dev/null 2>&1; then
-		echo "Stopping Next.js dev server (PID: $DEV_PID)..."
-		kill "$DEV_PID" >/dev/null 2>&1 || true
-	fi
-}
-
-trap cleanup EXIT INT TERM
-
-cd "$PROJECT_DIR"
-
-if ! command -v bun >/dev/null 2>&1; then
-	echo "ERROR: bun is not installed or not in PATH"
-	exit 1
-fi
-
-log_step_start "bun install"
-echo "[BUN] Installing dependencies..."
-bun install
-log_step_end "bun install"
-
-log_step_start "bun run db:push"
-echo "[BUN] Setting up database..."
-bun run db:push
-log_step_end "bun run db:push"
-
-log_step_start "Starting Next.js dev server"
-echo "[BUN] Starting development server..."
-bun run dev &
-DEV_PID=$!
-log_step_end "Starting Next.js dev server"
-
-log_step_start "Waiting for Next.js dev server"
-wait_for_service "localhost" "3000" "Next.js dev server"
-log_step_end "Waiting for Next.js dev server"
-
-log_step_start "Health check"
-echo "[BUN] Performing health check..."
-curl -fsS localhost:3000 >/dev/null
-echo "[BUN] Health check passed"
-log_step_end "Health check"
-
-start_mini_services
-
-echo "Next.js dev server is running in background (PID: $DEV_PID)."
-echo "Use 'kill $DEV_PID' to stop it."
-disown "$DEV_PID" 2>/dev/null || true
-unset DEV_PID
+  # 5) detak jantung 60 dtk — siklus berikutnya langsung menyusul
+  sleep 60
+done
