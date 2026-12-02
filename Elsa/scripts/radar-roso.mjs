@@ -77,9 +77,10 @@ async function stripPasar(catatan) {
 
   // ---- 2) Gate contract_stats 5m
   const gStats5m = await ukur('2. Gate contract_stats 5m (OI, LSR, likuidasi)', async () => {
-    const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${S.gateFutures}&interval=5m&limit=2`);
+    const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${S.gateFutures}&interval=5m&limit=6`);
     if (!j.length) throw new Error('kosong');
-    const r = j[j.length - 1];
+    // baris interval muda bisa 0 — ambil baris terakhir yang benar-benar terisi (FAKTA)
+    const r = [...j].reverse().find((x) => Number(x.lsr_taker) > 0) ?? j[j.length - 1];
     lsrTaker5m = Number(r.lsr_taker); lsrAkun5m = Number(r.lsr_account);
     return `OI ${angka(Number(r.open_interest))} koin / ${fmtUsd(Number(r.open_interest_usd))} · lsr_taker ${angka(r.lsr_taker, 2)} · lsr_akun ${angka(r.lsr_account, 3)} · top L/S ${angka(r.top_long_size)} / ${angka(r.top_short_size)} · liq L/S ${fmtUsd(Number(r.long_liq_usd_new || 0))}/${fmtUsd(Number(r.short_liq_usd_new || 0))} — ditarik ${at}`;
   });
@@ -100,11 +101,11 @@ async function stripPasar(catatan) {
   const gFunding = await ukur('4. Gate funding history (100 titik)', async () => {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=${S.gateFutures}&limit=100`);
     if (!j.length) throw new Error('kosong');
-    const rates = j.map((x) => Number(x.r)).filter((x) => Number.isFinite(x)).sort((a, b) => Number(a.t) - Number(b.t));
-    fundingKini = rates[rates.length - 1];
-    fundingMean = rates.reduce((s, x) => s + x, 0) / rates.length;
-    fundingRiwayat = rates.slice(-6).map((r) => `${r}@${new Date(r.t * 1000).toISOString().slice(0, 16)}`).join(' ');
-    return `${rates.length} titik · kini ${pctStr(fundingKini * 100, 4)} · rata ${pctStr(fundingMean * 100, 4)} — ditarik ${at}`;
+    const pairs = j.map((x) => ({ r: Number(x.r), t: Number(x.t) })).filter((p) => Number.isFinite(p.r) && Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
+    fundingKini = pairs[pairs.length - 1].r;
+    fundingMean = pairs.reduce((s, p) => s + p.r, 0) / pairs.length;
+    fundingRiwayat = pairs.slice(-6).map((p) => `${p.r}@${new Date(p.t * 1000).toISOString().slice(0, 16)}`).join(' ');
+    return `${pairs.length} titik · kini ${pctStr(fundingKini * 100, 4)} · rata ${pctStr(fundingMean * 100, 4)} — ditarik ${at}`;
   });
 
   // ---- 5) Gate spot order book (dinding, imbalance)
