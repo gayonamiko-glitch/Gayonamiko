@@ -7,3 +7,4 @@
 - 2026-12-02 06:24:41 · [SAPU_SHORT_DISIPLIN] 6 dari 15 denyut terakhir d5m negatif — bias short hanya dengan SL 0.8%; lawan arah dilarang · posisi hidup: pengawal aktif: SHORT uPnl +11.76 USD (1.30%) — jarak TP 2.95% / SL -4.03%; sent
 - 2026-12-02 06:43:12 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 4/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: STOP DITARIK ke 0.0367074 — radar ignisi MENYALA arah NAIK melawan posisi SHORT
 - 2026-12-02 06:55:01 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 2/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: pengawal aktif: SHORT uPnl +10.79 USD (1.19%) — jarak TP 3.05% / SL -0.51%; sent
+- 2026-12-02 07:13:32 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 2/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: TARGET MENJALAR ke 0.0349152 — posisi SHORT searah ignisi MENYALA; profit tidak 
