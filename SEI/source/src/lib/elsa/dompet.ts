@@ -242,26 +242,89 @@ function catat(
   if (t.kurva.length > KURVA_CAP) t.kurva = t.kurva.slice(-KURVA_CAP);
 }
 
-// ---------------- orderbook nyata Bybit ----------------
-type Buku = { asks: Level[]; bids: Level[]; at: number };
+// ---------------- orderbook nyata multi-vena ----------------
+// LUKA 2026-12-02: Bybit memblokir IP sandbox → dulu vena tunggal Bybit
+// bikin jantung dompet BISU berjam-jam ("data tertunda") sementara satu
+// posisi SHORT hidup tanpa pengawalan TP/SL — eksekusi paralysy. Hukum
+// bybit.ts berlaku juga di sini: "Satu vena tersumbat bukan alasan
+// jantung berhenti." Kini buku mengalir bybit→okx→binance→gate; top-of-
+// book SEIUSDT lintas venue beda 1-2 tick — cukup untuk mengadili TP/SL
+// nyata. Vena penyumbat tidak disembunyikan: namanya ikut dicatat.
+type Buku = { asks: Level[]; bids: Level[]; at: number; vena?: string };
 const memBuku = new Map<string, Buku>();
-async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
-  const hit = memBuku.get(venue);
-  if (hit && Date.now() - hit.at < 20_000) return hit;
+
+async function ambilJsonCepat(url: string): Promise<unknown> {
+  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(9_000) });
+  if (!res.ok) throw new Error(`vena ${res.status}`);
+  return res.json();
+}
+
+function pasangBuku(asksMentah: unknown, bidsMentah: unknown, vena: string): Buku {
+  const keLevel = (r: unknown): Level => {
+    if (Array.isArray(r)) return { harga: Number(r[0]), qty: Number(r[1]) };
+    const o = r as { price?: unknown; amount?: unknown; size?: unknown };
+    return { harga: Number(o.price), qty: Number(o.amount ?? o.size) };
+  };
+  const bersih = (a: unknown[]) => a.map(keLevel).filter((l) => l.harga > 0 && l.qty > 0);
+  const asks = bersih(Array.isArray(asksMentah) ? asksMentah : []).sort((x, y) => x.harga - y.harga);
+  const bids = bersih(Array.isArray(bidsMentah) ? bidsMentah : []).sort((x, y) => y.harga - x.harga);
+  if (!asks.length || !bids.length) throw new Error(`orderbook ${vena} kosong`);
+  return { asks, bids, at: Date.now(), vena };
+}
+
+async function orderbookBybit(venue: 'spot' | 'perp'): Promise<Buku> {
   const url =
     venue === 'spot'
       ? `https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${SIMBOL}&limit=200`
       : `https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${SIMBOL}&limit=200`;
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`orderbook ${venue} ${res.status}`);
-  const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
+  const j = (await ambilJsonCepat(url)) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
   if (j.retCode !== 0) throw new Error(`orderbook retCode ${j.retCode}: ${j.retMsg ?? ''}`);
-  const asks: Level[] = (j.result?.a ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => x.harga - y.harga);
-  const bids: Level[] = (j.result?.b ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => y.harga - x.harga);
-  if (!asks.length || !bids.length) throw new Error(`orderbook ${venue} kosong`);
-  const buku = { asks, bids, at: Date.now() };
-  memBuku.set(venue, buku);
-  return buku;
+  return pasangBuku(j.result?.a ?? [], j.result?.b ?? [], `bybit-${venue}`);
+}
+async function orderbookOkx(venue: 'spot' | 'perp'): Promise<Buku> {
+  const inst = venue === 'spot' ? 'SEI-USDT' : 'SEI-USDT-SWAP';
+  const j = (await ambilJsonCepat(`https://www.okx.com/api/v5/market/books?instId=${inst}&sz=200`)) as { data?: { asks?: unknown[]; bids?: unknown[] }[] };
+  const d = j.data?.[0];
+  if (!d) throw new Error('okx kosong');
+  return pasangBuku(d.asks ?? [], d.bids ?? [], `okx-${venue}`);
+}
+async function orderbookBinance(venue: 'spot' | 'perp'): Promise<Buku> {
+  const url =
+    venue === 'spot'
+      ? `https://api.binance.com/api/v3/depth?symbol=${SIMBOL}&limit=200`
+      : `https://fapi.binance.com/fapi/v1/depth?symbol=${SIMBOL}&limit=200`;
+  const j = (await ambilJsonCepat(url)) as { asks?: unknown[]; bids?: unknown[] };
+  return pasangBuku(j.asks ?? [], j.bids ?? [], `binance-${venue}`);
+}
+async function orderbookGate(venue: 'spot' | 'perp'): Promise<Buku> {
+  const url =
+    venue === 'spot'
+      ? `https://api.gateio.ws/api/v4/spot/order_book?currency_pair=SEI_USDT&limit=200`
+      : `https://api.gateio.ws/api/v4/futures/usdt/order_book?contract=SEI_USDT&limit=200`;
+  const j = (await ambilJsonCepat(url)) as { asks?: unknown[]; bids?: unknown[] };
+  return pasangBuku(j.asks ?? [], j.bids ?? [], `gate-${venue}`);
+}
+
+async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
+  const hit = memBuku.get(venue);
+  if (hit && Date.now() - hit.at < 20_000) return hit;
+  const vena: ((v: 'spot' | 'perp') => Promise<Buku>)[] = [orderbookBybit, orderbookOkx, orderbookBinance, orderbookGate];
+  let sebab = '';
+  for (const v of vena) {
+    try {
+      const buku = await v(venue);
+      memBuku.set(venue, buku);
+      return buku;
+    } catch (e) {
+      sebab += ` ${v.name}:${e instanceof Error ? e.message : '?'}`;
+    }
+  }
+  // SEMUA vena mati → buku terakhir masih boleh mengadili ≤45 dtk
+  // (ditandai vena '-beku' supaya jujur), setelah itu jantung boleh bilang
+  // data tertunda — bukan berbohong pakai buku mayat berjam-jam.
+  const beku = memBuku.get(venue);
+  if (beku && Date.now() - beku.at < 45_000) return { ...beku, vena: `${beku.vena ?? '?'}-beku` };
+  throw new Error(`semua vena orderbook mati${sebab}`);
 }
 
 let memTicker: { at: number; last: number; turnover: number } | null = null;

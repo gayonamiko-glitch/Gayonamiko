@@ -1,12 +1,12 @@
 {
- "dihitungAt": "2026-12-01T16:09:46.722Z",
+ "dihitungAt": "2026-12-01T13:32:42.004Z",
  "data": {
   "koin": "MANTRAUSDT",
-  "dihitungAt": "2026-12-01T16:09:46.722Z",
-  "hargaKini": 0.002139,
+  "dihitungAt": "2026-12-01T13:32:42.004Z",
+  "hargaKini": 0.002204,
   "frame": {
    "jenis": "NEGATIVE-SUM",
-   "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $15.574 likuidasi short dalam 24 jam terakhir",
+   "ket": "total uang di meja BERKURANG tiap hari: est. biaya taker ±$1.000/hari dari futures saja (fee) — belum termasuk spread & slippage. Yang diambil institusi, dibayar oleh kerumunan: $2.075 likuidasi long + $15.564 likuidasi short dalam 24 jam terakhir",
    "estBiayaHarianUsd": 1000,
    "dasar": "fee 5 bps × vol24j futures $2.1 jt (asumsi terbuka)"
   },
@@ -14,15 +14,15 @@
    "smart": {
     "label": "SMART MONEY (yang punya posisi dulu & data lebih dalam)",
     "bukti": [
-     "paus net spot +$4.431 (sisi penempatan SEIMBANG) dalam jendela radar",
+     "paus net spot +$4.367 (sisi penempatan SHORT) dalam jendela radar",
      "19 cetakan paus tercatat (tiap cetakan berlabel NIAT — lihat Daftar Bandar)",
-     "pola terbaca: AKUMULASI SPOT MURNI — vonis radar: PAUS MENYERAP SPOT tanpa penempatan futures besar — akumulasi pelan-pelan (supply diambil dari orderbook)."
+     "pola terbaca: SPOT DIBELI + SHORT DIPASANG (HEDGED) — vonis radar: PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT."
     ]
    },
    "dumb": {
     "label": "DUMB MONEY (kerumunan yang datang belakangan)",
     "bukti": [
-     "funding -0.1344%  — SHORT yang membayar LONG (kerumunan condong short): yang panik turun membayar ke yang menunggu"
+     "funding -0.4063%  — SHORT yang membayar LONG (kerumunan condong short): yang panik turun membayar ke yang menunggu"
     ]
    }
   },
@@ -32,7 +32,7 @@
     "judul": "AKUMULASI SUNYI — pihak besar posisi dulu, di harga rendah",
     "status": "TERBUKTI",
     "bukti": [
-     "net spot paus +$4.431 — penimbunan terbaca",
+     "net spot paus +$4.367 — penimbunan terbaca",
      "top-20: belum terbaca",
      "19 cetakan berlabel niat: beli $510 (AKUMULASI SPOT) · beli $504 (AKUMULASI SPOT) · beli $501 (AKUMULASI SPOT)",
      "ΔOI menunggu riwayat"
@@ -43,9 +43,9 @@
     "judul": "NARASI & PROMOSI — bait dibentuk supaya kerumunan datang",
     "status": "TERPANTAU",
     "bukti": [
-     "catatan mentalist: bait tidak selalu koran — funding -0.1344% dan rasio akun — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
-     "niat per jam bandar: 18.00 TUTUP_LONG · 17.00 SHORT_BARU · 16.00 TUTUP_SHORT · 15.00 DATAR — promosi yang berhasil terlihat di sini, bukan di Telegram",
-     "pola radar: AKUMULASI SPOT MURNI · bukti: spot: beli net +$4.431 (jendela 538 menit)"
+     "catatan mentalist: bait tidak selalu koran — funding -0.4063% dan rasio akun — adalah NARASI TERTULIS DI MODAL: kerumunan sudah diberi tahu ke arah mana (yang membayar funding adalah yang percaya)",
+     "niat per jam bandar: 15.00 DATAR · 14.00 DATAR · 13.00 TUTUP_LONG · 12.00 DATAR — promosi yang berhasil terlihat di sini, bukan di Telegram",
+     "pola radar: SPOT DIBELI + SHORT DIPASANG (HEDGED) · bukti: spot: cetakan paus beli net +$4.367 (jendela 391 menit) | futures: short baru 4 jam +$11.818 (long baru hanya +$0)"
     ]
    },
    {
@@ -53,9 +53,9 @@
     "judul": "PINTU EXIT — retail adalah exit liquidity",
     "status": "TERBUKTI",
     "bukti": [
-     "pool yang sudah disapu 24 jam: long $2.075 / short $15.574 — exit liquidity bukan teori, ini tagihan",
+     "pool yang sudah disapu 24 jam: long $2.075 / short $15.564 — exit liquidity bukan teori, ini tagihan",
      "basis tak terbaca",
-     "funding -0.1344% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
+     "funding -0.4063% (SHORT yang membayar LONG (kerumunan condong short)) — arah kerumunan terbaca dari siapa yang membayar sewa"
     ]
    },
    {
@@ -65,26 +65,26 @@
     "bukti": [
      "est. fee harian ±$1.000 keluar dari sistem (negative-sum) — sebelum pintu untung/rugi dibagi",
      "likuidasi 24 jam = transfer paksa: posisi kerumunan ditutup rugi, sisi lawan menampung",
-     "paus menempatkan diri di sisi SEIMBANG — kerumunan (rasio —) menunggu penentuan sisi transfer",
+     "paus menempatkan diri di sisi SHORT — kerumunan (rasio —) menunggu penentuan sisi transfer",
      "harga akhir leg turun ×62.81 (peta parabolik) = transfer terbesar yang pernah dicatat koin ini: yang menahan di $0.057–$0.116 membayar dengan harga, bukan fee"
     ]
    }
   ],
   "neuron": {
    "vonis": "MARKUP_SAPU_SHORT",
-   "keyakinan": 87,
+   "keyakinan": 91,
    "jejak": [
-    "▲ [funding ×0.90] funding -0.1344% → kerumunan condong short (bahan bakar sapu short)",
-    "▲ [netSpot ×0.90] paus net spot +$4.431 → penimbunan (beban terangkat)",
-    "▲ [event ×0.90] dump besar ≤5 hari — sedakan/sapu pantulan adalah pola lanjutan klasik",
-    "▼ [event ×0.90] pump besar ≤5 hari — distribusi di puncak adalah pola lanjutan klasik"
+    "▲ [funding ×1.00] funding -0.4063% → kerumunan condong short (bahan bakar sapu short)",
+    "▲ [netSpot ×1.00] paus net spot +$4.367 → penimbunan (beban terangkat)",
+    "▲ [event ×1.00] dump besar ≤5 hari — sedakan/sapu pantulan adalah pola lanjutan klasik",
+    "▼ [event ×1.00] pump besar ≤5 hari — distribusi di puncak adalah pola lanjutan klasik"
    ],
-   "skorMarkdown": 0.9,
-   "skorMarkup": 2.7,
+   "skorMarkdown": 1,
+   "skorMarkup": 3,
    "fiturAktif": 4,
-   "hitRate": "MARKUP_SAPU_SHORT 0/2 (0%)",
+   "hitRate": "belum ada hasil dinilai",
    "prediksiTercatat": 1,
-   "hasilDinilai": 2,
+   "hasilDinilai": 0,
    "ket": "fitur hidup: 4 · bobot fitur berevolusi dari hasil nyata · hakim ±2% per 45 mnt"
   },
   "bandar": {
@@ -164,6 +164,24 @@
    ],
    "niatJam": [
     {
+     "jam": "12.00",
+     "niat": "DATAR",
+     "dOiUsd": 57,
+     "ket": "arus seimbang / OI tak berubah — jam tak menentukan"
+    },
+    {
+     "jam": "13.00",
+     "niat": "TUTUP_LONG",
+     "dOiUsd": -2182,
+     "ket": "OI turun + taker jual → long menutup (tekanan turun)"
+    },
+    {
+     "jam": "14.00",
+     "niat": "DATAR",
+     "dOiUsd": 2408,
+     "ket": "arus seimbang / OI tak berubah — jam tak menentukan"
+    },
+    {
      "jam": "15.00",
      "niat": "DATAR",
      "dOiUsd": -27,
@@ -180,24 +198,6 @@
      "niat": "SHORT_BARU",
      "dOiUsd": 12789,
      "ket": "taker menjual dominan + OI naik → SHORT BARU DIPASANG (beli spot di bawah + short di atas = hedged)"
-    },
-    {
-     "jam": "18.00",
-     "niat": "TUTUP_LONG",
-     "dOiUsd": -11385,
-     "ket": "OI turun + taker jual → long menutup (tekanan turun)"
-    },
-    {
-     "jam": "19.00",
-     "niat": "LONG_BARU",
-     "dOiUsd": 1243,
-     "ket": "taker membeli dominan + OI naik → posisi long baru ditempatkan"
-    },
-    {
-     "jam": "20.00",
-     "niat": "DATAR",
-     "dOiUsd": 64791,
-     "ket": "arus seimbang / OI tak berubah — jam tak menentukan"
     }
    ],
    "top20": null,
@@ -205,42 +205,42 @@
     {
      "klaim": 100000,
      "rVol24": 0.04,
-     "rKedalaman": 39,
+     "rKedalaman": 195,
      "rOi": 0.4,
      "vonis": "MENGGESER PASAR BESAR",
      "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
     },
     {
      "klaim": 500000,
-     "rVol24": 0.19,
-     "rKedalaman": 194,
+     "rVol24": 0.2,
+     "rKedalaman": 976,
      "rOi": 1.9,
      "vonis": "MENGGESER PASAR BESAR",
      "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
     },
     {
      "klaim": 1000000,
-     "rVol24": 0.39,
-     "rKedalaman": 388,
-     "rOi": 3.8,
-     "vonis": "MENGGESER PASAR BESAR",
-     "makna": "harga bisa lompat berpuluh persen sebelum dana selesai masuk — kalau diklaim tanpa pergerakan harga, GUGAT angkanya"
+     "rVol24": 0.4,
+     "rKedalaman": 1952,
+     "rOi": 3.7,
+     "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
+     "makna": "melebihi kapasitas pasar MANTRA ini (0.4× volume 24 jam, 1.952× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
     },
     {
      "klaim": 10000000,
-     "rVol24": 3.9,
-     "rKedalaman": 3880,
-     "rOi": 38.2,
+     "rVol24": 3.98,
+     "rKedalaman": 19521,
+     "rOi": 37,
      "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
-     "makna": "melebihi kapasitas pasar MANTRA ini (3.9× volume 24 jam, 3.880× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
+     "makna": "melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 19.521× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
     },
     {
      "klaim": 100000000,
-     "rVol24": 38.96,
-     "rKedalaman": 38798,
-     "rOi": 381.5,
+     "rVol24": 39.79,
+     "rKedalaman": 195209,
+     "rOi": 370.3,
      "vonis": "TIDAK MUNGKIN VIA PASAR TERBUKA",
-     "makna": "melebihi kapasitas pasar MANTRA ini (39.0× volume 24 jam, 38.798× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
+     "makna": "melebihi kapasitas pasar MANTRA ini (39.8× volume 24 jam, 195.209× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI"
     }
    ]
   },
@@ -248,210 +248,17 @@
    "penyembelihan": [],
    "garisN": 10,
    "catatan": [
-    "audit dana: klaim $10jt → rasio vol24 3.90× · kedalaman 3880.00× · OI 38.20× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (3.9× volume 24 jam, 3.880× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
-    "audit dana: klaim $100jt → rasio vol24 38.96× · kedalaman 38798.00× · OI 381.50× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (39.0× volume 24 jam, 38.798× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
-    "funding ekstrem -0.134% — mekanik pemerasan sewa antar sisi",
+    "audit dana: klaim $1jt → rasio vol24 0.40× · kedalaman 1952.00× · OI 3.70× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (0.4× volume 24 jam, 1.952× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
+    "audit dana: klaim $10jt → rasio vol24 3.98× · kedalaman 19521.00× · OI 37.00× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (4.0× volume 24 jam, 19.521× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
+    "audit dana: klaim $100jt → rasio vol24 39.79× · kedalaman 195209.00× · OI 370.30× → TIDAK MUNGKIN VIA PASAR TERBUKA: melebihi kapasitas pasar MANTRA ini (39.8× volume 24 jam, 195.209× kedalaman ±2%) — kalau dikabarkan: dana OTC luar bursa, transfer internal antar dompet, UNLOCK, atau KABAR BOHONG. Cek jejak: candle/volume/OI tidak bergerak sesuai = pertanda PALSU; akumulasi kecil berulang yang nyata = pertanda ASLI",
+    "funding ekstrem -0.406% — mekanik pemerasan sewa antar sisi",
     "kebusukan ditulis hanya yang TERUKUR dari data; rumor tidak dibeli"
    ]
   },
-  "pilar": [
-   {
-    "no": 1,
-    "nama": "Positioning Advantage — siapa yang sudah masuk lebih dulu di harga rendah",
-    "status": "TERBUKTI",
-    "skor": 61,
-    "bukti": [
-     "paus net spot +$4.431 — penimbunan hidup",
-     "14/19 cetakan paus = AKUMULASI (beli taker)",
-     "akumulasi senyap organ modal: TANPA_AKUMULASI_MENONJOL (skor 5)",
-     "harga hanya 1.16× dari low 30 hari — posisi masih murah"
-    ],
-    "hol": [
-     "dark pool, block trade, dan options positioning TIDAK terbaca dari organ ini — ditandai, tidak diarikan"
-    ]
-   },
-   {
-    "no": 2,
-    "nama": "Information Asymmetry — senjata paling sunyi",
-    "status": "ASIMETRI_RENDAH",
-    "skor": 0,
-    "bukti": [
-     "organ tercepat kita: 0 mnt umur data (6 sumber) — gap informasi kecil untuk kita, besar untuk yang lambat",
-     "denyut langsung: 60 trade tape dibaca dalam 0.1 dtk (bybit:spot-tape, gate:funding) — kecepatan institusi, bukan jendela organ"
-    ],
-    "hol": [
-     "news flow, insider, regulatory filing tidak terbaca langsung — hanya proxy modal; order flow toxicity dihitung dari share paus, bukan VPIN penuh"
-    ]
-   },
-   {
-    "no": 3,
-    "nama": "Narrative Engineering — narasi selalu telat dari modal",
-    "status": "MENUNGGU_JEJAK",
-    "skor": null,
-    "bukti": [
-     "riwayat akun belum cukup panjang untuk mengukur jeda narasi"
-    ],
-    "hol": [
-     "influencer/media/KOL tidak terbaca langsung — timeline ini dari LEDGER (akun & candle), bukan Telegram; koran tidak diarikan"
-    ]
-   },
-   {
-    "no": 4,
-    "nama": "Capital Flow Mapping — aliran modal smart vs ritel",
-    "status": "HIDUP",
-    "skor": null,
-    "bukti": [
-     "SMART MONEY: net $4.431 (spot paus +$4.431 + tape paus +$0)",
-     "KERUMUNAN: net $0 (taker total +$0 dikurangi bagian paus) — sekoneer arah (meja belum berbalik)",
-     "venue: spot $0.4 jt/hari vs futures $2.1 jt/hari — perp 5.1× spot: panggung utama manipulasi ada di futures",
-     "sewa berjalan: $0/hari dipindahkan antar sisi via funding (OI $0.0 jt × rate × 3)",
-     "niat bandar 6 jam terakhir: 20.00 DATAR · 19.00 LONG_BARU · 18.00 TUTUP_LONG · 17.00 SHORT_BARU · 16.00 TUTUP_SHORT · 15.00 DATAR"
-    ],
-    "hol": [
-     "volume profile by entity hanya tersedia sebagai share paus di tape — breakdown per entitas penuh tidak diumumkan venue"
-    ]
-   },
-   {
-    "no": 5,
-    "nama": "Exit Liquidity Detection — kapan institusi melepas",
-    "status": "TERPANTAU",
-    "skor": 10,
-    "bukti": [
-     "tapi paus masih menimbun spot — pintu belum dibuka penuh"
-    ],
-    "hol": [
-     "spoofing (dinding yang muncul-hilang) butuh snapshot orderbook historis — organ hanya menyimpan potret kini; divergence dihitung dari candle+tape, bukan footprint penuh"
-    ]
-   },
-   {
-    "no": 6,
-    "nama": "Behavioral Trap — perilaku manusia, bahan bakar paling murah",
-    "status": "TENANG",
-    "skor": 25,
-    "bukti": [
-     "pump ≤5 hari — momen FOMO klasik: kerumunan mengejar kereta yang sudah lewat",
-     "dump ≤5 hari — sisi takut sedang dibayar juga: dua arah emosi, dua arah bahan bakar"
-    ],
-    "hol": [
-     "social volume spike (X/Reddit/Telegram) tidak terbaca dari organ ini — perilaku ditimbang dari posisi & sewa, bukan dari retweet"
-    ]
-   },
-   {
-    "no": 7,
-    "nama": "Cost Structure — mesin penyusut kue negative-sum",
-    "status": "HIDUP",
-    "skor": 3142,
-    "bukti": [
-     "fee taker est. $1.000/hari (5 bps × vol futures)",
-     "sewa funding $0/hari — berpindah antar sisi, tapi selalu dibayar oleh sisi yang lebih banyak",
-     "spread (basis) est. $0/hari · slippage est. $2.142/hari (impact 10.00× kedalaman 2%)",
-     "TOTAL est. $3.142/hari lenyap dari meja — sebelum siapa pun menang, sistem sudah memunguti"
-    ],
-    "hol": [
-     "opportunity cost (yield yang hilang karena uang tertahan) tidak terukur dari organ ini — ditandai, bukan diarikan; semua est memakai asumsi terbuka"
-    ]
-   }
-  ],
-  "fasa": {
-   "kini": "5. STUCK / CAPITULASI",
-   "tahap": [
-    {
-     "nama": "1. POSITIONING DINI",
-     "status": "BERLANGSUNG",
-     "ket": "paus net spot +$4.431 — penimbunan hidup"
-    },
-    {
-     "nama": "2. NARASI DIBENTUK",
-     "status": "BERLANGSUNG",
-     "ket": "pump ≤5 hari — cerita sedang dijual setelah fakta"
-    },
-    {
-     "nama": "3. INFLOW RITEL",
-     "status": "MENUNGGU",
-     "ket": "kerumunan belum terbaca"
-    },
-    {
-     "nama": "4. DISTRIBUSI / EXIT",
-     "status": "MENUNGGU",
-     "ket": "pintu belum diadukan terbuka"
-    },
-    {
-     "nama": "5. STUCK / CAPITULASI",
-     "status": "TERLEWATI",
-     "ket": "dump ≤5 hari — yang terlambat sudah dibayar dengan harga"
-    }
-   ],
-   "alasan": "dump ≤5 hari — yang terlambat sudah dibayar dengan harga — mesin fasa menunjuk tahap ini sebagai yang paling hidup di bukti kini"
-  },
-  "peringatan": [
-   {
-    "flag": "SAPU SHORT (SQUEEZE)",
-    "level": "AMBER",
-    "ket": "neuron 87% — kerumunan short adalah bahan bakar naik tanpa henti"
-   }
-  ],
-  "perisai": {
-   "vonis": "HATI-HATI",
-   "protokol": [
-    "jangan short saat funding ekstrem negatif — sapu bisa melahap mantel sebelum jatuh",
-    "kerumunan sudah dibayar — tunggu positioning baru terbaca, bukan pantulan pertama",
-    "pakai limit/maker order — est. $3.142/hari dimunguti sistem dari taker churn"
-   ],
-   "ket": "0 flag MERAH · 1 AMBER · exit-liq 10 · behavioral 25 · fasa 5. STUCK / CAPITULASI — vonis gabungan aturan keras, bukan feeling"
-  },
-  "flow": [
-   "SMART MONEY: net $4.431 (spot paus +$4.431 + tape paus +$0)",
-   "KERUMUNAN: net $0 (taker total +$0 dikurangi bagian paus) — sekoneer arah (meja belum berbalik)",
-   "venue: spot $0.4 jt/hari vs futures $2.1 jt/hari — perp 5.1× spot: panggung utama manipulasi ada di futures",
-   "sewa berjalan: $0/hari dipindahkan antar sisi via funding (OI $0.0 jt × rate × 3)",
-   "niat bandar 6 jam terakhir: 20.00 DATAR · 19.00 LONG_BARU · 18.00 TUTUP_LONG · 17.00 SHORT_BARU · 16.00 TUTUP_SHORT · 15.00 DATAR"
-  ],
-  "timeline": [
-   {
-    "waktu": "2026-11-04",
-    "jenis": "HARGA",
-    "ket": "PUMP 60.2% (vol 2.4σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-05",
-    "jenis": "HARGA",
-    "ket": "DUMP -20.6% (vol 4.7σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-20",
-    "jenis": "HARGA",
-    "ket": "PUMP 17.7% (vol 2.7σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-22",
-    "jenis": "HARGA",
-    "ket": "PUMP 23.8% (vol 3σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-23",
-    "jenis": "HARGA",
-    "ket": "PUMP 18.5% (vol 4.1σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-26",
-    "jenis": "HARGA",
-    "ket": "DUMP -97% (vol 7.6σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-27",
-    "jenis": "HARGA",
-    "ket": "DUMP -10.2% (vol 3.1σ) — harga bergerak dulu"
-   },
-   {
-    "waktu": "2026-11-30",
-    "jenis": "HARGA",
-    "ket": "PUMP 21.3% (vol 4.9σ) — harga bergerak dulu"
-   }
-  ],
   "narasi": {
    "terbacaLangsung": false,
    "catatanMentalist": [
-    "funding -0.1344% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan",
+    "funding -0.4063% = narasi tertulis di modal: kerumunan membayar kepastian ke arah yang dijanjikan",
     "rasio akun long — = hasil akhir promosi: berapa banyak yang percaya",
     "niat per jam bandar = janji yang mereka tulis sendiri di ledger — terbaca",
     "koran dan influencer tidak dibaca di sini — bukan karena tidak ada, tapi karena bacaannya tak bisa diverifikasi; jejak modal tidak bisa berbohong"
@@ -540,27 +347,21 @@
    }
   ],
   "kacamata": [
-   "harga: spot 0.002139 · perp — · basis —",
-   "funding -0.1344% (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
+   "harga: spot 0.002204 · perp — · basis —",
+   "funding -0.4063% (normal) · sisi bayar: SHORT yang membayar LONG (kerumunan condong short)",
    "OI $0.0 jt (Δ6j —) · ΔLSR — · vol24j futures $2.1 jt · spot $0.4 jt",
-   "dinding orderbook: BID 0.00214 $1rb (BYBIT-SPOT) vs BID 0.00213 $1rb (BYBIT-SPOT)",
-   "kerumunan: akun long — · posisi — · paus: SEIMBANG",
+   "dinding orderbook: ASK 0.00219 $4rb (GATE-FUT) vs BID 0.00214 $4rb (GATE-FUT)",
+   "kerumunan: akun long — · posisi — · paus: SHORT",
    "top-20 whale: — · Δlong —% · Δshort —%",
-   "pola formasi: AKUMULASI SPOT MURNI → PAUS MENYERAP SPOT tanpa penempatan futures besar — akumulasi pelan-pelan (supply diambil dari orderbook).",
-   "niat jam terakhir: 16.00 TUTUP_SHORT (ΔOI $-3rb) · 15.00 DATAR (ΔOI $0rb)",
-   "denyut langsung (umur 0.1 dtk): tape spot 60 trade — beli $985 vs jual $1.140 · trade terbesar $150",
-   "funding Gate: kini -0.1344% → next indicative -0.1344% — geser +0.0000%",
-   "lumbung jejak: 2 titik arsip sendiri (tumbuh tiap bedah) — neuron, fasa & timeline makan dari memori kita, bukan jendela venue"
+   "pola formasi: SPOT DIBELI + SHORT DIPASANG (HEDGED) → PAUS BELI SPOT TAPI PASANG SHORT DI FUTURES — DELTA NETRAL, BUKAN BULLISH. Jangan ikut buy hanya karena \"paus beli\": biasanya cash-and-carry (kumpul funding) atau persiapan tekan turun. Contoh persis pemilik: beli 3.5rb USD ternyata pasang short — inilah polanya, kini TERLIHAT.",
+   "niat jam terakhir: 13.00 TUTUP_LONG (ΔOI $-2rb) · 12.00 DATAR (ΔOI $0rb)"
   ],
   "catatanJujur": [
    "fee taker diasumsikan 5 bps (estimasi terbuka, bukan fakta venue) — biaya nyata per trader berbeda menurut tier",
    "umpan narasi (berita/influencer/media) TIDAK terbaca langsung dari organ data ini — yang dibaca adalah jejak MODAL-nya; narasi koran tidak diarikan",
    "semua angka dari organ koin ini sendiri: payload arena (modal/paus — OI Bybit, rasio akun, funding, likuidasi nyata, cetakan paus, audit dana) + candle harian organ",
    "NEURON BANDAR: tiap prediksi dicatat & dihakimi 45 mnt kemudian (ambang ±2%); bobot fitur berevolusi dari hasil — hit-rate dilaporkan apa adanya",
-   "garis manipulasi dari 315 candle harian: gerak ≥10% + volume ≥1.5σ; distribusi = volume ≥1σ setelah gerak besar dengan harga diam; penyembelihan dari liqReal (likuidasi nyata terstempel)",
-   "DENYUT LANGSUNG: tape spot Bybit + funding/OI Gate dibaca LANGSUNG saat bedah (umur detik, bukan cache) — sumber: bybit:spot-tape, gate:funding",
-   "tape perp Gate membutuhkan kredensial (INVALID_CREDENTIALS pada endpoint publik /trades) — TIDAK dibeli, ditandai jujur; tape kerumunan sementara dari spot Bybit",
-   "LUMBUNG JEJAK: tiap bedah mengarsip satu titik (harga/funding/OI/akunRasio/netSpot/pressure/vonis) — timeline & neuron makin dalam seiring arsip tumbuh"
+   "garis manipulasi dari 315 candle harian: gerak ≥10% + volume ≥1.5σ; distribusi = volume ≥1σ setelah gerak besar dengan harga diam; penyembelihan dari liqReal (likuidasi nyata terstempel)"
   ]
  }
 }
