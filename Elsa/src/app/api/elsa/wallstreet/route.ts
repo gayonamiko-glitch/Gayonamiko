@@ -39,6 +39,8 @@ import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
 import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding, type NarasiJadwal, type DerivatifJ } from '@/lib/elsa/wallstreet';
 import { hitungOps } from '@/lib/elsa/wallstreet-ops';
 import { hitungTempur } from '@/lib/elsa/wallstreet-tempur';
+// LAPISAN PASAR CADANGAN (v1) — kline segar bila Bybit menolak
+import { perpKlinesCadangan } from '@/lib/elsa/pasar-cadangan';
 import {
   hitungSensor,
   type VenueSenso,
@@ -350,6 +352,12 @@ async function candleBybit1000(): Promise<{ data: CandleJ[]; sumber: string }> {
       .sort((a, b) => a.t - b.t);
     return { data, sumber: data.length ? `Bybit kline 1j fresh ${data.length} candle` : 'kosong' };
   } catch {
+    // LAPISAN PASAR CADANGAN (v1): Bybit menolak — candle 1j SEGAR dari
+    // BingX/Bitget (detektor pump/dump tetap melihat minggu terakhir, data basi dilarang)
+    try {
+      const cad = await perpKlinesCadangan('60', 1000);
+      if (cad.length) return { data: cad, sumber: `LAPISAN PASAR CADANGAN (Bybit ditolak): kline 1j fresh ${cad.length} candle dari BingX/Bitget` };
+    } catch { /* jatuh ke kosong jujur */ }
     return { data: [], sumber: 'Bybit kline menolak' };
   }
 }
@@ -395,7 +403,51 @@ async function derivatifBybit(): Promise<DerivatifJ | null> {
         (fL.length ? ` · sampel ${new Date(Number(fL[0].fundingRateTimestamp)).toISOString().slice(0, 10)} — kini` : ''),
     };
   } catch {
-    return null; // jujur: derivatif gagal = null, organ jalan tanpa karangan
+    // LAPISAN PASAR CADANGAN (v1): Bybit menolak (403) ≠ pilar derivatif buta —
+    // funding dari BingX riwayat + Bitget kini, OI dari Bitget, LSR dari Gate
+    // (long_users/short_users akun NYATA, bukan rasio karangan).
+    try {
+      const hasil: DerivatifJ = {
+        oi: null, oiDelta7dPct: null,
+        fundingKini: null, fundingMean: null, fundingMin: null, fundingMax: null, fundingN: null,
+        lsrBuy: null, lsrSell: null, lsrSejarah: [],
+        sumber: 'LAPISAN PASAR CADANGAN (Bybit ditolak): ',
+      };
+      const catatan: string[] = [];
+      try {
+        const j = await fetch('https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=ELSA-USDT&limit=32', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { data?: { fundingRate?: string; fundingTime?: number }[] };
+        const rates = (j.data ?? []).map((x) => parseFloat(x.fundingRate ?? 'nan')).filter((x) => !Number.isNaN(x));
+        if (rates.length) {
+          hasil.fundingKini = rates[rates.length - 1];
+          hasil.fundingMean = rates.reduce((s, x) => s + x, 0) / rates.length;
+          hasil.fundingMin = Math.min(...rates);
+          hasil.fundingMax = Math.max(...rates);
+          hasil.fundingN = rates.length;
+          catatan.push(`funding BingX ${rates.length} titik`);
+        }
+      } catch { /* funding cadangan gagal — diakui */ }
+      try {
+        const j = await fetch('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { data?: { openInterestList?: { symbol?: string; size?: string }[] } };
+        const list = j.data?.openInterestList ?? [];
+        const o = list.find((x) => x.symbol === 'ELSAUSDT') ?? list[0];
+        const oiKoin = Number(o?.size ?? 0);
+        if (oiKoin > 0) { hasil.oi = Math.round(oiKoin); catatan.push('OI Bitget (unit koin ELSA)'); }
+      } catch { /* OI cadangan gagal — diakui */ }
+      try {
+        const j = await fetch('https://api.gateio.ws/api/v4/futures/usdt/contracts/ELSA_USDT', { signal: AbortSignal.timeout(9000) }).then((r) => r.json()) as { long_users?: string | number; short_users?: string | number };
+        const lo = Number(j.long_users ?? 0), sh = Number(j.short_users ?? 0);
+        if (lo + sh > 0) {
+          hasil.lsrBuy = (lo / (lo + sh)) * 100;
+          hasil.lsrSell = (sh / (lo + sh)) * 100;
+          catatan.push(`LSR akun NYATA Gate (${lo} long / ${sh} short)`);
+        }
+      } catch { /* LSR cadangan gagal — diakui */ }
+      if (!catatan.length) return null;
+      hasil.sumber += catatan.join(', ') + ' — BUKTI venue hidup, unit dilabel; oiDelta7d & sejarah LSR 1d Bybit tidak tersedia (diakui terbuka)';
+      return hasil;
+    } catch {
+      return null; // jujur: derivatif gagal = null, organ jalan tanpa karangan
+    }
   }
 }
 
