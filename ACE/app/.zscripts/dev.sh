@@ -56,6 +56,9 @@ except Exception as e: print('payload gagal:', e)" 2>/dev/null)
   #    · usulan upgrade otomatis. HANYA ACEUSDT — tidak melirik koin lain.
   python3 - <<'PYEOF' >> /home/z/my-project/db/elsa/pelajaran_menit.jsonl 2>>"$LOG"
 import json, urllib.request, datetime, subprocess
+DB = '/home/z/my-project/db/elsa'
+ANTRE = DB + '/tempra_antre.json'
+TEMPRA = DB + '/tempra_menit.jsonl'
 def get(url, t=20):
     try: return json.load(urllib.request.urlopen(url, timeout=t))
     except Exception as e: return {'_err': str(e)}
@@ -64,11 +67,75 @@ def harga_bitget():
         j = get('https://api.bitget.com/api/v2/mix/market/ticker?symbol=ACEUSDT&productType=usdt-futures', 12)
         return float((j.get('data') or [{}])[0].get('lastPr') or 0) or None
     except Exception: return None
+def arah_dari(v):
+    v = str(v or '').upper()
+    if 'TURUN' in v or 'SELL' in v: return 'TURUN'
+    if 'NAIK' in v or 'BELI' in v: return 'NAIK'
+    return None
+def umur_menit(ts):
+    try: return (datetime.datetime.now(datetime.UTC) - datetime.datetime.fromisoformat(ts)).total_seconds() / 60
+    except Exception: return None
+# --- TEMPA: hipotesis vonis diuji walk-forward terhadap aliran hidup ---
+# antre: {ts, arah, harga, kepastian}; usia >= 5 menit -> discor searah/tidaknya
+# harga bergerak; usia > 15 menit -> busuk, dibuang tanpa skor. Akurasi bergulir 100 uji.
+harga = harga_bitget()
+antre = []
+try: antre = json.load(open(ANTRE))
+except Exception:
+    try:  # lumbung pertama: pungut hipotesis dari jurnal pelajaran (riwayat nyata)
+        for line in open(DB + '/pelajaran_menit.jsonl'):
+            try:
+                r = json.loads(line)
+                a = arah_dari(r.get('vonis'))
+                if a and r.get('harga'): antre.append({'ts': r['ts'], 'arah': a, 'harga': r['harga'], 'kepastian': r.get('kepastian')})
+            except Exception: pass
+        antre = antre[-40:]
+    except Exception: antre = []
+skor_baru = []
+if harga:
+    sisa = []
+    for h in antre:
+        u = umur_menit(h.get('ts'))
+        if u is None or u < 5: sisa.append(h); continue
+        if u > 15: continue
+        if h['arah'] == 'TURUN': hasil = 'tepat' if harga < h['harga'] else ('datar' if harga == h['harga'] else 'meleset')
+        else: hasil = 'tepat' if harga > h['harga'] else ('datar' if harga == h['harga'] else 'meleset')
+        skor_baru.append({'ts': h['ts'], 'usiaMenit': round(u, 1), 'arah': h['arah'], 'hargaSaat': h['harga'], 'hargaUji': harga, 'kepastian': h.get('kepastian'), 'hasil': hasil})
+    antre = sisa
+try: json.dump(antre[-40:], open(ANTRE, 'w'))
+except Exception: pass
+if skor_baru:
+    try:
+        with open(TEMPRA, 'a') as f:
+            for s in skor_baru: f.write(json.dumps(s, ensure_ascii=False) + '\n')
+    except Exception: pass
+akurasi = sampel = None
+try:
+    skor = []
+    for line in open(TEMPRA):
+        try:
+            r = json.loads(line)
+            if r.get('hasil') in ('tepat', 'meleset'): skor.append(r['hasil'])
+        except Exception: pass
+    skor = skor[-100:]
+    if skor:
+        sampel = len(skor)
+        akurasi = round(100 * skor.count('tepat') / sampel, 1)
+except Exception: pass
+# --- denyut otak ---
 t0 = datetime.datetime.now(datetime.UTC)
 pl = get('http://localhost:3000/api/elsa', 150)
 ms = int((datetime.datetime.now(datetime.UTC) - t0).total_seconds() * 1000)
 von = pl.get('vonis') or {}
 dp = pl.get('dompet') or {}
+# daftarkan hipotesis BARU dari vonis sekarang — akan diuji 5 menit kemudian
+a = arah_dari(von.get('vonis') or von.get('arah'))
+if a and harga:
+    try: q = json.load(open(ANTRE))
+    except Exception: q = []
+    q.append({'ts': datetime.datetime.now(datetime.UTC).isoformat(), 'arah': a, 'harga': harga, 'kepastian': von.get('kepastian')})
+    try: json.dump(q[-40:], open(ANTRE, 'w'))
+    except Exception: pass
 slot = {}
 try:
     with open('/home/z/my-project/pasar_live.jsonl') as f:
@@ -96,9 +163,11 @@ if disk and disk > 80: usulan.append(f'disk {disk}% — bersihkan build lama')
 ek = dp.get('ekuitas')
 if isinstance(ek, (int, float)) and ek < 200: usulan.append(f'ekuitas {ek} di bawah garis hidup — periksa topup')
 if err: usulan.append('error infra berulang di log server')
+if akurasi is not None and sampel >= 20 and akurasi < 40: usulan.append(f'vonis akurasi {akurasi}% dari {sampel} uji hidup — strategi harus ditinjau')
 rec = {'ts': datetime.datetime.now(datetime.UTC).isoformat(), 'koin': 'ACEUSDT',
-       'harga': harga_bitget(), 'payloadMs': ms, 'vonis': von.get('vonis'), 'kepastian': von.get('kepastian'),
+       'harga': harga, 'payloadMs': ms, 'vonis': von.get('vonis'), 'kepastian': von.get('kepastian'),
        'ekuitas': ek, 'topupKe': dp.get('topupKe'),
+       'tempraAkurasi': akurasi, 'tempraSampel': sampel,
        'slotPnl': slot.get('pnl', slot.get('pnlPct')), 'slotSebab': str(slot.get('sebab') or slot.get('penyebab') or '')[:80],
        'errTerakhir': err, 'diskPct': disk, 'usulanUpgrade': usulan}
 print(json.dumps(rec, ensure_ascii=False))
@@ -106,6 +175,8 @@ PYEOF
   # rotasi: jurnal > 5 MB → simpan satu generasi lama, mulai baris baru
   J=/home/z/my-project/db/elsa/pelajaran_menit.jsonl
   if [ -f "$J" ] && [ "$(stat -c%s "$J" 2>/dev/null || echo 0)" -gt 5242880 ]; then mv "$J" "$J.lama"; fi
+  T=/home/z/my-project/db/elsa/tempra_menit.jsonl
+  if [ -f "$T" ] && [ "$(stat -c%s "$T" 2>/dev/null || echo 0)" -gt 5242880 ]; then mv "$T" "$T.lama"; fi
 
   # 6) detak jantung 60 dtk — siklus berikutnya langsung menyusul
   sleep 60
