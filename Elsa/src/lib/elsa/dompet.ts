@@ -31,6 +31,8 @@
 import fs from 'fs';
 import { SIMBOL, ticker24h } from './bybit';
 import type { DompetJantungData } from './dompet-jantung';
+// LAPISAN PASAR CADANGAN (v1) — sapu buku tetap hidup bila Bybit menolak
+import { spotOrderbookCadangan, perpOrderbookCadangan } from './pasar-cadangan';
 
 const DIR_DB = process.env.ELSA_DB_DIR ?? '/home/z/my-project/db/elsa'; // env override khusus uji sandbox
 const FILE_STATE = `${DIR_DB}/dompet.json`;
@@ -252,16 +254,32 @@ async function ambilOrderbook(venue: 'spot' | 'perp'): Promise<Buku> {
     venue === 'spot'
       ? `https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${SIMBOL}&limit=200`
       : `https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${SIMBOL}&limit=200`;
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw new Error(`orderbook ${venue} ${res.status}`);
-  const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
-  if (j.retCode !== 0) throw new Error(`orderbook retCode ${j.retCode}: ${j.retMsg ?? ''}`);
-  const asks: Level[] = (j.result?.a ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => x.harga - y.harga);
-  const bids: Level[] = (j.result?.b ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => y.harga - x.harga);
-  if (!asks.length || !bids.length) throw new Error(`orderbook ${venue} kosong`);
-  const buku = { asks, bids, at: Date.now() };
-  memBuku.set(venue, buku);
-  return buku;
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`orderbook ${venue} ${res.status}`);
+    const j = (await res.json()) as { retCode: number; retMsg?: string; result?: { b?: string[][]; a?: string[][] } };
+    if (j.retCode !== 0) throw new Error(`orderbook retCode ${j.retCode}: ${j.retMsg ?? ''}`);
+    const asks: Level[] = (j.result?.a ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => x.harga - y.harga);
+    const bids: Level[] = (j.result?.b ?? []).map((r) => ({ harga: Number(r[0]), qty: Number(r[1]) })).sort((x, y) => y.harga - x.harga);
+    if (!asks.length || !bids.length) throw new Error(`orderbook ${venue} kosong`);
+    const buku = { asks, bids, at: Date.now() };
+    memBuku.set(venue, buku);
+    return buku;
+  } catch (e) {
+    // LAPISAN PASAR CADANGAN (v1): Bybit menolak (403/geo-blok) ≠ sapu buku buta —
+    // kedalaman dibaca di Gate (spot/perp); unit dikonversi ke Level {harga, qty ELSA}.
+    try {
+      const cad = venue === 'spot' ? await spotOrderbookCadangan() : await perpOrderbookCadangan();
+      const asks: Level[] = cad.askLv.map((l) => ({ harga: l.p, qty: l.usd / l.p })).sort((x, y) => x.harga - y.harga);
+      const bids: Level[] = cad.bidLv.map((l) => ({ harga: l.p, qty: l.usd / l.p })).sort((x, y) => y.harga - x.harga);
+      if (!asks.length || !bids.length) throw e;
+      const buku = { asks, bids, at: Date.now() };
+      memBuku.set(venue, buku);
+      return buku;
+    } catch {
+      throw e;
+    }
+  }
 }
 
 let memTicker: { at: number; last: number; turnover: number } | null = null;
