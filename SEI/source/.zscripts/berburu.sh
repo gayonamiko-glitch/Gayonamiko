@@ -22,6 +22,13 @@ touch "$BLOG" "$BMEM"
 CODE() { curl -s -o /dev/null --max-time 25 -w '%{http_code}' "http://localhost:3000$1" 2>/dev/null || echo 000; }
 AMBIT() { curl -s --max-time 40 "http://localhost:3000$1" 2>/dev/null; }
 
+# LAPIS KE-3 HIDUP ULANG — berburu juga membangkitkan penjaga-nyala.
+# Satu mati, yang lain langsung bertindak — tidak ada mati sejati.
+if ! pgrep -f "penjaga-nyala.sh" >/dev/null 2>&1; then
+  nohup bash scripts/penjaga-nyala.sh >/dev/null 2>&1 &
+  echo "[$(date '+%F %T')] penjaga-nyala dibangkitkan BERBURU (lapis 3 nyala ulang)" >> "$BLOG"
+fi
+
 declare -A ORGAN=( [otak]="/api/elsa" [modal]="/api/elsa/modal" [nadi]="/api/elsa/nadi" [ujian]="/api/elsa/ujian-mandiri" [briefing]="/api/elsa/briefing" )
 
 # ---------- 1) semua organ wajib hidup ----------

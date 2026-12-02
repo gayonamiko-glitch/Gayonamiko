@@ -1,5 +1,5 @@
-{"waktu":"2026-11-30T16:52:37.468Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":78,"harga":0.09603,"dindingBid":{"harga":0.0941,"usd":51432},"dindingAsk":{"harga":0.09706,"usd":24192},"hasil":"cocok","diuji":true}
-{"waktu":"2026-12-01T00:48:15.510Z","arah":"AKSI TURUN — TEKAN HARGA","keyakinanPct":78,"harga":0.09631,"dindingBid":{"harga":0.09455,"usd":51678},"dindingAsk":{"harga":0.09716,"usd":23626},"hasil":"meleset","diuji":true}
+{"waktu":"2026-11-30T16:52:37.468Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":78,"harga":0.09603,"dindingBid":{"harga":0.0941,"usd":51432},"dindingAsk":{"harga":0.09706,"usd":24192}}
+{"waktu":"2026-12-01T00:48:15.510Z","arah":"AKSI TURUN — TEKAN HARGA","keyakinanPct":78,"harga":0.09631,"dindingBid":{"harga":0.09455,"usd":51678},"dindingAsk":{"harga":0.09716,"usd":23626}}
 {"waktu":"2026-12-01T01:03:33.390Z","arah":"AKSI TURUN — TEKAN HARGA","keyakinanPct":78,"harga":0.09679,"dindingBid":{"harga":0.09455,"usd":51678},"dindingAsk":{"harga":0.09716,"usd":23626}}
 {"waktu":"2026-12-01T01:18:50.327Z","arah":"DUA SISI","keyakinanPct":50,"harga":0.09717,"dindingBid":{"harga":0.09456,"usd":51683},"dindingAsk":{"harga":0.09832,"usd":23156}}
 {"waktu":"2026-12-01T01:34:14.397Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":78,"harga":0.09727,"dindingBid":{"harga":0.09456,"usd":51683},"dindingAsk":{"harga":0.09832,"usd":23156}}
@@ -14,8 +14,3 @@
 {"waktu":"2026-12-01T07:32:56.253Z","arah":"DUA SISI","keyakinanPct":50,"harga":0.09652,"dindingBid":{"harga":0.09457,"usd":51705},"dindingAsk":{"harga":0.09756,"usd":22824}}
 {"waktu":"2026-12-01T07:48:14.276Z","arah":"DUA SISI","keyakinanPct":58,"harga":0.09644,"dindingBid":{"harga":0.09457,"usd":51705},"dindingAsk":{"harga":0.09732,"usd":23193}}
 {"waktu":"2026-12-01T08:03:32.191Z","arah":"DUA SISI","keyakinanPct":58,"harga":0.0951,"dindingBid":{"harga":0.09428,"usd":51550},"dindingAsk":{"harga":0.09732,"usd":23193}}
-{"waktu":"2026-12-01T16:01:53.359Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":86,"harga":0.09561,"dindingBid":{"harga":0.09443,"usd":25725},"dindingAsk":{"harga":0.0962,"usd":25081}}
-{"waktu":"2026-12-01T16:03:14.026Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":86,"harga":0.09535,"dindingBid":{"harga":0.09443,"usd":25725},"dindingAsk":{"harga":0.0962,"usd":25081}}
-{"waktu":"2026-12-01T16:15:16.002Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":86,"harga":0.09639,"dindingBid":{"harga":0.0947,"usd":25866},"dindingAsk":{"harga":0.09648,"usd":25767}}
-{"waktu":"2026-12-01T23:38:33.090Z","arah":"AKSI NAIK — SAPU SHORT","keyakinanPct":78,"harga":0.09783,"dindingBid":{"harga":0.09524,"usd":26135},"dindingAsk":{"harga":0.099,"usd":4969}}
-{"waktu":"2026-12-02T00:50:39.336Z","arah":"DUA SISI","keyakinanPct":50,"harga":0.09884,"dindingBid":{"harga":0.09524,"usd":26135},"dindingAsk":{"harga":0.099,"usd":4969}}

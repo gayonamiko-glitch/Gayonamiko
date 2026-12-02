@@ -342,7 +342,6 @@ function tanamPenjaga(): void {
   // berantai dari sesi chat mati seketika. Maka: tanam LANGSUNG, satu sesi per penjaga.
   const PENJAGA = [
     '/home/z/my-project/.zscripts/watchdog.sh',
-    '/home/z/my-project/scripts/berburu.sh',
     '/home/z/my-project/scripts/pemburu.sh',
     '/home/z/my-project/scripts/pengamat-pasar.sh',
     '/home/z/my-project/scripts/buku-cuan.sh',
