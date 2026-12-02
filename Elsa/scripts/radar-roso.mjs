@@ -9,11 +9,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  bacaKonfig, tulisAtom, tanamTemplate, dirKoin, tidur,
+  bacaKonfig, tulisAtom, tanamTemplate, dirKoin, tidur, rpcList,
   ambilJson, ukur, hitungF1, pocDariCandle, angka, pctStr, fmtUsd, clamp,
 } from './radar-roso-lib.mjs';
 
-const KOIN = (process.argv[2] ?? 'AIOT').toUpperCase();
+// FOKUS SATU JALUR: koin yang dipelajari = ELSA (perintah pemilik 2026-12-02 —
+// "koin lain itu beda jalur"). Argumen selain ELSA ditolak oleh seedKonfig.
+const KOIN = (process.argv[2] ?? 'ELSA').toUpperCase();
 const DIR = dirKoin(KOIN);
 const F_RADAR = path.join(DIR, 'radar.json');
 const F_PID = path.join(DIR, 'pid');
@@ -49,11 +51,11 @@ fs.writeFileSync(F_PID, String(process.pid));
 console.log(`[radar-roso ${KOIN}] organ 1 hidup pid=${process.pid} siklus=${SIKLUS_MS / 1000}s`);
 
 const S = konfig.simbol;
-const BSC_RPC = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org'];
+const RPCS = rpcList(konfig.rantai); // ELSA = Base
 
-async function rpcBsc(method, params) {
+async function rpcRantai(method, params) {
   let err;
-  for (const url of BSC_RPC) {
+  for (const url of RPCS) {
     try {
       const r = await fetch(url, {
         method: 'POST', headers: { 'content-type': 'application/json' },
@@ -65,7 +67,7 @@ async function rpcBsc(method, params) {
       err = new Error(j.error?.message ?? 'hasil kosong');
     } catch (e) { err = e; }
   }
-  throw err ?? new Error('RPC BSC gagal semua');
+  throw err ?? new Error(`RPC ${konfig.rantai} gagal semua`);
 }
 
 async function stripPasar(catatan) {
@@ -146,20 +148,20 @@ async function stripPasar(catatan) {
     return `harga ${angka(p, 5)} · premium vs Gate ${pctStr(prem, 2)} — ditarik ${at}`;
   });
 
-  // ---- 9) Chain BSC (kontrak + totalSupply via eth_call)
-  const gRantai = await ukur('9. Chain BSC (saldo & usia dompet)', async () => {
+  // ---- 9) Rantai Base (kontrak + totalSupply via eth_call)
+  const gRantai = await ukur(`9. Rantai ${konfig.rantai} (saldo & usia dompet)`, async () => {
     if (!konfig.kontrak) throw new Error('kontrak NULL jujur — isi konfig.json');
-    const code = await rpcBsc('eth_getCode', [konfig.kontrak, 'latest']);
+    const code = await rpcRantai('eth_getCode', [konfig.kontrak, 'latest']);
     if (!code || code === '0x') throw new Error('bukan kontrak');
-    const sup = await rpcBsc('eth_call', [{ to: konfig.kontrak, data: '0x18160ddd' }, 'latest']); // totalSupply()
+    const sup = await rpcRantai('eth_call', [{ to: konfig.kontrak, data: '0x18160ddd' }, 'latest']); // totalSupply()
     const total = parseInt(sup, 16) / Math.pow(10, konfig.desimal);
-    return `kontrak hidup · totalSupply ${angka(total / 1e9, 2)}M ${KOIN} (FAKTA rantai) · dompet tua ${(konfig.dompetTua.length)} terdaftar — ${new Date().toISOString()}`;
+    return `kontrak hidup di ${konfig.rantai} · totalSupply ${angka(total / 1e9, 2)}M ${KOIN} (FAKTA rantai) · dompet tua ${(konfig.dompetTua.length)} terdaftar — ${new Date().toISOString()}`;
   });
 
   // ---- 10) Explorer sapu holder (BscScan API; butuh key)
   const gHolder = await ukur('10. Explorer sapu holder (daftar pemegang top)', async () => {
     const key = process.env.BSCSCAN_API_KEY ?? '';
-    if (!key) throw new Error('BSCSCAN_API_KEY belum diset — NULL jujur, sumber tidak dikarang');
+    if (!key) throw new Error('BSCSCAN_API_KEY belum diset — NULL jujur, sumber tidak dikarang (sapu holder lanjut via dompet-hold-penambang)');
     const { j } = await ambilJson(`https://api.bscscan.com/api?module=token&action=tokenholderlist&contractaddress=${konfig.kontrak}&page=1&offset=20&apikey=${key}`);
     if (j.status !== '1') throw new Error(j.message ?? 'ditolak');
     return `${(j.result ?? []).length} pemegang top tergali (FAKTA BscScan) — ${new Date().toISOString()}`;

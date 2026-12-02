@@ -19,18 +19,38 @@ import path from 'node:path';
 export const ROOT = '/home/z/my-project';
 export const TEMPLATE_V3 = path.join(ROOT, 'scripts/radar-roso-template-v3.txt');
 
+// RPC mengikuti rantai konfig (ELSA = Base — bukan BSC)
+export function rpcList(rantai) {
+  if ((rantai ?? '').toLowerCase() === 'base') {
+    return ['https://base-rpc.publicnode.com', 'https://mainnet.base.org', 'https://base.llamarpc.com'];
+  }
+  return ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org'];
+}
+export const rpcBsc = rpcList; // nama lama dipakai script — kini rantai-aware
+
 // ---------------- konfig per koin ----------------
 export function dirKoin(koin) {
   return path.join(ROOT, 'db', koin.toLowerCase(), 'radar-roso');
 }
 
-export function seedKonfig(koin = 'AIOT') {
+// FOKUS SATU JALUR (perintah pemilik 2026-12-02: "fokus ke koin yang
+// dipelajari — koin lain itu beda jalur"): koin tunggal = ELSA/USDT.
+// "KOINMU" di template v3 = koin yang dipelajari = ELSA — bukan ticker lain.
+export const KOIN_PELAJARAN = 'ELSA';
+
+export function seedKonfig(koin = KOIN_PELAJARAN) {
+  const k = koin.toUpperCase();
+  if (k !== KOIN_PELAJARAN) {
+    // jalur lain ditolak — radar roso satu jalur saja (mandat MANDAT ENAM:
+    // "fokus di koin lu!! jangan ke koin manapun")
+    throw new Error(`radar-roso satu jalur: koin yang dipelajari = ${KOIN_PELAJARAN}, bukan ${k} (beda jalur)`);
+  }
   return {
-    koin: koin.toUpperCase(),
-    nama: koin.toUpperCase() === 'AIOT' ? 'OKZOO (AIOT)' : koin.toUpperCase(),
-    rantai: 'BSC',
-    kontrak: koin.toUpperCase() === 'AIOT' ? '0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5' : null, // FAKTA BscScan 2026-12-02
-    supplyToken: koin.toUpperCase() === 'AIOT' ? 1e9 : null, // FAKTA BscScan (1.000.000.000, 18 desimal)
+    koin: 'ELSA',
+    nama: 'ELSA (koin yang dipelajari — satu jalur)',
+    rantai: 'Base',
+    kontrak: '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA', // FAKTA rantai Base 2026-12-02 (eth_getCode + dexscreener proyek)
+    supplyToken: 1e10, // FAKTA rantai Base 2026-12-02: totalSupply 10.000.000.000 ELSA, 18 desimal
     desimal: 18,
     simbol: {
       gateFutures: `${koin.toUpperCase()}_USDT`,
@@ -46,7 +66,16 @@ export function seedKonfig(koin = 'AIOT') {
       magnetSenjataPct: 3, magnetTerbakarPct: 0.5,
       absorb: 0.15,
     },
-    dompetTua: [], // diisi pemilik: { alamat, label, avgBuy (nullable) } — NULL jujur bila kosong
+    // FAKTA Blockscout Base 2026-12-02 (db/elsa/dompet-hold.json, 100 dompet
+    // ternak mandiri) — avgBuy NULL jujur sampai harga beli rantai tergali
+    dompetTua: [
+      { alamat: '0xe261b366f231b12fcb58d6bbd71e57faee82431d', label: 'SablierLockup (vesting 69.3%)', avgBuy: null },
+      { alamat: '0x0da800862633e6b10a295c16accde5b7f01bbdd8', label: 'dompet-hold #2 (4.95%)', avgBuy: null },
+      { alamat: '0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c', label: 'dompet-hold #3 (4.50%)', avgBuy: null },
+      { alamat: '0xbaed383ede0e5d9d72430661f3285daa77e9439f', label: 'dompet-hold #4 (2.32%)', avgBuy: null },
+      { alamat: '0xc882b111a75c0c657fc507c04fbfcd2cc984f071', label: 'dompet-hold #5 (2.27%)', avgBuy: null },
+      { alamat: '0x9d7440be4ada17bb1d4793fc6be15f618c5bff98', label: 'dompet-hold #6 (1.79%)', avgBuy: null },
+    ],
     sumberGelap: [
       { nama: 'Yuyanaka-Buyoka (blogspot perintah)', url: 'https://yuyanaka.blogspot.com/2026/12/buyoka.html' },
       { nama: 'lapisan-4 mirror gelap', url: '' }, // kosong = MATI jujur, diakui

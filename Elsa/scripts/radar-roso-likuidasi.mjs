@@ -14,7 +14,8 @@ import {
   hitungF2, pocDariCandle, angka, fmtUsd,
 } from './radar-roso-lib.mjs';
 
-const KOIN = (process.argv[2] ?? 'AIOT').toUpperCase();
+// FOKUS SATU JALUR: koin yang dipelajari = ELSA (perintah pemilik 2026-12-02)
+const KOIN = (process.argv[2] ?? 'ELSA').toUpperCase();
 const DIR = dirKoin(KOIN);
 const F_NADI = path.join(DIR, 'likuidasi-nadi.json');
 const F_PID = path.join(DIR, 'pid-likuidasi');

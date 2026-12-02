@@ -131,8 +131,9 @@ fi
 
 # ---------- 8. organ radar-roso v3 (hukum 42): penggali + pendengar WS + dalang ----------
 # mandat pemilik 2026-12-02: TEMPLATE POLOSAN v3 — 12 sumber, F1-F5, vonis dalang,
-# WS likuidasi realtime; target KOINMU (default AIOT/USDT — Gate/BingX/MEXC/BSC).
-for KOIN_RR in AIOT; do
+# WS likuidasi realtime; SATU JALUR: koin yang dipelajari ELSA/USDT (Gate/BingX/MEXC
+# rantai Base) — koin lain = beda jalur, DITOLAK (perintah pemilik 2026-12-02).
+for KOIN_RR in ELSA; do
   if ! pgrep -f "node .*scripts/radar-roso\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
     (setsid nohup node "$ROOT/scripts/radar-roso.mjs" "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}.out" 2>&1 &)
     log "RADAR-ROSO-DINYALAKAN" "organ 1 ${KOIN_RR} bangkit — strip derivatif + F1, siklus 300s (hukum 42)"

@@ -10,11 +10,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  bacaKonfig, tulisAtom, dirKoin, tidur, ambilJson, ukur,
+  bacaKonfig, tulisAtom, dirKoin, tidur, ambilJson, ukur, rpcList,
   hitungF3, hitungF5, jangkarPsikologis, angka, pctStr, fmtUsd, clamp,
 } from './radar-roso-lib.mjs';
 
-const KOIN = (process.argv[2] ?? 'AIOT').toUpperCase();
+// FOKUS SATU JALUR: koin yang dipelajari = ELSA (perintah pemilik 2026-12-02 —
+// "koin lain itu beda jalur"). Argumen selain ELSA ditolak oleh seedKonfig.
+const KOIN = (process.argv[2] ?? 'ELSA').toUpperCase();
 const DIR = dirKoin(KOIN);
 const F_DALANG = path.join(DIR, 'dalang.json');
 const F_PID = path.join(DIR, 'pid-dalang');
@@ -49,9 +51,9 @@ const konfig = bacaKonfig(KOIN);
 fs.writeFileSync(F_PID, String(process.pid));
 console.log(`[dalang ${KOIN}] organ 3 hidup pid=${process.pid} siklus=${SIKLUS_MS / 1000}s`);
 
-const BSC_RPC = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.binance.org'];
-async function rpcBsc(method, params) {
-  for (const url of BSC_RPC) {
+const RPCS = rpcList(konfig.rantai); // ELSA = Base
+async function rpcRantai(method, params) {
+  for (const url of RPCS) {
     try {
       const r = await fetch(url, {
         method: 'POST', headers: { 'content-type': 'application/json' },
@@ -62,7 +64,7 @@ async function rpcBsc(method, params) {
       if (j.result != null) return j.result;
     } catch { /* venue berikutnya */ }
   }
-  throw new Error('RPC BSC gagal semua');
+  throw new Error(`RPC ${konfig.rantai} gagal semua`);
 }
 
 function bacaJson(fp) {
@@ -80,12 +82,12 @@ function pidHidup(fp) {
 async function tanggaDompet(harga, f2) {
   const prev = bacaJson(F_STATE) ?? {};
   const rows = [];
-  const sumberProbe = await ukur('9. Chain BSC (saldo & usia dompet)', async () => {
+  const sumberProbe = await ukur(`9. Rantai ${konfig.rantai} (saldo & usia dompet)`, async () => {
     if (!konfig.kontrak) throw new Error('kontrak NULL jujur');
     const rows = [];
     for (const d of konfig.dompetTua) {
       const hex = '0x70a08231' + '000000000000000000000000' + d.alamat.slice(2).toLowerCase();
-      const res = await rpcBsc('eth_call', [{ to: konfig.kontrak, data: hex }, 'latest']);
+      const res = await rpcRantai('eth_call', [{ to: konfig.kontrak, data: hex }, 'latest']);
       const saldo = parseInt(res, 16) / Math.pow(10, konfig.desimal);
       const saldoLama = prev[d.alamat]?.saldo;
       const status = saldoLama == null ? 'PROYEK'

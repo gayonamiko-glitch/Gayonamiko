@@ -1,0 +1,32 @@
+{
+ "at": "2026-12-02T06:03:22.395Z",
+ "koin": "ELSA",
+ "organ": "radar-roso-v3-organ3",
+ "mode": "MENUNGGU-ORGAN-AWAL",
+ "pesan": "organ 1/2 belum menulis output — dalang menunggu bukti, tidak mengarang (hukum 42)",
+ "registri": {
+  "organ1": {
+   "nama": "radar-roso",
+   "siklus": "300s",
+   "pid": "/home/z/my-project/db/elsa/radar-roso/pid",
+   "pidHidup": false,
+   "output": "db/elsa/radar-roso/radar.json"
+  },
+  "organ2": {
+   "nama": "radar-roso-likuidasi",
+   "siklus": "60s",
+   "pid": "/home/z/my-project/db/elsa/radar-roso/pid-likuidasi",
+   "pidHidup": false,
+   "output": "db/elsa/radar-roso/likuidasi-nadi.json"
+  },
+  "organ3": {
+   "nama": "radar-roso-dalang",
+   "siklus": "300s",
+   "pid": "/home/z/my-project/db/elsa/radar-roso/pid-dalang",
+   "pidHidup": true,
+   "output": "db/elsa/radar-roso/dalang.json"
+  },
+  "api": "GET /api/radar-roso/elsa — gabungan organ di atas",
+  "tabUi": "page.tsx -> TabRadarRoso -> LAPISAN v3 (mesin arah, vonis agenda, tahapan + aksi, bakar-bahan, strip derivatif, deret OI + likuidasi, kejadian likuidasi + bukti agenda, penunggu serok, otak dalang, kejujuran radar)"
+ }
+}
