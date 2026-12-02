@@ -1,6 +1,9 @@
 # format: BUKA|<id>|<judul> · DIKERJAKAN|<id>|<ts> · SELESAI|<id>|<ts> · GAGAL|<id>|<alasan>
 SELESAI|PB-02|2026-12-02 00:53:01
 SELESAI|PB-03|2026-12-02 01:02:14
-DIKERJAKAN|PB-04|2026-12-02 02:29:31
-BUKA|PB-05|perburuan celah — pemindaian seluruh tab: vonis tanpa angka nyata wajib diberi data hidup, daftar temuan masuk RIWAYAT
+SELESAI|PB-04|2026-12-02 02:35:32
+DIKERJAKAN|PB-05|2026-12-02 02:35:32
 SELESAI|PB-01|2026-12-02 00:50:11 · mesin pembangun otonom + dev.sh atur ulang + antrean kerja tanpa jeda
+BUKA|PB-06|aliran+sumber masih vena tunggal bybit — liq6j.dominan null, dexSharePct null, toksikologi dindingHantu kosong: terapkan pola vena-futures.ts (bybit→binance/okx/gate) di aliran.ts & sumber.ts, bukti curl sebelum-sesudah
+BUKA|PB-07|belajar.ts parser tidak mencerna format log baru (jamPalingBergolak/anomali4/anomali8/sebab kosong, organTerparah null) + paham.rekam.terakhir hasilArah/hasilKorban/net6jPct null — cocokkan parser dengan kolom kaji.log/pasar-memori.log nyata, isi angka hidup
+BUKA|PB-08|dompet.jantung.jaga uPnl/uPnlPct/jarakTarget/Stop null + otonomi.ringkas.upgradeBaruTerakhir null + modal.leverageDominan null + petaWaktu titik curam null + aktifStatus jam null — tiap kartu vonis wajib angka atau vonis "vena gelap" yang jujur, bukan null bisu

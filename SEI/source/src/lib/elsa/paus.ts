@@ -42,6 +42,7 @@
 //      dan tersimpan — akumulasi kepahaman yang terbaca manusia.
 // ============================================================
 import fs from 'fs';
+import { kerumunanVena } from './vena-futures';
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
 
 export type { PausJiwa } from './paus-jiwa';
@@ -231,38 +232,24 @@ async function gateOrderbook(): Promise<{ bid: number; ask: number; bidLv: Level
     bidLv, askLv, atMs,
   };
 }
-// KERUMUNAN — rasio akun long/short Bybit (crowd, bukan paus). Endpoint
-// yang TERBUKTI hidup untuk SEIUSDT: account-ratio (global-lsr/long-short-ratio
-// = 404 di beberapa jaringan — sudah diuji langsung).
+// KERUMUNAN — rasio akun long/short (crowd, bukan paus). PB-05: VENA
+// BERGILIR bybit→binance→okx — dulu vena tunggal bybit (403 di IP sandbox)
+// membuat SELURUH kartu kerumunan mayat (5 angka null). Kini angka null
+// hanya bila ketiga vena gelap — dan catatan jujur menyebutnya.
 async function bybitKerumunan(): Promise<Kerumunan> {
-  const kosong: Kerumunan = { akunLongPct: null, akunRasio: null, posisiLongPct: null, posisiRasio: null, jam: [], tersedia: false, catatan: 'rasio kerumunan belum tersedia' };
-  try {
-    const j = (await getJson(`${BYBIT}/account-ratio?category=linear&symbol=${SIMBOL}&period=1h&limit=24`)) as { retCode: number; result?: { list?: { buyRatio: string; sellRatio: string; timestamp: string }[] } };
-    const la = j.retCode === 0 ? (j.result?.list ?? []) : [];
-    if (!la.length) { kosong.catatan = 'account-ratio Bybit kosong utk SEIUSDT — diakui terbuka'; return kosong; }
-    const jam = la
-      .map((a) => {
-        const buy = Number(a.buyRatio), sell = Number(a.sellRatio);
-        const tot = buy + sell;
-        return { t: Number(a.timestamp), akunRasio: sell > 0 ? buy / sell : null, akunLongPct: tot > 0 ? Math.round((buy / tot) * 1000) / 10 : null };
-      })
-      .filter((x) => x.akunLongPct != null)
-      .sort((a, b) => b.t - a.t);
-    if (!jam.length) { kosong.catatan = 'account-ratio Bybit tak terbaca — diakui terbuka'; return kosong; }
-    const k0 = jam[0];
-    return {
-      akunLongPct: k0.akunLongPct,
-      akunRasio: k0.akunRasio,
-      posisiLongPct: null, // account-ratio = rasio AKUN; rasio nilai posisi tak tersedia dari endpoint ini — jujur, tak dikarang
-      posisiRasio: null,
-      jam: jam.map((x) => ({ t: x.t, akunRasio: x.akunRasio, posisiRasio: null })),
-      tersedia: true,
-      catatan: 'rasio akun Bybit linear 1h (account-ratio) — kerumunan, bukan paus (paus dilihat di cetakan & dinding)',
-    };
-  } catch {
-    kosong.catatan = 'rasio kerumunan gagal diambil — diakui, bukan dikarang';
-    return kosong;
-  }
+  const kosong: Kerumunan = { akunLongPct: null, akunRasio: null, posisiLongPct: null, posisiRasio: null, jam: [], tersedia: false, catatan: 'semua vena kerumunan (bybit/binance/okx) gelap — diakui terbuka, bukan dikarang' };
+  const v = await kerumunanVena();
+  if (!v) return kosong;
+  const k0 = v.jam[0];
+  return {
+    akunLongPct: k0.akunLongPct,
+    akunRasio: k0.akunRasio,
+    posisiLongPct: null, // rasio nilai posisi tak tersedia dari endpoint rasio akun — jujur, tak dikarang
+    posisiRasio: null,
+    jam: v.jam.map((x) => ({ t: x.t, akunRasio: x.akunRasio, posisiRasio: null })),
+    tersedia: true,
+    catatan: `rasio akun ${v.sumberVena} 1h (vena bergilir bybit→binance→okx, PB-05) — kerumunan, bukan paus (paus dilihat di cetakan & dinding)`,
+  };
 }
 async function bybitTicker(category: 'spot' | 'linear'): Promise<Record<string, number>> {
   try {
