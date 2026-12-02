@@ -161,6 +161,37 @@ export type DalangRoso = {
   formulaTeks: string;
 };
 
+// ============================================================
+// ---- MESIN SIKLUS (radar-roso-v4, hukum 41) — PASCA NAIK, DITURUNKAN ----
+// Perintah pemilik 2026-12-02 (pelahiran resmi tab):
+//   "DAN BAHKAN PASCA HARGA NAIK DAN DITURUNKAN JUGA BEGITU TEKNIKNYA
+//    PAHAM KAN !! SENGAJA DI BUAT ADANYA LIQUIDATION LONG FAKE!"
+// Tesis siklus penuh — DILARANG DIBACA SETENGAH:
+//   TAHAP 1 POMPA    — harga DIREDAH: likuidasi short dibakar jadi bensin naik
+//   TAHAP 2 PUNCAK   — kerumunan DIPANCING long saat harga terbang (korban masuk gedung)
+//   TAHAP 3 TURUNKAN — harga DITURUNKAN: likuidasi LONG PALSU dibuat SENGAJA —
+//                      jual berantai korbannya jadi bensin turun, darah panik dipungut
+//   TAHAP 4 SEROK    — dompet tua MENGISI LAGI di dasar; panggung dibersihkan
+//                      untuk siklus berikutnya
+//   FAKE_LONG (0..100) = Σ(bobot·sinyal)/Σbobot — enam sub-sinyal berlabel
+//   BUKTI/ASUMSI; fase DIPUTUS dari tangga kondisi — tidak pernah menolak jawab.
+// ============================================================
+export type SiklusSub = {
+  kunci: string; nama: string; tahap: 'POMPA' | 'PUNCAK' | 'TURUNKAN' | 'SEROK';
+  bobot: number; nilai: number; dasar: DasarRoso; bukti: string;
+};
+
+export type SiklusRoso = {
+  fase: 'POMPA_BAHAN_BAKAR' | 'PUNCAK_LONG_BERGEMUK' | 'TURUNKAN_LIKU_LONG_PALSU' | 'SEROK_AKUMULASI_ULANG';
+  faseNama: string; faseBukti: string;
+  skorFakeLong: number; skorDasar: DasarRoso;
+  sub: SiklusSub[];
+  tangga: { tahap: string; nama: string; teks: string; aktif: boolean; tandaHidup: string }[];
+  etaBerikutnya: string;
+  vonisSiklus: string;
+  formulaTeks: string;
+};
+
 export type RosoData = {
   at: string;
   mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
@@ -168,6 +199,7 @@ export type RosoData = {
   agenda: number;
   arah: ArahRoso;
   dalang: DalangRoso;
+  siklus: SiklusRoso;
   verdict: { kode: string; nama: string; buas: string; tone: 'hijau' | 'amber' | 'merah' | 'ungu' | 'netral' };
   pemicuHidup: boolean; pemicuTeks: string;
   formula: { nama: string; teks: string; bobot: string[] };
