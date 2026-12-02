@@ -66,12 +66,12 @@ const JEDA_DTIK = 60;
 const CAP_JURNAL = 900;
 const CAP_KEPUTUSAN = 60;
 const CAP_PELAJARAN = 60;
-const AMBANG_K = 0.5;
-const BYPASS_K = 0.62; // cap tercapai tapi K ≥ ini → tetap boleh main (main terus, bukan mayat)
-const JEDA_SESUDAH_RUGI_MS = 10 * 60_000;
-const JEDA_SESUDAH_MENANG_MS = 3 * 60_000;
-const MAKS_KEPUTUSAN_HARIAN = 12;
-const TUNGGU_ULANG_MS = 15 * 60_000;
+const AMBANG_K = 0.45; // futaka-R10d: 0.5 → 0.45 — berani eksekusi, kalau patah disuntik lagi
+const BYPASS_K = 0.55; // futaka-R10d: 0.62 → 0.55 — keyakinan sedang pun tetap main (main terus, bukan mayat)
+const JEDA_SESUDAH_RUGI_MS = 5 * 60_000; // futaka-R10d: 10 → 5 mnt — rugi = pelajaran, bukan sembunyi
+const JEDA_SESUDAH_MENANG_MS = 2 * 60_000; // futaka-R10d: 3 → 2 mnt — menang = momentum, terus serang
+const MAKS_KEPUTUSAN_HARIAN = 24; // futaka-R10d: 12 → 24 — kalau tercapai & K ≥ bypass, tetap main
+const TUNGGU_ULANG_MS = 8 * 60_000; // futaka-R10d: 15 → 8 mnt
 
 // ---------------- tipe ----------------
 export type AksiJantung = 'JAGA' | 'TUTUP' | 'ADOPSI' | 'BUKA' | 'TUNGGU' | 'IDLE' | 'BERJAGA-JAGA';
