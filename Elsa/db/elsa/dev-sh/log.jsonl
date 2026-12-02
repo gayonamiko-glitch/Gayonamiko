@@ -15415,3 +15415,18 @@
 {"at":"2026-12-02T06:25:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":4747,"mode":"dev.sh"}}
 {"at":"2026-12-02T06:26:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":4777,"mode":"dev.sh"}}
 {"at":"2026-12-02T06:26:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":4808,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:27:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":4838,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:27:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":4868,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:28:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":4899,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:28:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":4929,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:29:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":4959,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:29:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":4990,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:30:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":5020,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:30:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5050,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:31:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5081,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:31:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":5111,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:31:45.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-02T06:31:45.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"    at ignore-listed frames {   errno: -2,   code: 'ENOENT',   syscall: 'open',   path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json' } ","restart_ke":1}}
+{"at":"2026-12-02T06:31:45.000Z","peristiwa":"MULAI","detail":{"pid":18228,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-02T06:32:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":43,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-02T06:32:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":39,"node_rss_mb":0,"uptime_detik":53,"mode":"dev.sh"}}
