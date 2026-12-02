@@ -46,14 +46,73 @@ def belajar():
         les['arahTren'] = 'NAIK' if delta > 0 else 'TURUN' if delta < 0 else 'Datar'
         les['volatilitas'] = round(statistics.pstdev(harga), 4) if len(harga) > 2 else 0
     else:
-        les['isi'] = 'harga belum cukup untuk belajar pola — siklus berikutnya'
+        les = belajar_lokal(les)
     tulis(PENGETAHUAN, les)
+    return les
+
+def belajar_lokal(les):
+    """Vena lokal: jaringan sempit bukan izin buta — gali gudang nyata db/elsa.
+    Tidak ada "siklus berikutnya" kosong: yang tak bisa diambil dari luar diambil dari dalam."""
+    temuan = {}
+    try:
+        d = json.load(open('/home/z/my-project/megasountpolia/db/elsa/ujian-mandiri/daftar.json'))
+        salah = sum(1 for e in d if not e.get('benar'))
+        temuan['ujianMandiri'] = f'{len(d)} soal · {100 - round(salah * 100 / max(len(d), 1))}% benar'
+    except Exception:
+        pass
+    try:
+        k = json.load(open('/home/z/my-project/megasountpolia/db/elsa/kl.json'))
+        h = k.get('hist') or k.get('kl') or []
+        temuan['kl'] = f'{len(h)} keputusan teradili'
+    except Exception:
+        pass
+    try:
+        f = json.load(open('/home/z/my-project/megasountpolia/db/elsa/formula.json'))
+        vals = list(f.values()) if isinstance(f, dict) else []
+        aktif = sum(1 for v in vals if isinstance(v, dict) and v.get('status') == 'AKTIF')
+        temuan['formula'] = f'{aktif} AKTIF dari {len(vals)}'
+    except Exception:
+        pass
+    try:
+        b = json.load(open('/home/z/my-project/megasountpolia/db/elsa/guru/berita.json'))
+        n = len(b) if isinstance(b, list) else len(b.get('berita', []))
+        temuan['guruBerita'] = f'{n} berita'
+    except Exception:
+        pass
+    if temuan:
+        les['isi'] = 'vena lokal: ' + ' · '.join(f'{k2}={v2}' for k2, v2 in temuan.items())
+        les['sumber'] = 'lokal'
+        les['arahTren'] = 'LOKAL'
+    else:
+        les['isi'] = 'jaringan sempit + gudang lokal belum terbentuk — siklus berikutnya menggali lagi'
     return les
 
 def terapkan():
     """Terapkan = verifikasi hidup + hukum; temuan jadi antrian perbaikan, bukan diam."""
-    elsa = http('http://localhost:3000/api/elsa')
     temuan = {'ts': now(), 'jenis': 'penerapan', 'kunci': 0, 'hukumTJT': False, 'api': {}}
+    elsa = http('http://localhost:3000/api/elsa')
+    if elsa is None:
+        # bukan semua kegagalan sama: bedakan otak mati vs sumber sempit vs payload mundur
+        try:
+            req = urllib.request.Request('http://localhost:3000/api/elsa', headers={'User-Agent': 'dev-ssv/1'})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                isi = r.read().decode()[:150]
+            temuan['sumber'] = isi
+            temuan['catatan'] = 'payload serong — diagnosis lanjutan siklus berikutnya'
+        except urllib.error.HTTPError as e:
+            isi = ''
+            try: isi = e.read().decode()[:150]
+            except Exception: pass
+            temuan['sumber'] = f'HTTP{e.code}: {isi[:100]}'
+            if 'bybit' in isi.lower():
+                temuan['catatan'] = 'sumber eksternal sempit (bybit) — OTAK HIDUP, belajar lewat vena lokal, tidak menunggu'
+            else:
+                temuan['catatan'] = 'payload mundur — wajib protokol TUGAS_STATE di sesi berikutnya'
+        except Exception as e2:
+            temuan['sumber'] = f'MATA: {str(e2)[:80]}'
+            temuan['catatan'] = 'server tak terjangkau — naga/watchdog wajib memulihkan'
+        tulis(STATUS, temuan)
+        return temuan
     if isinstance(elsa, dict):
         temuan['kunci'] = len(elsa.keys())
         raw = json.dumps(elsa)

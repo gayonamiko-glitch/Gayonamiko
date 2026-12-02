@@ -32,8 +32,12 @@ while true; do
   ELSA=$(curl -s --max-time 150 "http://localhost:3000/api/elsa" 2>/dev/null | python3 -c "
 import json,sys
 try:
-  j=json.load(sys.stdin); d=j.get('dompet') or {}
-  print(f\"ekuitas {d.get('ekuitas')} · topupKe {d.get('topupKe')} · at {str(d.get('at'))[:19]}\")
+  j=json.load(sys.stdin)
+  if j.get('error'): print('SUMBER MATI:', j['error'])
+  else:
+    d=j.get('dompet') or {}
+    if d: print(f\"ekuitas {d.get('ekuitas')} · topupKe {d.get('topupKe')} · at {str(d.get('at'))[:19]}\")
+    else: print('otak menjawab (dompet diam — di jeda tempur)')
 except Exception as e: print('payload gagal:', e)" 2>/dev/null)
   log "siklus $D — root=$ANS · $ELSA"
 
