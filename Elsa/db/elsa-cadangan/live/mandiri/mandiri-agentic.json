@@ -1,31 +1,31 @@
 {
- "at": "2026-12-02T06:41:13Z",
- "detakKe": 780,
+ "at": "2026-12-01T12:48:01Z",
+ "detakKe": 624,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 382,
-   "teruji": 364,
-   "rata_maju5m": -0.0452,
-   "putusan": "LEMAH"
+   "kejadian": 911,
+   "teruji": 888,
+   "rata_maju5m": 0.0445,
+   "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 195,
-   "teruji": 186,
-   "rata_maju5m": -0.118,
+   "kejadian": 481,
+   "teruji": 463,
+   "rata_maju5m": -0.1681,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 102,
-   "teruji": 97,
-   "rata_maju5m": -0.2532,
-   "putusan": "VALID"
+   "kejadian": 261,
+   "teruji": 254,
+   "rata_maju5m": 0.0112,
+   "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 107,
-   "teruji": 102,
-   "rata_maju5m": 0.0826,
-   "putusan": "VALID"
+   "kejadian": 226,
+   "teruji": 216,
+   "rata_maju5m": -0.0048,
+   "putusan": "LEMAH"
   },
   "funding_panas": {
    "kejadian": 0,
@@ -34,15 +34,15 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1396,
-   "kejadian": 33,
-   "rasio": 0.024
+   "banding": 1376,
+   "kejadian": 43,
+   "rasio": 0.031
   },
   "jam_terbaik": [
    {
-    "jam": "12",
-    "n": 44,
-    "rata_maju5m": 0.3113
+    "jam": "15",
+    "n": 57,
+    "rata_maju5m": 0.4011
    }
   ],
   "jam_terburuk": [
@@ -54,12 +54,12 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum turun teruji 186x: rata maju-5m -0.118% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 97x: rata maju-5m -0.253% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 102x: rata maju-5m +0.083% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 888x: rata maju-5m +0.044% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 463x: rata maju-5m -0.168% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
-  "flip_momentum_naik"
+  "tape_berat_jual",
+  "tape_berat_beli"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }

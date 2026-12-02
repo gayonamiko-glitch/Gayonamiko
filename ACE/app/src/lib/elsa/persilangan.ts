@@ -30,7 +30,7 @@ import { catatOtonomi } from './otonomi';
 
 const DIR_PS = '/home/z/my-project/db/elsa/persilangan';
 const FILE_BUS = `${DIR_PS}/bus.json`;
-const JEDA_MS = 10 * 60_000; // V320 anti-jeda: 15→10 mnt
+const JEDA_MS = 15 * 60_000;
 const CAP_RONDE = 48;
 
 export type Kiriman = {
