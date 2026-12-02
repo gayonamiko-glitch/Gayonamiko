@@ -1,12 +1,12 @@
 {
- "at": "2026-12-02T03:10:34Z",
+ "at": "2026-12-02T03:15:43Z",
  "detakKe": 768,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 522,
-   "teruji": 503,
-   "rata_maju5m": -0.0101,
+   "kejadian": 517,
+   "teruji": 498,
+   "rata_maju5m": -0.0039,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
