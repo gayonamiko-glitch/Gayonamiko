@@ -4,7 +4,8 @@
 # Dipanggil otomatis tiap 5 menit (task terjadwal + loop in-sandbox).
 # SEHAT  → root ATAU /api menjawab 200 → diam, exit 0 (tanpa pesan).
 # SAKIT  → 000/4xx/5xx → nyalakan ulang:
-#          node_modules ada  → bun run build + start_ace.sh (produksi standalone)
+#          standalone utuh → langsung start_ace.sh (jalan cepat ≤20 dtk, V320)
+#          standalone hilang + node_modules ada → build + start_ace.sh
 #          node_modules kosong (recycle) → resureksi pasal-7 penuh revive_ace.sh
 # Keluaran "PULIH" = sempat mati lalu hidup → agent melapor SATU kalimat;
 # keluaran kosong = jangan kirim apa pun ke user.
@@ -22,8 +23,11 @@ fi
 
 log "SAKIT/MATI — memulihkan (MICAPROFITA-ACE/USDT)..."
 pkill -f "server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "next-server" 2>/dev/null
-if [ -d "$APP/node_modules" ] && [ "$(ls "$APP/node_modules" 2>/dev/null | wc -l)" -gt 10 ]; then
-  log "node_modules ada — bangun standalone: bun run build"
+# V320 — JALAN CEPAT DULU: standalone utuh cukup dihidupkan (≤20 dtk).
+# Build ulang HANYA kalau standalone hilang — dulu setiap kematian memicu
+# build 2-5 menit; itulah jeda yang membunuh pelan-pelan.
+if [ ! -f "$APP/.next/standalone/server.js" ] && [ -d "$APP/node_modules" ] && [ "$(ls "$APP/node_modules" 2>/dev/null | wc -l)" -gt 10 ]; then
+  log "standalone hilang tapi node_modules ada — bangun: bun run build"
   if ! (cd "$APP" && bun run build >>"$LOG" 2>&1); then
     log "build gagal — self-heal: pulihkan src dari commit bersih, bangun ulang"
     git -C "$APP" checkout -- src/ 2>>"$LOG" || true
