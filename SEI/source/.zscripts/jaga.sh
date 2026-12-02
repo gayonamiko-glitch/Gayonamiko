@@ -41,20 +41,61 @@ while true; do
     echo "[$(date '+%F %T')] hasil bangkit: api=$K" >> "$LOG"
   fi
 
-  # berburu pasar tiap menit — hanya SEIUSDT, fokus tanpa melirik lain
-  H="$(curl -s --max-time 8 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=SEIUSDT' 2>/dev/null)"
-  if [ -n "$H" ]; then
-    BARIS="$(printf '%s' "$H" | python3 -c "
-import json,sys
+  # berburu pasar tiap menit — hanya SEIUSDT — ENAM VENA (bybit→binance→okx→gate→kucoin→sunyap)
+  # (PB-03 temuan nyata: bybit memblokir IP sandbox → vena tunggal = memori
+  #  pasar TAK PERNAH terkumpul; kini gilir sampai satu vena menyala)
+  BARIS="$(python3 - <<'PY' 2>/dev/null
+import json, urllib.request
+
+def ambil(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64)'})
+    with urllib.request.urlopen(req, timeout=8) as r:
+        return json.load(r)
+
+vena = []
+def jaga(l, p, v, to, b, a, nama):
+    try:
+        sebar = float(a) - float(b)
+        vena.append(f"hunt {l} {float(p):.6f} vol {v} turnover {to} bid {b} ask {a} sebar {sebar:.6f} vena {nama}")
+    except Exception:
+        pass
+
+# 1 bybit
 try:
-    d=json.load(sys.stdin)['result']['list'][0]
-    sebar=float(d.get('ask1Price',0))-float(d.get('bid1Price',0))
-    print('hunt', d['lastPrice'], d['price24hPcnt'], 'vol', d['volume24h'], 'turnover', d['turnover24h'], 'bid', d.get('bid1Price','-'), 'ask', d.get('ask1Price','-'), 'sebar %.6f' % sebar)
-except Exception as e:
-    print('hunt mentah (dipelajari):', e)
-" 2>/dev/null)"
-    echo "$(date '+%F %T') ${BARIS:-hunt mentah: ${H:0:120}}" >> "$PASAR"
-  fi
+    d = ambil('https://api.bybit.com/v5/market/tickers?category=spot&symbol=SEIUSDT')['result']['list'][0]
+    jaga(d['lastPrice'], d['price24hPcnt'], d['volume24h'], d['turnover24h'], d.get('bid1Price', 0), d.get('ask1Price', 0), 'bybit')
+except Exception: pass
+# 2 binance
+if not vena:
+    try:
+        d = ambil('https://api.binance.com/api/v3/ticker/24hr?symbol=SEIUSDT')
+        jaga(d['lastPrice'], float(d['priceChangePercent']) / 100.0, d['volume'], d['quoteVolume'], d['bidPrice'], d['askPrice'], 'binance')
+    except Exception: pass
+# 3 okx
+if not vena:
+    try:
+        d = ambil('https://www.okx.com/api/v5/market/ticker?instId=SEI-USDT')['data'][0]
+        o = float(d.get('open24h', 0)); l = float(d['last'])
+        p = (l / o - 1.0) if o > 0 else 0.0
+        jaga(d['last'], p, d.get('vol24h', 0), d.get('volCcy24h', 0), d.get('bidPx', 0), d.get('askPx', 0), 'okx')
+    except Exception: pass
+# 4 gate
+if not vena:
+    try:
+        d = ambil('https://api.gateio.ws/api/v4/spot/tickers?currency_pair=SEI_USDT')[0]
+        jaga(d['last'], float(d.get('change_percentage', 0)) / 100.0, d.get('base_volume', 0), d.get('quote_volume', 0), d.get('highest_bid', 0), d.get('lowest_ask', 0), 'gate')
+    except Exception: pass
+# 5 kucoin
+if not vena:
+    try:
+        d = ambil('https://api.kucoin.com/api/v1/market/stats?symbol=SEI-USDT')['data']
+        jaga(d['last'], float(d.get('changeRate', 0) or 0), d.get('vol', 0), d.get('volValue', 0), d.get('buy', 0), d.get('sell', 0), 'kucoin')
+    except Exception: pass
+
+print(vena[0] if vena else 'hunt SUNYAP: semua vena gagal — dicatat untuk dipelajari')
+PY
+)"
+    echo "$(date '+%F %T') ${BARIS:-hunt SUNYAP}" >> "$PASAR"
 
   # telaah & putusan per menit — sebab loss dicari sampai ke akar
   bash "$PWD/.zscripts/kaji.sh" 2>/dev/null

@@ -207,24 +207,6 @@ async function gateSpotTrades(): Promise<TradeB[]> {
   const j = (await getJson(`https://api.gateio.ws/api/v4/spot/trades?currency_pair=INIT_USDT&limit=1000`)) as { side: string; amount: string; price: string; create_time: string }[];
   return (Array.isArray(j) ? j : []).map((t) => ({ price: Number(t.price), size: Number(t.amount), side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Math.round(Number(t.create_time) * 1000), src: 'gate-spot' }));
 }
-async function gateFutTrades(): Promise<TradeB[]> {
-  // LAWAN-TEMBOK donor futures: Gate futures trades (size kontrak × MULTIPLIER_GATE = INIT).
-  // Bybit bisa memblokir seluruh IP sandbox (403 semua endpoint, terbukti 2026-12-02) —
-  // tape futures tak boleh mati karenanya.
-  const j = (await getJson(`${GATE}/trades?contract=${KONTRAK}&limit=1000`)) as { side: string; size: string; price: string; create_time: number }[];
-  return (Array.isArray(j) ? j : []).map((t) => ({ price: Number(t.price), size: Number(t.size) * MULTIPLIER_GATE, side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Math.round(Number(t.create_time) * 1000), src: 'gate-fut' }));
-}
-// LAWAN-TEMBOK (futaka-12): satu kaki data gagal (403/timeout) TIDAK BOLEH membunuh
-// seluruh radar paus — kaki dilumpuhkan bernilai kosong, dicatat jujur di log, dan
-// donor lain (Gate) tetap berburu. Jiwa paus wajib tetap berdenyut.
-async function legPaus<T>(nama: string, p: Promise<T>, kosong: T): Promise<T> {
-  try {
-    return await p;
-  } catch (e) {
-    console.error(`[lawan-tembok] paus ${nama}: ${e instanceof Error ? e.message.slice(0, 90) : 'gagal'} — kaki dilumpuhkan, donor lain tetap berburu`);
-    return kosong;
-  }
-}
 type BukuB = { bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number };
 async function bybitOrderbook(category: 'spot' | 'linear'): Promise<BukuB> {
   const atMs = Date.now();
@@ -609,7 +591,7 @@ function sinyalKualitas(
   const tSpot = spot.length ? Math.max(...spot.map((t) => t.time)) : 0;
   const tFut = fut.length ? Math.max(...fut.map((t) => t.time)) : 0;
   out.push({ sumber: 'tape spot (Bybit+Gate)', umurMenit: tSpot ? umurMenit(tSpot) : null, catatan: `${spot.length} trade — sisi taker = FAKTA; jendela menit` });
-  out.push({ sumber: 'tape futures (Bybit + donor Gate)', umurMenit: tFut ? umurMenit(tFut) : null, catatan: `${fut.length} trade — cetakan paus futures` });
+  out.push({ sumber: 'tape futures (Bybit)', umurMenit: tFut ? umurMenit(tFut) : null, catatan: `${fut.length} trade — cetakan paus futures` });
   const statAkhir = stats.length ? Number(stats[stats.length - 1].time) * 1000 : 0;
   out.push({ sumber: 'statistik Gate 1h (OI/taker/liq)', umurMenit: statAkhir ? umurMenit(statAkhir) : null, catatan: `${stats.length} jam — resolusi jam, bukan per-print (diakui)` });
   out.push({ sumber: 'orderbook 3 venue', umurMenit: bukuAtMs ? umurMenit(bukuAtMs) : null, catatan: 'dinding paus terbaca LEVEL-LEVEL, bukan sekadar jumlah ±2%' });
@@ -735,27 +717,13 @@ function bangunPredator(
 
 export async function getPausData(): Promise<PausData> {
   if (cachePaus && Date.now() - cachePaus.at < 60_000) return cachePaus.data;
-  const [spotBy, futBy, tickSpot, tickFut, bookSpot, bookFut, gateBook, stats, candG, spotGate, kerumunan, futGate] = await Promise.all([
-    legPaus('trades-spot', bybitTrades('spot'), [] as TradeB[]),
-    legPaus('trades-linear', bybitTrades('linear'), [] as TradeB[]),
-    legPaus('ticker-spot', bybitTicker('spot'), { vol24Usd: 0, harga: 0 }),
-    legPaus('ticker-linear', bybitTicker('linear'), { vol24Usd: 0, oiUsd: 0, funding: 0, harga: 0 }),
-    legPaus('book-spot', bybitOrderbook('spot'), { bid: 0, ask: 0, bidLv: [], askLv: [], atMs: Date.now() }),
-    legPaus('book-linear', bybitOrderbook('linear'), { bid: 0, ask: 0, bidLv: [], askLv: [], atMs: Date.now() }),
-    legPaus('gate-book', gateOrderbook(), { bid: 0, ask: 0, bidLv: [], askLv: [], atMs: Date.now() }),
-    legPaus('gate-stats', gateStats(), [] as StatG[]),
-    legPaus('gate-candles', gateCandles(), new Map<number, number>()),
-    legPaus('gate-trades-spot', gateSpotTrades(), [] as TradeB[]),
-    legPaus('kerumunan', bybitKerumunan(), { akunLongPct: null, akunRasio: null, posisiLongPct: null, posisiRasio: null, jam: [], tersedia: false, catatan: 'rasio kerumunan belum tersedia' } as Kerumunan),
-    legPaus('gate-trades-fut', gateFutTrades(), [] as TradeB[]),
+  const [spotBy, fut, tickSpot, tickFut, bookSpot, bookFut, gateBook, stats, candG, spotGate, kerumunan] = await Promise.all([
+    bybitTrades('spot'), bybitTrades('linear'), bybitTicker('spot'), bybitTicker('linear'),
+    bybitOrderbook('spot'), bybitOrderbook('linear'), gateOrderbook(), gateStats(), gateCandles(), gateSpotTrades(),
+    bybitKerumunan(),
   ]);
   const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot Bybit + Gate
-  const fut = [...futBy, ...futGate]; // LAWAN-TEMBOK: tape futures tetap hidup dari donor Gate saat Bybit diblokir
-  // harga donor: ticker Bybit mati (403) → harga dari buku Gate (mid top) → dari candle Gate terakhir
-  const hargaDonorGate = gateBook.bidLv.length && gateBook.askLv.length
-    ? (gateBook.bidLv[0].p + gateBook.askLv[0].p) / 2
-    : (() => { const ts = [...candG.keys()].sort((a, b) => b - a); return ts.length ? candG.get(ts[0]) ?? 0 : 0; })();
-  const harga = tickFut.harga || tickSpot.harga || hargaDonorGate;
+  const harga = tickFut.harga || tickSpot.harga;
   const now = Date.now();
 
   // ---- 1) CETAKAN PAUS dari jendela trade terakhir (sisi taker = FAKTA) ----
