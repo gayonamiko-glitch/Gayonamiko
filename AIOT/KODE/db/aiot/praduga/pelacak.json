@@ -1,20 +1,20 @@
 {
- "at": "2026-12-01T13:40:00.870Z",
- "nCandle": 10092,
+ "at": "2026-12-02T00:51:41.638Z",
+ "nCandle": 10103,
  "jamAwal": "2025-10-07",
- "jamAkhir": "2026-12-01T12:00:00",
- "nKejadian": 263,
- "medianGainPct": 7.78,
+ "jamAkhir": "2026-12-01T23:00:00",
+ "nKejadian": 264,
+ "medianGainPct": 7.77,
  "p90GainPct": 21.16,
  "maxGainPct": 295.34,
- "medianUmurJam": 25,
+ "medianUmurJam": 24.5,
  "p90UmurJam": 48,
  "lanjutan": [
   {
    "umurJam": 4,
-   "nAnalog": 227,
+   "nAnalog": 228,
    "pctLanjut": 85.5,
-   "medianAkhirPct": 8.04
+   "medianAkhirPct": 8.01
   },
   {
    "umurJam": 8,
@@ -54,11 +54,6 @@
   }
  ],
  "kejadianTerakhir": [
-  {
-   "t0": 1795028400000,
-   "gainPct": 6.82,
-   "jam": 17
-  },
   {
    "t0": 1795237200000,
    "gainPct": 6.35,
@@ -103,6 +98,11 @@
    "t0": 1796065200000,
    "gainPct": 6.24,
    "jam": 12
+  },
+  {
+   "t0": 1796115600000,
+   "gainPct": 7.75,
+   "jam": 6
   }
  ]
 }
