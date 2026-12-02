@@ -39,11 +39,23 @@ arm_daemon() {
 arm_buru() { # mesin buru futaka-3: dev.sh loop — eksekusi mandiri terus-menerus (idempoten)
   bash "$ROOT/scripts/dev.sh" loop >/dev/null 2>&1 || true
 }
+arm_buru_abadi() { # futaka-10 (amanah 2026-12-02: tidak ada menunggu) — pemburu abadi: antrian kosong = buru sendiri
+  # idempoten via flock di dalam skripnya: contoh kedua keluar sendiri, yang hidup tetap hidup
+  nohup bash "$ROOT/scripts/buru-abadi.sh" >/dev/null 2>&1 & disown 2>/dev/null || true
+}
 
 CODE="$(check)"
 if [ "$CODE" = "200" ]; then
   arm_daemon
   arm_buru
+  arm_buru_abadi
+  # WARMUP ORGAN MALAS (futaka-12): organ Next.js lazy — hanya bernafas saat rute dipukul.
+  # Tanpa trafik manusia, arena+paus+kawanannya tidur walau server 200. Setiap detak penjaga
+  # memukul pintu root (arena→paus→neuron.json) + memaksa galian nadi — jantung tak pernah
+  # menggantung pada kehadiran pengunjung.
+  ( curl -s -o /dev/null --max-time 120 "http://localhost:3000/api/init" 2>/dev/null || true ) &
+  curl -s -o /dev/null --max-time 90 -X POST -H 'Content-Type: application/json' -d '{"action":"denyutPaksa"}' "http://localhost:3000/api/init/nadi" 2>/dev/null || true
+  wait || true
   echo "STATUS=ALIVE code=200"
   echo "[$(now)] ALIVE 200" >> "$LOG"
   exit 0
@@ -61,6 +73,7 @@ if command -v flock >/dev/null 2>&1; then
   if [ "$CODE" = "200" ]; then
     arm_daemon
     arm_buru
+    arm_buru_abadi
     echo "[$(now)] ALIVE 200 (baru dipulihkan proses lain)" >> "$LOG"
     echo "STATUS=ALIVE code=200"
     exit 0
@@ -91,6 +104,7 @@ done
 
 arm_daemon
 arm_buru
+arm_buru_abadi
 
 if [ -n "$READY" ]; then
   echo "[$(now)] RECOVERED 200 (siap dalam $((i * 2))s)" >> "$LOG"

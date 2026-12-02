@@ -29,9 +29,12 @@ pkill -f "server.js" 2>/dev/null; pkill -f "next dev" 2>/dev/null; pkill -f "nex
 if [ ! -f "$APP/.next/standalone/server.js" ] && [ -d "$APP/node_modules" ] && [ "$(ls "$APP/node_modules" 2>/dev/null | wc -l)" -gt 10 ]; then
   log "standalone hilang tapi node_modules ada — bangun: bun run build"
   if ! (cd "$APP" && bun run build >>"$LOG" 2>&1); then
-    log "build gagal — self-heal: pulihkan src dari commit bersih, bangun ulang"
-    git -C "$APP" checkout -- src/ 2>>"$LOG" || true
-    (cd "$APP" && bun run build >>"$LOG" 2>&1) || log "build gagal kedua — coba revive penuh"
+    # V321b — self-heal LAMA (git checkout -- src/) DIMUSNAHKAN: ia diam-diam
+    # memakan evolusi (V320/V321 src pernah dilahap saat build gagal). Kini:
+    # bangun ulang TANPA menyentuh src satu baris pun; kalau tetap gagal,
+    # serahkan ke revive penuh. Evolusi tak boleh pernah dibalikkan penjaga.
+    log "build gagal sekali — bangun ulang TANPA revert src (evolusi tak tersentuh)"
+    (cd "$APP" && bun run build >>"$LOG" 2>&1) || log "build gagal kedua — coba revive penuh (src tetap tak tersentuh)"
   fi
 fi
 if [ -f "$APP/.next/standalone/server.js" ]; then
