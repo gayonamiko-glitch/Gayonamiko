@@ -95,9 +95,17 @@
    "magnitude": 27.38,
    "teks": "pasar bergerak NAIK 27.4% dalam 24 jam tapi sistem FLAT — ini bukan istirahat, ini kabur dari medan",
    "pelajaran": "flat bukan pilihan default: bila otak ragu, ukuran 0.4 tetap lebih baik daripada nol — pelajaran datang dari luka, bukan dari menonton"
+  },
+  {
+   "at": "2026-12-02T04:00:28.548Z",
+   "kelas": "GELOMBANG-TERLEWAT",
+   "arah": "NAIK",
+   "magnitude": 29.15,
+   "teks": "pasar bergerak NAIK 29.1% dalam 24 jam tapi sistem FLAT — ini bukan istirahat, ini kabur dari medan",
+   "pelajaran": "flat bukan pilihan default: bila otak ragu, ukuran 0.4 tetap lebih baik daripada nol — pelajaran datang dari luka, bukan dari menonton"
   }
  ],
  "diambil": 0,
- "lepas": 12,
- "at": "2026-12-02T03:00:43.009Z"
+ "lepas": 13,
+ "at": "2026-12-02T04:00:28.548Z"
 }
