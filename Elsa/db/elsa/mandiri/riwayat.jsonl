@@ -497,3 +497,4 @@
 {"at":"2026-12-02T14:03:16.928Z","detakKe":19768,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-denyut10","heapPct":42}
 {"at":"2026-12-02T14:03:32.434Z","detakKe":19769,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":40}
 {"at":"2026-12-02T14:03:52.487Z","detakKe":19770,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":39}
+{"at":"2026-12-02T14:03:58.190Z","detakKe":19771,"kategori":"ORGAN-BAHAYA","sasaran":"Otak Kasus","kode":"200","ujian":"200","kerja":"guru/SENYAP","push":"YA-denyut10","umurPushJam":"0.1"}
