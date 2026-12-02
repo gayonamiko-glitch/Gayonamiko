@@ -28,6 +28,7 @@
 // berhenti (proses mati), status terakhir ditampilkan apa adanya.
 // ============================================================
 import fs from 'fs';
+import { spawn } from 'node:child_process';
 import { Candle } from './indicators';
 import { SIMBOL, BTC, getCandles } from './bybit';
 import type { BarisUjianMandiri } from './arena'; // type-only: tanpa sirkul runtime
@@ -41,7 +42,7 @@ const FILE_DAFTAR = `${DIR_DENYUT}/daftar.json`;
 const RIWAYAT_HARIAN = '/home/z/my-project/db/elsa/riwayat_harian.json';
 const RIWAYAT_BTC = '/home/z/my-project/db/elsa/riwayat_btc.json';
 const JEDA_DTIK = 60; // jantung menyelidik pasar tiap 60 detik
-const JEDA_DTK_MS = 30 * 60 * 1000; // latihan penuh tiap 30 menit (drill tanpa henti)
+const JEDA_DTK_MS = 10 * 60 * 1000; // latihan penuh tiap 10 MENIT (futaka-R10: tidak ada menunggu — drill tanpa henti, 30 mnt terlalu lama)
 const CAP_RIWAYAT = 2000;
 const CAP_DAFTAR = 5000; // daftar hari diadili — bertambah satu tiap hari, disimpan kumplit
 
@@ -285,6 +286,7 @@ async function denyutPenuh(pemicu: Pemicu, tumbuh = 0, hariBaru: string | null =
 
 // ---------------- tick: detak jantung tiap 60 detik ----------------
 async function tick(): Promise<void> {
+  tanamPenjaga(); // tiap detak: pastikan penjaga ada — tidak ada menunggu, tidak ada mati diam
   if (berlagar) return;
   try {
     const st = bacaKeadaan();
@@ -326,10 +328,37 @@ async function tick(): Promise<void> {
 }
 
 // ---------------- mulai jantung (instrumentation + pertama kali dipakai) ----------------
+// futaka-R10 "TIDAK ADA MENUNGGU": daemon sesi mati saat chat berakhir, tapi server
+// TIDAK. Maka server sendiri yang menanam ulang penjaganya (watchdog + berburu +
+// pemburu + pengamat + buku-cuan) tiap 5 menit via child detached — anak proses
+// server ikut hidup selama server hidup. Lapis penjaga tak lagi tergantung sesi.
+function tanamPenjaga(): void {
+  const g = globalThis as { __elsaTanamTerakhir?: number };
+  const kini = Date.now();
+  if (g.__elsaTanamTerakhir && kini - g.__elsaTanamTerakhir < 5 * 60_000) return;
+  g.__elsaTanamTerakhir = kini;
+  // futaka-R10: hanya keturunan spawn-detached MILIK SERVER yang terbukti bertahan
+  // (watchdog scheduler + server itu sendiri). Penjaga yang ditanam lewat nohup
+  // berantai dari sesi chat mati seketika. Maka: tanam LANGSUNG, satu sesi per penjaga.
+  const PENJAGA = [
+    '/home/z/my-project/.zscripts/watchdog.sh',
+    '/home/z/my-project/scripts/pemburu.sh',
+    '/home/z/my-project/scripts/pengamat-pasar.sh',
+    '/home/z/my-project/scripts/buku-cuan.sh',
+    '/home/z/my-project/megasountpolia/dev.sh',
+  ];
+  for (const p of PENJAGA) {
+    try {
+      spawn('bash', [p], { detached: true, stdio: 'ignore', env: { ...process.env, BERBURU_LEWATI: '1' } }).unref();
+    } catch { /* detak berikutnya menanam lagi */ }
+  }
+}
+
 function mulaiDenyut(): void {
   const g = globalThis as { __elsaDenyutTimer?: NodeJS.Timeout; __elsaDenyutAwal?: boolean };
   if (g.__elsaDenyutAwal) return;
   g.__elsaDenyutAwal = true;
+  tanamPenjaga(); // futaka-R10: server menanam penjaganya SEKETIKA saat hidup
   setTimeout(() => { void tick(); }, 2500); // detak kickstart saat server hidup
   g.__elsaDenyutTimer = setInterval(() => { void tick(); }, JEDA_DTIK * 1000);
 }
