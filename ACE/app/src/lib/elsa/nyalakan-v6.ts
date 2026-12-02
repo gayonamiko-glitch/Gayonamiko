@@ -20,7 +20,7 @@ export function nyalakanJantungV6(): void {
   mulaiNadi();
   const g = globalThis as { __elsaGuruLatarTimer?: NodeJS.Timeout };
   if (!g.__elsaGuruLatarTimer) {
-    g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 15 * 60 * 1000); // V320 anti-jeda: 30→15 mnt
+    g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 30 * 60 * 1000);
     setTimeout(() => { void denyutGuruLatar(); }, 30_000); // denyut pertama
   }
 }
