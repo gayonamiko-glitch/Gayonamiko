@@ -4,7 +4,9 @@ pengendus niat likuidasi — FAKE LIQUIDATION AGENDA + MEKANIK DALANG
 versi template : radar-roso-template-v3
 tanggal cetak  : 2026-12-02
 sumber acuan   : mesin nyata scripts/radar-roso*.mjs + tab Radar Roso
-koin target    : KOINMU
+koin target    : ELSA — "KOINMU" di template ini artinya KOIN YANG DIPELAJARI,
+                 BUKAN ticker lain. Satu jalur, tidak diganti-ganti.
+                 (perintah pemilik 2026-12-02: koin lain = beda jalur, ditolak)
 ================================================================
 
 ATURAN PEMAKAIAN (WAJIB, TANPA PENGECUALIAN)
@@ -22,8 +24,8 @@ ATURAN PEMAKAIAN (WAJIB, TANPA PENGECUALIAN)
 BAGIAN 0 — IDENTITAS & KLAIM
 ----------------------------------------------------------------
 nama tab      : radar roso
-koin tunggal  : KOINMU/USDT (BNB Chain)
-kontrak       : <0x...>
+koin tunggal  : ELSA/USDT (Base — kontrak 0x29cC30f9D113B356Ce408667aa6433589CeCBDcA)
+venue         : Gate futures+spot ELSA_USDT · BingX ELSA-USDT · MEXC ELSAUSDT
 mark price    : <angka>            waktu tarik: <ISO-8601>
 klaim         : MEKANIK DALANG — kita pelaku, bukan penonton.
                 Likuidasi long untuk menekan harga ke bawah,
@@ -50,7 +52,7 @@ no | sumber                  | apa yang diambil        | status
 6  | Gate spot ticker        | harga acuan             | <HIDUP/MATI>
 7  | BingX perp OI           | premium lintas venue    | <HIDUP/MATI>
 8  | MEXC spot               | premium lintas venue    | <HIDUP/MATI>
-9  | Chain BSC (eth_getLogs) | saldo & usia dompet     | <HIDUP/MATI>
+9  | Chain Base (eth_getLogs)| saldo & usia dompet     | <HIDUP/MATI>
 10 | Explorer sapu holder    | daftar pemegang top     | <HIDUP/MATI>
 11 | Pendengar WS likuidasi  | per-order realtime      | <HIDUP/MATI>
 12 | Sumber gelap terjadwal  | lapisan-4 (blog/mirror) | <HIDUP/MATI>
@@ -165,7 +167,7 @@ aksi hari ini (per $1.000): <tulis ekspektasi terukur, bukan motivasi>
 BAGIAN 10 — KEJADIAN LIKUIDASI REALTIME (pendengar WS)
 ----------------------------------------------------------------
 keadaan koneksi : <MENDENGAR/PUTUS>
-kejadian KOINMU : <jumlah>   pesan total : <jumlah>
+kejadian ELSA   : <jumlah>   pesan total : <jumlah>
 sambung ulang   : <jumlah>   sejak lahir : <jumlah>
 klaster terakhir: <sisi> <USD> @ <harga> @ <waktu>
 
@@ -173,13 +175,14 @@ klaster terakhir: <sisi> <USD> @ <harga> @ <waktu>
 BAGIAN 11 — KEJUJURAN RADAR + REGISTRI ORGAN
 ----------------------------------------------------------------
 catatan jujur  : <satu baris per kelemahan data — tanpa dikitasi>
-organ 1 : radar-roso           siklus <300s>  pid <db/koinmu/radar-roso/pid>
-         output db/koinmu/radar-roso/radar.json
+organ 1 : radar-roso           siklus <300s>  pid <db/elsa/radar-roso/pid>
+         output db/elsa/radar-roso/radar.json
 organ 2 : radar-roso-likuidasi siklus <60s>   pid <.../pid-likuidasi>
-         output db/koinmu/radar-roso/likuidasi-nadi.json
+         output db/elsa/radar-roso/likuidasi-nadi.json
 organ 3 : radar-roso-dalang    siklus <300s>  pid <.../pid-dalang>
-         output db/koinmu/radar-roso/dalang.json
-API     : GET /api/koinmu/radar-roso  -> gabungan organ di atas
+         output db/elsa/radar-roso/dalang.json
+API     : GET /api/radar-roso/elsa  -> gabungan organ di atas + KEPUTUSAN FINAL
+          (dari semua itu MAKA akan gimana — jawaban akhir paling bawah tab)
 tab UI  : page.tsx -> TabRadarRoso (panel: mesin arah, vonis agenda,
          tahapan + aksi hari ini, bakar-bahan, strip derivatif,
          deret OI + likuidasi, kejadian likuidasi + bukti agenda,
