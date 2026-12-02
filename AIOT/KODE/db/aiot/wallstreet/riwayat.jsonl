@@ -342,8 +342,6 @@
 {"at":"2026-12-02T05:01:43.393Z","harga":0.08246,"oiGateUsd":null,"oiBingxKoin":94998.82133,"lsrTaker":null,"fundingInd":0.00005,"spreadPct":0.10893905465108379}
 {"at":"2026-12-02T05:04:52.227Z","harga":0.08289,"oiGateUsd":null,"oiBingxKoin":93547.0353,"lsrTaker":null,"fundingInd":0.00005,"spreadPct":0.08447474808423414}
 {"at":"2026-12-02T05:09:55.401Z","harga":0.08285,"oiGateUsd":null,"oiBingxKoin":93613.36137,"lsrTaker":0.596646942800789,"fundingInd":0.00005,"spreadPct":0.06037553583287386}
-<<<<<<< HEAD
-=======
 {"at":"2026-12-02T05:14:58.080Z","harga":0.08283,"oiGateUsd":null,"oiBingxKoin":93613.36137,"lsrTaker":4.494736842105263,"fundingInd":0.00005,"spreadPct":0.08457681387059822}
 {"at":"2026-12-02T05:20:01.116Z","harga":0.08277,"oiGateUsd":null,"oiBingxKoin":93551.23842,"lsrTaker":7.4,"fundingInd":0.00005,"spreadPct":0.060433915513379455}
 {"at":"2026-12-02T05:25:04.646Z","harga":0.08249,"oiGateUsd":null,"oiBingxKoin":93551.23842,"lsrTaker":5.947368421052632,"fundingInd":0.00005,"spreadPct":0.08478168715557514}
@@ -353,4 +351,5 @@
 {"at":"2026-12-02T05:45:17.140Z","harga":0.08251,"oiGateUsd":null,"oiBingxKoin":93590.06858,"lsrTaker":3.0425531914893615,"fundingInd":0.00005,"spreadPct":0.06052902366684158}
 {"at":"2026-12-02T05:50:19.984Z","harga":0.08244,"oiGateUsd":null,"oiBingxKoin":93525.26992,"lsrTaker":3.4468085106382977,"fundingInd":0.00005,"spreadPct":0.06061708189367096}
 {"at":"2026-12-02T05:55:22.775Z","harga":0.0826,"oiGateUsd":null,"oiBingxKoin":93525.26992,"lsrTaker":null,"fundingInd":0.00005,"spreadPct":0.060477774417894765}
->>>>>>> origin/main
+{"at":"2026-12-02T06:00:25.998Z","harga":0.08336,"oiGateUsd":null,"oiBingxKoin":93500.79537,"lsrTaker":null,"fundingInd":0.00005,"spreadPct":0.0600060006000534}
+{"at":"2026-12-02T06:05:28.920Z","harga":0.08274,"oiGateUsd":null,"oiBingxKoin":93500.79537,"lsrTaker":1.8947368421052633,"fundingInd":0.00005,"spreadPct":0.06026637738804857}
