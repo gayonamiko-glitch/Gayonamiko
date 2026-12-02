@@ -34,6 +34,10 @@
 //   kalibrasi ambang & bobot = ASUMSI dilabeli; yang tak terbaca
 //   dinyatakan BUTA — tidak pernah dikarang.
 // Organ murni: tidak fetch, tidak baca file — bahan diinjeksi route.
+// GENEALOGI ORGAN: v1 AGENDA (hukum 36) · v2 MESIN ARAH (hukum 37) ·
+//   v3 MESIN DALANG (hukum 39) · v4 MESIN SIKLUS — FAKE LONG LIQUIDATION
+//   pasca-pompa (hukum 41): "pasca harga naik dan diturunkan juga begitu
+//   tekniknya — SENGAJA DI BUAT ADANYA LIQUIDATION LONG FAKE!"
 // ============================================================
 import type { CandleJ } from './wallstreet';
 
@@ -909,6 +913,111 @@ export function hitungRoso(m: MasukanRoso): RosoData {
 
   const vonisDalang = `KITA YANG ATUR — bukan asal tembak. dua likuidasi adalah pilihan KITA: SERET-SHORT untuk menaikkan (pemicu ${hh != null ? `$${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}` : '—'}) dan TEKAN-LONG untuk menekan turun. papan hari ini: ${arahKode === 'DORONG_KE_ATAS' ? 'senjata SERET-SHORT di depan — short di atas KITA jadikan korban; spot diakumulasi di bawah sebelum pintu dibuka' : arahKode === 'SERET_KE_BAWAH' ? 'senjata TEKAN-LONG di depan — long gemuk di bawah KITA panen; jangkar long dipasang lalu harga ditekan menembus' : 'kedua senjata sama siapnya — sisi yang KITA pilih menyala duluan'}. golongan short: ${dominan === 'BAIT' ? 'BAIT (golongan kita) dominan — munisi siap dimakan' : dominan === 'PROFIT' ? 'murni-untung dominan — lepasan mereka jadi bensin kita' : 'dua golongan di panggung — yang panik duluan bayar duluan'}. dompet hold melepas di ${lepasUtama != null ? `$${hargaF(lepasUtama)}` : '—'} dan mengisi kembali di ${targetSerok ? `$${hargaF(targetSerok.dari)}–$${hargaF(targetSerok.ke)}` : '—'}. status pemicu bukan menunggu: papan DIBACA tiap detik — pelaku pasar adalah KITA, masa kita rabun.`;
 
+  // ============================================================
+  // ---- MESIN SIKLUS (radar-roso-v4, hukum 41) — PASCA NAIK, DITURUNKAN ----
+  // "SENGAJA DI BUAT ADANYA LIQUIDATION LONG FAKE!" — siklus penuh dibaca
+  // dari candle + derivatif + dompet: 6 sinyal berlabel, fase DIPUTUS.
+  // ============================================================
+  const c336 = butaCandle ? [] : candles.slice(-336);
+  const puncak336 = c336.length ? Math.max(...c336.map((c) => c.h)) : null;
+  const dasarPra = c336.length >= 48 ? Math.min(...c336.slice(0, Math.floor(c336.length / 2)).map((c) => c.l)) : null;
+  const pompaPct = puncak336 != null && dasarPra != null && dasarPra > 0 ? ((puncak336 - dasarPra) / dasarPra) * 100 : null;
+  const turunDariPuncak = puncak336 != null && hh != null ? ((puncak336 - hh) / puncak336) * 100 : null;
+
+  // S1 POMPA_TERUKUR (tahap POMPA, w 0.20) — harga sudah direedah dari dasar
+  const pompaNilai = pompaPct != null ? clamp01(pompaPct / 20) : 0.5;
+  const pompaDasar: DasarRoso = pompaPct != null ? 'BUKTI' : 'ASUMSI';
+  // S2 LONG_MASUK_SAAT_NAIK (tahap PUNCAK, w 0.20) — kerumunan dipancing long di puncak
+  const longMasukNilai = trappedLong;
+  const longMasukDasar = trappedDasar;
+  // S3 DITURUNKAN_SETELUH_POMPA (tahap TURUNKAN, w 0.20) — diseret turun dari puncak
+  const turunNilai = (turunDariPuncak != null ? clamp01(turunDariPuncak / 15) : 0.5) * 0.7 + tekananJual * 0.3;
+  const turunDasar: DasarRoso = dasarDari([turunDariPuncak != null ? 'BUKTI' : null, tekananDasar === 'BUKTI' ? 'BUKTI' : null]);
+  // S4 LIKU_LONG_TERUKUR (tahap TURUNKAN, w 0.22) — panen bawah 72 jam + klaster ≤6% + pemulihan kilat
+  const batas72 = Date.now() - 72 * 36e5;
+  const panen72 = sweepsAll.filter((e) => e.arah === 'BAWAH' && e.t >= batas72);
+  const medPulih72 = panen72.length ? med(panen72.map((e) => e.pemulihanJam ?? 3)) : null;
+  const likuNilai = clamp01(0.5 * clamp01(panen72.length / 3) + 0.5 * (lapisBawah.length > 0 ? (medPulih72 != null && medPulih72 <= 3 ? 1 : 0.4) : 0.2));
+  const likuDasar: DasarRoso = panen72.length > 0 || lapisBawah.length > 0 ? 'BUKTI' : 'ASUMSI';
+  // S5 OI_GUGUR_SAAT_JATUH (tahap TURUNKAN, w 0.10) — tutup paksa, bukan jual organik
+  const oiPanen = panen72.map((e) => e.oiDeltaPct).filter((x): x is number => x != null);
+  const oiGugurNilai = oiPanen.length ? clamp01(-med(oiPanen) / 8) : oiD != null && hargaDelta7d != null && oiD < 0 && hargaDelta7d < 0 ? 0.7 : 0.35;
+  const oiGugurDasar: DasarRoso = oiPanen.length ? 'BUKTI' : oiD != null && hargaDelta7d != null ? 'CAMPURAN' : 'ASUMSI';
+  // S6 SEROK_MENGINTAI (tahap SEROK, w 0.08) — absorpsi + dinding tahan bertahan setelah turun
+  const serokNilai = 0.5 * absorpsiSinyal + 0.5 * clamp01(supplyTahanPct / 25);
+  const serokDasar: DasarRoso = dasarDari([butaCandle ? null : 'BUKTI', tahan.length > 0 ? 'BUKTI' : null]);
+
+  const sikSub: SiklusSub[] = [
+    { kunci: 'POMPA_TERUKUR', nama: 'pompa terukur — harga direedah dari dasar', tahap: 'POMPA', bobot: 0.20, nilai: pompaNilai * 100, dasar: pompaDasar,
+      bukti: pompaPct != null ? `puncak 336 jam $${hargaF(puncak336!)} vs dasar sebelumnya $${hargaF(dasarPra!)} = +${pompaPct.toFixed(1)}% (BUKTI candle) — pompa ${pompaPct >= 12 ? 'GEDE: bensin short sudah dibakar di atas' : 'terukur, belum meledak'}` : 'candle tak terbaca — netral dilabel ASUMSI' },
+    { kunci: 'LONG_MASUK', nama: 'kerumunan dipancing long saat harga terbang', tahap: 'PUNCAK', bobot: 0.20, nilai: longMasukNilai * 100, dasar: longMasukDasar,
+      bukti: trappedBukti.join(' · ') || 'LSR tak terbaca — netral dilabel ASUMSI' },
+    { kunci: 'DITURUNKAN', nama: 'harga DITURUNKAN pasca pompa', tahap: 'TURUNKAN', bobot: 0.20, nilai: turunNilai * 100, dasar: turunDasar,
+      bukti: turunDariPuncak != null ? `harga kini ${turunDariPuncak >= 0 ? '−' : '+'}${Math.abs(turunDariPuncak).toFixed(1)}% dari puncak $${hargaF(puncak336!)} + tekanan jual 24j ${Math.round(tekananJual * 100)}/100 (BUKTI candle) — ${turunDariPuncak >= 5 ? 'PASCA NAIK KINI DITURUNKAN: fase tuntutan pemilik terbaca' : 'belum jauh dari puncak'}` : 'candle tak terbaca — netral dilabel ASUMSI' },
+    { kunci: 'LIKU_LONG', nama: 'likuidasi long terukur — panen bawah + klaster ≤6%', tahap: 'TURUNKAN', bobot: 0.22, nilai: likuNilai * 100, dasar: likuDasar,
+      bukti: `${panen72.length} panen bawah 72 jam terakhir${medPulih72 != null ? ` · median pemulihan ${medPulih72.toFixed(1)} jam (${medPulih72 <= 3 ? 'KILAT — tanah dijaga tangan besar' : 'lambat — belum dijadwalkan'})` : ''} · ${lapisBawah.length} klaster panen ≤6% di bawah harga (BUKTI candle) — likuidasi long yang muncul SEKARANG bukan kecelakaan: ia dijadwalkan` },
+    { kunci: 'OI_GUGUR', nama: 'OI gugur saat harga jatuh — tutup paksa (bukan jual organik)', tahap: 'TURUNKAN', bobot: 0.10, nilai: oiGugurNilai * 100, dasar: oiGugurDasar,
+      bukti: oiPanen.length ? `median OI di sekitar ${oiPanen.length} panen bawah = ${med(oiPanen) >= 0 ? '+' : ''}${med(oiPanen).toFixed(1)}% (BUKTI venue) — ${med(oiPanen) < -3 ? 'posisi DITUTUP PAKSA saat jatuh: likuidasi, bukan keputusan' : 'OI belum gugur berarti'}` : oiD != null && hargaDelta7d != null ? `OI 7d ${oiD >= 0 ? '+' : ''}${oiD.toFixed(1)}% vs harga ${hargaDelta7d >= 0 ? '+' : ''}${hargaDelta7d.toFixed(1)}% — bacaan campuran venue` : 'OI tak terbaca — ASUMSI netral' },
+    { kunci: 'SEROK_INTAI', nama: 'serok mengintai — absorpsi + dinding tahan tak goyah', tahap: 'SEROK', bobot: 0.08, nilai: serokNilai * 100, dasar: serokDasar,
+      bukti: `${nAbsorb} kandel absorpsi 14 hari + ${tahan.length} dompet tahan (${supplyTahanPct.toFixed(1)}% supply) tidak goyah — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain)` },
+  ];
+  const wTot = sikSub.reduce((s, x) => s + x.bobot, 0);
+  const skorFakeLong = clamp(100 * sikSub.reduce((s, x) => s + x.bobot * x.nilai, 0) / wTot, 0, 100);
+  const skorFakeDasar = dasarDari(sikSub.map((x) => (x.dasar === 'BUKTI' ? 'BUKTI' : null)));
+
+  // FASE DIPUTUS — tangga kondisi; jawaban lemah pun dijawab (hukum 37 diwarisi)
+  const kondisiTurunkan = (turunDariPuncak ?? 0) >= 5 && (panen72.length > 0 || lapisBawah.length > 0) && skorFakeLong >= 45;
+  const kondisiPompa = (pompaPct ?? 0) >= 10 && panenAktif <= 0.5 && lapisAtas.length > 0 && !kondisiTurunkan;
+  const kondisiPuncak = (pompaPct ?? 0) >= 10 && trappedLong >= 0.55 && (turunDariPuncak ?? 0) < 5 && (fK != null ? fK > 0 : true);
+  const kondisiSerok = (turunDariPuncak ?? 0) >= 8 && nAbsorb >= 5 && tekananJual < 0.58 && (medPulih72 != null ? medPulih72 <= 3 : panenAktif > 0.4);
+  const fase: SiklusRoso['fase'] = kondisiTurunkan
+    ? 'TURUNKAN_LIKU_LONG_PALSU'
+    : kondisiPompa ? 'POMPA_BAHAN_BAKAR'
+      : kondisiPuncak ? 'PUNCAK_LONG_BERGEMUK'
+        : kondisiSerok ? 'SEROK_AKUMULASI_ULANG'
+          : panenAktif > 0.5 || tekananJual > 0.55 ? 'TURUNKAN_LIKU_LONG_PALSU' : 'POMPA_BAHAN_BAKAR';
+  const faseMeta: Record<SiklusRoso['fase'], { nama: string; bukti: string }> = {
+    POMPA_BAHAN_BAKAR: {
+      nama: 'TAHAP 1 — POMPA: likuidasi short dibakar jadi bensin naik',
+      bukti: `harga +${pompaPct != null ? pompaPct.toFixed(1) : '—'}% dari dasar, ignisi atas dominan (${nAtas14} vs ${nBawah14} panen 14 hari), klaster short ${lapisAtas.length} ≤6% di atas — pompa menuju bahan bakarnya, bukan naik-ntah-kenapa (BUKTI candle)`,
+    },
+    PUNCAK_LONG_BERGEMUK: {
+      nama: 'TAHAP 2 — PUNCAK: kerumunan dipancing long, korban masuk gedung',
+      bukti: `pompa +${pompaPct != null ? pompaPct.toFixed(1) : '—'}% sudah jalan, ritel condong LONG ${Math.round(trappedLong * 100)}/100, funding ${fK != null && fK > 0 ? 'positif — long membayar' : '—'}: korban diundang naik SEBELUM kebakaran (BUKTI LSR/funding)`,
+    },
+    TURUNKAN_LIKU_LONG_PALSU: {
+      nama: 'TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA',
+      bukti: `pasca pompa harga DITURUNKAN ${turunDariPuncak != null ? `−${turunDariPuncak.toFixed(1)}%` : '—'} dari puncak, ${panen72.length} panen bawah 72 jam + ${lapisBawah.length} klaster long ≤6% di bawah, FAKE_LONG ${skorFakeLong.toFixed(0)}/100 — turunnya bukan pembongkaran: ia panen yang memakan bensin jual berantai korbannya (BUKTI candle+venue)`,
+    },
+    SEROK_AKUMULASI_ULANG: {
+      nama: 'TAHAP 4 — SEROK: dompet tua mengisi lagi di dasar, panggung dibersihkan',
+      bukti: `darah panik dipungut (median pemulihan ${medPulih72 != null ? medPulih72.toFixed(1) : '—'} jam), absorpsi ${nAbsorb} kandel + ${tahan.length} dompet tahan tak goyah — dasar yang terlihat "runtuh" adalah rak pengisian (BUKTI candle/on-chain)`,
+    },
+  };
+  const tanggaSiklus: SiklusRoso['tangga'] = [
+    { tahap: '1·POMPA', nama: 'harga DIREDAH — likuidasi short = bensin naik', aktif: fase === 'POMPA_BAHAN_BAKAR',
+      teks: 'akumulasi senyap dulu, lalu harga diseret menyentuh klaster short: yang "aman" dilihat orang dipaksa membeli — paksaan itu bensin pemanjangan.',
+      tandaHidup: `pompa +${pompaPct != null ? pompaPct.toFixed(1) : '—'}% · klaster atas ${lapisAtas.length} · ignisi ${nAtas14}×14h` },
+    { tahap: '2·PUNCAK', nama: 'kerumunan DIPANCING long saat harga terbang', aktif: fase === 'PUNCAK_LONG_BERGEMUK',
+      teks: 'naik yang terlihat menggembirakan adalah panggilan: korban harus sudah di dalam gedung sebelum kebakaran dimulai — LSR condong long, funding positif.',
+      tandaHidup: `trappedLong ${Math.round(trappedLong * 100)}/100 · funding ${fK != null ? (fK * 100).toFixed(4) + '%' : '—'}` },
+    { tahap: '3·TURUNKAN', nama: 'FAKE LIQUIDATION LONG — dibuat SENGAJA', aktif: fase === 'TURUNKAN_LIKU_LONG_PALSU',
+      teks: 'harga DITURUNKAN menembus klaster long: likuidasi long = jual berantai, harga tertekan oleh bensin korbannya sendiri; di dasar, darah panik dipungut. turun yang "menakutkan" ini adalah puncak panen, bukan akhir dunia.',
+      tandaHidup: `turun ${turunDariPuncak != null ? '−' + turunDariPuncak.toFixed(1) : '—'}% dari puncak · panen 72j ${panen72.length} · FAKE_LONG ${skorFakeLong.toFixed(0)}` },
+    { tahap: '4·SEROK', nama: 'dompet tua MENGISI LAGI — panggung dibersihkan', aktif: fase === 'SEROK_AKUMULASI_ULANG',
+      teks: 'setelah long terakhir dilikuidasi, darah dipungut di dasar: absorpsi hidup, dinding tahan tak goyah — lalu siklus 1 dimulai lagi dari rak pengisian.',
+      tandaHidup: `absorpsi ${nAbsorb} kandel · tahan ${tahan.length} dompet · serok ${targetSerok ? `$${hargaF(targetSerok.dari)}–$${hargaF(targetSerok.ke)}` : '—'}` },
+  ];
+  const etaSiklus = fase === 'POMPA_BAHAN_BAKAR'
+    ? `Tahap berikut: PUNCAK — kerumunan dipancing long selagi harga menyentuh magnet atas ${titikAtas.length ? `$${hargaF(Math.min(hh ?? titikAtas[0], titikAtas[0]))}–$${hargaF(pct(titikAtas, 0.75))}` : '—'}; tanda: LSR condong long + funding positif. lalu TAHAP 3 dimainkan: diturunkan untuk melikuidasi long itu.`
+    : fase === 'PUNCAK_LONG_BERGEMUK'
+      ? `Tahap berikut: TURUNKAN — harga diseret menembus klaster long ${titikBawah.length ? `$${hargaF(pct(titikBawah, 0.25))}–$${hargaF(pct(titikBawah, 0.5))}` : 'zona panen'}; tanda: wick bawah dalam + OI gugur saat jatuh. likuidasi long itu SENGAJA — jangan jadi korban di dalamnya.`
+      : fase === 'TURUNKAN_LIKU_LONG_PALSU'
+        ? `Tahap berikut: SEROK — darah dipungut di ${targetSerok ? `$${hargaF(targetSerok.dari)}–$${hargaF(targetSerok.ke)}` : 'zona panen'}; tanda: rebound ≥60% dalam ≤3 jam + absorpsi di dasar. setelah gudang penuh, arus diseret naik lagi — siklus tidak berhenti di turun.`
+        : `Tahap berikut: POMPA SIKLUS BARU — setelah rak pengisian penuh, arus diseret lagi ke magnet atas ${titikAtas.length ? `$${hargaF(pct(titikAtas, 0.5))}–$${hargaF(pct(titikAtas, 0.85))}` : '—'}; tanda: absorpsi berhenti + klaster atas menyala. orang awam menyebutnya "recovery" — kita menyebutnya tahap 1 yang diulang.`;
+  const vonisSiklus = `PAHAM. siklus ini DUA MUKA dan keduanya direncanakan: muka naik memakan short (bensin naik), muka turun memakan long (bensin turun) — PASCA HARGA NAIK LALU DITURUNKAN, LIKUIDASI LONG JUGA SENGAJA DIBUAT. fase kini: ${faseMeta[fase].nama}. ${fase === 'TURUNKAN_LIKU_LONG_PALSU' ? 'yang terlihat "crash" hari ini adalah mesin panen: FAKE_LONG ' + skorFakeLong.toFixed(0) + '/100 — yang dihapus adalah long kerumunan, yang menampung adalah gudang yang sadar lebih dahulu. jangan jadi bahan bakar tahap 3; tunggu tahap 4 lalu naik bersama dompet tua.' : fase === 'POMPA_BAHAN_BAKAR' ? 'bensin naik sedang dibakar — tapi ingat: setelah naik, TURUN DIRENCANAKAN juga; kerumunan yang ikut long di puncak adalah korban tahap 3 berikutnya.' : fase === 'PUNCAK_LONG_BERGEMUK' ? 'korban sudah masuk gedung (ritel long) — kebakaran tahap 3 hanya menunggu korek: jangan ikut long di sini.' : 'turun sudah terjadi dan darah sudah dipungut — yang "jatuh" itu rak pengisian; tahap 1 berikutnya disusun dari sini.'}`;
+  const formulaSiklus = 'FAKE_LONG = Σ(bobot·sinyal)/Σbobot dengan POMPA_TERUKUR 0.20 (puncak336 vs dasar, ambang 20%) + LONG_MASUK 0.20 (LSR/funding) + DITURUNKAN 0.20 (−15% dari puncak + tekanan jual) + LIKU_LONG 0.22 (panen 72j/3 + klaster ≤6% + pemulihan kilat) + OI_GUGUR 0.10 (OI −8% sekitar panen) + SEROK_INTAI 0.08 (absorpsi + dinding tahan); FASE diputus dari tangga kondisi (turunkan > pompa > puncak > serok; fallback mengikuti sisi terkuat) — semua dari candle venue + funding/OI/LSR + dompet-hold on-chain; yang buta dilabel ASUMSI, jawaban lemah pun dijawab.';
+
   // ---- AGENDA + VONIS (v1, hukum 36) ----
   const agenda = clamp(komponen.reduce((s, k) => s + k.bobot * k.nilai, 0), 0, 100);
   const v = agenda < 25
@@ -967,7 +1076,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     `sumber langka ${komponen[5].nilai.toFixed(0)}`,
   ].join(' · ');
 
-  const vonis = `RADAR ROSO — AGENDA ${agenda.toFixed(0)}/100 · ${v.nama}. ${pemicuHidup ? `${pemicuTeks}. ` : ''}Komponen: ${buktiAgenda}. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. ${v.buas}`;
+  const vonis = `RADAR ROSO — AGENDA ${agenda.toFixed(0)}/100 · ${v.nama}. ${pemicuHidup ? `${pemicuTeks}. ` : ''}Komponen: ${buktiAgenda}. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. PASCA NAIK-PUN TEKNIKNYA SAMA: turun yang menghapus long juga direncanakan — FAKE LONG LIQUIDATION ${skorFakeLong.toFixed(0)}/100, fase kini ${faseMeta[fase].nama}. ${v.buas}`;
 
   return {
     at,
@@ -994,6 +1103,18 @@ export function hitungRoso(m: MasukanRoso): RosoData {
       senjata: [seretShort, tekanLong],
       papanBacaan,
       formulaTeks: formulaDalang,
+    },
+    siklus: {
+      fase,
+      faseNama: faseMeta[fase].nama,
+      faseBukti: faseMeta[fase].bukti,
+      skorFakeLong,
+      skorDasar: skorFakeDasar,
+      sub: sikSub,
+      tangga: tanggaSiklus,
+      etaBerikutnya: etaSiklus,
+      vonisSiklus,
+      formulaTeks: formulaSiklus,
     },
     verdict: v,
     pemicuHidup, pemicuTeks,
