@@ -3,17 +3,19 @@ import { useEffect, useState } from 'react';
 
 // ===== TAB DOMPET HOLD TOKEN — pengintai pemegang OM + PEMBACAAN NIAT (organ on-chain MANTRA Dukong) =====
 type Niat = { label: string; bukti: string };
+type Identitas = { status: string; catatan: string };
 type DompetRow = {
   alamat: string; pendek: string; om: number; likuer: number; stake: number;
   valueUsd: number; pctSupply: number; sumber: string; basis: string; lepas: string; keterangan: string;
   jenis: string; usia: string; aktivitas: string; nValidator: number; niat: Niat;
+  sejak: string; hargaEra: number | null; hargaEraSrc: string | null; identitas: Identitas;
 };
 type Pegang = {
   at: string; dariCache: boolean; menyusun: string[];
-  fondasi: { supply: number | null; circCoinGecko: number | null; harga: number | null; mcUsd: number | null; nAkun: number | null; nValidator: number | null; comPoolOm: number | null; lcd: string | null; silang: string };
+  fondasi: { supply: number | null; circCoinGecko: number | null; harga: number | null; mcUsd: number | null; nAkun: number | null; nValidator: number | null; comPoolOm: number | null; lcd: string | null; silang: string; genesisDate: string | null };
   stakingTop: { alamat: string; om: number; nVal: number }[];
   stakingCakupan: string;
-  vesting: { alamat: string; om: number; endUtc: string | null; jenis: string }[];
+  vesting: { alamat: string; om: number; endUtc: string | null; startUtc: string | null; jenis: string }[];
   modul: { nama: string; alamat: string }[];
   unbonding: { alamat: string; om: number; keputusanUtc: string | null; selesaiUtc: string | null; hargaEst: number | null; validator: string }[];
   tabel: DompetRow[];
@@ -21,7 +23,7 @@ type Pegang = {
     aprStaking: number | null; bondedPct: number | null; inflasi: number | null; tax: number | null;
     vwap30: number | null; vwap90: number | null; median90: number | null; harga: number | null; mc: number | null;
     ringkasNiat: { label: string; om: number; pct: number; n: number }[];
-    benefit: string[]; sumberWeb: string[];
+    benefit: string[]; sumberWeb: string[]; jejakGelap: string[];
   };
   catatan: string[];
 };
@@ -69,9 +71,9 @@ export default function TabPegang() {
       <div className="rounded-lg border border-fuchsia-500/40 bg-gradient-to-br from-fuchsia-500/[0.06] to-transparent p-4">
         <div className="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Tangga dompet — siapa memegang, APA dasarnya, dan NIAT terbaca</div>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[900px] text-xs">
+          <table className="w-full min-w-[1100px] text-xs">
             <thead><tr className="text-neutral-500">
-              <th className="text-left font-normal">#</th><th className="text-left font-normal">Dompet</th><th className="text-left font-normal">Total OM</th><th className="text-left font-normal">Stake / Likuer</th><th className="text-left font-normal">Value</th><th className="text-left font-normal">%Supply</th><th className="text-left font-normal">Basis (siapa dia)</th><th className="text-left font-normal">Usia · Aktivitas</th><th className="text-left font-normal">Niat terbaca</th><th className="text-left font-normal">Lepas</th>
+              <th className="text-left font-normal">#</th><th className="text-left font-normal">Dompet</th><th className="text-left font-normal">Total OM</th><th className="text-left font-normal">Stake / Likuer</th><th className="text-left font-normal">Value</th><th className="text-left font-normal">%Supply</th><th className="text-left font-normal">Basis (jenis entitas)</th><th className="text-left font-normal">SIAPA (identitas publik)</th><th className="text-left font-normal">SEJAK · HARGA ERA</th><th className="text-left font-normal">Usia · Aktivitas</th><th className="text-left font-normal">Niat terbaca</th><th className="text-left font-normal">Lepas</th>
             </tr></thead>
             <tbody>{d.tabel.map((r, i) => (
               <tr key={i} className="border-t border-white/5 align-top">
@@ -82,6 +84,8 @@ export default function TabPegang() {
                 <td className="font-bold text-amber-200">${r.valueUsd.toLocaleString('id-ID')}</td>
                 <td className="text-neutral-300">{r.pctSupply}%</td>
                 <td className="text-[10px] text-neutral-300">{r.basis}</td>
+                <td className="text-[10px]"><span className={`font-bold ${r.identitas.status.startsWith('TERIDENTIFIKASI') ? 'text-emerald-300' : 'text-slate-300'}`}>{r.identitas.status}</span><div className="mt-0.5 text-neutral-500">{r.identitas.catatan}</div></td>
+                <td className="text-[10px] text-neutral-300">{r.sejak}<div className="mt-0.5 text-sky-300">{r.hargaEra !== null ? `harga era koin saat lahir akun: $${fmtH(r.hargaEra)}${r.hargaEraSrc ? ` (${r.hargaEraSrc})` : ''} — proxy ERA, BUKAN harga beli terbukti` : 'harga era: tak terbaca (di luar kurva & jejak era)'}</div></td>
                 <td className="text-[10px] text-neutral-400">{r.usia}<div>{r.aktivitas}</div></td>
                 <td className="text-[10px]"><span className={`rounded border px-1.5 py-0.5 font-bold ${warnaNiat(r.niat.label)}`}>{r.niat.label}</span><div className="mt-0.5 text-neutral-500">{r.niat.bukti}</div></td>
                 <td className="text-[10px] text-rose-300">{r.lepas}</td>
@@ -134,17 +138,27 @@ export default function TabPegang() {
         <div className="mt-1 text-[11px] text-neutral-400">PEMBATASAN JUJUR: koin tanpa arus kas ke pemegang → tidak ada DCF yang bisa dipertanggungjawabkan; jangkar di atas = tempat pasar nyata pernah berdagang (dari arsip organ), dipakai sebagai alat ukur &quot;mahal/murah relatif perilaku pasar sendiri&quot; — bukan janji nilai wajar absolut.</div>
       </div>
 
+      {/* JEJAK GELAP — insiden yang mewarnai SEMUA dompet */}
+      {a.jejakGelap?.length > 0 && (
+        <div className="rounded-lg border border-red-500/40 bg-gradient-to-br from-red-500/[0.06] to-transparent p-4">
+          <div className="text-xs font-bold uppercase tracking-wider text-red-300">Jejak gelap — insiden yang mewarnai semua posisi (bersumber, dibaca 2026-12-02)</div>
+          <div className="mt-2 space-y-1">{a.jejakGelap.map((x, i) => <div key={i} className="text-[11px] text-neutral-300">{x}</div>)}</div>
+          <div className="mt-1 text-[11px] text-neutral-400">ARTINYA UNTUK SIAPA·SEJAK·ERA: pencarian nama publik per alamat sudah dilakukan — paus genesis tidak teridentifikasi publik dan itu ditulis apa adanya; jumlah besar 100% likuer kini harus dibaca dengan latar ±600 juta OM curian burn (Agu 2026) yang tak terlabel per wallet: kemungkinan pemiliknya bukan satu.</div>
+        </div>
+      )}
+
       {/* VESTING & MODUL */}
       <div className="rounded-lg border border-white/10 bg-white/[0.02] p-4">
-        <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">Vesting & modul — siapa yang terkunci, kapan bisa lepas</div>
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-300">Vesting & modul — siapa yang terkunci, sejak kapan, kapan bisa lepas</div>
         {d.vesting.length ? (
           <table className="mt-2 w-full text-xs">
-            <thead><tr className="text-neutral-500"><th className="text-left font-normal">Dompet</th><th className="text-left font-normal">Original vesting</th><th className="text-left font-normal">Jenis</th><th className="text-left font-normal">Buka (end)</th></tr></thead>
+            <thead><tr className="text-neutral-500"><th className="text-left font-normal">Dompet</th><th className="text-left font-normal">Original vesting</th><th className="text-left font-normal">Jenis</th><th className="text-left font-normal">Mulai (REAL)</th><th className="text-left font-normal">Buka (end)</th></tr></thead>
             <tbody>{d.vesting.slice(0, 12).map((v, i) => (
               <tr key={i} className="border-t border-white/5">
                 <td className="py-0.5 text-neutral-200" title={v.alamat}>{pendekLokal(v.alamat)}</td>
                 <td className="text-neutral-100">{fmtOm(v.om)}</td>
                 <td className="text-neutral-400">{v.jenis}</td>
+                <td className="text-neutral-300">{v.startUtc ?? '—'}</td>
                 <td className="text-amber-200">{v.endUtc ?? '—'}</td>
               </tr>))}</tbody>
           </table>
