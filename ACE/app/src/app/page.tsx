@@ -485,6 +485,59 @@ export default function HalamanArena() {
                       const am = data.amigdala as NonNullable<Payload['amigdala']>;
                       return (
                         <Kartu className={am.tegangan >= 55 ? 'border-rose-500/50' : am.tegangan >= 30 ? 'border-amber-500/40' : 'border-emerald-500/30'}>
+                          <JudulKecil warna={am.tegangan >= 55 ? 'text-rose-300' : am.tegangan >= 30 ? 'text-amber-300' : 'text-emerald-300'}>amigdala arena — detak {am.detak}/mnt (metafora tegangan terukur, bukan drama)</JudulKecil>
+                          <div className="grid gap-2 sm:grid-cols-3">
+                            <div className="rounded-lg border border-rose-500/30 bg-black/30 p-3">
+                              <div className="text-[11px] text-neutral-400">hari ini BISA HANCUR</div>
+                              <div className="text-2xl font-black text-rose-300">−${am.bisaHancurUsd.toFixed(2)}</div>
+                              <div className="text-[10px] text-neutral-500">{am.bisaHancurPct.toFixed(2)}% × ${am.notional.toFixed(2)} (ukuran {(am.ukuran * 100).toFixed(0)}% dari ${am.saldo.toFixed(2)})</div>
+                            </div>
+                            <div className="rounded-lg border border-emerald-500/30 bg-black/30 p-3">
+                              <div className="text-[11px] text-neutral-400">hari ini WAJIB MENANG MUTLAK</div>
+                              <div className="text-2xl font-black text-emerald-300">+${am.bisaMenangUsd.toFixed(2)}</div>
+                              <div className="text-[10px] text-neutral-500">{am.bisaMenangPct.toFixed(2)}% · target ambisius +${am.bisaMenangAmbisiusUsd.toFixed(2)}</div>
+                            </div>
+                            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+                              <div className="text-[11px] text-neutral-400">tegangan medan</div>
+                              <div className="text-2xl font-black text-neutral-100">{am.tegangan}/100</div>
+                              <div className="text-[10px] text-neutral-500">{am.medan.length ? `medan: ${am.medan.join(' · ')}` : 'medan bersih — ALL-IN'}</div>
+                            </div>
+                          </div>
+                          <p className="mt-2 text-[13px] font-semibold leading-relaxed text-neutral-100">{am.kata}</p>
+                          <p className="mt-1 text-[11px] text-neutral-500">hukum V302: TOLAK/WAIT DIHAPUS — pasar hanya dua jalur (membunuh atau dibunuh); rugi = pelajaran yang diperlukan; dana habis = suntikan v2/v3; setiap entry diperlakukan uang NYATA.</p>
+                        </Kartu>
+                      );
+                    })()}
+                    {(data.kecolongan as NonNullable<Payload['kecolongan']> | undefined) && (() => {
+                      const kc = data.kecolongan as NonNullable<Payload['kecolongan']>;
+                      return (
+                        <Kartu className={kc.luka7h > 0 ? 'border-amber-500/40' : 'border-cyan-500/30'}>
+                          <JudulKecil warna="text-cyan-300">radar anti-kecolongan — NEURON LUKA (hidup, bukan kaku)</JudulKecil>
+                          <div className="flex flex-wrap gap-2">
+                            <Badge tone={kc.luka7h > 0 ? 'merah' : 'hijau'}>{kc.nLuka} luka total · {kc.luka7h} dalam 7 hari</Badge>
+                            <Badge tone="hijau">{kc.nPeluangDiambil} peluang ditarik</Badge>
+                            <Badge tone="amber">{kc.nPeluangLepas} kecolongan dicatat</Badge>
+                          </div>
+                          {kc.kelas.length > 0 && (
+                            <div className="mt-2 space-y-1">
+                              {kc.kelas.slice(0, 4).map((k) => (
+                                <div key={k.kelas} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] text-neutral-300">
+                                  <b className="text-neutral-100">{k.kelas}</b> — {k.n}× luka · sensitivitas radar ×{k.sensitivitas.toFixed(2)} (makin kecil = makin tajam) · <span className="text-neutral-400">{k.pelajaranTerakhir}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                          {kc.terakhir.length > 0 && (
+                            <p className="mt-2 text-[11px] leading-relaxed text-neutral-400">luka terakhir: {kc.terakhir[0].teks}</p>
+                          )}
+                          <p className="mt-1 text-[10px] text-neutral-500">{kc.ambangAktif}</p>
+                        </Kartu>
+                      );
+                    })()}
+                    {(data.amigdala as NonNullable<Payload['amigdala']> | undefined) && (() => {
+                      const am = data.amigdala as NonNullable<Payload['amigdala']>;
+                      return (
+                        <Kartu className={am.tegangan >= 55 ? 'border-rose-500/50' : am.tegangan >= 30 ? 'border-amber-500/40' : 'border-emerald-500/30'}>
                           <JudulKecil warna={am.tegangan >= 55 ? 'text-rose-300' : am.tegangan >= 30 ? 'text-amber-300' : 'text-emerald-300'}>amigdala — TAKUT-METER V303 (takut = dosa yang tidak diampuni; detak {am.detak}/mnt)</JudulKecil>
                           <div className="grid gap-2 sm:grid-cols-3">
                             <div className="rounded-lg border border-rose-500/30 bg-black/30 p-3">
@@ -3488,6 +3541,12 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
                   <b className="text-neutral-100">{k.kelas}</b> — {k.n}× kumulatif · <span className="text-neutral-400">{k.kelas === 'YAKIN-TAPI-SALAH' ? 'paling berbahaya: yakin tapi salah — neuron ini kini MEMANGKAS keyakinan vonis hidup, bukan memaklumi' : k.kelas === 'BUTA-TAPI-MASIH-MAJU' ? 'menanjak tanpa bukti — neuron saling menajamkan: kelas ini ditandai di setiap denyut berikutnya' : 'benar karena kebetulan — bahaya laten: kebetulan bukan keahlian'}</span>
                 </div>
               ))}
+            </div>
+          )}
+          {lukaUjian.terdalam && (
+            <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2">
+              <div className="text-[11px] leading-relaxed text-neutral-300">luka TERDALAM (V307): {lukaUjian.terdalam.hari} vonis {lukaUjian.terdalam.vonis} yakin {lukaUjian.terdalam.kepastian}% → <b className="text-rose-300">{lukaUjian.terdalam.netPct >= 0 ? '+' : ''}{lukaUjian.terdalam.netPct.toFixed(1)}%</b> — di hari itu tidak ada yang menolong; bertahan hanya dengan sisa-sisa kehendak sendiri.</div>
+              {lukaUjian.butir.length > 0 && <div className="mt-1 text-[10px] text-neutral-400">5 luka terdalam: {lukaUjian.butir.map((w) => `${w.hari} ${w.vonis}→${w.netPct >= 0 ? '+' : ''}${w.netPct.toFixed(1)}%`).join(' · ')}</div>}
             </div>
           )}
           {lukaUjian.terdalam && (
