@@ -6,7 +6,7 @@
 > File ini distempel ulang setiap dev.sh / studi menyala — hanya
 > koin SEIUSDT, tak ada koin lain.
 
-**Stempel**: 2026-12-02 02:28:20 · API 200 · mem 852MB
+**Stempel**: 2026-12-02 02:55:51 · API 200 · mem 886MB
 
 | Lapis | Fungsi | Kondisi |
 |---|---|---|
@@ -18,40 +18,40 @@
 | 5 · nadi 5 mtk (kron) | studi inline 5×60 dtk + suntik tugas | denyut via kron gateway |
 | denyut 30 mtk (kron) | sink GitHub folder SEI | sink rutin |
 
-Umur jejak: kaji.log 0s lalu · pasar-memori 0s lalu
+Umur jejak: kaji.log 56s lalu · pasar-memori 56s lalu
 
 ## Telaah kaji per-menit (12 terakhir)
 
 ```
-[2026-12-02 02:19:45] harga 0.03655 | d5m +0.11% | d30m +0.49% | vol10 0.000042 | spread 0.000010 | turnover -0.7% | uPnl -
-[2026-12-02 02:20:46] harga 0.03653 | d5m +0.03% | d30m +0.44% | vol10 0.000036 | spread 0.000010 | turnover -0.9% | uPnl -
-[2026-12-02 02:21:46] harga 0.03652 | d5m -0.11% | d30m +0.47% | vol10 0.000030 | spread 0.000010 | turnover -0.9% | uPnl -
-[2026-12-02 02:22:46] harga 0.03654 | d5m +0.00% | d30m +0.52% | vol10 0.000021 | spread 0.000010 | turnover -1.0% | uPnl -
-[2026-12-02 02:23:46] harga 0.03654 | d5m -0.05% | d30m +0.52% | vol10 0.000016 | spread 0.000010 | turnover -1.0% | uPnl -
-[2026-12-02 02:24:47] harga 0.03653 | d5m -0.05% | d30m +0.47% | vol10 0.000014 | spread 0.000010 | turnover -1.2% | uPnl -
-[2026-12-02 02:25:47] harga 0.03649 | d5m -0.11% | d30m +0.25% | vol10 0.000020 | spread 0.000020 | turnover -0.5% | uPnl -
-[2026-12-02 02:26:44] harga 0.03649 | d5m -0.08% | d30m +0.41% | vol10 0.000022 | spread 0.000010 | turnover -0.4% | uPnl -
-[2026-12-02 02:26:47] harga 0.03649 | d5m -0.14% | d30m +0.36% | vol10 0.000025 | spread 0.000010 | turnover -0.3% | uPnl -
-[2026-12-02 02:27:44] harga 0.03649 | d5m -0.14% | d30m +0.39% | vol10 0.000023 | spread 0.000010 | turnover -0.3% | uPnl -
-[2026-12-02 02:27:47] harga 0.03649 | d5m -0.11% | d30m +0.30% | vol10 0.000022 | spread 0.000010 | turnover -0.1% | uPnl -
-[2026-12-02 02:28:20] harga 0.03644 | d5m -0.14% | d30m +0.03% | vol10 0.000029 | spread 0.000010 | turnover -0.1% | uPnl -
+[2026-12-02 02:43:53] harga 0.03664 | d5m +0.36% | d30m +0.22% | vol10 0.000046 | spread 0.000010 | turnover -0.2% | uPnl -
+[2026-12-02 02:44:53] harga 0.03667 | d5m +0.36% | d30m +0.36% | vol10 0.000057 | spread 0.000010 | turnover -0.1% | uPnl -
+[2026-12-02 02:45:53] harga 0.03665 | d5m +0.33% | d30m +0.25% | vol10 0.000062 | spread 0.000010 | turnover -0.1% | uPnl -
+[2026-12-02 02:46:54] harga 0.03658 | d5m +0.08% | d30m +0.08% | vol10 0.000058 | spread 0.000010 | turnover -0.1% | uPnl -
+[2026-12-02 02:47:54] harga 0.03658 | d5m -0.08% | d30m +0.14% | vol10 0.000052 | spread 0.000010 | turnover -0.2% | uPnl -
+[2026-12-02 02:48:54] harga 0.03655 | d5m -0.25% | d30m +0.08% | vol10 0.000047 | spread 0.000010 | turnover -0.0% | uPnl -
+[2026-12-02 02:49:54] harga 0.03658 | d5m -0.25% | d30m +0.11% | vol10 0.000045 | spread 0.000020 | turnover -0.2% | uPnl -
+[2026-12-02 02:50:54] harga 0.03651 | d5m -0.38% | d30m -0.08% | vol10 0.000048 | spread 0.000010 | turnover -0.8% | uPnl -
+[2026-12-02 02:51:55] harga 0.03651 | d5m -0.19% | d30m -0.05% | vol10 0.000052 | spread 0.000010 | turnover -1.7% | uPnl -
+[2026-12-02 02:52:55] harga 0.03649 | d5m -0.25% | d30m +0.00% | vol10 0.000059 | spread 0.000010 | turnover -1.8% | uPnl -
+[2026-12-02 02:53:55] harga 0.03649 | d5m -0.16% | d30m +0.00% | vol10 0.000060 | spread 0.000010 | turnover -1.9% | uPnl -
+[2026-12-02 02:54:55] harga 0.03648 | d5m -0.27% | d30m -0.03% | vol10 0.000052 | spread 0.000010 | turnover -1.7% | uPnl -
 ```
 
 ## Buruan harga SEIUSDT (6 terakhir)
 
 ```
-2026-12-02 02:25:47 hunt 0.03649000 -0.020140 vol 37420549.50000000 turnover 1387782.15306700 bid 0.03649000 ask 0.03651000 sebar 0.000020 vena binance
-2026-12-02 02:26:44 hunt 0.03649000 -0.021450 vol 37416003.10000000 turnover 1387612.37288200 bid 0.03648000 ask 0.03649000 sebar 0.00001000 vena binance
-2026-12-02 02:26:47 hunt 0.03649000 -0.021450 vol 37416003.10000000 turnover 1387612.37288200 bid 0.03648000 ask 0.03649000 sebar 0.000010 vena binance
-2026-12-02 02:27:44 hunt 0.03649000 -0.023550 vol 37374156.00000000 turnover 1386050.56244000 bid 0.03646000 ask 0.03647000 sebar 0.00001000 vena binance
-2026-12-02 02:27:47 hunt 0.03649000 -0.023550 vol 37374156.00000000 turnover 1386050.56244000 bid 0.03646000 ask 0.03647000 sebar 0.000010 vena binance
-2026-12-02 02:28:20 hunt 0.03644000 -0.025670 vol 37376140.80000000 turnover 1386119.64738500 bid 0.03643000 ask 0.03644000 sebar 0.00001000 vena binance
+2026-12-02 02:49:54 hunt 0.03658000 -0.025570 vol 36632152.50000000 turnover 1358089.65560600 bid 0.03657000 ask 0.03659000 sebar 0.000020 vena binance
+2026-12-02 02:50:54 hunt 0.03651000 -0.029250 vol 36397060.30000000 turnover 1349251.21157700 bid 0.03651000 ask 0.03652000 sebar 0.000010 vena binance
+2026-12-02 02:51:55 hunt 0.03651000 -0.029250 vol 36087419.60000000 turnover 1337576.93228700 bid 0.03650000 ask 0.03651000 sebar 0.000010 vena binance
+2026-12-02 02:52:55 hunt 0.03649000 -0.029780 vol 36018224.30000000 turnover 1334960.07376000 bid 0.03648000 ask 0.03649000 sebar 0.000010 vena binance
+2026-12-02 02:53:55 hunt 0.03649000 -0.028490 vol 35996935.00000000 turnover 1334156.05886800 bid 0.03648000 ask 0.03649000 sebar 0.000010 vena binance
+2026-12-02 02:54:55 hunt 0.03648000 -0.026680 vol 36002236.60000000 turnover 1334344.87483400 bid 0.03648000 ask 0.03649000 sebar 0.000010 vena binance
 ```
 
 ## Antrean pembangun
 
 ```
-[2026-12-02 00:53:01] SELESAI PB-02
-[2026-12-02 00:55:26] DIKERJAKAN PB-03 — mesin kompilasi belajar — tambang pasar-memori.log + berburu-memori.log + kaji.log jadi db/elsa/belajar/kompilasi.json, pajangkan di tab Pertumbuhan, segar tiap denyut
-[2026-12-02 01:02:14] SELESAI PB-03
+[2026-12-02 02:50:38] DIKERJAKAN PB-07 — belajar.ts parser tidak mencerna format log baru (jamPalingBergolak/anomali4/anomali8/sebab kosong, organTerparah null) + paham.rekam.terakhir hasilArah/hasilKorban/net6jPct null — cocokkan parser dengan kolom kaji.log/pasar-memori.log nyata, isi angka hidup
+[2026-12-02 02:54:57] SELESAI PB-07
+[2026-12-02 02:55:51] BUKA PB-08 — kartu FLAT jujur: dompet.jantung.jaga uPnl/arahan null karena tk.posisi null (dompet datar) — wajib label "FLAT — $1000 terjaga, menunggu sinyal" bukan null bisu; sama utk modal.leverageDominan (nKaskade 0), aktifStatus, otonomi.upgradeBaruTerakhir; triase lengkap di brief ini
 ```

@@ -6,3 +6,4 @@
 - 2026-12-02 01:29:09 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 2/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung
 - 2026-12-02 01:59:28 · [PANTAU_SENYAP] pasar datar (|d30m|<1%, denyut negatif 1/15) — senyap bukan diam: data terus dikumpulkan · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung
 - 2026-12-02 02:29:47 · [SAPU_SHORT_DISIPLIN] 9 dari 15 denyut terakhir d5m negatif — bias short hanya dengan SL 0.8%; lawan arah dilarang · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung
+- 2026-12-02 02:59:56 · [SAPU_SHORT_DISIPLIN] 8 dari 15 denyut terakhir d5m negatif — bias short hanya dengan SL 0.8%; lawan arah dilarang · posisi hidup: JAGA (data tertunda): harga/orderbook gagal terbaca denyut ini — pengawal menung

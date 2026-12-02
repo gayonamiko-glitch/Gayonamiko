@@ -34,9 +34,6 @@ type Payload = Record<string, unknown> & {
   modalLuka?: unknown; // V313: luka perang modal
   tekananArena?: { maxLossHarian: number; nBadai3: number; nBadai5: number; nHari: number; nRahang: number; atr30: number; rentangHariIni: number; vonis: string } | null; // V317/V318
   lukaMandiri?: { streakMax: number; dipMin: number; nGagal: number; nHari: number; scars: { hari: string; vonis: string; netPct: number }[]; badaiMandiri: { n: number; ak: number | null; akTenang: number | null }; vonis: string } | null; // V317/V318
-  darahUjian?: { nRonde: number; nSalahRiwayat: number; potongPoin: number; gapKertasMedan: number | null; vonis: string } | null; // V319
-  upgradeSah?: { nUpgrade: number; nTeruji: number; nLahirDariLuka: number; nMati: number; pctMati: number | null; vonis: string } | null; // V319
-  arsitekturVonis?: { nLapisan: number; nMemutus: number; nPembangkang: number; vonis: string } | null; // V319
   modalSenjata?: unknown; // V313: modal hidup sebagai senjata
   nyawa?: unknown; // V314: audit mayat otak
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
@@ -107,7 +104,7 @@ type Payload = Record<string, unknown> & {
   sumpah?: { bisaHancurUsd: number | null; bisaHancurPct: number | null; bisaMenangUsd: number | null; saldo: number | null; hariTanpaLuka: number | null; lukaTerakhir: string | null; utangLuka: string; vonis: string } | null; // V307
   modalLapar?: { darahSiapUsd: number | null; darahSiapPct: number | null; hariTanpaLuka: number | null; lukaTerakhir: string | null; utangLuka: string; vonis: string } | null; // V307
   ujianMetamorfosis?: { at: string; status: string; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string } | null; // V308
-  pengadilanMemori?: { at: string; total: number; busuk: number[]; duel: number[]; hidup: number; vonis: string } | null; // V308/V319
+  pengadilanMemori?: { at: string; total: number; busuk: number[]; hidup: number; vonis: string } | null; // V308
 };
 
 type ModalFull = {
@@ -799,17 +796,6 @@ export default function HalamanArena() {
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
-                  {data.arsitekturVonis && (
-                    <Kartu className="border-violet-500/40">
-                      <JudulKecil warna="text-violet-300">jalan menusuk — satu garis dari N lapisan (V319)</JudulKecil>
-                      <p className="text-[13px] font-semibold text-neutral-200">{data.arsitekturVonis.vonis}</p>
-                      <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">lapisan bukti</div><div className="font-bold text-neutral-100">{data.arsitekturVonis.nLapisan}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">yang memutus</div><div className="font-bold text-violet-300">{data.arsitekturVonis.nMemutus}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">pembangkang kuat</div><div className="font-bold text-amber-300">{data.arsitekturVonis.nPembangkang}</div></div>
-                      </div>
-                    </Kartu>
-                  )}
                   {v.naluri && (
                     <Kartu className={v.naluri.insting === 'BOHONG' || v.naluri.insting === 'MULAI-BERBALIK' ? 'border-rose-500/50' : v.naluri.insting === 'WASWAS' ? 'border-amber-500/40' : 'border-emerald-500/30'}>
                       <JudulKecil warna="text-amber-300">naluri pramonya — indra sebelum chart jelas (V305)</JudulKecil>
@@ -1828,17 +1814,6 @@ export default function HalamanArena() {
               {tab === 'ujianelsa' && data.ujianElsa && (
                 <>
                   <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />
-                  {data.darahUjian && (
-                    <Kartu className="border-rose-500/50">
-                      <JudulKecil warna="text-rose-300">ujian berdarah — gagal di sini luka, bukan angka merah (V319)</JudulKecil>
-                      <p className="text-[13px] font-semibold text-neutral-200">{data.darahUjian.vonis}</p>
-                      <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">soal gagal (riwayat)</div><div className="font-bold text-rose-300">{data.darahUjian.nSalahRiwayat}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">poin dipotong metamorfosis</div><div className="font-bold text-rose-300">{data.darahUjian.potongPoin}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">gap kertas-vs-medan</div><div className="font-bold text-amber-300">{data.darahUjian.gapKertasMedan === null ? '—' : `${data.darahUjian.gapKertasMedan}pp`}</div></div>
-                      </div>
-                    </Kartu>
-                  )}
                   {data.ujianElsa.kalibrasiMedan && (
                     <Kartu className={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'border-rose-500/50' : 'border-cyan-500/30'}>
                       <JudulKecil warna={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'text-rose-300' : 'text-cyan-300'}>kalibrasi kertas-vs-medan — ujian menagih lapangan (V316)</JudulKecil>
@@ -2038,18 +2013,6 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: UJIAN & UPGRADE (RANTAI DOMINO HIDUP) ============ */}
-              {tab === 'upgrade' && data.upgradeSah && (
-                <Kartu className="border-rose-500/50">
-                  <JudulKecil warna="text-rose-300">upgrade hanya sah bila berdarah — berganti kulit bukan merobek (V319)</JudulKecil>
-                  <p className="text-[13px] font-semibold text-neutral-200">{data.upgradeSah.vonis}</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">upgrade neuron</div><div className="font-bold text-neutral-100">{data.upgradeSah.nUpgrade}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">lahir dari luka</div><div className="font-bold text-rose-300">{data.upgradeSah.nLahirDariLuka}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">teruji medan ≥3×</div><div className="font-bold text-emerald-300">{data.upgradeSah.nTeruji}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">belum terbukti</div><div className="font-bold text-amber-300">{data.upgradeSah.nMati}{data.upgradeSah.pctMati === null ? '' : ` (${data.upgradeSah.pctMati}%)`}</div></div>
-                  </div>
-                </Kartu>
-              )}
               {tab === 'upgrade' && data.genome && <TabUpgrade d={data} />}
 
               {/* ============ TAB: PETA PARABOLIK (futaka-6, praduga-v1) ============ */}
@@ -2065,11 +2028,10 @@ export default function HalamanArena() {
                     <Kartu className={data.pengadilanMemori.busuk.length ? 'border-rose-500/50' : 'border-white/10'}>
                       <JudulKecil warna={data.pengadilanMemori.busuk.length ? 'text-rose-300' : 'text-neutral-300'}>pengadilan memori — otak yang hidup berani melupakan dengan kejam (V308)</JudulKecil>
                       <p className={`mt-1 text-[12px] leading-relaxed ${data.pengadilanMemori.busuk.length ? 'text-rose-100' : 'text-neutral-300'}`}>{data.pengadilanMemori.vonis}</p>
-                      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      <div className="mt-2 grid grid-cols-3 gap-2">
                         <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-center"><div className="text-xl font-black text-neutral-200">{data.pengadilanMemori.total}</div><div className="text-[10px] text-neutral-500">ingatan diadili</div></div>
                         <div className="rounded-lg border border-rose-500/40 bg-rose-500/5 p-2 text-center"><div className="text-xl font-black text-rose-300">{data.pengadilanMemori.busuk.length}</div><div className="text-[10px] text-neutral-500">BUSUK — dimusnahkan dari konsultasi</div></div>
                         <div className="rounded-lg border border-emerald-500/30 bg-black/30 p-2 text-center"><div className="text-xl font-black text-emerald-300">{data.pengadilanMemori.hidup}</div><div className="text-[10px] text-neutral-500">ingatan hidup yang bertarung</div></div>
-                        <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-center"><div className="text-xl font-black text-amber-300">{data.pengadilanMemori.duel.length}</div><div className="text-[10px] text-neutral-500">TERLUKA DI DUEL — pulih atau dibantai (V319)</div></div>
                       </div>
                     </Kartu>
                   )}
