@@ -6,14 +6,14 @@
 //      = pola hedged yang mematikan kalau salah dibaca),
 //   3) dana gila-gilaan (misal 100 juta USD) MUNGKIN atau TIDAK
 //      di pasar sekecil ini — atau justru PERTANDA akumulasi.
-// Sumber jejak NYATA (bukan kabar) — port ACE→ACE (Gate tidak mendaftar ACE,
+// Sumber jejak NYATA (bukan kabar) — port ELSA→ACE (Gate tidak mendaftar ACE,
 // Bybit spot tidak mendaftar ACE; semua pengganti diuji hidup langsung):
 //   - Binance spot + Bybit linear ACEUSDT recent-trade (sisi taker nyata)
 //   - statistik per jam: kline Toobit (split taker-buy resmi) + OI resmi Bybit 1h
 //   - orderbook 3 venue: MEXC spot + Bybit fut + Toobit fut (kedalaman ±2%) + ticker
 // Hukum jujur: sisi taker = fakta; buka/tutup posisi = inferensi dari
 // ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — lebih baik
-// dari ACE yang kosong); identitas dompet tak terbaca tanpa kunci on-chain.
+// dari ELSA yang kosong); identitas dompet tak terbaca tanpa kunci on-chain.
 // V2 — JIWA (keluhan pemilik: "radar paus masih mayat, tak punya ruh
 // dan tak ada neuron"): radar kini HIDUP — neuron siluet paus diingat
 // lintas denyut (db/elsa/paus/neuron.json), formula keyakinan tumbuh
@@ -52,7 +52,7 @@ const BINANCE = 'https://api.binance.com/api/v3';
 const TOOBIT = 'https://api.toobit.com/quote/v1';
 const MEXC = 'https://api.mexc.com/api/v3';
 const SIMBOL = 'ACEUSDT';
-const MULTIPLIER_GATE = 1; // koin tempur ACE: satuan koin langsung (tanpa quanto) — KETIDAKCOCOKAN TEKNIS port ACE→ACE: Gate tidak mendaftar ACE (pair basi/token lain), sumber diganti venue ACE nyata: Binance (tape spot), MEXC (buku spot), Toobit (buku perp + kline taker-split), Bybit (perp + OI)
+const MULTIPLIER_GATE = 1; // koin tempur ACE: satuan koin langsung (tanpa quanto) — KETIDAKCOCOKAN TEKNIS port ELSA→ACE: Gate tidak mendaftar ACE (pair basi/token lain), sumber diganti venue ACE nyata: Binance (tape spot), MEXC (buku spot), Toobit (buku perp + kline taker-split), Bybit (perp + OI)
 const AMBANG_MIN_USD = 500; // untuk koin sekecil ACE, cetakan $500 sudah menonjol (contoh pemilik: 3.5rb USD)
 const AMBANG_KALI_MEDIAN = 15; // atau ≥ 15× ukuran trade tipikal di jendela itu
 
@@ -273,7 +273,7 @@ type StatG = Record<string, number | string>;
 // STATISTIK PER JAM koin tempur ACE — pengganti contract_stats Gate:
 // split taker per jam dari kline Toobit (split taker-buy resmi) + OI per jam
 // RESMI Bybit open-interest (intervalTime 1h — untuk ACE riwayat OI Bybit HIDUP,
-// lebih baik dari ACE yang kosong). Likuidasi per jam tidak dipublikasi publik
+// lebih baik dari ELSA yang kosong). Likuidasi per jam tidak dipublikasi publik
 // utk ACE → 0 dan diakui jujur di catatan radar (0 = tak terbaca, bukan nihil).
 async function bybitOIJam(limit = 30): Promise<Map<number, number>> {
   const m = new Map<number, number>();
@@ -946,12 +946,12 @@ export async function getPausData(): Promise<PausData> {
   const jujur = [
     'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
     'DINDING PAUS: orderbook 3 venue dibaca LEVEL-LEVEL; dinding besar dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR = terduga bait) — bukti medan "siapa makan siapa", bukan sekadar jumlah ±2%.',
-    'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ACE account-ratio Bybit HIDUP (lebih baik dari ACE) — bila kosong, radar bilang kosong.',
+    'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ACE account-ratio Bybit HIDUP (lebih baik dari ELSA) — bila kosong, radar bilang kosong.',
     'Sisi taker (beli/jual) = FAKTA dari tape bursa — bukan ramalan. Identitas dompetnya TIDAK terbaca dari sini: butuh kunci on-chain (Etherscan/Arkham/Nansen) untuk nama & wallet; diakui buta di lapisan itu.',
-    'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — dulu untuk ACE kosong). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
+    'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam RESMI Bybit (riwayat OI Bybit untuk ACE HIDUP — dulu untuk ELSA kosong). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
     'Satuan koin tempur ACE: taker split Toobit & OI Bybit dalam satuan koin (tanpa quanto) — semua angka USD dihitung harga jam itu; venue spot ACE nyata: Binance (tape) + MEXC (buku).',
     'recent-trade hanya menampung jendela terakhir (dilaporkan menitnya); forensik 24 jam penuh memakai agregat per jam Toobit(taker)+Bybit(OI) — resolusi jam, bukan per-print.',
-    'Likuidasi per jam untuk ACE tidak dipublikasi publik (dulu angka resmi Gate utk ACE) — angka likuidasi 0 berarti TAK TERBACA, bukan tanpa likuidasi; diakui jujur.',
+    'Likuidasi per jam untuk ACE tidak dipublikasi publik (dulu angka resmi Gate utk ELSA) — angka likuidasi 0 berarti TAK TERBACA, bukan tanpa likuidasi; diakui jujur.',
     'AUDIT DANA mengukur kapasitas NYATA pasar (volume 24j spot+perp, kedalaman ±2%, OI) — klaim dana bukan fakta sampai jejaknya muncul di cetakan, candle, dan OI.',
     'Likuidasi 24 jam ditampilkan untuk konteks korban; radar ini tidak menjamin arah — ia mengekor jejak paus, bukan membaca niat hatinya.',
     ...senyap.jujur,

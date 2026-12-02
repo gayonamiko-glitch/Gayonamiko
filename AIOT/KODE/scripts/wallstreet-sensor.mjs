@@ -42,15 +42,6 @@ const KEEP_RIWAYAT = 2000;
 const CAP_ALIRAN = 600;
 
 fs.mkdirSync(DIR, { recursive: true });
-// ANTI-DOBEL (2026-12-02): bila sensor resmi masih hidup, jangan lahir lagi —
-// lahir dobel = dua sensor menimpa sensor.json bergantian (kode lama menghapus
-// layer-4 — sudah terjadi nyata dan membuat sumber goyang HIDUP/MATI).
-try {
-  const _lama = Number(fs.readFileSync(F_PID, 'utf8').trim());
-  if (_lama && _lama !== process.pid && fs.existsSync(`/proc/${_lama}`) && fs.readFileSync(`/proc/${_lama}/cmdline`, 'utf8').includes('wallstreet-sensor')) {
-    process.exit(0);
-  }
-} catch {}
 fs.writeFileSync(F_PID, String(process.pid));
 
 function log(s) {
@@ -241,29 +232,6 @@ async function siklus() {
     d.rss = items;
     sumber.rss = { status: items.length ? 'HIDUP' : 'MATI', ms, n: items.length };
   } catch (e) { sumber.rss = { status: 'MATI', ms: null, ket: String(e.message || e).slice(0, 80) }; d.rss = []; }
-
-  // 10) LAPISAN 4 — sumber gelap terjadwal (perintah pemilik): blog yuyanaka
-  //     buyiki.html yang tak pernah tergali. Digali apa adanya; bila berisi
-  //     template ber-placeholder, FAKTA itu dicatat apa adanya — bukan dikarang.
-  try {
-    const { t, ms } = await ambilTeks('https://yuyanaka.blogspot.com/2026/12/buyiki.html', 20_000);
-    const judul = (t.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/) || [])[1];
-    const mBody = t.match(/<div class=['"]post-body[^>]*>([\s\S]*?)<\/div>/);
-    const teks = ((mBody ? mBody[1] : t) || '')
-      .replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
-      .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
-      .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
-    const kata = ['AIOT', 'likuidasi', 'liquidation', 'serok', 'akumulasi', 'distribusi', 'short', 'long', 'squeeze', 'dalang', 'terencana', 'paus', 'vesting'];
-    const hits = {};
-    for (const k of kata) { const m = teks.match(new RegExp(k, 'gi')); if (m) hits[k] = m.length; }
-    d.layer4 = {
-      judul: judul ? judul.trim() : null,
-      url: 'https://yuyanaka.blogspot.com/2026/12/buyiki.html',
-      panjangTeks: teks.length, potongan: teks.slice(0, 1800), kataKunci: hits,
-      at: new Date().toISOString(),
-    };
-    sumber.layer4 = { status: teks.length > 200 ? 'HIDUP' : 'MATI', ms, n: teks.length };
-  } catch (e) { sumber.layer4 = { status: 'MATI', ms: null, ket: String(e.message || e).slice(0, 80) }; d.layer4 = null; }
 
   // 9) holding top-116 dari sapu (untuk seri per jam)
   let totalKoin = null;

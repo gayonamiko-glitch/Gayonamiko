@@ -34,9 +34,6 @@ type Payload = Record<string, unknown> & {
   modalLuka?: unknown; // V313: luka perang modal
   tekananArena?: { maxLossHarian: number; nBadai3: number; nBadai5: number; nHari: number; nRahang: number; atr30: number; rentangHariIni: number; vonis: string } | null; // V317/V318
   lukaMandiri?: { streakMax: number; dipMin: number; nGagal: number; nHari: number; scars: { hari: string; vonis: string; netPct: number }[]; badaiMandiri: { n: number; ak: number | null; akTenang: number | null }; vonis: string } | null; // V317/V318
-  darahUjian?: { nRonde: number; nSalahRiwayat: number; potongPoin: number; gapKertasMedan: number | null; vonis: string } | null; // V319
-  upgradeSah?: { nUpgrade: number; nTeruji: number; nLahirDariLuka: number; nMati: number; pctMati: number | null; vonis: string } | null; // V319
-  arsitekturVonis?: { nLapisan: number; nMemutus: number; nPembangkang: number; vonis: string } | null; // V319
   modalSenjata?: unknown; // V313: modal hidup sebagai senjata
   nyawa?: unknown; // V314: audit mayat otak
   amigdala?: { arahAktif: 'BUY' | 'SELL' | null; ukuran: number; notional: number; bisaHancurPct: number; bisaHancurUsd: number; bisaMenangPct: number; bisaMenangUsd: number; bisaMenangAmbisiusUsd: number; saldo: number; tegangan: number; detak: number; kata: string; medan: string[] } | null;
@@ -108,8 +105,6 @@ type Payload = Record<string, unknown> & {
   modalLapar?: { darahSiapUsd: number | null; darahSiapPct: number | null; hariTanpaLuka: number | null; lukaTerakhir: string | null; utangLuka: string; vonis: string } | null; // V307
   ujianMetamorfosis?: { at: string; status: string; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string } | null; // V308
   pengadilanMemori?: { at: string; total: number; busuk: number[]; hidup: number; vonis: string } | null; // V308
-  ujianMetamorfosis?: { at: string; status: string; gagalKini: number; gagalPrev: number; rondeNol: number; potongPoin: number; vonis: string } | null; // V308
-  pengadilanMemori?: { at: string; total: number; busuk: number[]; duel: number[]; hidup: number; vonis: string } | null; // V308/V319
 };
 
 type ModalFull = {
@@ -485,7 +480,7 @@ export default function HalamanArena() {
                       const am = data.amigdala as NonNullable<Payload['amigdala']>;
                       return (
                         <Kartu className={am.tegangan >= 55 ? 'border-rose-500/50' : am.tegangan >= 30 ? 'border-amber-500/40' : 'border-emerald-500/30'}>
-                          <JudulKecil warna={am.tegangan >= 55 ? 'text-rose-300' : am.tegangan >= 30 ? 'text-amber-300' : 'text-emerald-300'}>amigdala arena — detak {am.detak}/mnt (metafora tegangan terukur, bukan drama)</JudulKecil>
+                          <JudulKecil warna={am.tegangan >= 55 ? 'text-rose-300' : am.tegangan >= 30 ? 'text-amber-300' : 'text-emerald-300'}>amigdala — TAKUT-METER V303 (takut = dosa yang tidak diampuni; detak {am.detak}/mnt)</JudulKecil>
                           <div className="grid gap-2 sm:grid-cols-3">
                             <div className="rounded-lg border border-rose-500/30 bg-black/30 p-3">
                               <div className="text-[11px] text-neutral-400">hari ini BISA HANCUR</div>
@@ -504,7 +499,7 @@ export default function HalamanArena() {
                             </div>
                           </div>
                           <p className="mt-2 text-[13px] font-semibold leading-relaxed text-neutral-100">{am.kata}</p>
-                          <p className="mt-1 text-[11px] text-neutral-500">hukum V302: TOLAK/WAIT DIHAPUS — pasar hanya dua jalur (membunuh atau dibunuh); rugi = pelajaran yang diperlukan; dana habis = suntikan v2/v3; setiap entry diperlakukan uang NYATA.</p>
+                          <p className="mt-1 text-[11px] text-neutral-500">hukum V303: KEBERANIAN MUTLAK — ALL-IN selalu, kewarasan diinjak; takut adalah satu-satunya dosa yang tidak diampuni; rugi = pelajaran; dana habis = suntikan v2/v3; setiap entry diperlakukan uang NYATA.</p>
                         </Kartu>
                       );
                     })()}
@@ -534,7 +529,6 @@ export default function HalamanArena() {
                         </Kartu>
                       );
                     })()}
-                    
                     {(data.kegilaan as NonNullable<Payload['kegilaan']> | undefined) && (() => {
                       const kg = data.kegilaan as NonNullable<Payload['kegilaan']>;
                       return (
@@ -802,17 +796,6 @@ export default function HalamanArena() {
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
-                  {data.arsitekturVonis && (
-                    <Kartu className="border-violet-500/40">
-                      <JudulKecil warna="text-violet-300">jalan menusuk — satu garis dari N lapisan (V319)</JudulKecil>
-                      <p className="text-[13px] font-semibold text-neutral-200">{data.arsitekturVonis.vonis}</p>
-                      <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">lapisan bukti</div><div className="font-bold text-neutral-100">{data.arsitekturVonis.nLapisan}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">yang memutus</div><div className="font-bold text-violet-300">{data.arsitekturVonis.nMemutus}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">pembangkang kuat</div><div className="font-bold text-amber-300">{data.arsitekturVonis.nPembangkang}</div></div>
-                      </div>
-                    </Kartu>
-                  )}
                   {v.naluri && (
                     <Kartu className={v.naluri.insting === 'BOHONG' || v.naluri.insting === 'MULAI-BERBALIK' ? 'border-rose-500/50' : v.naluri.insting === 'WASWAS' ? 'border-amber-500/40' : 'border-emerald-500/30'}>
                       <JudulKecil warna="text-amber-300">naluri pramonya — indra sebelum chart jelas (V305)</JudulKecil>
@@ -1831,17 +1814,6 @@ export default function HalamanArena() {
               {tab === 'ujianelsa' && data.ujianElsa && (
                 <>
                   <TabUjianElsa u={data.ujianElsa} onUlang={muat} berjalan={berjalan} otonomi={data.otonomi ?? null} denyut={data.ujianDenyut ?? null} />
-                  {data.darahUjian && (
-                    <Kartu className="border-rose-500/50">
-                      <JudulKecil warna="text-rose-300">ujian berdarah — gagal di sini luka, bukan angka merah (V319)</JudulKecil>
-                      <p className="text-[13px] font-semibold text-neutral-200">{data.darahUjian.vonis}</p>
-                      <div className="mt-2 grid grid-cols-3 gap-2 text-[11px]">
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">soal gagal (riwayat)</div><div className="font-bold text-rose-300">{data.darahUjian.nSalahRiwayat}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">poin dipotong metamorfosis</div><div className="font-bold text-rose-300">{data.darahUjian.potongPoin}</div></div>
-                        <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">gap kertas-vs-medan</div><div className="font-bold text-amber-300">{data.darahUjian.gapKertasMedan === null ? '—' : `${data.darahUjian.gapKertasMedan}pp`}</div></div>
-                      </div>
-                    </Kartu>
-                  )}
                   {data.ujianElsa.kalibrasiMedan && (
                     <Kartu className={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'border-rose-500/50' : 'border-cyan-500/30'}>
                       <JudulKecil warna={data.ujianElsa.kalibrasiMedan.gap !== null && data.ujianElsa.kalibrasiMedan.gap >= 0.25 && (data.ujianElsa.kalibrasiMedan.lulusKertas ?? 0) >= 0.6 ? 'text-rose-300' : 'text-cyan-300'}>kalibrasi kertas-vs-medan — ujian menagih lapangan (V316)</JudulKecil>
@@ -2041,18 +2013,6 @@ export default function HalamanArena() {
               )}
 
               {/* ============ TAB: UJIAN & UPGRADE (RANTAI DOMINO HIDUP) ============ */}
-              {tab === 'upgrade' && data.upgradeSah && (
-                <Kartu className="border-rose-500/50">
-                  <JudulKecil warna="text-rose-300">upgrade hanya sah bila berdarah — berganti kulit bukan merobek (V319)</JudulKecil>
-                  <p className="text-[13px] font-semibold text-neutral-200">{data.upgradeSah.vonis}</p>
-                  <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">upgrade neuron</div><div className="font-bold text-neutral-100">{data.upgradeSah.nUpgrade}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">lahir dari luka</div><div className="font-bold text-rose-300">{data.upgradeSah.nLahirDariLuka}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">teruji medan ≥3×</div><div className="font-bold text-emerald-300">{data.upgradeSah.nTeruji}</div></div>
-                    <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-neutral-400">belum terbukti</div><div className="font-bold text-amber-300">{data.upgradeSah.nMati}{data.upgradeSah.pctMati === null ? '' : ` (${data.upgradeSah.pctMati}%)`}</div></div>
-                  </div>
-                </Kartu>
-              )}
               {tab === 'upgrade' && data.genome && <TabUpgrade d={data} />}
 
               {/* ============ TAB: PETA PARABOLIK (futaka-6, praduga-v1) ============ */}
@@ -2068,11 +2028,10 @@ export default function HalamanArena() {
                     <Kartu className={data.pengadilanMemori.busuk.length ? 'border-rose-500/50' : 'border-white/10'}>
                       <JudulKecil warna={data.pengadilanMemori.busuk.length ? 'text-rose-300' : 'text-neutral-300'}>pengadilan memori — otak yang hidup berani melupakan dengan kejam (V308)</JudulKecil>
                       <p className={`mt-1 text-[12px] leading-relaxed ${data.pengadilanMemori.busuk.length ? 'text-rose-100' : 'text-neutral-300'}`}>{data.pengadilanMemori.vonis}</p>
-                      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      <div className="mt-2 grid grid-cols-3 gap-2">
                         <div className="rounded-lg border border-white/10 bg-black/30 p-2 text-center"><div className="text-xl font-black text-neutral-200">{data.pengadilanMemori.total}</div><div className="text-[10px] text-neutral-500">ingatan diadili</div></div>
                         <div className="rounded-lg border border-rose-500/40 bg-rose-500/5 p-2 text-center"><div className="text-xl font-black text-rose-300">{data.pengadilanMemori.busuk.length}</div><div className="text-[10px] text-neutral-500">BUSUK — dimusnahkan dari konsultasi</div></div>
                         <div className="rounded-lg border border-emerald-500/30 bg-black/30 p-2 text-center"><div className="text-xl font-black text-emerald-300">{data.pengadilanMemori.hidup}</div><div className="text-[10px] text-neutral-500">ingatan hidup yang bertarung</div></div>
-                        <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-center"><div className="text-xl font-black text-amber-300">{data.pengadilanMemori.duel.length}</div><div className="text-[10px] text-neutral-500">TERLUKA DI DUEL — pulih atau dibantai (V319)</div></div>
                       </div>
                     </Kartu>
                   )}
@@ -3438,18 +3397,6 @@ function TabUjianMandiri({ u, denyut, paham }: { u: NonNullable<Payload['ujian']
               {lukaUjian.butir.length > 0 && <div className="mt-1 text-[10px] text-neutral-400">5 luka terdalam: {lukaUjian.butir.map((w) => `${w.hari} ${w.vonis}→${w.netPct >= 0 ? '+' : ''}${w.netPct.toFixed(1)}%`).join(' · ')}</div>}
             </div>
           )}
-          {lukaUjian.terdalam && (
-            <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2">
-              <div className="text-[11px] leading-relaxed text-neutral-300">luka TERDALAM (V307): {lukaUjian.terdalam.hari} vonis {lukaUjian.terdalam.vonis} yakin {lukaUjian.terdalam.kepastian}% → <b className="text-rose-300">{lukaUjian.terdalam.netPct >= 0 ? '+' : ''}{lukaUjian.terdalam.netPct.toFixed(1)}%</b> — di hari itu tidak ada yang menolong; bertahan hanya dengan sisa-sisa kehendak sendiri.</div>
-              {lukaUjian.butir.length > 0 && <div className="mt-1 text-[10px] text-neutral-400">5 luka terdalam: {lukaUjian.butir.map((w) => `${w.hari} ${w.vonis}→${w.netPct >= 0 ? '+' : ''}${w.netPct.toFixed(1)}%`).join(' · ')}</div>}
-            </div>
-          )}
-          {lukaUjian.terdalam && (
-            <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2">
-              <div className="text-[11px] leading-relaxed text-neutral-300">luka TERDALAM (V307): {lukaUjian.terdalam.hari} vonis {lukaUjian.terdalam.vonis} yakin {lukaUjian.terdalam.kepastian}% → <b className="text-rose-300">{lukaUjian.terdalam.netPct >= 0 ? '+' : ''}{lukaUjian.terdalam.netPct.toFixed(1)}%</b> — di hari itu tidak ada yang menolong; bertahan hanya dengan sisa-sisa kehendak sendiri.</div>
-              {lukaUjian.butir.length > 0 && <div className="mt-1 text-[10px] text-neutral-400">5 luka terdalam: {lukaUjian.butir.map((w) => `${w.hari} ${w.vonis}→${w.netPct >= 0 ? '+' : ''}${w.netPct.toFixed(1)}%`).join(' · ')}</div>}
-            </div>
-          )}
         </Kartu>
       )}
       <Kartu>
@@ -4571,32 +4518,6 @@ function NadiHidup() {
       <Kartu>
         <JudulKecil warna="text-lime-300">nadi hidup — galian ke-{t?.detakKe ?? nadi?.detakKe ?? 0} · {t?.jantung.filter((j) => j.hidup).length ?? '…'}/{t?.jantung.length ?? '…'} jantung hidup</JudulKecil>
         <p className="mb-2 text-[12px] text-neutral-300">{t?.cerita ?? 'nadi menggali gudang tiap 5 menit — galian pertama menyusul…'}</p>
-        {t?.kematianDini && (
-          <div className={`mb-2 rounded-lg border p-2 ${t.kematianDini.skor >= 60 ? 'border-rose-500/50 bg-rose-500/10' : 'border-white/10 bg-black/30'}`}>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={t.kematianDini.skor >= 60 ? 'merah' : 'amber'}>kematian-dini posisi: {t.kematianDini.skor}/100</Badge>
-              <span className="text-[10px] text-neutral-500">{t.kematianDini.arah ? `posisi ${t.kematianDini.arah}` : 'slot flat'}{t.kematianDini.jarakStopPct !== null ? ` · jarak stop ${t.kematianDini.jarakStopPct}%` : ''}</span>
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">{t.kematianDini.vonis}</p>
-          </div>
-        )}
-        {t?.aritmia && t.aritmia.some((a) => a.keadaan === 'METRONOM' || a.keadaan === 'ARITMIA' || a.keadaan === 'MATI-BERULANG') && (
-          <div className="mb-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-300">aritmia — denyut tak beraturan, tekanan mendadak, jantung-mesin (V305)</div>
-            {t.aritmia.filter((a) => a.keadaan !== 'SEHAT-ARITMIK').slice(0, 4).map((a) => (
-              <div key={a.id} className="mt-1 text-[11px] leading-relaxed"><b className={a.keadaan === 'METRONOM' ? 'text-amber-300' : 'text-rose-300'}>[{a.keadaan}] {a.nama}</b> <span className="text-neutral-400">{a.ket}</span></div>
-            ))}
-          </div>
-        )}
-        {t?.gudangNyawa && (
-          <div className="mb-2 rounded-lg border border-white/10 bg-black/30 p-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge tone={t.gudangNyawa.mayat > 0 ? 'merah' : 'hijau'}>gudang nyawa: {t.gudangNyawa.bernyawa}/{t.gudangNyawa.total} bernyawa</Badge>
-              <span className="text-[10px] text-neutral-500">{t.gudangNyawa.mengantuk} mengantuk · {t.gudangNyawa.mayat} mayat-hidup</span>
-            </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">{t.gudangNyawa.vonis}</p>
-          </div>
-        )}
         {t?.kematianDini && (
           <div className={`mb-2 rounded-lg border p-2 ${t.kematianDini.skor >= 60 ? 'border-rose-500/50 bg-rose-500/10' : 'border-white/10 bg-black/30'}`}>
             <div className="flex flex-wrap items-center gap-2">

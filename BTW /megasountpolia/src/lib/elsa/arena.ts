@@ -1634,20 +1634,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     bukuCuan: { ...metrik, rezimRugi },
     ledger: { jumlah: toko.ledger.jumlah, verifikasi: verifikasiRantai(toko.ledger), terakhir: toko.ledger.rantai.slice(-5) },
     events: toko.events.slice(0, 24),
-    ingatan: { baris: toko.ingatan.slice(0, 40), total: toko.ingatan.length, jenazah: toko.ingatanJenazah.slice(0, 5), jenazahTotal: toko.ingatanJenazah.length, otot: toko.ingatanOtot, duelHari: toko.ingatanDuelHari === hari ? 'memori tertua sudah diadili hari ini' : 'duel menunggu denyut berikutnya',
-      // PENGADILAN INGATAN (R10: ingatan yang tidak pernah dibantai jadi racun
-      // pelan) — tiap memori ditimbang umurnya vs medan KINI (mom7): era tua
-      // WAJIB diadili ulang sebelum dipakai, bukan dilindungi umurnya.
-      pengadilan: toko.ingatan.slice(0, 8).map((m) => {
-        const umur = Math.max(0, Math.floor((Date.now() - Date.parse(m.at)) / 86_400_000));
-        return {
-          at: m.at, umurHari: umur,
-          verdict: umur >= 7 ? 'WARNA-TUA' : 'HIDUP',
-          putusan: umur >= 7
-            ? `umur ${umur} hari — era berbeda; medan kini mom7 ${f.mom7.toFixed(1)}%: pelajaran era lama WAJIB diadili ulang sebelum dipakai, bukan dilindungi umurnya; duel memori berikutnya boleh menjadikannya jenazah`
-            : `umur ${umur} hari — masih seleras dengan arus mom7 ${f.mom7.toFixed(1)}%; tetap diadili ulang setiap denyut`,
-        };
-      }) },
+    ingatan: { baris: toko.ingatan.slice(0, 40), total: toko.ingatan.length, jenazah: toko.ingatanJenazah.slice(0, 5), jenazahTotal: toko.ingatanJenazah.length, otot: toko.ingatanOtot, duelHari: toko.ingatanDuelHari === hari ? 'memori tertua sudah diadili hari ini' : 'duel menunggu denyut berikutnya' },
     genome: toko.genome,
     sellOn: toko.sellOn,
     ujian,
