@@ -44,6 +44,8 @@ import fs from 'fs';
 import { bacaKnobMawas } from './jiwa-v10'; // V10 MAWAS — knob kecolongan potong kesaksian
 import type { SumberKesaksian } from './sumber';
 import { catatOtonomi } from './otonomi';
+// LAPISAN PASAR CADANGAN (v1) — tape taker tetap mengalir bila Bybit menolak
+import { perpTradesCadangan, spotTradesCadangan } from './pasar-cadangan';
 
 const DIR_IGN = '/home/z/my-project/db/elsa/paus';
 const FILE = `${DIR_IGN}/ignisi.json`;
@@ -101,7 +103,8 @@ async function gateMenit(): Promise<Menit[]> {
   } catch { return []; }
 }
 
-// Bybit 1m spot (gema venue) — list terbaru dulu
+// Bybit 1m spot (gema venue) — list terbaru dulu; bila Bybit menolak →
+// LAPISAN PASAR CADANGAN: gema 1m dari MEXC (kebenaran yang sama)
 async function bybitMenit(): Promise<Menit[]> {
   try {
     const j = (await getJson('https://api.bybit.com/v5/market/kline?category=spot&symbol=ELSAUSDT&interval=1&limit=240')) as {
@@ -111,10 +114,18 @@ async function bybitMenit(): Promise<Menit[]> {
     return (j.result?.list ?? []).map((r) => ({
       t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]),
     })).filter((m) => Number.isFinite(m.c)).sort((a, b) => a.t - b.t);
-  } catch { return []; }
+  } catch {
+    try {
+      const j = (await getJson('https://api.mexc.com/api/v3/klines?symbol=ELSAUSDT&interval=1m&limit=240')) as (string | number)[][];
+      return (Array.isArray(j) ? j : []).map((r) => ({
+        t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]),
+      })).filter((m) => Number.isFinite(m.c)).sort((a, b) => a.t - b.t);
+    } catch { return []; }
+  }
 }
 
-// OI futures per-jam Bybit linear — { openInterest, timestamp(ms) }
+// OI futures per-jam — Bybit linear dulu; bila menolak → LAPISAN PASAR
+// CADANGAN: titik OI SEKARANG dari Bitget (riwayat menyusul dari memori denyut)
 async function oiFutures(): Promise<{ oi: number; t: number }[]> {
   try {
     const j = (await getJson('https://api.bybit.com/v5/market/open-interest?category=linear&symbol=ELSAUSDT&intervalTime=60&limit=30')) as {
@@ -123,10 +134,18 @@ async function oiFutures(): Promise<{ oi: number; t: number }[]> {
     if (j.retCode !== 0) return [];
     return (j.result?.list ?? []).map((r) => ({ oi: Number(r.openInterest), t: Number(r.timestamp) }))
       .filter((x) => Number.isFinite(x.oi)).sort((a, b) => a.t - b.t);
-  } catch { return []; }
+  } catch {
+    try {
+      const j = (await getJson('https://api.bitget.com/api/v2/mix/market/open-interest?symbol=ELSAUSDT&productType=USDT-FUTURES')) as { data?: { openInterestList?: { openInterest?: string }[] } };
+      const oi = Number(j.data?.openInterestList?.[0]?.openInterest ?? 0);
+      if (oi > 0) return [{ oi, t: Date.now() }];
+      return [];
+    } catch { return []; }
+  }
 }
 
-// Funding terakhir (rate per interval)
+// Funding terakhir (rate per interval) — Bybit dulu; menolak → LAPISAN
+// PASAR CADANGAN: riwayat funding BingX (rate per interval sama maknanya)
 async function fundingTerakhir(): Promise<number[]> {
   try {
     const j = (await getJson('https://api.bybit.com/v5/market/funding/history?category=linear&symbol=ELSAUSDT&limit=3')) as {
@@ -134,7 +153,12 @@ async function fundingTerakhir(): Promise<number[]> {
     };
     if (j.retCode !== 0) return [];
     return (j.result?.list ?? []).map((r) => Number(r.fundingRate)).filter(Number.isFinite);
-  } catch { return []; }
+  } catch {
+    try {
+      const j = (await getJson('https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=ELSA-USDT&limit=3')) as { data?: { fundingRate?: string }[] };
+      return (j.data ?? []).map((r) => Number(r.fundingRate)).filter(Number.isFinite);
+    } catch { return []; }
+  }
 }
 
 // Tape taker (dua venue) — utk CVD & sapuan: sisi taker nyata
@@ -150,7 +174,17 @@ async function tapeTaker(): Promise<Tape[]> {
       if (!Number.isFinite(usd)) continue;
       out.push({ t: Number(r.time), venue: 'BYBIT', sisi: r.side === 'Buy' ? 'BELI' : 'JUAL', usd });
     }
-  } catch { /* venue ini gagal — lain tetap hidup */ }
+  } catch {
+    // LAPISAN PASAR CADANGAN — tape taker segar dari BingX perp + MEXC spot
+    try {
+      const cad = await perpTradesCadangan(500);
+      for (const t of cad) out.push({ t: t.at, venue: 'BINGX-PERP', sisi: t.side === 'Buy' ? 'BELI' : 'JUAL', usd: t.price * t.size });
+    } catch { /* venue gagal — lain tetap hidup */ }
+    try {
+      const cad = await spotTradesCadangan(500);
+      for (const t of cad) out.push({ t: t.at, venue: (t.src ?? 'MEXC-SPOT').toUpperCase(), sisi: t.side === 'Buy' ? 'BELI' : 'JUAL', usd: t.price * t.size });
+    } catch { /* venue gagal — lain tetap hidup */ }
+  }
   try {
     const j = (await getJson('https://api.gateio.ws/api/v4/spot/trades?currency_pair=ELSA_USDT&limit=200')) as {
       id: number; create_time_ms: number | string; side: string; amount: string; price: string;
