@@ -1,10 +1,10 @@
 {
- "at": "2026-12-02T22:33:42.774Z",
+ "at": "2026-12-02T22:39:59.592Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.08966,
- "hargaSumber": "gate $0.08966 · mexc $0.0898",
+ "hargaSumber": "gate $0.08966 · mexc $0.08973",
  "supplyToken": 1000000000,
  "holdersTotal": 69559,
  "volume24j": 25763486.766486432,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 14,
  "nRugi": 0,
- "holderUmur": 123401781,
- "costUmur": -2204,
+ "holderUmur": 123778560,
+ "costUmur": -2243,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1796250696649
+   "costAt": 1796251197780
   },
   {
    "peringkat": 2,
@@ -54,7 +54,7 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1796250758303
+   "costAt": 1796251198792
   },
   {
    "peringkat": 3,
@@ -126,7 +126,7 @@
    "avgBuyN": 144,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 42.67117939585957,
-   "costAt": 1796250383354,
+   "costAt": 1796250883589,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -145,7 +145,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 41.72267178713479,
-   "costAt": 1796250444925,
+   "costAt": 1796250884599,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -164,7 +164,7 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 3.3390324851654323,
-   "costAt": 1796250445933,
+   "costAt": 1796250946223,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -183,7 +183,7 @@
    "avgBuyN": 13,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 78.04539941084737,
-   "costAt": 1796250507573,
+   "costAt": 1796250947232,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -202,7 +202,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 40.70772184885475,
-   "costAt": 1796250508584,
+   "costAt": 1796251008889,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -221,7 +221,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 40.70772184885475,
-   "costAt": 1796250570243,
+   "costAt": 1796251009902,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -240,7 +240,7 @@
    "avgBuyN": 9,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 36.40130925817494,
-   "costAt": 1796250571258,
+   "costAt": 1796251072051,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -259,7 +259,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 112.46894789982571,
-   "costAt": 1796250632948,
+   "costAt": 1796251073073,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -278,7 +278,7 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 2.866338127325748,
-   "costAt": 1796250633993,
+   "costAt": 1796251135101,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -297,7 +297,7 @@
    "avgBuyN": 4,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 84.72096803323095,
-   "costAt": 1796250695640,
+   "costAt": 1796251136146,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
