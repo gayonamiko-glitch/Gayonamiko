@@ -201,3 +201,5 @@
 {"at":"2026-12-02T02:25:03.343Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=IKUTI-BERUANG-ASLI | magnetA=$0.088528 (fuel $815) magnetB=$0.08115 (fuel $3784) | disk=SHORT-MURNI-UNTUNG | pemicu terbakar=1 senjata=1"}
 {"at":"2026-12-02T02:28:34.048Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=316838.641 mp=0.08212 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=28% bbm=59% (A10/B9)"}
 {"at":"2026-12-02T02:30:03.348Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=IKUTI-BERUANG-ASLI | magnetA=$0.08869 (fuel $815) magnetB=$0.081299 (fuel $4100) | disk=SHORT-MURNI-UNTUNG | pemicu terbakar=1 senjata=1"}
+{"at":"2026-12-02T02:33:34.612Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=317054.153 mp=0.08208 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=26% bbm=57% (A9/B9)"}
+{"at":"2026-12-02T02:35:03.352Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=IKUTI-BERUANG-ASLI | magnetA=$0.088646 (fuel $815) magnetB=$0.081259 (fuel $3784) | disk=SHORT-MURNI-UNTUNG | pemicu terbakar=1 senjata=1"}
