@@ -720,11 +720,15 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   const lulus = final.filter((h) => h.status === 'LULUS').length;
   // AMIGDALA UJIAN — bekas luka ditempa, konteks ditakuti, pembongkaran, pengadilan medan
   const sesiKeBaru = (baca<SesiUjian[]>('sesi.json', [])[0]?.sesiKe ?? 0) + 1;
-  const { amigdala } = amigdalaSesi(hasilRonde1 ?? [], soalSet.length, sesiKeBaru, soalSet.length ? lulus / soalSet.length : null, pel.length - pelSebelum);
   // PERSIDANGAN NEURON V305 — dilarang saling memaklumi: setiap kali pelajaran
   // menimpa vonis otak, KEDUA jawaban disimulasikan di candle nyata dan yang
   // kalah ditempa bekas luka permanen (neuron saling MEMBANTAI, bukan saling
   // memaafkan — jawaban yang menang di atas jawaban kawan bukan kebenaran).
+  // PB-04 (luka segar wajib terasa): duel WAJIB berlaga SEBELUM amigdala
+  // dihitung — dulu amigdala dihitung dulu lalu duel menulis 61 luka di
+  // belakang punggungnya: amigdala sesi ini BISU terhadap luka segarnya
+  // sendiri (nLukaBaru 0 padahal buku luka penuh luka sesi berjalan), baru
+  // merasakannya satu sesi kemudian. Luka tidak menunggu giliran.
   const duelNeuron = (() => {
     const lukaLama = bacaLuka();
     const baru: BekasLuka[] = [];
@@ -750,6 +754,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
         ? 'tanpa duel sesi ini: otak & pelajaran searah (atau pelajaran belum berani menimpa) — kesepakatan TIDAK sama dengan kebenaran; semua tetap diadili candle nyata'
         : `${nDuel} duel disidang: otak dibantai ${otakDibantai}×, pelajaran dibantai ${pelajaranDibantai}× — neuron saling MEMBANTAI (bukan saling memaklumi); setiap yang kalah ditempa bekas luka permanen` };
   })();
+  const { amigdala } = amigdalaSesi(hasilRonde1 ?? [], soalSet.length, sesiKeBaru, soalSet.length ? lulus / soalSet.length : null, pel.length - pelSebelum);
   const viaDistribusi: Record<string, number> = {};
   const sumberDistribusi: Record<string, number> = {};
   for (const h of final) {
@@ -860,11 +865,17 @@ function medanVonis(lulusPct: number | null): AmigdalaUjian['medan'] {
 }
 function amigdalaSesi(hasilRonde1: HasilSoal[], soalJumlah: number, sesiKeBaru: number, lulusPct: number | null, pelajaranDitempa = 0): { amigdala: AmigdalaUjian; lukaTotal: number } {
   const luka = bacaLuka();
-  const lukaBaru: BekasLuka[] = hasilRonde1
+  const lukaSoalGagal: BekasLuka[] = hasilRonde1
     .filter((h) => h.status === 'GAGAL')
     .map((h) => ({ at: new Date().toISOString(), sesiKe: sesiKeBaru, idSoal: h.id, hari: h.hari, fpV0: h.fpV0 ?? '', sumber: h.sumber, catatan: h.catatan.slice(0, 200) }));
-  const semua = [...luka, ...lukaBaru];
+  const semua = [...luka, ...lukaSoalGagal];
   tulis('luka.json', semua.slice(-800));
+  // PB-04 (amigdala merasakan luka segarnya sendiri): lukaBaru = SEMUA luka
+  // sesi berjalan dari buku — soal GAGAL + DUEL-OTAK-KALAH + DUEL-PELAJARAN-KALAH
+  // (duel kini berlaga sebelum amigdala — lihat urutan pemanggilan).
+  // Dulu: hanya soal GAGAL → 61 luka duel segar tak terasa, nLukaBaru 0,
+  // amigdala bisu di sesi tempat lukanya lahir.
+  const lukaBaru = semua.filter((l) => l.sesiKe === sesiKeBaru);
   // konteks yang luka berulang lintas sesi — konteks paling DITAKUTI sistem
   const perFp: Record<string, BekasLuka[]> = {};
   for (const l of semua) { if (!l.fpV0) continue; (perFp[l.fpV0] ??= []).push(l); }

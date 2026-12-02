@@ -249,7 +249,6 @@ async function tekananMendadakOf(atTerakhir: string | null, now: number): Promis
 
 // JANTUNG registry — file state + toleransi telat (menit)
 const JANTUNG: { id: string; nama: string; file: string; jeda: number; detakKey: string; atKey: string; aksiKey?: string; eventDriven?: boolean }[] = [
-  { id: 'mandiri-menit', nama: 'Denyut Mandiri Per Menit (belajar pasar)', file: 'init/buru/mandiri-menit.json', jeda: 2, detakKey: 'denyutKe', atKey: 'at', aksiKey: 'pelajaran' }, // futaka-13: tiap menit ada yang mempelajari pasar — diam 2 menit = AMIGDALA TIDUR
   { id: 'ujian-mandiri', nama: 'Jantung Ujian Mandiri', file: 'init/ujian-mandiri/denyut.json', jeda: 35, detakKey: 'detakKe', atKey: 'atTerakhir', aksiKey: 'pemicuTerakhir' },
   { id: 'dompet-jantung', nama: 'Jantung Dompet $1000', file: 'init/dompet-jantung/denyut.json', jeda: 3, detakKey: 'detakKe', atKey: 'atTerakhir', aksiKey: 'aksiTeks' },
   { id: 'ignisi', nama: 'Radar Ignisi (anti-kecolongan)', file: 'init/paus/ignisi.json', jeda: 3, detakKey: 'keadaan.denyutKe', atKey: 'at', aksiKey: 'keadaan.negara' },
