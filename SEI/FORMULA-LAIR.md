@@ -4,3 +4,4 @@
 - 2026-11-30 17:20:04 · [IKUT_ARUS] d30m +1.92% — arus naik: profit diproteksi trail, jangan buru-balik · posisi hidup: pengawal aktif: SHORT uPnl -7.85 USD (-0.84%) — jarak TP 2.81% / SL -1.17%; sent
 - 2026-11-30 17:20:04 · [RAWAT_LOKA] uPnl -7.85 USD — luka dibukukan jadi pelajaran: catat sebab di kaji.log, jangan balas dendam tanpa formula · posisi hidup: pengawal aktif: SHORT uPnl -7.85 USD (-0.84%) — jarak TP 2.81% / SL -1.17%; sent
 - 2026-12-02 06:12:39 · [SAPU_SHORT_DISIPLIN] 6 dari 15 denyut terakhir d5m negatif — bias short hanya dengan SL 0.8%; lawan arah dilarang · posisi hidup: pengawal aktif: SHORT uPnl +11.76 USD (1.30%) — jarak TP 2.95% / SL -4.03%; sent
+- 2026-12-02 06:24:41 · [SAPU_SHORT_DISIPLIN] 6 dari 15 denyut terakhir d5m negatif — bias short hanya dengan SL 0.8%; lawan arah dilarang · posisi hidup: pengawal aktif: SHORT uPnl +11.76 USD (1.30%) — jarak TP 2.95% / SL -4.03%; sent
