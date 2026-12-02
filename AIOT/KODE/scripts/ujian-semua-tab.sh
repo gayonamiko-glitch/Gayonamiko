@@ -57,6 +57,24 @@ uji_api radarroso "http://localhost:3000/api/aiot/radar-roso"
 uji_file radar db/aiot/radar-roso/radar.json 700
 uji_file likuidasi-nadi db/aiot/radar-roso/likuidasi-nadi.json 700
 uji_pid radar-likuidasi db/aiot/radar-roso/pid-likuidasi
+uji_file doktrin-hukum db/aiot/radar-roso/doktrin.json 700
+uji_file dalang db/aiot/radar-roso/dalang.json 700
+uji_pid hukum db/aiot/radar-roso/pid-hukum
+# isi doktrin wajib bermakna: AGENDA non-null + vesting RPC + sumber sinyal/rumor
+python3 - <<'PYEOF'
+import json
+try:
+    d = json.load(open('db/aiot/radar-roso/doktrin.json'))
+    ag = (d.get('agenda') or {}).get('agenda')
+    ves = (d.get('vesting') or {}).get('totalKoin')
+    ss = d.get('sumberSinyal') or {}
+    print(f"ISI doktrin: versi={d.get('versi')} agenda={ag} arah={ (d.get('arah') or {}).get('skor') } fakeLong={(d.get('siklus41') or {}).get('fakeLong')} verdict={(d.get('verdict') or {}).get('nama')} vesting={ves} sinyalMap={len(ss)}")
+    if d.get('versi') != 'radar-roso-hukum-v2': print('ISI doktrin: VERSI BUKAN v2!')
+    if ag is None: print('ISI doktrin: AGENDA BUTA — komponen ada yang tak terbaca, cek jujur!')
+    if ves is None: print('ISI doktrin: VESTING RPC BUTA — cek RPC BSC!')
+except Exception as e:
+    print(f"ISI doktrin: GAGAL dibaca {e}")
+PYEOF
 echo "--- 8 ARAH (kepastian arah di payload) ---"
 uji_api arah "http://localhost:3000/api/aiot"
 echo "--- 9 MODAL ---"

@@ -13,6 +13,12 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'db', 'aiot', 'radar-roso');
+const KONTRAK_AIOT = '0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5';
+const RPC_BSC = [
+  'https://bsc-dataseed.binance.org', 'https://bsc.publicnode.com',
+  'https://bsc-dataseed1.bnbchain.org', 'https://bsc-dataseed2.bnbchain.org',
+  'https://rpc-bsc.48.club', 'https://bsc.blockpi.network/v1/rpc/public',
+];
 const F_DOKTRIN = path.join(DIR, 'doktrin.json');
 const F_LEMBAR = path.join(DIR, 'lembar-harian.txt');
 const F_ALERT = path.join(DIR, 'alert.jsonl');
@@ -25,7 +31,30 @@ const SEKALI = process.argv.includes('--sekali');
 const LOOP_MS = 5 * 60_000;
 
 fs.mkdirSync(DIR, { recursive: true });
-fs.writeFileSync(F_PID, String(process.pid));
+// anti dobel: pid resmi yang masih hidup memegang jabatan — yang lahir kedua pamit
+// (--sekali boleh lewat: dia tak menulis pid, hanya satu siklus uji)
+function prosesLainScriptSama() {
+  const lain = [];
+  try {
+    for (const d of fs.readdirSync('/proc')) {
+      if (!/^\d+$/.test(d)) continue;
+      const pid = Number(d);
+      if (pid === process.pid) continue;
+      try {
+        const cmd = fs.readFileSync(`/proc/${d}/cmdline`, 'utf8');
+        if (cmd.includes('radar-roso-hukum.mjs')) lain.push(pid);
+      } catch { /* proses sudah hilang */ }
+    }
+  } catch { /* /proc tak terbaca */ }
+  return lain;
+}
+if (SEKALI) {
+  log('hukum --sekali: satu siklus uji, TIDAK menyentuh pid resmi');
+} else {
+  const lain = prosesLainScriptSama();
+  if (lain.length > 0) { log(`TOLAK-LAHIR: proses lain ${lain.join(',')} sudah memegang mesin hukum — keluar, tidak pernah dobel`); process.exit(0); }
+  fs.writeFileSync(F_PID, String(process.pid));
+}
 function log(s) {
   const b = `${new Date().toISOString()} ${s}`;
   try { fs.appendFileSync(F_LOG, b + '\n'); } catch {}
@@ -51,6 +80,7 @@ function median(arr) {
   const m = Math.floor(a.length / 2);
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : null);
 
 // ---------- kline Gate: [ts, vol, close, high, low, open, quoteVol, latest] ----------
 async function kline(interval, limit) {
@@ -128,7 +158,7 @@ function oiSekitar(oi1h, t) {
 }
 
 // ---------- HUKUM 36: AGENDA ----------
-function hukum36({ fundingKini, oiDelta7dPct, magnetAtas, tangga, mark, jam, lsrT, sumberStatus }) {
+function hukum36({ fundingKini, oiDelta7dPct, magnetAtas, tangga, mark, jam, lsrT, takerJualPct, sumberStatus }) {
   const jujur = [];
   // BBT 0.25: 0.4 funding tertekan + 0.3 OI delta 7d + 0.3 magnet sweep <=6%
   const fundingTer = fundingKini == null ? null : (fundingKini <= 0.0001 ? 100 : fundingKini <= 0.0003 ? 60 : Math.max(0, Math.round(100 - (fundingKini * 100) * 2000)));
@@ -145,20 +175,27 @@ function hukum36({ fundingKini, oiDelta7dPct, magnetAtas, tangga, mark, jam, lsr
     if ((b.pct24 ?? 0) >= 0) supplyTahan += b.pctPasokan || 0;
     if (b.basis != null && mark >= b.basis * 1.3 && (b.pct24 ?? 0) >= 0) { supplyUntung += b.pctPasokan || 0; nBasis++; }
   }
-  const spw = supplyUntung > 0 ? Math.min(100, Math.round(supplyUntung * 10)) : (nBasis === 0 ? null : 0);
-  if (spw == null) jujur.push('SPW BUTA — basis dompet belum tergali (usia rantai parsial)');
+  // SPW dua lapis: lapis terukur = supply tahan (BUKTI OKLink delta24),
+  // lapis untung-basis hanya bila basis rantai sudah tergali (usia parsial).
+  const spw = supplyUntung > 0 ? Math.min(100, Math.round(supplyUntung * 10))
+    : supplyTahan > 0 ? skala(supplyTahan, 35)
+      : (nBasis === 0 ? null : 0);
+  if (spw == null) jujur.push('SPW BUTA — tidak ada supply tahan & basis dompet belum tergali');
+  else if (supplyUntung === 0) jujur.push(`SPW dari lapis terukur saja (supply tahan ${supplyTahan.toFixed(2)}% supply = BUKTI OKLink) — lapis untung-basis BUTA (usia rantai parsial)`);
   // EXS 0.15: volume besar tak menggeser harga (14 jam)
   const b14 = jam.slice(0, -1).slice(-14);
   const vMed = median(b14.map((k) => k.vol));
   const exsN = vMed ? b14.filter((k) => k.vol >= 2 * vMed && Math.abs(k.close - k.open) <= 0.3 * (k.high - k.low)).length : null;
   const exs = exsN == null ? null : Math.min(100, exsN * 25);
-  // FRV 0.10: kerumunan dipancing short (LSR taker jual dominan = munisi)
-  const frv = lsrT == null ? null : (lsrT <= 0.8 ? 100 : lsrT >= 1.2 ? 0 : Math.round(((1.2 - lsrT) / 0.4) * 100));
+  // FRV 0.10: KATUP FUNDING — anomali carry yang menyulut panen (hukum 36).
+  // funding = FAKTA Gate; ambang 0.03% = PERKIRAAN terkendali (diungkap).
+  // lsrT tetap dicatat sebagai informasi pendamping, bukan inti FRV.
+  const frv = fundingKini == null ? null : skala(Math.abs(fundingKini), 0.0003);
   // SRC 0.05: sumber langka hidup (terang 3 + gelap 2)
   const hidup = Object.values(sumberStatus).filter((v) => v === 'HIDUP').length;
   const total = Object.keys(sumberStatus).length || 5;
   const src = Math.round((hidup / Math.max(total, 5)) * 100);
-  const bagian = { BBT: { nilai: bbt, bobot: 0.25, sub: { fundingTer, oi7, magnet }, label: bbt == null ? 'BUTA' : 'CAMPURAN' }, TTM: { nilai: ttm, bobot: 0.25, nSweep72j: nSweep, label: 'BUKTI' }, SPW: { nilai: spw, bobot: 0.20, supplyTahanPct: +supplyTahan.toFixed(2), supplyUntungPct: +supplyUntung.toFixed(2), label: spw == null ? 'BUTA' : 'CAMPURAN' }, EXS: { nilai: exs, bobot: 0.15, nKandel: exsN, label: 'BUKTI' }, FRV: { nilai: frv, bobot: 0.10, lsrT, label: frv == null ? 'BUTA' : 'BUKTI' }, SRC: { nilai: src, bobot: 0.05, hidup, total, label: 'BUKTI' } };
+  const bagian = { BBT: { nilai: bbt, bobot: 0.25, sub: { fundingTer, oi7, magnet }, label: bbt == null ? 'BUTA' : 'CAMPURAN' }, TTM: { nilai: ttm, bobot: 0.25, nSweep72j: nSweep, label: 'BUKTI' }, SPW: { nilai: spw, bobot: 0.20, supplyTahanPct: +supplyTahan.toFixed(2), supplyUntungPct: +supplyUntung.toFixed(2), label: spw == null ? 'BUTA' : 'CAMPURAN' }, EXS: { nilai: exs, bobot: 0.15, nKandel: exsN, label: 'BUKTI' }, FRV: { nilai: frv, bobot: 0.10, fundingKini, lsrT, takerJualPct, label: frv == null ? 'BUTA' : 'CAMPURAN' }, SRC: { nilai: src, bobot: 0.05, hidup, total, label: 'BUKTI' } };
   const terisi = Object.values(bagian).filter((x) => x.nilai != null);
   const agenda = terisi.length === 6 ? Math.round(terisi.reduce((s, x) => s + x.bobot * x.nilai, 0)) : null;
   if (agenda == null) jujur.push('AGENDA BUTA — komponen tak lengkap, skor tak dikarang');
@@ -301,7 +338,7 @@ function lembarHarian(o) {
   L.push(`TTM /0.25       : ${n(b.TTM?.nilai)}  (sweep<=3jam 72j: atas ${o.tangga.serokAtas.length} · bawah ${o.tangga.panenBawah.length})`);
   L.push(`SPW /0.20       : ${n(b.SPW?.nilai)}  (dompet tahan: ${o.tangga.baris.length} = ${n(b.SPW?.supplyTahanPct, 2)}% supply · untung-jual-tahan ${n(b.SPW?.supplyUntungPct, 2)}%)`);
   L.push(`EXS /0.15       : ${n(b.EXS?.nilai)}  (kandel absorpsi 14h: ${n(b.EXS?.nKandel)})`);
-  L.push(`FRV /0.10       : ${n(b.FRV?.nilai)}  (LSR taker ${n(o.lsrT, 2)} — jual dominan bila <1)`);
+  L.push(`FRV /0.10       : ${n(b.FRV?.nilai)}  (katup funding ${n(o.fundingKini, 5)}% — |anomali|≥0.03% = katup terbuka · taker jual ${n(o.takerJualPct, 1)}%)`);
   L.push(`SRC /0.05       : ${n(b.SRC?.nilai)}  (terang+gelap: ${n(b.SRC?.hidup)}/${n(b.SRC?.total)} hidup)`);
   L.push(`AGENDA          : ${n(o.agenda?.agenda)}/100`);
   L.push(``);
@@ -338,6 +375,51 @@ function lembarHarian(o) {
   return L.join('\n');
 }
 
+// ---------- GELAP 2: RPC BSC LANGSUNG — gudang treasury/vesting ----------
+// Kejujuran rantai: kontrak AIOT hidup di BSC (probe Base lama dibuang —
+// getCode=0x, kontrak tak ada di Base). Gudang dibaca TANPA OKLink via
+// eth_call balanceOf langsung ke RPC publik BSC = sumber kedua on-chain.
+async function satuRpc(url, metode, params) {
+  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: metode, params }), signal: AbortSignal.timeout(8000) });
+  const j = await r.json();
+  if (j.result === undefined) throw new Error(j.error?.message || 'rpc tanpa result');
+  return j.result;
+}
+async function probeVesting(profilD, mark, sumberStatus) {
+  const kosong = { baris: [], totalKoin: null, totalUsd: null, ket: null };
+  const al = profilD?.alamat || {};
+  const gudang = Object.entries(al).filter(([k, v]) => {
+    const j = String(v?.jenis || '').toUpperCase();
+    return j.includes('TREASURY') || j.includes('VESTING') || j.includes('GUDANG');
+  }).slice(0, 8);
+  if (!gudang.length) {
+    sumberStatus['rpc-bsc-gudang'] = 'MATI (profil belum menandai dompet treasury)';
+    return { ...kosong, ket: 'profil dompet belum menandai jenis treasury/vesting' };
+  }
+  const baris = [];
+  for (const [alamat, v] of gudang) {
+    const data = '0x70a08231' + alamat.slice(2).toLowerCase().padStart(64, '0');
+    let koin = null;
+    for (const u of RPC_BSC) {
+      try { koin = Number(BigInt(await satuRpc(u, 'eth_call', [{ to: KONTRAK_AIOT, data }, 'latest']))) / 1e18; break; }
+      catch { /* endpoint RPC berikutnya */ }
+    }
+    if (koin == null) continue;
+    const ok = num(v.saldoRantai);
+    baris.push({ alamat, jenis: v.jenis, saldoOklinkKoin: ok, saldoRpcKoin: Math.round(koin), selisihPct: ok ? +(((koin - ok) / ok) * 100).toFixed(2) : null, usd: mark ? Math.round(koin * mark) : null });
+  }
+  if (!baris.length) {
+    sumberStatus['rpc-bsc-gudang'] = 'MATI (semua endpoint RPC BSC gagal siklus ini — dicatat jujur)';
+    return { ...kosong, ket: 'RPC BSC tak terjangkau siklus ini' };
+  }
+  const totalKoin = baris.reduce((s, r) => s + (r.saldoRpcKoin || 0), 0);
+  sumberStatus['rpc-bsc-gudang'] = 'HIDUP';
+  return {
+    baris, totalKoin, totalUsd: mark ? Math.round(totalKoin * mark) : null,
+    ket: 'eth_call balanceOf LANGSUNG ke RPC BSC (tanpa OKLink) — silang saldo OKLink = dua sumber on-chain = SINYAL; selisih besar = dompet bergerak di luar radar',
+  };
+}
+
 // ---------- SIKLUS UTAMA ----------
 async function siklus() {
   const sumberStatus = {};
@@ -349,7 +431,10 @@ async function siklus() {
   let lsrT = null, lsrA = null, longTk = null, shortTk = null, oi1h = null, oiDelta7dPct = null;
   try {
     const { j } = await ambilJSON('https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=AIOT_USDT&interval=1h&limit=201');
-    const st = (Array.isArray(j) ? j : []).map((s) => ({ t: Number(s.time), oi: Number(s.open_interest) || 0, lsrT: Number(s.lsr_taker) || null, lsrA: Number(s.lsr_account) || null, longTk: Number(s.long_taker_size) || 0, shortTk: Number(s.short_taker_size) || 0 }));
+    // PENTING: lsr_taker = 0 adalah FAKTA sah (taker jual KOSONG TOTAL) —
+    // jangan ditelan jadi null. yang tak sah hanya kosong/NaN.
+    const angka = (v) => { const n = Number(v); return String(v ?? '').trim() !== '' && Number.isFinite(n) ? n : null; };
+    const st = (Array.isArray(j) ? j : []).map((s) => ({ t: Number(s.time), oi: Number(s.open_interest) || 0, lsrT: angka(s.lsr_taker), lsrA: angka(s.lsr_account), longTk: Number(s.long_taker_size) || 0, shortTk: Number(s.short_taker_size) || 0 }));
     const last = st.at(-1) || {};
     lsrT = last.lsrT; lsrA = last.lsrA; longTk = last.longTk; shortTk = last.shortTk;
     oi1h = st;
@@ -384,12 +469,9 @@ async function siklus() {
     if (p0) { dex = { hargaUsd: Number(p0.priceUsd), liqUsd: p0.liquidity?.usd ?? null, dex: p0.dexId, vol24Usd: p0.volume?.h24 ?? null, premiumVsGatePct: spotGate ? +(((Number(p0.priceUsd) - spotGate) / spotGate) * 100).toFixed(3) : null, nPairLayak: layak.length, ket: 'pool tanpa likuiditas/berbeda>50% dibuang (anti-pool palsu)' }; sumberStatus['dexscreener-bsc'] = 'HIDUP'; }
     else sumberStatus['dexscreener-bsc'] = 'USANG (tak ada pool BSC yang harga & likuiditasnya masuk akal vs Gate — dicatat jujur)';
   } catch { sumberStatus['dexscreener-bsc'] = 'MATI'; }
-  // GELAP 2: RPC Base (gudang vesting) — kejujuran: kontrak dicek langsung
-  try {
-    const res = await fetch('https://mainnet.base.org', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_getCode', params: ['0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5', 'latest'] }), signal: AbortSignal.timeout(8000) });
-    const j = await res.json();
-    sumberStatus['rpc-base-vesting'] = j?.result && j.result !== '0x' ? 'HIDUP' : 'USANG (kontrak AIOT tak ada di Base — getCode 0x; dicatat jujur, bukan dikarang)';
-  } catch { sumberStatus['rpc-base-vesting'] = 'MATI'; }
+  // GELAP 2: RPC BSC langsung (gudang treasury/vesting) — probe dunia gelap
+  const profilD = bacaJson(path.join(ROOT, 'db', 'aiot', 'dompet-hold', 'profil.json'));
+  const vesting = await probeVesting(profilD, mark, sumberStatus);
 
   // bahan candle + magnet + dompet
   const [jam, harian] = await Promise.all([kline('1h', 76), kline('1d', 40)]);
@@ -401,7 +483,7 @@ async function siklus() {
   const chg24Pct = radar?.harga?.chg24Pct ?? null;
   const takerJualPct = longTk + shortTk > 0 ? (shortTk / (longTk + shortTk)) * 100 : null;
 
-  const a36 = hukum36({ fundingKini, oiDelta7dPct, magnetAtas, tangga: { ...sweep, baris: tanggaBaris }, mark, jam, lsrT, sumberStatus });
+  const a36 = hukum36({ fundingKini, oiDelta7dPct, magnetAtas, tangga: { ...sweep, baris: tanggaBaris }, mark, jam, lsrT, takerJualPct, sumberStatus });
   const a37 = hukum37({ agenda: a36, magnetAtas, magnetBawah, tangga: sweep, mark, supplyTahanPct: a36.supplyTahanPct, exsNilai: a36.bagian.EXS.nilai, frvNilai: a36.bagian.FRV.nilai, panenAktifN: sweep.panenBawah.length, chg24Pct, lsrT, takerJualPct, fundingKini });
   const a39 = hukum39({ doktrin37: a37, dalangV2, mark, tangga: sweep });
   const a41 = hukum41({ harian, jam, mark, lsrA, lsrT, fundingKini, tangga: sweep, magnetBawah, oi1h, exsNilai: a36.bagian.EXS.nilai, holdWallNilai: a37.komponen.holdWall.nilai, tekananJualPct: takerJualPct });
@@ -419,13 +501,24 @@ async function siklus() {
       ? `skor ${a37.skor >= 0 ? '+' : ''}${a37.skor} — bahan bakar menumpuk di ${a37.skor >= 0 ? 'atas' : 'bawah'}, panggung disusun tanpa korek`
       : `agenda ${a36.agenda ?? 'BUTA'}/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda`;
   const mode = Object.values(sumberStatus).filter((s) => s.startsWith('HIDUP')).length >= 4 ? 'PENUH' : 'DEGRADED';
+  // SINYAL vs RUMOR — hukum sumber dibuat mekanis: satu sumber = rumor;
+  // dua sumber saling menyilang = sinyal; silang terukur = bukti.
+  const hidup = (k) => String(sumberStatus[k] || '').startsWith('HIDUP');
+  const sumberSinyal = {
+    'harga': hidup('dexscreener-bsc') ? 'SINYAL — Gate spot × DEX BSC saling menyilang (premiun diungkap)' : 'RUMOR — Gate saja',
+    'oi-funding-lsr': hidup('venue-derivatif-bybit') ? 'SINYAL — Gate × Bybit linear' : 'RUMOR — Gate saja (Bybit 403 dari jaringan ini, dicatat jujur)',
+    'saldo-dompet': hidup('rpc-bsc-gudang') ? 'SINYAL — OKLink × RPC BSC langsung (gudang treasury)' : 'RUMOR — OKLink saja',
+    'sikap-24j-dompet': 'RUMOR — OKLink saja (ubah24h satu sumber)',
+    'candle-sweep': 'BUKTI-CANDLE — bar kline nyata; OI ±4j silang deret Gate (≤−3% = forced close)',
+    'narasi-venue': hidup('yuyanaka-buyoka') ? 'RUMOR — blog layer-4 tanpa silang (dibaca, tidak dipercaya)' : 'MATI',
+  };
   const doktrin = {
-    versi: 'radar-roso-hukum-v1', at, doktrin: 'hukum36-agenda + hukum37-arah + hukum39-dalang + hukum41-siklus',
+    versi: 'radar-roso-hukum-v2', at, doktrin: 'hukum36-agenda + hukum37-arah + hukum39-dalang + hukum41-siklus + sweep + tangga verdict + sumber terlacak + vesting RPC',
     mark, chg24Pct, fundingKini, oiDelta7dPct: oiDelta7dPct == null ? null : +oiDelta7dPct.toFixed(2), lsrT, lsrA, takerJualPct: takerJualPct == null ? null : +takerJualPct.toFixed(1),
     zz: sweep.zzPct, sweep, agenda: a36, arah: a37, dalang39: a39, siklus41: a41,
     verdict: { rung: v.rung, nama: v.nama, targetRung: v.targetRung, targetNama: v.targetNama, aturanNaik: 'satu tangga per siklus — dilarang melompat', pemicuHidup: sweep.pemicu, berubah: changed },
-    sumberTerlacak: sumberStatus, hukumSumber: 'satu sumber = rumor; dua sumber = sinyal',
-    dex, mode, jujur: [...a36.jujur, ...a37.jujur, ...a41.jujur], curiga,
+    sumberTerlacak: sumberStatus, hukumSumber: 'satu sumber = rumor; dua sumber = sinyal', sumberSinyal,
+    dex, vesting, mode, jujur: [...a36.jujur, ...a37.jujur, ...a41.jujur], curiga,
   };
   const tmp = F_DOKTRIN + '.tmp';
   fs.writeFileSync(tmp, JSON.stringify(doktrin));

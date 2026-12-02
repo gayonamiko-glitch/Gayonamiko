@@ -187,8 +187,6 @@
 {"at":"2026-12-02T05:01:33+00:00","jenis":"SIKLU","pesan":"api=200 organ=18/18 denyutKe=5133 umurDenyut=34dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:06:33+00:00","jenis":"SIKLU","pesan":"api=200 organ=18/18 denyutKe=5138 umurDenyut=34dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:11:34+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5143 umurDenyut=34dtk — semua diawasi, tidak ada yang mati diam-diam"}
-<<<<<<< HEAD
-=======
 {"at":"2026-12-02T05:16:34+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5148 umurDenyut=35dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:21:34+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5153 umurDenyut=35dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:26:35+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5158 umurDenyut=35dtk — semua diawasi, tidak ada yang mati diam-diam"}
@@ -198,4 +196,5 @@
 {"at":"2026-12-02T05:46:35+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5178 umurDenyut=36dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:51:36+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5183 umurDenyut=36dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-02T05:56:36+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5188 umurDenyut=36dtk — semua diawasi, tidak ada yang mati diam-diam"}
->>>>>>> origin/main
+{"at":"2026-12-02T06:01:36+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5193 umurDenyut=37dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-02T06:06:36+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=5198 umurDenyut=37dtk — semua diawasi, tidak ada yang mati diam-diam"}
