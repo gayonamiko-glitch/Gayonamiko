@@ -8137,11 +8137,15 @@ function TabWasiat({ w, prinsip }: { w?: WasiatData | null; prinsip?: { judul: s
 }
 
 // ============================================================
-// TAB: RADAR ROSO (radar-roso-v1, hukum 36) — jawaban perintah
+// TAB: RADAR ROSO (radar-roso-v1..v4) — jawaban perintah
 // pemilik 2026-12-01: mata yang melihat AKSI, bukan harga.
 // Tesis: FAKE LIQUIDATION AGENDA — likuidasi bukan kecelakaan,
 // ia bahan bakar yang direncanakan; korban likuidasi = bukti
-// agenda. Gali sumber terang & gelap — gigih, licik, picik pun
+// agenda. PEMILIK 2026-12-02 (pelahiran resmi): "PASCA HARGA NAIK
+// DAN DITURUNKAN JUGA BEGITU TEKNIKNYA — SENGAJA DI BUAT ADANYA
+// LIQUIDATION LONG FAKE!" → v4 MESIN SIKLUS membaca 4 tahap
+// (pompa → puncak → turunkan/fake-long → serok) + skor FAKE_LONG.
+// Gali sumber terang & gelap — gigih, licik, picik pun
 // boleh — tab ini ada untuk melindungi hidupmu.
 // Organ: src/lib/elsa/radar-roso.ts · /api/elsa/radar-roso
 // ============================================================
