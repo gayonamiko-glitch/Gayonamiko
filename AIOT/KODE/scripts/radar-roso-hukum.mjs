@@ -545,7 +545,7 @@ async function siklus() {
   }
   // riwayat audit (cap 500)
   try {
-    fs.appendFileSync(F_HUKUM_J, JSON.stringify({ at, agenda: a36.agenda, skor: a37.skor, fakeLong: a41.fakeLong, verdict: v.nama }) + '\n');
+    fs.appendFileSync(F_HUKUM_J, JSON.stringify({ at, agenda: a36.agenda, skor: a37.skor, dorong: a37.dorong ?? null, seret: a37.seret ?? null, fakeLong: a41.fakeLong, fase: a41.fase ?? null, verdict: v.nama, zz: sweep.zzPct ?? null, harga: mark }) + '\n');
     const lines = fs.readFileSync(F_HUKUM_J, 'utf8').trim().split('\n');
     if (lines.length > 500) fs.writeFileSync(F_HUKUM_J, lines.slice(-400).join('\n') + '\n');
   } catch {}

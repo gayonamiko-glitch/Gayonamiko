@@ -62,6 +62,18 @@ export async function GET() {
   // = hukum null jujur — BUKAN data karangan.
   const hukum = bacaJson<Record<string, unknown>>(path.join(RADAR, 'doktrin.json'));
   const alertTerakhir = ekorJsonl(path.join(RADAR, 'alert.jsonl'), 1)[0] ?? null;
+  // PERJALANAN MESIN HUKUM (wawasan per siklus — pemilik 2026-12-02: "harusnya
+  // nambah wawasan info"): riwayat agenda/skor/fakeLong/fase/verdict antar
+  // denyut + tangga verdict kini + lembar isi harian BAGIAN 7 + riwayat alert.
+  const hukumRiwayat = ekorJsonl(path.join(RADAR, 'hukum.jsonl'), 14);
+  const hukumState = bacaJson<{ rung?: number; nama?: string; at?: string | null }>(path.join(RADAR, 'hukum-state.json'));
+  let lembarHarian: string | null = null;
+  try {
+    lembarHarian = fs.readFileSync(path.join(RADAR, 'lembar-harian.txt'), 'utf8').slice(0, 4000) || null;
+  } catch {
+    lembarHarian = null;
+  }
+  const alertRiwayat = ekorJsonl(path.join(RADAR, 'alert.jsonl'), 6);
   const nadiL = bacaJson<{ keadaan?: string; kejadianAIOT?: number; at?: string }>(path.join(RADAR, 'likuidasi-nadi.json'));
   const pendengar = {
     keadaan: nadiL?.keadaan ?? 'TANPA-NADI (pendengar likuidasi belum lahir)',
@@ -76,7 +88,7 @@ export async function GET() {
   }));
   try {
     const payload = tambahStrategis(radar, pendengar, kejadianWs);
-    const denganDalang = { ...payload, dalang, hukum, alertTerakhir };
+    const denganDalang = { ...payload, dalang, hukum, alertTerakhir, hukumRiwayat, hukumState, lembarHarian, alertRiwayat };
     const res = NextResponse.json(denganDalang);
     res.headers.set('Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
     return res;

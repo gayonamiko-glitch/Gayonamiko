@@ -8478,9 +8478,12 @@ function TabRadarRoso() {
 
       {/* ===== MESIN HUKUM — DOKTRIN 36/37/39/41 (pemilik 2026-12-02) ===== */}
       {(() => {
-        const wrap = d as unknown as { hukum?: HkDoktrin; alertTerakhir?: Record<string, unknown> | null };
+        type HkBaris = { at?: string; agenda?: number | null; skor?: number | null; dorong?: number | null; seret?: number | null; fakeLong?: number | null; fase?: string | null; verdict?: string | null; zz?: number | null; harga?: number | null };
+        const wrap = d as unknown as { hukum?: HkDoktrin; alertTerakhir?: Record<string, unknown> | null; hukumRiwayat?: HkBaris[]; hukumState?: { rung?: number; nama?: string; at?: string | null } | null; lembarHarian?: string | null; alertRiwayat?: Array<Record<string, unknown>> };
         const hk = wrap.hukum;
         const alert = wrap.alertTerakhir;
+        const riwayat = (wrap.hukumRiwayat ?? []).slice().reverse(); // terbaru dulu
+        const umurMnt = hk?.at ? Math.max(0, Math.round((Date.now() - new Date(hk.at).getTime()) / 60000)) : null;
         if (!hk) {
           return (
             <Kartu>
@@ -8509,6 +8512,8 @@ function TabRadarRoso() {
               <JudulKecil warna="text-amber-300">mesin hukum radar roso — hukum 36 agenda · 37 arah · 39 dalang · 41 siklus</JudulKecil>
               <Badge tone="netral">zz sweep {n(hk.zz, 2)}%</Badge>
               <Badge tone="netral">mode {hk.mode ?? '—'}</Badge>
+              <Badge tone="hijau">denyut organ {hk.at ? new Date(hk.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB' : '—'}{umurMnt != null ? ` · ${umurMnt} mnt lalu` : ''} · siklus 5 mnt</Badge>
+              {wrap.hukumState?.at && <Badge tone="netral">tangga digenggam sejak {new Date(wrap.hukumState.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })} WIB</Badge>}
             </div>
             {/* tangga verdict */}
             <div className={`mt-2 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 ${warnaVg[vg.nama ?? 'TENANG'] ?? warnaVg.TENANG}`} title={vg.aturanNaik}>
@@ -8516,6 +8521,34 @@ function TabRadarRoso() {
               <span className="text-[10px] text-neutral-400">tangga {vg.rung ?? 0}/4 · target berikut: {vg.targetNama ?? '—'} (naik satu per satu, dilarang melompat)</span>
             </div>
             <p className="mt-1 text-[11px] text-neutral-300">pemicu hidup: {vg.pemicuHidup ? <b className="text-rose-300">YA — {vg.pemicuHidup.arah}: {vg.pemicuHidup.ket}</b> : <span className="text-neutral-500">TIDAK — candle terakhir tanpa sweep yang tertelan</span>}</p>
+            {/* PERJALANAN SIKLUS — mesin hidup terlihat bergerak, bukan foto diam */}
+            {riwayat.length > 0 && (
+              <div className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2">
+                <p className="text-[10px] font-bold text-neutral-300">PERJALANAN {riwayat.length} SIKLUS TERAKHIR — mesin hukum bergerak tiap 5 mnt (agenda · arah · fakeLong · fase · verdict)</p>
+                <table className="mt-1 w-full text-left text-[9.5px]">
+                  <thead><tr className="text-neutral-500"><th className="py-0.5 pr-2">pukul</th><th className="py-0.5 pr-2">agenda</th><th className="py-0.5 pr-2">skor arah</th><th className="py-0.5 pr-2">fakeLong</th><th className="py-0.5 pr-2">fase</th><th className="py-0.5">verdict</th></tr></thead>
+                  <tbody className="text-neutral-300">
+                    {riwayat.map((r, i) => {
+                      const lebih = riwayat[i + 1]; // baris setelahnya = siklus sebelum
+                      const dl = (a?: number | null, b?: number | null) => (a == null || b == null || a === b ? null : a - b);
+                      const chipD = (v: number | null) => v == null ? null : <span className={`ml-1 font-bold ${v > 0 ? 'text-emerald-400' : v < 0 ? 'text-rose-400' : 'text-neutral-500'}`}>{v > 0 ? '▲' : '▼'}{Math.abs(v)}</span>;
+                      const dAg = dl(r.agenda, lebih?.agenda), dSk = dl(r.skor, lebih?.skor), dFl = dl(r.fakeLong, lebih?.fakeLong);
+                      return (
+                        <tr key={r.at ?? i} className="border-t border-white/5">
+                          <td className="py-0.5 pr-2 font-mono text-neutral-400">{r.at ? new Date(r.at).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' }) : '?'}</td>
+                          <td className="py-0.5 pr-2 font-mono">{r.agenda ?? 'BUTA'}{chipD(dAg)}</td>
+                          <td className="py-0.5 pr-2 font-mono">{r.skor == null ? 'BUTA' : (r.skor >= 0 ? '+' : '') + r.skor}{chipD(dSk)}</td>
+                          <td className="py-0.5 pr-2 font-mono">{r.fakeLong ?? 'BUTA'}{chipD(dFl)}</td>
+                          <td className="py-0.5 pr-2 text-neutral-500">{r.fase ?? '—'}</td>
+                          <td className="py-0.5"><span className={`rounded border px-1 py-0 font-bold ${warnaVg[r.verdict ?? 'TENANG'] ?? warnaVg.TENANG}`}>{r.verdict ?? '—'}</span></td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+                <p className="mt-1 text-[9.5px] text-neutral-600">▲▼ = selisih vs siklus sebelumnya (BUKTI hukum.jsonl — mesin yang sama yang menulis doktrin di atas); verdict dilarang melompat tangga, jadi pergerakannya selalu satu anak tangga.</p>
+              </div>
+            )}
             {/* agenda + arah */}
             <div className="mt-3 grid gap-2 md:grid-cols-2">
               <div className="rounded-lg border border-white/10 p-2">
@@ -8647,10 +8680,24 @@ function TabRadarRoso() {
               <p className="mt-1 text-[9.5px] text-neutral-600">hukum sumber: satu sumber = rumor; dua sumber = sinyal — dibuat mekanis di atas, bukan rasa. Lembar isi harian (BAGIAN 7): db/aiot/radar-roso/lembar-harian.txt</p>
             </div>
             {hk.jujur && hk.jujur.length > 0 && <p className="mt-1 text-[10px] text-amber-200">kejujuran hukum: {hk.jujur.join(' · ')}</p>}
-            {alert ? (
-              <p className="mt-2 rounded-lg border border-rose-400/30 bg-rose-400/5 px-2 py-1.5 text-[10.5px] text-rose-200">alert terakhir (kirim saat verdict berubah): {String(alert.pesan ?? '')}</p>
-            ) : (
+            {(wrap.alertRiwayat ?? []).length > 0 && (
+              <div className="mt-2 rounded-lg border border-rose-400/30 bg-rose-400/5 p-2">
+                <p className="text-[10px] font-bold text-rose-200">RIWAYAT ALERT — kirim otomatis saat verdict berubah (BAGIAN 8)</p>
+                <ul className="mt-1 space-y-0.5 text-[10px] text-rose-200/90">
+                  {(wrap.alertRiwayat ?? []).slice().reverse().map((a, i) => (
+                    <li key={i}>▸ {String(a.at ?? '') ? new Date(String(a.at)).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' — ' : ''}{String(a.pesan ?? '')}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!alert && (wrap.alertRiwayat ?? []).length === 0 && (
               <p className="mt-2 text-[10px] text-neutral-500">belum ada alert — verdict belum pernah berubah sejak mesin hukum menyala.</p>
+            )}
+            {wrap.lembarHarian && (
+              <details className="mt-2 rounded-lg border border-white/10 bg-black/20 p-2">
+                <summary className="cursor-pointer text-[10px] font-bold text-neutral-300">lembar isi harian BAGIAN 7 — terisi otomatis tiap siklus (polosan, siap salin ke jurnal)</summary>
+                <pre className="mt-1.5 overflow-x-auto whitespace-pre font-mono text-[9.5px] leading-snug text-neutral-300">{wrap.lembarHarian}</pre>
+              </details>
             )}
           </Kartu>
         );
