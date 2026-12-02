@@ -1,18 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-02T07:22:41Z
-- **Pasar**: Harga 0.11037 (+0.00% 24j). Vonis BUY/NAIK kepastian 47. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $589.75 (-41.0% dari bibit $1000). Posisi LONG PnL $-2.32 ROE -0.39% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +69.6%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-02T07:22:56Z
-- **Pasar**: Harga 0.11012 (+0.00% 24j). Vonis BUY/NAIK kepastian 47. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $588.42 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.65 ROE -0.62% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +69.9%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-02T07:23:01Z
-- **Pasar**: Harga 0.11012 (+0.00% 24j). Vonis BUY/NAIK kepastian 47. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $588.42 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.65 ROE -0.62% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +69.9%).
-- **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-12-02T07:23:12Z
 - **Pasar**: Harga 0.11012 (+0.00% 24j). Vonis BUY/NAIK kepastian 47. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $588.42 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.65 ROE -0.62% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +69.9%).
@@ -300,4 +288,16 @@
 ### Penyelaman 2026-12-02T07:43:14Z
 - **Pasar**: Harga 0.11008 (+0.00% 24j). Vonis BUY/NAIK kepastian 46. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
 - **Kuasa**: Ekuitas hidup $588.20 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.87 ROE -0.65% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +70.0%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-02T07:43:30Z
+- **Pasar**: Harga 0.11008 (+0.00% 24j). Vonis BUY/NAIK kepastian 46. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $588.20 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.87 ROE -0.65% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +70.0%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-02T07:43:46Z
+- **Pasar**: Harga 0.11008 (+0.00% 24j). Vonis BUY/NAIK kepastian 46. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $588.20 (-41.2% dari bibit $1000). Posisi LONG PnL $-3.87 ROE -0.65% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +70.0%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-02T07:43:55Z
+- **Pasar**: Harga 0.11003 (+0.00% 24j). Vonis BUY/NAIK kepastian 45. OI 686210 (-1.77% 24j), funding 0.0050%, loncih long 49% vs whale top-share 49% (delta +0.23%). Monte Carlo pTarget 77% vs pStop 79% → biji IMPAS.
+- **Kuasa**: Ekuitas hidup $587.93 (-41.2% dari bibit $1000). Posisi LONG PnL $-4.14 ROE -0.70% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +70.1%).
 - **Putusan siklus ini**: SABAR-PELIHARA
