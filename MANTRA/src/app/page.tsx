@@ -24,6 +24,7 @@ import {
 } from '@/components/mantra/panels';
 import TabParabolik from '@/components/mantra/parabolik-tab';
 import TabWallstreet from '@/components/mantra/wallstreet-tab';
+import TabPegang from '@/components/mantra/pegang-tab';
 
 type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot: number; cara: string };
 type Payload = Record<string, unknown> & {
@@ -176,6 +177,7 @@ const TABS = [
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'parabolik', label: 'Peta Parabolik' },
   { id: 'wallstreet', label: 'Wallstreet' },
+  { id: 'pegang', label: 'Dompet Hold Token' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -689,6 +691,7 @@ export default function HalamanArena() {
 
               {tab === 'parabolik' && <TabParabolik />}
               {tab === 'wallstreet' && <TabWallstreet />}
+              {tab === 'pegang' && <TabPegang />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
