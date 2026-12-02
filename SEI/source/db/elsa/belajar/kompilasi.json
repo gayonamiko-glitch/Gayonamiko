@@ -1,16 +1,16 @@
 {
- "at": "2026-12-02T06:55:26.622Z",
+ "at": "2026-12-02T07:35:26.528Z",
  "versi": "belajar-v1",
  "pasar": {
-  "nSampel": 131,
-  "hargaAkhir": 0.03654,
-  "hargaMin": 0.03639,
+  "nSampel": 210,
+  "hargaAkhir": 0.03638,
+  "hargaMin": 0.03636,
   "hargaMax": 0.03669,
-  "pcnt24jAkhir": -0.00626,
+  "pcnt24jAkhir": -0.01543,
   "sebarJemaah": [
    {
     "label": "tenang |24j|≤2%",
-    "n": 131
+    "n": 210
    },
    {
     "label": "bergolak 2–4%",
@@ -61,14 +61,14 @@
   "organTerparah": null
  },
  "kaji": {
-  "nBaris": 131,
-  "nLoss": 17,
+  "nBaris": 210,
+  "nLoss": 22,
   "sebab": [
    {
     "label": "masalah eksekusi/biaya (harga naik tapi pnl turun)",
-    "n": 2
+    "n": 5
    }
   ]
  },
- "vonis": "dari 131 sampel pasar + 0 audit organ + 131 telaah: pasar tenang di jendela ini — tenang bukan izin tidur, ini waktu menambah sampel; tidak ada organ rewel di jendela ini"
+ "vonis": "dari 210 sampel pasar + 0 audit organ + 210 telaah: pasar tenang di jendela ini — tenang bukan izin tidur, ini waktu menambah sampel; tidak ada organ rewel di jendela ini"
 }
