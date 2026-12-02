@@ -79,6 +79,21 @@ nyalakan "wallstreet-kejutan.sh" "db/aiot/wallstreet/kejutan.pid" "db/aiot/walls
 # ============================================================
 nyalakan "automata-repair.sh" "db/aiot/automata/pid" "db/aiot/automata/.lock" "automata repair (penolak kematian berpola)"
 nyalakan "pemanas-rute.sh" "db/aiot/automata/pid-pemanas" "db/aiot/automata/.lock-pemanas" "pemanas rute (anti blank & anti sinyal lemah)"
+# organ radar-roso (perintah pemilik 2026-12-01): pengendus niat likuidasi —
+# FAKE LIQUIDATION AGENDA: "liquidasi yang terjadi sebenarnya terencana bukan
+# murni kerugian salah posisi" + dompet penunggu serok + simpanan sadar dulu
+nyalakan "radar-roso.sh" "db/aiot/radar-roso/pid" "db/aiot/radar-roso/.lock" "radar roso (pengendus niat likuidasi)"
+# organ radar-roso-likuidasi (fusi otak otonom + sesi 2026-12-01): pendengar
+# WebSocket Binance !forceOrder@arr — setiap likuidasi paksa AIOTUSDT per
+# ORDER tercatat realtime; REST Binance ban IP tapi WS justru dianjurkan
+nyalakan "radar-roso-likuidasi.sh" "db/aiot/radar-roso/pid-likuidasi" "db/aiot/radar-roso/.lock-likuidasi" "pendengar likuidasi langsung (WS Binance)"
+# organ radar-roso-dalang (perintah pemilik 2026-12-02): OTAK DALANG —
+# MEKANIK DALANG: target lepas dompet (diberapa mereka lepas!), target serok
+# (magnet likuidasi dari klaster OI), diskriminasi umpan vs untung-murni,
+# papan pemicu dibaca tiap siklus (bukan menunggu)
+nyalakan "radar-roso-dalang.sh" "db/aiot/radar-roso/pid-dalang" "db/aiot/radar-roso/.lock-dalang" "otak dalang (mekanik dalang radar roso)"
+# mesin hukum (doktrin pemilik 2026-12-02): hukum 36/37/39/41 + tangga verdict
+nyalakan "radar-roso-hukum.sh" "db/aiot/radar-roso/pid-hukum" "db/aiot/radar-roso/.lock-hukum" "mesin hukum radar roso (agenda/arah/dalang/siklus)"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0
@@ -99,6 +114,9 @@ cek "db/aiot/wallstreet/paus.pid" x x "paus-onchain-wallstreet"
 cek "db/aiot/wallstreet/kejutan.pid" x x "kejutan-operasi-wallstreet"
 cek "db/aiot/automata/pid" x x "automata-repair"
 cek "db/aiot/automata/pid-pemanas" x x "pemanas-rute"
+cek "db/aiot/radar-roso/pid" x x "radar-roso"
+cek "db/aiot/radar-roso/pid-likuidasi" x x "radar-roso-likuidasi"
+cek "db/aiot/radar-roso/pid-dalang" x x "radar-roso-dalang"
 
 API="000"
 N=0; while [ $N -lt 24 ]; do
