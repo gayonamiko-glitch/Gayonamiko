@@ -22,12 +22,24 @@ const SIKLUS_MS = 300_000;
 const SUKU = process.env.SUKU === '1';
 
 // singleton — organ yang hidup tidak digandakan (flock gaya siklus-mandiri)
-const fd = fs.openSync(F_LOCK, 'w');
+fs.mkdirSync(DIR, { recursive: true });
+// singleton: lockfile + cek pid hidup — organ yang hidup tidak digandakan,
+// lock usang (pid sudah mati) diambil alih
+if (fs.existsSync(F_LOCK)) {
+  try {
+    const pidLama = Number(fs.readFileSync(F_LOCK, 'utf8').trim());
+    if (pidLama && pidLama !== process.pid) {
+      process.kill(pidLama, 0);
+      console.log(`[radar-roso ${KOIN}] sudah hidup (pid ${pidLama}) — keluar tanpa menggandakan`);
+      process.exit(0);
+    }
+  } catch { /* pid mati — lock usang, ambil alih */ }
+  fs.rmSync(F_LOCK, { force: true });
+}
 try {
-  const { execSync } = await import('node:child_process');
-  execSync(`flock -n ${fd}`, { stdio: 'ignore' });
+  fs.writeFileSync(F_LOCK, String(process.pid), { flag: 'wx' });
 } catch {
-  console.log(`[radar-roso ${KOIN}] sudah hidup — keluar tanpa menggandakan`);
+  console.log(`[radar-roso ${KOIN}] kunci diambil proses lain — keluar`);
   process.exit(0);
 }
 
@@ -68,11 +80,11 @@ async function stripPasar(catatan) {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${S.gateFutures}&interval=5m&limit=2`);
     if (!j.length) throw new Error('kosong');
     const r = j[j.length - 1];
+    lsrTaker5m = Number(r.lsr_taker); lsrAkun5m = Number(r.lsr_account);
     return `OI ${angka(Number(r.open_interest))} koin / ${fmtUsd(Number(r.open_interest_usd))} · lsr_taker ${angka(r.lsr_taker, 2)} · lsr_akun ${angka(r.lsr_account, 3)} · top L/S ${angka(r.top_long_size)} / ${angka(r.top_short_size)} · liq L/S ${fmtUsd(Number(r.long_liq_usd_new || 0))}/${fmtUsd(Number(r.short_liq_usd_new || 0))} — ditarik ${at}`;
   });
 
   // ---- 3) Gate contract_stats 1h (riwayat panjang → delta OI 12j)
-  let deltaOI12j = null, oiKini = null, oiUsdKini = null, topLong = null, topShort = null;
   const gStats1h = await ukur('3. Gate contract_stats 1h (riwayat panjang)', async () => {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${S.gateFutures}&interval=1h&limit=14`);
     if (!j.length) throw new Error('kosong');
@@ -85,7 +97,6 @@ async function stripPasar(catatan) {
   });
 
   // ---- 4) Gate funding history (100 titik)
-  let fundingKini = null, fundingMean = null, fundingRiwayat = '';
   const gFunding = await ukur('4. Gate funding history (100 titik)', async () => {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=${S.gateFutures}&limit=100`);
     if (!j.length) throw new Error('kosong');
@@ -97,7 +108,6 @@ async function stripPasar(catatan) {
   });
 
   // ---- 5) Gate spot order book (dinding, imbalance)
-  let bidImbalance = null;
   const gOb = await ukur('5. Gate spot order book (dinding, imbalance)', async () => {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/spot/order_book?currency_pair=${S.gateSpot}&limit=20`);
     const bid = (j.bids ?? []).reduce((s, [_, v]) => s + Number(_) * Number(v), 0);
@@ -108,7 +118,6 @@ async function stripPasar(catatan) {
   });
 
   // ---- 6) Gate spot ticker (harga acuan)
-  let hargaSpot = null, chg24j = null;
   const gTicker = await ukur('6. Gate spot ticker (harga acuan)', async () => {
     const { j, at } = await ambilJson(`https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${S.gateSpot}`);
     if (!j.length) throw new Error('kosong');
@@ -118,7 +127,6 @@ async function stripPasar(catatan) {
   });
 
   // ---- 7) BingX perp OI + premium lintas venue
-  let markFutures = null, premiumBingxPct = null;
   const gBingx = await ukur('7. BingX perp OI (premium lintas venue)', async () => {
     const a = await ambilJson(`https://open-api.bingx.com/openApi/swap/v2/quote/premiumIndex?symbol=${S.bingx}`);
     const b = await ambilJson(`https://open-api.bingx.com/openApi/swap/v2/quote/openInterest?symbol=${S.bingx}`);
