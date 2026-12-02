@@ -1,8 +1,15 @@
 {
+<<<<<<< HEAD
  "at": "2026-12-02T04:18:38.600Z",
  "nCandle": 10107,
  "jamAwal": "2025-10-07",
  "jamAkhir": "2026-12-02T03:00:00",
+=======
+ "at": "2026-12-02T05:36:26.951Z",
+ "nCandle": 10108,
+ "jamAwal": "2025-10-07",
+ "jamAkhir": "2026-12-02T04:00:00",
+>>>>>>> origin/main
  "nKejadian": 264,
  "medianGainPct": 7.77,
  "p90GainPct": 21.16,

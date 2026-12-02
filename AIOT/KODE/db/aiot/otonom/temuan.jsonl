@@ -46,3 +46,7 @@
 {"at":"2026-12-02T02:16:16+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-2603 — penjaga jiwa dipanggil"}
 {"at":"2026-12-02T02:16:17+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2603 (surat aman, tidak dihapus)"}
 {"at":"2026-12-02T02:50:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2636 (surat aman, tidak dihapus)"}
+<<<<<<< HEAD
+=======
+{"at":"2026-12-02T06:00:06+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2819 (surat aman, tidak dihapus)"}
+>>>>>>> origin/main
