@@ -562,10 +562,6 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // ujian mundur/riwayat tetap murni candle — anti bocor). Naluri sudah
   // dihitung DI ATAS dan kepastiannya dipotong di situ (naluri melarang).
   const auditKonf = sumberVoto && sumberVoto.length ? auditKonfirmasi(arah, entry) : null;
-  // V305 — naluri pramonya + audit umur konfirmasi (hanya panggilan HIDUP
-  // yang diadili; ujian mundur/riwayat tetap murni candle — anti bocor)
-  const naluri = naluriPramonya(f, kl, kv, konsensus, kepastian);
-  const auditKonf = sumberVoto && sumberVoto.length ? auditKonfirmasi(arah, entry) : null;
   const searah = bukti
     .filter((b) => (arah === 'NAIK' ? b.vote === 'NAIK' : b.vote === 'TURUN'))
     .sort((a, b) => b.kekuatan * b.bobot - a.kekuatan * a.bobot)

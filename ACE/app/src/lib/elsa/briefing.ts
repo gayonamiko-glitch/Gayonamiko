@@ -23,7 +23,7 @@ import { catatOtonomi } from './otonomi';
 const DIR_BRF = '/home/z/my-project/db/elsa/briefing';
 const FILE_TERKINI = `${DIR_BRF}/terkini.json`;
 const FILE_RIWAYAT = `${DIR_BRF}/riwayat.json`;
-const JEDA_MS = 12 * 60_000; // V320 anti-jeda: 20→12 mnt
+const JEDA_MS = 20 * 60_000;
 const CAP_RIWAYAT = 60;
 
 export type BriefingBaris = { bagian: string; teks: string };
