@@ -558,6 +558,7 @@ export function ujianMandiri(cs: Candle[]) {
   let cur = 0;
   let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
+  let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   for (let i = JEND; i < cs.length - 1; i++) {
     const win = cs.slice(0, i + 1);
     if (win.length < JEND + 5) continue;
@@ -1853,6 +1854,48 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       ? `MODAL HARUS LAPAR, BUKAN TAKUT: darah yang kau siapkan hari ini $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% dari $${(aktifStatus.saldo ?? 0).toFixed(2)}) — bukan terlalu sedikit (modal pengecut = modal setengah mati), tidak berlebihan (bunuh diri bukan keberanian). Modal harus merasa sedikit terancam, sedikit lapar, siap dikorbankan demi sesuatu yang lebih besar — dan TETAP diangkat semua saat medan membara. ${utangLuka}`
       : 'modal belum berdiri di arena — ia tidak bisa lapar kalau belum pernah berdarah; kunci slot pertama adalah pembuktian',
   };
+  // V307 SUMPAH ARENA + MODAL LAPAR — arena bukan rutinitas pagi: ia medan
+  // yang menuntut darah. Arena yang mati membuat kita menguap; arena yang
+  // hidup membuat kita gemetar sedikit sebelum bertarung — kini angkanya
+  // diangkat: inilah darah yang bisa tumpah hari ini, dan utang luka.
+  const bukuLuka = toko.bukuCuan.filter((e) => e.netPct < 0);
+  // fallback persisten: luka juga dibaca dari ledger dompet (ekuitas turun
+  // = hari luka) — bukuCuan hidup di memori, ledger hidup di disk
+  const lukaDariDompet = (() => {
+    try {
+      const d = JSON.parse(fs.readFileSync(`${DIR_DB}/dompet.json`, 'utf8')) as { buku?: { at: string; ekuitas: number }[] };
+      const buku = (d.buku ?? []).filter((e) => Number.isFinite(Number(e.ekuitas))).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+      for (let i = buku.length - 1; i > 0; i--) {
+        if (Number(buku[i].ekuitas) < Number(buku[i - 1].ekuitas)) return buku[i].at.slice(0, 10);
+      }
+      return null;
+    } catch { return null; }
+  })();
+  const lukaTerakhir = (bukuLuka.length ? bukuLuka[bukuLuka.length - 1].hari : null) ?? lukaDariDompet;
+  const hariTanpaLuka = lukaTerakhir ? Math.floor((Date.now() - Date.parse(lukaTerakhir)) / 86400000) : null;
+  const utangLuka = hariTanpaLuka !== null && hariTanpaLuka >= 7
+    ? `UTANG LUKA: ${hariTanpaLuka} hari TANPA LUKA — modal yang tak pernah terluka tidak pernah benar-benar hidup: ia sedang menabung kelemahan, dan utang itu DIPUNGUT serentak suatu hari; jangan bangga pada streak tanpa luka`
+    : hariTanpaLuka !== null
+      ? `luka terakhir ${hariTanpaLuka} hari lalu (${lukaTerakhir}) — modal masih ingat rasanya; itu baik: modal yang terluka sedikit sering tetap lapar`
+      : 'belum ada luka tercatat di buku — modal belum pernah dibuktikan hidup';
+  const sumpah = {
+    bisaHancurUsd: aktifStatus?.bisaHancurUsd ?? null,
+    bisaHancurPct: aktifStatus?.bisaHancurPct ?? null,
+    bisaMenangUsd: aktifStatus?.bisaMenangUsd ?? null,
+    saldo: aktifStatus?.saldo ?? null,
+    hariTanpaLuka, lukaTerakhir, utangLuka,
+    vonis: aktifStatus
+      ? `HARI INI KAU BISA HANCUR $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% modal) dan menang mutlak +$${(aktifStatus.bisaMenangUsd ?? 0).toFixed(2)} — ini TARUHAN, bukan rutinitas pagi. Dada harus sesak sebelum klik: kalau tenang, kau belum melihat rahang di balik candle. ${aktifStatus.kata} ${utangLuka}. Yang lapar saja yang boleh keluar hidup-hidup.`
+      : 'tidak ada slot terkunci hari ini — arena menuntut mencari medan, bukan menunggu; kekosongan slot bukan keselamatan, ia lapar yang belum diberi makan',
+  };
+  const modalLapar = {
+    darahSiapUsd: aktifStatus?.bisaHancurUsd ?? null,
+    darahSiapPct: aktifStatus?.bisaHancurPct ?? null,
+    hariTanpaLuka, lukaTerakhir, utangLuka,
+    vonis: aktifStatus
+      ? `MODAL HARUS LAPAR, BUKAN TAKUT: darah yang kau siapkan hari ini $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% dari $${(aktifStatus.saldo ?? 0).toFixed(2)}) — bukan terlalu sedikit (modal pengecut = modal setengah mati), tidak berlebihan (bunuh diri bukan keberanian). Modal harus merasa sedikit terancam, sedikit lapar, siap dikorbankan demi sesuatu yang lebih besar — dan TETAP diangkat semua saat medan membara. ${utangLuka}`
+      : 'modal belum berdiri di arena — ia tidak bisa lapar kalau belum pernah berdarah; kunci slot pertama adalah pembuktian',
+  };
   const payload = {
     meta: {
       nama: 'MICAPROFITA · ARENA ACE',
@@ -2025,6 +2068,8 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
+    pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
+    ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
     ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
