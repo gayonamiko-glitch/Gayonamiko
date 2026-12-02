@@ -43,6 +43,9 @@ const ORGAN = [
   // otak dalang (perintah pemilik 2026-12-02): MEKANIK DALANG — target lepas
   // dompet, target serok (magnet likuidasi), diskriminasi umpan/untung, papan pemicu
   { nama: 'radar-roso-dalang', skrip: 'scripts/radar-roso-dalang.sh', pidFile: 'db/aiot/radar-roso/pid-dalang', siklusDetik: 300, output: 'db/aiot/radar-roso/dalang.json', toleransiDataDetik: 2400 },
+  // mesin hukum (doktrin pemilik 2026-12-02): hukum 36 AGENDA · 37 ARAH ·
+  // 39 DALANG · 41 SIKLUS + detektor sweep + tangga verdict + alert
+  { nama: 'radar-roso-hukum', skrip: 'scripts/radar-roso-hukum.sh', pidFile: 'db/aiot/radar-roso/pid-hukum', siklusDetik: 300, output: 'db/aiot/radar-roso/doktrin.json', toleransiDataDetik: 2400 },
 ];
 
 function pidHidup(pidFile) {

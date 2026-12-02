@@ -92,6 +92,8 @@ nyalakan "radar-roso-likuidasi.sh" "db/aiot/radar-roso/pid-likuidasi" "db/aiot/r
 # (magnet likuidasi dari klaster OI), diskriminasi umpan vs untung-murni,
 # papan pemicu dibaca tiap siklus (bukan menunggu)
 nyalakan "radar-roso-dalang.sh" "db/aiot/radar-roso/pid-dalang" "db/aiot/radar-roso/.lock-dalang" "otak dalang (mekanik dalang radar roso)"
+# mesin hukum (doktrin pemilik 2026-12-02): hukum 36/37/39/41 + tangga verdict
+nyalakan "radar-roso-hukum.sh" "db/aiot/radar-roso/pid-hukum" "db/aiot/radar-roso/.lock-hukum" "mesin hukum radar roso (agenda/arah/dalang/siklus)"
 
 # ---- 3. Verifikasi jujur ----
 HIDUP=0; TOTAL=0

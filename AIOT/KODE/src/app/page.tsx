@@ -8029,6 +8029,17 @@ function TabWallstreet() {
 // Sinyal lemah: data sisa dilukis dulu dari localStorage —
 // layar tidak pernah kosong (wasiat abadi pasal 5).
 // ============================================================
+type HkDoktrin = {
+  at?: string; mark?: number; zz?: number; mode?: string; curiga?: string;
+  agenda?: { agenda?: number | null; bagian?: Record<string, { nilai?: number | null; bobot?: number; label?: string }> };
+  arah?: { dorong?: number | null; seret?: number | null; skor?: number | null; arah?: string; keyakinan?: string; zona?: { dari?: number; ke?: number; arah?: string } | null; komponen?: Record<string, { nilai?: number | null; ket?: string; label?: string }> };
+  dalang39?: { golongan?: { BAIT?: number; PROFIT?: number; dominan?: string; keputusan?: string }; senjata?: Record<string, { status?: string; pemicu?: { dari?: number; ke?: number } }>; targetLepasTop?: Array<{ alamat?: string; targetLepas?: number | null; jarakPct?: number | null; label?: string }> };
+  siklus41?: { fakeLong?: number | null; fase?: string; dasarFase?: string; tanggaHidup?: Record<string, boolean>; eta?: string; ddPuncak?: number | null; puncak?: number | null };
+  verdict?: { rung?: number; nama?: string; targetRung?: number; targetNama?: string; aturanNaik?: string; pemicuHidup?: { arah?: string; ket?: string } | null };
+  sumberTerlacak?: Record<string, string>;
+  jujur?: string[];
+};
+
 function TabRadarRoso() {
   const [d, setD] = useState<RadarPayload | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -8457,6 +8468,87 @@ function TabRadarRoso() {
               <p className="mt-1.5 text-[10px] text-neutral-500">FAKTA dalang: {dl.jujur.fakta.join(' · ')} · PERKIRAAN diungkap: {dl.jujur.perkiraan.join(' · ')}</p>
             </Kartu>
           </>
+        );
+      })()}
+
+      {/* ===== MESIN HUKUM — DOKTRIN 36/37/39/41 (pemilik 2026-12-02) ===== */}
+      {(() => {
+        const wrap = d as unknown as { hukum?: HkDoktrin; alertTerakhir?: Record<string, unknown> | null };
+        const hk = wrap.hukum;
+        const alert = wrap.alertTerakhir;
+        if (!hk) {
+          return (
+            <Kartu>
+              <JudulKecil warna="text-amber-300">mesin hukum (hukum 36/37/39/41) belum berdenyut</JudulKecil>
+              <p className="mt-1 text-[12px] text-neutral-400">organ radar-roso-hukum berdetak tiap 5 menit — doktrin tampil setelah denyut pertama. BUTA yang jujur, bukan angka karangan.</p>
+            </Kartu>
+          );
+        }
+        const n = (v: number | null | undefined, dec = 0) => (v == null ? 'BUTA' : v.toFixed(dec));
+        const ag = hk.agenda ?? {};
+        const ar = hk.arah ?? {};
+        const d39 = hk.dalang39 ?? {};
+        const s41 = hk.siklus41 ?? {};
+        const vg = hk.verdict ?? {};
+        const sumber = hk.sumberTerlacak ?? {};
+        const warnaVg: Record<string, string> = { TENANG: 'text-neutral-300 border-white/20', BISIK: 'text-amber-300 border-amber-400/40', MERENCANAKAN: 'text-violet-300 border-violet-400/40', BAHAN_BAKAR_SIAP: 'text-rose-300 border-rose-500/50', SEROK: 'text-rose-400 border-rose-500/70' };
+        return (
+          <Kartu className="border-amber-400/30">
+            <div className="flex flex-wrap items-center gap-2">
+              <JudulKecil warna="text-amber-300">mesin hukum radar roso — hukum 36 agenda · 37 arah · 39 dalang · 41 siklus</JudulKecil>
+              <Badge tone="netral">zz sweep {n(hk.zz, 2)}%</Badge>
+              <Badge tone="netral">mode {hk.mode ?? '—'}</Badge>
+            </div>
+            {/* tangga verdict */}
+            <div className={`mt-2 inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 ${warnaVg[vg.nama ?? 'TENANG'] ?? warnaVg.TENANG}`} title={vg.aturanNaik}>
+              <span className="text-[15px] font-black">VERDICT: {vg.nama ?? '—'}</span>
+              <span className="text-[10px] text-neutral-400">tangga {vg.rung ?? 0}/4 · target berikut: {vg.targetNama ?? '—'} (naik satu per satu, dilarang melompat)</span>
+            </div>
+            <p className="mt-1 text-[11px] text-neutral-300">pemicu hidup: {vg.pemicuHidup ? <b className="text-rose-300">YA — {vg.pemicuHidup.arah}: {vg.pemicuHidup.ket}</b> : <span className="text-neutral-500">TIDAK — candle terakhir tanpa sweep yang tertelan</span>}</p>
+            {/* agenda + arah */}
+            <div className="mt-3 grid gap-2 md:grid-cols-2">
+              <div className="rounded-lg border border-white/10 p-2">
+                <p className="text-[10px] font-bold text-neutral-400">HUKUM 36 — AGENDA = 0.25·BBT + 0.25·TTM + 0.20·SPW + 0.15·EXS + 0.10·FRV + 0.05·SRC</p>
+                <p className="mt-1 font-mono text-[18px] font-black text-amber-300">{ag.agenda == null ? 'BUTA' : `${ag.agenda}/100`}</p>
+                <p className="mt-1 text-[10px] leading-snug text-neutral-500">
+                  {Object.entries(ag.bagian ?? {}).map(([k2, v2]) => `${k2} ${v2?.nilai == null ? 'BUTA' : v2.nilai}`).join(' · ')}
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/10 p-2">
+                <p className="text-[10px] font-bold text-neutral-400">HUKUM 37 — ARAH: DORONG−SERET (tidak pernah menolak menjawab)</p>
+                <p className="mt-1 font-mono text-[18px] font-black text-neutral-100">{n(ar.skor)} <span className="text-[11px] font-bold text-neutral-400">({ar.arah ?? '—'})</span></p>
+                <p className="mt-1 text-[10px] text-neutral-500">DORONG {n(ar.dorong)} (fuelAhead {n(ar.komponen?.fuelAhead?.nilai)} · holdWall {n(ar.komponen?.holdWall?.nilai)} · absorpsi {n(ar.komponen?.absorpsi?.nilai)} · bait {n(ar.komponen?.bait?.nilai)}) · SERET {n(ar.seret)} (fuelBelow {n(ar.komponen?.fuelBelow?.nilai)} · panenAktif {n(ar.komponen?.panenAktif?.nilai)} · trappedLong {n(ar.komponen?.trappedLong?.nilai)} · tekananJual {n(ar.komponen?.tekananJual?.nilai)})</p>
+                <p className="mt-0.5 text-[10px] text-neutral-400">keyakinan: <b>{ar.keyakinan ?? '—'}</b> · zona serok: {ar.zona?.ke != null ? `${n(ar.zona.dari, 5)} → ${n(ar.zona.ke, 5)} (${ar.zona.arah})` : 'BUTA'}</p>
+              </div>
+            </div>
+            {/* dalang 39 + siklus 41 */}
+            <div className="mt-2 grid gap-2 md:grid-cols-2">
+              <div className="rounded-lg border border-white/10 p-2">
+                <p className="text-[10px] font-bold text-neutral-400">HUKUM 39 — KITA YANG ATUR (golongan & senjata)</p>
+                <p className="mt-1 text-[11px] text-neutral-200">golongan: <b className="text-amber-300">{d39.golongan?.dominan ?? '—'}</b> (BAIT {n(d39.golongan?.BAIT)} / PROFIT {n(d39.golongan?.PROFIT)})</p>
+                <p className="text-[10px] text-neutral-500">{d39.golongan?.keputusan}</p>
+                {Object.entries(d39.senjata ?? {}).map(([k2, v2]) => (
+                  <p key={k2} className="mt-1 text-[10.5px] text-neutral-300">
+                    <b className={v2?.status === 'TERBAKAR' ? 'text-rose-300' : v2?.status === 'SIAP_TEMBAK' ? 'text-amber-300' : 'text-neutral-400'}>{k2}: {v2?.status}</b> — pemicu {n(v2?.pemicu?.dari, 5)} → {n(v2?.pemicu?.ke, 5)}
+                  </p>
+                ))}
+              </div>
+              <div className="rounded-lg border border-white/10 p-2">
+                <p className="text-[10px] font-bold text-neutral-400">HUKUM 41 — SIKLUS PASCA NAIK (FAKE LIQUIDATION LONG)</p>
+                <p className="mt-1 font-mono text-[15px] font-black text-violet-300">FAKE_LONG {n(s41.fakeLong)}/100 — {s41.fase ?? '—'}</p>
+                <p className="text-[10px] text-neutral-500">tangga: pompa [{s41.tanggaHidup?.pompa ? 'hidup' : 'mati'}] · puncak [{s41.tanggaHidup?.puncak ? 'hidup' : 'mati'}] · turunkan [{s41.tanggaHidup?.turunkan ? 'hidup' : 'mati'}] · serok [{s41.tanggaHidup?.serok ? 'hidup' : 'mati'}] {s41.dasarFase === 'FALLBACK-SISI-TERKUAT' ? '· (fallback sisi terkuat)' : ''}</p>
+                <p className="mt-0.5 text-[10px] text-neutral-400">{s41.eta}</p>
+              </div>
+            </div>
+            {/* sumber terlacak + alert */}
+            <p className="mt-2 text-[10px] leading-snug text-neutral-500">sumber terlacak: {Object.entries(sumber).map(([k2, v2]) => `${k2}=${v2}`).join(' · ')} — hukum sumber: satu sumber = rumor; dua sumber = sinyal. Lembar isi harian (BAGIAN 7): db/aiot/radar-roso/lembar-harian.txt</p>
+            {hk.jujur && hk.jujur.length > 0 && <p className="mt-1 text-[10px] text-amber-200">kejujuran hukum: {hk.jujur.join(' · ')}</p>}
+            {alert ? (
+              <p className="mt-2 rounded-lg border border-rose-400/30 bg-rose-400/5 px-2 py-1.5 text-[10.5px] text-rose-200">alert terakhir (kirim saat verdict berubah): {String(alert.pesan ?? '')}</p>
+            ) : (
+              <p className="mt-2 text-[10px] text-neutral-500">belum ada alert — verdict belum pernah berubah sejak mesin hukum menyala.</p>
+            )}
+          </Kartu>
         );
       })()}
 

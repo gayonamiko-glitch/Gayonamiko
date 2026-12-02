@@ -43,6 +43,7 @@ PM_PIDF="$ROOT/db/aiot/automata/pid-pemanas"
 RR_PIDF="$ROOT/db/aiot/radar-roso/pid"
 LI_PIDF="$ROOT/db/aiot/radar-roso/pid-likuidasi"
 DL_PIDF="$ROOT/db/aiot/radar-roso/pid-dalang"
+HK_PIDF="$ROOT/db/aiot/radar-roso/pid-hukum"
 # Amanat pemilik 2026-11-29: SISTEM YANG MEMBANGKANG TERHADAP KEMATIAN
 # - sandbox dimatikan -> hidupkan lagi (terjadi nyata 00:00 pasca recycle: pulih 5 dtk)
 # - OOM killer menyerang -> bangkit lagi sebelum tubuh dingin + amaran dini memori
@@ -433,6 +434,28 @@ dl_nyalakan() {
   jlog "DL-GAGAL" "otak dalang tak mau menyala — dicoba lagi siklus depan"
   return 1
 }
+hk_alive() {
+  [ -f "$HK_PIDF" ] || return 1
+  local p; p="$(cat "$HK_PIDF" 2>/dev/null)"
+  [ -n "$p" ] && kill -0 "$p" 2>/dev/null || return 1
+  # mesin hukum beku >25 menit walau pid hidup = zombie (siklus normal 5 mnt)
+  if [ -f "$ROOT/db/aiot/radar-roso/doktrin.json" ]; then
+    zombie_bunuh "$HK_PIDF" "$ROOT/db/aiot/radar-roso/.lock-hukum" 1500 "$ROOT/db/aiot/radar-roso/doktrin.json" && return 0
+    return 1
+  fi
+  return 0
+}
+hk_nyalakan() {
+  # MESIN HUKUM (doktrin pemilik 2026-12-02): hukum 36 AGENDA · 37 ARAH ·
+  # 39 DALANG · 41 SIKLUS + detektor sweep + tangga verdict + alert
+  jlog "HK" "mesin hukum mati — menyalakan ulang secara independen"
+  rm -f "$ROOT/db/aiot/radar-roso/.lock-hukum" 2>/dev/null
+  ( cd "$ROOT" && nohup bash scripts/radar-roso-hukum.sh >/dev/null 2>&1 & )
+  sleep 2
+  hk_alive && { jlog "HK-PULIH" "mesin hukum hidup kembali"; return 0; }
+  jlog "HK-GAGAL" "mesin hukum tak mau menyala — dicoba lagi siklus depan"
+  return 1
+}
 api_alive() { curl -fsS --max-time 8 "http://localhost:3000/api/aiot" >/dev/null 2>&1; }
 prev_alive() { curl -fsS -o /dev/null --max-time 10 "$PREV_URL" 2>/dev/null; }
 mem_tersedia() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo 2>/dev/null || echo 9999; }
@@ -525,6 +548,7 @@ while true; do
     rr_alive || rr_nyalakan       # radar roso: pengendus niat likuidasi wajib hidup — perintah pemilik 2026-12-01
     li_alive || li_nyalakan       # pendengar likuidasi WS (per-order realtime) wajib hidup — fusi 2026-12-01
     dl_alive || dl_nyalakan       # otak dalang: MEKANIK DALANG wajib hidup — perintah pemilik 2026-12-02
+    hk_alive || hk_nyalakan       # mesin hukum: hukum 36/37/39/41 + tangga verdict wajib hidup — doktrin pemilik 2026-12-02
     ar_alive || ar_nyalakan       # automata repair: penolak kematian berpola wajib hidup — ujian pemilik 2026-12-01
     pm_alive || pm_nyalakan       # pemanas rute: anti blank + anti sinyal lemah wajib hidup — ujian pemilik 2026-12-01
   else
