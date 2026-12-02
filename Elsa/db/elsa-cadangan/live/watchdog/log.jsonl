@@ -6050,3 +6050,9 @@
 {"at":"2026-12-02T03:41:22.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":768}}
 {"at":"2026-12-02T03:42:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-02T03:43:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-02T03:44:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-02T03:45:26.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-02T03:46:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-02T03:46:28.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":768}}
+{"at":"2026-12-02T03:47:29.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-02T03:48:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
