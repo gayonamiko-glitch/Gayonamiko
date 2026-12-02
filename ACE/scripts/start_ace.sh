@@ -48,10 +48,6 @@ fi
 PID=$!
 echo "[$(date '+%F %T')] server PID $PID" >> "$LOG"
 
-# V320 — LAPISAN-2: penjaga 60 dtk in-sandbox (re-armed tiap start; flock anti-duplikat)
-nohup bash /home/z/my-project/.zscripts/guard_loop.sh >/dev/null 2>&1 &
-echo "[$(date '+%F %T')] guard-60dtk ter-armed (PID $!)" >> "$LOG"
-
 # tunggu hidup — build mandiri buta sampai 420 dtk
 for i in $(seq 1 210); do
   if curl -s --max-time 3 "http://localhost:$PORT/api" >/dev/null 2>&1; then
