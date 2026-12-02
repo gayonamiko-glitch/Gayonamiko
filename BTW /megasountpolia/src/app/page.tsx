@@ -59,7 +59,7 @@ type Payload = Record<string, unknown> & {
   bukuCuan?: { hari: number; entri: { hari: string; arah: string; hasil: string; via: string; netPct: number; r: number; rezim: string; keyakinan: number; zaman?: number }[]; berlangsung: { hari: string; arah: string; entry: number; target: number; stop: number; ambisius: number; hash: string; zaman?: number; waktuKunci?: string } | null; metrik: { netKumulatif: number; winRate: number | null; ekspektansi: number | null; maxDD: number; menang: number; kalah: number; kedaluwarsa: number; batal: number }; kejujuran: string; rezimRugi: Record<string, { rugi: number; total: number; eks: number }> };
   ledger?: { jumlah: number; verifikasi: { ok: boolean; jumlah: number }; terakhir: { hash: string; kunci: { nomor: number; simbol: string; arah: string; kepastian: number; waktu: string; prev: string } }[] };
   events?: { day: string; kind: string; text: string; at: string }[];
-  ingatan?: { baris: { at: string; level: string; kind: string; text: string }[]; total: number; jenazah?: { at: string; kind: string; text: string; sebab: string }[]; jenazahTotal?: number; otot?: number; duelHari?: string };
+  ingatan?: { baris: { at: string; level: string; kind: string; text: string }[]; total: number; jenazah?: { at: string; kind: string; text: string; sebab: string }[]; jenazahTotal?: number; otot?: number; duelHari?: string; pengadilan?: { at: string; umurHari: number; verdict: string; putusan: string }[] };
   penjara?: { hitam: Record<string, number>; jenazah: string[] };
   genome?: { generation: number; v2: string[]; logs: { at: string; text: string }[] };
   sellOn?: boolean;
@@ -1702,6 +1702,16 @@ export default function HalamanArena() {
                       {(data.ingatan?.jenazah ?? []).map((j, i) => (
                         <div key={i} className="mt-1 text-[11px] text-neutral-400">☠ [{j.at.slice(0, 10)} · {j.kind}] {j.text.slice(0, 90)}… — {j.sebab}</div>
                       ))}
+                      {(data.ingatan?.pengadilan?.length ?? 0) > 0 && (
+                        <div className="mt-2 space-y-1">
+                          <div className="text-[11px] uppercase tracking-widest text-neutral-500">pengadilan ingatan — umur vs medan kini, tidak ada yang dilindungi umurnya</div>
+                          {data.ingatan!.pengadilan!.map((m, i) => (
+                            <div key={i} className={`rounded-md border px-2 py-1 text-[11px] ${m.verdict === 'WARNA-TUA' ? 'border-amber-500/40 bg-amber-500/5 text-amber-200' : 'border-white/10 bg-black/30 text-neutral-400'}`}>
+                              <b className={m.verdict === 'WARNA-TUA' ? 'text-amber-300' : 'text-emerald-300'}>{m.verdict}</b> — {m.putusan}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </Kartu>
                     {data.ingatan.baris.length === 0 && <p className="text-sm text-neutral-400">Belum ada keteledoran tercatat. Stop pertama akan ditulis di sini — pelajaran, bukan luka.</p>}
                     <ul className="space-y-1.5 text-[12px]">
@@ -3259,6 +3269,21 @@ function TabUpgrade({ d }: { d: Payload }) {
   const upCek = d.otonomi?.ringkas.upgradeCekTerakhir ?? null;
   return (
     <div className="space-y-4">
+      {up?.hukumUpgrade && (
+        <Kartu className="border-red-500/40 bg-red-500/5">
+          <JudulKecil warna="text-red-300">hukum merobek — upgrade yang tidak merobek adalah upgrade yang berbohong</JudulKecil>
+          <div className="text-[12px] leading-relaxed text-red-200">{up.hukumUpgrade}</div>
+          {(up.pembantaian?.length ?? 0) > 0 && (
+            <div className="mt-2 space-y-1">
+              <div className="text-[11px] uppercase tracking-widest text-neutral-500">pembantaian — versi lama yang dipaksa mati oleh bukti medan</div>
+              {up.pembantaian!.map((b, i) => (
+                <div key={i} className="rounded-md border border-rose-500/30 bg-rose-500/5 px-2 py-1 text-[11px] text-rose-200">☠ {b.dihukum} — {b.bukti} · VONIS: {b.vonis}</div>
+              ))}
+            </div>
+          )}
+          {(up.pembantaian?.length ?? 0) === 0 && <div className="mt-2 text-[11px] text-neutral-400">belum ada versi yang dihukum siklus ini — pembantaian hanya sah dari luka nyata (vonis rugi / konflik bukti), bukan diarang-arang agar terlihat ganas; daftar ini mengisi sendiri begitu bukti medan menghukum.</div>}
+        </Kartu>
+      )}
       <Kartu>
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <JudulKecil warna="text-violet-300">rantai domino hidup — ujian menempa → neuron → keputusan hidup → hasil mengadili kembali</JudulKecil>
@@ -3448,7 +3473,12 @@ function TabUpgrade({ d }: { d: Payload }) {
 function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianBtwData; onUlang: () => void; berjalan: boolean; otonomi: OtonomiData | null; denyut: DenyutData | null }) {
   const [hanyaGagal, setHanyaGagal] = useState(false);
   const [buka, setBuka] = useState<number[]>([]); // ruh soal yang dibuka (soul per-soal)
+  const [sesiTerakhir, setSesiTerakhir] = useState<SesiUjian | null>(null);
   const autoRef = useRef(false); // hukum pemilik: TANPA MENUNGGU — kalau belum tuntas, langsung diujikan sendiri
+  useEffect(() => {
+    // sesi terakhir (amigdala + metamorfosis + bekas luka + darah) dari endpoint kumplit
+    fetch('/api/elsa/ujian-mandiri').then((r) => r.json()).then((j: { sesiUjianElsa?: SesiUjian[] }) => setSesiTerakhir(j.sesiUjianElsa?.[0] ?? null)).catch(() => { /* denyut berikutnya mencoba lagi */ });
+  }, []);
   const total = u.hasil.length; // daftar TUMBUH — 100 dasar → 101 → 102 → … tiap candle tutup
   const toggleBuka = (id: number) => setBuka((b) => (b.includes(id) ? b.filter((x) => x !== id) : [...b, id]));
   const statusTone = u.status === 'LULUS_SEMPURNA' ? 'hijau' : u.status === 'MASIH_DITEMPA' ? 'amber' : 'netral';
@@ -3479,6 +3509,17 @@ function TabUjianElsa({ u, onUlang, berjalan, otonomi, denyut }: { u: UjianBtwDa
   }, [u.status, berjalan]);
   return (
     <div className="space-y-4">
+      {sesiTerakhir && (
+        <Kartu className="border-red-600/50 bg-red-600/5">
+          <JudulKecil warna="text-red-300">amigdala ujian 100 — darah, bukan centang hijau (sesi #{sesiTerakhir.sesiKe})</JudulKecil>
+          {sesiTerakhir.amigdala?.hukuman && <div className="rounded-lg border border-red-500/40 bg-red-500/5 p-2 text-[11px] leading-relaxed text-red-200">AMIGDALA {sesiTerakhir.amigdala.menyala ? 'MENYALA' : 'WASPADA'}: {sesiTerakhir.amigdala.hukuman}</div>}
+          {sesiTerakhir.metamorfosis && <div className="mt-2 rounded-lg border border-neutral-600 bg-black/40 p-2 text-[11px] font-bold leading-relaxed text-neutral-100">☠ {sesiTerakhir.metamorfosis}</div>}
+          {(sesiTerakhir.bekasLuka?.length ?? 0) > 0 && (
+            <div className="mt-2 space-y-1">{sesiTerakhir.bekasLuka!.slice(0, 4).map((l, i) => <div key={i} className="rounded-md border border-rose-500/30 bg-rose-500/5 px-2 py-1 text-[11px] text-rose-200">BEKAS: {l}</div>)}</div>
+          )}
+          <div className="mt-2 text-[11px] text-neutral-400">sesi ini: {sesiTerakhir.lulus} lulus · {sesiTerakhir.gagal} gagal — tiap gagal = $5 darah NYATA dirobek dari dompet (tercatat di buku otonomi). Lulus saja TIDAK dihitung menang: yang diuji adalah pembantaian versi lama, bukan centang hijau.</div>
+        </Kartu>
+      )}
       <Kartu className={u.kanker?.terdeteksi ? 'border-rose-500/40 bg-rose-500/5' : 'border-emerald-400/40 bg-emerald-500/5'}>
         <JudulKecil warna={u.kanker?.terdeteksi ? 'text-rose-300' : 'text-emerald-300'}>{u.kanker?.terdeteksi ? 'KANKER KOGNITIF TERDETEKSI — arsitektur malas menusuk dari belakang' : 'pengujik kanker kognitif — otak masih lapar'}</JudulKecil>
         <div className="text-[12px] text-neutral-200">{u.kanker?.alasan}</div>
@@ -4102,7 +4143,7 @@ type SinapsPayload = {
   at: string; organ: SinapsOrgan[];
   saluran: { dari: string; ke: string; bobot: number }[];
   denyut: { at: string; organ: string; jenis: string; teks: string }[];
-  statistik: { organTotal: number; organHidup: number; organAktif: number; denyut24j: number; denyutTotal: number; harga: number | null; vonis: string; labelArah: string; keyakinan: number; guard: string };
+  statistik: { organTotal: number; organHidup: number; organAktif: number; denyut24j: number; denyutTotal: number; harga: number | null; vonis: string; labelArah: string; keyakinan: number; guard: string; rombak?: string };
   error?: string;
 };
 
@@ -4496,6 +4537,9 @@ function MozaikHidup() {
           <button onClick={() => setSegarkan((v) => v + 1)} className="rounded-md border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-cyan-200 hover:bg-cyan-500/20">segarkan bus saraf</button>
         </div>
         {errSin && <p className="mt-2 text-[11px] text-rose-300">{errSin}</p>}
+        {st?.rombak && (
+          <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-[11px] leading-relaxed text-amber-200">{st.rombak}</div>
+        )}
       </Kartu>
 
       {/* ===== peta saraf (SVG hidup) ===== */}
