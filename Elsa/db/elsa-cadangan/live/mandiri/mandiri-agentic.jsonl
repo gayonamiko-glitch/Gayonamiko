@@ -52,3 +52,14 @@
 {"at": "2026-12-01T10:45:16Z", "detakKe": 600, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-01T11:46:41Z", "detakKe": 612, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-01T12:48:01Z", "detakKe": 624, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
+{"at": "2026-12-01T13:49:37Z", "detakKe": 636, "rumus": 3, "lemah": ["tape_berat_jual"]}
+{"at": "2026-12-01T14:50:55Z", "detakKe": 648, "rumus": 3, "lemah": ["tape_berat_jual"]}
+{"at": "2026-12-01T15:52:32Z", "detakKe": 660, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
+{"at": "2026-12-01T18:52:48Z", "detakKe": 672, "rumus": 3, "lemah": ["tape_berat_beli"]}
+{"at": "2026-12-01T19:54:18Z", "detakKe": 684, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
+{"at": "2026-12-01T20:55:48Z", "detakKe": 696, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
+{"at": "2026-12-01T21:57:08Z", "detakKe": 708, "rumus": 3, "lemah": ["tape_berat_beli"]}
+{"at": "2026-12-01T22:58:25Z", "detakKe": 720, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
+{"at": "2026-12-01T23:59:57Z", "detakKe": 732, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
+{"at": "2026-12-02T01:01:38Z", "detakKe": 744, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
+{"at": "2026-12-02T02:03:34Z", "detakKe": 756, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_beli"]}
