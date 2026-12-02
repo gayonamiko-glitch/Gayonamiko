@@ -57,6 +57,11 @@ export async function GET() {
   // dompet + target serok + diskriminasi umpan/untung + papan pemicu.
   // Belum berdenyut = field null jujur, BUKAN data karangan.
   const dalang = bacaJson<Record<string, unknown>>(path.join(RADAR, 'dalang.json'));
+  // MESIN HUKUM (doktrin pemilik 2026-12-02): hukum 36 AGENDA · 37 ARAH ·
+  // 39 DALANG · 41 SIKLUS + tangga verdict + sumber terlacak. Belum berdenyut
+  // = hukum null jujur — BUKAN data karangan.
+  const hukum = bacaJson<Record<string, unknown>>(path.join(RADAR, 'doktrin.json'));
+  const alertTerakhir = ekorJsonl(path.join(RADAR, 'alert.jsonl'), 1)[0] ?? null;
   const nadiL = bacaJson<{ keadaan?: string; kejadianAIOT?: number; at?: string }>(path.join(RADAR, 'likuidasi-nadi.json'));
   const pendengar = {
     keadaan: nadiL?.keadaan ?? 'TANPA-NADI (pendengar likuidasi belum lahir)',
@@ -71,7 +76,7 @@ export async function GET() {
   }));
   try {
     const payload = tambahStrategis(radar, pendengar, kejadianWs);
-    const denganDalang = { ...payload, dalang };
+    const denganDalang = { ...payload, dalang, hukum, alertTerakhir };
     const res = NextResponse.json(denganDalang);
     res.headers.set('Cache-Control', 'public, max-age=10, stale-while-revalidate=60');
     return res;

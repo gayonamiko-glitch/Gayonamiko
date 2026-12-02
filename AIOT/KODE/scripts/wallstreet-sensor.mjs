@@ -42,6 +42,15 @@ const KEEP_RIWAYAT = 2000;
 const CAP_ALIRAN = 600;
 
 fs.mkdirSync(DIR, { recursive: true });
+// ANTI-DOBEL (2026-12-02): bila sensor resmi masih hidup, jangan lahir lagi —
+// lahir dobel = dua sensor menimpa sensor.json bergantian (kode lama menghapus
+// layer-4 — sudah terjadi nyata dan membuat sumber goyang HIDUP/MATI).
+try {
+  const _lama = Number(fs.readFileSync(F_PID, 'utf8').trim());
+  if (_lama && _lama !== process.pid && fs.existsSync(`/proc/${_lama}`) && fs.readFileSync(`/proc/${_lama}/cmdline`, 'utf8').includes('wallstreet-sensor')) {
+    process.exit(0);
+  }
+} catch {}
 fs.writeFileSync(F_PID, String(process.pid));
 
 function log(s) {
