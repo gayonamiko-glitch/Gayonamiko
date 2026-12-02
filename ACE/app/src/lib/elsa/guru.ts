@@ -27,8 +27,8 @@ import { getArenaPayload } from './arena';
 import { bacaKirimUntukGuru } from './persilangan';
 
 const DIR_GURU = '/home/z/my-project/db/elsa/guru';
-const BERITA_TTL_MS = 30 * 60 * 1000; // mata pasar segar tiap 30 menit
-const PEMAHAMAN_TTL_MS = 30 * 60 * 1000; // denyut neuron tiap 30 menit
+const BERITA_TTL_MS = 15 * 60 * 1000; // V320 anti-jeda: mata pasar segar tiap 15 menit (dulu 30)
+const PEMAHAMAN_TTL_MS = 15 * 60 * 1000; // V320 anti-jeda: denyut neuron tiap 15 menit (dulu 30)
 const RIWAYAT_FILE = '/home/z/my-project/db/elsa/riwayat_harian.json';
 
 // ---------------- util kecil ----------------
