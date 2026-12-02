@@ -41,6 +41,7 @@
 // kasus.ts (rekonstruksi), UI (panel radar).
 // ============================================================
 import fs from 'fs';
+import { oiVena, fundingVena } from './vena-futures';
 import type { SumberKesaksian } from './sumber';
 import { catatOtonomi } from './otonomi';
 
@@ -121,26 +122,17 @@ async function bybitMenit(): Promise<Menit[]> {
 }
 
 // OI futures per-jam Bybit linear — { openInterest, timestamp(ms) }
+// OI futures per-jam — PB-05: VENA BERGILIR bybit→okx (rubik oi-hist 1H).
+// Dulu bybit tunggal (403 IP sandbox) = oiDelta1jPct mayat selamanya.
 async function oiFutures(): Promise<{ oi: number; t: number }[]> {
-  try {
-    const j = (await getJson('https://api.bybit.com/v5/market/open-interest?category=linear&symbol=SEIUSDT&intervalTime=60&limit=30')) as {
-      retCode: number; result?: { list?: { openInterest: string; timestamp: string }[] };
-    };
-    if (j.retCode !== 0) return [];
-    return (j.result?.list ?? []).map((r) => ({ oi: Number(r.openInterest), t: Number(r.timestamp) }))
-      .filter((x) => Number.isFinite(x.oi)).sort((a, b) => a.t - b.t);
-  } catch { return []; }
+  const v = await oiVena();
+  return v ?? [];
 }
 
-// Funding terakhir (rate per interval)
+// Funding terakhir (rate per interval) — PB-05: bybit→okx SWAP→gate futures.
 async function fundingTerakhir(): Promise<number[]> {
-  try {
-    const j = (await getJson('https://api.bybit.com/v5/market/funding/history?category=linear&symbol=SEIUSDT&limit=3')) as {
-      retCode: number; result?: { list?: { fundingRate: string }[] };
-    };
-    if (j.retCode !== 0) return [];
-    return (j.result?.list ?? []).map((r) => Number(r.fundingRate)).filter(Number.isFinite);
-  } catch { return []; }
+  const v = await fundingVena();
+  return v ? [v.rate] : [];
 }
 
 // Tape taker (dua venue) — utk CVD & sapuan: sisi taker nyata
