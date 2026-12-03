@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-03T05:32:44.859Z",
+ "koin": "ELSA",
+ "organ": "radar-roso-v3-organ2",
+ "koneksi": "MENDENGAR",
+ "kejadianKoin": 0,
+ "pesanTotal": 4227,
+ "sambungUlang": 0,
+ "sejakLahir": "2026-12-02T06:03:22.408Z",
+ "klasterTerakhir": null,
+ "kejadian": [],
+ "f2": {
+  "hargaKini": 0.09216,
+  "klasterAtas": [],
+  "klasterBawah": [],
+  "magnetAtas": {
+   "harga": 0.0935,
+   "jarakPct": 1.45,
+   "fuelUsd": null,
+   "dasar": "PERKIRAAN"
+  },
+  "magnetBawah": {
+   "harga": 0.087552,
+   "jarakPct": -5,
+   "fuelUsd": null,
+   "dasar": "PERKIRAAN"
+  },
+  "amunisiAtasUsd": 0,
+  "amunisiBawahUsd": 0,
+  "episode": 1,
+  "poc": {
+   "harga": 0.111913,
+   "volumeUsd": 66456
+  },
+  "targetSerok": {
+   "arah": "ATAS",
+   "harga": 0.0935,
+   "fuel": 0,
+   "dasar": "PERKIRAAN",
+   "jarakPct": 1.45
+  },
+  "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata) dengan fuel USD terbesar yang paling dekat dari harga kini; senyap = jangkar psikologis PERKIRAAN (diakui)"
+ },
+ "hargaKini": 0.09216,
+ "catatanJujur": [
+  "sisi kejadian ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi secara langsung",
+  "quanto_multiplier 10 — bila NULL, usd kejadian = size×price (PERKIRAAN)",
+  "klaster dibangun hanya dari kejadian yang tersiar WS; likuidasi besar lintas venue lain tak terlihat — NULL jujur"
+ ]
+}
