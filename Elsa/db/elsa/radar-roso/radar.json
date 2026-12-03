@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T00:31:11.615Z",
+ "at": "2026-12-03T00:36:13.986Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ1",
  "klaim": "MEKANIK DALANG — koin ELSA (koin yang dipelajari — satu jalur) (Base) kontrak 0x29cC30f9D113B356Ce408667aa6433589CeCBDcA",
@@ -7,115 +7,115 @@
   {
    "nama": "1. Gate futures kontrak (funding, OI, mark)",
    "status": "HIDUP",
-   "ms": 234,
-   "hasil": "mark 0.0912 · index 0.0912 · funding indicative +0.0050% · komisi long 176 / short 202 user — sumber Gate v4 ditarik 2026-12-03T00:31:11.615Z (234ms)",
-   "at": "2026-12-03T00:31:11.615Z"
+   "ms": 239,
+   "hasil": "mark 0.09082 · index 0.09089 · funding indicative +0.0050% · komisi long 177 / short 201 user — sumber Gate v4 ditarik 2026-12-03T00:36:13.986Z (239ms)",
+   "at": "2026-12-03T00:36:13.986Z"
   },
   {
    "nama": "2. Gate contract_stats 5m (OI, LSR, likuidasi)",
    "status": "HIDUP",
-   "ms": 245,
-   "hasil": "OI 716278.0000 koin / $651.8rb · lsr_taker 1.27 · lsr_akun 0.880 · top L/S 328896.0000 / 335858.0000 · liq L/S $0/$0 — ditarik 2026-12-03T00:31:11.849Z",
-   "at": "2026-12-03T00:31:11.849Z"
+   "ms": 248,
+   "hasil": "OI 715778.0000 koin / $652.4rb · lsr_taker 1.00 · lsr_akun 0.876 · top L/S 328734.0000 / 337327.0000 · liq L/S $0/$0 — ditarik 2026-12-03T00:36:14.225Z",
+   "at": "2026-12-03T00:36:14.225Z"
   },
   {
    "nama": "3. Gate contract_stats 1h (riwayat panjang)",
    "status": "HIDUP",
-   "ms": 63,
-   "hasil": "14 titik 1j · OI 718664.0000 · delta 12j +4.1% — ditarik 2026-12-03T00:31:12.094Z",
-   "at": "2026-12-03T00:31:12.094Z"
+   "ms": 65,
+   "hasil": "14 titik 1j · OI 718664.0000 · delta 12j +4.1% — ditarik 2026-12-03T00:36:14.473Z",
+   "at": "2026-12-03T00:36:14.473Z"
   },
   {
    "nama": "4. Gate funding history (100 titik)",
    "status": "HIDUP",
-   "ms": 63,
-   "hasil": "100 titik · kini +0.0050% · rata +0.0059% — ditarik 2026-12-03T00:31:12.157Z",
-   "at": "2026-12-03T00:31:12.157Z"
+   "ms": 61,
+   "hasil": "100 titik · kini +0.0050% · rata +0.0059% — ditarik 2026-12-03T00:36:14.538Z",
+   "at": "2026-12-03T00:36:14.538Z"
   },
   {
    "nama": "5. Gate spot order book (dinding, imbalance)",
    "status": "HIDUP",
-   "ms": 129,
-   "hasil": "bid $2.5rb vs ask $1.9rb · imbalance 0.154 — ditarik 2026-12-03T00:31:12.220Z",
-   "at": "2026-12-03T00:31:12.220Z"
+   "ms": 63,
+   "hasil": "bid $1.1rb vs ask $1.8rb · imbalance -0.232 — ditarik 2026-12-03T00:36:14.599Z",
+   "at": "2026-12-03T00:36:14.599Z"
   },
   {
    "nama": "6. Gate spot ticker (harga acuan)",
    "status": "HIDUP",
-   "ms": 59,
-   "hasil": "last 0.09114 · 24j -10.62% · hi/lo 0.11145/0.08809 · vol $531.0rb — ditarik 2026-12-03T00:31:12.349Z",
-   "at": "2026-12-03T00:31:12.349Z"
+   "ms": 62,
+   "hasil": "last 0.09084 · 24j -10.46% · hi/lo 0.11145/0.08809 · vol $531.0rb — ditarik 2026-12-03T00:36:14.662Z",
+   "at": "2026-12-03T00:36:14.662Z"
   },
   {
    "nama": "7. BingX perp OI (premium lintas venue)",
    "status": "HIDUP",
-   "ms": 137,
-   "hasil": "mark 0.09129 (premium spot +0.16%) · OI 640490 koin · funding +0.0035% — ditarik 2026-12-03T00:31:12.408Z",
-   "at": "2026-12-03T00:31:12.408Z"
+   "ms": 134,
+   "hasil": "mark 0.09075 (premium spot -0.10%) · OI 641135 koin · funding +0.0035% — ditarik 2026-12-03T00:36:14.724Z",
+   "at": "2026-12-03T00:36:14.724Z"
   },
   {
    "nama": "8. MEXC spot (premium lintas venue)",
    "status": "HIDUP",
-   "ms": 87,
-   "hasil": "harga 0.09117 · premium vs Gate +0.03% — ditarik 2026-12-03T00:31:12.545Z",
-   "at": "2026-12-03T00:31:12.545Z"
+   "ms": 103,
+   "hasil": "harga 0.09088 · premium vs Gate +0.04% — ditarik 2026-12-03T00:36:14.858Z",
+   "at": "2026-12-03T00:36:14.858Z"
   },
   {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 160,
-   "hasil": "kontrak hidup di Base · totalSupply 1.00M ELSA (FAKTA rantai) · dompet tua 6 terdaftar — 2026-12-03T00:31:12.792Z",
-   "at": "2026-12-03T00:31:12.632Z"
+   "ms": 161,
+   "hasil": "kontrak hidup di Base · totalSupply 1.00M ELSA (FAKTA rantai) · dompet tua 6 terdaftar — 2026-12-03T00:36:15.122Z",
+   "at": "2026-12-03T00:36:14.961Z"
   },
   {
    "nama": "10. Explorer sapu holder (daftar pemegang top)",
    "status": "MATI",
    "ms": 0,
    "hasil": "ditolak: BSCSCAN_API_KEY belum diset — NULL jujur, sumber tidak dikarang (sapu holder lanjut via dompet-hold-penambang) — dicatat, bukan disembunyikan",
-   "at": "2026-12-03T00:31:12.792Z"
+   "at": "2026-12-03T00:36:15.122Z"
   },
   {
    "nama": "11. Pendengar WS likuidasi (per-order realtime)",
    "status": "HIDUP",
    "ms": 0,
-   "hasil": "0 kejadian ELSA · 3323 pesan · sambung ulang 0 · klaster terakhir NULL",
-   "at": "2026-12-03T00:31:12.792Z"
+   "hasil": "0 kejadian ELSA · 3338 pesan · sambung ulang 0 · klaster terakhir NULL",
+   "at": "2026-12-03T00:36:15.122Z"
   },
   {
    "nama": "12. Sumber gelap terjadwal (lapisan-4 blog/mirror)",
    "status": "HIDUP",
-   "ms": 905,
+   "ms": 335,
    "hasil": "Yuyanaka-Buyoka (blogspot perintah): HTTP 200 (HIDUP) · lapisan-4 mirror gelap: URL kosong — NULL jujur",
-   "at": "2026-12-03T00:31:12.792Z"
+   "at": "2026-12-03T00:36:15.122Z"
   }
  ],
  "strip": {
-  "hargaSpotTerakhir": 0.09114,
-  "chg24j": -10.62,
-  "markFutures": 0.09129,
+  "hargaSpotTerakhir": 0.09084,
+  "chg24j": -10.46,
+  "markFutures": 0.09075,
   "oiKoin": 718664,
   "oiUsd": 661602.0784,
   "fundingKini": 0.00005,
   "fundingMean": 0.0000589919999999999,
   "fundingRiwayat": "0.00005@2026-12-02T04:00 0.00005@2026-12-02T08:00 0.00005@2026-12-02T12:00 0.00005@2026-12-02T16:00 0.00005@2026-12-02T20:00 0.00005@2026-12-03T00:00",
-  "lsrTaker": 1.2727272727272727,
-  "lsrAkun": 0.88,
+  "lsrTaker": 1,
+  "lsrAkun": 0.8756218905472637,
   "topTraderLong": 330951,
   "topTraderShort": 337979,
   "deltaOI12j": 4.120703194044815,
-  "takerSkew1j": 1.2727272727272727,
-  "bidImbalance": 0.1537372810553296,
-  "premiumFuturesPct": 0.16458196181698195,
+  "takerSkew1j": 1,
+  "bidImbalance": -0.23229177089730219,
+  "premiumFuturesPct": -0.09907529722589908,
   "liqLong24jUsd": 0,
   "liqShort24jUsd": 0,
-  "sumberWaktu": "2026-12-03T00:31:13.760Z"
+  "sumberWaktu": "2026-12-03T00:36:15.518Z"
  },
  "f1": {
-  "skor": -1.6,
+  "skor": -6.1,
   "arah": "CONDONG-BAWAH",
-  "kepercayaan": 50,
-  "bbm": 22,
-  "tekananAtas": 3,
+  "kepercayaan": 57,
+  "bbm": 24,
+  "tekananAtas": 2,
   "tekananBawah": 2,
   "terms": [
    {
@@ -137,18 +137,18 @@
    {
     "kunci": "lsr",
     "nama": "LSR akun (kerumunan ritel)",
-    "term": 0.2,
+    "term": 0.20729684908789386,
     "w": 0.15,
     "dasar": "BUKTI",
-    "rumus": "term = -(lsrAkun-1)/0.6 = 0.200"
+    "rumus": "term = -(lsrAkun-1)/0.6 = 0.207"
    },
    {
     "kunci": "takerSkew",
     "nama": "Taker skew 1 jam",
-    "term": -0.1714285714285716,
+    "term": 0,
     "w": 0.1,
     "dasar": "CAMPURAN",
-    "rumus": "skew=lsr_taker/(1+lsr_taker)=0.560 (satuan rasio — PERKIRAAN)"
+    "rumus": "skew=lsr_taker/(1+lsr_taker)=0.500 (satuan rasio — PERKIRAAN)"
    },
    {
     "kunci": "likuidasiRiil",
@@ -161,10 +161,10 @@
    {
     "kunci": "serokOnchain",
     "nama": "Serok/onchain (dinding bid + premium)",
-    "term": 0.08803194635468325,
+    "term": -0.3324831454934056,
     "w": 0.15,
     "dasar": "BUKTI",
-    "rumus": "term = 0.6×imb/0.3(0.154) + 0.4×(-premium/0.3)(0.165%)"
+    "rumus": "term = 0.6×imb/0.3(-0.232) + 0.4×(-premium/0.3)(-0.099%)"
    },
    {
     "kunci": "momentum",
@@ -172,7 +172,7 @@
     "term": -1,
     "w": 0.1,
     "dasar": "BUKTI",
-    "rumus": "term = chg24j/8 = -1.327"
+    "rumus": "term = chg24j/8 = -1.308"
    }
   ],
   "rumusTeks": "skor = w1*funding + w2*deltaOI + w3*LSR + w4*takerSkew + w5*likuidasiRiil + w6*serok/onchain + w7*momentum (tiap term dinormalisasi [-1..1], sign + = mendorong NAIK)"
