@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T17:51:37Z",
+ "at": "2026-12-03T17:56:48Z",
  "detakKe": 996,
  "menitDianalisis": 1440,
  "evaluasi": {
@@ -10,7 +10,7 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "flip_momentum_turun": {
-   "kejadian": 0,
+   "kejadian": 1,
    "teruji": 0,
    "rata_maju5m": null,
    "putusan": "BELUM-CUKUP-BUKTI"
