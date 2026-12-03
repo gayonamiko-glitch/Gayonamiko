@@ -2461,3 +2461,10 @@
 {"at":"2026-12-03T16:09:34.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
 {"at":"2026-12-03T16:09:34.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-03T16:10:00.000Z","kejadian":"BANGKIT","detail":{"detik":18,"kode":200}}
+{"at":"2026-12-03T16:12:53.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":16106,"umur_detik":143,"kode30":"000","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-03T16:14:04.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":16106,"rss_mb":1450,"kode1":"000","kode2":"000","kode30":"000","recv_q":"73"}}
+{"at":"2026-12-03T16:14:04.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-03T16:14:04.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":16106,"rss_mb":1534}}
+{"at":"2026-12-03T16:14:17.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-03T16:14:17.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-03T16:16:37.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
