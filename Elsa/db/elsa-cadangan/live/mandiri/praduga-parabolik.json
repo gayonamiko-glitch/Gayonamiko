@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03T08:21:29Z",
+ "at": "2026-12-03T08:23:32Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
  "harga": 0.08989,
  "puncak24j": 0.10986,
- "umurPuncakMenit": 1387.0,
+ "umurPuncakMenit": 1389.0,
  "drawdownPct": 18.18,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 1387 mnt lalu, harga 18.2% di bawahnya",
+  "puncak 24j 1389 mnt lalu, harga 18.2% di bawahnya",
   "tarik-balik 18.2% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,13 +32,13 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-03T08:21:29Z",
+  "at": "2026-12-03T08:23:32Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-03T07:21:08Z",
+  "prediksiAt": "2026-12-03T07:23:10Z",
   "prediksi": "LEMAH",
-  "harga0": 0.09191,
+  "harga0": 0.09107,
   "harga60m": 0.08989,
-  "chgPct": -2.2,
+  "chgPct": -1.3,
   "verdict": "TEPAT"
  }
 }
