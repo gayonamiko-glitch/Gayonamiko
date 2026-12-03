@@ -19918,3 +19918,12 @@
 {"at":"2026-12-03T13:29:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":5206,"mode":"dev.sh"}}
 {"at":"2026-12-03T13:30:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5236,"mode":"dev.sh"}}
 {"at":"2026-12-03T13:30:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":5266,"mode":"dev.sh"}}
+{"at":"2026-12-03T13:31:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":5297,"mode":"dev.sh"}}
+{"at":"2026-12-03T13:31:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":5318,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T13:31:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5330,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T13:32:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5354,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T13:32:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":5373,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T13:32:28.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-03T13:32:28.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (48 candle)  GET /api/elsa 200 in 4.5s (compile: 157ms, render: 4.3s)  GET /api/elsa 200 in 52ms (compile: 5ms, render: 47ms)  GET /api/elsa/ujian-mandiri 200 in","restart_ke":1}}
+{"at":"2026-12-03T13:32:28.000Z","peristiwa":"MULAI","detail":{"pid":14994,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-03T13:32:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}

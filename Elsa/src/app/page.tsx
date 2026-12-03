@@ -18,7 +18,7 @@ import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
 import type { RosoData } from '@/lib/elsa/radar-roso';
-import type { BissbolData } from '@/lib/elsa/bissbol'; // V315 bissbol-v2 (hukum 43) — sinar pra-kejadian + pengawas dua sisi
+import type { BissbolData } from '@/lib/elsa/bissbol'; // V316 bissbol-v3 SUMBER TAMBANG (hukum 43) — sinar pra-kejadian + pengawas dua sisi + diagnosa kepastian + skenario dua arah
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -9281,7 +9281,7 @@ function TabRadarRosoV3() {
 }
 
 // ============================================================
-// TAB: BISSBOL ARENA (bissbol-v2 PENGAWAS DUA SISI, hukum 43, OTAK_VERSI V315)
+// TAB: BISSBOL ARENA (bissbol-v3 SUMBER TAMBANG + DIAGNOSA + SKENARIO LAWAN, hukum 43, OTAK_VERSI V316)
 // Perintah pemilik 2026-12-03: "keputusan PASTI dari laporan rezim,
 // arena hari ini, peta waktu, wallstreet, radar roso — kita harus
 // jelas arah akan dimainkan ke berapa SEBELUM harga kena; sangat
@@ -9305,7 +9305,20 @@ function TabRadarRosoV3() {
 // ASUMSI · tak pernah menolak memutus). Tiap lemparan DIKUNCI
 // SEBELUM harga bergerak (hash + waktu kunci + harga kunci) lalu
 // diadili candle menit nyata: STRIKE / FOUL / WILD_PITCH / HOMERUN / BALL.
-// Organ: src/lib/elsa/bissbol.ts · API: /api/elsa/bissbol
+// Organ: src/lib/elsa/bissbol.ts + bissbol-tambang.ts · API: /api/elsa/bissbol
+// AMANDEMEN v3 SUMBER TAMBANG (perintah pemilik 2026-12-03): "pelajari sebab
+// apa dan mengapa bissboll arena keyakinannya sangat rendah? keragu-raguan
+// itu berarti harus di inject sumber apa biar makin kuat dan sadar! harapan
+// saya kepastian itu wajib bisa naik senantiasa di atas setiap keputusan bisa
+// renang 70%, bisa kan!! silahkan gali banyak sumber dayanya!! BISSBOLL arena
+// bukan tempat main-main! ini mereka pakai banyak data loh" → ① 12 SUMBER
+// TAMBANG data pasar NYATA (tape agresor · buku order · OI/funding · rasio L/S
+// · iklim BTC · struktur MTF · momentum · VWAP · profil volume POC · delta
+// kandle · rentang 24j · kalibrasi ATR) = 17 VOTER di wasit ② KEPASTIAN V3
+// terbuka: 30+40×konsensus+16×kelengkapan+10×kesegaran+4×setuju−penalti ③
+// DIAGNOSA: sebab keraguan per faktor + INJEKSI sumber apa (+berapa poin,
+// disimulasikan nyata) ④ SKENARIO DUA ARAH: peluang lawan + zona jatuhnya
+// dinyatakan SEBELUM terjadi — kalau naik ya naik, kalau turun ya turun.
 // ============================================================
 function TabBissbolArena() {
   const [d, setD] = useState<BissbolData | null>(null);
@@ -9349,7 +9362,7 @@ function TabBissbolArena() {
             {[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-white/5" />)}
           </div>
           <div className="h-28 animate-pulse rounded-xl bg-white/5" />
-          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-400/60 border-t-transparent" />membaca 5 laporan (rezim · arena · peta · wallstreet · radar roso)…</div>
+          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-400/60 border-t-transparent" />membaca 5 laporan + 12 sumber tambang pasar nyata (17 voter)…</div>
         </div>
       </Kartu>
     );
@@ -9364,9 +9377,9 @@ function TabBissbolArena() {
     <div className="space-y-4">
       {/* ====== KEPALA BISSBOL ARENA ====== */}
       <Kartu className="border-amber-400/40 bg-gradient-to-r from-amber-500/[0.07] to-transparent">
-        <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar cahaya sebelum harga terjadi · keputusan pasti dari 5 laporan (hukum 43)</JudulKecil>
+        <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar cahaya sebelum harga terjadi · keputusan pasti dari 17 VOTER: 5 laporan + 12 SUMBER TAMBANG (hukum 43, v3)</JudulKecil>
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
-          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) masuk ke wasit; <span className="text-amber-300 font-bold">bentrokan diadili, bukan dibiarkan bertanya</span>: rezim bisa bilang naik padahal aksi sesungguhnya DITURUNKAN — wasit mengikuti uang &amp; likuidasi, bukan kata-kata. SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun. dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — dan siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
+          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) + <span className="text-sky-300 font-bold">12 SUMBER TAMBANG data pasar nyata</span> (tape agresor · buku order mendalam · OI/funding · rasio long-short · iklim BTC · struktur MTF · momentum RSI/MACD · VWAP · profil volume POC · delta kandle · rentang 24-jam · kalibrasi ATR) masuk ke wasit — <span className="text-amber-300 font-bold">17 voter</span>; bentrokan diadili, bukan dibiarkan bertanya: rezim bisa bilang naik padahal aksi sesungguhnya DITURUNKAN — wasit mengikuti uang &amp; likuidasi, bukan kata-kata. kepastian bukan angka rahasia: <span className="text-amber-300 font-bold">panel DIAGNOSA menyebut sebab keraguan &amp; sumber apa yang harus diinjeksi (simulasi +poin)</span> — bukti padat bisa renang 70%+, bentrok jujur lebih rendah. SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun — skenario lawan dinyatakan dengan zona jatuhnya SEBELUM terjadi. dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className={`rounded-xl border ${arahBorder} bg-black/30 p-3`}>
@@ -9491,7 +9504,7 @@ function TabBissbolArena() {
               <div className="text-[11px] text-neutral-400">skor berbobot</div>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className={`text-3xl font-black ${d.wasit.skor > 0 ? 'text-emerald-400' : d.wasit.skor < 0 ? 'text-rose-400' : 'text-neutral-300'}`}>{d.wasit.skor >= 0 ? '+' : ''}{d.wasit.skor.toFixed(1)}</span>
-                <span className="text-[10.5px] text-neutral-500">{d.wasit.nSetuju}/5 sumber searah</span>
+                <span className="text-[10.5px] text-neutral-500">{d.wasit.nSetuju}/{d.wasit.nVoter ?? 5} voter searah · {d.wasit.voterTambangTeks ?? 'tambang menunggu'}</span>
               </div>
               <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-white/10">
                 <div className="h-full bg-emerald-400" style={{ width: `${(d.wasit.bobotNaik / Math.max(0.0001, d.wasit.totalEfektif)) * 100}%` }} />
@@ -9519,6 +9532,89 @@ function TabBissbolArena() {
             </div>
           </Kartu>
         </div>
+      </div>
+
+      {/* ====== SUMBER TAMBANG (v3) — 12 voter data pasar nyata ====== */}
+      {(d.tambang?.length ?? 0) > 0 && (
+        <Kartu className="border-sky-400/30">
+          <JudulKecil warna="text-sky-300">SUMBER TAMBANG ×12 — injeksi data pasar nyata (perintah pemilik: &ldquo;gali banyak sumber dayanya!&rdquo;) → wasit kini {d.wasit.nVoter ?? 5} voter</JudulKecil>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {d.tambang.map((t) => (
+              <div key={t.kunci} className={`rounded-lg border p-2 ${t.gagal ? 'border-white/10 bg-white/[0.02] opacity-60' : t.arah === 'NAIK' ? 'border-emerald-400/25 bg-emerald-500/[0.04]' : t.arah === 'TURUN' ? 'border-rose-400/25 bg-rose-500/[0.04]' : 'border-white/15 bg-white/[0.03]'}`}>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10.5px] font-black text-neutral-100">{t.nama}</span>
+                  <span className={`text-[10px] font-black ${arahTone(t.arah)}`}>{t.arah}</span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${t.arah === 'NAIK' ? 'bg-emerald-400' : t.arah === 'TURUN' ? 'bg-rose-500' : 'bg-neutral-500'}`} style={{ width: `${Math.max(3, t.kekuatan)}%` }} /></div>
+                  <Badge tone={dasarToneB(t.dasar)}>{t.dasar}</Badge>
+                  <span className="text-[9px] text-neutral-500">bobot {t.bobot.toFixed(2)}</span>
+                </div>
+                <p className="mt-1 text-[9.5px] leading-snug text-neutral-400">{t.gagal ? `GAGAL DIBACA: ${t.gagal} — NULL jujur, injeksinya dicatat di diagnosa` : t.detail}</p>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
+
+      {/* ====== DIAGNOSA KEPASTIAN + SKENARIO DUA ARAH (v3) ====== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu className="border-amber-400/40">
+          <JudulKecil warna="text-amber-300">DIAGNOSA KEPASTIAN {L.kepastian}% — sebab keraguan &amp; injeksi sumber apa (formula terbuka, jawaban &ldquo;inject sumber apa biar makin kuat&rdquo;)</JudulKecil>
+          {L.kepastianRinci && (
+            <div className="mt-2 grid grid-cols-2 gap-1.5 sm:grid-cols-5">
+              {[['DASAR', `+${L.kepastianRinci.dasar}`, L.kepastianRinci.dasar], ['KONSENSUS', `+${L.kepastianRinci.konsensus.poin}`, L.kepastianRinci.konsensus.poin], ['KELLENGKAPAN', `+${L.kepastianRinci.kelengkapan.poin}`, L.kepastianRinci.kelengkapan.poin], ['KESEGARAN', `+${L.kepastianRinci.kesegaran.poin}`, L.kepastianRinci.kesegaran.poin], ['PENALTI', `${L.kepastianRinci.penalti.poin}`, -L.kepastianRinci.penalti.poin]].map(([k, v, n]) => (
+                <div key={String(k)} className={`rounded-md border p-1.5 text-center ${Number(n) < 0 ? 'border-rose-400/30 bg-rose-500/[0.06]' : 'border-white/10 bg-white/[0.03]'}`}>
+                  <div className="text-[8.5px] font-bold tracking-wider text-neutral-400">{String(k)}</div>
+                  <div className={`text-[13px] font-black ${Number(n) < 0 ? 'text-rose-300' : 'text-neutral-100'}`}>{String(v)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="mt-2 space-y-1.5">
+            {(L.diagnosa?.sebab ?? []).length ? L.diagnosa.sebab.map((s, i) => (
+              <div key={i} className="rounded-lg border border-amber-400/25 bg-amber-400/[0.05] p-2">
+                <div className="text-[10.5px] font-black text-amber-300">SEBAB {i + 1}: {s.faktor} — {s.nilai}</div>
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-300">{s.teks}</p>
+              </div>
+            )) : <p className="text-[10.5px] text-neutral-500">tidak ada sebab tersembunyi — konsensus padat, data lengkap &amp; segar, tanpa bentrokan.</p>}
+          </div>
+          <div className="mt-2">
+            <div className="text-[10px] font-black tracking-wider text-sky-300">INJEKSI SUMBER — bila dihidupkan &amp; searah, kepastian naik berapa poin (disimulasikan nyata):</div>
+            <div className="mt-1 space-y-1">
+              {(L.diagnosa?.injeksi ?? []).length ? L.diagnosa.injeksi.map((s, i) => (
+                <div key={i} className="flex items-start gap-2 rounded-lg border border-sky-400/25 bg-sky-400/[0.05] p-2">
+                  <span className="rounded-md border border-sky-400/40 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-black text-sky-300">+{s.potensiPoin}</span>
+                  <div>
+                    <div className="text-[10px] font-black text-neutral-100">{s.kunci} <span className="font-normal text-neutral-400">· {s.status}</span></div>
+                    <p className="text-[9.5px] leading-snug text-neutral-400">{s.teks}</p>
+                  </div>
+                </div>
+              )) : <p className="text-[10px] text-neutral-500">semua sumber sudah hidup &amp; searah — tidak ada injeksi tersisa; kepastian sekarang adalah kepastian maksimumnya.</p>}
+            </div>
+          </div>
+        </Kartu>
+        <Kartu className="border-rose-400/40">
+          <JudulKecil warna="text-rose-300">SKENARIO DUA ARAH — kalau naik ya naik, kalau turun ya turun (klaim satu arah tanpa deklarasi lawan = DILARANG)</JudulKecil>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className={`rounded-xl border p-3 bg-black/30 ${arahBorder}`}>
+              <div className="text-[10px] font-black text-neutral-300">PRIMER — lemparan yang diumumkan</div>
+              <div className={`mt-1 text-xl font-black ${arahWarna}`}>{L.arah} → {L.targetUtama != null ? `$${fmtHarga(L.targetUtama)}` : '—'}</div>
+              <div className="mt-0.5 text-[10.5px] text-neutral-400">kepastian {L.kepastian}% · zona {L.zonaStrike.bawah ? `$${fmtHarga(L.zonaStrike.bawah)}` : '—'} – {L.zonaStrike.atas ? `$${fmtHarga(L.zonaStrike.atas)}` : '—'}</div>
+            </div>
+            {L.skenarioLawan ? (
+              <div className="rounded-xl border border-rose-400/50 bg-rose-500/[0.06] p-3">
+                <div className="text-[10px] font-black text-rose-300">LAWAN — skenario {L.skenarioLawan.arah} DINYATAKAN SEKARANG</div>
+                <div className="mt-1 text-xl font-black text-rose-300">{L.skenarioLawan.arah}{L.skenarioLawan.zonaDari != null ? ` → ${fmtHarga(L.skenarioLawan.zonaDari)}${L.skenarioLawan.zonaKe != null ? ` – ${fmtHarga(L.skenarioLawan.zonaKe)}` : ''}` : ''}</div>
+                <div className="mt-0.5 text-[10.5px] text-neutral-400">peluang lawan {L.skenarioLawan.kepastian}% · {L.skenarioLawan.pemicu}</div>
+                <p className="mt-1 text-[10px] leading-snug text-neutral-300">{L.skenarioLawan.aksi}</p>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-[10.5px] text-neutral-400">skenario lawan menunggu data hidup — tidak dikarang (anti-mati).</div>
+            )}
+          </div>
+          {L.skenarioLawan && <p className="mt-2 text-[10px] leading-snug text-neutral-500">{L.skenarioLawan.zonaTeks} — kepastian primer &amp; peluang lawan dihitung dari massa voter yang sama; harga marah menuju zona lawan = siren PENGAWAS DUA SISI menyala lebih dulu.</p>}
+        </Kartu>
       </div>
 
       {/* ====== JADWAL BABAK (menit 0-15 / 15-30 / 30-60) ====== */}
