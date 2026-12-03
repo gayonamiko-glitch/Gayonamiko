@@ -1,6 +1,6 @@
 {
- "at": "2026-12-03T02:07:01Z",
- "detakKe": 912,
+ "at": "2026-12-03T03:08:33Z",
+ "detakKe": 924,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
@@ -35,8 +35,8 @@
   },
   "volatilitas_ayun_pnl_gt5": {
    "banding": 1437,
-   "kejadian": 22,
-   "rasio": 0.015
+   "kejadian": 19,
+   "rasio": 0.013
   },
   "jam_terbaik": [
    {
