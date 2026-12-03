@@ -8050,3 +8050,8 @@
 {"at":"2026-12-03T13:11:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T13:12:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T13:13:27.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T13:14:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T13:15:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T13:16:12.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-03T13:16:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T13:17:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
