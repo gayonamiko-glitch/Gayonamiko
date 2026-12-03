@@ -1,8 +1,8 @@
 {
- "at": "2026-12-03T18:22:02Z",
+ "at": "2026-12-03T18:24:20Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08688,
+  "harga": 0.08679,
   "ubah24jPct": 0.0,
   "oi": 794748,
   "oiD24Pct": 10.47,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.4815,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 63,
+  "kepastian": 61,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,7 +31,7 @@
   "qty": 0.0,
   "entry": 0.0,
   "tp": 0.0,
-  "hargaKini": 0.08688,
+  "hargaKini": 0.08679,
   "pnlMengambangUsd": 0.0,
   "roePct": 0.0,
   "ekuitasHidupUsd": 918.68,
@@ -39,7 +39,7 @@
   "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08688 (+0.00% 24j). Vonis SELL/TURUN kepastian 63. OI 794748 (+10.47% 24j), funding 0.0050%, loncih long 52% vs whale top-share 49% (delta +0.21%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
+  "bacaan": "Harga 0.08679 (+0.00% 24j). Vonis SELL/TURUN kepastian 61. OI 794748 (+10.47% 24j), funding 0.0050%, loncih long 52% vs whale top-share 49% (delta +0.21%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
   "kuasa": "Ekuitas hidup $918.68 (-8.1% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +8.9%).",
   "putusan": "TUNGGU-IGNISI",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
