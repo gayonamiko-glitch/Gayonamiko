@@ -19927,3 +19927,4 @@
 {"at":"2026-12-03T13:32:28.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (48 candle)  GET /api/elsa 200 in 4.5s (compile: 157ms, render: 4.3s)  GET /api/elsa 200 in 52ms (compile: 5ms, render: 47ms)  GET /api/elsa/ujian-mandiri 200 in","restart_ke":1}}
 {"at":"2026-12-03T13:32:28.000Z","peristiwa":"MULAI","detail":{"pid":14994,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-03T13:32:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-03T13:33:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":57,"mode":"dev.sh"}}
