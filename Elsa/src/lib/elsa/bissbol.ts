@@ -20,6 +20,27 @@
 //    Bissbol Arena: keputusan yang lebih terjamin. Kita tau pergerakan
 //    yang pasti akan terjadi, bukannya masih bertanya dan bentrokan."
 //
+// V4 (perintah pemilik 2026-12-03): "misal kita kasih label turun ternyata saat
+//   kemunculan label itu ternyata masih saja naik lagi gmn... label turun ke
+//   0.0090 dan harga saat ini 0.00945, eh ternyata selama proses perjalanan
+//   malah ke 0.00985 — gmn, memang batas Pagar nya misal 0.0010... makanya
+//   benar-benar dia memanfaatkan semua formula dari banyak tab, bukan hanya
+//   salah satu. kalau masih di bawah 70% berarti masih ada formula yang kurang
+//   — gali sumber daya lagi lebih luas, tentu diizinkan"
+// JAWABAN V4:
+//   1. ZONA MARAH TERUKUR + JALUR 2 TAHAP — penyusupan ke arah lawan DI BAWAH
+//      pagar = perjalanan SAH (label tetap sah, bukan kegagalan; contoh pemilik:
+//      label turun $0.0090, harga menyusup $0.00985 dengan pagar $0.0010 = masih
+//      sah). Gugur HANYA bila MENEMBUS pagar (WILD PITCH) atau macet 60 menit (BALL).
+//   2. KONSENSUS KEP-BERBOBOT + KELUARGA — kekuatan keyakinan ikut mengangkat
+//      suara (bukan hanya jumlah suara); 23 voter dikelompokkan 7 keluarga
+//      (AKSI > STRUKTUR > SINTESIS > NARASI > GRAVITASI/TURUNAN > IKLIM).
+//   3. 18 SUMBER TAMBANG (+6 baru: swing · fibonacci · bollinger · wick ·
+//      funding-arus · tebar venue) → semua formula dari banyak tab dipakai.
+//   4. KEPASTIAN V4 = peluang menang lemparan: konsensus berlapis + kelengkapan
+//      + kesegaran + AKSI-memimpin + level-bukti + jangkauan-tenaga +
+//      zona-marah-lega − penalti; komponen yang kurang DISEBUT di FORMULA KURANG.
+//
 // TUGAS: MENYINTESIS LIMA LAPORAN (rezim · arena hari ini · peta waktu ·
 // wallstreet · radar roso) menjadi SATU LEMPARAN PASTI:
 //   1. PANGLIMA SUMBER — 5 laporan jadi 5 suara berarah + keyakinan +
@@ -103,7 +124,11 @@ export type BentrokanB = {
 };
 
 export type WasitB = {
-  skor: number;                 // −100..+100 berbobot
+  skor: number;                 // −100..+100 berbobot (legacy v3, tetap tayang)
+  skorKep: number;              // v4: −1..+1 massa kep-berbobot (kekuatan keyakinan ikut)
+  massaKepNaik: number;         // v4: Σ(bobot_efektif × kekuatan) voter NAIK hidup
+  massaKepTurun: number;        // v4: Σ(bobot_efektif × kekuatan) voter TURUN hidup
+  keluarga: KeluargaB[];        // v4: 7 keluarga voter + arah + skor masing-masing
   bobotNaik: number; bobotTurun: number; bobotNetral: number; totalEfektif: number;
   nSetuju: number;
   nVoter: number;
@@ -112,6 +137,30 @@ export type WasitB = {
   aturan: string[];
   vonis: string;
 };
+
+// v4: keluarga voter — sintesis berlapis (formula dari banyak tab, bukan salah satu)
+export type KeluargaB = {
+  kunci: string;
+  nama: string;
+  bobotKeluarga: number;
+  arah: ArahVote;
+  skor: number | null;          // −1..+1 massa kep keluarga (null = tak ada voter arah hidup)
+  anggotaHidup: number;
+  anggota: number;
+};
+
+// v4: zona marah terukur — penyusupan ke arah lawan DI BAWAH pagar = perjalanan SAH
+export type ZonaMarahB = {
+  arahLawan: 'NAIK' | 'TURUN';
+  dari: number | null;          // harga kini saat lemparan dikunci
+  ke: number | null;            // pagar lawan (batas zona marah)
+  lebarPct: number | null;      // lebar zona marah dalam %
+  lebarAbs: number | null;      // lebar zona marah absolut (contoh pemilik: 0.0010)
+  teks: string;
+};
+
+// v4: jalur perjalanan 2 tahap — izin marah → penyelesaian → 2 cara gugur saja
+export type JalurB = { tahap1: string; tahap2: string; gugur: string; dasar: DasarB };
 
 export type BabakB = {
   babak: 1 | 2 | 3;
@@ -172,12 +221,16 @@ export type KepastianRinciB = {
   kelengkapan: { poin: number; teks: string };
   kesegaran: { poin: number; teks: string };
   setuju: { poin: number; teks: string };
+  aksi: { poin: number; teks: string };         // v4: bonus keluarga AKSI searah (+6)
+  level: { poin: number; teks: string };        // v4: bonus target/pagar BUKTI (+6)
+  jangkauan: { poin: number; teks: string };    // v4: bonus jangkauan tenaga + zona lega (+14)
   penalti: { poin: number; teks: string };
 };
 
 export type DiagnosaB = {
   sebab: { faktor: string; nilai: string; teks: string }[];
   injeksi: { kunci: string; nama: string; status: string; potensiPoin: number; teks: string }[];
+  formulaKurang: { formula: string; status: string; teks: string }[];  // v4: pasal pemilik — di bawah 70% berarti ada formula kurang
 };
 
 export type SkenarioLawanB = {
@@ -214,6 +267,9 @@ export type BissbolData = {
     zonaStrike: { bawah: number; atas: number; dasar: DasarB; teks: string };
     pagarLawan: { level: number | null; teks: string };
     pagarMelampaui: { level: number | null; teks: string };
+    keluarga: KeluargaB[];        // v4: 7 keluarga voter
+    zonaMarah: ZonaMarahB;        // v4: zona penyusupan sah + lebar pagar terukur
+    jalur: JalurB;                // v4: jalur perjalanan 2 tahap
     babak: BabakB[];
     pergejolakan: PergejolakanB[];
     saatKena: { kejadian: string; aksi: string }[];
@@ -326,7 +382,35 @@ export const ATURAN_WASIT = [
   'SEGAR > LAYU — laporan tua memotong bobotnya sendiri (10-30 mnt ×0.90 · 30-60 ×0.80 · 60-120 ×0.60 · >120 ×0.40)',
   'BUKTI > ASUMSI — CAMPURAN ×0.85, ASUMSI ×0.65 dari bobot efektif',
   'WASIT TAK PERNAH MENOLAK MEMUTUS — skor tipis pun dijawab dengan kecenderungan; lemparan tanpa arah = bola mati = dilarang',
+  'ZONA MARAH SAH (v4) — penyusupan ke arah lawan DI BAWAH pagar = perjalanan sah, label tetap sah (contoh pemilik: label turun $0.0090, harga menyusup $0.00985 dengan pagar $0.0010 = masih sah); hanya PENEMBUSAN pagar yang memvonis WILD PITCH',
 ];
+
+// v4: KELUARGA VOTER — semua formula dari banyak tab dipakai, dikelompokkan,
+// keluarga aksi-uang paling berat, narasi/kata-kata paling ringan.
+export const KELUARGA_VOTER: Record<string, string> = {
+  // laporan internal
+  RADAR_ROSO: 'AKSI', WALLSTREET: 'AKSI', ARENA: 'SINTESIS', PETA: 'NARASI', REZIM: 'NARASI',
+  // tambang — aksi uang
+  TAPE_AGGRESOR: 'AKSI', DELTA_ALIRAN: 'AKSI', WICK_TOLAK: 'AKSI', BUKU_MENDALAM: 'AKSI',
+  // tambang — tulang tren
+  STRUKTUR_MTF: 'STRUKTUR', MOMENTUM_RSI: 'STRUKTUR', BOLLINGER_POSISI: 'STRUKTUR', STRUKTUR_SWING: 'STRUKTUR',
+  // tambang — tarikan level (gravitasi: penentu ZONA, bukan penentu arah)
+  VWAP_SESI: 'GRAVITASI', GRAVITASI_POC: 'GRAVITASI', FIBONACCI_SWING: 'GRAVITASI', RENTANG_24J: 'GRAVITASI',
+  // tambang — posisi bersama
+  TURUNAN_OI: 'TURUNAN', LONGSHORT_5M: 'TURUNAN', FUNDING_ARUS: 'TURUNAN',
+  // tambang — angin pasar
+  IKLIM_BTC: 'IKLIM', TEBAR_VENUE: 'IKLIM',
+  // meteran
+  KALIBRASI_ATR: 'KALIBRASI',
+};
+export const NAMA_KELUARGA: Record<string, string> = {
+  AKSI: 'AKSI (uang bergerak)', STRUKTUR: 'STRUKTUR (tulang tren)', GRAVITASI: 'GRAVITASI (tarikan level)',
+  TURUNAN: 'TURUNAN (posisi bersama)', IKLIM: 'IKLIM (angin pasar)', SINTESIS: 'SINTESIS (dewan disiplin)',
+  NARASI: 'NARASI (kata-kata)', KALIBRASI: 'KALIBRASI (meteran)',
+};
+export const BOBOT_KELUARGA: Record<string, number> = {
+  AKSI: 1.30, STRUKTUR: 1.05, SINTESIS: 0.85, NARASI: 0.75, GRAVITASI: 0.60, TURUNAN: 0.60, IKLIM: 0.50, KALIBRASI: 0,
+};
 
 // ---------------- util ----------------
 const clamp = (x: number, a: number, b: number): number => Math.min(b, Math.max(a, x));

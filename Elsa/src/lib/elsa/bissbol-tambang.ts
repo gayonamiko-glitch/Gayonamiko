@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · BISSBOL V3 — SUMBER TAMBANG (hukum 43)
+// MICAPROFITA-ELSA · BISSBOL V4 — SUMBER TAMBANG (hukum 43)
 // Perintah pemilik 2026-12-03:
 //   "Begini coba anda pelajari sebab apa dan mengapa bissboll arena
 //    keyakinannya sangat rendah? Keragu-raguan itu berarti harus di
@@ -8,16 +8,24 @@
 //    70%, bisa kan!! Silahkan gali banyak sumber dayanya!! BISSBOLL
 //    arena bukan tempat main-main! Ini mereka pakai banyak data loh
 //    masa kamu anggap ini mainan!"
-// JAWABAN: keyakinan rendah karena kepastian lama hanya dihitung dari
-// 5 laporan internal (dasar 35 poin, penalti bentrokan berat, voter
-// sedikit). V3 menyuntikkan 12 SUMBER TAMBANG dari data pasar NYATA
-// (endpoint publik venue, tanpa kunci API) → wasit kini punya 17 VOTER.
+//   V4: "misal label turun ke 0.0090 dan harga saat ini 0.00945, eh ternyata
+//    selama proses perjalanan malah ke 0.00985 — gmn, memang batas pagar nya
+//    misal 0.0010... makanya benar-benar dia memanfaatkan semua formula dari
+//    banyak tab, bukan hanya salah satu. kalau masih di bawah 70% berarti
+//    masih ada formula yang kurang — gali sumber daya lagi lebih luas, tentu
+//    diizinkan"
+// JAWABAN V4: V3 sudah menyuntik 12 sumber; kepastian masih sering di bawah
+// 70% karena (1) konsensus hanya menghitung jumlah bobot — KEKUATAN keyakinan
+// tidak ikut, (2) sumber tarikan-level diperlakukan sama dengan aksi uang.
+// V4 menggali 6 SUMBER LAGI (total 18 tambang → 23 voter) + konsensus
+// kep-berbobot + keluarga voter di otak bissbol.ts.
 // Semua sumber dilabel BUKTI venue / NULL jujur — tidak ada karangan.
 // DISIPLIN: KOIN TUNGGAL ELSAUSDT; BTCUSDT = iklim, bukan koin tempur.
 // ============================================================
 import { Candle, ema, rsi, atr, clamp } from './indicators';
 import {
-  spotTradesCadangan, spotOrderbookCadangan, perpTickerCadangan, type TradeG,
+  spotTradesCadangan, spotOrderbookCadangan, perpTickerCadangan,
+  spotTickerCadangan, fundingHistoryCadangan, type TradeG,
 } from './pasar-cadangan';
 import type { ArahVote, DasarB, SumberTambang } from './bissbol';
 
@@ -29,6 +37,7 @@ export type TambangHasil = {
 };
 
 const SIMBOL = 'ELSAUSDT';
+const fmtP = (v: number): string => `$${v >= 1 ? v.toFixed(4) : v.toFixed(5)}`;
 const TTL = 60_000;
 const cache = new Map<string, { at: number; val: unknown }>();
 const UA = { accept: 'application/json', 'user-agent': 'Mozilla/5.0 (ELSA-bissbol-tambang)' };
@@ -85,6 +94,13 @@ const DAFTAR: Baris[] = [
   { kunci: 'DELTA_ALIRAN', nama: 'DELTA KANDLE 60-MENIT (aliran bersih)', keluarga: 'TAPE', bobot: 0.10 },
   { kunci: 'RENTANG_24J', nama: 'RENTANG 24-JAM (posisi high-low)', keluarga: 'STRUKTUR', bobot: 0.08 },
   { kunci: 'KALIBRASI_ATR', nama: 'KALIBRASI ATR (rejim volatilitas)', keluarga: 'KALIBRASI', bobot: 0.05 },
+  // v4: gali sumber daya lebih luas — 6 sumber baru (perintah pemilik)
+  { kunci: 'STRUKTUR_SWING', nama: 'STRUKTUR SWING 1-JAM (HH/HL vs LH/LL)', keluarga: 'STRUKTUR', bobot: 0.09 },
+  { kunci: 'FIBONACCI_SWING', nama: 'FIBONACCI SWING 72-JAM (klaster retrace)', keluarga: 'GRAVITASI', bobot: 0.08 },
+  { kunci: 'BOLLINGER_POSISI', nama: 'BOLLINGER 15-MENIT (band + kanal)', keluarga: 'STRUKTUR', bobot: 0.07 },
+  { kunci: 'WICK_TOLAK', nama: 'WICK TOLAK 12-JAM (penolakan sumbu)', keluarga: 'TAPE', bobot: 0.07 },
+  { kunci: 'FUNDING_ARUS', nama: 'ARUS FUNDING (tren 6-rate)', keluarga: 'TURUNAN', bobot: 0.06 },
+  { kunci: 'TEBAR_VENUE', nama: 'TEBAR VENUE (spread lintas venue)', keluarga: 'IKLIM', bobot: 0.07 },
 ];
 
 const sumber = (b: Baris, arah: ArahVote, kekuatan: number, dasar: DasarB, detail: string, levelBawah: number | null = null, levelAtas: number | null = null, gagal: string | null = null): SumberTambang => ({
@@ -404,6 +420,154 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
         `ATR 15m ${p15.toFixed(2)}% vs ATR 1h ${p60.toFixed(2)}% (rasio ${rasio.toFixed(2)}) — volatilitas ${rasio >= 1.2 ? 'EKSPANSI (lemparan lebih jauh)' : rasio <= 0.8 ? 'KONTRAKSI (lemparan lebih pendek)' : 'normal'}; kalibrasi jangkauan ×${reachMult.toFixed(2)}`);
     } catch (e) {
       hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'ATR tak terbaca');
+    }
+  }
+
+  // ---- 13. STRUKTUR SWING 1-jam (v4): HH/HL vs LH/LL — tulang tren dari pivot nyata ----
+  {
+    const b = DAFTAR[12];
+    try {
+      const { cs } = await klineSpot('60', 72);
+      if (cs.length < 30) throw new Error('kline 1h kurang');
+      venue.push('swing 1h');
+      const W = 4;
+      const pivHi: number[] = [], pivLo: number[] = [];
+      for (let i = W; i < cs.length - W; i++) {
+        let hi = true, lo = true;
+        for (let j = i - W; j <= i + W; j++) {
+          if (j !== i) {
+            if (cs[j].h >= cs[i].h) hi = false;
+            if (cs[j].l <= cs[i].l) lo = false;
+          }
+        }
+        if (hi) pivHi.push(cs[i].h);
+        if (lo) pivLo.push(cs[i].l);
+      }
+      const h1 = pivHi[pivHi.length - 1], h2 = pivHi[pivHi.length - 2];
+      const l1 = pivLo[pivLo.length - 1], l2 = pivLo[pivLo.length - 2];
+      if (h1 == null || l1 == null) throw new Error('pivot swing belum terbentuk di 72 candle');
+      const hh = h2 != null ? h1 > h2 : null;   // higher-high?
+      const hl = l2 != null ? l1 > l2 : null;   // higher-low?
+      const skS = (hh === true ? 1 : hh === false ? -1 : 0) + (hl === true ? 1 : hl === false ? -1 : 0);
+      const arah: ArahVote = skS >= 1 ? 'NAIK' : skS <= -1 ? 'TURUN' : 'NETRAL';
+      const kek = Math.min(88, 34 + Math.abs(skS) * 22);
+      hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
+        `struktur swing 1h (72 candle, pivot ±4): high ${hh == null ? '—' : hh ? 'HH' : 'LH'} · low ${hl == null ? '—' : hl ? 'HL' : 'LL'} — pivot terakhir ${fmtP(h1)} / ${fmtP(l1)} → tulang tren ${arah === 'NETRAL' ? 'berganti/flat: tanpa komitmen struktur' : arah}`,
+        l1, h1);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'swing tak terbaca');
+    }
+  }
+
+  // ---- 14. FIBONACCI SWING 72-jam (v4): klaster retrace 0.382/0.5/0.618 — magnet level ----
+  {
+    const b = DAFTAR[13];
+    try {
+      const { cs } = await klineSpot('60', 72);
+      const hargaKini = cs[cs.length - 1].c;
+      const lo = Math.min(...cs.map((c) => c.l)), hi = Math.max(...cs.map((c) => c.h));
+      if (!(hi > lo)) throw new Error('rentang 72j degenerate');
+      const R = [0.236, 0.382, 0.5, 0.618, 0.786];
+      const lv = R.map((r) => lo + (hi - lo) * r);
+      const atas = lv.filter((v) => v > hargaKini).sort((x, y) => x - y)[0] ?? hi;
+      const bawah = [...lv].filter((v) => v < hargaKini).sort((x, y) => y - x)[0] ?? lo;
+      const pos = (hargaKini - lo) / (hi - lo);
+      const arah: ArahVote = pos <= 0.3 ? 'NAIK' : pos >= 0.7 ? 'TURUN' : 'NETRAL';
+      const kek = Math.min(80, Math.abs(pos - 0.5) * 90 + 24);
+      hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
+        `fib 72-jam: harga ${fmtP(hargaKini)} di ${(pos * 100).toFixed(0)}% rentang ${fmtP(lo)}–${fmtP(hi)} — klaster retrace 0.382 ${fmtP(lo + (hi - lo) * 0.382)} · 0.5 ${fmtP(lo + (hi - lo) * 0.5)} · 0.618 ${fmtP(lo + (hi - lo) * 0.618)} → gravitasi fib ${arah === 'NAIK' ? 'menarik NAIK (menempel dasar rentang)' : arah === 'TURUN' ? 'menarik TURUN (menempel atap rentang)' : 'di tengah retrace: tanpa tekanan tepi'}`,
+        bawah, atas);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'fib tak terbaca');
+    }
+  }
+
+  // ---- 15. BOLLINGER 15-menit (v4): posisi band + slope kanal ----
+  {
+    const b = DAFTAR[14];
+    try {
+      const { cs } = await klineSpot('15', 96);
+      const closes = cs.map((c) => c.c);
+      const N = 20;
+      const s = closes.slice(-N);
+      const mid = s.reduce((a, x) => a + x, 0) / N;
+      const sd = Math.sqrt(s.reduce((a, x) => a + (x - mid) ** 2, 0) / N);
+      const up = mid + 2 * sd, dn = mid - 2 * sd;
+      const c = closes[closes.length - 1];
+      if (!(up > dn) || !Number.isFinite(up)) throw new Error('band degenerate');
+      const pos = (c - dn) / (up - dn);
+      const midLalu = closes.slice(-N - 5, -5).reduce((a, x) => a + x, 0) / N;
+      const slope = ((mid - midLalu) / midLalu) * 100;
+      const arah: ArahVote = pos >= 0.88 ? 'TURUN' : pos <= 0.12 ? 'NAIK' : slope >= 0.02 ? 'NAIK' : slope <= -0.02 ? 'TURUN' : 'NETRAL';
+      const kek = Math.min(82, Math.abs(pos - 0.5) * 70 + Math.abs(slope) * 300 + 20);
+      hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
+        `bollinger 15m (SMA20 ±2σ): harga ${fmtP(c)} di ${(pos * 100).toFixed(0)}% band ${fmtP(dn)}–${fmtP(up)} · slope mid ${slope >= 0 ? '+' : ''}${slope.toFixed(3)}%/5-bar → ${pos >= 0.88 ? 'menempel band atas: regresi bensin turun' : pos <= 0.12 ? 'menempel band bawah: pantulan bensin naik' : arah === 'NAIK' ? 'kanal naik (mid menanjak)' : arah === 'TURUN' ? 'kanal turun (mid menurun)' : 'kanal datar'}`,
+        dn, up);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'bollinger tak terbaca');
+    }
+  }
+
+  // ---- 16. WICK TOLAK 12 candle 1-jam (v4): penolakan sumbu volume-weighted ----
+  {
+    const b = DAFTAR[15];
+    try {
+      const { cs } = await klineSpot('60', 24);
+      const pakai = cs.slice(-12);
+      let upW = 0, loW = 0, totW = 0;
+      for (const c of pakai) {
+        const rng = Math.max(c.h - c.l, 1e-12);
+        const uw = (c.h - Math.max(c.o, c.c)) / rng;
+        const lw = (Math.min(c.o, c.c) - c.l) / rng;
+        upW += uw * c.v; loW += lw * c.v; totW += c.v;
+      }
+      if (totW <= 0 || upW + loW <= 0) throw new Error('sumbu/volume kosong');
+      const imba = ((loW - upW) / (upW + loW)) * 100;
+      const arah: ArahVote = imba >= 18 ? 'NAIK' : imba <= -18 ? 'TURUN' : 'NETRAL';
+      hasil[b.kunci] = sumber(b, arah, Math.min(84, Math.abs(imba) * 1.6 + 16), 'BUKTI',
+        `sumbu 12 candle 1h (volume-weighted): tolak bawah ${((loW / (upW + loW)) * 100).toFixed(0)}% vs tolak atas ${((upW / (upW + loW)) * 100).toFixed(0)}% → ${imba >= 18 ? 'penjual ditolak di bawah — pembeli pertahankan dasar' : imba <= -18 ? 'pembeli ditolak di atas — penjual pertahankan atap' : 'penolakan dua sisi seimbang'}`);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'wick tak terbaca');
+    }
+  }
+
+  // ---- 17. ARUS FUNDING (v4): tren 6 rate terakhir — kerumunan memadat arah mana ----
+  {
+    const b = DAFTAR[16];
+    try {
+      const hist = await dariCache('funding_hist', () => fundingHistoryCadangan(6));
+      if (!hist.length) throw new Error('riwayat funding kosong di venue cadangan');
+      const rates = hist.map((h) => h.rate * 100); // %/8h
+      const mean = rates.reduce((a, x) => a + x, 0) / rates.length;
+      const arahRate = rates[rates.length - 1] - rates[0];
+      const arah: ArahVote = mean >= 0.03 ? 'TURUN' : mean <= -0.03 ? 'NAIK' : 'NETRAL';
+      const kek = Math.min(78, Math.abs(mean) * 500 + Math.abs(arahRate) * 120 + 16);
+      hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
+        `arus funding 6-rate terakhir: rata-rata ${mean >= 0 ? '+' : ''}${mean.toFixed(4)}%/8h · rate ${arahRate >= 0 ? 'menanjak' : 'menurun'} (${rates.map((x) => x.toFixed(3)).join('→')}) — ${mean >= 0.03 ? 'long bayar terus: kerumunan long memadat, bensin squeeze turun' : mean <= -0.03 ? 'short bayar terus: kerumunan short memadat, bensin squeeze naik' : 'funding wajar: turunan tidak membebani arah'}`);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'funding history tak terbaca');
+    }
+  }
+
+  // ---- 18. TEBAR VENUE (v4): harga lintas venue — siapa memimpin tekanan ----
+  {
+    const b = DAFTAR[17];
+    try {
+      const byb = await dariCache('ticker_bybit', async (): Promise<number> => {
+        const j = await getJson<{ result?: { list?: { lastPrice: string }[] } }>(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${SIMBOL}`, 8000);
+        const p = Number((j.result?.list ?? [])[0]?.lastPrice);
+        if (!(p > 0)) throw new Error('bybit ticker kosong');
+        return p;
+      });
+      const cad = await dariCache('ticker_cadangan', () => spotTickerCadangan(SIMBOL));
+      if (!(cad.lastPrice > 0)) throw new Error('ticker cadangan kosong');
+      const mid = (byb + cad.lastPrice) / 2;
+      const spread = ((byb - cad.lastPrice) / mid) * 100;
+      const arah: ArahVote = spread >= 0.15 ? 'NAIK' : spread <= -0.15 ? 'TURUN' : 'NETRAL';
+      hasil[b.kunci] = sumber(b, arah, Math.min(76, 22 + Math.abs(spread) * 180), 'BUKTI',
+        `tebar venue: Bybit ${fmtP(byb)} vs ${cad.sumber} ${fmtP(cad.lastPrice)} → spread ${spread >= 0 ? '+' : ''}${spread.toFixed(3)}% — ${Math.abs(spread) < 0.15 ? 'harga tersebar rapat antar venue: tidak ada venue memimpin tekanan' : spread > 0 ? 'Bybit memimpin NAIK (beli agresif di venue likuid)' : 'Bybit memimpin TURUN (jual agresif di venue likuid)'}`);
+    } catch (e) {
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'tebar venue tak terbaca');
     }
   }
 
