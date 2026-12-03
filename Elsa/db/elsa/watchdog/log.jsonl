@@ -8214,3 +8214,6 @@
 {"at":"2026-12-03T15:58:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T15:59:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T16:00:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T16:01:32.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-03T16:01:36.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T16:03:06.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

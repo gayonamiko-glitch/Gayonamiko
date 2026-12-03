@@ -239,10 +239,25 @@ export async function GET() {
     rekam: { terbuka: terbukaBaris, entri: rantai },
   };
 
-  // ---- 4. sintesis → satu lemparan ----
+  // ---- 4. sintesis → satu lemparan (v5: bola terkunci menaungi tayangan di dalam otak) ----
   const fusion = hitungBissbol(masukan);
   if (gagalSumber.length) fusion.modeTeks += ` · gagal dibaca: ${gagalSumber.join(' · ')}`;
   else if (catatanAdili.length) fusion.modeTeks += ` · ${catatanAdili[0]}`;
+
+  // ---- 4b. HUKUM LABEL TERKUNCI (v5): simpangan re-sintesis dicatat & dipersist ----
+  // re-sintesis yang BERBALIK dari bola terkunci HANYA dicatat sebagai proyeksi
+  // (bukan lemparan); hitungannya masuk gudang supaya kejujuran bisa diaudit.
+  const proy = fusion.lemparan.proyeksiBerikutnya;
+  if (proy?.aktif && !proy.searahTerkunci && terbukaBaris) {
+    const n = (terbukaBaris.simpangan ?? 0) + 1;
+    terbukaBaris.simpangan = n;
+    if (fusion.rekam.terbuka) fusion.rekam.terbuka.simpangan = n;
+    proy.simpangan = n;
+    try {
+      fs.writeFileSync(F_GUDANG, JSON.stringify({ rantai, terbuka: terbukaBaris }, null, 1));
+      fusion.kejujuran.push(`SIMPANGAN #${n} dicatat ke gudang: re-sintesis ${proy.arah} berbalik dari bola terkunci — tidak mengubah label (v5)`);
+    } catch { /* gudang gagal ditulis — simpangan tetap tayang di proyeksi */ }
+  }
 
   // ---- 5. sinar pra-kejadian: kunci lemparan baru bila bola mati ----
   if (!terbukaBaris && fusion.lemparan.targetUtama != null) {
@@ -256,7 +271,12 @@ export async function GET() {
         fusion.rekam.terbuka = baris;
         fusion.rekam.papanSkor = papanSkorDari(rantai, baris);
         fusion.lemparan.pengawas = hitungPengawas(baris, fusion.harga, cRes0.data); // v2: siren langsung hidup
-        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 18 sumber tambang pasar nyata (23 voter / 7 keluarga, v4) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
+        // v5: alasan lahir bola ini dinyatakan — dari pengadilan bola sebelumnya
+        const alasanKunci = catatanAdili.length
+          ? `lemparan baru KARENA bola sebelumnya diadili: ${catatanAdili[0]}`
+          : 'lemparan pertama menyala / bola sebelumnya telah mati — dikunci dari sintesis segar (target dalam jangkauan sejam, v5)';
+        fusion.lemparan.alasanKunci = alasanKunci;
+        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 18 sumber tambang pasar nyata (23 voter / 7 keluarga, v4) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena · ${alasanKunci}`;
         fusion.modeTeks += ` · lemparan baru DIKUNCI: ${baris.id} ${baris.arah} → ${baris.targetUtama} (kepastian ${baris.kepastian}%) · siren pengawas dua sisi menyala`;
       } catch { /* gudang gagal ditulis — lemparan tetap tayang, adili menyusul */ }
     }

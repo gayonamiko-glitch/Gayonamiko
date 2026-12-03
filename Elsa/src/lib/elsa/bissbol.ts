@@ -1234,7 +1234,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     lemparan: {
       arah: arahLemparan,
       jenis,
-      jenisTeks: jenisTeks[jenis],
+      jenisTeks: JENIS_TEKS[jenis],
       kepastian,
       kepastianLevel,
       kepastianRinci,
