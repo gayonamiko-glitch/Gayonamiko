@@ -110,9 +110,23 @@ async function siklus() {
 
 const putar = async () => {
   while (true) {
-    try { await siklus(); }
-    catch (e) { console.log('[aspek] siklus gagal:', e?.message ?? e); }
-    await new Promise((res) => setTimeout(res, SIKLUS_MS));
+    let sukses = false;
+    for (let coba = 0; coba < 4 && !sukses; coba++) {
+      try {
+        await siklus();
+        sukses = true;
+      } catch (e) {
+        const pesan = e?.message ?? String(e);
+        console.log('[aspek] siklus gagal:', pesan);
+        if (/429|rate/i.test(pesan)) {
+          // rate limit — mundur 70 dtk (maks 3 coba ekstra), jangan paksa
+          await new Promise((res) => setTimeout(res, 70000));
+        } else {
+          break;
+        }
+      }
+    }
+    await new Promise((res) => setTimeout(res, sukses ? SIKLUS_MS : 120000));
   }
 };
 putar();
