@@ -2200,3 +2200,12 @@
 {"at":"2026-12-03T07:12:37.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":15410,"rss_mb":900}}
 {"at":"2026-12-03T07:12:50.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
 {"at":"2026-12-03T09:42:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":486,"rss_server_mb":1751}}
+{"at":"2026-12-03T09:46:12.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":474,"rss_server_mb":1756}}
+{"at":"2026-12-03T09:46:52.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":442,"rss_server_mb":1762}}
+{"at":"2026-12-03T09:47:15.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":494,"rss_server_mb":1770}}
+{"at":"2026-12-03T09:47:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":468,"rss_server_mb":1789}}
+{"at":"2026-12-03T09:47:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":480,"rss_server_mb":1779}}
+{"at":"2026-12-03T09:48:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":446,"rss_server_mb":1758}}
+{"at":"2026-12-03T09:48:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":427,"rss_server_mb":1717}}
+{"at":"2026-12-03T09:49:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":471,"rss_server_mb":1789}}
+{"at":"2026-12-03T09:49:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":457,"rss_server_mb":1793}}
