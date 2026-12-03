@@ -59,7 +59,12 @@ export type PrediksiTerekam = {
   anchor: string; anchorHarga: number; status: 'BELUM' | 'KENA' | 'GAGAL' | 'KEWALUARSA'; atAdili: string | null;
 };
 
-type Candle = { t: number; o: number; h: number; l: number; c: number; v: number };
+export type Candle = { t: number; o: number; h: number; l: number; c: number; v: number };
+// V319: statistikLeg/faseKini/petaTangga/backtestTangga/decoupling kini DIEKSPOR —
+// LMCF (infrastruktur baru Peta Parabolik) wajib memakai logika yang SAMA
+// (dilarang hitung ganda, perintah pemilik §5/§6). Semua fungsi MURNI tanpa
+// efek samping — satu-satunya penulis file tetap aspekPasar() via
+// pancarkanDanAdili (tidak diekspor, tetap privat).
 
 // ---------------- baca data ----------------
 function bacaCandle(): Candle[] {
@@ -101,7 +106,7 @@ export function zigzag(c: Candle[], ambang = AMBANG_ZIGZAG): Pivot[] {
 }
 
 // ---------------- statistik leg (hilal & destruksi) ----------------
-function statistikLeg(pivots: Pivot[]) {
+export function statistikLeg(pivots: Pivot[]) {
   const hilal: number[] = []; // % naik LANTAI→PUNCAK
   const destruksi: { pct: number; t: number; puncak: number; lantai: number }[] = []; // % jatuh PUNCAK→LANTAI
   let prev: Pivot | null = null;
@@ -124,7 +129,7 @@ function statistikLeg(pivots: Pivot[]) {
 }
 
 // ---------------- fase kini (aturan terbuka) ----------------
-function faseKini(pivots: Pivot[], hargaLive: number | null, candle: Candle[]): { fase: Fase; teks: string; alasan: string[] } {
+export function faseKini(pivots: Pivot[], hargaLive: number | null, candle: Candle[]): { fase: Fase; teks: string; alasan: string[] } {
   const alasan: string[] = [];
   const harga = hargaLive ?? candle[candle.length - 1].c;
   const n = pivots.length;
@@ -182,7 +187,7 @@ function faseKini(pivots: Pivot[], hargaLive: number | null, candle: Candle[]): 
 }
 
 // ---------------- peta tangga ----------------
-function petaTangga(
+export function petaTangga(
   pivots: Pivot[], candle: Candle[], hargaLive: number | null,
   stat: ReturnType<typeof statistikLeg>, peluangDasar: number | null,
 ): { lantai: Tangga[]; hilal: Tangga[]; destruksi: Tangga[] } {
@@ -282,7 +287,7 @@ function petaTangga(
 }
 
 // ---------------- kalibrasi mundur (prediksi track record ke depan) ----------------
-function backtestTangga(pivots: Pivot[], candle: Candle[]) {
+export function backtestTangga(pivots: Pivot[], candle: Candle[]) {
   // Untuk tiap LANTAI historis: pancarkan tangga ekstensi dari leg SEBELUMNYA,
   // hitung tangga mana yang tersentuh sebelum lantai berikutnya. Jujur per tangga.
   const candleOf = (t: number) => candle.findIndex((x) => x.t >= t);
@@ -325,7 +330,7 @@ function backtestTangga(pivots: Pivot[], candle: Candle[]) {
 }
 
 // ---------------- decoupling (diukur, bukan diklaim) ----------------
-function decoupling(candle: Candle[], btc: Candle[]) {
+export function decoupling(candle: Candle[], btc: Candle[]) {
   const el = new Map(candle.map((x) => [x.t, x]));
   const pairs = btc.filter((x) => el.has(x.t)).map((x) => ({ t: x.t, elsa: el.get(x.t)!.c, btc: x.c }));
   const hitung = (n: number) => {
