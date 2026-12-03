@@ -4279,3 +4279,610 @@
 {"at":"2026-12-02T22:43:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3792: server=hidup, langkah=rutin"}
 {"at":"2026-12-02T22:44:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
 {"at":"2026-12-02T22:45:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1236 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T22:45:08+00:00","jenis":"OTONOM-SINKRON","pesan":"lahan GitHub tersinkron otomatis"}
+{"at":"2026-12-02T22:45:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3793: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:46:08+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:46:10+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3794: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:47:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:47:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:47:12+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3795: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:48:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6200, app HIDUP, surat 0"}
+{"at":"2026-12-02T22:48:12+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:48:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3796: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:49:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:49:16+00:00","jenis":"OTONOM-UJI","pesan":"ujian AIOT dipicu otomatis (uji basi 1811dtk / kode berubah): {\\"meta\\":{\\"nama\\":\\"MICAPROFITA · ARENA AIOT\\",\\"gen\\":\\"G1-AIOT\\",\\"otak\\":\\"V302-AIOT · arah v1.12 (E13 praduga parabolik tanpa plafon PP-v1) · pelac"}
+{"at":"2026-12-02T22:49:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3797: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1237 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T22:50:16+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:50:18+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3798: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:51:18+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:51:22+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3799: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:52:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:52:22+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:52:23+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3800: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:53:23+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:53:25+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3801: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:54:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:54:26+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3802: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1238 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T22:55:26+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:55:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3803: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:56:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:56:30+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3804: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:57:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:57:30+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:57:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3805: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:58:01+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6210"}
+{"at":"2026-12-02T22:58:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6210, app HIDUP, surat 0"}
+{"at":"2026-12-02T22:58:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:58:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3806: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T22:59:33+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T22:59:34+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3807: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:00:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1239 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:00:34+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:00:36+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3808: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:01:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:01:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3809: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:02:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:02:39+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:02:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3810: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:03:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:03:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3811: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:04:42+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:04:43+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3812: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:05:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1240 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:05:43+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:05:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3813: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:06:45+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:06:47+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3814: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:07:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:07:47+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:07:49+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3815: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:08:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6220, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:08:49+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:08:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3816: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:09:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:09:52+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3817: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:10:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1241 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:10:52+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:10:54+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3818: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:11:54+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:11:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3819: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:12:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:12:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:12:59+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3820: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:13:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:14:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3821: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:15:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1242 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:15:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:15:06+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3822: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:16:06+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:16:07+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3823: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:17:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:17:07+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:17:09+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3824: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:18:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6230, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:18:09+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:18:10+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3825: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:19:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:19:11+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3826: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:20:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1243 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:20:11+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:20:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3827: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:21:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:21:14+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3828: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:22:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:22:14+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:22:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3829: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:23:16+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:23:17+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3830: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:24:17+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:24:19+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3831: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:25:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1244 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:25:19+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:25:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3832: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:26:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:26:22+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3833: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:27:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:27:22+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:27:24+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3834: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:28:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6240"}
+{"at":"2026-12-02T23:28:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6240, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:28:24+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:28:25+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3835: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:29:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:29:27+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3836: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:30:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1245 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:30:27+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:30:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3837: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:31:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:31:30+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3838: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:32:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:32:30+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:32:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3839: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:33:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:33:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3840: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:34:33+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:34:35+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3841: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:35:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1246 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:35:35+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:35:36+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3842: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:36:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:36:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3843: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:37:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:37:39+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:37:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3844: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:38:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6250, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:38:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:38:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3845: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:39:42+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:39:43+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3846: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:40:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1247 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:40:43+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:40:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3847: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:41:45+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:41:46+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3848: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:42:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:42:46+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:42:48+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3849: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:43:48+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:43:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3850: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:44:50+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:44:51+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3851: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:45:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1248 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:45:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:45:53+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3852: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:46:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:46:54+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3853: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:47:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:47:54+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:47:56+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3854: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:48:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6260, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:48:56+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:48:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3855: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:49:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:49:59+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3856: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1249 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:50:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:51:01+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3857: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:52:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:52:04+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3858: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:52:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:53:04+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:53:05+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3859: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:54:05+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:54:07+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3860: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1250 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-02T23:55:07+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:55:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3861: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:56:09+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:56:10+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3862: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:57:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:57:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:57:11+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3863: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:58:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6270"}
+{"at":"2026-12-02T23:58:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6270, app HIDUP, surat 0"}
+{"at":"2026-12-02T23:58:12+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:58:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3864: server=hidup, langkah=rutin"}
+{"at":"2026-12-02T23:59:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-02T23:59:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3865: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:00:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1251 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:00:17+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:00:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3866: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:01:04+00:00","jenis":"PREVIEW-PADAM","pesan":"preview padam — kebangkangan: app lokal tetap dijaga, denyut menunggu menyala kembali"}
+{"at":"2026-12-03T00:01:09+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:01:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:01:25+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3867: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:02:08+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:02:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:02:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3868: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:03:05+00:00","jenis":"PREVIEW-MENYALA","pesan":"preview menyala kembali — kematian ditolak"}
+{"at":"2026-12-03T00:03:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:03:29+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3869: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:04:29+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:04:30+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3870: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:05:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1252 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:05:31+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:05:32+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3871: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:06:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:06:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3872: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:06:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:07:33+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:07:35+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3873: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:08:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6280, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:08:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:08:37+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3874: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:09:37+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:09:38+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3875: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:10:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1253 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:10:38+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:10:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3876: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:11:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:11:41+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3877: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:11:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:12:41+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:12:43+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3878: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:13:43+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:13:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3879: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:14:45+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:14:46+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3880: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:15:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1254 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:15:46+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:15:48+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3881: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:16:48+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:16:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3882: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:16:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:17:50+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:17:52+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3883: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:18:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6290, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:18:52+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:18:53+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3884: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:19:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:19:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3885: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:20:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1255 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:20:55+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:20:56+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3886: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:21:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:21:56+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:21:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3887: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:22:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:23:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3888: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:24:00+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:24:02+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3889: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:25:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1256 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:25:02+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:25:05+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3890: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:26:05+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:26:06+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3891: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:26:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:27:06+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:27:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3892: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:28:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6300"}
+{"at":"2026-12-03T00:28:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6300, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:28:08+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:28:10+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3893: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:29:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:29:12+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3894: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:30:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1257 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:30:12+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:30:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3895: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:31:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:31:15+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3896: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:31:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:32:15+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:32:17+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3897: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:33:17+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:33:19+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3898: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:34:19+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:34:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3899: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:35:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1258 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:35:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:35:22+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3900: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:36:22+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:36:23+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3901: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:36:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:37:23+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:37:24+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3902: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:38:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6310, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:38:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:38:27+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3903: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:39:27+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:39:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3904: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:40:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1259 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:40:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:40:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3905: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:41:31+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:41:32+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3906: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:41:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:42:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:42:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3907: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:43:34+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:43:36+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3908: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:44:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:44:38+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3909: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:45:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1260 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:45:38+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:45:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3910: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:46:39+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:46:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3911: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:46:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:47:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:47:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3912: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:48:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6320, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:48:42+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:48:44+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3913: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:49:44+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:49:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3914: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1261 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:50:45+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:50:48+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3915: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:51:48+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:51:49+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3916: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:51:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:52:49+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:52:51+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3917: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:53:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:53:53+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3918: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:54:54+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:54:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3919: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1262 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T00:55:55+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:55:56+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3920: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:56:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:56:56+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:56:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3921: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:57:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:58:01+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3922: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T00:58:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6330"}
+{"at":"2026-12-03T00:58:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6330, app HIDUP, surat 0"}
+{"at":"2026-12-03T00:59:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T00:59:02+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3923: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:00:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1263 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:00:02+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:00:05+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3924: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:01:05+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:01:06+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3925: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:01:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:02:06+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:02:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3926: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:03:09+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:03:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3927: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:04:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:04:15+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3928: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:05:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1264 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:05:15+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:05:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3929: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:06:16+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:06:18+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3930: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:06:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:07:18+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:07:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3931: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:08:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6340, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:08:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:08:22+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3932: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:09:22+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:09:23+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3933: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:10:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1265 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:10:24+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:10:25+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3934: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:11:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:11:27+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3935: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:11:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:12:27+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:12:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3936: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:13:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:13:30+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3937: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:14:30+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:14:32+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3938: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:15:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1266 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:15:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:15:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3939: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:16:33+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:16:35+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3940: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:16:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:17:35+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:17:36+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3941: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:18:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6350, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:18:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:18:38+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3942: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:19:38+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:19:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3943: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:20:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1267 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:20:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:20:41+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3944: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:21:41+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:21:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3945: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:21:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:22:42+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:22:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3946: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:23:45+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:23:47+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3947: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:24:47+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:24:48+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3948: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:25:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1268 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:25:48+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:25:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3949: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:26:50+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:26:51+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3950: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:26:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:27:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:27:52+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3951: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:28:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6360"}
+{"at":"2026-12-03T01:28:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6360, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:28:52+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:28:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3952: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:29:55+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:29:56+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3953: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:30:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1269 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:30:56+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:30:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3954: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:31:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:31:58+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:31:59+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3955: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:32:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:33:01+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3956: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:34:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:34:03+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3957: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:35:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1270 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:35:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:35:05+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3958: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:36:05+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:36:06+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3959: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:36:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:37:06+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:37:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3960: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:38:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6370, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:38:08+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:38:09+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3961: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:39:09+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:39:11+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3962: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:40:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1271 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:40:11+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:40:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3963: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:41:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:41:14+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3964: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:41:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:42:14+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:42:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3965: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:43:16+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:43:17+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3966: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:44:17+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:44:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3967: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:45:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1272 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:45:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:45:21+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3968: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:46:21+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:46:22+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3969: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:46:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:47:23+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:47:24+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3970: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:48:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6380, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:48:24+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:48:26+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3971: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:49:26+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:49:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3972: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1273 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:50:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:50:29+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3973: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:51:29+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:51:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3974: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:51:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:52:31+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:52:32+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3975: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:53:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:53:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3976: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:54:34+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:54:36+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3977: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1274 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T01:55:36+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:55:37+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3978: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:56:37+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:56:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3979: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:56:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:57:39+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:57:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3980: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:58:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6390"}
+{"at":"2026-12-03T01:58:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6390, app HIDUP, surat 0"}
+{"at":"2026-12-03T01:58:40+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:58:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3981: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T01:59:42+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T01:59:44+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3982: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:00:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1275 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:00:44+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:00:46+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3983: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:01:46+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:01:47+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3984: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:01:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:02:47+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:02:49+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3985: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:03:49+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:03:51+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3986: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:04:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:04:52+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3987: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:05:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1276 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:05:52+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:05:54+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3988: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:06:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:06:54+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:06:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3989: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:07:55+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:07:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3990: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:08:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6400, app HIDUP, surat 0"}
+{"at":"2026-12-03T02:08:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:08:59+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3991: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:09:59+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:10:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3992: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:10:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1277 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:11:00+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:11:02+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3993: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:11:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:12:02+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:12:03+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3994: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:13:03+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:13:05+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3995: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:14:05+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:14:07+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3996: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:15:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1278 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:15:07+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:15:08+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3997: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:16:08+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:16:10+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3998: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:16:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:17:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:17:12+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3999: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:18:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6410, app HIDUP, surat 0"}
+{"at":"2026-12-03T02:18:12+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:18:13+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4000: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:19:13+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:19:16+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4001: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:20:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1279 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:20:16+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:20:17+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4002: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:21:17+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:21:19+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4003: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:21:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:22:19+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:22:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4004: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:23:20+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:23:21+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4005: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:24:22+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:24:24+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4006: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:25:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1280 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:25:24+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:25:25+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4007: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:26:25+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:26:26+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4008: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:26:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:27:27+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:27:28+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4009: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:28:00+00:00","jenis":"BELAJAR-MENIT","pesan":"otak menelaah tiap menit - 0
+0 observasi pasar+dompet tercatat di belajar.jsonl, denyut ke-6420"}
+{"at":"2026-12-03T02:28:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6420, app HIDUP, surat 0"}
+{"at":"2026-12-03T02:28:28+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:28:29+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4010: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:29:29+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:29:32+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4011: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:30:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1281 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:30:32+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:30:33+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4012: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:31:34+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:31:35+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4013: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:31:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:32:35+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:32:37+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4014: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:33:37+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:33:39+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4015: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:34:39+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:34:44+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4016: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:35:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1282 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:35:44+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:35:46+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4017: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:36:46+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:36:47+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4018: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:36:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:37:47+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:37:49+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4019: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:38:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 6430, app HIDUP, surat 0"}
+{"at":"2026-12-03T02:38:49+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:38:51+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4020: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:39:51+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:39:53+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4021: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:40:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1283 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
+{"at":"2026-12-03T02:40:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:40:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4022: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:41:53+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:41:55+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:41:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4023: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:42:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:42:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4024: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:43:58+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:44:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-4025: server=hidup, langkah=rutin"}
+{"at":"2026-12-03T02:45:00+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
+{"at":"2026-12-03T02:45:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1284 terealis: folder AIOT/NADI maju di GitHub, app HIDUP, ujian LULUS_SEMPURNA"}
