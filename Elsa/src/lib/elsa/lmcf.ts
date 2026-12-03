@@ -664,13 +664,13 @@ function hitungJalur(
 
   // ---- JALUR A: TURUN dulu ke lantai → NAIK ke hilal → di hilal: apa berikutnya ----
   if (lantai1) {
-    const dropPct = Math.abs((lantai1.harga / harga - 1) * 100);
-    const reclaimMed = med(pasangTN.map((p) => p.reclaim));
-    // sasaran langkah 2 REALISTIS dulu (pemulihan median pasangan leg histori);
-    // hilal struktural tampil sebagai lanjutan pasca-waypoint — dilarang menjanjikan
-    // leg yang belum pernah terjadi sebagai waypoint utama (L1/L3)
-    const sasaran2 = reclaimMed != null && reclaimMed > 0
-      ? { harga: lantai1.harga * (1 + (reclaimMed * dropPct) / 100), dasar: `pemulihan median pasangan leg TURUN→NAIK: reclaim ${r1(reclaimMed * 100)}% dari kedalaman turun` + (hilal1 && hilal1.harga > lantai1.harga ? ` — goal struktural berikut: hilal ${f$(hilal1.harga)}` : ''), butuhPct: reclaimMed * dropPct }
+    const naikMed = med(pasangTN.map((p) => p.naikPct));
+    // sasaran langkah 2 REALISTIS: median absolut leg naik pasangan TURUN→NAIK
+    // (median rasio reclaim tidak dipakai — saat proyeksi turun lebih dalam dari
+    // histori, rasio menggelembungkan sasaran di luar yang pernah terjadi, L1);
+    // hilal struktural tampil sebagai lanjutan pasca-waypoint
+    const sasaran2 = naikMed != null && naikMed > 0
+      ? { harga: lantai1.harga * (1 + naikMed / 100), dasar: `pemulihan median pasangan leg TURUN→NAIK: +${r1(naikMed)}% dari lantai` + (hilal1 && hilal1.harga > lantai1.harga ? ` — goal struktural berikut: hilal ${f$(hilal1.harga)}` : ''), butuhPct: naikMed }
       : (hilal1 && hilal1.harga > lantai1.harga)
         ? { harga: hilal1.harga, dasar: hilal1.dasar, butuhPct: (hilal1.harga / lantai1.harga - 1) * 100 }
         : null;
