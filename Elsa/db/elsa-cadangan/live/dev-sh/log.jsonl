@@ -19038,3 +19038,17 @@
 {"at":"2026-12-03T07:07:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":6664,"mode":"dev.sh"}}
 {"at":"2026-12-03T07:08:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":6694,"mode":"dev.sh"}}
 {"at":"2026-12-03T07:08:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":6725,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:09:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":6755,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:09:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":6786,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:10:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":6816,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:10:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":6846,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:10:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":6858,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T07:11:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":6889,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:11:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":6916,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T07:11:54.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-03T07:11:54.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"Import trace:   App Route:     ./src/lib/elsa/arena.ts     ./src/app/api/elsa/route.ts   ","restart_ke":1}}
+{"at":"2026-12-03T07:11:54.000Z","peristiwa":"MULAI","detail":{"pid":15325,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-03T07:12:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":56,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-03T07:12:40.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 500 in 6.0s  GET /api/elsa 500 in 5.0s  GET /api/elsa 500 in 5.0s  GET /api/elsa 500 in 5.0s  GET /api/elsa 500 in 6.0s  GET /api/elsa 500 in 5.0s ","restart_ke":2}}
+{"at":"2026-12-03T07:12:40.000Z","peristiwa":"MULAI","detail":{"pid":15973,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-03T07:12:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":55,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
