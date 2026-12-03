@@ -360,20 +360,28 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
     }
   }
 
-  // ---- 11. RENTANG 24-JAM (ticker spot) ----
+  // ---- 11. RENTANG 24-JAM (ticker spot Bybit → kline 5m×288 cadangan) ----
   {
     const b = DAFTAR[10];
     try {
-      const j = await getJson<{ result?: { list?: { lastPrice: string; highPrice24h: string; lowPrice24h: string; turnover24h: string; price24hPcnt: string }[] } }>(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${SIMBOL}`, 8000);
-      const r = (j.result?.list ?? [])[0];
-      if (!r) throw new Error('ticker 24h kosong');
-      venue.push('ticker 24j');
-      const last = Number(r.lastPrice), hi = Number(r.highPrice24h), lo = Number(r.lowPrice24h);
+      let last = 0, hi = 0, lo = 0, ubah = 0, src = '';
+      try {
+        const j = await getJson<{ result?: { list?: { lastPrice: string; highPrice24h: string; lowPrice24h: string; price24hPcnt: string }[] } }>(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${SIMBOL}`, 8000);
+        const r = (j.result?.list ?? [])[0];
+        if (!r) throw new Error('ticker 24h kosong');
+        venue.push('ticker 24j');
+        last = Number(r.lastPrice); hi = Number(r.highPrice24h); lo = Number(r.lowPrice24h); ubah = Number(r.price24hPcnt) * 100; src = 'ticker Bybit';
+      } catch {
+        const { cs } = await klineSpot('5', 288);
+        hi = Math.max(...cs.map((c) => c.h)); lo = Math.min(...cs.map((c) => c.l));
+        last = cs[cs.length - 1].c; ubah = ((last - cs[0].o) / Math.max(cs[0].o, 1e-12)) * 100;
+        src = 'candle 5m×288 (cadangan)';
+      }
       const pos = hi > lo ? ((last - lo) / (hi - lo)) * 100 : 50;
       const arah: ArahVote = pos <= 25 ? 'NAIK' : pos >= 75 ? 'TURUN' : 'NETRAL';
       const kek = Math.min(80, Math.abs(pos - 50) * 1.5 + 16);
       hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
-        `posisi dalam rentang 24-jam ${pos.toFixed(0)}% (low $${lo.toFixed(5)} — high $${hi.toFixed(5)}, perubahan ${((Number(r.price24hPcnt)) * 100).toFixed(2)}%) — ${pos <= 25 ? 'menempel dasar: pantulan bensin' : pos >= 75 ? 'menempel puncak: resistance bensin' : 'tengah rentang: tanpa tekanan tepi'}`,
+        `posisi dalam rentang 24-jam ${pos.toFixed(0)}% (low $${lo.toFixed(5)} — high $${hi.toFixed(5)}, perubahan ${ubah.toFixed(2)}%, ${src}) — ${pos <= 25 ? 'menempel dasar: pantulan bensin' : pos >= 75 ? 'menempel puncak: resistance bensin' : 'tengah rentang: tanpa tekanan tepi'}`,
         lo, hi);
     } catch (e) {
       hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'rentang 24j tak terbaca');
