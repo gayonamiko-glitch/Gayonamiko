@@ -2199,3 +2199,4 @@
 {"at":"2026-12-03T07:12:37.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-03T07:12:37.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":15410,"rss_mb":900}}
 {"at":"2026-12-03T07:12:50.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-03T09:42:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":486,"rss_server_mb":1751}}
