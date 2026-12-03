@@ -45,11 +45,12 @@ function dariCache<T>(kunci: string, isi: () => Promise<T>): Promise<T> {
   return isi().then((v) => { cache.set(kunci, { at: Date.now(), val: v }); return v; });
 }
 
-// ---- kline spot 1m/5m/15m: Bybit → MEXC cadangan ----
-async function klineSpot(interval: '1' | '5' | '15', limit: number): Promise<{ cs: Candle[]; venue: string }> {
-  return dariCache(`k_${interval}_${limit}`, async () => {
+// ---- kline spot 1m/5m/15m/1h/4h: Bybit → MEXC cadangan ----
+const MEXC_IV: Record<string, string> = { '1': '1m', '5': '5m', '15': '15m', '60': '60m', '240': '4h' };
+async function klineSpotSym(simbol: string, interval: '1' | '5' | '15' | '60' | '240', limit: number): Promise<{ cs: Candle[]; venue: string }> {
+  return dariCache(`k_${simbol}_${interval}_${limit}`, async () => {
     try {
-      const j = await getJson<{ result?: { list?: string[][] } }>(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${SIMBOL}&interval=${interval}&limit=${limit}`);
+      const j = await getJson<{ result?: { list?: string[][] } }>(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${simbol}&interval=${interval}&limit=${limit}`);
       const cs: Candle[] = (j.result?.list ?? [])
         .map((a) => ({ t: Number(a[0]), o: parseFloat(a[1]), h: parseFloat(a[2]), l: parseFloat(a[3]), c: parseFloat(a[4]), v: parseFloat(a[5]) }))
         .filter((c) => c.t > 0 && c.c > 0)
@@ -57,16 +58,17 @@ async function klineSpot(interval: '1' | '5' | '15', limit: number): Promise<{ c
       if (cs.length >= 30) return { cs, venue: 'Bybit spot' };
       throw new Error('bybit candle kurang');
     } catch {
-      const j = await getJson<(string | number)[][]>(`https://api.mexc.com/api/v3/klines?symbol=${SIMBOL}&interval=${interval}m&limit=${limit}`);
+      const j = await getJson<(string | number)[][]>(`https://api.mexc.com/api/v3/klines?symbol=${simbol}&interval=${MEXC_IV[interval] ?? '1m'}&limit=${limit}`);
       const cs: Candle[] = (Array.isArray(j) ? j : [])
         .map((a) => ({ t: Number(a[0]), o: Number(a[1]), h: Number(a[2]), l: Number(a[3]), c: Number(a[4]), v: Number(a[5]) }))
         .filter((c) => c.t > 0 && c.c > 0)
         .sort((a, b) => a.t - b.t);
-      if (!cs.length) throw new Error('candle 1m/5m/15m tak terbaca dua venue');
+      if (!cs.length) throw new Error('candle tak terbaca dua venue');
       return { cs, venue: 'MEXC spot (cadangan)' };
     }
   });
 }
+const klineSpot = (interval: '1' | '5' | '15' | '60' | '240', limit: number) => klineSpotSym(SIMBOL, interval, limit);
 
 type Baris = { kunci: string; nama: string; keluarga: SumberTambang['keluarga']; bobot: number };
 
@@ -168,7 +170,7 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
           const terbesar = zona.reduce((a, x) => (x.p * x.q > a.p * a.q ? x : a), zona[0]);
           return terbesar.p;
         };
-        const arah: ArahVote = imba >= 15 ? 'NAIK' : imba <= -15 ? 'TURUN' : 'NETRAL';
+        const arah: ArahVote = imba >= 14 ? 'NAIK' : imba <= -14 ? 'TURUN' : 'NETRAL';
         hasil[b.kunci] = sumber(b, arah, Math.abs(imba) * 1.5 + 10, 'BUKTI',
           `bid $${bidDalam.toFixed(0)} vs ask $${askDalam.toFixed(0)} dalam ±2% (${src}) → imbalance ${imba >= 0 ? '+' : ''}${imba.toFixed(1)}% · dinding terberat: ask ${dinding(ask, true) != null ? `$${dinding(ask, true)!.toFixed(5)}` : '—'} / bid ${dinding(bid, false) != null ? `$${dinding(bid, false)!.toFixed(5)}` : '—'}`,
           dinding(bid, false), dinding(ask, true));
@@ -212,14 +214,11 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
     }
   }
 
-  // ---- 5. IKLIM BTC (kline 60m×48, EMA9/21 + momentum 12h) ----
+  // ---- 5. IKLIM BTC (kline 60m×48, EMA9/21 + momentum 12h; Bybit → MEXC cadangan) ----
   {
     const b = DAFTAR[4];
     try {
-      const j = await getJson<{ result?: { list?: string[][] } }>(`https://api.bybit.com/v5/market/kline?category=spot&symbol=BTCUSDT&interval=60&limit=48`, 9000);
-      const cs: Candle[] = (j.result?.list ?? [])
-        .map((a) => ({ t: Number(a[0]), o: Number(a[1]), h: Number(a[2]), l: Number(a[3]), c: Number(a[4]), v: Number(a[5]) }))
-        .filter((c) => c.t > 0 && c.c > 0).sort((a, b2) => a.t - b2.t);
+      const { cs } = await klineSpotSym('BTCUSDT', '60', 48);
       if (cs.length < 30) throw new Error('kline BTC kurang');
       venue.push('BTC kline');
       const closes = cs.map((c) => c.c);
