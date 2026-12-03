@@ -2284,3 +2284,9 @@
 {"at":"2026-12-03T15:41:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-12-03T15:41:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
 {"at":"2026-12-03T15:41:32.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T15:47:34.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T15:47:34.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T15:47:35.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T15:47:35.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T15:47:35.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T15:47:35.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
