@@ -1,40 +1,40 @@
- [90m    |[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [31m[1m^[22m[39m
- [90m 54 |[39m [36mexport[39m type [33mBuktiDuty[39m [33m=[39m { name[33m:[39m string[33m;[39m pass[33m:[39m boolean[33m;[39m note[33m:[39m string }[33m;[39m
- [90m 55 |[39m [36mexport[39m type [33mFaktor[39m [33m=[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m number[33m>[39m[33m;[39m
- [90m 56 |[39m [36mexport[39m type [33mRencana[39m [33m=[39m {[0m
-
-Expected a semicolon
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/arena.ts
-    ./src/app/api/elsa/route.ts
-
-
-⨯ ./src/lib/elsa/arena.ts:53:3386
-Parsing ecmascript source code failed
-[0m [90m 51 |[39m [36mexport[39m [36mconst[39m [33mGUARD_MC_MIN[39m [33m=[39m [35m0.38[39m[33m;[39m [90m// guard Monte Carlo: tangga target ≥ 38%[39m
- [90m 52 |[39m [36mexport[39m [36mconst[39m [33mGEN[39m [33m=[39m [32m'G1-ELSA'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 53 |[39m [36mexport[39m [36mconst[39m [33mOTAK_VERSI[39m [33m=[39m [32m'V314-ELSA · bissbol-v1 BISSBOL ARENA (perintah pemilik 2026-12-03: "Disini kita akan buat tab baru yakni BISSBOL ARENA — kita untuk mengambil keputusan PASTI dari hasil dimana laporan diambil dari rezim, arena hari ini, peta waktu, wallstreet, radar roso. Sehingga arah jelasnya kita bisa tau tembak kemana dulu fenomenanya, apakah harga justru di sekian menit kemudian akan kemana, dan rentang sejam kemudian akan berapa, dan kita tau pergejolakan harga itu gmn. Layaknya permainan bissbol — apakah lemparan yang dilempar akan kemana kita bisa, dan disinilah tuntutannya: kita harus jelas arah akan dimainkan ke berapa SEBELUM harga kena. Dan sangat fatal kalau ternyata harga melonjak dari target yang ditentukan. Misal arah turun maka harus turun, dan saat terkena wajib sangat cekat menentukan. Bissbol arena ini ibaratnya kaya sinar cahaya — sebelum harga itu terjadi kita harus bisa tangkap. Pasar bisa kaya seolah rezim bilang naik padahal arah sebenarnya DITURUNKAN, dan rezim bilang naik tapi peta bilang diturunkan — disinilah perananya Bissbol Arena: keputusan yang lebih terjamin. Kita tau pergerakan yang pasti akan terjadi, bukannya masih bertanya dan bentrokan." — ① PANGLIMA SUMBER: 5 laporan jadi 5 suara berarah (RADAR_ROSO 0.26 AKSI-LIKUIDASI · WALLSTREET 0.22 AKSI-ALIRAN · ARENA 0.22 SINTESIS-DISIPLIN · PETA 0.18 PETA-MAGNET · REZIM 0.12 NARASI-LINGKUNGAN), tiap suara = arah + keyakinan + umur + dasar BUKTI/CAMPURAN/ASUMSI; mati/usang DINYATAKAN bukan diarang ② WASIT BENTROKAN 4 aturan: AKSI > NARASI (uang menang atas kata-kata — rezim bisa bilang naik padahal DITURUNKAN) · SEGAR > LAYU (10-30m ×0.90 · 30-60 ×0.80 · 60-120 ×0.60 · >120 ×0.40) · BUKTI > ASUMSI (×1.0/0.85/0.65) · TAK PERNAH MENOLAK MEMUTUS (skor tipis dijawab tiebreak AKSI); SKOR = Σ(±kep×bobot_efe)/Σbobot_efe; KEPASTIAN = 35+|skor|×0.55+15×(setuju/5)−6×bentrokan clamp 5..95 dengan level PASTI_TERUKUR/TERUKUR/LEMAH_TETAP_DIJAWAB ③ LEMPARAN PASTI: TARGET UTAMA = magnet/klaster/dinding-ask/target-lepas TERDEKAT layak (≥0.35×reach; reach = zz harian ×0.45 sejam) + TARGET JAUH; ZONA STRIKE = rentang sejam bracket jalan lemparan; JENIS lemparan FASTBALL/CURVEBALL(umpan dulu)/SLIDER/SPLITTER(jatuh-cepat-panen)/KNUCKLEBALL(bentrokan≥2); 3 BABAK menit 0-15/15-30/30-60 ber-tanda-kalah ④ PAGAR FATAL: PAGAR LAWAN (dukungan/resistance nyata terdekat — pecah dulu = FOUL/gugur) + PAGAR MELAMPAUI (target ±0.85×reach — harga melonjak dari target = HOMERUN FATAL diperjanjian SEBELUM terjadi) + SAAT KENA (aksi cekat ditulis lebih dulu) ⑤ SINAR PRA-KEJADIAN: lemparan DIKUNCI db/elsa/bissbol/lemparan.json (hash-chain sha256 + waktu kunci + harga kunci) SEBELUM harga bergerak, diadili candle MENIT nyata (Bybit→MEXC): STRIKE/FOUL/HOMERUN/BALL konservatif satu-candle-dua-sisi=FOUL; PAPAN SKOR strike-rate ⑥ API /api/elsa/bissbol self-fetch 3 organ internal (preseden siklus-runtime) + candle 1m + TTL 45s + snapshot anti-mati kesan-terakhir.json; organ murni bissbol.ts tanpa fetch ⑦ UI tab BISSBOL ARENA: lemparan final + papan 5 sumber + wasit + babak + pergejolakan + pagar + saat-kena + papan skor + KEPUTUSAN FINAL di paling bawah (MAKA/KEMUDIAN/PENGUNCAT — hukum 42 diturunkan ke sini) · HASIL UJI: API 200 mode PENUH, lemparan terkunci hash, 5/5 sumber terbaca, tab AKTIF · hukum 43 MANDAT'[39m)
- [90m    |[39m                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [31m[1m^[22m[39m
- [90m 54 |[39m [36mexport[39m type [33mBuktiDuty[39m [33m=[39m { name[33m:[39m string[33m;[39m pass[33m:[39m boolean[33m;[39m note[33m:[39m string }[33m;[39m
- [90m 55 |[39m [36mexport[39m type [33mFaktor[39m [33m=[39m [33mRecord[39m[33m<[39m[33mstring[39m[33m,[39m number[33m>[39m[33m;[39m
- [90m 56 |[39m [36mexport[39m type [33mRencana[39m [33m=[39m {[0m
-
-Expected a semicolon
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/arena.ts
-    ./src/app/api/elsa/route.ts
-
-
-○ Compiling /_error ...
- GET /api/elsa 500 in 5.0s
- GET /api/elsa 500 in 4.9s
- GET /api/elsa 500 in 6.0s
- GET /api/elsa 500 in 5.0s
- GET /api/elsa 500 in 5.0s
- GET /api/elsa 500 in 5.0s
- GET /api/elsa 500 in 6.0s
- GET /api/elsa 500 in 5.0s
+ POST /api/elsa/briefing 200 in 23ms (compile: 3ms, render: 20ms)
+ GET /api/elsa 200 in 23ms (compile: 1963µs, render: 21ms)
+ GET /api/elsa 200 in 20ms (compile: 1917µs, render: 18ms)
+ GET /api/elsa 200 in 60ms (compile: 2ms, render: 58ms)
+ GET /api/elsa 200 in 21ms (compile: 1784µs, render: 19ms)
+ GET /api/elsa 200 in 31ms (compile: 1986µs, render: 29ms)
+ GET /api/elsa 200 in 192ms (compile: 28ms, render: 164ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 18ms (compile: 1704µs, render: 17ms)
+ GET /api/elsa 200 in 21ms (compile: 1960µs, render: 19ms)
+ GET /api/elsa/ujian-mandiri 200 in 24ms (compile: 1406µs, render: 22ms)
+ POST /api/elsa/persilangan 200 in 20ms (compile: 3ms, render: 17ms)
+ GET /api/elsa 200 in 29ms (compile: 5ms, render: 24ms)
+[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (96 candle)
+[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (48 candle)
+[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (240 candle)
+ GET /api/elsa 200 in 3.9s (compile: 2ms, render: 3.9s)
+ GET /api/elsa 200 in 21ms (compile: 1966µs, render: 19ms)
+ GET /api/elsa 200 in 23ms (compile: 1709µs, render: 21ms)
+ GET /api/elsa 200 in 47ms (compile: 4ms, render: 43ms)
+ GET /api/elsa/ujian-mandiri 200 in 44ms (compile: 3ms, render: 41ms)
+ POST /api/elsa/pertumbuhan 200 in 102ms (compile: 3ms, render: 99ms)
+ GET /api/elsa 200 in 29ms (compile: 1914µs, render: 28ms)
+ GET /api/elsa 200 in 23ms (compile: 3ms, render: 20ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 22ms (compile: 4ms, render: 18ms)
+ GET /api/elsa 200 in 21ms (compile: 1760µs, render: 19ms)
+ GET /api/elsa/ujian-mandiri 200 in 28ms (compile: 2ms, render: 26ms)
+ POST /api/elsa 200 in 402ms (compile: 1182µs, render: 401ms)
+[bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (200 candle)
+[bybit-cadangan] ELSAUSDT 240 — Bybit menolak (bybit 403 ELSAUSDT 240), pakai venue cadangan SEGAR (200 candle)
+[bybit-cadangan] BTCUSDT D — Bybit menolak (bybit 403 BTCUSDT D), pakai venue cadangan SEGAR (200 candle)
+ GET /api/elsa 200 in 2.7s (compile: 1808µs, render: 2.7s)
+ GET /api/elsa 200 in 23ms (compile: 1761µs, render: 22ms)
+ GET /api/elsa 200 in 18ms (compile: 1868µs, render: 16ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 30ms (compile: 6ms, render: 25ms)
+ GET /api/elsa 200 in 26ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 29ms (compile: 1800µs, render: 28ms)
+ GET /api/elsa 200 in 62ms (compile: 2ms, render: 60ms)
