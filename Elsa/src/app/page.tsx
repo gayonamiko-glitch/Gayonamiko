@@ -12,7 +12,7 @@ import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
-import type { LMCFData } from '@/lib/elsa/lmcf';
+import type { LMCFData, JalurData } from '@/lib/elsa/lmcf';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
@@ -6498,6 +6498,75 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
 }
 
 // ============================================================
+// KARTU JALUR HARGA (lmcf-v1 §6b) — peta parabolik BERURUTAN, jawaban
+// langsung pertanyaan pemilik: "harga akan DITURUNKAN ke sekian untuk
+// mencapai hilal tertentu; nanti naik ke sekian; di sekian apakah hilalnya
+// diturunkan atau dinaikkan". Tiap waypoint punya arah, harga, dasar,
+// peluang bersyarat + peluang jalur (produk), rentang hari & tanggal, bukti;
+// di waypoint akhir: distribusi "apa berikutnya" dengan harga sasaran.
+function KartuJalur({ j }: { j: JalurData }) {
+  const panah = (a: string) => (a === 'NAIK' ? '↑ NAIK' : '↓ TURUN');
+  const warna = (a: string) => (a === 'NAIK' ? 'text-emerald-300' : 'text-rose-300');
+  const kisih = (a: string | null, b: string | null) => (a && b ? `${a} → ${b}` : a ?? b ?? '');
+  return (
+    <Kartu className="border-fuchsia-400/40 bg-fuchsia-500/[0.04]">
+      <JudulKecil warna="text-fuchsia-300">JALUR HARGA — peta parabolik berurutan: waypoint pertama → di waypoint itu diturunkan atau dinaikkan → waypoint berikutnya (seluruh angka dari histori koin sendiri)</JudulKecil>
+      <div className="mt-1 rounded-lg border border-fuchsia-400/40 bg-black/50 p-3 text-[12px] leading-relaxed text-fuchsia-50">
+        <span className="font-black text-fuchsia-300">KALIMAT LANGSUNG:</span> {j.teksUtama}
+      </div>
+      <div className="mt-2 grid gap-2 lg:grid-cols-2">
+        {j.cabang.map((c) => (
+          <div key={c.id} className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[12px] font-black text-neutral-100">{c.label}</div>
+              {c.peluangPct != null && <Badge tone={c.peluangPct >= 50 ? 'hijau' : c.peluangPct >= 25 ? 'amber' : 'netral'}>peluang leg-1 {c.peluangPct}%</Badge>}
+            </div>
+            <div className="mt-2 space-y-2">
+              {c.titik.map((t) => (
+                <div key={t.langkah} className="rounded-md border border-white/10 bg-black/40 p-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className={`text-[13px] font-black ${warna(t.arah)}`}>{panah(t.arah)}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-neutral-500">langkah {t.langkah}</span>
+                    <span className="font-mono text-[16px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluangLegPct != null && <Badge tone={t.peluangLegPct >= 50 ? 'hijau' : t.peluangLegPct >= 25 ? 'amber' : 'netral'}>leg {t.peluangLegPct}%</Badge>}
+                    {t.peluangJalurPct != null && t.langkah > 1 && <Badge tone="netral">jalur {t.peluangJalurPct}%</Badge>}
+                  </div>
+                  <div className="mt-1 text-[11px] leading-snug text-neutral-300">{t.dasar}</div>
+                  {(t.hariTengah != null || t.tglTengah) && (
+                    <div className="mt-1 text-[10px] text-amber-200/80">
+                      {t.hariTengah != null && `durasi ${t.hariAwal ?? '—'}–${t.hariAkhir ?? '—'} hari (median ${t.hariTengah})`}
+                      {t.tglTengah && ` · kisih tanggal ${kisih(t.tglAwal, t.tglAkhir)}`}
+                    </div>
+                  )}
+                  <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.bukti}</div>
+                </div>
+              ))}
+              {c.titik.length >= 2 && c.pascaTitikAkhir.length > 0 && (
+                <div className="rounded-md border border-amber-400/30 bg-amber-500/[0.06] p-2.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-300">di ${fmtHarga(c.titik[c.titik.length - 1].harga)} — apakah hilalnya diturunkan atau dinaikkan?</div>
+                  <div className="mt-1.5 space-y-1">
+                    {c.pascaTitikAkhir.map((p) => (
+                      <div key={p.nama} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className={p.arah === 'NAIK' ? 'text-emerald-300' : p.arah === 'TURUN' ? 'text-rose-300' : 'text-neutral-300'}>
+                          {p.arah === 'NAIK' ? '↑' : p.arah === 'TURUN' ? '↓' : '→'} {p.nama}{p.target != null ? ` → $${fmtHarga(p.target)}` : ''}
+                        </span>
+                        <span className="font-black text-neutral-100">{p.prob ?? '—'}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-1 text-[10px] text-neutral-500">distribusi pasca-target histori koin ini — first-hit 30 hari, bukan kepastian (L3/L5)</p>
+                </div>
+              )}
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-neutral-400 italic">{c.teks}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[10px] leading-snug text-neutral-500">{j.teksJujur} · harga mulai jalur ${fmtHarga(j.hargaMulai)}</p>
+    </Kartu>
+  );
+}
+
 // PANEL LMCF (lmcf-v1) — LIVING MARKET CYCLE FORMULA + PUSAT INTEGRASI
 // Dokumen pemilik yuyanaka.blogspot.com/2026/12/hauda.html utuh:
 //   5 PERTANYAAN (WHAT/WHEN/HOW LONG/WHAT NEXT/HOW CERTAIN),
@@ -6543,6 +6612,9 @@ function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
         </div>
         <p className="mt-2 text-[11px] text-neutral-500">{m.modeTeks} · sumber candle: {m.sumberCandle}</p>
       </Kartu>
+
+      {/* ===== JALUR HARGA — peta parabolik berurutan (waypoint → turun/naik di waypoint itu) ===== */}
+      {m.jalur && <KartuJalur j={m.jalur} />}
 
       {/* ===== kondisi + ATH/ATL ===== */}
       <Kartu>

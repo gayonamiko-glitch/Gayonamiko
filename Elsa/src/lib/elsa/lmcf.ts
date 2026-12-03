@@ -104,6 +104,19 @@ export type PrediksiWaktu = {
   prob: Angka; n: number; bukti: string; sumber: string;
 };
 export type SkenarioPasca = { nama: string; prob: Angka; n: number; medianHari: Angka };
+export type TitikJalur = {
+  langkah: number; arah: 'NAIK' | 'TURUN'; harga: number; dasar: string;
+  peluangLegPct: Angka; peluangJalurPct: Angka;
+  hariAwal: Angka; hariTengah: Angka; hariAkhir: Angka;
+  tglAwal: string | null; tglTengah: string | null; tglAkhir: string | null;
+  bukti: string;
+};
+export type PascaTitik = { nama: string; arah: 'NAIK' | 'TURUN' | 'SIDER'; prob: Angka; target: Angka; medianHari: Angka };
+export type CabangJalur = {
+  id: 'TURUN-DULU' | 'NAIK-DULU'; label: string; peluangPct: Angka;
+  titik: TitikJalur[]; pascaTitikAkhir: PascaTitik[]; teks: string;
+};
+export type JalurData = { hargaMulai: number; cabang: CabangJalur[]; teksUtama: string; teksJujur: string };
 export type SumberSuara = {
   kunci: string; nama: string; arah: 'NAIK' | 'TURUN' | 'NETRAL';
   keyakinan: Angka; bobot: number; dasar: string; kehidupan: string; umurMenit: Angka;
@@ -138,6 +151,7 @@ export type LMCFData = {
   waktu: PrediksiWaktu[];
   durasi: { kategori: 'FAST' | 'NORMAL' | 'SLOW'; hariBerjalan: Angka; medianHistoris: Angka; p25: Angka; p75: Angka; n: number; teks: string };
   harga: { targetNaik: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; targetTurun: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; potensiNaikPct: Angka; potensiTurunPct: Angka; kedalamanKoreksiMedianPct: Angka };
+  jalur: JalurData | null;
   praKejadian: { turun: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string }; naik: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string } };
   pascaTarget: { ath: { skenario: SkenarioPasca[]; n: number; teks: string }; atl: { skenario: SkenarioPasca[]; n: number; teks: string } };
   pola: { kandidat: { tgl: string; skorMirip: number; ubah30HariPct: Angka; maxNaikPct: Angka; maxTurunPct: Angka }[]; teks: string };
@@ -606,6 +620,160 @@ function pascaTarget(pivots: Pivot[], candle: Candle[]) {
     atl: { skenario: atlSk, n: nLantai, teks: `${nPuncachTeks(nLantai)} · ${teksJalur}` },
   };
 }
+
+// ---------------- 6b) JALUR HARGA — peta parabolik berurutan ----------------
+// Pertanyaan pemilik 2026-12-04: "harga akan DITURUNKAN ke sekian untuk
+// mencapai hilal tertentu; nanti naik ke sekian; di sekian apakah hilalnya
+// akan diturunkan atau dinaikkan — kita harus tahu". Dijawab dengan RANTAI
+// WAYPOINT yang seluruh angkanya dari histori koin sendiri, bukan karangan:
+//   langkah 1 = tangga aktif terdekat (petaTangga aspek-pasar) + mesin waktu;
+//   langkah 2 = pasangan leg historis TURUN→NAIK / NAIK→TURUN → sasaran
+//               struktur berikutnya + peluang empiris "berapa banyak pasangan
+//               leg yang menyapu setinggi itu";
+//   langkah 3 = distribusi pasca-target (§6) → "di titik itu, apa berikutnya"
+//               lengkap harga sasaran tiap cabang.
+// Peluang jalur = produk peluang bersyarat (ditulis eksplisit). Cabang
+// TIDAK dipaksa satu: TURUN-dulu dan NAIK-dulu ditulis berdua (L7).
+function hitungJalur(
+  harga: number, legs: LegSiklus[],
+  peta: { lantai: Tangga[]; hilal: Tangga[]; destruksi: Tangga[] },
+  pasca: { ath: { skenario: SkenarioPasca[]; n: number }; atl: { skenario: SkenarioPasca[]; n: number } },
+  waktu: PrediksiWaktu[], nowMs: number, athPuncak: number, atlDasar: number,
+): JalurData | null {
+  const f$ = (v: number) => `$${v.toFixed(v < 0.1 ? 5 : 4)}`;
+  const tgDari = (h: Angka, baseMs: number | null): string | null =>
+    h == null || baseMs == null ? null : ISO(baseMs + Math.max(1, Math.round(h)) * HARI_MS);
+  const statHari = (h: number[]) => ({ p25: pctile(h, 0.25), p50: med(h), p75: pctile(h, 0.75) });
+  const sc = (list: SkenarioPasca[], potongan: string) => list.find((s) => s.nama.startsWith(potongan)) ?? null;
+
+  // statistik pasangan leg (semua leg di sini utuh pivot→pivot)
+  const pasangTN: { naikPct: number; reclaim: number; hariNaik: number }[] = [];
+  const pasangNT: { turunPct: number; hariTurun: number }[] = [];
+  for (let i = 0; i + 1 < legs.length; i++) {
+    const a = legs[i], b = legs[i + 1];
+    if (a.arah === 'TURUN' && b.arah === 'NAIK' && -a.pct > 1) pasangTN.push({ naikPct: b.pct, reclaim: b.pct / -a.pct, hariNaik: b.hari });
+    if (a.arah === 'NAIK' && b.arah === 'TURUN' && -b.pct > 1) pasangNT.push({ turunPct: -b.pct, hariTurun: b.hari });
+  }
+
+  const wTurun = waktu.find((w) => w.kejadian.startsWith('breakdown')) ?? null;
+  const wNaik = waktu.find((w) => w.kejadian.startsWith('breakout')) ?? null;
+  const lantai1 = peta.lantai.find((t) => t.status === 'AKTIF') ?? null;
+  const hilal1 = peta.hilal.find((t) => t.status === 'AKTIF') ?? null;
+  const destruksi1 = peta.destruksi.find((t) => t.status === 'AKTIF') ?? null;
+  const hilalLanjut = peta.hilal.find((t) => t.status === 'AKTIF' && hilal1 != null && t.harga > hilal1.harga) ?? null;
+  const cabang: CabangJalur[] = [];
+
+  // ---- JALUR A: TURUN dulu ke lantai → NAIK ke hilal → di hilal: apa berikutnya ----
+  if (lantai1) {
+    const dropPct = Math.abs((lantai1.harga / harga - 1) * 100);
+    const reclaimMed = med(pasangTN.map((p) => p.reclaim));
+    // sasaran langkah 2: hilal struktural di atas lantai; bila tak ada, proyeksi reclaim median
+    const sasaran2 = (hilal1 && hilal1.harga > lantai1.harga)
+      ? { harga: hilal1.harga, dasar: hilal1.dasar, butuhPct: (hilal1.harga / lantai1.harga - 1) * 100 }
+      : reclaimMed != null && reclaimMed > 0
+        ? { harga: lantai1.harga * (1 + (reclaimMed * dropPct) / 100), dasar: `proyeksi pemulihan median: reclaim ${r1(reclaimMed * 100)}% dari kedalaman turun (n=${pasangTN.length})`, butuhPct: reclaimMed * dropPct }
+        : null;
+    if (sasaran2) {
+      const sapu = pasangTN.length ? pasangTN.filter((p) => p.naikPct >= sasaran2.butuhPct).length : 0;
+      const peluang2: Angka = pasangTN.length >= 2 ? r1((sapu / pasangTN.length) * 100) : null;
+      const recov = sc(pasca.atl.skenario, 'RECOVERY');
+      const hariNaik = statHari(pasangTN.map((p) => p.hariNaik));
+      const baseA = wTurun?.hariTengah != null ? nowMs + wTurun.hariTengah * HARI_MS : null;
+      const baseAwal = wTurun?.hariAwal != null ? nowMs + wTurun.hariAwal * HARI_MS : null;
+      const baseAakhir = wTurun?.hariAkhir != null ? nowMs + wTurun.hariAkhir * HARI_MS : null;
+      const t1: TitikJalur = {
+        langkah: 1, arah: 'TURUN', harga: lantai1.harga, dasar: lantai1.dasar,
+        peluangLegPct: wTurun?.prob ?? null, peluangJalurPct: wTurun?.prob ?? null,
+        hariAwal: wTurun?.hariAwal ?? null, hariTengah: wTurun?.hariTengah ?? null, hariAkhir: wTurun?.hariAkhir ?? null,
+        tglAwal: wTurun?.tglAwal ?? null, tglTengah: wTurun?.tglTengah ?? null, tglAkhir: wTurun?.tglAkhir ?? null,
+        bukti: wTurun?.bukti ?? `lantai struktur nyata ${f$(lantai1.harga)} — peluang sentuh tidak terukur (BUKTI KURANG)`,
+      };
+      const t2: TitikJalur = {
+        langkah: 2, arah: 'NAIK', harga: r7(sasaran2.harga), dasar: sasaran2.dasar,
+        peluangLegPct: peluang2, peluangJalurPct: peluang2 != null && t1.peluangLegPct != null ? r1((t1.peluangLegPct * peluang2) / 100) : null,
+        hariAwal: hariNaik.p25, hariTengah: hariNaik.p50, hariAkhir: hariNaik.p75,
+        tglAwal: tgDari(hariNaik.p25, baseAwal), tglTengah: tgDari(hariNaik.p50, baseA), tglAkhir: tgDari(hariNaik.p75, baseAakhir),
+        bukti: `perlu leg naik +${r1(sasaran2.butuhPct)}% dari lantai; ${sapu}/${pasangTN.length} pasangan leg TURUN→NAIK historis menyapu setinggi itu` +
+          (recov?.prob != null ? ` · pantulan ≥15% pasca-lantai ${recov.prob}% (n=${pasca.atl.n})` : ''),
+      };
+      const pascaA: PascaTitik[] = [];
+      const sLanjut = sc(pasca.ath.skenario, 'ATH_BARU');
+      if (sLanjut) pascaA.push({ nama: 'DINAIKKAN lagi (lanjut parabola)', arah: 'NAIK', prob: sLanjut.prob, target: hilalLanjut?.harga ?? athPuncak, medianHari: sLanjut.medianHari });
+      const sRej = sc(pasca.ath.skenario, 'REJECTION');
+      if (sRej) pascaA.push({ nama: 'DITURUNKAN lagi (rejection koreksi ≥15%)', arah: 'TURUN', prob: sRej.prob, target: lantai1.harga, medianHari: sRej.medianHari });
+      const sPecah = sc(pasca.ath.skenario, 'PECAH');
+      if (sPecah) pascaA.push({ nama: 'DITURUNKAN lagi (pecah lantai leg)', arah: 'TURUN', prob: sPecah.prob, target: destruksi1?.harga ?? atlDasar, medianHari: sPecah.medianHari });
+      const sSider = sc(pasca.ath.skenario, 'tanpa kejadian');
+      if (sSider) pascaA.push({ nama: 'sider (jalan biasa 30 hari)', arah: 'SIDER', prob: sSider.prob, target: null, medianHari: sSider.medianHari });
+      const urai = (p: PascaTitik) => p.arah === 'SIDER'
+        ? `sider (${p.prob ?? '—'}%)`
+        : `${p.arah === 'NAIK' ? 'naik lagi ke' : 'turun lagi ke'} ${f$(p.target as number)} (${p.prob ?? '—'}%)`;
+      const teksA =
+        `harga DITURUNKAN ke ${f$(lantai1.harga)} (${lantai1.dasar}) — peluang ${wTurun?.prob ?? '—'}%` +
+        (wTurun?.tglTengah != null ? `, kisih ${wTurun.tglAwal ?? '—'} → ${wTurun.tglAkhir ?? '—'}` : '') +
+        ` → dari sana NAIK ke ${f$(t2.harga)} (${t2.dasar}) — peluang bersyarat ${peluang2 ?? '—'}%` +
+        (tgDari(hariNaik.p50, baseA) ? `, diperkirakan ${tgDari(hariNaik.p50, baseA)}` : '') +
+        ` → di ${f$(t2.harga)}: ` +
+        (pascaA.length ? pascaA.map(urai).join(' · ') : 'distribusi pasca-target belum cukup (BUKTI KURANG)');
+      cabang.push({ id: 'TURUN-DULU', label: 'JALUR A — TURUN dulu, lalu NAIK', peluangPct: wTurun?.prob ?? null, titik: [t1, t2], pascaTitikAkhir: pascaA, teks: teksA });
+    }
+  }
+
+  // ---- JALUR B: NAIK dulu ke hilal → TURUN ke lantai → di lantai: apa berikutnya ----
+  if (hilal1 && lantai1 && hilal1.harga > lantai1.harga) {
+    const magnitudo = Math.abs((lantai1.harga / hilal1.harga - 1) * 100);
+    const sapu = pasangNT.length ? pasangNT.filter((p) => p.turunPct >= magnitudo).length : 0;
+    const peluang2: Angka = pasangNT.length >= 2 ? r1((sapu / pasangNT.length) * 100) : null;
+    const turunMed = med(pasangNT.map((p) => p.turunPct));
+    const hariTurun = statHari(pasangNT.map((p) => p.hariTurun));
+    const rej = sc(pasca.ath.skenario, 'REJECTION');
+    const baseB = wNaik?.hariTengah != null ? nowMs + wNaik.hariTengah * HARI_MS : null;
+    const baseBawal = wNaik?.hariAwal != null ? nowMs + wNaik.hariAwal * HARI_MS : null;
+    const baseBakhir = wNaik?.hariAkhir != null ? nowMs + wNaik.hariAkhir * HARI_MS : null;
+    const t1: TitikJalur = {
+      langkah: 1, arah: 'NAIK', harga: hilal1.harga, dasar: hilal1.dasar,
+      peluangLegPct: wNaik?.prob ?? null, peluangJalurPct: wNaik?.prob ?? null,
+      hariAwal: wNaik?.hariAwal ?? null, hariTengah: wNaik?.hariTengah ?? null, hariAkhir: wNaik?.hariAkhir ?? null,
+      tglAwal: wNaik?.tglAwal ?? null, tglTengah: wNaik?.tglTengah ?? null, tglAkhir: wNaik?.tglAkhir ?? null,
+      bukti: wNaik?.bukti ?? `hilal struktur nyata ${f$(hilal1.harga)} — peluang sentuh tidak terukur (BUKTI KURANG)`,
+    };
+    const t2: TitikJalur = {
+      langkah: 2, arah: 'TURUN', harga: lantai1.harga, dasar: `re-test lantai utama ${f$(lantai1.harga)} setelah puncak hilal` +
+        (turunMed != null ? ` — median destruksi pasangan leg NAIK→TURUN ${r1(turunMed)}% (n=${pasangNT.length})` : ''),
+      peluangLegPct: peluang2, peluangJalurPct: peluang2 != null && t1.peluangLegPct != null ? r1((t1.peluangLegPct * peluang2) / 100) : null,
+      hariAwal: hariTurun.p25, hariTengah: hariTurun.p50, hariAkhir: hariTurun.p75,
+      tglAwal: tgDari(hariTurun.p25, baseBawal), tglTengah: tgDari(hariTurun.p50, baseB), tglAkhir: tgDari(hariTurun.p75, baseBakhir),
+      bukti: `perlu leg turun ${r1(magnitudo)}% dari hilal; ${sapu}/${pasangNT.length} pasangan leg NAIK→TURUN historis beratnya setara itu` +
+        (rej?.prob != null ? ` · koreksi ≥15% pasca-puncak ${rej.prob}% (n=${pasca.ath.n})` : ''),
+    };
+    const pascaB: PascaTitik[] = [];
+    const sRecov = sc(pasca.atl.skenario, 'RECOVERY');
+    if (sRecov) pascaB.push({ nama: 'DINAIKKAN lagi (rebut puncak)', arah: 'NAIK', prob: sRecov.prob, target: hilal1.harga, medianHari: sRecov.medianHari });
+    const sAtl = sc(pasca.atl.skenario, 'ATL_BARU');
+    if (sAtl) pascaB.push({ nama: 'DITURUNKAN lagi (jatuh lagi, ATL baru)', arah: 'TURUN', prob: sAtl.prob, target: destruksi1?.harga ?? atlDasar, medianHari: sAtl.medianHari });
+    const sPegang = sc(pasca.atl.skenario, 'dasar dipegang');
+    if (sPegang) pascaB.push({ nama: 'dasar dipegang (sider 30 hari)', arah: 'SIDER', prob: sPegang.prob, target: null, medianHari: sPegang.medianHari });
+    const uraiB = (p: PascaTitik) => p.arah === 'SIDER'
+      ? `sider (${p.prob ?? '—'}%)`
+      : `${p.arah === 'NAIK' ? 'naik lagi ke' : 'turun lagi ke'} ${f$(p.target as number)} (${p.prob ?? '—'}%)`;
+    const teksB =
+      `harga NAIK ke ${f$(hilal1.harga)} (${hilal1.dasar}) — peluang ${wNaik?.prob ?? '—'}%` +
+      (wNaik?.tglTengah != null ? `, kisih ${wNaik.tglAwal ?? '—'} → ${wNaik.tglAkhir ?? '—'}` : '') +
+      ` → DITURUNKAN ke ${f$(lantai1.harga)} (re-test lantai) — peluang bersyarat ${peluang2 ?? '—'}%` +
+      ` → di ${f$(lantai1.harga)}: ` +
+      (pascaB.length ? pascaB.map(uraiB).join(' · ') : 'distribusi pasca-lantai belum cukup (BUKTI KURANG)');
+    cabang.push({ id: 'NAIK-DULU', label: 'JALUR B — NAIK dulu, lalu TURUN', peluangPct: wNaik?.prob ?? null, titik: [t1, t2], pascaTitikAkhir: pascaB, teks: teksB });
+  }
+
+  if (!cabang.length) return null;
+  const utama = [...cabang].sort((x, y) => (y.peluangPct ?? 0) - (x.peluangPct ?? 0))[0];
+  return {
+    hargaMulai: r7(harga),
+    cabang,
+    teksUtama: `PETA PARABOLIK (jalur terbukti sejarahnya): ${utama.teks}.`,
+    teksJujur: 'peluang jalur = produk peluang bersyarat — bukan kepastian; level sasaran = struktur nyata (tangga aktif zigzag), bukan angka karangan; kemiripan histori ≠ masa depan (L5); sampel kurang → peluang NULL "BUKTI KURANG" (L1); kesalahan prediksi tidak dihapus (L4).',
+  };
+}
 const nPuncachTeks = (n: number) => n >= 5
   ? `${n} kejadian puncak-struktur historis 30 hari ke depannya dibedah — distribusi probabilitas, bukan janji (L3/L5)`
   : n >= 1 ? `${n} kejadian saja — sampel TIPIS, probabilitas hanya indikasi (BUKTI KURANG)` : 'BUKTI KURANG';
@@ -1072,6 +1240,8 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
   // pattern matching + probabilitas 30 hari
   const pola = patternMatch(candle);
   const pasca = pascaTarget(pivots, candle);
+  // JALUR HARGA — rantai waypoint (DITURUNKAN ke X → NAIK ke Y → di Y turun/naik)
+  const jalur = hitungJalur(harga, legs, peta, pasca, waktu, nowMs, rank?.ath ?? athCandle, rank?.atl ?? atlCandle);
   const skenario: { nama: string; prob: number; dasar: string }[] = [];
   {
     const nMirip = pola.kandidat.length;
@@ -1123,6 +1293,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     'Prediksi hidup dikunci dulu di db/elsa/lmcf/prediksi.jsonl baru diadili harga; kesalahan tidak pernah dihapus (L4).',
     'Walk-forward hanya melihat data ≤ t prediksi (L6); akurasi arah + kesalahan waktu/harga dilaporkan apa adanya.',
     'SideWAYS bukan tanda pump — aturan fase aspek-pasar berlaku juga di sini (hukum pemilik).',
+    'Jalur harga = rantai waypoint bersyarat: peluang jalur = produk peluang langkah (ditulis eksplisit); cabang TURUN-dulu dan NAIK-dulu ditampilkan berdua, tidak dipaksa satu (L3/L5/L7).',
   ];
 
   return {
@@ -1177,6 +1348,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       potensiTurunPct: tanggaTurun.length ? tanggaTurun[0].jarakPct : null,
       kedalamanKoreksiMedianPct: stat.medDestruksi,
     },
+    jalur,
     praKejadian: praKejadian(candle, swings, events, harga),
     pascaTarget: pasca,
     pola,
@@ -1199,6 +1371,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       howLong: kejadianBerikut ? `${kejadianBerikut.howLong.kategori}${kejadianBerikut.howLong.medianHari != null ? ` — ${kejadianBerikut.howLong.medianHari} hari` : ''}` : '—',
       whatNext: kejadianBerikut?.whatNext ?? '—',
       howCertain: kejadianBerikut ? `${kejadianBerikut.howCertain.prob ?? '—'}% (n=${kejadianBerikut.howCertain.n}, ${kejadianBerikut.howCertain.level})` : '—',
+      jalur: jalur?.teksUtama ?? 'belum bisa disusun — tangga aktif/bukti kurang',
     },
     formula: {
       struktur: 'zigzag 15% (imported aspek-pasar — logika sama, dilarang hitung ganda) → swing HH/HL/LH/LL dari pivot berurutan; BOS/CHoCH dari penembusan close level pivot (state-machine tren)',
@@ -1206,6 +1379,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       waktu: 'target HILAL/LANTAI aktif → k relatif rentang leg → distribusi hari-ke-touch seluruh leg sejenis historis → p25/median/p75 = tglAwal/Tengah/Akhir; prob = hit-rate leg sejenis',
       durasi: 'kategori FAST (<p25) / NORMAL (p25-p75) / SLOW (>p75) dari umur leg berjalan vs histori leg sejenis',
       harga: 'tangga naik/turun = petaTangga aspek-pasar (fib + ekstensi + peluang 0.72^i dari backtest)',
+      jalur: 'waypoint = tangga aktif (petaTangga) → pasangan leg historis TURUN→NAIK/NAIK→TURUN (peluang menyapu level = empiris) → pasca-target; peluang jalur = produk peluang bersyarat; 2 cabang ditulis berdua',
       praKejadian: '7 ciri pra-turun + 6 ciri pra-naik diukur dari swing/volume/volatilitas/event struktur (21 hari)',
       pascaTarget: 'setiap puncak/lantai struktur historis dibedah 30 hari ke depannya → distribusi skenario + median hari',
       pola: '6 fitur window 14 hari (posisi range, dd-ATH, volatilitas, rasio volume, amplitudo, durasi dari puncak) vs seluruh window historis; kesamaan dinormalisasi std per fitur; nasib 30 hari kelompok mirip',
