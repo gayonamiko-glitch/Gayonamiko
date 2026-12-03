@@ -18,6 +18,7 @@ import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
 import type { RosoData } from '@/lib/elsa/radar-roso';
+import type { BissbolData } from '@/lib/elsa/bissbol'; // V314 bissbol-v1 (hukum 43) — sinar pra-kejadian
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -201,6 +202,7 @@ const TABS = [
   { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'wallstreet', label: 'WALLSTREET' },
   { id: 'radarroso', label: 'RADAR ROSO' },
+  { id: 'bissbol', label: 'BISSBOL ARENA' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1346,6 +1348,9 @@ function AplikasiUtama() {
                   </Kartu>
                 </div>
               )}
+
+              {/* ============ TAB: BISSBOL ARENA (bissbol-v1, hukum 43) ============ */}
+              {tab === 'bissbol' && <TabBissbolArena />}
 
               {/* ============ TAB: FUNDAMEN MODAL ============ */}
               {tab === 'modal' && !modalData && (
