@@ -7679,6 +7679,7 @@ type DompetHoldData = {
 
 function TabDompetHold() {
   const [d, setD] = useState<DompetHoldData | null>(null);
+  const [a, setA] = useState<AspekPasarData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
   const muat = useCallback(async () => {
     try {
@@ -7690,6 +7691,11 @@ function TabDompetHold() {
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'dompet-hold gagal dimuat');
     }
+    try {
+      const r2 = await fetch('/api/elsa/aspek');
+      const j2 = await r2.json();
+      if (r2.ok) setA(j2 as AspekPasarData);
+    } catch { /* aspek menyusul — jangan ganggu dompet */ }
   }, []);
   useEffect(() => {
     void muat();
@@ -7746,6 +7752,9 @@ function TabDompetHold() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
       </Kartu>
+
+      {/* ====== ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban fase siklus, hilal, decoupling, event, rank, listing, track record ====== */}
+      <BagianAspekPasar a={a} />
 
       {/* ====== SIKAP & MUTU HOLDER (dompet-sikap-v1, hukum 28) ====== */}
       <Kartu className="border-violet-400/30">
