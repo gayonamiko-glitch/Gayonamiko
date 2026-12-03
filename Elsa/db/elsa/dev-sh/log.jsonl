@@ -20332,3 +20332,11 @@
 {"at":"2026-12-03T16:02:35.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 133ms (compile: 5ms, render: 128ms)  GET /api/elsa/ujian-mandiri 200 in 35ms (compile: 5ms, render: 30ms)  POST /api/elsa/briefing 200 in 64ms (compile: 4ms, render: 60ms)  GET /api/elsa 200 in 95ms (compile: 4ms, render: 91ms)  GET /api/","restart_ke":1}}
 {"at":"2026-12-03T16:02:35.000Z","peristiwa":"MULAI","detail":{"pid":10162,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-03T16:03:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":27,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:03:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":52,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T16:03:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 66ms (compile: 32ms, render: 34ms)  GET /api/elsa 200 in 80ms (compile: 2ms, render: 78ms)  GET /api/elsa/bissbol 200 in 34ms (compile: 26ms, render: 7ms)  GET /api/elsa 200 in 45ms (compile: 5ms, render: 40ms)  GET /api/elsa/ujian-mandir","restart_ke":2}}
+{"at":"2026-12-03T16:03:39.000Z","peristiwa":"MULAI","detail":{"pid":11181,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-03T16:03:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:04:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":48,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:04:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":79,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:05:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":94,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T16:05:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":106,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
