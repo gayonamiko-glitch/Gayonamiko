@@ -222,8 +222,9 @@ async function hargaLive(simbol: string): Promise<{ harga: Angka; sumber: string
       const res = await fetch(u, { signal: ctl.signal });
       clearTimeout(to);
       if (!res.ok) continue;
-      const j = (await res.json()) as { result?: { list?: { lastPrice?: string }[] }; lastPrice?: string; price?: string };
-      const p = num(parseFloat(j.result?.list?.[0]?.lastPrice ?? j.lastPrice ?? j.price ?? ''));
+      const j = await res.json() as unknown;
+      const o = (Array.isArray(j) ? j[0] : j) as { lastPrice?: string; last?: string; price?: string } | undefined;
+      const p = num(parseFloat(o?.lastPrice ?? o?.last ?? o?.price ?? ''));
       if (p && p > 0) {
         if (simbol === 'ELSAUSDT') hargaCache = { at: Date.now(), harga: p, sumber: s };
         return { harga: p, sumber: s };
@@ -908,7 +909,7 @@ async function kumpulkanSuara(
       if (nomor != null) alasan.push(`fase wealth-transfer aktif #${nomor}`);
       const tempur = (w.tempur ?? {}) as Record<string, unknown>;
       const ritme = (tempur.ritme ?? {}) as Record<string, unknown>;
-      if (num(ritme.naikPerHari) != null) alasan.push(`ritme naik ${num(ritme.naikPerHari)}x/hari · turun ${num(ritme.turunPerHari)}x/hari`);
+      if (num(ritme.naikPerHari) != null) alasan.push(`ritme naik ${r2(num(ritme.naikPerHari)!)}x/hari · turun ${r2(num(ritme.turunPerHari)!)}x/hari`);
       const life = levelKehidupan((w.at as string) ?? null);
       const arah = turun >= 2 && turun > naik ? 'TURUN' : naik >= 2 && naik > turun ? 'NAIK' : 'NETRAL';
       const sinyal = Math.max(naik, turun);
@@ -927,27 +928,36 @@ async function kumpulkanSuara(
     }
   }
   // D) DOMPET HOLD TOKEN — variabel pendukung (bobot rendah, bukan bukti tunggal)
+  //    FILE dompet-hold.json TIDAK memuat 'sikap' (itu produk route) — hitung di sini
+  //    dari wallets mentah: cost terbobot holding + porsi kontrak + turnover perkiraan.
   {
     const d = bacaJson<Record<string, unknown>>(F_DOMPET);
     const life = levelKehidupan((d?.at as string) ?? null);
-    const sikap = (d?.sikap ?? {}) as Record<string, unknown>;
-    const hargaPantas = (sikap.hargaPantas ?? {}) as Record<string, unknown>;
-    const horizon = (sikap.horizon ?? {}) as Record<string, unknown>;
-    const premium = num(hargaPantas.premiumKeWeighted);
-    const cost = num(hargaPantas.weightedCost);
-    const terkunci = num(horizon.jangkaPanjangPct);
-    const suhu = String(hargaPantas.suhu ?? '').toUpperCase();
+    const wallets = Array.isArray(d?.wallets) ? (d!.wallets as { holding: number; avgBuy: number | null; jenis?: string; pctSupply?: number; label?: string }[]) : [];
+    let numC = 0, denC = 0, terkunciPct = 0;
+    let nUntung = 0, nRugi = 0, nCost = 0;
+    for (const w of wallets) {
+      if (w.avgBuy && w.holding) {
+        numC += w.holding * w.avgBuy; denC += w.holding; nCost++;
+        if (hargaKini != null) { (hargaKini > w.avgBuy ? nUntung++ : nRugi++); }
+      }
+      if (String(w.jenis ?? '').toUpperCase() === 'KONTRAK' && typeof w.pctSupply === 'number') terkunciPct += w.pctSupply;
+    }
+    const cost = denC > 0 ? numC / denC : null;
+    const premium = cost != null && hargaKini != null ? hargaKini / cost : null;
+    const supply = num(d?.supplyToken);
+    const vol24 = num(d?.volume24j);
+    const turnoverPct = supply != null && hargaKini != null && vol24 != null ? (vol24 / (supply * hargaKini)) * 100 : null;
     const alasan: string[] = [];
     let arah: 'NAIK' | 'TURUN' | 'NETRAL' = 'NETRAL';
     let sinyal = 0;
-    const zonaAkumulasi = () => { arah = 'NAIK'; sinyal++; alasan.push('di bawah cost basis holder — area akumulasi historis'); };
-    if (premium != null) { alasan.push(`harga ${r1((premium - 1) * 100)}% vs cost terbobot on-chain`); }
     if (cost != null && hargaKini != null) {
-      alasan.push(`harga $${hargaKini.toFixed(5)} vs cost basis $${cost.toFixed(5)}`);
-      if (hargaKini < cost) zonaAkumulasi();
+      alasan.push(`harga $${hargaKini.toFixed(5)} vs cost basis terbobot ${nCost} dompet $${cost.toFixed(5)} (${nUntung} untung / ${nRugi} rugi)`);
+      if (hargaKini < cost) { arah = 'NAIK'; sinyal++; alasan.push('di bawah cost basis holder — area akumulasi historis'); }
     }
-    if (suhu.includes('PANAS') && premium != null && premium >= 1.5) { arah = 'TURUN'; sinyal += 2; alasan.push(`suhu dompet PANAS + harga jauh di atas cost (sikap distribusi)`); }
-    if (terkunci != null) alasan.push(`supply jangka panjang ${r1(terkunci)}% (sikap dompet)`);
+    if (premium != null && premium >= 1.8) { arah = 'TURUN'; sinyal += 2; alasan.push(`harga ${r1((premium - 1) * 100)}% di atas cost terbobot — area distribusi historis`); }
+    if (terkunciPct > 0) alasan.push(`porsi dompet KONTRAK (vesting/terkunci) ${r1(terkunciPct)}% supply terpantau`);
+    if (turnoverPct != null) alasan.push(`turnover perkiraan atas total supply ${r2(turnoverPct)}%/24j (suhu ${turnoverPct >= 15 ? 'PANAS' : turnoverPct >= 5 ? 'AKTIF' : 'SEPI'})`);
     suara({
       kunci: 'DOMPET_HOLD', nama: 'DOMPET HOLD TOKEN (sikap holder on-chain)', arah,
       keyakinan: sinyal ? Math.min(60, 25 + sinyal * 10) : null, bobot: 0.45,
