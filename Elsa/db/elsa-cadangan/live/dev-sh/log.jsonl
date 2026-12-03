@@ -20337,3 +20337,6 @@
 {"at":"2026-12-03T16:03:39.000Z","peristiwa":"MULAI","detail":{"pid":11181,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-03T16:03:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
 {"at":"2026-12-03T16:04:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":48,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:04:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":79,"mode":"dev.sh"}}
+{"at":"2026-12-03T16:05:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":94,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-03T16:05:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":106,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
