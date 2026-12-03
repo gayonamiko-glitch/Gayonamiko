@@ -954,12 +954,15 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const jarakTargetPct = targetUtama != null && harga != null ? (Math.abs(targetUtama - harga) / harga) * 100 : null;
   const lebarZonaPct = pagarLawan != null && harga != null ? (Math.abs(pagarLawan - harga) / harga) * 100 : null;
   const dalamJangkauan = jarakTargetPct != null ? jarakTargetPct <= reachH : false;
+  // v4: bonus tenaga PROPORTIONAL — makin dekat target relatif jangkauan sejam, makin
+  // pasti kena: 8 poin penuh saat jarak ≤ jangkauan, menurun linear (8×jangkauan÷jarak)
+  const bonusTenaga = jarakTargetPct != null && jarakTargetPct > 0 ? r2(8 * clamp(reachH / jarakTargetPct, 0, 1)) : 0;
   const zonaLega = lebarZonaPct != null ? lebarZonaPct >= reachH * 0.55 : false;
   const aksiK = keluarga.find((k) => k.kunci === 'AKSI');
   const aksiSearah = !!aksiK && aksiK.arah === arahLemparan && aksiK.anggotaHidup >= 3;
   const bonusAksi = aksiSearah ? 6 : 0;
   const bonusLevel = (targetUtamaDasar === 'BUKTI' ? 3 : 0) + (pagarLawanDasar === 'BUKTI' ? 3 : 0);
-  const bonusJangkauan = (dalamJangkauan ? 8 : 0) + (zonaLega ? 6 : 0);
+  const bonusJangkauan = bonusTenaga + (zonaLega ? 6 : 0);
   const penaltiBentrokan = Math.min(6, bentrokan.length * 2);
   const penaltiLain = (jenisBentrokan ? 4 : 0) + (targetUtamaDasar === 'ASUMSI' ? 4 : 0);
   const penaltiTotal = penaltiBentrokan + penaltiLain;
@@ -984,7 +987,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     setuju: { poin: r2(4 * setujuRasio), teks: `${nSetuju}/${nVoter} voter searah arah lemparan` },
     aksi: { poin: bonusAksi, teks: aksiSearah ? `keluarga AKSI searah ${arahLemparan} (${aksiK?.anggotaHidup ?? 0} voter hidup: tape/delta/buku/wick/roso/wallstreet) — uang bergerak memimpin lemparan (+6)` : `keluarga AKSI ${aksiK?.arah ?? '—'} tidak searah lemparan ${arahLemparan} — bonus aksi 0 (jujur; bila aksi berbalik, +6 langsung masuk)` },
     level: { poin: bonusLevel, teks: `target ${targetUtamaDasar} + pagar ${pagarLawanDasar} — level bukti pasar nyata (+3 per level BUKTI)` },
-    jangkauan: { poin: bonusJangkauan, teks: `jarak target ${jarakTargetPct != null ? jarakTargetPct.toFixed(2) + '%' : '—'} vs jangkauan sejam ${reachH.toFixed(2)}% ${dalamJangkauan ? '(dalam jangkauan +8)' : '(di luar jangkauan +0)'} · lebar zona marah ${lebarZonaPct != null ? lebarZonaPct.toFixed(2) + '%' : '—'} ${zonaLega ? '(lega: perjalanan dua sisi terakomodasi +6)' : '(sempit: penyusupan lawan mudah menembus +0)'}` },
+    jangkauan: { poin: bonusJangkauan, teks: `jarak target ${jarakTargetPct != null ? jarakTargetPct.toFixed(2) + '%' : '—'} vs jangkauan sejam ${reachH.toFixed(2)}% → tenaga +${r2(bonusTenaga)} (proporsional 8×jangkauan÷jarak, penuh +8 saat dalam jangkauan${dalamJangkauan ? ' — KENA' : ''}) · lebar zona marah ${lebarZonaPct != null ? lebarZonaPct.toFixed(2) + '%' : '—'} ${zonaLega ? '(lega: perjalanan dua sisi terakomodasi +6)' : '(sempit: penyusupan lawan mudah menembus +0)'}` },
     penalti: { poin: -r2(penaltiTotal), teks: `bentrokan internal ${bentrokan.length} pasang (−${r2(penaltiBentrokan)})${jenisBentrokan ? ' · KNUCKLEBALL −4' : ''}${targetUtamaDasar === 'ASUMSI' ? ' · target ASUMSI −4' : ''}` },
   };
 
@@ -1032,7 +1035,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     if (konGab < 0.35) formulaKurang.push({ formula: 'KONSENSUS BERLAPIS (maks +34)', status: `konGab ${(konGab * 100).toFixed(0)}% < 35%`, teks: `massa kep-berbobot belum padat (NAIK ${massaKepNaik.toFixed(0)} vs TURUN ${massaKepTurun.toFixed(0)}); keluarga: ${keluargaTeks || '—'} — voter netral/mati di sisi ini adalah formula yang kurang (lihat injeksi di bawah)` });
     if (!aksiSearah) formulaKurang.push({ formula: 'AKSI-MEMIMPIN (+6)', status: `keluarga AKSI ${aksiK?.arah ?? '—'} ≠ lemparan ${arahLemparan}`, teks: 'tape/delta/buku/wick belum searah lemparan — bila keluarga AKSI berbalik searah, +6 poin langsung masuk' });
     if (bonusLevel < 6) formulaKurang.push({ formula: 'LEVEL-BUKTI (+6)', status: `target ${targetUtamaDasar} · pagar ${pagarLawanDasar}`, teks: 'dinding orderbook/klaster candle belum mengunci KEDUA pagar — penuh +6 saat keduanya BUKTI pasar nyata' });
-    if (!dalamJangkauan) formulaKurang.push({ formula: 'JANGKAUAN-TENAGA (+8)', status: `jarak target ${jarakTargetPct != null ? jarakTargetPct.toFixed(2) + '%' : '—'} > jangkauan sejam ${reachH.toFixed(2)}%`, teks: 'target di luar jangkauan tenaga lemparan sejam — kalibrasi ATR kontraksi atau magnet terdekat terlalu jauh; kepastian menunggu harga mendekat' });
+    if (bonusTenaga < 8) formulaKurang.push({ formula: 'JANGKAUAN-TENAGA (maks +8, proporsional)', status: `jarak ${jarakTargetPct != null ? jarakTargetPct.toFixed(2) + '%' : '—'} vs jangkauan ${reachH.toFixed(2)}% → +${r2(bonusTenaga)}`, teks: 'target belum sepenuhnya dalam jangkauan sejam — tenaga bonus naik otomatis saat harga mendekat ke magnet / kalibrasi ATR ekspansi' });
     if (!zonaLega) formulaKurang.push({ formula: 'ZONA-MARAH-LEGA (+6)', status: `lebar ${lebarZonaPct != null ? lebarZonaPct.toFixed(2) + '%' : '—'} < ambang ${(reachH * 0.55).toFixed(2)}%`, teks: 'zona marah sempit — perjalanan dua sisi (contoh pemilik: menyusup dulu ke $0.00985 sebelum turun ke $0.0090) belum terakomodasi pagar lega' });
   }
   const diagnosa: DiagnosaB = { sebab: sebabDiagnosa, injeksi: injeksiDiagnosa.slice(0, 6), formulaKurang };
