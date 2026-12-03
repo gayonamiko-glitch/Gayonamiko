@@ -1,43 +1,7 @@
 {
- "at": "2026-12-03T06:00:45.383Z",
- "sig": "BUY|38|0.09304|0.0950869|0.0911792",
+ "at": "2026-12-03T06:03:52.681Z",
+ "sig": "SELL|57|0.09376|0.0916973|0.0956352",
  "riwayat": [
-  {
-   "at": "2026-12-03T05:08:11.434Z",
-   "sig": "SELL|56|0.09268|0.090641|0.0945336",
-   "arah": "SELL",
-   "keyakinan": 56,
-   "guard": "EKSEKUSI",
-   "entry": 0.09268,
-   "target": 0.090641,
-   "targetPct": 2.2,
-   "stop": 0.0945336,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-03T05:09:15.176Z",
-   "sig": "SELL|55|0.09268|0.090641|0.0945336",
-   "arah": "SELL",
-   "keyakinan": 55,
-   "guard": "EKSEKUSI",
-   "entry": 0.09268,
-   "target": 0.090641,
-   "targetPct": 2.2,
-   "stop": 0.0945336,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-03T05:10:46.188Z",
-   "sig": "SELL|56|0.09242|0.0903868|0.0942684",
-   "arah": "SELL",
-   "keyakinan": 56,
-   "guard": "EKSEKUSI",
-   "entry": 0.09242,
-   "target": 0.0903868,
-   "targetPct": 2.2,
-   "stop": 0.0942684,
-   "stopPct": 2
-  },
   {
    "at": "2026-12-03T05:12:29.153Z",
    "sig": "SELL|56|0.09264|0.0906019|0.0944928",
@@ -480,6 +444,42 @@
    "target": 0.0950869,
    "targetPct": 2.2,
    "stop": 0.0911792,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-03T06:02:20.694Z",
+   "sig": "BUY|39|0.09331|0.0953628|0.0914438",
+   "arah": "BUY",
+   "keyakinan": 39,
+   "guard": "EKSEKUSI",
+   "entry": 0.09331,
+   "target": 0.0953628,
+   "targetPct": 2.2,
+   "stop": 0.0914438,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-03T06:03:24.148Z",
+   "sig": "SELL|57|0.09331|0.0912572|0.0951762",
+   "arah": "SELL",
+   "keyakinan": 57,
+   "guard": "EKSEKUSI",
+   "entry": 0.09331,
+   "target": 0.0912572,
+   "targetPct": 2.2,
+   "stop": 0.0951762,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-03T06:03:52.681Z",
+   "sig": "SELL|57|0.09376|0.0916973|0.0956352",
+   "arah": "SELL",
+   "keyakinan": 57,
+   "guard": "EKSEKUSI",
+   "entry": 0.09376,
+   "target": 0.0916973,
+   "targetPct": 2.2,
+   "stop": 0.0956352,
    "stopPct": 2
   }
  ]
