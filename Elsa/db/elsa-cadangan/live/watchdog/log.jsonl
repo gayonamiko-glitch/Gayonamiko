@@ -8125,3 +8125,8 @@
 {"at":"2026-12-03T14:27:59.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T14:28:00.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
 {"at":"2026-12-03T14:29:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T14:30:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T14:31:02.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T14:32:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T14:33:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T14:34:06.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
