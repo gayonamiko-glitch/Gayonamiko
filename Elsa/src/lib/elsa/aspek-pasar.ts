@@ -213,24 +213,28 @@ function petaTangga(
   // --- LANTAI (crash: dibawa dulu ke berapa) ---
   const lvlLantai: { h: number; dasar: string }[] = [
     { h: topLeg - rentang * 0.382, dasar: `fib 0.382 leg hilal terakhir $${baseLeg.toFixed(5)}→$${topLeg.toFixed(5)}` },
-    { h: topLeg - rentang * 0.5, dasar: 'fib 0.5 leg — jejak 2026: 3 dari 12 destruksi berhenti di median ini' },
+    { h: topLeg - rentang * 0.5, dasar: 'fib 0.5 leg — batas destruksi wajar' },
     { h: topLeg - rentang * 0.618, dasar: 'fib 0.618 leg — batas destruksi sehat' },
-    { h: topLeg - rentang * 0.786, dasar: 'fib 0.786 leg — zona cost basis holder on-chain' },
-    { h: baseLeg, dasar: 'full retrace — dasar leg (lantai struktur Nov 19)' },
+    { h: topLeg - rentang * 0.786, dasar: 'fib 0.786 leg — batas destruksi dalam' },
+    { h: baseLeg, dasar: 'full retrace — dasar leg hilal terakhir' },
     { h: Math.min(...candle.slice(-90).map((x) => x.l)) * 0.92, dasar: 'lantai struktur 90-hari ×0.92' },
   ];
-  if (costTerbobot) lvlLantai.splice(4, 0, { h: costTerbobot, dasar: `cost basis terbobot holder on-chain (dompet hold, 14 dompet berbukti)` });
+  if (costTerbobot) lvlLantai.push({ h: costTerbobot, dasar: 'cost basis terbobot holder on-chain (dompet hold, dompet berbukti transfer)' });
+  // lantai struktur nyata (pivot zigzag) — bukan turunan, tapi kejadian
+  const lantaiStruktur = pivots.filter((p) => p.tipe === 'LANTAI').slice(-4);
+  for (const ls of lantaiStruktur) lvlLantai.push({ h: ls.p, dasar: `lantai struktur zigzag nyata ${new Date(ls.t).toISOString().slice(0, 10)}` });
   lvlLantai.push({ h: atl, dasar: `ATL sepanjang usia koin $${atl.toFixed(5)} (24 Jun 2026)` });
   const uniqLantai = new Map<number, string>();
   for (const l of lvlLantai) uniqLantai.set(Math.round(l.h * 1e5) / 1e5, l.dasar);
   const lantai: Tangga[] = [...uniqLantai.entries()]
-    .map(([h, dasar], i) => ({
+    .map(([h, dasar]) => ({
       jenis: 'LANTAI' as const, harga: h, dasar,
-      peluang: peluangDasar != null ? Math.min(99, Math.round(peluangDasar * Math.pow(DEKAY_TANGGA, i) * 100) / 100) : null,
-      status: (harga <= h ? 'KENA' : candle.slice(-10).some((x) => x.l <= h) ? 'KENA' : 'AKTIF') as Tangga['status'],
+      peluang: null,
+      status: (harga <= h || candle.slice(-10).some((x) => x.l <= h) ? 'KENA' : 'AKTIF') as Tangga['status'],
     }))
     .filter((t) => t.harga <= harga * 1.02)
-    .sort((a, b) => b.harga - a.harga);
+    .sort((a, b) => b.harga - a.harga)
+    .map((t, i) => ({ ...t, peluang: peluangDasar != null ? Math.min(99, Math.round(peluangDasar * Math.pow(DEKAY_TANGGA, i) * 100) / 100) : null }));
 
   // --- HILAL (pump pump sampai ke berapa) — tangga menaik dari harga kini ---
   const lvlHilal: { h: number; dasar: string }[] = [
@@ -244,29 +248,34 @@ function petaTangga(
     { h: athCandle, dasar: `puncak candle lokal $${athCandle.toFixed(5)} (22 Jan 2026)` },
     { h: 0.400424, dasar: 'ATH CoinGecko gabungan-venue $0.4004 (21 Jan 2026 21:46 UTC)' },
   ];
+  // puncak struktur nyata (pivot zigzag) — resistance yang pernah benar-benar ada
+  for (const ps of pivots.filter((p) => p.tipe === 'PUNCAK').slice(-3).reverse()) {
+    lvlHilal.push({ h: ps.p, dasar: `puncak struktur zigzag nyata ${new Date(ps.t).toISOString().slice(0, 10)}` });
+  }
   const uniqHilal = new Map<number, string>();
   for (const l of lvlHilal) uniqHilal.set(Math.round(l.h * 1e5) / 1e5, l.dasar);
   const hilal: Tangga[] = [...uniqHilal.entries()]
-    .map(([h, dasar], i) => ({
+    .map(([h, dasar]) => ({
       jenis: 'HILAL' as const, harga: h, dasar,
-      peluang: peluangDasar != null ? Math.min(99, Math.round(peluangDasar * Math.pow(DEKAY_TANGGA, i) * 100) / 100) : null,
+      peluang: null,
       status: (harga >= h ? 'KENA' : candle.slice(-10).some((x) => x.h >= h) ? 'LEWAT' : 'AKTIF') as Tangga['status'],
     }))
     .filter((t) => t.harga > harga)
-    .sort((a, b) => a.harga - b.harga);
+    .sort((a, b) => a.harga - b.harga)
+    .map((t, i) => ({ ...t, peluang: peluangDasar != null ? Math.min(99, Math.round(peluangDasar * Math.pow(DEKAY_TANGGA, i) * 100) / 100) : null }));
 
   // --- DESTRUKSI (setelah puncak hilal, dihancurkan ke berapa lagi) ---
-  const medD = stat.medDestruksi ?? -31;
-  const puncakHilal = hilal.length ? hilal[hilal.length - 2]?.harga ?? hilal[hilal.length - 1].harga : baseLeg + rentang * 1.618;
+  const medD = stat.medDestruksi ?? -22;
+  const puncakHilal1618 = baseLeg + rentang * 1.618;
   const lvlDestruksi: { h: number; dasar: string }[] = [
-    { h: baseLeg + rentang * 1.618 - (baseLeg + rentang * 1.618 - baseLeg) * 0.382, dasar: 'retreace 0.382 dari puncak hilal x1.618' },
-    { h: baseLeg + rentang * 1.618 - (baseLeg + rentang * 1.618 - baseLeg) * 0.618, dasar: 'retreace 0.618 dari puncak hilal — destruksi standar' },
-    { h: topLeg * (1 + medD / 100), dasar: `median destruksi 2026 ${medD.toFixed(1)}% diterapkan ke puncak leg` },
+    { h: puncakHilal1618 - (puncakHilal1618 - baseLeg) * 0.382, dasar: 'retreace 0.382 dari puncak hilal x1.618' },
+    { h: puncakHilal1618 - (puncakHilal1618 - baseLeg) * 0.618, dasar: 'retreace 0.618 dari puncak hilal — destruksi standar' },
+    { h: topLeg * (1 + medD / 100), dasar: `median destruksi 2026 (${stat.destruksi.length} kejadian) ${medD.toFixed(1)}% diterapkan ke puncak leg` },
     { h: baseLeg, dasar: 'full retrace ke dasar leg — destruksi parah' },
   ];
   const destruksi: Tangga[] = lvlDestruksi.map((l) => ({
     jenis: 'DESTRUKSI' as const, harga: l.h, dasar: l.dasar, peluang: null,
-    status: (harga <= l.h ? 'KENA' : 'AKTIF') as Tangga['status'],
+    status: (harga <= l.h ? 'LEWAT' : 'AKTIF') as Tangga['status'],
   })).sort((a, b) => b.harga - a.harga);
 
   return { lantai, hilal, destruksi };
