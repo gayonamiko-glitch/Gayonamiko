@@ -209,8 +209,10 @@ async function hargaLive(simbol: string): Promise<{ harga: Angka; sumber: string
   if (hargaCache && Date.now() - hargaCache.at < 60_000 && simbol === 'ELSAUSDT') {
     return { harga: hargaCache.harga, sumber: hargaCache.sumber };
   }
+  const gatePair = `${simbol.replace(/USDT$/, '')}_USDT`;
   const urls = [
     { u: `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${simbol}`, s: 'bybit ticker' },
+    { u: `https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${gatePair}`, s: 'gate ticker' },
     { u: `https://api.mexc.com/api/v3/ticker?symbol=${simbol}`, s: 'mexc ticker' },
   ];
   for (const { u, s } of urls) {
@@ -535,6 +537,9 @@ function praKejadian(candle: Candle[], swings: Swing[], events: EventStruktur[],
 }
 
 // ---------------- 6) pasca-target: apa yang terjadi setelah ATH/ATL-gejala ----------------
+// DESAIN JUJUR: 3 jalur pertama = FIRST-HIT (saling meniadakan — mana yang terjadi
+// DULU dalam 30 hari yang menang bucket) → distribusi berjumlah ≤100%. Dua entri
+// terakhir = keadaan akhir independen (diberi label, tidak digabung ke jalur).
 function pascaTarget(pivots: Pivot[], candle: Candle[]) {
   const idxOf = (t: number) => {
     let lo = 0, hi = candle.length - 1;
@@ -542,62 +547,62 @@ function pascaTarget(pivots: Pivot[], candle: Candle[]) {
     return lo;
   };
   const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
-  const counter: Record<string, { n: number; hari: number[] }> = {};
-  const tambah = (k: string, hari: number) => {
-    counter[k] ??= { n: 0, hari: [] };
-    counter[k].n++; counter[k].hari.push(hari);
+  const jalur: Record<string, number[]> = {};   // first-hit (eksklusif)
+  const keadaan: Record<string, number[]> = {}; // keadaan akhir (independen)
+  const catat = (map: Record<string, number[]>, k: string, hari: number) => {
+    map[k] ??= []; map[k].push(hari);
   };
   let nPuncak = 0, nLantai = 0;
   for (let i = 0; i < struktur.length; i++) {
     const pv = struktur[i];
     const i0 = idxOf(pv.t);
-    const i1 = Math.min(candle.length - 1, i0 + 30);
-    const pot = candle.slice(i0 + 1, i1 + 1);
+    const pot = candle.slice(i0 + 1, Math.min(candle.length - 1, i0 + 30) + 1);
     if (!pot.length) continue;
-    const hariKe = (idx: number) => idx + 1;
     if (pv.tipe === 'PUNCAK') {
       nPuncak++;
-      const athBaru = pot.find((x) => x.h > pv.p * 1.02);
-      if (athBaru) tambah('ATH_BARU (lanjut naik)', hariKe(pot.indexOf(athBaru)));
-      const korek = pot.reduce((m, x) => Math.min(m, (x.l / pv.p - 1) * 100), 0);
-      if (korek <= -15) tambah('REJECTION → koreksi ≥15%', hariKe(pot.findIndex((x) => (x.l / pv.p - 1) * 100 <= -15)));
-      const nextPuncak = struktur[i + 2];
-      if (nextPuncak && nextPuncak.p < pv.p) tambah('LH terbentuk', Math.max(1, Math.round((nextPuncak.t - pv.t) / HARI_MS)));
       const lantaiLevel = struktur[i + 1];
-      const pecah = lantaiLevel ? pot.find((x) => x.c < lantaiLevel.p) : null;
-      if (pecah && lantaiLevel) tambah('CHoCH/BOS bearish (pecah lantai leg)', hariKe(pot.indexOf(pecah)));
+      let kena = false;
+      for (let k = 0; k < pot.length && !kena; k++) {
+        const x = pot[k];
+        if (x.h > pv.p * 1.02) { catat(jalur, 'ATH_BARU — lanjut naik', k + 1); kena = true; }
+        else if ((x.l / pv.p - 1) * 100 <= -15) { catat(jalur, 'REJECTION → koreksi ≥15%', k + 1); kena = true; }
+        else if (lantaiLevel && x.c < lantaiLevel.p) { catat(jalur, 'PECAH lantai leg (CHoCH/BOS bearish)', k + 1); kena = true; }
+      }
+      if (!kena) catat(jalur, 'tanpa kejadian 30 hari (jalan biasa)', pot.length);
+      const nextPuncak = struktur[i + 2];
+      if (nextPuncak && nextPuncak.p < pv.p) catat(keadaan, 'LH terbentuk (keadaan akhir)', Math.max(1, Math.round((nextPuncak.t - pv.t) / HARI_MS)));
       const hi = Math.max(...pot.map((x) => x.h)), lo = Math.min(...pot.map((x) => x.l));
-      if ((hi - lo) / pv.p * 100 <= 10) tambah('KONSOLIDASI (rentang ≤10%)', hariKe(pot.length - 1));
+      if ((hi - lo) / pv.p * 100 <= 10) catat(keadaan, 'KONSOLIDASI rentang ≤10% (keadaan akhir)', pot.length);
     } else {
       nLantai++;
-      const atlBaru = pot.find((x) => x.l < pv.p * 0.98);
-      if (atlBaru) tambah('ATL_BARU (jatuh lagi)', hariKe(pot.indexOf(atlBaru)));
-      const nextPuncak = struktur[i + 2];
-      if (nextPuncak && (nextPuncak.p / pv.p - 1) * 100 >= 15) tambah('RECOVERY ≥15% (HL→HH)', Math.max(1, Math.round((nextPuncak.t - pv.t) / HARI_MS)));
-      const lantaiLevel = struktur[i - 2];
-      if (lantaiLevel && pot.some((x) => x.c > lantaiLevel.p)) tambah('CHoCH/BOS bullish (rebut puncak lama)', hariKe(pot.findIndex((x) => x.c > lantaiLevel.p)));
+      let kena = false;
+      for (let k = 0; k < pot.length && !kena; k++) {
+        const x = pot[k];
+        if (x.l < pv.p * 0.98) { catat(jalur, 'ATL_BARU — jatuh lagi', k + 1); kena = true; }
+        else if ((x.h / pv.p - 1) * 100 >= 15) { catat(jalur, 'RECOVERY ≥15% (pantulan hidup)', k + 1); kena = true; }
+      }
+      if (!kena) catat(jalur, 'dasar dipegang 30 hari (jalan biasa)', pot.length);
+      const puncakLama = struktur[i - 2];
+      if (puncakLama && pot.some((x) => x.c > puncakLama.p)) catat(keadaan, 'rebut puncak lama (keadaan akhir)', pot.findIndex((x) => x.c > puncakLama.p) + 1);
       const hi = Math.max(...pot.map((x) => x.h)), lo = Math.min(...pot.map((x) => x.l));
-      if ((hi - lo) / pv.p * 100 <= 10) tambah('KONSOLIDASI/DASAR (rentang ≤10%)', hariKe(pot.length - 1));
+      if ((hi - lo) / pv.p * 100 <= 10) catat(keadaan, 'KONSOLIDASI dasar ≤10% (keadaan akhir)', pot.length);
     }
   }
-  const susun = null as unknown; // (dihapus — sisa versi awal)
-  void susun;
-  const athSk = [
-    { nama: 'ATH_BARU (lanjut naik)', c: counter['ATH_BARU (lanjut naik)'] },
-    { nama: 'REJECTION → koreksi ≥15%', c: counter['REJECTION → koreksi ≥15%'] },
-    { nama: 'LH terbentuk', c: counter['LH terbentuk'] },
-    { nama: 'CHoCH/BOS bearish (pecah lantai leg)', c: counter['CHoCH/BOS bearish (pecah lantai leg)'] },
-    { nama: 'KONSOLIDASI (rentang ≤10%)', c: counter['KONSOLIDASI (rentang ≤10%)'] },
-  ].map((x) => ({ nama: x.nama, prob: nPuncak ? r1((x.c?.n ?? 0) / nPuncak * 100) : null, n: x.c?.n ?? 0, medianHari: x.c && x.c.hari.length ? med(x.c.hari) : null }));
-  const atlSk = [
-    { nama: 'ATL_BARU (jatuh lagi)', c: counter['ATL_BARU (jatuh lagi)'] },
-    { nama: 'RECOVERY ≥15% (HL→HH)', c: counter['RECOVERY ≥15% (HL→HH)'] },
-    { nama: 'CHoCH/BOS bullish (rebut puncak lama)', c: counter['CHoCH/BOS bullish (rebut puncak lama)'] },
-    { nama: 'KONSOLIDASI/DASAR (rentang ≤10%)', c: counter['KONSOLIDASI/DASAR (rentang ≤10%)'] },
-  ].map((x) => ({ nama: x.nama, prob: nLantai ? r1((x.c?.n ?? 0) / nLantai * 100) : null, n: x.c?.n ?? 0, medianHari: x.c && x.c.hari.length ? med(x.c.hari) : null }));
+  const susun = (map: Record<string, number[]>, namaList: string[], n: number) =>
+    namaList.map((nama) => ({
+      nama,
+      prob: n ? r1(((map[nama]?.length ?? 0) / n) * 100) : null,
+      n: map[nama]?.length ?? 0,
+      medianHari: map[nama]?.length ? med(map[nama]) : null,
+    }));
+  const athSk = susun(jalur, ['ATH_BARU — lanjut naik', 'REJECTION → koreksi ≥15%', 'PECAH lantai leg (CHoCH/BOS bearish)', 'tanpa kejadian 30 hari (jalan biasa)'], nPuncak)
+    .concat(susun(keadaan, ['LH terbentuk (keadaan akhir)', 'KONSOLIDASI rentang ≤10% (keadaan akhir)'], nPuncak));
+  const atlSk = susun(jalur, ['ATL_BARU — jatuh lagi', 'RECOVERY ≥15% (pantulan hidup)', 'dasar dipegang 30 hari (jalan biasa)'], nLantai)
+    .concat(susun(keadaan, ['rebut puncak lama (keadaan akhir)', 'KONSOLIDASI dasar ≤10% (keadaan akhir)'], nLantai));
+  const teksJalur = '4 entri pertama = jalur FIRST-HIT saling meniadakan (mana yang terjadi dulu, jumlah ≤100%) · entri berlabel keadaan akhir = independen';
   return {
-    ath: { skenario: athSk.filter((s) => s.n > 0 || s.prob !== null), n: nPuncak, teks: nPuncachTeks(nPuncak) },
-    atl: { skenario: atlSk.filter((s) => s.n > 0 || s.prob !== null), n: nLantai, teks: nPuncachTeks(nLantai) },
+    ath: { skenario: athSk, n: nPuncak, teks: `${nPuncachTeks(nPuncak)} · ${teksJalur}` },
+    atl: { skenario: atlSk, n: nLantai, teks: `${nPuncachTeks(nLantai)} · ${teksJalur}` },
   };
 }
 const nPuncachTeks = (n: number) => n >= 5
@@ -773,7 +778,7 @@ function ledgerHidup(
     const id = `${jenis}|${hargaTarget.toFixed(5)}`;
     if (adaBelum.has(id)) continue;
     adaBelum.add(id);
-    if (w.tglTengah && w.tglAwal && w.tglAkhir && w.tglTengah !== w.tglAkhir) {
+    if (w.tglTengah && w.tglAwal && w.tglAkhir) {
       baru.push({
         id: `LMCF|${id}|${w.tglTengah}`, at: new Date().toISOString(), jenis, hargaTarget,
         hargaEmit: harga ?? candle[candle.length - 1].c,
@@ -1045,7 +1050,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     whatNext: terbaik.kejadian.startsWith('breakout')
       ? 'setelah breakout: histori menunjukkan distribusi pasca-puncak di bawah (lanjut/rejection/konsolidasi) — sumber: pascaTarget'
       : 'setelah breakdown: histori menunjukkan distribusi pasca-lantai di bawah (recovery/ATL baru/dasar) — sumber: pascaTarget',
-    howCertain: { prob: terbaik.prob, n: terbaik.n, level: (terbaik.prob ?? 0) >= 60 ? 'TERUKUR' : (terbaik.prob ?? 0) >= 35 ? 'LEMAH_TETAP_DIJAWAB' : 'TIPIS_JUJUR', dasar: terbaik.bukti },
+    howCertain: { prob: terbaik.prob, n: terbaik.n, level: terbaik.sumber.includes('kalender') ? 'FAKTA-KALENDER (terjadwal, bukan estimasi)' : (terbaik.prob ?? 0) >= 60 ? 'TERUKUR' : (terbaik.prob ?? 0) >= 35 ? 'LEMAH_TETAP_DIJAWAB' : 'TIPIS_JUJUR', dasar: terbaik.bukti },
   } : null;
 
   // target harga
