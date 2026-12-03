@@ -126,6 +126,15 @@ const putar = async () => {
         }
       }
     }
+    // 5 — denyut LMCF (infrastruktur baru Peta Parabolik, V319): memori siklus
+    //     + ledger prediksi diadili harga tetap hidup WALAU tanpa pengunjung UI.
+    //     Dilarang menghitung ganda: LMCF membaca file penambang, tidak menambang ulang.
+    try {
+      const r = await fetch('http://127.0.0.1:3000/api/elsa/lmcf', { signal: AbortSignal.timeout(60000) });
+      console.log(`[aspek] lmcf denyut: HTTP ${r.status}`);
+    } catch (e) {
+      console.log('[aspek] lmcf denyut gagal (server padam?):', e?.message ?? e);
+    }
     await new Promise((res) => setTimeout(res, sukses ? SIKLUS_MS : 120000));
   }
 };
