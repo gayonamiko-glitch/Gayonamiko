@@ -2325,3 +2325,19 @@
 {"at":"2026-12-03T16:09:18.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-12-03T16:09:19.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
 {"at":"2026-12-03T16:09:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T16:09:41.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-03T16:09:41.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:41.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:41.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:41.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:42.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-03T16:09:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-03T16:09:47.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T16:10:00.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T16:10:00.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-03T16:10:00.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
