@@ -256,7 +256,7 @@ export async function GET() {
         fusion.rekam.terbuka = baris;
         fusion.rekam.papanSkor = papanSkorDari(rantai, baris);
         fusion.lemparan.pengawas = hitungPengawas(baris, fusion.harga, cRes0.data); // v2: siren langsung hidup
-        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 12 sumber tambang pasar nyata (17 voter) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
+        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 18 sumber tambang pasar nyata (23 voter / 7 keluarga, v4) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
         fusion.modeTeks += ` · lemparan baru DIKUNCI: ${baris.id} ${baris.arah} → ${baris.targetUtama} (kepastian ${baris.kepastian}%) · siren pengawas dua sisi menyala`;
       } catch { /* gudang gagal ditulis — lemparan tetap tayang, adili menyusul */ }
     }

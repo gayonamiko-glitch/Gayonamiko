@@ -1180,6 +1180,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     maka.push(`babak 3 (30–60 mnt): ${babak[2].prediksi}`);
     kemudian.push(`KARENA ITU: ${arahLemparan === 'NAIK' ? 'jangan kejar di atas' : 'jangan kejar di bawah'} ${fmtH(r4(arahLemparan === 'NAIK' ? harga * (1 + reachH * 0.25 / 100) : harga * (1 - reachH * 0.25 / 100)))} — tunggu harga datang ke zona`);
     kemudian.push(`saat target ${fmtH(targetUtama)} kena → BERTINDAK CEKAT saat itu juga (melonjak melampaui ${fmtH(pagarMelampaui)} = fatal, sudah dipasang pagar)` );
+    kemudian.push(`penyusupan ${arahLemparan === 'NAIK' ? 'TURUN ke bawah' : 'NAIK ke atas'} SELAMA belum menembus pagar ${fmtH(pagarLawan)} = ZONA MARAH, perjalanan SAH — label ${arahLemparan} tetap sah, jangan panik, jangan balik arah; contoh pemilik: label turun ke $0.0090, harga menyusup dulu ke $0.00985 dengan pagar $0.0010 = masih sah (v4)`);
     kemudian.push(`bila harga MARAH ${arahLemparan === 'NAIK' ? 'turun menembus' : 'naik menembus'} pagar lawan ${fmtH(pagarLawan)} dulu → WILD PITCH, PALING FATAL: klaim dibantah aksi — batal, jangan rebutan, tunggu lemparan baru`);
     kemudian.push(`siren dua sisi hidup: harga menyimpang ≥40% jalan ke pagar = KLAIM RETAK dinyatakan DINI; kecepatan menuju pagar ≥ sisa jarak = SIAGA — aksi disiapkan SEBELUM pecah, bukan sesudah`);
     kemudian.push(`bila 60 menit tak terjadi apa-apa → BALL: harga kurang tenaga; nyalakan ulang pembacaan, jangan paksa`);
