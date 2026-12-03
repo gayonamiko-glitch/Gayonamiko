@@ -873,8 +873,8 @@ async function kumpulkanSuara(
       bobot: 0.90, dasar: String(p?.mode ?? 'TIDAK-ADA') === 'PENUH' ? 'BUKTI' : 'CAMPURAN',
       kehidupan: life.kehidupan, umurMenit: life.umurMenit,
       alasan: [
-        `arah ${raw || '—'} skor ${num(arahObj.skor) ?? '—'} (dorong ${num(arahObj.dorong) ?? '—'} / seret ${num(arahObj.seret) ?? '—'})`,
-        `siklus: ${String(siklus.faseNama ?? '—')} · agenda ${num(p?.agenda) ?? '—'}`,
+        `arah ${raw || '—'} skor ${r2(num(arahObj.skor) ?? 0)} (dorong ${r2(num(arahObj.dorong) ?? 0)} / seret ${r2(num(arahObj.seret) ?? 0)})`,
+        `siklus: ${String(siklus.faseNama ?? '—')} · agenda ${r2(num(p?.agenda) ?? 0)}`,
       ],
     });
   }
@@ -1056,7 +1056,9 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
   const kejadianBerikut = terbaik ? {
     what: terbaik.kejadian,
     when: { tglTengah: terbaik.tglTengah, tglAwal: terbaik.tglAwal, tglAkhir: terbaik.tglAkhir, hariTengah: terbaik.hariTengah },
-    howLong: { kategori: durasiKategori, medianHari: med(dursKini), rentang: [pctile(dursKini, 0.25), pctile(dursKini, 0.75)] as [Angka, Angka], n: dursKini.length },
+    howLong: terbaik.sumber.includes('kalender')
+      ? { kategori: 'FAKTA-KALENDER', medianHari: terbaik.hariTengah, rentang: [terbaik.hariAwal, terbaik.hariAkhir] as [Angka, Angka], n: 1 }
+      : { kategori: durasiKategori, medianHari: med(dursKini), rentang: [pctile(dursKini, 0.25), pctile(dursKini, 0.75)] as [Angka, Angka], n: dursKini.length },
     whatNext: terbaik.kejadian.startsWith('breakout')
       ? 'setelah breakout: histori menunjukkan distribusi pasca-puncak di bawah (lanjut/rejection/konsolidasi) — sumber: pascaTarget'
       : 'setelah breakdown: histori menunjukkan distribusi pasca-lantai di bawah (recovery/ATL baru/dasar) — sumber: pascaTarget',
@@ -1194,7 +1196,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     laporan: {
       what: kejadianBerikut?.what ?? 'belum bisa dinilai — BUKTI KURANG',
       when: kejadianBerikut ? `${kejadianBerikut.when.tglTengah ?? '—'} (awal ${kejadianBerikut.when.tglAwal ?? '—'} · akhir ${kejadianBerikut.when.tglAkhir ?? '—'})` : '—',
-      howLong: kejadianBerikut ? `${kejadianBerikut.howLong.kategori} — median ${kejadianBerikut.howLong.medianHari ?? '—'} hari` : '—',
+      howLong: kejadianBerikut ? `${kejadianBerikut.howLong.kategori}${kejadianBerikut.howLong.medianHari != null ? ` — ${kejadianBerikut.howLong.medianHari} hari` : ''}` : '—',
       whatNext: kejadianBerikut?.whatNext ?? '—',
       howCertain: kejadianBerikut ? `${kejadianBerikut.howCertain.prob ?? '—'}% (n=${kejadianBerikut.howCertain.n}, ${kejadianBerikut.howCertain.level})` : '—',
     },
