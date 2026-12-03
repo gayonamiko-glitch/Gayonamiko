@@ -6498,6 +6498,322 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
 }
 
 // ============================================================
+// PANEL LMCF (lmcf-v1) — LIVING MARKET CYCLE FORMULA + PUSAT INTEGRASI
+// Dokumen pemilik yuyanaka.blogspot.com/2026/12/hauda.html utuh:
+//   5 PERTANYAAN (WHAT/WHEN/HOW LONG/WHAT NEXT/HOW CERTAIN),
+//   struktur HH/HL/LH/LL+BOS/CHoCH+S/R, rekonstruksi siklus,
+//   mesin waktu (tgl awal-tengah-akhir + probabilitas), durasi
+//   FAST/NORMAL/SLOW, target harga, pra-kejadian, pasca-target
+//   ATH/ATL, pattern matching, integrasi 4 tab (PERBEDAAN DITULIS
+//   APA ADANYA — tidak dipaksa sepaham), living learning
+//   (ledger diadili harga + walk-forward + memori berkelanjutan).
+// ============================================================
+function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
+  if (!data) {
+    return (
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">LMCF — Living Market Cycle Formula (infrastruktur siklus + pusat integrasi) · {sym}</JudulKecil>
+        <p className="mt-2 text-[12px] text-neutral-400">mesin siklus hidup sedang membaca histori koin ini (candle harian, struktur, integrasi 4 tab)… TTL 300 detik; snapshot anti-mati menyala bila mesin padam.</p>
+      </Kartu>
+    );
+  }
+  const m = data;
+  const arahTone = (a: string) => a === 'NAIK' ? 'hijau' as const : a === 'TURUN' ? 'merah' as const : 'netral' as const;
+  const swingTone = (j: string) => j === 'HH' || j === 'HL' ? 'hijau' as const : j === 'LH' || j === 'LL' ? 'merah' as const : 'netral' as const;
+  const ciriTone = (v: boolean | null) => v === true ? 'text-emerald-300' : v === false ? 'text-neutral-500' : 'text-amber-300';
+  const ciriTeks = (v: boolean | null) => v === true ? 'TERAMATI' : v === false ? 'tidak' : 'NULL';
+  return (
+    <div className="space-y-4">
+      {/* ===== 5 PERTANYAAN — laporan final LMCF ===== */}
+      <Kartu className="border-violet-400/40 bg-violet-500/5">
+        <JudulKecil warna="text-violet-300">LIVING MARKET CYCLE FORMULA — {m.mode === 'PENUH' ? 'mesin hidup penuh' : 'DEGRADED (snapshot anti-mati)'} · {m.simbol} · {m.nCandle} candle harian {m.rentangHari.dari} → {m.rentangHari.ke} · harga ${fmtHarga(m.hargaKini ?? m.hargaCandle)} ({m.sumberHarga ?? 'close candle'})</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-5">
+          {[
+            { q: 'WHAT?', v: m.laporan.what, warna: 'text-violet-200' },
+            { q: 'WHEN?', v: m.laporan.when, warna: 'text-violet-200' },
+            { q: 'HOW LONG?', v: m.laporan.howLong, warna: 'text-violet-200' },
+            { q: 'WHAT NEXT?', v: m.laporan.whatNext, warna: 'text-violet-200' },
+            { q: 'HOW CERTAIN?', v: m.laporan.howCertain, warna: 'text-violet-200' },
+          ].map((x) => (
+            <div key={x.q} className="rounded-lg border border-violet-400/30 bg-black/40 p-2.5">
+              <div className="text-[10px] font-black tracking-wider text-violet-400">{x.q}</div>
+              <div className={`mt-1 text-[12px] leading-snug ${x.warna}`}>{x.v}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-500">{m.modeTeks} · sumber candle: {m.sumberCandle}</p>
+      </Kartu>
+
+      {/* ===== kondisi + ATH/ATL ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">kondisi siklus + rekor ekstrem historis (Historical Market Intelligence)</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">fase siklus (aspek-pasar, logika sama)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.fase}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.faseTeks}</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">posisi dalam range ATL→ATH</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.posisiRangePct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">{m.kondisi.ddDariAthPct ?? '—'}% dari ATH · +{m.kondisi.naikDariAtlPct ?? '—'}% dari ATL</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">volatilitas & volume</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.volat14Pct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">stdev harian 14d · rasio vol 7d/30d {m.kondisi.volRatio ?? '—'}</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">decoupling vs BTC (diukur)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.decoupling.corr30 ?? '—'}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.decoupling.vonis}</div></div>
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[11px] text-amber-300">ATH — dua sumber, tidak dirata-rata</div>
+            <div className="mt-1 font-mono text-[12px] text-neutral-200">candle lokal ${fmtHarga(m.athAtl.athCandle)}</div>
+            {m.athAtl.athCG && <div className="font-mono text-[12px] text-neutral-300">gabungan venue ${fmtHarga(m.athAtl.athCG.harga)} ({m.athAtl.athCG.tgl})</div>}
+          </div>
+          <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[11px] text-amber-300">ATL — dua sumber</div>
+            <div className="mt-1 font-mono text-[12px] text-neutral-200">candle lokal ${fmtHarga(m.athAtl.atlCandle)}</div>
+            {m.athAtl.atlCG && <div className="font-mono text-[12px] text-neutral-300">gabungan venue ${fmtHarga(m.athAtl.atlCG.harga)} ({m.athAtl.atlCG.tgl})</div>}
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">geometri siklus penuh</div>
+            <div className="mt-1 text-[12px] text-neutral-200">ATL→ATH +{m.athAtl.kenaikanAtlAthPct ?? '—'}% · ATH→ATL {m.athAtl.penurunanAthAtlPct ?? '—'}% · jarak tanggal {m.athAtl.jarakHariAthAtl ?? '—'} hari</div>
+            <div className="mt-1 text-[10px] text-neutral-500">{m.athAtl.sumberTeks}</div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== struktur pasar ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">struktur pasar — swing HH/HL/LH/LL · BOS/CHoCH · support/resistance (saling terhubung, tidak dibaca terpisah)</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-300">{m.struktur.teks}</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {m.struktur.swings.map((s, i) => (
+            <Badge key={i} tone={swingTone(s.jenis)}>{s.jenis} ${fmtHarga(s.p)} · {s.t}</Badge>
+          ))}
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div>
+            <div className="text-[11px] font-bold text-neutral-400">event struktur terakhir</div>
+            <div className="mt-1 space-y-1">
+              {m.struktur.events.map((e, i) => (
+                <div key={i} className="rounded border border-white/10 bg-black/30 px-2 py-1.5 text-[11px] text-neutral-300">
+                  <Badge tone={e.arah === 'BULLISH' ? 'hijau' : 'merah'}>{e.jenis} {e.arah}</Badge> <span className="font-mono">{e.t}</span> level ${fmtHarga(e.level)} — {e.teks}
+                </div>
+              ))}
+              {m.struktur.events.length === 0 && <p className="text-[11px] text-neutral-500">belum ada tembusan struktural terukur.</p>}
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold text-neutral-400">zona harga historis</div>
+            <div className="mt-1 space-y-1">
+              {m.struktur.resistance.map((z, i) => <div key={`r${i}`} className="text-[11px] text-rose-200 font-mono">resistance ${fmtHarga(z.harga)} · {z.sentuhan} sentuhan · {z.dasar}</div>)}
+              {m.struktur.support.map((z, i) => <div key={`s${i}`} className="text-[11px] text-emerald-200 font-mono">support ${fmtHarga(z.harga)} · {z.sentuhan} sentuhan · {z.dasar}</div>)}
+            </div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== rekonstruksi siklus + durasi ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">rekonstruksi siklus historis + mesin durasi (FAST/NORMAL/SLOW)</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-300">{m.siklus.posisiTeks}</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-neutral-400">durasi leg NAIK (n={m.siklus.durasiNaik.n}):</span> p25 {m.siklus.durasiNaik.p25 ?? '—'} · median {m.siklus.durasiNaik.p50 ?? '—'} · p75 {m.siklus.durasiNaik.p75 ?? '—'} hari</div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-neutral-400">durasi leg TURUN (n={m.siklus.durasiTurun.n}):</span> p25 {m.siklus.durasiTurun.p25 ?? '—'} · median {m.siklus.durasiTurun.p50 ?? '—'} · p75 {m.siklus.durasiTurun.p75 ?? '—'} hari</div>
+          <div className="rounded-lg border border-violet-400/30 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-violet-300 font-black">{m.durasi.kategori}</span> — {m.durasi.teks}</div>
+        </div>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-[11px]">
+            <thead><tr className="text-neutral-400"><th className="px-2 py-1">arah</th><th className="px-2 py-1">mulai → akhir</th><th className="px-2 py-1">harga</th><th className="px-2 py-1">%</th><th className="px-2 py-1">hari</th><th className="px-2 py-1">ekstensi</th><th className="px-2 py-1">nasib</th></tr></thead>
+            <tbody className="font-mono text-neutral-200">
+              {m.siklus.legs.map((l, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1"><Badge tone={l.arah === 'NAIK' ? 'hijau' : 'merah'}>{l.arah}</Badge></td>
+                  <td className="px-2 py-1 text-neutral-400">{l.mulai} → {l.akhir}</td>
+                  <td className="px-2 py-1">${fmtHarga(l.mulaiHarga)} → ${fmtHarga(l.akhirHarga)}</td>
+                  <td className={`px-2 py-1 ${l.pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{l.pct > 0 ? '+' : ''}{l.pct}%</td>
+                  <td className="px-2 py-1">{l.hari}</td>
+                  <td className="px-2 py-1 text-neutral-400">{l.ekstensiTercapai.join(', ') || '—'}</td>
+                  <td className="px-2 py-1">{l.nasib}</td>
+                </tr>
+              ))}
+              {m.siklus.legs.length === 0 && <tr><td colSpan={7} className="px-2 py-2 text-neutral-500">BUKTI KURANG — pivot struktural belum cukup.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== mesin waktu ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">mesin waktu — estimasi kapan kejadian terjadi (tanggal = distribusi histori koin sendiri; n kecil = NULL jujur)</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-[11px]">
+            <thead><tr className="text-neutral-400"><th className="px-2 py-1">kejadian</th><th className="px-2 py-1">estimasi awal</th><th className="px-2 py-1">utama</th><th className="px-2 py-1">akhir</th><th className="px-2 py-1">prob</th><th className="px-2 py-1">n</th><th className="px-2 py-1">bukti / sumber</th></tr></thead>
+            <tbody className="text-neutral-200">
+              {m.waktu.map((w, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1.5 font-sans">{w.kejadian}</td>
+                  <td className="px-2 py-1.5 font-mono text-neutral-400">{w.tglAwal ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-mono font-black text-violet-200">{w.tglTengah ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-mono text-neutral-400">{w.tglAkhir ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-sans">{w.prob == null ? 'NULL' : `${w.prob}%`}</td>
+                  <td className="px-2 py-1.5">{w.n}</td>
+                  <td className="px-2 py-1.5 font-sans text-neutral-400">{w.bukti}</td>
+                </tr>
+              ))}
+              {m.waktu.length === 0 && <tr><td colSpan={7} className="px-2 py-2 text-neutral-500">belum ada kejadian yang bisa diestimasi — tangga aktif kosong & histori tipis (jujur).</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== target harga + pra-kejadian ===== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-emerald-300">prediksi harga — tangga naik (hilal) &amp; turun (lantai/destruksi)</JudulKecil>
+          <div className="mt-2 space-y-1">
+            {m.harga.targetNaik.map((t, i) => (
+              <div key={`n${i}`} className="flex items-baseline gap-2 text-[12px] font-mono text-neutral-200"><span className="text-emerald-300 font-black">${fmtHarga(t.harga)}</span><span className="text-emerald-300">+{t.jarakPct}%</span><span className="text-[10px] text-neutral-500 font-sans">{t.dasar}{t.peluang != null ? ` · peluang ${t.peluang}%` : ''}</span></div>
+            ))}
+            {m.harga.targetTurun.map((t, i) => (
+              <div key={`t${i}`} className="flex items-baseline gap-2 text-[12px] font-mono text-neutral-200"><span className="text-rose-300 font-black">${fmtHarga(t.harga)}</span><span className="text-rose-300">{t.jarakPct}%</span><span className="text-[10px] text-neutral-500 font-sans">{t.dasar}{t.peluang != null ? ` · peluang ${t.peluang}%` : ''}</span></div>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-400">potensi terdekat: naik {m.harga.potensiNaikPct ?? '—'}% · turun {m.harga.potensiTurunPct ?? '—'}% · median kedalaman destruksi historis {m.harga.kedalamanKoreksiMedianPct ?? '—'}%</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-amber-300">pra-kejadian — ciri sebelum turun besar vs naik besar (kondisi kini)</JudulKecil>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="text-[11px] font-black text-rose-300">ciri pra-TURUN {m.praKejadian.turun.skorPct != null ? `— ${m.praKejadian.turun.skorPct}%` : ''}</div>
+              <div className="mt-1 space-y-0.5">
+                {m.praKejadian.turun.ciri.map((c, i) => (
+                  <div key={i} className="text-[11px] text-neutral-300"><span className={ciriTone(c.teramati)}>▪ {ciriTeks(c.teramati)}</span> {c.nama} <span className="text-neutral-500">({c.bukti})</span></div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] font-black text-emerald-300">ciri pra-NAIK {m.praKejadian.naik.skorPct != null ? `— ${m.praKejadian.naik.skorPct}%` : ''}</div>
+              <div className="mt-1 space-y-0.5">
+                {m.praKejadian.naik.ciri.map((c, i) => (
+                  <div key={i} className="text-[11px] text-neutral-300"><span className={ciriTone(c.teramati)}>▪ {ciriTeks(c.teramati)}</span> {c.nama} <span className="text-neutral-500">({c.bukti})</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.praKejadian.turun.teks} · {m.praKejadian.naik.teks}</p>
+        </Kartu>
+      </div>
+
+      {/* ===== pasca-target + pattern matching ===== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-sky-300">pasca-target — setelah puncak/dasar tercapai, histori bicara apa</JudulKecil>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="text-[11px] font-black text-rose-300">setelah PUNCAK struktur (n={m.pascaTarget.ath.n})</div>
+              <div className="mt-1 space-y-0.5">{m.pascaTarget.ath.skenario.map((s, i) => <div key={i} className="text-[11px] text-neutral-300">▪ {s.nama} — <span className="font-mono">{s.prob == null ? 'NULL' : `${s.prob}%`}</span> (n={s.n}, median {s.medianHari ?? '—'} hari)</div>)}</div>
+            </div>
+            <div>
+              <div className="text-[11px] font-black text-emerald-300">setelah LANTAI struktur (n={m.pascaTarget.atl.n})</div>
+              <div className="mt-1 space-y-0.5">{m.pascaTarget.atl.skenario.map((s, i) => <div key={i} className="text-[11px] text-neutral-300">▪ {s.nama} — <span className="font-mono">{s.prob == null ? 'NULL' : `${s.prob}%`}</span> (n={s.n}, median {s.medianHari ?? '—'} hari)</div>)}</div>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.pascaTarget.ath.teks}</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-sky-300">pattern matching — kondisi kini vs window historis paling mirip</JudulKecil>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-[11px]">
+              <thead><tr className="text-neutral-400"><th className="px-2 py-1">window</th><th className="px-2 py-1">mirip</th><th className="px-2 py-1">30 hari kmd</th><th className="px-2 py-1">max naik</th><th className="px-2 py-1">max turun</th></tr></thead>
+              <tbody className="font-mono text-neutral-200">
+                {m.pola.kandidat.map((k, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="px-2 py-1">{k.tgl}</td>
+                    <td className="px-2 py-1 text-violet-200">{k.skorMirip}%</td>
+                    <td className={`px-2 py-1 ${(k.ubah30HariPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{k.ubah30HariPct ?? '—'}%</td>
+                    <td className="px-2 py-1 text-emerald-300">+{k.maxNaikPct ?? '—'}%</td>
+                    <td className="px-2 py-1 text-rose-300">{k.maxTurunPct ?? '—'}%</td>
+                  </tr>
+                ))}
+                {m.pola.kandidat.length === 0 && <tr><td colSpan={5} className="px-2 py-2 text-neutral-500">{m.pola.teks}</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.pola.teks}</p>
+        </Kartu>
+      </div>
+
+      {/* ===== PUSAT INTEGRASI ===== */}
+      <Kartu className="border-violet-400/40">
+        <JudulKecil warna="text-violet-300">pusat integrasi — suara 4 tab + mesin siklus: berbeda pendapat DITULIS BERBEDA, tidak dipaksa sepaham</JudulKecil>
+        <div className="mt-2 space-y-2">
+          {m.integrasi.sumber.map((s, i) => (
+            <div key={i} className={`rounded-lg border p-2.5 ${s.arah === 'NAIK' ? 'border-emerald-400/30' : s.arah === 'TURUN' ? 'border-rose-400/30' : 'border-white/10'} bg-black/30`}>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <Badge tone={arahTone(s.arah)}>{s.arah}</Badge>
+                <span className="text-[12px] font-bold text-neutral-100">{s.nama}</span>
+                <span className="ml-auto font-mono text-[11px] text-neutral-400">keyakinan {s.keyakinan ?? 'NULL'}% · bobot {s.bobot} · {s.dasar} · {s.kehidupan} ({s.umurMenit ?? '—'} mnt)</span>
+              </div>
+              <div className="mt-1 text-[11px] text-neutral-400">{s.alasan.map((a, k) => <span key={k}>· {a} </span>)}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 rounded-lg border border-violet-400/40 bg-violet-500/10 p-2.5">
+          <span className="text-[12px] font-black text-violet-200">VONIS INTEGRASI: {m.integrasi.vonis.arah}</span>
+          <span className="ml-2 text-[12px] text-neutral-200">{m.integrasi.vonis.teks}</span>
+        </div>
+        {m.integrasi.perbedaan.length > 0 && (
+          <div className="mt-2 rounded-lg border border-amber-400/40 bg-amber-500/10 p-2.5">
+            <div className="text-[11px] font-black text-amber-300">PERBEDAAN ANTAR SUMBER ({m.integrasi.perbedaan.length}) — ditampilkan, bukan disembunyikan:</div>
+            <ul className="mt-1 space-y-0.5">{m.integrasi.perbedaan.map((d, i) => <li key={i} className="text-[11px] text-neutral-200">▸ {d}</li>)}</ul>
+          </div>
+        )}
+        <p className="mt-2 text-[10px] text-neutral-500">{m.integrasi.bobotTeks} · {m.integrasi.catatanBissbol}</p>
+      </Kartu>
+
+      {/* ===== living learning ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">living learning — ledger prediksi diadili harga · walk-forward · memori berkelanjutan</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">akurasi hidup (ledger {m.belajar.prediksi.skor.total} prediksi)</div>
+            <div className="mt-1 text-xl font-black text-neutral-100">{m.belajar.prediksi.skor.akurasiPct == null ? 'BELUM' : `${m.belajar.prediksi.skor.akurasiPct}%`}</div>
+            <div className="text-[11px] text-neutral-400">tepat {m.belajar.prediksi.skor.tepat} · meleset {m.belajar.prediksi.skor.meleset} · belum {m.belajar.prediksi.skor.belum} · kewaluarsa {m.belajar.prediksi.skor.kewaluarsa} · err waktu median {m.belajar.prediksi.skor.errWaktuMedianHari ?? '—'} hari</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">walk-forward (dilarang melihat masa depan)</div>
+            <div className="mt-1 text-xl font-black text-neutral-100">{m.belajar.walkForward.akurasiArahPct == null ? 'BUKTI KURANG' : `${m.belajar.walkForward.akurasiArahPct}%`}</div>
+            <div className="text-[11px] text-neutral-400">n uji {m.belajar.walkForward.nUji} · err waktu median {m.belajar.walkForward.errWaktuMedianHari ?? '—'} hari · err harga median {m.belajar.walkForward.errHargaMedianPct ?? '—'}%</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">memori berkelanjutan</div>
+            <p className="mt-1 text-[11px] leading-snug text-neutral-300">{m.belajar.memori.teks}</p>
+          </div>
+        </div>
+        <div className="mt-2 space-y-1">
+          {m.belajar.prediksi.daftar.slice(0, 5).map((p, i) => (
+            <div key={i} className="flex flex-wrap items-baseline gap-2 rounded border border-white/5 bg-black/20 px-2 py-1 text-[11px] text-neutral-300">
+              <Badge tone={p.status === 'TEPAT' ? 'hijau' : p.status === 'MELESET' ? 'merah' : p.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{p.status}</Badge>
+              <span className="font-sans">{p.jenis} → ${fmtHarga(p.hargaTarget)}</span>
+              <span className="font-mono text-neutral-500">jendela {p.tglAwal}…{p.tglAkhir} · utama {p.tglTengah}{p.errWaktuHari != null ? ` · err waktu ${p.errWaktuHari} hari` : ''}</span>
+            </div>
+          ))}
+          {m.belajar.prediksi.daftar.length === 0 && <p className="text-[11px] text-neutral-500">ledger masih kosong — prediksi pertama akan terkunci pada denyut berikutnya.</p>}
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-400">{m.probabilitas.metrik.kalibrasiTeks}</p>
+        <p className="mt-1 text-[10px] text-neutral-500">skenario 30 hari: {m.probabilitas.skenario.map((s) => `${s.nama} ${s.prob}%`).join(' · ') || 'BUKTI KURANG'}</p>
+      </Kartu>
+
+      {/* ===== kejujuran & formula ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil>kejujuran LMCF — prinsip yang tidak boleh dilanggar (L1-L8)</JudulKecil>
+        <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+          {m.kejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
+        </ul>
+        <details className="mt-2">
+          <summary className="cursor-pointer text-[11px] font-bold text-neutral-400">formula lengkap (terbuka, bisa diaudit)</summary>
+          <ul className="mt-1 space-y-1 text-[11px] text-neutral-400">
+            {Object.entries(m.formula).map(([k, v]) => <li key={k}><span className="font-bold text-neutral-300">{k}</span>: {v}</li>)}
+          </ul>
+        </details>
+        <p className="mt-2 text-[11px] text-neutral-500">diperbarui {new Date(m.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 300 detik · snapshot anti-mati db/elsa/lmcf/kesan-terakhir.json · The Market Never Stops. The Data Never Sleeps. The Formula Never Stops Learning.</p>
+      </Kartu>
+    </div>
+  );
+}
+
+// ============================================================
 // TAB: WALLSTREET (wallstreet-v1+v2, hukum 30+31+32) — jawaban perintah
 // pemilik 30-11 + 01-12-2026: "tab Wall Street dilahirkan dengan darah —
 // negative-sum; wealth transfer; retail exit liquidity; TUJUH PILAR yang
