@@ -464,7 +464,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   if (m.roso && m.roso.arahSkor != null) {
     const r = m.roso;
     const mnt = umurMenitDari(r.at);
-    const skor = r.arahSkor;
+    const skor = r.arahSkor ?? 0;
     const arah: ArahVote = skor >= 10 ? 'NAIK' : skor <= -10 ? 'TURUN' : skor > 0 ? 'NAIK' : skor < 0 ? 'TURUN' : 'NETRAL';
     const kep = clamp(Math.round(r.keyakinan ?? (Math.abs(skor) * 0.6 + 20)), 10, 90);
     sumber.push({
@@ -551,6 +551,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   let pagarLawanTeks = '';
   const roso = m.roso;
   const wst = m.wallstreet;
+  const imbaPct = (w: MasukanBissbol['wallstreet']): number => Math.abs(w?.imbansPct ?? 0);
 
   if (harga != null) {
     if (arahLemparan === 'NAIK') {
@@ -655,7 +656,6 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     if ((wst?.tekanKini ?? 'SEIMBANG') === 'SEIMBANG' && imbaPct(wst) < 8) return 'SLIDER';
     return 'FASTBALL';
   })();
-  const imbaPct = (w: MasukanBissbol['wallstreet']): number => Math.abs(w?.imbansPct ?? 0);
 
   const jenisTeks: Record<BissbolData['lemparan']['jenis'], string> = {
     FASTBALL: 'lurus tanpa dip panjang — momentum langsung menuju target; jangan menunggu umpan',
@@ -669,14 +669,19 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const jamKritis = roso?.jamKritis ?? [];
   const jamTxt = jamKritis.length ? `${jamKritis.map((j) => `${String(j).padStart(2, '0')}:00 UTC`).join(' · ')}` : 'tidak terbaca';
   const babak: BabakB[] = [];
-  const microNaik = wst?.dindingAskAtas != null && wst.dindingAskAtas > (harga ?? 0) ? wst.dindingAskAtas : targetUtama;
-  const microTurun = wst?.dindingBidBawah != null && wst.dindingBidBawah > 0 && wst.dindingBidBawah < (harga ?? 1e12) ? wst.dindingBidBawah : targetUtama;
+  const microNaik = wst?.dindingAskAtas != null && wst.dindingAskAtas > (harga ?? 0) ? wst.dindingAskAtas : r4((harga ?? 0) * (1 + (reachH * 0.35) / 100));
+  const microTurun = wst?.dindingBidBawah != null && wst.dindingBidBawah > 0 && wst.dindingBidBawah < (harga ?? 1e12) ? wst.dindingBidBawah : r4((harga ?? 0) * (1 - (reachH * 0.35) / 100));
   if (harga != null && targetUtama != null && pagarLawan != null) {
     const naik = arahLemparan === 'NAIK';
     const dip = naik ? r4(harga * (1 - (reachH * 0.5) / 100)) : r4(harga * (1 + (reachH * 0.5) / 100));
     const micro = naik ? microNaik : microTurun;
-    const dasarMicro: DasarB = (naik ? wst?.dindingAskAtas != null : wst?.dindingBidBawah != null) ? 'BUKTI' : 'ASUMSI';
-    if (jenis === 'CURVEBALL') {
+    const microDinding = naik
+      ? wst?.dindingAskAtas != null && wst.dindingAskAtas > (harga ?? 0)
+      : wst?.dindingBidBawah != null && wst.dindingBidBawah > 0 && wst.dindingBidBawah < (harga ?? 1e12);
+    const dasarMicro: DasarB = microDinding ? 'BUKTI' : 'ASUMSI';
+    if (jenis === 'KNUCKLEBALL') {
+      babak.push({ babak: 1, jendela: 'menit 0–15', prediksi: `KACAU DUA SISI: bentrokan sumber tinggi — harga berayun tanpa komitmen di sekitar ${fmtH(micro)}; kepastian turun jujur (${kepastian}%), zona tetap dijawab, pagar tetap dipasang`, level: micro, dasar: dasarMicro, tandaKalah: `${naik ? 'menembus bawah' : 'menembus atas'} pagar lawan ${fmtH(pagarLawan)} → lemparan gugur, jangan rebutan` });
+    } else if (jenis === 'CURVEBALL') {
       babak.push({ babak: 1, jendela: 'menit 0–15', prediksi: `UMPAH DULU: harga dipanting ${naik ? 'turun' : 'naik'} ke ${fmtH(dip)} (menit 2–10) — umpan jualan/belian dari dalang; jangan ikut panik, ini curveball terbaca dari ${roso?.golongan?.includes('BAIT') ? 'golongan BAIT roso' : 'tape berlawanan arah'}`, level: dip, dasar: 'ASUMSI', tandaKalah: `${naik ? 'dip menembus' : 'lonjakan menembus'} pagar lawan ${fmtH(pagarLawan)} sebelum menit 15 → bukan curveball, lemparan mulai gugur` });
     } else if (jenis === 'SPLITTER') {
       babak.push({ babak: 1, jendela: 'menit 0–15', prediksi: `JATUH CEPAT: harga menghantam ${fmtH(micro)} — panen bawah aktif; darah panik dipungut dalang`, level: micro, dasar: dasarMicro, tandaKalah: `harga menolak jatuh & menembus pagar lawan ${fmtH(pagarLawan)} → lemparan gugur` });
