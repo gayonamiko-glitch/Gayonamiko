@@ -7906,6 +7906,381 @@ function TabDompetHold() {
 }
 
 // ============================================================
+// ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban perintah pemilik
+// 2026-12-04: "fase crash total hilal ... dibawa dulu ke berapa ...
+// hilal naik pump pump sampai ke berapa ... dihancurkan ke berapa
+// lagi sebab jejak jejak didalam tab ini jelas ... decoupling, event
+// besar tanggal tertentu, akuisisi, rank ke berapa, listing/delisting
+// ... bangun track record dan prediksi track record ke depan ...
+// kita quand dan riddler karena ini data pasar kita pegang."
+// Semua level = turunan candle ELSA sendiri + struktur leg nyata 2026.
+// ============================================================
+type AspekTangga = { jenis: string; harga: number; dasar: string; peluang: number | null; status: string };
+type AspekPasarData = {
+  at: string; simbol: string;
+  hargaKini: number | null; sumberHarga: string | null; hargaKiniCandle: number;
+  athCandle: number; atlCandle: number; ddDariAth: number; naikDariAtl: number; posisiRangePct: number; umurCandleHari: number;
+  fase: { fase: string; teks: string; alasan: string[] };
+  peta: { lantai: AspekTangga[]; hilal: AspekTangga[]; destruksi: AspekTangga[] };
+  statistikLeg: { medHilalPct: number | null; medDestruksiPct: number | null; nHilal: number; nDestruksi: number; hilalSemua: number[]; destruksiSemua: { pct: number; tgl: string }[] };
+  backtest: { perTangga: { ekstensi: string; n: number; kena: number; hitPct: number | null }[]; nTotal: number; hitTotal: number; hitTotalPct: number | null };
+  decoupling: { corr30: number | null; corr60: number | null; corr90: number | null; beta30: number | null; beta60: number | null; beta90: number | null; vonis: string; formula: string };
+  track: {
+    daftar: { id: string; at: string; jenis: string; hargaTarget: number; hargaEmit: number; anchor: string; status: string; atAdili: string | null }[];
+    skor: { kena: number; gagal: number; belum: number; kewaluarsa?: number; hitPct: number | null };
+    prediksiKeDepan: string;
+  };
+  rank: {
+    kini: { at: string; rank: number | null; harga: number | null; mcap: number | null; fdv: number | null; circ: number | null; vol24j: number | null; ath: number | null; athDate: string | null; atl: number | null; atlDate: string | null; sumber: string } | null;
+    jejak: { at: string; rank: number | null }[]; deltaRank: number | null;
+  };
+  exchange: {
+    at: string | null;
+    cex: { nama: string; jenis: string; pasangan: string; volUsd: number | null; harga: number | null }[];
+    dex: { nama: string; jenis: string; pasangan: string; volUsd: number | null; harga: number | null }[];
+    totalVolUsd: number | null; kejadian: { at: string; tipe: string; nama: string }[];
+    delistingTerakhir: { at: string; tipe: string; nama: string } | null;
+  };
+  kalender: {
+    at: string | null;
+    events: { tanggal: string; presisi: string; tipe: string; judul: string; label: string; dampak: string; sumber: string[]; hariMenuju: number; jendelaTekanan: boolean }[];
+    unlockDekat: { tanggal: string; judul: string }[];
+    prosesJujur: string[];
+  };
+  formula: Record<string, string>;
+  kejujuran: string[];
+};
+
+function BagianAspekPasar({ a }: { a: AspekPasarData | null }) {
+  if (!a) {
+    return (
+      <Kartu className="border-white/15">
+        <JudulKecil warna="text-neutral-300">aspek pasar ELSA — mesin sedang membaca candle &amp; venue…</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-500">peta siklus muncul setelah API /api/elsa/aspek selesai dihitung — tidak ada angka yang dikarang sambil menunggu.</p>
+      </Kartu>
+    );
+  }
+  const faseTone = (f: string) => (f === 'DESTRUKSI' ? { tone: 'merah' as const, cls: 'border-rose-500/50 bg-rose-500/[0.06]', txt: 'text-rose-300' }
+    : f === 'HILAL_NAIK' ? { tone: 'hijau' as const, cls: 'border-emerald-400/40 bg-emerald-500/[0.05]', txt: 'text-emerald-300' }
+    : f === 'PARABOLIK' ? { tone: 'ungu' as const, cls: 'border-violet-400/40 bg-violet-500/[0.06]', txt: 'text-violet-300' }
+    : f === 'SIDEWAYS' ? { tone: 'amber' as const, cls: 'border-amber-400/40 bg-amber-500/[0.05]', txt: 'text-amber-300' }
+    : { tone: 'netral' as const, cls: '', txt: 'text-neutral-200' });
+  const ft = faseTone(a.fase.fase);
+  const statusTangga = (s: string) => (s === 'AKTIF' ? { tone: 'netral' as const, t: 'MENUNGGU' } : s === 'KENA' ? { tone: 'hijau' as const, t: 'KENA' } : { tone: 'amber' as const, t: 'TERSNI LALU' });
+  const tipeBadge = (t: string) => (t === 'UNLOCK' ? 'merah' : t === 'LISTING' || t === 'MUNCUL' ? 'hijau' : t === 'ATH' || t === 'DESTRUKSI' ? 'ungu' : t === 'ATL' ? 'hijau' : t === 'TEKANAN' ? 'merah' : 'netral') as 'merah' | 'hijau' | 'ungu' | 'netral';
+  const labelBadge = (l: string) => (l === 'FAKTA' ? 'hijau' : l === 'PERKIRAAN' ? 'amber' : 'netral') as 'hijau' | 'amber' | 'netral';
+  const prediksiTone = (s: string) => (s === 'KENA' ? 'hijau' : s === 'GAGAL' ? 'merah' : s === 'KEWALUARSA' ? 'amber' : 'ungu') as 'hijau' | 'merah' | 'amber' | 'ungu';
+  const hariStr = (n: number) => (n > 0 ? `+${n} hari` : n === 0 ? 'HARI INI' : `${Math.abs(n)} hari lalu`);
+  const pctVol = (v: number | null) => (v == null ? '—' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `$${(v / 1e3).toFixed(0)}rb` : `$${v.toFixed(0)}`);
+
+  return (
+    <>
+      {/* ===== 1. FASE SIKLUS + PETA HILAL ===== */}
+      <Kartu className={ft.cls || 'border-fuchsia-400/30'}>
+        <JudulKecil warna={ft.txt}>fase siklus koin ELSA — crash total → pemilihan → hilal naik (pump pump) → parabolik → destruksi · dibaca dari candle sendiri, bukan perasaan</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <Badge tone={ft.tone}>FASE KINI: {a.fase.fase}</Badge>
+          <span className="text-[11px] text-neutral-400">{a.sumberHarga ? `harga live ${a.sumberHarga}` : 'harga live —'}</span>
+          <span className="ml-auto text-[10px] text-neutral-500">candle harian tertua {a.umurCandleHari} hari · ATH candle ${fmtHarga(a.athCandle)} · ATL ${fmtHarga(a.atlCandle)}</span>
+        </div>
+        <p className="mt-2 text-[13px] leading-relaxed text-neutral-100">{a.fase.teks}</p>
+        <ul className="mt-1 space-y-0.5 text-[11px] text-neutral-400">
+          {a.fase.alasan.map((x, i) => <li key={i}>▸ {x}</li>)}
+        </ul>
+        <div className="mt-2 grid gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">posisi range ATL→ATH</div>
+            <div className="text-[15px] font-black text-neutral-100">{a.posisiRangePct.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-rose-400/20 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">dari ATH</div>
+            <div className="text-[15px] font-black text-rose-300">{a.ddDariAth.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">dari ATL</div>
+            <div className="text-[15px] font-black text-emerald-300">+{a.naikDariAtl.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">median leg 2026 (naik / jatuh)</div>
+            <div className="text-[15px] font-black text-neutral-100">
+              <span className="text-emerald-300">{a.statistikLeg.medHilalPct != null ? `+${a.statistikLeg.medHilalPct.toFixed(0)}%` : '—'}</span>
+              {' / '}
+              <span className="text-rose-300">{a.statistikLeg.medDestruksiPct != null ? `${a.statistikLeg.medDestruksiPct.toFixed(0)}%` : '—'}</span>
+            </div>
+            <div className="text-[9px] text-neutral-500">{a.statistikLeg.nHilal} hilal · {a.statistikLeg.nDestruksi} destruksi nyata</div>
+          </div>
+        </div>
+
+        {/* peta tangga */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-3">
+          <div className="rounded-xl border border-rose-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-rose-200">LANTAI — kalau crash berlanjut, dibawa DULU ke berapa</div>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.lantai.map((t, i) => (
+                <div key={i} className={`rounded-lg border p-2 ${t.status === 'KENA' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-white/10 bg-black/20'}`}>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluang != null && <span className="font-mono text-[10px] text-neutral-400">peluang {t.peluang}%</span>}
+                    <Badge tone={statusTangga(t.status).tone}>{statusTangga(t.status).t}</Badge>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+              {a.peta.lantai.length === 0 && <p className="text-[11px] text-neutral-500">tidak ada lantai di bawah harga kini — struktur sedang menunggu leg baru.</p>}
+            </div>
+          </div>
+          <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-emerald-200">HILAL NAIK — pump pump sampai ke berapa</div>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.hilal.map((t, i) => (
+                <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluang != null && <span className="font-mono text-[10px] text-neutral-400">peluang {t.peluang}%</span>}
+                    <span className="ml-auto text-[10px] text-neutral-500">{t.harga / (a.hargaKini ?? 1) >= 1 ? `+${((t.harga / (a.hargaKini ?? 1) - 1) * 100).toFixed(0)}% dari kini` : ''}</span>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+              {a.peta.hilal.length === 0 && <p className="text-[11px] text-neutral-500">harga sudah di atas seluruh tangga leg ini — peta menyusul setelah leg baru lahir.</p>}
+            </div>
+          </div>
+          <div className="rounded-xl border border-violet-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-violet-200">DESTRUKSI — setelah puncak hilal, dihancurkan ke berapa lagi</div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-400">jejak tab ini: {a.statistikLeg.nDestruksi} kejadian destruksi nyata — median {a.statistikLeg.medDestruksiPct != null ? `${a.statistikLeg.medDestruksiPct.toFixed(1)}%` : '—'}; unlock SablierLockup 69,33% supply adalah pemicu jendela tekanan.</p>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.destruksi.map((t, i) => (
+                <div key={i} className={`rounded-lg border p-2 ${t.status === 'KENA' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-white/10 bg-black/20'}`}>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    <Badge tone={statusTangga(t.status).tone}>{statusTangga(t.status).t}</Badge>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
+          formula fase: {a.formula.fase} · lantai: {a.formula.lantai} · hilal: {a.formula.hilal} · destruksi: {a.formula.destruksi} · {a.formula.peluangTangga}
+        </p>
+      </Kartu>
+
+      {/* ===== 2. DECOUPLING ===== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">decoupling — diukur, bukan diklaim: ELSA vs BTC pada candle tanggal sama</JudulKecil>
+        <div className="mt-2 grid gap-3 lg:grid-cols-4">
+          {[['corr 30d', a.decoupling.corr30, a.decoupling.beta30], ['corr 60d', a.decoupling.corr60, a.decoupling.beta60], ['corr 90d', a.decoupling.corr90, a.decoupling.beta90]].map(([lbl, c, b], i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[10px] text-neutral-400">{lbl as string}</div>
+              <div className={`text-xl font-black ${(c as number | null) != null && Math.abs(c as number) < 0.35 ? 'text-cyan-300' : 'text-neutral-100'}`}>{(c as number | null) != null ? (c as number).toFixed(3) : '—'}</div>
+              <div className="text-[10px] text-neutral-500">beta {(b as number | null) != null ? (b as number).toFixed(2) : '—'}</div>
+            </div>
+          ))}
+          <div className="rounded-lg border border-cyan-400/25 bg-cyan-500/[0.05] p-3 lg:col-span-1">
+            <div className="text-[10px] text-neutral-400">vonis</div>
+            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-cyan-200">{a.decoupling.vonis}</p>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{a.decoupling.formula} · beta ≈ {a.decoupling.beta30 != null ? `${a.decoupling.beta30}×` : '—'} amplitudo BTC — koin bergerak jauh lebih lebar dari iklimnya.</p>
+      </Kartu>
+
+      {/* ===== 3. EVENT BESAR ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">event besar tanggal tertentu — kalender dari sumber ber-URL, bukan desas-desus; unlock = jendela tekanan destruksi</JudulKecil>
+        {a.kalender.unlockDekat.length > 0 && (
+          <div className="mt-2 rounded-xl border border-rose-500/50 bg-rose-500/[0.07] p-3">
+            <div className="text-[12px] font-black text-rose-200">JENDELA TEKANAN SEDANG MENYALA</div>
+            {a.kalender.unlockDekat.map((u, i) => (
+              <p key={i} className="mt-0.5 text-[11px] text-rose-100">{u.judul} ({u.tanggal} · {hariStr(u.hariMenuju)})</p>
+            ))}
+          </div>
+        )}
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[720px] text-left text-[12px]">
+            <thead className="bg-white/5 text-neutral-300">
+              <tr><th className="px-2 py-1.5">tanggal</th><th>tipe</th><th>kejadian</th><th>label</th><th>jarak</th><th>dampak</th></tr>
+            </thead>
+            <tbody>
+              {a.kalender.events.map((ev, i) => (
+                <tr key={i} className={`border-t border-white/5 ${ev.jendelaTekanan ? 'bg-rose-500/[0.06]' : ''}`}>
+                  <td className="px-2 py-1.5 font-mono whitespace-nowrap text-neutral-100">{ev.tanggal}<span className="ml-1 text-[9px] text-neutral-500">{ev.presisi}</span></td>
+                  <td><Badge tone={tipeBadge(ev.tipe)}>{ev.tipe}</Badge></td>
+                  <td className="max-w-[380px] text-neutral-200">{ev.judul}</td>
+                  <td><Badge tone={labelBadge(ev.label)}>{ev.label}</Badge></td>
+                  <td className={`font-mono whitespace-nowrap ${ev.jendelaTekanan ? 'text-rose-300 font-black' : 'text-neutral-400'}`}>{hariStr(ev.hariMenuju)}</td>
+                  <td className="text-[10px] text-neutral-400">{ev.dampak}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="mt-2 space-y-0.5 text-[10px] text-neutral-500">
+          {a.kalender.prosesJujur.map((p, i) => <li key={i}>▸ {p}</li>)}
+        </ul>
+      </Kartu>
+
+      {/* ===== 4. PEMODAL & AKUISISI ===== */}
+      <Kartu className="border-emerald-400/30">
+        <JudulKecil warna="text-emerald-300">pemodalan &amp; akuisisi — siapa yang pegang saham cerita ini (FAKTA ber-URL; yang tidak ada dibiarkan NULL, bukan dikarang)</JudulKecil>
+        <p className="mt-1 text-[12px] leading-relaxed text-neutral-200"><strong>Aspek koin:</strong> HeyElsa = platform eksekusi on-chain berbasis AI — niat pengguna (bahasa natural) diubah jadi aksi kripto deterministik lintas chain &amp; protokol. Kontrak di Base + Mantle (alamat sama). Stake ELSA memberi imbal hasil dari kinerja vault, biaya jaringan, aktivitas agent (klaim tim — ASUMSI, bukti nilai tetap diadili dari harga &amp; rantai).</p>
+        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-emerald-400/20 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-emerald-200">PEMODAL — $3.000.000 pre-seed + seed (Jun 2025)</div>
+            <div className="mt-1 text-[12px] text-neutral-200">lead: <strong>M31 Capital</strong></div>
+            <ul className="mt-1 space-y-1 text-[11px] text-neutral-300">
+              <li>▸ Coinbase Ventures — Base Ecosystem Fund</li>
+              <li>▸ MH Ventures</li>
+              <li>▸ Absoluta Digital</li>
+            </ul>
+            <p className="mt-1 text-[10px] text-neutral-500">daftar peserta tidak diumumkan satu baris penuh — sisanya dibiarkan tidak diisi. Investor + tim mulai masuk unlock 19 Feb 2027 (paling besar).</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">AKUISISI / TREASURY PERUSAHAAN</div>
+            <p className="mt-1 text-[12px] font-semibold text-amber-200">NULL JUJUR — per hari ini belum ada data publik perusahaan yang mengakuisisi atau menyimpan ELSA sebagai treasury.</p>
+            <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-500">
+              <li>▸ terdekat: M31 Capital &amp; Coinbase Ventures = pemodal, bukan akuisisi</li>
+              <li>▸ dompet #1 on-chain = SablierLockup 69,33% = vesting resmi, bukan akuisisi pihak ketiga</li>
+              <li>▸ bila nanti ada, baris ditambah dengan URL sumber</li>
+            </ul>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== 5. RANK & EXCHANGE ===== */}
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">rank &amp; exchange — rank kini + jejaknya; daftar venue nyata; monitor delisting menyala otomatis bila venue hilang</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-4">
+          <div className="rounded-lg border border-violet-400/25 bg-violet-500/[0.05] p-3">
+            <div className="text-[10px] text-neutral-400">rank CoinGecko</div>
+            <div className="text-2xl font-black text-violet-200">#{a.rank.kini?.rank ?? '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.rank.deltaRank != null && a.rank.deltaRank !== 0 ? (a.rank.deltaRank > 0 ? `turun ${a.rank.deltaRank} langkah` : `naik ${Math.abs(a.rank.deltaRank)} langkah`) : 'rank stabil'} · mcap ${a.rank.kini?.mcap != null ? Math.round(a.rank.kini.mcap / 1e6) + 'M' : '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">sirkulasi vs total</div>
+            <div className="text-[15px] font-black text-neutral-100">{a.rank.kini?.circ != null ? `${(a.rank.kini.circ / 1e6).toFixed(1)}M` : '—'} / 1.000M</div>
+            <div className="text-[10px] text-neutral-500">{a.rank.kini?.circ != null ? `${((a.rank.kini.circ / 1e9) * 100).toFixed(1)}% supply lepas — sisanya vesting Sablier` : '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">volume 24j lintas venue</div>
+            <div className="text-[15px] font-black text-neutral-100">${a.exchange.totalVolUsd != null ? (a.exchange.totalVolUsd / 1e6).toFixed(1) + 'M' : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.exchange.cex.length} CEX + {a.exchange.dex.length} DEX terbaca</div>
+          </div>
+          <div className={`rounded-lg border p-3 ${a.exchange.delistingTerakhir ? 'border-rose-500/50 bg-rose-500/[0.07]' : 'border-emerald-400/20 bg-black/30'}`}>
+            <div className="text-[10px] text-neutral-400">monitor delisting</div>
+            <div className={`text-[13px] font-black ${a.exchange.delistingTerakhir ? 'text-rose-300' : 'text-emerald-300'}`}>{a.exchange.delistingTerakhir ? `HILANG: ${a.exchange.delistingTerakhir.nama}` : 'NOL KEJADIAN'}</div>
+            <div className="text-[10px] text-neutral-500">snapshot venue dibandingkan tiap siklus penambang</div>
+          </div>
+        </div>
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[640px] text-left text-[12px]">
+            <thead className="bg-white/5 text-neutral-300">
+              <tr><th className="px-2 py-1.5">venue (CEX)</th><th>pasangan</th><th>volume 24j</th><th>harga</th></tr>
+            </thead>
+            <tbody className="font-mono">
+              {a.exchange.cex.slice(0, 14).map((v, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1.5 font-sans font-bold text-neutral-100">{v.nama}</td>
+                  <td className="text-neutral-400">{v.pasangan}</td>
+                  <td className="text-violet-300">{pctVol(v.volUsd)}</td>
+                  <td className="text-neutral-200">{v.harga != null ? `$${fmtHarga(v.harga)}` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-1.5 text-[10px] text-neutral-500">
+          DEX terbaca: {a.exchange.dex.slice(0, 6).map((v) => `${v.nama} (${pctVol(v.volUsd)})`).join(' · ') || '—'} · sumber: tickers CoinGecko (pasar nyata) diperbarui penambang tiap 10 menit {a.exchange.at ? `· snapshot ${a.exchange.at.slice(0, 16).replace('T', ' ')}` : ''}
+        </p>
+        {a.exchange.kejadian.length > 0 && (
+          <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+            {a.exchange.kejadian.slice(-6).map((k, i) => (
+              <li key={i}>▸ {k.at.slice(0, 10)} — <span className={k.tipe === 'HILANG' ? 'text-rose-300' : 'text-emerald-300'}>{k.tipe}</span> {k.nama}</li>
+            ))}
+          </ul>
+        )}
+        {a.rank.jejak.length >= 2 && (
+          <p className="mt-1 text-[10px] text-neutral-500">jejak rank: {a.rank.jejak.slice(-6).map((j) => `${j.at.slice(5, 10)} #${j.rank ?? '?'}`).join(' → ')}</p>
+        )}
+      </Kartu>
+
+      {/* ===== 6. TRACK RECORD + PREDIKSI KE DEPAN ===== */}
+      <Kartu className="border-fuchsia-400/30">
+        <JudulKecil warna="text-fuchsia-300">track record prediksi — dikunci SEBELUM kejadian, diadili harga, tidak pernah diubah belakangan (quand &amp; riddler)</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-4">
+          <div className="rounded-lg border border-emerald-400/25 bg-emerald-500/[0.05] p-3">
+            <div className="text-[10px] text-neutral-400">hit-rate live</div>
+            <div className="text-2xl font-black text-emerald-300">{a.track.skor.hitPct != null ? `${a.track.skor.hitPct}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">KENA {a.track.skor.kena} / GAGAL {a.track.skor.gagal}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">prediksi terbuka</div>
+            <div className="text-2xl font-black text-neutral-100">{a.track.skor.belum}</div>
+            <div className="text-[10px] text-neutral-500">menunggu diadili harga</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">kalibrasi mundur (backtest 2026)</div>
+            <div className="text-2xl font-black text-fuchsia-300">{a.backtest.hitTotalPct != null ? `${a.backtest.hitTotalPct}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.backtest.hitTotal}/{a.backtest.nTotal} tangga historis kena</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">kewaluarsa</div>
+            <div className="text-2xl font-black text-amber-300">{a.track.skor.kewaluarsa ?? 0}</div>
+            <div className="text-[10px] text-neutral-500">lebih 45 hari tanpa sentuhan</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-neutral-200"><strong>Prediksi track record ke depan:</strong> {a.track.prediksiKeDepan}</p>
+        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">KALIBRASI MUNDUR — tangga hilal diuji ke semua leg nyata 2026</div>
+            <table className="mt-2 w-full text-left text-[11px]">
+              <thead className="text-neutral-400"><tr><th className="py-1">ekstensi</th><th>kasus</th><th>kena</th><th>hit-rate</th></tr></thead>
+              <tbody className="font-mono">
+                {a.backtest.perTangga.map((b, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="py-1 text-neutral-100">{b.ekstensi}</td>
+                    <td className="text-neutral-400">{b.n}</td>
+                    <td className="text-emerald-300">{b.kena}</td>
+                    <td className={b.hitPct != null && b.hitPct >= 50 ? 'text-emerald-300' : 'text-amber-300'}>{b.hitPct != null ? `${b.hitPct}%` : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-1 text-[10px] text-neutral-500">hit-rate tangga pertama = peluang dasar peta ke depan; tangga berikutnya dilipat decay 0,72 per anak tangga (asumsi eksplisit: parabola melambat).</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">BUKU PREDIKSI — terakhir 40, status dari harga bukan dari opini</div>
+            <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
+              {a.track.daftar.map((p, i) => (
+                <div key={i} className="flex flex-wrap items-center gap-2 rounded border border-white/5 bg-black/20 px-2 py-1">
+                  <Badge tone={prediksiTone(p.status)}>{p.status}</Badge>
+                  <span className="font-mono text-[10px] text-neutral-500">{p.at.slice(5, 10)}</span>
+                  <span className="text-[10px] text-neutral-400">{p.jenis}</span>
+                  <span className="font-mono text-[11px] font-black text-neutral-100">${fmtHarga(p.hargaTarget)}</span>
+                  <span className="ml-auto font-mono text-[9px] text-neutral-500">emit ${fmtHarga(p.hargaEmit)}</span>
+                </div>
+              ))}
+              {a.track.daftar.length === 0 && <p className="text-[11px] text-neutral-500">buku masih kosong — tangga aktif dipancarkan otomatis pada hitungan pertama.</p>}
+            </div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{a.formula.trackRecord}</p>
+      </Kartu>
+
+      {/* ===== 7. KEJUJURAN ASPEK ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil>kejujuran aspek pasar — batas medan &amp; sumber</JudulKecil>
+        <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+          {a.kejujuran.map((c, i) => (
+            <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>
+          ))}
+        </ul>
+      </Kartu>
+    </>
+  );
+}
+
+// ============================================================
 // PANEL OTAK LINTASAN (lintasan-v1) — jawaban keluhan pemilik:
 // "magnet ada kesekian, tapi mana DULU yang akan ditarik? lalu naik
 // atau turun? harusnya TAHU, bukan masih bertanya 'hmm naik turun ya'."
