@@ -1,40 +1,40 @@
- POST /api/elsa/briefing 200 in 23ms (compile: 3ms, render: 20ms)
- GET /api/elsa 200 in 23ms (compile: 1963µs, render: 21ms)
- GET /api/elsa 200 in 20ms (compile: 1917µs, render: 18ms)
- GET /api/elsa 200 in 60ms (compile: 2ms, render: 58ms)
- GET /api/elsa 200 in 21ms (compile: 1784µs, render: 19ms)
- GET /api/elsa 200 in 31ms (compile: 1986µs, render: 29ms)
- GET /api/elsa 200 in 192ms (compile: 28ms, render: 164ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 18ms (compile: 1704µs, render: 17ms)
- GET /api/elsa 200 in 21ms (compile: 1960µs, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 24ms (compile: 1406µs, render: 22ms)
- POST /api/elsa/persilangan 200 in 20ms (compile: 3ms, render: 17ms)
- GET /api/elsa 200 in 29ms (compile: 5ms, render: 24ms)
-[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (96 candle)
-[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (48 candle)
-[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (240 candle)
- GET /api/elsa 200 in 3.9s (compile: 2ms, render: 3.9s)
- GET /api/elsa 200 in 21ms (compile: 1966µs, render: 19ms)
- GET /api/elsa 200 in 23ms (compile: 1709µs, render: 21ms)
- GET /api/elsa 200 in 47ms (compile: 4ms, render: 43ms)
- GET /api/elsa/ujian-mandiri 200 in 44ms (compile: 3ms, render: 41ms)
- POST /api/elsa/pertumbuhan 200 in 102ms (compile: 3ms, render: 99ms)
- GET /api/elsa 200 in 29ms (compile: 1914µs, render: 28ms)
- GET /api/elsa 200 in 23ms (compile: 3ms, render: 20ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 22ms (compile: 4ms, render: 18ms)
- GET /api/elsa 200 in 21ms (compile: 1760µs, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 28ms (compile: 2ms, render: 26ms)
- POST /api/elsa 200 in 402ms (compile: 1182µs, render: 401ms)
-[bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (200 candle)
-[bybit-cadangan] ELSAUSDT 240 — Bybit menolak (bybit 403 ELSAUSDT 240), pakai venue cadangan SEGAR (200 candle)
-[bybit-cadangan] BTCUSDT D — Bybit menolak (bybit 403 BTCUSDT D), pakai venue cadangan SEGAR (200 candle)
- GET /api/elsa 200 in 2.7s (compile: 1808µs, render: 2.7s)
- GET /api/elsa 200 in 23ms (compile: 1761µs, render: 22ms)
- GET /api/elsa 200 in 18ms (compile: 1868µs, render: 16ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, render: 23ms)
- GET /api/elsa 200 in 30ms (compile: 6ms, render: 25ms)
- GET /api/elsa 200 in 26ms (compile: 3ms, render: 22ms)
- GET /api/elsa 200 in 29ms (compile: 1800µs, render: 28ms)
- GET /api/elsa 200 in 62ms (compile: 2ms, render: 60ms)
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}
+⨯ Error: ENOENT: no such file or directory, open '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}
+⨯ Error: ENOENT: no such file or directory, open '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}
+⨯ Error: ENOENT: no such file or directory, open '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}
+⨯ Error: ENOENT: no such file or directory, open '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}
+[bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (318 candle)
+⨯ Error: ENOENT: no such file or directory, open '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json'
+}

@@ -19705,3 +19705,16 @@
 {"at":"2026-12-03T11:45:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":3533,"mode":"dev.sh"}}
 {"at":"2026-12-03T11:45:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":52,"node_rss_mb":0,"uptime_detik":3564,"mode":"dev.sh"}}
 {"at":"2026-12-03T11:46:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":53,"node_rss_mb":0,"uptime_detik":3594,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:46:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":3624,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:47:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":3654,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:47:49.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-03T11:47:49.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"    at ignore-listed frames {   errno: -2,   code: 'ENOENT',   syscall: 'open',   path: '/home/z/my-project/.next/dev/server/app/api/elsa/[__metadata_id__]/route/app-paths-manifest.json' } ","restart_ke":1}}
+{"at":"2026-12-03T11:47:49.000Z","peristiwa":"MULAI","detail":{"pid":16062,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-03T11:48:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":11,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:48:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":43,"node_rss_mb":0,"uptime_detik":41,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:49:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":71,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:49:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":101,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:50:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":63,"node_rss_mb":0,"uptime_detik":132,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:50:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":162,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:51:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":192,"mode":"dev.sh"}}
+{"at":"2026-12-03T11:51:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":223,"mode":"dev.sh"}}
