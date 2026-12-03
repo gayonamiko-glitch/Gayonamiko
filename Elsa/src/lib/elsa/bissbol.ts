@@ -66,6 +66,21 @@ import { sha256Hex, kanonikal } from './prareg';
 export type ArahVote = 'NAIK' | 'TURUN' | 'NETRAL';
 export type DasarB = 'BUKTI' | 'CAMPURAN' | 'ASUMSI';
 
+// bissbol-v3: SUMBER TAMBANG — 12 voter data pasar nyata (endpoint publik venue)
+export type SumberTambang = {
+  kunci: string;
+  nama: string;
+  keluarga: 'TAPE' | 'BUKU' | 'TURUNAN' | 'IKLIM' | 'STRUKTUR' | 'GRAVITASI' | 'KALIBRASI';
+  arah: ArahVote;
+  kekuatan: number;             // 0..96
+  bobot: number;
+  dasar: DasarB;
+  detail: string;
+  levelBawah: number | null;    // dinding/dukungan bawah (kandidat pagar lawan)
+  levelAtas: number | null;     // dinding/resisten atas (kandidat target)
+  gagal: string | null;
+};
+
 export type SumberBissbol = {
   kunci: 'REZIM' | 'ARENA' | 'PETA' | 'WALLSTREET' | 'RADAR_ROSO';
   nama: string;
@@ -91,6 +106,8 @@ export type WasitB = {
   skor: number;                 // −100..+100 berbobot
   bobotNaik: number; bobotTurun: number; bobotNetral: number; totalEfektif: number;
   nSetuju: number;
+  nVoter: number;
+  voterTambangTeks: string;
   bentrokan: BentrokanB[];
   aturan: string[];
   vonis: string;
@@ -148,12 +165,38 @@ export type PengawasB = {
 
 export type PergejolakanB = { zona: string; teks: string; dasar: DasarB };
 
+// bissbol-v3: rincian kepastian terbuka + diagnosa sebab/injeksi + skenario lawan dua arah
+export type KepastianRinciB = {
+  dasar: number;
+  konsensus: { poin: number; teks: string };
+  kelengkapan: { poin: number; teks: string };
+  kesegaran: { poin: number; teks: string };
+  setuju: { poin: number; teks: string };
+  penalti: { poin: number; teks: string };
+};
+
+export type DiagnosaB = {
+  sebab: { faktor: string; nilai: string; teks: string }[];
+  injeksi: { kunci: string; nama: string; status: string; potensiPoin: number; teks: string }[];
+};
+
+export type SkenarioLawanB = {
+  arah: 'NAIK' | 'TURUN';
+  kepastian: number;            // peluang skenario lawan dari massa voter yang sama
+  zonaDari: number | null;      // pagar lawan (pintu masuk skenario lawan)
+  zonaKe: number | null;        // level jatuh/naik kedua bila skenario lawan terjadi
+  zonaTeks: string;
+  pemicu: string;
+  aksi: string;
+};
+
 export type BissbolData = {
   at: string;
   mode: 'PENUH' | 'DEGRADED';
   modeTeks: string;
   harga: number | null;
   sumber: SumberBissbol[];
+  tambang: SumberTambang[];
   wasit: WasitB;
   lemparan: {
     arah: 'NAIK' | 'TURUN';
@@ -161,6 +204,9 @@ export type BissbolData = {
     jenisTeks: string;
     kepastian: number;
     kepastianLevel: 'PASTI_TERUKUR' | 'TERUKUR' | 'LEMAH_TETAP_DIJAWAB';
+    kepastianRinci: KepastianRinciB;
+    diagnosa: DiagnosaB;
+    skenarioLawan: SkenarioLawanB;
     targetUtama: number | null;
     targetUtamaDasar: DasarB;
     targetUtamaTeks: string;
@@ -259,6 +305,8 @@ export type MasukanBissbol = {
     at: string | null;
   } | null;
   candle1m: { t: number; o: number; h: number; l: number; c: number; v: number }[];
+  tambang: SumberTambang[];      // v3: 12 voter tambang (kosong bila modul mati total)
+  reachMult: number | null;      // v3: kalibrasi ATR dari tambang KALIBRASI_ATR
   rekam: { terbuka: BarisRekamB | null; entri: BarisRekamB[] };
 };
 
@@ -458,7 +506,8 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const kejujuran: string[] = [];
   const zzPct = clamp(m.roso?.zzPct ?? 3.0, 1.2, 5.0); // median range harian (BUKTI roso) — fallback dilabel
   if (m.roso?.zzPct == null) kejujuran.push('zz harian tidak terbaca dari radar roso — fallback 3.0% dilabel ASUMSI');
-  const reachH = clamp(zzPct * 0.45, 0.6, 6.0); // jangkauan sejam dari ritme harian
+  const reachMult = clamp(m.reachMult ?? 1, 0.82, 1.24); // v3: kalibrasi volatilitas ATR (tambang)
+  const reachH = clamp(zzPct * 0.45, 0.6, 6.0) * reachMult; // jangkauan sejam × kalibrasi ATR
 
   // ---------- 1. PANGLIMA SUMBER: 5 laporan → 5 suara ----------
   const sumber: SumberBissbol[] = [];
@@ -592,13 +641,37 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     });
   }
 
-  // ---------- 2. WASIT: skor berbobot + adili bentrokan ----------
-  const totalEfektif = sumber.reduce((s, x) => s + x.bobotEfektif, 0);
-  const bobotNaik = sumber.filter((x) => x.arah === 'NAIK').reduce((s, x) => s + x.bobotEfektif, 0);
-  const bobotTurun = sumber.filter((x) => x.arah === 'TURUN').reduce((s, x) => s + x.bobotEfektif, 0);
-  const bobotNetral = sumber.filter((x) => x.arah === 'NETRAL').reduce((s, x) => s + x.bobotEfektif, 0);
-  const skorMentah = sumber.reduce((s, x) => s + x.bobotEfektif * (x.arah === 'NAIK' ? x.keyakinan : x.arah === 'TURUN' ? -x.keyakinan : 0), 0);
+  // ---------- 2. WASIT V3: 5 laporan + 12 sumber tambang = 17 VOTER ----------
+  const tambang = m.tambang ?? [];
+  const voterTambang = tambang.map((t) => {
+    const hidupT = t.gagal == null && t.kekuatan > 0;
+    return {
+      kunci: t.kunci, nama: t.nama, arah: t.arah, keyakinan: t.kekuatan,
+      bobot: t.bobot,
+      bobotEfektif: hidupT && t.arah !== 'NETRAL' ? t.bobot * dasarMult(t.dasar) : 0,
+      hidup: hidupT && t.dasar !== 'ASUMSI', segar: hidupT ? 1 : 0, isTambang: true,
+    };
+  });
+  const voterLaporan = sumber.map((s) => ({
+    kunci: s.kunci as string, nama: s.nama, arah: s.arah, keyakinan: s.keyakinan,
+    bobot: s.bobot, bobotEfektif: s.bobotEfektif,
+    hidup: s.kehidupan !== 'MATI', segar: kesegaranFaktor(s.umurMenit), isTambang: false,
+  }));
+  const voters = [...voterLaporan, ...voterTambang];
+  const totalEfektif = voters.reduce((s, x) => s + x.bobotEfektif, 0);
+  const bobotNaik = voters.filter((x) => x.arah === 'NAIK').reduce((s, x) => s + x.bobotEfektif, 0);
+  const bobotTurun = voters.filter((x) => x.arah === 'TURUN').reduce((s, x) => s + x.bobotEfektif, 0);
+  const bobotNetral = voters.filter((x) => x.arah === 'NETRAL').reduce((s, x) => s + x.bobotEfektif, 0);
+  const totalArah = voters.filter((x) => x.arah !== 'NETRAL').reduce((s, x) => s + x.bobotEfektif, 0);
+  const totalBobotSemua = voters.reduce((s, x) => s + x.bobot, 0);
+  const skorMentah = voters.reduce((s, x) => s + x.bobotEfektif * (x.arah === 'NAIK' ? x.keyakinan : x.arah === 'TURUN' ? -x.keyakinan : 0), 0);
   const skor = totalEfektif > 0 ? r2(skorMentah / totalEfektif) : 0;
+  const tNaik = voterTambang.filter((x) => x.arah === 'NAIK').length;
+  const tTurun = voterTambang.filter((x) => x.arah === 'TURUN').length;
+  const tLain = voterTambang.filter((x) => x.arah === 'NETRAL' || !x.hidup).length;
+  const tHidup = voterTambang.filter((x) => x.hidup).length;
+  const voterTambangTeks = `tambang ${tHidup}/12 hidup — ${tNaik} NAIK · ${tTurun} TURUN · ${tLain} netral/mati`;
+  if (tambang.length && tHidup <= 6) kejujuran.push(`sumber tambang lemah: hanya ${tHidup}/12 hidup — kepastian dibatasi kelengkapan data (lihat diagnosa); injeksinya tercantum jujur`);
 
   const AKSI = ['RADAR_ROSO', 'WALLSTREET'];
   const NARASI = ['REZIM', 'PETA'];
@@ -627,9 +700,10 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   }
   if (bentrokan.length) aturan.push(`${bentrokan.length} bentrokan diadili — setiap pasangan dijawab putusannya, tidak ada pertanyaan menggantung`);
 
+  const nVoter = voters.length;
   const nSetuju = (() => {
     const arahFavor: ArahVote = skor >= 0 ? 'NAIK' : 'TURUN';
-    return sumber.filter((x) => x.arah === arahFavor).length;
+    return voters.filter((x) => x.arah === arahFavor).length;
   })();
 
   // ---------- 3. LEMPARAN: arah pasti (tak pernah menolak) ----------
@@ -659,13 +733,27 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const wst = m.wallstreet;
   const imbaPct = (w: MasukanBissbol['wallstreet']): number => Math.abs(w?.imbansPct ?? 0);
 
+  // v3: kandidat level dari tambang (POC · VWAP · dinding dalam · ekstrem 24j) — BUKTI pasar
+  const tambangKandidat: { v: number; dasar: DasarB; asal: string }[] = [];
+  for (const t of tambang) {
+    if (t.gagal == null) {
+      if (t.levelAtas != null) tambangKandidat.push({ v: t.levelAtas, dasar: t.dasar, asal: `${t.nama} — level atas (BUKTI pasar)` });
+      if (t.levelBawah != null) tambangKandidat.push({ v: t.levelBawah, dasar: t.dasar, asal: `${t.nama} — level bawah (BUKTI pasar)` });
+    }
+  }
+  const cekTambang = (v: number): { dasar: DasarB; asal: string } | null => {
+    const tK = tambangKandidat.find((tk) => Math.abs(tk.v - v) < 1e-9);
+    return tK ? { dasar: tK.dasar, asal: tK.asal } : null;
+  };
+
   if (harga != null) {
     if (arahLemparan === 'NAIK') {
-      const k = kandidatNaik(harga, [roso?.zonaAtas, roso?.targetLepasUtama, wst?.dindingAskAtas, m.peta?.kaki0?.ke], reachH * 0.35);
+      const k = kandidatNaik(harga, [roso?.zonaAtas, roso?.targetLepasUtama, wst?.dindingAskAtas, m.peta?.kaki0?.ke, ...tambangKandidat.map((x) => x.v)], reachH * 0.35);
       const sumberK = (v: number): { dasar: DasarB; asal: string } => {
         if (roso?.zonaAtas != null && Math.abs(v - roso.zonaAtas) < 1e-9) return { dasar: 'BUKTI', asal: 'klaster magnet roso (BUKTI candle)' };
         if (roso?.targetLepasUtama != null && Math.abs(v - roso.targetLepasUtama) < 1e-9) return { dasar: 'BUKTI', asal: 'target lepas dompet tua (BUKTI perilaku hold)' };
         if (wst?.dindingAskAtas != null && Math.abs(v - wst.dindingAskAtas) < 1e-9) return { dasar: 'BUKTI', asal: 'dinding ASK orderbook (BUKTI venue)' };
+        const tK = cekTambang(v); if (tK) return tK;
         if (m.peta?.kaki0?.ke != null && Math.abs(v - m.peta.kaki0.ke) < 1e-9) return { dasar: 'CAMPURAN', asal: 'kaki pertama peta waktu (CAMPURAN)' };
         return { dasar: 'ASUMSI', asal: 'fallback ritme zz' };
       };
@@ -684,7 +772,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
         targetUtamaTeks = `${fmtH(targetUtama)} — fallback ritme zz ${zzPct.toFixed(1)}%/hari × 0.45 sejam (ASUMSI dilabel)`;
         kejujuran.push('tak ada magnet/dinding/target-lepas di atas harga yang cukup jauh — target dari ritme zz, dilabel ASUMSI');
       }
-      const kP = kandidatTurun(harga, [roso?.zonaBawah, wst?.dindingBidBawah, roso?.targetSerokKe], reachH * 0.45);
+      const kP = kandidatTurun(harga, [roso?.zonaBawah, wst?.dindingBidBawah, roso?.targetSerokKe, ...tambangKandidat.map((x) => x.v)], reachH * 0.45);
       if (kP.length >= 1) {
         pagarLawan = r4(kP[0].v);
         pagarLawanTeks = pagarLawanTeks || `pagar lawan ${fmtH(pagarLawan)} — ` + (roso?.zonaBawah != null && Math.abs(pagarLawan - roso.zonaBawah) < 1e-9 ? 'zona panen/klaster bawah roso (BUKTI candle)' : wst?.dindingBidBawah != null && Math.abs(pagarLawan - wst.dindingBidBawah) < 1e-9 ? 'dinding BID orderbook (BUKTI venue)' : 'zona serok roso (BUKTI)');
@@ -694,11 +782,12 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
         kejujuran.push('tak ada dukungan nyata di bawah harga — pagar lawan dari ritme zz, dilabel ASUMSI');
       }
     } else {
-      const k = kandidatTurun(harga, [roso?.zonaBawah, roso?.targetSerokKe, wst?.dindingBidBawah, m.peta?.kaki0?.ke], reachH * 0.35);
+      const k = kandidatTurun(harga, [roso?.zonaBawah, roso?.targetSerokKe, wst?.dindingBidBawah, m.peta?.kaki0?.ke, ...tambangKandidat.map((x) => x.v)], reachH * 0.35);
       const sumberK = (v: number): { dasar: DasarB; asal: string } => {
         if (roso?.zonaBawah != null && Math.abs(v - roso.zonaBawah) < 1e-9) return { dasar: 'BUKTI', asal: 'klaster panen bawah roso (BUKTI candle)' };
         if (roso?.targetSerokKe != null && Math.abs(v - roso.targetSerokKe) < 1e-9) return { dasar: 'BUKTI', asal: 'zona serok dompet tua (BUKTI on-chain)' };
         if (wst?.dindingBidBawah != null && Math.abs(v - wst.dindingBidBawah) < 1e-9) return { dasar: 'BUKTI', asal: 'dinding BID orderbook (BUKTI venue)' };
+        const tK = cekTambang(v); if (tK) return tK;
         if (m.peta?.kaki0?.ke != null && Math.abs(v - m.peta.kaki0.ke) < 1e-9) return { dasar: 'CAMPURAN', asal: 'kaki pertama peta waktu (CAMPURAN)' };
         return { dasar: 'ASUMSI', asal: 'fallback ritme zz' };
       };
@@ -717,7 +806,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
         targetUtamaTeks = `${fmtH(targetUtama)} — fallback ritme zz ${zzPct.toFixed(1)}%/hari × 0.45 sejam (ASUMSI dilabel)`;
         kejujuran.push('tak ada magnet/dinding/serok di bawah harga yang cukup jauh — target dari ritme zz, dilabel ASUMSI');
       }
-      const kP = kandidatNaik(harga, [roso?.zonaAtas, wst?.dindingAskAtas, roso?.targetLepasUtama], reachH * 0.45);
+      const kP = kandidatNaik(harga, [roso?.zonaAtas, wst?.dindingAskAtas, roso?.targetLepasUtama, ...tambangKandidat.map((x) => x.v)], reachH * 0.45);
       if (kP.length >= 1) {
         pagarLawan = r4(kP[0].v);
         pagarLawanTeks = `pagar lawan ${fmtH(pagarLawan)} — ` + (roso?.zonaAtas != null && Math.abs(pagarLawan - roso.zonaAtas) < 1e-9 ? 'klaster short atas roso (BUKTI candle)' : wst?.dindingAskAtas != null && Math.abs(pagarLawan - wst.dindingAskAtas) < 1e-9 ? 'dinding ASK orderbook (BUKTI venue)' : 'target lepas roso (BUKTI)');
@@ -742,11 +831,92 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     return { bawah: r4(bawah), atas: r4(atas), dasar, teks: `rentang sejam ${fmtH(bawah)}–${fmtH(atas)} (bracket jalan lemparan: dari harga ${fmtH(harga)} menuju target ${fmtH(targetUtama)}, dipagari lawan ${fmtH(pagarLawan)})` };
   })();
 
-  // kepastian lemparan
-  const penaltiBentrokan = Math.min(18, bentrokan.length * 6);
-  const kepastianMentah = 35 + Math.abs(skor) * 0.55 + 15 * (nSetuju / 5);
-  const kepastian = clamp(Math.round(kepastianMentah - penaltiBentrokan + (jenisBentrokan ? -6 : 0)), 5, 95);
+  // ---------- KEPASTIAN V3 — formula terbuka atas 17 voter ----------
+  // dasar 30 + konsensus berbobot 40 + kelengkapan 16 + kesegaran 10
+  // + kesepakatan 4 − penalti (bentrokan ≤10 · knuckleball −4 · target ASUMSI −4)
+  const kepastianDari = (bN: number, bT: number, totArah: number, kel: number, seg: number, setujuRasio: number, pen: number): number => {
+    const kon = Math.abs(bN - bT) / Math.max(totArah, 1e-4);
+    return clamp(Math.round(30 + 40 * kon + 16 * kel + 10 * seg + 4 * setujuRasio - pen), 5, 96);
+  };
+  const kelengkapan = totalBobotSemua > 0 ? voters.reduce((s, x) => s + (x.hidup ? x.bobot : 0), 0) / totalBobotSemua : 0;
+  const hidupVoters = voters.filter((x) => x.hidup);
+  const kesegaran = hidupVoters.length ? hidupVoters.reduce((s, x) => s + x.segar, 0) / hidupVoters.length : 0;
+  const konKonsensus = Math.abs(bobotNaik - bobotTurun) / Math.max(totalArah, 1e-4);
+  const setujuRasio = nSetuju / Math.max(nVoter, 1);
+  const penaltiBentrokan = Math.min(10, bentrokan.length * 2.5);
+  const penaltiLain = (jenisBentrokan ? 4 : 0) + (targetUtamaDasar === 'ASUMSI' ? 4 : 0);
+  const penaltiTotal = penaltiBentrokan + penaltiLain;
+  const kepastian = kepastianDari(bobotNaik, bobotTurun, totalArah, kelengkapan, kesegaran, setujuRasio, penaltiTotal);
   const kepastianLevel: BissbolData['lemparan']['kepastianLevel'] = kepastian >= 70 ? 'PASTI_TERUKUR' : kepastian >= 50 ? 'TERUKUR' : 'LEMAH_TETAP_DIJAWAB';
+  const kepastianRinci: KepastianRinciB = {
+    dasar: 30,
+    konsensus: { poin: r2(40 * konKonsensus), teks: `konsensus berbobot ${(konKonsensus * 100).toFixed(0)}% dari massa arah — NAIK ${bobotNaik.toFixed(2)} vs TURUN ${bobotTurun.toFixed(2)} (massa arah ${totalArah.toFixed(2)})` },
+    kelengkapan: { poin: r2(16 * kelengkapan), teks: `kelengkapan ${(kelengkapan * 100).toFixed(0)}% — ${hidupVoters.length}/${nVoter} voter hidup (laporan + tambang)` },
+    kesegaran: { poin: r2(10 * kesegaran), teks: `kesegaran ${(kesegaran * 100).toFixed(0)}% — rata-rata faktor umur voter hidup (tambang selalu segar)` },
+    setuju: { poin: r2(4 * setujuRasio), teks: `${nSetuju}/${nVoter} voter searah arah lemparan` },
+    penalti: { poin: -r2(penaltiTotal), teks: `bentrokan ${bentrokan.length} pasang (−${r2(penaltiBentrokan)})${jenisBentrokan ? ' · KNUCKLEBALL −4' : ''}${targetUtamaDasar === 'ASUMSI' ? ' · target ASUMSI −4' : ''}` },
+  };
+
+  // ---------- DIAGNOSA KEPASTIAN (v3): sebab keraguan + injeksi sumber apa (perintah pemilik) ----------
+  const sebabDiagnosa: DiagnosaB['sebab'] = [];
+  if (konKonsensus < 0.62) {
+    const lemah = voters.filter((x) => x.arah === 'NETRAL' || !x.hidup);
+    sebabDiagnosa.push({
+      faktor: 'konsensus berbobot tipis', nilai: `${(konKonsensus * 100).toFixed(0)}% — hanya +${r2(40 * konKonsensus)} dari 40 poin`,
+      teks: `NAIK ${bobotNaik.toFixed(2)} vs TURUN ${bobotTurun.toFixed(2)} dari massa arah ${totalArah.toFixed(2)}; ${lemah.length} voter netral/mati (${lemah.slice(0, 5).map((x) => x.kunci).join(', ')}) tidak menggalang — kepastian tinggi butuh massa arah padat`,
+    });
+  }
+  if (kelengkapan < 0.85) {
+    const matiList = voters.filter((x) => !x.hidup);
+    sebabDiagnosa.push({ faktor: 'kelengkapan data', nilai: `${(kelengkapan * 100).toFixed(0)}% — hanya +${r2(16 * kelengkapan)} dari 16 poin`, teks: `${matiList.length} voter mati/NULL: ${matiList.map((x) => x.kunci).join(', ') || '—'} — setiap voter mati memangkas dasar kepastian` });
+  }
+  if (kesegaran < 0.85) sebabDiagnosa.push({ faktor: 'kesegaran laporan', nilai: `${(kesegaran * 100).toFixed(0)}%`, teks: 'ada laporan internal berumur — SEGAR > LAYU memotong bobotnya sendiri' });
+  if (bentrokan.length > 0) sebabDiagnosa.push({ faktor: 'bentrokan antar laporan', nilai: `${bentrokan.length} pasang (−${r2(penaltiBentrokan)})`, teks: bentrokan.map((x) => `${x.a} vs ${x.b}`).join(' · ') + ' — diadili wasit, tetap dipotong dari kepastian (jujur)' });
+  if (targetUtamaDasar === 'ASUMSI') sebabDiagnosa.push({ faktor: 'target dari ritme', nilai: 'ASUMSI (−4 poin)', teks: 'tak ada magnet/dinding/target-lepas nyata yang cukup jauh di arah lemparan — target dari ritme zz, bukan bukti level' });
+
+  const injeksiDiagnosa: DiagnosaB['injeksi'] = [];
+  const kandidatInjeksi = voters.filter((x) => !x.hidup || (x.isTambang && x.arah === 'NETRAL'));
+  for (const v of kandidatInjeksi) {
+    const b = v.bobot;
+    const bN2 = bobotNaik + (arahLemparan === 'NAIK' ? b : 0);
+    const bT2 = bobotTurun + (arahLemparan === 'TURUN' ? b : 0);
+    const totArah2 = totalArah + b;
+    const kel2 = v.hidup ? kelengkapan : clamp(kelengkapan + b / Math.max(totalBobotSemua, 1e-4), 0, 1);
+    const seg2 = v.hidup ? kesegaran : (kesegaran * hidupVoters.length + 1) / (hidupVoters.length + 1);
+    const set2 = (nSetuju + 1) / Math.max(nVoter, 1);
+    const baru = kepastianDari(bN2, bT2, totArah2, kel2, seg2, set2, penaltiTotal);
+    const delta = Math.max(0, baru - kepastian);
+    if (delta >= 0.5) injeksiDiagnosa.push({
+      kunci: v.kunci, nama: v.nama,
+      status: !v.hidup ? (v.isTambang ? 'NULL — endpoint venue gagal' : 'MATI — laporan internal gagal') : 'NETRAL — hidup tapi tidak memilih arah',
+      potensiPoin: r2(delta),
+      teks: `bila ${v.kunci} dihidupkan & searah ${arahLemparan} (bobot ${b.toFixed(2)}): kepastian +${r2(delta)} poin — ${v.isTambang ? 'injeksi endpoint venue langsung' : 'pulihkan laporan internal ini'}`,
+    });
+  }
+  injeksiDiagnosa.sort((a, b) => b.potensiPoin - a.potensiPoin);
+  const diagnosa: DiagnosaB = { sebab: sebabDiagnosa, injeksi: injeksiDiagnosa.slice(0, 6) };
+
+  // ---------- SKENARIO LAWAN (v3 amandemen dua arah): lawan dinyatakan SEKARANG ----------
+  const arahLawan: 'NAIK' | 'TURUN' = arahLemparan === 'NAIK' ? 'TURUN' : 'NAIK';
+  const bobotLawan = arahLemparan === 'NAIK' ? bobotTurun : bobotNaik;
+  const bobotKita = arahLemparan === 'NAIK' ? bobotNaik : bobotTurun;
+  const kepastianLawan = clamp(Math.round((bobotLawan / Math.max(bobotLawan + bobotKita, 1e-4)) * 100 * 0.75), 4, 55);
+  const zonaLawan = (() => {
+    if (harga == null || pagarLawan == null) return { dari: pagarLawan, ke: null as number | null, teks: 'level skenario lawan menunggu data hidup — tidak dikarang' };
+    const xsLawan = [...(arahLawan === 'NAIK' ? [roso?.zonaAtas, roso?.targetLepasUtama, wst?.dindingAskAtas] : [roso?.zonaBawah, roso?.targetSerokKe, wst?.dindingBidBawah]), ...tambangKandidat.map((x) => x.v)];
+    const minPct = (Math.abs(harga - pagarLawan) / harga) * 100 + reachH * 0.25;
+    const k2 = arahLawan === 'NAIK' ? kandidatNaik(harga, xsLawan, minPct) : kandidatTurun(harga, xsLawan, minPct);
+    const ke = k2.length ? r4(k2[0].v) : null;
+    return { dari: pagarLawan, ke, teks: ke != null ? `bila klaim ${arahLemparan} dibantah: menembus ${fmtH(pagarLawan)} → ${arahLawan === 'NAIK' ? 'terbang' : 'jatuh'} menuju ${fmtH(ke)} (level bukti kedua)` : `bila klaim ${arahLemparan} dibantah: menembus ${fmtH(pagarLawan)} — level kedua tak terbaca; WILD PITCH langsung` };
+  })();
+  const skenarioLawan: SkenarioLawanB = {
+    arah: arahLawan, kepastian: kepastianLawan,
+    zonaDari: zonaLawan.dari, zonaKe: zonaLawan.ke, zonaTeks: zonaLawan.teks,
+    pemicu: `harga ${arahLawan === 'TURUN' ? 'MARAH TURUN menembus' : 'MARAH NAIK menembus'} pagar ${fmtH(zonaLawan.dari)} SEBELUM target ${fmtH(targetUtama)}`,
+    aksi: arahLawan === 'TURUN'
+      ? 'skenario TURUN sudah dinyatakan SEKARANG — bila terjadi: WILD PITCH, klaim NAIK dibantah aksi; bola mati; jangan rebutan, jangan tangkap pisau jatuh; lemparan baru dikunci otomatis searah TURUN ke zona di atas'
+      : 'skenario NAIK sudah dinyatakan SEKARANG — bila terjadi: WILD PITCH, klaim TURUN dibantah aksi; bola mati; jangan kejar piston naik; lemparan baru dikunci otomatis searah NAIK ke zona di atas',
+  };
 
   // jenis lemparan
   const jenis: BissbolData['lemparan']['jenis'] = (() => {
@@ -829,7 +999,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   // ---------- wasit vonis ----------
   const vonisWasit = totalEfektif === 0
     ? 'SEMUA SUMBER MATI — wasit dinyatakan BUTA jujur; tidak ada lemparan diarang (anti-mati: snapshot usang ditayangkan, bukan karangan)'
-    : `WASIT memutuskan ${arahLetter(arahLemparan)} — skor berbobot ${skor >= 0 ? '+' : ''}${skor.toFixed(1)} (NAIK ${bobotNaik.toFixed(2)} vs TURUN ${bobotTurun.toFixed(2)} vs NETRAL ${bobotNetral.toFixed(2)} dari total efektif ${totalEfektif.toFixed(2)}); ${nSetuju}/5 sumber searah; ${bentrokan.length} bentrokan diadili`;
+    : `WASIT memutuskan ${arahLetter(arahLemparan)} — skor berbobot ${skor >= 0 ? '+' : ''}${skor.toFixed(1)} (NAIK ${bobotNaik.toFixed(2)} vs TURUN ${bobotTurun.toFixed(2)} vs NETRAL ${bobotNetral.toFixed(2)} dari total efektif ${totalEfektif.toFixed(2)}); ${nSetuju}/${nVoter} voter searah (tambang: ${tNaik} NAIK · ${tTurun} TURUN · ${tLain} lain); ${bentrokan.length} bentrokan diadili`;
 
   // ---------- 7. REKAM (sinar pra-kejadian) + PENGAWAS DUA SISI ----------
   const terbuka = m.rekam.terbuka;
@@ -857,32 +1027,36 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const keputusanFinal: BissbolData['keputusanFinal'] = {
     vonis: totalEfektif === 0
       ? 'WASIT BUTA — semua sumber mati; lemparan ditahan jujur, tanpa karangan'
-      : `LEMPARAN FINAL: ${arahLetter(arahLemparan)} menuju ${fmtH(targetUtama)} — kepastian ${kepastian}% (${kepastianLevel}) · jenis ${jenis} · zona strike ${fmtH(zonaStrike.bawah)}–${fmtH(zonaStrike.atas)} · wasit: ${nSetuju}/5 searah, ${bentrokan.length} bentrokan diadili`,
+      : `LEMPARAN FINAL: ${arahLetter(arahLemparan)} menuju ${fmtH(targetUtama)} — kepastian ${kepastian}% (${kepastianLevel}) · jenis ${jenis} · zona strike ${fmtH(zonaStrike.bawah)}–${fmtH(zonaStrike.atas)} · wasit: ${nSetuju}/${nVoter} voter searah (tambang ${tHidup}/12 hidup), ${bentrokan.length} bentrokan diadili · skenario lawan ${skenarioLawan.arah} ${kepastianLawan}% dinyatakan`,
     maka,
     kemudian,
     batalJika: pagarLawan != null && targetUtama != null
       ? `penguncatan otomatis DUA SISI: ① harga ${arahLemparan === 'NAIK' ? 'marah TURUN menembus' : 'marah NAIK menembus'} ${fmtH(pagarLawan)} SEBELUM target ${fmtH(targetUtama)} = WILD PITCH — PALING FATAL (klaim dibantah aksi) ② harga melonjak melampaui ${fmtH(pagarMelampaui ?? 0)} = HOMERUN (fatal kedua) — keduanya diadili dari candle menit` : 'penguncatan menunggu data hidup',
-    teks: `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) → 1 lemparan dikunci SEBELUM harga bergerak (hash ${terbuka?.hash.slice(0, 10) ?? 'menunggu'} · waktu kunci ${terbuka ? new Date(terbuka.waktuKunci).toLocaleTimeString('id-ID') + ' WIB' : 'berikutnya'}) — bola lempar SEKARANG, bukan setelah harga kena`,
+    teks: `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 12 sumber tambang pasar nyata = ${nVoter} voter → 1 lemparan dikunci SEBELUM harga bergerak (hash ${terbuka?.hash.slice(0, 10) ?? 'menunggu'} · waktu kunci ${terbuka ? new Date(terbuka.waktuKunci).toLocaleTimeString('id-ID') + ' WIB' : 'berikutnya'}) — bola lempar SEKARANG, bukan setelah harga kena`,
   };
 
   const mode: BissbolData['mode'] = totalEfektif === 0 ? 'DEGRADED' : 'PENUH';
   const modeTeks = mode === 'DEGRADED'
     ? 'sumber mati — lemparan ditahan; sinar dari snapshot usang tetap ditayangkan (tidak bisu, tidak diarang)'
-    : `sinar menyala: ${sumber.filter((x) => x.kehidupan !== 'MATI').length}/5 laporan hidup (umur ${sumber.map((x) => `${x.kunci}:${x.umurMenit}m`).join(' · ')})`;
+    : `sinar menyala: ${sumber.filter((x) => x.kehidupan !== 'MATI').length}/5 laporan hidup + tambang ${tHidup}/12 (umur laporan ${sumber.map((x) => `${x.kunci}:${x.umurMenit}m`).join(' · ')})`;
 
-  const formulaTeks = `SKOR WASIT = Σ(bobot_efektif_i × suara_i) / Σ(bobot_efektif_i) — bobot: RADAR_ROSO ${BOBOT_WASIT.RADAR_ROSO} · WALLSTREET ${BOBOT_WASIT.WALLSTREET} · ARENA ${BOBOT_WASIT.ARENA} · PETA ${BOBOT_WASIT.PETA} · REZIM ${BOBOT_WASIT.REZIM}; bobot_efektif = bobot × kesegaran(umur) × dasar(BUKTI 1.0/CAMPURAN 0.85/ASUMSI 0.65); suara = ±keyakinan. KEPASTIAN = 35 + |skor|×0.55 + 15×(setuju/5) − 6×bentrokan (maks −18) − ${jenis === 'KNUCKLEBALL' ? '6 (knuckleball)' : '0'} clamp 5..95. TARGET = magnet/klaster/dinding/target-lepas TERDEKAT yang layak (≥0.35×reach sejam; reach = zz ${zzPct.toFixed(1)}% × 0.45); PAGAR LAWAN = dukungan/resistance nyata terdekat (≥0.45×reach); PAGAR MELAMPAUI = target ±0.85×reach. PENGAWAS DUA SISI (v2): melonjak melampaui pagar = HOMERUN (fatal kedua) · harga marah menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi); siren = sisa jarak ke pagar (≤60% WASPADA · ≤30% ATAU kecepatan 10-mnt ≥ sisa jarak = SIAGA · ditembus = RETAK); KLAIM RETAK = progres harga-kunci→pagar ≥40% tanpa kembali.`;
+  const formulaTeks = `V3 — SKOR WASIT = Σ(bobot_efektif × ±keyakinan) / Σ(bobot_efektif) atas ${nVoter} VOTER: 5 laporan (RADAR_ROSO ${BOBOT_WASIT.RADAR_ROSO} · WALLSTREET ${BOBOT_WASIT.WALLSTREET} · ARENA ${BOBOT_WASIT.ARENA} · PETA ${BOBOT_WASIT.PETA} · REZIM ${BOBOT_WASIT.REZIM}) + 12 SUMBER TAMBANG pasar nyata (tape 0.10 · buku 0.11 · OI 0.08 · L/S 0.06 · BTC 0.08 · MTF 0.12 · momentum 0.10 · VWAP 0.09 · POC 0.10 · delta 0.10 · rentang 0.08 · ATR 0.05); bobot_efektif = bobot × kesegaran × dasar(BUKTI 1.0/CAMPURAN 0.85/ASUMSI 0.65). KEPASTIAN V3 = 30 + 40×konsensus berbobot(|NAIK−TURUN|÷massa-arah) + 16×kelengkapan + 10×kesegaran + 4×(setuju/${nVoter}) − penalti (bentrokan ≤10 · KNUCKLEBALL −4 · target ASUMSI −4), clamp 5..96 — rincian poin & diagnosa injeksi ditayangkan di panel DIAGNOSA (jawab: "inject sumber apa biar makin kuat"). TARGET/PAGAR = magnet/klaster/dinding/target-lepas TERDEKAT dari laporan + tambang (POC · VWAP · dinding dalam · ekstrem 24j); jangkauan = zz ${zzPct.toFixed(1)}% × 0.45 × kalibrasi ATR ×${reachMult.toFixed(2)}. SKENARIO LAWAN V3: bobot lawan → peluang lawan + zona jatuh/naik kedua dinyatakan SEBELUM terjadi. PENGAWAS DUA SISI v2 tetap: HOMERUN (melonjak melampaui) · WILD PITCH (marah menembus pagar lawan) · siren · KLAIM RETAK.`;
 
   return {
     at, mode, modeTeks,
     harga,
     sumber,
-    wasit: { skor, bobotNaik: r2(bobotNaik), bobotTurun: r2(bobotTurun), bobotNetral: r2(bobotNetral), totalEfektif: r2(totalEfektif), nSetuju, bentrokan, aturan, vonis: vonisWasit },
+    tambang,
+    wasit: { skor, bobotNaik: r2(bobotNaik), bobotTurun: r2(bobotTurun), bobotNetral: r2(bobotNetral), totalEfektif: r2(totalEfektif), nSetuju, nVoter, voterTambangTeks, bentrokan, aturan, vonis: vonisWasit },
     lemparan: {
       arah: arahLemparan,
       jenis,
       jenisTeks: jenisTeks[jenis],
       kepastian,
       kepastianLevel,
+      kepastianRinci,
+      diagnosa,
+      skenarioLawan,
       targetUtama,
       targetUtamaDasar,
       targetUtamaTeks,

@@ -23,8 +23,9 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import {
   hitungBissbol, adiliLemparan, papanSkorDari, kunciLemparanBaru, hitungPengawas,
-  type MasukanBissbol, type BarisRekamB, type BissbolData, type LemparanKunciB,
+  type MasukanBissbol, type BarisRekamB, type BissbolData, type LemparanKunciB, type SumberTambang,
 } from '@/lib/elsa/bissbol';
+import { panenTambang } from '@/lib/elsa/bissbol-tambang';
 
 export const dynamic = 'force-dynamic';
 
@@ -133,6 +134,9 @@ export async function GET() {
   if (rRes.status === 'rejected') gagalSumber.push(`radar-roso: ${rRes.reason instanceof Error ? rRes.reason.message.slice(0, 60) : 'gagal'}`);
   const cRes0 = cRes.status === 'fulfilled' ? cRes.value : { data: [], sumber: 'candle menit gagal' };
 
+  // ---- 1b. SUMBER TAMBANG (v3): 12 sumber data pasar nyata — injeksi kepastian ----
+  const tRes = await panenTambang(cRes0.data).catch((): { tambang: SumberTambang[]; reachMult: number | null } => ({ tambang: [], reachMult: null }));
+
   // ---- harga kini: median venue (wallstreet) → roso → arena ----
   const harga = w?.hargaKini ?? r?.hargaKini ?? a?.meta?.harga ?? null;
 
@@ -230,6 +234,8 @@ export async function GET() {
       at: r.at ?? sekarang,
     } : null,
     candle1m: cRes0.data,
+    tambang: tRes.tambang,
+    reachMult: tRes.reachMult,
     rekam: { terbuka: terbukaBaris, entri: rantai },
   };
 
@@ -250,7 +256,7 @@ export async function GET() {
         fusion.rekam.terbuka = baris;
         fusion.rekam.papanSkor = papanSkorDari(rantai, baris);
         fusion.lemparan.pengawas = hitungPengawas(baris, fusion.harga, cRes0.data); // v2: siren langsung hidup
-        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
+        fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) + 12 sumber tambang pasar nyata (17 voter) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
         fusion.modeTeks += ` · lemparan baru DIKUNCI: ${baris.id} ${baris.arah} → ${baris.targetUtama} (kepastian ${baris.kepastian}%) · siren pengawas dua sisi menyala`;
       } catch { /* gudang gagal ditulis — lemparan tetap tayang, adili menyusul */ }
     }
