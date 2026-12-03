@@ -1,10 +1,10 @@
 {
- "at": "2026-12-03T11:57:17.547Z",
+ "at": "2026-12-03T11:58:19.008Z",
  "payload": {
-  "at": "2026-12-03T11:57:17.547Z",
+  "at": "2026-12-03T11:58:19.008Z",
   "mode": "PENUH",
-  "modeTeks": "sinar menyala: 5/5 laporan hidup (umur REZIM:0m · ARENA:0m · PETA:1m · WALLSTREET:0m · RADAR_ROSO:0m) · bola masih di udara — menunggu candle menit berjalan",
-  "harga": 0.08762,
+  "modeTeks": "sinar menyala: 5/5 laporan hidup (umur REZIM:0m · ARENA:0m · PETA:0m · WALLSTREET:0m · RADAR_ROSO:1m) · bola masih di udara — menunggu candle menit berjalan",
+  "harga": 0.087615,
   "sumber": [
    {
     "kunci": "REZIM",
@@ -53,12 +53,12 @@
     "bobot": 0.18,
     "bobotEfektif": 0.153,
     "kehidupan": "HIDUP",
-    "umurMenit": 1,
+    "umurMenit": 0,
     "dasar": "CAMPURAN",
     "zona": {
-     "dari": 0.08773,
+     "dari": 0.08765,
      "ke": 0.09,
-     "teks": "kaki pertama $0.08773 → $0.09000 (peluang 58%, ~1 hari)"
+     "teks": "kaki pertama $0.08765 → $0.09000 (peluang 58%, ~1 hari)"
     },
     "suara": "bensin NAIK 33 vs TURUN 28 (margin +5)",
     "gagal": null
@@ -91,7 +91,7 @@
     "bobot": 0.26,
     "bobotEfektif": 0.26,
     "kehidupan": "HIDUP",
-    "umurMenit": 0,
+    "umurMenit": 1,
     "dasar": "BUKTI",
     "zona": {
      "dari": 0.08522143236714975,
@@ -148,7 +148,7 @@
     "bawah": 0.0856,
     "atas": 0.0904,
     "dasar": "CAMPURAN",
-    "teks": "rentang sejam $0.08556–$0.09036 (bracket jalan lemparan: dari harga $0.08762 menuju target $0.09000, dipagari lawan $0.08520)"
+    "teks": "rentang sejam $0.08556–$0.09036 (bracket jalan lemparan: dari harga $0.08761 menuju target $0.09000, dipagari lawan $0.08520)"
    },
    "pagarLawan": {
     "level": 0.0852,

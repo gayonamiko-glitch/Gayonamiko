@@ -35,9 +35,27 @@
 //      (aksi cekat, dinyatakan lebih dulu).
 //   4. SINAR CAHAYA PRA-KEJADIAN — tiap lemparan DIKUNCI (hash +
 //      waktu kunci + harga kunci) SEBELUM harga bergerak, lalu DIADILI
-//      dari candle menit nyata: STRIKE / FOUL / HOMERUN / BALL.
+//      dari candle menit nyata: STRIKE / FOUL / WILD_PITCH / HOMERUN / BALL.
 //   5. KEPUTUSAN FINAL DI PALING BAWAH — "dari semua itu MAKA akan
 //      gimana, dan KEMUDIAN akan gimana" — bukan penjelasan, INTINYA.
+//
+// AMANDEMEN bissbol-v2 PENGAWAS DUA SISI (perintah pemilik 2026-12-03):
+//   "paling fatal semisal harga marah turun dari yang ditentukan di zona
+//    BISSBOL arena — intinya kita benar-benar harus paham SEMUA arah,
+//    kalau naik ya naik kalau turun ya turun; jangan sampai kita klaim
+//    naik ternyata tiba-tiba harga menyentuh pagar — bukannya ini bahaya
+//    juga; BISSBOL itu kita yang paham betul, makanya kuinta benar-benar
+//    canggih."
+//   6. WILD PITCH — vonis PALING FATAL: pagar lawan DITEMBUS sebelum
+//      target = klaim dibantah aksi (bukan sekadar gugur/FOUL). Dua sisi
+//      fatal kini setara diawasi: melonjak melampaui target = HOMERUN
+//      (fatal kedua) · harga marah menembus pagar lawan = WILD PITCH
+//      (paling fatal).
+//   7. SIREN PAGAR + KLAIM RETAK — bola di udara DIJAGA hidup: sisa
+//      jarak ke pagar (≤60% WASPADA · ≤30% ATAU kecepatan 10-mnt ≥ sisa
+//      jarak = SIAGA · ditembus = RETAK); harga yang menyimpang dari
+//      harga-kunci menuju pagar ≥40% tanpa kembali = KLAIM RETAK —
+//      dinyatakan DINI sebelum pagar pecah, bukan sesudah.
 // DISIPLIN: harga & level dari bukti venue/candle; fallback dilabel
 // ASUMSI; NULL jujur; lemparan tanpa arah = bola mati = DILARANG.
 // ============================================================
@@ -106,8 +124,26 @@ export type LemparanKunciB = {
 
 export type BarisRekamB = LemparanKunciB & {
   waktuAdili: string | null;
-  hasil: 'STRIKE' | 'FOUL' | 'HOMERUN' | 'BALL' | 'BERJALAN';
+  hasil: 'STRIKE' | 'FOUL' | 'WILD_PITCH' | 'HOMERUN' | 'BALL' | 'BERJALAN';
   catatan: string;
+};
+
+// bissbol-v2: pengawas dua sisi — bola di udara dijaga hidup
+export type PengawasB = {
+  aktif: boolean;
+  lemparanId: string | null;
+  klaimArah: 'NAIK' | 'TURUN' | null;
+  hargaKunci: number | null;
+  pagarLawan: number | null;
+  pagarMelampaui: number | null;
+  sisaPagarPct: number | null;      // % harga kini ke pagar lawan
+  sisaLampauiPct: number | null;    // % harga kini ke pagar melampaui
+  veloPagarPct: number | null;      // % per 10-mnt menuju pagar (+ = mendekat)
+  siren: 'AMAN' | 'WASPADA' | 'SIAGA' | 'RETAK' | 'TAK_TERBACA';
+  klaimRetak: boolean;              // aksi hidup melawan klaim ≥40% jalan ke pagar
+  klaimRetakTeks: string;
+  teks: string;
+  dasar: DasarB;
 };
 
 export type PergejolakanB = { zona: string; teks: string; dasar: DasarB };
@@ -135,13 +171,14 @@ export type BissbolData = {
     babak: BabakB[];
     pergejolakan: PergejolakanB[];
     saatKena: { kejadian: string; aksi: string }[];
+    pengawas: PengawasB;
     formulaTeks: string;
     etaTeks: string;
   };
   rekam: {
     terbuka: BarisRekamB | null;
     papanSkor: {
-      n: number; strike: number; foul: number; homerun: number; ball: number; berjalan: number;
+      n: number; strike: number; foul: number; wildPitch: number; homerun: number; ball: number; berjalan: number;
       strikeRatePct: number | null; teks: string;
     };
     entri: BarisRekamB[];
@@ -298,7 +335,11 @@ export function adiliLemparan(terbuka: BarisRekamB, candle1m: MasukanBissbol['ca
       break;
     }
     if (kenaLawan) {
-      kejadian = { hasil: 'FOUL', t: c.t, catatan: naik ? `pagar lawan ${fmtH(terbuka.pagarLawan)} pecah sebelum target — lemparan salah sisi` : `pagar lawan ${fmtH(terbuka.pagarLawan)} ditembus naik sebelum target — lemparan salah sisi` };
+      // bissbol-v2: WILD PITCH — PALING FATAL (pemilik: "paling fatal semisal harga
+      // marah turun dari yang ditentukan"): klaim dibantah aksi, bukan sekadar gugur
+      kejadian = { hasil: 'WILD_PITCH', t: c.t, catatan: naik
+        ? `PALING FATAL: harga MARAH TURUN menembus pagar lawan ${fmtH(terbuka.pagarLawan)} SEBELUM target ${fmtH(terbuka.targetUtama)} — klaim ${terbuka.arah} DIBANTAH aksi; lemparan salah arah total, bola mati`
+        : `PALING FATAL: harga MARAH NAIK menembus pagar lawan ${fmtH(terbuka.pagarLawan)} SEBELUM target ${fmtH(terbuka.targetUtama)} — klaim ${terbuka.arah} DIBANTAH aksi; lemparan salah arah total, bola mati` };
       break;
     }
     if (kenaTarget) {
@@ -330,17 +371,82 @@ export function papanSkorDari(entri: BarisRekamB[], terbuka: BarisRekamB | null)
   const n = selesai.length;
   const strike = selesai.filter((e) => e.hasil === 'STRIKE').length;
   const foul = selesai.filter((e) => e.hasil === 'FOUL').length;
+  const wildPitch = selesai.filter((e) => e.hasil === 'WILD_PITCH').length;
   const homerun = selesai.filter((e) => e.hasil === 'HOMERUN').length;
   const ball = selesai.filter((e) => e.hasil === 'BALL').length;
   const rate = n ? Math.round((strike / n) * 100) : null;
   return {
-    n, strike, foul, homerun, ball,
+    n, strike, foul, wildPitch, homerun, ball,
     berjalan: terbuka ? 1 : 0,
     strikeRatePct: rate,
     teks: n === 0
       ? 'belum ada lemparan teradili — sinar menyala mulai kunci pertama; papan skor diisi dari candle menit NYATA, bukan janji'
-      : `strike ${strike}/${n} (${rate}%) · foul ${foul} · homerun ${homerun} · ball ${ball} — semua diadili dari candle menit nyata setelah waktu kunci`,
+      : `strike ${strike}/${n} (${rate}%) · foul ${foul} · wild-pitch ${wildPitch} · homerun ${homerun} · ball ${ball} — semua diadili dari candle menit nyata setelah waktu kunci`,
   };
+}
+
+// ============================================================
+// PENGAWAS DUA SISI (bissbol-v2) — bola di udara dijaga hidup.
+// Jawaban perintah pemilik: "jangan sampai kita klaim naik ternyata
+// tiba-tiba harga menyentuh pagar — bukannya ini bahaya juga":
+// klaim yang bertentangan dengan aksi DINYATAKAN DINI (KLAIM RETAK),
+// jarak & kecepatan ke kedua pagar diukur dari candle menit NYATA.
+// ============================================================
+export function hitungPengawas(terbuka: BarisRekamB | null, harga: number | null, candle1m: MasukanBissbol['candle1m']): PengawasB {
+  const buta: PengawasB = {
+    aktif: false, lemparanId: null, klaimArah: null, hargaKunci: null,
+    pagarLawan: null, pagarMelampaui: null, sisaPagarPct: null, sisaLampauiPct: null,
+    veloPagarPct: null, siren: 'TAK_TERBACA', klaimRetak: false, klaimRetakTeks: '—',
+    teks: 'tidak ada bola di udara — siren menyala otomatis begitu lemparan baru dikunci dari harga kunci', dasar: 'ASUMSI',
+  };
+  if (!terbuka) return buta;
+  const id: PengawasB = {
+    aktif: true, lemparanId: terbuka.id, klaimArah: terbuka.arah,
+    hargaKunci: terbuka.hargaKunci, pagarLawan: terbuka.pagarLawan,
+    pagarMelampaui: terbuka.pagarMelampaui, sisaPagarPct: null, sisaLampauiPct: null,
+    veloPagarPct: null, siren: 'TAK_TERBACA', klaimRetak: false,
+    klaimRetakTeks: 'harga kini tidak terbaca — siren menunggu candle menit (tidak mengarang)',
+    teks: 'bola di udara tapi harga kini tidak terbaca — siren menunggu data hidup', dasar: 'ASUMSI',
+  };
+  if (harga == null) return id;
+  id.dasar = 'BUKTI';
+  const naik = terbuka.arah === 'NAIK';
+  const sisaPagar = Math.abs(harga - terbuka.pagarLawan);
+  const sisaLampaui = terbuka.pagarMelampaui != null ? Math.abs(harga - terbuka.pagarMelampaui) : null;
+  id.sisaPagarPct = r2((sisaPagar / harga) * 100);
+  id.sisaLampauiPct = sisaLampaui != null ? r2((sisaLampaui / harga) * 100) : null;
+  const jarakAwalPagar = Math.abs(terbuka.hargaKunci - terbuka.pagarLawan);
+  // kecepatan 10-menit menuju pagar: + = mendekat pagar (angry move)
+  const cand = candle1m.slice(-10);
+  if (cand.length >= 3) {
+    const delta = cand[cand.length - 1].c - cand[0].o;
+    const toward = naik ? -delta : delta; // klaim NAIK → harga turun = menuju pagar
+    id.veloPagarPct = r2((toward / terbuka.hargaKunci) * 100);
+  }
+  // progres harga-kunci → pagar (0 = masih di kunci, 1 = sampai pagar)
+  const progPagar = jarakAwalPagar > 0 ? clamp((jarakAwalPagar - sisaPagar) / jarakAwalPagar, -1, 1) : 0;
+  const retak = naik ? harga <= terbuka.pagarLawan : harga >= terbuka.pagarLawan;
+  id.klaimRetak = !retak && progPagar >= 0.4;
+  id.klaimRetakTeks = id.klaimRetak
+    ? `KLAIM RETAK: klaim ${terbuka.arah} tapi harga sudah berjalan ${(progPagar * 100).toFixed(0)}% dari harga kunci ${fmtH(terbuka.hargaKunci)} menuju pagar ${fmtH(terbuka.pagarLawan)} tanpa kembali — aksi melawan kata-kata; pemilik: "jangan sampai kita klaim naik ternyata tiba-tiba harga menyentuh pagar"`
+    : `klaim ${terbuka.arah} masih dijaga aksi — harga tidak menyimpang ≥40% jalan ke pagar (progres ${(progPagar * 100).toFixed(0)}%)`;
+  if (retak) {
+    id.siren = 'RETAK';
+    id.teks = `pagar lawan ${fmtH(terbuka.pagarLawan)} DITEMBUS — WILD PITCH, PALING FATAL: klaim ${terbuka.arah} dibantah aksi; lemparan mati, lemparan baru dikunci otomatis`;
+  } else if (id.veloPagarPct != null && id.veloPagarPct >= id.sisaPagarPct) {
+    id.siren = 'SIAGA';
+    id.teks = `harga MARAH menuju pagar lawan ${fmtH(terbuka.pagarLawan)} — kecepatan ${id.veloPagarPct.toFixed(2)}%/10-mnt ≥ sisa jarak ${id.sisaPagarPct?.toFixed(2)}%: pagar bisa kena <10 mnt; aksi cekat disiapkan SEKARANG, bukan setelah pecah`;
+  } else if (jarakAwalPagar > 0 && sisaPagar <= jarakAwalPagar * 0.3) {
+    id.siren = 'SIAGA';
+    id.teks = `sisa jarak ke pagar lawan ${fmtH(terbuka.pagarLawan)} tinggal ${id.sisaPagarPct?.toFixed(2)}% (≤30% jarak awal) — siren penuh; klaim ${terbuka.arah} diuji keras`;
+  } else if (jarakAwalPagar > 0 && sisaPagar <= jarakAwalPagar * 0.6) {
+    id.siren = 'WASPADA';
+    id.teks = `harga mulai condong ke pagar lawan ${fmtH(terbuka.pagarLawan)} — sisa ${id.sisaPagarPct?.toFixed(2)}% dari jarak awal; siren menyala, pergerakan dipantau candle per menit`;
+  } else {
+    id.siren = 'AMAN';
+    id.teks = `pagar lawan ${fmtH(terbuka.pagarLawan)} masih jauh (sisa ${id.sisaPagarPct?.toFixed(2)}%) — klaim ${terbuka.arah} utuh, bola di udara menuju target ${fmtH(terbuka.targetUtama)}`;
+  }
+  return id;
 }
 
 // ============================================================
@@ -710,7 +816,10 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   const saatKena: { kejadian: string; aksi: string }[] = [];
   if (targetUtama != null) {
     saatKena.push({ kejadian: `target utama ${fmtH(targetUtama)} TERSENTUH`, aksi: 'BERTINDAK CEKAT di harga itu — jangan tunggu candle tutup, jangan tunggu konfirmasi: harga yang melonjak MELAMPAUI target = fatal (pagar melampaui ' + fmtH(pagarMelampaui) + ') — pemilik: "saat terkena wajib sangat cekat menentukan"' });
-    saatKena.push({ kejadian: `pagar lawan ${fmtH(pagarLawan)} pecah SEBELUM target`, aksi: `LEMPARAN GUGUR — ${arahLemparan === 'NAIK' ? 'jangan tangkap pisau jatuh' : 'jangan kejar piston naik'}; tunggu sinar berikutnya (lemparan baru dikunci otomatis saat bola mati)` });
+    // bissbol-v2: DUA SISI dinyatakan utuh — klaim NAIK dan TURUN sama-sama dipahami
+    saatKena.push({ kejadian: `harga MARAH TURUN menembus pagar lawan ${fmtH(pagarLawan)} SEBELUM target (melawan klaim NAIK)`, aksi: 'WILD PITCH — PALING FATAL: klaim dibantah aksi; jangan rebutan, jangan tangkap pisau jatuh, jangan menunggu bounce; bola mati, lemparan baru otomatis dikunci — pemilik: "paling fatal semisal harga marah turun dari yang ditentukan"' });
+    saatKena.push({ kejadian: `harga MARAH NAIK menembus pagar lawan ${fmtH(pagarLawan)} SEBELUM target (melawan klaim TURUN)`, aksi: 'WILD PITCH — PALING FATAL: klaim dibantah aksi; jangan rebutan, jangan kejar piston naik, jangan menunggu drop; bola mati, lemparan baru otomatis dikunci' });
+    saatKena.push({ kejadian: 'siren KLAIM RETAK: harga menyimpang ≥40% jalan ke pagar tanpa kembali', aksi: 'aksi hidup melawan kata-kata — perlakukan klaim sebagai retak: ketatkan disiplin, siapkan aksi cekat di pagar, jangan menunggu vonis candle' });
     saatKena.push({ kejadian: '30 menit macet di tengah zona strike', aksi: 'tenaga lemparan hilang — perlakukan sebagai BALL: posisi netral, tidak menambah, tidak memburu' });
     if (pagarMelampaui != null) saatKena.push({ kejadian: `harga MELONJAK melampaui ${fmtH(pagarMelampaui)}`, aksi: 'HOMERUN — JANGAN BURU di harga yang sudah terbang; lemparan dinyatakan terlalu pendek, tunggu zona serok/lepas berikutnya untuk lemparan baru' });
   } else {
@@ -722,8 +831,9 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     ? 'SEMUA SUMBER MATI — wasit dinyatakan BUTA jujur; tidak ada lemparan diarang (anti-mati: snapshot usang ditayangkan, bukan karangan)'
     : `WASIT memutuskan ${arahLetter(arahLemparan)} — skor berbobot ${skor >= 0 ? '+' : ''}${skor.toFixed(1)} (NAIK ${bobotNaik.toFixed(2)} vs TURUN ${bobotTurun.toFixed(2)} vs NETRAL ${bobotNetral.toFixed(2)} dari total efektif ${totalEfektif.toFixed(2)}); ${nSetuju}/5 sumber searah; ${bentrokan.length} bentrokan diadili`;
 
-  // ---------- 7. REKAM (sinar pra-kejadian) ----------
+  // ---------- 7. REKAM (sinar pra-kejadian) + PENGAWAS DUA SISI ----------
   const terbuka = m.rekam.terbuka;
+  const pengawas = hitungPengawas(terbuka, harga, m.candle1m);
   const papanSkor = papanSkorDari(m.rekam.entri, terbuka);
 
   // ---------- 8. KEPUTUSAN FINAL (paling bawah) ----------
@@ -737,7 +847,8 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     maka.push(`babak 3 (30–60 mnt): ${babak[2].prediksi}`);
     kemudian.push(`KARENA ITU: ${arahLemparan === 'NAIK' ? 'jangan kejar di atas' : 'jangan kejar di bawah'} ${fmtH(r4(arahLemparan === 'NAIK' ? harga * (1 + reachH * 0.25 / 100) : harga * (1 - reachH * 0.25 / 100)))} — tunggu harga datang ke zona`);
     kemudian.push(`saat target ${fmtH(targetUtama)} kena → BERTINDAK CEKAT saat itu juga (melonjak melampaui ${fmtH(pagarMelampaui)} = fatal, sudah dipasang pagar)` );
-    kemudian.push(`bila pagar lawan ${fmtH(pagarLawan)} pecah dulu → lemparan gugur: batal, jangan rebutan, tunggu lemparan baru`);
+    kemudian.push(`bila harga MARAH ${arahLemparan === 'NAIK' ? 'turun menembus' : 'naik menembus'} pagar lawan ${fmtH(pagarLawan)} dulu → WILD PITCH, PALING FATAL: klaim dibantah aksi — batal, jangan rebutan, tunggu lemparan baru`);
+    kemudian.push(`siren dua sisi hidup: harga menyimpang ≥40% jalan ke pagar = KLAIM RETAK dinyatakan DINI; kecepatan menuju pagar ≥ sisa jarak = SIAGA — aksi disiapkan SEBELUM pecah, bukan sesudah`);
     kemudian.push(`bila 60 menit tak terjadi apa-apa → BALL: harga kurang tenaga; nyalakan ulang pembacaan, jangan paksa`);
   } else {
     maka.push('lemparan belum bisa dibentuk jujur — harga/level tidak terbaca dari sumber manapun');
@@ -749,7 +860,8 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
       : `LEMPARAN FINAL: ${arahLetter(arahLemparan)} menuju ${fmtH(targetUtama)} — kepastian ${kepastian}% (${kepastianLevel}) · jenis ${jenis} · zona strike ${fmtH(zonaStrike.bawah)}–${fmtH(zonaStrike.atas)} · wasit: ${nSetuju}/5 searah, ${bentrokan.length} bentrokan diadili`,
     maka,
     kemudian,
-    batalJika: pagarLawan != null ? `pembatal otomatis: ${arahLemparan === 'NAIK' ? 'harga menembus ke bawah' : 'harga menembus ke atas'} ${fmtH(pagarLawan)} SEBELUM target ${fmtH(targetUtama)} tersentuh — lemparan dinyatakan FOUL & diadili dari candle menit` : 'pembatal menunggu data hidup',
+    batalJika: pagarLawan != null && targetUtama != null
+      ? `penguncatan otomatis DUA SISI: ① harga ${arahLemparan === 'NAIK' ? 'marah TURUN menembus' : 'marah NAIK menembus'} ${fmtH(pagarLawan)} SEBELUM target ${fmtH(targetUtama)} = WILD PITCH — PALING FATAL (klaim dibantah aksi) ② harga melonjak melampaui ${fmtH(pagarMelampaui ?? 0)} = HOMERUN (fatal kedua) — keduanya diadili dari candle menit` : 'penguncatan menunggu data hidup',
     teks: `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) → 1 lemparan dikunci SEBELUM harga bergerak (hash ${terbuka?.hash.slice(0, 10) ?? 'menunggu'} · waktu kunci ${terbuka ? new Date(terbuka.waktuKunci).toLocaleTimeString('id-ID') + ' WIB' : 'berikutnya'}) — bola lempar SEKARANG, bukan setelah harga kena`,
   };
 
@@ -758,7 +870,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
     ? 'sumber mati — lemparan ditahan; sinar dari snapshot usang tetap ditayangkan (tidak bisu, tidak diarang)'
     : `sinar menyala: ${sumber.filter((x) => x.kehidupan !== 'MATI').length}/5 laporan hidup (umur ${sumber.map((x) => `${x.kunci}:${x.umurMenit}m`).join(' · ')})`;
 
-  const formulaTeks = `SKOR WASIT = Σ(bobot_efektif_i × suara_i) / Σ(bobot_efektif_i) — bobot: RADAR_ROSO ${BOBOT_WASIT.RADAR_ROSO} · WALLSTREET ${BOBOT_WASIT.WALLSTREET} · ARENA ${BOBOT_WASIT.ARENA} · PETA ${BOBOT_WASIT.PETA} · REZIM ${BOBOT_WASIT.REZIM}; bobot_efektif = bobot × kesegaran(umur) × dasar(BUKTI 1.0/CAMPURAN 0.85/ASUMSI 0.65); suara = ±keyakinan. KEPASTIAN = 35 + |skor|×0.55 + 15×(setuju/5) − 6×bentrokan (maks −18) − ${jenis === 'KNUCKLEBALL' ? '6 (knuckleball)' : '0'} clamp 5..95. TARGET = magnet/klaster/dinding/target-lepas TERDEKAT yang layak (≥0.35×reach sejam; reach = zz ${zzPct.toFixed(1)}% × 0.45); PAGAR LAWAN = dukungan/resistance nyata terdekat (≥0.45×reach); PAGAR MELAMPAUI = target ±0.85×reach — melonjak melampauinya = HOMERUN (fatal, wajib cekat di target).`;
+  const formulaTeks = `SKOR WASIT = Σ(bobot_efektif_i × suara_i) / Σ(bobot_efektif_i) — bobot: RADAR_ROSO ${BOBOT_WASIT.RADAR_ROSO} · WALLSTREET ${BOBOT_WASIT.WALLSTREET} · ARENA ${BOBOT_WASIT.ARENA} · PETA ${BOBOT_WASIT.PETA} · REZIM ${BOBOT_WASIT.REZIM}; bobot_efektif = bobot × kesegaran(umur) × dasar(BUKTI 1.0/CAMPURAN 0.85/ASUMSI 0.65); suara = ±keyakinan. KEPASTIAN = 35 + |skor|×0.55 + 15×(setuju/5) − 6×bentrokan (maks −18) − ${jenis === 'KNUCKLEBALL' ? '6 (knuckleball)' : '0'} clamp 5..95. TARGET = magnet/klaster/dinding/target-lepas TERDEKAT yang layak (≥0.35×reach sejam; reach = zz ${zzPct.toFixed(1)}% × 0.45); PAGAR LAWAN = dukungan/resistance nyata terdekat (≥0.45×reach); PAGAR MELAMPAUI = target ±0.85×reach. PENGAWAS DUA SISI (v2): melonjak melampaui pagar = HOMERUN (fatal kedua) · harga marah menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi); siren = sisa jarak ke pagar (≤60% WASPADA · ≤30% ATAU kecepatan 10-mnt ≥ sisa jarak = SIAGA · ditembus = RETAK); KLAIM RETAK = progres harga-kunci→pagar ≥40% tanpa kembali.`;
 
   return {
     at, mode, modeTeks,
@@ -781,6 +893,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
       babak,
       pergejolakan,
       saatKena,
+      pengawas,
       formulaTeks,
       etaTeks: jamKritis.length ? `jam kritis korban agenda historis: ${jamTxt} (BUKTI roso 30 hari)` : 'jam kritis tidak terbaca dari roso — ETA dari babak, bukan takhayul',
     },

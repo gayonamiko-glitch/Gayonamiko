@@ -1,6 +1,6 @@
 // ============================================================
 // MICAPROFITA-ELSA · API BISSBOL ARENA — GET /api/elsa/bissbol
-// (bissbol-v1, hukum 43) — sinar cahaya SEBELUM harga terjadi.
+// (bissbol-v2 PENGAWAS DUA SISI, hukum 43) — sinar cahaya SEBELUM harga terjadi.
 //
 // LIMA LAPORAN (internal self-fetch, preseden siklus-runtime.ts):
 //   1. /api/elsa            → REZIM + ARENA HARI INI + PETA WAKTU
@@ -11,7 +11,9 @@
 // SINAR PRA-KEJADIAN: tiap lemparan DIKUNCI ke
 //   db/elsa/bissbol/lemparan.json  (hash chain + waktu kunci + harga kunci)
 // SEBELUM harga bergerak, lalu DIADILI dari candle MENIT nyata
-// (Bybit → MEXC cadangan): STRIKE / FOUL / HOMERUN / BALL.
+// (Bybit → MEXC cadangan): STRIKE / FOUL / WILD_PITCH / HOMERUN / BALL.
+// WILD PITCH = PALING FATAL (v2): pagar lawan ditembus sebelum target —
+// klaim dibantah aksi; siren pengawas dua sisi menyala tiap segarkan.
 //
 // TANGGA ANTI-MATI (hukum 33/35/36): sumber mati dinyatakan per-sumber
 // (suara MATI tetap tercatat) → snapshot disk kesan-terakhir.json —
@@ -20,7 +22,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import {
-  hitungBissbol, adiliLemparan, papanSkorDari, kunciLemparanBaru,
+  hitungBissbol, adiliLemparan, papanSkorDari, kunciLemparanBaru, hitungPengawas,
   type MasukanBissbol, type BarisRekamB, type BissbolData, type LemparanKunciB,
 } from '@/lib/elsa/bissbol';
 
@@ -247,8 +249,9 @@ export async function GET() {
         fs.writeFileSync(F_GUDANG, JSON.stringify({ rantai, terbuka: baris }, null, 1));
         fusion.rekam.terbuka = baris;
         fusion.rekam.papanSkor = papanSkorDari(rantai, baris);
+        fusion.lemparan.pengawas = hitungPengawas(baris, fusion.harga, cRes0.data); // v2: siren langsung hidup
         fusion.keputusanFinal.teks = `dari 5 laporan (rezim · arena · peta · wallstreet · radar roso) → 1 lemparan DIKUNCI SEBELUM harga bergerak (hash ${baris.hash.slice(0, 10)} · waktu kunci ${new Date(baris.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB · harga kunci ${baris.hargaKunci}) — bola lempar SEKARANG, bukan setelah harga kena`;
-        fusion.modeTeks += ` · lemparan baru DIKUNCI: ${baris.id} ${baris.arah} → ${baris.targetUtama} (kepastian ${baris.kepastian}%)`;
+        fusion.modeTeks += ` · lemparan baru DIKUNCI: ${baris.id} ${baris.arah} → ${baris.targetUtama} (kepastian ${baris.kepastian}%) · siren pengawas dua sisi menyala`;
       } catch { /* gudang gagal ditulis — lemparan tetap tayang, adili menyusul */ }
     }
   }

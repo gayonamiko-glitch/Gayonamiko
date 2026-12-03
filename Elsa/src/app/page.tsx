@@ -9281,7 +9281,7 @@ function TabRadarRosoV3() {
 }
 
 // ============================================================
-// TAB: BISSBOL ARENA (bissbol-v1, hukum 43, OTAK_VERSI V314)
+// TAB: BISSBOL ARENA (bissbol-v2 PENGAWAS DUA SISI, hukum 43, OTAK_VERSI V315)
 // Perintah pemilik 2026-12-03: "keputusan PASTI dari laporan rezim,
 // arena hari ini, peta waktu, wallstreet, radar roso — kita harus
 // jelas arah akan dimainkan ke berapa SEBELUM harga kena; sangat
@@ -9291,10 +9291,20 @@ function TabRadarRosoV3() {
 // bilang naik padahal sebenarnya DITURUNKAN — disinilah keputusan
 // yang lebih terjamin; kita tau pergerakan yang pasti akan terjadi,
 // bukannya masih bertanya dan bentrokan."
+// AMANDEMEN v2 (perintah pemilik 2026-12-03): "paling fatal semisal
+// harga marah turun dari yang ditentukan di zona BISSBOL arena — kita
+// benar-benar harus paham SEMUA arah, kalau naik ya naik kalau turun ya
+// turun; jangan sampai kita klaim naik ternyata tiba-tiba harga menyentuh
+// pagar — bukannya ini bahaya juga; BISSBOL itu kita yang paham betul,
+// makanya kuinta benar-benar canggih" → ① WILD PITCH = vonis PALING
+// FATAL (pagar lawan ditembus sebelum target — klaim dibantah aksi)
+// ② SIREN PAGAR + KLAIM RETAK: bola di udara dijaga hidup — sisa jarak
+// & kecepatan ke kedua pagar diukur tiap segarkan dari candle menit
+// NYATA; klaim yang dilawan aksi dinyatakan DINI sebelum pagar pecah.
 // Bentrokan diadili WASIT (AKSI > NARASI · SEGAR > LAYU · BUKTI >
 // ASUMSI · tak pernah menolak memutus). Tiap lemparan DIKUNCI
 // SEBELUM harga bergerak (hash + waktu kunci + harga kunci) lalu
-// diadili candle menit nyata: STRIKE / FOUL / HOMERUN / BALL.
+// diadili candle menit nyata: STRIKE / FOUL / WILD_PITCH / HOMERUN / BALL.
 // Organ: src/lib/elsa/bissbol.ts · API: /api/elsa/bissbol
 // ============================================================
 function TabBissbolArena() {
@@ -9313,14 +9323,20 @@ function TabBissbolArena() {
   }, []);
   useEffect(() => {
     void muat();
-    const t = setInterval(() => void muat(), 60000);
+    const t = setInterval(() => void muat(), 45000); // v2: siren dua sisi ikut ritme TTL 45 dtk
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const arahTone = (a: string): string => (a === 'NAIK' ? 'text-emerald-400' : a === 'TURUN' ? 'text-rose-400' : 'text-neutral-400');
-  const hasilTone = (h: string): string => (h === 'STRIKE' ? 'text-emerald-400' : h === 'HOMERUN' ? 'text-amber-400' : h === 'FOUL' ? 'text-rose-400' : h === 'BALL' ? 'text-sky-400' : 'text-neutral-400');
+  const hasilTone = (h: string): string => (h === 'STRIKE' ? 'text-emerald-400' : h === 'HOMERUN' ? 'text-amber-400' : h === 'WILD_PITCH' ? 'text-rose-300' : h === 'FOUL' ? 'text-rose-400' : h === 'BALL' ? 'text-sky-400' : 'text-neutral-400');
   const dasarToneB = (x: string): 'hijau' | 'amber' | 'ungu' => (x === 'BUKTI' ? 'hijau' : x === 'CAMPURAN' ? 'amber' : 'ungu');
+  const sirenTone = (s: string): { border: string; bg: string; teks: string; label: string } =>
+    s === 'AMAN' ? { border: 'border-emerald-400/40', bg: 'bg-emerald-500/[0.07]', teks: 'text-emerald-300', label: 'AMAN' }
+    : s === 'WASPADA' ? { border: 'border-amber-400/50', bg: 'bg-amber-400/[0.08]', teks: 'text-amber-300', label: 'WASPADA' }
+    : s === 'SIAGA' ? { border: 'border-rose-400/50', bg: 'bg-rose-500/[0.09]', teks: 'text-rose-300', label: 'SIAGA' }
+    : s === 'RETAK' ? { border: 'border-rose-500/70', bg: 'bg-rose-500/[0.12]', teks: 'text-rose-300', label: 'RETAK — WILD PITCH' }
+    : { border: 'border-white/15', bg: 'bg-white/[0.02]', teks: 'text-neutral-400', label: 'TAK TERBACA' };
 
   if (!d) {
     // tahan-lemot: kerangka hidup, bukan layar kosong
@@ -9350,7 +9366,7 @@ function TabBissbolArena() {
       <Kartu className="border-amber-400/40 bg-gradient-to-r from-amber-500/[0.07] to-transparent">
         <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar cahaya sebelum harga terjadi · keputusan pasti dari 5 laporan (hukum 43)</JudulKecil>
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
-          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) masuk ke wasit; <span className="text-amber-300 font-bold">bentrokan diadili, bukan dibiarkan bertanya</span>: rezim bisa bilang naik padahal aksi sesungguhnya DITURUNKAN — wasit mengikuti uang &amp; likuidasi, bukan kata-kata. tiap lemparan DIKUNCI dengan hash + waktu kunci SEBELUM harga bergerak, lalu diadili candle menit nyata: STRIKE / FOUL / HOMERUN / BALL. <span className="text-rose-300 font-bold">melonjak melampaui target = HOMERUN = fatal — pagarnya dipasang lebih dulu.</span>
+          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) masuk ke wasit; <span className="text-amber-300 font-bold">bentrokan diadili, bukan dibiarkan bertanya</span>: rezim bisa bilang naik padahal aksi sesungguhnya DITURUNKAN — wasit mengikuti uang &amp; likuidasi, bukan kata-kata. SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun. dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — dan siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className={`rounded-xl border ${arahBorder} bg-black/30 p-3`}>
@@ -9394,7 +9410,48 @@ function TabBissbolArena() {
         )}
       </Kartu>
 
-      {/* ====== PAPAN 5 SUMBER + WASIT ====== */}
+      {/* ====== PENGAWAS DUA SISI (bissbol-v2) — siren hidup sebelum pagar pecah ====== */}
+      {(() => {
+        const P = L.pengawas;
+        const st = sirenTone(P.siren);
+        return (
+          <Kartu className={`border-2 ${st.border} ${P.klaimRetak ? 'bg-rose-500/[0.05]' : ''}`}>
+            <JudulKecil warna="text-rose-300">PENGAWAS DUA SISI — harga marah menembus pagar = WILD PITCH (paling fatal) · melonjak melampaui target = HOMERUN — siren menyala SEBELUM pecah, bukan sesudah (v2)</JudulKecil>
+            {P.aktif ? (
+              <>
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div className={`rounded-xl border border-rose-400/40 bg-rose-500/[0.06] p-3`}>
+                    <div className="text-[11px] font-black text-rose-300">PAGAR LAWAN — WILD PITCH (paling fatal)</div>
+                    <div className="mt-1 text-2xl font-black text-neutral-100">{P.pagarLawan != null ? `$${fmtHarga(P.pagarLawan)}` : '—'}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">sisa jarak dari harga kini: <span className={`font-black ${st.teks}`}>{P.sisaPagarPct != null ? `${P.sisaPagarPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">ditembus sebelum target = klaim {P.klaimArah ?? '—'} DIBANTAH aksi — bola mati, jangan rebutan</div>
+                  </div>
+                  <div className={`rounded-xl border ${st.border} ${st.bg} p-3`}>
+                    <div className="text-[11px] font-black text-neutral-300">SIREN PAGAR · bola di udara {P.lemparanId ?? ''}</div>
+                    <div className={`mt-1 text-3xl font-black ${st.teks}`}>{st.label}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">kecepatan menuju pagar (10-mnt): <span className={`font-black ${P.veloPagarPct != null && P.veloPagarPct > 0 ? st.teks : 'text-neutral-300'}`}>{P.veloPagarPct != null ? `${P.veloPagarPct > 0 ? '+' : ''}${P.veloPagarPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">≤60% jarak awal = WASPADA · ≤30% atau kecepatan ≥ sisa jarak = SIAGA · ditembus = RETAK</div>
+                  </div>
+                  <div className="rounded-xl border border-amber-400/40 bg-amber-400/[0.06] p-3">
+                    <div className="text-[11px] font-black text-amber-300">PAGAR MELAMPAUI — HOMERUN (fatal kedua)</div>
+                    <div className="mt-1 text-2xl font-black text-neutral-100">{P.pagarMelampaui != null ? `$${fmtHarga(P.pagarMelampaui)}` : '—'}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">sisa jarak dari harga kini: <span className="font-black text-amber-300">{P.sisaLampauiPct != null ? `${P.sisaLampauiPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">melonjak dari target = lemparan terlalu pendek — saat kena wajib cekat</div>
+                  </div>
+                </div>
+                {P.klaimRetak && (
+                  <div className="mt-3 rounded-lg border border-rose-500/60 bg-rose-500/[0.10] p-2.5 text-[11.5px] font-bold leading-snug text-rose-200">
+                    ⚠ {P.klaimRetakTeks}
+                  </div>
+                )}
+                <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{P.teks} · harga kunci lemparan: <span className="font-black text-neutral-200">{P.hargaKunci != null ? `$${fmtHarga(P.hargaKunci)}` : '—'}</span> · diukur dari candle menit NYATA <Badge tone={dasarToneB(P.dasar)}>{P.dasar}</Badge></p>
+              </>
+            ) : (
+              <p className="mt-2 text-[11px] leading-snug text-neutral-400">{P.teks} — dua pagar tetap dinyatakan di bawah (pagar fatal dua sisi) supaya tanda bahayanya sudah terbaca sebelum bola lepas.</p>
+            )}
+          </Kartu>
+        );
+      })()}
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <Kartu className="border-white/10">
