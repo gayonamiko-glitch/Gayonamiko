@@ -18,7 +18,7 @@ import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
 import type { RosoData } from '@/lib/elsa/radar-roso';
-import type { BissbolData } from '@/lib/elsa/bissbol'; // V314 bissbol-v1 (hukum 43) — sinar pra-kejadian
+import type { BissbolData } from '@/lib/elsa/bissbol'; // V315 bissbol-v2 (hukum 43) — sinar pra-kejadian + pengawas dua sisi
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -9452,6 +9452,8 @@ function TabBissbolArena() {
           </Kartu>
         );
       })()}
+
+      {/* ====== PAPAN 5 SUMBER + WASIT ====== */}
       <div className="grid gap-4 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <Kartu className="border-white/10">
@@ -9554,15 +9556,15 @@ function TabBissbolArena() {
             ))}
           </div>
         </Kartu>
-        <Kartu className="border-amber-400/30">
-          <JudulKecil warna="text-amber-300">pagar fatal — melonjak dari target = HOMERUN (dipasang lebih dulu)</JudulKecil>
+        <Kartu className="border-rose-400/30">
+          <JudulKecil warna="text-rose-300">pagar fatal dua sisi — WILD PITCH (paling fatal) &amp; HOMERUN — dipasang lebih dulu, siren mengawasi</JudulKecil>
           <div className="mt-2 space-y-2 text-[11px] leading-snug">
-            <div className="rounded-lg border border-rose-400/30 bg-rose-500/[0.06] p-2">
-              <span className="font-black text-rose-300">PAGAR LAWAN {L.pagarLawan.level != null ? `$${fmtHarga(L.pagarLawan.level)}` : '—'}</span>
-              <p className="mt-1 text-neutral-400">{L.pagarLawan.teks} — pecah sebelum target = lemparan gugur (FOUL), jangan rebutan</p>
+            <div className="rounded-lg border border-rose-400/50 bg-rose-500/[0.09] p-2">
+              <span className="font-black text-rose-300">PAGAR LAWAN {L.pagarLawan.level != null ? `$${fmtHarga(L.pagarLawan.level)}` : '—'} — WILD PITCH, PALING FATAL</span>
+              <p className="mt-1 text-neutral-400">{L.pagarLawan.teks} — harga MARAH {naik ? 'turun menembus' : 'naik menembus'} pagar ini SEBELUM target = WILD PITCH: klaim dibantah aksi, bola mati, jangan rebutan — pemilik: &ldquo;paling fatal semisal harga marah turun dari yang ditentukan&rdquo;</p>
             </div>
             <div className="rounded-lg border border-amber-400/30 bg-amber-400/[0.06] p-2">
-              <span className="font-black text-amber-300">PAGAR MELAMPAUI {L.pagarMelampaui.level != null ? `$${fmtHarga(L.pagarMelampaui.level)}` : '—'}</span>
+              <span className="font-black text-amber-300">PAGAR MELAMPAUI {L.pagarMelampaui.level != null ? `$${fmtHarga(L.pagarMelampaui.level)}` : '—'} — HOMERUN, fatal kedua</span>
               <p className="mt-1 text-neutral-400">{L.pagarMelampaui.teks} — pemilik: &ldquo;sangat fatal kalau harga melonjak dari target yang ditentukan&rdquo;</p>
             </div>
             <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
@@ -9587,8 +9589,8 @@ function TabBissbolArena() {
       {/* ====== PAPAN SKOR — sinar pra-kejadian diadili candle menit ====== */}
       <Kartu className="border-white/10">
         <JudulKecil warna="text-amber-300">papan skor — tiap lemparan dikunci (hash) SEBELUM harga bergerak, diadili candle menit NYATA</JudulKecil>
-        <div className="mt-3 grid gap-3 sm:grid-cols-5">
-          {[['STRIKE', d.rekam.papanSkor.strike, 'text-emerald-400'], ['FOUL', d.rekam.papanSkor.foul, 'text-rose-400'], ['HOMERUN', d.rekam.papanSkor.homerun, 'text-amber-400'], ['BALL', d.rekam.papanSkor.ball, 'text-sky-400'], ['BERJALAN', d.rekam.papanSkor.berjalan, 'text-neutral-300']].map(([k, v, c]) => (
+        <div className="mt-3 grid gap-3 grid-cols-3 sm:grid-cols-6">
+          {[['STRIKE', d.rekam.papanSkor.strike, 'text-emerald-400'], ['WILD PITCH', d.rekam.papanSkor.wildPitch, 'text-rose-300'], ['FOUL', d.rekam.papanSkor.foul, 'text-rose-400'], ['HOMERUN', d.rekam.papanSkor.homerun, 'text-amber-400'], ['BALL', d.rekam.papanSkor.ball, 'text-sky-400'], ['BERJALAN', d.rekam.papanSkor.berjalan, 'text-neutral-300']].map(([k, v, c]) => (
             <div key={String(k)} className="rounded-xl border border-white/10 bg-black/30 p-3 text-center">
               <div className={`text-2xl font-black ${c}`}>{String(v)}</div>
               <div className="text-[10px] font-bold tracking-wider text-neutral-400">{String(k)}</div>
