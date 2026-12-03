@@ -12,6 +12,7 @@ import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
+import type { LMCFData } from '@/lib/elsa/lmcf';
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
@@ -6138,6 +6139,7 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
   const [data, setData] = useState<PradugaData | null>(fokus);
   const [memuat, setMemuat] = useState(false);
   const [gagal, setGagal] = useState<string | null>(null);
+  const [lmcf, setLmcf] = useState<LMCFData | null>(null);
 
   const muat = useCallback(async (s: string) => {
     const koin = s.toUpperCase().trim();
@@ -6163,6 +6165,23 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
     else if (sym !== (data?.simbol ?? '')) void muat(sym);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fokus, sym]);
+
+  // LMCF — infrastruktur siklus + pusat integrasi (lmcf-v1): poll 300 dtk seirama TTL route
+  const muatLmcf = useCallback(async (s: string) => {
+    try {
+      const res = await fetch(`/api/elsa/lmcf?symbol=${encodeURIComponent(s)}`);
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      setLmcf(j as LMCFData);
+    } catch {
+      setLmcf(null); // snapshot anti-mati di server; UI menampilkan kartu menunggu — bukan angka karangan
+    }
+  }, []);
+  useEffect(() => {
+    void muatLmcf(sym);
+    const t = setInterval(() => void muatLmcf(sym), 300_000);
+    return () => clearInterval(t);
+  }, [sym, muatLmcf]);
 
   const p = data;
   const badgeVonis = (kode: string) =>
@@ -6469,6 +6488,9 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
             </ul>
             <p className="mt-3 text-[11px] text-neutral-500">diperbarui {new Date(p.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 120 detik · luka + denyut tersimpan db/elsa/praduga.json (I4 — gudang).</p>
           </Kartu>
+
+          {/* ===== LMCF — LIVING MARKET CYCLE FORMULA + PUSAT INTEGRASI (lmcf-v1) ===== */}
+          <PanelLMCF sym={sym} data={lmcf} />
         </>
       )}
     </div>

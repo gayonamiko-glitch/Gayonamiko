@@ -2549,3 +2549,4 @@
 {"at":"2026-12-03T17:50:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":190,"rss_server_mb":1734}}
 {"at":"2026-12-03T17:50:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":167,"rss_server_mb":1731}}
 {"at":"2026-12-03T18:20:35.000Z","kejadian":"NYALA","detail":{"denyut_detik":20,"ambang_rss_mb":2900,"pesan":"pembangkang kematian lahir — kematian tidak dinormalisasi, dicatat lalu dialahkan"}}
+{"at":"2026-12-03T18:57:25.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":240,"rss_server_mb":1344}}

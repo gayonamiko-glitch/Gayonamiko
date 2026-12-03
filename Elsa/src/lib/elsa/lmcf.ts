@@ -1,0 +1,1202 @@
+// ============================================================
+// MICAPROFITA-ELSA · LMCF — LIVING MARKET CYCLE FORMULA (lmcf-v1)
+// Infrastruktur baru PETA PARABOLIK (perintah pemilik 2026-12-04 +
+// dokumen LMCF utuh yuyanaka.blogspot.com/2026/12/hauda.html:
+// filosofi → historical intelligence → structure → cycle
+// reconstruction → time → duration → price → pre-event →
+// post-target → pattern matching → probability → living learning →
+// walk-forward → continuous memory → final output).
+//
+// PUSAT INTEGRASI: LMCF meminjam formula tab lain TANPA menghitung
+// ganda (audit implementasi asli 2026-12-04):
+//   · aspek-pasar: zigzag/statistikLeg/faseKini/petaTangga/
+//     backtestTangga/decoupling DIIMPOR (murni, kini diekspor);
+//     dilarang memanggil aspekPasar() — efek samping menulis
+//     track-record.jsonl.
+//   · bissbol: dibaca dari db snapshot kesan-terakhir.json READ-ONLY
+//     (GET /api/elsa/bissbol = operasi mutating — DILARANG).
+//   · radar-roso: db snapshot kesan-terakhir.json READ-ONLY.
+//   · dompet-hold: db/elsa/dompet-hold.json READ-ONLY (variabel
+//     pendukung — bukan bukti tunggal arah, perintah pemilik §3D).
+//   · wallstreet: satu fetch internal dengan TTL 300 dtk + last-good
+//     (pola self-fetch bissbol; kuota jaringan dijaga).
+// HUKUM YANG TIDAK BOLEH DILANGGAR (dari dokumen LMCF §16):
+//   L1 nol prediksi tanpa data — sampel kurang = NULL + "BUKTI KURANG".
+//   L2 nol tanggal karangan — estimasi = distribusi histori koin itu
+//      sendiri, selalu diiringi rentang awal-akhir + n.
+//   L3 LL≠ATL, HH≠ATH, CHoCH≠pasti balik arah, BOS≠pasti lanjut,
+//      support/resistance TIDAK selalu bertahan — semua probabilitas.
+//   L4 kesalahan prediksi TIDAK dihapus — ledger diadili harga,
+//      akurasi dilaporkan apa adanya.
+//   L5 kemiripan historis ≠ kepastian masa depan.
+//   L6 walk-forward dilarang melihat data setelah t prediksi.
+//   L7 sumber berbeda pendapat DITULIS BERBEDA — tidak dipaksa sepaham.
+// ============================================================
+import fs from 'node:fs';
+import {
+  zigzag, statistikLeg, faseKini, petaTangga, backtestTangga, decoupling,
+  type Pivot, type Tangga, type Candle,
+} from './aspek-pasar';
+
+// ---------------- konstanta & path ----------------
+const ROOT = '/home/z/my-project';
+const DIR_LMCF = `${ROOT}/db/elsa/lmcf`;
+const F_PRED = `${DIR_LMCF}/prediksi.jsonl`;
+const F_MEM = `${DIR_LMCF}/memori.json`;
+const F_HARIAN = `${ROOT}/db/elsa/riwayat_harian.json`;
+const F_BTC = `${ROOT}/db/elsa/riwayat_btc.json`;
+const F_RANK = `${ROOT}/db/elsa/aspek-pasar/rank.json`;
+const F_EVENTS = `${ROOT}/db/elsa/aspek-pasar/events.json`;
+const F_BISSBOL = `${ROOT}/db/elsa/bissbol/kesan-terakhir.json`;
+const F_ROSO = `${ROOT}/db/elsa/radar-roso/kesan-terakhir.json`;
+const F_DOMPET = `${ROOT}/db/elsa/dompet-hold.json`;
+const BASE = 'http://127.0.0.1:3000';
+const MAKS_LEDGER = 400;
+
+// ---------------- util ----------------
+const ISO = (t: number) => new Date(t).toISOString().slice(0, 10);
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const r2 = (v: number) => Math.round(v * 100) / 100;
+const HARI_MS = 86_400_000;
+type Angka = number | null;
+
+function med(a: number[]): Angka {
+  if (!a.length) return null;
+  const s = [...a].sort((x, y) => x - y);
+  return s[Math.floor(s.length / 2)];
+}
+function pctile(a: number[], q: number): Angka {
+  if (!a.length) return null;
+  const s = [...a].sort((x, y) => x - y);
+  const i = Math.min(s.length - 1, Math.max(0, Math.round((s.length - 1) * q)));
+  return s[i];
+}
+function bacaJson<T>(path: string): T | null {
+  try { return JSON.parse(fs.readFileSync(path, 'utf8')) as T; } catch { return null; }
+}
+function num(v: unknown): number | null {
+  return typeof v === 'number' && Number.isFinite(v) ? v : null;
+}
+function tulisAtom(path: string, isi: string): void {
+  try {
+    fs.mkdirSync(DIR_LMCF, { recursive: true });
+    fs.writeFileSync(`${path}.tmp`, isi);
+    fs.renameSync(`${path}.tmp`, path);
+  } catch { /* gagal tulis — API tetap jalan, NULL jujur di bagian lain */ }
+}
+function levelKehidupan(atIso: string | null | undefined): { kehidupan: string; umurMenit: Angka } {
+  if (!atIso) return { kehidupan: 'TIDAK-ADA', umurMenit: null };
+  const ms = Date.now() - new Date(atIso).getTime();
+  const m = ms / 60000;
+  return { kehidupan: m < 30 ? 'HIDUP' : m < 120 ? 'LAYU' : 'USANG', umurMenit: Math.round(m) };
+}
+
+// ---------------- tipe publik ----------------
+export type Swing = { t: string; jenis: 'HH' | 'HL' | 'LH' | 'LL'; p: number; dari: number };
+export type EventStruktur = { t: string; jenis: 'BOS' | 'CHoCH'; arah: 'BULLISH' | 'BEARISH'; level: number; teks: string };
+export type LegSiklus = {
+  arah: 'NAIK' | 'TURUN'; mulai: string; mulaiHarga: number; akhir: string; akhirHarga: number;
+  pct: number; hari: number; ekstensiTercapai: string[]; nasib: 'LANJUT' | 'MENUA' | 'BERBALIK' | 'BERJALAN';
+};
+export type PrediksiWaktu = {
+  kejadian: string; tglTengah: string | null; tglAwal: string | null; tglAkhir: string | null;
+  hariTengah: Angka; hariAwal: Angka; hariAkhir: Angka;
+  prob: Angka; n: number; bukti: string; sumber: string;
+};
+export type SkenarioPasca = { nama: string; prob: Angka; n: number; medianHari: Angka };
+export type SumberSuara = {
+  kunci: string; nama: string; arah: 'NAIK' | 'TURUN' | 'NETRAL';
+  keyakinan: Angka; bobot: number; dasar: string; kehidupan: string; umurMenit: Angka;
+  alasan: string[];
+};
+export type PrediksiHidup = {
+  id: string; at: string; jenis: string; hargaTarget: number; hargaEmit: number;
+  tglTengah: string; tglAwal: string; tglAkhir: string;
+  status: 'BELUM' | 'TEPAT' | 'MELESET' | 'KEWALUARSA'; atAdili: string | null; errWaktuHari: Angka;
+};
+export type LMCFData = {
+  at: string; simbol: string; mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
+  sumberCandle: string; nCandle: number; rentangHari: { dari: string; ke: string };
+  hargaKini: Angka; sumberHarga: string | null; hargaCandle: number;
+  kondisi: {
+    fase: string; faseTeks: string; ddDariAthPct: Angka; naikDariAtlPct: Angka; posisiRangePct: Angka;
+    volat14Pct: Angka; volRatio: Angka; decoupling: { corr30: Angka; vonis: string };
+  };
+  athAtl: {
+    athCandle: number; atlCandle: number;
+    athCG: { harga: number; tgl: string; sumber: string } | null;
+    atlCG: { harga: number; tgl: string; sumber: string } | null;
+    jarakHariAthAtl: Angka; kenaikanAtlAthPct: Angka; penurunanAthAtlPct: Angka; sumberTeks: string;
+  };
+  struktur: { swings: Swing[]; events: EventStruktur[]; support: { harga: number; sentuhan: number; dasar: string }[]; resistance: { harga: number; sentuhan: number; dasar: string }[]; teks: string };
+  siklus: { posisiTeks: string; legs: LegSiklus[]; durasiNaik: { p25: Angka; p50: Angka; p75: Angka; n: number }; durasiTurun: { p25: Angka; p50: Angka; p75: Angka; n: number } };
+  kejadianBerikut: {
+    what: string; when: { tglTengah: string | null; tglAwal: string | null; tglAkhir: string | null; hariTengah: Angka };
+    howLong: { kategori: string; medianHari: Angka; rentang: [Angka, Angka]; n: number };
+    whatNext: string; howCertain: { prob: Angka; n: number; level: string; dasar: string };
+  } | null;
+  waktu: PrediksiWaktu[];
+  durasi: { kategori: 'FAST' | 'NORMAL' | 'SLOW'; hariBerjalan: Angka; medianHistoris: Angka; p25: Angka; p75: Angka; n: number; teks: string };
+  harga: { targetNaik: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; targetTurun: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; potensiNaikPct: Angka; potensiTurunPct: Angka; kedalamanKoreksiMedianPct: Angka };
+  praKejadian: { turun: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string }; naik: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string } };
+  pascaTarget: { ath: { skenario: SkenarioPasca[]; n: number; teks: string }; atl: { skenario: SkenarioPasca[]; n: number; teks: string } };
+  pola: { kandidat: { tgl: string; skorMirip: number; ubah30HariPct: Angka; maxNaikPct: Angka; maxTurunPct: Angka }[]; teks: string };
+  probabilitas: { skenario: { nama: string; prob: number; dasar: string }[]; metrik: { nPrediksi: number; akurasiPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka; kalibrasiTeks: string } };
+  integrasi: { at: string; sumber: SumberSuara[]; vonis: { arah: string; skor: Angka; teks: string }; perbedaan: string[]; bobotTeks: string; catatanBissbol: string };
+  belajar: {
+    prediksi: { daftar: PrediksiHidup[]; skor: { total: number; tepat: number; meleset: number; belum: number; kewaluarsa: number; akurasiPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka } };
+    walkForward: { nUji: number; akurasiArahPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka; catatan: string; at: string };
+    memori: { teks: string; nLegNaik: number; nLegTurun: number; nEventStruktur: number };
+  };
+  laporan: { what: string; when: string; howLong: string; whatNext: string; howCertain: string };
+  formula: Record<string, string>;
+  kejujuran: string[];
+};
+
+// ---------------- sumber candle ----------------
+type SumberCandle = { candle: Candle[]; sumber: string };
+const cacheVenue = new Map<string, { at: number; data: SumberCandle }>();
+const TTL_VENUE = 600_000;
+
+function candleLokal(simbol: string): SumberCandle | null {
+  if (simbol !== 'ELSAUSDT') return null;
+  const j = bacaJson<{ data: Candle[] }>(F_HARIAN);
+  if (j?.data?.length && j.data.length >= 40) {
+    return { candle: j.data, sumber: 'db/elsa/riwayat_harian.json — memori harian sistem (penulis denyut.ts, candle tutup Bybit)' };
+  }
+  return null;
+}
+async function klineVenue(simbol: string, interval: string, limit: number): Promise<Candle[] | null> {
+  const urls = [
+    `https://api.bybit.com/v5/market/kline?category=spot&symbol=${simbol}&interval=${interval}&limit=${limit}`,
+    `https://api.mexc.com/api/v3/klines?symbol=${simbol}&interval=${interval}&limit=${limit}`,
+  ];
+  for (const u of urls) {
+    try {
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), 12_000);
+      const res = await fetch(u, { signal: ctl.signal });
+      clearTimeout(to);
+      if (!res.ok) continue;
+      const j = (await res.json()) as { result?: { list?: unknown[][] }; data?: unknown[][] };
+      const list = j.result?.list ?? j.data;
+      if (!Array.isArray(list) || !list.length) continue;
+      const raw = list.map((x) => x as (string | number)[]);
+      // bybit DESC → balik; mexc ASC → langsung
+      const asc = u.includes('bybit') ? [...raw].reverse() : raw;
+      const out: Candle[] = asc.map((x) => ({
+        t: Number(x[0]), o: Number(x[1]), h: Number(x[2]), l: Number(x[3]), c: Number(x[4]), v: Number(x[5]),
+      })).filter((c) => c.t > 0 && c.c > 0);
+      if (out.length >= 40) return out;
+    } catch { /* venue gagal — lanjut cadangan */ }
+  }
+  return null;
+}
+async function ambilHarian(simbol: string): Promise<SumberCandle> {
+  const lokal = candleLokal(simbol);
+  if (lokal) return lokal;
+  const hit = cacheVenue.get(simbol);
+  if (hit && Date.now() - hit.at < TTL_VENUE) return hit.data;
+  const c = await klineVenue(simbol, 'D', 300);
+  if (!c) throw new Error(`candle harian ${simbol} tidak tersedia dari venue manapun — LMCF menolak mengarang`);
+  const data = { candle: c, sumber: 'venue API harian (bybit→mexc), cache 10 mnt' };
+  cacheVenue.set(simbol, { at: Date.now(), data });
+  return data;
+}
+
+let hargaCache: { at: number; harga: number | null; sumber: string | null } | null = null;
+async function hargaLive(simbol: string): Promise<{ harga: Angka; sumber: string | null }> {
+  if (hargaCache && Date.now() - hargaCache.at < 60_000 && simbol === 'ELSAUSDT') {
+    return { harga: hargaCache.harga, sumber: hargaCache.sumber };
+  }
+  const urls = [
+    { u: `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${simbol}`, s: 'bybit ticker' },
+    { u: `https://api.mexc.com/api/v3/ticker?symbol=${simbol}`, s: 'mexc ticker' },
+  ];
+  for (const { u, s } of urls) {
+    try {
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), 8_000);
+      const res = await fetch(u, { signal: ctl.signal });
+      clearTimeout(to);
+      if (!res.ok) continue;
+      const j = (await res.json()) as { result?: { list?: { lastPrice?: string }[] }; lastPrice?: string; price?: string };
+      const p = num(parseFloat(j.result?.list?.[0]?.lastPrice ?? j.lastPrice ?? j.price ?? ''));
+      if (p && p > 0) {
+        if (simbol === 'ELSAUSDT') hargaCache = { at: Date.now(), harga: p, sumber: s };
+        return { harga: p, sumber: s };
+      }
+    } catch { /* lanjut */ }
+  }
+  return { harga: null, sumber: null };
+}
+
+// ---------------- 1) struktur pasar: swing HH/HL/LH/LL + BOS/CHoCH + S/R ----------------
+function hitungSwing(pivots: Pivot[]): Swing[] {
+  const swings: Swing[] = [];
+  let prevPuncak: Pivot | null = null, prevLantai: Pivot | null = null;
+  for (const pv of pivots) {
+    if (pv.tipe === 'PUNCAK') {
+      if (prevPuncak) swings.push({ t: ISO(pv.t), jenis: pv.p > prevPuncak.p ? 'HH' : 'LH', p: pv.p, dari: prevPuncak.p });
+      prevPuncak = pv;
+    } else if (pv.tipe === 'LANTAI') {
+      if (prevLantai) swings.push({ t: ISO(pv.t), jenis: pv.p > prevLantai.p ? 'HL' : 'LL', p: pv.p, dari: prevLantai.p });
+      prevLantai = pv;
+    }
+  }
+  return swings;
+}
+
+function hitungEventStruktur(candle: Candle[], pivots: Pivot[]): EventStruktur[] {
+  // level berjalan dari pivot yang sudah terjadi (t pivot ≤ t candle);
+  // close menembus PUNCAK lama saat tren TURUN = CHoCH BULLISH, saat tren NAIK/NETRAL = BOS BULLISH — mirror untuk bearish.
+  const events: EventStruktur[] = [];
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  let iP = 0, puncakLevel: Pivot | null = null, lantaiLevel: Pivot | null = null;
+  let trend: 'NETRAL' | 'NAIK' | 'TURUN' = 'NETRAL';
+  let diAtas = false, diBawah = false;
+  for (const c of candle) {
+    while (iP < struktur.length && struktur[iP].t <= c.t) {
+      const pv = struktur[iP++];
+      if (pv.tipe === 'PUNCAK') puncakLevel = pv; else lantaiLevel = pv;
+    }
+    if (puncakLevel && c.c > puncakLevel.p && !diAtas) {
+      diAtas = true; diBawah = false;
+      const choch = trend === 'TURUN';
+      events.push({
+        t: ISO(c.t), jenis: choch ? 'CHoCH' : 'BOS', arah: 'BULLISH', level: puncakLevel.p,
+        teks: `close $${c.c.toFixed(5)} menembus puncak struktur ${puncakLevel.p.toFixed(5)} (${choch ? 'lawan tren TURUN — karakter berubah' : 'searah — struktur dilanjutkan'})`,
+      });
+      trend = 'NAIK';
+    }
+    if (lantaiLevel && c.c < lantaiLevel.p && !diBawah) {
+      diBawah = true; diAtas = false;
+      const choch = trend === 'NAIK';
+      events.push({
+        t: ISO(c.t), jenis: choch ? 'CHoCH' : 'BOS', arah: 'BEARISH', level: lantaiLevel.p,
+        teks: `close $${c.c.toFixed(5)} pecah lantai struktur ${lantaiLevel.p.toFixed(5)} (${choch ? 'lawan tren NAIK — karakter berubah' : 'searah — struktur dilanjutkan'})`,
+      });
+      trend = 'TURUN';
+    }
+    if (puncakLevel && c.c < puncakLevel.p * 0.995) diAtas = false; // kembali ke bawah — silang boleh menyala lagi
+    if (lantaiLevel && c.c > lantaiLevel.p * 1.005) diBawah = false;
+  }
+  return events.slice(-8);
+}
+
+function hitungSR(candle: Candle[], pivots: Pivot[], harga: number) {
+  const levels = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI').map((p) => p.p);
+  const zona: { harga: number; sentuhan: number; dasar: string }[] = [];
+  const pakai = new Set<number>();
+  for (const l of [...levels].sort((a, b) => a - b)) {
+    if (pakai.has(l)) continue;
+    const klaster = levels.filter((x) => Math.abs(x - l) / l <= 0.02);
+    if (!klaster.length) continue;
+    klaster.forEach((x) => pakai.add(x));
+    const h = klaster.reduce((s, x) => s + x, 0) / klaster.length;
+    let sentuhan = 0;
+    for (const c of candle) {
+      if (Math.abs(c.h - h) / h <= 0.02 || Math.abs(c.l - h) / h <= 0.02) sentuhan++;
+    }
+    zona.push({ harga: r7(h), sentuhan, dasar: `klaster ${klaster.length} pivot struktural (±2%)` });
+  }
+  const support = zona.filter((z) => z.harga < harga).sort((a, b) => b.harga - a.harga).slice(0, 4);
+  const resistance = zona.filter((z) => z.harga >= harga).sort((a, b) => a.harga - b.harga).slice(0, 4);
+  return { support, resistance };
+}
+const r7 = (v: number) => Math.round(v * 1e7) / 1e7;
+
+// ---------------- 2) rekonstruksi siklus: legs + ekstensi + nasib ----------------
+function hitungLegs(pivots: Pivot[], candle: Candle[]): LegSiklus[] {
+  const idxOf = (t: number) => {
+    let lo = 0, hi = candle.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (candle[m].t < t) lo = m + 1; else hi = m; }
+    return lo;
+  };
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  const legs: LegSiklus[] = [];
+  for (let i = 1; i < struktur.length; i++) {
+    const a = struktur[i - 1], b = struktur[i];
+    const arah: 'NAIK' | 'TURUN' = a.tipe === 'LANTAI' && b.tipe === 'PUNCAK' ? 'NAIK' : a.tipe === 'PUNCAK' && b.tipe === 'LANTAI' ? 'TURUN' : (b.p >= a.p ? 'NAIK' : 'TURUN');
+    const base = Math.min(a.p, b.p), top = Math.max(a.p, b.p);
+    const rentang = Math.max(top - base, 1e-9);
+    const i0 = idxOf(a.t), i1 = idxOf(b.t);
+    const pot = candle.slice(i0, Math.min(i1 + 1, candle.length));
+    const ekst: string[] = [];
+    if (arah === 'NAIK') {
+      const maks = pot.length ? Math.max(...pot.map((x) => x.h)) : b.p;
+      const x = (maks - base) / rentang;
+      if (x >= 1.272) ekst.push('x1.272');
+      if (x >= 1.414) ekst.push('x1.414');
+      if (x >= 1.618) ekst.push('x1.618');
+      if (x >= 2.0) ekst.push('x2.0');
+    } else {
+      const min = pot.length ? Math.min(...pot.map((x) => x.l)) : b.p;
+      const x = (top - min) / rentang;
+      if (x >= 0.618) ekst.push('r0.618');
+      if (x >= 1.0) ekst.push('r1.0');
+      if (x >= 1.272) ekst.push('r1.272');
+      if (x >= 1.618) ekst.push('r1.618');
+    }
+    // nasib: bandingkan pivot setara berikutnya
+    let nasib: LegSiklus['nasib'] = 'BERJALAN';
+    if (i + 2 < struktur.length) {
+      const nextSame = struktur[i + 2];
+      if (arah === 'NAIK') nasib = nextSame.p > b.p ? 'LANJUT' : nextSame.p < a.p ? 'BERBALIK' : 'MENUA';
+      else nasib = nextSame.p < b.p ? 'LANJUT' : nextSame.p > a.p ? 'BERBALIK' : 'MENUA';
+    }
+    legs.push({
+      arah, mulai: ISO(a.t), mulaiHarga: r7(a.p), akhir: ISO(b.t), akhirHarga: r7(b.p),
+      pct: r1(((b.p - a.p) / a.p) * 100), hari: Math.max(1, Math.round((b.t - a.t) / HARI_MS)),
+      ekstensiTercapai: ekst, nasib,
+    });
+  }
+  return legs;
+}
+
+// ---------------- 3) mesin waktu: distribusi histori → tanggal ----------------
+function waktuKeTarget(candle: Candle[], pivots: Pivot[], arah: 'NAIK' | 'TURUN', target: number): { hari: number[]; nLengkap: number; nKena: number } {
+  // untuk tiap leg sejenis historis: berapa hari dari mulai leg sampai level target tersentuh
+  // (k relatif terhadap rentang leg — level yang sama proporsinya). Hanya data ≤ leg (L6 tidak berlaku
+  // di sini karena ini statistik deskriptif histori, bukan pengujian prediksi).
+  const idxOf = (t: number) => {
+    let lo = 0, hi = candle.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (candle[m].t < t) lo = m + 1; else hi = m; }
+    return lo;
+  };
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  const hari: number[] = [];
+  let nLengkap = 0, nKena = 0;
+  for (let i = 1; i + 1 < struktur.length; i++) {
+    const a = struktur[i - 1], b = struktur[i];
+    const legArah: 'NAIK' | 'TURUN' = a.tipe === 'LANTAI' ? 'NAIK' : a.tipe === 'PUNCAK' ? 'TURUN' : (b.p >= a.p ? 'NAIK' : 'TURUN');
+    if (legArah !== arah) continue;
+    const base = Math.min(a.p, b.p), top = Math.max(a.p, b.p);
+    const rentang = Math.max(top - base, 1e-9);
+    // k target relatif leg ini
+    const k = arah === 'NAIK' ? (target - base) / rentang : (top - target) / rentang;
+    if (k <= 0) continue;
+    const i0 = idxOf(a.t), i1 = idxOf(b.t);
+    const pot = candle.slice(i0, Math.min(i1 + 1, candle.length));
+    nLengkap++;
+    const hitIdx = pot.findIndex((x) => arah === 'NAIK' ? x.h >= base + rentang * k : x.l <= top - rentang * k);
+    if (hitIdx >= 0) { hari.push(hitIdx + 1); nKena++; }
+  }
+  return { hari, nLengkap, nKena };
+}
+
+function prediksiWaktu(
+  candle: Candle[], pivots: Pivot[], legs: LegSiklus[], peta: { lantai: Tangga[]; hilal: Tangga[]; destruksi: Tangga[] },
+  harga: number, events: EventStruktur[], calender: { tanggal: string; tipe: string; judul: string; dampak: string; hariMenuju: number }[],
+): PrediksiWaktu[] {
+  const out: PrediksiWaktu[] = [];
+  const tglDari = (h: Angka) => (h == null ? null : ISO(Date.now() + Math.max(1, Math.round(h)) * HARI_MS));
+  const statN = (hari: number[]) => ({
+    p25: pctile(hari, 0.25), p50: med(hari), p75: pctile(hari, 0.75),
+  });
+
+  // a) tangga HILAL terdekat yang AKTIF
+  const hilalAktif = peta.hilal.find((t) => t.status === 'AKTIF');
+  if (hilalAktif) {
+    const s = waktuKeTarget(candle, pivots, 'NAIK', hilalAktif.harga);
+    const st = statN(s.hari);
+    const prob = s.nLengkap > 0 ? r1((s.nKena / s.nLengkap) * 100) : null;
+    out.push({
+      kejadian: `breakout naik menyentuh ${hilalAktif.dasar.split(' ')[0]} $${hilalAktif.harga.toFixed(5)}`,
+      tglTengah: tglDari(st.p50), tglAwal: tglDari(st.p25), tglAkhir: tglDari(st.p75),
+      hariTengah: st.p50 == null ? null : r1(st.p50), hariAwal: st.p25 == null ? null : r1(st.p25), hariAkhir: st.p75 == null ? null : r1(st.p75),
+      prob, n: s.nLengkap,
+      bukti: `${s.nKena}/${s.nLengkap} leg naik historis menyentuh level proporsional ini — median ${st.p50 ?? '—'} hari dari mulai leg`,
+      sumber: 'distribusi histori koin sendiri (candle harian sistem)',
+    });
+  }
+  // b) tangga LANTAI/DESTRUKSI terdekat yang AKTIF
+  const lantaiAktif = peta.lantai.find((t) => t.status === 'AKTIF');
+  if (lantaiAktif) {
+    const s = waktuKeTarget(candle, pivots, 'TURUN', lantaiAktif.harga);
+    const st = statN(s.hari);
+    const prob = s.nLengkap > 0 ? r1((s.nKena / s.nLengkap) * 100) : null;
+    out.push({
+      kejadian: `breakdown turun menyentuh ${lantaiAktif.dasar.split(' ').slice(0, 3).join(' ')} $${lantaiAktif.harga.toFixed(5)}`,
+      tglTengah: tglDari(st.p50), tglAwal: tglDari(st.p25), tglAkhir: tglDari(st.p75),
+      hariTengah: st.p50 == null ? null : r1(st.p50), hariAwal: st.p25 == null ? null : r1(st.p25), hariAkhir: st.p75 == null ? null : r1(st.p75),
+      prob, n: s.nLengkap,
+      bukti: `${s.nKena}/${s.nLengkap} leg turun historis menyentuh level proporsional ini — median ${st.p50 ?? '—'} hari dari puncak`,
+      sumber: 'distribusi histori koin sendiri (candle harian sistem)',
+    });
+  }
+  // c) pivot struktural berikutnya (selesai leg berjalan) → jendela CHoCH/BOS
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  const lastPivot = struktur[struktur.length - 1];
+  if (lastPivot) {
+    const umurHari = (Date.now() - lastPivot.t) / HARI_MS;
+    const durs = legs.map((l) => l.hari);
+    const st = statN(durs);
+    if (st.p50 != null) {
+      const sisa = Math.max(1, r1(st.p50 - umurHari));
+      out.push({
+        kejadian: `pivot struktural berikutnya (CHoCH/BOS kandidat) — umur leg berjalan ${r1(umurHari)} hari vs median leg ${st.p50}`,
+        tglTengah: tglDari(sisa), tglAwal: tglDari(Math.max(1, sisa * 0.5)), tglAkhir: tglDari(Math.max(2, sisa * 1.6)),
+        hariTengah: sisa, hariAwal: r1(Math.max(1, sisa * 0.5)), hariAkhir: r1(Math.max(2, sisa * 1.6)),
+        prob: null, n: durs.length,
+        bukti: `${durs.length} leg historis; median durasi ${st.p50} hari (p25 ${st.p25} · p75 ${st.p75}); umur leg ${r1(umurHari)} hari`,
+        sumber: 'distribusi durasi leg koin sendiri',
+      });
+    }
+  }
+  // d) CHoCH arah lawan kini — jendela dari frekuensi historis event
+  if (events.length >= 2) {
+    const gaps: number[] = [];
+    for (let i = 1; i < events.length; i++) {
+      gaps.push(Math.max(1, Math.round((new Date(events[i].t).getTime() - new Date(events[i - 1].t).getTime()) / HARI_MS)));
+    }
+    const st = statN(gaps);
+    const umur = Math.max(1, Math.round((Date.now() - new Date(events[events.length - 1].t).getTime()) / HARI_MS));
+    out.push({
+      kejadian: 'event struktur berikutnya (BOS/CHoCH dari frekuensi historis)',
+      tglTengah: tglDari(Math.max(1, (st.p50 ?? umur) - umur)), tglAwal: tglDari(1), tglAkhir: tglDari(Math.max(2, (st.p75 ?? umur * 2) - umur)),
+      hariTengah: st.p50 == null ? null : r1(Math.max(1, st.p50 - umur)), hariAwal: 1,
+      hariAkhir: st.p75 == null ? null : r1(Math.max(2, st.p75 - umur)),
+      prob: null, n: gaps.length,
+      bukti: `median jeda antar event struktur ${st.p50 ?? '—'} hari; event terakhir ${events[events.length - 1].t} (${umur} hari lalu)`,
+      sumber: 'frekuensi BOS/CHoCH historis koin sendiri',
+    });
+  }
+  // e) kalender FAKTA — event terjadwal (bukan karangan; sumber events.json ber-URL)
+  for (const ev of calender.filter((e) => e.hariMenuju >= 0 && e.hariMenuju <= 60 && (e.tipe === 'UNLOCK' || e.tipe === 'LISTING'))) {
+    out.push({
+      kejadian: `${ev.tipe} terjadwal: ${ev.judul}`,
+      tglTengah: ev.tanggal, tglAwal: ev.tanggal, tglAkhir: ev.tanggal,
+      hariTengah: ev.hariMenuju, hariAwal: ev.hariMenuju, hariAkhir: ev.hariMenuju,
+      prob: ev.tipe === 'UNLOCK' ? 100 : null, n: 1,
+      bukti: `${ev.dampak} — tanggal FAKTA ber-sumber (events.json), bukan estimasi`,
+      sumber: 'kalender event ber-sumber URL',
+    });
+  }
+  return out;
+}
+
+// ---------------- 4) mesin durasi: FAST/NORMAL/SLOW ----------------
+function kategoriDurasi(hariBerjalan: Angka, p25: Angka, p75: Angka): 'FAST' | 'NORMAL' | 'SLOW' {
+  if (hariBerjalan == null || p25 == null || p75 == null) return 'NORMAL';
+  if (hariBerjalan < p25) return 'FAST';
+  if (hariBerjalan > p75) return 'SLOW';
+  return 'NORMAL';
+}
+
+// ---------------- 5) pra-kejadian: ciri sebelum turun besar / naik besar ----------------
+function praKejadian(candle: Candle[], swings: Swing[], events: EventStruktur[], harga: number) {
+  const n = candle.length;
+  const last = candle[n - 1];
+  const vol5 = candle.slice(-5).reduce((s, x) => s + x.v, 0) / 5;
+  const volPrev = candle.slice(-15, -5).reduce((s, x) => s + x.v, 0) / 10;
+  const ret = candle.slice(-14).map((x, i, arr) => i ? (x.c / arr[i - 1].c - 1) * 100 : 0).slice(1);
+  const stdev = Math.sqrt(ret.reduce((s, x) => s + x * x, 0) / Math.max(1, ret.length));
+  const retL = candle.slice(-28, -14).map((x, i, arr) => i ? (x.c / arr[i - 1].c - 1) * 100 : 0).slice(1);
+  const stdevL = Math.sqrt(retL.reduce((s, x) => s + x * x, 0) / Math.max(1, retL.length));
+  const swings6 = swings.slice(-6);
+  const nLH = swings6.filter((s) => s.jenis === 'LH').length;
+  const nHH = swings6.filter((s) => s.jenis === 'HH').length;
+  const lastLantai = [...swings].reverse().find((s) => s.jenis === 'HL' || s.jenis === 'LL');
+  const umur14 = (iso: string) => (Date.now() - new Date(iso).getTime()) / HARI_MS <= 21;
+  const chB = events.find((e) => e.arah === 'BEARISH' && umur14(e.t));
+  const chU = events.find((e) => e.arah === 'BULLISH' && umur14(e.t));
+
+  const turun = {
+    ciri: [
+      { nama: 'LH berulang (≥2 dalam 6 swing)', teramati: nLH >= 2 ? true : nLH === 1 ? false : null, bukti: `${nLH} LH dalam 6 swing terakhir` },
+      { nama: 'HH/HL melemah', teramati: swings6.length ? (nHH === 0 && nLH >= 1) : null, bukti: `komposisi 6 swing: ${swings6.map((s) => s.jenis).join(',') || '—'}` },
+      { nama: 'volume menurun', teramati: volPrev > 0 ? vol5 < volPrev * 0.9 : null, bukti: `vol 5 hari ${Math.round(vol5)} vs 10 hari sebelumnya ${Math.round(volPrev)}` },
+      { nama: 'volatilitas memanas', teramati: stdev > stdevL * 1.3, bukti: `stdev return 14h ${r2(stdev)}% vs 14h sebelumnya ${r2(stdevL)}%` },
+      { nama: 'support struktural pecah', teramati: lastLantai ? last.c < lastLantai.p : null, bukti: lastLantai ? `close $${last.c.toFixed(5)} vs ${lastLantai.jenis} $${lastLantai.p.toFixed(5)}` : '—' },
+      { nama: 'CHoCH/BOS bearish ≤21 hari', teramati: chB ? true : false, bukti: chB ? `${chB.t} ${chB.jenis} BEARISH level ${chB.level.toFixed(5)}` : 'tidak ada' },
+      { nama: 'harga menolak resistance', teramati: null as boolean | null, bukti: 'diukur dari jarak ke resistance terdekat (lihat struktur)' },
+    ],
+  };
+  const naik = {
+    ciri: [
+      { nama: 'LL melemah (HL muncul)', teramati: swings6.filter((s) => s.jenis === 'HL').length >= 1 ? true : false, bukti: `${swings6.filter((s) => s.jenis === 'HL').length} HL dalam 6 swing terakhir` },
+      { nama: 'support bertahan (diuji & dipegang)', teramati: lastLantai ? last.c > lastLantai.p : null, bukti: lastLantai ? `close $${last.c.toFixed(5)} di atas ${lastLantai.jenis} $${lastLantai.p.toFixed(5)}` : '—' },
+      { nama: 'CHoCH/BOS bullish ≤21 hari', teramati: chU ? true : false, bukti: chU ? `${chU.t} ${chU.jenis} BULLISH level ${chU.level.toFixed(5)}` : 'tidak ada' },
+      { nama: 'HH terbentuk', teramati: swings6.length ? nHH >= 1 : null, bukti: `${nHH} HH dalam 6 swing terakhir` },
+      { nama: 'volume menguat', teramati: volPrev > 0 ? vol5 > volPrev * 1.1 : null, bukti: `vol 5 hari ${Math.round(vol5)} vs 10 hari sebelumnya ${Math.round(volPrev)}` },
+      { nama: 'volatilitas mereda (dasar matang)', teramati: stdev < stdevL * 0.8, bukti: `stdev return 14h ${r2(stdev)}% vs 14h sebelumnya ${r2(stdevL)}%` },
+    ],
+  };
+  const skor = (c: { teramati: boolean | null }[]) => {
+    const t = c.filter((x) => x.teramati === true).length;
+    const d = c.filter((x) => x.teramati !== null).length;
+    return d ? Math.round((t / d) * 100) : null;
+  };
+  return {
+    turun: { ciri: turun.ciri, skorPct: skor(turun.ciri), teks: skor(turun.ciri) == null ? 'BUKTI KURANG' : `ciri pra-penurunan besar teramati ${skor(turun.ciri)}% dari ciri yang bisa diukur (bukan kepastian — L3/L5)` },
+    naik: { ciri: naik.ciri, skorPct: skor(naik.ciri), teks: skor(naik.ciri) == null ? 'BUKTI KURANG' : `ciri pra-kenaikan besar teramati ${skor(naik.ciri)}% dari ciri yang bisa diukur (bukan kepastian — L3/L5)` },
+  };
+}
+
+// ---------------- 6) pasca-target: apa yang terjadi setelah ATH/ATL-gejala ----------------
+function pascaTarget(pivots: Pivot[], candle: Candle[]) {
+  const idxOf = (t: number) => {
+    let lo = 0, hi = candle.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (candle[m].t < t) lo = m + 1; else hi = m; }
+    return lo;
+  };
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  const counter: Record<string, { n: number; hari: number[] }> = {};
+  const tambah = (k: string, hari: number) => {
+    counter[k] ??= { n: 0, hari: [] };
+    counter[k].n++; counter[k].hari.push(hari);
+  };
+  let nPuncak = 0, nLantai = 0;
+  for (let i = 0; i < struktur.length; i++) {
+    const pv = struktur[i];
+    const i0 = idxOf(pv.t);
+    const i1 = Math.min(candle.length - 1, i0 + 30);
+    const pot = candle.slice(i0 + 1, i1 + 1);
+    if (!pot.length) continue;
+    const hariKe = (idx: number) => idx + 1;
+    if (pv.tipe === 'PUNCAK') {
+      nPuncak++;
+      const athBaru = pot.find((x) => x.h > pv.p * 1.02);
+      if (athBaru) tambah('ATH_BARU (lanjut naik)', hariKe(pot.indexOf(athBaru)));
+      const korek = pot.reduce((m, x) => Math.min(m, (x.l / pv.p - 1) * 100), 0);
+      if (korek <= -15) tambah('REJECTION → koreksi ≥15%', hariKe(pot.findIndex((x) => (x.l / pv.p - 1) * 100 <= -15)));
+      const nextPuncak = struktur[i + 2];
+      if (nextPuncak && nextPuncak.p < pv.p) tambah('LH terbentuk', Math.max(1, Math.round((nextPuncak.t - pv.t) / HARI_MS)));
+      const lantaiLevel = struktur[i + 1];
+      const pecah = lantaiLevel ? pot.find((x) => x.c < lantaiLevel.p) : null;
+      if (pecah && lantaiLevel) tambah('CHoCH/BOS bearish (pecah lantai leg)', hariKe(pot.indexOf(pecah)));
+      const hi = Math.max(...pot.map((x) => x.h)), lo = Math.min(...pot.map((x) => x.l));
+      if ((hi - lo) / pv.p * 100 <= 10) tambah('KONSOLIDASI (rentang ≤10%)', hariKe(pot.length - 1));
+    } else {
+      nLantai++;
+      const atlBaru = pot.find((x) => x.l < pv.p * 0.98);
+      if (atlBaru) tambah('ATL_BARU (jatuh lagi)', hariKe(pot.indexOf(atlBaru)));
+      const nextPuncak = struktur[i + 2];
+      if (nextPuncak && (nextPuncak.p / pv.p - 1) * 100 >= 15) tambah('RECOVERY ≥15% (HL→HH)', Math.max(1, Math.round((nextPuncak.t - pv.t) / HARI_MS)));
+      const lantaiLevel = struktur[i - 2];
+      if (lantaiLevel && pot.some((x) => x.c > lantaiLevel.p)) tambah('CHoCH/BOS bullish (rebut puncak lama)', hariKe(pot.findIndex((x) => x.c > lantaiLevel.p)));
+      const hi = Math.max(...pot.map((x) => x.h)), lo = Math.min(...pot.map((x) => x.l));
+      if ((hi - lo) / pv.p * 100 <= 10) tambah('KONSOLIDASI/DASAR (rentang ≤10%)', hariKe(pot.length - 1));
+    }
+  }
+  const susun = null as unknown; // (dihapus — sisa versi awal)
+  void susun;
+  const athSk = [
+    { nama: 'ATH_BARU (lanjut naik)', c: counter['ATH_BARU (lanjut naik)'] },
+    { nama: 'REJECTION → koreksi ≥15%', c: counter['REJECTION → koreksi ≥15%'] },
+    { nama: 'LH terbentuk', c: counter['LH terbentuk'] },
+    { nama: 'CHoCH/BOS bearish (pecah lantai leg)', c: counter['CHoCH/BOS bearish (pecah lantai leg)'] },
+    { nama: 'KONSOLIDASI (rentang ≤10%)', c: counter['KONSOLIDASI (rentang ≤10%)'] },
+  ].map((x) => ({ nama: x.nama, prob: nPuncak ? r1((x.c?.n ?? 0) / nPuncak * 100) : null, n: x.c?.n ?? 0, medianHari: x.c && x.c.hari.length ? med(x.c.hari) : null }));
+  const atlSk = [
+    { nama: 'ATL_BARU (jatuh lagi)', c: counter['ATL_BARU (jatuh lagi)'] },
+    { nama: 'RECOVERY ≥15% (HL→HH)', c: counter['RECOVERY ≥15% (HL→HH)'] },
+    { nama: 'CHoCH/BOS bullish (rebut puncak lama)', c: counter['CHoCH/BOS bullish (rebut puncak lama)'] },
+    { nama: 'KONSOLIDASI/DASAR (rentang ≤10%)', c: counter['KONSOLIDASI/DASAR (rentang ≤10%)'] },
+  ].map((x) => ({ nama: x.nama, prob: nLantai ? r1((x.c?.n ?? 0) / nLantai * 100) : null, n: x.c?.n ?? 0, medianHari: x.c && x.c.hari.length ? med(x.c.hari) : null }));
+  return {
+    ath: { skenario: athSk.filter((s) => s.n > 0 || s.prob !== null), n: nPuncak, teks: nPuncachTeks(nPuncak) },
+    atl: { skenario: atlSk.filter((s) => s.n > 0 || s.prob !== null), n: nLantai, teks: nPuncachTeks(nLantai) },
+  };
+}
+const nPuncachTeks = (n: number) => n >= 5
+  ? `${n} kejadian puncak-struktur historis 30 hari ke depannya dibedah — distribusi probabilitas, bukan janji (L3/L5)`
+  : n >= 1 ? `${n} kejadian saja — sampel TIPIS, probabilitas hanya indikasi (BUKTI KURANG)` : 'BUKTI KURANG';
+
+// ---------------- 7) pattern matching kondisi kini vs histori ----------------
+function fiturWindow(candle: Candle[], i: number, w = 14) {
+  if (i < w + 5) return null;
+  const win = candle.slice(i - w + 1, i + 1);
+  const hiW = Math.max(...win.map((x) => x.h)), loW = Math.min(...win.map((x) => x.l));
+  const c = candle[i].c;
+  const run = candle.slice(0, i + 1);
+  const athRun = Math.max(...run.map((x) => x.h)), atlRun = Math.min(...run.map((x) => x.l));
+  const ret = win.map((x, k, arr) => k ? (x.c / arr[k - 1].c - 1) * 100 : 0).slice(1);
+  const stdev = Math.sqrt(ret.reduce((s, x) => s + x * x, 0) / Math.max(1, ret.length));
+  const v1 = win.reduce((s, x) => s + x.v, 0) / w;
+  const v0 = candle.slice(Math.max(0, i - 3 * w + 1), i - w + 1).reduce((s, x) => s + x.v, 0) / Math.max(1, Math.min(2 * w, i - w + 1));
+  const durasiDariPuncak = (() => {
+    let d = 0;
+    for (let k = i; k >= Math.max(0, i - 60); k--) {
+      if (candle[k].h >= hiW * 0.999) { d = i - k; break; }
+    }
+    return d;
+  })();
+  return [((c - atlRun) / Math.max(athRun - atlRun, 1e-9)) * 100, ((c / athRun - 1) * 100), stdev, v0 > 0 ? (v1 / v0) * 100 : 100, ((hiW - loW) / loW) * 100, durasiDariPuncak];
+}
+function patternMatch(candle: Candle[]) {
+  const w = 14, horizon = 30;
+  const n = candle.length;
+  const feats: (number[] | null)[] = [];
+  for (let i = 0; i < n; i++) feats.push(fiturWindow(candle, i, w));
+  const cur = feats[n - 1];
+  if (!cur) return { kandidat: [], teks: 'BUKTI KURANG — candle < 20 hari, pola tak bisa diukur' };
+  // skala per fitur dari semua window historis
+  const dims = cur.length;
+  const stds: number[] = [];
+  for (let d = 0; d < dims; d++) {
+    const col = feats.filter((f): f is number[] => !!f).map((f) => f[d]);
+    const m = col.reduce((s, x) => s + x, 0) / col.length;
+    stds.push(Math.sqrt(col.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, col.length)) || 1);
+  }
+  const skorList: { i: number; skor: number }[] = [];
+  for (let i = w + 5; i < n - 1 - horizon; i++) {
+    const f = feats[i];
+    if (!f) continue;
+    let dev = 0;
+    for (let d = 0; d < dims; d++) dev += Math.abs(cur[d] - f[d]) / (2 * stds[d]);
+    skorList.push({ i, skor: Math.max(0, Math.round((1 - dev / dims) * 100)) });
+  }
+  skorList.sort((a, b) => b.skor - a.skor);
+  const kandidat = skorList.slice(0, 5).map(({ i, skor }) => {
+    const nxt = candle.slice(i + 1, Math.min(n, i + 1 + horizon));
+    const c0 = candle[i].c;
+    const ubah = nxt.length ? r1((nxt[nxt.length - 1].c / c0 - 1) * 100) : null;
+    const maxNaik = nxt.length ? r1((Math.max(...nxt.map((x) => x.h)) / c0 - 1) * 100) : null;
+    const maxTurun = nxt.length ? r1((Math.min(...nxt.map((x) => x.l)) / c0 - 1) * 100) : null;
+    return { tgl: ISO(candle[i].t), skorMirip: skor, ubah30HariPct: ubah, maxNaikPct: maxNaik, maxTurunPct: maxTurun };
+  });
+  const teks = kandidat.length
+    ? `5 window historis paling mirip (struktur, koreksi, volatilitas, volume, posisi range) + nasib 30 hari setelahnya — NASIB STATISTIK KELOMPOK SERUPA, bukan kepastian (L5)`
+    : 'BUKTI KURANG';
+  return { kandidat, teks };
+}
+
+// ---------------- 8) walk-forward validation (L6 — tanpa data masa depan) ----------------
+function walkForward(candle: Candle[], pivots: Pivot[]) {
+  const idxOf = (t: number) => {
+    let lo = 0, hi = candle.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (candle[m].t < t) lo = m + 1; else hi = m; }
+    return lo;
+  };
+  const struktur = pivots.filter((p) => p.tipe === 'PUNCAK' || p.tipe === 'LANTAI');
+  let nUji = 0, benar = 0;
+  const errWaktu: number[] = [], errHarga: number[] = [];
+  for (let j = 2; j + 2 < struktur.length; j++) {
+    const pj = struktur[j];
+    const idx = idxOf(pj.t);
+    if (idx < 45) continue;
+    const potong = candle.slice(0, idx + 1);          // HANYA data ≤ t prediksi
+    const pivotsPotong = pivots.filter((p) => p.t <= pj.t);
+    const stat = statistikLeg(pivotsPotong);
+    const medNaik = stat.medHilal, medTurun = stat.medDestruksi;
+    if (medNaik == null || medTurun == null) continue;
+    const legsPotong = hitungLegs(pivotsPotong, potong);
+    const durs = legsPotong.filter((l) => l.arah === (pj.tipe === 'PUNCAK' ? 'NAIK' : 'TURUN')).map((l) => l.hari);
+    const medDur = med(durs);
+    const prevSame = struktur[j - 2];
+    const fase = faseKini(pivotsPotong, null, potong);
+    const leg = legsPotong[legsPotong.length - 1];
+    let skor = 0.5;
+    if (pj.tipe === 'PUNCAK') {
+      const faseVal = fase.fase === 'HILAL_NAIK' || fase.fase === 'PARABOLIK' ? 1 : fase.fase === 'DESTRUKSI' ? 0 : 0.5;
+      skor = faseVal * 0.6 + (prevSame && pj.p > prevSame.p ? 1 : 0) * 0.4;
+    } else {
+      const faseVal = fase.fase === 'DESTRUKSI' ? 1 : fase.fase === 'HILAL_NAIK' ? 0 : 0.5;
+      skor = faseVal * 0.6 + (prevSame && pj.p < prevSame.p ? 1 : 0) * 0.4;
+    }
+    const nextSame = struktur[j + 2];
+    const prediksiLanjut = skor >= 0.5;
+    const actualLanjut = pj.tipe === 'PUNCAK' ? nextSame.p > pj.p : nextSame.p < pj.p;
+    nUji++;
+    if (prediksiLanjut === actualLanjut) benar++;
+    // kesalahan waktu: berapa hari aktual ke pivot berikutnya vs median durasi historis-saat-itu
+    const hariAktual = Math.max(1, Math.round((struktur[j + 1].t - pj.t) / HARI_MS));
+    if (medDur) errWaktu.push(Math.abs(hariAktual - medDur));
+    // kesalahan harga: target prediksi = level lanjutan median vs aktual
+    if (pj.tipe === 'PUNCAK') {
+      const lantaiLeg = struktur[j - 1];
+      const pred = lantaiLeg.p * (1 + medNaik / 100);
+      errHarga.push(Math.abs((pred - nextSame.p) / nextSame.p) * 100);
+    } else {
+      const puncakLeg = struktur[j - 1];
+      const pred = puncakLeg.p * (1 + medTurun / 100);
+      errHarga.push(Math.abs((pred - nextSame.p) / nextSame.p) * 100);
+    }
+  }
+  return {
+    nUji,
+    akurasiArahPct: nUji ? r1((benar / nUji) * 100) : null,
+    errWaktuMedianHari: errWaktu.length ? r1(med(errWaktu)!) : null,
+    errHargaMedianPct: errHarga.length ? r1(med(errHarga)!) : null,
+    catatan: nUji >= 3
+      ? `${nUji} titik uji: tiap prediksi hanya boleh melihat candle ≤ t prediksi (L6) — aturan prediksi SAMA dengan mesin hidup`
+      : 'BUKTI KURANG — pivot struktural belum cukup untuk walk-forward',
+    at: new Date().toISOString(),
+  };
+}
+
+// ---------------- 9) living learning: ledger prediksi diadili harga ----------------
+function ledgerHidup(
+  peta: { lantai: Tangga[]; hilal: Tangga[] }, harga: Angka, candle: Candle[],
+  waktu: PrediksiWaktu[],
+): { daftar: PrediksiHidup[]; skor: LMCFData['belajar']['prediksi']['skor'] } {
+  const now = Date.now();
+  const lama: PrediksiHidup[] = [];
+  try {
+    const isi = fs.readFileSync(F_PRED, 'utf8').trim();
+    if (isi) for (const b of isi.split('\n')) { try { lama.push(JSON.parse(b)); } catch { /* baris korup — lewati */ } }
+  } catch { /* mulai dari nol */ }
+  // adili
+  for (const p of lama) {
+    if (p.status !== 'BELUM') continue;
+    const atEmit = new Date(p.at).getTime();
+    const tAkhir = new Date(p.tglAkhir + 'T23:59:59Z').getTime();
+    const umurHari = (now - atEmit) / HARI_MS;
+    const naik = p.jenis.startsWith('SENTUH_HILAL') || p.jenis.startsWith('BREAKOUT');
+    const kena = harga != null && (naik ? harga >= p.hargaTarget : harga <= p.hargaTarget)
+      || candle.some((x) => x.t >= atEmit && (naik ? x.h >= p.hargaTarget : x.l <= p.hargaTarget));
+    if (kena) {
+      p.status = 'TEPAT';
+      p.atAdili = new Date().toISOString();
+      const idxKena = candle.findIndex((x) => x.t >= atEmit && (naik ? x.h >= p.hargaTarget : x.l <= p.hargaTarget));
+      const hariAktual = idxKena >= 0 ? Math.round((candle[idxKena].t - atEmit) / HARI_MS) : 0;
+      const tengah = new Date(p.tglTengah + 'T00:00:00Z').getTime();
+      p.errWaktuHari = r1(Math.abs(hariAktual - Math.max(0, (tengah - atEmit) / HARI_MS)));
+    } else if (umurHari > 2 * Math.max(1, Math.round((tAkhir - atEmit) / HARI_MS)) || umurHari > 90) {
+      p.status = 'KEWALUARSA'; p.atAdili = new Date().toISOString();
+    } else if (now > tAkhir) {
+      p.status = 'MELESET'; p.atAdili = new Date().toISOString();
+    }
+  }
+  // pancarkan prediksi baru (dedupe per jenis+level)
+  const adaBelum = new Set(lama.filter((p) => p.status === 'BELUM').map((p) => `${p.jenis}|${p.hargaTarget.toFixed(5)}`));
+  const baru: PrediksiHidup[] = [];
+  for (const w of waktu) {
+    if (w.prob == null && !w.kejadian.startsWith('breakout') && !w.kejadian.startsWith('breakdown')) continue;
+    const m = w.kejadian.match(/\$([0-9.]+)/);
+    const jenis = w.kejadian.startsWith('breakout') ? 'BREAKOUT_HILAL' : w.kejadian.startsWith('breakdown') ? 'BREAKDOWN_LANTAI' : w.kejadian;
+    if (!m) continue;
+    const hargaTarget = parseFloat(m[1]);
+    if (!hargaTarget || hargaTarget <= 0) continue;
+    const id = `${jenis}|${hargaTarget.toFixed(5)}`;
+    if (adaBelum.has(id)) continue;
+    adaBelum.add(id);
+    if (w.tglTengah && w.tglAwal && w.tglAkhir && w.tglTengah !== w.tglAkhir) {
+      baru.push({
+        id: `LMCF|${id}|${w.tglTengah}`, at: new Date().toISOString(), jenis, hargaTarget,
+        hargaEmit: harga ?? candle[candle.length - 1].c,
+        tglTengah: w.tglTengah, tglAwal: w.tglAwal, tglAkhir: w.tglAkhir,
+        status: 'BELUM', atAdili: null, errWaktuHari: null,
+      });
+    }
+  }
+  const semua = [...lama, ...baru].slice(-MAKS_LEDGER);
+  tulisAtom(F_PRED, semua.map((p) => JSON.stringify(p)).join('\n') + (semua.length ? '\n' : ''));
+  const tepat = semua.filter((p) => p.status === 'TEPAT');
+  const meleset = semua.filter((p) => p.status === 'MELESET');
+  const resolved = [...tepat, ...meleset];
+  const errW = tepat.map((p) => p.errWaktuHari).filter((x): x is number => x != null);
+  const skor = {
+    total: semua.length,
+    tepat: tepat.length, meleset: meleset.length,
+    belum: semua.filter((p) => p.status === 'BELUM').length,
+    kewaluarsa: semua.filter((p) => p.status === 'KEWALUARSA').length,
+    akurasiPct: resolved.length ? r1((tepat.length / resolved.length) * 100) : null,
+    errWaktuMedianHari: errW.length ? r1(med(errW)!) : null,
+    // kesalahan harga belum diukur: butuh harga resolusi tersimpan di ledger (rilis berikutnya) — NULL jujur, bukan nol palsu
+    errHargaMedianPct: null as Angka,
+  };
+  return { daftar: semua.slice(-10).reverse(), skor };
+}
+
+// ---------------- 10) integrasi 4 tab (pusat integrasi — perbedaan ditulis apa adanya) ----------------
+let wsCache: { at: number; data: unknown; gagal?: boolean } | null = null;
+async function ambilWallstreet(): Promise<unknown | null> {
+  if (wsCache && Date.now() - wsCache.at < 300_000) return wsCache.data;
+  try {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 25_000);
+    const res = await fetch(`${BASE}/api/elsa/wallstreet`, { signal: ctl.signal });
+    clearTimeout(to);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const j = await res.json();
+    wsCache = { at: Date.now(), data: j };
+    return j;
+  } catch {
+    if (wsCache && wsCache.data) return { ...(wsCache.data as Record<string, unknown>), _lmcfStale: true };
+    wsCache = { at: Date.now(), data: null, gagal: true };
+    return null;
+  }
+}
+
+async function kumpulkanSuara(
+  simbol: string, hargaKini: Angka, faseLokal: { fase: string; teks: string },
+): Promise<{ sumber: SumberSuara[]; vonis: LMCFData['integrasi']['vonis']; perbedaan: string[]; catatanBissbol: string }> {
+  const sumber: SumberSuara[] = [];
+  const suara = (s: SumberSuara) => { if (s.arah !== 'NETRAL' || s.alasan.length) sumber.push(s); };
+
+  // A) BISSBOL ARENA — snapshot read-only (dilarang GET: operasi mutating)
+  {
+    const j = bacaJson<{ at: string; payload: Record<string, unknown> }>(F_BISSBOL);
+    const life = levelKehidupan(j?.at);
+    const p = j?.payload ?? null;
+    const terbuka = (p?.rekam as { terbuka?: Record<string, unknown> } | undefined)?.terbuka ?? null;
+    const lemparan = (p?.lemparan ?? {}) as Record<string, unknown>;
+    const aktif = terbuka && String(terbuka.hasil) === 'BERJALAN' ? terbuka : null;
+    const arahRaw = String((aktif?.arah ?? lemparan.arah ?? 'NETRAL')).toUpperCase();
+    const arah = arahRaw === 'NAIK' ? 'NAIK' : arahRaw === 'TURUN' ? 'TURUN' : 'NETRAL';
+    const kep = num(aktif?.kepastian ?? lemparan.kepastianKini ?? lemparan.kepastian);
+    const target = num(aktif?.targetUtama ?? lemparan.targetUtama);
+    const damped = life.kehidupan === 'USANG' ? (kep != null ? kep * 0.5 : null) : kep;
+    suara({
+      kunci: 'BISSBOL', nama: 'BISSBOL ARENA (bola terkunci / lemparan tayang)', arah,
+      keyakinan: damped == null ? null : Math.round(damped), bobot: 0.70,
+      dasar: aktif ? 'BUKTI (bola di udara, label terkunci)' : 'CAMPURAN (tayangan sintesis segar)',
+      kehidupan: life.kehidupan, umurMenit: life.umurMenit,
+      alasan: [
+        aktif ? `bola ${String(aktif.id)} arah ${arahRaw} → target $${target ?? '?'} terkunci (umur ${life.umurMenit} mnt)` : `lemparan tayang ${arahRaw} → $${target ?? '?'}`,
+        `wasit skorKep ${num((p?.wasit as Record<string, unknown>)?.skorKep) ?? '—'}`,
+      ],
+    });
+  }
+  // B) RADAR ROSO — snapshot read-only
+  {
+    const j = bacaJson<{ at: string; payload: Record<string, unknown> }>(F_ROSO);
+    const life = levelKehidupan(j?.at);
+    const p = j?.payload ?? null;
+    const arahObj = (p?.arah ?? {}) as Record<string, unknown>;
+    const raw = String(arahObj.arah ?? '').toUpperCase();
+    const arah = raw.includes('ATAS') ? 'NAIK' : raw.includes('BAWAH') ? 'TURUN' : 'NETRAL';
+    const kep = num(arahObj.keyakinan);
+    const siklus = (p?.siklus ?? {}) as Record<string, unknown>;
+    suara({
+      kunci: 'RADAR_ROSO', nama: 'RADAR ROSO (dalang likuidasi)', arah,
+      keyakinan: life.kehidupan === 'USANG' && kep != null ? Math.round(kep * 0.5) : kep,
+      bobot: 0.90, dasar: String(p?.mode ?? 'TIDAK-ADA') === 'PENUH' ? 'BUKTI' : 'CAMPURAN',
+      kehidupan: life.kehidupan, umurMenit: life.umurMenit,
+      alasan: [
+        `arah ${raw || '—'} skor ${num(arahObj.skor) ?? '—'} (dorong ${num(arahObj.dorong) ?? '—'} / seret ${num(arahObj.seret) ?? '—'})`,
+        `siklus: ${String(siklus.faseNama ?? '—')} · agenda ${num(p?.agenda) ?? '—'}`,
+      ],
+    });
+  }
+  // C) WALLSTREET — satu fetch internal TTL 300 dtk (baca defensive)
+  {
+    const w = await ambilWallstreet() as Record<string, unknown> | null;
+    const alasan: string[] = [];
+    let turun = 0, naik = 0;
+    if (w) {
+      const aliran = (w.aliranModal ?? {}) as Record<string, unknown>;
+      const netoPintar = num(aliran.netoPintarToken);
+      if (netoPintar != null) {
+        alasan.push(`neto aliran pintar ${r2(netoPintar)} token`);
+        netoPintar > 0 ? naik++ : netoPintar < 0 ? turun++ : null;
+      }
+      const sensor = (w.sensor ?? {}) as Record<string, unknown>;
+      const paus = (sensor.paus ?? {}) as Record<string, unknown>;
+      const pausNet = num(paus.netUsdJendela);
+      if (pausNet != null) {
+        alasan.push(`paus neto 6j $${Math.round(pausNet)}`);
+        pausNet > 50_000 ? naik++ : pausNet < -50_000 ? turun++ : null;
+      }
+      const bendera = Array.isArray(w.bendera) ? w.bendera as unknown[] : [];
+      const bText = bendera.map((b) => JSON.stringify(b).toUpperCase());
+      if (bText.some((t) => t.includes('DISTRIBUSI') && t.includes('MERAH'))) { turun += 2; alasan.push('bendera DISTRIBUSI MERAH'); }
+      if (bText.some((t) => t.includes('PUMP_DUMP') && t.includes('MERAH'))) { alasan.push('bendera PUMP_DUMP MERAH (pasar teater)'); }
+      const unlock = (w.unlock ?? {}) as Record<string, unknown>;
+      const hariLagi = num(unlock.hariLagi);
+      if (hariLagi != null && hariLagi <= 14 && hariLagi >= 0) { turun++; alasan.push(`unlock/vesting dalam ${hariLagi} hari (tekanan supply)`); }
+      const faseAktif = w.faseAktif;
+      const nomor = typeof faseAktif === 'number' ? faseAktif : num((faseAktif as Record<string, unknown> | null)?.nomor);
+      if (nomor != null) alasan.push(`fase wealth-transfer aktif #${nomor}`);
+      const tempur = (w.tempur ?? {}) as Record<string, unknown>;
+      const ritme = (tempur.ritme ?? {}) as Record<string, unknown>;
+      if (num(ritme.naikPerHari) != null) alasan.push(`ritme naik ${num(ritme.naikPerHari)}x/hari · turun ${num(ritme.turunPerHari)}x/hari`);
+      const life = levelKehidupan((w.at as string) ?? null);
+      const arah = turun >= 2 && turun > naik ? 'TURUN' : naik >= 2 && naik > turun ? 'NAIK' : 'NETRAL';
+      const sinyal = Math.max(naik, turun);
+      suara({
+        kunci: 'WALLSTREET', nama: 'WALLSTREET (paus + aliran + unlock)', arah: arah as SumberSuara['arah'],
+        keyakinan: sinyal ? Math.min(85, 30 + sinyal * 12) : 30, bobot: 0.85,
+        dasar: w._lmcfStale ? 'CAMPURAN (cache lama — route gagal kini)' : 'BUKTI',
+        kehidupan: life.kehidupan, umurMenit: life.umurMenit, alasan,
+      });
+    } else {
+      suara({
+        kunci: 'WALLSTREET', nama: 'WALLSTREET (paus + aliran + unlock)', arah: 'NETRAL',
+        keyakinan: null, bobot: 0.85, dasar: 'MATI (route gagal & tanpa cache)', kehidupan: 'MATI', umurMenit: null,
+        alasan: ['sumber dinyatakan mati — NULL jujur, bukan angka karangan'],
+      });
+    }
+  }
+  // D) DOMPET HOLD TOKEN — variabel pendukung (bobot rendah, bukan bukti tunggal)
+  {
+    const d = bacaJson<Record<string, unknown>>(F_DOMPET);
+    const life = levelKehidupan((d?.at as string) ?? null);
+    const sikap = (d?.sikap ?? {}) as Record<string, unknown>;
+    const hargaPantas = (sikap.hargaPantas ?? {}) as Record<string, unknown>;
+    const horizon = (sikap.horizon ?? {}) as Record<string, unknown>;
+    const premium = num(hargaPantas.premiumKeWeighted);
+    const cost = num(hargaPantas.weightedCost);
+    const terkunci = num(horizon.jangkaPanjangPct);
+    const suhu = String(hargaPantas.suhu ?? '').toUpperCase();
+    const alasan: string[] = [];
+    let arah: 'NAIK' | 'TURUN' | 'NETRAL' = 'NETRAL';
+    let sinyal = 0;
+    const zonaAkumulasi = () => { arah = 'NAIK'; sinyal++; alasan.push('di bawah cost basis holder — area akumulasi historis'); };
+    if (premium != null) { alasan.push(`harga ${r1((premium - 1) * 100)}% vs cost terbobot on-chain`); }
+    if (cost != null && hargaKini != null) {
+      alasan.push(`harga $${hargaKini.toFixed(5)} vs cost basis $${cost.toFixed(5)}`);
+      if (hargaKini < cost) zonaAkumulasi();
+    }
+    if (suhu.includes('PANAS') && premium != null && premium >= 1.5) { arah = 'TURUN'; sinyal += 2; alasan.push(`suhu dompet PANAS + harga jauh di atas cost (sikap distribusi)`); }
+    if (terkunci != null) alasan.push(`supply jangka panjang ${r1(terkunci)}% (sikap dompet)`);
+    suara({
+      kunci: 'DOMPET_HOLD', nama: 'DOMPET HOLD TOKEN (sikap holder on-chain)', arah,
+      keyakinan: sinyal ? Math.min(60, 25 + sinyal * 10) : null, bobot: 0.45,
+      dasar: 'BUKTI (snapshot penambang on-chain)', kehidupan: life.kehidupan, umurMenit: life.umurMenit, alasan,
+    });
+  }
+  // E) ASPEK PASAR — fungsi murni diimpor (tanpa efek samping) → suara siklus
+  {
+    const f = faseLokal.fase;
+    const arah = f === 'DESTRUKSI' ? 'TURUN' : f === 'HILAL_NAIK' || f === 'PARABOLIK' ? 'NAIK' : 'NETRAL';
+    suara({
+      kunci: 'ASPEK_PASAR', nama: 'ASPEK PASAR (mesin fase siklus supply)', arah: arah as SumberSuara['arah'],
+      keyakinan: arah === 'NETRAL' ? null : faseLokal.fase === 'PARABOLIK' ? 70 : 55, bobot: 0.80,
+      dasar: 'BUKTI (candle harian sistem + aturan terbuka)', kehidupan: 'HIDUP', umurMenit: 0,
+      alasan: [faseLokal.teks],
+    });
+  }
+
+  // vonis integrasi — massa kep berbobot (formula terbuka)
+  let mNaik = 0, mTurun = 0, total = 0;
+  for (const s of sumber) {
+    if (s.keyakinan == null) continue;
+    total += s.bobot;
+    if (s.arah === 'NAIK') mNaik += s.bobot * s.keyakinan;
+    if (s.arah === 'TURUN') mTurun += s.bobot * s.keyakinan;
+  }
+  const skor = total > 0 ? r2((mNaik - mTurun) / Math.max(1, mNaik + mTurun)) : null;
+  const arahVonis = skor == null ? 'TIDAK-BISA-DINILAI' : skor >= 0.08 ? 'NAIK' : skor <= -0.08 ? 'TURUN' : 'SEIMBANG';
+  const perbedaan: string[] = [];
+  for (const s of sumber) {
+    if (s.keyakinan == null) continue;
+    if (arahVonis !== 'TIDAK-BISA-DINILAI' && s.arah !== 'NETRAL' && s.arah !== arahVonis) {
+      perbedaan.push(`${s.nama} bilang ${s.arah} (keyakinan ${s.keyakinan}%, bobot ${s.bobot}) — BERBEDA dengan vonis integrasi ${arahVonis}: ditulis apa adanya, TIDAK dipaksa sepaham (L7)`);
+    }
+  }
+  const catatanBissbol = 'BISSBOL dibaca dari snapshot read-only — GET /api/elsa/bissbol adalah operasi mutating (bisa mengunci bola baru), dilarang dari sini (audit 2026-12-04)';
+  return {
+    sumber,
+    vonis: { arah: arahVonis, skor, teks: skor == null ? 'tidak ada sumber hidup — vonis menolak mengarang' : `massa kep NAIK ${Math.round(mNaik)} vs TURUN ${Math.round(mTurun)} (Σ bobot ${r2(total)}) → ${arahVonis}` },
+    perbedaan, catatanBissbol,
+  };
+}
+
+// ---------------- mesin utama ----------------
+export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
+  const simbol = simbolRaw.toUpperCase();
+  const { candle, sumber: sumberCandle } = await ambilHarian(simbol);
+  const { harga: hargaKini, sumber: sumberHarga } = await hargaLive(simbol);
+  const nowMs = Date.now();
+
+  // struktur siklus — SEMUA memakai fungsi aspek-pasar yang sama (L8: dilarang hitung ganda)
+  const pivots = zigzag(candle);
+  const stat = statistikLeg(pivots);
+  const bt = backtestTangga(pivots, candle);
+  const fase = faseKini(pivots, hargaKini, candle);
+  const peluangDasar = bt.perTangga[0]?.hitPct ?? null;
+  const peta = petaTangga(pivots, candle, hargaKini, stat, peluangDasar);
+  const hargaCandle = candle[candle.length - 1].c;
+  const harga = hargaKini ?? hargaCandle;
+  const dec = simbol === 'ELSAUSDT' ? decoupling(candle, bacaJson<{ data: Candle[] }>(F_BTC)?.data ?? []) : { corr30: null, vonis: 'TIDAK-DIUKUR (bukan koin fokus sistem)' };
+
+  const swings = hitungSwing(pivots);
+  const events = hitungEventStruktur(candle, pivots);
+  const sr = hitungSR(candle, pivots, harga);
+  const legs = hitungLegs(pivots, candle);
+  const legKini = legs[legs.length - 1] ?? null;
+
+  // ATH/ATL — gabungan sumber, tidak dirata-rata
+  const rank = bacaJson<{ ath: number; athDate: string; atl: number; atlDate: string; sumber: string }>(F_RANK);
+  const athCandle = Math.max(...candle.map((x) => x.h));
+  const atlCandle = Math.min(...candle.map((x) => x.l));
+  const jarakAthAtl = rank?.athDate && rank?.atlDate
+    ? Math.round(Math.abs(new Date(rank.athDate).getTime() - new Date(rank.atlDate).getTime()) / HARI_MS)
+    : null;
+  const kenaikanAtlAth = rank?.ath && rank?.atl ? r1((rank.ath / rank.atl - 1) * 100) : null;
+  const penurunanAthAtl = rank?.ath && rank?.atl ? r1((rank.atl / rank.ath - 1) * 100) : null;
+
+  // kalender event (FAKTA ber-sumber)
+  const evRaw = bacaJson<{ events: { tanggal: string; tipe: string; judul: string; dampak: string }[] }>(F_EVENTS);
+  const kalender = (evRaw?.events ?? []).map((e) => ({
+    ...e, hariMenuju: Math.round((new Date(e.tanggal + 'T00:00:00Z').getTime() - nowMs) / HARI_MS),
+  }));
+
+  // mesin waktu + durasi
+  const waktu = prediksiWaktu(candle, pivots, legs, peta, harga, events, kalender);
+  const dursNaik = legs.filter((l) => l.arah === 'NAIK').map((l) => l.hari);
+  const dursTurun = legs.filter((l) => l.arah === 'TURUN').map((l) => l.hari);
+  const legArahKini = legKini?.arah ?? 'NAIK';
+  const dursKini = legArahKini === 'NAIK' ? dursNaik : dursTurun;
+  const umurLeg = legKini ? Math.round((nowMs - new Date(legKini.akhir + 'T00:00:00Z').getTime()) / HARI_MS) : null;
+  const durasiKategori = kategoriDurasi(umurLeg, pctile(dursKini, 0.25), pctile(dursKini, 0.75));
+
+  // kejadian berikutnya = kandidat waktu dengan prob tertinggi yang terukur
+  const kandidat = waktu.filter((w) => w.prob != null && !w.kejadian.startsWith('LISTING'));
+  const terbaik = kandidat.length ? [...kandidat].sort((a, b) => (b.prob ?? 0) - (a.prob ?? 0))[0] : waktu.find((w) => w.hariTengah != null) ?? null;
+  const kejadianBerikut = terbaik ? {
+    what: terbaik.kejadian,
+    when: { tglTengah: terbaik.tglTengah, tglAwal: terbaik.tglAwal, tglAkhir: terbaik.tglAkhir, hariTengah: terbaik.hariTengah },
+    howLong: { kategori: durasiKategori, medianHari: med(dursKini), rentang: [pctile(dursKini, 0.25), pctile(dursKini, 0.75)] as [Angka, Angka], n: dursKini.length },
+    whatNext: terbaik.kejadian.startsWith('breakout')
+      ? 'setelah breakout: histori menunjukkan distribusi pasca-puncak di bawah (lanjut/rejection/konsolidasi) — sumber: pascaTarget'
+      : 'setelah breakdown: histori menunjukkan distribusi pasca-lantai di bawah (recovery/ATL baru/dasar) — sumber: pascaTarget',
+    howCertain: { prob: terbaik.prob, n: terbaik.n, level: (terbaik.prob ?? 0) >= 60 ? 'TERUKUR' : (terbaik.prob ?? 0) >= 35 ? 'LEMAH_TETAP_DIJAWAB' : 'TIPIS_JUJUR', dasar: terbaik.bukti },
+  } : null;
+
+  // target harga
+  const tanggaNaik = peta.hilal.filter((t) => t.status === 'AKTIF').slice(0, 4).map((t) => ({ harga: t.harga, dasar: t.dasar, peluang: t.peluang, jarakPct: r1((t.harga / harga - 1) * 100) }));
+  const tanggaTurun = [...peta.lantai.filter((t) => t.status === 'AKTIF'), ...peta.destruksi.filter((t) => t.status === 'AKTIF')].slice(0, 4).map((t) => ({ harga: t.harga, dasar: t.dasar, peluang: t.peluang, jarakPct: r1((t.harga / harga - 1) * 100) }));
+
+  // pattern matching + probabilitas 30 hari
+  const pola = patternMatch(candle);
+  const pasca = pascaTarget(pivots, candle);
+  const skenario: { nama: string; prob: number; dasar: string }[] = [];
+  {
+    const nMirip = pola.kandidat.length;
+    if (nMirip >= 3) {
+      const pNaik = pola.kandidat.filter((k) => (k.ubah30HariPct ?? 0) > 10).length / nMirip;
+      const pTurun = pola.kandidat.filter((k) => (k.ubah30HariPct ?? 0) < -10).length / nMirip;
+      const pSisi = Math.max(0, 1 - pNaik - pTurun);
+      skenario.push({ nama: 'NAIK >10% (30 hari)', prob: Math.round(pNaik * 100), dasar: `pola mirip: ${pNaik * 100}% dari ${nMirip} window` });
+      skenario.push({ nama: 'TURUN >10% (30 hari)', prob: Math.round(pTurun * 100), dasar: `pola mirip: ${pTurun * 100}% dari ${nMirip} window` });
+      skenario.push({ nama: 'KONSOLIDASI ±10%', prob: Math.round(pSisi * 100), dasar: `pola mirip: sisa` });
+    } else {
+      const pAth = pasca.ath.skenario.find((s) => s.nama.includes('ATH_BARU'))?.prob;
+      const pAtl = pasca.atl.skenario.find((s) => s.nama.includes('ATL_BARU'))?.prob;
+      const dasarTeks = 'fallback pasca-target histori (pola mirip BUKTI KURANG)';
+      if (pAth != null) skenario.push({ nama: 'NAIK >10% (30 hari)', prob: Math.round(pAth), dasar: dasarTeks });
+      if (pAtl != null) skenario.push({ nama: 'TURUN >10% (30 hari)', prob: Math.round(pAtl), dasar: dasarTeks });
+      if (skenario.length) {
+        const sisa = Math.max(0, 100 - skenario.reduce((s, x) => s + x.prob, 0));
+        skenario.push({ nama: 'KONSOLIDASI ±10%', prob: sisa, dasar: dasarTeks });
+      }
+    }
+  }
+
+  // integrasi 4 tab + ledger + walk-forward
+  const integrasi = await kumpulkanSuara(simbol, hargaKini, fase);
+  const ledger = ledgerHidup({ lantai: peta.lantai, hilal: peta.hilal }, hargaKini, candle, waktu);
+  const wf = walkForward(candle, pivots);
+
+  // memori berkelanjutan
+  const memori = {
+    teks: `memori ${simbol}: ${legs.filter((l) => l.arah === 'NAIK').length} leg naik + ${legs.filter((l) => l.arah === 'TURUN').length} leg turun + ${events.length} event struktur tersimpan; ledger ${ledger.skor.total} prediksi (tepat ${ledger.skor.tepat} · meleset ${ledger.skor.meleset} · belum ${ledger.skor.belum}); walk-forward ${wf.nUji} titik uji`,
+    nLegNaik: legs.filter((l) => l.arah === 'NAIK').length,
+    nLegTurun: legs.filter((l) => l.arah === 'TURUN').length,
+    nEventStruktur: events.length,
+  };
+  tulisAtom(F_MEM, JSON.stringify({ at: new Date().toISOString(), simbol, ...memori, walkForward: wf, akurasi: ledger.skor }) + '\n');
+
+  // volatilitas + volume kini
+  const ret14 = candle.slice(-14).map((x, i, arr) => i ? (x.c / arr[i - 1].c - 1) * 100 : 0).slice(1);
+  const volat14 = Math.sqrt(ret14.reduce((s, x) => s + x * x, 0) / Math.max(1, ret14.length));
+  const vol7 = candle.slice(-7).reduce((s, x) => s + x.v, 0) / 7;
+  const vol30 = candle.slice(-30).reduce((s, x) => s + x.v, 0) / 30;
+
+  const kejujuran = [
+    'LMCF membaca candle harian sistem (candle tutup — tanggal terakhir bisa tertinggal ≤1-2 hari); harga live venue diutamakan bila tersedia.',
+    'Semua estimasi tanggal = distribusi histori koin ini sendiri (median/p25/p75) — n kecil ditulis; n<2 = NULL "BUKTI KURANG" (L1/L2).',
+    'Kemiripan pola ≠ kepastian; LL≠ATL; HH≠ATH; CHoCH ≠ pasti balik; support/resistance tidak selalu bertahan (L3/L5).',
+    'Integrasi membaca snapshot read-only (bissbol/radar-roso/dompet) + satu fetch wallstreet TTL 300 dtk — tab sumber tidak disentuh, tidak ada hitungan ganda (L8).',
+    'Prediksi hidup dikunci dulu di db/elsa/lmcf/prediksi.jsonl baru diadili harga; kesalahan tidak pernah dihapus (L4).',
+    'Walk-forward hanya melihat data ≤ t prediksi (L6); akurasi arah + kesalahan waktu/harga dilaporkan apa adanya.',
+    'SideWAYS bukan tanda pump — aturan fase aspek-pasar berlaku juga di sini (hukum pemilik).',
+  ];
+
+  return {
+    at: new Date().toISOString(),
+    simbol,
+    mode: 'PENUH',
+    modeTeks: 'LMCF PENUH — semua mesin hidup (histori, struktur, waktu, durasi, pola, integrasi, belajar)',
+    sumberCandle,
+    nCandle: candle.length,
+    rentangHari: { dari: ISO(candle[0].t), ke: ISO(candle[candle.length - 1].t) },
+    hargaKini, sumberHarga, hargaCandle,
+    kondisi: {
+      fase: fase.fase, faseTeks: fase.teks,
+      ddDariAthPct: r1((harga / athCandle - 1) * 100),
+      naikDariAtlPct: r1((harga / atlCandle - 1) * 100),
+      posisiRangePct: r1(((harga - atlCandle) / Math.max(athCandle - atlCandle, 1e-9)) * 100),
+      volat14Pct: r2(volat14), volRatio: vol30 > 0 ? r2(vol7 / vol30) : null,
+      decoupling: { corr30: dec.corr30, vonis: dec.vonis },
+    },
+    athAtl: {
+      athCandle, atlCandle,
+      athCG: rank?.ath ? { harga: rank.ath, tgl: rank.athDate?.slice(0, 10) ?? '—', sumber: rank.sumber ?? 'coingecko' } : null,
+      atlCG: rank?.atl ? { harga: rank.atl, tgl: rank.atlDate?.slice(0, 10) ?? '—', sumber: rank.sumber ?? 'coingecko' } : null,
+      jarakHariAthAtl: jarakAthAtl, kenaikanAtlAthPct: kenaikanAtlAth, penurunanAthAtlPct: penurunanAthAtl,
+      sumberTeks: 'ATH/ATL CandleGeko (gabungan venue, ber-tanggal) + ATH/ATL candle lokal sistem — ditulis BERDUA, tidak dirata-rata',
+    },
+    struktur: {
+      swings: swings.slice(-8).reverse(),
+      events: events.slice(-6).reverse(),
+      support: sr.support, resistance: sr.resistance,
+      teks: `tren struktur: ${events.length ? `${events[events.length - 1].jenis} ${events[events.length - 1].arah} pada ${events[events.length - 1].t}` : 'belum ada tembusan struktural terukur'}; ${swings.length} swing teridentifikasi`,
+    },
+    siklus: {
+      posisiTeks: legKini
+        ? `leg ${legKini.arah} berjalan: $${legKini.mulaiHarga} (${legKini.mulai}) → $${legKini.akhirHarga} (${legKini.akhir}) ${legKini.pct}% · ${legKini.hari} hari · nasib ${legKini.nasib}`
+        : 'belum ada leg struktural terukur',
+      legs: legs.slice(-8).reverse(),
+      durasiNaik: { p25: pctile(dursNaik, 0.25), p50: med(dursNaik), p75: pctile(dursNaik, 0.75), n: dursNaik.length },
+      durasiTurun: { p25: pctile(dursTurun, 0.25), p50: med(dursTurun), p75: pctile(dursTurun, 0.75), n: dursTurun.length },
+    },
+    kejadianBerikut,
+    waktu,
+    durasi: {
+      kategori: durasiKategori, hariBerjalan: umurLeg, medianHistoris: med(dursKini),
+      p25: pctile(dursKini, 0.25), p75: pctile(dursKini, 0.75), n: dursKini.length,
+      teks: umurLeg == null || med(dursKini) == null ? 'BUKTI KURANG — leg berjalan belum terukur'
+        : `leg ${legArahKini} berumur ${umurLeg} hari; histori leg sejenis median ${med(dursKini)} hari (p25 ${pctile(dursKini, 0.25)} · p75 ${pctile(dursKini, 0.75)}, n=${dursKini.length}) → ${durasiKategori === 'FAST' ? 'FAST — lebih cepat dari karakter historis' : durasiKategori === 'SLOW' ? 'SLOW — lebih lama dari karakter historis; pola lama bisa kehilangan relevansi (perubahan karakter pasar)' : 'NORMAL — dalam rentang historis umum'}`,
+    },
+    harga: {
+      targetNaik: tanggaNaik, targetTurun: tanggaTurun,
+      potensiNaikPct: tanggaNaik.length ? tanggaNaik[0].jarakPct : null,
+      potensiTurunPct: tanggaTurun.length ? tanggaTurun[0].jarakPct : null,
+      kedalamanKoreksiMedianPct: stat.medDestruksi,
+    },
+    praKejadian: praKejadian(candle, swings, events, harga),
+    pascaTarget: pasca,
+    pola,
+    probabilitas: {
+      skenario,
+      metrik: {
+        nPrediksi: ledger.skor.total,
+        akurasiPct: ledger.skor.akurasiPct,
+        errWaktuMedianHari: ledger.skor.errWaktuMedianHari,
+        errHargaMedianPct: ledger.skor.errHargaMedianPct,
+        kalibrasiTeks: ledger.skor.akurasiPct == null ? 'BELUM TERKALIBRASI — ledger masih muda; probabilitas 30 hari hanya dari histori struktur, diberi label jujur'
+          : `kalibrasi hidup: ${ledger.skor.tepat} tepat / ${ledger.skor.meleset} meleset (akurasi ${ledger.skor.akurasiPct}%) · kesalahan waktu median ${ledger.skor.errWaktuMedianHari} hari`,
+      },
+    },
+    integrasi: { at: new Date().toISOString(), ...integrasi, bobotTeks: 'bobot: radar-roso 0.90 · wallstreet 0.85 · aspek-pasar 0.80 · bissbol 0.70 · dompet-hold 0.45 (pendukung) — massa kep = Σ bobot×keyakinan; threshold ±0.08' },
+    belajar: { prediksi: ledger, walkForward: wf, memori },
+    laporan: {
+      what: kejadianBerikut?.what ?? 'belum bisa dinilai — BUKTI KURANG',
+      when: kejadianBerikut ? `${kejadianBerikut.when.tglTengah ?? '—'} (awal ${kejadianBerikut.when.tglAwal ?? '—'} · akhir ${kejadianBerikut.when.tglAkhir ?? '—'})` : '—',
+      howLong: kejadianBerikut ? `${kejadianBerikut.howLong.kategori} — median ${kejadianBerikut.howLong.medianHari ?? '—'} hari` : '—',
+      whatNext: kejadianBerikut?.whatNext ?? '—',
+      howCertain: kejadianBerikut ? `${kejadianBerikut.howCertain.prob ?? '—'}% (n=${kejadianBerikut.howCertain.n}, ${kejadianBerikut.howCertain.level})` : '—',
+    },
+    formula: {
+      struktur: 'zigzag 15% (imported aspek-pasar — logika sama, dilarang hitung ganda) → swing HH/HL/LH/LL dari pivot berurutan; BOS/CHoCH dari penembusan close level pivot (state-machine tren)',
+      siklus: 'leg = pasangan pivot berurutan; ekstensi = kelipatan rentang leg yang tersapu; nasib = perbandingan pivot setara berikutnya',
+      waktu: 'target HILAL/LANTAI aktif → k relatif rentang leg → distribusi hari-ke-touch seluruh leg sejenis historis → p25/median/p75 = tglAwal/Tengah/Akhir; prob = hit-rate leg sejenis',
+      durasi: 'kategori FAST (<p25) / NORMAL (p25-p75) / SLOW (>p75) dari umur leg berjalan vs histori leg sejenis',
+      harga: 'tangga naik/turun = petaTangga aspek-pasar (fib + ekstensi + peluang 0.72^i dari backtest)',
+      praKejadian: '7 ciri pra-turun + 6 ciri pra-naik diukur dari swing/volume/volatilitas/event struktur (21 hari)',
+      pascaTarget: 'setiap puncak/lantai struktur historis dibedah 30 hari ke depannya → distribusi skenario + median hari',
+      pola: '6 fitur window 14 hari (posisi range, dd-ATH, volatilitas, rasio volume, amplitudo, durasi dari puncak) vs seluruh window historis; kesamaan dinormalisasi std per fitur; nasib 30 hari kelompok mirip',
+      probabilitas: 'skenario 30 hari = distribusi nasib pola mirip (fallback pasca-target); kalibrasi dari ledger hidup',
+      walkForward: 'tiap pivot historis: potong data ≤ t → aturan prediksi SAMA dengan mesin hidup → bandingkan pivot aktual (arah/waktu/harga)',
+      ledger: 'prediksi dikunci sebelum kejadian (id jenis|level); TEPAT = tersentuh dalam jendela; MELESET = jendela lewat; KEWALUARSA = >2× jendela',
+      integrasi: 'bissbol/radar-roso/dompet = snapshot read-only; wallstreet = 1 fetch TTL 300 dtk; aspek = fungsi murni diimpor; massa kep = Σ bobot×keyakinan',
+    },
+    kejujuran,
+  };
+}
