@@ -8350,3 +8350,9 @@
 {"at":"2026-12-03T18:16:16.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T18:17:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-03T18:18:19.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T18:19:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T18:19:57.000Z","peristiwa":"ANTI-MATI-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-03T18:19:57.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-03T18:20:14.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T18:21:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-03T18:21:23.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
