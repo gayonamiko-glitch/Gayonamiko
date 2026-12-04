@@ -129,6 +129,28 @@ export type MedanData = {
   irama: { tgl: string; hari: string; medJt: Angka; p25Jt: Angka; p75Jt: Angka; n: number }[];
   kecepatan: { medPctPerHari: Angka; p25: Angka; p75: Angka; n: number; teks: string };
 };
+export type BelanjaEmas = {
+  zona: {
+    bawah: number; tengah: number; atas: number; skor: number;
+    anggota: { nama: string; harga: number; bobot: number; bukti: string }[];
+    peluangSentuh14d: { pct: number; n: number } | null; peluangTeks: string;
+  } | null;
+  kandidat: { nama: string; harga: number; jenis: string; bukti: string }[];
+  ujiLesu: {
+    id: string; target: number; jenis: string; jarakPct: Angka; hariTersedia: Angka;
+    kebutuhanPctPerHari: Angka; medPctPerHari: Angka; p75PctPerHari: Angka;
+    vonis: 'CUKUP' | 'KETAT' | 'LESU-JALUR-LANGSUNG-MUSTAHIL'; teks: string;
+  }[];
+  hilalAcuan: { harga: number; dasar: string } | null;
+  tangga: { nama: string; harga: number; peluangPct: Angka; koinPer100: number; nilaiDiHilal: Angka; labaPct: Angka }[];
+  perbandingan: {
+    kini: { koinPer100: number; nilaiDiHilal: Angka; labaPct: Angka };
+    emas: { koinPer100: number; nilaiDiHilal: Angka; labaPct: Angka };
+    selisihLabaPct: Angka; teks: string;
+  } | null;
+  rencana: { kejadian: string; tgl: string | null; teks: string }[];
+  planB: string; teks: string;
+};
 export type BarisUkur = {
   id: string; at: string; jenis: string; arah: string; harga: number;
   hargaEmit: Angka; pagarPct: Angka;
@@ -155,6 +177,7 @@ export type GravitasData = {
     ledger: BarisUkur[]; aksi: string[];
   };
   medanTersatu: { suara: SuaraMedan[]; vonis: string; perbedaan: string[]; audit: AuditSumber[] };
+  belanja: BelanjaEmas;
   formula: Record<string, string>;
   kejujuran: string[];
 };
