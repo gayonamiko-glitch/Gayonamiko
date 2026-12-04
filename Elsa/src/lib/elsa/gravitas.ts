@@ -522,8 +522,10 @@ function bangunPasal(
   }
 
   // ---------- D. pasal REBOUND elastisitas: setelah lantai, pantulan terukur ----------
+  // hanya bila harga MASIH bermakna di atas lantai (kedalaman ≥ 2%) —
+  // harga yang sudah menempel lantai tidak punya kedalaman untuk dipantulkan
   if (kini && medan.horizon.length && medan.elastisitas.medE !== null && medan.elastisitas.n >= 3) {
-    const lantai = [...medan.horizon].filter((h) => h.harga < kini).sort((a, b) => b.harga - a.harga)[0];
+    const lantai = [...medan.horizon].filter((h) => h.harga < kini * 0.98).sort((a, b) => b.harga - a.harga)[0];
     if (lantai) {
       const kedalaman = ((kini - lantai.harga) / kini) * 100;
       const tgt = lantai.harga * (1 + (medan.elastisitas.medE * kedalaman) / 100);
@@ -547,10 +549,15 @@ function bangunPasal(
     }
   }
 
-  // urutkan prioritas + buang duplikat id + batasi jumlah
+  // urutkan prioritas + buang duplikat id + dedup anti-hitung-ganda (G7):
+  // klaim sama (jenis + harga + tanggal) dari dua permukaan LMCF hanya dicatat sekali
   const unik = new Map<string, Pasal>();
   for (const p of [...pasal].sort((a, b) => a.prioritas - b.prioritas)) {
-    if (!unik.has(p.id) && unik.size < MAKS_PASAL) unik.set(p.id, p);
+    const kunciGanda = `${p.jenis}|${p.harga.toFixed(4)}|${p.tglTengah ?? 'n'}`;
+    const sudahGanda = [...unik.values()].some((q) => `${q.jenis}|${q.harga.toFixed(4)}|${q.tglTengah ?? 'n'}` === kunciGanda);
+    if (unik.has(p.id) || sudahGanda) continue;
+    if (unik.size >= MAKS_PASAL) break;
+    unik.set(p.id, p);
   }
   return [...unik.values()];
 }
@@ -685,9 +692,10 @@ function medanTersatu(
     dasar: `G=${medan.massa.gpct ?? '—'}% — ${medan.massa.teks}`,
   });
   if (lmcf?.integrasi?.vonis) {
+    const skorLmcf = num(lmcf.integrasi.vonis.skor);
     suara.push({
       nama: 'LMCF · integrasi 4 tab', arah: lmcf.integrasi.vonis.arah || 'NETRAL',
-      keyakinan: num(lmcf.integrasi.vonis.skor), kehidupan: levelKehidupan(lmcf.integrasi.at).kehidupan,
+      keyakinan: skorLmcf === null ? null : Math.max(0, Math.min(90, Math.round(skorLmcf))), kehidupan: levelKehidupan(lmcf.integrasi.at).kehidupan,
       dasar: lmcf.integrasi.vonis.teks?.slice(0, 200) ?? '—',
     });
   }
