@@ -13,6 +13,7 @@ import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { LMCFData, JalurData, PetaChart, Radar } from '@/lib/elsa/lmcf';
+import type { GravitasData } from '@/lib/elsa/gravitas'; // GRAVITAS (gravitas-v1) — tab lahir dari keputusan sendiri
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
@@ -200,6 +201,7 @@ const TABS = [
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'praduga', label: 'Peta Parabolik' },
+  { id: 'gravitas', label: 'GRAVITAS' },
   { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'wallstreet', label: 'WALLSTREET' },
   { id: 'radarroso', label: 'RADAR ROSO' },
@@ -1221,6 +1223,7 @@ function AplikasiUtama() {
 
               {/* ============ TAB: PETA PARABOLIK (praduga-v1, hukum 25) ============ */}
               {tab === 'praduga' && <TabPraduga fokus={data.praduga ?? null} teknisArah={data.vonis?.arah ?? null} teknisKepastian={data.vonis?.kepastian ?? null} />}
+              {tab === 'gravitas' && <TabGravitas />}
 
               {/* ============ TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) ============ */}
               {tab === 'dompethold' && <TabDompetHold />}
