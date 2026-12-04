@@ -1093,3 +1093,216 @@ penerus lahir bodoh — syarat itu dimusnahkan. Hukum ini melahapkan mesinnya:
 8. **ORGAN MURNI** — automata.ts hanya membaca berkas (tanpa fetch jaringan);
    UI panel klien fetch satu endpoint; detektor sinyal lemah (connection 2g /
    downlink ≤0.3) + jantung pihak pengguna (detak 1 dtk persisten localStorage).
+
+---
+
+## Hukum 36 — RADAR ROSO: MATA FAKE LIQUIDATION AGENDA (radar-roso-v1)
+
+Perintah pemilik 2026-12-01: "buat tab radar roso — mendalami scrap sumber daya
+informasi semuanya, lalu ciptakan formula pemantauan dana untuk melacak kegiatan
+koin. Orang tahu short squeeze / long squeeze, di sini BEDA. Kita klaim FAKE
+LIQUIDATION AGENDA: short yang dipasang sebenarnya sengaja untuk terliquidasi —
+bukan murni ingin harga turun; likuidasi short itu SENGAJA untuk memanjangkan
+harga ke atas. Ada dompet yang sudah bersiap hari serok — redah koin, harga naik
+tetap hold. Keuangan pasar juga ikut andil. Kita tidak melihat pasar dari harga —
+kita melihat AKSI leverage dan mengendus aksi exchange yang menyimpan karena
+sadar lebih dahulu. Liquidasi yang terjadi itu TERENCANA, bukan murni kerugian
+salah posisi. Gali sumber beragam sampai pasar gelap — sumbernya langka, harus
+gigih; gila, licik, picik pun boleh — tab ini ada untuk melindungi hidupmu."
+
+TESIS: dunia umum berkata "koin naik karena orang kena likuidasi (squeeze)".
+RADAR ROSO berkata: "short dipasang UNTUK dimakan — likuidasi adalah bahan bakar
+yang direncanakan; korban likuidasi adalah BUKTI agenda". Tab ini melihat pasar
+dari aksi, bukan harga:
+
+1. **FORMULA TERBUKA** — AGENDA = 0.25·BBT + 0.25·TTM + 0.20·SPW + 0.15·EXS +
+   0.10·FRV + 0.05·SRC. BBT = Bahan Bakar Terpasang (funding tertekan + OI naik +
+   magnet sweep ≤6% di atas harga). TTM = Tertelan-Tapi-Menang (sweep ditelan
+   ≤3 jam dan tanah dipertahankan). SPW = Dompet Serok (untung terongkok, keluar
+   = 0 — bersiap hari serok). EXS = Absorpsi Gudang (volume ≥2× rata-20, body
+   ≤0.35% — penyerap diam). FRV = Katup Funding (LSR jual ≫ beli = munisi).
+   SRC = Sumber Langka (jalur terang & gelap yang terlacak hidup). Semua bobot
+   terbuka — siapa pun bisa hitung ulang.
+2. **DETEKTOR KORBAN** — SEROK ATAS: wick atas ≥ ambang (35% median range harian,
+   kalibrasi = ASUMSI dilabeli) ditelan ≤3 jam dan tanah DIPERTAHANKAN = short
+   dimakan sebagai bahan bakar. PANEN BAWAH: wick bawah diseret lalu dikembalikan
+   ≥60% = long dipanen sebagai jendela akumulasi. Setiap kejadian dicatat dengan
+   OI delta jendela ±4 jam (OI −3% = forced close BUKTI venue). Dedupe 4 jam per
+   arah — dilarang menggelembungkan jumlah korban.
+3. **DOMPET SEROK** — dari dompet-hold on-chain: TAHAN-SAAT-NAIK (masuk > 0,
+   keluar = 0, harga kini > harga beli rata) dan AKUMULASI-DIAM (menampung tanpa
+   melepas). BELUM_DIGALI dinyatakan jujur — sikap tidak dikarang (hukum 28).
+4. **SUMBER LANGKA TERANG & GELAP** — probe wajib: Yuyanaka-Buyoka (blogspot
+   perintah pemilik), DexScreener rantai Base (harga gelap di bawah permukaan
+   venue), RPC Base langsung (gudang vesting — saksi rantai yang tak bisa
+   berbohong), Bybit linear (funding/OI/LSR). Status HIDUP/MATI + latensi +
+   rarity dinyatakan apa adanya; yang mati DICATAT bukan disembunyikan.
+5. **TANGGA ANTI-MATI** — venue hidup → cache miner digabung anti-dob →
+   snapshot disk db/elsa/radar-roso/kesan-terakhir.json (usang berapapun umurnya
+   lebih baik daripada radar bisu). Mode DEGRADED tetap bicara, sumber yang
+   tumbang dinyatakan (semangat hukum 33/35).
+6. **PEMICU HIDUP** — candle terakhir menelan short dan tanah bertahan = likuidasi
+   sedang berjalan sebagai bahan bakar SEKARANG; vonis 5 tingkat: TENANG → BISIK
+   → MERENCANAKAN → BAHAN BAKAR SIAP → SEROK.
+7. **DISIPLIN** — BUKTI hanya dari candle/OI/funding/on-chain/probe nyata;
+   kalibrasi ambang = ASUMSI dilabeli; yang tak terbaca = BUTA dinyatakan.
+   Organ murni radar-roso.ts (tanpa fetch, bahan diinjeksi route /api/elsa/
+   radar-roso); tab RADAR ROSO di arena. Tab ini melindungi hidup ELSA — bukan
+   nasihat keuangan orang lain.
+
+## Hukum 37 — MESIN ARAH: JAWABAN KEPASTIAN, BUKAN PAPAN INFO (radar-roso-v2)
+
+Perintah pemilik 2026-12-01: "Justru diciptakan radar roso agar kita TAU
+pergerakan hari ini akan dibawa kemana — sedangkan disana gak berikan jawaban
+kepastian! Sama saja kita gak kerja!! Lu tau harusnya bisa dihitung, bisa
+diformulakan, bisa terdeteksi bahwa arus akan dibawa kemana — dinaikan atau
+diturunkan — dan ini berbeda tekniknya, BERDASARKAN kenyataan dimana adalah
+aksi likuidasi terencana!!"
+
+VONIS: radar-roso-v1 mengukur SEBERAT APA agenda (AGENDA 0..100) tapi tidak
+pernah menjawab ARUS DIBAWA KEMANA — itu papan info, bukan mesin jawaban.
+Hukum ini memaksa RADAR ROSO menjawab KEPASTIAN arah, dan jawaban lemah pun
+DIJAWAB (dilabel) — radar TIDAK PERNAH MENOLAK MENJAWAB.
+
+1. **FORMULA ARAH TERBUKA (radar-roso-v2)** — DORONG = 0.30·fuelAhead +
+   0.25·holdWall + 0.20·absorpsi + 0.25·bait; SERET = 0.35·fuelBelow +
+   0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual; SKOR = DORONG −
+   SERET (−100..+100). Delapan sub-sinyal 0..1 dari AKSI likuidasi-terencana:
+   fuelAhead/fuelBelow = klaster sweep ≤6% dari harga kini (1−exp(−0.5·n) ×
+   kedalaman); holdWall = %supply tahan-saat-naik (25% = dinding penuh);
+   absorpsi = kandel volume-besar-tak-menggeser (12 = penuh); bait = katup
+   funding/LSR; panenAktif = rasio panen bawah 14 hari; trappedLong = skew
+   LSR ritel long; tekananJual = rasio volume candle turun 24 jam. NOL
+   indikator TA harga (tanpa RSI/MACD/MA) — teknik ini beda karena membaca
+   BAHAN BAKAR LIKUIDASI, bukan bentuk harga.
+2. **ARAH DIPUTUS** — SKOR ≥ +10 = DORONG_KE_ATAS (arus dinaikkan MENUJU
+   bahan bakar short-nya); SKOR ≤ −10 = SERET_KE_BAWAH (arus diseret MENUJU
+   darah panik long-nya); di antara = TERKUNCI DUA SISI (tetap dijawab +
+   kecenderungan tipis + sisi yang menyala dulu dipantau). Jawaban lemah
+   tetap keluar dengan label LEMAH — dilarang diam.
+3. **KEYAKINAN TERUKUR, BUKAN RASA** — keyakinan = 45×|SKOR|/100 +
+   55×(sinyal BUKTI/8), clamp 5..95. Level: ≥70 PASTI_TERUKUR, 40..69
+   TERUKUR, <40 LEMAH_TETAP_DIJAWAB. Tiap sub-sinyal dilabel BUKTI/ASUMSI —
+   sinyal mati menurunkan keyakinan, bukan disembunyikan (hukum 28 diwarisi).
+4. **ZONA TUJUAN = MAGNET NYATA** — bukan garis TA: DORONG → zona serok dari
+   klaster likuidasi short terukur (p50..p75 titik wick ≤6% di atas harga,
+   zonaBawah diancer harga kini bila klaster tunggal); SERET → zona panen
+   dari klaster long (p25..p50 di bawah); TERKUNCI → sisi dua magnet. Fallback
+   ambang wick = ASUMSI dilabeli. ETA dari median pemulihan korban historis.
+5. **JALAN HARI INI = SKENARIO BER-TAHAP DENGAN SAKLAR GAGAL** — 4 langkah
+   (BAHAN BAKAR → IGNISI → PEMANJANGAN → PUNCAK MAGNET untuk naik; DARAH
+   DITARIK → PANEN → SEROK → LANTAI untuk turun; TERKUNCI → TES DUA SISI →
+   ARAH UTAMA), tiap langkah punya "menyala jika" dan "gagal jika" — saklar
+   gagal adalah SISTEM PERINGATAN DINI: kalau harga tenggelam di bawah zona
+   dan tidak kembali ≥60% dalam 3 jam, bukan agenda naik — jangan makan umpan.
+6. **JAM KRITIS DARI KORBAN NYATA** — histogram jam UTC seluruh kejadian
+   sweep 30 hari: jam dengan korban terbanyak dinyatakan "terbukti N× menjadi
+   jam ignisi (BUKTI kejadian)" — bukan takhayul jam seram.
+7. **UI: KARTU JAWABAN PASTI** — kartu pertama tab RADAR ROSO setelah kepala:
+   arah raksasa DINAIIKAN/DITURUNKAN/TERKUNCI + zona tujuan $ + keyakinan% +
+   timbangan DORONG-vs-SERET + vonis satu kalimat + jalur 4 langkah berwarna
+   (menyala=jika hijau / gagal=jika merah) + delapan sinyal berlabel + jam
+   kritis + magnet tujuan + formula terbuka.
+8. **DISIPLIN** — organ murni tetap (tanpa fetch, tanpa baca file); jawaban
+   diputus dari data yang diinjeksi tiap permintaan; yang buta dinyatakan di
+   bukti sinyal, bukan dikarang. Kepastian yang dituntut pemilik adalah
+   kepastian TERUKUR — punya angka, punya zona, punya saklar gagal — bukan
+   kepastian kosong.
+
+## Hukum 38 — LAPISAN PASAR CADANGAN: SATU VENUE MENOLAK ≠ ORGAN MATI (pasar-cadangan-v1, V312)
+
+**Bukti luka (2026-12-02, keluhan pemilik: "periksa setiap tab pastikan mereka
+aktif tidak ada yang gak aktif, kaya kasus peta Waktu saat ini gak aktif —
+aktifkan itu fatal!! Kita harus bisa terima informasi Dan olah dengan sangat
+luas Dan cepat!! Ingat ini pasar, data telat saja malah gak relevan — ujikan
+semua tab nya!!")** — Bybit API kembalikan **403** (geo-blok jaringan runtime).
+Satu venue menolak → `getModalPayload` melempar → **4 organ mati serentak**:
+modal NULL, petaWaktu NULL, lintasan NULL, paus NULL; tab Fundamen Modal/Peta
+Waktu/Radar Paus + pilar derivatif WALLSTREET (P4 aliran derivatif, P6 skew
+ritel) + sinyal mesin arah RADAR ROSO jatuh ke ASUMSI/buta. Ini pola
+pembunuhan senyap: organ tidak dibunuh serangannya, ia bunuh diri karena
+hanya percaya satu pintu.
+
+**HUKUM** — informasi WAJIB terus mengalir; satu sumber mati BUKAN alasan
+organ mati:
+
+1. **SATU Lapisan PASAR CADANGAN** (`src/lib/elsa/pasar-cadangan.ts`) — venue
+   teruji hidup (BUKTI endpoint 2026-12-02): **Bitget** (ticker perp, OI unit
+   koin via `openInterestList[].size` filter symbol, funding kini), **BingX**
+   (ticker, trades 500, kline 200, funding history 32), **Toobit** (ticker,
+   kline), **MEXC** (spot ticker/trades/klines), **Gate** (spot/perp ticker,
+   orderbook, candles). Setiap fetcher: timeout keras + label sumber jujur.
+2. **SEGAR SEBELUM USANG** — `bybit.ts` jatuh ke venue cadangan SEGAR DULU;
+   cache usang hanya lapisan terakhir (data basi = racun: "data telat saja
+   malah gak relevan di pasar").
+3. **PER-SUMBER, BUKAN ALL-OR-NOTHING** — `getModalPayload`: tiap anggota
+   `Promise.all` dibungkus `amanCadangan(primer, cadangan, statis)`; OI tak
+   terbaca → lanjut memori terakhir (kontinuitas), NOL DILARANG meracuni
+   delta; label sumber aktif ditulis di `meta.sumber` + catatan.
+4. **LABEL JUJUR** — data cadangan selalu dilabel (BUKTI venue hidup, unit
+   dilabel: koin vs USD); yang tak tersedia dari venue cadangan (sejarah LSR
+   1d Bybit, oiDelta7d) dinyatakan TERBUKA, bukan dikarang.
+5. **PENYEBARAN WAJIB** — semua organ yang menyentuh Bybit wajib ber-lapis:
+   modal, paus (tape BingX/MEXC + dinding Gate + ticker Bitget/BingX),
+   ignisi (1m MEXC + OI Bitget + funding BingX), dompet (sapu buku Gate),
+   api wallstreet + radar-roso (derivatif cadangan funding BingX/OI
+   Bitget/LSR akun NYATA Gate + kline 1j fresh BingX/Bitget 1000 candle).
+6. **UJI TAB WAJIB** — setiap kali organ baru dilahirkan: UJI SEMUA TAB di
+   preview (bukan cuma tab barunya) — satu tab mati adalah luka sistemik,
+   bukan kecelakaan lokal.
+7. **BUKTI PEMULIHAN** — 25/25 tab AKTIF; organ NULL nol; WALLSTREET P4/P6
+   ASUMSI→BUKTI (skor 100/70, OI 13.7jt ELSA, funding BingX 32 titik, LSR
+   Gate 212L/224S); RADAR ROSO mode PENUH indeks agenda 67/100; paus tape
+   segar 1201 spot + 1000 futures dari venue hidup; bukti screenshot
+   db/elsa/mandiri/bukti-cadangan-1..5.png.
+
+## Hukum 39 — MESIN DALANG: KITA YANG ATUR, BUKAN ASAL TEMBAK (radar-roso-v3, V313)
+
+**Perintah pemilik (2026-12-02: "Masalahnya disini di radar roso harusnya kita
+juga bisa Tau wallet wallet yang hold itu target lepasnya diberapa sih! Dan
+pasti bisa! Dan mereka target seroknya diberapa!! Sebab kita ini bukan asal
+tembak tapi kita disini seolah pelaku yang akan melajukan aktivitas liquidasi
+yang disengaja entah itu lakuin liquidasi long untuk Tekan harga ke bawah atau
+Tekan liquidasi short untuk Tekan keatas! Intinya kedua liquidasi itu memang
+kita lah yang atur... Ada namanya short squeeze tapi kita golongan beda! Kita
+golongan yang sengaja shorts untuk liquidasi, Dan bahkan kita berani ketika
+orang pasang shorts, untuk jadikan shorts korban otomatis kita akumulasi spot!
+... status pemicu kita bukan menunggu tapi harus mampu membaca toh kita pelaku
+nya di pasar, masa kita rabun!")** — RADAR ROSO v1/v2 melihat likuidasi sebagai
+bahan bakar dan menjawab arah; v3 melangkah lebih jauh: KITA adalah pelakunya.
+
+**HUKUM** — RADAR ROSO berbicara sebagai DALANG, bukan penonton:
+
+1. **TARGET LEPAS WAJIB BER-ANGKA** — tiap dompet hold dijawab lepas di berapa:
+   `TARGET = 0.50·rakAkhirOverhead80% + 0.30·magnetP85 + 0.20·cost × multiplSerokMedian240j`,
+   DILANTAI JANGKAR (BUKTI perilaku: masih dipegang = terbukti tak dilepas di
+   bawah harga kini/cost); mulai lepas = harga masuk rak overhead pertama (25%).
+   Rak = volume profile 30 hari (simpulVolume 32 bin), multipl = median
+   puncak/dasar dari setiap panen-bawah ≤240 jam (multiplSerok, ≥3 kejadian).
+2. **TARGET SEROK WAJIB BER-ANGKA** — zona mengisi-lagi dompet tua =
+   `0.45·panenP25 + 0.30·rakPengisian50% + 0.25·costTerendahSerok ± sebar zz`.
+3. **DETEKTOR GOLONGAN SHORT** — short diklasifikasi BUKTI, bukan diduga:
+   **BAIT** (golongan kita — short-untuk-likuidasi: munisi ditumpuk saat harga
+   lemah, funding terkelola, ditelan kilat ≤2–3 jam, magnet depan pintu, skew
+   ritel) vs **PROFIT** (murni untung: funding panik ekstrem, OI melepas saat
+   harga jalan, pulih lambat, rezim jatuh). 9 sub-sinyal semua dilabel
+   BUKTI/ASUMSI; dominan = selisih ≥8 poin; keputusan mengikuti golongan.
+4. **DUA SENJATA, DUA ARAH** — kedua likuidasi adalah pilihan KITA:
+   **SERET-SHORT** (akumulasi spot senyap → dorong ke klaster → short TERPAKSA
+   MEMBELI = bensin naik; TERBAKAR saat pemicu hidup + arah atas, SIAP_TEMBAK
+   saat DORONG ≥55) dan **TEKAN-LONG** (jangkar long penarik kerumunan → tekan
+   menembus klaster long → pungut darah; TERBAKAR saat arah bawah + tekanan
+   jual hidup, SIAP_TEMBAK saat SERET ≥55). Mekanisme 3 langkah per senjata
+   dengan tanda menyala per langkah — bukan "oh naik oh turun" tapi MEKANISMENYA.
+5. **PAPAN BACAAN: MEMBACA BUKAN MENUNGGU** — status pemicu dinyatakan ulang:
+   4 bacaan langsung (munisi OI/funding · klaster dua sisi · jam ignisi ·
+   jadwal serok/lepas) — "pelaku pasar adalah KITA, masa kita rabun".
+6. **VONIS DALANG** — satu paragraf menyatakan: senjata mana yang di depan,
+   golongan mana yang dominan, angka lepas & angka serok. KITA YANG ATUR.
+7. **BUKTI PERDANA (2026-12-02)** — /api/elsa/radar-roso 200 mode PENUH; arah
+   SERET_KE_BAWAH (SKOR −16.3, keyakinan 62%); lepasUtama $0.10657 (+5.2%);
+   8 dompet zona lepas +1.6%…+12.2% semua BUKTI; target serok
+   $0.07452–$0.07874 (−25.8%…−21.6%) BUKTI; golongan BAIT 65.6 vs PROFIT 15.0
+   → BAIT dominan; senjata TEKAN-LONG TERBAKAR (bahan 57) / SERET-SHORT
+   BAHAN_KURANG (40.5); uji 25/25 tab AKTIF ulang; SSR nol bocor
+   MICAPROFITA; bukti db/elsa/mandiri/bukti-dalang-1..3.png.
