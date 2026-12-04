@@ -1,74 +1,59 @@
 {
- "at": "2026-12-01T13:40:00.870Z",
- "nCandle": 10092,
+ "at": "2026-12-04T20:15:12.811Z",
+ "nCandle": 10171,
  "jamAwal": "2025-10-07",
- "jamAkhir": "2026-12-01T12:00:00",
- "nKejadian": 263,
- "medianGainPct": 7.78,
- "p90GainPct": 21.16,
+ "jamAkhir": "2026-12-04T19:00:00",
+ "nKejadian": 266,
+ "medianGainPct": 7.84,
+ "p90GainPct": 21.8,
  "maxGainPct": 295.34,
- "medianUmurJam": 25,
+ "medianUmurJam": 24.5,
  "p90UmurJam": 48,
  "lanjutan": [
   {
    "umurJam": 4,
-   "nAnalog": 227,
-   "pctLanjut": 85.5,
-   "medianAkhirPct": 8.04
+   "nAnalog": 230,
+   "pctLanjut": 85.7,
+   "medianAkhirPct": 8.06
   },
   {
    "umurJam": 8,
-   "nAnalog": 211,
-   "pctLanjut": 81.5,
-   "medianAkhirPct": 8.08
+   "nAnalog": 213,
+   "pctLanjut": 81.7,
+   "medianAkhirPct": 8.1
   },
   {
    "umurJam": 12,
-   "nAnalog": 189,
-   "pctLanjut": 78.3,
-   "medianAkhirPct": 8.08
+   "nAnalog": 191,
+   "pctLanjut": 78.5,
+   "medianAkhirPct": 8.1
   },
   {
    "umurJam": 18,
-   "nAnalog": 156,
-   "pctLanjut": 78.8,
-   "medianAkhirPct": 8.11
+   "nAnalog": 158,
+   "pctLanjut": 79.1,
+   "medianAkhirPct": 8.13
   },
   {
    "umurJam": 24,
-   "nAnalog": 134,
-   "pctLanjut": 82.1,
-   "medianAkhirPct": 8.28
+   "nAnalog": 135,
+   "pctLanjut": 82.2,
+   "medianAkhirPct": 8.41
   },
   {
    "umurJam": 36,
-   "nAnalog": 90,
-   "pctLanjut": 83.3,
-   "medianAkhirPct": 8.51
+   "nAnalog": 91,
+   "pctLanjut": 83.5,
+   "medianAkhirPct": 8.53
   },
   {
    "umurJam": 48,
-   "nAnalog": 35,
+   "nAnalog": 36,
    "pctLanjut": 0,
-   "medianAkhirPct": 8.04
+   "medianAkhirPct": 8.08
   }
  ],
  "kejadianTerakhir": [
-  {
-   "t0": 1795028400000,
-   "gainPct": 6.82,
-   "jam": 17
-  },
-  {
-   "t0": 1795237200000,
-   "gainPct": 6.35,
-   "jam": 2
-  },
-  {
-   "t0": 1795273200000,
-   "gainPct": 9.14,
-   "jam": 48
-  },
   {
    "t0": 1795449600000,
    "gainPct": 35.18,
@@ -103,6 +88,21 @@
    "t0": 1796065200000,
    "gainPct": 6.24,
    "jam": 12
+  },
+  {
+   "t0": 1796115600000,
+   "gainPct": 7.75,
+   "jam": 6
+  },
+  {
+   "t0": 1796140800000,
+   "gainPct": 17.26,
+   "jam": 48
+  },
+  {
+   "t0": 1796317200000,
+   "gainPct": 24.19,
+   "jam": 22
   }
  ]
 }
