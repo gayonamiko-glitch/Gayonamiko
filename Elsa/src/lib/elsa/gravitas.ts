@@ -577,6 +577,7 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
   try {
     lama = fs.readFileSync(F_UKURAN, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as BarisUkurInternal);
   } catch { /* ledger belum ada — mulai dari kosong */ }
+  const pitaPctLedger = lama.find((b) => b.pagarPct != null)?.pagarPct ?? null; // pita terkunci dari entri pertama
   const semua = new Map<string, BarisUkurInternal>();
   for (const b of lama) semua.set(b.id, b);
   const aksi: string[] = [];
@@ -599,6 +600,12 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
     const cBerjalan = candle.filter((k) => k.t >= tMulai - HARI_MS);
     let selesai = false;
     let tutupLawan = 0;
+    // F1 DEVIASI-ARAH ber-anchored ke HARGA LAHIR (bukan band target —
+    // harga memang mulai di luar band target; yang membantah klaim adalah
+    // harga menjauh dari titik lahir melewati pagar ±pagarPct)
+    const pagar = ((b.pagarPct ?? 15) / 100);
+    const pagarAtas = b.hargaEmit ? b.hargaEmit * (1 + pagar) : null;
+    const pagarBawah = b.hargaEmit ? b.hargaEmit * (1 - pagar) : null;
     for (const k of cBerjalan) {
       const hariTgl = ISO(k.t);
       if (b.arah === 'TURUN') {
@@ -613,10 +620,10 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
           b.catatan = `RE-ANCHOR: dasar baru $${k.l.toFixed(5)} (menembus band ${b.overshootPct.toFixed(1)}% lebih dalam) — tangga dihitung ulang dari dasar aktual; toleransi penetrasi LL terukur dipakai.`;
           aksi.push(`TEMBUS(F2-OVERSHOOT): ${b.id} — dasar baru $${k.l.toFixed(5)}, tangga dari dasar baru`); selesai = true; break;
         }
-        if (k.c > b.bandAtas) tutupLawan++; else tutupLawan = 0;
+        if (pagarAtas !== null && k.c > pagarAtas) tutupLawan++; else tutupLawan = 0;
         if (tutupLawan >= 2) {
           b.status = 'GAGAL-ARAH'; b.atAdili = new Date().toISOString(); b.resHarga = k.c;
-          b.catatan = `DEVIASI-ARAH: dua tutup > batas atas band ($${b.bandAtas.toFixed(5)}) — arah turun dibantah aksi pada ${hariTgl}.`;
+          b.catatan = `DEVIASI-ARAH: dua tutup > pagar atas lahir $${pagarAtas.toFixed(5)} (harga lahir $${b.hargaEmit?.toFixed(5)} +${(b.pagarPct ?? 15)}%) — klaim turun dibantah aksi pada ${hariTgl}.`;
           aksi.push(`GAGAL-ARAH(F1): ${b.id}`); selesai = true; break;
         }
       } else {
@@ -631,10 +638,10 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
           b.catatan = `HOMERUN: target terlampaui ${b.overshootPct}% — pasal lanjut diadili dari level berikutnya.`;
           aksi.push(`TEMBUS(F2-HOMERUN): ${b.id}`); selesai = true; break;
         }
-        if (k.c < b.bandBawah) tutupLawan++; else tutupLawan = 0;
+        if (pagarBawah !== null && k.c < pagarBawah) tutupLawan++; else tutupLawan = 0;
         if (tutupLawan >= 2) {
           b.status = 'GAGAL-ARAH'; b.atAdili = new Date().toISOString(); b.resHarga = k.c;
-          b.catatan = `DEVIASI-ARAH: dua tutup < batas bawah band ($${b.bandBawah.toFixed(5)}) — arah naik dibantah aksi pada ${hariTgl}.`;
+          b.catatan = `DEVIASI-ARAH: dua tutup < pagar bawah lahir $${pagarBawah.toFixed(5)} (harga lahir $${b.hargaEmit?.toFixed(5)} −${(b.pagarPct ?? 15)}%) — klaim naik dibantah aksi pada ${hariTgl}.`;
           aksi.push(`GAGAL-ARAH(F1): ${b.id}`); selesai = true; break;
         }
       }

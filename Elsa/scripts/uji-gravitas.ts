@@ -7,12 +7,12 @@ process.env.GRT_F_UKUR = F_UJI;
 const HARI = 86_400_000;
 const kini = Date.now();
 
-// 4 kasus sintetis deterministik terhadap candle nyata:
+// 4 kasus sintetis deterministik terhadap candle nyata (F1 ber-anchored hargaEmit):
 const kasus = [
-  { id: 'UJI|TEPAT', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.5, bandBawah: 0.001, bandAtas: 0.999, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' },   // low hari itu di dalam band lebar → TEPAT
-  { id: 'UJI|TEMBUS-OVERSHOOT', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.9, bandBawah: 0.5, bandAtas: 0.95, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' }, // low ~0.08 < 0.5 → TEMBUS + overshoot besar
-  { id: 'UJI|GAGAL-ARAH', at: new Date(kini - 3 * HARI).toISOString(), arah: 'NAIK', harga: 0.2, bandBawah: 0.15, bandAtas: 0.25, tglTengah: new Date(kini - 1 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' },         // dua tutup berturut < 0.15 → GAGAL-ARAH (F1)
-  { id: 'UJI|KEWALUARSA', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.0015, bandBawah: 0.001, bandAtas: 0.002, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini - 1 * HARI).toISOString().slice(0, 10), status: 'BELUM' }, // jendela lewat tanpa mungkin tersentuh → KEWALUARSA (F3/F4)
+  { id: 'UJI|TEPAT', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.5, hargaEmit: 0.082, pagarPct: 15, bandBawah: 0.001, bandAtas: 0.999, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' },   // low hari itu di dalam band lebar → TEPAT
+  { id: 'UJI|TEMBUS-OVERSHOOT', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.9, hargaEmit: 0.082, pagarPct: 15, bandBawah: 0.5, bandAtas: 0.95, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' }, // low ~0.08 < 0.5 → TEMBUS + overshoot besar
+  { id: 'UJI|GAGAL-ARAH', at: new Date(kini - 3 * HARI).toISOString(), arah: 'NAIK', harga: 0.2, hargaEmit: 0.1117, pagarPct: 15, bandBawah: 0.15, bandAtas: 0.25, tglTengah: new Date(kini - 1 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini + 5 * HARI).toISOString().slice(0, 10), status: 'BELUM' },         // tutup 12-02 0.09199 & 12-03 0.08844 < pagar bawah lahir 0.09495 → GAGAL-ARAH (F1)
+  { id: 'UJI|KEWALUARSA', at: new Date(kini - 3 * HARI).toISOString(), arah: 'TURUN', harga: 0.011, hargaEmit: 0.1, pagarPct: 15, bandBawah: 0.01, bandAtas: 0.012, tglTengah: new Date(kini - 2 * HARI).toISOString().slice(0, 10), tglAwal: null, tglAkhir: new Date(kini - 4 * HARI).toISOString().slice(0, 10), status: 'BELUM' }, // jendela lewat >buffer, tak tersentuh, tutup tak lewat pagar 0.115 → KEWALUARSA (F3/F4)
 ];
 fs.writeFileSync(F_UJI, kasus.map((k) => JSON.stringify(k)).join('\n') + '\n');
 
