@@ -34,7 +34,7 @@
 //   G7 dilarang menghitung ganda — satu fakta satu sumber, sisanya rujukan.
 // ============================================================
 import fs from 'node:fs';
-import { zigzag, statistikLeg, type Candle, type Pivot } from './aspek-pasar';
+import { zigzag, type Candle, type Pivot } from './aspek-pasar';
 import type { LMCFData } from './lmcf';
 
 // ---------------- konstanta & path ----------------
@@ -59,6 +59,7 @@ const BULAN_S = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 
 const HARI_S = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 const tglID = (ms: number) => { const d = new Date(ms); return `${d.getUTCDate()} ${BULAN_S[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const r2 = (v: number) => Math.round(v * 100) / 100;
+const r5 = (v: number) => Math.round(v * 100000) / 100000;
 const HARI_MS = 86_400_000;
 type Angka = number | null;
 
@@ -131,7 +132,7 @@ export type BarisUkur = {
   id: string; at: string; jenis: string; arah: string; harga: number;
   bandBawah: number; bandAtas: number; peluangPct: Angka;
   tglTengah: string | null; tglAwal: string | null; tglAkhir: string | null;
-  status: BarisUkur['status'] extends infer S ? S : string;
+  status: 'BELUM' | 'TEPAT' | 'TEMBUS' | 'GAGAL-ARAH' | 'KEWALUARSA';
   atAdili: string | null; resHarga: Angka; overshootPct: Angka; errWaktuHari: Angka; catatan: string | null;
 };
 export type SuaraMedan = { nama: string; arah: string; keyakinan: Angka; kehidupan: string; dasar: string };
@@ -259,7 +260,7 @@ function pasarMassa(c: CandleQv[], hargaKini: Angka) {
     arah === 'NARIK-ATAS' ? `Harga $${hargaKini?.toFixed(5)} berada ${r2(Math.abs(gpct))}% DI BAWAH pusat massanya $${cm?.toFixed(5)} — tarikan gravitasi ke ATAS (massa di atas menarik harga naik ke arahnya).` :
     arah === 'NARIK-BAWAH' ? `Harga $${hargaKini?.toFixed(5)} berada ${r2(Math.abs(gpct))}% DI ATAS pusat massanya $${cm?.toFixed(5)} — tarikan gravitasi ke BAWAH (harga berat sebelah, cenderung jatuh ke massa).` :
     `Harga berada dekat pusat massa $${cm?.toFixed(5)} (${r2(gpct)}%) — orbit tengah, gravitasi netral; arah ditentukan pemicu orbit, bukan massa.`;
-  return { cm30: cm === null ? null : r2(cm), gpct: gpct === null ? null : r2(gpct), arahTarikan: arah, sumber: `Σ(v·c)/Σ(v) ${W_MASSA} hari terakhir`, bukti, teks };
+  return { cm30: cm === null ? null : r5(cm), gpct: gpct === null ? null : r2(gpct), arahTarikan: arah, sumber: `Σ(v·c)/Σ(v) ${W_MASSA} hari terakhir`, bukti, teks };
 }
 
 // (2) ORBIT 20-HARI — band envelope; ambang lolos diukur dari histori breakout
@@ -291,7 +292,7 @@ function orbitKini(c: CandleQv[], hargaKini: Angka) {
     nBreakout < 5 ? `Orbit $${bawah?.toFixed(5)}–$${atas?.toFixed(5)}; histori breakout ${nBreakout} kejadian — BUKTI KURANG untuk ambang lolos terukur; pemicu memakai median volume 20-hari saja.` :
     `Orbit $${bawah?.toFixed(5)}–$${atas?.toFixed(5)} (posisi ${posisi?.toFixed(1)}%). Histori breakout ${nBreakout} kasus: ${fakePct}% jebakan (gagal ≤3 hari). Yang lolos benar bawa volume rasio ${vrR?.toFixed(2)}× vs jebakan ${vrF?.toFixed(2)}× → ambang lolos terukur ≈ ${ambang?.toFixed(2)}× volume orbit.`;
   return {
-    atas: r2(atas), bawah: r2(bawah), posisiPct: posisi === null ? null : r2(posisi), status,
+    atas: r5(atas), bawah: r5(bawah), posisiPct: posisi === null ? null : r2(posisi), status,
     volRatioKini: vrKini === null ? null : r2(vrKini), nBreakout, fakePct,
     volRatioReal: vrR === null ? null : r2(vrR), volRatioFake: vrF === null ? null : r2(vrF),
     ambangLolos: ambang === null ? null : r2(ambang), teks,
@@ -322,9 +323,10 @@ function horizonLantai(pivots: Pivot[], c: CandleQv[], hargaKini: Angka) {
     }
     const sentuhan = kk.ps.length;
     const terakhir = kk.ps.length ? ISO(Math.max(...kk.ps.map((x) => x.t))) : '—';
-    const kebalPct = sentuhan ? r2((kebal / sentuhan) * 100) : null;
-    const teks = `Lantai $${harga.toFixed(5)} — ${sentuhan} sentuhan, ${kebalPct ?? '—'}% ditahan (5 hari tak ditutup di bawahnya)${harga < (hargaKini ?? Infinity) ? ' — di bawah harga kini' : ' — di atas harga kini (resisten lantai)'}`;
-    return { harga: r2(harga), sentuhan, kebalPct, terakhir, teks };
+    // kebal HANYA bila sentuhan ≥ 2 — n=1 tidak bisa mengklaim kebal (G1)
+    const kebalPct = sentuhan >= 2 ? r2((kebal / sentuhan) * 100) : null;
+    const teks = `Lantai $${harga.toFixed(5)} — ${sentuhan} sentuhan, ${kebalPct === null ? 'kebal TIDAK TERUKUR (n=1)' : kebalPct + '% ditahan'} (5 hari tak ditutup di bawahnya)${harga < (hargaKini ?? Infinity) ? ' — di bawah harga kini' : ' — di atas harga kini (resisten lantai)'}`;
+    return { harga: r5(harga), sentuhan, kebalPct, terakhir, teks };
   }).sort((a, b) => b.harga - a.harga);
   return rows;
 }
@@ -349,8 +351,8 @@ function elastisitasPantulan(pivots: Pivot[]) {
   const llShare = lantais.length > 1 ? (pens.length / (lantais.length - 1)) * 100 : null;
   const medEV = med(Es);
   return {
-    medE: medEV, p25E: pctile(Es, 0.25), p75E: pctile(Es, 0.75), n: Es.length,
-    medPenPct: med(pens), llSharePct: llShare === null ? null : r2(llShare),
+    medE: medEV === null ? null : r2(medEV), p25E: pctile(Es, 0.25) === null ? null : r2(pctile(Es, 0.25)!), p75E: pctile(Es, 0.75) === null ? null : r2(pctile(Es, 0.75)!), n: Es.length,
+    medPenPct: med(pens) === null ? null : r2(med(pens)!), llSharePct: llShare === null ? null : r2(llShare),
     teks: Es.length < 3 ? `Hanya ${Es.length} leg lengkap destruksi→pantulan — BUKTI KURANG; elastisitas NULL jujur.` :
       `E = amp/kedalaman per leg: median ${medEV?.toFixed(2)}× (p25 ${pctile(Es, 0.25)?.toFixed(2)}× / p75 ${pctile(Es, 0.75)?.toFixed(2)}×, n=${Es.length}). Penetrasi lantai-lama: ${pens.length} dari ${lantais.length - 1} leg menembus lantai sebelumnya (LL) — median kedalaman ${pens.length ? r2(med(pens) ?? 0) : '—'}% → toleransi overshoot F2 memakai angka ini.`,
   };
@@ -457,8 +459,12 @@ function bangunPasal(
   }
 
   // ---------- B. pasal dari LMCF waktu (distribusi teruji walk-forward) ----------
+  // HANYA kejadian harga (breakout/breakdown/hilal/lantai/puncak/destruksi) —
+  // kalender non-harga (UNLOCK dsb.) tidak boleh dipasangkan target harga sembarangan
   if (lmcf?.waktu?.length) {
-    const top = [...lmcf.waktu].filter((w) => w.prob !== null).sort((a, b) => (b.prob ?? 0) - (a.prob ?? 0)).slice(0, 2);
+    const top = [...lmcf.waktu]
+      .filter((w) => w.prob !== null && /BREAKOUT|BREAKDOWN|HILAL|LANTAI|PUNCAK|DESTRUKSI|CAPITULATION|CHoCH|BOS/i.test(w.kejadian))
+      .sort((a, b) => (b.prob ?? 0) - (a.prob ?? 0)).slice(0, 2);
     for (const w of top) {
       const turun = /BREAKDOWN|TURUN|DESTRUKSI/i.test(w.kejadian);
       const tgt = turun ? lmcf?.harga?.targetTurun?.[0] : lmcf?.harga?.targetNaik?.[0];
@@ -526,7 +532,7 @@ function bangunPasal(
       pasal.push({
         id: `GRT|REBOUND|${lantai.harga.toFixed(5)}|${tgt.toFixed(5)}`,
         jenis,
-        pernyataan: `PASCA-LANTAI: bila harga DITURUNKAN ke lantai kebal $${lantai.harga.toFixed(5)} (${lantai.kebalPct ?? '—'}% kebal, ${lantai.sentuhan} sentuhan), elastisitas historis E=${medan.elastisitas.medE?.toFixed(2)}× kedalaman ${kedalaman.toFixed(1)}% → pantulan DINAIKKAN ke $${tgt.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}).`,
+        pernyataan: `PASCA-LANTAI: bila harga DITURUNKAN ke lantai $${lantai.harga.toFixed(5)} (${lantai.kebalPct === null ? `kebal belum terukur, ${lantai.sentuhan} sentuhan` : `kebal ${lantai.kebalPct}%, ${lantai.sentuhan} sentuhan`}), elastisitas historis E=${medan.elastisitas.medE?.toFixed(2)}× kedalaman ${kedalaman.toFixed(1)}% → pantulan DINAIKKAN ke $${tgt.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}).`,
         harga: tgt, band,
         peluangPct: null, n: medan.elastisitas.n,
         tglTengah: null, tglAwal: null, tglAkhir: null,
@@ -694,10 +700,13 @@ function medanTersatu(
       dasar: `jenis ${biss.payload.lemparan.jenis ?? '—'} — lemparan pra-kejadian dua arah`,
     });
   }
-  const roso = bacaJson<{ at: string; payload: { arah?: string; vonis?: string } }>(F_ROSO);
+  const roso = bacaJson<{ at: string; payload: { arah?: { arah?: string; keyakinan?: number } | string; vonis?: string } }>(F_ROSO);
   if (roso?.payload?.arah) {
+    const aObj = roso.payload.arah;
+    const aStr = typeof aObj === 'string' ? aObj : (aObj.arah ?? 'NETRAL');
+    const aKep = typeof aObj === 'string' ? null : (num(aObj.keyakinan) ?? null);
     suara.push({
-      nama: 'RADAR ROSO · agenda aksi', arah: roso.payload.arah, keyakinan: null,
+      nama: 'RADAR ROSO · agenda aksi', arah: aStr === 'SEIMBANG' ? 'NETRAL' : aStr, keyakinan: aKep,
       kehidupan: levelKehidupan(roso.at).kehidupan,
       dasar: (roso.payload.vonis ?? '—').slice(0, 180),
     });
@@ -838,6 +847,5 @@ export async function hitungGravitas(): Promise<GravitasData> {
     at: data.at, simbol: 'ELSAUSDT',
     teks: `GRAVITAS: ${data.pasal.length} pasal berlaku · ledger ${hasilLedger.skor.total} (tepat ${hasilLedger.skor.tepat} · tembus ${hasilLedger.skor.tembus} · gagal-arah ${hasilLedger.skor.meleset} · kewaluarsa ${hasilLedger.skor.kewaluarsa} · belum ${hasilLedger.skor.belum}) · medan: G ${medan.massa.gpct ?? '—'}%, orbit ${medan.orbit.status}, E ${medan.elastisitas.medE ?? '—'}×`,
   }));
-  kejujuran.push(...data.kejujuran.slice(0, 0));
   return data;
 }
