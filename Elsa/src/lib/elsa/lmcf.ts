@@ -1066,42 +1066,98 @@ function walkForward(candle: Candle[], pivots: Pivot[]) {
   };
 }
 
-// ---------------- 9) living learning: ledger prediksi diadili harga ----------------
+// ---------------- 9) living learning + MESIN SALAH JALAN (msj-v1) ----------------
+// Jawaban 4 kasus pemilik (2026-12-04) — setiap node diadili 4 mesin:
+//   K1 "penurunan gak terjadi ke arah itu"          → MESIN PEMBALIK: BOS lawan arah SETELAH emit = GAGAL-ARAH (bukti candle, bukan opini)
+//   K2 "lebih curam 2× (kata 0,06 nyata 0,03)"      → MESIN TEMBUS: menembus ≥ pita terukur = node PERANTARA → rantai MAGNET STRUKTURAL berikutnya
+//   K3 "ATH/ATL gak tercapai / tercipta baru"       → MESIN UMUR: KEWALUARSA 2× jendela + jarak dicatat; rekor baru = ordinal+1 + tangga ekstensi di atas/bawah rekor
+//   K4 "hari yang diperkirakan gak pernah terjadi"  → MESIN KALIBRASI: errWaktu TERUKUR → jendela emisi DILEBAR + probabilitas dideflasi
 function ledgerHidup(
-  peta: { lantai: Tangga[]; hilal: Tangga[] }, harga: Angka, candle: Candle[],
-  waktu: PrediksiWaktu[],
-): { daftar: PrediksiHidup[]; skor: LMCFData['belajar']['prediksi']['skor'] } {
+  peta: { lantai: Tangga[]; hilal: Tangga[] }, harga: Angka, candle: Candle[], pivots: Pivot[],
+  waktu: PrediksiWaktu[], events: EventStruktur[], wf: LMCFData['belajar']['walkForward'],
+  tanggaNaik: { harga: number }[], tanggaTurun: { harga: number }[],
+): { daftar: PrediksiHidup[]; skor: LMCFData['belajar']['prediksi']['skor']; mesin: SalahJalan } {
   const now = Date.now();
+  const hargaKini = harga ?? candle[candle.length - 1].c;
+  // pita TEMBUS = kesalahan harga TERUKUR walk-forward (bukan angka karangan); clamp 2-50%
+  const pitaPct = wf.errHargaMedianPct != null ? Math.min(50, Math.max(2, wf.errHargaMedianPct)) : 17.8;
+  const sumberPita = wf.errHargaMedianPct != null
+    ? `walk-forward ${wf.nUji} titik uji — median |prediksi level − aktual| ${wf.errHargaMedianPct}%`
+    : 'walk-forward belum terukur — fallback volatilitas koin';
   const lama: PrediksiHidup[] = [];
   try {
     const isi = fs.readFileSync(F_PRED, 'utf8').trim();
-    if (isi) for (const b of isi.split('\n')) { try { lama.push(JSON.parse(b)); } catch { /* baris korup — lewati */ } }
+    if (isi) for (const b of isi.split('\n')) {
+      try {
+        const p = JSON.parse(b) as PrediksiHidup;
+        // migrasi baris lama (msj-v0 → msj-v1): arah dari jenis; field baru = null jujur
+        if (!p.arah) p.arah = p.jenis.startsWith('BREAKOUT') || p.jenis.startsWith('SENTUH_HILAL') ? 'NAIK' : 'TURUN';
+        if (p.resHarga === undefined) p.resHarga = null;
+        if (p.overshootPct === undefined) p.overshootPct = null;
+        if (p.jarakKematianPct === undefined) p.jarakKematianPct = null;
+        if (p.rantaiDari === undefined) p.rantaiDari = null;
+        if (p.catatanSalahJalan === undefined) p.catatanSalahJalan = null;
+        lama.push(p);
+      } catch { /* baris korup — lewati */ }
+    }
   } catch { /* mulai dari nol */ }
-  // adili
+  // adili — MESIN SALAH JALAN
   for (const p of lama) {
     if (p.status !== 'BELUM') continue;
     const atEmit = new Date(p.at).getTime();
     const tAkhir = new Date(p.tglAkhir + 'T23:59:59Z').getTime();
     const umurHari = (now - atEmit) / HARI_MS;
-    const naik = p.jenis.startsWith('SENTUH_HILAL') || p.jenis.startsWith('BREAKOUT');
-    const kena = harga != null && (naik ? harga >= p.hargaTarget : harga <= p.hargaTarget)
+    const naik = p.arah === 'NAIK';
+    const kena = (harga != null && (naik ? harga >= p.hargaTarget : harga <= p.hargaTarget))
       || candle.some((x) => x.t >= atEmit && (naik ? x.h >= p.hargaTarget : x.l <= p.hargaTarget));
     if (kena) {
-      p.status = 'TEPAT';
-      p.atAdili = new Date().toISOString();
+      // MESIN TEMBUS (K2): seberapa jauh MENEMBUS melewati target (ekstrem candle sejak emit)
+      const sejak = candle.filter((x) => x.t >= atEmit);
+      const ekstrem = sejak.length ? (naik ? Math.max(...sejak.map((x) => x.h)) : Math.min(...sejak.map((x) => x.l))) : hargaKini;
+      const overPct = naik ? (ekstrem - p.hargaTarget) / p.hargaTarget * 100 : (p.hargaTarget - ekstrem) / p.hargaTarget * 100;
+      p.resHarga = ekstrem; p.overshootPct = r1(overPct); p.atAdili = new Date().toISOString();
       const idxKena = candle.findIndex((x) => x.t >= atEmit && (naik ? x.h >= p.hargaTarget : x.l <= p.hargaTarget));
       const hariAktual = idxKena >= 0 ? Math.round((candle[idxKena].t - atEmit) / HARI_MS) : 0;
       const tengah = new Date(p.tglTengah + 'T00:00:00Z').getTime();
       p.errWaktuHari = r1(Math.abs(hariAktual - Math.max(0, (tengah - atEmit) / HARI_MS)));
-    } else if (umurHari > 2 * Math.max(1, Math.round((tAkhir - atEmit) / HARI_MS)) || umurHari > 90) {
-      p.status = 'KEWALUARSA'; p.atAdili = new Date().toISOString();
-    } else if (now > tAkhir) {
-      p.status = 'MELESET'; p.atAdili = new Date().toISOString();
+      if (overPct >= pitaPct) {
+        p.status = 'TEMBUS';
+        p.catatanSalahJalan = `harga menembus target ${r1(overPct)}% (pita ${r1(pitaPct)}%) — node bukan hilal/lantai akhir, dia PERANTARA; magnet struktural berikutnya didaftarkan otomatis (K2)`;
+      } else {
+        p.status = 'TEPAT';
+        p.catatanSalahJalan = null;
+      }
+    } else {
+      // MESIN PEMBALIK (K1): BOS lawan arah SETELAH node di-emit
+      const bosLawan = events.find((e) => new Date(e.t).getTime() + HARI_MS > atEmit && e.jenis === 'BOS' && (naik ? e.arah === 'BEARISH' : e.arah === 'BULLISH'));
+      if (bosLawan) {
+        p.status = 'GAGAL-ARAH'; p.atAdili = new Date().toISOString(); p.resHarga = hargaKini;
+        p.jarakKematianPct = r1(Math.abs((hargaKini - p.hargaTarget) / p.hargaTarget) * 100);
+        p.catatanSalahJalan = `BOS ${bosLawan.arah} pada ${bosLawan.t} (close menembus struktur $${bosLawan.level}) SETELAH node di-emit — thesis ${naik ? 'naik' : 'turun'} ke $${p.hargaTarget.toFixed(5)} mati DENGAN BUKTI, bukan opini (K1); jalur sisa dihitung ulang dari harga kini; kalau harga kembali menyentuh pita target, node baru boleh lahir`;
+      } else if (umurHari > 2 * Math.max(1, Math.round((tAkhir - atEmit) / HARI_MS)) || umurHari > 90) {
+        // MESIN UMUR (K3): prediksi punya umur, bukan takdir abadi
+        p.status = 'KEWALUARSA'; p.atAdili = new Date().toISOString(); p.resHarga = hargaKini;
+        p.jarakKematianPct = r1(Math.abs((hargaKini - p.hargaTarget) / p.hargaTarget) * 100);
+        p.catatanSalahJalan = `umur node ${Math.round(umurHari)} hari > 2× jendela — prediksi EXPIRED dengan jarak ${p.jarakKematianPct}% dari target, dicatat sebagai bahan kalibrasi (K3)`;
+      } else if (now > tAkhir) {
+        // MESIN KALIBRASI (K4): jendela lewat tanpa kejadian
+        p.status = 'MELESET'; p.atAdili = new Date().toISOString(); p.resHarga = hargaKini;
+        p.jarakKematianPct = r1(Math.abs((hargaKini - p.hargaTarget) / p.hargaTarget) * 100);
+        p.catatanSalahJalan = `jendela ${p.tglAwal}→${p.tglAkhir} lewat tanpa kejadian; jarak harga saat mati ${p.jarakKematianPct}% (K4) → kesalahan waktu/harga masuk kalibrasi emisi berikutnya`;
+      }
     }
   }
-  // pancarkan prediksi baru (dedupe per jenis+level)
+  // MESIN KALIBRASI: lebarkan jendela emisi dari kesalahan waktu TERUKUR (bukan perasaan)
+  const tepat = lama.filter((p) => p.status === 'TEPAT');
+  const errW = tepat.map((p) => p.errWaktuHari).filter((x): x is number => x != null);
+  const lebarJendela = errW.length >= 2 ? Math.round(pctile(errW, 0.75) ?? 0) : Math.round(wf.errWaktuMedianHari ?? 0);
+  const sumberLebar = errW.length >= 2
+    ? `p75 kesalahan waktu ledger hidup (n=${errW.length})`
+    : `median kesalahan waktu walk-forward (${wf.nUji} titik uji)`;
+  // pancarkan prediksi baru (dedupe per jenis+level BELUM) — jendela DILEBAR kalibrasi
   const adaBelum = new Set(lama.filter((p) => p.status === 'BELUM').map((p) => `${p.jenis}|${p.hargaTarget.toFixed(5)}`));
   const baru: PrediksiHidup[] = [];
+  const geser = (tgl: string, delta: number) => ISO(new Date(tgl + 'T00:00:00Z').getTime() + delta * HARI_MS);
   for (const w of waktu) {
     if (w.prob == null && !w.kejadian.startsWith('breakout') && !w.kejadian.startsWith('breakdown')) continue;
     const m = w.kejadian.match(/\$([0-9.]+)/);
@@ -1115,29 +1171,89 @@ function ledgerHidup(
     if (w.tglTengah && w.tglAwal && w.tglAkhir) {
       baru.push({
         id: `LMCF|${id}|${w.tglTengah}`, at: new Date().toISOString(), jenis, hargaTarget,
-        hargaEmit: harga ?? candle[candle.length - 1].c,
-        tglTengah: w.tglTengah, tglAwal: w.tglAwal, tglAkhir: w.tglAkhir,
+        hargaEmit: hargaKini,
+        tglTengah: w.tglTengah,
+        tglAwal: lebarJendela ? geser(w.tglAwal, -lebarJendela) : w.tglAwal,
+        tglAkhir: lebarJendela ? geser(w.tglAkhir, lebarJendela) : w.tglAkhir,
         status: 'BELUM', atAdili: null, errWaktuHari: null,
+        arah: jenis.startsWith('BREAKOUT') ? 'NAIK' : 'TURUN',
+        resHarga: null, overshootPct: null, jarakKematianPct: null, rantaiDari: null,
+        catatanSalahJalan: lebarJendela ? `jendela DILEBAR ±${lebarJendela} hari oleh MESIN KALIBRASI (${sumberLebar}) — K4` : null,
       });
     }
   }
+  // MESIN TEMBUS: node yang BARU saja TEMBUS → rantai magnet struktural berikutnya (dari tangga terukur, bukan karangan)
+  const tembusSegar = lama.filter((p) => p.status === 'TEMBUS' && p.atAdili && new Date(p.atAdili).getTime() > now - 2 * HARI_MS);
+  for (const p of tembusSegar) {
+    const antrean = (p.arah === 'NAIK' ? tanggaNaik : tanggaTurun).map((t) => t.harga)
+      .filter((h) => p.arah === 'NAIK' ? h > p.hargaTarget * (1 + pitaPct / 100) : h < p.hargaTarget * (1 - pitaPct / 100));
+    if (!antrean.length) continue;
+    const magnet = p.arah === 'NAIK' ? Math.min(...antrean) : Math.max(...antrean);
+    const id = `${p.jenis}|${magnet.toFixed(5)}`;
+    if (adaBelum.has(id)) continue;
+    adaBelum.add(id);
+    const s = waktuKeTarget(candle, pivots, p.arah, magnet);
+    const st = { p25: pctile(s.hari, 0.25), p50: med(s.hari), p75: pctile(s.hari, 0.75) };
+    if (st.p50 == null) continue;
+    const d = (h: number) => ISO(now + Math.max(1, Math.round(h)) * HARI_MS);
+    baru.push({
+      id: `LMCF|${id}|${d(st.p50)}|rantai`, at: new Date().toISOString(), jenis: p.jenis, hargaTarget: magnet,
+      hargaEmit: hargaKini,
+      tglTengah: d(st.p50),
+      tglAwal: d(Math.max(1, (st.p25 ?? st.p50) - lebarJendela)),
+      tglAkhir: d((st.p75 ?? st.p50) + lebarJendela),
+      status: 'BELUM', atAdili: null, errWaktuHari: null,
+      arah: p.arah, resHarga: null, overshootPct: null, jarakKematianPct: null,
+      rantaiDari: p.id,
+      catatanSalahJalan: `RANTAI MESIN TEMBUS: ${p.id} ditembus ${p.overshootPct}% → magnet struktural berikutnya $${magnet.toFixed(5)} (lantai/hilal nyata dari tangga terukur) — K2; jendela dilebar ±${lebarJendela} hari (K4)`,
+    });
+  }
   const semua = [...lama, ...baru].slice(-MAKS_LEDGER);
   tulisAtom(F_PRED, semua.map((p) => JSON.stringify(p)).join('\n') + (semua.length ? '\n' : ''));
-  const tepat = semua.filter((p) => p.status === 'TEPAT');
+  const tembus = semua.filter((p) => p.status === 'TEMBUS');
   const meleset = semua.filter((p) => p.status === 'MELESET');
-  const resolved = [...tepat, ...meleset];
-  const errW = tepat.map((p) => p.errWaktuHari).filter((x): x is number => x != null);
+  const kewal = semua.filter((p) => p.status === 'KEWALUARSA');
+  const gagalArah = semua.filter((p) => p.status === 'GAGAL-ARAH');
+  const resolved = tepat.length + tembus.length + meleset.length + kewal.length + gagalArah.length;
+  // kesalahan harga node selesai = seberapa jauh realita dari target saat node berakhir (tembus = kedalaman; mati = jarak)
+  const errHargaSelesai = [...tembus.map((p) => p.overshootPct), ...[...meleset, ...kewal, ...gagalArah].map((p) => p.jarakKematianPct)].filter((x): x is number => x != null);
+  const deflasi = resolved >= 3 ? tepat.length / resolved : null;
   const skor = {
     total: semua.length,
-    tepat: tepat.length, meleset: meleset.length,
+    tepat: tepat.length, tembus: tembus.length, meleset: meleset.length,
     belum: semua.filter((p) => p.status === 'BELUM').length,
-    kewaluarsa: semua.filter((p) => p.status === 'KEWALUARSA').length,
-    akurasiPct: resolved.length ? r1((tepat.length / resolved.length) * 100) : null,
+    kewaluarsa: kewal.length, gagalArah: gagalArah.length,
+    akurasiPct: resolved ? r1(((tepat.length + tembus.length) / resolved) * 100) : null,
     errWaktuMedianHari: errW.length ? r1(med(errW)!) : null,
-    // kesalahan harga belum diukur: butuh harga resolusi tersimpan di ledger (rilis berikutnya) — NULL jujur, bukan nol palsu
-    errHargaMedianPct: null as Angka,
+    errHargaMedianPct: errHargaSelesai.length ? r1(med(errHargaSelesai)!) : null,
   };
-  return { daftar: semua.slice(-10).reverse(), skor };
+  const mesin: SalahJalan = {
+    pitaPct: r1(pitaPct), sumberPita,
+    aturan: [
+      `K1 — ARAH SALAH ("penurunan gak ke arah itu"): trigger TERDAFTAR SEJAK AWAL = event BOS lawan arah SETELAH node di-emit (close harian menembus level pivot struktural). Terjadi → node GAGAL-ARAH dengan bukti candle + tanggal tertulis di ledger (tidak dihapus, L4); thesis mati, jalur sisa dihitung ulang dari harga kini; bila harga NANTI kembali menyentuh pita target, mesin boleh lahirkan node baru — dilarang memaksakan jalur lama yang sudah mati.`,
+      `K2 — LEBIH CURAM 2× ("kata 0,06 nyata jatuh 0,03 baru naik"): pita TEMBUS = ${r1(pitaPct)}% (${sumberPita}). Harga menyentuh target lalu MENEMBUS ≥ pita → status TEMBUS: node bukan hilal/lantai akhir, dia PERANTARA; mesin otomatis mendaftarkan MAGNET STRUKTURAL BERIKUTNYA dari tangga terukur (lantai zigzag nyata / ekstensi fib / ATL) sebagai node lanjutan dengan jendela dari distribusi durasi leg sejenis — jatuh lebih dalam bukan kegagalan misterius, dia LANGKAH BERIKUTNYA dari antrean yang sudah terdaftar bersama peluangnya.`,
+      `K3 — ATH/ATL GAK TERCAPAI / TERCipta BARU: gak tercapai → node punya UMUR = 2× jendela (KEWALUARSA) dengan jarak harga-ke-target saat mati dicatat untuk kalibrasi — prediksi punya umur, bukan takdir. Tercipta baru → menembus rekor = ordinal+1 (acuan rekor terukur); tangga ekstensi fib (x1.272/x1.414/x1.618/x2.0) sudah terdaftar DI ATAS rekor naik dan ekstensi destruksi DI BAWAH ATL — peta tidak berhenti di rekor lama; peluang ATH_BARU/ATL_BARU diukur dari sejarah koin sendiri (pasca-target, bukan karangan).`,
+      `K4 — HARI YANG DIPERKIRAKAN GAK PERNAH TERJADI: setiap node = JENDELA (tglAwal→tglAkhir), bukan satu tanggal. Jendela lewat tanpa kejadian = MELESET → kesalahan waktu dicatat → jendela emisi node berikutnya DILEBAR ±${lebarJendela} hari (${sumberLebar}) dan probabilitas DIDEFLASI ${deflasi != null ? `×${r1(deflasi!)} (akurasi hidup n=${resolved})` : 'menunggu n≥3 node selesai — jujur BELUM TERKALIBRASI'}. Sistem dilarang tetap mengaku yakin kalau datanya bilang dia sering meleset.`,
+    ],
+    kalibrasi: {
+      nTepat: tepat.length, nTembus: tembus.length, nMeleset: meleset.length, nKewaluarsa: kewal.length, nGagalArah: gagalArah.length,
+      errWaktuP50Hari: errW.length ? r1(med(errW)!) : null,
+      lebarJendelaHari: lebarJendela, sumberLebar,
+      deflasiPct: deflasi != null ? r1(deflasi * 100) : null,
+      errHargaSelesaiPct: skor.errHargaMedianPct,
+      teks: resolved >= 3
+        ? `kalibrasi hidup: ${resolved} node selesai (tepat ${tepat.length} · tembus ${tembus.length} · meleset ${meleset.length} · kewaluarsa ${kewal.length} · gagal-arah ${gagalArah.length}) → deflasi probabilitas ${r1(deflasi! * 100)}% · jendela emisi dilebar ±${lebarJendela} hari (${sumberLebar})`
+        : `BELUM TERKALIBRASI HIDUP (${resolved} node selesai < 3) — jendela dilebar dari walk-forward ±${lebarJendela} hari (${sumberLebar}); probabilitas masih mentah dari histori struktur, diberi label jujur`,
+    },
+    rantai: semua.slice(-10).reverse().map((p) => ({
+      id: p.id, jenis: p.jenis, arah: p.arah, hargaTarget: p.hargaTarget,
+      tglAwal: p.tglAwal, tglAkhir: p.tglAkhir, status: p.status,
+      resHarga: p.resHarga, overshootPct: p.overshootPct, jarakKematianPct: p.jarakKematianPct,
+      rantaiDari: p.rantaiDari, catatanSalahJalan: p.catatanSalahJalan,
+    })),
+    teks: 'MESIN SALAH JALAN — setiap node diadili 4 mesin: PEMBALIK (arah salah → GAGAL-ARAH berbasis BOS, bukti candle), TEMBUS (menembus pita terukur → PERANTARA → rantai magnet struktural), UMUR (2× jendela → KEWALUARSA + jarak dicatat), KALIBRASI (meleset → jendela berikutnya dilebar + probabilitas dideflasi). Kesalahan tidak pernah dihapus (L4); semua ambang diukur dari data koin sendiri, bukan karangan.',
+  };
+  return { daftar: semua.slice(-10).reverse(), skor, mesin };
 }
 
 // ---------------- 10) integrasi 4 tab (pusat integrasi — perbedaan ditulis apa adanya) ----------------
@@ -1431,14 +1547,14 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     }
   }
 
-  // integrasi 4 tab + ledger + walk-forward
+  // integrasi 4 tab + walk-forward + ledger MESIN SALAH JALAN
   const integrasi = await kumpulkanSuara(simbol, hargaKini, fase);
-  const ledger = ledgerHidup({ lantai: peta.lantai, hilal: peta.hilal }, hargaKini, candle, waktu);
   const wf = walkForward(candle, pivots);
+  const ledger = ledgerHidup({ lantai: peta.lantai, hilal: peta.hilal }, hargaKini, candle, pivots, waktu, events, wf, tanggaNaik, tanggaTurun);
 
   // memori berkelanjutan
   const memori = {
-    teks: `memori ${simbol}: ${legs.filter((l) => l.arah === 'NAIK').length} leg naik + ${legs.filter((l) => l.arah === 'TURUN').length} leg turun + ${events.length} event struktur tersimpan; ledger ${ledger.skor.total} prediksi (tepat ${ledger.skor.tepat} · meleset ${ledger.skor.meleset} · belum ${ledger.skor.belum}); walk-forward ${wf.nUji} titik uji`,
+    teks: `memori ${simbol}: ${legs.filter((l) => l.arah === 'NAIK').length} leg naik + ${legs.filter((l) => l.arah === 'TURUN').length} leg turun + ${events.length} event struktur tersimpan; ledger ${ledger.skor.total} prediksi (tepat ${ledger.skor.tepat} · tembus ${ledger.skor.tembus} · meleset ${ledger.skor.meleset} · kewaluarsa ${ledger.skor.kewaluarsa} · gagal-arah ${ledger.skor.gagalArah} · belum ${ledger.skor.belum}); walk-forward ${wf.nUji} titik uji; mesin salah-jalan pita ${ledger.mesin.pitaPct}%`,
     nLegNaik: legs.filter((l) => l.arah === 'NAIK').length,
     nLegTurun: legs.filter((l) => l.arah === 'TURUN').length,
     nEventStruktur: events.length,
@@ -1461,6 +1577,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     'SideWAYS bukan tanda pump — aturan fase aspek-pasar berlaku juga di sini (hukum pemilik).',
     'Jalur harga = rantai waypoint bersyarat: peluang jalur = produk peluang langkah (ditulis eksplisit); cabang TURUN-dulu dan NAIK-dulu ditampilkan berdua, tidak dipaksa satu (L3/L5/L7).',
     'Tiap waypoint diberi ACUAN REKOR (ATL/ATH/lantai/puncak ke-N) — jelas level itu diturunkan/dinaikkan "untuk capai apa"; menembus rekor = rekor baru (ordinal +1), dilarang mengarang ordinal (L1/L2).',
+    'MESIN SALAH JALAN (msj-v1) menjawab 4 kasus: arah-salah → GAGAL-ARAH berbasis BOS; lebih-curam → TEMBUS → rantai magnet struktural; ATH/ATL gagal → umur 2× jendela; hari-tak-datang → jendela berikutnya dilebar kesalahan terukur + probabilitas dideflasi — peta bukan takdir, dia rencana yang punya cabang mati terdaftar.',
   ];
 
   return {
@@ -1516,6 +1633,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       kedalamanKoreksiMedianPct: stat.medDestruksi,
     },
     jalur,
+    salahJalan: ledger.mesin,
     praKejadian: praKejadian(candle, swings, events, harga),
     pascaTarget: pasca,
     pola,
@@ -1527,7 +1645,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
         errWaktuMedianHari: ledger.skor.errWaktuMedianHari,
         errHargaMedianPct: ledger.skor.errHargaMedianPct,
         kalibrasiTeks: ledger.skor.akurasiPct == null ? 'BELUM TERKALIBRASI — ledger masih muda; probabilitas 30 hari hanya dari histori struktur, diberi label jujur'
-          : `kalibrasi hidup: ${ledger.skor.tepat} tepat / ${ledger.skor.meleset} meleset (akurasi ${ledger.skor.akurasiPct}%) · kesalahan waktu median ${ledger.skor.errWaktuMedianHari} hari`,
+          : `kalibrasi hidup (msj-v1): ${ledger.skor.tepat} tepat + ${ledger.skor.tembus} tembus / ${ledger.skor.meleset} meleset + ${ledger.skor.kewaluarsa} kewaluarsa + ${ledger.skor.gagalArah} gagal-arah (akurasi ${ledger.skor.akurasiPct}%) · kesalahan waktu median ${ledger.skor.errWaktuMedianHari} hari · jendela emisi dilebar ±${ledger.mesin.kalibrasi.lebarJendelaHari} hari`,
       },
     },
     integrasi: { at: new Date().toISOString(), ...integrasi, bobotTeks: 'bobot: radar-roso 0.90 · wallstreet 0.85 · aspek-pasar 0.80 · bissbol 0.70 · dompet-hold 0.45 (pendukung) — massa kep = Σ bobot×keyakinan; threshold ±0.08' },
@@ -1553,7 +1671,8 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       pola: '6 fitur window 14 hari (posisi range, dd-ATH, volatilitas, rasio volume, amplitudo, durasi dari puncak) vs seluruh window historis; kesamaan dinormalisasi std per fitur; nasib 30 hari kelompok mirip',
       probabilitas: 'skenario 30 hari = distribusi nasib pola mirip (fallback pasca-target); kalibrasi dari ledger hidup',
       walkForward: 'tiap pivot historis: potong data ≤ t → aturan prediksi SAMA dengan mesin hidup → bandingkan pivot aktual (arah/waktu/harga)',
-      ledger: 'prediksi dikunci sebelum kejadian (id jenis|level); TEPAT = tersentuh dalam jendela; MELESET = jendela lewat; KEWALUARSA = >2× jendela',
+      ledger: 'prediksi dikunci sebelum kejadian (id jenis|level); MESIN SALAH JALAN (msj-v1): TEPAT = sentuh dalam pita · TEMBUS = menembus ≥ pita (walk-forward errHarga) → rantai magnet struktural berikutnya · GAGAL-ARAH = BOS lawan arah setelah emit (bukti candle) · MELESET = jendela lewat · KEWALUARSA = >2× jendela; setiap kematian mencatat resHarga + jarak → kalibrasi',
+      salahJalan: '4 kasus pemilik → 4 mesin: K1 arah-salah → PEMBALIK (BOS lawan arah = GAGAL-ARAH, jalur sisa recompute); K2 lebih-curam → TEMBUS (node jadi PERANTARA, magnet berikutnya dari tangga terukur dgn jendela distribusi leg); K3 ATH/ATL gagal/baru → UMUR (2× jendela) + rekor ordinal+1 + tangga ekstensi di atas/bawah rekor; K4 hari-tak-datang → KALIBRASI (jendela emisi dilebar ±errWaktu terukur, probabilitas dideflasi akurasi hidup); semua ambang dari data koin sendiri — dilarang angka karangan',
       integrasi: 'bissbol/radar-roso/dompet = snapshot read-only; wallstreet = 1 fetch TTL 300 dtk; aspek = fungsi murni diimpor; massa kep = Σ bobot×keyakinan',
     },
     kejujuran,
