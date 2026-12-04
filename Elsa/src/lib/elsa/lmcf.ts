@@ -195,7 +195,7 @@ export type LMCFData = {
     walkForward: { nUji: number; akurasiArahPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka; catatan: string; at: string };
     memori: { teks: string; nLegNaik: number; nLegTurun: number; nEventStruktur: number };
   };
-  laporan: { what: string; when: string; howLong: string; whatNext: string; howCertain: string };
+  laporan: { what: string; when: string; howLong: string; whatNext: string; howCertain: string; jalur: string };
   formula: Record<string, string>;
   kejujuran: string[];
 };
