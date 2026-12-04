@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T07:39:54Z",
+ "at": "2026-12-04T07:41:51Z",
  "kode": 200,
  "pasar": {
   "harga": 0.0829,
@@ -13,7 +13,7 @@
   "takerImbMa3": 0.1624,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 59,
+  "kepastian": 61,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -39,7 +39,7 @@
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08290 (-8.36% 24j). Vonis SELL/TURUN kepastian 59. OI 824368 (+14.33% 24j), funding 0.0050%, loncih long 54% vs whale top-share 49% (delta +0.21%). Monte Carlo pTarget 74% vs pStop 77% → biji IMPAS.",
+  "bacaan": "Harga 0.08290 (-8.36% 24j). Vonis SELL/TURUN kepastian 61. OI 824368 (+14.33% 24j), funding 0.0050%, loncih long 54% vs whale top-share 49% (delta +0.21%). Monte Carlo pTarget 74% vs pStop 77% → biji IMPAS.",
   "kuasa": "Ekuitas hidup $481.52 (-51.8% dari bibit $1000). Posisi SHORT PnL $-5.56 ROE -1.14% — status SELARAS. Jarak ke TP: sisa 5.11% harga. Tonggak berikut: $1000 (perlu +107.7%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
