@@ -422,6 +422,232 @@ function kecepatanNaik(pivots: Pivot[]) {
 }
 
 // ============================================================
+// (7) MESIN BELANJA EMAS — menutup titik buta pemilik (laporan
+//     2026-12-04: "klaim naik ke sekian tapi lupa jalan & harga kebaikan;
+//     beli 0,089 → turun 0,079 → 0,05 → naik 0,13 = untung, tapi beli
+//     BUKAN di golden range; pasar lesu tidak bisa langsung naik").
+//     TIGA jawaban wajib di tiap klaim NAIK — semua terukur (G1):
+//     EM1 UJI TENAGA: koin harus berlari berapa %/hari untuk sampai
+//         target dalam jendela → dibanding kecepatan leg naik TERUKUR
+//         koin sendiri (median/p75). Melebihi p75 = jalur langsung
+//         mustahil secara statistik → jalur realistis: TURUN dulu ke
+//         zona emas, kumpulkan tenaga, lalu NAIK.
+//     EM2 ZONA EMAS: konfluensi ±2,5% level independen di bawah harga
+//         kini (EMA 20/50/100/200 · CM30 · lantai kebal · golden
+//         pocket fib leg naik terakhir · cost-basis holder on-chain ·
+//         rung dalam F2) — peluang tersentuh DIUKUR dari histori koin
+//         sendiri, bukan dikarang.
+//     EM3 TANGGA BELANJA + PERBANDINGAN MATERIAL: koin per $100 di
+//         harga kini vs di zona emas → nilai di hilal acuan → selisih
+//         = harga kesabaran; PLUS plan B bila harga tak pernah turun
+//         (ketakutan salah taksir dijawab dengan angka).
+// ============================================================
+
+function emaNilai(c: CandleQv[], period: number): Angka {
+  if (c.length < period) return null;
+  const k = 2 / (period + 1);
+  let e = c[0].c;
+  for (let i = 1; i < c.length; i++) e = c[i].c * k + e * (1 - k);
+  return e;
+}
+
+// peluang tersentuh level dalam N hari — DIUKUR dari histori koin sendiri:
+// dari setiap hari historis saat close > level×(1+offset), apakah low
+// hari-hari berikutnya menyentuh level. n≥10 baru sah (G1).
+function peluangTersentuh(c: CandleQv[], level: number, hari: number, offsetPct: number): { pct: number; n: number } | null {
+  let percobaan = 0, kena = 0;
+  for (let i = 0; i < c.length - hari - 1; i++) {
+    if (c[i].c <= level * (1 + offsetPct / 100)) continue;
+    percobaan++;
+    if (c.slice(i + 1, i + hari + 1).some((k) => k.l <= level)) kena++;
+  }
+  return percobaan >= 10 ? { pct: r2((kena / percobaan) * 100), n: percobaan } : null;
+}
+
+function costBasisHolder(): Angka {
+  const d = bacaJson<{ wallets?: { jenis?: string; avgBuy?: number | null }[] }>(F_DOMPET);
+  const arr = (d?.wallets ?? [])
+    .filter((w) => (w.jenis ?? '') === 'DOMPET' && typeof w.avgBuy === 'number' && (w.avgBuy as number) > 0)
+    .map((w) => w.avgBuy as number);
+  const m = med(arr);
+  return m === null ? null : r5(m);
+}
+
+function zonaEmas(
+  c: CandleQv[],
+  pivots: Pivot[],
+  medan: MedanData,
+  hargaKini: Angka,
+  costBasis: Angka,
+): { zona: BelanjaEmas['zona']; kandidat: BelanjaEmas['kandidat'] } {
+  type Bobot = { nama: string; harga: number; bobot: number; bukti: string; jenis: string };
+  const bobotBy: Bobot[] = [];
+  const kandidat: BelanjaEmas['kandidat'] = [];
+  if (hargaKini) {
+    const kini = hargaKini;
+    const emas: [string, number, number, string][] = [
+      ['EMA20', 20, 1.5, 'EMA 20 hari — rata-rata bergerak eksponensial jangka pendek'],
+      ['EMA50', 50, 2, 'EMA 50 hari'],
+      ['EMA100', 100, 2.5, 'EMA 100 hari'],
+      ['EMA200', 200, 3, 'EMA 200 hari — tulang punggung tren jangka panjang'],
+    ];
+    for (const [nama, p, bobot, dasar] of emas) {
+      const v = emaNilai(c, p);
+      if (v !== null && v < kini) bobotBy.push({ nama, harga: v, bobot, bukti: `${dasar} = $${v.toFixed(5)} (${r2(((v - kini) / kini) * 100)}% di bawah harga kini)`, jenis: 'EMA' });
+    }
+    if (medan.massa.cm30 !== null && medan.massa.cm30 < kini)
+      bobotBy.push({ nama: 'CM30', harga: medan.massa.cm30, bobot: 2.5, bukti: `pusat massa volume 30 hari $${medan.massa.cm30.toFixed(5)} — massa di bawah harga menarik harga turun ke arahnya (G terukur)`, jenis: 'GRAVITASI' });
+    for (const h of medan.horizon)
+      bobotBy.push({ nama: `LANTAI $${h.harga.toFixed(5)}`, harga: h.harga, bobot: 3 * (h.kebalPct === null ? 0.5 : h.kebalPct / 100), bukti: h.teks, jenis: 'STRUKTUR' });
+    // golden pocket fib — retrace leg naik TERAKHIR koin sendiri
+    for (let i = pivots.length - 2; i >= 0; i--) {
+      const a = pivots[i], b = pivots[i + 1];
+      if (a.tipe === 'LANTAI' && b.tipe === 'PUNCAK' && b.p > a.p) {
+        for (const [fr, bobot, nm] of [[0.5, 2, 'FIB 0.5'], [0.618, 2.5, 'FIB 0.618 (golden pocket)']] as [number, number, string][]) {
+          const v = b.p - (b.p - a.p) * fr;
+          if (v < kini) bobotBy.push({ nama: nm, harga: v, bobot, bukti: `retrace ${fr} leg naik $${a.p.toFixed(5)}→$${b.p.toFixed(5)} (${tglID(a.t)}→${tglID(b.t)}) = $${v.toFixed(5)}`, jenis: 'FIBONACCI' });
+        }
+        break;
+      }
+    }
+    if (costBasis !== null && costBasis < kini)
+      bobotBy.push({ nama: 'COST-BASIS HOLDER', harga: costBasis, bobot: 2, bukti: `median avg-buy dompet on-chain terpantau $${costBasis.toFixed(5)} — massa pemegang duduk di harga ini (jejak on-chain)`, jenis: 'ON-CHAIN' });
+    const lantaiUtama = medan.horizon[0]?.harga ?? null;
+    const tol = medan.elastisitas.medPenPct;
+    if (lantaiUtama && tol)
+      bobotBy.push({ nama: 'RUNG DALAM F2', harga: lantaiUtama * (1 - tol / 100), bobot: 1.5, bukti: `lantai utama $${lantaiUtama.toFixed(5)} − penetrasi LL median ${r2(tol)}% — skenario overshoot ala kasus pemilik 0,06→0,03`, jenis: 'OVERSHOOT' });
+  }
+  for (const b of bobotBy) kandidat.push({ nama: b.nama, harga: r5(b.harga), jenis: b.jenis, bukti: b.bukti });
+  // klaster konfluensi ±2,5% — skor = Σ bobot (kedekatan ke anchor mempengaruhi)
+  type Klast = { anchor: number; ms: Bobot[]; skor: number };
+  const klasters: Klast[] = [];
+  for (const b of [...bobotBy].sort((x, y) => y.harga - x.harga)) {
+    const k = klasters.find((kk) => Math.abs(b.harga / kk.anchor - 1) <= 0.025);
+    if (k) { k.ms.push(b); k.skor += b.bobot * (1 - 0.2 * (Math.abs(b.harga / k.anchor - 1) / 0.025)); }
+    else klasters.push({ anchor: b.harga, ms: [b], skor: b.bobot });
+  }
+  const terbaik = [...klasters].sort((a, b) => b.skor - a.skor)[0] ?? null;
+  let zona: BelanjaEmas['zona'] = null;
+  if (terbaik && terbaik.ms.length >= 1 && hargaKini) {
+    const ms = [...terbaik.ms].sort((a, b) => a.harga - b.harga);
+    const bawah0 = ms[0].harga, atas0 = ms[ms.length - 1].harga;
+    const tengah = ms.reduce((s, m) => s + m.harga * m.bobot, 0) / ms.reduce((s, m) => s + m.bobot, 0);
+    const pel = peluangTersentuh(c, tengah, 14, 2);
+    zona = {
+      bawah: r5(bawah0 * 0.995), tengah: r5(tengah), atas: r5(atas0 * 1.005),
+      skor: r2(terbaik.skor),
+      anggota: ms.map((m) => ({ nama: m.nama, harga: r5(m.harga), bobot: m.bobot, bukti: m.bukti })),
+      peluangSentuh14d: pel,
+      peluangTeks: pel
+        ? `DIUKUR dari histori koin sendiri: dari ${pel.n} hari berharga >2% di atas zona ini, zona tersentuh dalam ≤14 hari sebanyak ${pel.pct}% — angka terukur, bukan perasaan`
+        : `BUKTI KURANG — percobaan historis < 10: peluang sentuh NULL jujur (G1); zona tetap sah sebagai konfluensi, peluangnya belum terukur`,
+    };
+  }
+  return { zona, kandidat };
+}
+
+function ujiTenagaPasal(pasal: Pasal[], hargaKini: Angka, kecepatan: MedanData['kecepatan'], hariKiniMs: number): BelanjaEmas['ujiLesu'] {
+  const rows: BelanjaEmas['ujiLesu'] = [];
+  if (!hargaKini) return rows;
+  for (const p of pasal) {
+    if (p.jenis !== 'DINAIKKAN' || p.status === 'TEPAT' || p.status === 'TEMBUS') continue;
+    const akhir = p.tglAkhir ?? p.tglTengah;
+    if (!akhir) continue;
+    const hari = Math.max(1, Math.round((new Date(akhir + 'T23:59:59Z').getTime() - hariKiniMs) / HARI_MS));
+    const kebutuhan = (Math.pow(p.harga / hargaKini, 1 / hari) - 1) * 100;
+    const medV = kecepatan.medPctPerHari, p75V = kecepatan.p75;
+    const vonis: 'CUKUP' | 'KETAT' | 'LESU-JALUR-LANGSUNG-MUSTAHIL' =
+      medV !== null && kebutuhan <= medV ? 'CUKUP' :
+      p75V !== null && kebutuhan <= p75V ? 'KETAT' : 'LESU-JALUR-LANGSUNG-MUSTAHIL';
+    const teks = vonis === 'CUKUP'
+      ? `TENAGA CUKUP: menuju $${p.harga.toFixed(5)} dalam ${hari} hari (s.d. ${akhir}) butuh ${r2(kebutuhan)}%/hari — DI BAWAH kecepatan leg naik terukur koin sendiri (median ${medV?.toFixed(2)}%/hari, n=${kecepatan.n}); jalur langsung masuk akal secara fisika kecepatan koin.`
+      : vonis === 'KETAT'
+      ? `TENAGA KETAT: butuh ${r2(kebutuhan)}%/hari — di atas median ${medV?.toFixed(2)}% tapi masih dalam p75 ${p75V?.toFixed(2)}%/hari (hanya leg cepat yang sanggup). Jangan paksa beli sekarang — siapkan tangga belanja; jendela waktu dianggap lentur (F4).`
+      : `PASAR LESU UNTUK KLAIM INI: butuh ${r2(kebutuhan)}%/hari — DI ATAS p75 ${p75V?.toFixed(2)}%/hari kecepatan asli koin (n=${kecepatan.n}). Jalur langsung mustahil secara statistik koin sendiri → jalur realistis: DITURUNKAN dulu ke zona emas, tenaga terkumpul, lalu NAIK. Klaim tetap berdiri, jendela waktu lentur (F4) — dan tangga belanja di bawah adalah jalan emasnya.`;
+    rows.push({ id: p.id, target: p.harga, jenis: p.jenis, jarakPct: r2(((p.harga - hargaKini) / hargaKini) * 100), hariTersedia: hari, kebutuhanPctPerHari: r2(kebutuhan), medPctPerHari: medV === null ? null : r2(medV), p75PctPerHari: p75V === null ? null : r2(p75V), vonis, teks });
+  }
+  return rows;
+}
+
+function belanjaEmas(
+  c: CandleQv[],
+  pivots: Pivot[],
+  medan: MedanData,
+  pasal: Pasal[],
+  hargaKini: Angka,
+  lmcf: LMCFData | null,
+): BelanjaEmas {
+  const kosong: BelanjaEmas = {
+    zona: null, kandidat: [], ujiLesu: [], hilalAcuan: null, tangga: [],
+    perbandingan: null, rencana: [], planB: 'BUKTI KURANG', teks: 'BUKTI KURANG',
+  };
+  if (!hargaKini) return kosong;
+  const cost = costBasisHolder();
+  const { zona, kandidat } = zonaEmas(c, pivots, medan, hargaKini, cost);
+  const ujiLesu = ujiTenagaPasal(pasal, hargaKini, medan.kecepatan, Date.now());
+  // hilal acuan = pasal DINAIKKAN tertinggi yang masih BELUM (fallback: LMCF target naik)
+  const naik = pasal.filter((p) => p.jenis === 'DINAIKKAN' && (p.status === 'BELUM' || p.status === 'KEWALUARSA'));
+  const hilalAcuan: BelanjaEmas['hilalAcuan'] = naik.length
+    ? { harga: Math.max(...naik.map((p) => p.harga)), dasar: [...naik].sort((a, b) => b.harga - a.harga)[0].asal }
+    : lmcf?.harga?.targetNaik?.length
+      ? { harga: lmcf.harga.targetNaik[0].harga, dasar: lmcf.harga.targetNaik[0].dasar }
+      : null;
+  // tangga belanja — semua peluang TERUKUR (G1)
+  const tangga: BelanjaEmas['tangga'] = [];
+  if (zona) {
+    const rungs: { nama: string; harga: number; pel: { pct: number; n: number } | null }[] = [
+      { nama: 'TEPI ATAS zona emas', harga: zona.atas, pel: peluangTersentuh(c, zona.atas, 14, 2) },
+      { nama: 'TENGAH zona emas', harga: zona.tengah, pel: zona.peluangSentuh14d },
+      { nama: 'TEPI BAWAH zona emas', harga: zona.bawah, pel: peluangTersentuh(c, zona.bawah, 14, 2) },
+    ];
+    const lantaiUtama = medan.horizon[0]?.harga ?? null;
+    const tol = medan.elastisitas.medPenPct;
+    if (lantaiUtama && tol) {
+      const dalam = lantaiUtama * (1 - tol / 100);
+      if (dalam < zona.bawah) rungs.push({ nama: `RUNG DALAM (overshoot F2 −${r2(tol)}%)`, harga: dalam, pel: medan.elastisitas.llSharePct !== null ? { pct: medan.elastisitas.llSharePct, n: 0 } : null });
+    }
+    for (const r of rungs) {
+      tangga.push({
+        nama: r.nama, harga: r5(r.harga),
+        peluangPct: r.pel ? r.pel.pct : null,
+        koinPer100: r2(100 / r.harga),
+        nilaiDiHilal: hilalAcuan ? r2((100 / r.harga) * hilalAcuan.harga) : null,
+        labaPct: hilalAcuan ? r2((hilalAcuan.harga / r.harga - 1) * 100) : null,
+      });
+    }
+  }
+  // perbandingan material: beli kini vs beli emas
+  let perbandingan: BelanjaEmas['perbandingan'] = null;
+  if (zona && hilalAcuan) {
+    const kini = hargaKini;
+    const koinKini = 100 / kini, koinEmas = 100 / zona.tengah;
+    const labaKini = (hilalAcuan.harga / kini - 1) * 100;
+    const labaEmas = (hilalAcuan.harga / zona.tengah - 1) * 100;
+    perbandingan = {
+      kini: { koinPer100: r2(koinKini), nilaiDiHilal: r2(koinKini * hilalAcuan.harga), labaPct: r2(labaKini) },
+      emas: { koinPer100: r2(koinEmas), nilaiDiHilal: r2(koinEmas * hilalAcuan.harga), labaPct: r2(labaEmas) },
+      selisihLabaPct: r2(labaEmas - labaKini),
+      teks: `Belanja $100 di harga kini $${kini.toFixed(5)} = ${r2(koinKini)} koin → di hilal $${hilalAcuan.harga.toFixed(5)} jadi $${r2(koinKini * hilalAcuan.harga)} (laba ${r2(labaKini)}%). Belanja $100 di tengah zona emas $${zona.tengah.toFixed(5)} = ${r2(koinEmas)} koin → jadi $${r2(koinEmas * hilalAcuan.harga)} (laba ${r2(labaEmas)}%). SELISIH ${r2(labaEmas - labaKini)} poin laba = harga kesabaran. Bentuk umum kasus pemilik (beli 0,089 → terjun 0,079 → 0,05 → naik 0,13): target yang SAMA, hasil material BERBEDA tergantung di mana belanja dilakukan — pasal klaim arah, zona emas menjawab DI MANA.`,
+    };
+  }
+  // rencana terjadwal (sadap kalender FAKTA — tekanan/kejadian di dalam jendela)
+  const rencana: BelanjaEmas['rencana'] = (lmcf?.waktu ?? [])
+    .filter((w) => /UNLOCK|VESTING|LISTING|DELISTING/i.test(w.kejadian) && (w.sumber ?? '').includes('kalender'))
+    .slice(0, 3)
+    .map((w) => ({ kejadian: w.kejadian, tgl: w.tglTengah ?? w.tglAwal ?? null, teks: w.bukti }));
+  // plan B — ketakutan salah taksir dijawab
+  const gagalSentuhPct = zona?.peluangSentuh14d ? r2(100 - zona.peluangSentuh14d.pct) : null;
+  const planB = zona
+    ? `PLAN B — ketakutan salah taksir dijawab: bila harga TAK PERNAH turun ke zona emas (peluang gagal-sentuh ${gagalSentuhPct ?? '—'}%), duduk adalah keputusan, bukan kekalahan; masuk sah HANYA bila orbit atas $${medan.orbit.atas?.toFixed(5) ?? '—'} ditembus dengan volume ≥ ${medan.orbit.ambangLolos?.toFixed(2) ?? '—'}× median (ambang lolos terukur; tanpa itu histori jebakan ${medan.orbit.fakePct ?? '—'}%). Biaya menunggu dinyatakan jujur: bila harga langsung naik ke hilal dari kini, laba ${hilalAcuan ? r2((hilalAcuan.harga / hargaKini - 1) * 100) : '—'}% — lebih tipis dari belanja emas, tapi tidak pernah membeli lebih mahal dari sinyal yang sahih.`
+    : 'PLAN B — zona emas belum terukur (konfluensi kurang): duduk + pantau; masuk hanya lewat sinyal sah orbit (volume ≥ ambang lolos terukur).';
+  const vonisLesu = ujiLesu.filter((u) => u.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL').length;
+  const teks = zona
+    ? `ZONA EMAS $${zona.bawah.toFixed(5)}–$${zona.atas.toFixed(5)} (tengah $${zona.tengah.toFixed(5)}) dari ${zona.anggota.length} level konfluensi (skor ${zona.skor})${hilalAcuan ? ` · hilal acuan $${hilalAcuan.harga.toFixed(5)} (${hilalAcuan.dasar})` : ''}${vonisLesu ? ` · ${vonisLesu} pasal NAIK diadili LESU — jalur langsung mustahil, jalan emasnya lewat zona ini` : ''}.`
+    : `Zona emas belum terbentuk — kandidat ${kandidat.length} level, konfluensi BUKTI KURANG; GRAVITAS menolak mengarang (G1).`;
+  return { zona, kandidat, ujiLesu, hilalAcuan, tangga, perbandingan, rencana, planB, teks };
+}
+
+// ============================================================
 // BANGUN PASAL — setiap pasal: angka + tanggal + band + derivasi + pemicu
 // ============================================================
 function bandDari(harga: number, pitaPct: Angka): [number, number] {
@@ -800,7 +1026,9 @@ export async function hitungGravitas(): Promise<GravitasData> {
       sumberCandle: 'TIDAK-ADA', nCandle: 0, rentangHari: { dari: '—', ke: '—' }, fase: 'TIDAK-DIKETAHUI',
       medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
       pasal: [], gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
-      medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT }, formula: {}, kejujuran,
+      medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT },
+      belanja: { zona: null, kandidat: [], ujiLesu: [], hilalAcuan: null, tangga: [], perbandingan: null, rencana: [], planB: 'BUKTI KURANG', teks: 'BUKTI KURANG' },
+      formula: {}, kejujuran,
     };
     return kosong;
   }
@@ -829,6 +1057,9 @@ export async function hitungGravitas(): Promise<GravitasData> {
   const pasalMentah = bangunPasal(lmcf, medan, hargaKini, hariKiniMs);
   const hasilLedger = adiliLedger(pasalMentah, c, hariKiniMs);
   const pasal = sinkronStatus(pasalMentah, hasilLedger.baris);
+
+  // BELANJA EMAS — uji tenaga + zona konfluensi + tangga material (G1: semua terukur)
+  const belanja = belanjaEmas(c, pivots, medan, pasal, hargaKini, lmcf);
 
   // F1-F4 hidup (uji dengan angka kini)
   const tol = elast.medPenPct ?? 10;
@@ -869,6 +1100,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       ledger: hasilLedger.baris.slice(0, 40), aksi: hasilLedger.aksi,
     },
     medanTersatu: medanTersatu(lmcf, hargaKini, medan),
+    belanja,
     formula: {
       'GRAVITAS-CM': `CM = Σ(v·c)/Σ(v) — ${W_MASSA} hari → $${medan.massa.cm30?.toFixed(5) ?? '—'}`,
       'GRAVITAS-G': `G = (CM − P)/P × 100% → ${medan.massa.gpct?.toFixed(2) ?? '—'}% (${medan.massa.arahTarikan})`,
@@ -878,6 +1110,9 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'GRAVITAS-F2-TOL': `toleransi overshoot = median penetrasi LL = ${medan.elastisitas.medPenPct?.toFixed(1) ?? '—'}% (share LL ${medan.elastisitas.llSharePct ?? '—'}%)`,
       'GRAVITAS-IRAMA': 'arus harian = median qv per hari-minggu (n≈45 per hari) → PERKIRAAN irama, bukan janji',
       'GRAVITAS-BAND': 'band pasal = harga ± pita kesalahan mesin (LMCF salahJalan.pitaPct terukur, fallback 15%)',
+      'GRAVITAS-EMAS-TENAGA': `kebutuhan = (target/kini)^(1/hari)−1 %/hari → dibanding kecepatan leg naik terukur median ${medan.kecepatan.medPctPerHari?.toFixed(2) ?? '—'}% / p75 ${medan.kecepatan.p75?.toFixed(2) ?? '—'}% (n=${medan.kecepatan.n}) — di atas p75 = jalur langsung mustahil secara statistik koin sendiri`,
+      'GRAVITAS-EMAS-ZONA': 'zona emas = klaster konfluensi ±2,5% level independen di bawah harga kini (EMA 20/50/100/200 bobot 1.5/2/2.5/3 · CM30 2.5 · lantai kebal 3×kebal · FIB 0.618 2.5 · FIB 0.5 2 · cost-basis holder 2 · rung F2 1.5); peluang sentuh ≤14 hari diukur dari histori koin sendiri (n≥10)',
+      'GRAVITAS-EMAS-MATERIAL': 'koin per $100 = 100/harga · nilai di hilal = koin × hilal acuan · harga kesabaran = laba(emas) − laba(kini) — semua dari angka terukur, plan B bila tak pernah turun = sinyal sah orbit (volume ≥ ambang lolos)',
     },
     kejujuran: [
       'Semua pasal memakai candle harian nyata (sumber & rentang dicantumkan) — nol angka karangan (G1).',
@@ -886,6 +1121,8 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'Ledger TIDAK PERNAH dihapus — MELESET/KEWALUARSA tampil utuh di akurasi terbukti (G4).',
       'Akurasi hanya diumumkan bila n diadili ≥ 5; sebelum itu tampil BUKTI KURANG (G1).',
       'Sumber yang berbeda pendapat ditampilkan berbeda — tidak dipaksa sepaham (G6).',
+      'Pasal NAIK wajib lolos uji tenaga: bila butuh melebihi p75 kecepatan koin sendiri → diadili LESU, jalur emasnya lewat zona belanja — klaim tanpa jalan adalah titik buta yang ditolak.',
+      'Zona emas & peluang sentuh = konfluensi + pengukuran histori koin ini sendiri; bukan janji, bukan tanggal karangan (G1/G2).',
       lmcfSrc.sumber,
     ],
   };
