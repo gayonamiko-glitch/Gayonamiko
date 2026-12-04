@@ -1,8 +1,8 @@
 {
- "at": "2026-12-04T00:49:50.230Z",
- "atTerakhir": "2026-12-04T00:49:50.230Z",
- "detakKe": 27074,
- "aksiTeks": "runtime #35 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push TIDAK · kode 200 · heap 25%",
+ "at": "2026-12-04T00:51:24.686Z",
+ "atTerakhir": "2026-12-04T00:51:24.686Z",
+ "detakKe": 27079,
+ "aksiTeks": "runtime #40 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push YA-denyut10 · kode 200 · heap 24%",
  "sasaran": "Otak Kasus",
  "kategori": "ORGAN-BAHAYA",
  "detail": "IDLE 1113 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
@@ -12,7 +12,7 @@
  "kodeHttp": 200,
  "ujianHttp": 200,
  "umurPushJam": "0.1",
- "push": "TIDAK",
+ "push": "YA-denyut10",
  "sumber": "RUNTIME-V14",
  "ramKetat": false
 }
