@@ -12,11 +12,15 @@ import type { PahamData } from '@/lib/elsa/paham';
 import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
+import type { LMCFData, JalurData, PetaChart, Radar } from '@/lib/elsa/lmcf';
+import type { GravitasData } from '@/lib/elsa/gravitas'; // GRAVITAS (gravitas-v1) — tab lahir dari keputusan sendiri
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
+import type { RosoData } from '@/lib/elsa/radar-roso';
+import type { BissbolData } from '@/lib/elsa/bissbol'; // V316 bissbol-v3 SUMBER TAMBANG (hukum 43) — sinar pra-kejadian + pengawas dua sisi + diagnosa kepastian + skenario dua arah
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -197,8 +201,11 @@ const TABS = [
   { id: 'ignisi', label: 'Radar Anti-Kecolongan' },
   { id: 'peta', label: 'Peta Waktu' },
   { id: 'praduga', label: 'Peta Parabolik' },
+  { id: 'gravitas', label: 'GRAVITAS' },
   { id: 'dompethold', label: 'Dompet Hold Token' },
   { id: 'wallstreet', label: 'WALLSTREET' },
+  { id: 'radarroso', label: 'RADAR ROSO' },
+  { id: 'bissbol', label: 'BISSBOL ARENA' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1216,12 +1223,16 @@ function AplikasiUtama() {
 
               {/* ============ TAB: PETA PARABOLIK (praduga-v1, hukum 25) ============ */}
               {tab === 'praduga' && <TabPraduga fokus={data.praduga ?? null} teknisArah={data.vonis?.arah ?? null} teknisKepastian={data.vonis?.kepastian ?? null} />}
+              {tab === 'gravitas' && <TabGravitas />}
 
               {/* ============ TAB: DOMPET HOLD TOKEN (dompet-hold-v1, hukum 27) ============ */}
               {tab === 'dompethold' && <TabDompetHold />}
 
               {/* ============ TAB: WALLSTREET (wallstreet-v1+v2, hukum 30+31+32) ============ */}
               {tab === 'wallstreet' && <TabWallstreet />}
+
+              {/* ============ TAB: RADAR ROSO (radar-roso-v1, hukum 36) ============ */}
+              {tab === 'radarroso' && <TabRadarRoso />}
 
               {tab === 'arah' && v && p && (
                 <div className="space-y-4">
@@ -1341,6 +1352,9 @@ function AplikasiUtama() {
                   </Kartu>
                 </div>
               )}
+
+              {/* ============ TAB: BISSBOL ARENA (bissbol-v1, hukum 43) ============ */}
+              {tab === 'bissbol' && <TabBissbolArena />}
 
               {/* ============ TAB: FUNDAMEN MODAL ============ */}
               {tab === 'modal' && !modalData && (
@@ -6128,6 +6142,7 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
   const [data, setData] = useState<PradugaData | null>(fokus);
   const [memuat, setMemuat] = useState(false);
   const [gagal, setGagal] = useState<string | null>(null);
+  const [lmcf, setLmcf] = useState<LMCFData | null>(null);
 
   const muat = useCallback(async (s: string) => {
     const koin = s.toUpperCase().trim();
@@ -6153,6 +6168,23 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
     else if (sym !== (data?.simbol ?? '')) void muat(sym);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fokus, sym]);
+
+  // LMCF — infrastruktur siklus + pusat integrasi (lmcf-v1): poll 300 dtk seirama TTL route
+  const muatLmcf = useCallback(async (s: string) => {
+    try {
+      const res = await fetch(`/api/elsa/lmcf?symbol=${encodeURIComponent(s)}`);
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      setLmcf(j as LMCFData);
+    } catch {
+      setLmcf(null); // snapshot anti-mati di server; UI menampilkan kartu menunggu — bukan angka karangan
+    }
+  }, []);
+  useEffect(() => {
+    void muatLmcf(sym);
+    const t = setInterval(() => void muatLmcf(sym), 300_000);
+    return () => clearInterval(t);
+  }, [sym, muatLmcf]);
 
   const p = data;
   const badgeVonis = (kode: string) =>
@@ -6459,8 +6491,769 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
             </ul>
             <p className="mt-3 text-[11px] text-neutral-500">diperbarui {new Date(p.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 120 detik · luka + denyut tersimpan db/elsa/praduga.json (I4 — gudang).</p>
           </Kartu>
+
+          {/* ===== LMCF — LIVING MARKET CYCLE FORMULA + PUSAT INTEGRASI (lmcf-v1) ===== */}
+          <PanelLMCF sym={sym} data={lmcf} />
         </>
       )}
+    </div>
+  );
+}
+
+// ============================================================
+// KARTU JALUR HARGA (lmcf-v1 §6b) — peta parabolik BERURUTAN, jawaban
+// langsung pertanyaan pemilik: "harga akan DITURUNKAN ke sekian untuk
+// mencapai hilal tertentu; nanti naik ke sekian; di sekian apakah hilalnya
+// diturunkan atau dinaikkan". Tiap waypoint punya arah, harga, dasar,
+// peluang bersyarat + peluang jalur (produk), rentang hari & tanggal, bukti;
+// di waypoint akhir: distribusi "apa berikutnya" dengan harga sasaran.
+function KartuJalur({ j }: { j: JalurData }) {
+  const panah = (a: string) => (a === 'NAIK' ? '↑ NAIK' : '↓ TURUN');
+  const warna = (a: string) => (a === 'NAIK' ? 'text-emerald-300' : 'text-rose-300');
+  const kisih = (a: string | null, b: string | null) => (a && b ? `${a} → ${b}` : a ?? b ?? '');
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const tglPendek = (iso: string) => { const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  return (
+    <Kartu className="border-fuchsia-400/40 bg-fuchsia-500/[0.04]">
+      <JudulKecil warna="text-fuchsia-300">JALUR HARGA — peta parabolik berurutan dari SEKARANG: harga akan diturunkan/dinaikkan ke sekian UNTUK CAPAI rekor tertentu (ATL/ATH/lantai/puncak ke-N) → di titik itu hilal diturunkan atau dinaikkan → waypoint berikutnya (seluruh angka dari histori koin sendiri — hanya langkah yang BELUM terjadi)</JudulKecil>
+      <div className="mt-1 rounded-lg border border-fuchsia-400/40 bg-black/50 p-3 text-[12px] leading-relaxed text-fuchsia-50">
+        <span className="font-black text-fuchsia-300">KALIMAT LANGSUNG:</span> {j.teksUtama}
+      </div>
+      <div className="mt-2 rounded-lg border border-emerald-400/40 bg-emerald-500/[0.07] p-2.5">
+        <div className="text-[13px] font-black text-emerald-200">SEKARANG — {tglPendek(j.mulai.tgl)}: harga ${fmtHarga(j.mulai.harga)}{j.mulai.fase ? ` · fase ${j.mulai.fase}` : ''}</div>
+        <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{j.mulai.teks}</div>
+      </div>
+      <div className="mt-2 grid gap-2 lg:grid-cols-2">
+        {j.cabang.map((c) => (
+          <div key={c.id} className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <div className="text-[12px] font-black text-neutral-100">{c.label}</div>
+              {c.peluangPct != null && <Badge tone={c.peluangPct >= 50 ? 'hijau' : c.peluangPct >= 25 ? 'amber' : 'netral'}>peluang leg-1 {c.peluangPct}%</Badge>}
+            </div>
+            <div className="mt-2 space-y-2">
+              {c.titik.map((t) => (
+                <div key={t.langkah} className="rounded-md border border-white/10 bg-black/40 p-2.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className={`text-[13px] font-black ${warna(t.arah)}`}>{panah(t.arah)}</span>
+                    <span className="text-[10px] uppercase tracking-wider text-neutral-500">langkah {t.langkah}</span>
+                    <span className="font-mono text-[16px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluangLegPct != null && <Badge tone={t.peluangLegPct >= 50 ? 'hijau' : t.peluangLegPct >= 25 ? 'amber' : 'netral'}>leg {t.peluangLegPct}%</Badge>}
+                    {t.peluangJalurPct != null && t.langkah > 1 && <Badge tone="netral">jalur {t.peluangJalurPct}%</Badge>}
+                  </div>
+                  <div className="mt-1 text-[11px] leading-snug text-neutral-300">{t.dasar}</div>
+                  {t.acuan && <div className="mt-1 text-[11px] font-bold leading-snug text-amber-300">→ untuk capai: {t.acuan.teks}</div>}
+                  {(t.hariTengah != null || t.tglTengah) && (
+                    <div className="mt-1 text-[10px] text-amber-200/80">
+                      {t.hariTengah != null && `durasi ${t.hariAwal ?? '—'}–${t.hariAkhir ?? '—'} hari (median ${t.hariTengah})`}
+                      {t.tglTengah && ` · kisih tanggal ${kisih(t.tglAwal, t.tglAkhir)}`}
+                    </div>
+                  )}
+                  <div className="mt-1 text-[10px] leading-snug text-neutral-500">{t.bukti}</div>
+                </div>
+              ))}
+              {c.titik.length >= 2 && c.pascaTitikAkhir.length > 0 && (
+                <div className="rounded-md border border-amber-400/30 bg-amber-500/[0.06] p-2.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-300">di ${fmtHarga(c.titik[c.titik.length - 1].harga)} — apakah hilalnya diturunkan atau dinaikkan?</div>
+                  <div className="mt-1.5 space-y-1">
+                    {c.pascaTitikAkhir.map((p) => (
+                      <div key={p.nama} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className={p.arah === 'NAIK' ? 'text-emerald-300' : p.arah === 'TURUN' ? 'text-rose-300' : 'text-neutral-300'}>
+                          {p.arah === 'NAIK' ? '↑' : p.arah === 'TURUN' ? '↓' : '→'} {p.nama}{p.target != null ? ` → $${fmtHarga(p.target)}` : ''}{p.acuan ? ` — ${p.acuan}` : ''}
+                        </span>
+                        <span className="font-black text-neutral-100">{p.prob ?? '—'}%</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-1 text-[10px] text-neutral-500">distribusi pasca-target histori koin ini — first-hit 30 hari, bukan kepastian (L3/L5)</p>
+                </div>
+              )}
+            </div>
+            <p className="mt-2 text-[11px] leading-relaxed text-neutral-400 italic">{c.teks}</p>
+          </div>
+        ))}
+      </div>
+      {j.tangga?.length ? (
+        <div className="mt-2">
+          <div className="text-[10px] font-black uppercase tracking-wider text-neutral-400">tangga rekor sejarah — dari ATL ke ATH (level nyata dari candle + sumber gabungan); harga kini ditandai — turun = menuju rekor di bawahnya, naik = menuju rekor di atasnya</div>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {j.tangga.map((s, i) => (
+              <span key={i} className={`rounded px-1.5 py-0.5 text-[10px] font-mono ${s.kini ? 'border border-fuchsia-400/60 bg-fuchsia-500/20 font-black text-fuchsia-200' : 'border border-white/10 bg-black/40 text-neutral-300'}`}>
+                {s.label} ${fmtHarga(s.harga)}{s.tgl ? ` · ${tglPendek(s.tgl)}` : ''}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      <p className="mt-2 text-[10px] leading-snug text-neutral-500">{j.teksJujur} · harga mulai jalur ${fmtHarga(j.hargaMulai)}</p>
+    </Kartu>
+  );
+}
+
+// ============================================================
+// PETA PARABOLIK MAP (lmcf-v2) — peta VISUAL bendera tab Peta
+// Parabolik: histori (zigzag struktur + close harian + BOS/CHoCH
+// + S/R + ATH/ATL) → garis SEKARANG → PROYEKSI ber-tanggal:
+// 2 cabang waypoint berangka (tglTengah = titik, tglAwal→tglAkhir
+// = jendela keyakinan p25→p75), node bersenjata berpemicu, dan
+// kalender event FAKTA. Skala harga LOGARITMIK (standar kripto).
+// Area kanan garis SEKARANG digelapkan — BUKAN dongeng: yang di
+// sana adalah PROYEKSI yang belum terjadi (L1), seluruh angka
+// sasarannya dari histori koin sendiri (audit formula di UI).
+// ============================================================
+function PetaParabolikMap({ p }: { p: PetaChart }) {
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const tglP = (iso: string) => { const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()]}`; };
+  const ms = (iso: string) => new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso).getTime();
+  const W = 1060, H = 520;
+  const M = { l: 58, r: 140, t: 30, b: 44 };
+  const innerW = W - M.l - M.r, innerH = H - M.t - M.b;
+  if (p.closeTail.length < 2) return null;
+  const t0 = ms(p.horizon.dari), t1 = ms(p.horizon.ke);
+  const kiniMs = Math.min(Math.max(ms(p.kini.t), t0), t1);
+  const X = (t: number) => M.l + ((t - t0) / Math.max(1, t1 - t0)) * innerW;
+  const nilai: number[] = [
+    ...p.closeTail.map((c) => c.c), ...p.zigzag.map((z) => z.p), p.kini.harga,
+    ...(p.ath ? [p.ath.harga] : []), ...(p.atl ? [p.atl.harga] : []),
+    ...p.support.map((s) => s.harga), ...p.resistance.map((s) => s.harga),
+    ...p.cabang.flatMap((c) => c.titik.map((t) => t.harga)), ...p.nodes.map((n) => n.hargaTarget),
+  ].filter((v) => Number.isFinite(v) && v > 0);
+  const pMin = Math.min(...nilai) * 0.9, pMax = Math.max(...nilai) * 1.04;
+  const l0 = Math.log10(pMin), l1 = Math.log10(pMax);
+  const Y = (v: number) => M.t + (1 - (Math.log10(Math.max(v, 1e-6)) - l0) / Math.max(1e-6, l1 - l0)) * innerH;
+  const warnaCabang = (id: string) => (id === 'TURUN-DULU' ? '#fb7185' : '#34d399');
+  // grid harga log (tick "cantik" per dekade)
+  const tickVals: number[] = [];
+  for (const d of [0.001, 0.01, 0.1, 1]) for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 8, 10]) { const v = d * m; if (v >= pMin && v <= pMax) tickVals.push(v); }
+  // tick bulan (maks ~14 label)
+  const bulanTicks: { x: number; label: string }[] = [];
+  {
+    let d = new Date(Date.UTC(new Date(t0).getUTCFullYear(), new Date(t0).getUTCMonth(), 1));
+    const list: Date[] = [];
+    while (d.getTime() <= t1 && list.length < 40) { list.push(new Date(d)); d = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)); }
+    const step = Math.max(1, Math.ceil(list.length / 14));
+    list.forEach((b, i) => { if (i % step === 0) bulanTicks.push({ x: X(b.getTime()), label: `${BULAN[b.getUTCMonth()]} ${String(b.getUTCFullYear()).slice(2)}` }); });
+  }
+  // label kanan (ATH/ATL + S/R + node) — dikemas agar tidak tumpang tindih
+  type LabelKanan = { y: number; teks: string; warna: string; tebal?: boolean };
+  const kanan: LabelKanan[] = [];
+  if (p.ath) kanan.push({ y: Y(p.ath.harga), teks: `ATH $${fmtHarga(p.ath.harga)}${p.ath.tgl && p.ath.tgl !== '—' ? ` · ${tglP(p.ath.tgl)}` : ''}`, warna: '#f59e0b', tebal: true });
+  if (p.atl) kanan.push({ y: Y(p.atl.harga), teks: `ATL $${fmtHarga(p.atl.harga)}${p.atl.tgl && p.atl.tgl !== '—' ? ` · ${tglP(p.atl.tgl)}` : ''}`, warna: '#f59e0b', tebal: true });
+  p.resistance.forEach((s) => kanan.push({ y: Y(s.harga), teks: `R $${fmtHarga(s.harga)} ×${s.sentuhan}`, warna: '#fb7185' }));
+  p.support.forEach((s) => kanan.push({ y: Y(s.harga), teks: `S $${fmtHarga(s.harga)} ×${s.sentuhan}`, warna: '#34d399' }));
+  p.nodes.filter((n) => n.status === 'BELUM').forEach((n) => kanan.push({ y: Y(n.hargaTarget), teks: `${n.arah === 'NAIK' ? '▲' : '▼'} $${fmtHarga(n.hargaTarget)} ≤ ${tglP(n.tglAkhir)}`, warna: '#f472b6', tebal: true }));
+  kanan.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < kanan.length; i++) if (kanan[i].y - kanan[i - 1].y < 13) kanan[i].y = kanan[i - 1].y + 13;
+  const closeByT = new Map(p.closeTail.map((c) => [c.t, c.c]));
+  const zigPts = p.zigzag.map((z) => `${X(ms(z.t)).toFixed(1)},${Y(z.p).toFixed(1)}`).join(' ');
+  const closePts = p.closeTail.map((c) => `${X(ms(c.t)).toFixed(1)},${Y(c.c).toFixed(1)}`).join(' ');
+  const yKini = Y(p.kini.harga);
+  return (
+    <Kartu className="border-fuchsia-400/40 bg-black/40">
+      <JudulKecil warna="text-fuchsia-300">PETA PARABOLIK — PETA VISUAL: histori struktur (zigzag 15% + BOS/CHoCH + S/R + ATH/ATL) → SEKARANG ${fmtHarga(p.kini.harga)} → PROYEKSI ber-tanggal: harga DITURUNKAN/DINAIKKAN ke sekian UNTUK CAPAI rekor tertentu, dengan jendela keyakinan per waypoint (skala harga logaritmik)</JudulKecil>
+      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-neutral-400">
+        <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: '#fbbf24' }} />zigzag struktur</span>
+        <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: '#52525b' }} />close harian</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: '#fb7185' }} />puncak</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rounded-full align-middle" style={{ background: '#34d399' }} />lantai</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-middle" style={{ background: '#34d399', clipPath: 'polygon(0 100%, 50% 0, 100% 100%)' }} />BOS naik</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-middle" style={{ background: '#fb7185', clipPath: 'polygon(0 0, 100% 0, 50% 100%)' }} />BOS turun</span>
+        <span><span className="mr-1 inline-block h-2 w-2 rotate-45 border align-middle" style={{ borderColor: '#a78bfa' }} />CHoCH</span>
+        <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: 'repeating-linear-gradient(90deg,#f59e0b 0 3px,transparent 3px 6px)' }} />ATH/ATL gabungan</span>
+        <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: 'repeating-linear-gradient(90deg,#34d399 0 3px,transparent 3px 6px)' }} />cabang NAIK (proyeksi)</span>
+        <span><span className="mr-1 inline-block h-0.5 w-4 align-middle" style={{ background: 'repeating-linear-gradient(90deg,#fb7185 0 3px,transparent 3px 6px)' }} />cabang TURUN (proyeksi)</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-middle" style={{ border: '1px solid #f472b6' }} />node bersenjata</span>
+        <span><span className="mr-1 inline-block h-2 w-2 align-middle" style={{ background: '#fbbf24' }} />kalender FAKTA</span>
+      </div>
+      <div className="mt-2 overflow-x-auto">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[720px]" role="img" aria-label="peta parabolik">
+          {/* area proyeksi (kanan garis SEKARANG) */}
+          <rect x={X(kiniMs)} y={M.t} width={Math.max(0, X(t1) - X(kiniMs))} height={innerH} fill="#8b5cf6" opacity={0.05} />
+          <text x={X(kiniMs) + 6} y={H - M.b - 8} fontSize={10} fill="#a78bfa" fontWeight={700}>PROYEKSI — BELUM TERJADI (L1)</text>
+          {/* grid harga */}
+          {tickVals.map((v, i) => (
+            <g key={i}>
+              <line x1={M.l} y1={Y(v)} x2={W - M.r} y2={Y(v)} stroke="#27272a" strokeWidth={1} />
+              <text x={M.l - 6} y={Y(v) + 3} fontSize={9.5} fill="#71717a" textAnchor="end" fontFamily="ui-monospace,monospace">${fmtHarga(v)}</text>
+            </g>
+          ))}
+          {/* grid bulan */}
+          {bulanTicks.map((b, i) => (
+            <g key={i}>
+              <line x1={b.x} y1={M.t} x2={b.x} y2={H - M.b} stroke="#18181b" strokeWidth={1} />
+              <text x={b.x} y={H - M.b + 14} fontSize={9.5} fill="#71717a" textAnchor="middle">{b.label}</text>
+            </g>
+          ))}
+          {/* S/R + ATH/ATL */}
+          {p.support.map((s, i) => <line key={i} x1={M.l} y1={Y(s.harga)} x2={W - M.r} y2={Y(s.harga)} stroke="#34d399" strokeOpacity={0.35} strokeDasharray="5 4" strokeWidth={1} />)}
+          {p.resistance.map((s, i) => <line key={i} x1={M.l} y1={Y(s.harga)} x2={W - M.r} y2={Y(s.harga)} stroke="#fb7185" strokeOpacity={0.35} strokeDasharray="5 4" strokeWidth={1} />)}
+          {p.ath && <line x1={M.l} y1={Y(p.ath.harga)} x2={W - M.r} y2={Y(p.ath.harga)} stroke="#f59e0b" strokeOpacity={0.75} strokeDasharray="8 5" strokeWidth={1.4} />}
+          {p.atl && <line x1={M.l} y1={Y(p.atl.harga)} x2={W - M.r} y2={Y(p.atl.harga)} stroke="#f59e0b" strokeOpacity={0.75} strokeDasharray="8 5" strokeWidth={1.4} />}
+          {/* kalender FAKTA — hanya dalam horizon; label diganjal agar tidak bertumpuk */}
+          {p.kalender.filter((k) => ms(k.t) <= t1).map((k, i) => (
+            <g key={i}>
+              <line x1={X(ms(k.t))} y1={M.t + 18 + (i % 3) * 12} x2={X(ms(k.t))} y2={H - M.b} stroke="#fbbf24" strokeOpacity={0.5} strokeDasharray="2 4" strokeWidth={1} />
+              <rect x={X(ms(k.t)) - 3} y={M.t + 14 + (i % 3) * 12} width={6} height={6} fill="#fbbf24" />
+              <text x={X(ms(k.t)) + 5} y={M.t + 26 + (i % 3) * 12} fontSize={9} fill="#fbbf24">{k.tipe} {tglP(k.t)}</text>
+            </g>
+          ))}
+          {/* close harian + zigzag */}
+          <polyline points={closePts} fill="none" stroke="#52525b" strokeWidth={1} />
+          <polyline points={zigPts} fill="none" stroke="#fbbf24" strokeWidth={1.8} />
+          {p.zigzag.map((z, i) => (
+            <circle key={i} cx={X(ms(z.t))} cy={Y(z.p)} r={z.jenis === 'KINI' ? 3.5 : 3} fill={z.jenis === 'PUNCAK' ? '#fb7185' : z.jenis === 'LANTAI' ? '#34d399' : '#d4d4d8'} />
+          ))}
+          {/* BOS / CHoCH */}
+          {p.events.map((e, i) => {
+            const c = closeByT.get(e.t); if (c == null) return null;
+            const x = X(ms(e.t)), y = Y(c);
+            const naik = e.arah === 'BULLISH', warna = naik ? '#34d399' : '#fb7185';
+            return e.jenis === 'BOS' ? (
+              <polygon key={i} points={naik ? `${x - 4},${y + 4} ${x + 4},${y + 4} ${x},${y - 5}` : `${x - 4},${y - 4} ${x + 4},${y - 4} ${x},${y + 5}`} fill={warna} opacity={0.9} />
+            ) : (
+              <rect key={i} x={x - 3.5} y={y - 3.5} width={7} height={7} transform={`rotate(45 ${x} ${y})`} fill="none" stroke="#a78bfa" strokeWidth={1.2} />
+            );
+          })}
+          {/* jendela keyakinan + cabang proyeksi */}
+          {p.cabang.map((c) => (
+            <g key={c.id}>
+              {c.titik.map((t, i) => (t.tglAwal && t.tglAkhir ? (
+                <rect key={i} x={X(ms(t.tglAwal))} y={M.t} width={Math.max(2, X(ms(t.tglAkhir)) - X(ms(t.tglAwal)))} height={innerH} fill={warnaCabang(c.id)} opacity={0.08} />
+              ) : null))}
+              <polyline
+                points={[`${X(kiniMs)},${yKini}`, ...c.titik.filter((t) => t.tgl).map((t) => `${X(ms(t.tgl as string)).toFixed(1)},${Y(t.harga).toFixed(1)}`)].join(' ')}
+                fill="none" stroke={warnaCabang(c.id)} strokeWidth={1.6} strokeDasharray="7 4" opacity={0.95}
+              />
+              {c.titik.map((t, i) => {
+                if (!t.tgl) return null;
+                const x = X(ms(t.tgl)), y = Y(t.harga), turun = t.arah === 'TURUN';
+                return (
+                  <g key={i}>
+                    <rect x={x - 4} y={y - 4} width={8} height={8} transform={`rotate(45 ${x} ${y})`} fill={warnaCabang(c.id)} stroke="#09090b" strokeWidth={1} />
+                    <text x={x + 7} y={turun ? y + 12 : y - 7} fontSize={10} fill={warnaCabang(c.id)} fontWeight={700} fontFamily="ui-monospace,monospace">${fmtHarga(t.harga)} · {tglP(t.tgl)}</text>
+                    {t.peluangJalurPct != null && t.langkah > 1 && <text x={x + 7} y={turun ? y + 23 : y + 4} fontSize={9} fill="#a1a1aa">jalur {t.peluangJalurPct}%</text>}
+                  </g>
+                );
+              })}
+            </g>
+          ))}
+          {/* node bersenjata — garis titik ke pemicu */}
+          {p.nodes.filter((n) => n.status === 'BELUM').map((n, i) => {
+            const y = Y(n.hargaTarget), xAkhir = Math.min(X(ms(n.tglAkhir)), W - M.r);
+            return (
+              <g key={i}>
+                <line x1={X(kiniMs)} y1={y} x2={xAkhir} y2={y} stroke="#f472b6" strokeOpacity={0.55} strokeDasharray="2 3" strokeWidth={1} />
+                <rect x={xAkhir - 4} y={y - 4} width={8} height={8} fill="none" stroke="#f472b6" strokeWidth={1.4} />
+              </g>
+            );
+          })}
+          {/* SEKARANG */}
+          <line x1={X(kiniMs)} y1={M.t} x2={X(kiniMs)} y2={H - M.b} stroke="#e4e4e7" strokeOpacity={0.7} strokeDasharray="4 3" strokeWidth={1.2} />
+          <text x={X(kiniMs)} y={M.t + 12} fontSize={10} fill="#e4e4e7" fontWeight={800} textAnchor={X(kiniMs) > W - M.r - 110 ? "end" : "middle"}>SEKARANG {tglP(p.kini.t)}</text>
+          <circle cx={X(kiniMs)} cy={yKini} r={5} fill="#f0abfc" stroke="#09090b" strokeWidth={1.2} />
+          <circle cx={X(kiniMs)} cy={yKini} r={8.5} fill="none" stroke="#f0abfc" strokeOpacity={0.45} strokeWidth={1} />
+          <text x={X(kiniMs) - 8} y={yKini - 8} fontSize={10.5} fill="#f0abfc" fontWeight={800} textAnchor="end" fontFamily="ui-monospace,monospace">${fmtHarga(p.kini.harga)} ({p.kini.fase})</text>
+          {/* label kanan */}
+          {kanan.map((k, i) => <text key={i} x={W - M.r + 6} y={k.y + 3.5} fontSize={9.5} fill={k.warna} fontWeight={k.tebal ? 700 : 400} fontFamily="ui-monospace,monospace">{k.teks}</text>)}
+          {/* bingkai sumbu */}
+          <line x1={M.l} y1={H - M.b} x2={W - M.r} y2={H - M.b} stroke="#3f3f46" strokeWidth={1} />
+          <line x1={M.l} y1={M.t} x2={M.l} y2={H - M.b} stroke="#3f3f46" strokeWidth={1} />
+        </svg>
+      </div>
+      <p className="mt-1.5 text-[10px] leading-snug text-neutral-500">baca peta: garis vertikal putih = SEKARANG; area ungu = PROYEKSI (belum terjadi — L1); blok warna samar = jendela keyakinan tanggal (p25→p75 histori koin sendiri); belah ketupat berlabel = waypoint &quot;harga DITURUNKAN/DINAIKKAN ke sekian untuk capai rekor tertentu&quot;; kotak pink = pemicu node bersenjata (dijaga 4 mesin K1-K4); garis kuning titik = kalender FAKTA (unlock terjadwal). Peluang = produk bersyarat, bukan kepastian (L3/L5).</p>
+    </Kartu>
+  );
+}
+
+// ============================================================
+// RADAR NODE (lmcf-v2) — daftar jaga prediksi bersenjata: tiap
+// node menampilkan jarak-ke-pemicu (jarakPct), sisa umur jendela
+// (sisaHari), pemicu eksplisit, dan 4 mesin pengawal (K1-K4).
+// Prediksi tidak ditinggal — dia DIJAGA; kesalahan diadu wal dan
+// disimpan sebagai pelajaran (L4), tidak pernah dihapus.
+// ============================================================
+function RadarNode({ r, hargaKini }: { r: Radar; hargaKini: number | null }) {
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const tglP = (iso: string) => { const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()]}`; };
+  const statusTone = (s: string) => (s === 'BELUM' ? 'amber' as const : s === 'TEPAT' ? 'hijau' as const : s === 'TEMBUS' ? 'amber' as const : s === 'KEWALUARSA' ? 'amber' as const : 'merah' as const);
+  return (
+    <Kartu className="border-pink-400/30">
+      <JudulKecil warna="text-pink-300">RADAR NODE — daftar jaga prediksi bersenjata: setiap node dipantau jarak ke pemicunya + sisa umur jendela + 4 mesin pengawal (prediksi dijaga, bukan ditinggal)</JudulKecil>
+      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+        <Badge tone={r.nBersenjata > 0 ? 'ungu' : 'netral'}>{r.nBersenjata} node bersenjata</Badge>
+        <Badge tone="netral">{r.nSelesai} node selesai (diadu — pelajaran tersimpan, L4)</Badge>
+        <span className="text-neutral-500">{r.teks}</span>
+      </div>
+      <div className="mt-2 grid gap-2 lg:grid-cols-2">
+        {r.node.map((n) => {
+          const belum = n.status === 'BELUM';
+          return (
+            <div key={n.id} className={`rounded-lg border p-3 ${belum ? 'border-pink-400/30 bg-pink-500/[0.04]' : 'border-white/10 bg-black/30'}`}>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={n.arah === 'NAIK' ? 'hijau' : 'merah'}>{n.arah === 'NAIK' ? '↑ NAIK' : '↓ TURUN'}</Badge>
+                <span className="text-[11px] font-bold text-neutral-200">{n.jenis.replace(/_/g, ' ')}</span>
+                <Badge tone={statusTone(n.status)}>{belum ? 'BERSAAT — dipantau' : n.status}</Badge>
+                {n.rantaiDari && <span className="text-[10px] text-violet-300">rantai dari {n.rantaiDari.split('|').slice(0, 3).join('|')}</span>}
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+                <span className="font-mono text-[20px] font-black text-neutral-50">${fmtHarga(n.hargaTarget)}</span>
+                {n.jarakPct != null && hargaKini != null && (
+                  <span className={`text-[12px] font-black ${n.jarakPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{n.jarakPct > 0 ? '+' : ''}{n.jarakPct}% dari ${fmtHarga(hargaKini)}</span>
+                )}
+              </div>
+              {n.jarakPct != null && (
+                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/5">
+                  <div className={`h-2 rounded-full ${n.arah === 'NAIK' ? 'bg-emerald-400/70' : 'bg-rose-400/70'}`} style={{ width: `${Math.min(100, Math.abs(n.jarakPct))}%` }} />
+                </div>
+              )}
+              <div className="mt-1.5 text-[10px] text-neutral-400">
+                jendela {tglP(n.tglAwal)} → {tglP(n.tglAkhir)} ({n.lebarJendelaHari} hari) ·{' '}
+                {belum ? (n.sisaHari != null ? (n.sisaHari >= 0 ? `menyala — sisa ${n.sisaHari} hari` : `jendela lewat ${-n.sisaHari} hari — menunggu aduwal K3/K4`) : 'umur jendela tidak terukur') : 'selesai — diadu harga'}
+              </div>
+              <div className="mt-0.5 text-[10px] text-neutral-500">pemicu: {n.pemicu}</div>
+              <div className="mt-1.5 grid grid-cols-1 gap-1 sm:grid-cols-2">
+                {n.mesin.map((m) => (
+                  <div key={m.kode} className="rounded border border-white/5 bg-black/20 px-1.5 py-1">
+                    <span className="text-[10px] font-black text-pink-300">{m.kode} {m.nama}</span>
+                    <p className="text-[9.5px] leading-snug text-neutral-500">{m.teks}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+        {r.node.length === 0 && <p className="text-[11px] text-neutral-500">belum ada node bersenjata — node pertama terkunci otomatis pada denyut berikutnya (prediksi dikunci SEBELUM kejadian, L4).</p>}
+      </div>
+    </Kartu>
+  );
+}
+
+// PANEL LMCF (lmcf-v1) — LIVING MARKET CYCLE FORMULA + PUSAT INTEGRASI
+// Dokumen pemilik yuyanaka.blogspot.com/2026/12/hauda.html utuh:
+//   5 PERTANYAAN (WHAT/WHEN/HOW LONG/WHAT NEXT/HOW CERTAIN),
+//   struktur HH/HL/LH/LL+BOS/CHoCH+S/R, rekonstruksi siklus,
+//   mesin waktu (tgl awal-tengah-akhir + probabilitas), durasi
+//   FAST/NORMAL/SLOW, target harga, pra-kejadian, pasca-target
+//   ATH/ATL, pattern matching, integrasi 4 tab (PERBEDAAN DITULIS
+//   APA ADANYA — tidak dipaksa sepaham), living learning
+//   (ledger diadili harga + walk-forward + memori berkelanjutan).
+// ============================================================
+function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
+  if (!data) {
+    return (
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">LMCF — Living Market Cycle Formula (infrastruktur siklus + pusat integrasi) · {sym}</JudulKecil>
+        <p className="mt-2 text-[12px] text-neutral-400">mesin siklus hidup sedang membaca histori koin ini (candle harian, struktur, integrasi 4 tab)… TTL 300 detik; snapshot anti-mati menyala bila mesin padam.</p>
+      </Kartu>
+    );
+  }
+  const m = data;
+  const arahTone = (a: string) => a === 'NAIK' ? 'hijau' as const : a === 'TURUN' ? 'merah' as const : 'netral' as const;
+  const swingTone = (j: string) => j === 'HH' || j === 'HL' ? 'hijau' as const : j === 'LH' || j === 'LL' ? 'merah' as const : 'netral' as const;
+  const ciriTone = (v: boolean | null) => v === true ? 'text-emerald-300' : v === false ? 'text-neutral-500' : 'text-amber-300';
+  const ciriTeks = (v: boolean | null) => v === true ? 'TERAMATI' : v === false ? 'tidak' : 'NULL';
+  return (
+    <div className="space-y-4">
+      {/* ===== 5 PERTANYAAN — laporan final LMCF ===== */}
+      <Kartu className="border-violet-400/40 bg-violet-500/5">
+        <JudulKecil warna="text-violet-300">LIVING MARKET CYCLE FORMULA — {m.mode === 'PENUH' ? 'mesin hidup penuh' : 'DEGRADED (snapshot anti-mati)'} · {m.simbol} · {m.nCandle} candle harian {m.rentangHari.dari} → {m.rentangHari.ke} · harga ${fmtHarga(m.hargaKini ?? m.hargaCandle)} ({m.sumberHarga ?? 'close candle'})</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-5">
+          {[
+            { q: 'WHAT?', v: m.laporan.what, warna: 'text-violet-200' },
+            { q: 'WHEN?', v: m.laporan.when, warna: 'text-violet-200' },
+            { q: 'HOW LONG?', v: m.laporan.howLong, warna: 'text-violet-200' },
+            { q: 'WHAT NEXT?', v: m.laporan.whatNext, warna: 'text-violet-200' },
+            { q: 'HOW CERTAIN?', v: m.laporan.howCertain, warna: 'text-violet-200' },
+          ].map((x) => (
+            <div key={x.q} className="rounded-lg border border-violet-400/30 bg-black/40 p-2.5">
+              <div className="text-[10px] font-black tracking-wider text-violet-400">{x.q}</div>
+              <div className={`mt-1 text-[12px] leading-snug ${x.warna}`}>{x.v}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-500">{m.modeTeks} · sumber candle: {m.sumberCandle}</p>
+      </Kartu>
+
+      {/* ===== JALUR HARGA — peta parabolik berurutan (waypoint → turun/naik di waypoint itu) ===== */}
+      {m.petaChart && <PetaParabolikMap p={m.petaChart} />}
+
+      {m.jalur && <KartuJalur j={m.jalur} />}
+
+      <RadarNode r={m.radar} hargaKini={m.hargaKini ?? m.hargaCandle} />
+
+      {/* ===== kondisi + ATH/ATL ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">kondisi siklus + rekor ekstrem historis (Historical Market Intelligence)</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">fase siklus (aspek-pasar, logika sama)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.fase}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.faseTeks}</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">posisi dalam range ATL→ATH</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.posisiRangePct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">{m.kondisi.ddDariAthPct ?? '—'}% dari ATH · +{m.kondisi.naikDariAtlPct ?? '—'}% dari ATL</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">volatilitas & volume</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.volat14Pct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">stdev harian 14d · rasio vol 7d/30d {m.kondisi.volRatio ?? '—'}</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">decoupling vs BTC (diukur)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.decoupling.corr30 ?? '—'}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.decoupling.vonis}</div></div>
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[11px] text-amber-300">ATH — dua sumber, tidak dirata-rata</div>
+            <div className="mt-1 font-mono text-[12px] text-neutral-200">candle lokal ${fmtHarga(m.athAtl.athCandle)}</div>
+            {m.athAtl.athCG && <div className="font-mono text-[12px] text-neutral-300">gabungan venue ${fmtHarga(m.athAtl.athCG.harga)} ({m.athAtl.athCG.tgl})</div>}
+          </div>
+          <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[11px] text-amber-300">ATL — dua sumber</div>
+            <div className="mt-1 font-mono text-[12px] text-neutral-200">candle lokal ${fmtHarga(m.athAtl.atlCandle)}</div>
+            {m.athAtl.atlCG && <div className="font-mono text-[12px] text-neutral-300">gabungan venue ${fmtHarga(m.athAtl.atlCG.harga)} ({m.athAtl.atlCG.tgl})</div>}
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">geometri siklus penuh</div>
+            <div className="mt-1 text-[12px] text-neutral-200">ATL→ATH +{m.athAtl.kenaikanAtlAthPct ?? '—'}% · ATH→ATL {m.athAtl.penurunanAthAtlPct ?? '—'}% · jarak tanggal {m.athAtl.jarakHariAthAtl ?? '—'} hari</div>
+            <div className="mt-1 text-[10px] text-neutral-500">{m.athAtl.sumberTeks}</div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== struktur pasar ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">struktur pasar — swing HH/HL/LH/LL · BOS/CHoCH · support/resistance (saling terhubung, tidak dibaca terpisah)</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-300">{m.struktur.teks}</p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {m.struktur.swings.map((s, i) => (
+            <Badge key={i} tone={swingTone(s.jenis)}>{s.jenis} ${fmtHarga(s.p)} · {s.t}</Badge>
+          ))}
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div>
+            <div className="text-[11px] font-bold text-neutral-400">event struktur terakhir</div>
+            <div className="mt-1 space-y-1">
+              {m.struktur.events.map((e, i) => (
+                <div key={i} className="rounded border border-white/10 bg-black/30 px-2 py-1.5 text-[11px] text-neutral-300">
+                  <Badge tone={e.arah === 'BULLISH' ? 'hijau' : 'merah'}>{e.jenis} {e.arah}</Badge> <span className="font-mono">{e.t}</span> level ${fmtHarga(e.level)} — {e.teks}
+                </div>
+              ))}
+              {m.struktur.events.length === 0 && <p className="text-[11px] text-neutral-500">belum ada tembusan struktural terukur.</p>}
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold text-neutral-400">zona harga historis</div>
+            <div className="mt-1 space-y-1">
+              {m.struktur.resistance.map((z, i) => <div key={`r${i}`} className="text-[11px] text-rose-200 font-mono">resistance ${fmtHarga(z.harga)} · {z.sentuhan} sentuhan · {z.dasar}</div>)}
+              {m.struktur.support.map((z, i) => <div key={`s${i}`} className="text-[11px] text-emerald-200 font-mono">support ${fmtHarga(z.harga)} · {z.sentuhan} sentuhan · {z.dasar}</div>)}
+            </div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== rekonstruksi siklus + durasi ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">rekonstruksi siklus historis + mesin durasi (FAST/NORMAL/SLOW)</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-300">{m.siklus.posisiTeks}</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-neutral-400">durasi leg NAIK (n={m.siklus.durasiNaik.n}):</span> p25 {m.siklus.durasiNaik.p25 ?? '—'} · median {m.siklus.durasiNaik.p50 ?? '—'} · p75 {m.siklus.durasiNaik.p75 ?? '—'} hari</div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-neutral-400">durasi leg TURUN (n={m.siklus.durasiTurun.n}):</span> p25 {m.siklus.durasiTurun.p25 ?? '—'} · median {m.siklus.durasiTurun.p50 ?? '—'} · p75 {m.siklus.durasiTurun.p75 ?? '—'} hari</div>
+          <div className="rounded-lg border border-violet-400/30 bg-black/30 p-2.5 text-[12px] text-neutral-200"><span className="text-violet-300 font-black">{m.durasi.kategori}</span> — {m.durasi.teks}</div>
+        </div>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-[11px]">
+            <thead><tr className="text-neutral-400"><th className="px-2 py-1">arah</th><th className="px-2 py-1">mulai → akhir</th><th className="px-2 py-1">harga</th><th className="px-2 py-1">%</th><th className="px-2 py-1">hari</th><th className="px-2 py-1">ekstensi</th><th className="px-2 py-1">nasib</th></tr></thead>
+            <tbody className="font-mono text-neutral-200">
+              {m.siklus.legs.map((l, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1"><Badge tone={l.arah === 'NAIK' ? 'hijau' : 'merah'}>{l.arah}</Badge></td>
+                  <td className="px-2 py-1 text-neutral-400">{l.mulai} → {l.akhir}</td>
+                  <td className="px-2 py-1">${fmtHarga(l.mulaiHarga)} → ${fmtHarga(l.akhirHarga)}</td>
+                  <td className={`px-2 py-1 ${l.pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{l.pct > 0 ? '+' : ''}{l.pct}%</td>
+                  <td className="px-2 py-1">{l.hari}</td>
+                  <td className="px-2 py-1 text-neutral-400">{l.ekstensiTercapai.join(', ') || '—'}</td>
+                  <td className="px-2 py-1">{l.nasib}</td>
+                </tr>
+              ))}
+              {m.siklus.legs.length === 0 && <tr><td colSpan={7} className="px-2 py-2 text-neutral-500">BUKTI KURANG — pivot struktural belum cukup.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== mesin waktu ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">mesin waktu — estimasi kapan kejadian terjadi (tanggal = distribusi histori koin sendiri; n kecil = NULL jujur)</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-[11px]">
+            <thead><tr className="text-neutral-400"><th className="px-2 py-1">kejadian</th><th className="px-2 py-1">estimasi awal</th><th className="px-2 py-1">utama</th><th className="px-2 py-1">akhir</th><th className="px-2 py-1">prob</th><th className="px-2 py-1">n</th><th className="px-2 py-1">bukti / sumber</th></tr></thead>
+            <tbody className="text-neutral-200">
+              {m.waktu.map((w, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1.5 font-sans">{w.kejadian}</td>
+                  <td className="px-2 py-1.5 font-mono text-neutral-400">{w.tglAwal ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-mono font-black text-violet-200">{w.tglTengah ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-mono text-neutral-400">{w.tglAkhir ?? '—'}</td>
+                  <td className="px-2 py-1.5 font-sans">{w.prob == null ? 'NULL' : `${w.prob}%`}</td>
+                  <td className="px-2 py-1.5">{w.n}</td>
+                  <td className="px-2 py-1.5 font-sans text-neutral-400">{w.bukti}</td>
+                </tr>
+              ))}
+              {m.waktu.length === 0 && <tr><td colSpan={7} className="px-2 py-2 text-neutral-500">belum ada kejadian yang bisa diestimasi — tangga aktif kosong & histori tipis (jujur).</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== target harga + pra-kejadian ===== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-emerald-300">prediksi harga — tangga naik (hilal) &amp; turun (lantai/destruksi)</JudulKecil>
+          <div className="mt-2 space-y-1">
+            {m.harga.targetNaik.map((t, i) => (
+              <div key={`n${i}`} className="flex items-baseline gap-2 text-[12px] font-mono text-neutral-200"><span className="text-emerald-300 font-black">${fmtHarga(t.harga)}</span><span className="text-emerald-300">+{t.jarakPct}%</span><span className="text-[10px] text-neutral-500 font-sans">{t.dasar}{t.peluang != null ? ` · peluang ${t.peluang}%` : ''}</span></div>
+            ))}
+            {m.harga.targetTurun.map((t, i) => (
+              <div key={`t${i}`} className="flex items-baseline gap-2 text-[12px] font-mono text-neutral-200"><span className="text-rose-300 font-black">${fmtHarga(t.harga)}</span><span className="text-rose-300">{t.jarakPct}%</span><span className="text-[10px] text-neutral-500 font-sans">{t.dasar}{t.peluang != null ? ` · peluang ${t.peluang}%` : ''}</span></div>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-400">potensi terdekat: naik {m.harga.potensiNaikPct ?? '—'}% · turun {m.harga.potensiTurunPct ?? '—'}% · median kedalaman destruksi historis {m.harga.kedalamanKoreksiMedianPct ?? '—'}%</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-amber-300">pra-kejadian — ciri sebelum turun besar vs naik besar (kondisi kini)</JudulKecil>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="text-[11px] font-black text-rose-300">ciri pra-TURUN {m.praKejadian.turun.skorPct != null ? `— ${m.praKejadian.turun.skorPct}%` : ''}</div>
+              <div className="mt-1 space-y-0.5">
+                {m.praKejadian.turun.ciri.map((c, i) => (
+                  <div key={i} className="text-[11px] text-neutral-300"><span className={ciriTone(c.teramati)}>▪ {ciriTeks(c.teramati)}</span> {c.nama} <span className="text-neutral-500">({c.bukti})</span></div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] font-black text-emerald-300">ciri pra-NAIK {m.praKejadian.naik.skorPct != null ? `— ${m.praKejadian.naik.skorPct}%` : ''}</div>
+              <div className="mt-1 space-y-0.5">
+                {m.praKejadian.naik.ciri.map((c, i) => (
+                  <div key={i} className="text-[11px] text-neutral-300"><span className={ciriTone(c.teramati)}>▪ {ciriTeks(c.teramati)}</span> {c.nama} <span className="text-neutral-500">({c.bukti})</span></div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.praKejadian.turun.teks} · {m.praKejadian.naik.teks}</p>
+        </Kartu>
+      </div>
+
+      {/* ===== pasca-target + pattern matching ===== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu>
+          <JudulKecil warna="text-sky-300">pasca-target — setelah puncak/dasar tercapai, histori bicara apa</JudulKecil>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <div>
+              <div className="text-[11px] font-black text-rose-300">setelah PUNCAK struktur (n={m.pascaTarget.ath.n})</div>
+              <div className="mt-1 space-y-0.5">{m.pascaTarget.ath.skenario.map((s, i) => <div key={i} className="text-[11px] text-neutral-300">▪ {s.nama} — <span className="font-mono">{s.prob == null ? 'NULL' : `${s.prob}%`}</span> (n={s.n}, median {s.medianHari ?? '—'} hari)</div>)}</div>
+            </div>
+            <div>
+              <div className="text-[11px] font-black text-emerald-300">setelah LANTAI struktur (n={m.pascaTarget.atl.n})</div>
+              <div className="mt-1 space-y-0.5">{m.pascaTarget.atl.skenario.map((s, i) => <div key={i} className="text-[11px] text-neutral-300">▪ {s.nama} — <span className="font-mono">{s.prob == null ? 'NULL' : `${s.prob}%`}</span> (n={s.n}, median {s.medianHari ?? '—'} hari)</div>)}</div>
+            </div>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.pascaTarget.ath.teks}</p>
+        </Kartu>
+        <Kartu>
+          <JudulKecil warna="text-sky-300">pattern matching — kondisi kini vs window historis paling mirip</JudulKecil>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-[11px]">
+              <thead><tr className="text-neutral-400"><th className="px-2 py-1">window</th><th className="px-2 py-1">mirip</th><th className="px-2 py-1">30 hari kmd</th><th className="px-2 py-1">max naik</th><th className="px-2 py-1">max turun</th></tr></thead>
+              <tbody className="font-mono text-neutral-200">
+                {m.pola.kandidat.map((k, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="px-2 py-1">{k.tgl}</td>
+                    <td className="px-2 py-1 text-violet-200">{k.skorMirip}%</td>
+                    <td className={`px-2 py-1 ${(k.ubah30HariPct ?? 0) >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{k.ubah30HariPct ?? '—'}%</td>
+                    <td className="px-2 py-1 text-emerald-300">+{k.maxNaikPct ?? '—'}%</td>
+                    <td className="px-2 py-1 text-rose-300">{k.maxTurunPct ?? '—'}%</td>
+                  </tr>
+                ))}
+                {m.pola.kandidat.length === 0 && <tr><td colSpan={5} className="px-2 py-2 text-neutral-500">{m.pola.teks}</td></tr>}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-[10px] text-neutral-500">{m.pola.teks}</p>
+        </Kartu>
+      </div>
+
+      {/* ===== PUSAT INTEGRASI ===== */}
+      <Kartu className="border-violet-400/40">
+        <JudulKecil warna="text-violet-300">pusat integrasi — suara 4 tab + mesin siklus: berbeda pendapat DITULIS BERBEDA, tidak dipaksa sepaham</JudulKecil>
+        {m.integrasi.sumber.length > 0 && (
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-[11px]">
+              <thead>
+                <tr className="text-left text-[10px] uppercase tracking-wider text-neutral-500">
+                  <th className="py-1 pr-2 font-semibold">sumber</th>
+                  <th className="py-1 pr-2 font-semibold">arah</th>
+                  <th className="py-1 pr-2 font-semibold">keyakinan</th>
+                  <th className="py-1 pr-2 font-semibold">bobot</th>
+                  <th className="py-1 pr-2 font-semibold">kehidupan</th>
+                  <th className="py-1 font-semibold">vs vonis</th>
+                </tr>
+              </thead>
+              <tbody>
+                {m.integrasi.sumber.map((s, i) => {
+                  const sepaham = s.arah === m.integrasi.vonis.arah;
+                  return (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1.5 pr-2 font-bold text-neutral-200">{s.nama}</td>
+                      <td className="py-1.5 pr-2"><Badge tone={arahTone(s.arah)}>{s.arah}</Badge></td>
+                      <td className="py-1.5 pr-2">
+                        <div className="flex items-center gap-1.5">
+                          <div className="h-1.5 w-16 rounded-full bg-white/5"><div className={`h-1.5 rounded-full ${(s.keyakinan ?? 0) >= 50 ? 'bg-emerald-400/70' : (s.keyakinan ?? 0) >= 25 ? 'bg-amber-400/70' : 'bg-neutral-400/50'}`} style={{ width: `${Math.min(100, s.keyakinan ?? 0)}%` }} /></div>
+                          <span className="font-mono text-neutral-400">{s.keyakinan ?? 'NULL'}%</span>
+                        </div>
+                      </td>
+                      <td className="py-1.5 pr-2 font-mono text-neutral-400">{s.bobot}</td>
+                      <td className="py-1.5 pr-2 text-neutral-500">{s.kehidupan} · {s.umurMenit ?? '—'} mnt</td>
+                      <td className="py-1.5"><span className={sepaham ? 'text-emerald-300' : 'font-black text-amber-300'}>{sepaham ? 'sepaham' : 'BERBEDA'}</span></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <div className="mt-2 space-y-2">
+          {m.integrasi.sumber.map((s, i) => (
+            <div key={i} className={`rounded-lg border p-2.5 ${s.arah === 'NAIK' ? 'border-emerald-400/30' : s.arah === 'TURUN' ? 'border-rose-400/30' : 'border-white/10'} bg-black/30`}>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <Badge tone={arahTone(s.arah)}>{s.arah}</Badge>
+                <span className="text-[12px] font-bold text-neutral-100">{s.nama}</span>
+                <span className="ml-auto font-mono text-[11px] text-neutral-400">keyakinan {s.keyakinan ?? 'NULL'}% · bobot {s.bobot} · {s.dasar} · {s.kehidupan} ({s.umurMenit ?? '—'} mnt)</span>
+              </div>
+              <div className="mt-1 text-[11px] text-neutral-400">{s.alasan.map((a, k) => <span key={k}>· {a} </span>)}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2 rounded-lg border border-violet-400/40 bg-violet-500/10 p-2.5">
+          <span className="text-[12px] font-black text-violet-200">VONIS INTEGRASI: {m.integrasi.vonis.arah}</span>
+          <span className="ml-2 text-[12px] text-neutral-200">{m.integrasi.vonis.teks}</span>
+        </div>
+        {m.integrasi.perbedaan.length > 0 && (
+          <div className="mt-2 rounded-lg border border-amber-400/40 bg-amber-500/10 p-2.5">
+            <div className="text-[11px] font-black text-amber-300">PERBEDAAN ANTAR SUMBER ({m.integrasi.perbedaan.length}) — ditampilkan, bukan disembunyikan:</div>
+            <ul className="mt-1 space-y-0.5">{m.integrasi.perbedaan.map((d, i) => <li key={i} className="text-[11px] text-neutral-200">▸ {d}</li>)}</ul>
+          </div>
+        )}
+        <p className="mt-2 text-[10px] text-neutral-500">{m.integrasi.bobotTeks} · {m.integrasi.catatanBissbol}</p>
+      </Kartu>
+
+      {/* ===== living learning ===== */}
+      <Kartu>
+        <JudulKecil warna="text-sky-300">living learning — ledger prediksi diadili harga · walk-forward · memori berkelanjutan</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">akurasi hidup (ledger {m.belajar.prediksi.skor.total} prediksi)</div>
+            <div className="mt-1 text-xl font-black text-neutral-100">{m.belajar.prediksi.skor.akurasiPct == null ? 'BELUM' : `${m.belajar.prediksi.skor.akurasiPct}%`}</div>
+            <div className="text-[11px] text-neutral-400">tepat {m.belajar.prediksi.skor.tepat} · tembus {m.belajar.prediksi.skor.tembus} · meleset {m.belajar.prediksi.skor.meleset} · belum {m.belajar.prediksi.skor.belum} · kewaluarsa {m.belajar.prediksi.skor.kewaluarsa} · gagal-arah {m.belajar.prediksi.skor.gagalArah} · err waktu median {m.belajar.prediksi.skor.errWaktuMedianHari ?? '—'} hari</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">walk-forward (dilarang melihat masa depan)</div>
+            <div className="mt-1 text-xl font-black text-neutral-100">{m.belajar.walkForward.akurasiArahPct == null ? 'BUKTI KURANG' : `${m.belajar.walkForward.akurasiArahPct}%`}</div>
+            <div className="text-[11px] text-neutral-400">n uji {m.belajar.walkForward.nUji} · err waktu median {m.belajar.walkForward.errWaktuMedianHari ?? '—'} hari · err harga median {m.belajar.walkForward.errHargaMedianPct ?? '—'}%</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
+            <div className="text-[11px] text-neutral-400">memori berkelanjutan</div>
+            <p className="mt-1 text-[11px] leading-snug text-neutral-300">{m.belajar.memori.teks}</p>
+          </div>
+        </div>
+        <div className="mt-2 space-y-1">
+          {m.belajar.prediksi.daftar.slice(0, 5).map((p, i) => (
+            <div key={i} className="flex flex-wrap items-baseline gap-2 rounded border border-white/5 bg-black/20 px-2 py-1 text-[11px] text-neutral-300">
+              <Badge tone={p.status === 'TEPAT' ? 'hijau' : p.status === 'TEMBUS' ? 'amber' : p.status === 'MELESET' || p.status === 'GAGAL-ARAH' ? 'merah' : p.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{p.status}</Badge>
+              <span className="font-sans">{p.jenis} → ${fmtHarga(p.hargaTarget)}</span>
+              <span className="font-mono text-neutral-500">jendela {p.tglAwal}…{p.tglAkhir} · utama {p.tglTengah}{p.errWaktuHari != null ? ` · err waktu ${p.errWaktuHari} hari` : ''}</span>
+            </div>
+          ))}
+          {m.belajar.prediksi.daftar.length === 0 && <p className="text-[11px] text-neutral-500">ledger masih kosong — prediksi pertama akan terkunci pada denyut berikutnya.</p>}
+        </div>
+        <p className="mt-2 text-[11px] text-neutral-400">{m.probabilitas.metrik.kalibrasiTeks}</p>
+        <div className="mt-2 space-y-1">
+          <div className="text-[10px] font-black uppercase tracking-wider text-neutral-400">distribusi probabilitas skenario 30 hari (dari pola mirip histori — bukan dongeng):</div>
+          {m.probabilitas.skenario.map((s, i) => {
+            const tone = s.nama.startsWith('NAIK') ? 'bg-emerald-400/70' : s.nama.startsWith('TURUN') ? 'bg-rose-400/70' : 'bg-neutral-400/60';
+            return (
+              <div key={i} className="flex items-center gap-2 text-[11px]">
+                <span className="w-36 shrink-0 text-neutral-300">{s.nama}</span>
+                <div className="h-2.5 flex-1 rounded-full bg-white/5"><div className={`h-2.5 rounded-full ${tone}`} style={{ width: `${Math.min(100, Math.max(1, s.prob))}%` }} /></div>
+                <span className="w-10 text-right font-black text-neutral-100">{s.prob}%</span>
+                <span className="hidden flex-1 text-neutral-500 lg:block">{s.dasar}</span>
+              </div>
+            );
+          })}
+          {m.probabilitas.skenario.length === 0 && <p className="text-[11px] text-neutral-500">BUKTI KURANG — distribusi skenario belum bisa dihitung (n pola mirip &lt; 3 dan pasca-target kosong).</p>}
+        </div>
+      </Kartu>
+
+      {/* ===== MESIN SALAH JALAN (msj-v1) — 4 kasus kegagalan → 4 mesin jawab ===== */}
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">MESIN SALAH JALAN (msj-v1) — peta bukan takdir: 4 kasus gagal → 4 mesin jawab, semua ambang diukur dari data koin sendiri</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-lg border border-rose-400/30 bg-rose-500/[0.06] p-2.5">
+            <div className="flex items-center justify-between"><span className="text-[11px] font-black text-rose-300">K1 PEMBALIK</span><Badge tone={m.radar.nBersenjata > 0 ? 'merah' : 'netral'}>terjaga ×{m.radar.nBersenjata}</Badge></div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-300">kasus &quot;penurunan gak ke arah itu&quot;: BOS lawan arah SETELAH emit → GAGAL-ARAH berbukti candle, jalur sisa dihitung ulang dari harga kini — jalur mati tidak dipaksakan.</p>
+          </div>
+          <div className="rounded-lg border border-amber-400/30 bg-amber-500/[0.06] p-2.5">
+            <div className="flex items-center justify-between"><span className="text-[11px] font-black text-amber-300">K2 TEMUS</span><Badge tone="amber">pita {m.salahJalan.pitaPct}%</Badge></div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-300">kasus &quot;lebih curam 2× (0,06 → 0,03)&quot;: harga menembus ≥ pita → node jadi PERANTARA, magnet struktural berikutnya (lantai zigzag nyata / fib / ATL) didaftarkan otomatis sebagai langkah lanjutan.</p>
+          </div>
+          <div className="rounded-lg border border-sky-400/30 bg-sky-500/[0.06] p-2.5">
+            <div className="flex items-center justify-between"><span className="text-[11px] font-black text-sky-300">K3 UMUR</span><Badge tone="ungu">umur = 2× jendela</Badge></div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-300">kasus &quot;ATH/ATL gak tercapai / tercipta baru&quot;: lewat umur tanpa sentuh → KEWALUARSA dicatat; menembus rekor = ordinal +1, tangga ekstensi fib sudah terdaftar DI ATAS ATH dan DI BAWAH ATL.</p>
+          </div>
+          <div className="rounded-lg border border-violet-400/30 bg-violet-500/[0.06] p-2.5">
+            <div className="flex items-center justify-between"><span className="text-[11px] font-black text-violet-300">K4 KALENDER</span><Badge tone="ungu">±{m.salahJalan.kalibrasi.lebarJendelaHari} hari</Badge></div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-300">kasus &quot;hari yang diperkirakan tak pernah terjadi&quot;: jendela lewat tanpa kejadian → MELESET, jendela emisi berikutnya DILEBAR ±{m.salahJalan.kalibrasi.lebarJendelaHari} hari + probabilitas dideflasi sampai kalibrasi hidup cukup.</p>
+          </div>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+          <span className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-neutral-300">nTepat {m.salahJalan.kalibrasi.nTepat}</span>
+          <span className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-neutral-300">nTembus {m.salahJalan.kalibrasi.nTembus}</span>
+          <span className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-neutral-300">nMeleset {m.salahJalan.kalibrasi.nMeleset}</span>
+          <span className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-neutral-300">nKewaluarsa {m.salahJalan.kalibrasi.nKewaluarsa}</span>
+          <span className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-neutral-300">nGagalArah {m.salahJalan.kalibrasi.nGagalArah}</span>
+          <span className="text-neutral-500">— kalibrasi hidup mesin (n selesai ≥ 3 baru dianggap terkalibrasi)</span>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+          <Badge tone="amber">pita TEMBUS {m.salahJalan.pitaPct}%</Badge>
+          <span className="text-neutral-500">{m.salahJalan.sumberPita}</span>
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {m.salahJalan.aturan.map((a, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[11px] leading-snug text-neutral-300">{a}</div>
+          ))}
+        </div>
+        <div className="mt-2 rounded-lg border border-sky-400/20 bg-sky-500/5 p-2 text-[11px] leading-snug text-sky-200">{m.salahJalan.kalibrasi.teks}</div>
+        <div className="mt-2 space-y-1">
+          {m.salahJalan.rantai.map((n, i) => (
+            <div key={i} className="rounded border border-white/5 bg-black/20 px-2 py-1.5 text-[11px] text-neutral-300">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <Badge tone={n.status === 'TEPAT' ? 'hijau' : n.status === 'TEMBUS' ? 'amber' : n.status === 'GAGAL-ARAH' || n.status === 'MELESET' ? 'merah' : n.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{n.status}</Badge>
+                <span className="font-sans">{n.arah} → ${fmtHarga(n.hargaTarget)}</span>
+                <span className="font-mono text-neutral-500">jendela {n.tglAwal}…{n.tglAkhir}</span>
+                {n.resHarga != null && <span className="font-mono text-neutral-500">realita ${fmtHarga(n.resHarga)}</span>}
+                {n.overshootPct != null && n.overshootPct > 0 && <span className="text-amber-300">menembus +{n.overshootPct}%</span>}
+                {n.jarakKematianPct != null && <span className="text-rose-300">jarak mati {n.jarakKematianPct}%</span>}
+                {n.rantaiDari && <span className="text-violet-300">rantai dari {n.rantaiDari.split('|').slice(0, 3).join('|')}</span>}
+              </div>
+              {n.catatanSalahJalan && <p className="mt-1 text-[10px] leading-snug text-neutral-500">{n.catatanSalahJalan}</p>}
+            </div>
+          ))}
+          {m.salahJalan.rantai.length === 0 && <p className="text-[11px] text-neutral-500">rantai node masih kosong — node pertama terkunci pada denyut berikutnya.</p>}
+        </div>
+        <p className="mt-2 text-[10px] leading-snug text-neutral-500">{m.salahJalan.teks}</p>
+      </Kartu>
+
+      {/* ===== kejujuran & formula ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil>kejujuran LMCF — prinsip yang tidak boleh dilanggar (L1-L8)</JudulKecil>
+        <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+          {m.kejujuran.map((c, i) => <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>)}
+        </ul>
+        <details className="mt-2">
+          <summary className="cursor-pointer text-[11px] font-bold text-neutral-400">formula lengkap (terbuka, bisa diaudit)</summary>
+          <ul className="mt-1 space-y-1 text-[11px] text-neutral-400">
+            {Object.entries(m.formula).map(([k, v]) => <li key={k}><span className="font-bold text-neutral-300">{k}</span>: {v}</li>)}
+          </ul>
+        </details>
+        <p className="mt-2 text-[11px] text-neutral-500">diperbarui {new Date(m.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · cache 300 detik · snapshot anti-mati db/elsa/lmcf/kesan-terakhir.json · The Market Never Stops. The Data Never Sleeps. The Formula Never Stops Learning.</p>
+      </Kartu>
     </div>
   );
 }
@@ -6669,6 +7462,441 @@ function RencanaTempur({ t }: { t: TempurData | null }) {
 
       <p className="mt-3 text-[10.5px] leading-snug text-neutral-500">{t.vonis}</p>
     </Kartu>
+  );
+}
+
+function TabGravitas() {
+  const [g, setG] = useState<GravitasData | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+
+  const muat = useCallback(async () => {
+    try {
+      const res = await fetch('/api/elsa/gravitas');
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      setG(j as GravitasData);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'gravitas gagal dimuat');
+    }
+  }, []);
+
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 300_000); // seirama TTL route
+    return () => clearInterval(t);
+  }, [muat]);
+
+  if (gagal) return <Kartu><p className="text-sm text-rose-300">GRAVITAS gagal dimuat: {gagal} — snapshot anti-mati menyala bila payload lama ada.</p></Kartu>;
+  if (!g) return (
+    <Kartu>
+      <JudulKecil warna="text-amber-200">GRAVITAS — mengukur medan gravitasi KOIN…</JudulKecil>
+      <p className="mt-2 text-sm text-neutral-400">membaca candle harian nyata dari memori denyut (jumlah candle tampil setelah terbaca) → pusat massa · orbit · horizon · elastisitas · pasal · ledger…</p>
+      <div className="mt-3 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/2 animate-pulse rounded-full bg-amber-400" /></div>
+    </Kartu>
+  );
+
+  const toneStatus = (s: string) => s === 'TEPAT' ? 'hijau' as const : s === 'TEMBUS' ? 'ungu' as const : (s === 'GAGAL-ARAH' || s === 'KEWALUARSA') ? 'merah' as const : 'amber' as const;
+  const toneJenis = (j: string) => j === 'DITURUNKAN' ? 'merah' as const : 'hijau' as const;
+  const pasalUrut = [...g.pasal].sort((a, b) => (a.tglTengah ?? '9999').localeCompare(b.tglTengah ?? '9999'));
+
+  return (
+    <div className="space-y-4">
+      {/* ===== KEPALA — identitas tab (lahir dari keputusan sendiri) ===== */}
+      <Kartu className="border-amber-400/40">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-lg font-black tracking-tight text-amber-200">GRAVITAS</span>
+              <Badge tone={g.mode === 'PENUH' ? 'hijau' : g.mode === 'DEGRADED' ? 'amber' : 'merah'}>{g.mode}</Badge>
+              <Badge tone="netral">lahir 2026-12-04 · keputusan sendiri</Badge>
+            </div>
+            <JudulKecil warna="text-amber-300">HUKUM GRAVITASI KOIN — semua terbuka, semua terukur, akurasi DIBUKTIKAN bukan diklaim</JudulKecil>
+          </div>
+          <div className="text-right">
+            <div className="text-[11px] text-neutral-400">harga kini ({g.sumberHarga ?? '—'})</div>
+            <div className="text-[15px] font-black text-neutral-100">${fmtHarga(g.hargaKini)}</div>
+            <Badge tone="netral">{g.fase} · {g.nCandle} candle {g.rentangHari.dari}→{g.rentangHari.ke}</Badge>
+          </div>
+        </div>
+        <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-400">{g.identitas.pernyataan}</p>
+        <p className="mt-1 text-[10px] text-neutral-500">{g.modeTeks}</p>
+      </Kartu>
+
+      {/* ===== PASAL BERLAKU — inti tab: angka + tanggal + band + pemicu; dijawab TANPA TEKA-TEKI (G8) ===== */}
+      <Kartu className="border-fuchsia-400/40">
+        <JudulKecil warna="text-fuchsia-300">PASAL BERLAKU — {g.pasal.length} klaim bernomor · tiap pasal dijawab TANPA TEKA-TEKI: KAPAN (jendela + sisa hari), JALUR MANA (A langsung vs B turun-dulu-ke-zona-emas — diukur dari seluruh histori), PENDUKUNG vs PENOLAK DIPISAH berangka</JudulKecil>
+        {/* JAWABAN TANPA TEKA-TEKI — satu baris per pasal, urut tanggal */}
+        <div className="mt-3 rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/[0.05] p-2.5">
+          <div className="text-[10.5px] font-black tracking-wide text-fuchsia-200">JAWABAN TANPA TEKA-TEKI — satu baris per pasal (urut tanggal): arah · target · kapan · jalur mana yang berjalan · aduan pendukung vs penolak</div>
+          {pasalUrut.map((p, i) => (
+            <div key={p.id} className="mt-1.5 text-[11px] leading-snug text-neutral-200">
+              <span className="font-bold text-fuchsia-300">P{i + 1}</span>
+              <span className={p.jenis === 'DITURUNKAN' ? 'text-rose-300' : 'text-emerald-300'}> {p.jenis === 'DITURUNKAN' ? 'TURUN' : 'NAIK'}</span> ke <span className="font-mono text-amber-200">${fmtHarga(p.harga)}</span>
+              {p.tglAwal && <span className="text-neutral-400"> · jendela {p.tglAwal} → {p.tglAkhir ?? p.tglTengah ?? '—'}</span>}
+              {p.hariTersisa != null && <span className="text-neutral-400"> · sisa {p.hariTersisa} hari</span>}
+              {(p.jalur ?? []).map((j) => (
+                <span key={j.id} className={j.berjalanKini ? 'font-bold text-emerald-300' : 'text-neutral-400'}> · J{j.id} {j.probPct === null ? `bukti kurang (n=${j.n})` : `${j.probPct}%`}{j.berjalanKini ? ' ← BERJALAN KINI' : ''}</span>
+              ))}
+              {p.vonisAduan && <span className="text-violet-300"> · {p.vonisAduan}</span>}
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 space-y-3">
+          {pasalUrut.map((p, i) => (
+            <div key={p.id} className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-neutral-300">PASAL {i + 1}</span>
+                <Badge tone={toneJenis(p.jenis)}>{p.jenis}</Badge>
+                <span className={`text-[15px] font-black ${p.jenis === 'DITURUNKAN' ? 'text-rose-300' : 'text-emerald-300'}`}>${fmtHarga(p.harga)}</span>
+                <Badge tone={toneStatus(p.status)}>{p.status}</Badge>
+                {p.tglTengah && <Badge tone="netral">≈ {p.tglTengah}</Badge>}
+                {p.hariTersisa != null && <Badge tone={p.hariTersisa <= 3 ? 'amber' : 'netral'}>sisa {p.hariTersisa} hari</Badge>}
+                {p.peluangPct !== null && <Badge tone="netral">peluang {p.peluangPct}%</Badge>}
+                {p.jalurAktif && <Badge tone="hijau">JALUR {p.jalurAktif} AKTIF</Badge>}
+              </div>
+              <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-200">{p.pernyataan}</p>
+              {/* KEJELASAN v2 — jawaban langsung + jalur A/B terukur */}
+              {p.kejelasan && (
+                <div className="mt-2 rounded border border-emerald-400/30 bg-emerald-500/[0.05] p-2.5">
+                  <div className="text-[10px] font-black tracking-wide text-emerald-200">JAWABAN LANGSUNG (v2) — kapan · jalur mana · aduan faktor — tanpa teka-teki</div>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-neutral-100">{p.kejelasan}</p>
+                  <div className="mt-2 grid gap-2 md:grid-cols-2">
+                    {(p.jalur ?? []).map((j) => (
+                      <div key={j.id} className={`rounded border p-2 ${j.berjalanKini ? 'border-emerald-400/60 bg-emerald-500/[0.10]' : 'border-white/10 bg-black/20'}`}>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`text-[11px] font-black ${j.berjalanKini ? 'text-emerald-200' : 'text-neutral-200'}`}>{j.nama}</span>
+                          {j.berjalanKini && <Badge tone="hijau">SEDANG BERJALAN</Badge>}
+                        </div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span className={`text-[13px] font-black ${j.probPct === null ? 'text-neutral-500' : 'text-amber-200'}`}>{j.probPct === null ? `BUKTI KURANG (n=${j.n})` : `${j.probPct}%`}</span>
+                          <Badge tone="netral">n={j.n}</Badge>
+                          {j.medHariTuntas !== null && <Badge tone="netral">median tuntas {j.medHariTuntas} hari</Badge>}
+                        </div>
+                        <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{j.deskripsi}</p>
+                        <p className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{j.basis}</p>
+                        {j.berjalanKini && j.buktiBerjalan && <p className="mt-1 text-[10px] leading-snug text-emerald-200">bukti berjalan: {j.buktiBerjalan}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div className="mt-2 grid gap-2 md:grid-cols-2">
+                <details className="rounded border border-white/10 bg-black/20 p-2">
+                  <summary className="cursor-pointer text-[10.5px] font-semibold text-amber-200">DERIVASI TERBUKA — {p.derivasi.length} langkah (asal: {p.asal})</summary>
+                  <div className="mt-1.5 space-y-1">
+                    {p.derivasi.map((d, k) => (
+                      <div key={k} className="text-[10.5px] leading-snug text-neutral-400"><span className="font-semibold text-neutral-300">{k + 1}. {d.langkah}</span> — {d.rumus} → <span className="text-amber-200">{d.nilai}</span></div>
+                    ))}
+                  </div>
+                </details>
+                <details className="rounded border border-white/10 bg-black/20 p-2">
+                  <summary className="cursor-pointer text-[10.5px] font-semibold text-rose-200">PEMICU GAGAL BERSIJAR — {p.pemicu.length} formula</summary>
+                  <div className="mt-1.5 space-y-1.5">
+                    {p.pemicu.map((f, k) => (
+                      <div key={k} className="text-[10.5px] leading-snug text-neutral-400">
+                        <span className="font-bold text-rose-300">{f.kode} {f.nama}</span>{f.jarakPct !== null && <span className="text-amber-200"> · jarak pemicu {f.jarakPct > 0 ? '+' : ''}{f.jarakPct}%</span>} — {f.teks} <span className="text-neutral-500">[ambang: {f.ambang}]</span>
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              </div>
+              {/* PENDUKUNG vs PENOLAK — DIPISAH, semua berangka (G8) */}
+              {p.vonisAduan && (
+                <div className="mt-2">
+                  <div className="grid gap-2 md:grid-cols-2">
+                    <div className="rounded border border-emerald-400/25 bg-emerald-500/[0.04] p-2">
+                      <div className="text-[10.5px] font-bold text-emerald-200">FAKTOR PENDUKUNG ({(p.pendukung ?? []).length}) — dipisah dari penolak</div>
+                      {(p.pendukung ?? []).length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">nol faktor pendukung terukur — klaim berdiri tanpa bantuan</p>}
+                      {(p.pendukung ?? []).map((f, k) => (
+                        <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                          <span className="font-semibold text-emerald-300">+ {f.nama}</span> <span className="text-amber-200">[{f.angka}]</span> <span className="text-neutral-500">bobot {f.bobot}</span> — {f.bukti}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="rounded border border-rose-400/25 bg-rose-500/[0.04] p-2">
+                      <div className="text-[10.5px] font-bold text-rose-200">FAKTOR PENOLAK ({(p.penolak ?? []).length}) — dipisah dari pendukung</div>
+                      {(p.penolak ?? []).length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">nol faktor penolak terukur</p>}
+                      {(p.penolak ?? []).map((f, k) => (
+                        <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                          <span className="font-semibold text-rose-300">− {f.nama}</span> <span className="text-amber-200">[{f.angka}]</span> <span className="text-neutral-500">bobot {f.bobot}</span> — {f.bukti}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-2 rounded border border-violet-400/30 bg-violet-500/[0.06] p-2 text-[11px] font-bold text-violet-200">VONIS ADUAN: {p.vonisAduan}</div>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ===== ZONA BELANJA EMAS — jawaban titik buta material ===== */}
+      {g.belanja && (g.belanja.zona || g.belanja.ujiLesu.length > 0) && (
+        <Kartu className="border-yellow-400/40">
+          <JudulKecil warna="text-yellow-300">ZONA BELANJA EMAS — pasal yang klaim NAIK wajib menjawab JALUR &amp; DI MANA BELANJA: uji tenaga pasar dulu (lesu/cukup, dibanding kecepatan leg naik koin sendiri), lalu golden range konfluensi + perbandingan material beli-kini vs beli-emas</JudulKecil>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">{g.belanja.teks}</p>
+
+          {g.belanja.ujiLesu.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {g.belanja.ujiLesu.map((u, i) => (
+                <div key={i} className={`rounded-lg border p-2.5 ${u.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL' ? 'border-rose-400/40 bg-rose-500/[0.06]' : u.vonis === 'KETAT' ? 'border-amber-400/40 bg-amber-500/[0.06]' : 'border-emerald-400/40 bg-emerald-500/[0.06]'}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={u.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL' ? 'merah' : u.vonis === 'KETAT' ? 'amber' : 'hijau'}>{u.vonis}</Badge>
+                    <span className="text-[11px] font-bold text-neutral-300">UJI TENAGA PASAL NAIK → ${fmtHarga(u.target)}</span>
+                    {u.jarakPct !== null && <Badge tone="netral">jarak {u.jarakPct > 0 ? '+' : ''}{u.jarakPct}%</Badge>}
+                    {u.hariTersedia !== null && <Badge tone="netral">{u.hariTersedia} hari tersedia</Badge>}
+                    <Badge tone="netral">butuh {u.kebutuhanPctPerHari}%/hari</Badge>
+                    {u.medPctPerHari !== null && <Badge tone="netral">kecepatan koin: med {u.medPctPerHari}% · p75 {u.p75PctPerHari ?? '—'}%</Badge>}
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-neutral-300">{u.teks}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {g.belanja.zona && (
+            <div className="mt-3 rounded-lg border border-yellow-400/30 bg-yellow-500/[0.04] p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-black tracking-wide text-yellow-200">ZONA EMAS TERUKUR</span>
+                <span className="text-[15px] font-black text-yellow-100">${fmtHarga(g.belanja.zona.bawah)} – ${fmtHarga(g.belanja.zona.atas)}</span>
+                <Badge tone="netral">tengah ${fmtHarga(g.belanja.zona.tengah)}</Badge>
+                {g.belanja.zona.peluangSentuh14d && <Badge tone="hijau">peluang sentuh ≤14h: {g.belanja.zona.peluangSentuh14d.pct}% (n={g.belanja.zona.peluangSentuh14d.n})</Badge>}
+              </div>
+              <p className="mt-1 text-[11px] text-neutral-400">{g.belanja.zona.peluangTeks}</p>
+              <div className="mt-2 space-y-1">
+                {g.belanja.zona.anggota.map((a, i) => (
+                  <div key={i} className="flex flex-wrap items-baseline gap-x-2 text-[11px]">
+                    <span className="font-bold text-yellow-200">{a.nama}</span>
+                    <span className="font-mono text-neutral-200">${fmtHarga(a.harga)}</span>
+                    <span className="text-neutral-400">bobot {a.bobot}</span>
+                    <span className="min-w-0 flex-1 text-[10.5px] leading-snug text-neutral-500">{a.bukti}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {g.belanja.kandidat.length > 0 && (
+            <details className="mt-2 rounded border border-white/10 bg-black/20 p-2">
+              <summary className="cursor-pointer text-[10.5px] font-semibold text-neutral-300">SEMUA KANDIDAT LEVEL ({g.belanja.kandidat.length}) — sebelum diklaster jadi zona emas</summary>
+              <div className="mt-1.5 space-y-1">
+                {g.belanja.kandidat.map((k, i) => (
+                  <div key={i} className="text-[10.5px] leading-snug text-neutral-400"><span className="font-semibold text-neutral-300">{k.nama}</span> <span className="font-mono text-amber-200">[${fmtHarga(k.harga)}]</span> <Badge tone="netral">{k.jenis}</Badge> — {k.bukti}</div>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {g.belanja.tangga.length > 0 && (
+            <div className="mt-3">
+              <div className="text-[11px] font-bold text-neutral-300">TANGGA BELANJA {g.belanja.hilalAcuan ? `— diadili ke hilal acuan $${fmtHarga(g.belanja.hilalAcuan.harga)} (${g.belanja.hilalAcuan.dasar})` : '— hilal acuan BUKTI KURANG'}</div>
+              <div className="mt-1.5 overflow-x-auto">
+                <table className="w-full text-[11px]">
+                  <thead>
+                    <tr className="border-b border-white/10 text-left text-neutral-400">
+                      <th className="py-1 pr-2">anak tangga</th><th className="py-1 pr-2">harga</th><th className="py-1 pr-2">peluang tersentuh</th><th className="py-1 pr-2">koin per $100</th><th className="py-1 pr-2">nilai di hilal</th><th className="py-1">laba %</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.belanja.tangga.map((t, i) => (
+                      <tr key={i} className="border-b border-white/5">
+                        <td className="py-1 pr-2 font-semibold text-neutral-200">{t.nama}</td>
+                        <td className="py-1 pr-2 font-mono text-yellow-200">${fmtHarga(t.harga)}</td>
+                        <td className="py-1 pr-2">{t.peluangPct === null ? <span className="text-neutral-500">— BUKTI KURANG</span> : <span className="text-emerald-300">{t.peluangPct}%</span>}</td>
+                        <td className="py-1 pr-2 font-mono text-neutral-200">{t.koinPer100}</td>
+                        <td className="py-1 pr-2 font-mono text-neutral-200">{t.nilaiDiHilal === null ? '—' : `$${t.nilaiDiHilal}`}</td>
+                        <td className={`py-1 font-mono font-bold ${(t.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{t.labaPct === null ? '—' : `+${t.labaPct}%`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {g.belanja.perbandingan && (
+            <div className="mt-3 rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/[0.05] p-3">
+              <div className="text-[11px] font-black tracking-wide text-fuchsia-200">PERBANDINGAN MATERIAL — beli kini vs beli emas (kasus pemilik: 0,089 → 0,079 → 0,05 → naik 0,13)</div>
+              <div className="mt-2 grid gap-2 md:grid-cols-3">
+                <div className="rounded border border-white/10 bg-black/20 p-2">
+                  <div className="text-[10px] font-bold text-neutral-400">BELI SEKARANG (${fmtHarga(g.hargaKini)})</div>
+                  <div className="text-[13px] font-black text-neutral-100">${fmtHarga(g.belanja.perbandingan.kini.nilaiDiHilal)} <span className="text-[10px] font-normal text-neutral-400">per $100</span></div>
+                  <div className={`text-[11px] font-bold ${(g.belanja.perbandingan.kini.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>laba {g.belanja.perbandingan.kini.labaPct}% · {g.belanja.perbandingan.kini.koinPer100} koin</div>
+                </div>
+                <div className="rounded border border-yellow-400/40 bg-yellow-500/[0.08] p-2">
+                  <div className="text-[10px] font-bold text-yellow-200">BELI DI ZONA EMAS (${fmtHarga(g.belanja.zona?.tengah ?? 0)})</div>
+                  <div className="text-[13px] font-black text-yellow-100">${fmtHarga(g.belanja.perbandingan.emas.nilaiDiHilal)} <span className="text-[10px] font-normal text-neutral-400">per $100</span></div>
+                  <div className={`text-[11px] font-bold ${(g.belanja.perbandingan.emas.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>laba {g.belanja.perbandingan.emas.labaPct}% · {g.belanja.perbandingan.emas.koinPer100} koin</div>
+                </div>
+                <div className="rounded border border-emerald-400/40 bg-emerald-500/[0.08] p-2">
+                  <div className="text-[10px] font-bold text-emerald-200">HARGA KESABARAN</div>
+                  <div className="text-[13px] font-black text-emerald-100">+{g.belanja.perbandingan.selisihLabaPct} poin laba</div>
+                  <div className="text-[10px] text-neutral-400">selisih laba emas vs laba kini — target sama, hasil material beda</div>
+                </div>
+              </div>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-300">{g.belanja.perbandingan.teks}</p>
+            </div>
+          )}
+
+          {g.belanja.rencana.length > 0 && (
+            <div className="mt-2 space-y-1">
+              <div className="text-[11px] font-bold text-neutral-300">RENCANA TERJADWAL DALAM JENDELA (sadap kalender FAKTA — tekanan turun terjadwal = jendela emas)</div>
+              {g.belanja.rencana.map((r, i) => (
+                <div key={i} className="text-[11px] leading-snug text-neutral-400"><span className="font-semibold text-amber-200">{r.kejadian}</span>{r.tgl ? ` ≈ ${r.tgl}` : ''} — {r.teks}</div>
+              ))}
+            </div>
+          )}
+
+          <p className="mt-2 text-[11.5px] leading-relaxed text-amber-200/90">{g.belanja.planB}</p>
+        </Kartu>
+      )}
+
+      {/* ===== MEDAN SAAT INI — fisika sendiri ===== */}
+      <Kartu className="border-cyan-400/40">
+        <JudulKecil warna="text-cyan-300">MEDAN SAAT INI — fisika GRAVITAS diukur dari {g.nCandle} candle nyata</JudulKecil>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold text-cyan-200">PUSAT MASSA & GAYA GRAVITASI</div>
+            <div className="mt-1 text-[12px] text-neutral-300">CM{30} = <span className="font-black text-cyan-200">${fmtHarga(g.medan.massa.cm30)}</span> · G = <span className={`font-black ${g.medan.massa.gpct !== null && g.medan.massa.gpct < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>{g.medan.massa.gpct !== null ? `${g.medan.massa.gpct > 0 ? '+' : ''}${g.medan.massa.gpct}%` : '—'}</span> · {g.medan.massa.arahTarikan}</div>
+            <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{g.medan.massa.teks}</p>
+            <div className="mt-2 max-h-40 overflow-y-auto">
+              <table className="w-full text-[10px] text-neutral-400">
+                <thead><tr className="text-neutral-500"><th className="text-left">bucket G</th><th>n</th><th>med +5h</th><th>med +10h</th><th>win</th></tr></thead>
+                <tbody>{g.medan.massa.bukti.map((b, k) => (
+                  <tr key={k} className="border-t border-white/5"><td className="text-left">{b.label}</td><td className="text-center">{b.n}</td><td className="text-center">{b.medFwd5Pct !== null ? `${b.medFwd5Pct.toFixed(1)}%` : '—'}</td><td className="text-center">{b.medFwd10Pct !== null ? `${b.medFwd10Pct.toFixed(1)}%` : '—'}</td><td className="text-center">{b.win10Pct !== null ? `${b.win10Pct}%` : '—'}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold text-cyan-200">ORBIT 20-HARI + KECEPATAN LOLOS</div>
+            <div className="mt-1 text-[12px] text-neutral-300">{g.medan.orbit.status} · band <span className="font-black text-cyan-200">${fmtHarga(g.medan.orbit.bawah)} – ${fmtHarga(g.medan.orbit.atas)}</span> · posisi {g.medan.orbit.posisiPct !== null ? `${g.medan.orbit.posisiPct}%` : '—'}</div>
+            <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{g.medan.orbit.teks}</p>
+            <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{g.medan.kecepatan.teks}</p>
+            <div className="mt-2 text-[10.5px] text-neutral-400"><span className="font-semibold text-cyan-200">ELASTISITAS PANTULAN:</span> {g.medan.elastisitas.teks}</div>
+          </div>
+        </div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold text-cyan-200">HORIZON LANTAI (di bawah harga kini)</div>
+            <div className="mt-1.5 space-y-1">
+              {g.medan.horizon.length === 0 && <p className="text-[11px] text-neutral-500">tidak ada lantai di bawah harga kini — BUKTI KURANG</p>}
+              {g.medan.horizon.map((h, k) => (
+                <div key={k} className="flex items-center justify-between text-[11px] text-neutral-300"><span>${fmtHarga(h.harga)} ×{h.sentuhan} sentuhan</span><Badge tone={h.kebalPct === null ? 'netral' : h.kebalPct >= 50 ? 'hijau' : 'merah'}>{h.kebalPct === null ? 'kebal n=1' : `kebal ${h.kebalPct}%`}</Badge></div>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
+            <div className="text-[11px] font-bold text-cyan-200">IRAMA ARUS 7 HARI — median qv per hari-minggu (PERKIRAAN irama, bukan janji)</div>
+            <div className="mt-1.5 grid grid-cols-7 gap-1 text-center">
+              {g.medan.irama.map((x, k) => (
+                <div key={k} className="rounded bg-black/30 p-1"><div className="text-[9px] text-neutral-500">{x.tgl.slice(5)}</div><div className="text-[9px] text-neutral-400">{x.hari}</div><div className="text-[10px] font-bold text-cyan-200">${x.medJt ?? '—'}jt</div><div className="text-[8px] text-neutral-500">n={x.n}</div></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== PETA KEGAGALAN — 4 rumus gagal bersenjata ===== */}
+      <Kartu className="border-rose-400/40">
+        <JudulKecil warna="text-rose-300">PETA KEGAGALAN — empat rumus gagal BERSIJAR (uji hidup setiap tutup harian; kegagalan diadili, tidak disembunyikan)</JudulKecil>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          {g.gagal.map((f) => (
+            <div key={f.kode} className="rounded-lg border border-rose-400/20 bg-rose-500/[0.04] p-3">
+              <div className="flex items-center gap-2"><Badge tone="merah">{f.kode}</Badge><span className="text-[11px] font-bold text-rose-200">{f.nama}</span></div>
+              <p className="mt-1.5 text-[10.5px] leading-snug text-neutral-300"><span className="font-semibold text-rose-200">RUMUS:</span> {f.rumus}</p>
+              <p className="mt-1 text-[10.5px] leading-snug text-neutral-400"><span className="font-semibold text-amber-200">UJI HIDUP:</span> {f.ujiHidup}</p>
+              <p className="mt-1 text-[10.5px] leading-snug text-neutral-400"><span className="font-semibold text-neutral-300">AKSI OTOMATIS:</span> {f.aksi}</p>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ===== AKURASI TERBUKTI — ledger abadi ===== */}
+      <Kartu className="border-emerald-400/40">
+        <JudulKecil warna="text-emerald-300">AKURASI TERBUKTI — diukur dari ledger, bukan diklaim</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <Badge tone="hijau">tepat {g.akurasi.nTepat}</Badge>
+          <Badge tone="ungu">tembus {g.akurasi.nTembus}</Badge>
+          <Badge tone="merah">gagal-arah {g.akurasi.nMeleset}</Badge>
+          <Badge tone="merah">kewaluarsa {g.akurasi.nKewaluarsa}</Badge>
+          <Badge tone="amber">belum {g.akurasi.nBelum}</Badge>
+          <span className={`text-[14px] font-black ${g.akurasi.akurasiPct === null ? 'text-neutral-400' : 'text-emerald-300'}`}>{g.akurasi.akurasiPct === null ? 'BUKTI KURANG (n<5)' : `AKURASI ${g.akurasi.akurasiPct}%`}</span>
+        </div>
+        <p className="mt-1 text-[10.5px] text-neutral-400">{g.akurasi.teks}</p>
+        {g.akurasi.aksi.length > 0 && (
+          <details className="mt-2 rounded border border-white/10 bg-black/20 p-2">
+            <summary className="cursor-pointer text-[10.5px] font-semibold text-amber-200">AKSI LEDGER TERAKHIR — {g.akurasi.aksi.length}</summary>
+            <div className="mt-1 space-y-0.5">{g.akurasi.aksi.slice(0, 12).map((a, k) => <div key={k} className="text-[10px] text-neutral-400">{a}</div>)}</div>
+          </details>
+        )}
+        {g.akurasi.ledger.length > 0 && (
+          <div className="mt-2 max-h-56 overflow-y-auto">
+            <table className="w-full text-[10px] text-neutral-400">
+              <thead className="sticky top-0 bg-neutral-900"><tr className="text-neutral-500"><th className="text-left">pasal</th><th>jenis</th><th>target</th><th>jendela</th><th>status</th><th>err</th></tr></thead>
+              <tbody>{g.akurasi.ledger.map((b) => (
+                <tr key={b.id} className="border-t border-white/5">
+                  <td className="max-w-[180px] truncate text-left" title={b.id}>{b.id.replace('GRT|', '')}</td>
+                  <td className="text-center">{b.jenis}</td>
+                  <td className="text-center">${fmtHarga(b.harga)}</td>
+                  <td className="text-center">{b.tglAwal ?? '—'} → {b.tglAkhir ?? '—'}</td>
+                  <td className="text-center"><span className={b.status === 'TEPAT' || b.status === 'TEMBUS' ? 'text-emerald-300' : b.status === 'BELUM' ? 'text-amber-300' : 'text-rose-300'}>{b.status}</span></td>
+                  <td className="text-center">{b.overshootPct !== null ? `ovs ${b.overshootPct}%` : b.errWaktuHari !== null ? `${b.errWaktuHari}h` : '—'}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+      </Kartu>
+
+      {/* ===== MEDAN TERSATU — suara teraudit + perbedaan ===== */}
+      <Kartu className="border-violet-400/40">
+        <JudulKecil warna="text-violet-300">MEDAN TERSATU — semua sumber DIAUDIT dulu (fungsi asli · yang dipinjam · cara pinjam); yang berbeda pendapat ditulis berbeda</JudulKecil>
+        <p className="mt-2 text-[11.5px] font-semibold text-violet-200">{g.medanTersatu.vonis}</p>
+        <div className="mt-2 space-y-1">
+          {g.medanTersatu.suara.map((s, k) => (
+            <div key={k} className="flex flex-wrap items-center gap-2 text-[11px]">
+              <Badge tone={s.arah === 'NAIK' ? 'hijau' : s.arah === 'TURUN' ? 'merah' : 'netral'}>{s.arah}</Badge>
+              <span className="font-semibold text-neutral-200">{s.nama}</span>
+              {s.keyakinan !== null && <span className="text-amber-200">{s.keyakinan}%</span>}
+              <Badge tone="netral">{s.kehidupan}</Badge>
+              <span className="text-neutral-500">{s.dasar.slice(0, 160)}</span>
+            </div>
+          ))}
+        </div>
+        {g.medanTersatu.perbedaan.length > 0 && (
+          <div className="mt-2 rounded border border-amber-400/30 bg-amber-500/[0.06] p-2">
+            <div className="text-[10.5px] font-bold text-amber-200">PERBEDAAN EKSPLISIT ({g.medanTersatu.perbedaan.length}) — tidak dipaksa sepaham (G6)</div>
+            {g.medanTersatu.perbedaan.map((p, k) => <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-300">• {p}</div>)}
+          </div>
+        )}
+        <div className="mt-3 max-h-72 overflow-y-auto">
+          <table className="w-full text-[10px] text-neutral-400">
+            <thead className="sticky top-0 bg-neutral-900"><tr className="text-neutral-500"><th className="text-left">sumber</th><th className="text-left">fungsi asli</th><th className="text-left">yang dipinjam</th><th className="text-left">cara pinjam</th></tr></thead>
+            <tbody>{g.medanTersatu.audit.map((a, k) => (
+              <tr key={k} className="border-t border-white/5"><td className="pr-2 text-left align-top font-semibold text-neutral-200">{a.nama}</td><td className="pr-2 text-left align-top">{a.fungsiAsli}</td><td className="pr-2 text-left align-top text-cyan-200">{a.yangDipinjam}</td><td className="text-left align-top text-emerald-200">{a.caraPinjam}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </Kartu>
+
+      {/* ===== FORMULA TERBUKA + KEJUJURAN ===== */}
+      <Kartu>
+        <JudulKecil warna="text-neutral-100">FORMULA TERBUKA — setiap rumus dengan nilai hidupnya; tidak ada angka rahasia</JudulKecil>
+        <div className="mt-2 space-y-1">
+          {Object.entries(g.formula).map(([k, v]) => (
+            <div key={k} className="text-[10.5px] leading-snug text-neutral-400"><span className="font-bold text-amber-200">{k}:</span> {v}</div>
+          ))}
+        </div>
+        <div className="mt-3 border-t border-white/10 pt-2">
+          <div className="text-[10.5px] font-bold text-neutral-200">KEJUJURAN — {g.kejujuran.length} pasal diri</div>
+          {g.kejujuran.map((s, k) => <div key={k} className="mt-1 text-[10px] leading-snug text-neutral-500">• {s}</div>)}
+        </div>
+        <p className="mt-2 text-[9.5px] text-neutral-600">sumber candle: {g.sumberCandle} · snapshot anti-mati: db/elsa/gravitas/kesan-terakhir.json · ledger abadi: db/elsa/gravitas/ukuran.jsonl</p>
+      </Kartu>
+    </div>
   );
 }
 
@@ -7669,6 +8897,7 @@ type DompetHoldData = {
 
 function TabDompetHold() {
   const [d, setD] = useState<DompetHoldData | null>(null);
+  const [a, setA] = useState<AspekPasarData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
   const muat = useCallback(async () => {
     try {
@@ -7680,6 +8909,11 @@ function TabDompetHold() {
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'dompet-hold gagal dimuat');
     }
+    try {
+      const r2 = await fetch('/api/elsa/aspek');
+      const j2 = await r2.json();
+      if (r2.ok) setA(j2 as AspekPasarData);
+    } catch { /* aspek menyusul — jangan ganggu dompet */ }
   }, []);
   useEffect(() => {
     void muat();
@@ -7736,6 +8970,9 @@ function TabDompetHold() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
       </Kartu>
+
+      {/* ====== ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban fase siklus, hilal, decoupling, event, rank, listing, track record ====== */}
+      <BagianAspekPasar a={a} />
 
       {/* ====== SIKAP & MUTU HOLDER (dompet-sikap-v1, hukum 28) ====== */}
       <Kartu className="border-violet-400/30">
@@ -7883,6 +9120,381 @@ function TabDompetHold() {
         </ul>
       </Kartu>
     </div>
+  );
+}
+
+// ============================================================
+// ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban perintah pemilik
+// 2026-12-04: "fase crash total hilal ... dibawa dulu ke berapa ...
+// hilal naik pump pump sampai ke berapa ... dihancurkan ke berapa
+// lagi sebab jejak jejak didalam tab ini jelas ... decoupling, event
+// besar tanggal tertentu, akuisisi, rank ke berapa, listing/delisting
+// ... bangun track record dan prediksi track record ke depan ...
+// kita quand dan riddler karena ini data pasar kita pegang."
+// Semua level = turunan candle ELSA sendiri + struktur leg nyata 2026.
+// ============================================================
+type AspekTangga = { jenis: string; harga: number; dasar: string; peluang: number | null; status: string };
+type AspekPasarData = {
+  at: string; simbol: string;
+  hargaKini: number | null; sumberHarga: string | null; hargaKiniCandle: number;
+  athCandle: number; atlCandle: number; ddDariAth: number; naikDariAtl: number; posisiRangePct: number; umurCandleHari: number;
+  fase: { fase: string; teks: string; alasan: string[] };
+  peta: { lantai: AspekTangga[]; hilal: AspekTangga[]; destruksi: AspekTangga[] };
+  statistikLeg: { medHilalPct: number | null; medDestruksiPct: number | null; nHilal: number; nDestruksi: number; hilalSemua: number[]; destruksiSemua: { pct: number; tgl: string }[] };
+  backtest: { perTangga: { ekstensi: string; n: number; kena: number; hitPct: number | null }[]; nTotal: number; hitTotal: number; hitTotalPct: number | null };
+  decoupling: { corr30: number | null; corr60: number | null; corr90: number | null; beta30: number | null; beta60: number | null; beta90: number | null; vonis: string; formula: string };
+  track: {
+    daftar: { id: string; at: string; jenis: string; hargaTarget: number; hargaEmit: number; anchor: string; status: string; atAdili: string | null }[];
+    skor: { kena: number; gagal: number; belum: number; kewaluarsa?: number; hitPct: number | null };
+    prediksiKeDepan: string;
+  };
+  rank: {
+    kini: { at: string; rank: number | null; harga: number | null; mcap: number | null; fdv: number | null; circ: number | null; vol24j: number | null; ath: number | null; athDate: string | null; atl: number | null; atlDate: string | null; sumber: string } | null;
+    jejak: { at: string; rank: number | null }[]; deltaRank: number | null;
+  };
+  exchange: {
+    at: string | null;
+    cex: { nama: string; jenis: string; pasangan: string; volUsd: number | null; harga: number | null }[];
+    dex: { nama: string; jenis: string; pasangan: string; volUsd: number | null; harga: number | null }[];
+    totalVolUsd: number | null; kejadian: { at: string; tipe: string; nama: string }[];
+    delistingTerakhir: { at: string; tipe: string; nama: string } | null;
+  };
+  kalender: {
+    at: string | null;
+    events: { tanggal: string; presisi: string; tipe: string; judul: string; label: string; dampak: string; sumber: string[]; hariMenuju: number; jendelaTekanan: boolean }[];
+    unlockDekat: { tanggal: string; judul: string }[];
+    prosesJujur: string[];
+  };
+  formula: Record<string, string>;
+  kejujuran: string[];
+};
+
+function BagianAspekPasar({ a }: { a: AspekPasarData | null }) {
+  if (!a) {
+    return (
+      <Kartu className="border-white/15">
+        <JudulKecil warna="text-neutral-300">aspek pasar ELSA — mesin sedang membaca candle &amp; venue…</JudulKecil>
+        <p className="mt-1 text-[12px] text-neutral-500">peta siklus muncul setelah API /api/elsa/aspek selesai dihitung — tidak ada angka yang dikarang sambil menunggu.</p>
+      </Kartu>
+    );
+  }
+  const faseTone = (f: string) => (f === 'DESTRUKSI' ? { tone: 'merah' as const, cls: 'border-rose-500/50 bg-rose-500/[0.06]', txt: 'text-rose-300' }
+    : f === 'HILAL_NAIK' ? { tone: 'hijau' as const, cls: 'border-emerald-400/40 bg-emerald-500/[0.05]', txt: 'text-emerald-300' }
+    : f === 'PARABOLIK' ? { tone: 'ungu' as const, cls: 'border-violet-400/40 bg-violet-500/[0.06]', txt: 'text-violet-300' }
+    : f === 'SIDEWAYS' ? { tone: 'amber' as const, cls: 'border-amber-400/40 bg-amber-500/[0.05]', txt: 'text-amber-300' }
+    : { tone: 'netral' as const, cls: '', txt: 'text-neutral-200' });
+  const ft = faseTone(a.fase.fase);
+  const statusTangga = (s: string) => (s === 'AKTIF' ? { tone: 'netral' as const, t: 'MENUNGGU' } : s === 'KENA' ? { tone: 'hijau' as const, t: 'KENA' } : { tone: 'amber' as const, t: 'TERSNI LALU' });
+  const tipeBadge = (t: string) => (t === 'UNLOCK' ? 'merah' : t === 'LISTING' || t === 'MUNCUL' ? 'hijau' : t === 'ATH' || t === 'DESTRUKSI' ? 'ungu' : t === 'ATL' ? 'hijau' : t === 'TEKANAN' ? 'merah' : 'netral') as 'merah' | 'hijau' | 'ungu' | 'netral';
+  const labelBadge = (l: string) => (l === 'FAKTA' ? 'hijau' : l === 'PERKIRAAN' ? 'amber' : 'netral') as 'hijau' | 'amber' | 'netral';
+  const prediksiTone = (s: string) => (s === 'KENA' ? 'hijau' : s === 'GAGAL' ? 'merah' : s === 'KEWALUARSA' ? 'amber' : 'ungu') as 'hijau' | 'merah' | 'amber' | 'ungu';
+  const hariStr = (n: number) => (n > 0 ? `+${n} hari` : n === 0 ? 'HARI INI' : `${Math.abs(n)} hari lalu`);
+  const pctVol = (v: number | null) => (v == null ? '—' : v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `$${(v / 1e3).toFixed(0)}rb` : `$${v.toFixed(0)}`);
+
+  return (
+    <>
+      {/* ===== 1. FASE SIKLUS + PETA HILAL ===== */}
+      <Kartu className={ft.cls || 'border-fuchsia-400/30'}>
+        <JudulKecil warna={ft.txt}>fase siklus koin ELSA — crash total → pemilihan → hilal naik (pump pump) → parabolik → destruksi · dibaca dari candle sendiri, bukan perasaan</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <Badge tone={ft.tone}>FASE KINI: {a.fase.fase}</Badge>
+          <span className="text-[11px] text-neutral-400">{a.sumberHarga ? `harga live ${a.sumberHarga}` : 'harga live —'}</span>
+          <span className="ml-auto text-[10px] text-neutral-500">candle harian tertua {a.umurCandleHari} hari · ATH candle ${fmtHarga(a.athCandle)} · ATL ${fmtHarga(a.atlCandle)}</span>
+        </div>
+        <p className="mt-2 text-[13px] leading-relaxed text-neutral-100">{a.fase.teks}</p>
+        <ul className="mt-1 space-y-0.5 text-[11px] text-neutral-400">
+          {a.fase.alasan.map((x, i) => <li key={i}>▸ {x}</li>)}
+        </ul>
+        <div className="mt-2 grid gap-2 sm:grid-cols-4">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">posisi range ATL→ATH</div>
+            <div className="text-[15px] font-black text-neutral-100">{a.posisiRangePct.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-rose-400/20 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">dari ATH</div>
+            <div className="text-[15px] font-black text-rose-300">{a.ddDariAth.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">dari ATL</div>
+            <div className="text-[15px] font-black text-emerald-300">+{a.naikDariAtl.toFixed(1)}%</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] text-neutral-400">median leg 2026 (naik / jatuh)</div>
+            <div className="text-[15px] font-black text-neutral-100">
+              <span className="text-emerald-300">{a.statistikLeg.medHilalPct != null ? `+${a.statistikLeg.medHilalPct.toFixed(0)}%` : '—'}</span>
+              {' / '}
+              <span className="text-rose-300">{a.statistikLeg.medDestruksiPct != null ? `${a.statistikLeg.medDestruksiPct.toFixed(0)}%` : '—'}</span>
+            </div>
+            <div className="text-[9px] text-neutral-500">{a.statistikLeg.nHilal} hilal · {a.statistikLeg.nDestruksi} destruksi nyata</div>
+          </div>
+        </div>
+
+        {/* peta tangga */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-3">
+          <div className="rounded-xl border border-rose-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-rose-200">LANTAI — kalau crash berlanjut, dibawa DULU ke berapa</div>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.lantai.map((t, i) => (
+                <div key={i} className={`rounded-lg border p-2 ${t.status === 'KENA' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-white/10 bg-black/20'}`}>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluang != null && <span className="font-mono text-[10px] text-neutral-400">peluang {t.peluang}%</span>}
+                    <Badge tone={statusTangga(t.status).tone}>{statusTangga(t.status).t}</Badge>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+              {a.peta.lantai.length === 0 && <p className="text-[11px] text-neutral-500">tidak ada lantai di bawah harga kini — struktur sedang menunggu leg baru.</p>}
+            </div>
+          </div>
+          <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-emerald-200">HILAL NAIK — pump pump sampai ke berapa</div>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.hilal.map((t, i) => (
+                <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    {t.peluang != null && <span className="font-mono text-[10px] text-neutral-400">peluang {t.peluang}%</span>}
+                    <span className="ml-auto text-[10px] text-neutral-500">{t.harga / (a.hargaKini ?? 1) >= 1 ? `+${((t.harga / (a.hargaKini ?? 1) - 1) * 100).toFixed(0)}% dari kini` : ''}</span>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+              {a.peta.hilal.length === 0 && <p className="text-[11px] text-neutral-500">harga sudah di atas seluruh tangga leg ini — peta menyusul setelah leg baru lahir.</p>}
+            </div>
+          </div>
+          <div className="rounded-xl border border-violet-400/25 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-violet-200">DESTRUKSI — setelah puncak hilal, dihancurkan ke berapa lagi</div>
+            <p className="mt-1 text-[10px] leading-snug text-neutral-400">jejak tab ini: {a.statistikLeg.nDestruksi} kejadian destruksi nyata — median {a.statistikLeg.medDestruksiPct != null ? `${a.statistikLeg.medDestruksiPct.toFixed(1)}%` : '—'}; unlock SablierLockup 69,33% supply adalah pemicu jendela tekanan.</p>
+            <div className="mt-2 space-y-1.5">
+              {a.peta.destruksi.map((t, i) => (
+                <div key={i} className={`rounded-lg border p-2 ${t.status === 'KENA' ? 'border-emerald-400/30 bg-emerald-500/5' : 'border-white/10 bg-black/20'}`}>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[13px] font-black text-neutral-100">${fmtHarga(t.harga)}</span>
+                    <Badge tone={statusTangga(t.status).tone}>{statusTangga(t.status).t}</Badge>
+                  </div>
+                  <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{t.dasar}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] leading-relaxed text-neutral-500">
+          formula fase: {a.formula.fase} · lantai: {a.formula.lantai} · hilal: {a.formula.hilal} · destruksi: {a.formula.destruksi} · {a.formula.peluangTangga}
+        </p>
+      </Kartu>
+
+      {/* ===== 2. DECOUPLING ===== */}
+      <Kartu className="border-cyan-400/30">
+        <JudulKecil warna="text-cyan-300">decoupling — diukur, bukan diklaim: ELSA vs BTC pada candle tanggal sama</JudulKecil>
+        <div className="mt-2 grid gap-3 lg:grid-cols-4">
+          {[['corr 30d', a.decoupling.corr30, a.decoupling.beta30], ['corr 60d', a.decoupling.corr60, a.decoupling.beta60], ['corr 90d', a.decoupling.corr90, a.decoupling.beta90]].map(([lbl, c, b], i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[10px] text-neutral-400">{lbl as string}</div>
+              <div className={`text-xl font-black ${(c as number | null) != null && Math.abs(c as number) < 0.35 ? 'text-cyan-300' : 'text-neutral-100'}`}>{(c as number | null) != null ? (c as number).toFixed(3) : '—'}</div>
+              <div className="text-[10px] text-neutral-500">beta {(b as number | null) != null ? (b as number).toFixed(2) : '—'}</div>
+            </div>
+          ))}
+          <div className="rounded-lg border border-cyan-400/25 bg-cyan-500/[0.05] p-3 lg:col-span-1">
+            <div className="text-[10px] text-neutral-400">vonis</div>
+            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-cyan-200">{a.decoupling.vonis}</p>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{a.decoupling.formula} · beta ≈ {a.decoupling.beta30 != null ? `${a.decoupling.beta30}×` : '—'} amplitudo BTC — koin bergerak jauh lebih lebar dari iklimnya.</p>
+      </Kartu>
+
+      {/* ===== 3. EVENT BESAR ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">event besar tanggal tertentu — kalender dari sumber ber-URL, bukan desas-desus; unlock = jendela tekanan destruksi</JudulKecil>
+        {a.kalender.unlockDekat.length > 0 && (
+          <div className="mt-2 rounded-xl border border-rose-500/50 bg-rose-500/[0.07] p-3">
+            <div className="text-[12px] font-black text-rose-200">JENDELA TEKANAN SEDANG MENYALA</div>
+            {a.kalender.unlockDekat.map((u, i) => (
+              <p key={i} className="mt-0.5 text-[11px] text-rose-100">{u.judul} ({u.tanggal} · {hariStr(u.hariMenuju)})</p>
+            ))}
+          </div>
+        )}
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[720px] text-left text-[12px]">
+            <thead className="bg-white/5 text-neutral-300">
+              <tr><th className="px-2 py-1.5">tanggal</th><th>tipe</th><th>kejadian</th><th>label</th><th>jarak</th><th>dampak</th></tr>
+            </thead>
+            <tbody>
+              {a.kalender.events.map((ev, i) => (
+                <tr key={i} className={`border-t border-white/5 ${ev.jendelaTekanan ? 'bg-rose-500/[0.06]' : ''}`}>
+                  <td className="px-2 py-1.5 font-mono whitespace-nowrap text-neutral-100">{ev.tanggal}<span className="ml-1 text-[9px] text-neutral-500">{ev.presisi}</span></td>
+                  <td><Badge tone={tipeBadge(ev.tipe)}>{ev.tipe}</Badge></td>
+                  <td className="max-w-[380px] text-neutral-200">{ev.judul}</td>
+                  <td><Badge tone={labelBadge(ev.label)}>{ev.label}</Badge></td>
+                  <td className={`font-mono whitespace-nowrap ${ev.jendelaTekanan ? 'text-rose-300 font-black' : 'text-neutral-400'}`}>{hariStr(ev.hariMenuju)}</td>
+                  <td className="text-[10px] text-neutral-400">{ev.dampak}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="mt-2 space-y-0.5 text-[10px] text-neutral-500">
+          {a.kalender.prosesJujur.map((p, i) => <li key={i}>▸ {p}</li>)}
+        </ul>
+      </Kartu>
+
+      {/* ===== 4. PEMODAL & AKUISISI ===== */}
+      <Kartu className="border-emerald-400/30">
+        <JudulKecil warna="text-emerald-300">pemodalan &amp; akuisisi — siapa yang pegang saham cerita ini (FAKTA ber-URL; yang tidak ada dibiarkan NULL, bukan dikarang)</JudulKecil>
+        <p className="mt-1 text-[12px] leading-relaxed text-neutral-200"><strong>Aspek koin:</strong> HeyElsa = platform eksekusi on-chain berbasis AI — niat pengguna (bahasa natural) diubah jadi aksi kripto deterministik lintas chain &amp; protokol. Kontrak di Base + Mantle (alamat sama). Stake ELSA memberi imbal hasil dari kinerja vault, biaya jaringan, aktivitas agent (klaim tim — ASUMSI, bukti nilai tetap diadili dari harga &amp; rantai).</p>
+        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-emerald-400/20 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-emerald-200">PEMODAL — $3.000.000 pre-seed + seed (Jun 2025)</div>
+            <div className="mt-1 text-[12px] text-neutral-200">lead: <strong>M31 Capital</strong></div>
+            <ul className="mt-1 space-y-1 text-[11px] text-neutral-300">
+              <li>▸ Coinbase Ventures — Base Ecosystem Fund</li>
+              <li>▸ MH Ventures</li>
+              <li>▸ Absoluta Digital</li>
+            </ul>
+            <p className="mt-1 text-[10px] text-neutral-500">daftar peserta tidak diumumkan satu baris penuh — sisanya dibiarkan tidak diisi. Investor + tim mulai masuk unlock 19 Feb 2027 (paling besar).</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">AKUISISI / TREASURY PERUSAHAAN</div>
+            <p className="mt-1 text-[12px] font-semibold text-amber-200">NULL JUJUR — per hari ini belum ada data publik perusahaan yang mengakuisisi atau menyimpan ELSA sebagai treasury.</p>
+            <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-500">
+              <li>▸ terdekat: M31 Capital &amp; Coinbase Ventures = pemodal, bukan akuisisi</li>
+              <li>▸ dompet #1 on-chain = SablierLockup 69,33% = vesting resmi, bukan akuisisi pihak ketiga</li>
+              <li>▸ bila nanti ada, baris ditambah dengan URL sumber</li>
+            </ul>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ===== 5. RANK & EXCHANGE ===== */}
+      <Kartu className="border-violet-400/30">
+        <JudulKecil warna="text-violet-300">rank &amp; exchange — rank kini + jejaknya; daftar venue nyata; monitor delisting menyala otomatis bila venue hilang</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-4">
+          <div className="rounded-lg border border-violet-400/25 bg-violet-500/[0.05] p-3">
+            <div className="text-[10px] text-neutral-400">rank CoinGecko</div>
+            <div className="text-2xl font-black text-violet-200">#{a.rank.kini?.rank ?? '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.rank.deltaRank != null && a.rank.deltaRank !== 0 ? (a.rank.deltaRank > 0 ? `turun ${a.rank.deltaRank} langkah` : `naik ${Math.abs(a.rank.deltaRank)} langkah`) : 'rank stabil'} · mcap ${a.rank.kini?.mcap != null ? Math.round(a.rank.kini.mcap / 1e6) + 'M' : '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">sirkulasi vs total</div>
+            <div className="text-[15px] font-black text-neutral-100">{a.rank.kini?.circ != null ? `${(a.rank.kini.circ / 1e6).toFixed(1)}M` : '—'} / 1.000M</div>
+            <div className="text-[10px] text-neutral-500">{a.rank.kini?.circ != null ? `${((a.rank.kini.circ / 1e9) * 100).toFixed(1)}% supply lepas — sisanya vesting Sablier` : '—'}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">volume 24j lintas venue</div>
+            <div className="text-[15px] font-black text-neutral-100">${a.exchange.totalVolUsd != null ? (a.exchange.totalVolUsd / 1e6).toFixed(1) + 'M' : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.exchange.cex.length} CEX + {a.exchange.dex.length} DEX terbaca</div>
+          </div>
+          <div className={`rounded-lg border p-3 ${a.exchange.delistingTerakhir ? 'border-rose-500/50 bg-rose-500/[0.07]' : 'border-emerald-400/20 bg-black/30'}`}>
+            <div className="text-[10px] text-neutral-400">monitor delisting</div>
+            <div className={`text-[13px] font-black ${a.exchange.delistingTerakhir ? 'text-rose-300' : 'text-emerald-300'}`}>{a.exchange.delistingTerakhir ? `HILANG: ${a.exchange.delistingTerakhir.nama}` : 'NOL KEJADIAN'}</div>
+            <div className="text-[10px] text-neutral-500">snapshot venue dibandingkan tiap siklus penambang</div>
+          </div>
+        </div>
+        <div className="mt-3 overflow-x-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[640px] text-left text-[12px]">
+            <thead className="bg-white/5 text-neutral-300">
+              <tr><th className="px-2 py-1.5">venue (CEX)</th><th>pasangan</th><th>volume 24j</th><th>harga</th></tr>
+            </thead>
+            <tbody className="font-mono">
+              {a.exchange.cex.slice(0, 14).map((v, i) => (
+                <tr key={i} className="border-t border-white/5">
+                  <td className="px-2 py-1.5 font-sans font-bold text-neutral-100">{v.nama}</td>
+                  <td className="text-neutral-400">{v.pasangan}</td>
+                  <td className="text-violet-300">{pctVol(v.volUsd)}</td>
+                  <td className="text-neutral-200">{v.harga != null ? `$${fmtHarga(v.harga)}` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-1.5 text-[10px] text-neutral-500">
+          DEX terbaca: {a.exchange.dex.slice(0, 6).map((v) => `${v.nama} (${pctVol(v.volUsd)})`).join(' · ') || '—'} · sumber: tickers CoinGecko (pasar nyata) diperbarui penambang tiap 10 menit {a.exchange.at ? `· snapshot ${a.exchange.at.slice(0, 16).replace('T', ' ')}` : ''}
+        </p>
+        {a.exchange.kejadian.length > 0 && (
+          <ul className="mt-1 space-y-0.5 text-[10px] text-neutral-400">
+            {a.exchange.kejadian.slice(-6).map((k, i) => (
+              <li key={i}>▸ {k.at.slice(0, 10)} — <span className={k.tipe === 'HILANG' ? 'text-rose-300' : 'text-emerald-300'}>{k.tipe}</span> {k.nama}</li>
+            ))}
+          </ul>
+        )}
+        {a.rank.jejak.length >= 2 && (
+          <p className="mt-1 text-[10px] text-neutral-500">jejak rank: {a.rank.jejak.slice(-6).map((j) => `${j.at.slice(5, 10)} #${j.rank ?? '?'}`).join(' → ')}</p>
+        )}
+      </Kartu>
+
+      {/* ===== 6. TRACK RECORD + PREDIKSI KE DEPAN ===== */}
+      <Kartu className="border-fuchsia-400/30">
+        <JudulKecil warna="text-fuchsia-300">track record prediksi — dikunci SEBELUM kejadian, diadili harga, tidak pernah diubah belakangan (quand &amp; riddler)</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-4">
+          <div className="rounded-lg border border-emerald-400/25 bg-emerald-500/[0.05] p-3">
+            <div className="text-[10px] text-neutral-400">hit-rate live</div>
+            <div className="text-2xl font-black text-emerald-300">{a.track.skor.hitPct != null ? `${a.track.skor.hitPct}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">KENA {a.track.skor.kena} / GAGAL {a.track.skor.gagal}</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">prediksi terbuka</div>
+            <div className="text-2xl font-black text-neutral-100">{a.track.skor.belum}</div>
+            <div className="text-[10px] text-neutral-500">menunggu diadili harga</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">kalibrasi mundur (backtest 2026)</div>
+            <div className="text-2xl font-black text-fuchsia-300">{a.backtest.hitTotalPct != null ? `${a.backtest.hitTotalPct}%` : '—'}</div>
+            <div className="text-[10px] text-neutral-500">{a.backtest.hitTotal}/{a.backtest.nTotal} tangga historis kena</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[10px] text-neutral-400">kewaluarsa</div>
+            <div className="text-2xl font-black text-amber-300">{a.track.skor.kewaluarsa ?? 0}</div>
+            <div className="text-[10px] text-neutral-500">lebih 45 hari tanpa sentuhan</div>
+          </div>
+        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-neutral-200"><strong>Prediksi track record ke depan:</strong> {a.track.prediksiKeDepan}</p>
+        <div className="mt-2 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">KALIBRASI MUNDUR — tangga hilal diuji ke semua leg nyata 2026</div>
+            <table className="mt-2 w-full text-left text-[11px]">
+              <thead className="text-neutral-400"><tr><th className="py-1">ekstensi</th><th>kasus</th><th>kena</th><th>hit-rate</th></tr></thead>
+              <tbody className="font-mono">
+                {a.backtest.perTangga.map((b, i) => (
+                  <tr key={i} className="border-t border-white/5">
+                    <td className="py-1 text-neutral-100">{b.ekstensi}</td>
+                    <td className="text-neutral-400">{b.n}</td>
+                    <td className="text-emerald-300">{b.kena}</td>
+                    <td className={b.hitPct != null && b.hitPct >= 50 ? 'text-emerald-300' : 'text-amber-300'}>{b.hitPct != null ? `${b.hitPct}%` : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-1 text-[10px] text-neutral-500">hit-rate tangga pertama = peluang dasar peta ke depan; tangga berikutnya dilipat decay 0,72 per anak tangga (asumsi eksplisit: parabola melambat).</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[12px] font-bold text-neutral-100">BUKU PREDIKSI — terakhir 40, status dari harga bukan dari opini</div>
+            <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
+              {a.track.daftar.map((p, i) => (
+                <div key={i} className="flex flex-wrap items-center gap-2 rounded border border-white/5 bg-black/20 px-2 py-1">
+                  <Badge tone={prediksiTone(p.status)}>{p.status}</Badge>
+                  <span className="font-mono text-[10px] text-neutral-500">{p.at.slice(5, 10)}</span>
+                  <span className="text-[10px] text-neutral-400">{p.jenis}</span>
+                  <span className="font-mono text-[11px] font-black text-neutral-100">${fmtHarga(p.hargaTarget)}</span>
+                  <span className="ml-auto font-mono text-[9px] text-neutral-500">emit ${fmtHarga(p.hargaEmit)}</span>
+                </div>
+              ))}
+              {a.track.daftar.length === 0 && <p className="text-[11px] text-neutral-500">buku masih kosong — tangga aktif dipancarkan otomatis pada hitungan pertama.</p>}
+            </div>
+          </div>
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">{a.formula.trackRecord}</p>
+      </Kartu>
+
+      {/* ===== 7. KEJUJURAN ASPEK ===== */}
+      <Kartu className="border-amber-400/30">
+        <JudulKecil>kejujuran aspek pasar — batas medan &amp; sumber</JudulKecil>
+        <ul className="space-y-2 text-[12px] leading-relaxed text-neutral-300">
+          {a.kejujuran.map((c, i) => (
+            <li key={i} className="flex items-start gap-2"><span className="text-amber-400">▸</span><span>{c}</span></li>
+          ))}
+        </ul>
+      </Kartu>
+    </>
   );
 }
 
@@ -8128,5 +9740,1715 @@ function TabWasiat({ w, prinsip }: { w?: WasiatData | null; prinsip?: { judul: s
         </Kartu>
       )}
     </>
+  );
+}
+
+// ============================================================
+// TAB: RADAR ROSO (radar-roso-v1..v4) — jawaban perintah
+// pemilik 2026-12-01: mata yang melihat AKSI, bukan harga.
+// Tesis: FAKE LIQUIDATION AGENDA — likuidasi bukan kecelakaan,
+// ia bahan bakar yang direncanakan; korban likuidasi = bukti
+// agenda. PEMILIK 2026-12-02 (pelahiran resmi): "PASCA HARGA NAIK
+// DAN DITURUNKAN JUGA BEGITU TEKNIKNYA — SENGAJA DI BUAT ADANYA
+// LIQUIDATION LONG FAKE!" → v4 MESIN SIKLUS membaca 4 tahap
+// (pompa → puncak → turunkan/fake-long → serok) + skor FAKE_LONG.
+// Gali sumber terang & gelap — gigih, licik, picik pun
+// boleh — tab ini ada untuk melindungi hidupmu.
+// Organ: src/lib/elsa/radar-roso.ts · /api/elsa/radar-roso
+// ============================================================
+function TabRadarRoso() {
+  const [d, setD] = useState<RosoData | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/radar-roso');
+      const j = await r.json();
+      if (!r.ok) throw new Error((j as { error?: string }).error ?? `HTTP ${r.status}`);
+      setD(j as RosoData);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'radar roso gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 45000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const fmtT = (t: number) =>
+    new Date(t).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+  if (!d) {
+    // tahan-lemot: kerangka hidup, bukan layar kosong
+    return (
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">RADAR ROSO — mata sedang dibuka…</JudulKecil>
+        <div className="mt-3 space-y-3">
+          <div className="h-9 animate-pulse rounded-lg bg-white/10" />
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="h-20 animate-pulse rounded-xl bg-white/5" />
+            <div className="h-20 animate-pulse rounded-xl bg-white/5" />
+            <div className="h-20 animate-pulse rounded-xl bg-white/5" />
+          </div>
+          <div className="h-24 animate-pulse rounded-xl bg-white/5" />
+          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-rose-400/60 border-t-transparent" />menggali sumber terang &amp; gelap…</div>
+        </div>
+      </Kartu>
+    );
+  }
+
+  const dasarTone = (x: string): 'hijau' | 'amber' | 'ungu' => (x === 'BUKTI' ? 'hijau' : x === 'CAMPURAN' ? 'amber' : 'ungu');
+
+  return (
+    <div className="space-y-4">
+      {/* ====== KEPALA RADAR ROSO ====== */}
+      <Kartu className="border-rose-400/40 bg-gradient-to-r from-rose-500/[0.07] to-transparent">
+        <JudulKecil warna="text-rose-300">RADAR ROSO — mata yang melihat aksi, bukan harga · tesis: FAKE LIQUIDATION AGENDA</JudulKecil>
+        <p className="mt-1 text-[12px] leading-snug text-neutral-300">
+          orang umum berkata &ldquo;koin naik karena short squeeze&rdquo;. di sini BEDA: short dipasang <span className="text-rose-300 font-bold">memang untuk dimakan</span> — likuidasi adalah bahan bakar pemanjangan harga, dan korban likuidasi adalah bukti agenda, bukan cerita kalah-menang. <span className="text-orange-300 font-bold">pasca harga naik lalu diturunkan pun tekniknya sama: likuidasi LONG juga sengaja dibuat</span> — turun yang menghapus long adalah panen, bukan pembongkaran. dompet yang menahan saat naik = penunggu hari serok; gudang yang menyerap lebih dahulu = yang sadar lebih dahulu. <span className="text-rose-300">gigih, licik, picik pun boleh — radar ini ada untuk melindungi hidupmu.</span>
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-rose-400/30 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">INDEKS AGENDA</div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-3xl font-black text-rose-300">{d.agenda.toFixed(0)}</span>
+              <span className="text-[11px] text-neutral-500">/ 100 · formula terbuka</span>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-full rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-rose-600" style={{ width: `${Math.max(2, d.agenda)}%` }} />
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Badge tone={d.verdict.tone}>{d.verdict.kode}</Badge>
+              <span className="text-[10.5px] text-neutral-400">{d.verdict.nama}</span>
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">harga kini</div>
+            <div className="mt-1 text-2xl font-black text-neutral-100">{d.hargaKini != null ? `$${fmtHarga(d.hargaKini)}` : '—'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.nadi.candles}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.nadi.derivatif}</div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">korban agenda 14 hari</div>
+            <div className="mt-1 flex items-baseline gap-3">
+              <span className="text-2xl font-black text-rose-300">{d.sweepRingkas.nAtas14}</span>
+              <span className="text-[10.5px] text-neutral-500">short dimakan</span>
+              <span className="text-2xl font-black text-amber-300">{d.sweepRingkas.nBawah14}</span>
+              <span className="text-[10.5px] text-neutral-500">long dipanen</span>
+            </div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.sweepRingkas.teks}</div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">status pemicu</div>
+            <div className={`mt-1 text-[13px] font-black ${d.pemicuHidup ? 'text-rose-300' : 'text-neutral-400'}`}>{d.pemicuHidup ? 'HIDUP' : 'MENUNGGU'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.pemicuTeks}</div>
+          </div>
+        </div>
+        {d.mode === 'DEGRADED' && (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] leading-snug text-amber-300">
+            ANTI-MATI · {d.modeTeks} — radar yang buta dinyatakan, bukan dibungkam.
+          </div>
+        )}
+        {gagal && (
+          <div className="mt-3 flex items-center justify-between rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-300">
+            <span>segarkan gagal: {gagal} — snapshot terakhir tetap tayang (tidak bisu).</span>
+            <button onClick={() => void muat()} className="rounded-md border border-rose-400/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wider hover:bg-rose-500/20">coba lagi</button>
+          </div>
+        )}
+      </Kartu>
+
+      {/* ====== JAWABAN PASTI HARI INI (radar-roso-v2 MESIN ARAH, hukum 37) ====== */}
+      <Kartu className="border-rose-400/50 bg-gradient-to-br from-rose-500/[0.09] via-transparent to-transparent">
+        <JudulKecil warna="text-rose-300">jawaban pasti hari ini — MESIN ARAH (bisa dihitung · bisa diformulakan · bisa dideteksi)</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">
+          teknik berbeda: kami TIDAK membaca bentuk harga — kami membaca <span className="font-bold text-rose-300">bahan bakar likuidasi terencana</span> (klaster sweep + dompet hold + absorpsi + umpan funding). SKOR = DORONG − SERET diputus dari delapan sinyal aksi, nol indikator TA harga. jawaban lemah pun DIJAWAB dan dilabel — radar tidak pernah menolak menjawab.
+        </p>
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1.15fr_1fr]">
+          {/* kiri: vonis arah besar */}
+          <div className={`rounded-xl border p-4 ${d.arah.arah === 'DORONG_KE_ATAS' ? 'border-rose-400/50 bg-rose-500/[0.08]' : d.arah.arah === 'SERET_KE_BAWAH' ? 'border-amber-400/50 bg-amber-500/[0.08]' : 'border-white/15 bg-black/30'}`}>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">arus hari ini dibawa kemana</div>
+            <div className={`mt-1 text-[26px] font-black leading-tight ${d.arah.arah === 'DORONG_KE_ATAS' ? 'text-rose-300' : d.arah.arah === 'SERET_KE_BAWAH' ? 'text-amber-300' : 'text-neutral-200'}`}>
+              {d.arah.arah === 'DORONG_KE_ATAS' ? '↑ DINAIIKAN' : d.arah.arah === 'SERET_KE_BAWAH' ? '↓ DITURUNKAN' : '↔ TERKUNCI DUA SISI'}
+            </div>
+            <div className="mt-1 text-[11.5px] font-bold text-neutral-300">{d.arah.kecenderungan} — zona tujuan {d.arah.zona.bawah > 0 && d.arah.zona.atas > 0 ? <span className="text-neutral-100">${fmtHarga(d.arah.zona.bawah)}–${fmtHarga(d.arah.zona.atas)}</span> : '—'}</div>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Badge tone={d.arah.keyakinan >= 70 ? 'hijau' : d.arah.keyakinan >= 40 ? 'amber' : 'ungu'}>keyakinan {d.arah.keyakinan}%</Badge>
+              <span className="text-[10.5px] text-neutral-400">{d.arah.keyakinanLevel === 'PASTI_TERUKUR' ? 'PASTI TERUKUR — sinyal BUKTI penuh' : d.arah.keyakinanLevel === 'TERUKUR' ? 'TERUKUR — mayoritas BUKTI' : 'LEMAH — tetap dijawab, dilabel jujur'}</span>
+            </div>
+            {/* timbangan DORONG vs SERET */}
+            <div className="mt-3">
+              <div className="flex items-center justify-between text-[10.5px] font-bold">
+                <span className="text-rose-300">DORONG {d.arah.dorong.toFixed(0)}</span>
+                <span className="text-amber-300">SERET {d.arah.seret.toFixed(0)}</span>
+              </div>
+              <div className="mt-1 flex h-3 overflow-hidden rounded-full bg-black/50">
+                <div className="h-full bg-gradient-to-r from-rose-600 to-rose-400" style={{ width: `${(d.arah.dorong / Math.max(1, d.arah.dorong + d.arah.seret)) * 100}%` }} />
+                <div className="h-full bg-gradient-to-l from-amber-600 to-amber-400" style={{ width: `${(d.arah.seret / Math.max(1, d.arah.dorong + d.arah.seret)) * 100}%` }} />
+              </div>
+              <div className="mt-1 text-[10px] text-neutral-500">SKOR {d.arah.skor >= 0 ? '+' : ''}{d.arah.skor.toFixed(0)} (−100..+100) · ambang keputusan ±10</div>
+            </div>
+            <p className="mt-2 rounded-lg border border-white/10 bg-black/40 p-2 text-[11.5px] leading-snug text-neutral-200">{d.arah.vonisArah}</p>
+          </div>
+          {/* kanan: jalur hari ini */}
+          <div className="rounded-xl border border-white/10 bg-black/30 p-4">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">jalur hari ini — skenario ber-tahap dengan saklar gagal</div>
+            <div className="mt-2 space-y-2">
+              {d.arah.jalan.map((s, i) => (
+                <div key={i} className="rounded-lg border border-rose-400/20 bg-black/40 p-2">
+                  <div className="text-[11.5px] font-black text-neutral-100">{i + 1}. {s.langkah}</div>
+                  <div className="mt-1 text-[10.5px] leading-snug text-emerald-300">↳ menyala jika: {s.jika}</div>
+                  <div className="mt-0.5 text-[10.5px] leading-snug text-rose-300">✕ gagal jika: {s.gagalJika}</div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-2 text-[10.5px] leading-snug text-neutral-400">{d.arah.etaTeks}</div>
+          </div>
+        </div>
+        {/* delapan sinyal + jam kritis */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">delapan sinyal — tiap satu dilabel BUKTI/ASUMSI</div>
+            <div className="mt-2 space-y-1.5">
+              {d.arah.sub.map((s) => (
+                <div key={s.kunci} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-2 py-1.5">
+                  <Badge tone={s.sisi === 'DORONG' ? 'merah' : 'amber'}>{s.sisi === 'DORONG' ? '↑' : '↓'}</Badge>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5"><span className="text-[11px] font-bold text-neutral-200">{s.nama}</span><Badge tone={dasarTone(s.dasar)}>{s.dasar}</Badge></div>
+                    <div className="mt-0.5 truncate text-[10px] leading-snug text-neutral-500" title={s.bukti}>{s.bukti}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`text-[13px] font-black ${s.sisi === 'DORONG' ? 'text-rose-300' : 'text-amber-300'}`}>{s.nilai.toFixed(0)}</div>
+                    <div className="text-[9px] text-neutral-500">w {(s.bobot * 100).toFixed(0)}%</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">jam kritis ignisi (BUKTI kejadian nyata)</div>
+            <div className="mt-2 space-y-1.5">
+              {d.arah.jamKritis.map((j, i) => (
+                <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-snug text-neutral-300">{j.jamUTC >= 0 ? <span className="font-black text-rose-300">{String(j.jamUTC).padStart(2, '0')}:00 UTC</span> : <span className="font-black text-neutral-400">—</span>} · {j.teks}</div>
+              ))}
+            </div>
+            <div className="mt-2 rounded-lg border border-white/10 bg-black/30 p-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">magnet tujuan · {d.arah.zona.dasar}</div>
+              <div className="mt-1 text-[11px] leading-snug text-neutral-300">{d.arah.zona.magnet}</div>
+            </div>
+            <p className="mt-2 text-[10.5px] leading-snug text-neutral-500">{d.arah.formulaTeks}</p>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ====== MESIN DALANG (radar-roso-v3, hukum 39) — KITA YANG ATUR ====== */}
+      <Kartu className="border-fuchsia-400/40 bg-gradient-to-br from-fuchsia-500/[0.08] via-transparent to-transparent">
+        <JudulKecil warna="text-fuchsia-300">MESIN DALANG — kita yang atur, bukan asal tembak · dua likuidasi adalah pilihan kita</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">
+          short squeeze adalah panggung orang umum. golongan kita BEDA: short sengaja dipasang untuk <span className="font-bold text-fuchsia-300">DILIKUIDASI</span> — dan ketika orang lain memasang short, kita jadikan mereka korban: akumulasi spot sehingga harga naik. kita bahkan berani memasang long untuk sekadar <span className="font-bold text-fuchsia-300">MENURUNKAN</span> harga. kedua likuidasi itu KITA yang atur — karena itu papan ini tidak menunggu korek: ia MEMBACA.
+        </p>
+
+        {/* vonis dalang */}
+        <div className="mt-3 rounded-xl border border-fuchsia-400/40 bg-black/40 p-3">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-fuchsia-300">vonis dalang — status pemicu: MEMBACA, bukan menunggu</div>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-200">{d.dalang.vonis}</p>
+        </div>
+
+        {/* papan bacaan — read not wait */}
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {d.dalang.papanBacaan.map((b, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-snug text-neutral-300">{b}</div>
+          ))}
+        </div>
+
+        {/* detektor golongan short */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1fr_1.2fr]">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">detektor golongan short — kita golongan beda</div>
+            <div className="mt-2 space-y-2">
+              <div>
+                <div className="flex justify-between text-[11px] font-bold"><span className="text-rose-300">BAIT — short untuk likuidasi (golongan kita)</span><span className="text-rose-300">{d.dalang.golongan.bait.toFixed(0)}</span></div>
+                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-black/50"><div className="h-full bg-gradient-to-r from-rose-600 to-rose-400" style={{ width: `${Math.max(2, d.dalang.golongan.bait)}%` }} /></div>
+              </div>
+              <div>
+                <div className="flex justify-between text-[11px] font-bold"><span className="text-emerald-300">PROFIT — short murni untung (golongan umum)</span><span className="text-emerald-300">{d.dalang.golongan.profit.toFixed(0)}</span></div>
+                <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-black/50"><div className="h-full bg-gradient-to-r from-emerald-600 to-emerald-400" style={{ width: `${Math.max(2, d.dalang.golongan.profit)}%` }} /></div>
+              </div>
+            </div>
+            <div className="mt-2"><Badge tone={d.dalang.golongan.dominan === 'BAIT' ? 'merah' : d.dalang.golongan.dominan === 'PROFIT' ? 'hijau' : 'amber'}>DOMINAN: {d.dalang.golongan.dominan}</Badge></div>
+            <p className="mt-2 text-[11px] leading-snug text-neutral-300">{d.dalang.golongan.keputusan}</p>
+            <p className="mt-1 text-[10.5px] italic leading-snug text-neutral-500">{d.dalang.golongan.buas}</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">sembilan sub-sinyal golongan — tiap satu dilabel</div>
+            <div className="mt-2 max-h-64 space-y-1.5 overflow-y-auto">
+              {d.dalang.golongan.sub.map((s) => (
+                <div key={s.kunci} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5">
+                  <Badge tone={s.sisi === 'BAIT' ? 'merah' : 'hijau'}>{s.sisi}</Badge>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5"><span className="text-[10.5px] font-bold text-neutral-200">{s.nama}</span><Badge tone={dasarTone(s.dasar)}>{s.dasar}</Badge></div>
+                    <div className="mt-0.5 truncate text-[9.5px] leading-snug text-neutral-500" title={s.bukti}>{s.bukti}</div>
+                  </div>
+                  <div className="text-[12px] font-black text-neutral-200">{s.nilai.toFixed(0)}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* dua senjata dalang */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          {d.dalang.senjata.map((s) => (
+            <div key={s.kode} className={`rounded-xl border p-3 ${s.kode === 'SERET_SHORT' ? 'border-rose-400/40 bg-rose-500/[0.06]' : 'border-amber-400/40 bg-amber-500/[0.06]'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[12px] font-black text-neutral-100">{s.nama}</span>
+                <Badge tone={s.status === 'TERBAKAR' ? 'merah' : s.status === 'SIAP_TEMBAK' ? 'amber' : 'ungu'}>{s.status}</Badge>
+              </div>
+              <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{s.tesis}</p>
+              <div className="mt-2 flex items-center gap-2">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${s.kode === 'SERET_SHORT' ? 'bg-rose-500' : 'bg-amber-500'}`} style={{ width: `${Math.max(2, s.bahan)}%` }} /></div>
+                <span className="text-[10px] font-bold text-neutral-400">bahan {s.bahan.toFixed(0)}/100</span>
+              </div>
+              <div className="mt-1 text-[10.5px] text-neutral-300">pemicu harga: {s.pemicuHargaDari != null && s.pemicuHargaKe != null ? <span className="font-black">${fmtHarga(s.pemicuHargaDari)}–${fmtHarga(s.pemicuHargaKe)}</span> : '—'}</div>
+              <div className="mt-2 space-y-1.5">
+                {s.mekanisme.map((mk, i) => (
+                  <div key={i} className="rounded-lg border border-white/10 bg-black/40 p-2">
+                    <div className="text-[10.5px] font-black text-neutral-100">{i + 1}. {mk.langkah}</div>
+                    <div className="mt-0.5 text-[9.5px] leading-snug text-emerald-300">↳ tanda menyala: {mk.tanda}</div>
+                  </div>
+                ))}
+              </div>
+              <ul className="mt-2 space-y-0.5">{s.bukti.map((b, i) => <li key={i} className="text-[9.5px] leading-snug text-neutral-500">· {b}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+
+        {/* target lepas + target serok */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1.4fr_1fr]">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">target lepas dompet hold — lepas di berapa (jawab angkanya)</div>
+            {d.dalang.lepasUtama != null && (
+              <div className="mt-1 text-[11px] text-neutral-300">mayoritas supply melepas di <span className="font-black text-fuchsia-300">${fmtHarga(d.dalang.lepasUtama)}</span> (terbobot % supply)</div>
+            )}
+            <div className="mt-2 max-h-72 overflow-y-auto rounded-lg border border-white/10">
+              <table className="w-full text-left text-[10.5px]">
+                <thead className="bg-white/5 text-[9.5px] uppercase tracking-wider text-neutral-400">
+                  <tr><th className="p-1.5">dompet</th><th className="p-1.5">sikap</th><th className="p-1.5 text-right">%supply</th><th className="p-1.5 text-right">cost</th><th className="p-1.5 text-right">zona lepas</th><th className="p-1.5 text-right">jarak</th><th className="p-1.5">dasar</th></tr>
+                </thead>
+                <tbody>
+                  {d.dalang.targetLepas.map((w) => (
+                    <tr key={w.alamatPendek} className="border-t border-white/5">
+                      <td className="p-1.5 font-mono text-[9.5px] text-neutral-300" title={w.rantaian}>{w.alamatPendek}{w.label ? ` · ${w.label}` : ''}</td>
+                      <td className="p-1.5"><Badge tone={w.sikap === 'TAHAN-SAAT-NAIK' ? 'hijau' : 'ungu'}>{w.sikap === 'TAHAN-SAAT-NAIK' ? 'TAHAN' : 'AKUM'}</Badge></td>
+                      <td className="p-1.5 text-right text-neutral-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</td>
+                      <td className="p-1.5 text-right text-neutral-400">{w.costBasis != null ? `$${fmtHarga(w.costBasis)}` : '—'}</td>
+                      <td className="p-1.5 text-right font-bold text-fuchsia-300">{w.targetLepasKe != null ? `$${fmtHarga(w.targetLepasDari ?? w.targetLepasKe)}–$${fmtHarga(w.targetLepasKe)}` : '—'}</td>
+                      <td className={`p-1.5 text-right font-bold ${w.jarakPct != null && w.jarakPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{w.jarakPct != null ? `${w.jarakPct >= 0 ? '+' : ''}${w.jarakPct.toFixed(1)}%` : '—'}</td>
+                      <td className="p-1.5"><Badge tone={dasarTone(w.dasar)}>{w.dasar}</Badge></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">formula: TARGET LEPAS = 0.50·rak overhead 80% + 0.30·magnet p85 + 0.20·cost × multipl serok 240j — dilantai jangkar (BUKTI perilaku: masih dipegang = tak dilepas di bawah harga kini/cost); mulai lepas saat harga masuk rak overhead pertama (25%); rak tak terbaca → bobot dinormalisasi ulang, yang buta dinyatakan. arahkan kursor ke dompet untuk rantaian bukti lengkap.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">target serok — mereka mengisi lagi di berapa</div>
+            {d.dalang.targetSerok ? (
+              <>
+                <div className="mt-2 text-[22px] font-black text-violet-300">${fmtHarga(d.dalang.targetSerok.dari)}–${fmtHarga(d.dalang.targetSerok.ke)}</div>
+                <div className="mt-1"><Badge tone={dasarTone(d.dalang.targetSerok.dasar)}>{d.dalang.targetSerok.dasar}</Badge></div>
+                <p className="mt-2 text-[11px] leading-snug text-neutral-300">{d.dalang.targetSerok.rantaian}</p>
+              </>
+            ) : (
+              <p className="mt-2 text-[11px] leading-snug text-neutral-500">candle &amp; cost basis tak terbaca — zona serok tak dikarang (hukum 28); radar terus menggalu sampai angkanya lahir.</p>
+            )}
+            <p className="mt-2 text-[9.5px] leading-snug text-neutral-500">formula: TARGET SEROK = 0.45·panen p25 + 0.30·rak pengisian 50% + 0.25·cost terendah serok ± sebar zz — semuanya BUKTI candle/on-chain, bukan garis TA.</p>
+          </div>
+        </div>
+
+        <p className="mt-3 text-[10px] leading-snug text-neutral-500">{d.dalang.formulaTeks}</p>
+      </Kartu>
+
+      {/* ====== MESIN SIKLUS (radar-roso-v4, hukum 41) — PASCA NAIK, DITURUNKAN ====== */}
+      <Kartu className="border-orange-400/40 bg-gradient-to-br from-orange-500/[0.08] via-transparent to-transparent">
+        <JudulKecil warna="text-orange-300">MESIN SIKLUS — pasca harga NAIK lalu DITURUNKAN: likuidasi LONG juga SENGAJA dibuat</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">
+          siklus penuh punya EMPAT TAHAP dan dilarang dibaca setengah: pompa (likuidasi short = bensin naik) → puncak (kerumunan dipancing long) → turunkan (<span className="font-bold text-orange-300">FAKE LIQUIDATION LONG — dibuat sengaja, jual berantai korbannya jadi bensin turun</span>) → serok (dompet tua mengisi lagi di dasar). turun yang menghapus long bukan akhir dunia — ia puncak panen, lalu siklus diulang.
+        </p>
+
+        {/* fase kini + skor FAKE LONG */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1.3fr_1fr]">
+          <div className="rounded-xl border border-orange-400/40 bg-black/40 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-orange-300">fase siklus kini — diputus dari tangga kondisi, bukan perasaan</div>
+              <Badge tone="merah">{d.siklus.fase}</Badge>
+            </div>
+            <p className="mt-2 text-[13px] font-black leading-snug text-neutral-100">{d.siklus.faseNama}</p>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-neutral-300">{d.siklus.faseBukti}</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="flex items-center justify-between">
+              <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">skor FAKE LONG — probabilitas likuidasi-long palsu terjadwal</div>
+              <Badge tone={dasarTone(d.siklus.skorDasar)}>{d.siklus.skorDasar}</Badge>
+            </div>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className={`text-3xl font-black ${d.siklus.skorFakeLong >= 65 ? 'text-orange-300' : d.siklus.skorFakeLong >= 45 ? 'text-amber-300' : 'text-neutral-300'}`}>{d.siklus.skorFakeLong.toFixed(0)}</span>
+              <span className="text-[11px] text-neutral-500">/100 · {d.siklus.skorFakeLong >= 65 ? 'PANEN LONG SEDANG DIJALANKAN' : d.siklus.skorFakeLong >= 45 ? 'MESIN PANEN MENYALA' : 'mesin belum penuh — terus dibaca'}</span>
+            </div>
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/50">
+              <div className="h-full bg-gradient-to-r from-amber-600 via-orange-500 to-orange-400" style={{ width: `${Math.max(2, d.siklus.skorFakeLong)}%` }} />
+            </div>
+            <p className="mt-2 text-[10.5px] leading-snug text-neutral-500">{d.siklus.formulaTeks}</p>
+          </div>
+        </div>
+
+        {/* tangga empat tahap */}
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {d.siklus.tangga.map((t, i) => (
+            <div key={i} className={`rounded-xl border p-3 ${t.aktif ? 'border-orange-400/60 bg-orange-500/[0.10] shadow-[0_0_14px_rgba(251,146,60,0.15)]' : 'border-white/10 bg-black/30 opacity-80'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className={`text-[11px] font-black ${t.aktif ? 'text-orange-300' : 'text-neutral-400'}`}>{t.tahap}</span>
+                {t.aktif && <Badge tone="merah">AKTIF</Badge>}
+              </div>
+              <div className={`mt-1 text-[11.5px] font-bold leading-snug ${t.aktif ? 'text-neutral-100' : 'text-neutral-300'}`}>{t.nama}</div>
+              <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{t.teks}</p>
+              <div className="mt-1.5 text-[9.5px] leading-snug text-emerald-300">↳ tanda hidup: {t.tandaHidup}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* enam sinyal siklus */}
+        <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">enam sinyal siklus — tiap satu dilabel BUKTI/ASUMSI, tiap buta dinyatakan</div>
+          <div className="mt-2 grid gap-1.5 lg:grid-cols-2">
+            {d.siklus.sub.map((s) => (
+              <div key={s.kunci} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/40 px-2 py-1.5">
+                <Badge tone={s.tahap === 'TURUNKAN' ? 'merah' : s.tahap === 'SEROK' ? 'hijau' : 'amber'}>{s.tahap}</Badge>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5"><span className="text-[10.5px] font-bold text-neutral-200">{s.nama}</span><Badge tone={dasarTone(s.dasar)}>{s.dasar}</Badge></div>
+                  <div className="mt-0.5 truncate text-[9.5px] leading-snug text-neutral-500" title={s.bukti}>{s.bukti}</div>
+                </div>
+                <div className="text-[12px] font-black text-neutral-200">{s.nilai.toFixed(0)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* eta tahap berikutnya + vonis siklus */}
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">tahap berikutnya — siklus tidak berhenti di turun</div>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-neutral-300">{d.siklus.etaBerikutnya}</p>
+          </div>
+          <div className="rounded-xl border border-orange-400/40 bg-black/40 p-3">
+            <div className="text-[10.5px] font-bold uppercase tracking-wider text-orange-300">vonis siklus — jawaban tuntutan pemilik</div>
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-neutral-200">{d.siklus.vonisSiklus}</p>
+          </div>
+        </div>
+      </Kartu>
+
+      {/* ====== FORMULA TERBUKA ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">formula AGENDA — terbuka, siapa pun bisa hitung ulang</JudulKecil>
+        <p className="text-[12px] leading-relaxed text-neutral-300">{d.formula.teks}</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {d.formula.bobot.map((b) => <Badge key={b} tone="ungu">{b}</Badge>)}
+        </div>
+      </Kartu>
+
+      {/* ====== ENAM KOMPONEN ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">enam komponen — tiap angka punya bukti, tiap buta dinyatakan</JudulKecil>
+        <div className="space-y-3">
+          {d.komponen.map((k) => (
+            <div key={k.kunci} className="rounded-xl border border-white/10 bg-black/30 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-[12px] font-black text-neutral-100">{k.nama}</span>
+                  <Badge tone={dasarTone(k.dasar)}>{k.dasar}</Badge>
+                </div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[11px] text-neutral-500">bobot {(k.bobot * 100).toFixed(0)}%</span>
+                  <span className="text-lg font-black text-rose-300">{k.nilai.toFixed(0)}</span>
+                </div>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-rose-500/80" style={{ width: `${Math.max(1, k.nilai)}%` }} />
+              </div>
+              <ul className="mt-2 space-y-1">
+                {k.bukti.map((b, i) => (
+                  <li key={i} className="text-[11px] leading-snug text-neutral-400">· {b}</li>
+                ))}
+              </ul>
+              <p className="mt-1.5 text-[11px] italic leading-snug text-neutral-500">{k.buas}</p>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ====== LIKUIDASI YANG DIRENCANAKAN — log korban agenda ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">likuidasi yang direncanakan — log korban agenda (BUKTI candle + OI venue)</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">{d.sweepRingkas.teks}</p>
+        {d.sweeps.length === 0 ? (
+          <p className="mt-2 text-[11.5px] text-neutral-500">belum ada sweep yang lolos ambang — radar terus mendengar; yang tak terbaca dinyatakan, bukan dikarang.</p>
+        ) : (
+          <div className="mt-2 grid gap-2 lg:grid-cols-2">
+            {d.sweeps.map((e, i) => (
+              <div key={`${e.t}-${i}`} className={`rounded-xl border p-3 ${e.arah === 'ATAS' ? 'border-rose-400/30 bg-rose-500/[0.05]' : 'border-amber-400/30 bg-amber-500/[0.05]'}`}>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone={e.arah === 'ATAS' ? 'merah' : 'amber'}>{e.arah === 'ATAS' ? 'BAHAN BAKAR NAIK' : 'PANEN LONG'}</Badge>
+                  <span className="text-[10.5px] text-neutral-500">{fmtT(e.t)} WIB</span>
+                  <span className="text-[11px] font-black text-neutral-200">{e.arah === 'ATAS' ? '+' : '−'}{e.depthPct.toFixed(1)}%</span>
+                  <span className="text-[10.5px] text-neutral-500">· ditelan {e.pemulihanJam ?? '—'} jam</span>
+                  {e.oiDeltaPct != null && Math.abs(e.oiDeltaPct) >= 3 && (
+                    <Badge tone={e.oiDeltaPct < 0 ? 'merah' : 'hijau'}>OI {e.oiDeltaPct > 0 ? '+' : ''}{e.oiDeltaPct.toFixed(1)}%</Badge>
+                  )}
+                </div>
+                <p className="mt-1.5 text-[11.5px] leading-snug text-neutral-300">{e.vonis}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </Kartu>
+
+      {/* ====== DOMPET SEROK ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">dompet serok — penunggu hari likuidasi orang lain (BUKTI transfer on-chain)</JudulKecil>
+        <div className="mt-1 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">TAHAN-SAAT-NAIK</div>
+            <div className="mt-1 text-xl font-black text-emerald-300">{d.serokRingkas.nTahan}</div>
+            <div className="text-[10.5px] text-neutral-500">{d.serokRingkas.supplyTahanPct.toFixed(2)}% supply — untung terongkok, keluar = 0</div>
+          </div>
+          <div className="rounded-xl border border-violet-400/25 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">AKUMULASI-DIAM</div>
+            <div className="mt-1 text-xl font-black text-violet-300">{d.serokRingkas.nAkum}</div>
+            <div className="text-[10.5px] text-neutral-500">{d.serokRingkas.supplyAkumPct.toFixed(2)}% supply — pengisian senyap</div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">BELUM DIGALI</div>
+            <div className="mt-1 text-xl font-black text-neutral-400">{d.serokRingkas.nBelumDigali}</div>
+            <div className="text-[10.5px] text-neutral-500">sikap tak dikarang — menunggu penambang</div>
+          </div>
+        </div>
+        {d.serokDompet.length > 0 && (
+          <div className="mt-3 max-h-96 overflow-y-auto rounded-xl border border-white/10">
+            <table className="w-full text-left text-[11px]">
+              <thead className="bg-white/5 text-[10px] uppercase tracking-wider text-neutral-400">
+                <tr>
+                  <th className="p-2">dompet</th><th className="p-2">sikap serok</th><th className="p-2 text-right">holding</th>
+                  <th className="p-2 text-right">%supply</th><th className="p-2 text-right">pnl</th><th className="p-2">catatan buas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.serokDompet.map((w) => (
+                  <tr key={w.alamatPendek} className="border-t border-white/5">
+                    <td className="p-2 font-mono text-[10.5px] text-neutral-300">{w.alamatPendek}{w.label ? ` · ${w.label}` : ''}</td>
+                    <td className="p-2"><Badge tone={w.sikap === 'TAHAN-SAAT-NAIK' ? 'hijau' : 'ungu'}>{w.sikap}</Badge></td>
+                    <td className="p-2 text-right text-neutral-300">{(w.holding / 1e6).toFixed(2)}jt</td>
+                    <td className="p-2 text-right text-neutral-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</td>
+                    <td className={`p-2 text-right font-bold ${w.uPnlPct != null && w.uPnlPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{w.uPnlPct != null ? `${w.uPnlPct >= 0 ? '+' : ''}${w.uPnlPct.toFixed(1)}%` : '—'}</td>
+                    <td className="p-2 text-[10.5px] leading-snug text-neutral-500">{w.catatan}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="mt-2 text-[11px] leading-snug text-neutral-500">{d.serokRingkas.teks}</p>
+      </Kartu>
+
+      {/* ====== ABSORPSI GUDANG ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">absorpsi gudang — volume besar yang tak menggeser harga (BUKTI candle)</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">{d.absorpsi.teks}</p>
+        {d.absorpsi.contoh.length > 0 && (
+          <ul className="mt-2 space-y-1">
+            {d.absorpsi.contoh.map((c, i) => <li key={i} className="rounded-lg border border-white/10 bg-black/30 p-2 text-[11px] leading-snug text-neutral-300">{c}</li>)}
+          </ul>
+        )}
+        <p className="mt-1.5 text-[11px] italic leading-snug text-neutral-500">Gudang yang menyimpan lebih dahulu tahu lebih dahulu — exchange yang menampung sebelum ledakan bukan kebetulan; ia persiapan.</p>
+      </Kartu>
+
+      {/* ====== JARING PENYELAM — jalur terang & gelap ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">jaring penyelam — gali sumber beragam sampai jalur gelap; sumbernya langka, dedikasinya gigih</JudulKecil>
+        <div className="grid gap-2 lg:grid-cols-2">
+          {d.sumberLangka.map((s, i) => (
+            <div key={i} className="rounded-xl border border-white/10 bg-black/30 p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge tone={s.jenis === 'GELAP' ? 'ungu' : 'hijau'}>{s.jenis}</Badge>
+                <Badge tone={s.status === 'HIDUP' ? 'hijau' : s.status === 'MATI' ? 'merah' : 'amber'}>{s.status}</Badge>
+                <span className="text-[11.5px] font-bold text-neutral-200">{s.nama}</span>
+                {s.ms > 0 && <span className="text-[10px] text-neutral-500">{s.ms}ms</span>}
+              </div>
+              <p className="mt-1.5 text-[11px] leading-snug text-neutral-400">{s.hasil}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-2 text-[10.5px] text-neutral-500">skor sumber langka {d.sumberSkor.toFixed(0)}/100 · jalur gelap bernilai 3× jalur terang — informasi yang sulit dijangkau justru yang dikejar.</p>
+      </Kartu>
+
+      {/* ====== NADI + VONIS ====== */}
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">vonis radar — dibaca dari aksi, ditutup dengan jujur</JudulKecil>
+        <p className="text-[12px] leading-relaxed text-neutral-200">{d.vonis}</p>
+        <div className="mt-2 text-[10px] leading-snug text-neutral-500">
+          nadi sumber — {d.nadi.candles} · {d.nadi.derivatif} · {d.nadi.dompet} · disegarkan {new Date(d.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}
+        </div>
+        <p className="mt-2 text-[10px] text-neutral-500">RADAR ROSO melihat likuidasi sebagai bahan bakar terencana — angka dari candle/OI/funding/transfer on-chain/probe, ASUMSI dilabeli. Bukan nasihat keuangan.</p>
+      </Kartu>
+
+      {/* ====== LAPISAN KOINMU v3 (radar-roso-v3, hukum 42) ====== */}
+      <TabRadarRosoV3 />
+    </div>
+  );
+}
+
+// ============================================================
+// TAB: RADAR ROSO — LAPISAN KOINMU (radar-roso-v3, hukum 42)
+// Perintah pemilik 2026-12-02: "tambahan integrasi aspek berikut
+// agar makin cakupan kita makin prerogatif tajam dan akurat" +
+// "tanamkan ini juga" — TEMPLATE POLOSAN v3: 12 sumber, F1-F5,
+// vonis dalang, playbook tahapan, WS likuidasi realtime.
+// Organ: scripts/radar-roso*.mjs (300s/60s/300s, pid per organ)
+// API: GET /api/radar-roso/[koin] — gabungan organ di atas.
+// ATURAN v3: FAKTA (sumber + waktu) vs PERKIRAAN (rumus di samping),
+// NULL jujur, vonis tak menggantung (DORONG NAIK/TURUN).
+// ============================================================
+type SumberV3 = { nama: string; status: string; ms: number; hasil: string; at: string };
+type TermF1V3 = { kunci: string; nama: string; term: number; w: number; dasar: string; rumus: string };
+type StripV3 = {
+  hargaSpotTerakhir: number | null; chg24j: number | null; markFutures: number | null;
+  oiKoin: number | null; oiUsd: number | null; fundingKini: number | null; fundingMean: number | null;
+  fundingRiwayat: string; lsrTaker: number | null; lsrAkun: number | null;
+  topTraderLong: number | null; topTraderShort: number | null; deltaOI12j: number | null;
+  takerSkew1j: number | null; bidImbalance: number | null; premiumFuturesPct: number | null;
+  liqLong24jUsd: number; liqShort24jUsd: number; sumberWaktu: string;
+};
+type F1V3 = { skor: number; arah: string; kepercayaan: number; bbm: number; tekananAtas: number; tekananBawah: number; terms: TermF1V3[]; rumusTeks: string };
+type F2V3 = {
+  klasterAtas: { harga: number; fuelUsd: number; n: number }[];
+  klasterBawah: { harga: number; fuelUsd: number; n: number }[];
+  magnetAtas: { harga: number; jarakPct: number; fuelUsd: number | null; dasar: string };
+  magnetBawah: { harga: number; jarakPct: number; fuelUsd: number | null; dasar: string };
+  amunisiAtasUsd: number; amunisiBawahUsd: number; episode: number;
+  poc: { harga: number; volumeUsd: number } | null;
+  targetSerok: { arah: string; harga: number; fuel: number; dasar: string; jarakPct: number };
+  rumusTeks: string;
+};
+type F3V3 = { jenisVonisSisi: string; skor: { korbanShort: number; untungShort: number; korbanLong: number; untungLong: number }; teknikJawab: string; bukti: string[]; pembedaTeks: string };
+type F4V3 = {
+  daftar: { siapa: string; alamat: string; saldo: number; pctSupply: number | null; dariKapan: string | null; hargaBeli: number | null; jenisLabel: string; targetLepas: { k: number | null; harga: number }[]; targetSerok: number | null; statusPerilaku: string }[];
+  jenisTangga: string; jangkar: number[]; sumber: { status: string; hasil: string }; catatan: string;
+};
+type F5V3 = {
+  daftar: { nama: string; kondisi: string; ambang: string; nilaiKini: string; status: string; arah: string }[];
+  pemicuTerbakar: string[]; pemicuTersenjata: string[]; koinsidenTangga: number; arahKoinsiden: string;
+};
+type KeputusanFinalV3 = {
+  at: string;
+  vonis: { keputusan: string; arah: string; tahap: string; teknik: string; keyakinan: number; rumusKeyakinan: string; dasar: string };
+  artiData: { blok: string; makna: string; dasar: string }[];
+  akanTerjadi: { urut: number; bila: string; maka: string; dasar: string }[];
+  langkahSekarang: { sikap: string; zona: string; targetSerok: string; invalidasi: string; alasan: string };
+  pembatal: string[];
+  kesegaran: {
+    radar: { umurDetik: number | null; batas: number; status: string };
+    likuidasi: { umurDetik: number | null; batas: number; status: string };
+    dalang: { umurDetik: number | null; batas: number; status: string };
+    skor: number; status: string;
+  };
+  catatanJujur: string[];
+};
+
+type OrganV3 = {
+  koin: string; mode: string; pesan?: string;
+  konfig?: { koin: string; nama: string; rantai: string; kontrak: string | null; supplyToken: number | null; simbol?: Record<string, string> };
+  gabungan?: { arah: string | null; skorF1: number | null; bbm: number | null; kepercayaan: number | null; vonisDalang: string | null; teknik: string | null; tahapKini: string | null; targetSerok: { arah?: string; harga?: number; jarakPct?: number; fuel?: number; dasar?: string } | null; episode: number | null; keputusanRingkas?: { arah: string; keyakinan: number; kesegaran: string } | null };
+  umurDetik?: { radar: number | null; likuidasi: number | null; dalang: number | null };
+  keputusanFinal?: KeputusanFinalV3 | null;
+  radar?: { at: string; sumber: SumberV3[]; strip: StripV3; f1: F1V3 } | null;
+  likuidasi?: { at: string; koneksi: string; kejadianKoin: number; pesanTotal: number; sambungUlang: number; sejakLahir: string; klasterTerakhir: { sisi: string; usd: number; harga: number; waktu: string; dasar: string } | null; kejadian: { t: number; sisi: string; harga: number; usd: number; dasar: string }[]; f2: F2V3 } | null;
+  dalang?: {
+    at: string;
+    vonis: { dorong: string; teknik: string; alasan: string; targetSerok: { arah: string; harga: number; fuel: number; dasar: string; jarakPct: number } | null; kejujuran: string[] };
+    tahapan: { tahapKini: string; tangga: { tahap: string; teks: string; aktif: boolean; tandaHidup: boolean }[]; ruteNaik: string; ruteTurun: string };
+    aksiHariIni: string;
+    f3: F3V3; f4: F4V3; f5: F5V3;
+    kejujuranRadar: string[];
+    registri: { organ1: { nama: string; siklus: string; pidHidup: boolean; output: string }; organ2: { nama: string; siklus: string; pidHidup: boolean; output: string }; organ3: { nama: string; siklus: string; pidHidup: boolean; output: string }; api: string; tabUi: string };
+  } | null;
+};
+
+function TabRadarRosoV3() {
+  // SATU JALUR (perintah pemilik 2026-12-02): fokus koin yang dipelajari
+  // = ELSA — tanpa pemilih koin, karena koin lain itu beda jalur (ditolak).
+  const [aktif] = useState('ELSA');
+  const [d, setD] = useState<OrganV3 | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const [kini, setKini] = useState(() => Date.now());
+  const [kaliMuat, setKaliMuat] = useState(() => Date.now());
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch(`/api/radar-roso/${aktif}`);
+      const j = await r.json();
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      setD(j as OrganV3);
+      setGagal(null);
+      setKaliMuat(Date.now());
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'lapisan koinmu gagal dimuat');
+    }
+  }, [aktif]);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 45000);
+    return () => clearInterval(t);
+  }, [muat]);
+  // denyut detik — kesegaran dihitung hidup di layar, bukan angka beku
+  useEffect(() => {
+    const t = setInterval(() => setKini(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+
+  const num = (x: number | null | undefined, dd = 5) => (x == null || !Number.isFinite(x) ? 'NULL' : String(x >= 1 ? x.toFixed(Math.min(dd, 4)) : x.toPrecision(4)));
+  const usd = (x: number | null | undefined) => {
+    if (x == null || !Number.isFinite(x)) return 'NULL';
+    const a = Math.abs(x);
+    if (a >= 1e6) return `$${(x / 1e6).toFixed(2)}jt`;
+    if (a >= 1e3) return `$${(x / 1e3).toFixed(1)}rb`;
+    return `$${x.toFixed(0)}`;
+  };
+  const ps = (x: number | null | undefined, dd = 2) => (x == null || !Number.isFinite(x) ? 'NULL' : `${x >= 0 ? '+' : ''}${x.toFixed(dd)}%`);
+  const dasarToneV3 = (x: string): 'hijau' | 'amber' | 'ungu' => (x === 'BUKTI' ? 'hijau' : x === 'CAMPURAN' ? 'amber' : 'ungu');
+  // umur hidup di layar: umur saat API diambil + detik sejak diambil (denyut 1 dtk)
+  const umurHidup = (u: number | null | undefined) => (u == null ? null : u + Math.max(0, Math.round((kini - kaliMuat) / 1000)));
+  const umurTeks = (u: number | null | undefined, batas: number) => {
+    const n = umurHidup(u);
+    if (n == null) return { teks: 'BELUM-LAHIR', fresh: false };
+    return { teks: `${n}s / batas ${batas}s`, fresh: n <= batas };
+  };
+  const umurSusun = (at: string | undefined) => {
+    if (!at) return 'NULL';
+    const n = Math.max(0, Math.round((kini - new Date(at).getTime()) / 1000));
+    return n < 60 ? `${n} dtk lalu` : `${Math.floor(n / 60)} mnt ${n % 60} dtk lalu`;
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* ====== KEPALA LAPISAN KOINMU ====== */}
+      <Kartu className="border-orange-400/40 bg-gradient-to-r from-orange-500/[0.08] to-transparent">
+        <JudulKecil warna="text-orange-300">LAPISAN KOINMU — MEKANIK DALANG (radar-roso-v3 · hukum 42) · kita pelaku, bukan penonton</JudulKecil>
+        <p className="mt-1 text-[11.5px] leading-snug text-neutral-400">
+          SATU JALUR: koin yang dipelajari <b className="text-orange-300">ELSA/USDT</b> (Base) — "koinmu" di template = koin yang dipelajari, bukan ticker lain; koin lain = beda jalur, ditolak · 12 sumber digali (Gate/BingX/MEXC/rantai Base/pendengar WS/gelap) · F1 mesin arus, F2 magnet &amp; bahan bakar, F3 diskriminasi niat, F4 tangga lepas dompet, F5 papan pemicu · KEPUTUSAN FINAL menunggu di paling bawah — dari semua itu MAKA akan gimana.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="rounded-lg border border-orange-400/50 bg-orange-500/10 px-3 py-1.5 text-[12px] font-black uppercase tracking-wider text-orange-200">
+            satu jalur: ELSA/USDT — koin yang dipelajari
+          </span>
+          <span className="text-[11px] text-neutral-500">pemilih koin dihapus — koin lain = beda jalur (ditolak API &amp; organ)</span>
+          {d?.konfig && (
+            <span className="text-[11px] text-neutral-400">
+              koin aktif: <span className="font-bold text-orange-300">{d.konfig.nama ?? d.konfig.koin}</span> · {d.konfig.rantai} · kontrak <span className="font-mono text-[10px] text-neutral-500">{d.konfig.kontrak ? `${d.konfig.kontrak.slice(0, 10)}…${d.konfig.kontrak.slice(-6)}` : 'NULL jujur'}</span>
+            </span>
+          )}
+        </div>
+        {d?.mode === 'BANGKIT' && (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-[11.5px] leading-snug text-amber-300">
+            {d.pesan}
+          </div>
+        )}
+        {d?.gabungan && d.mode === 'PENUH' && (
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl border border-orange-400/30 bg-black/30 p-3">
+              <div className="text-[10.5px] font-bold text-neutral-400">VONIS DALANG</div>
+              <div className="mt-1 text-[17px] font-black text-orange-300">{d.gabungan.vonisDalang ?? '—'}</div>
+              <div className="mt-1 text-[10px] text-neutral-500">teknik {d.gabungan.teknik ?? '—'} · tahap {d.gabungan.tahapKini ?? '—'}</div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+              <div className="text-[10.5px] font-bold text-neutral-400">MESIN ARUS F1</div>
+              <div className="mt-1 text-[17px] font-black text-neutral-100">{d.gabungan.arah ?? '—'}</div>
+              <div className="mt-1 text-[10px] text-neutral-500">skor {d.gabungan.skorF1 ?? 'NULL'} · BBM {d.gabungan.bbm ?? 'NULL'}/100 · kepercayaan {d.gabungan.kepercayaan ?? 'NULL'}%</div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+              <div className="text-[10.5px] font-bold text-neutral-400">TARGET SEROK</div>
+              <div className="mt-1 text-[17px] font-black text-neutral-100">{d.gabungan.targetSerok?.harga != null ? num(d.gabungan.targetSerok.harga) : '—'}</div>
+              <div className="mt-1 text-[10px] text-neutral-500">{d.gabungan.targetSerok?.arah ?? 'NULL'} · {ps(d.gabungan.targetSerok?.jarakPct)} · fuel {usd(d.gabungan.targetSerok?.fuel ?? null)} ({d.gabungan.targetSerok?.dasar ?? 'NULL'}) · episode {d.gabungan.episode ?? 'NULL'}</div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+              <div className="text-[10.5px] font-bold text-neutral-400">NADI ORGAN</div>
+              <div className="mt-1 text-[11px] leading-snug text-neutral-300">
+                penggali {d.umurDetik?.radar == null ? 'NULL' : `${d.umurDetik.radar}s`} · WS {d.umurDetik?.likuidasi == null ? 'NULL' : `${d.umurDetik.likuidasi}s`} · dalang {d.umurDetik?.dalang == null ? 'NULL' : `${d.umurDetik.dalang}s`}
+              </div>
+              <div className="mt-1 text-[10px] text-neutral-500">disegarkan tiap 45 dtk — organ menulis sendiri, API hanya menyajikan</div>
+            </div>
+          </div>
+        )}
+        {gagal && (
+          <div className="mt-3 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-300">segarkan gagal: {gagal}</div>
+        )}
+      </Kartu>
+
+      {d?.mode === 'PENUH' && d.radar && (
+        <>
+          {/* ====== BAGIAN 1 — 12 SUMBER ====== */}
+          <Kartu>
+            <JudulKecil warna="text-orange-300">BAGIAN 1 — bahan sumber ({d.radar.sumber.filter((s) => s.status === 'HIDUP').length}/{d.radar.sumber.length} hidup) — digali, bukan menunggu</JudulKecil>
+            <div className="mt-2 grid max-h-64 gap-2 overflow-y-auto lg:grid-cols-2">
+              {d.radar.sumber.map((s, i) => (
+                <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={s.status === 'HIDUP' ? 'hijau' : 'merah'}>{s.status}</Badge>
+                    <span className="text-[11px] font-bold text-neutral-200">{s.nama}</span>
+                    {s.ms > 0 && <span className="text-[9.5px] text-neutral-500">{s.ms}ms</span>}
+                  </div>
+                  <p className="mt-1 text-[10px] leading-snug text-neutral-500">{s.hasil}</p>
+                </div>
+              ))}
+            </div>
+          </Kartu>
+
+          {/* ====== BAGIAN 2 — STRIP DERIVATIF ====== */}
+          <Kartu>
+            <JudulKecil warna="text-orange-300">BAGIAN 2 — strip pasar derivatif (mentah · FAKTA {d.radar.strip.sumberWaktu?.slice(11, 19) ?? ''}Z)</JudulKecil>
+            <div className="mt-2 grid gap-x-6 gap-y-1 text-[11.5px] sm:grid-cols-2 lg:grid-cols-3">
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">spot terakhir</span><span className="font-bold text-neutral-200">{num(d.radar.strip.hargaSpotTerakhir)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">perubahan 24j</span><span className="font-bold text-neutral-200">{ps(d.radar.strip.chg24j)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">mark futures</span><span className="font-bold text-neutral-200">{num(d.radar.strip.markFutures)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">OI koin</span><span className="font-bold text-neutral-200">{num(d.radar.strip.oiKoin, 0)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">OI USD</span><span className="font-bold text-neutral-200">{usd(d.radar.strip.oiUsd)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">funding kini</span><span className="font-bold text-neutral-200">{ps(d.radar.strip.fundingKini != null ? d.radar.strip.fundingKini * 100 : null, 4)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">LSR taker / akun</span><span className="font-bold text-neutral-200">{num(d.radar.strip.lsrTaker, 2)} / {num(d.radar.strip.lsrAkun, 3)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">top trader L / S</span><span className="font-bold text-neutral-200">{num(d.radar.strip.topTraderLong, 0)} / {num(d.radar.strip.topTraderShort, 0)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">delta OI 12j</span><span className="font-bold text-neutral-200">{ps(d.radar.strip.deltaOI12j, 1)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">taker skew 1j</span><span className="font-bold text-neutral-200">{num(d.radar.strip.takerSkew1j, 2)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">imbalance bid spot</span><span className="font-bold text-neutral-200">{num(d.radar.strip.bidImbalance, 3)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">premium futures</span><span className="font-bold text-neutral-200">{ps(d.radar.strip.premiumFuturesPct)}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">likuidasi 24j L / S</span><span className="font-bold text-neutral-200">{usd(d.radar.strip.liqLong24jUsd)} / {usd(d.radar.strip.liqShort24jUsd)}</span></div>
+            </div>
+            {d.radar.strip.fundingRiwayat && <p className="mt-2 text-[10px] text-neutral-500">funding riwayat: {d.radar.strip.fundingRiwayat}</p>}
+          </Kartu>
+
+          {/* ====== BAGIAN 3 — F1 MESIN ARAH ====== */}
+          <Kartu className="border-orange-400/30">
+            <JudulKecil warna="text-orange-300">BAGIAN 3 — F1 mesin arah/arus (jawaban kepastian — tidak menggantung)</JudulKecil>
+            <p className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.radar.f1.rumusTeks}</p>
+            <div className="mt-2 grid gap-3 sm:grid-cols-4">
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[10px] text-neutral-500">arah</div>
+                <div className={`text-[16px] font-black ${d.radar.f1.skor > 0 ? 'text-emerald-300' : d.radar.f1.skor < 0 ? 'text-rose-300' : 'text-neutral-200'}`}>{d.radar.f1.arah}</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[10px] text-neutral-500">skor (naik + / turun −)</div>
+                <div className="text-[16px] font-black text-neutral-100">{d.radar.f1.skor}</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[10px] text-neutral-500">BBM / kepercayaan</div>
+                <div className="text-[16px] font-black text-neutral-100">{d.radar.f1.bbm}% · {d.radar.f1.kepercayaan}%</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[10px] text-neutral-500">tekanan atas / bawah</div>
+                <div className="text-[16px] font-black text-neutral-100">{d.radar.f1.tekananAtas} / {d.radar.f1.tekananBawah}</div>
+              </div>
+            </div>
+            <div className="mt-3 space-y-1.5">
+              {d.radar.f1.terms.map((t) => (
+                <div key={t.kunci} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <Badge tone={dasarToneV3(t.dasar)}>{t.dasar}</Badge>
+                    <span className="font-bold text-neutral-200">{t.nama}</span>
+                    <span className="text-neutral-500">w={t.w}</span>
+                    <span className={`font-black ${t.term > 0.05 ? 'text-emerald-300' : t.term < -0.05 ? 'text-rose-300' : 'text-neutral-400'}`}>{t.term.toFixed(3)}</span>
+                  </div>
+                  <p className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{t.rumus}</p>
+                </div>
+              ))}
+            </div>
+          </Kartu>
+
+          {/* ====== BAGIAN 4 — F2 MAGNET ====== */}
+          {d.likuidasi?.f2 && (
+            <Kartu className="border-orange-400/30">
+              <JudulKecil warna="text-orange-300">BAGIAN 4 — F2 magnet &amp; bahan bakar likuidasi (target serok pasar)</JudulKecil>
+              <p className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.likuidasi.f2.rumusTeks}</p>
+              <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl border border-orange-400/30 bg-black/30 p-3">
+                  <div className="text-[10px] text-neutral-500">TARGET SEROK PASAR</div>
+                  <div className="text-[16px] font-black text-orange-300">{num(d.likuidasi.f2.targetSerok.harga)}</div>
+                  <div className="text-[10px] text-neutral-500">{d.likuidasi.f2.targetSerok.arah} · {ps(d.likuidasi.f2.targetSerok.jarakPct)} · fuel {usd(d.likuidasi.f2.targetSerok.fuel)} · {d.likuidasi.f2.targetSerok.dasar}</div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                  <div className="text-[10px] text-neutral-500">magnet atas / bawah</div>
+                  <div className="text-[13px] font-black text-neutral-100">{num(d.likuidasi.f2.magnetAtas.harga)} ({ps(d.likuidasi.f2.magnetAtas.jarakPct)}) · {num(d.likuidasi.f2.magnetBawah.harga)} ({ps(d.likuidasi.f2.magnetBawah.jarakPct)})</div>
+                  <div className="text-[10px] text-neutral-500">fuel {usd(d.likuidasi.f2.magnetAtas.fuelUsd)} / {usd(d.likuidasi.f2.magnetBawah.fuelUsd)} — {d.likuidasi.f2.magnetAtas.dasar}</div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                  <div className="text-[10px] text-neutral-500">amunisi atas / bawah</div>
+                  <div className="text-[13px] font-black text-neutral-100">{usd(d.likuidasi.f2.amunisiAtasUsd)} / {usd(d.likuidasi.f2.amunisiBawahUsd)}</div>
+                  <div className="text-[10px] text-neutral-500">episode {d.likuidasi.f2.episode} · POC {d.likuidasi.f2.poc ? `${num(d.likuidasi.f2.poc.harga)} (${usd(d.likuidasi.f2.poc.volumeUsd)})` : 'NULL'}</div>
+                </div>
+                <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                  <div className="text-[10px] text-neutral-500">klaster atas / bawah</div>
+                  <div className="text-[10.5px] leading-snug text-neutral-300">
+                    atas: {d.likuidasi.f2.klasterAtas.length ? d.likuidasi.f2.klasterAtas.slice(-3).map((k) => `${num(k.harga)}·${usd(k.fuelUsd)}`).join(' | ') : 'NULL (WS senyap)'}
+                  </div>
+                  <div className="text-[10.5px] leading-snug text-neutral-300">
+                    bawah: {d.likuidasi.f2.klasterBawah.length ? d.likuidasi.f2.klasterBawah.slice(0, 3).map((k) => `${num(k.harga)}·${usd(k.fuelUsd)}`).join(' | ') : 'NULL (WS senyap)'}
+                  </div>
+                </div>
+              </div>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 5 — F3 DISKRIMINASI NIAT ====== */}
+          {d.dalang && (
+            <Kartu className="border-orange-400/30">
+              <JudulKecil warna="text-orange-300">BAGIAN 5 — F3 diskriminasi niat (umpan vs untung — nah, beda!)</JudulKecil>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <Badge tone="ungu">{d.dalang.f3.jenisVonisSisi}</Badge>
+                <Badge tone="hijau">teknik: {d.dalang.f3.teknikJawab}</Badge>
+                <span className="text-[11px] text-neutral-400">
+                  korban short <b className="text-rose-300">{d.dalang.f3.skor.korbanShort}/4</b> · untung short <b>{d.dalang.f3.skor.untungShort}/4</b> · korban long <b className="text-amber-300">{d.dalang.f3.skor.korbanLong}/4</b> · untung long <b>{d.dalang.f3.skor.untungLong}/4</b>
+                </span>
+              </div>
+              <div className="mt-2 space-y-1.5">
+                {d.dalang.f3.bukti.map((b, i) => (
+                  <p key={i} className="rounded-lg border border-white/10 bg-black/20 p-2 text-[11px] leading-snug text-neutral-300">{b}</p>
+                ))}
+              </div>
+              <p className="mt-2 text-[10px] leading-snug text-neutral-500">{d.dalang.f3.pembedaTeks}</p>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 6 — F4 TANGGA LEPAS DOMPET ====== */}
+          {d.dalang && (
+            <Kartu>
+              <JudulKecil warna="text-orange-300">BAGIAN 6 — F4 tangga lepas dompet ({d.dalang.f4.jenisTangga})</JudulKecil>
+              {d.dalang.f4.daftar.length ? (
+                <div className="mt-2 max-h-56 overflow-y-auto">
+                  <table className="w-full text-left text-[11px]">
+                    <thead>
+                      <tr className="text-neutral-500">
+                        <th className="py-1 pr-2">SIAPA</th><th className="py-1 pr-2">SALDO</th><th className="py-1 pr-2">%SUPPLY</th>
+                        <th className="py-1 pr-2">HARGA BELI</th><th className="py-1 pr-2">TARGET LEPAS</th><th className="py-1 pr-2">SEROK</th><th className="py-1">STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {d.dalang.f4.daftar.map((r, i) => (
+                        <tr key={i} className="border-t border-white/10 text-neutral-200">
+                          <td className="py-1 pr-2 font-mono text-[10px]">{r.siapa}</td>
+                          <td className="py-1 pr-2">{num(r.saldo, 0)}</td>
+                          <td className="py-1 pr-2">{r.pctSupply != null ? `${r.pctSupply.toFixed(2)}%` : 'NULL'}</td>
+                          <td className="py-1 pr-2">{r.hargaBeli != null ? num(r.hargaBeli) : 'NULL'}</td>
+                          <td className="py-1 pr-2">
+                            <span className="inline-flex flex-wrap gap-1">
+                              {r.targetLepas.map((t, k) => (
+                                <Badge key={k} tone={r.jenisLabel === 'FAKTA' ? 'hijau' : 'amber'}>{t.k ? `${t.k}k=${num(t.harga)}` : num(t.harga)}</Badge>
+                              ))}
+                            </span>
+                          </td>
+                          <td className="py-1 pr-2">{r.targetSerok != null ? num(r.targetSerok) : 'NULL'}</td>
+                          <td className="py-1"><Badge tone={r.statusPerilaku === 'AKUMULASI' ? 'hijau' : r.statusPerilaku === 'DISTRIBUSI' ? 'merah' : 'netral'}>{r.statusPerilaku}</Badge></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] leading-snug text-amber-300">{d.dalang.f4.catatan}</p>
+              )}
+              <p className="mt-2 text-[10px] text-neutral-500">jangkar psikologis: {d.dalang.f4.jangkar.map((j) => num(j)).join(' · ') || 'NULL'}</p>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 7 — F5 PAPAN PEMICU ====== */}
+          {d.dalang && (
+            <Kartu>
+              <JudulKecil warna="text-orange-300">BAGIAN 7 — F5 papan pemicu (status pemicu, bukan menunggu) · koinsiden {d.dalang.f5.koinsidenTangga} ke {d.dalang.f5.arahKoinsiden}</JudulKecil>
+              <div className="mt-2 max-h-56 overflow-y-auto">
+                <table className="w-full text-left text-[11px]">
+                  <thead>
+                    <tr className="text-neutral-500">
+                      <th className="py-1 pr-2">PEMICU</th><th className="py-1 pr-2">KONDISI</th><th className="py-1 pr-2">AMBANG</th>
+                      <th className="py-1 pr-2">NILAI KINI</th><th className="py-1 pr-2">STATUS</th><th className="py-1">ARAH</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {d.dalang.f5.daftar.map((p, i) => (
+                      <tr key={i} className="border-t border-white/10 text-neutral-200">
+                        <td className="py-1 pr-2 font-bold">{p.nama}</td>
+                        <td className="py-1 pr-2 text-[10px] text-neutral-400">{p.kondisi}</td>
+                        <td className="py-1 pr-2 text-[10px]">{p.ambang}</td>
+                        <td className="py-1 pr-2">{p.nilaiKini}</td>
+                        <td className="py-1 pr-2"><Badge tone={p.status === 'TERBAKAR' ? 'merah' : p.status === 'SENJATA' ? 'amber' : 'netral'}>{p.status}</Badge></td>
+                        <td className="py-1">{p.arah}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-2 text-[10.5px] text-neutral-400">
+                terbakar: {d.dalang.f5.pemicuTerbakar.join(', ') || '—'} · tersenjata: {d.dalang.f5.pemicuTersenjata.join(', ') || '—'}
+              </p>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 9 — PLAYBOOK DALANG ====== */}
+          {d.dalang && (
+            <Kartu className="border-orange-400/40 bg-gradient-to-br from-orange-500/[0.07] to-transparent">
+              <JudulKecil warna="text-orange-300">BAGIAN 8+9 — vonis dalang &amp; playbook (tahap {d.dalang.tahapan.tahapKini})</JudulKecil>
+              <p className="mt-1 text-[12px] leading-relaxed text-neutral-200">{d.dalang.vonis.alasan}</p>
+              <p className="mt-2 rounded-lg border border-orange-400/30 bg-black/30 p-2 text-[11px] leading-snug text-orange-200">aksi hari ini (per $1.000): {d.dalang.aksiHariIni}</p>
+              <div className="mt-2 grid gap-2 text-[10.5px] leading-snug text-neutral-400 sm:grid-cols-2">
+                <div className="rounded-lg border border-white/10 bg-black/20 p-2">rute NAIK — {d.dalang.tahapan.ruteNaik}</div>
+                <div className="rounded-lg border border-white/10 bg-black/20 p-2">rute TURUN — {d.dalang.tahapan.ruteTurun}</div>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {d.dalang.tahapan.tangga.map((t) => (
+                  <Badge key={t.tahap} tone={t.tahap === d.dalang?.tahapan.tahapKini ? 'merah' : 'netral'}>{t.tahap}</Badge>
+                ))}
+              </div>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 10 — WS REALTIME ====== */}
+          {d.likuidasi && (
+            <Kartu>
+              <JudulKecil warna="text-orange-300">BAGIAN 10 — kejadian likuidasi realtime (pendengar WS Gate per-order)</JudulKecil>
+              <div className="mt-2 flex flex-wrap items-center gap-3 text-[11.5px]">
+                <Badge tone={d.likuidasi.koneksi === 'MENDENGAR' ? 'hijau' : 'merah'}>{d.likuidasi.koneksi}</Badge>
+                <span className="text-neutral-300">kejadian {d.koin}: <b>{d.likuidasi.kejadianKoin}</b></span>
+                <span className="text-neutral-300">pesan total: <b>{d.likuidasi.pesanTotal}</b></span>
+                <span className="text-neutral-300">sambung ulang: <b>{d.likuidasi.sambungUlang}</b></span>
+                <span className="text-neutral-500">sejak lahir {d.likuidasi.sejakLahir?.slice(11, 19)}Z</span>
+              </div>
+              {d.likuidasi.klasterTerakhir && (
+                <p className="mt-1.5 text-[11px] text-neutral-300">
+                  klaster terakhir: <b className={d.likuidasi.klasterTerakhir.sisi === 'SHORT' ? 'text-emerald-300' : 'text-amber-300'}>{d.likuidasi.klasterTerakhir.sisi}</b> {usd(d.likuidasi.klasterTerakhir.usd)} @ {num(d.likuidasi.klasterTerakhir.harga)} @ {d.likuidasi.klasterTerakhir.waktu?.slice(11, 19)}Z ({d.likuidasi.klasterTerakhir.dasar})
+                </p>
+              )}
+              <div className="mt-2 max-h-40 space-y-1 overflow-y-auto">
+                {d.likuidasi.kejadian.length ? d.likuidasi.kejadian.slice(0, 8).map((k, i) => (
+                  <p key={i} className="text-[10.5px] text-neutral-400">{new Date(k.t).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} · {k.sisi} · {usd(k.usd)} @ {num(k.harga)} · {k.dasar}</p>
+                )) : <p className="text-[10.5px] text-neutral-500">belum ada kejadian tersiar — radar terus mendengar (senyap = jujur, bukan kosong karangan)</p>}
+              </div>
+            </Kartu>
+          )}
+
+          {/* ====== BAGIAN 11 — KEJUJURAN + REGISTRI ORGAN ====== */}
+          {d.dalang && (
+            <Kartu>
+              <JudulKecil warna="text-orange-300">BAGIAN 11 — kejujuran radar + registri organ</JudulKecil>
+              <div className="mt-2 grid gap-3 lg:grid-cols-2">
+                <div>
+                  <div className="text-[10px] font-bold text-neutral-500">CATATAN JUJUR (tanpa dikitasi)</div>
+                  <div className="mt-1 space-y-1">
+                    {d.dalang.kejujuranRadar.map((k, i) => (
+                      <p key={i} className="text-[10px] leading-snug text-neutral-400">· {k}</p>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] font-bold text-neutral-500">REGISTRI ORGAN</div>
+                  <div className="mt-1 space-y-1.5">
+                    {[d.dalang.registri.organ1, d.dalang.registri.organ2, d.dalang.registri.organ3].map((o) => (
+                      <div key={o.nama} className="flex flex-wrap items-center gap-2 text-[10.5px] text-neutral-300">
+                        <Badge tone={o.pidHidup ? 'hijau' : 'merah'}>{o.pidHidup ? 'HIDUP' : 'MATI'}</Badge>
+                        <span className="font-bold">{o.nama}</span>
+                        <span className="text-neutral-500">siklus {o.siklus}</span>
+                        <span className="font-mono text-[9.5px] text-neutral-500">{o.output}</span>
+                      </div>
+                    ))}
+                    <p className="text-[10px] text-neutral-500">{d.dalang.registri.api}</p>
+                    <p className="text-[10px] text-neutral-500">template v3 ditanam: db/{d.koin.toLowerCase()}/radar-roso/template-v3.txt</p>
+                  </div>
+                </div>
+              </div>
+              <p className="mt-2 text-[10px] text-neutral-500">LAPISAN KOINMU v3 — satu jalur ELSA/USDT; angka dari Gate/BingX/MEXC/rantai Base/WS Gate; FAKTA berpasangan waktu tarik, PERKIRAAN berpasangan rumus, NULL jujur. Bukan nasihat keuangan.</p>
+            </Kartu>
+          )}
+        </>
+      )}
+
+      {/* ====== KEPUTUSAN FINAL — perintah pemilik 2026-12-02: "ada keputusan final
+           di paling bawah — dari semua itu MAKA akan gimana, dan kemudian gimana;
+           bukan penjelasan saja, harus ada intinya; senantiasa canggih dan fresh" ====== */}
+      {d?.keputusanFinal && (
+        <Kartu className="border-amber-400/50 bg-gradient-to-br from-amber-500/[0.10] via-rose-500/[0.05] to-transparent">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-amber-300">KEPUTUSAN FINAL — dari semua itu MAKA akan gimana (sintesis tiga organ · {d.koin}/USDT)</JudulKecil>
+            <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+              <Badge tone={d.keputusanFinal.kesegaran.status === 'FRESH' ? 'hijau' : d.keputusanFinal.kesegaran.status === 'BAKU' ? 'amber' : 'merah'}>
+                kesegaran {d.keputusanFinal.kesegaran.skor}/100 · {d.keputusanFinal.kesegaran.status}
+              </Badge>
+              <span className="text-neutral-500">disusun {umurSusun(d.keputusanFinal.at)}</span>
+            </div>
+          </div>
+
+          {/* ---- 1) VONIS: dari semua itu MAKA ... ---- */}
+          <div className="mt-3 rounded-xl border border-amber-400/40 bg-black/40 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">vonis akhir</span>
+              <Badge tone={d.keputusanFinal.vonis.arah === 'DORONG NAIK' ? 'hijau' : d.keputusanFinal.vonis.arah === 'DORONG TURUN' ? 'merah' : 'netral'}>{d.keputusanFinal.vonis.arah}</Badge>
+              <Badge tone="amber">tahap {d.keputusanFinal.vonis.tahap}</Badge>
+              <Badge tone="ungu">teknik {d.keputusanFinal.vonis.teknik}</Badge>
+            </div>
+            <p className="mt-2 text-[13px] font-bold leading-relaxed text-amber-100">{d.keputusanFinal.vonis.keputusan}</p>
+            <div className="mt-2 flex items-center gap-2">
+              <div className="h-1.5 w-full max-w-56 overflow-hidden rounded-full bg-white/10">
+                <div className={`h-full rounded-full ${d.keputusanFinal.vonis.keyakinan >= 60 ? 'bg-emerald-400' : d.keputusanFinal.vonis.keyakinan >= 30 ? 'bg-amber-400' : 'bg-neutral-500'}`} style={{ width: `${Math.max(2, d.keputusanFinal.vonis.keyakinan)}%` }} />
+              </div>
+              <span className="text-[11px] font-black text-neutral-200">keyakinan {d.keputusanFinal.vonis.keyakinan}%</span>
+            </div>
+            <p className="mt-1 text-[9.5px] text-neutral-500">{d.keputusanFinal.vonis.rumusKeyakinan}</p>
+          </div>
+
+          {/* ---- 2) KESEGARAN HIDUP: organ fresh/usang, denyut per detik ---- */}
+          <div className="mt-2 grid gap-2 sm:grid-cols-3">
+            {[['penggali (300s)', d.keputusanFinal.kesegaran.radar, d.umurDetik?.radar], ['nadi WS (60s)', d.keputusanFinal.kesegaran.likuidasi, d.umurDetik?.likuidasi], ['dalang (300s)', d.keputusanFinal.kesegaran.dalang, d.umurDetik?.dalang]].map(([nama, kes, u]) => {
+              const k = kes as KeputusanFinalV3['kesegaran']['radar'];
+              const m = umurTeks(u as number | null | undefined, k.batas);
+              return (
+                <div key={nama as string} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 p-2">
+                  <Badge tone={m.fresh ? 'hijau' : k.status === 'BELUM-LAHIR' ? 'netral' : 'merah'}>{m.fresh ? 'FRESH' : k.status}</Badge>
+                  <span className="text-[10.5px] font-bold text-neutral-200">{nama as string}</span>
+                  <span className="ml-auto font-mono text-[9.5px] text-neutral-500">{m.teks}</span>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ---- 3) ARTI DATA: apa artinya data ini ---- */}
+          <div className="mt-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">APA ARTINYA DATA INI</div>
+            <div className="mt-1.5 space-y-1.5">
+              {d.keputusanFinal.artiData.map((a, i) => (
+                <div key={i} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={dasarToneV3(a.dasar === 'FAKTA' ? 'BUKTI' : a.dasar)}>{a.dasar}</Badge>
+                    <span className="text-[11px] font-bold text-neutral-200">{a.blok}</span>
+                  </div>
+                  <p className="mt-1 text-[11px] leading-snug text-neutral-300">→ artinya: {a.makna}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ---- 4) KEMUDIAN GIMANA: rantai bila -> maka ---- */}
+          <div className="mt-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">KEMUDIAN GIMANA — RANTAI BILA → MAKA</div>
+            <div className="mt-1.5 space-y-1">
+              {d.keputusanFinal.akanTerjadi.map((t) => (
+                <div key={t.urut} className="flex flex-wrap items-start gap-2 rounded-lg border border-white/10 bg-black/20 p-2 text-[11px] leading-snug">
+                  <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[9px] font-black text-amber-300">{t.urut}</span>
+                  <span className="text-neutral-300"><b className="text-amber-200">BILA</b> {t.bila} <b className="text-amber-200">→ MAKA</b> {t.maka}</span>
+                  <Badge tone={dasarToneV3(t.dasar === 'FAKTA' ? 'BUKTI' : t.dasar)}>{t.dasar}</Badge>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ---- 5) LANGKAH SEKARANG ---- */}
+          <div className="mt-3 rounded-xl border border-emerald-400/30 bg-black/30 p-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">LANGKAH SEKARANG</div>
+            <div className="mt-1 text-[14px] font-black text-emerald-300">{d.keputusanFinal.langkahSekarang.sikap}</div>
+            <div className="mt-2 grid gap-x-6 gap-y-1 text-[11px] sm:grid-cols-2">
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">zona masuk</span><span className="font-bold text-neutral-200">{d.keputusanFinal.langkahSekarang.zona}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">target serok</span><span className="font-bold text-neutral-200">{d.keputusanFinal.langkahSekarang.targetSerok}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">invalidasi (vonis gugur)</span><span className="font-bold text-rose-300">{d.keputusanFinal.langkahSekarang.invalidasi}</span></div>
+              <div className="flex justify-between gap-2"><span className="text-neutral-500">arah / tahap</span><span className="font-bold text-neutral-200">{d.keputusanFinal.vonis.arah} · {d.keputusanFinal.vonis.tahap}</span></div>
+            </div>
+            <p className="mt-2 text-[10px] leading-snug text-neutral-400">aksi terukur dari dalang: {d.keputusanFinal.langkahSekarang.alasan}</p>
+          </div>
+
+          {/* ---- 6) PEMBATAL: apa yang membalik keputusan ini ---- */}
+          <div className="mt-3">
+            <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">PEMBATAL — APA YANG MEMBALIK KEPUTUSAN INI</div>
+            <div className="mt-1.5 space-y-1">
+              {d.keputusanFinal.pembatal.map((p, i) => (
+                <p key={i} className="rounded-lg border border-rose-500/25 bg-rose-500/5 p-2 text-[10.5px] leading-snug text-rose-200">· {p}</p>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-3 text-[9.5px] leading-snug text-neutral-500">{d.keputusanFinal.catatanJujur.map((c, i) => `${i + 1}) ${c}`).join(' · ')}</p>
+        </Kartu>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
+// TAB: BISSBOL ARENA (bissbol-v3 SUMBER TAMBANG + DIAGNOSA + SKENARIO LAWAN, hukum 43, OTAK_VERSI V316)
+// Perintah pemilik 2026-12-03: "keputusan PASTI dari laporan rezim,
+// arena hari ini, peta waktu, wallstreet, radar roso — kita harus
+// jelas arah akan dimainkan ke berapa SEBELUM harga kena; sangat
+// fatal kalau harga melonjak dari target yang ditentukan; saat
+// terkena wajib sangat cekat menentukan; ibaratnya kaya sinar
+// cahaya — sebelum harga terjadi kita harus bisa tangkap; rezim
+// bilang naik padahal sebenarnya DITURUNKAN — disinilah keputusan
+// yang lebih terjamin; kita tau pergerakan yang pasti akan terjadi,
+// bukannya masih bertanya dan bentrokan."
+// AMANDEMEN v2 (perintah pemilik 2026-12-03): "paling fatal semisal
+// harga marah turun dari yang ditentukan di zona BISSBOL arena — kita
+// benar-benar harus paham SEMUA arah, kalau naik ya naik kalau turun ya
+// turun; jangan sampai kita klaim naik ternyata tiba-tiba harga menyentuh
+// pagar — bukannya ini bahaya juga; BISSBOL itu kita yang paham betul,
+// makanya kuinta benar-benar canggih" → ① WILD PITCH = vonis PALING
+// FATAL (pagar lawan ditembus sebelum target — klaim dibantah aksi)
+// ② SIREN PAGAR + KLAIM RETAK: bola di udara dijaga hidup — sisa jarak
+// & kecepatan ke kedua pagar diukur tiap segarkan dari candle menit
+// NYATA; klaim yang dilawan aksi dinyatakan DINI sebelum pagar pecah.
+// Bentrokan diadili WASIT (AKSI > NARASI · SEGAR > LAYU · BUKTI >
+// ASUMSI · tak pernah menolak memutus). Tiap lemparan DIKUNCI
+// SEBELUM harga bergerak (hash + waktu kunci + harga kunci) lalu
+// diadili candle menit nyata: STRIKE / FOUL / WILD_PITCH / HOMERUN / BALL.
+// Organ: src/lib/elsa/bissbol.ts + bissbol-tambang.ts · API: /api/elsa/bissbol
+// AMANDEMEN v3 SUMBER TAMBANG (perintah pemilik 2026-12-03): "pelajari sebab
+// apa dan mengapa bissboll arena keyakinannya sangat rendah? keragu-raguan
+// itu berarti harus di inject sumber apa biar makin kuat dan sadar! harapan
+// saya kepastian itu wajib bisa naik senantiasa di atas setiap keputusan bisa
+// renang 70%, bisa kan!! silahkan gali banyak sumber dayanya!! BISSBOLL arena
+// bukan tempat main-main! ini mereka pakai banyak data loh" → ① 12 SUMBER
+// TAMBANG data pasar NYATA (tape agresor · buku order · OI/funding · rasio L/S
+// · iklim BTC · struktur MTF · momentum · VWAP · profil volume POC · delta
+// kandle · rentang 24j · kalibrasi ATR) = 17 VOTER di wasit ② KEPASTIAN V3
+// terbuka: 30+40×konsensus+16×kelengkapan+10×kesegaran+4×setuju−penalti ③
+// DIAGNOSA: sebab keraguan per faktor + INJEKSI sumber apa (+berapa poin,
+// disimulasikan nyata) ④ SKENARIO DUA ARAH: peluang lawan + zona jatuhnya
+// dinyatakan SEBELUM terjadi — kalau naik ya naik, kalau turun ya turun.
+// ============================================================
+function TabBissbolArena() {
+  const [d, setD] = useState<BissbolData | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/bissbol');
+      const j = await r.json();
+      if (!r.ok) throw new Error((j as { error?: string }).error ?? `HTTP ${r.status}`);
+      setD(j as BissbolData);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'bissbol arena gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 45000); // v2: siren dua sisi ikut ritme TTL 45 dtk
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const arahTone = (a: string): string => (a === 'NAIK' ? 'text-emerald-400' : a === 'TURUN' ? 'text-rose-400' : 'text-neutral-400');
+  const hasilTone = (h: string): string => (h === 'STRIKE' ? 'text-emerald-400' : h === 'HOMERUN' ? 'text-amber-400' : h === 'WILD_PITCH' ? 'text-rose-300' : h === 'FOUL' ? 'text-rose-400' : h === 'BALL' ? 'text-sky-400' : 'text-neutral-400');
+  const dasarToneB = (x: string): 'hijau' | 'amber' | 'ungu' => (x === 'BUKTI' ? 'hijau' : x === 'CAMPURAN' ? 'amber' : 'ungu');
+  const sirenTone = (s: string): { border: string; bg: string; teks: string; label: string } =>
+    s === 'AMAN' ? { border: 'border-emerald-400/40', bg: 'bg-emerald-500/[0.07]', teks: 'text-emerald-300', label: 'AMAN' }
+    : s === 'WASPADA' ? { border: 'border-amber-400/50', bg: 'bg-amber-400/[0.08]', teks: 'text-amber-300', label: 'WASPADA' }
+    : s === 'SIAGA' ? { border: 'border-rose-400/50', bg: 'bg-rose-500/[0.09]', teks: 'text-rose-300', label: 'SIAGA' }
+    : s === 'RETAK' ? { border: 'border-rose-500/70', bg: 'bg-rose-500/[0.12]', teks: 'text-rose-300', label: 'RETAK — WILD PITCH' }
+    : { border: 'border-white/15', bg: 'bg-white/[0.02]', teks: 'text-neutral-400', label: 'TAK TERBACA' };
+
+  if (!d) {
+    // tahan-lemot: kerangka hidup, bukan layar kosong
+    return (
+      <Kartu className="border-amber-400/30">
+        <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar sedang menangkap lemparan…</JudulKecil>
+        <div className="mt-3 space-y-3">
+          <div className="h-12 animate-pulse rounded-lg bg-white/10" />
+          <div className="grid gap-3 sm:grid-cols-5">
+            {[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-white/5" />)}
+          </div>
+          <div className="h-28 animate-pulse rounded-xl bg-white/5" />
+          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-400/60 border-t-transparent" />membaca 5 laporan + 18 sumber tambang pasar nyata (23 voter / 7 keluarga)…</div>
+        </div>
+      </Kartu>
+    );
+  }
+
+  const L = d.lemparan;
+  const naik = L.arah === 'NAIK';
+  const arahWarna = naik ? 'text-emerald-400' : 'text-rose-400';
+  const arahBorder = naik ? 'border-emerald-400/50' : 'border-rose-400/50';
+
+  return (
+    <div className="space-y-4">
+      {/* ====== KEPALA BISSBOL ARENA ====== */}
+      <Kartu className="border-amber-400/40 bg-gradient-to-r from-amber-500/[0.07] to-transparent">
+        <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar cahaya sebelum harga terjadi · keputusan pasti dari 23 VOTER / 7 KELUARGA: 5 laporan + 18 SUMBER TAMBANG (hukum 43, v5 HUKUM LABEL TERKUNCI)</JudulKecil>
+        <p className="mt-1 text-[12px] leading-snug text-neutral-300">
+          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) + <span className="text-sky-300 font-bold">18 SUMBER TAMBANG data pasar nyata</span> (tape agresor · buku order mendalam · OI/funding · rasio long-short · iklim BTC · struktur MTF · momentum RSI/MACD · VWAP · profil volume POC · delta kandle · rentang 24-jam · kalibrasi ATR · struktur swing 1-jam · fibonacci 72-jam · bollinger 15-menit · wick tolak · arus funding · tebar venue) masuk ke wasit — <span className="text-amber-300 font-bold">23 voter dikelompokkan 7 keluarga (AKSI &gt; STRUKTUR &gt; SINTESIS &gt; NARASI &gt; GRAVITASI/TURUNAN &gt; IKLIM)</span> — semua formula dari banyak tab dipakai, bukan salah satu. v4: kekuatan keyakinan IKUT mengangkat suara (kep-berbobot — voter kep 90 mengalahkan kep 30 walau bobot sama); bentrokan diadili, bukan dibiarkan bertanya. ZONA MARAH TERUKUR (v4): <span className="text-rose-300 font-bold">penyusupan ke arah lawan DI BAWAH pagar = perjalanan SAH — label tetap sah, bukan kegagalan</span> (contoh pemilik: label turun ke $0.0090, harga menyusup dulu ke $0.00985 dengan pagar lebar $0.0010 = masih sah); gugur HANYA bila menembus pagar (WILD PITCH) atau macet 60 menit (BALL).         kepastian bukan angka rahasia: <span className="text-amber-300 font-bold">panel DIAGNOSA menyebut sebab keraguan + sumber injeksi (+poin) + FORMULA YANG KURANG</span> — komponen penuh bisa renang 70%+, bentrok jujur lebih rendah. HUKUM LABEL TERKUNCI (v5): <span className="text-amber-300 font-bold">selama bola di udara, LEMPARAN FINAL tayang = bola terkunci — re-sintesis TIDAK PERNAH mengubah label</span>; sintesis segar hanya tampil sebagai PROYEKSI BOLA BERIKUTNYA (simpangan dicatat); arah baru hanya lewat pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN) — jawaban pemilik: "harusnya dia benar-benar bisa klaim dengan pasti, bukan main merubah-memainkan label". TARGET baru WAJIB dalam jangkauan sejam (anti BALL churn). SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun — skenario lawan dinyatakan dengan zona jatuhnya SEBELUM terjadi; dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className={`rounded-xl border ${arahBorder} bg-black/30 p-3`}>
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <div className="text-[11px] font-bold text-neutral-300">LEMPARAN FINAL</div>
+              {L.statusKunci?.aktif && (
+                <Badge tone="amber">TERKUNCI · bola di udara {L.statusKunci.umurMenit} mnt (sisa {L.statusKunci.sisaMenit})</Badge>
+              )}
+            </div>
+            <div className={`mt-1 text-3xl font-black ${arahWarna}`}>{naik ? 'NAIK' : 'TURUN'}</div>
+            <div className="mt-1 text-[11px] text-neutral-400">target utama <span className={`font-black ${arahWarna}`}>{L.targetUtama != null ? `$${fmtHarga(L.targetUtama)}` : '—'}</span></div>
+            <div className="mt-1 flex flex-wrap gap-2">
+              <Badge tone={naik ? 'hijau' : 'merah'}>{L.jenis}</Badge>
+              <Badge tone={L.kepastian >= 70 ? 'hijau' : L.kepastian >= 50 ? 'amber' : 'ungu'}>{L.kepastian}% {L.kepastianLevel}</Badge>
+              {L.kepastianSaatKunci != null && (
+                <Badge tone="netral">saat kunci {L.kepastianSaatKunci}% → kini {L.kepastian}</Badge>
+              )}
+            </div>
+            {L.statusKunci?.aktif && L.statusKunci.id && (
+              <div className="mt-1 font-mono text-[9.5px] text-neutral-500">{L.statusKunci.id} · dikunci {new Date(L.statusKunci.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB @ ${fmtHarga(L.statusKunci.hargaKunci)}</div>
+            )}
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">zona strike (rentang sejam)</div>
+            <div className="mt-1 text-lg font-black text-neutral-100">{L.zonaStrike.bawah ? `$${fmtHarga(L.zonaStrike.bawah)}` : '—'} — {L.zonaStrike.atas ? `$${fmtHarga(L.zonaStrike.atas)}` : '—'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{L.zonaStrike.teks}</div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">harga kini · mode</div>
+            <div className="mt-1 text-2xl font-black text-neutral-100">{d.harga != null ? `$${fmtHarga(d.harga)}` : '—'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.modeTeks}</div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">papan skor wasit</div>
+            <div className="mt-1 flex items-baseline gap-2">
+              <span className="text-2xl font-black text-amber-300">{d.rekam.papanSkor.strikeRatePct != null ? `${d.rekam.papanSkor.strikeRatePct}%` : '—'}</span>
+              <span className="text-[10.5px] text-neutral-500">strike rate · {d.rekam.papanSkor.n} teradili</span>
+            </div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.rekam.papanSkor.teks}</div>
+          </div>
+        </div>
+        {d.mode === 'DEGRADED' && (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] leading-snug text-amber-300">
+            ANTI-MATI · {d.modeTeks} — lemparan ditahan jujur, tidak diarang.
+          </div>
+        )}
+        {L.proyeksiBerikutnya?.aktif && (
+          L.proyeksiBerikutnya.searahTerkunci ? (
+            <div className="mt-3 rounded-lg border border-emerald-400/30 bg-emerald-500/[0.05] p-2 text-[11px] leading-snug text-emerald-200">
+              PROYEKSI BOLA BERIKUTNYA — BUKAN LEMPARAN: re-sintesis kini {L.proyeksiBerikutnya.arah} ({L.proyeksiBerikutnya.kepastian}%) searah bola terkunci — label dijaga aksi; tidak ada lemparan baru sampai bola sekarang diadili.
+            </div>
+          ) : (
+            <div className="mt-3 rounded-lg border-2 border-amber-400/50 bg-amber-400/[0.08] p-2.5 text-[11.5px] leading-snug font-bold text-amber-200">
+              PROYEKSI BOLA BERIKUTNYA — BUKAN LEMPARAN (HUKUM LABEL TERKUNCI v5): re-sintesis kini condong {L.proyeksiBerikutnya.arah} ({L.proyeksiBerikutnya.kepastian}%) — simpangan ke-{L.proyeksiBerikutnya.simpangan} dicatat, label terkunci <span className="text-emerald-300">{L.arah}</span> TIDAK diubah; arah baru hanya lahir lewat pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN). {L.proyeksiBerikutnya.teks}
+            </div>
+          )
+        )}
+        {gagal && (
+          <div className="mt-3 flex items-center justify-between rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-300">
+            <span>segarkan gagal: {gagal} — snapshot terakhir tetap tayang (tidak bisu).</span>
+            <button onClick={() => void muat()} className="rounded-md border border-rose-400/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wider hover:bg-rose-500/20">coba lagi</button>
+          </div>
+        )}
+      </Kartu>
+
+      {/* ====== PENGAWAS DUA SISI (bissbol-v2) — siren hidup sebelum pagar pecah ====== */}
+      {(() => {
+        const P = L.pengawas;
+        const st = sirenTone(P.siren);
+        return (
+          <Kartu className={`border-2 ${st.border} ${P.klaimRetak ? 'bg-rose-500/[0.05]' : ''}`}>
+            <JudulKecil warna="text-rose-300">PENGAWAS DUA SISI — harga marah menembus pagar = WILD PITCH (paling fatal) · melonjak melampaui target = HOMERUN — siren menyala SEBELUM pecah, bukan sesudah (v2)</JudulKecil>
+            {P.aktif ? (
+              <>
+                <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div className={`rounded-xl border border-rose-400/40 bg-rose-500/[0.06] p-3`}>
+                    <div className="text-[11px] font-black text-rose-300">PAGAR LAWAN — WILD PITCH (paling fatal)</div>
+                    <div className="mt-1 text-2xl font-black text-neutral-100">{P.pagarLawan != null ? `$${fmtHarga(P.pagarLawan)}` : '—'}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">sisa jarak dari harga kini: <span className={`font-black ${st.teks}`}>{P.sisaPagarPct != null ? `${P.sisaPagarPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">ditembus sebelum target = klaim {P.klaimArah ?? '—'} DIBANTAH aksi — bola mati, jangan rebutan</div>
+                  </div>
+                  <div className={`rounded-xl border ${st.border} ${st.bg} p-3`}>
+                    <div className="text-[11px] font-black text-neutral-300">SIREN PAGAR · bola di udara {P.lemparanId ?? ''}</div>
+                    <div className={`mt-1 text-3xl font-black ${st.teks}`}>{st.label}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">kecepatan menuju pagar (10-mnt): <span className={`font-black ${P.veloPagarPct != null && P.veloPagarPct > 0 ? st.teks : 'text-neutral-300'}`}>{P.veloPagarPct != null ? `${P.veloPagarPct > 0 ? '+' : ''}${P.veloPagarPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">≤60% jarak awal = WASPADA · ≤30% atau kecepatan ≥ sisa jarak = SIAGA · ditembus = RETAK</div>
+                  </div>
+                  <div className="rounded-xl border border-amber-400/40 bg-amber-400/[0.06] p-3">
+                    <div className="text-[11px] font-black text-amber-300">PAGAR MELAMPAUI — HOMERUN (fatal kedua)</div>
+                    <div className="mt-1 text-2xl font-black text-neutral-100">{P.pagarMelampaui != null ? `$${fmtHarga(P.pagarMelampaui)}` : '—'}</div>
+                    <div className="mt-1 text-[11px] text-neutral-400">sisa jarak dari harga kini: <span className="font-black text-amber-300">{P.sisaLampauiPct != null ? `${P.sisaLampauiPct.toFixed(2)}%` : '—'}</span></div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">melonjak dari target = lemparan terlalu pendek — saat kena wajib cekat</div>
+                  </div>
+                </div>
+                {P.klaimRetak && (
+                  <div className="mt-3 rounded-lg border border-rose-500/60 bg-rose-500/[0.10] p-2.5 text-[11.5px] font-bold leading-snug text-rose-200">
+                    ⚠ {P.klaimRetakTeks}
+                  </div>
+                )}
+                <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{P.teks} · harga kunci lemparan: <span className="font-black text-neutral-200">{P.hargaKunci != null ? `$${fmtHarga(P.hargaKunci)}` : '—'}</span> · diukur dari candle menit NYATA <Badge tone={dasarToneB(P.dasar)}>{P.dasar}</Badge></p>
+              </>
+            ) : (
+              <p className="mt-2 text-[11px] leading-snug text-neutral-400">{P.teks} — dua pagar tetap dinyatakan di bawah (pagar fatal dua sisi) supaya tanda bahayanya sudah terbaca sebelum bola lepas.</p>
+            )}
+          </Kartu>
+        );
+      })()}
+
+      {/* ====== PAPAN 5 SUMBER + WASIT ====== */}
+      <div className="grid gap-4 lg:grid-cols-5">
+        <div className="lg:col-span-3">
+          <Kartu className="border-white/10">
+            <JudulKecil warna="text-amber-300">papan 5 laporan — tiap suara berarah, berbobot, berkesegaran</JudulKecil>
+            <div className="mt-3 space-y-2">
+              {d.sumber.map((s) => (
+                <div key={s.kunci} className={`rounded-xl border p-3 ${s.arah === 'NAIK' ? 'border-emerald-400/25 bg-emerald-500/[0.04]' : s.arah === 'TURUN' ? 'border-rose-400/25 bg-rose-500/[0.04]' : 'border-white/10 bg-white/[0.02]'} ${s.kehidupan === 'MATI' ? 'opacity-60' : ''}`}>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[12px] font-black text-neutral-100">{s.nama}</span>
+                      <Badge tone={s.peran === 'LIKUIDASI' ? 'ungu' : s.peran === 'AKSI' ? 'hijau' : s.peran === 'SINTESIS' ? 'amber' : 'netral'}>{s.peran}</Badge>
+                      <Badge tone={dasarToneB(s.dasar)}>{s.dasar}</Badge>
+                      <span className={`text-[10px] font-bold ${s.kehidupan === 'HIDUP' ? 'text-emerald-400' : s.kehidupan === 'LAYU' ? 'text-amber-400' : 'text-rose-400'}`}>{s.kehidupan} {s.umurMenit < 9999 ? `· ${s.umurMenit} mnt` : ''}</span>
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                      <span className={`text-[15px] font-black ${arahTone(s.arah)}`}>{s.arah}</span>
+                      <span className="text-[11px] text-neutral-400">kep {s.keyakinan}% · bobot efe {s.bobotEfektif.toFixed(2)}/{s.bobot}</span>
+                    </div>
+                  </div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <div className={`h-full rounded-full ${s.arah === 'NAIK' ? 'bg-emerald-400' : s.arah === 'TURUN' ? 'bg-rose-500' : 'bg-neutral-500'}`} style={{ width: `${Math.max(3, s.keyakinan)}%` }} />
+                  </div>
+                  <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{s.suara}</p>
+                  <p className="mt-1 text-[10.5px] leading-snug text-neutral-500">{s.zona.teks}</p>
+                  {s.gagal && <p className="mt-1 text-[10.5px] leading-snug text-rose-300">GAGAL DIBACA: {s.gagal} — dinyatakan, bukan diarang</p>}
+                </div>
+              ))}
+            </div>
+          </Kartu>
+        </div>
+        <div className="lg:col-span-2">
+          <Kartu className="border-amber-400/30">
+            <JudulKecil warna="text-amber-300">wasit bentrokan — 4 aturan, tak pernah menolak memutus</JudulKecil>
+            <div className="mt-3">
+              <div className="text-[11px] text-neutral-400">skor berbobot</div>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className={`text-3xl font-black ${d.wasit.skor > 0 ? 'text-emerald-400' : d.wasit.skor < 0 ? 'text-rose-400' : 'text-neutral-300'}`}>{d.wasit.skor >= 0 ? '+' : ''}{d.wasit.skor.toFixed(1)}</span>
+                <span className="text-[10.5px] text-neutral-500">{d.wasit.nSetuju}/{d.wasit.nVoter ?? 5} voter searah · {d.wasit.voterTambangTeks ?? 'tambang menunggu'}</span>
+              </div>
+              <div className="mt-2 flex h-2.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full bg-emerald-400" style={{ width: `${(d.wasit.bobotNaik / Math.max(0.0001, d.wasit.totalEfektif)) * 100}%` }} />
+                <div className="h-full bg-neutral-500" style={{ width: `${(d.wasit.bobotNetral / Math.max(0.0001, d.wasit.totalEfektif)) * 100}%` }} />
+                <div className="h-full bg-rose-500" style={{ width: `${(d.wasit.bobotTurun / Math.max(0.0001, d.wasit.totalEfektif)) * 100}%` }} />
+              </div>
+              <div className="mt-1 flex justify-between text-[9.5px] text-neutral-500">
+                <span>NAIK {d.wasit.bobotNaik.toFixed(2)}</span><span>NETRAL {d.wasit.bobotNetral.toFixed(2)}</span><span>TURUN {d.wasit.bobotTurun.toFixed(2)}</span>
+              </div>
+              <div className="mt-2 rounded-lg border border-sky-400/30 bg-sky-400/[0.05] p-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[10px] font-black tracking-wider text-sky-300">SKOR KEP-BERBOBOT (v4)</span>
+                  <span className={`text-lg font-black ${d.wasit.skorKep > 0 ? 'text-emerald-400' : d.wasit.skorKep < 0 ? 'text-rose-400' : 'text-neutral-300'}`}>{d.wasit.skorKep >= 0 ? '+' : ''}{(d.wasit.skorKep * 100).toFixed(0)}%</span>
+                </div>
+                <div className="text-[9.5px] text-neutral-400">massa kep NAIK {d.wasit.massaKepNaik?.toFixed(0) ?? '—'} vs TURUN {d.wasit.massaKepTurun?.toFixed(0) ?? '—'} — kekuatan keyakinan ikut mengangkat suara, bukan hanya jumlah suara</div>
+                <div className="mt-1.5 grid grid-cols-2 gap-1">
+                  {(d.wasit.keluarga ?? []).map((k) => (
+                    <div key={k.kunci} className="flex items-center justify-between rounded border border-white/10 bg-black/30 px-1.5 py-1">
+                      <span className="text-[9px] font-bold text-neutral-300" title={k.nama}>{k.kunci} ×{k.bobotKeluarga}</span>
+                      <span className={`text-[9px] font-black ${arahTone(k.arah)}`}>{k.arah}{k.skor != null ? ` ${(k.skor * 100).toFixed(0)}%` : ''}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-1 text-[9px] text-neutral-500">7 keluarga: AKSI (uang bergerak) · STRUKTUR (tulang tren) · GRAVITASI (tarikan level) · TURUNAN (posisi) · IKLIM (angin) · SINTESIS · NARASI — semua formula dari banyak tab dipakai, bukan salah satu</div>
+              </div>
+              <p className="mt-2 rounded-lg border border-amber-400/30 bg-amber-400/5 p-2 text-[10.5px] leading-snug text-amber-200">{d.wasit.vonis}</p>
+              <div className="mt-2 space-y-1.5">
+                {d.wasit.bentrokan.length ? d.wasit.bentrokan.map((b, i) => (
+                  <div key={i} className="rounded-lg border border-rose-400/25 bg-rose-500/[0.05] p-2">
+                    <div className="text-[10.5px] font-bold text-rose-300">BENTROKAN {i + 1}: {b.arahA} ({b.kepA}%) vs {b.arahB} ({b.kepB}%)</div>
+                    <div className="text-[10px] text-neutral-400">{b.a} ↔ {b.b}</div>
+                    <div className="mt-1 text-[10.5px] leading-snug text-amber-200">→ {b.putusan}</div>
+                  </div>
+                )) : <p className="text-[10.5px] text-neutral-500">tidak ada bentrokan ≥40% kepastian — papan searah, lemparan jernih</p>}
+              </div>
+              <div className="mt-2 space-y-1">
+                {d.wasit.aturan.map((a, i) => (
+                  <p key={i} className="text-[10px] leading-snug text-neutral-400">§{i + 1} {a}</p>
+                ))}
+              </div>
+            </div>
+          </Kartu>
+        </div>
+      </div>
+
+      {/* ====== SUMBER TAMBANG (v3) — 12 voter data pasar nyata ====== */}
+      {(d.tambang?.length ?? 0) > 0 && (
+        <Kartu className="border-sky-400/30">
+          <JudulKecil warna="text-sky-300">SUMBER TAMBANG ×{d.tambang.length} — injeksi data pasar nyata (perintah pemilik: &ldquo;gali banyak sumber dayanya!&rdquo; — v4 gali 6 lagi: swing · fib · bollinger · wick · funding-arus · tebar venue) → wasit kini {d.wasit.nVoter ?? 5} voter</JudulKecil>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {d.tambang.map((t) => (
+              <div key={t.kunci} className={`rounded-lg border p-2 ${t.gagal ? 'border-white/10 bg-white/[0.02] opacity-60' : t.arah === 'NAIK' ? 'border-emerald-400/25 bg-emerald-500/[0.04]' : t.arah === 'TURUN' ? 'border-rose-400/25 bg-rose-500/[0.04]' : 'border-white/15 bg-white/[0.03]'}`}>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-[10.5px] font-black text-neutral-100">{t.nama}</span>
+                  <span className={`text-[10px] font-black ${arahTone(t.arah)}`}>{t.arah}</span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-1.5">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"><div className={`h-full rounded-full ${t.arah === 'NAIK' ? 'bg-emerald-400' : t.arah === 'TURUN' ? 'bg-rose-500' : 'bg-neutral-500'}`} style={{ width: `${Math.max(3, t.kekuatan)}%` }} /></div>
+                  <Badge tone={dasarToneB(t.dasar)}>{t.dasar}</Badge>
+                  <span className="text-[9px] text-neutral-500">bobot {t.bobot.toFixed(2)}</span>
+                </div>
+                <p className="mt-1 text-[9.5px] leading-snug text-neutral-400">{t.gagal ? `GAGAL DIBACA: ${t.gagal} — NULL jujur, injeksinya dicatat di diagnosa` : t.detail}</p>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      )}
+
+      {/* ====== DIAGNOSA KEPASTIAN + SKENARIO DUA ARAH (v3) ====== */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Kartu className="border-amber-400/40">
+          <JudulKecil warna="text-amber-300">DIAGNOSA KEPASTIAN {L.kepastian}% — sebab keraguan &amp; injeksi sumber apa (formula terbuka, jawaban &ldquo;inject sumber apa biar makin kuat&rdquo;)</JudulKecil>
+          {L.kepastianRinci && (
+            <div className="mt-2 grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+              {[['DASAR', `+${L.kepastianRinci.dasar}`, L.kepastianRinci.dasar], ['KONSENSUS', `+${L.kepastianRinci.konsensus.poin}`, L.kepastianRinci.konsensus.poin], ['KELLENGKAPAN', `+${L.kepastianRinci.kelengkapan.poin}`, L.kepastianRinci.kelengkapan.poin], ['KESEGARAN', `+${L.kepastianRinci.kesegaran.poin}`, L.kepastianRinci.kesegaran.poin], ['AKSI', `+${L.kepastianRinci.aksi?.poin ?? 0}`, L.kepastianRinci.aksi?.poin ?? 0], ['LEVEL-BUKTI', `+${L.kepastianRinci.level?.poin ?? 0}`, L.kepastianRinci.level?.poin ?? 0], ['JANGKAUAN', `+${L.kepastianRinci.jangkauan?.poin ?? 0}`, L.kepastianRinci.jangkauan?.poin ?? 0], ['DUA-PILAR', `+${L.kepastianRinci.duaPilar?.poin ?? 0}`, L.kepastianRinci.duaPilar?.poin ?? 0], ['KALIBRASI', `${(L.kepastianRinci.kalibrasi?.poin ?? 0) >= 0 ? '+' : ''}${L.kepastianRinci.kalibrasi?.poin ?? 0}`, L.kepastianRinci.kalibrasi?.poin ?? 0], ['PENALTI', `${L.kepastianRinci.penalti.poin}`, -L.kepastianRinci.penalti.poin]].map(([k, v, n]) => (
+                <div key={String(k)} className={`rounded-md border p-1.5 text-center ${Number(n) < 0 ? 'border-rose-400/30 bg-rose-500/[0.06]' : 'border-white/10 bg-white/[0.03]'}`}>
+                  <div className="text-[8.5px] font-bold tracking-wider text-neutral-400">{String(k)}</div>
+                  <div className={`text-[13px] font-black ${Number(n) < 0 ? 'text-rose-300' : 'text-neutral-100'}`}>{String(v)}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="mt-2 space-y-1.5">
+            {(L.diagnosa?.sebab ?? []).length ? L.diagnosa.sebab.map((s, i) => (
+              <div key={i} className="rounded-lg border border-amber-400/25 bg-amber-400/[0.05] p-2">
+                <div className="text-[10.5px] font-black text-amber-300">SEBAB {i + 1}: {s.faktor} — {s.nilai}</div>
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-300">{s.teks}</p>
+              </div>
+            )) : <p className="text-[10.5px] text-neutral-500">tidak ada sebab tersembunyi — konsensus padat, data lengkap &amp; segar, tanpa bentrokan.</p>}
+          </div>
+          <div className="mt-2">
+            <div className="text-[10px] font-black tracking-wider text-sky-300">INJEKSI SUMBER — bila dihidupkan &amp; searah, kepastian naik berapa poin (disimulasikan nyata):</div>
+            <div className="mt-1 space-y-1">
+              {(L.diagnosa?.injeksi ?? []).length ? L.diagnosa.injeksi.map((s, i) => (
+                <div key={i} className="flex items-start gap-2 rounded-lg border border-sky-400/25 bg-sky-400/[0.05] p-2">
+                  <span className="rounded-md border border-sky-400/40 bg-sky-500/10 px-1.5 py-0.5 text-[11px] font-black text-sky-300">+{s.potensiPoin}</span>
+                  <div>
+                    <div className="text-[10px] font-black text-neutral-100">{s.kunci} <span className="font-normal text-neutral-400">· {s.status}</span></div>
+                    <p className="text-[9.5px] leading-snug text-neutral-400">{s.teks}</p>
+                  </div>
+                </div>
+              )) : <p className="text-[10px] text-neutral-500">semua sumber sudah hidup &amp; searah — tidak ada injeksi tersisa; kepastian sekarang adalah kepastian maksimumnya.</p>}
+            </div>
+          </div>
+          <div className="mt-2">
+            <div className="text-[10px] font-black tracking-wider text-rose-300">FORMULA YANG KURANG — pasal pemilik: kalau masih di bawah 70% berarti masih ada formula yang kurang (v4 menyebutnya satu-satu):</div>
+            <div className="mt-1 space-y-1">
+              {(L.diagnosa?.formulaKurang ?? []).length ? L.diagnosa.formulaKurang.map((s, i) => (
+                <div key={i} className="rounded-lg border border-rose-400/25 bg-rose-500/[0.05] p-2">
+                  <div className="text-[10px] font-black text-rose-300">{s.formula} — {s.status}</div>
+                  <p className="mt-0.5 text-[9.5px] leading-snug text-neutral-300">{s.teks}</p>
+                </div>
+              )) : <p className="text-[10px] text-neutral-500">tidak ada formula kurang — semua komponen kepastian v4 penuh (konsensus · aksi · level · jangkauan · zona) {L.kepastian >= 70 ? '→ lemparan layak dipertaruhkan penuh (≥70%)' : '→ keraguan hanya dari massa voter, bukan formula'}</p>}
+            </div>
+          </div>
+        </Kartu>
+        <Kartu className="border-rose-400/40">
+          <JudulKecil warna="text-rose-300">SKENARIO DUA ARAH — kalau naik ya naik, kalau turun ya turun (klaim satu arah tanpa deklarasi lawan = DILARANG)</JudulKecil>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            <div className={`rounded-xl border p-3 bg-black/30 ${arahBorder}`}>
+              <div className="text-[10px] font-black text-neutral-300">PRIMER — lemparan yang diumumkan</div>
+              <div className={`mt-1 text-xl font-black ${arahWarna}`}>{L.arah} → {L.targetUtama != null ? `$${fmtHarga(L.targetUtama)}` : '—'}</div>
+              <div className="mt-0.5 text-[10.5px] text-neutral-400">kepastian {L.kepastian}% · zona {L.zonaStrike.bawah ? `$${fmtHarga(L.zonaStrike.bawah)}` : '—'} – {L.zonaStrike.atas ? `$${fmtHarga(L.zonaStrike.atas)}` : '—'}</div>
+            </div>
+            {L.skenarioLawan ? (
+              <div className="rounded-xl border border-rose-400/50 bg-rose-500/[0.06] p-3">
+                <div className="text-[10px] font-black text-rose-300">LAWAN — skenario {L.skenarioLawan.arah} DINYATAKAN SEKARANG</div>
+                <div className="mt-1 text-xl font-black text-rose-300">{L.skenarioLawan.arah}{L.skenarioLawan.zonaDari != null ? ` → ${fmtHarga(L.skenarioLawan.zonaDari)}${L.skenarioLawan.zonaKe != null ? ` – ${fmtHarga(L.skenarioLawan.zonaKe)}` : ''}` : ''}</div>
+                <div className="mt-0.5 text-[10.5px] text-neutral-400">peluang lawan {L.skenarioLawan.kepastian}% · {L.skenarioLawan.pemicu}</div>
+                <p className="mt-1 text-[10px] leading-snug text-neutral-300">{L.skenarioLawan.aksi}</p>
+              </div>
+            ) : (
+              <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 text-[10.5px] text-neutral-400">skenario lawan menunggu data hidup — tidak dikarang (anti-mati).</div>
+            )}
+          </div>
+          {L.skenarioLawan && <p className="mt-2 text-[10px] leading-snug text-neutral-500">{L.skenarioLawan.zonaTeks} — kepastian primer &amp; peluang lawan dihitung dari massa kep-berbobot voter yang sama (v4); harga marah menuju zona lawan = siren PENGAWAS DUA SISI menyala lebih dulu.</p>}
+          {L.zonaMarah && (
+            <div className="mt-3 rounded-xl border border-rose-400/40 bg-rose-500/[0.06] p-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[11px] font-black text-rose-300">ZONA MARAH {L.zonaMarah.arahLawan} TERUKUR (v4) — penyusupan di bawah pagar = perjalanan SAH, label tetap sah</span>
+                <span className="text-[10px] text-neutral-400">lebar zona: <span className="font-black text-rose-300">{L.zonaMarah.lebarPct != null ? `${L.zonaMarah.lebarPct.toFixed(2)}%` : '—'}</span>{L.zonaMarah.lebarAbs != null ? ` ≈ $${fmtHarga(L.zonaMarah.lebarAbs)}` : ''}</span>
+              </div>
+              <div className="mt-1.5 flex items-center gap-2 text-[13px] font-black">
+                <span className="text-neutral-200">{L.zonaMarah.dari != null ? `$${fmtHarga(L.zonaMarah.dari)}` : '—'}</span>
+                <span className="text-rose-300">→</span>
+                <span className="text-neutral-100">{L.zonaMarah.ke != null ? `$${fmtHarga(L.zonaMarah.ke)}` : '—'}</span>
+                <span className="text-[9.5px] font-normal text-neutral-500">(dari harga kini → pagar lawan; contoh pemilik: label turun $0.0090, harga menyusup $0.00985 dengan pagar $0.0010 = MASIH SAH)</span>
+              </div>
+              <p className="mt-1 text-[10px] leading-snug text-neutral-300">{L.zonaMarah.teks}</p>
+            </div>
+          )}
+          {L.jalur && (
+            <div className="mt-3 rounded-xl border border-amber-400/40 bg-amber-400/[0.05] p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-black text-amber-300">JALUR PERJALANAN 2 TAHAP (v4) — gugur hanya 2 cara, sisanya perjalanan sah</span>
+                <Badge tone={dasarToneB(L.jalur.dasar)}>{L.jalur.dasar}</Badge>
+              </div>
+              <div className="mt-2 space-y-1.5">
+                <p className="rounded-md border border-amber-400/25 bg-black/30 p-2 text-[10.5px] leading-snug text-neutral-200">{L.jalur.tahap1}</p>
+                <p className="rounded-md border border-emerald-400/25 bg-black/30 p-2 text-[10.5px] leading-snug text-neutral-200">{L.jalur.tahap2}</p>
+                <p className="rounded-md border border-rose-400/35 bg-rose-500/[0.07] p-2 text-[10.5px] font-bold leading-snug text-rose-200">{L.jalur.gugur}</p>
+              </div>
+            </div>
+          )}
+        </Kartu>
+      </div>
+
+      {/* ====== JADWAL BABAK (menit 0-15 / 15-30 / 30-60) ====== */}
+      <Kartu className="border-white/10">
+        <JudulKecil warna="text-amber-300">jadwal babak — fenomena harga di sekian menit, dinyatakan SEBELUM terjadi · jenis lemparan: {L.jenis}</JudulKecil>
+        <p className="text-[11px] leading-snug text-neutral-400">{L.jenisTeks} {L.etaTeks ? `· ${L.etaTeks}` : ''}</p>
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
+          {L.babak.map((b) => (
+            <div key={b.babak} className={`rounded-xl border ${arahBorder} bg-black/30 p-3`}>
+              <div className="flex items-center justify-between">
+                <span className="text-[12px] font-black text-amber-300">BABAK {b.babak} · {b.jendela}</span>
+                <Badge tone={dasarToneB(b.dasar)}>{b.dasar}</Badge>
+              </div>
+              {b.level != null && <div className="mt-1 text-[13px] font-black text-neutral-100">level ${fmtHarga(b.level)}</div>}
+              <p className="mt-1.5 text-[11px] leading-snug text-neutral-300">{b.prediksi}</p>
+              <p className="mt-1.5 rounded-md border border-rose-400/20 bg-rose-500/[0.05] p-1.5 text-[10px] leading-snug text-rose-200">tanda kalah: {b.tandaKalah}</p>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ====== PERGEJOLAKAN + PAGAR FATAL + SAAT KENA ====== */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Kartu className="border-rose-400/30">
+          <JudulKecil warna="text-rose-300">pergejolakan — benteng tempat harga perang</JudulKecil>
+          <div className="mt-2 space-y-2">
+            {L.pergejolakan.map((p, i) => (
+              <div key={i} className="rounded-lg border border-rose-400/20 bg-rose-500/[0.04] p-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-black text-rose-300">{p.zona}</span>
+                  <Badge tone={dasarToneB(p.dasar)}>{p.dasar}</Badge>
+                </div>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{p.teks}</p>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+        <Kartu className="border-rose-400/30">
+          <JudulKecil warna="text-rose-300">pagar fatal dua sisi — WILD PITCH (paling fatal) &amp; HOMERUN — dipasang lebih dulu, siren mengawasi</JudulKecil>
+          <div className="mt-2 space-y-2 text-[11px] leading-snug">
+            <div className="rounded-lg border border-rose-400/50 bg-rose-500/[0.09] p-2">
+              <span className="font-black text-rose-300">PAGAR LAWAN {L.pagarLawan.level != null ? `$${fmtHarga(L.pagarLawan.level)}` : '—'} — WILD PITCH, PALING FATAL</span>
+              <p className="mt-1 text-neutral-400">{L.pagarLawan.teks} — harga MARAH {naik ? 'turun menembus' : 'naik menembus'} pagar ini SEBELUM target = WILD PITCH: klaim dibantah aksi, bola mati, jangan rebutan — pemilik: &ldquo;paling fatal semisal harga marah turun dari yang ditentukan&rdquo;</p>
+            </div>
+            <div className="rounded-lg border border-amber-400/30 bg-amber-400/[0.06] p-2">
+              <span className="font-black text-amber-300">PAGAR MELAMPAUI {L.pagarMelampaui.level != null ? `$${fmtHarga(L.pagarMelampaui.level)}` : '—'} — HOMERUN, fatal kedua</span>
+              <p className="mt-1 text-neutral-400">{L.pagarMelampaui.teks} — pemilik: &ldquo;sangat fatal kalau harga melonjak dari target yang ditentukan&rdquo;</p>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
+              <span className="font-black text-neutral-200">TARGET JAUH {L.targetJauh != null ? `$${fmtHarga(L.targetJauh)}` : '—'}</span>
+              <p className="mt-1 text-neutral-400">bila target utama kena cepat, langkah berikut diukur ke sini — bukan menebak</p>
+            </div>
+          </div>
+        </Kartu>
+        <Kartu className="border-emerald-400/30">
+          <JudulKecil warna="text-emerald-300">saat kena — wajib cekat, aksi sudah ditulis SEBELUM</JudulKecil>
+          <div className="mt-2 space-y-2">
+            {L.saatKena.map((s, i) => (
+              <div key={i} className="rounded-lg border border-emerald-400/20 bg-emerald-500/[0.04] p-2">
+                <div className="text-[10.5px] font-black text-emerald-300">{s.kejadian}</div>
+                <p className="mt-0.5 text-[10.5px] leading-snug text-neutral-300">→ {s.aksi}</p>
+              </div>
+            ))}
+          </div>
+        </Kartu>
+      </div>
+
+      {/* ====== PAPAN SKOR — sinar pra-kejadian diadili candle menit ====== */}
+      <Kartu className="border-white/10">
+        <JudulKecil warna="text-amber-300">papan skor — tiap lemparan dikunci (hash) SEBELUM harga bergerak, diadili candle menit NYATA</JudulKecil>
+        <div className="mt-3 grid gap-3 grid-cols-3 sm:grid-cols-6">
+          {[['STRIKE', d.rekam.papanSkor.strike, 'text-emerald-400'], ['WILD PITCH', d.rekam.papanSkor.wildPitch, 'text-rose-300'], ['FOUL', d.rekam.papanSkor.foul, 'text-rose-400'], ['HOMERUN', d.rekam.papanSkor.homerun, 'text-amber-400'], ['BALL', d.rekam.papanSkor.ball, 'text-sky-400'], ['BERJALAN', d.rekam.papanSkor.berjalan, 'text-neutral-300']].map(([k, v, c]) => (
+            <div key={String(k)} className="rounded-xl border border-white/10 bg-black/30 p-3 text-center">
+              <div className={`text-2xl font-black ${c}`}>{String(v)}</div>
+              <div className="text-[10px] font-bold tracking-wider text-neutral-400">{String(k)}</div>
+            </div>
+          ))}
+        </div>
+        {d.rekam.terbuka && (
+          <div className="mt-3 rounded-xl border border-amber-400/40 bg-amber-400/[0.06] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[12px] font-black text-amber-300">BOLA DI UDARA — {d.rekam.terbuka.arah} menuju ${fmtHarga(d.rekam.terbuka.targetUtama)} ({d.rekam.terbuka.jenis}, kep {d.rekam.terbuka.kepastian}%)</span>
+              <span className="font-mono text-[10px] text-neutral-400">hash {d.rekam.terbuka.hash.slice(0, 16)}…</span>
+            </div>
+            <div className="mt-1 text-[10.5px] text-neutral-400">dikunci {new Date(d.rekam.terbuka.waktuKunci).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} WIB pada harga ${fmtHarga(d.rekam.terbuka.hargaKunci)} · zona {fmtHarga(d.rekam.terbuka.zonaBawah)}–{fmtHarga(d.rekam.terbuka.zonaAtas)} · pagar lawan {fmtHarga(d.rekam.terbuka.pagarLawan)} · pagar melampaui {fmtHarga(d.rekam.terbuka.pagarMelampaui)} · simpangan re-sintesis tercatat: {d.rekam.terbuka.simpangan ?? 0}×</div>
+            {d.lemparan.alasanKunci && <p className="mt-1 text-[10.5px] font-bold text-amber-200">LAHIR KARENA: {d.lemparan.alasanKunci}</p>}
+            <p className="mt-1 text-[10.5px] text-neutral-500">{d.rekam.terbuka.catatan}</p>
+          </div>
+        )}
+        {d.rekam.entri.length > 0 && (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-left text-[10.5px]">
+              <thead>
+                <tr className="border-b border-white/10 text-neutral-400">
+                  <th className="py-1.5 pr-3 font-bold">waktu kunci</th>
+                  <th className="py-1.5 pr-3 font-bold">arah</th>
+                  <th className="py-1.5 pr-3 font-bold">harga kunci</th>
+                  <th className="py-1.5 pr-3 font-bold">target</th>
+                  <th className="py-1.5 pr-3 font-bold">kep</th>
+                  <th className="py-1.5 pr-3 font-bold">hasil</th>
+                  <th className="py-1.5 font-bold">catatan adili</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.rekam.entri.slice(0, 8).map((e, i) => (
+                  <tr key={i} className="border-b border-white/5 text-neutral-300">
+                    <td className="py-1.5 pr-3">{new Date(e.waktuKunci).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })} WIB</td>
+                    <td className={`py-1.5 pr-3 font-bold ${arahTone(e.arah)}`}>{e.arah}</td>
+                    <td className="py-1.5 pr-3">{fmtHarga(e.hargaKunci)}</td>
+                    <td className="py-1.5 pr-3">{fmtHarga(e.targetUtama)}</td>
+                    <td className="py-1.5 pr-3">{e.kepastian}%</td>
+                    <td className={`py-1.5 pr-3 font-black ${hasilTone(e.hasil)}`}>{e.hasil}</td>
+                    <td className="py-1.5 text-neutral-500">{e.catatan}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {d.rekam.entri.length === 0 && !d.rekam.terbuka && (
+          <p className="mt-3 text-[10.5px] text-neutral-500">gudang lemparan masih kosong — lemparan pertama akan dikunci otomatis pada segarkan berikutnya (sinar menyala mulai sekarang).</p>
+        )}
+      </Kartu>
+
+      {/* ====== KEPUTUSAN FINAL (paling bawah — hukum 42 diturunkan ke sini) ====== */}
+      <Kartu className={`border-2 ${arahBorder} bg-gradient-to-br ${naik ? 'from-emerald-500/[0.09] via-transparent to-transparent' : 'from-rose-500/[0.09] via-transparent to-transparent'}`}>
+        <JudulKecil warna="text-amber-300">KEPUTUSAN FINAL — dari semua itu MAKA akan gimana, dan KEMUDIAN akan gimana</JudulKecil>
+        <div className={`mt-2 text-2xl font-black leading-snug ${arahWarna}`}>{d.keputusanFinal.vonis}</div>
+        <div className="mt-3 grid gap-3 md:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] font-black text-neutral-200">MAKA — pergerakan yang pasti akan terjadi (bukan bertanya)</div>
+            <div className="mt-2 space-y-1.5">
+              {d.keputusanFinal.maka.map((x, i) => (
+                <p key={i} className="rounded-md border border-white/10 bg-white/[0.03] p-2 text-[11px] leading-snug text-neutral-300">{i + 1}. {x}</p>
+              ))}
+            </div>
+          </div>
+          <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/[0.04] p-3">
+            <div className="text-[11px] font-black text-emerald-300">KEMUDIAN — kita lakukan apa (aksi, bukan penjelasan)</div>
+            <div className="mt-2 space-y-1.5">
+              {d.keputusanFinal.kemudian.map((x, i) => (
+                <p key={i} className="rounded-md border border-emerald-400/20 bg-emerald-500/[0.05] p-2 text-[11px] leading-snug text-neutral-200">▸ {x}</p>
+              ))}
+            </div>
+            <p className="mt-2 rounded-md border border-rose-400/30 bg-rose-500/[0.06] p-2 text-[10.5px] font-bold leading-snug text-rose-200">PENGUNCAT: {d.keputusanFinal.batalJika}</p>
+          </div>
+        </div>
+        <p className="mt-2 text-[10.5px] leading-snug text-amber-200/90">{d.keputusanFinal.teks}</p>
+        <div className="mt-3 rounded-lg border border-white/10 bg-white/[0.02] p-2">
+          <p className="text-[10px] leading-snug text-neutral-500"><span className="font-bold text-neutral-400">formula terbuka:</span> {L.formulaTeks}</p>
+          {d.kejujuran.length > 0 && (
+            <p className="mt-1.5 text-[10px] leading-snug text-amber-300/80"><span className="font-bold">kejujuran:</span> {d.kejujuran.join(' · ')}</p>
+          )}
+        </div>
+      </Kartu>
+    </div>
   );
 }
