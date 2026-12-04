@@ -26749,3 +26749,14 @@
 {"at":"2026-12-04T05:27:45.276Z","peristiwa":"DENYUT","detak":11,"detakBersama":28065,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":18,"durasiMs":748}
 {"at":"2026-12-04T05:28:02.905Z","peristiwa":"DENYUT","detak":12,"detakBersama":28067,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":18,"durasiMs":2624}
 {"at":"2026-12-04T05:28:18.813Z","peristiwa":"DENYUT","detak":13,"detakBersama":28068,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":18,"durasiMs":906}
+{"at":"2026-12-04T05:28:46.864Z","peristiwa":"DENYUT","detak":14,"detakBersama":28069,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":20,"durasiMs":13050}
+{"at":"2026-12-04T05:29:05.624Z","peristiwa":"DENYUT","detak":15,"detakBersama":28070,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"TIDAK","heapPct":18,"durasiMs":3758}
+{"at":"2026-12-04T05:29:21.570Z","peristiwa":"DENYUT","detak":16,"detakBersama":28071,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":24,"durasiMs":945}
+{"at":"2026-12-04T05:29:37.092Z","peristiwa":"DENYUT","detak":17,"detakBersama":28072,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":19,"durasiMs":521}
+{"at":"2026-12-04T05:29:52.782Z","peristiwa":"DENYUT","detak":18,"detakBersama":28074,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":24,"durasiMs":689}
+{"at":"2026-12-04T05:30:20.962Z","peristiwa":"DENYUT","detak":19,"detakBersama":28075,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":20,"durasiMs":13177}
+{"at":"2026-12-04T05:30:41.016Z","peristiwa":"PUSH-LULUS","detak":20,"alasan":"YA-denyut10"}
+{"at":"2026-12-04T05:30:41.016Z","peristiwa":"DENYUT","detak":20,"detakBersama":28076,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"YA-denyut10","heapPct":26,"durasiMs":5054}
+{"at":"2026-12-04T05:30:56.825Z","peristiwa":"DENYUT","detak":21,"detakBersama":28077,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":24,"durasiMs":809}
+{"at":"2026-12-04T05:31:13.886Z","peristiwa":"DENYUT","detak":22,"detakBersama":28078,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":20,"durasiMs":2060}
+{"at":"2026-12-04T05:31:29.748Z","peristiwa":"DENYUT","detak":23,"detakBersama":28079,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":19,"durasiMs":861}
