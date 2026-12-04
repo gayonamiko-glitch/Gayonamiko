@@ -40,7 +40,7 @@ import {
   type BarisDompet, type Perilaku, type IntelHargaPantas, type IntelKualitas, type IntelMengapa,
 } from './dompet-hold-intel';
 
-export const DOMPET_HOLD_VERSI = 'dompet-hold-v2';
+export const DOMPET_HOLD_VERSI = 'dompet-hold-v3';
 export const KONTRAK_AIOT = '0x55ad16bd573b3365f43a9daeb0cc66a73821b4a5';
 
 type BarisSapuan = {
@@ -130,6 +130,7 @@ export type PayloadDompetHold = {
   hargaPantas: IntelHargaPantas | null;
   mengapa: IntelMengapa | null;
   sebaranBasis: { eoa: number; kontrak: number; lp: number; terprofil: number; total: number };
+  dalang: DalangPerekat;          // v3: target lepas + target serok per dompet (mekanik dalang)
   gagal?: string;
 };
 
@@ -181,6 +182,46 @@ function bacaUsia(): { at: string | null; mintBlock: number | null; alamat: Reco
     const j = JSON.parse(fs.readFileSync(p, 'utf8'));
     return { at: j.at || null, mintBlock: j.mintBlock ?? null, alamat: j.alamat || {} };
   } catch { return { at: null, mintBlock: null, alamat: {} }; }
+}
+
+// ===== DALANG V3 (perintah pemilik 2026-12-02) =====
+// SIAPA / DARI KAPAN / HARGA BELI / TARGET LEPAS / TARGET SEROK per dompet.
+// Sumber: db/aiot/radar-roso/dalang.json (organ radar-roso-dalang, mekanik dalang).
+// Kejujuran: saldo & delta = FAKTA; basis & target lepas = PERKIRAAN
+// (jangkar psikologis dari harga masuk bila rantai tersedia, selain itu jangkar harga).
+export type DalangLepas = {
+  peringkat?: number; alamat?: string; saldoKoin?: number; pctPasokan?: number; nilaiUsd?: number;
+  status?: string; delta24?: number; pct24?: number;
+  dariKapan?: string | null; basis?: number | null; jenisTangga?: string;
+  targetLepasUtama?: { k: number; harga: number; jarakPct: number } | null;
+  tangga?: { k: number; harga: number }[];
+};
+
+export type DalangPerekat = {
+  at: string | null;
+  vonisArah: string | null;
+  targetSerok: { harga: number; jarakPct: number; arah: string; fuelUsd: number } | null;
+  mark: number | null;
+  tangga: Record<string, DalangLepas>;
+};
+
+function bacaDalang(): DalangPerekat {
+  const kosong: DalangPerekat = { at: null, vonisArah: null, targetSerok: null, mark: null, tangga: {} };
+  try {
+    const p = path.join(process.cwd(), 'db', 'aiot', 'radar-roso', 'dalang.json');
+    if (!fs.existsSync(p)) return kosong;
+    const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const tangga: Record<string, DalangLepas> = {};
+    const baris = (j?.tanggaLepas?.baris ?? []) as DalangLepas[];
+    for (const b of baris) if (b.alamat) tangga[String(b.alamat).toLowerCase()] = b;
+    return {
+      at: j?.at ?? null,
+      vonisArah: j?.vonis?.dorong ?? null,
+      targetSerok: j?.vonis?.targetSerok ?? null,
+      mark: j?.mark ?? null,
+      tangga,
+    };
+  } catch { return kosong; }
 }
 
 function parseUbah24h(raw: string): { koin: number | null; pct: number | null } {
@@ -251,6 +292,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
       mintAt: usia.mintBlock ? `blok ${usia.mintBlock}` : null,
       kualitas: null, hargaPantas: null, mengapa: null,
       sebaranBasis: { eoa: 0, kontrak: 0, lp: 0, terprofil: 0, total: 0 },
+      dalang: bacaDalang(),
     };
     cache = { at: Date.now(), data: kosong };
     return kosong;
@@ -382,6 +424,7 @@ export async function analisisDompetHold(): Promise<PayloadDompetHold> {
     hargaPantas: pantas,
     mengapa: alasan,
     sebaranBasis: sebaran,
+    dalang: bacaDalang(),
   };
   cache = { at: Date.now(), data: payload };
   return payload;

@@ -39,6 +39,14 @@ const PER_SIKLUS = 3;      // dompet digali per siklus (hemat: WAF OKLink melara
 const USIA_MAKS_MS = 12 * 3600_000; // gali ulang bila data > 12 jam
 
 fs.mkdirSync(DIR, { recursive: true });
+// ANTI-DOBEL (2026-12-02): bila pendalaman resmi masih hidup, jangan lahir lagi —
+// dua mesin menggali bersamaan = giliran dompet terinjak & file bergantian.
+try {
+  const _lama = Number(fs.readFileSync(PIDF, 'utf8').trim());
+  if (_lama && _lama !== process.pid && fs.existsSync(`/proc/${_lama}`) && fs.readFileSync(`/proc/${_lama}/cmdline`, 'utf8').includes('dompet-hold-pendalaman')) {
+    process.exit(0);
+  }
+} catch {}
 fs.writeFileSync(PIDF, String(process.pid));
 
 function log(s) {
