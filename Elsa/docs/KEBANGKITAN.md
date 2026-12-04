@@ -130,5 +130,12 @@ Ledger kedua: `db/elsa/mandiri/reset-skillall.jsonl` — diisi
 `scripts/uji-resetskillall.sh` (UJIAN SIMULASI RESETSKILLALL, hukum 24):
 T-A schedule-hilang 90 dtk, T-B mass-kill apapun caranya, T-C ingatan-kembali
 (manifest NOL hilang + sidik API), T-D genome-rebuild. NON-DESTRUKTIF untuk
-db/elsa. Verdict terakhir: **LULUS 2026-11-29T07:39Z — detik kematian 14,
-kode publik 200, link versi lama, ingatan UTUH.**
+db/elsa. Verdict terakhir: **LULUS 2026-12-03T18:20Z — cron platform dihapus
+SUNGGUHAN (list 0 job), mass-kill → kode 000 → bangkit 28 dtk oleh
+jangkar-nafas (luncur langsung 3 dtk), kode publik 200, db 180 file NOL
+hilang ingatan UTUH (ledger/ingatan/events/bukuCuan sama), genome-cron +
+KEBANGKITAN.md siap; T-E tambahan: clone segar gudang → GENOM-UTUH (14 file
+wajib + organ hilang=0) + hash genome-cron identik tubuh; kedua cron
+dipasang ulang persis dari DNA (job 561380/561381) → WD-VERDIK HIDUP.**
+Riwayat sebelumnya: LULUS 2026-11-29T07:39Z — detik kematian 14, kode publik
+200, link versi lama, ingatan UTUH.

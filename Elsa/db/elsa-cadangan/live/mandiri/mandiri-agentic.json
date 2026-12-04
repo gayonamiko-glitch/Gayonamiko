@@ -1,30 +1,30 @@
 {
- "at": "2026-12-01T12:48:01Z",
- "detakKe": 624,
+ "at": "2026-12-04T19:53:44Z",
+ "detakKe": 1272,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 911,
-   "teruji": 888,
-   "rata_maju5m": 0.0445,
-   "putusan": "VALID"
+   "kejadian": 867,
+   "teruji": 831,
+   "rata_maju5m": 0.0097,
+   "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 481,
-   "teruji": 463,
-   "rata_maju5m": -0.1681,
+   "kejadian": 476,
+   "teruji": 464,
+   "rata_maju5m": -0.0912,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 261,
-   "teruji": 254,
-   "rata_maju5m": 0.0112,
-   "putusan": "LEMAH"
+   "kejadian": 200,
+   "teruji": 194,
+   "rata_maju5m": -0.0305,
+   "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 226,
-   "teruji": 216,
-   "rata_maju5m": -0.0048,
+   "kejadian": 258,
+   "teruji": 251,
+   "rata_maju5m": -0.0718,
    "putusan": "LEMAH"
   },
   "funding_panas": {
@@ -34,31 +34,31 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1376,
-   "kejadian": 43,
-   "rasio": 0.031
+   "banding": 1418,
+   "kejadian": 4,
+   "rasio": 0.003
   },
   "jam_terbaik": [
    {
     "jam": "15",
     "n": 57,
-    "rata_maju5m": 0.4011
+    "rata_maju5m": 0.1536
    }
   ],
   "jam_terburuk": [
    {
-    "jam": "10",
-    "n": 46,
-    "rata_maju5m": -0.7925
+    "jam": "00",
+    "n": 59,
+    "rata_maju5m": -0.2595
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 888x: rata maju-5m +0.044% — pertahankan sebagai sinyal naik",
-  "momentum turun teruji 463x: rata maju-5m -0.168% — pertahankan sebagai sinyal turun"
+  "momentum turun teruji 464x: rata maju-5m -0.091% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 194x: rata maju-5m -0.030% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
-  "tape_berat_jual",
+  "flip_momentum_naik",
   "tape_berat_beli"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
