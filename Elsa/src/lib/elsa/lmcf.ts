@@ -159,6 +159,40 @@ export type SalahJalan = {
   rantai: NodeSalahJalan[];
   teks: string;
 };
+// ---------------- PETA VISUAL + RADAR NODE (lmcf-v2 — infrastruktur profesional) ----------------
+export type TitikPeta = { t: string; p: number; jenis: 'MULAI' | 'PUNCAK' | 'LANTAI' | 'KINI' };
+export type EventPeta = { t: string; jenis: 'BOS' | 'CHoCH'; arah: 'BULLISH' | 'BEARISH' };
+export type KalenderPeta = { t: string; judul: string; tipe: string; dampak: string };
+export type TitikCabangPeta = {
+  langkah: number; arah: 'NAIK' | 'TURUN'; harga: number;
+  tgl: string | null; tglAwal: string | null; tglAkhir: string | null;
+  peluangJalurPct: Angka; acuanTeks: string | null;
+};
+export type CabangPeta = { id: string; label: string; peluangPct: Angka; titik: TitikCabangPeta[] };
+export type PetaChart = {
+  zigzag: TitikPeta[];
+  closeTail: { t: string; c: number }[];
+  support: { harga: number; sentuhan: number }[];
+  resistance: { harga: number; sentuhan: number }[];
+  ath: { harga: number; tgl: string | null; sumber: string } | null;
+  atl: { harga: number; tgl: string | null; sumber: string } | null;
+  kini: { t: string; harga: number; fase: string };
+  horizon: { dari: string; ke: string };
+  cabang: CabangPeta[];
+  events: EventPeta[];
+  kalender: KalenderPeta[];
+  nodes: { id: string; jenis: string; arah: 'NAIK' | 'TURUN'; hargaTarget: number; tglAwal: string; tglAkhir: string; status: string }[];
+};
+export type NodeRadar = {
+  id: string; jenis: string; arah: 'NAIK' | 'TURUN'; hargaTarget: number;
+  jarakPct: Angka;
+  tglAwal: string; tglAkhir: string; sisaHari: Angka; lebarJendelaHari: Angka;
+  status: string; rantaiDari: string | null;
+  pemicu: string;
+  mesin: { kode: 'K1' | 'K2' | 'K3' | 'K4'; nama: string; teks: string }[];
+};
+export type Radar = { nBersenjata: number; nSelesai: number; node: NodeRadar[]; teks: string };
+
 export type LMCFData = {
   at: string; simbol: string; mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
   sumberCandle: string; nCandle: number; rentangHari: { dari: string; ke: string };
@@ -196,6 +230,8 @@ export type LMCFData = {
     memori: { teks: string; nLegNaik: number; nLegTurun: number; nEventStruktur: number };
   };
   laporan: { what: string; when: string; howLong: string; whatNext: string; howCertain: string; jalur: string };
+  petaChart: PetaChart | null;
+  radar: Radar;
   formula: Record<string, string>;
   kejujuran: string[];
 };
