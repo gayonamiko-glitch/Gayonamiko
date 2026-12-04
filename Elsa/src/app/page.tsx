@@ -6665,7 +6665,7 @@ function PetaParabolikMap({ p }: { p: PetaChart }) {
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[720px]" role="img" aria-label="peta parabolik">
           {/* area proyeksi (kanan garis SEKARANG) */}
           <rect x={X(kiniMs)} y={M.t} width={Math.max(0, X(t1) - X(kiniMs))} height={innerH} fill="#8b5cf6" opacity={0.05} />
-          <text x={Math.min(X(kiniMs) + 8, W - M.r - 150)} y={M.t + 12} fontSize={10} fill="#a78bfa" fontWeight={700}>PROYEKSI — BELUM TERJADI (L1)</text>
+          <text x={X(kiniMs) + 6} y={H - M.b - 8} fontSize={10} fill="#a78bfa" fontWeight={700}>PROYEKSI — BELUM TERJADI (L1)</text>
           {/* grid harga */}
           {tickVals.map((v, i) => (
             <g key={i}>
@@ -6685,12 +6685,12 @@ function PetaParabolikMap({ p }: { p: PetaChart }) {
           {p.resistance.map((s, i) => <line key={i} x1={M.l} y1={Y(s.harga)} x2={W - M.r} y2={Y(s.harga)} stroke="#fb7185" strokeOpacity={0.35} strokeDasharray="5 4" strokeWidth={1} />)}
           {p.ath && <line x1={M.l} y1={Y(p.ath.harga)} x2={W - M.r} y2={Y(p.ath.harga)} stroke="#f59e0b" strokeOpacity={0.75} strokeDasharray="8 5" strokeWidth={1.4} />}
           {p.atl && <line x1={M.l} y1={Y(p.atl.harga)} x2={W - M.r} y2={Y(p.atl.harga)} stroke="#f59e0b" strokeOpacity={0.75} strokeDasharray="8 5" strokeWidth={1.4} />}
-          {/* kalender FAKTA */}
-          {p.kalender.map((k, i) => (
+          {/* kalender FAKTA — hanya dalam horizon; label diganjal agar tidak bertumpuk */}
+          {p.kalender.filter((k) => ms(k.t) <= t1).map((k, i) => (
             <g key={i}>
-              <line x1={X(ms(k.t))} y1={M.t + 18} x2={X(ms(k.t))} y2={H - M.b} stroke="#fbbf24" strokeOpacity={0.5} strokeDasharray="2 4" strokeWidth={1} />
-              <rect x={X(ms(k.t)) - 3} y={M.t + 14} width={6} height={6} fill="#fbbf24" />
-              <text x={X(ms(k.t)) + 5} y={M.t + 26} fontSize={9} fill="#fbbf24">{k.tipe} {tglP(k.t)}</text>
+              <line x1={X(ms(k.t))} y1={M.t + 18 + (i % 3) * 12} x2={X(ms(k.t))} y2={H - M.b} stroke="#fbbf24" strokeOpacity={0.5} strokeDasharray="2 4" strokeWidth={1} />
+              <rect x={X(ms(k.t)) - 3} y={M.t + 14 + (i % 3) * 12} width={6} height={6} fill="#fbbf24" />
+              <text x={X(ms(k.t)) + 5} y={M.t + 26 + (i % 3) * 12} fontSize={9} fill="#fbbf24">{k.tipe} {tglP(k.t)}</text>
             </g>
           ))}
           {/* close harian + zigzag */}
@@ -6745,7 +6745,7 @@ function PetaParabolikMap({ p }: { p: PetaChart }) {
           })}
           {/* SEKARANG */}
           <line x1={X(kiniMs)} y1={M.t} x2={X(kiniMs)} y2={H - M.b} stroke="#e4e4e7" strokeOpacity={0.7} strokeDasharray="4 3" strokeWidth={1.2} />
-          <text x={X(kiniMs)} y={M.t + 12} fontSize={10} fill="#e4e4e7" fontWeight={800} textAnchor="middle">SEKARANG {tglP(p.kini.t)}</text>
+          <text x={X(kiniMs)} y={M.t + 12} fontSize={10} fill="#e4e4e7" fontWeight={800} textAnchor={X(kiniMs) > W - M.r - 110 ? "end" : "middle"}>SEKARANG {tglP(p.kini.t)}</text>
           <circle cx={X(kiniMs)} cy={yKini} r={5} fill="#f0abfc" stroke="#09090b" strokeWidth={1.2} />
           <circle cx={X(kiniMs)} cy={yKini} r={8.5} fill="none" stroke="#f0abfc" strokeOpacity={0.45} strokeWidth={1} />
           <text x={X(kiniMs) - 8} y={yKini - 8} fontSize={10.5} fill="#f0abfc" fontWeight={800} textAnchor="end" fontFamily="ui-monospace,monospace">${fmtHarga(p.kini.harga)} ({p.kini.fase})</text>
