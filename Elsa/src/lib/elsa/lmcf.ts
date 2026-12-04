@@ -137,7 +137,27 @@ export type SumberSuara = {
 export type PrediksiHidup = {
   id: string; at: string; jenis: string; hargaTarget: number; hargaEmit: number;
   tglTengah: string; tglAwal: string; tglAkhir: string;
-  status: 'BELUM' | 'TEPAT' | 'MELESET' | 'KEWALUARSA'; atAdili: string | null; errWaktuHari: Angka;
+  status: 'BELUM' | 'TEPAT' | 'TEMBUS' | 'MELESET' | 'KEWALUARSA' | 'GAGAL-ARAH'; atAdili: string | null; errWaktuHari: Angka;
+  arah: 'NAIK' | 'TURUN';
+  resHarga: Angka;            // harga realita saat node selesai
+  overshootPct: Angka;        // seberapa jauh harga MENEMBUS melewati target
+  jarakKematianPct: Angka;    // jarak harga-ke-target saat node mati (meleset/kewaluarsa/gagal-arah)
+  rantaiDari: string | null;  // id node induk (hasil MESIN TEMBUS)
+  catatanSalahJalan: string | null; // bukti kematian/pembalikan — TIDAK PERNAH DIHAPUS (L4)
+};
+export type NodeSalahJalan = {
+  id: string; jenis: string; arah: 'NAIK' | 'TURUN'; hargaTarget: number;
+  tglAwal: string; tglAkhir: string; status: string;
+  resHarga: Angka; overshootPct: Angka; jarakKematianPct: Angka;
+  rantaiDari: string | null; catatanSalahJalan: string | null;
+};
+export type SalahJalan = {
+  pitaPct: Angka; sumberPita: string;
+  aturan: string[]; // 4 mesin — jawaban 4 kasus pemilik
+  kalibrasi: { nTepat: number; nTembus: number; nMeleset: number; nKewaluarsa: number; nGagalArah: number;
+    errWaktuP50Hari: Angka; lebarJendelaHari: number; sumberLebar: string; deflasiPct: Angka; errHargaSelesaiPct: Angka; teks: string };
+  rantai: NodeSalahJalan[];
+  teks: string;
 };
 export type LMCFData = {
   at: string; simbol: string; mode: 'PENUH' | 'DEGRADED'; modeTeks: string;
@@ -164,13 +184,14 @@ export type LMCFData = {
   durasi: { kategori: 'FAST' | 'NORMAL' | 'SLOW'; hariBerjalan: Angka; medianHistoris: Angka; p25: Angka; p75: Angka; n: number; teks: string };
   harga: { targetNaik: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; targetTurun: { harga: number; dasar: string; peluang: Angka; jarakPct: number }[]; potensiNaikPct: Angka; potensiTurunPct: Angka; kedalamanKoreksiMedianPct: Angka };
   jalur: JalurData | null;
+  salahJalan: SalahJalan;
   praKejadian: { turun: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string }; naik: { ciri: { nama: string; teramati: boolean | null; bukti: string }[]; skorPct: Angka; teks: string } };
   pascaTarget: { ath: { skenario: SkenarioPasca[]; n: number; teks: string }; atl: { skenario: SkenarioPasca[]; n: number; teks: string } };
   pola: { kandidat: { tgl: string; skorMirip: number; ubah30HariPct: Angka; maxNaikPct: Angka; maxTurunPct: Angka }[]; teks: string };
   probabilitas: { skenario: { nama: string; prob: number; dasar: string }[]; metrik: { nPrediksi: number; akurasiPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka; kalibrasiTeks: string } };
   integrasi: { at: string; sumber: SumberSuara[]; vonis: { arah: string; skor: Angka; teks: string }; perbedaan: string[]; bobotTeks: string; catatanBissbol: string };
   belajar: {
-    prediksi: { daftar: PrediksiHidup[]; skor: { total: number; tepat: number; meleset: number; belum: number; kewaluarsa: number; akurasiPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka } };
+    prediksi: { daftar: PrediksiHidup[]; skor: { total: number; tepat: number; tembus: number; meleset: number; belum: number; kewaluarsa: number; gagalArah: number; akurasiPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka } };
     walkForward: { nUji: number; akurasiArahPct: Angka; errWaktuMedianHari: Angka; errHargaMedianPct: Angka; catatan: string; at: string };
     memori: { teks: string; nLegNaik: number; nLegTurun: number; nEventStruktur: number };
   };
