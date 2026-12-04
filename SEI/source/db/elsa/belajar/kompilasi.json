@@ -1,12 +1,12 @@
 {
- "at": "2026-12-04T20:14:04.447Z",
+ "at": "2026-12-04T20:33:56.739Z",
  "versi": "belajar-v1",
  "pasar": {
-  "nSampel": 59,
-  "hargaAkhir": 0.03229,
-  "hargaMin": 0.03209,
+  "nSampel": 78,
+  "hargaAkhir": 0.03199,
+  "hargaMin": 0.03184,
   "hargaMax": 0.03281,
-  "pcnt24jAkhir": -0.0262,
+  "pcnt24jAkhir": -0.0332,
   "sebarJemaah": [
    {
     "label": "tenang |24j|≤2%",
@@ -14,19 +14,26 @@
    },
    {
     "label": "bergolak 2–4%",
-    "n": 5
+    "n": 23
    },
    {
     "label": "membara 4–8%",
-    "n": 0
+    "n": 1
    },
    {
     "label": "membakar >8%",
     "n": 0
    }
   ],
-  "jamPalingBergolak": [],
-  "anomali4": [],
+  "jamPalingBergolak": [
+   {
+    "jam": "20",
+    "anomali": 1
+   }
+  ],
+  "anomali4": [
+   "2026-12-04 20:16:04 (-4.15%)"
+  ],
   "anomali8": []
  },
  "berburu": {
@@ -61,8 +68,8 @@
   "organTerparah": null
  },
  "kaji": {
-  "nBaris": 58,
-  "nLoss": 10,
+  "nBaris": 77,
+  "nLoss": 13,
   "sebab": [
    {
     "label": "masalah eksekusi/biaya (harga naik tapi pnl turun)",
@@ -70,5 +77,5 @@
    }
   ]
  },
- "vonis": "dari 59 sampel pasar + 0 audit organ + 58 telaah: pasar tenang di jendela ini — tenang bukan izin tidur, ini waktu menambah sampel; tidak ada organ rewel di jendela ini"
+ "vonis": "dari 78 sampel pasar + 0 audit organ + 77 telaah: 1 anomali membara (4–8%) terekam — pola jam 20h(1) adalah bahan bakar antisipasi; tidak ada organ rewel di jendela ini"
 }

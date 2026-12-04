@@ -58,33 +58,3 @@ export async function ambilTahan<K>(kunci: string, url: string, init?: RequestIn
     return null;
   }
 }
-
-// PELEBUR SISA (ujian pemilik 2026-12-02: "periksa setiap tab pastikan mereka
-// aktif — kaya kasus Peta Waktu gak aktif"). Celah lama: payload fresh yang
-// kehilangan SATU otak (mis. petaWaktu null sekejap) menimpa sisa dan tab yang
-// tadi hidup tampil "belum aktif" — padahal data kemarin masih ada.
-// Hukum baru: field fresh yang null DIWARISI dari sisa terbaik terakhir;
-// field fresh yang terisi selalu menang (data paling segar). Layar tak
-// pernah mundur ke keadaan mati setelah pernah hidup.
-export function gabungSisa<T extends Record<string, unknown>>(sisa: T | null | undefined, fresh: T): T {
-  if (!sisa || typeof sisa !== 'object') return fresh;
-  const hasil: Record<string, unknown> = { ...fresh };
-  const sisaRec = sisa as Record<string, unknown>;
-  const warisan: string[] = [];
-  for (const k of Object.keys(sisaRec)) {
-    const f = (fresh as Record<string, unknown>)[k];
-    const s = sisaRec[k];
-    const freshLembar = f === null || f === undefined;
-    const sisaHidup = s !== null && s !== undefined;
-    if (freshLembar && sisaHidup) {
-      hasil[k] = s;
-      warisan.push(k);
-    }
-  }
-  if (warisan.length) {
-    // kejujuran: warisan sisa dicatat di log — timestamp per seksi tetap
-    // menandai umur data sebenarnya, bukan pura-pura segar
-    console.info(`[SISA] ${warisan.length} field diwarisi sisa: ${warisan.slice(0, 8).join(', ')}${warisan.length > 8 ? '…' : ''}`);
-  }
-  return hasil as T;
-}

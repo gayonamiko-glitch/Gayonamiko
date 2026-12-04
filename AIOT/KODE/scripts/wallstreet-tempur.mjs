@@ -56,15 +56,8 @@ const AMBANG_SWING = 1.5;   // % — ambang zigzag "ditampakan"
 const BIN_KLASTER = 0.02;   // 2% bin utk klaster dukung/tahan
 
 fs.mkdirSync(DIR, { recursive: true });
-// ANTI-DOBEL (2026-12-02): bila tempur resmi masih hidup, jangan lahir lagi —
-// dua mesin menimpa tempur.json bergantian = race data.
-try {
-  const _lama = Number(fs.readFileSync(F_PID, 'utf8').trim());
-  if (_lama && _lama !== process.pid && fs.existsSync(`/proc/${_lama}`) && fs.readFileSync(`/proc/${_lama}/cmdline`, 'utf8').includes('wallstreet-tempur')) {
-    process.exit(0);
-  }
-} catch {}
 fs.writeFileSync(F_PID, String(process.pid));
+// kunci anti-kembar: bila proses lain masih hidup memegang lock ini, kembar ditolak
 try {
   const lockPid = Number(fs.readFileSync(F_LOCK, 'utf8').trim());
   if (lockPid && lockPid !== process.pid && process.kill(lockPid, 0)) {
