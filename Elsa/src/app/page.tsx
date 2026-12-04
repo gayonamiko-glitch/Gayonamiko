@@ -6860,7 +6860,7 @@ function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
           <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
             <div className="text-[11px] text-neutral-400">akurasi hidup (ledger {m.belajar.prediksi.skor.total} prediksi)</div>
             <div className="mt-1 text-xl font-black text-neutral-100">{m.belajar.prediksi.skor.akurasiPct == null ? 'BELUM' : `${m.belajar.prediksi.skor.akurasiPct}%`}</div>
-            <div className="text-[11px] text-neutral-400">tepat {m.belajar.prediksi.skor.tepat} · meleset {m.belajar.prediksi.skor.meleset} · belum {m.belajar.prediksi.skor.belum} · kewaluarsa {m.belajar.prediksi.skor.kewaluarsa} · err waktu median {m.belajar.prediksi.skor.errWaktuMedianHari ?? '—'} hari</div>
+            <div className="text-[11px] text-neutral-400">tepat {m.belajar.prediksi.skor.tepat} · tembus {m.belajar.prediksi.skor.tembus} · meleset {m.belajar.prediksi.skor.meleset} · belum {m.belajar.prediksi.skor.belum} · kewaluarsa {m.belajar.prediksi.skor.kewaluarsa} · gagal-arah {m.belajar.prediksi.skor.gagalArah} · err waktu median {m.belajar.prediksi.skor.errWaktuMedianHari ?? '—'} hari</div>
           </div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[12px] text-neutral-200">
             <div className="text-[11px] text-neutral-400">walk-forward (dilarang melihat masa depan)</div>
@@ -6875,7 +6875,7 @@ function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
         <div className="mt-2 space-y-1">
           {m.belajar.prediksi.daftar.slice(0, 5).map((p, i) => (
             <div key={i} className="flex flex-wrap items-baseline gap-2 rounded border border-white/5 bg-black/20 px-2 py-1 text-[11px] text-neutral-300">
-              <Badge tone={p.status === 'TEPAT' ? 'hijau' : p.status === 'MELESET' ? 'merah' : p.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{p.status}</Badge>
+              <Badge tone={p.status === 'TEPAT' ? 'hijau' : p.status === 'TEMBUS' ? 'amber' : p.status === 'MELESET' || p.status === 'GAGAL-ARAH' ? 'merah' : p.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{p.status}</Badge>
               <span className="font-sans">{p.jenis} → ${fmtHarga(p.hargaTarget)}</span>
               <span className="font-mono text-neutral-500">jendela {p.tglAwal}…{p.tglAkhir} · utama {p.tglTengah}{p.errWaktuHari != null ? ` · err waktu ${p.errWaktuHari} hari` : ''}</span>
             </div>
@@ -6884,6 +6884,39 @@ function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
         </div>
         <p className="mt-2 text-[11px] text-neutral-400">{m.probabilitas.metrik.kalibrasiTeks}</p>
         <p className="mt-1 text-[10px] text-neutral-500">skenario 30 hari: {m.probabilitas.skenario.map((s) => `${s.nama} ${s.prob}%`).join(' · ') || 'BUKTI KURANG'}</p>
+      </Kartu>
+
+      {/* ===== MESIN SALAH JALAN (msj-v1) — 4 kasus kegagalan → 4 mesin jawab ===== */}
+      <Kartu className="border-rose-400/30">
+        <JudulKecil warna="text-rose-300">MESIN SALAH JALAN (msj-v1) — peta bukan takdir: 4 kasus gagal → 4 mesin jawab, semua ambang diukur dari data koin sendiri</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+          <Badge tone="amber">pita TEMBUS {m.salahJalan.pitaPct}%</Badge>
+          <span className="text-neutral-500">{m.salahJalan.sumberPita}</span>
+        </div>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          {m.salahJalan.aturan.map((a, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5 text-[11px] leading-snug text-neutral-300">{a}</div>
+          ))}
+        </div>
+        <div className="mt-2 rounded-lg border border-sky-400/20 bg-sky-500/5 p-2 text-[11px] leading-snug text-sky-200">{m.salahJalan.kalibrasi.teks}</div>
+        <div className="mt-2 space-y-1">
+          {m.salahJalan.rantai.map((n, i) => (
+            <div key={i} className="rounded border border-white/5 bg-black/20 px-2 py-1.5 text-[11px] text-neutral-300">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <Badge tone={n.status === 'TEPAT' ? 'hijau' : n.status === 'TEMBUS' ? 'amber' : n.status === 'GAGAL-ARAH' || n.status === 'MELESET' ? 'merah' : n.status === 'KEWALUARSA' ? 'amber' : 'ungu'}>{n.status}</Badge>
+                <span className="font-sans">{n.arah} → ${fmtHarga(n.hargaTarget)}</span>
+                <span className="font-mono text-neutral-500">jendela {n.tglAwal}…{n.tglAkhir}</span>
+                {n.resHarga != null && <span className="font-mono text-neutral-500">realita ${fmtHarga(n.resHarga)}</span>}
+                {n.overshootPct != null && n.overshootPct > 0 && <span className="text-amber-300">menembus +{n.overshootPct}%</span>}
+                {n.jarakKematianPct != null && <span className="text-rose-300">jarak mati {n.jarakKematianPct}%</span>}
+                {n.rantaiDari && <span className="text-violet-300">rantai dari {n.rantaiDari.split('|').slice(0, 3).join('|')}</span>}
+              </div>
+              {n.catatanSalahJalan && <p className="mt-1 text-[10px] leading-snug text-neutral-500">{n.catatanSalahJalan}</p>}
+            </div>
+          ))}
+          {m.salahJalan.rantai.length === 0 && <p className="text-[11px] text-neutral-500">rantai node masih kosong — node pertama terkunci pada denyut berikutnya.</p>}
+        </div>
+        <p className="mt-2 text-[10px] leading-snug text-neutral-500">{m.salahJalan.teks}</p>
       </Kartu>
 
       {/* ===== kejujuran & formula ===== */}
