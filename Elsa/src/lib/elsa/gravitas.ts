@@ -566,7 +566,11 @@ function bangunPasal(
 // LEDGER UKURAN — lahir sekali, diadili harga, TIDAK PERNAH dihapus
 // ============================================================
 function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
-  const lama = bacaJson<BarisUkurInternal[]>(F_UKURAN) ?? [];
+  // JSONL — dibaca BARIS PER BARIS (JSON.parse utuh akan gagal pada jsonl)
+  let lama: BarisUkurInternal[] = [];
+  try {
+    lama = fs.readFileSync(F_UKURAN, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as BarisUkurInternal);
+  } catch { /* ledger belum ada — mulai dari kosong */ }
   const semua = new Map<string, BarisUkurInternal>();
   for (const b of lama) semua.set(b.id, b);
   const aksi: string[] = [];
