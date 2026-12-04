@@ -129,35 +129,4 @@ else
   log "DOMPET-HOLD-DINYALAKAN" "penambang dompet hold token bangkit — Blockscout via sesi browser + harga venue (hukum 27)"
 fi
 
-# ---------- 7b. aspek-pasar penambang: rank + exchange tracker (aspek-pasar-v1) ----------
-# mandat pemilik 2026-12-04: "decoupling, event besar, akuisisi, rank ke berapa,
-# daftar exchange listing/delisting ... semua harus kita bangun track record" —
-# CoinGecko publik tiap 10 mnt -> db/elsa/aspek-pasar/{rank.json, rank-track.jsonl,
-# exchange-live.json, exchange-events.jsonl} (MUNCUL/HILANG venue = detektor delisting).
-if pgrep -f 'node .*scripts/aspek-pasar-penambang\.mjs' >/dev/null 2>&1; then
-  log "ASPEK-SKIP" "penambang aspek-pasar sudah hidup — tidak digandakan"
-else
-  (setsid nohup node "$ROOT/scripts/aspek-pasar-penambang.mjs" >> "$ROOT/db/elsa/mandiri/aspek-pasar.log" 2>&1 &)
-  log "ASPEK-DINYALAKAN" "penambang aspek pasar bangkit — rank + venue live + detektor listing/delisting (aspek-pasar-v1)"
-fi
-
-# ---------- 8. organ radar-roso v3 (hukum 42): penggali + pendengar WS + dalang ----------
-# mandat pemilik 2026-12-02: TEMPLATE POLOSAN v3 — 12 sumber, F1-F5, vonis dalang,
-# WS likuidasi realtime; SATU JALUR: koin yang dipelajari ELSA/USDT (Gate/BingX/MEXC
-# rantai Base) — koin lain = beda jalur, DITOLAK (perintah pemilik 2026-12-02).
-for KOIN_RR in ELSA; do
-  if ! pgrep -f "node .*scripts/radar-roso\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-    (setsid nohup node "$ROOT/scripts/radar-roso.mjs" "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}.out" 2>&1 &)
-    log "RADAR-ROSO-DINYALAKAN" "organ 1 ${KOIN_RR} bangkit — strip derivatif + F1, siklus 300s (hukum 42)"
-  fi
-  if ! pgrep -f "node .*scripts/radar-roso-likuidasi\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-    (setsid nohup node "$ROOT/scripts/radar-roso-likuidasi.mjs" "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}-likuidasi.out" 2>&1 &)
-    log "ROSO-LIKUIDASI-DINYALAKAN" "organ 2 ${KOIN_RR} bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"
-  fi
-  if ! pgrep -f "node .*scripts/radar-roso-dalang\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-    (setsid nohup node "$ROOT/scripts/radar-roso-dalang.mjs" "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}-dalang.out" 2>&1 &)
-    log "ROSO-DALANG-DINYALAKAN" "organ 3 ${KOIN_RR} bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"
-  fi
-done
-
 exit 0
