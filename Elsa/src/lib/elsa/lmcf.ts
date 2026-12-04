@@ -41,8 +41,8 @@ import {
 // ---------------- konstanta & path ----------------
 const ROOT = '/home/z/my-project';
 const DIR_LMCF = `${ROOT}/db/elsa/lmcf`;
-const F_PRED = `${DIR_LMCF}/prediksi.jsonl`;
-const F_MEM = `${DIR_LMCF}/memori.json`;
+const F_PRED = process.env.LMCF_F_PRED || `${DIR_LMCF}/prediksi.jsonl`; // override khusus ujian (ujian tak boleh menyentuh ledger hidup)
+const F_MEM = process.env.LMCF_F_MEM || `${DIR_LMCF}/memori.json`;
 const F_HARIAN = `${ROOT}/db/elsa/riwayat_harian.json`;
 const F_BTC = `${ROOT}/db/elsa/riwayat_btc.json`;
 const F_RANK = `${ROOT}/db/elsa/aspek-pasar/rank.json`;
@@ -1185,8 +1185,24 @@ function ledgerHidup(
   // MESIN TEMBUS: node yang BARU saja TEMBUS → rantai magnet struktural berikutnya (dari tangga terukur, bukan karangan)
   const tembusSegar = lama.filter((p) => p.status === 'TEMBUS' && p.atAdili && new Date(p.atAdili).getTime() > now - 2 * HARI_MS);
   for (const p of tembusSegar) {
-    const antrean = (p.arah === 'NAIK' ? tanggaNaik : tanggaTurun).map((t) => t.harga)
-      .filter((h) => p.arah === 'NAIK' ? h > p.hargaTarget * (1 + pitaPct / 100) : h < p.hargaTarget * (1 - pitaPct / 100));
+    const batas = p.arah === 'NAIK' ? p.hargaTarget * (1 + pitaPct / 100) : p.hargaTarget * (1 - pitaPct / 100);
+    let antrean = (p.arah === 'NAIK' ? tanggaNaik : tanggaTurun).map((t) => t.harga)
+      .filter((h) => p.arah === 'NAIK' ? h > batas : h < batas);
+    let dasarMagnet = 'lantai/hilal struktural berikutnya dari tangga terukur';
+    if (!antrean.length) {
+      // antrean struktural habis (magnet berikutnya berada DALAM pita / di luar peta lama)
+      // → MEASURED-MOVE dari leg koin sendiri: rentang jatuh/naik terukur (rekor struktural ↔ target ditembus) diproyeksikan ×0.618/1.0/1.618
+      const struktur = pivots.filter((x) => x.tipe === 'PUNCAK' || x.tipe === 'LANTAI');
+      const rekor = p.arah === 'TURUN'
+        ? [...struktur].filter((x) => x.tipe === 'PUNCAK' && x.p > p.hargaTarget).sort((a, b) => a.p - b.p)[0]
+        : [...struktur].filter((x) => x.tipe === 'LANTAI' && x.p < p.hargaTarget).sort((a, b) => b.p - a.p)[0];
+      if (rekor) {
+        const rentang = Math.abs(rekor.p - p.hargaTarget);
+        antrean = [0.618, 1.0, 1.618].map((k) => p.arah === 'TURUN' ? p.hargaTarget - rentang * k : p.hargaTarget + rentang * k)
+          .filter((h) => p.arah === 'NAIK' ? h > batas : h < batas);
+        dasarMagnet = `measured-move leg koin sendiri ($${rekor.p.toFixed(5)} ↔ $${p.hargaTarget.toFixed(5)}, rentang ${r1(rentang / p.hargaTarget * 100)}%) ×0.618/1.0/1.618 — antrean struktural habis, peta diperpanjang TERUKUR`;
+      }
+    }
     if (!antrean.length) continue;
     const magnet = p.arah === 'NAIK' ? Math.min(...antrean) : Math.max(...antrean);
     const id = `${p.jenis}|${magnet.toFixed(5)}`;
@@ -1205,7 +1221,7 @@ function ledgerHidup(
       status: 'BELUM', atAdili: null, errWaktuHari: null,
       arah: p.arah, resHarga: null, overshootPct: null, jarakKematianPct: null,
       rantaiDari: p.id,
-      catatanSalahJalan: `RANTAI MESIN TEMBUS: ${p.id} ditembus ${p.overshootPct}% → magnet struktural berikutnya $${magnet.toFixed(5)} (lantai/hilal nyata dari tangga terukur) — K2; jendela dilebar ±${lebarJendela} hari (K4)`,
+      catatanSalahJalan: `RANTAI MESIN TEMBUS: ${p.id} ditembus ${p.overshootPct}% → magnet berikutnya $${magnet.toFixed(5)} — ${dasarMagnet} — K2; jendela dilebar ±${lebarJendela} hari (K4)`,
     });
   }
   const semua = [...lama, ...baru].slice(-MAKS_LEDGER);
