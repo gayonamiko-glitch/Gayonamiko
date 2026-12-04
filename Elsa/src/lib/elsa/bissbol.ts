@@ -492,14 +492,27 @@ const kandidatTurun = (harga: number, xs: (number | null | undefined)[], minJara
 };
 
 // ---------------- adili lemparan terbuka dari candle menit ----------------
+// ANTI-MATI (papan skor mati 2026-12-04, temuan pemilik: "harga sudah berjalan
+// dan waktu sudah berjalan sedangkan catatan dia hanya mentok di 01:00"):
+// bola lama (lebih tua dari riwayat candle hidup) dulu menggantung BERJALAN
+// SELAMANYA karena `jendela` kosong dibaca "belum tertutup". INVARIANT BARU:
+// akhir jendela diukur dari waktu NYATA (kunci + 60 menit) — begitu lewat,
+// fungsi WAJIB mengeluarkan vonis dari bukti yang ada; BERJALAN hanya sah
+// SELAMA jendela masih terbuka. Papan skor tak boleh mati lagi.
 export function adiliLemparan(terbuka: BarisRekamB, candle1m: MasukanBissbol['candle1m']): { hasil: BarisRekamB['hasil'] | 'BERJALAN'; catatan: string } {
   const kunci = new Date(terbuka.waktuKunci).getTime();
-  const after = candle1m.filter((c) => c.t >= kunci);
-  if (!after.length) return { hasil: 'BERJALAN', catatan: 'candle menit belum tersedia setelah kunci — bola masih di udara' };
   const akhirJendela = kunci + 60 * 60_000;
+  const jendelaTertutup = Date.now() >= akhirJendela;      // waktu nyata, tak bisa mundur
+  const after = candle1m.filter((c) => c.t >= kunci);
   const jendela = after.filter((c) => c.t <= akhirJendela);
-  const usang = after[after.length - 1].t - kunci;
+  if (jendelaTertutup && jendela.length === 0) {
+    // jendela sudah lewat di dunia nyata tapi candle periode itu tak terjangkau
+    // sumber mana pun → vonis konservatif dari kekosongan bukti (tanpa mengarang)
+    return { hasil: 'BALL', catatan: 'ANTI-MATI: jendela 60 menit sudah lewat menurut waktu nyata tapi candle periode kunci tak terjangkau sumber — diadili BALL konservatif tanpa mengarang sentuhan; bola tidak boleh menggantung selamanya' };
+  }
+  if (!after.length) return { hasil: 'BERJALAN', catatan: 'candle menit belum tersedia setelah kunci — bola masih di udara' };
   if (jendela.length === 0) return { hasil: 'BERJALAN', catatan: 'jendela 60 menit belum tertutup' };
+  const usang = after[after.length - 1].t - kunci;
   // konservatif: satu candle menyentuh dua sisi → diadili KONSERVATIF (bukan membanggakan)
   let kejadian: { hasil: BarisRekamB['hasil']; t: number; catatan: string } | null = null;
   const naik = terbuka.arah === 'NAIK';
@@ -533,7 +546,7 @@ export function adiliLemparan(terbuka: BarisRekamB, candle1m: MasukanBissbol['ca
     }
   }
   if (kejadian) return { hasil: kejadian.hasil, catatan: kejadian.catatan };
-  if (usang >= 60 * 60_000 * 0.95) {
+  if (jendelaTertutup || usang >= 60 * 60_000 * 0.95) {
     const keluarZona = jendela.some((c) => c.h > terbuka.zonaAtas || c.l < terbuka.zonaBawah);
     return { hasil: 'BALL', catatan: keluarZona
       ? '60 menit berlalu tanpa menyentuh target/pagar — harga keluar zona strike; lemparan kurang tenaga (bukan salah arah)'

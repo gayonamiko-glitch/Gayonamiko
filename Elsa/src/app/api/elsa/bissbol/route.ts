@@ -73,6 +73,34 @@ async function candleMenit(): Promise<{ data: MasukanBissbol['candle1m']; sumber
   return { data: [], sumber: 'candle menit tak terbaca — adili menunggu (bukan mengarang)' };
 }
 
+// ---- candle ARSIP: rekonstruksi menit MASA LALU (Bybit start/end → MEXC startTime/endTime) ----
+// ANTI-MATI papan skor (2026-12-04): bola yang dikunci lebih lama dari riwayat
+// candle hidup (240 menit) dulu tak PERNAH diadili — papan skor mentok di
+// 01:00 selagi harga & waktu terus berjalan. Kini periode jendela bola
+// DITARIK ULANG dari venue sebagai bukti nyata, bukan dikaburkan dengan
+// "belum tertutup". Tanpa mengarang: arsip gagal → vonis konservatif.
+async function candleArsip(dari: number, ke: number): Promise<{ data: MasukanBissbol['candle1m']; sumber: string }> {
+  const limit = Math.min(1000, Math.max(2, Math.ceil((ke - dari) / 60_000) + 2));
+  try {
+    const r = await fetch(`https://api.bybit.com/v5/market/kline?category=spot&symbol=ELSAUSDT&interval=1&start=${dari}&end=${ke}&limit=${limit}`, { signal: AbortSignal.timeout(12_000) });
+    const j = (await r.json()) as { result?: { list?: string[][] } };
+    const data = (j.result?.list ?? [])
+      .map((a) => ({ t: Number(a[0]), o: parseFloat(a[1]), h: parseFloat(a[2]), l: parseFloat(a[3]), c: parseFloat(a[4]), v: parseFloat(a[5]) }))
+      .filter((c) => c.t > 0 && c.c > 0)
+      .sort((a, b) => a.t - b.t);
+    if (data.length) return { data, sumber: `ARSIP Bybit 1m ${data.length} candle (rekonstruksi periode bola)` };
+  } catch { /* cadangan arsip menyusul */ }
+  try {
+    const j = await fetch(`https://api.mexc.com/api/v3/klines?symbol=ELSAUSDT&interval=1m&startTime=${dari}&endTime=${ke}&limit=${limit}`, { signal: AbortSignal.timeout(12_000) }).then((r) => r.json()) as (string | number)[][];
+    const data = (Array.isArray(j) ? j : [])
+      .map((a) => ({ t: Number(a[0]), o: Number(a[1]), h: Number(a[2]), l: Number(a[3]), c: Number(a[4]), v: Number(a[5]) }))
+      .filter((c) => c.t > 0 && c.c > 0)
+      .sort((a, b) => a.t - b.t);
+    if (data.length) return { data, sumber: `ARSIP MEXC 1m ${data.length} candle (Bybit arsip ditolak)` };
+  } catch { /* diakui */ }
+  return { data: [], sumber: 'arsip candle tak terbaca — adili dari bukti parsial (anti-mati, tanpa mengarang)' };
+}
+
 // ---- bentuk ringkas yang dibaca dari /api/elsa ----
 type ArenaPayload = {
   meta?: { harga?: number; rezim?: { rezim: string; ket: string } };
@@ -145,12 +173,42 @@ export async function GET() {
   let rantai = gudang0.rantai.slice(-120);
   let terbuka: BarisRekamB | null = gudang0.terbuka;
   const catatanAdili: string[] = [];
-  if (terbuka && cRes0.data.length) {
-    const vonis = adiliLemparan(terbuka, cRes0.data);
+
+  // ---- 2-pre. REKONSTRUKSI ARSIP (anti-mati papan skor) ----
+  // Bola yang jendelanya [kunci, kunci+60m] tak terjangkau riwayat candle hidup
+  // (240 menit) dulu menyebabkan pengadilan mati total. Kini periode bola
+  // ditarik dari arsip venue dan DIGABUNG — vonis tetap dari candle menit nyata.
+  let candleAdili = cRes0.data;
+  let arsipTeks: string | null = null;
+  if (terbuka) {
+    const kunciMs = new Date(terbuka.waktuKunci).getTime();
+    const akhirJendela = kunciMs + 60 * 60_000;
+    const jendelaTerjangkau = candleAdili.some((c) => c.t >= kunciMs && c.t <= akhirJendela);
+    if (!jendelaTerjangkau && Date.now() >= akhirJendela) {
+      const arsip = await candleArsip(kunciMs, Math.min(akhirJendela + 60_000, Date.now()));
+      if (arsip.data.length) {
+        const mapa = new Map(candleAdili.map((c) => [c.t, c]));
+        for (const c of arsip.data) if (!mapa.has(c.t)) mapa.set(c.t, c);
+        candleAdili = [...mapa.values()].sort((a, b) => a.t - b.t);
+        arsipTeks = arsip.sumber;
+      }
+    }
+  }
+
+  if (terbuka && candleAdili.length) {
+    const vonis = adiliLemparan(terbuka, candleAdili);
     if (vonis.hasil !== 'BERJALAN') {
-      rantai = [...rantai, { ...terbuka, waktuAdili: new Date().toISOString(), hasil: vonis.hasil, catatan: `${vonis.catatan} — ${cRes0.sumber}` }];
+      const sumberAdili = arsipTeks ? `${vonis.catatan} — ${arsipTeks}` : `${vonis.catatan} — ${cRes0.sumber}`;
+      rantai = [...rantai, { ...terbuka, waktuAdili: new Date().toISOString(), hasil: vonis.hasil, catatan: sumberAdili }];
       catatanAdili.push(`lemparan ${terbuka.id} (${terbuka.arah} → ${terbuka.targetUtama}) diadili ${vonis.hasil}: ${vonis.catatan}`);
       terbuka = null;
+      // ANTI-MATI FIX: vonis DIPERSIST LANGSUNG — dulu vonis hanya tersimpan bila
+      // lemparan baru terkunci di hit yang sama; bila tidak, gudang tak tertulis
+      // dan bola yang sama diadili ulang selamanya (papan skor beku).
+      try {
+        fs.mkdirSync('/home/z/my-project/db/elsa/bissbol', { recursive: true });
+        fs.writeFileSync(F_GUDANG, JSON.stringify({ rantai, terbuka: null }, null, 1));
+      } catch { /* gudang gagal ditulis — vonis tetap tayang di respons */ }
     } else {
       catatanAdili.push(vonis.catatan);
     }
@@ -243,6 +301,7 @@ export async function GET() {
   const fusion = hitungBissbol(masukan);
   if (gagalSumber.length) fusion.modeTeks += ` · gagal dibaca: ${gagalSumber.join(' · ')}`;
   else if (catatanAdili.length) fusion.modeTeks += ` · ${catatanAdili[0]}`;
+  if (arsipTeks) fusion.kejujuran.push(`ANTI-MATI: jendela bola tak terjangkau riwayat candle hidup — periode kunci direkonstruksi dari ${arsipTeks}; vonis tetap diadili candle menit NYATA periode itu, papan skor tidak boleh beku`);
 
   // ---- 4b. HUKUM LABEL TERKUNCI (v5): simpangan re-sintesis dicatat & dipersist ----
   // re-sintesis yang BERBALIK dari bola terkunci HANYA dicatat sebagai proyeksi
