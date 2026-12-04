@@ -21520,3 +21520,16 @@
 {"at":"2026-12-04T00:32:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":12334,"mode":"dev.sh"}}
 {"at":"2026-12-04T00:33:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":12365,"mode":"dev.sh"}}
 {"at":"2026-12-04T00:33:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":12395,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:34:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":12425,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:34:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":12456,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:35:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":12486,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:35:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":12517,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:36:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":12547,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:36:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":12577,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:37:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":12607,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:37:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":12638,"mode":"dev.sh"}}
+{"at":"2026-12-04T00:37:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":12662,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-04T00:38:02.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-04T00:38:02.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  411 |       const pilihan = arr(c?.choices);   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   413 |       const teks = pesan ? str(pesan.content) : null;  GET /api/elsa 200 in 22ms (compile: 1794µs, render: 20ms)  POST /api/elsa","restart_ke":1}}
+{"at":"2026-12-04T00:38:02.000Z","peristiwa":"MULAI","detail":{"pid":32543,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-04T00:38:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}

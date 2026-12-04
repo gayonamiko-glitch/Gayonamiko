@@ -6508,11 +6508,17 @@ function KartuJalur({ j }: { j: JalurData }) {
   const panah = (a: string) => (a === 'NAIK' ? '↑ NAIK' : '↓ TURUN');
   const warna = (a: string) => (a === 'NAIK' ? 'text-emerald-300' : 'text-rose-300');
   const kisih = (a: string | null, b: string | null) => (a && b ? `${a} → ${b}` : a ?? b ?? '');
+  const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+  const tglPendek = (iso: string) => { const d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso); return `${d.getUTCDate()} ${BULAN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
   return (
     <Kartu className="border-fuchsia-400/40 bg-fuchsia-500/[0.04]">
-      <JudulKecil warna="text-fuchsia-300">JALUR HARGA — peta parabolik berurutan: waypoint pertama → di waypoint itu diturunkan atau dinaikkan → waypoint berikutnya (seluruh angka dari histori koin sendiri)</JudulKecil>
+      <JudulKecil warna="text-fuchsia-300">JALUR HARGA — peta parabolik berurutan dari SEKARANG: harga akan diturunkan/dinaikkan ke sekian UNTUK CAPAI rekor tertentu (ATL/ATH/lantai/puncak ke-N) → di titik itu hilal diturunkan atau dinaikkan → waypoint berikutnya (seluruh angka dari histori koin sendiri — hanya langkah yang BELUM terjadi)</JudulKecil>
       <div className="mt-1 rounded-lg border border-fuchsia-400/40 bg-black/50 p-3 text-[12px] leading-relaxed text-fuchsia-50">
         <span className="font-black text-fuchsia-300">KALIMAT LANGSUNG:</span> {j.teksUtama}
+      </div>
+      <div className="mt-2 rounded-lg border border-emerald-400/40 bg-emerald-500/[0.07] p-2.5">
+        <div className="text-[13px] font-black text-emerald-200">SEKARANG — {tglPendek(j.mulai.tgl)}: harga ${fmtHarga(j.mulai.harga)}{j.mulai.fase ? ` · fase ${j.mulai.fase}` : ''}</div>
+        <div className="mt-0.5 text-[10px] leading-snug text-neutral-400">{j.mulai.teks}</div>
       </div>
       <div className="mt-2 grid gap-2 lg:grid-cols-2">
         {j.cabang.map((c) => (
@@ -6532,6 +6538,7 @@ function KartuJalur({ j }: { j: JalurData }) {
                     {t.peluangJalurPct != null && t.langkah > 1 && <Badge tone="netral">jalur {t.peluangJalurPct}%</Badge>}
                   </div>
                   <div className="mt-1 text-[11px] leading-snug text-neutral-300">{t.dasar}</div>
+                  {t.acuan && <div className="mt-1 text-[11px] font-bold leading-snug text-amber-300">→ untuk capai: {t.acuan.teks}</div>}
                   {(t.hariTengah != null || t.tglTengah) && (
                     <div className="mt-1 text-[10px] text-amber-200/80">
                       {t.hariTengah != null && `durasi ${t.hariAwal ?? '—'}–${t.hariAkhir ?? '—'} hari (median ${t.hariTengah})`}
@@ -6548,7 +6555,7 @@ function KartuJalur({ j }: { j: JalurData }) {
                     {c.pascaTitikAkhir.map((p) => (
                       <div key={p.nama} className="flex items-center justify-between gap-2 text-[11px]">
                         <span className={p.arah === 'NAIK' ? 'text-emerald-300' : p.arah === 'TURUN' ? 'text-rose-300' : 'text-neutral-300'}>
-                          {p.arah === 'NAIK' ? '↑' : p.arah === 'TURUN' ? '↓' : '→'} {p.nama}{p.target != null ? ` → $${fmtHarga(p.target)}` : ''}
+                          {p.arah === 'NAIK' ? '↑' : p.arah === 'TURUN' ? '↓' : '→'} {p.nama}{p.target != null ? ` → $${fmtHarga(p.target)}` : ''}{p.acuan ? ` — ${p.acuan}` : ''}
                         </span>
                         <span className="font-black text-neutral-100">{p.prob ?? '—'}%</span>
                       </div>
@@ -6562,6 +6569,18 @@ function KartuJalur({ j }: { j: JalurData }) {
           </div>
         ))}
       </div>
+      {j.tangga?.length ? (
+        <div className="mt-2">
+          <div className="text-[10px] font-black uppercase tracking-wider text-neutral-400">tangga rekor sejarah — dari ATL ke ATH (level nyata dari candle + sumber gabungan); harga kini ditandai — turun = menuju rekor di bawahnya, naik = menuju rekor di atasnya</div>
+          <div className="mt-1 flex flex-wrap items-center gap-1">
+            {j.tangga.map((s, i) => (
+              <span key={i} className={`rounded px-1.5 py-0.5 text-[10px] font-mono ${s.kini ? 'border border-fuchsia-400/60 bg-fuchsia-500/20 font-black text-fuchsia-200' : 'border border-white/10 bg-black/40 text-neutral-300'}`}>
+                {s.label} ${fmtHarga(s.harga)}{s.tgl ? ` · ${tglPendek(s.tgl)}` : ''}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
       <p className="mt-2 text-[10px] leading-snug text-neutral-500">{j.teksJujur} · harga mulai jalur ${fmtHarga(j.hargaMulai)}</p>
     </Kartu>
   );
