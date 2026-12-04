@@ -55,7 +55,7 @@ console.log(`${zonaOK ? '✓' : '✗'} EM2 zona emas: ${b.zona ? `$${b.zona.bawa
 if (zonaOK) emas++;
 // EM3: perbandingan material konsisten (zona < kini → laba emas > laba kini) + tangga berpeluang
 const pb = b.perbandingan;
-const konsisten = pb !== null && pb.selisihLabaPct > 0 && b.tangga.length >= 3 && b.tangga.every((t) => t.koinPer100 > 0) && b.planB.length > 20;
+const konsisten = pb !== null && (pb.selisihLabaPct ?? 0) > 0 && b.tangga.length >= 3 && b.tangga.every((t) => t.koinPer100 > 0) && b.planB.length > 20;
 console.log(`${konsisten ? '✓' : '✗'} EM3 material: laba kini ${pb?.kini.labaPct}% vs emas ${pb?.emas.labaPct}% → selisih +${pb?.selisihLabaPct} poin; tangga ${b.tangga.length} anak; plan B ${b.planB.length} karakter`);
 if (konsisten) emas++;
 console.log(`--- VERDIK EMAS: ${emas}/3 MESIN BELANJA BENAR ---`);

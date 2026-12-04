@@ -981,7 +981,7 @@ function bangunPasal(
           tglTengah: t.tglTengah, tglAwal: t.tglAwal, tglAkhir: t.tglAkhir,
           derivasi: [
             { langkah: 'sumber', rumus: 'LMCF jalur cabang (titik rantai ber-tanggal)', nilai: `${cabUtama.label} — peluang jalur ${cabUtama.peluangPct ?? '—'}%` },
-            { langkah: 'acuan titik', rumus: 'acuanTeks LMCF', nilai: t.acuanTeks ?? '—' },
+            { langkah: 'acuan titik', rumus: 'acuan LMCF (ATL/ATH/RETEST/ANTARA)', nilai: t.acuan?.teks ?? t.bukti },
             { langkah: 'band', rumus: 'harga ± pita kesalahan mesin TERUKUR (walk-forward LMCF bila ada, selain itu median |Δ10 hari| koin sendiri)', nilai: `±${pita}% → $${band[0].toFixed(5)}–$${band[1].toFixed(5)}` },
           ],
           pemicu: pemicuPasal(jenis, band, t.tglAkhir, tolOvershoot, hargaEmit, pita),
@@ -1151,7 +1151,7 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number, pit
         if (pagarAtas !== null && k.c > pagarAtas) tutupLawan++; else tutupLawan = 0;
         if (tutupLawan >= 2) {
           b.status = 'GAGAL-ARAH'; b.atAdili = new Date().toISOString(); b.resHarga = k.c;
-          b.catatan = `DEVIASI-ARAH: dua tutup > pagar atas lahir $${pagarAtas.toFixed(5)} (harga lahir $${b.hargaEmit?.toFixed(5)} +${r2(b.pagarPct ?? pitaNow)}%) — klaim turun dibantah aksi pada ${hariTgl}.`;
+          b.catatan = `DEVIASI-ARAH: dua tutup > pagar atas lahir $${pagarAtas?.toFixed(5) ?? '—'} (harga lahir $${b.hargaEmit?.toFixed(5)} +${r2(b.pagarPct ?? pitaNow)}%) — klaim turun dibantah aksi pada ${hariTgl}.`;
           aksi.push(`GAGAL-ARAH(F1): ${b.id}`); selesai = true; break;
         }
       } else {
@@ -1169,7 +1169,7 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number, pit
         if (pagarBawah !== null && k.c < pagarBawah) tutupLawan++; else tutupLawan = 0;
         if (tutupLawan >= 2) {
           b.status = 'GAGAL-ARAH'; b.atAdili = new Date().toISOString(); b.resHarga = k.c;
-          b.catatan = `DEVIASI-ARAH: dua tutup < pagar bawah lahir $${pagarBawah.toFixed(5)} (harga lahir $${b.hargaEmit?.toFixed(5)} −${r2(b.pagarPct ?? pitaNow)}%) — klaim naik dibantah aksi pada ${hariTgl}.`;
+          b.catatan = `DEVIASI-ARAH: dua tutup < pagar bawah lahir $${pagarBawah?.toFixed(5) ?? '—'} (harga lahir $${b.hargaEmit?.toFixed(5)} −${r2(b.pagarPct ?? pitaNow)}%) — klaim naik dibantah aksi pada ${hariTgl}.`;
           aksi.push(`GAGAL-ARAH(F1): ${b.id}`); selesai = true; break;
         }
       }
