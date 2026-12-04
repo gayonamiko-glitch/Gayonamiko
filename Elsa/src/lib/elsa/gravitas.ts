@@ -101,6 +101,7 @@ export type Pasal = {
   jenis: 'DITURUNKAN' | 'DINAIKKAN';
   pernyataan: string;
   harga: number;
+  hargaEmit: number;
   band: [number, number];
   peluangPct: Angka;
   n: number;
@@ -130,6 +131,7 @@ export type MedanData = {
 };
 export type BarisUkur = {
   id: string; at: string; jenis: string; arah: string; harga: number;
+  hargaEmit: Angka; pagarPct: Angka;
   bandBawah: number; bandAtas: number; peluangPct: Angka;
   tglTengah: string | null; tglAwal: string | null; tglAkhir: string | null;
   status: 'BELUM' | 'TEPAT' | 'TEMBUS' | 'GAGAL-ARAH' | 'KEWALUARSA';
@@ -404,14 +406,17 @@ function bandDari(harga: number, pitaPct: Angka): [number, number] {
   return [harga * (1 - p), harga * (1 + p)];
 }
 
-function pemicuPasal(jenis: 'DITURUNKAN' | 'DINAIKKAN', band: [number, number], tglAkhir: string | null, tolOvershoot: Angka, hargaKini: Angka): Pemicu[] {
-  const jarak = (target: number) => (hargaKini && target ? r2(((target - hargaKini) / hargaKini) * 100) : null);
+function pemicuPasal(jenis: 'DITURUNKAN' | 'DINAIKKAN', band: [number, number], tglAkhir: string | null, tolOvershoot: Angka, hargaEmit: Angka, pagarPct: Angka): Pemicu[] {
+  const jarak = (target: number) => (hargaEmit && target ? r2(((target - hargaEmit) / hargaEmit) * 100) : null);
+  const pagar = (pagarPct ?? 15) / 100;
+  const pagarAtas = hargaEmit ? hargaEmit * (1 + pagar) : null;
+  const pagarBawah = hargaEmit ? hargaEmit * (1 - pagar) : null;
   const p: Pemicu[] = [];
   if (jenis === 'DITURUNKAN') {
-    p.push({ kode: 'F1', nama: 'DEVIASI-ARAH', teks: 'Dua tutup harian berturut DI ATAS batas atas band sebelum menyentuh band → arah dibantah aksi: pasal diadili GAGAL-ARAH, pasal baru diterbitkan dari arah baru.', ambang: `tutup harian > $${band[1].toFixed(5)} × 2 hari berturut`, jarakPct: jarak(band[1]) });
+    p.push({ kode: 'F1', nama: 'DEVIASI-ARAH', teks: `Harga menolak turun dan justru naik menjauh: dua tutup harian berturut DI ATAS pagar atas lahir $${pagarAtas?.toFixed(5) ?? '—'} (harga lahir ${hargaEmit ? `$${hargaEmit.toFixed(5)}` : '—'} +${pagarPct ?? 15}%) → klaim "akan turun" dibantah aksi: pasal diadili GAGAL-ARAH, pasal baru diterbitkan dari arah baru.`, ambang: `tutup > $${pagarAtas?.toFixed(5) ?? '—'} × 2 hari berturut`, jarakPct: jarak(pagarAtas ?? 0) });
     p.push({ kode: 'F2', nama: 'OVERSHOOT (lewat dalam)', teks: `Harga menembus batas bawah band → target terlampaui TERLALU DALAM: pasal diadili TEMBUS + overshoot dicatat; tangga DIHITUNG ULANG dari dasar aktual (contoh pemilik: niat 0,06 kenyataan 0,03 — dasar baru = 0,03), toleransi memakai penetrasi LL terukur ${tolOvershoot ?? '—'}%.`, ambang: `low harian < $${band[0].toFixed(5)}`, jarakPct: jarak(band[0]) });
   } else {
-    p.push({ kode: 'F1', nama: 'DEVIASI-ARAH', teks: 'Dua tutup harian berturut DI BAWAH batas bawah band sebelum menyentuh band → arah dibantah aksi: pasal diadili GAGAL-ARAH.', ambang: `tutup harian < $${band[0].toFixed(5)} × 2 hari berturut`, jarakPct: jarak(band[0]) });
+    p.push({ kode: 'F1', nama: 'DEVIASI-ARAH', teks: `Harga menolak naik dan justru jatuh menjauh: dua tutup harian berturut DI BAWAH pagar bawah lahir $${pagarBawah?.toFixed(5) ?? '—'} (harga lahir ${hargaEmit ? `$${hargaEmit.toFixed(5)}` : '—'} −${pagarPct ?? 15}%) → klaim "akan naik" dibantah aksi: pasal diadili GAGAL-ARAH.`, ambang: `tutup < $${pagarBawah?.toFixed(5) ?? '—'} × 2 hari berturut`, jarakPct: jarak(pagarBawah ?? 0) });
     p.push({ kode: 'F2', nama: 'HOMERUN-OVERSHOOT', teks: 'Harga menembus batas atas band → target terlampaui: pasal diadili TEMBUS (bukan gagal); pasar lanjut diadili pasal baru dari level berikutnya.', ambang: `high harian > $${band[1].toFixed(5)}`, jarakPct: jarak(band[1]) });
   }
   p.push({ kode: 'F3', nama: 'TARGET-TAK-TERCAPAI / REKOR BARU', teks: 'Jendela habis tanpa sentuhan → pasal diadili KEWALUARSA (MISS masuk akurasi terbukti — tidak dihapus). Bila di sela itu ATH/ATL BARU tercetak → PERGESERAN STRUKTUR: seluruh pasal ekstrem dihitung ulang dari milestone baru.', ambang: tglAkhir ? `melewati ${tglAkhir} tanpa sentuhan band` : 'jendela habis', jarakPct: null });
@@ -429,6 +434,7 @@ function bangunPasal(
   const pita = lmcf?.salahJalan?.pitaPct ?? null;
   const tolOvershoot = medan.elastisitas.medPenPct;
   const kini = hargaKini ?? null;
+  const hargaEmit = kini ?? 0;
   const plus = (hari: Angka) => (hari === null ? null : ISO(hariKiniMs + Math.max(1, Math.round(hari)) * HARI_MS));
 
   // ---------- A. pasal dari LMCF jalur (rantai ber-tanggal) ----------
@@ -443,7 +449,7 @@ function bangunPasal(
           id: `GRT|JALUR|${cabUtama.id}|${t.harga.toFixed(5)}|${t.tglTengah ?? 'n'}`,
           jenis,
           pernyataan: `Harga akan ${jenis === 'DITURUNKAN' ? 'DITURUNKAN ke' : 'DINAIKKAN ke'} $${t.harga.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}) sekitar ${t.tglTengah ? tglID(new Date(t.tglTengah + 'T00:00:00Z').getTime()) : '—'} (jendela ${t.tglAwal ?? '—'} s.d. ${t.tglAkhir ?? '—'}) — jalur ${cabUtama.label} peluang ${cabUtama.peluangPct ?? '—'}%.`,
-          harga: t.harga, band,
+          harga: t.harga, hargaEmit, band,
           peluangPct: t.peluangJalurPct ?? cabUtama.peluangPct, n: 1,
           tglTengah: t.tglTengah, tglAwal: t.tglAwal, tglAkhir: t.tglAkhir,
           derivasi: [
@@ -451,7 +457,7 @@ function bangunPasal(
             { langkah: 'acuan titik', rumus: 'acuanTeks LMCF', nilai: t.acuanTeks ?? '—' },
             { langkah: 'band', rumus: 'harga ± pita kesalahan mesin (salahJalan.pitaPct terukur)', nilai: `±${pita ?? 15}% → $${band[0].toFixed(5)}–$${band[1].toFixed(5)}` },
           ],
-          pemicu: pemicuPasal(jenis, band, t.tglAkhir, tolOvershoot, hargaKini),
+          pemicu: pemicuPasal(jenis, band, t.tglAkhir, tolOvershoot, hargaEmit, pita),
           status: 'BELUM', asal: `LMCF-jalur:${cabUtama.id}`, prioritas: 2,
         });
       }
@@ -475,14 +481,14 @@ function bangunPasal(
         id: `GRT|WAKTU|${w.kejadian}|${tgt.harga.toFixed(5)}|${w.tglTengah ?? 'n'}`,
         jenis,
         pernyataan: `Harga akan ${jenis === 'DITURUNKAN' ? 'DITURUNKAN ke' : 'DINAIKKAN ke'} $${tgt.harga.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}) — kejadian ${w.kejadian} diperkirakan ${w.tglTengah ?? '—'} (awal ${w.tglAwal ?? '—'} / akhir ${w.tglAkhir ?? '—'}), peluang ${w.prob ?? '—'}% (n=${w.n}).`,
-        harga: tgt.harga, band, peluangPct: w.prob, n: w.n,
+        harga: tgt.harga, hargaEmit, band, peluangPct: w.prob, n: w.n,
         tglTengah: w.tglTengah, tglAwal: w.tglAwal, tglAkhir: w.tglAkhir,
         derivasi: [
           { langkah: 'sumber waktu', rumus: w.sumber ?? 'LMCF waktu', nilai: w.bukti },
           { langkah: 'target harga', rumus: 'LMCF harga target' + (tgt.dasar ? ` — ${tgt.dasar}` : ''), nilai: `$${tgt.harga.toFixed(5)} (jarak ${tgt.jarakPct?.toFixed(1)}%)` },
           { langkah: 'band', rumus: 'harga ± pita kesalahan mesin', nilai: `±${pita ?? 15}%` },
         ],
-        pemicu: pemicuPasal(jenis, band, w.tglAkhir, tolOvershoot, hargaKini),
+        pemicu: pemicuPasal(jenis, band, w.tglAkhir, tolOvershoot, hargaEmit, pita),
         status: 'BELUM', asal: `LMCF-waktu:${w.kejadian}`, prioritas: 3,
       });
     }
@@ -506,7 +512,7 @@ function bangunPasal(
         id: `GRT|GRAVITASI|CM${W_MASSA}|${tgt.toFixed(5)}|${hariTengah ?? 'n'}`,
         jenis,
         pernyataan: `HAK GRAVITASI: harga $${kini.toFixed(5)} berjarak ${r2(Math.abs(g))}% dari pusat massa $${cm.toFixed(5)} → tarikan ${jenis === 'DITURUNKAN' ? 'ke bawah menuju' : 'ke atas menuju'} $${tgt.toFixed(5)} dalam ±10 hari (${hariTengah ?? '—'}), bukti n=${bucket.n} kasus historis sejenis: median +10 hari ${bucket.medFwd10Pct?.toFixed(1)}%.`,
-        harga: tgt, band,
+        harga: tgt, hargaEmit, band,
         peluangPct: bucket.win10Pct, n: bucket.n,
         tglTengah: hariTengah, tglAwal: plus(5), tglAkhir: plus(15),
         derivasi: [
@@ -515,7 +521,7 @@ function bangunPasal(
           { langkah: 'bukti historis', rumus: 'bucket G sejenis → median return +10 hari', nilai: `n=${bucket.n}, median ${bucket.medFwd10Pct?.toFixed(1)}%, win ${bucket.win10Pct ?? '—'}%` },
           { langkah: 'band', rumus: 'harga ± pita mesin', nilai: `±${pita ?? 15}%` },
         ],
-        pemicu: pemicuPasal(jenis, band, plus(15), tolOvershoot, hargaKini),
+        pemicu: pemicuPasal(jenis, band, plus(15), tolOvershoot, hargaEmit, pita),
         status: 'BELUM', asal: 'GRAVITAS-medan:pusat-massa', prioritas: 1,
       });
     }
@@ -535,7 +541,7 @@ function bangunPasal(
         id: `GRT|REBOUND|${lantai.harga.toFixed(5)}|${tgt.toFixed(5)}`,
         jenis,
         pernyataan: `PASCA-LANTAI: bila harga DITURUNKAN ke lantai $${lantai.harga.toFixed(5)} (${lantai.kebalPct === null ? `kebal belum terukur, ${lantai.sentuhan} sentuhan` : `kebal ${lantai.kebalPct}%, ${lantai.sentuhan} sentuhan`}), elastisitas historis E=${medan.elastisitas.medE?.toFixed(2)}× kedalaman ${kedalaman.toFixed(1)}% → pantulan DINAIKKAN ke $${tgt.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}).`,
-        harga: tgt, band,
+        harga: tgt, hargaEmit, band,
         peluangPct: null, n: medan.elastisitas.n,
         tglTengah: null, tglAwal: null, tglAkhir: null,
         derivasi: [
@@ -543,7 +549,7 @@ function bangunPasal(
           { langkah: 'elastisitas', rumus: 'E = amp pantulan / kedalaman (median per leg)', nilai: `${medan.elastisitas.medE?.toFixed(2)}× × kedalaman ${kedalaman.toFixed(1)}% (n=${medan.elastisitas.n})` },
           { langkah: 'target', rumus: 'lantai × (1 + E × kedalaman/100)', nilai: `$${tgt.toFixed(5)}` },
         ],
-        pemicu: pemicuPasal(jenis, band, null, tolOvershoot, hargaKini),
+        pemicu: pemicuPasal(jenis, band, null, tolOvershoot, hargaEmit, pita),
         status: 'BELUM', asal: 'GRAVITAS-medan:elastisitas', prioritas: 4,
       });
     }
@@ -579,7 +585,8 @@ function adiliLedger(pasal: Pasal[], candle: CandleQv[], hariKiniMs: number) {
     if (semua.has(p.id)) continue;
     semua.set(p.id, {
       id: p.id, at: new Date().toISOString(), jenis: p.jenis, arah: p.jenis === 'DITURUNKAN' ? 'TURUN' : 'NAIK',
-      harga: p.harga, bandBawah: p.band[0], bandAtas: p.band[1], peluangPct: p.peluangPct,
+      harga: p.harga, hargaEmit: p.hargaEmit || null, pagarPct: pitaPctLedger,
+      bandBawah: p.band[0], bandAtas: p.band[1], peluangPct: p.peluangPct,
       tglTengah: p.tglTengah, tglAwal: p.tglAwal, tglAkhir: p.tglAkhir,
       status: 'BELUM', atAdili: null, resHarga: null, overshootPct: null, errWaktuHari: null, catatan: null,
     });
