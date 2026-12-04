@@ -1,31 +1,36 @@
 {
- "at": "2026-12-04T19:45:01.379Z",
+ "at": "2026-12-04T20:10:00.879Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 31,
- "lompatanPct": 14.02,
- "rokJam": -5.08,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 32,
+ "lompatanPct": 13,
+ "rokJam": -7.9,
+ "analog": {
+  "nAnalog": 91,
+  "pctLanjut": 83.5,
+  "medianAkhirPct": 8.53,
+  "umurJam": 36
+ },
  "bukti": [
-  "lompatan +14.02% dari dasar 0.0794700 dalam 31 jam",
-  "ROC 6j -5.08% · kaki percepatan 17 · puncak tinggi beruntun 0",
+  "lompatan +13% dari dasar 0.0794700 dalam 32 jam",
+  "ROC 6j -7.9% · kaki percepatan 16 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 266 kejadian parabolik riwayat (median +7.84%, p90 +21.8%, median umur 24.5 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j +6.30% (dibaca tanpa filter ketakutan)"
+  "analog umur 36j (n=91): 83.5% terbukti TERUS NAIK — total akhir median +8.53% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j +4.93% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 14.02% / 31 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 13% dalam 32 jam, ROC 6j -7.9%, kaki 16, volume datar; 83.5% analog terbukti terus melaju (median akhir +8.53%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-04T19:55:01.379Z"
+ "kedaluwarsa": "2026-12-04T20:20:00.879Z"
 }
