@@ -1,20 +1,20 @@
 {
- "at": "2026-12-04T20:33:56.739Z",
+ "at": "2026-12-04T21:13:56.105Z",
  "versi": "belajar-v1",
  "pasar": {
-  "nSampel": 78,
-  "hargaAkhir": 0.03199,
+  "nSampel": 118,
+  "hargaAkhir": 0.03253,
   "hargaMin": 0.03184,
   "hargaMax": 0.03281,
-  "pcnt24jAkhir": -0.0332,
+  "pcnt24jAkhir": -0.0208,
   "sebarJemaah": [
    {
     "label": "tenang |24j|≤2%",
-    "n": 54
+    "n": 56
    },
    {
     "label": "bergolak 2–4%",
-    "n": 23
+    "n": 61
    },
    {
     "label": "membara 4–8%",
@@ -68,8 +68,8 @@
   "organTerparah": null
  },
  "kaji": {
-  "nBaris": 77,
-  "nLoss": 13,
+  "nBaris": 118,
+  "nLoss": 23,
   "sebab": [
    {
     "label": "masalah eksekusi/biaya (harga naik tapi pnl turun)",
@@ -77,5 +77,5 @@
    }
   ]
  },
- "vonis": "dari 78 sampel pasar + 0 audit organ + 77 telaah: 1 anomali membara (4–8%) terekam — pola jam 20h(1) adalah bahan bakar antisipasi; tidak ada organ rewel di jendela ini"
+ "vonis": "dari 118 sampel pasar + 0 audit organ + 118 telaah: 1 anomali membara (4–8%) terekam — pola jam 20h(1) adalah bahan bakar antisipasi; tidak ada organ rewel di jendela ini"
 }
