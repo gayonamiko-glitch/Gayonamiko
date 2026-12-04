@@ -33,12 +33,10 @@ function gatePair(symbol: string): string {
   return symbol;
 }
 
-async function klineSekali(pair: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
+async function klineGate(pair: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
   const iv = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
   const url = `https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${pair}&interval=${iv}&limit=${limit}`;
-  // PEMERIKSAAN TAB (ujian pemilik 2026-12-02): fetch tanpa timeout bisa menggantung
-  // lama — pasar telat 1 menit saja sudah tidak relevan. 10 detik cukup.
-  const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`gate ${res.status} ${pair} ${interval}`);
   const j: string[][] = await res.json();
   if (!Array.isArray(j)) throw new Error(`gate respons bukan daftar ${pair} ${interval}`);
@@ -56,53 +54,22 @@ async function klineSekali(pair: string, interval: 'D' | '240' | '60', limit: nu
   return cs;
 }
 
-// klineGate = sekali telpon + satu coba ulang (ujian pemilik 2026-12-02: satu
-// tersendatan Gate.io tidak boleh membunuh SELURUH payload — semua tab mati
-// serentak itulah kegagalan "Peta Waktu tidak aktif").
-async function klineGate(pair: string, interval: 'D' | '240' | '60', limit: number): Promise<Candle[]> {
-  try {
-    return await klineSekali(pair, interval, limit);
-  } catch (e) {
-    console.warn(`[GATE] coba ulang ${pair} ${interval}: ${e instanceof Error ? e.message : e}`);
-    return await klineSekali(pair, interval, limit);
-  }
-}
-
-async function bacaCacheFileKadaluarsa(key: string): Promise<CacheEntry | null> {
-  try {
-    const fs = await import('fs');
-    const fp = fileCachePath(key);
-    if (!fs.existsSync(fp)) return null;
-    const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
-    if (!Array.isArray(j.data) || j.data.length === 0) return null;
-    return j;
-  } catch {
-    return null;
-  }
-}
-
 export async function getCandles(symbol: string, interval: 'D' | '240' | '60', limit = 200): Promise<Candle[]> {
   const key = `${symbol}_${interval}_${limit}`;
   const hit = memCache.get(key);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
   // coba cache file usia < TTL agar halaman pertama tetap cepat
-  const segar = await bacaCacheFileKadaluarsa(key);
-  if (segar && Date.now() - segar.at < TTL_MS) return segar.data;
-  let data: Candle[];
   try {
-    data = await klineGate(gatePair(symbol), interval, limit);
-  } catch {
-    // FALLBACK KADALUARSA (ujian pemilik 2026-12-02): jaringan mati sekejap
-    // tidak boleh melumpuhkan payload penuh — candle sisa jauh lebih hidup
-    // daripada tab yang tampak mati. Candle membawa tanggal sendiri = jujur.
-    const sisa = await bacaCacheFileKadaluarsa(key);
-    if (sisa) {
-      console.warn(`[GATE] ${key} gagal — pakai sisa disk umur ${Math.round((Date.now() - sisa.at) / 60000)} mnt`);
-      memCache.set(key, { at: Date.now() - TTL_MS + 15_000, data: sisa.data }); // 15 dtk lagi coba jaringan
-      return sisa.data;
+    const fs = await import('fs');
+    const fp = fileCachePath(key);
+    if (fs.existsSync(fp)) {
+      const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
+      if (Date.now() - j.at < TTL_MS) return j.data;
     }
-    throw new Error(`gate tak terjangkau ${key} & tanpa sisa disk`);
+  } catch {
+    /* abai */
   }
+  const data = await klineGate(gatePair(symbol), interval, limit);
   memCache.set(key, { at: Date.now(), data });
   try {
     const fs = await import('fs');
@@ -116,12 +83,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
 
 export async function ticker24h(symbol: string) {
   const url = `https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${gatePair(symbol)}`;
-  let res: Response;
-  try {
-    res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
-  } catch {
-    return null;
-  }
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) return null;
   const j = await res.json();
   const row = Array.isArray(j) ? j[0] : null;

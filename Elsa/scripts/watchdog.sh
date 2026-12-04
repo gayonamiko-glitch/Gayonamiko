@@ -55,24 +55,6 @@ satu_pemeriksaan() {
     log "JANGKAR-DIPASANG" '{"oleh":"lapis-60dtk"}'
   fi
 
-  # hukum 42 — organ radar-roso v3 dijaga lapis 60 dtk (mandat pemilik
-  # 2026-12-02: template v3 tanamkan — penggali, pendengar WS likuidasi, dalang;
-  # SATU JALUR: koin yang dipelajari ELSA — koin lain = beda jalur, ditolak)
-  for KOIN_RR in ELSA; do
-    if ! pgrep -f "node .*scripts/radar-roso\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-      (setsid nohup node scripts/radar-roso.mjs "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}.out" 2>&1 &)
-      log "ROSO-O1-DIHIDUPKAN" "{\"koin\":\"${KOIN_RR}\",\"oleh\":\"lapis-60dtk\"}"
-    fi
-    if ! pgrep -f "node .*scripts/radar-roso-likuidasi\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-      (setsid nohup node scripts/radar-roso-likuidasi.mjs "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}-likuidasi.out" 2>&1 &)
-      log "ROSO-O2-DIHIDUPKAN" "{\"koin\":\"${KOIN_RR}\",\"oleh\":\"lapis-60dtk\"}"
-    fi
-    if ! pgrep -f "node .*scripts/radar-roso-dalang\.mjs ${KOIN_RR}" >/dev/null 2>&1; then
-      (setsid nohup node scripts/radar-roso-dalang.mjs "$KOIN_RR" >> "/tmp/elsa-roso-${KOIN_RR}-dalang.out" 2>&1 &)
-      log "ROSO-O3-DIHIDUPKAN" "{\"koin\":\"${KOIN_RR}\",\"oleh\":\"lapis-60dtk\"}"
-    fi
-  done
-
   # V22 — NADI-PREV: denyut web preview publik (hukum 22 ZERO KILLER —
   # "web preview adalah salah satu nadi hidup — dilarang padam lebih dari
   # beberapa detik"). Senyap: status di db/elsa/mandiri/nadi-prev.json.

@@ -1,20 +1,20 @@
 {
- "at": "2026-12-04T19:14:08.008Z",
+ "at": "2026-12-04T20:14:04.447Z",
  "versi": "belajar-v1",
  "pasar": {
-  "nSampel": 1,
-  "hargaAkhir": 0.03266,
-  "hargaMin": 0.03266,
-  "hargaMax": 0.03266,
-  "pcnt24jAkhir": -0.0163,
+  "nSampel": 59,
+  "hargaAkhir": 0.03229,
+  "hargaMin": 0.03209,
+  "hargaMax": 0.03281,
+  "pcnt24jAkhir": -0.0262,
   "sebarJemaah": [
    {
     "label": "tenang |24j|≤2%",
-    "n": 1
+    "n": 54
    },
    {
     "label": "bergolak 2–4%",
-    "n": 0
+    "n": 5
    },
    {
     "label": "membara 4–8%",
@@ -61,9 +61,14 @@
   "organTerparah": null
  },
  "kaji": {
-  "nBaris": 0,
-  "nLoss": 0,
-  "sebab": []
+  "nBaris": 58,
+  "nLoss": 10,
+  "sebab": [
+   {
+    "label": "masalah eksekusi/biaya (harga naik tapi pnl turun)",
+    "n": 1
+   }
+  ]
  },
- "vonis": "gudang belajar MASIH KOSONG — dilaporkan apa adanya, bukan dikarang: daemon jaga baru menyala dan menulis memori pasar tiap menit; siklus berikutnya kompilasi ini wajib sudah berisi sampel nyata"
+ "vonis": "dari 59 sampel pasar + 0 audit organ + 58 telaah: pasar tenang di jendela ini — tenang bukan izin tidur, ini waktu menambah sampel; tidak ada organ rewel di jendela ini"
 }
