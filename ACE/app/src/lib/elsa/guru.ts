@@ -27,8 +27,8 @@ import { getArenaPayload } from './arena';
 import { bacaKirimUntukGuru } from './persilangan';
 
 const DIR_GURU = '/home/z/my-project/db/elsa/guru';
-const BERITA_TTL_MS = 15 * 60 * 1000; // V320 anti-jeda: mata pasar segar tiap 15 menit (dulu 30)
-const PEMAHAMAN_TTL_MS = 15 * 60 * 1000; // V320 anti-jeda: denyut neuron tiap 15 menit (dulu 30)
+const BERITA_TTL_MS = 30 * 60 * 1000; // mata pasar segar tiap 30 menit
+const PEMAHAMAN_TTL_MS = 30 * 60 * 1000; // denyut neuron tiap 30 menit
 const RIWAYAT_FILE = '/home/z/my-project/db/elsa/riwayat_harian.json';
 
 // ---------------- util kecil ----------------
@@ -104,6 +104,76 @@ KONTRAK: Binance Smart Chain (BSC) 0xc27a719105a987b4c34116223cae8bd8f4b5def4 (C
 SUPPLY & VESTING: maksimum = 147.000.000 ACE (resmi); total supply terkini 146.307.870 dan sirkulasi 116.428.908 (≈79,2%) — angka hidup dari endpoint supply resmi ace.fusionist.io via CMC (snapshot 28-11-2026). Saat listing, sirkulasi baru ≈21.969.520 (≈14,95%) — artinya SEBAGIAN BESAR unlock besar sudah terjadi; sisa overhang kecil dibanding masa-masa awal. Jadwal cliff berikutnya tetap dipantau di Matriks Sumber.
 VENUE AKTIF (terverifikasi live 28-11-2026): Binance spot+futures (venue terbesar), Bybit perp linear ACEUSDT (OI/funding/account-ratio/kline lengkap), MEXC spot, Toobit perp, Bitget perp, BingX perp. PERINGATAN IDENTITAS (sumber-audit, diuji live): di Gate.io pair "ACE_USDT" TIDAK mengacu Fusionist aktif — spot menampilkan token lain (harga ~$0,00037, volume 0) dan perp berstatus delisting dengan harga basi; radar kita TIDAK memakai Gate untuk ACE dan melarang mencampur harga dua token beda ini dalam satu analisa. Upbit tidak mendaftar KRW-ACE (uji 404).
 PERJALANAN HARGA: statistik ATH/ATL koin ini dihitung otak sendiri dari riwayat candle nyata (lihat statistik riwayat di bawah — bukan angka tempelan).`
+
+// ---------------- statistik sepanjang riwayat ----------------
+function statistikRiwayat(): { n: number; awal: string; hargaAwal: number | null; tertinggi: { harga: number; hari: string } | null; terendah: { harga: number; hari: string } | null; sekarang: number | null } {
+  try {
+    const j = JSON.parse(fs.readFileSync(RIWAYAT_FILE, 'utf8')) as { awal?: string; data?: { t: number; o: number; h: number; l: number; c: number }[] };
+    const d = j.data ?? [];
+    if (!d.length) return { n: 0, awal: '—', hargaAwal: null, tertinggi: null, terendah: null, sekarang: null };
+    let hi = d[0], lo = d[0];
+    for (const c of d) { if (c.h > hi.h) hi = c; if (c.l < lo.l) lo = c; }
+    const hari = (t: number) => new Date(t).toISOString().slice(0, 10);
+    return {
+      n: d.length,
+      awal: j.awal ? j.awal.slice(0, 10) : hari(d[0].t),
+      hargaAwal: d[0].o,
+      tertinggi: { harga: hi.h, hari: hari(hi.t) },
+      terendah: { harga: lo.l, hari: hari(lo.t) },
+      sekarang: d[d.length - 1].c,
+    };
+  } catch {
+    return { n: 0, awal: '—', hargaAwal: null, tertinggi: null, terendah: null, sekarang: null };
+  }
+}
+
+// ---------------- ORGAN 3: konteks hidup dari payload ----------------
+function ringkasKonteks(p: AnyRec): string {
+  const L: string[] = [];
+  const meta = rec(p.meta), pil = rec(p.pilihan), vonisModal = rec(p.vonis);
+  const mc = rec(p.mc), buku = rec(p.bukuCuan), ujianElsa = rec(p.ujianElsa);
+  const paus = rec(p.paus), sumber = rec(p.sumber), dompet = rec(p.dompet);
+  const pantau = rec(p.pantau), selaras = rec(p.selaras), aktif = rec(p.aktifStatus);
+  const peta = rec(p.petaWaktu), modal = rec(p.modal), doktrin = rec(p.doktrin);
+  const stat = statistikRiwayat();
+
+  // harga + rezim
+  const harga = num(meta?.harga), c24 = num(meta?.perubahan24j);
+  const rezim = str(meta?.rezimKet) ?? (rec(meta?.rezim) ? str(rec(meta?.rezim)?.rezim) : null);
+  L.push(`HARGA: ${fmtHarga(harga)} (24j ${fmtPct(c24)}) | rezim: ${rezim ?? '—'} | candle harian ke-${stat.n} sejak TGE 2026-01-20 | waktu: ${jamJakarta()}`);
+
+  // RADAR ANTI-KECOLONGAN (ignisi) — mata per-menit yang menutup kecolongan 03:00
+  const ignisi = rec(p.ignisi);
+  if (ignisi) {
+    const hidup = (arr(ignisi.lapisan) ?? []).filter((x) => rec(x)?.aktif).map((x) => `${str(rec(x)?.nama)} (${str(rec(x)?.angka) ?? '—'})`);
+    L.push(`RADAR IGNISI (anti-kecolongan): negara ${str(ignisi.negara) ?? '—'} arah ${str(ignisi.arah) ?? '—'} · keyakinan ${num(ignisi.keyakinan) ?? 0}% · ${num(ignisi.nLapisanAktif) ?? 0}/8 lapisan hidup${hidup.length ? ` — ${hidup.join(' · ')}` : ''} · larangan SHORT ${ignisi.laranganShort ? 'AKTIF' : 'tidak'} / larangan LONG ${ignisi.laranganLong ? 'AKTIF' : 'tidak'} · ${str(p.rekonsiliasiPaus) ?? ''}`);
+    const transisi = (arr(ignisi.transisi) ?? []).slice(0, 3).map((t) => `${str(rec(t)?.dari)}→${str(rec(t)?.ke)} ${str(rec(t)?.at)?.slice(11, 19) ?? ''}`);
+    if (transisi.length) L.push(`JEJAK RADAR (terbaru dulu): ${transisi.join(' · ')} — latensi deteksi ${num(ignisi.latensiDeteksiMenit) ?? '—'} menit dari tanda pertama ke MENYALA`);
+  }
+
+  // OTAK KASUS — "ini gambar kasus!!": berkas ledakan nyata + pelajaran
+  const kasusArr = (arr(p.kasus) ?? []).slice(0, 2);
+  if (kasusArr.length) {
+    for (const kRaw of kasusArr) {
+      const k = rec(kRaw);
+      if (!k) continue;
+      const pelajaran = (arr(k.pelajaran) ?? []).map((x) => str(rec(x)?.id)).filter(Boolean).join(', ');
+      const lukaCetak = str(rec(k.luka)?.cetak) ?? '';
+      L.push(`KASUS ${str(k.id) ?? '—'} (${str(k.status) ?? '—'}): ${str(k.judul) ?? '—'} — ${lukaCetak}`);
+      L.push(`PELAJARAN KASUS DITANAM: ${pelajaran || '—'} — guru WAJIB mengaitkan vonis hari ini dengan kasus ini (jangan biarkan luka berulang)`);
+      const soal = (arr(k.soal) ?? [])[0];
+      if (soal) L.push(`SOAL KASUS #1: ${str(rec(soal)?.soal) ?? '—'} — jawaban sistem: ${str(rec(soal)?.jawaban) ?? '—'}`);
+    }
+  } else {
+    L.push('KASUS: belum ada berkas kasus — otak kasus menyapu ledakan tiap 10 menit');
+  }
+
+  // vonis otak + garis
+  if (pil) {
+    const g = rec(pil.garis);
+    const arah = str(pil.labelArah) ?? str(pil.arah);
+    let baris = `VONIS OTAK: ${arah ?? '—'} · keyakinan ${num(pil.keyakinan) ?? '—'}% · guard: ${str(pil.guard) ?? '—'}`;
+    if (g) baris += ` | garis vonis: entry ${fmtHarga(num(g.entry))} / TP ${fmtHarga(num(g.target))} (${fmtPct(num(g.targetPct))}) / SL ${fmtHarga(num(g.stop))} (${fmtPct(num(g.stopPct))})`;
     if (num(pil.zamanRencana) !== null) baris += ` | slot rencana #${num(pil.zamanRencana)} hari ini`;
     L.push(baris);
     const raw = rec(pil.raw), kx = rec(pil.kortex), war = rec(pil.warisan);

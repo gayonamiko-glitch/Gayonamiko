@@ -1,30 +1,30 @@
 {
- "at": "2026-12-04T18:52:16Z",
- "detakKe": 1260,
+ "at": "2026-12-01T12:48:01Z",
+ "detakKe": 624,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 836,
-   "teruji": 790,
-   "rata_maju5m": 0.0134,
-   "putusan": "LEMAH"
+   "kejadian": 911,
+   "teruji": 888,
+   "rata_maju5m": 0.0445,
+   "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 464,
-   "teruji": 447,
-   "rata_maju5m": -0.0941,
+   "kejadian": 481,
+   "teruji": 463,
+   "rata_maju5m": -0.1681,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 199,
-   "teruji": 190,
-   "rata_maju5m": -0.031,
-   "putusan": "VALID"
+   "kejadian": 261,
+   "teruji": 254,
+   "rata_maju5m": 0.0112,
+   "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 252,
-   "teruji": 241,
-   "rata_maju5m": -0.0691,
+   "kejadian": 226,
+   "teruji": 216,
+   "rata_maju5m": -0.0048,
    "putusan": "LEMAH"
   },
   "funding_panas": {
@@ -34,31 +34,31 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1416,
-   "kejadian": 4,
-   "rasio": 0.003
+   "banding": 1376,
+   "kejadian": 43,
+   "rasio": 0.031
   },
   "jam_terbaik": [
    {
     "jam": "15",
     "n": 57,
-    "rata_maju5m": 0.1536
+    "rata_maju5m": 0.4011
    }
   ],
   "jam_terburuk": [
    {
-    "jam": "00",
-    "n": 59,
-    "rata_maju5m": -0.2595
+    "jam": "10",
+    "n": 46,
+    "rata_maju5m": -0.7925
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum turun teruji 447x: rata maju-5m -0.094% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 190x: rata maju-5m -0.031% — pertahankan sebagai sinyal turun"
+  "momentum naik teruji 888x: rata maju-5m +0.044% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 463x: rata maju-5m -0.168% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
-  "flip_momentum_naik",
+  "tape_berat_jual",
   "tape_berat_beli"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"

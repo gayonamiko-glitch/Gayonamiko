@@ -8,7 +8,7 @@
 //   4) Posisi whale itu JEBAKAN atau PUMP beneran?
 // Pola perhitungan (formula) ditulis terbuka di setiap blok.
 //
-// SUMBER DATA — port ACE→ACE (semua pengganti diuji hidup langsung; Gate
+// SUMBER DATA — port ELSA→ACE (semua pengganti diuji hidup langsung; Gate
 // tidak mendaftar ACE, Bybit spot tidak mendaftar ACE):
 //  - Bybit v5 publik: perp linear ACEUSDT (OI + riwayat RESMI open-interest,
 //    funding, account-ratio, trade, kline).
@@ -18,7 +18,7 @@
 //    spot (harga & turnover) + kline spot/perp dengan split taker.
 //  - MEXC spot (ticker/trades/depth) + Toobit perp + Bitget/BingX perp.
 // KETERBATASAN JUJUR: jumlah ORANG absolut tidak dipublikasi publik utk ACE
-// (dulu angka resmi Gate utk ACE) → organ jumlah-orang memakai RASIO akun
+// (dulu angka resmi Gate utk ELSA) → organ jumlah-orang memakai RASIO akun
 // Binance × skala tetap 1000 (share NAKTA, skala dokumentasi) dan riwayat
 // likuidasi agregat kosong (angka resmi tidak ada publiknya) — diakui
 // terbuka, bukan dikarang. Peta likuidasi per-level tetap ESTIMASI
@@ -1272,7 +1272,7 @@ function hitungSensus(args: {
     catatan: 'perp ACEUSDT — kline & ticker resmi (kline Toobit memuat split taker-buy); OI/rasio akun tidak tersedia',
   }));
   // spot venues
-  venues.push(row({ venue: 'Upbit (Korea)', jenis: 'spot', vol24jUsd: args.upbit.vol24jKrw !== null ? args.upbit.vol24jKrw / args.upbit.krw : null, harga: args.upbit.hargaKrw !== null ? args.upbit.hargaKrw / args.upbit.krw : null, catatan: `spot KRW-ACE — untuk ACE tidak terdaftar di Upbit (uji API: 404) → baris ini jujur kosong; dulu KRW-ACE venue spot terbesar ACE` }));
+  venues.push(row({ venue: 'Upbit (Korea)', jenis: 'spot', vol24jUsd: args.upbit.vol24jKrw !== null ? args.upbit.vol24jKrw / args.upbit.krw : null, harga: args.upbit.hargaKrw !== null ? args.upbit.hargaKrw / args.upbit.krw : null, catatan: `spot KRW-ACE — untuk ACE tidak terdaftar di Upbit (uji API: 404) → baris ini jujur kosong; dulu KRW-ELSA venue spot terbesar ELSA` }));
   venues.push(row({ venue: 'Bybit', jenis: 'spot', vol24jUsd: args.bybitSpotVol, catatan: 'spot ACEUSDT di Bybit — TIDAK terdaftar (uji API: retCode 10001) → diakui jujur; tape spot ACE diambil dari Binance' }));
   venues.push(row({ venue: 'Binance', jenis: 'spot', vol24jUsd: args.gateSpot.vol24j, harga: args.gateSpot.harga, catatan: 'spot ACEUSDT Binance — venue spot TERBESAR ACE; candle 1 jam dipakai untuk deteksi akumulasi senyap' }));
   venues.push(row({ venue: 'MEXC', jenis: 'spot', vol24jUsd: args.mexc.vol24j, harga: args.mexc.harga, catatan: 'spot ACEUSDT — likuiditas terbaca; kontrak perp MEXC diblokir region server ini (403)' }));
@@ -1309,7 +1309,7 @@ function hitungSensus(args: {
     }
     estUniverse = Math.round(venues.reduce((s, v) => s + (v.jenis === 'perp' ? (v.estAkun ?? 0) : 0), 0));
   }
-  const metode = 'ESTIMASI: untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ACE) — organ jumlah-orang memakai RASIO akun Binance × skala tetap 1000; venue tanpa OI memakai proxy volume 24j × 0,9 (cap 12×). Akun lintas venue bisa tumpang tindih (satu orang dua bursa) — angka ini SKALA posisi terpasang, bukan jumlah manusia unik.';
+  const metode = 'ESTIMASI: untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ELSA) — organ jumlah-orang memakai RASIO akun Binance × skala tetap 1000; venue tanpa OI memakai proxy volume 24j × 0,9 (cap 12×). Akun lintas venue bisa tumpang tindih (satu orang dua bursa) — angka ini SKALA posisi terpasang, bukan jumlah manusia unik.';
   const ket = totalOiUsd !== null
     ? `ACE terbaca di ${venues.filter((v) => v.jenis === 'perp').length} venue perp + ${venues.filter((v) => v.jenis === 'spot').length} venue spot. Total OI perp ≈ ${(totalOiUsd / 1e6).toFixed(2)} jt USD (termasuk estimasi OI venue yang tidak mempublikasi). Jumlah akun absolut tidak dipublikasi publik utk ACE — organ jumlah-orang = rasio akun Binance × skala 1000; skala universe lintas venue ≈ ${estUniverse?.toLocaleString('id-ID')} akun-posisi (estimasi).`
     : 'OI venue belum cukup terbaca untuk estimasi universe — memori otak akan menajamkan tiap poll.';
@@ -1565,7 +1565,7 @@ function catatAcara(acara: AcaraModal[]) {
 export async function getModalPayload(): Promise<ModalData> {
   if (memModal && Date.now() - memModal.at < TTL_MS) return memModal.data;
   const catatan: string[] = [
-    'Jumlah orang long/short = RASIO akun NAKTA Binance × skala tetap 1000 — untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ACE; Gate tidak mendaftar ACE); Bybit & Binance memberi RASIO akun (ditampilkan sebagai kerumunan).',
+    'Jumlah orang long/short = RASIO akun NAKTA Binance × skala tetap 1000 — untuk ACE tidak ada venue yang mempublikasi jumlah akun absolut (dulu Gate utk ELSA; Gate tidak mendaftar ACE); Bybit & Binance memberi RASIO akun (ditampilkan sebagai kerumunan).',
     'Riwayat OI memakai endpoint RESMI Bybit open-interest (interval 1 jam) + memori granular 5 menit yang dicatat otak sendiri tiap poll.',
     'Peta likuidasi per-level = ESTIMASI (turnover × tier leverage); tier korban memakai MMR parametrik konservatif 2,5% (angka resmi per-venue tidak dipublikasi publik utk ACE) + leverage cap 25x resmi Bybit; RIWAYAT likuidasi agregat tidak tersedia publik utk ACE — diakui kosong, bukan dikarang.',
     'Whale = print di atas ambang relatif (≈3× p98 turnover tape, minimum 800 USD perp / 400 USD spot) — tape perp Bybit + spot Binance diakumulasikan otak dalam jendela 30 menit (print besar jarang, jadi dipelajari dari memori).',
@@ -1825,7 +1825,7 @@ export async function getModalPayload(): Promise<ModalData> {
       dTopLong: dTopLong === null ? null : Math.round(dTopLong * 100) / 100,
       dTopShort: dTopShort === null ? null : Math.round(dTopShort * 100) / 100,
       klasifikasi: wTop.klasifikasi, cara: wTop.cara,
-      sumber: 'Binance top-20% trader position ratio × OI resmi Bybit (setara ukuran posisi whale; dulu Gate top_long/short_size utk ACE)',
+      sumber: 'Binance top-20% trader position ratio × OI resmi Bybit (setara ukuran posisi whale; dulu Gate top_long/short_size utk ELSA)',
     },
     liqReal, tape, korban,
     funding: {

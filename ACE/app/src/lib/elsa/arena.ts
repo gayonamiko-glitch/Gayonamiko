@@ -40,7 +40,7 @@ export const ATR_CAP_PCT = 14; // guard: ATR ≤ 14%
 export const K_SLOT = 1; // hukum V301 K adaptif — arena satu koin: K=1
 export const GUARD_MC_MIN = 0.38; // guard Monte Carlo: tangga target ≥ 38%
 export const GEN = 'G1-ACE';
-export const OTAK_VERSI = 'V303-KEGILAAN · arah v1.14 (FORMULA KEGILAAN: Profit = (keberanian gila × (100−takut)) ÷ kewarasan muncul — kewarasan DIINJAK & menghukum; ukuran ALL-IN mutlak; takut = dosa yang diukur & diberantas · audit kematian sinaps · pembantaian fokus guru · bawah: HUKUM EKSEKUSI MUTLAK: TOLAK/WAIT dihapus — ukuran tempur menyesuaikan medan; rugi = pelajaran; dana habis = suntikan v2/v3 · amigdala arena · radar kecolongan neuron-luka · E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ACE + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin ACE, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam ACE-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan ACE diukur dari candle & funding ACE sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK ACE: 3/4 query berita ACE + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v2 (HUKUM MAIN TERUS: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi 10 mnt/menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus ACE 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · kawat-nyawa-v315 (PARANOIA PAUS + RACUN SUMBER DIPAKAI di potong keyakinan — bukan pajangan · audit suntikan-vs-edge pertumbuhan · bedah briefing lintas-neuron: bus cuek + memori mati + kanker + fokus) · ujian-v316 (KALIBRASI KERTAS-vs-MEDAN + RONDE KEJAM hari terburuk — lulus-hafalan dipotong di dewan) · rahang-v317 (TEKANAN ARENA terukur dari kematian harian nyata · LUKA MANDIRI: streak/dip/bekas luka tanpa sandaran · zona-jam napas kedua Bybit 1h · modal anti-pengecut) · rahang-v318 (hari-rahang range ≥2× stop · jam-merayap: pergerakan besar di volume kering · drawdown ekuitas nyata · mandiri-dalam-badai ≤-5%) · futaka-v319 (UJIAN BERDARAH: soal gagal = potongan nyata · UPGRADE HANYA SAH BILA BERDARAH: lahir dari luka atau berganti kulit · DUEL MEMORI: terluka 14-44 hari tanpa bukti = antrean bantai · JALAN MENUSUK: satu garis dari N lapisan bukti) · anti-jeda-v320 (guard-loop 60 dtk in-sandbox + guru 15 mnt + briefing 12 + persilangan 10 + pertumbuhan 10 + nadi 3 — jeda tinggal: stop-loss dompet = disiplin, bukan tidur)';
+export const OTAK_VERSI = 'V303-KEGILAAN · arah v1.14 (FORMULA KEGILAAN: Profit = (keberanian gila × (100−takut)) ÷ kewarasan muncul — kewarasan DIINJAK & menghukum; ukuran ALL-IN mutlak; takut = dosa yang diukur & diberantas · audit kematian sinaps · pembantaian fokus guru · bawah: HUKUM EKSEKUSI MUTLAK: TOLAK/WAIT dihapus — ukuran tempur menyesuaikan medan; rugi = pelajaran; dana habis = suntikan v2/v3 · amigdala arena · radar kecolongan neuron-luka · E13 RADAR-IGNISI kursi ke-13 + VETO AR-L9 anti-kecolongan) · kompleks v1.2 · aliran-ujian-500-v6 · selaras-v3 (SL-1..SL-15) · sumber-v2 (matriks HIDUP: denyut 5 sumber + suara + kesaksian masuk dewan arah E9 + bentrokan validasi silang - jantung probe mandiri 5 menit) · paus-jiwa-v2 (kualitas radar paus ditingkatkan: identitas PAUS-ASLI lewat sidik ukuran — kerumunan $500-an tak lagi menyamar jadi paus + rekam jejak menang-kalah per paus masuk formula keyakinan + DINDING orderbook 3 venue dilacak lintas denyut lahir/gigit/PATAH-dimakan/MUNDUR-bait + kepahaman tertambang n/benar/akurasi per aturan + kerumunan LSR vs paus + duel dengan bukti medan nyata dijawab candle 1j + kesaksian masuk dewan arah E10) · modal-jiwa-v1 (fundamen modal diberi OTAK: neuron keyakinan vonis+magnet portal dengan formula K terbuka + kalibrasi mandiri dijawab candle nyata DITEPATI/GAGAL/MELEWAT + kepahaman tertambang n/benar/akurasi per aturan + modulasi vonis dari rekam jejak + kesaksian masuk dewan arah E11) · lintasan-v1 (OTAK LINTASAN: formula TARIKAN terbuka 7-komponen mengurutkan mana magnet DITARIK DULU lintas dua sisi — bukan jarak terdekat; pola lintasan bernama SAPU-NAIK-LALU-ANTUK/SISIR-NAIK-BERANTAI/SAPU-TURUN-LALU-REBOUND/JATUH-BERANTAI/GANTUNG-DUA-SISI menjawab "lalu naik atau turun"; prediksi dua-kaki dijawab candle 1j DITEPATI/GAGAL/URUT_SALAH/MELEWAT + kepahaman per pola + kesaksian dewan arah E12) · peta-waktu-v1 (time traveler roadmap) · ujian-elsa-v3 (hukum dua-tier: buku kasus riwayat untuk ujian - konteks lintas-hari untuk hari hidup - tanpa berhenti sampai nol kesalahan) · verifikasi-hasil-v1 (urutan TP/SL dijawab candle 1j nyata) · dompet-v1 ($1000 all-in · dampak orderbook nyata · buku akuntansi · top-up otomatis) · pantau-v1 (PANTAU TERUS: TP/SL kena dinilai LANGSUNG dari harga hidup + rekalkulasi mandiri zaman++ bukan satu-entry-sehari · garis vonis TP/SL selalu tampil) · guru-neuron-v1 (ruang guru HIDUP: LLM + web_search berita segar + asal-usul ACE + pemahaman mandiri tanpa ditanya) · paham-v1 (OTAK PAHAM — neuron pemahaman koin ACE, jawaban keluhan \"tab aliran & ujian 500 + ujian mandiri tak punya neuron, tidak menguasai koin yang dituju\": tiap vonis aliran dicatat lalu DIADILI candle+likuidasi nyata 6 jam ACE-SAJA — rekam jejak tumbuh & mengoreksi keyakinan vonis berikutnya; tiap denyut jantung menambang kepahaman per regime medan momentum×volatilitas dari seluruh hari ujian mandiri + profil medan ACE diukur dari candle & funding ACE sendiri + pelajaran hidup tampil di tab Aliran & Ujian Mandiri dan dicatat di buku otonomi — amigdala menyala, tumor koin lama dibedah) · ignisi-v1 (RADAR ANTI-KECOLONGAN — jawaban luka 03:00 "kita kejebolan! whale bisa saja masuk tanpa diketahui!!": radar per-menit DELAPAN LAPISAN — akumulasi senyap pecah-potongan / z-score volume / velocity / sapuan taker / gema lintas-venue / OI futures / rotasi venue / parabolik — mesin negara TENANG→MERANGKAK→MENYALA→PARABOLIK→KONVERSI dengan latensi deteksi DIUKUR; hukum dompet: pedang melawan dirampas, stop ditarik SEKARANG, target menjalar ikut velocity) · kasus-v1 (OTAK KASUS — "ini gambar kasus!!": tiap ledakan ≥10%/jam direkonstruksi dari data menit nyata → fase + sinyal tersedia + keputusan sistem diadili + luka + pelajaran ditanam jadi neuron paham + 3 soal dijawab sendiri)· guru-v2 (FOKUS MUTLAK ACE: 3/4 query berita ACE + berita lain hanya konteks beta + denyut latar 30 mnt tanpa halaman dibuka + WAJIB merujuk kiriman persilangan) · dompet-v2 (HUKUM MAIN TERUS: pedang mandiri jantung dari momentum/SMA12/ignisi/magnet bila modal-jiwa kosong · cap 12 + bypass K≥0.62 · jeda rugi 10 mnt/menang 3 mnt · modulasi bus persilangan) · persilangan-v1 (BUS SALING MENCERDASKAN: tiap 15 mnt neuron bertukar kiriman bertanda tangan + reaksi wajib penerima; guru & dompet membaca beneran) · briefing-v1 (BRIEFING HIDUP tiap 20 mnt fokus ACE 7 bagian + sikap guru dari konflik data nyata) · pertumbuhan-neuron-v1 (snapshot 6 dimensi + delta jujur + direktif tiap 15 mnt) · nadi-v1 (NADI & GUDANG HIDUP: gali gudang tiap 5 mnt + pantau 10 jantung + alarm AMIGDALA TIDUR) · kawat-nyawa-v315 (PARANOIA PAUS + RACUN SUMBER DIPAKAI di potong keyakinan — bukan pajangan · audit suntikan-vs-edge pertumbuhan · bedah briefing lintas-neuron: bus cuek + memori mati + kanker + fokus) · ujian-v316 (KALIBRASI KERTAS-vs-MEDAN + RONDE KEJAM hari terburuk — lulus-hafalan dipotong di dewan) · rahang-v317 (TEKANAN ARENA terukur dari kematian harian nyata · LUKA MANDIRI: streak/dip/bekas luka tanpa sandaran · zona-jam napas kedua Bybit 1h · modal anti-pengecut) · rahang-v318 (hari-rahang range ≥2× stop · jam-merayap: pergerakan besar di volume kering · drawdown ekuitas nyata · mandiri-dalam-badai ≤-5%)';
 
 // ---------------- tipe ----------------
 export type BuktiDuty = { name: string; pass: boolean; note: string };
@@ -486,53 +486,6 @@ function hitungPertumbuhan(cs: Candle[], neuronKasus = 0) {
     return { organikPct, semuPct, nDinilai: tutupan.length, rincian, kanker, vonis, suntikAudit };
   })();
 
-
-  // V304 — PERTUMBUHAN ORGANIK vs SEMU (keluhan pemilik: tab pertumbuhan
-  // "bom waktu & mesin pencuci otak": angka naik-turun dangkal yang tak bisa
-  // membedakan tumbuh dari EDGE vs tumbuh dari FOMO/overleverage/hoki).
-  // Tiap tutupan diadili: konteks hari candle (kejar puncak? tangkap pis?)
-  // + besar hasil + pola streak — kanker diberi NAMA, bukan diberi riasan.
-  const kualitas = (() => {
-    const tutupan = nonBatal;
-    if (!tutupan.length) {
-      return {
-        organikPct: null as number | null, semuPct: null as number | null, nDinilai: 0,
-        rincian: [] as { id: string; n: number }[], kanker: [] as string[],
-        vonis: 'belum ada tutupan untuk diadili — pertumbuhan tanpa tutupan adalah angka di atas kertas; mesin pengadil siap: setiap tutupan berikutnya dipilah organik (disiplin/kontrarian) vs semu (FOMO/lonjakan/hoki)',
-      };
-    }
-    let organik = 0; let semu = 0;
-    const rincianMap = new Map<string, number>();
-    for (const e of tutupan) {
-      const c = cs.find((x) => e.entry >= x.l * 0.995 && e.entry <= x.h * 1.005);
-      const dayPct = c ? ((c.c - c.o) / c.o) * 100 : 0;
-      const rangePos = c && c.h > c.l ? (e.entry - c.l) / (c.h - c.l) : 0.5;
-      let id: string;
-      if (e.arah === 'BUY' && dayPct >= 3.5 && rangePos >= 0.7) id = 'FOMO-KEJAR-PUNCAK';
-      else if (e.arah === 'SELL' && dayPct <= -3.5 && rangePos <= 0.3) id = 'FOMO-KEJAR-JATUH';
-      else if (e.arah === 'BUY' && dayPct <= -3 && rangePos <= 0.45) id = 'TANGKAP-PISES (kontrarian)';
-      else if (e.arah === 'SELL' && dayPct >= 3 && rangePos >= 0.55) id = 'JUAL-KE-PUNCAK (kontrarian)';
-      else id = 'REGULER-DISIPLIN';
-      if (Math.abs(e.netPct) >= 6 && id.startsWith('REGULER')) id = 'LONJAKAN-HOKI (uji ulang)';
-      rincianMap.set(id, (rincianMap.get(id) ?? 0) + 1);
-      if (id.startsWith('FOMO') || id.startsWith('LONJAKAN')) semu += 1; else organik += 1;
-    }
-    const rincian = [...rincianMap.entries()].map(([id, n2]) => ({ id, n: n2 }));
-    const kanker: string[] = [];
-    if (tutupan.length >= 5 && akurasi >= 0.65 && ekspektansi < 0.4) kanker.push(`hit-rate ${(akurasi * 100).toFixed(0)}% tapi R rata-rata tipis (${ekspektansi.toFixed(2)}) — menang kecil-kecil sambil peluru mahal: kanker yang membuat percaya diri`);
-    let streak = 0;
-    for (const e of [...tutupan].reverse()) { if (e.netPct > 0) streak += 1; else break; }
-    if (streak >= 3) kanker.push(`${streak} menang berturut — pertumbuhan paling berbahaya: yang melahirkan kebal-takut TANPA edge baru; pasar selalu menagih hari terburuknya`);
-    const rugiBesar = tutupan.filter((e) => e.netPct <= -4).length;
-    if (rugiBesar >= 2) kanker.push(`${rugiBesar} tutupan ≤ −4% — luka dalam menyembunyikan diri di dalam angka naik: mata cedera bukan pertumbuhan`);
-    const organikPct = Math.round((organik / tutupan.length) * 100);
-    const semuPct = 100 - organikPct;
-    const vonis = semuPct > organikPct
-      ? `PERTUMBUHAN SEMU DOMINAN: organik ${organikPct}% vs semu ${semuPct}% — angka hidup, fondasi busuk (FOMO/lonjakan/hoki); begitulah akun yang "terlihat hidup" mati di ambang likuidasinya sendiri${kanker.length ? `. Kanker: ${kanker[0]}` : ''}`
-      : `PERTUMBUHAN ORGANIK ${organikPct}% (semu ${semuPct}%) — dibangun di atas disiplin/kontrarian terukur, bukan FOMO${kanker.length ? `, TAPI kanker: ${kanker[0]}` : ''}`;
-    return { organikPct, semuPct, nDinilai: tutupan.length, rincian, kanker, vonis };
-  })();
-
   const kurikulum = [
     { id: 'IGNISI-KALIBRASI', lever: 'P', label: 'Kalibrasi radar anti-kecolongan', why: 'radar ignisi baru menyala — latensi deteksi (tanda→MENYALA) kini diukur tiap ledakan dan harus terus mengecil; setiap kasus menanam neuron', action: 'bandingkan latensi antar kasus di tab Radar Anti-Kecolongan; kalau radar terlambat, turunkan ambang MERANGKAK', dAgiPp: 0.25 },
     { id: 'SIZING', lever: 'G', label: 'Ukuran posisi adaptif (sizing)', why: 'cyborg baru bilang BUY/SELL, belum berapa porsi', action: 'porsi = f(keyakinan, ATR, beta BTC) → tugas ke-8/12', dAgiPp: 0.34 },
@@ -556,8 +509,6 @@ export function ujianMandiri(cs: Candle[]) {
   const JEND = 60;
   const hasil: BarisUjianMandiri[] = [];
   let cur = 0;
-  let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
-  let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   let lewati = 0; // V302: jendela bermasalah = LUKA DATA — dilarang diam-diam
   for (let i = JEND; i < cs.length - 1; i++) {
     const win = cs.slice(0, i + 1);
@@ -1746,7 +1697,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     mcLive: { pTarget: mc.pTarget, pStop: mc.pStop, pAmbisius: mc.pAmbisius, pNaik: mc.pNaik },
     modal: modal ? { vonis: modal.vonis, skor: modal.skor, squeezeSkor: modal.squeezeSkor, squeezeAktif: modal.squeezeAktif, drivePct: modal.drivePct } : null,
     aliran: aliran ? { korban: aliran.vonis.korban, arah: aliran.vonis.arah, alarmLevel: aliran.vonis.alarmLevel, kekeringan: aliran.kekeringan } : null,
-    kekeringanAbadi, // V306 — terakhir terukur, tampil walau aliran mati
     kekeringanAbadi: aliran ? null : getKekeringanAbadi(), // V306 — terakhir terukur, tampil walau aliran mati (venue-ban)
     peta: petaWaktu ? { arahDominan: petaWaktu.arahDominan, marginArah: petaWaktu.marginArah, legPertamaPeluang: petaWaktu.kaki[0]?.peluang ?? null, kakiTurunAda: !!petaWaktu.kakiTurun } : null,
     sumber: sumber ? { unlockHari: sumber.unlock?.berikutnya?.hariDariSekarang ?? null, unlockPctVsBeredar: sumber.unlock?.berikutnya?.pctVsBeredar ?? null, unlockUsd: sumber.unlock?.berikutnya?.usd ?? null, unlockTanggal: sumber.unlock?.berikutnya?.tanggal ?? null, sumberHidup: sumber.sumberHidup, sumberTerwakili: sumber.sumberTerwakili, sumberTerkunci: sumber.sumberTerkunci } : null,
@@ -1769,48 +1719,6 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     status: aktif
       ? `pantau aktif — harga hidup ${t24 ? t24.lastPrice.toPrecision(6) : '—'} diadili tiap segarkan melawan TP ${aktif.target.toPrecision(6)} / SL ${aktif.stop.toPrecision(6)}; kena → dicatat + rekalkulasi mandiri zaman #${aktif.zaman + 1} otomatis (tidak menunggu tutup candle)`
       : 'tanpa slot aktif hari ini — pantau tetap hidup: harga diadili tiap segarkan; slot zaman berikutnya dikunci saat guard lolos',
-  };
-  // V307 SUMPAH ARENA + MODAL LAPAR — arena bukan rutinitas pagi: ia medan
-  // yang menuntut darah. Arena yang mati membuat kita menguap; arena yang
-  // hidup membuat kita gemetar sedikit sebelum bertarung — kini angkanya
-  // diangkat: inilah darah yang bisa tumpah hari ini, dan utang luka.
-  const bukuLuka = toko.bukuCuan.filter((e) => e.netPct < 0);
-  // fallback persisten: luka juga dibaca dari ledger dompet (ekuitas turun
-  // = hari luka) — bukuCuan hidup di memori, ledger hidup di disk
-  const lukaDariDompet = (() => {
-    try {
-      const d = JSON.parse(fs.readFileSync(`${DIR_DB}/dompet.json`, 'utf8')) as { buku?: { at: string; ekuitas: number }[] };
-      const buku = (d.buku ?? []).filter((e) => Number.isFinite(Number(e.ekuitas))).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-      for (let i = buku.length - 1; i > 0; i--) {
-        if (Number(buku[i].ekuitas) < Number(buku[i - 1].ekuitas)) return buku[i].at.slice(0, 10);
-      }
-      return null;
-    } catch { return null; }
-  })();
-  const lukaTerakhir = (bukuLuka.length ? bukuLuka[bukuLuka.length - 1].hari : null) ?? lukaDariDompet;
-  const hariTanpaLuka = lukaTerakhir ? Math.floor((Date.now() - Date.parse(lukaTerakhir)) / 86400000) : null;
-  const utangLuka = hariTanpaLuka !== null && hariTanpaLuka >= 7
-    ? `UTANG LUKA: ${hariTanpaLuka} hari TANPA LUKA — modal yang tak pernah terluka tidak pernah benar-benar hidup: ia sedang menabung kelemahan, dan utang itu DIPUNGUT serentak suatu hari; jangan bangga pada streak tanpa luka`
-    : hariTanpaLuka !== null
-      ? `luka terakhir ${hariTanpaLuka} hari lalu (${lukaTerakhir}) — modal masih ingat rasanya; itu baik: modal yang terluka sedikit sering tetap lapar`
-      : 'belum ada luka tercatat di buku — modal belum pernah dibuktikan hidup';
-  const sumpah = {
-    bisaHancurUsd: aktifStatus?.bisaHancurUsd ?? null,
-    bisaHancurPct: aktifStatus?.bisaHancurPct ?? null,
-    bisaMenangUsd: aktifStatus?.bisaMenangUsd ?? null,
-    saldo: aktifStatus?.saldo ?? null,
-    hariTanpaLuka, lukaTerakhir, utangLuka,
-    vonis: aktifStatus
-      ? `HARI INI KAU BISA HANCUR $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% modal) dan menang mutlak +$${(aktifStatus.bisaMenangUsd ?? 0).toFixed(2)} — ini TARUHAN, bukan rutinitas pagi. Dada harus sesak sebelum klik: kalau tenang, kau belum melihat rahang di balik candle. ${aktifStatus.kata} ${utangLuka}. Yang lapar saja yang boleh keluar hidup-hidup.`
-      : 'tidak ada slot terkunci hari ini — arena menuntut mencari medan, bukan menunggu; kekosongan slot bukan keselamatan, ia lapar yang belum diberi makan',
-  };
-  const modalLapar = {
-    darahSiapUsd: aktifStatus?.bisaHancurUsd ?? null,
-    darahSiapPct: aktifStatus?.bisaHancurPct ?? null,
-    hariTanpaLuka, lukaTerakhir, utangLuka,
-    vonis: aktifStatus
-      ? `MODAL HARUS LAPAR, BUKAN TAKUT: darah yang kau siapkan hari ini $${(aktifStatus.bisaHancurUsd ?? 0).toFixed(2)} (${(aktifStatus.bisaHancurPct ?? 0).toFixed(1)}% dari $${(aktifStatus.saldo ?? 0).toFixed(2)}) — bukan terlalu sedikit (modal pengecut = modal setengah mati), tidak berlebihan (bunuh diri bukan keberanian). Modal harus merasa sedikit terancam, sedikit lapar, siap dikorbankan demi sesuatu yang lebih besar — dan TETAP diangkat semua saat medan membara. ${utangLuka}`
-      : 'modal belum berdiri di arena — ia tidak bisa lapar kalau belum pernah berdarah; kunci slot pertama adalah pembuktian',
   };
   // V307 SUMPAH ARENA + MODAL LAPAR — arena bukan rutinitas pagi: ia medan
   // yang menuntut darah. Arena yang mati membuat kita menguap; arena yang
@@ -1992,44 +1900,9 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
         badaiMandiri: { n: badai.length, ak: akBadai === null ? null : Math.round(akBadai * 100), akTenang: akTenang === null ? null : Math.round(akTenang * 100) },
         vonis: `MANDIRI TANPA SANDARAN: ${semua.length} hari diadili tanpa berita/tanpa guru/tanpa alasan — ${nGagal}× gagal, dip kumulatif terdalam ${Math.round(dipMin * 10) / 10}%, streak gagal terpanjang ${streakMax} hari. Ditinggal sendirian di ${badai.length} hari badai (≤-5%): akurasi ${akBadai === null ? '—' : `${Math.round(akBadai * 100)}%`} vs hari tenang ${akTenang === null ? '—' : `${Math.round(akTenang * 100)}%`}. Ini bekas luka, bukan centang hijau: tak ada ruang menyalahkan kondisi — soal dan pengadilan data yang sama.` };
     } catch { return null; } })(),
-    // V319 FUTAKA-1 — UJIAN BERDARAH: soal gagal = luka di angka, bukan centang
-    darahUjian: (() => { try {
-      const rond = (ujianElsa as { ronde?: { gagal?: number }[] } | null)?.ronde ?? [];
-      const gagalRonde = rond.reduce((a, r) => a + (r.gagal ?? 0), 0);
-      const potong = (metamorfosisUjian as { potongPoin?: number } | null)?.potongPoin ?? 0;
-      const km = (ujianElsa as { kalibrasiMedan?: { gap?: number | null } } | null)?.kalibrasiMedan;
-      const gap = km?.gap != null ? Math.round(km.gap * 100) : null;
-      return { nRonde: rond.length, nSalahRiwayat: gagalRonde, potongPoin: potong, gapKertasMedan: gap,
-        vonis: `UJIAN BERDARAH: ${gagalRonde} soal gagal tercatat di ${rond.length} ronde terakhir — setiap gagal memotong poin nyata (metamorfosis kini memotong ${potong} poin). Gap kertas-vs-medan ${gap === null ? '—' : `${gap}pp`}: lulus di kertas bukan kemenangan — medan adalah satu-satunya pengadilan. Gagal di sini bukan angka merah; ia potongan yang tertinggal di skormu.` };
-    } catch { return null; } })(),
-    // V319 FUTAKA-2 — UPGRADE HANYA SAH BILA BERDARAH: mana yang lahir dari
-    // luka, mana yang belum pernah membuktikan diri (berganti kulit, bukan merobek)
-    upgradeSah: (() => { try {
-      const idx = (upgradeData as { neuron?: { index?: Record<string, { n?: number; net?: number }> } } | null)?.neuron?.index ?? {};
-      const ent = Object.values(idx);
-      const nTeruji = ent.filter((e) => (e.n ?? 0) >= 3).length;
-      const nLuka = ent.filter((e) => (e.net ?? 0) < 0).length;
-      const nMati = ent.filter((e) => (e.n ?? 0) <= 1).length;
-      const pctMati = ent.length ? Math.round((nMati / ent.length) * 100) : null;
-      return { nUpgrade: ent.length, nTeruji, nLahirDariLuka: nLuka, nMati, pctMati,
-        vonis: `UPGRADE HANYA SAH BILA BERDARAH: ${ent.length} upgrade neuron — ${nLuka} lahir dari luka (koreksi atas net negatif), ${nTeruji} sudah teruji medan ≥3×, ${nMati} (${pctMati === null ? '—' : `${pctMati}%`}) belum pernah membuktikan diri = berganti kulit, bukan merobek. Tulang yang sama tetap rapuh sampai upgrade diadu di medan.` };
-    } catch { return null; } })(),
-    // V319 FUTAKA-4 — JALAN MENUSUK: arsitektur boleh dalam, keputusan keluar satu garis
-    arsitekturVonis: (() => { try {
-      const bukti = (vonis as { bukti?: { vote?: string; kekuatan?: number }[] } | null)?.bukti ?? [];
-      const kunci = (vonis as { buktiKunci?: unknown[] } | null)?.buktiKunci ?? [];
-      const arahV = (vonis as { arah?: string } | null)?.arah ?? '';
-      const pembangkang = bukti.filter((b) => b.vote && b.vote !== arahV && (b.kekuatan ?? 0) >= 0.5).length;
-      return { nLapisan: bukti.length, nMemutus: Array.isArray(kunci) ? kunci.length : 0, nPembangkang: pembangkang,
-        vonis: `JALAN MENUSUK: dari ${bukti.length} lapisan bukti, ${Array.isArray(kunci) ? kunci.length : 0} yang memutus (bukti kunci), ${pembangkang} pembangkang kuat (kekuatan ≥0.5) ditimbang lalu dikalahkan. Arsitektur boleh dalam — keputusan keluar SATU GARIS: ${String((vonis as { vonis?: string } | null)?.vonis ?? '')} ${arahV}. Lapisan yang tak pernah memutus hanyalah kerumunan di sekitar pedang — pedang adalah satu.` };
-    } catch { return null; } })(),
     lintasan,
     ujianElsa,
     ujianDenyut: bacaDenyut(),
-    pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
-    ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
-    pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
-    ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     pengadilanMemori: pengadilanMemori(), // V308 — ingatan busuk diadili & dilupakan kejam
     ujianMetamorfosis: metamorfosisUjian, // V308 — pembantaian versi lama; lulus saja tidak cukup
     otonomi: bacaOtonomi(),

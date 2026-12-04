@@ -26,7 +26,7 @@ import { catatOtonomi } from './otonomi';
 const DIR_PER = '/home/z/my-project/db/elsa/pertumbuhan';
 const FILE_NEURON = `${DIR_PER}/neuron.json`;
 const FILE_RIWAYAT = `${DIR_PER}/riwayat.json`;
-const JEDA_MS = 10 * 60_000; // V320 anti-jeda: 15→10 mnt
+const JEDA_MS = 15 * 60_000;
 const CAP_RIWAYAT = 240;
 
 type Rec = Record<string, unknown>;

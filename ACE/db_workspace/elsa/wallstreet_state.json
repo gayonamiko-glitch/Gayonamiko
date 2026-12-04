@@ -1,49 +1,115 @@
 {
- "at": "2026-12-02T07:52:43.746Z",
+ "at": "2026-12-01T12:43:08.224Z",
  "koin": "ACEUSDT",
- "harga": 0,
- "perubahan24jPct": null,
- "turnover24j": null,
- "biaya24jUsd": null,
+ "harga": 0.08486,
+ "perubahan24jPct": 0.141204,
+ "turnover24j": 10253523.967,
+ "biaya24jUsd": 11278.876363700001,
  "kacamata": {
-  "n": 0,
-  "beliUsd": 0,
-  "jualUsd": 0,
-  "agresiBeliPct": null,
-  "cetakBesar": [],
-  "jujur": "NULL — tidak ada cetakan terbaca"
+  "n": 200,
+  "beliUsd": 4074.891849999999,
+  "jualUsd": 1463.0239609999999,
+  "agresiBeliPct": 73.58168648764963,
+  "cetakBesar": [
+   {
+    "jam": "12-01 12:43",
+    "sisi": "TAKER JUAL",
+    "usd": 466.780584,
+    "harga": 0.08488
+   },
+   {
+    "jam": "12-01 12:43",
+    "sisi": "TAKER BELI",
+    "usd": 437.505288,
+    "harga": 0.08504
+   },
+   {
+    "jam": "12-01 12:43",
+    "sisi": "TAKER BELI",
+    "usd": 437.25990099999996,
+    "harga": 0.08489
+   },
+   {
+    "jam": "12-01 12:43",
+    "sisi": "TAKER BELI",
+    "usd": 387.83169000000004,
+    "harga": 0.0849
+   },
+   {
+    "jam": "12-01 12:43",
+    "sisi": "TAKER BELI",
+    "usd": 323.108023,
+    "harga": 0.08491
+   }
+  ],
+  "jujur": "200 cetakan terakhir (12-01 12:43 s/d 12-01 12:42) — jendela kecil, bukan gambaran sehari penuh"
  },
  "skema": {
   "oi": {
-   "kini": null,
-   "dPetang": null,
-   "resep": "NULL — OI history belum cukup"
+   "kini": {
+    "jam": "12-01 12:40",
+    "oi": 39218090
+   },
+   "dPetang": 0.308994116079423,
+   "resep": "OI & harga seimbang — tidak ada pergolakan besar di derivatif"
   },
   "funding": {
-   "kini": null,
-   "rata3": null,
-   "kerumunan": "NULL — funding history tak terbaca"
+   "kini": -0.00295757,
+   "rata3": -0.0042019200000000005,
+   "kerumunan": "FUNDING NEGATIF TAJAM — short ramai membayar long; bahan bakar SHORT SQUEEZE terkumpul"
   },
-  "barPump": [],
-  "garis": []
+  "barPump": [
+   {
+    "jam": "12-01 08:00",
+    "perubahanPct": 7.976310483870974,
+    "volUsd": 3239783.792531,
+    "spikeVol": 12.478415416864872
+   },
+   {
+    "jam": "12-01 09:00",
+    "perubahanPct": -5.368187653168411,
+    "volUsd": 1190764.102077,
+    "spikeVol": 4.8465420708250155
+   }
+  ],
+  "garis": [
+   {
+    "jam": "12-01 08:00",
+    "teks": "POLA: bar 1j naik 8.0% dengan volume 12.5× median — cetakan besar sekitar jam ini: TAKER JUAL $467, TAKER BELI $438, TAKER BELI $437, TAKER BELI $388, TAKER BELI $323"
+   },
+   {
+    "jam": "12-01 09:00",
+    "teks": "POLA: bar 1j turun 5.4% dengan volume 4.8× median — cetakan besar sekitar jam ini: TAKER JUAL $467, TAKER BELI $438, TAKER BELI $437, TAKER BELI $388, TAKER BELI $323"
+   }
+  ]
  },
  "mental": [
   {
-   "teks": "tidak ada narasi besar yang berdiri di data saat ini",
-   "bukti": "tanpa bar pump, tanpa funding ekstrem — diam juga adalah informasi"
+   "teks": "narasi \"momentum kuat\" punya bahan bakar nyata",
+   "bukti": "1 bar pump 1j volume >3× median"
+  },
+  {
+   "teks": "biaya membocorkan total keringan sistem — negative-sum, siapa cepat dia dapat",
+   "bukti": "estimasi biaya dua kaki 24j ≈ $11279 dari turnover $10253524"
   }
  ],
  "vonis": {
-  "label": "DATA_MENUNGGU",
-  "ket": "NULL — ticker/funding tak terbaca; tidak mengarang vonis"
+  "label": "POMPA_TERLIHAT_TELANJANG",
+  "ket": "agresi beli taker 74% + 1 bar pump terdeteksi — momentum dibeli cepat; awasi siapa menutup dulu"
  },
  "versi": "v2",
- "basisPerpIndex": null,
+ "basisPerpIndex": -6.2527618205921325,
  "tembok": {
-  "bidTerbesar": null,
-  "askTerbesar": null,
-  "imbPct": null,
-  "teks": "NULL — orderbook tak terbaca"
+  "bidTerbesar": {
+   "harga": 0.08308,
+   "qtyUsd": 5336.2200920000005
+  },
+  "askTerbesar": {
+   "harga": 0.08618,
+   "qtyUsd": 6975.159278000001
+  },
+  "imbPct": -6.530114023707037,
+  "teks": "tembok beli terbesar 0.0830800 = $5336 · tembok jual terbesar 0.0861800 = $6975 · imbalance bid-ask -6.5% (penjualan lebih gemuk di atas — atap riil)"
  },
  "lsRatio": {
   "nilai": null,
@@ -52,74 +118,108 @@
  "sumberNeuron": [
   {
    "sumber": "ticker",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   },
   {
    "sumber": "recent-trade",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   },
   {
    "sumber": "open-interest",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   },
   {
    "sumber": "funding",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   },
   {
    "sumber": "orderbook",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   },
   {
    "sumber": "kline-60m",
-   "umurDtk": 65141,
-   "status": "BASIL (belum segar)"
+   "umurDtk": 0,
+   "status": "FRESH (hidup)"
   }
  ],
  "prediksi": {
-  "peluangDiturunkan": null,
-  "peluangSweepNaik": null,
-  "skenarioMenang": "TANPA_BOBOT_CUKUP",
-  "faktor": [],
+  "peluangDiturunkan": 0,
+  "peluangSweepNaik": 1,
+  "skenarioMenang": "NAIK_SAPU_SHORT",
+  "faktor": [
+   {
+    "nama": "funding",
+    "arah": "SAPU_SHORT",
+    "bobot": 35,
+    "bukti": "funding -0.0029576 negatif — short ramai; bahan bakar squeeze terkumpul"
+   },
+   {
+    "nama": "orderbook",
+    "arah": "NETRAL",
+    "bobot": 0,
+    "bukti": "imbalance -6.5% seimbang"
+   },
+   {
+    "nama": "penyerapan",
+    "arah": "NETRAL",
+    "bobot": 0,
+    "bukti": "harga 24j 14.1% — tidak ada tekanan ekstrem"
+   },
+   {
+    "nama": "OI",
+    "arah": "NETRAL",
+    "bobot": 0,
+    "bukti": "OI Δ45mnt 0.3% tenang"
+   }
+  ],
   "jujur": "peluang = bobot faktor data NYATA saat ini (funding 35 · orderbook 25 · penyerapan 20 · OI 20), bukan janji; kalibrasi tiap siklus 2 menit"
  },
  "rencanaMain": {
-  "vwap24j": null,
-  "poc48j": null,
-  "rendah24j": null,
-  "tinggi24j": null,
-  "rentang24jPct": null,
-  "jendelaPerHari": null,
-  "targetHarianPct": null,
-  "zonaAkumulasi": null,
-  "zonaTarik": null,
-  "zonaDorong": null,
-  "entri": null,
-  "stop": null,
-  "target": null,
-  "rr": null,
-  "esok": "HARI MENDATANG: tanpa kerumunan ekstrem, main rentang di zona yang sama (akumulasi bawah — dorong atas); kalibrasi ulang tiap siklus 2 menit.",
+  "vwap24j": 0.08095299734773746,
+  "poc48j": 0.08569,
+  "rendah24j": 0.0728,
+  "tinggi24j": 0.08663,
+  "rentang24jPct": 16.297431062927167,
+  "jendelaPerHari": 1,
+  "targetHarianPct": 9.7784586377563,
+  "zonaAkumulasi": [
+   0.0729456,
+   0.08697534999999999
+  ],
+  "zonaTarik": [
+   0.0729456,
+   0.0797387023875214
+  ],
+  "zonaDorong": [
+   0.08135776233447614,
+   0.08663
+  ],
+  "entri": 0.08486,
+  "stop": 0.07170800000000001,
+  "target": 0.08399388116723808,
+  "rr": -0.06585453412119283,
+  "esok": "HARI MENDATANG: selama funding tetap negatif + OI bertahan, pola pengumpulan berlanjut — dorongan naik paling mungkin terjadi setelah agresi beli >60% muncul bersama bar volume >3× median. Bila funding membalik positif sementara harga berbawah VWAP, pola berubah menjadi distribusi — geser peran jadi penjual di kekuatan.",
   "catatanEmpiris": [
    {
     "teks": "zona akumulasi dibaca dari titik volume terbesar 48j (POC) + rendah 24j",
-    "bukti": "POC NULL · rendah24j NULL · vonis: DATA_MENUNGGU"
+    "bukti": "POC 0.085690 · rendah24j 0.072800 · vonis: POMPA_TERLIHAT_TELANJANG"
    },
    {
     "teks": "zona tarik = area di bawah VWAP 24j tempat panik ritel dilepas",
-    "bukti": "VWAP NULL · funding NULL (kerumunan: NULL — funding history tak terbaca...)"
+    "bukti": "VWAP 0.080953 · funding -0.0029576 (kerumunan: FUNDING NEGATIF TAJAM — short ramai memb...)"
    },
    {
     "teks": "zona dorong = kembali ke atas VWAP menuju tinggi 24j",
-    "bukti": "tinggi24j NULL · agresi beli taker NULL"
+    "bukti": "tinggi24j 0.086630 · agresi beli taker 74%"
    },
    {
     "teks": "jendela momentum per hari dihitung dari riwayat 48 jam, bukan dirasa",
-    "bukti": "0 bar pump / 2 hari ≈ NULL jendela/hari"
+    "bukti": "2 bar pump / 2 hari ≈ 1.0 jendela/hari"
    }
   ]
  }

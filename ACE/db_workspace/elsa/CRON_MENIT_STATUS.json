@@ -1,7 +1,0 @@
-{
-  "status": "PENDING-INJEKSI",
-  "catatan": "Tool scheduler (cron) ditolak platform 3x berturut-turut saat giliran 2026-12-02 (error: No such tool available). Sekejap tool hidup lagi, eksekusi langsung tanpa tanya.",
-  "eksekusi": "cron create: name='Denyut Mandiri ACEUSDT — pelajaran per menit', schedule={kind:'fixed_rate', expr:'60'}, payload={kind:'agentTurn', message:'Jalankan bash /home/z/my-project/dev.sh-cycle: eksekusi `python3 /home/z/my-project/scripts/pelajaran_menit.py` via Bash (baca satu baris terakhir /home/z/my-project/db/elsa/pelajaran_menit.jsonl). Kalau usulanUpgrade kosong dan tidak ada error: selesai TANPA pesan ke user. Kalau ada usulanUpgrade/error/SUMBER MATI: laporkan SATU kalimat. Fokus ACEUSDT saja.'}",
-  "juga": "jadwal 12 jam yang terlihat user di UI: cari di cron list, hapus bila memang duplikat/mayat, kerjanya dilebur ke siklus 60 dtk dev.sh",
-  "fallback_hidup": "selama inject belum bisa: jurnal pelajaran per menit SUDAH jalan via dev.sh siklus 60 dtk (db/elsa/pelajaran_menit.jsonl) + guard 60 dtk + pasar_watch 60 dtk + cron 5 mnt job 555888 (416 run terbukti)"
-}
