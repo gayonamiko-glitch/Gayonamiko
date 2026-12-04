@@ -395,12 +395,72 @@
    "at": "2026-12-01T11:36:04Z",
    "tonggak": 1000,
    "dariEkuitas": 597.85
+  },
+  {
+   "at": "2026-12-02T01:21:46Z",
+   "tonggak": 1500,
+   "dariEkuitas": 1214.88
+  },
+  {
+   "at": "2026-12-02T01:22:14Z",
+   "tonggak": 1000,
+   "dariEkuitas": 600.16
+  },
+  {
+   "at": "2026-12-02T03:03:22Z",
+   "tonggak": 1500,
+   "dariEkuitas": 1186.19
+  },
+  {
+   "at": "2026-12-02T05:41:30Z",
+   "tonggak": 1000,
+   "dariEkuitas": 581.98
+  },
+  {
+   "at": "2026-12-02T11:10:28Z",
+   "tonggak": 1170,
+   "dariEkuitas": 1095.33
+  },
+  {
+   "at": "2026-12-02T11:42:48Z",
+   "tonggak": 1000,
+   "dariEkuitas": 540.9
+  },
+  {
+   "at": "2026-12-02T13:31:32Z",
+   "tonggak": 1170,
+   "dariEkuitas": 1065.39
+  },
+  {
+   "at": "2026-12-02T13:47:11Z",
+   "tonggak": 1000,
+   "dariEkuitas": 527.74
+  },
+  {
+   "at": "2026-12-02T13:51:25Z",
+   "tonggak": 1170,
+   "dariEkuitas": 1042.97
+  },
+  {
+   "at": "2026-12-02T14:26:15Z",
+   "tonggak": 1000,
+   "dariEkuitas": 514.86
+  },
+  {
+   "at": "2026-12-02T14:36:00Z",
+   "tonggak": 1170,
+   "dariEkuitas": 1010.96
+  },
+  {
+   "at": "2026-12-02T21:38:37Z",
+   "tonggak": 1000,
+   "dariEkuitas": 500.22
   }
  ],
  "puncak": 2486.36,
  "puncakAt": "2026-11-27T15:39:11Z",
- "ekuitasKini": 606.31,
- "at": "2026-12-01T13:42:10Z",
- "cuanTotalPct": -39.37,
+ "ekuitasKini": 974.26,
+ "at": "2026-12-04T19:47:31Z",
+ "cuanTotalPct": -2.57,
  "tujuanMutlak": 100000000
 }
