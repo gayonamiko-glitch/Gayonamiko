@@ -49,3 +49,7 @@
 {"at":"2026-12-02T06:00:06+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2819 (surat aman, tidak dihapus)"}
 {"at":"2026-12-02T06:25:42+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2843 (surat aman, tidak dihapus)"}
 {"at":"2026-12-02T06:25:46+00:00","kode":"SINKRON-GAGAL","pesan":"push lahan gagal pada denyut ini"}
+{"at":"2026-12-04T00:33:29+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-5295 — penjaga jiwa dipanggil"}
+{"at":"2026-12-04T00:33:30+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-5295 (surat aman, tidak dihapus)"}
+{"at":"2026-12-04T00:34:31+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-5296 — penjaga jiwa dipanggil"}
+{"at":"2026-12-04T00:34:32+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-5296 (surat aman, tidak dihapus)"}
