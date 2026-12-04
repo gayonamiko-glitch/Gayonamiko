@@ -7491,7 +7491,7 @@ function TabGravitas() {
   if (!g) return (
     <Kartu>
       <JudulKecil warna="text-amber-200">GRAVITAS — mengukur medan gravitasi KOIN…</JudulKecil>
-      <p className="mt-2 text-sm text-neutral-400">membaca 318 candle harian nyata → pusat massa · orbit · horizon · elastisitas · pasal · ledger…</p>
+      <p className="mt-2 text-sm text-neutral-400">membaca candle harian nyata dari memori denyut (jumlah candle tampil setelah terbaca) → pusat massa · orbit · horizon · elastisitas · pasal · ledger…</p>
       <div className="mt-3 h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/2 animate-pulse rounded-full bg-amber-400" /></div>
     </Kartu>
   );
@@ -7523,9 +7523,25 @@ function TabGravitas() {
         <p className="mt-1 text-[10px] text-neutral-500">{g.modeTeks}</p>
       </Kartu>
 
-      {/* ===== PASAL BERLAKU — inti tab: angka + tanggal + band + pemicu ===== */}
+      {/* ===== PASAL BERLAKU — inti tab: angka + tanggal + band + pemicu; dijawab TANPA TEKA-TEKI (G8) ===== */}
       <Kartu className="border-fuchsia-400/40">
-        <JudulKecil warna="text-fuchsia-300">PASAL BERLAKU — {g.pasal.length} klaim bernomor: harga akan DITURUNKAN/DINAIKKAN ke sekian, ber-tanggal, dengan band & pemicu gagal bersenjata</JudulKecil>
+        <JudulKecil warna="text-fuchsia-300">PASAL BERLAKU — {g.pasal.length} klaim bernomor · tiap pasal dijawab TANPA TEKA-TEKI: KAPAN (jendela + sisa hari), JALUR MANA (A langsung vs B turun-dulu-ke-zona-emas — diukur dari seluruh histori), PENDUKUNG vs PENOLAK DIPISAH berangka</JudulKecil>
+        {/* JAWABAN TANPA TEKA-TEKI — satu baris per pasal, urut tanggal */}
+        <div className="mt-3 rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/[0.05] p-2.5">
+          <div className="text-[10.5px] font-black tracking-wide text-fuchsia-200">JAWABAN TANPA TEKA-TEKI — satu baris per pasal (urut tanggal): arah · target · kapan · jalur mana yang berjalan · aduan pendukung vs penolak</div>
+          {pasalUrut.map((p, i) => (
+            <div key={p.id} className="mt-1.5 text-[11px] leading-snug text-neutral-200">
+              <span className="font-bold text-fuchsia-300">P{i + 1}</span>
+              <span className={p.jenis === 'DITURUNKAN' ? 'text-rose-300' : 'text-emerald-300'}> {p.jenis === 'DITURUNKAN' ? 'TURUN' : 'NAIK'}</span> ke <span className="font-mono text-amber-200">${fmtHarga(p.harga)}</span>
+              {p.tglAwal && <span className="text-neutral-400"> · jendela {p.tglAwal} → {p.tglAkhir ?? p.tglTengah ?? '—'}</span>}
+              {p.hariTersisa != null && <span className="text-neutral-400"> · sisa {p.hariTersisa} hari</span>}
+              {(p.jalur ?? []).map((j) => (
+                <span key={j.id} className={j.berjalanKini ? 'font-bold text-emerald-300' : 'text-neutral-400'}> · J{j.id} {j.probPct === null ? `bukti kurang (n=${j.n})` : `${j.probPct}%`}{j.berjalanKini ? ' ← BERJALAN KINI' : ''}</span>
+              ))}
+              {p.vonisAduan && <span className="text-violet-300"> · {p.vonisAduan}</span>}
+            </div>
+          ))}
+        </div>
         <div className="mt-3 space-y-3">
           {pasalUrut.map((p, i) => (
             <div key={p.id} className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
@@ -7535,9 +7551,36 @@ function TabGravitas() {
                 <span className={`text-[15px] font-black ${p.jenis === 'DITURUNKAN' ? 'text-rose-300' : 'text-emerald-300'}`}>${fmtHarga(p.harga)}</span>
                 <Badge tone={toneStatus(p.status)}>{p.status}</Badge>
                 {p.tglTengah && <Badge tone="netral">≈ {p.tglTengah}</Badge>}
+                {p.hariTersisa != null && <Badge tone={p.hariTersisa <= 3 ? 'amber' : 'netral'}>sisa {p.hariTersisa} hari</Badge>}
                 {p.peluangPct !== null && <Badge tone="netral">peluang {p.peluangPct}%</Badge>}
+                {p.jalurAktif && <Badge tone="hijau">JALUR {p.jalurAktif} AKTIF</Badge>}
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-200">{p.pernyataan}</p>
+              {/* KEJELASAN v2 — jawaban langsung + jalur A/B terukur */}
+              {p.kejelasan && (
+                <div className="mt-2 rounded border border-emerald-400/30 bg-emerald-500/[0.05] p-2.5">
+                  <div className="text-[10px] font-black tracking-wide text-emerald-200">JAWABAN LANGSUNG (v2) — kapan · jalur mana · aduan faktor — tanpa teka-teki</div>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-neutral-100">{p.kejelasan}</p>
+                  <div className="mt-2 grid gap-2 md:grid-cols-2">
+                    {(p.jalur ?? []).map((j) => (
+                      <div key={j.id} className={`rounded border p-2 ${j.berjalanKini ? 'border-emerald-400/60 bg-emerald-500/[0.10]' : 'border-white/10 bg-black/20'}`}>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className={`text-[11px] font-black ${j.berjalanKini ? 'text-emerald-200' : 'text-neutral-200'}`}>{j.nama}</span>
+                          {j.berjalanKini && <Badge tone="hijau">SEDANG BERJALAN</Badge>}
+                        </div>
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span className={`text-[13px] font-black ${j.probPct === null ? 'text-neutral-500' : 'text-amber-200'}`}>{j.probPct === null ? `BUKTI KURANG (n=${j.n})` : `${j.probPct}%`}</span>
+                          <Badge tone="netral">n={j.n}</Badge>
+                          {j.medHariTuntas !== null && <Badge tone="netral">median tuntas {j.medHariTuntas} hari</Badge>}
+                        </div>
+                        <p className="mt-1 text-[10.5px] leading-snug text-neutral-400">{j.deskripsi}</p>
+                        <p className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{j.basis}</p>
+                        {j.berjalanKini && j.buktiBerjalan && <p className="mt-1 text-[10px] leading-snug text-emerald-200">bukti berjalan: {j.buktiBerjalan}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-2 grid gap-2 md:grid-cols-2">
                 <details className="rounded border border-white/10 bg-black/20 p-2">
                   <summary className="cursor-pointer text-[10.5px] font-semibold text-amber-200">DERIVASI TERBUKA — {p.derivasi.length} langkah (asal: {p.asal})</summary>
@@ -7558,6 +7601,32 @@ function TabGravitas() {
                   </div>
                 </details>
               </div>
+              {/* PENDUKUNG vs PENOLAK — DIPISAH, semua berangka (G8) */}
+              {p.vonisAduan && (
+                <div className="mt-2">
+                  <div className="grid gap-2 md:grid-cols-2">
+                    <div className="rounded border border-emerald-400/25 bg-emerald-500/[0.04] p-2">
+                      <div className="text-[10.5px] font-bold text-emerald-200">FAKTOR PENDUKUNG ({(p.pendukung ?? []).length}) — dipisah dari penolak</div>
+                      {(p.pendukung ?? []).length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">nol faktor pendukung terukur — klaim berdiri tanpa bantuan</p>}
+                      {(p.pendukung ?? []).map((f, k) => (
+                        <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                          <span className="font-semibold text-emerald-300">+ {f.nama}</span> <span className="text-amber-200">[{f.angka}]</span> <span className="text-neutral-500">bobot {f.bobot}</span> — {f.bukti}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="rounded border border-rose-400/25 bg-rose-500/[0.04] p-2">
+                      <div className="text-[10.5px] font-bold text-rose-200">FAKTOR PENOLAK ({(p.penolak ?? []).length}) — dipisah dari pendukung</div>
+                      {(p.penolak ?? []).length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">nol faktor penolak terukur</p>}
+                      {(p.penolak ?? []).map((f, k) => (
+                        <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                          <span className="font-semibold text-rose-300">− {f.nama}</span> <span className="text-amber-200">[{f.angka}]</span> <span className="text-neutral-500">bobot {f.bobot}</span> — {f.bukti}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="mt-2 rounded border border-violet-400/30 bg-violet-500/[0.06] p-2 text-[11px] font-bold text-violet-200">VONIS ADUAN: {p.vonisAduan}</div>
+                </div>
+              )}
             </div>
           ))}
         </div>

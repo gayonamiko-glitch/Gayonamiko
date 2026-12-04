@@ -1115,11 +1115,18 @@ function ledgerHidup(
 ): { daftar: PrediksiHidup[]; skor: LMCFData['belajar']['prediksi']['skor']; mesin: SalahJalan } {
   const now = Date.now();
   const hargaKini = harga ?? candle[candle.length - 1].c;
-  // pita TEMBUS = kesalahan harga TERUKUR walk-forward (bukan angka karangan); clamp 2-50%
-  const pitaPct = wf.errHargaMedianPct != null ? Math.min(50, Math.max(2, wf.errHargaMedianPct)) : 17.8;
+  // pita TEMBUS = kesalahan harga TERUKUR walk-forward; bila belum terukur →
+  // volatilitas koin sendiri TERUKUR (median |Δ tutup 10-hari|) — fallback
+  // magic 17,8% DIHAPUS (2026-12-04: dilarang angka karangan di infrastruktur)
+  const d10: number[] = [];
+  for (let i = 0; i + 10 < candle.length; i++) d10.push(Math.abs((candle[i + 10].c / candle[i].c - 1) * 100));
+  const vol10 = med(d10);
+  const pitaPct = wf.errHargaMedianPct != null ? Math.min(50, Math.max(2, wf.errHargaMedianPct)) : (vol10 != null ? Math.min(50, Math.max(2, vol10)) : 10);
   const sumberPita = wf.errHargaMedianPct != null
     ? `walk-forward ${wf.nUji} titik uji — median |prediksi level − aktual| ${wf.errHargaMedianPct}%`
-    : 'walk-forward belum terukur — fallback volatilitas koin';
+    : vol10 != null
+      ? `walk-forward belum terukur — pita dari volatilitas koin TERUKUR: median |Δ tutup 10-hari| ${vol10.toFixed(1)}% (n=${d10.length})`
+      : 'walk-forward + volatilitas tak terukur (candle < 11) — pita minimal 10% (BUKTI KURANG)';
   const lama: PrediksiHidup[] = [];
   try {
     const isi = fs.readFileSync(F_PRED, 'utf8').trim();
