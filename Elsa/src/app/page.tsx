@@ -7563,6 +7563,127 @@ function TabGravitas() {
         </div>
       </Kartu>
 
+      {/* ===== ZONA BELANJA EMAS — jawaban titik buta material ===== */}
+      {g.belanja && (g.belanja.zona || g.belanja.ujiLesu.length > 0) && (
+        <Kartu className="border-yellow-400/40">
+          <JudulKecil warna="text-yellow-300">ZONA BELANJA EMAS — pasal yang klaim NAIK wajib menjawab JALUR &amp; DI MANA BELANJA: uji tenaga pasar dulu (lesu/cukup, dibanding kecepatan leg naik koin sendiri), lalu golden range konfluensi + perbandingan material beli-kini vs beli-emas</JudulKecil>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">{g.belanja.teks}</p>
+
+          {g.belanja.ujiLesu.length > 0 && (
+            <div className="mt-3 space-y-2">
+              {g.belanja.ujiLesu.map((u, i) => (
+                <div key={i} className={`rounded-lg border p-2.5 ${u.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL' ? 'border-rose-400/40 bg-rose-500/[0.06]' : u.vonis === 'KETAT' ? 'border-amber-400/40 bg-amber-500/[0.06]' : 'border-emerald-400/40 bg-emerald-500/[0.06]'}`}>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={u.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL' ? 'merah' : u.vonis === 'KETAT' ? 'amber' : 'hijau'}>{u.vonis}</Badge>
+                    <span className="text-[11px] font-bold text-neutral-300">UJI TENAGA PASAL NAIK → ${fmtHarga(u.target)}</span>
+                    {u.jarakPct !== null && <Badge tone="netral">jarak {u.jarakPct > 0 ? '+' : ''}{u.jarakPct}%</Badge>}
+                    {u.hariTersedia !== null && <Badge tone="netral">{u.hariTersedia} hari tersedia</Badge>}
+                    <Badge tone="netral">butuh {u.kebutuhanPctPerHari}%/hari</Badge>
+                    {u.medPctPerHari !== null && <Badge tone="netral">kecepatan koin: med {u.medPctPerHari}% · p75 {u.p75PctPerHari ?? '—'}%</Badge>}
+                  </div>
+                  <p className="mt-1.5 text-[11.5px] leading-relaxed text-neutral-300">{u.teks}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {g.belanja.zona && (
+            <div className="mt-3 rounded-lg border border-yellow-400/30 bg-yellow-500/[0.04] p-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-black tracking-wide text-yellow-200">ZONA EMAS TERUKUR</span>
+                <span className="text-[15px] font-black text-yellow-100">${fmtHarga(g.belanja.zona.bawah)} – ${fmtHarga(g.belanja.zona.atas)}</span>
+                <Badge tone="netral">tengah ${fmtHarga(g.belanja.zona.tengah)}</Badge>
+                {g.belanja.zona.peluangSentuh14d && <Badge tone="hijau">peluang sentuh ≤14h: {g.belanja.zona.peluangSentuh14d.pct}% (n={g.belanja.zona.peluangSentuh14d.n})</Badge>}
+              </div>
+              <p className="mt-1 text-[11px] text-neutral-400">{g.belanja.zona.peluangTeks}</p>
+              <div className="mt-2 space-y-1">
+                {g.belanja.zona.anggota.map((a, i) => (
+                  <div key={i} className="flex flex-wrap items-baseline gap-x-2 text-[11px]">
+                    <span className="font-bold text-yellow-200">{a.nama}</span>
+                    <span className="font-mono text-neutral-200">${fmtHarga(a.harga)}</span>
+                    <span className="text-neutral-400">bobot {a.bobot}</span>
+                    <span className="min-w-0 flex-1 text-[10.5px] leading-snug text-neutral-500">{a.bukti}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {g.belanja.kandidat.length > 0 && (
+            <details className="mt-2 rounded border border-white/10 bg-black/20 p-2">
+              <summary className="cursor-pointer text-[10.5px] font-semibold text-neutral-300">SEMUA KANDIDAT LEVEL ({g.belanja.kandidat.length}) — sebelum diklaster jadi zona emas</summary>
+              <div className="mt-1.5 space-y-1">
+                {g.belanja.kandidat.map((k, i) => (
+                  <div key={i} className="text-[10.5px] leading-snug text-neutral-400"><span className="font-semibold text-neutral-300">{k.nama}</span> <span className="font-mono text-amber-200">[${fmtHarga(k.harga)}]</span> <Badge tone="netral">{k.jenis}</Badge> — {k.bukti}</div>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {g.belanja.tangga.length > 0 && (
+            <div className="mt-3">
+              <div className="text-[11px] font-bold text-neutral-300">TANGGA BELANJA {g.belanja.hilalAcuan ? `— diadili ke hilal acuan $${fmtHarga(g.belanja.hilalAcuan.harga)} (${g.belanja.hilalAcuan.dasar})` : '— hilal acuan BUKTI KURANG'}</div>
+              <div className="mt-1.5 overflow-x-auto">
+                <table className="w-full text-[11px]">
+                  <thead>
+                    <tr className="border-b border-white/10 text-left text-neutral-400">
+                      <th className="py-1 pr-2">anak tangga</th><th className="py-1 pr-2">harga</th><th className="py-1 pr-2">peluang tersentuh</th><th className="py-1 pr-2">koin per $100</th><th className="py-1 pr-2">nilai di hilal</th><th className="py-1">laba %</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.belanja.tangga.map((t, i) => (
+                      <tr key={i} className="border-b border-white/5">
+                        <td className="py-1 pr-2 font-semibold text-neutral-200">{t.nama}</td>
+                        <td className="py-1 pr-2 font-mono text-yellow-200">${fmtHarga(t.harga)}</td>
+                        <td className="py-1 pr-2">{t.peluangPct === null ? <span className="text-neutral-500">— BUKTI KURANG</span> : <span className="text-emerald-300">{t.peluangPct}%</span>}</td>
+                        <td className="py-1 pr-2 font-mono text-neutral-200">{t.koinPer100}</td>
+                        <td className="py-1 pr-2 font-mono text-neutral-200">{t.nilaiDiHilal === null ? '—' : `$${t.nilaiDiHilal}`}</td>
+                        <td className={`py-1 font-mono font-bold ${(t.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{t.labaPct === null ? '—' : `+${t.labaPct}%`}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {g.belanja.perbandingan && (
+            <div className="mt-3 rounded-lg border border-fuchsia-400/30 bg-fuchsia-500/[0.05] p-3">
+              <div className="text-[11px] font-black tracking-wide text-fuchsia-200">PERBANDINGAN MATERIAL — beli kini vs beli emas (kasus pemilik: 0,089 → 0,079 → 0,05 → naik 0,13)</div>
+              <div className="mt-2 grid gap-2 md:grid-cols-3">
+                <div className="rounded border border-white/10 bg-black/20 p-2">
+                  <div className="text-[10px] font-bold text-neutral-400">BELI SEKARANG (${fmtHarga(g.hargaKini)})</div>
+                  <div className="text-[13px] font-black text-neutral-100">${fmtHarga(g.belanja.perbandingan.kini.nilaiDiHilal)} <span className="text-[10px] font-normal text-neutral-400">per $100</span></div>
+                  <div className={`text-[11px] font-bold ${(g.belanja.perbandingan.kini.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>laba {g.belanja.perbandingan.kini.labaPct}% · {g.belanja.perbandingan.kini.koinPer100} koin</div>
+                </div>
+                <div className="rounded border border-yellow-400/40 bg-yellow-500/[0.08] p-2">
+                  <div className="text-[10px] font-bold text-yellow-200">BELI DI ZONA EMAS (${fmtHarga(g.belanja.zona?.tengah ?? 0)})</div>
+                  <div className="text-[13px] font-black text-yellow-100">${fmtHarga(g.belanja.perbandingan.emas.nilaiDiHilal)} <span className="text-[10px] font-normal text-neutral-400">per $100</span></div>
+                  <div className={`text-[11px] font-bold ${(g.belanja.perbandingan.emas.labaPct ?? 0) > 0 ? 'text-emerald-300' : 'text-rose-300'}`}>laba {g.belanja.perbandingan.emas.labaPct}% · {g.belanja.perbandingan.emas.koinPer100} koin</div>
+                </div>
+                <div className="rounded border border-emerald-400/40 bg-emerald-500/[0.08] p-2">
+                  <div className="text-[10px] font-bold text-emerald-200">HARGA KESABARAN</div>
+                  <div className="text-[13px] font-black text-emerald-100">+{g.belanja.perbandingan.selisihLabaPct} poin laba</div>
+                  <div className="text-[10px] text-neutral-400">selisih laba emas vs laba kini — target sama, hasil material beda</div>
+                </div>
+              </div>
+              <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-300">{g.belanja.perbandingan.teks}</p>
+            </div>
+          )}
+
+          {g.belanja.rencana.length > 0 && (
+            <div className="mt-2 space-y-1">
+              <div className="text-[11px] font-bold text-neutral-300">RENCANA TERJADWAL DALAM JENDELA (sadap kalender FAKTA — tekanan turun terjadwal = jendela emas)</div>
+              {g.belanja.rencana.map((r, i) => (
+                <div key={i} className="text-[11px] leading-snug text-neutral-400"><span className="font-semibold text-amber-200">{r.kejadian}</span>{r.tgl ? ` ≈ ${r.tgl}` : ''} — {r.teks}</div>
+              ))}
+            </div>
+          )}
+
+          <p className="mt-2 text-[11.5px] leading-relaxed text-amber-200/90">{g.belanja.planB}</p>
+        </Kartu>
+      )}
+
       {/* ===== MEDAN SAAT INI — fisika sendiri ===== */}
       <Kartu className="border-cyan-400/40">
         <JudulKecil warna="text-cyan-300">MEDAN SAAT INI — fisika GRAVITAS diukur dari {g.nCandle} candle nyata</JudulKecil>
