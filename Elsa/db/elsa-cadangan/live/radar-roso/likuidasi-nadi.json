@@ -1,26 +1,26 @@
 {
- "at": "2026-12-04T10:02:40.946Z",
+ "at": "2026-12-04T10:07:43.421Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ2",
  "koneksi": "MENDENGAR",
  "kejadianKoin": 0,
- "pesanTotal": 22956,
+ "pesanTotal": 23016,
  "sambungUlang": 3,
  "sejakLahir": "2026-12-02T06:03:22.408Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.07907,
+  "hargaKini": 0.0812,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
-   "harga": 0.08,
-   "jarakPct": 1.18,
+   "harga": 0.0825,
+   "jarakPct": 1.6,
    "fuelUsd": null,
    "dasar": "PERKIRAAN"
   },
   "magnetBawah": {
-   "harga": 0.0751165,
+   "harga": 0.07714,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN"
@@ -29,19 +29,19 @@
   "amunisiBawahUsd": 0,
   "episode": 1,
   "poc": {
-   "harga": 0.112755,
-   "volumeUsd": 45527
+   "harga": 0.112381,
+   "volumeUsd": 68880
   },
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.08,
+   "harga": 0.0825,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 1.18
+   "jarakPct": 1.6
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata) dengan fuel USD terbesar yang paling dekat dari harga kini; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
- "hargaKini": 0.07907,
+ "hargaKini": 0.0812,
  "catatanJujur": [
   "sisi kejadian ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi secara langsung",
   "quanto_multiplier 10 — bila NULL, usd kejadian = size×price (PERKIRAAN)",
