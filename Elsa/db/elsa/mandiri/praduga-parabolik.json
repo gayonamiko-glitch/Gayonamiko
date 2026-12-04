@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T14:27:26Z",
+ "at": "2026-12-04T14:28:27Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 40.9,
@@ -7,7 +7,7 @@
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
  "harga": 0.08049,
  "puncak24j": 0.09011,
- "umurPuncakMenit": 1272.5,
+ "umurPuncakMenit": 1273.5,
  "drawdownPct": 10.68,
  "kecocokanKasus": [
   {
@@ -22,8 +22,8 @@
   }
  ],
  "bukti": [
-  "momen5m +0.05%, 12/15 menit positif",
-  "puncak 24j 1272 mnt lalu, harga 10.7% di bawahnya",
+  "momen5m +0.09%, 12/15 menit positif",
+  "puncak 24j 1274 mnt lalu, harga 10.7% di bawahnya",
   "tarik-balik 10.7% dari puncak",
   "imbang beli -70%",
   "perubahan 24j -13.39%",
@@ -32,13 +32,13 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-04T14:27:26Z",
+  "at": "2026-12-04T14:28:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-04T13:26:59Z",
+  "prediksiAt": "2026-12-04T13:28:00Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08025,
+  "harga0": 0.08031,
   "harga60m": 0.08049,
-  "chgPct": 0.3,
+  "chgPct": 0.22,
   "verdict": "TEPAT"
  }
 }
