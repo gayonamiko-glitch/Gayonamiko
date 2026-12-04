@@ -22707,3 +22707,8 @@
 {"at":"2026-12-04T08:38:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3716,"mode":"dev.sh"}}
 {"at":"2026-12-04T08:39:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":3746,"mode":"dev.sh"}}
 {"at":"2026-12-04T08:39:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":3777,"mode":"dev.sh"}}
+{"at":"2026-12-04T08:40:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":3807,"mode":"dev.sh"}}
+{"at":"2026-12-04T08:40:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":3837,"mode":"dev.sh"}}
+{"at":"2026-12-04T08:41:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":3868,"mode":"dev.sh"}}
+{"at":"2026-12-04T08:41:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":3898,"mode":"dev.sh"}}
+{"at":"2026-12-04T08:42:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3919,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
