@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · GRAVITAS (gravitas-v1) — HUKUM GRAVITASI KOIN
+// MICAPROFITA-ELSA · GRAVITAS (gravitas-v2 KEJELASAN) — HUKUM GRAVITASI KOIN
 // ============================================================
 // TAB YANG LAHIR DARI KEPUTUSAN SENDIRI — 2026-12-04.
 // Nama, fungsi, dan seluruh rumus di bawah dirumuskan sendiri,
@@ -32,6 +32,12 @@
 //   G5 kemiripan historis ≠ kepastian; GRAVITAS mengukur tarikan, bukan takdir.
 //   G6 sumber berbeda pendapat DITULIS BERBEDA (perbedaan ditampilkan).
 //   G7 dilarang menghitung ganda — satu fakta satu sumber, sisanya rujukan.
+//   G8 NOL TEKA-TEKI (jawaban kritik pemilik 2026-12-04): faktor pendukung
+//      dan penolak DIPISAH dua daftar berangka — tidak dicampur satu paragraf;
+//      setiap pasal menjawab KAPAN (jendela + sisa hari), JALUR MANA (A
+//      langsung vs B turun-dulu-ke-zona-emas — masing-masing DIUKUR dari
+//      SELURUH histori, bukan segelintir), dan jalur mana yang sedang
+//      berjalan SAAT INI; nol fallback angka karangan di infrastruktur.
 // ============================================================
 import fs from 'node:fs';
 import { zigzag, type Candle, type Pivot } from './aspek-pasar';
@@ -96,6 +102,18 @@ function levelKehidupan(atIso: string | null | undefined): { kehidupan: string; 
 // ---------------- tipe publik ----------------
 export type Derivasi = { langkah: string; rumus: string; nilai: string };
 export type Pemicu = { kode: 'F1' | 'F2' | 'F3' | 'F4'; nama: string; teks: string; ambang: string; jarakPct: Angka };
+export type Faktor = { nama: string; arah: 'PENDUKUNG' | 'PENOLAK'; angka: string; bobot: number; bukti: string };
+export type Jalur = {
+  id: 'A' | 'B';
+  nama: string;
+  deskripsi: string;
+  probPct: Angka;
+  n: number;
+  basis: string;
+  medHariTuntas: Angka;
+  berjalanKini: boolean;
+  buktiBerjalan: string;
+};
 export type Pasal = {
   id: string;
   jenis: 'DITURUNKAN' | 'DINAIKKAN';
@@ -113,6 +131,14 @@ export type Pasal = {
   status: 'BELUM' | 'TEPAT' | 'TEMBUS' | 'GAGAL-ARAH' | 'KEWALUARSA';
   asal: string;
   prioritas: number;
+  // --- KEJELASAN v2 (G8) — diisi lengkapiKejelasan() ---
+  pendukung?: Faktor[];
+  penolak?: Faktor[];
+  vonisAduan?: string;
+  jalur?: Jalur[];
+  jalurAktif?: 'A' | 'B' | null;
+  hariTersisa?: Angka;
+  kejelasan?: string;
 };
 export type MedanData = {
   massa: {
@@ -648,10 +674,262 @@ function belanjaEmas(
 }
 
 // ============================================================
+// KEJELASAN v2 — jawaban TANPA TEKA-TEKI per pasal (jawaban kritik pemilik
+// 2026-12-04: "pendukung & penolak disatukan bikin ragu; kapan terjadi?
+// harga turun dulu ke area emas atau tidak? tak ada kejelasan pasti"):
+//   K1 pita/pagar band TERUKUR dari koin sendiri — nol angka karangan.
+//   K2 JALUR A (langsung) vs JALUR B (turun dulu ke zona emas / pantulan
+//      dulu ke orbit atas) — DIUKUR dari SELURUH histori (scan penuh hari
+//      berharga serupa kini ±5%, bukan segelintir), peluang + n + median
+//      hari tuntas dicantumkan; jalur utuh B diukur BERSAMA, bukan dikali
+//      terpisah (asumsi independen dilarang).
+//   K3 FAKTOR PENDUKUNG vs PENOLAK DIPISAH — dua daftar berangka + vonis
+//      aduan (dominan/kencang).
+//   K4 JALUR AKTIF — jalur mana yang sedang berjalan di pasar SAAT INI
+//      beserta buktinya.
+// ============================================================
+
+// K1 — pita band TERUKUR: median |Δ tutup 10-hari| koin sendiri (clamp 2–50%).
+// Menggantikan fallback magic 15% — bila LMCF walk-forward tak menyediakan
+// pita, angka ini dari PENGUKURAN koin, bukan karangan.
+function pitaTerukur(c: CandleQv[]): { pct: Angka; n: number } {
+  const d: number[] = [];
+  for (let i = 0; i + 10 < c.length; i++) d.push(Math.abs((c[i + 10].c / c[i].c - 1) * 100));
+  const m = med(d);
+  return { pct: m === null ? null : r2(Math.min(50, Math.max(2, m))), n: d.length };
+}
+
+// K2 JALUR A — langsung ke target: dari SETIAP hari historis berharga serupa
+// kini (±5%), berapa % mencapai target dalam `hari` hari. Seluruh histori
+// discan — bukan segelintir; n≥5 baru sah (G1).
+function peluangLangsung(c: CandleQv[], kini: number, target: number, hari: number): { pct: Angka; n: number; medHari: Angka } {
+  let percobaan = 0, kena = 0;
+  const tuntas: number[] = [];
+  for (let i = 0; i < c.length - hari - 1; i++) {
+    if (Math.abs(c[i].c / kini - 1) > 0.05) continue;
+    percobaan++;
+    const idx = c.slice(i + 1, i + hari + 1).findIndex((k) => (target >= kini ? k.h >= target : k.l <= target));
+    if (idx >= 0) { kena++; tuntas.push(idx + 1); }
+  }
+  return { pct: percobaan >= 5 ? r2((kena / percobaan) * 100) : null, n: percobaan, medHari: med(tuntas) };
+}
+
+// K2 JALUR B untuk klaim NAIK — turun dulu ke zona emas, baru naik ke target:
+// setiap hari historis berharga serupa kini (±5%) → cari sentuhan zona
+// (low ≤ tengah) dalam hariA → dari sentuhan, cari target (high ≥ target)
+// dalam hariB. Jalur UTUH diukur bersama (tuntas / percobaan) — tanpa asumsi
+// independen; dua komponen tetap dilaporkan terpisah untuk keterbukaan.
+function peluangViaZona(c: CandleQv[], kini: number, zonaTengah: number, target: number, hariA: number, hariB: number): { pct: Angka; n: number; sentuhPct: Angka; lanjutPct: Angka; medHariSentuh: Angka; medHariTuntas: Angka } {
+  let percobaan = 0, sentuh = 0, tuntas = 0;
+  const dS: number[] = [], dT: number[] = [];
+  for (let i = 0; i < c.length - hariA - hariB - 1; i++) {
+    if (Math.abs(c[i].c / kini - 1) > 0.05) continue;
+    percobaan++;
+    const jRel = c.slice(i + 1, i + hariA + 1).findIndex((k) => k.l <= zonaTengah);
+    if (jRel < 0) continue;
+    sentuh++; dS.push(jRel + 1);
+    const j = i + 1 + jRel;
+    const kRel = c.slice(j, j + hariB).findIndex((k) => k.h >= target);
+    if (kRel < 0) continue;
+    tuntas++; dT.push(jRel + 1 + kRel);
+  }
+  return {
+    pct: percobaan >= 5 ? r2((tuntas / percobaan) * 100) : null, n: percobaan,
+    sentuhPct: percobaan >= 5 ? r2((sentuh / percobaan) * 100) : null,
+    lanjutPct: sentuh >= 5 ? r2((tuntas / sentuh) * 100) : null,
+    medHariSentuh: med(dS), medHariTuntas: med(dT),
+  };
+}
+
+// K2 JALUR B untuk klaim TURUN — naik dulu ke orbit atas (lepas dari tekanan),
+// baru turun ke target. Mirror peluangViaZona, anchor kini ±5%.
+function peluangViaPantul(c: CandleQv[], kini: number, orbitAtas: number, target: number, hariA: number, hariB: number): { pct: Angka; n: number; sentuhPct: Angka; lanjutPct: Angka; medHariSentuh: Angka; medHariTuntas: Angka } {
+  let percobaan = 0, sentuh = 0, tuntas = 0;
+  const dS: number[] = [], dT: number[] = [];
+  for (let i = 0; i < c.length - hariA - hariB - 1; i++) {
+    if (Math.abs(c[i].c / kini - 1) > 0.05) continue;
+    percobaan++;
+    const jRel = c.slice(i + 1, i + hariA + 1).findIndex((k) => k.h >= orbitAtas);
+    if (jRel < 0) continue;
+    sentuh++; dS.push(jRel + 1);
+    const j = i + 1 + jRel;
+    const kRel = c.slice(j, j + hariB).findIndex((k) => k.l <= target);
+    if (kRel < 0) continue;
+    tuntas++; dT.push(jRel + 1 + kRel);
+  }
+  return {
+    pct: percobaan >= 5 ? r2((tuntas / percobaan) * 100) : null, n: percobaan,
+    sentuhPct: percobaan >= 5 ? r2((sentuh / percobaan) * 100) : null,
+    lanjutPct: sentuh >= 5 ? r2((tuntas / sentuh) * 100) : null,
+    medHariSentuh: med(dS), medHariTuntas: med(dT),
+  };
+}
+
+type KalenderItem = { kejadian: string; tgl: string | null };
+
+// K3 — ADUAN FAKTOR: pendukung dan penolak DIPISAH, semua berangka terukur.
+function aduanPasal(
+  p: Pasal, medan: MedanData, hargaKini: number, suara: SuaraMedan[],
+  ujiLesu: BelanjaEmas['ujiLesu'], kalender: KalenderItem[], arusDepanJt: Angka, qvMedJt: Angka,
+): { pendukung: Faktor[]; penolak: Faktor[]; vonis: string } {
+  const pendukung: Faktor[] = [];
+  const penolak: Faktor[] = [];
+  const naik = p.jenis === 'DINAIKKAN';
+  const push = (searah: boolean, nama: string, angka: string, bobot: number, bukti: string) =>
+    (searah ? pendukung : penolak).push({ nama, arah: searah ? 'PENDUKUNG' : 'PENOLAK', angka, bobot, bukti });
+  // 1 GRAVITASI MASSA — tarikan pusat massa searah/lawan klaim
+  if (medan.massa.gpct !== null && medan.massa.gpct !== 0) {
+    const searah = (medan.massa.arahTarikan === 'NARIK-ATAS') === naik;
+    push(searah, 'GRAVITASI MASSA', `G ${medan.massa.gpct > 0 ? '+' : ''}${medan.massa.gpct}%`,
+      Math.min(4, Math.abs(medan.massa.gpct) / 2),
+      `${medan.massa.teks} — tarikan ${searah ? 'SEARAH dengan klaim' : 'LAWAN klaim'}`);
+  }
+  // 2 UJI TENAGA (klaim NAIK) — lesu/cukup/ketat dari kecepatan terukur koin
+  const uji = ujiLesu.find((u) => u.id === p.id);
+  if (uji && naik && p.status === 'BELUM') {
+    if (uji.vonis === 'CUKUP') push(true, 'UJI TENAGA', `butuh ${uji.kebutuhanPctPerHari}%/hari ≤ median ${uji.medPctPerHari ?? '—'}%/hari`, 3, uji.teks);
+    else if (uji.vonis === 'KETAT') push(false, 'UJI TENAGA', `butuh ${uji.kebutuhanPctPerHari}%/hari > median ${uji.medPctPerHari ?? '—'}%/hari (masih masuk p75)`, 1.5, uji.teks);
+    else push(false, 'UJI TENAGA — PASAR LESU', `butuh ${uji.kebutuhanPctPerHari}%/hari > p75 ${uji.p75PctPerHari ?? '—'}%/hari`, 3, uji.teks);
+  }
+  // 3 SUARA MEDAN TERSATU — semua sumber teraudit, kepercayaan berbobot
+  const sSearah = suara.filter((s) => s.arah !== 'NETRAL' && (s.arah === 'NAIK') === naik);
+  const sLawan = suara.filter((s) => s.arah !== 'NETRAL' && (s.arah === 'NAIK') !== naik);
+  const bs = sSearah.reduce((a, s) => a + (s.keyakinan ?? 30) / 30, 0);
+  const bt = sLawan.reduce((a, s) => a + (s.keyakinan ?? 30) / 30, 0);
+  if (bs > 0.5) push(true, 'SUARA MEDAN TERSATU', `${sSearah.length} sumber searah · kepercayaan gabungan ${r2(bs)}`, Math.min(3, bs), sSearah.map((s) => `${s.nama} → ${s.arah} ${s.keyakinan ?? '—'}%`).join(' · '));
+  if (bt > 0.5) push(false, 'SUARA MEDAN TERSATU', `${sLawan.length} sumber lawan · kepercayaan gabungan ${r2(bt)}`, Math.min(3, bt), sLawan.map((s) => `${s.nama} → ${s.arah} ${s.keyakinan ?? '—'}%`).join(' · '));
+  // 4 LANTAI KEBAL DI JALUR — struktur menahan/menopang, terukur per lantai
+  if (naik) {
+    const menopang = medan.horizon.filter((h) => h.kebalPct !== null && h.kebalPct >= 50);
+    if (menopang.length) push(true, 'LANTAI KEBAL MENOPANG', menopang.map((h) => `$${h.harga.toFixed(5)} kebal ${h.kebalPct}%`).join(' · '), 1.5, 'lantai kebal di bawah harga menahan risiko jebakan turun dalam jendela klaim');
+  } else {
+    const diJalur = medan.horizon.filter((h) => h.harga > p.harga);
+    const kebalKuat = diJalur.filter((h) => h.kebalPct !== null && h.kebalPct >= 50);
+    if (kebalKuat.length) push(false, 'LANTAI KEBAL MENAHAN TURUN', kebalKuat.map((h) => `$${h.harga.toFixed(5)} kebal ${h.kebalPct}%`).join(' · '), 2.5, 'lantai kebal berdiri di jalur turun — harga cenderung dipantulkan sebelum menyentuh target');
+    else if (diJalur.length) push(true, 'JALUR TURUN RELATIF KOSONG', `${diJalur.length} lantai di jalur, tak satu pun kebal terukur (n=1)`, 1, 'tidak ada lantai kebal ≥50% antara harga kini dan target');
+  }
+  // 5 POSISI ORBIT — mahal/murah di dalam orbit 20-hari
+  if (medan.orbit.posisiPct !== null) {
+    if (medan.orbit.posisiPct >= 75) push(!naik, 'POSISI ORBIT MAHAL', `posisi ${medan.orbit.posisiPct}% orbit 20-hari`, 1.5, 'harga menempel atap orbit — gravitasi orbit menarik balik ke tengah, menguntungkan klaim TURUN dan melawan klaim NAIK');
+    else if (medan.orbit.posisiPct <= 25) push(naik, 'POSISI ORBIT MURAH', `posisi ${medan.orbit.posisiPct}% orbit 20-hari`, 1, 'harga menempel lantai orbit — ruang pantul ke tengah orbit mendukung klaim NAIK dan melawan klaim TURUN');
+  }
+  // 6 IRAMA ARUS — lesu/hidup DIUKUR dari median qv (pasal pemilik: pasar lesu tidak bisa langsung naik)
+  if (arusDepanJt !== null && qvMedJt !== null && qvMedJt > 0) {
+    const rasio = arusDepanJt / qvMedJt;
+    if (rasio < 0.8) push(!naik, 'ARUS LESU (7 hari depan)', `median qv depan ${r2(arusDepanJt)}jt vs histori ${r2(qvMedJt)}jt (${r2(rasio * 100)}%)`, 1.5, naik ? 'pasar lesu — klaim NAIK kekurangan bensin; lesu justru memudahkan turun' : 'arus lesu memudahkan harga turun tanpa perlawanan volume');
+    else if (rasio > 1.1) push(naik, 'ARUS HIDUP (7 hari depan)', `median qv depan ${r2(arusDepanJt)}jt vs histori ${r2(qvMedJt)}jt (${r2(rasio * 100)}%)`, 1, naik ? 'arus di atas histori — bensin cukup untuk klaim ini' : 'arus hidup biasanya menahan harga jatuh dalam');
+  }
+  // 7 KALENDER SUPPLY — kalender FAKTA dalam jendela (tekanan unlock/vesting)
+  for (const k of kalender.slice(0, 2))
+    push(!naik, 'KALENDER SUPPLY', `${k.kejadian}${k.tgl ? ` ≈ ${k.tgl}` : ''}`, 2, 'unlock/vesting terjadwal dalam jendela — tekanan supply terukur dari kalender (FAKTA, bukan opini)');
+  // 8 ELASTISITAS — pasal REBOUND lahir dari E terukur
+  if (p.asal === 'GRAVITAS-medan:elastisitas' && medan.elastisitas.medE !== null)
+    push(true, 'ELASTISITAS PANTULAN', `E median ${medan.elastisitas.medE}× (n=${medan.elastisitas.n})`, 2, 'pasal ini lahir dari pantulan terukur leg destruksi→pantulan koin sendiri');
+  const skorS = pendukung.reduce((a, f) => a + f.bobot, 0);
+  const skorT = penolak.reduce((a, f) => a + f.bobot, 0);
+  const vonis = skorS > 0 && skorS >= skorT * 1.5 ? `PENDUKUNG DOMINAN — skor pendukung ${r2(skorS)} vs penolak ${r2(skorT)}` :
+    skorT > 0 && skorT >= skorS * 1.5 ? `PENOLAK DOMINAN — skor penolak ${r2(skorT)} vs pendukung ${r2(skorS)}` :
+    `ADUAN KENCANG — pendukung ${r2(skorS)} vs penolak ${r2(skorT)} (baca dua daftar sebelum bertindak)`;
+  return { pendukung, penolak, vonis };
+}
+
+// K2+K3+K4 — lengkapi setiap pasal: jalur A/B terukur, jalur aktif, aduan, kejelasan.
+function lengkapiKejelasan(
+  pasal: Pasal[], c: CandleQv[], medan: MedanData, hargaKini: number,
+  suara: SuaraMedan[], belanja: BelanjaEmas, hariKiniMs: number,
+): Pasal[] {
+  const kalender: KalenderItem[] = belanja.rencana.map((r) => ({ kejadian: r.kejadian, tgl: r.tgl }));
+  const qvArr = c.map((k) => num(k.qv)).filter((x): x is number => x !== null && x > 0).map((x) => x / 1e6);
+  const qvMedJt = med(qvArr);
+  const arusArr = medan.irama.map((x) => x.medJt).filter((x): x is number => x !== null);
+  const arusDepanJt = med(arusArr);
+  return pasal.map((p) => {
+    const naik = p.jenis === 'DINAIKKAN';
+    const akhir = p.tglAkhir ?? p.tglTengah;
+    const hariTersisa = akhir ? Math.max(0, Math.round((new Date(akhir + 'T23:59:59Z').getTime() - hariKiniMs) / HARI_MS)) : null;
+    // ---- JALUR A (arah target harus searah harga kini — kalau tidak, jujur NULL)
+    const targetValid = naik ? p.harga > hargaKini : p.harga < hargaKini;
+    const jendelaA = Math.max(5, Math.min(hariTersisa ?? 10, 30));
+    const ja = targetValid ? peluangLangsung(c, hargaKini, p.harga, jendelaA) : { pct: null, n: 0, medHari: null };
+    const jalurA: Jalur = {
+      id: 'A',
+      nama: naik ? 'JALUR A — LANGSUNG NAIK ke target' : 'JALUR A — LANGSUNG TURUN ke target',
+      deskripsi: targetValid
+        ? `dari hari-hari berharga serupa kini (±5%), harga ${naik ? 'naik' : 'turun'} LANGSUNG ke $${p.harga.toFixed(5)} dalam ≤${jendelaA} hari (jendela pasal)`
+        : 'arah target TIDAK searah harga kini — peluang langsung tidak terukur; pasal ini mengukur gerak SETELAH kaki pertama (lihat uji tenaga & pemicu)',
+      probPct: ja.pct, n: ja.n,
+      basis: targetValid ? `scan seluruh histori koin — n=${ja.n} hari serupa; n≥5 baru sah (G1)` : 'tidak diukur — arah target tidak valid dari harga kini',
+      medHariTuntas: ja.medHari, berjalanKini: false, buktiBerjalan: '',
+    };
+    // ---- JALUR B
+    const jendelaB = Math.max(10, Math.min(hariTersisa ?? 14, 30));
+    let jalurB: Jalur | null = null;
+    if (naik && belanja.zona && p.harga > belanja.zona.tengah) {
+      const vb = peluangViaZona(c, hargaKini, belanja.zona.tengah, p.harga, jendelaB, 20);
+      jalurB = {
+        id: 'B', nama: 'JALUR B — TURUN DULU ke zona emas, lalu NAIK ke target',
+        deskripsi: `harga turun dulu ke zona emas $${belanja.zona.bawah.toFixed(5)}–$${belanja.zona.atas.toFixed(5)} (tengah $${belanja.zona.tengah.toFixed(5)}), kumpulkan tenaga, lalu naik ke $${p.harga.toFixed(5)} — jalur UTUH diukur bersama dari histori, bukan dikali terpisah`,
+        probPct: vb.pct, n: vb.n,
+        basis: `scan histori: dari ${vb.n} hari serupa — sentuh zona ${vb.sentuhPct === null ? '—' : vb.sentuhPct + '%'} (median ${vb.medHariSentuh ?? '—'} hari), lanjut ke target ${vb.lanjutPct === null ? '—' : vb.lanjutPct + '%'} dari yang tersentuh`,
+        medHariTuntas: vb.medHariTuntas, berjalanKini: false, buktiBerjalan: '',
+      };
+    } else if (!naik && medan.orbit.atas !== null && medan.orbit.atas > hargaKini && p.harga < hargaKini) {
+      const vb = peluangViaPantul(c, hargaKini, medan.orbit.atas, p.harga, Math.max(5, Math.round(jendelaB / 2)), 20);
+      jalurB = {
+        id: 'B', nama: 'JALUR B — NAIK DULU ke orbit atas, lalu TURUN ke target',
+        deskripsi: `harga naik dulu ke orbit atas $${medan.orbit.atas.toFixed(5)} (lepas dari tekanan), baru turun ke $${p.harga.toFixed(5)}`,
+        probPct: vb.pct, n: vb.n,
+        basis: `scan histori: dari ${vb.n} hari serupa — pantul ke orbit atas ${vb.sentuhPct === null ? '—' : vb.sentuhPct + '%'} (median ${vb.medHariSentuh ?? '—'} hari), lanjut turun ${vb.lanjutPct === null ? '—' : vb.lanjutPct + '%'} dari yang terpantul`,
+        medHariTuntas: vb.medHariTuntas, berjalanKini: false, buktiBerjalan: '',
+      };
+    }
+    // ---- JALUR AKTIF — jalur mana yang sedang berjalan SAAT INI
+    const uji = belanja.ujiLesu.find((u) => u.id === p.id);
+    let aktif: 'A' | 'B' | null = null;
+    if (p.status === 'BELUM' && uji?.vonis === 'LESU-JALUR-LANGSUNG-MUSTAHIL' && jalurB) {
+      aktif = 'B';
+      jalurB.berjalanKini = true;
+      jalurB.buktiBerjalan = `tenaga pasal LESU — butuh ${uji.kebutuhanPctPerHari}%/hari > p75 ${uji.p75PctPerHari ?? '—'}%/hari kecepatan asli koin; jalur langsung mati secara statistik → jalan realistis lewat zona emas`;
+    } else if (p.status === 'BELUM' && uji?.vonis === 'CUKUP' && (medan.orbit.posisiPct ?? 0) >= 50) {
+      aktif = 'A';
+      jalurA.berjalanKini = true;
+      jalurA.buktiBerjalan = `tenaga cukup (butuh ${uji.kebutuhanPctPerHari}%/hari ≤ median ${uji.medPctPerHari ?? '—'}%/hari) dan harga di paruh atas orbit ${medan.orbit.posisiPct}% — jalur langsung hidup`;
+    } else if (p.status === 'BELUM' && !naik && medan.massa.arahTarikan === 'NARIK-BAWAH' && (medan.orbit.posisiPct ?? 50) >= 50) {
+      aktif = 'A';
+      jalurA.berjalanKini = true;
+      jalurA.buktiBerjalan = `G ${medan.massa.gpct}% NARIK-BAWAH + harga di paruh atas orbit ${medan.orbit.posisiPct}% — gravitasi sedang menarik turun langsung`;
+    } else if (p.status === 'BELUM' && !naik && (medan.orbit.posisiPct ?? 50) <= 25 && jalurB) {
+      aktif = 'B';
+      jalurB.berjalanKini = true;
+      jalurB.buktiBerjalan = `harga menempel lantai orbit (${medan.orbit.posisiPct}%) — pantulan dulu ke orbit atas lebih dulu sebelum jatuh ke target`;
+    }
+    // ---- ADUAN PENDUKUNG vs PENOLAK (dipisah)
+    const aduan = aduanPasal(p, medan, hargaKini, suara, belanja.ujiLesu, kalender, arusDepanJt, qvMedJt);
+    // ---- KEJELASAN — jawaban langsung tanpa teka-teki
+    let kejelasan: string;
+    if (p.status !== 'BELUM') {
+      kejelasan = `STATUS LEDGER: ${p.status} — pasal ini SUDAH diadili harga (bukan rencana lagi); angka jalur & aduan di bawah tetap terukur untuk audit, bukan janji baru.`;
+    } else {
+      const jA = jalurA.probPct !== null
+        ? `${jalurA.probPct}% (n=${jalurA.n}, median tuntas ${jalurA.medHariTuntas ?? '—'} hari)`
+        : `BUKTI KURANG (n=${jalurA.n} < 5 — GRAVITAS menolak mengarang)`;
+      const jB = jalurB
+        ? (jalurB.probPct !== null ? `${jalurB.probPct}% (n=${jalurB.n}, median tuntas ${jalurB.medHariTuntas ?? '—'} hari)` : `BUKTI KURANG (n=${jalurB.n} < 5)`)
+        : 'tidak tersedia — zona emas/lantai pantul belum terukur untuk pasal ini';
+      const aktifTeks = aktif
+        ? `JALUR ${aktif} sedang berjalan kini — ${aktif === 'A' ? jalurA.buktiBerjalan : jalurB?.buktiBerjalan ?? ''}`
+        : 'pasar BELUM memilih jalur (transisi) — pantau pemicu: uji tenaga & orbit';
+      kejelasan = `JAWABAN LANGSUNG: klaim ${naik ? 'NAIK' : 'TURUN'} ke $${p.harga.toFixed(5)} — jendela ${p.tglAwal ?? '—'} → ${p.tglAkhir ?? p.tglTengah ?? '—'}${hariTersisa !== null ? ` (sisa ${hariTersisa} hari)` : ''}. JALUR A langsung: ${jA}. JALUR B ${naik ? 'turun-dulu-ke-zona-emas' : 'naik-dulu-ke-orbit-atas'}: ${jB}. SAAT INI: ${aktifTeks}. ADUAN FAKTOR: ${aduan.vonis}.`;
+    }
+    return { ...p, pendukung: aduan.pendukung, penolak: aduan.penolak, vonisAduan: aduan.vonis, jalur: jalurB ? [jalurA, jalurB] : [jalurA], jalurAktif: aktif, hariTersisa, kejelasan };
+  });
+}
+
+// ============================================================
 // BANGUN PASAL — setiap pasal: angka + tanggal + band + derivasi + pemicu
 // ============================================================
-function bandDari(harga: number, pitaPct: Angka): [number, number] {
-  const p = (pitaPct ?? 15) / 100;
+function bandDari(harga: number, pitaPct: number): [number, number] {
+  const p = pitaPct / 100;
   return [harga * (1 - p), harga * (1 + p)];
 }
 
