@@ -1604,6 +1604,64 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
   const wf = walkForward(candle, pivots);
   const ledger = ledgerHidup({ lantai: peta.lantai, hilal: peta.hilal }, hargaKini, candle, pivots, waktu, events, wf, tanggaNaik, tanggaTurun);
 
+  // PETA VISUAL (lmcf-v2) — data baku untuk peta parabolik SVG bendera:
+  // zigzag historis penuh + close harian + S/R + ATH/ATL + 2 cabang masa
+  // depan (waypoint ber-tanggal) + node bersenjata + kalender event.
+  // SEMUA dari data yang sudah dihitung — nol hitungan ganda (L8).
+  const hariKini = nowMs;
+  const akhirCabangMs = (jalur?.cabang ?? []).flatMap((c) => c.titik.map((t) => (t.tglAkhir ?? t.tglTengah) ? new Date((t.tglAkhir ?? t.tglTengah) + 'T00:00:00Z').getTime() : 0));
+  const akhirNodeMs = ledger.mesin.rantai.map((n) => new Date(n.tglAkhir + 'T00:00:00Z').getTime());
+  const horizonAkhirMs = Math.max(hariKini + 45 * HARI_MS, ...akhirCabangMs, ...akhirNodeMs, 0);
+  const horizonDariMs = Math.min(candle[0].t, pivots.length ? pivots[0].t : candle[0].t);
+  const petaChart: PetaChart = {
+    zigzag: pivots.map((p) => ({ t: ISO(p.t), p: p.p, jenis: p.tipe })),
+    closeTail: candle.map((c) => ({ t: ISO(c.t), c: c.c })),
+    support: sr.support.map((s) => ({ harga: s.harga, sentuhan: s.sentuhan })),
+    resistance: sr.resistance.map((s) => ({ harga: s.harga, sentuhan: s.sentuhan })),
+    ath: rank?.ath ? { harga: Math.max(rank.ath, athCandle), tgl: rank.athDate?.slice(0, 10) ?? ISO(athCandle ? Math.max(...candle.filter((c) => c.h === athCandle).map((c) => c.t)) : hariKini), sumber: rank.ath >= athCandle ? `gabungan (${rank.sumber ?? 'coingecko'})` : 'candle lokal' } : null,
+    atl: rank?.atl ? { harga: Math.min(rank.atl, atlCandle), tgl: rank.atlDate?.slice(0, 10) ?? '—', sumber: rank.atl <= atlCandle ? `gabungan (${rank.sumber ?? 'coingecko'})` : 'candle lokal' } : null,
+    kini: { t: ISO(hariKini), harga, fase: fase.fase },
+    horizon: { dari: ISO(horizonDariMs), ke: ISO(horizonAkhirMs) },
+    cabang: (jalur?.cabang ?? []).map((c) => ({
+      id: c.id, label: c.label, peluangPct: c.peluangPct,
+      titik: c.titik.map((t) => ({ langkah: t.langkah, arah: t.arah, harga: t.harga, tgl: t.tglTengah, tglAwal: t.tglAwal, tglAkhir: t.tglAkhir, peluangJalurPct: t.peluangJalurPct, acuanTeks: t.acuan?.teks ?? null })),
+    })),
+    events: events.map((e) => ({ t: e.t, jenis: e.jenis, arah: e.arah })),
+    kalender: kalender.filter((k) => k.hariMenuju >= -3 && k.hariMenuju <= 120).map((k) => ({ t: k.tanggal, judul: k.judul, tipe: k.tipe, dampak: k.dampak })),
+    nodes: ledger.mesin.rantai.map((n) => ({ id: n.id, jenis: n.jenis, arah: n.arah, hargaTarget: n.hargaTarget, tglAwal: n.tglAwal, tglAkhir: n.tglAkhir, status: n.status })),
+  };
+
+  // RADAR NODE (lmcf-v2) — setiap node bersenjata dijaga hidup: jarak ke
+  // pemicu + sisa umur jendela + 4 mesin pengawal (K1-K4) terangkat live.
+  const radarNode: NodeRadar[] = ledger.mesin.rantai.map((n) => {
+    const sisa = Math.round((new Date(n.tglAkhir + 'T00:00:00Z').getTime() - hariKini) / HARI_MS);
+    const lebar = Math.max(1, Math.round((new Date(n.tglAkhir + 'T00:00:00Z').getTime() - new Date(n.tglAwal + 'T00:00:00Z').getTime()) / HARI_MS) + 1);
+    const pemicu = n.jenis.includes('BREAKDOWN')
+      ? `close harian menembus ke bawah $${n.hargaTarget.toFixed(n.hargaTarget < 0.1 ? 5 : 4)}`
+      : n.jenis.includes('BREAKOUT')
+        ? `close harian menembus ke atas $${n.hargaTarget.toFixed(n.hargaTarget < 0.1 ? 5 : 4)}`
+        : `harga menyentuh $${n.hargaTarget.toFixed(n.hargaTarget < 0.1 ? 5 : 4)}`;
+    return {
+      id: n.id, jenis: n.jenis, arah: n.arah, hargaTarget: n.hargaTarget,
+      jarakPct: harga != null ? r1((n.hargaTarget / harga - 1) * 100) : null,
+      tglAwal: n.tglAwal, tglAkhir: n.tglAkhir, sisaHari: sisa, lebarJendelaHari: lebar,
+      status: n.status, rantaiDari: n.rantaiDari,
+      pemicu,
+      mesin: [
+        { kode: 'K1', nama: 'PEMBALIK', teks: 'BOS lawan arah setelah emit → GAGAL-ARAH, jalur sisa dihitung ulang dari harga kini' },
+        { kode: 'K2', nama: 'TEMUS', teks: `menembus ≥ pita ${ledger.mesin.pitaPct}% → node jadi PERANTARA, magnet struktural berikutnya didaftarkan otomatis` },
+        { kode: 'K3', nama: 'UMUR', teks: `lewat ${lebar * 2} hari tanpa sentuh → KEWALUARSA, jarak kematian dicatat untuk kalibrasi` },
+        { kode: 'K4', nama: 'KALENDER', teks: 'jendela lewat tanpa kejadian → MELESET, jendela berikutnya dilebar ±' + ledger.mesin.kalibrasi.lebarJendelaHari + ' hari + probabilitas dideflasi' },
+      ],
+    };
+  });
+  const radar: Radar = {
+    nBersenjata: radarNode.filter((n) => n.status === 'BELUM').length,
+    nSelesai: radarNode.filter((n) => n.status !== 'BELUM').length,
+    node: radarNode,
+    teks: `${radarNode.filter((n) => n.status === 'BELUM').length} node bersenjata dijaga hidup — masing-masing diawasi 4 mesin (K1 arah · K2 tembus · K3 umur · K4 kalender); jarak pemicu + sisa umur jendela diperbarui setiap siklus; kesalahan tidak pernah dihapus (L4)`,
+  };
+
   // memori berkelanjutan
   const memori = {
     teks: `memori ${simbol}: ${legs.filter((l) => l.arah === 'NAIK').length} leg naik + ${legs.filter((l) => l.arah === 'TURUN').length} leg turun + ${events.length} event struktur tersimpan; ledger ${ledger.skor.total} prediksi (tepat ${ledger.skor.tepat} · tembus ${ledger.skor.tembus} · meleset ${ledger.skor.meleset} · kewaluarsa ${ledger.skor.kewaluarsa} · gagal-arah ${ledger.skor.gagalArah} · belum ${ledger.skor.belum}); walk-forward ${wf.nUji} titik uji; mesin salah-jalan pita ${ledger.mesin.pitaPct}%`,
@@ -1686,6 +1744,8 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     },
     jalur,
     salahJalan: ledger.mesin,
+    petaChart,
+    radar,
     praKejadian: praKejadian(candle, swings, events, harga),
     pascaTarget: pasca,
     pola,
@@ -1724,6 +1784,8 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       probabilitas: 'skenario 30 hari = distribusi nasib pola mirip (fallback pasca-target); kalibrasi dari ledger hidup',
       walkForward: 'tiap pivot historis: potong data ≤ t → aturan prediksi SAMA dengan mesin hidup → bandingkan pivot aktual (arah/waktu/harga)',
       ledger: 'prediksi dikunci sebelum kejadian (id jenis|level); MESIN SALAH JALAN (msj-v1): TEPAT = sentuh dalam pita · TEMBUS = menembus ≥ pita (walk-forward errHarga) → rantai magnet struktural berikutnya · GAGAL-ARAH = BOS lawan arah setelah emit (bukti candle) · MELESET = jendela lewat · KEWALUARSA = >2× jendela; setiap kematian mencatat resHarga + jarak → kalibrasi',
+      petaChart: 'peta SVG bendera = zigzag penuh (pivot aspek-pasar, sama logika — nol hitungan ganda) + close harian + zona S/R + garis ATH/ATL gabungan (ambil ekstrem dua sumber, sebut sumber) + garis SEKARANG + 2 cabang waypoint ber-tanggal (tglTengah = titik, tglAwal→tglAkhir = jendela keyakinan) + node bersenjata + kalender event FAKTA; skala harga logaritmik (standar kripto); area kanan garis kini = PROYEKSI (belum terjadi, L1)',
+      radar: 'radar node = node status BELUM dari ledger hidup; tiap node → jarakPct = (target/harga kini − 1)×100 + sisaHari = tglAkhir − hari ini + 4 mesin pengawal terangkat (K1 PEMBALIK · K2 TEMUS pita walk-forward · K3 UMUR 2× jendela · K4 KALENDER lebar kesalahan terukur); node selesai tidak dihapus — jadi pelajaran (L4)',
       salahJalan: '4 kasus pemilik → 4 mesin: K1 arah-salah → PEMBALIK (BOS lawan arah = GAGAL-ARAH, jalur sisa recompute); K2 lebih-curam → TEMBUS (node jadi PERANTARA, magnet berikutnya dari tangga terukur dgn jendela distribusi leg); K3 ATH/ATL gagal/baru → UMUR (2× jendela) + rekor ordinal+1 + tangga ekstensi di atas/bawah rekor; K4 hari-tak-datang → KALIBRASI (jendela emisi dilebar ±errWaktu terukur, probabilitas dideflasi akurasi hidup); semua ambang dari data koin sendiri — dilarang angka karangan',
       integrasi: 'bissbol/radar-roso/dompet = snapshot read-only; wallstreet = 1 fetch TTL 300 dtk; aspek = fungsi murni diimpor; massa kep = Σ bobot×keyakinan',
     },
