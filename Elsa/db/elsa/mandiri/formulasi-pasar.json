@@ -1,9 +1,9 @@
 {
- "at": "2026-12-04T05:23:48Z",
+ "at": "2026-12-04T05:29:04Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.0833,
-  "ubah24jPct": -10.81,
+  "harga": 0.08305,
+  "ubah24jPct": -10.12,
   "oi": 824620,
   "oiD24Pct": 13.43,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": 0.1525,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 61,
+  "kepastian": 62,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,24 +31,24 @@
   "qty": 5200.21,
   "entry": 0.0882503,
   "tp": 0.0813024,
-  "hargaKini": 0.0833,
-  "pnlMengambangUsd": 25.74,
-  "roePct": 5.61,
-  "ekuitasHidupUsd": 498.5,
-  "sisaMenujuTpPct": 2.4,
+  "hargaKini": 0.08305,
+  "pnlMengambangUsd": 27.04,
+  "roePct": 5.89,
+  "ekuitasHidupUsd": 499.8,
+  "sisaMenujuTpPct": 2.1,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08330 (-10.81% 24j). Vonis SELL/TURUN kepastian 61. OI 824620 (+13.43% 24j), funding 0.0050%, loncih long 53% vs whale top-share 49% (delta +0.00%). Monte Carlo pTarget 74% vs pStop 77% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $498.50 (-50.1% dari bibit $1000). Posisi SHORT PnL $+25.74 ROE +5.61% — status SELARAS. Jarak ke TP: sisa 2.40% harga. Tonggak berikut: $1000 (perlu +100.6%).",
+  "bacaan": "Harga 0.08305 (-10.12% 24j). Vonis SELL/TURUN kepastian 62. OI 824620 (+13.43% 24j), funding 0.0050%, loncih long 53% vs whale top-share 49% (delta +0.00%). Monte Carlo pTarget 74% vs pStop 77% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $499.80 (-50.0% dari bibit $1000). Posisi SHORT PnL $+27.04 ROE +5.89% — status SELARAS. Jarak ke TP: sisa 2.10% harga. Tonggak berikut: $1000 (perlu +100.1%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 498.5,
+  "ekuitas": 499.8,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 100.6,
-  "cuanTotalPct": -50.15,
+  "persenKeTonggak": 100.08,
+  "cuanTotalPct": -50.02,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
