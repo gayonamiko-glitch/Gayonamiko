@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T21:17:44Z",
+ "at": "2026-12-04T21:18:47Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.4,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: puncak-segar, tarikan-dalam, tape-searah",
  "harga": 0.08152,
  "puncak24j": 0.0892,
- "umurPuncakMenit": 1359.7,
+ "umurPuncakMenit": 1360.7,
  "drawdownPct": 8.61,
  "kecocokanKasus": [
   {
@@ -22,20 +22,20 @@
   }
  ],
  "bukti": [
-  "momen5m +0.21%, 10/15 menit positif",
-  "puncak 24j 1360 mnt lalu, harga 8.6% di bawahnya",
+  "momen5m +0.20%, 10/15 menit positif",
+  "puncak 24j 1361 mnt lalu, harga 8.6% di bawahnya",
   "tarik-balik 8.6% dari puncak",
-  "imbang beli -83%",
-  "perubahan 24j -6.74%",
+  "imbang beli -80%",
+  "perubahan 24j -6.77%",
   "funding 0.005% — dingin",
   "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-04T21:17:44Z",
+  "at": "2026-12-04T21:18:47Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-04T20:17:19Z",
-  "prediksi": "LEMAH",
+  "prediksiAt": "2026-12-04T20:18:20Z",
+  "prediksi": "BUKA-CAMPUR",
   "harga0": 0.082,
   "harga60m": 0.08152,
   "chgPct": -0.59,
