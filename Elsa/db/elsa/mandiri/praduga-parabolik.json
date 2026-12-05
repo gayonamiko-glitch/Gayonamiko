@@ -1,44 +1,44 @@
 {
- "at": "2026-12-05T05:22:53Z",
- "fase": "PARABOLIK",
- "skorFase": 0.7,
- "masihNaikSkor": 60.8,
+ "at": "2026-12-05T05:28:00Z",
+ "fase": "NETRAL",
+ "skorFase": 0.3,
+ "masihNaikSkor": 65.0,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.08306,
+ "harga": 0.08321,
  "puncak24j": 0.0843,
- "umurPuncakMenit": 806.2,
- "drawdownPct": 1.47,
+ "umurPuncakMenit": 811.3,
+ "drawdownPct": 1.29,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 10.2% (2026-12-02 13:37 UTC)",
-   "skor": 0.75,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": -10.9
   },
   {
    "kasus": "MELONJAK 11.6% (2026-12-02 13:02 UTC)",
-   "skor": 0.75,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": -12.2
   }
  ],
  "bukti": [
-  "momen5m -0.78%, 6/15 menit positif",
-  "puncak 24j 806 mnt lalu, harga 1.5% di bawahnya",
-  "tarik-balik 1.5% dari puncak",
-  "imbang beli +79%",
-  "perubahan 24j -0.23%",
+  "momen5m +0.05%, 7/15 menit positif",
+  "puncak 24j 811 mnt lalu, harga 1.3% di bawahnya",
+  "tarik-balik 1.3% dari puncak",
+  "imbang beli +13%",
+  "perubahan 24j +0.28%",
   "funding 0.005% — dingin",
-  "ritme menit naik 6/15",
-  "fase terdeteksi PARABOLIK (skor bentuk 0.70)"
+  "ritme menit naik 7/15",
+  "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-05T05:22:53Z",
+  "at": "2026-12-05T05:28:00Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-05T04:22:31Z",
+  "prediksiAt": "2026-12-05T04:27:41Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08148,
-  "harga60m": 0.08306,
-  "chgPct": 1.94,
+  "harga0": 0.08225,
+  "harga60m": 0.08321,
+  "chgPct": 1.17,
   "verdict": "MELESET"
  }
 }
