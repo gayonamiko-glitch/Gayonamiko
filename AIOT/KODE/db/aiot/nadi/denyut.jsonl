@@ -3736,3 +3736,39 @@
 {"at":"2026-12-05T20:50:00+00:00","denyutKe":2077,"status":"HIDUP","app":"HIDUP","menit":10403,"otonom":1182,"harga":0.0819,"ujian":"LULUS_SEMPURNA"}
 {"at": "2026-12-05T20:55:00+00:00", "denyutKe": 2078, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
 {"at":"2026-12-05T20:55:00+00:00","denyutKe":2078,"status":"HIDUP","app":"HIDUP","menit":10408,"otonom":1186,"harga":0.08167,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:00:00+00:00", "denyutKe": 2079, "jenis": "PRADUGA-PARABOLIK", "jawaban": "TIDAK — MOMENTUM SUDAH MATI", "keyakinan": 72, "fase": "MENIKA", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:00:00+00:00","denyutKe":2079,"status":"HIDUP","app":"HIDUP","menit":10414,"otonom":1191,"harga":0.08167,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:05:00+00:00", "denyutKe": 2080, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:05:00+00:00","denyutKe":2080,"status":"HIDUP","app":"HIDUP","menit":10419,"otonom":1196,"harga":0.082,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:10:00+00:00", "denyutKe": 2081, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:10:00+00:00","denyutKe":2081,"status":"HIDUP","app":"HIDUP","menit":10423,"otonom":1201,"harga":0.08201,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:15:00+00:00", "denyutKe": 2082, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:15:00+00:00","denyutKe":2082,"status":"HIDUP","app":"HIDUP","menit":10429,"otonom":1205,"harga":0.08255,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:20:00+00:00", "denyutKe": 2083, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:20:00+00:00","denyutKe":2083,"status":"HIDUP","app":"HIDUP","menit":10435,"otonom":1210,"harga":0.08239,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:25:00+00:00", "denyutKe": 2084, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:25:00+00:00","denyutKe":2084,"status":"HIDUP","app":"HIDUP","menit":10439,"otonom":1215,"harga":0.08242,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:30:00+00:00", "denyutKe": 2085, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:30:00+00:00","denyutKe":2085,"status":"HIDUP","app":"HIDUP","menit":10445,"otonom":1220,"harga":0.08327,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:35:00+00:00", "denyutKe": 2086, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:35:00+00:00","denyutKe":2086,"status":"HIDUP","app":"HIDUP","menit":10449,"otonom":1225,"harga":0.08352,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:40:00+00:00", "denyutKe": 2087, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:40:00+00:00","denyutKe":2087,"status":"HIDUP","app":"HIDUP","menit":10454,"otonom":1230,"harga":0.08344,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:45:00+00:00", "denyutKe": 2088, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:45:00+00:00","denyutKe":2088,"status":"HIDUP","app":"HIDUP","menit":10459,"otonom":1235,"harga":0.08404,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:50:00+00:00", "denyutKe": 2089, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:50:00+00:00","denyutKe":2089,"status":"HIDUP","app":"HIDUP","menit":10465,"otonom":1239,"harga":0.0841,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T21:55:00+00:00", "denyutKe": 2090, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T21:55:00+00:00","denyutKe":2090,"status":"HIDUP","app":"HIDUP","menit":10469,"otonom":1244,"harga":0.08411,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:00:00+00:00", "denyutKe": 2091, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:00:00+00:00","denyutKe":2091,"status":"HIDUP","app":"HIDUP","menit":10474,"otonom":1249,"harga":0.08411,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:05:00+00:00", "denyutKe": 2092, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:05:00+00:00","denyutKe":2092,"status":"HIDUP","app":"HIDUP","menit":10479,"otonom":1254,"harga":0.08438,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:10:00+00:00", "denyutKe": 2093, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:10:00+00:00","denyutKe":2093,"status":"HIDUP","app":"HIDUP","menit":10485,"otonom":1259,"harga":0.08407,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:15:00+00:00", "denyutKe": 2094, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:15:00+00:00","denyutKe":2094,"status":"HIDUP","app":"HIDUP","menit":10490,"otonom":1264,"harga":0.08478,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:20:00+00:00", "denyutKe": 2095, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:20:00+00:00","denyutKe":2095,"status":"HIDUP","app":"HIDUP","menit":10494,"otonom":1269,"harga":0.08495,"ujian":"LULUS_SEMPURNA"}
+{"at": "2026-12-05T22:25:00+00:00", "denyutKe": 2096, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 74, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-05T22:25:00+00:00","denyutKe":2096,"status":"HIDUP","app":"HIDUP","menit":10499,"otonom":1273,"harga":0.08421,"ujian":"LULUS_SEMPURNA"}
