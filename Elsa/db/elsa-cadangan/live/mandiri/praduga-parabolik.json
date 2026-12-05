@@ -1,14 +1,14 @@
 {
- "at": "2026-12-05T22:18:01Z",
+ "at": "2026-12-05T22:23:09Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 41.2,
- "jawabanKode": "BUKA-CAMPUR",
- "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.07906,
+ "masihNaikSkor": 57.0,
+ "jawabanKode": "NAIK",
+ "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
+ "harga": 0.07879,
  "puncak24j": 0.08449,
- "umurPuncakMenit": 809.4,
- "drawdownPct": 6.43,
+ "umurPuncakMenit": 814.5,
+ "drawdownPct": 6.75,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 10.2% (2026-12-02 13:37 UTC)",
@@ -22,23 +22,23 @@
   }
  ],
  "bukti": [
-  "momen5m -0.09%, 8/15 menit positif",
-  "puncak 24j 809 mnt lalu, harga 6.4% di bawahnya",
-  "tarik-balik 6.4% dari puncak",
-  "imbang beli +55%",
-  "perubahan 24j -1.91%",
-  "funding 0.007% — dingin",
-  "ritme menit naik 8/15",
+  "momen5m +0.42%, 10/15 menit positif",
+  "puncak 24j 814 mnt lalu, harga 6.8% di bawahnya",
+  "tarik-balik 6.8% dari puncak",
+  "imbang beli +43%",
+  "perubahan 24j -1.62%",
+  "funding 0.008% — dingin",
+  "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-05T22:18:01Z",
+  "at": "2026-12-05T22:23:09Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-05T21:17:42Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.07816,
-  "harga60m": 0.07906,
-  "chgPct": 1.15,
-  "verdict": "MELESET"
+  "prediksiAt": "2026-12-05T21:22:47Z",
+  "prediksi": "LEMAH",
+  "harga0": 0.07843,
+  "harga60m": 0.07879,
+  "chgPct": 0.46,
+  "verdict": "SISI"
  }
 }
