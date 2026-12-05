@@ -1,30 +1,30 @@
 {
- "at": "2026-12-05T11:54:03Z",
- "detakKe": 1452,
+ "at": "2026-12-05T12:55:30Z",
+ "detakKe": 1464,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 886,
-   "teruji": 863,
-   "rata_maju5m": 0.0345,
+   "kejadian": 897,
+   "teruji": 877,
+   "rata_maju5m": 0.0276,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 519,
-   "teruji": 506,
-   "rata_maju5m": -0.0738,
+   "kejadian": 513,
+   "teruji": 502,
+   "rata_maju5m": -0.0756,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 221,
-   "teruji": 215,
-   "rata_maju5m": -0.0611,
+   "kejadian": 232,
+   "teruji": 227,
+   "rata_maju5m": -0.056,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 245,
-   "teruji": 237,
-   "rata_maju5m": 0.0503,
+   "kejadian": 235,
+   "teruji": 231,
+   "rata_maju5m": 0.0424,
    "putusan": "VALID"
   },
   "funding_panas": {
@@ -34,7 +34,7 @@
    "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1387,
+   "banding": 1394,
    "kejadian": 14,
    "rasio": 0.01
   },
@@ -48,16 +48,16 @@
   "jam_terburuk": [
    {
     "jam": "10",
-    "n": 66,
-    "rata_maju5m": -0.2018
+    "n": 53,
+    "rata_maju5m": -0.2336
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 863x: rata maju-5m +0.035% — pertahankan sebagai sinyal naik",
-  "momentum turun teruji 506x: rata maju-5m -0.074% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 215x: rata maju-5m -0.061% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 237x: rata maju-5m +0.050% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 877x: rata maju-5m +0.028% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 502x: rata maju-5m -0.076% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 227x: rata maju-5m -0.056% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 231x: rata maju-5m +0.042% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [
   "funding_panas"
