@@ -1,30 +1,30 @@
 {
- "at": "2026-12-05T10:52:42Z",
- "detakKe": 1440,
+ "at": "2026-12-05T11:54:03Z",
+ "detakKe": 1452,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 885,
-   "teruji": 861,
-   "rata_maju5m": 0.0404,
+   "kejadian": 886,
+   "teruji": 863,
+   "rata_maju5m": 0.0345,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
    "kejadian": 519,
    "teruji": 506,
-   "rata_maju5m": -0.0623,
+   "rata_maju5m": -0.0738,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 209,
-   "teruji": 203,
-   "rata_maju5m": -0.0673,
+   "kejadian": 221,
+   "teruji": 215,
+   "rata_maju5m": -0.0611,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 247,
-   "teruji": 240,
-   "rata_maju5m": 0.0528,
+   "kejadian": 245,
+   "teruji": 237,
+   "rata_maju5m": 0.0503,
    "putusan": "VALID"
   },
   "funding_panas": {
@@ -34,9 +34,9 @@
    "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1385,
-   "kejadian": 16,
-   "rasio": 0.012
+   "banding": 1387,
+   "kejadian": 14,
+   "rasio": 0.01
   },
   "jam_terbaik": [
    {
@@ -47,17 +47,17 @@
   ],
   "jam_terburuk": [
    {
-    "jam": "01",
-    "n": 57,
-    "rata_maju5m": -0.1609
+    "jam": "10",
+    "n": 66,
+    "rata_maju5m": -0.2018
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 861x: rata maju-5m +0.040% — pertahankan sebagai sinyal naik",
-  "momentum turun teruji 506x: rata maju-5m -0.062% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 203x: rata maju-5m -0.067% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 240x: rata maju-5m +0.053% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 863x: rata maju-5m +0.035% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 506x: rata maju-5m -0.074% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 215x: rata maju-5m -0.061% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 237x: rata maju-5m +0.050% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [
   "funding_panas"
