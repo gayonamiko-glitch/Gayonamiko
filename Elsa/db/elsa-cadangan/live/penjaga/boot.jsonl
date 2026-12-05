@@ -2645,3 +2645,8 @@
 {"at":"2026-12-05T00:27:31.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
 {"at":"2026-12-05T00:27:38.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-12-05T00:27:38.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-05T02:47:06.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-05T02:47:06.000Z","peristiwa":"WATCHDOG-DINYALAKAN","detail":"penjaga independen bangkit bersama server (pasal 7D)"}
+{"at":"2026-12-05T02:47:06.000Z","peristiwa":"SIKLUS-DINYALAKAN","detail":"daemon tak pernah tidur bangkit bersama server (V13: berburu tanpa jeda)"}
+{"at":"2026-12-05T02:47:06.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-05T02:47:06.000Z","peristiwa":"PELINDUNG-DB-DINYALAKAN","detail":"pengawal database abadi: cermin db/elsa-cadangan + snapshot + auto-pulih (mandat 2026-11-29)"}
