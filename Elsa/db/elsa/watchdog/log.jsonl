@@ -10274,3 +10274,7 @@
 {"at":"2026-12-05T02:50:30.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-05T02:51:30.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-05T02:51:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-05T02:52:31.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-05T02:52:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-05T02:53:33.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-05T02:53:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
