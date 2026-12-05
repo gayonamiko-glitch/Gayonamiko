@@ -11504,3 +11504,9 @@
 {"at":"2026-12-05T13:14:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-05T13:15:00.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-05T13:15:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-05T13:16:01.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-05T13:16:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-05T13:17:05.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-05T13:17:07.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-05T13:18:07.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-05T13:18:08.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
