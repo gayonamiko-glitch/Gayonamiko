@@ -1015,3 +1015,15 @@
 {"at":"2026-12-05T00:27:42+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
 {"at":"2026-12-05T00:27:43+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9180 umurDenyut=42dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
 {"at":"2026-12-05T00:30:08+00:00","jenis":"LAHIR","pesan":"automata repair menyala — penolak kematian berpola (ujian pemilik 2026-12-01)"}
+{"at":"2026-12-05T00:35:09+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T00:35:10+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9189 umurDenyut=9dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-05T00:40:10+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T00:40:12+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9194 umurDenyut=10dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-05T00:45:12+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T00:45:13+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9199 umurDenyut=12dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-05T00:50:13+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T00:50:15+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9204 umurDenyut=14dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-05T00:55:15+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T00:55:16+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9209 umurDenyut=15dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-05T01:00:16+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-05T01:00:18+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=9214 umurDenyut=17dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
