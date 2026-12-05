@@ -27990,3 +27990,12 @@
 {"at":"2026-12-05T21:02:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":10935,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-05T21:02:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":10947,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-05T21:02:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":10959,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-05T21:02:58.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-05T21:02:58.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   413 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 11.0s (compile: 9ms, render: 11.0s)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  G","restart_ke":1}}
+{"at":"2026-12-05T21:02:58.000Z","peristiwa":"MULAI","detail":{"pid":1526,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-05T21:03:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-05T21:03:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":43,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-05T21:04:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
+{"at":"2026-12-05T21:04:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":110,"mode":"dev.sh"}}
+{"at":"2026-12-05T21:05:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":44,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh"}}
+{"at":"2026-12-05T21:05:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":171,"mode":"dev.sh"}}
