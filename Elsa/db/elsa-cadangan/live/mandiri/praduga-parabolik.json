@@ -1,5 +1,5 @@
 {
- "at": "2026-12-05T06:53:53Z",
+ "at": "2026-12-05T06:54:54Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 60.9,
@@ -7,7 +7,7 @@
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
  "harga": 0.08198,
  "puncak24j": 0.0843,
- "umurPuncakMenit": 897.7,
+ "umurPuncakMenit": 898.8,
  "drawdownPct": 2.75,
  "kecocokanKasus": [
   {
@@ -22,23 +22,23 @@
   }
  ],
  "bukti": [
-  "momen5m +0.24%, 10/15 menit positif",
-  "puncak 24j 898 mnt lalu, harga 2.8% di bawahnya",
+  "momen5m +0.11%, 10/15 menit positif",
+  "puncak 24j 899 mnt lalu, harga 2.8% di bawahnya",
   "tarik-balik 2.8% dari puncak",
-  "imbang beli +39%",
-  "perubahan 24j -0.30%",
+  "imbang beli +43%",
+  "perubahan 24j -0.09%",
   "funding 0.005% — dingin",
   "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-05T06:53:53Z",
+  "at": "2026-12-05T06:54:54Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-05T05:53:43Z",
+  "prediksiAt": "2026-12-05T05:54:45Z",
   "prediksi": "NAIK",
-  "harga0": 0.08207,
+  "harga0": 0.08194,
   "harga60m": 0.08198,
-  "chgPct": -0.11,
+  "chgPct": 0.05,
   "verdict": "SISI"
  }
 }
