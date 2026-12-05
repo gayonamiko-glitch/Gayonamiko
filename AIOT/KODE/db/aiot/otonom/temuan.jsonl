@@ -61,3 +61,455 @@
 {"at":"2026-12-05T00:29:58+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
 {"at":"2026-12-05T00:34:02+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
 {"at":"2026-12-05T00:34:05+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at": "2026-12-05T01:53:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}
+{"at": "2026-12-05T01:54:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}
+{"at": "2026-12-05T01:55:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}
+{"at": "2026-12-05T01:56:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T01:57:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T01:58:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T01:59:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T02:00:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T02:01:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
+{"at": "2026-12-05T02:02:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:03:47+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:04:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:05:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:06:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:07:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
+{"at": "2026-12-05T02:08:55+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
+{"at": "2026-12-05T02:09:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
+{"at": "2026-12-05T02:10:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
+{"at": "2026-12-05T02:11:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
+{"at": "2026-12-05T02:13:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
+{"at": "2026-12-05T02:14:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:15:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:16:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:17:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:18:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:19:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
+{"at": "2026-12-05T02:20:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:21:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:22:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:23:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:24:19+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:25:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
+{"at": "2026-12-05T02:26:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:27:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:28:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:29:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:30:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:31:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at": "2026-12-05T02:32:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:33:33+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:34:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:35:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:36:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:37:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.2jam"}
+{"at": "2026-12-05T02:38:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:39:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:40:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:41:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:42:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:43:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.3jam"}
+{"at": "2026-12-05T02:44:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.4jam"}
+{"at": "2026-12-05T02:45:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.4jam"}
+{"at": "2026-12-05T02:46:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.4jam"}
+{"at": "2026-12-05T02:47:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.4jam"}
+{"at": "2026-12-05T02:49:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.4jam"}
+{"at": "2026-12-05T02:50:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:51:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:52:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:53:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:54:11+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:55:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.5jam"}
+{"at": "2026-12-05T02:56:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T02:57:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T02:58:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T02:59:19+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T03:00:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T03:01:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.6jam"}
+{"at": "2026-12-05T03:02:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:03:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:04:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:05:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:06:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:07:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.7jam"}
+{"at": "2026-12-05T03:08:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:09:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:10:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:11:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:12:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:13:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.8jam"}
+{"at": "2026-12-05T03:14:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:15:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:16:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:17:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:18:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:19:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.9jam"}
+{"at": "2026-12-05T03:20:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.0jam"}
+{"at": "2026-12-05T03:21:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.0jam"}
+{"at": "2026-12-05T03:22:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.0jam"}
+{"at": "2026-12-05T03:23:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.0jam"}
+{"at": "2026-12-05T03:23:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-05T03:24:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.0jam"}
+{"at": "2026-12-05T03:24:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-05T03:26:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:26:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:27:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:27:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:28:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:28:03+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:29:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:29:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:30:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:30:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:31:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.1jam"}
+{"at": "2026-12-05T03:31:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-05T03:32:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:32:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:33:11+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:33:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:34:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:34:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:35:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:35:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:36:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:36:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:37:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-05T03:37:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-05T03:38:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:38:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:39:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:39:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:40:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:40:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:41:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:41:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:42:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:42:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:43:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-05T03:43:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-05T03:44:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:44:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:45:33+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:45:33+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:46:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:46:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:47:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:47:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:48:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:48:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:49:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
+{"at": "2026-12-05T03:49:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-05T03:50:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:50:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:51:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:51:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:52:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:52:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:53:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:53:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:54:47+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:54:47+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:55:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.5jam"}
+{"at": "2026-12-05T03:55:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-05T03:56:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.6jam"}
+{"at": "2026-12-05T03:56:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-05T03:57:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.6jam"}
+{"at": "2026-12-05T03:57:52+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-05T03:58:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.6jam"}
+{"at": "2026-12-05T03:58:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-05T03:59:55+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.6jam"}
+{"at": "2026-12-05T03:59:55+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-05T04:00:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.6jam"}
+{"at": "2026-12-05T04:00:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-05T04:01:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:01:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:03:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:03:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:04:02+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:04:02+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:05:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:05:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:06:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:06:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:07:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.7jam"}
+{"at": "2026-12-05T04:07:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-05T04:08:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:08:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:09:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:09:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:10:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:10:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:11:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:11:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:12:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:12:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:13:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.8jam"}
+{"at": "2026-12-05T04:13:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-05T04:14:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:14:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:15:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:15:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:16:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:16:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:17:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:17:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:18:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:18:27+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:19:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.9jam"}
+{"at": "2026-12-05T04:19:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-05T04:20:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:20:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:21:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:21:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:22:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:22:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:23:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:23:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:24:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:24:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:25:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.0jam"}
+{"at": "2026-12-05T04:25:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-05T04:26:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:26:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:27:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:27:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:28:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:28:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:29:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:29:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:30:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:30:48+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:31:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.1jam"}
+{"at": "2026-12-05T04:31:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.1jam\"}"}
+{"at": "2026-12-05T04:32:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.2jam"}
+{"at": "2026-12-05T04:32:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.2jam\"}"}
+{"at": "2026-12-05T04:33:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.2jam"}
+{"at": "2026-12-05T04:33:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.2jam\"}"}
+{"at": "2026-12-05T04:34:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.2jam"}
+{"at": "2026-12-05T04:34:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.2jam\"}"}
+{"at": "2026-12-05T04:36:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.2jam"}
+{"at": "2026-12-05T04:36:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.2jam\"}"}
+{"at": "2026-12-05T04:37:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.2jam"}
+{"at": "2026-12-05T04:37:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.2jam\"}"}
+{"at": "2026-12-05T04:38:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:38:03+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:39:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:39:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:40:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:40:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:41:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:41:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:42:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:42:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:43:11+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.3jam"}
+{"at": "2026-12-05T04:43:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.3jam\"}"}
+{"at": "2026-12-05T04:44:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:44:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:45:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:45:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:46:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:46:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:47:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:47:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:48:19+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:48:19+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:49:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.4jam"}
+{"at": "2026-12-05T04:49:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.4jam\"}"}
+{"at": "2026-12-05T04:50:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:50:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:51:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:51:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:52:24+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:52:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:53:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:53:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:54:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:54:27+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:55:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.5jam"}
+{"at": "2026-12-05T04:55:29+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.5jam\"}"}
+{"at": "2026-12-05T04:56:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T04:56:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T04:57:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T04:57:32+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T04:58:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T04:58:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T04:59:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T04:59:35+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T05:00:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T05:00:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T05:01:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.6jam"}
+{"at": "2026-12-05T05:01:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.6jam\"}"}
+{"at": "2026-12-05T05:02:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:02:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:03:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:03:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:04:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:04:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:05:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:05:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:06:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:06:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:07:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.7jam"}
+{"at": "2026-12-05T05:07:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.7jam\"}"}
+{"at": "2026-12-05T05:08:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:08:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:09:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:09:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:10:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:10:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:11:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:11:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:12:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:12:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:13:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.8jam"}
+{"at": "2026-12-05T05:13:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.8jam\"}"}
+{"at": "2026-12-05T05:14:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.9jam"}
+{"at": "2026-12-05T05:14:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.9jam\"}"}
+{"at": "2026-12-05T05:15:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.9jam"}
+{"at": "2026-12-05T05:15:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.9jam\"}"}
+{"at": "2026-12-05T05:17:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.9jam"}
+{"at": "2026-12-05T05:17:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.9jam\"}"}
+{"at": "2026-12-05T05:18:02+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.9jam"}
+{"at": "2026-12-05T05:18:02+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.9jam\"}"}
+{"at": "2026-12-05T05:19:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 4.9jam"}
+{"at": "2026-12-05T05:19:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"4.9jam\"}"}
+{"at": "2026-12-05T05:20:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:20:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:21:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:21:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:22:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:22:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:23:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:23:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:24:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:24:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:25:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.0jam"}
+{"at": "2026-12-05T05:25:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.0jam\"}"}
+{"at": "2026-12-05T05:26:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:26:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:27:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:27:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:28:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:28:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:29:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:29:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:30:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:30:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:31:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.1jam"}
+{"at": "2026-12-05T05:31:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.1jam\"}"}
+{"at": "2026-12-05T05:32:24+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:32:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:33:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:33:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:34:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:34:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:35:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:35:29+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:36:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:36:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:37:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.2jam"}
+{"at": "2026-12-05T05:37:32+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.2jam\"}"}
+{"at": "2026-12-05T05:38:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:38:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:39:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:39:35+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:40:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:40:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:41:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:41:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:42:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:42:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:43:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.3jam"}
+{"at": "2026-12-05T05:43:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.3jam\"}"}
+{"at": "2026-12-05T05:44:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:44:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:45:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:45:43+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:46:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:46:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:47:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:47:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:48:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:48:48+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:49:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.4jam"}
+{"at": "2026-12-05T05:49:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.4jam\"}"}
+{"at": "2026-12-05T05:50:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.5jam"}
+{"at": "2026-12-05T05:50:52+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.5jam\"}"}
+{"at": "2026-12-05T05:51:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.5jam"}
+{"at": "2026-12-05T05:51:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.5jam\"}"}
+{"at": "2026-12-05T05:52:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.5jam"}
+{"at": "2026-12-05T05:52:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.5jam\"}"}
+{"at": "2026-12-05T05:53:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.5jam"}
+{"at": "2026-12-05T05:53:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.5jam\"}"}
+{"at": "2026-12-05T05:54:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.5jam"}
+{"at": "2026-12-05T05:54:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.5jam\"}"}
+{"at": "2026-12-05T05:55:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T05:55:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T05:57:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T05:57:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T05:58:02+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T05:58:02+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T05:59:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T05:59:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T06:00:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T06:00:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T06:01:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.6jam"}
+{"at": "2026-12-05T06:01:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.6jam\"}"}
+{"at": "2026-12-05T06:02:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:02:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:03:11+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:03:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:04:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:04:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:05:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:05:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:06:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:06:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:07:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.7jam"}
+{"at": "2026-12-05T06:07:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.7jam\"}"}
+{"at": "2026-12-05T06:08:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:08:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:09:24+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:09:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:10:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:10:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:11:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:11:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:12:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:12:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:13:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.8jam"}
+{"at": "2026-12-05T06:13:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.8jam\"}"}
+{"at": "2026-12-05T06:14:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:14:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:15:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:15:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:16:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:16:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:17:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:17:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:18:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:18:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:19:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-05T06:19:43+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
+{"at": "2026-12-05T06:20:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:20:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:21:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:21:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:22:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:22:48+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:23:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:23:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:24:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:24:52+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:25:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.0jam"}
+{"at": "2026-12-05T06:25:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.0jam\"}"}
+{"at": "2026-12-05T06:26:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.1jam"}
+{"at": "2026-12-05T06:26:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.1jam\"}"}
+{"at": "2026-12-05T06:27:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.1jam"}
+{"at": "2026-12-05T06:27:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.1jam\"}"}
+{"at": "2026-12-05T06:28:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.1jam"}
+{"at": "2026-12-05T06:28:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.1jam\"}"}
+{"at": "2026-12-05T06:30:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 6.1jam"}
+{"at": "2026-12-05T06:30:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"6.1jam\"}"}
