@@ -1,36 +1,31 @@
 {
- "at": "2026-12-05T11:05:01.348Z",
+ "at": "2026-12-05T12:15:00.670Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 11,
- "lompatanPct": 12.58,
- "rokJam": 2.03,
- "analog": {
-  "nAnalog": 191,
-  "pctLanjut": 78.5,
-  "medianAkhirPct": 8.1,
-  "umurJam": 12
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 12,
+ "lompatanPct": 11.54,
+ "rokJam": 1.95,
+ "analog": null,
  "bukti": [
-  "lompatan +12.58% dari dasar 0.0740300 dalam 11 jam",
-  "ROC 6j +2.03% · kaki percepatan 5 · puncak tinggi beruntun 0",
+  "lompatan +11.54% dari dasar 0.0740300 dalam 12 jam",
+  "ROC 6j +1.95% · kaki percepatan 5 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 267 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 24 jam)",
-  "analog umur 12j (n=191): 78.5% terbukti TERUS NAIK — total akhir median +8.1% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -10.87% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j -12.96% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 12.58% dalam 11 jam, ROC 6j 2.03%, kaki 5, volume datar; 78.5% analog terbukti terus melaju (median akhir +8.1%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 11.54% / 12 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-12-05T11:15:01.348Z"
+ "kedaluwarsa": "2026-12-05T12:25:00.670Z"
 }
