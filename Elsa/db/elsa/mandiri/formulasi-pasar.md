@@ -1,78 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-06T15:23:20Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:23:37Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:23:53Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:24:08Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:24:36Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:24:40Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:24:54Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:25:12Z
-- **Pasar**: Harga 0.09008 (+14.01% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:25:28Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:25:43Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:26:11Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:26:29Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:26:44Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:26:46Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:27:01Z
-- **Pasar**: Harga 0.09005 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:27:17Z
-- **Pasar**: Harga 0.09019 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji IMPAS.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:27:45Z
-- **Pasar**: Harga 0.09019 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
-### Penyelaman 2026-12-06T15:28:03Z
-- **Pasar**: Harga 0.09019 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
-- **Putusan siklus ini**: TUNGGU-IGNISI
 ### Penyelaman 2026-12-06T15:28:21Z
 - **Pasar**: Harga 0.09019 (+14.34% 24j). Vonis SELL/TURUN kepastian 45. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
@@ -299,5 +227,77 @@
 - **Putusan siklus ini**: TUNGGU-IGNISI
 ### Penyelaman 2026-12-06T15:43:45Z
 - **Pasar**: Harga 0.08963 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:44:02Z
+- **Pasar**: Harga 0.08963 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:44:20Z
+- **Pasar**: Harga 0.08963 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:44:36Z
+- **Pasar**: Harga 0.08963 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:44:51Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:45:19Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:45:28Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:45:45Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:46:02Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:46:19Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:46:35Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:47:03Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:47:21Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:47:32Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:47:38Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:47:54Z
+- **Pasar**: Harga 0.08977 (+14.06% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:48:10Z
+- **Pasar**: Harga 0.08977 (+14.57% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:48:39Z
+- **Pasar**: Harga 0.08977 (+14.57% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
+- **Putusan siklus ini**: TUNGGU-IGNISI
+### Penyelaman 2026-12-06T15:48:56Z
+- **Pasar**: Harga 0.08977 (+14.57% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).
 - **Putusan siklus ini**: TUNGGU-IGNISI
