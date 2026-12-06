@@ -1,10 +1,10 @@
 {
- "at": "2026-12-06T09:27:26.578Z",
+ "at": "2026-12-06T09:30:03.557Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.08613,
- "hargaSumber": "bybit $0.08613 · gate $0.08617 · mexc $0.08624",
+ "hargaSumber": "bybit $0.08613 · gate $0.08615 · mexc $0.0863",
  "supplyToken": 1000000000,
  "holdersTotal": 69661,
  "volume24j": 14357165.49764189,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 11,
  "nRugi": 3,
- "holderUmur": 495123,
- "costUmur": -3657,
+ "holderUmur": 0,
+ "costUmur": -15982,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 24370134.32
    },
-   "costAt": 1796548760766
+   "costAt": 1796549314259
   },
   {
    "peringkat": 3,
@@ -49,8 +49,8 @@
    "avgBuy": 0.05823,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 48.06800618238024,
-   "costAt": 1796548830633,
+   "uPnlPct": 47.913446676970636,
+   "costAt": 1796549394478,
    "netTransferTerlihat": {
     "masuk": 55000000,
     "keluar": 10000001
@@ -65,15 +65,15 @@
    "holding": 42085532.24823126,
    "pctSupply": 4.2085532248231265,
    "nilaiUsd": 3624826.8925401587,
-   "avgBuy": 0.07893443202562357,
+   "avgBuy": 0.07893440480192936,
    "avgBuyN": 141,
    "avgBuySumber": "estimasi 141 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 9.229898521359353,
+   "uPnlPct": 9.115917471128842,
    "netTransferTerlihat": {
     "masuk": 41162055.021402225,
     "keluar": 46660000
    },
-   "costAt": 1796548828401
+   "costAt": 1796549326314
   },
   {
    "peringkat": 5,
@@ -164,7 +164,7 @@
    "avgBuyN": 10,
    "avgBuySumber": "estimasi 10 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
    "uPnlPct": -1.611260630188605e-14,
-   "costAt": 1796548900684,
+   "costAt": 1796549402756,
    "netTransferTerlihat": {
     "masuk": 77613.839578342,
     "keluar": 670384.5887399999
