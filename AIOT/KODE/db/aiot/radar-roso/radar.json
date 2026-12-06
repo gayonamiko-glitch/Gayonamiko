@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-06T04:03:05.796Z",
+ "at": "2026-12-06T04:18:07.349Z",
  "harga": {
-  "mark": 0.09035,
-  "spotLast": 0.09022,
-  "chg24Pct": 11.25,
-  "oiKoin": 482212.7128,
-  "oiUsd": 482212.7128,
+  "mark": 0.09058,
+  "spotLast": 0.09046,
+  "chg24Pct": 10.51,
+  "oiKoin": 482649.33,
+  "oiUsd": 482649.33,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1796529600
    }
   ],
-  "bingxOiKoin": 54317.26236,
-  "bingxOiUsd": 4907.564654226
+  "bingxOiKoin": 56367.0732,
+  "bingxOiUsd": 5105.729490455999
  },
  "agenda": {
   "skor": 0,
@@ -218,14 +218,14 @@
   }
  },
  "arus": {
-  "arah": "CONDONG-ATAS",
-  "teknik": "PANEN-SHORT (persiapan)",
-  "narasi": "sisi condong atas tapi BBM 61% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
-  "kepercayaan": 31,
-  "bbm": 61,
-  "tekananAtas": 14,
-  "tekananBawah": 11,
-  "totalBobot": 24,
+  "arah": "KE BAWAH",
+  "teknik": "PANEN-LONG",
+  "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
+  "kepercayaan": 45,
+  "bbm": 62,
+  "tekananAtas": 7,
+  "tekananBawah": 20,
+  "totalBobot": 26,
   "faktor": [
    {
     "nama": "FUNDING",
@@ -237,19 +237,19 @@
     "nama": "RASIO-AKUN",
     "arah": "ATAS",
     "bobot": 2,
-    "ket": "akun long:short 0.94 (median 16.8j: 0.99) — kerumunan condong SHORT: sisi yang diberanakkan untuk diperpanjang"
+    "ket": "akun long:short 0.95 (median 16.8j: 0.99) — kerumunan condong SHORT: sisi yang diberanakkan untuk diperpanjang"
    },
    {
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 0,
-    "ket": "posisi top: short 266,833 vs long 264,249 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 267,713 vs long 265,180 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
-    "arah": "ATAS",
-    "bobot": 6,
-    "ket": "taker jual 61% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
+    "arah": "BAWAH",
+    "bobot": 7,
+    "ket": "taker beli 61% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
    },
    {
     "nama": "PANEN-BERJALAN",
@@ -258,10 +258,16 @@
     "ket": "likuidasi long riil 163 USD vs short 4 USD dalam 16.8j (WS Binance 0 order) — mesin redah SEDANG HIDUP"
    },
    {
+    "nama": "ARUS-ONCHAIN",
+    "arah": "BAWAH",
+    "bobot": 2,
+    "ket": "neto on-chain -3,532 USD — uang besar keluar lebih dulu dari narasi"
+   },
+   {
     "nama": "MOMENTUM",
     "arah": "ATAS",
     "bobot": 5,
-    "ket": "harga +8.9% dalam 16.8j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis"
+    "ket": "harga +8.2% dalam 16.8j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis"
    }
   ],
   "pemicuBalik": [
@@ -270,20 +276,20 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 15.00.00 WIB (+237 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 15.00.00 WIB (+222 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2026-12-06T08:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 237
+   "dalamMenit": 222
   },
   "strip": {
-   "lsrAkun": 0.9389312977099237,
-   "lsrTaker": 91,
-   "topLongSize": 264249,
-   "topShortSize": 266833,
-   "takerSkew1j": 0.393,
-   "mp24Pct": 8.88,
+   "lsrAkun": 0.9461538461538462,
+   "lsrTaker": 0,
+   "topLongSize": 265180,
+   "topShortSize": 267713,
+   "takerSkew1j": 0.612,
+   "mp24Pct": 8.17,
    "spanJam": 16.8,
    "oiPos24jPct": 97,
    "liqShort24Usd": 4,
@@ -291,7 +297,7 @@
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2026-12-06T04:03:05.796Z"
+  "at": "2026-12-06T04:18:07.349Z"
  },
  "kejadian": [
   {
@@ -333,8 +339,8 @@
  ],
  "penungguSerok": [],
  "onchain": {
-  "netoKoin": -16337,
-  "netoUsd": -1468.04282,
+  "netoKoin": -39168,
+  "netoUsd": -3531.77856,
   "vestingKeluarUsd": 0,
   "kanalKet": "DEX = tick swap lewat LP (aliran pasar, bukan gerak paus); VESTING = dompet treasury/vesting (PERKIRAAN jenis dari profil)",
   "jumlahDompet": 116
@@ -632,24 +638,6 @@
   ],
   "m5": [
    {
-    "t": 1796515500,
-    "oi": 447239.3346,
-    "liq": 0,
-    "mp": 0.08397
-   },
-   {
-    "t": 1796515800,
-    "oi": 445767.3726,
-    "liq": 0,
-    "mp": 0.08387
-   },
-   {
-    "t": 1796516100,
-    "oi": 445571.4868,
-    "liq": 0,
-    "mp": 0.08366
-   },
-   {
     "t": 1796516400,
     "oi": 444666.663,
     "liq": 0,
@@ -915,40 +903,58 @@
    },
    {
     "t": 1796529600,
-    "oi": 482212.7128,
+    "oi": 478642.6764,
     "liq": 0,
-    "mp": 0.09052
+    "mp": 0.08989
+   },
+   {
+    "t": 1796529900,
+    "oi": 484227.48,
+    "liq": 0,
+    "mp": 0.09075
+   },
+   {
+    "t": 1796530200,
+    "oi": 480794.5204,
+    "liq": 0,
+    "mp": 0.09011
+   },
+   {
+    "t": 1796530500,
+    "oi": 482649.33,
+    "liq": 0,
+    "mp": 0.09046
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 75
-  },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 229
+   "ms": 60
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 231
+   "ms": 235
   },
-  "gateSpot": {
+  "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 233
+   "ms": 240
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 237
+   "ms": 248
   },
-  "gateStats1h": {
+  "gateSpot": {
    "status": "HIDUP",
-   "ms": 415
+   "ms": 289
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 418
+   "ms": 419
+  },
+  "gateStats1h": {
+   "status": "HIDUP",
+   "ms": 439
   }
  },
  "jujur": {

@@ -1,18 +1,18 @@
 {
  "versi": "dalang-v2",
- "at": "2026-12-06T04:00:43.066Z",
+ "at": "2026-12-06T04:15:43.362Z",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton: likuidasi long menekan harga, likuidasi short mendorong harga; kedua-duanya KITA yang atur. Target lepas & serok dihitung, bukan dikarang.",
- "mark": 0.09071,
+ "mark": 0.09067,
  "magnet": {
   "klasterAtas": [
    {
-    "harga": 0.094338,
+    "harga": 0.094297,
     "fuelUsd": 5256,
     "arah": "ATAS",
     "jarakPct": 4
    },
    {
-    "harga": 0.104316,
+    "harga": 0.104271,
     "fuelUsd": 4505,
     "arah": "ATAS",
     "jarakPct": 15
@@ -20,73 +20,73 @@
   ],
   "klasterBawah": [
    {
-    "harga": 0.087082,
-    "fuelUsd": 6164,
+    "harga": 0.087043,
+    "fuelUsd": 7340,
     "arah": "BAWAH",
     "jarakPct": -4
    },
    {
-    "harga": 0.081639,
-    "fuelUsd": 4758,
+    "harga": 0.08251,
+    "fuelUsd": 6565,
     "arah": "BAWAH",
-    "jarakPct": -10
+    "jarakPct": -9
    },
    {
-    "harga": 0.080732,
+    "harga": 0.080696,
     "fuelUsd": 9205,
     "arah": "BAWAH",
     "jarakPct": -11
    },
    {
-    "harga": 0.078918,
+    "harga": 0.078883,
     "fuelUsd": 15500,
     "arah": "BAWAH",
     "jarakPct": -13
    },
    {
-    "harga": 0.078011,
+    "harga": 0.077976,
     "fuelUsd": 6888,
     "arah": "BAWAH",
     "jarakPct": -14
    },
    {
-    "harga": 0.076196,
+    "harga": 0.076163,
     "fuelUsd": 19475,
     "arah": "BAWAH",
     "jarakPct": -16
    }
   ],
   "magnetAtas": {
-   "harga": 0.094338,
+   "harga": 0.094297,
    "fuelUsd": 5256,
    "arah": "ATAS",
    "jarakPct": 4
   },
   "magnetBawah": {
-   "harga": 0.087082,
-   "fuelUsd": 6164,
+   "harga": 0.087043,
+   "fuelUsd": 7340,
    "arah": "BAWAH",
    "jarakPct": -4
   },
-  "episode": 18,
+  "episode": 19,
   "amunisiAtasUsd": 9761,
-  "amunisiBawahUsd": 230485,
+  "amunisiBawahUsd": 232222,
   "catatan": null
  },
  "profilVolume": {
-  "poc": 0.039912,
+  "poc": 0.039895,
   "pocVolUsd": 297566751,
   "emberDiAtasHarga": [
    {
-    "harga": 0.104316,
-    "volUsd": 69221099
+    "harga": 0.104271,
+    "volUsd": 69578645
    },
    {
-    "harga": 0.107945,
-    "volUsd": 46792186
+    "harga": 0.108804,
+    "volUsd": 47470693
    },
    {
-    "harga": 0.113387,
+    "harga": 0.113338,
     "volUsd": 41121673
    }
   ]
@@ -99,7 +99,7 @@
     "alamat": "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c",
     "saldoKoin": 201916667,
     "pctPasokan": 20.19,
-    "nilaiUsd": 18315861,
+    "nilaiUsd": 18307784,
     "status": "MENCAIR",
     "delta24": -10000000,
     "pct24": -4.72,
@@ -108,17 +108,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -126,10 +126,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -137,9 +137,9 @@
    {
     "peringkat": 2,
     "alamat": "0xe6908e9a94a1c6cd71583832734703521577cdbd",
-    "saldoKoin": 162349677.08960497,
+    "saldoKoin": 162353409.2163257,
     "pctPasokan": 16.23,
-    "nilaiUsd": 14726739,
+    "nilaiUsd": 14720584,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -148,17 +148,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -166,10 +166,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -179,7 +179,7 @@
     "alamat": "0xdfc551421725c663edff9cf331318ab31df7851c",
     "saldoKoin": 100000000,
     "pctPasokan": 10,
-    "nilaiUsd": 9071000,
+    "nilaiUsd": 9067000,
     "status": "MENCAIR",
     "delta24": -10000000,
     "pct24": -9.09,
@@ -188,17 +188,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -206,10 +206,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -219,7 +219,7 @@
     "alamat": "0xa8c91a938293b4e32fefda9f272e76c762d5d526",
     "saldoKoin": 75333334,
     "pctPasokan": 7.53,
-    "nilaiUsd": 6833487,
+    "nilaiUsd": 6830473,
     "status": "MENCAIR",
     "delta24": -8000000,
     "pct24": -9.6,
@@ -228,17 +228,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -246,10 +246,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -259,7 +259,7 @@
     "alamat": "0x48a54b212898f34f0b34a4ad56933df1229bba8a",
     "saldoKoin": 42500000,
     "pctPasokan": 4.25,
-    "nilaiUsd": 3855175,
+    "nilaiUsd": 3853475,
     "status": "MENCAIR",
     "delta24": -20000000,
     "pct24": -32,
@@ -268,17 +268,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -286,10 +286,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -299,7 +299,7 @@
     "alamat": "0x192af20f5bfbcef880af27ec51b5c1ca5346307d",
     "saldoKoin": 40000000.95654245,
     "pctPasokan": 4,
-    "nilaiUsd": 3628400,
+    "nilaiUsd": 3626800,
     "status": "MENCAIR",
     "delta24": -10000000,
     "pct24": -20,
@@ -308,17 +308,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -326,10 +326,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -337,9 +337,9 @@
    {
     "peringkat": 7,
     "alamat": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
-    "saldoKoin": 37479762.22696062,
+    "saldoKoin": 37485119.98650654,
     "pctPasokan": 3.74,
-    "nilaiUsd": 3399789,
+    "nilaiUsd": 3398776,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -348,17 +348,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -366,10 +366,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -379,7 +379,7 @@
     "alamat": "0xe7d0dc7b9ea56831804d4a29af06e322d61c849f",
     "saldoKoin": 34000000,
     "pctPasokan": 3.4,
-    "nilaiUsd": 3084140,
+    "nilaiUsd": 3082780,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -388,17 +388,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -406,10 +406,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -419,7 +419,7 @@
     "alamat": "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3",
     "saldoKoin": 32699840,
     "pctPasokan": 3.26,
-    "nilaiUsd": 2966202,
+    "nilaiUsd": 2964894,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -428,17 +428,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -446,10 +446,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -457,9 +457,9 @@
    {
     "peringkat": 10,
     "alamat": "0xb433ae7e7011a2fb9a4bbb86140e0f653dcfcfba",
-    "saldoKoin": 25262631.15852006,
+    "saldoKoin": 25251528.53173706,
     "pctPasokan": 2.52,
-    "nilaiUsd": 2291573,
+    "nilaiUsd": 2289556,
     "status": "MENCAIR",
     "delta24": -95938.00594043,
     "pct24": -0.38,
@@ -468,17 +468,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -486,10 +486,10 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -499,7 +499,7 @@
     "alamat": "0x5822460ad5e1f1d96282efb583ed133427365817",
     "saldoKoin": 22252222,
     "pctPasokan": 2.22,
-    "nilaiUsd": 2018499,
+    "nilaiUsd": 2017609,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -508,17 +508,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -526,100 +526,20 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
    },
    {
     "peringkat": 12,
-    "alamat": "0xa175de51934bbc40a0d5483d610e29d6e5599ed5",
-    "saldoKoin": 21000000,
-    "pctPasokan": 2.1,
-    "nilaiUsd": 1904910,
-    "status": "MENCAIR",
-    "delta24": -4000000,
-    "pct24": -16,
-    "dariKapan": null,
-    "basis": null,
-    "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
-    "targetLepasUtama": {
-     "k": 1.5,
-     "harga": 0.136065,
-     "jarakPct": 50
-    },
-    "tangga": [
-     {
-      "k": 1.5,
-      "harga": 0.136065
-     },
-     {
-      "k": 2,
-      "harga": 0.18142
-     },
-     {
-      "k": 2.04,
-      "harga": 0.18519
-     },
-     {
-      "k": 3,
-      "harga": 0.27213
-     },
-     {
-      "k": 20.39,
-      "harga": 1.85
-     }
-    ]
-   },
-   {
-    "peringkat": 13,
-    "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-    "saldoKoin": 19221310.97610135,
-    "pctPasokan": 1.92,
-    "nilaiUsd": 1743565,
-    "status": "TAK-TERBACA",
-    "delta24": null,
-    "pct24": null,
-    "dariKapan": null,
-    "basis": null,
-    "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
-    "targetLepasUtama": {
-     "k": 1.5,
-     "harga": 0.136065,
-     "jarakPct": 50
-    },
-    "tangga": [
-     {
-      "k": 1.5,
-      "harga": 0.136065
-     },
-     {
-      "k": 2,
-      "harga": 0.18142
-     },
-     {
-      "k": 2.04,
-      "harga": 0.18519
-     },
-     {
-      "k": 3,
-      "harga": 0.27213
-     },
-     {
-      "k": 20.39,
-      "harga": 1.85
-     }
-    ]
-   },
-   {
-    "peringkat": 14,
     "alamat": "0x4c31fe79290706e7ec04973bf46f11473c4b7cdb",
-    "saldoKoin": 17618501.095577,
-    "pctPasokan": 1.76,
-    "nilaiUsd": 1598174,
+    "saldoKoin": 21135341.203249,
+    "pctPasokan": 2.11,
+    "nilaiUsd": 1916341,
     "status": "MENCAIR",
     "delta24": -142000,
     "pct24": -0.8,
@@ -628,17 +548,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -646,10 +566,90 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
+      "harga": 1.85
+     }
+    ]
+   },
+   {
+    "peringkat": 13,
+    "alamat": "0xa175de51934bbc40a0d5483d610e29d6e5599ed5",
+    "saldoKoin": 21000000,
+    "pctPasokan": 2.1,
+    "nilaiUsd": 1904070,
+    "status": "MENCAIR",
+    "delta24": -4000000,
+    "pct24": -16,
+    "dariKapan": null,
+    "basis": null,
+    "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
+    "targetLepasUtama": {
+     "k": 1.5,
+     "harga": 0.136005,
+     "jarakPct": 50
+    },
+    "tangga": [
+     {
+      "k": 1.5,
+      "harga": 0.136005
+     },
+     {
+      "k": 2,
+      "harga": 0.18134
+     },
+     {
+      "k": 2.04,
+      "harga": 0.18519
+     },
+     {
+      "k": 3,
+      "harga": 0.27201
+     },
+     {
+      "k": 20.4,
+      "harga": 1.85
+     }
+    ]
+   },
+   {
+    "peringkat": 14,
+    "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+    "saldoKoin": 19221310.97610135,
+    "pctPasokan": 1.92,
+    "nilaiUsd": 1742796,
+    "status": "TAK-TERBACA",
+    "delta24": null,
+    "pct24": null,
+    "dariKapan": null,
+    "basis": null,
+    "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
+    "targetLepasUtama": {
+     "k": 1.5,
+     "harga": 0.136005,
+     "jarakPct": 50
+    },
+    "tangga": [
+     {
+      "k": 1.5,
+      "harga": 0.136005
+     },
+     {
+      "k": 2,
+      "harga": 0.18134
+     },
+     {
+      "k": 2.04,
+      "harga": 0.18519
+     },
+     {
+      "k": 3,
+      "harga": 0.27201
+     },
+     {
+      "k": 20.4,
       "harga": 1.85
      }
     ]
@@ -659,7 +659,7 @@
     "alamat": "0x218f94312a8a3ab93cd018838e7e0fea6917a213",
     "saldoKoin": 16661666,
     "pctPasokan": 1.66,
-    "nilaiUsd": 1511380,
+    "nilaiUsd": 1510713,
     "status": "TAK-TERBACA",
     "delta24": null,
     "pct24": null,
@@ -668,17 +668,17 @@
     "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS (usia rantai parsial — dariKapan NULL)",
     "targetLepasUtama": {
      "k": 1.5,
-     "harga": 0.136065,
+     "harga": 0.136005,
      "jarakPct": 50
     },
     "tangga": [
      {
       "k": 1.5,
-      "harga": 0.136065
+      "harga": 0.136005
      },
      {
       "k": 2,
-      "harga": 0.18142
+      "harga": 0.18134
      },
      {
       "k": 2.04,
@@ -686,20 +686,20 @@
      },
      {
       "k": 3,
-      "harga": 0.27213
+      "harga": 0.27201
      },
      {
-      "k": 20.39,
+      "k": 20.4,
       "harga": 1.85
      }
     ]
    }
   ],
   "jangkarPsikologis": [
-   0.136065,
-   0.18142,
+   0.136005,
+   0.18134,
    0.18519,
-   0.27213,
+   0.27201,
    1.85
   ],
   "jenis": "FAKTA saldo & ubah24h OKLink; basis rantai NULL dulu (usia parsial) → jangkar psikologis diungkap PERKIRAAN"
@@ -707,18 +707,18 @@
  "diskriminasi": {
   "jenis": "SHORT-MURNI-UNTUNG",
   "skor": {
-   "korbanShort": 1,
+   "korbanShort": 0,
    "untungShort": 3,
-   "korbanLong": 0,
+   "korbanLong": 2,
    "untungLong": 0
   },
-  "oiDelta12jPct": 21.13,
-  "mpDelta12jPct": 10.28,
-  "takerSkew1j": 0.41,
-  "oiKoin": 479292.366,
+  "oiDelta12jPct": 10.84,
+  "mpDelta12jPct": 10.43,
+  "takerSkew1j": 0.479,
+  "oiKoin": 484494.272,
   "bukti": [
-   "spot ikut dilepas neto −$1,468 — bearish asli menyertai short: ini untung-murni, bukan umpan",
-   "taker jual 59%/1j diserap tanpa harga turun — ada penampung diam-diam"
+   "spot ikut dilepas neto −$3,532 — bearish asli menyertai short: ini untung-murni, bukan umpan",
+   "on-chain neto −$3,532 sementara harga ditahan — muatan panjang tanpa dukungan spot: bahan bakar turun"
   ],
   "teknik": "IKUTI-BERUANG-ASLI (jangan kejar panen palsu)"
  },
@@ -743,7 +743,7 @@
    "nama": "AKUN-CONDONG-SHORT",
    "kondisi": "rasio akun L:S ≥ 1.5 → bahan bakar atas",
    "ambang": "1.5",
-   "nilai": "0.98",
+   "nilai": "0.96",
    "status": "DINGIN",
    "arah": "NAIK"
   },
@@ -765,17 +765,17 @@
   },
   {
    "nama": "MAGNET-ATAS-TERSENTUH",
-   "kondisi": "harga sentuh klaster likuidasi short $0.094338",
-   "ambang": "$0.094338",
-   "nilai": "0.09071",
+   "kondisi": "harga sentuh klaster likuidasi short $0.094297",
+   "ambang": "$0.094297",
+   "nilai": "0.09067",
    "status": "DINGIN",
    "arah": "NAIK"
   },
   {
    "nama": "MAGNET-BAWAH-TERSENTUH",
-   "kondisi": "harga sentuh klaster likuidasi long $0.087082",
-   "ambang": "$0.087082",
-   "nilai": "0.09071",
+   "kondisi": "harga sentuh klaster likuidasi long $0.087043",
+   "ambang": "$0.087043",
+   "nilai": "0.09067",
    "status": "DINGIN",
    "arah": "TURUN"
   },
@@ -783,7 +783,7 @@
    "nama": "ARUS-ONCHAIN",
    "kondisi": "neto spot di luar vesting & LP > +$5.000 (akumulasi)",
    "ambang": "±$5.000",
-   "nilai": "$-1,468",
+   "nilai": "$-3,532",
    "status": "DINGIN",
    "arah": "TURUN"
   },
@@ -791,45 +791,43 @@
    "nama": "OI-TUMBUH-12J",
    "kondisi": "OI +10%/12j (posisi baru masuk)",
    "ambang": "+10%",
-   "nilai": "21.13%",
+   "nilai": "10.84%",
    "status": "TERBAKAR",
    "arah": "DUA-ARAH"
   },
   {
    "nama": "JENDELA-FUNDING",
-   "kondisi": "gedor eksekusi di sekitar jendela funding (2 mnt lagi)",
+   "kondisi": "gedor eksekusi di sekitar jendela funding (227 mnt lagi)",
    "ambang": "≤30 mnt",
-   "nilai": "2 mnt",
-   "status": "MENDEKAT",
+   "nilai": "227 mnt",
+   "status": "DINGIN",
    "arah": "DUA-ARAH"
   }
  ],
  "vonis": {
-  "dorong": "CONDONG-ATAS",
+  "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
   "alasan": "short disertai spot ikut jual = beruang asli; JANGAN mengarang panen atas — ikuti arus asli dan tunggu klaster baru dirakit.",
   "targetSerok": {
-   "harga": 0.087082,
-   "fuelUsd": 6164,
+   "harga": 0.087043,
+   "fuelUsd": 7340,
    "arah": "BAWAH",
    "jarakPct": -4
   },
-  "fuelUsd": 6164,
+  "fuelUsd": 7340,
   "pemicuTerbakar": [
    "OI-TUMBUH-12J (DUA-ARAH)"
   ],
-  "pemicuTersenjata": [
-   "JENDELA-FUNDING (DUA-ARAH)"
-  ],
+  "pemicuTersenjata": [],
   "koinsidenTangga": 0,
   "arusV1": {
-   "arah": "CONDONG-ATAS",
-   "kepercayaan": 26,
-   "bbm": 57,
-   "tekananAtas": 11,
-   "tekananBawah": 11
+   "arah": "CONDONG-BAWAH",
+   "kepercayaan": 29,
+   "bbm": 49,
+   "tekananAtas": 8,
+   "tekananBawah": 13
   },
-  "at": "2026-12-06T04:00:43.066Z"
+  "at": "2026-12-06T04:15:43.362Z"
  },
  "jujur": {
   "fakta": [
