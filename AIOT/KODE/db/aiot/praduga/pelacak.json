@@ -1,44 +1,44 @@
 {
- "at": "2026-12-06T00:33:49.695Z",
- "nCandle": 10199,
+ "at": "2026-12-06T02:34:37.705Z",
+ "nCandle": 10201,
  "jamAwal": "2025-10-07",
- "jamAkhir": "2026-12-05T23:00:00",
- "nKejadian": 268,
- "medianGainPct": 7.77,
+ "jamAkhir": "2026-12-06T01:00:00",
+ "nKejadian": 267,
+ "medianGainPct": 7.9,
  "p90GainPct": 21.8,
  "maxGainPct": 295.34,
- "medianUmurJam": 24,
+ "medianUmurJam": 25,
  "p90UmurJam": 48,
  "lanjutan": [
   {
    "umurJam": 4,
-   "nAnalog": 232,
-   "pctLanjut": 85.3,
-   "medianAkhirPct": 8.01
+   "nAnalog": 231,
+   "pctLanjut": 85.7,
+   "medianAkhirPct": 8.08
   },
   {
    "umurJam": 8,
    "nAnalog": 214,
-   "pctLanjut": 81.3,
-   "medianAkhirPct": 8.09
+   "pctLanjut": 81.8,
+   "medianAkhirPct": 8.11
   },
   {
    "umurJam": 12,
-   "nAnalog": 191,
-   "pctLanjut": 78.5,
-   "medianAkhirPct": 8.1
+   "nAnalog": 192,
+   "pctLanjut": 78.6,
+   "medianAkhirPct": 8.11
   },
   {
    "umurJam": 18,
-   "nAnalog": 158,
-   "pctLanjut": 79.1,
+   "nAnalog": 159,
+   "pctLanjut": 79.2,
    "medianAkhirPct": 8.13
   },
   {
    "umurJam": 24,
-   "nAnalog": 135,
-   "pctLanjut": 82.2,
-   "medianAkhirPct": 8.41
+   "nAnalog": 136,
+   "pctLanjut": 82.4,
+   "medianAkhirPct": 8.3
   },
   {
    "umurJam": 36,
@@ -54,6 +54,11 @@
   }
  ],
  "kejadianTerakhir": [
+  {
+   "t0": 1795518000000,
+   "gainPct": 18.62,
+   "jam": 42
+  },
   {
    "t0": 1795672800000,
    "gainPct": 24.72,
@@ -96,13 +101,8 @@
   },
   {
    "t0": 1796421600000,
-   "gainPct": 6.76,
-   "jam": 11
-  },
-  {
-   "t0": 1796472000000,
-   "gainPct": 6.08,
-   "jam": 6
+   "gainPct": 8.19,
+   "jam": 27
   }
  ]
 }
