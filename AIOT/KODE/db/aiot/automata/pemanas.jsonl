@@ -333,5 +333,14 @@
 {"at":"2026-12-05T23:42:36+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
 {"at":"2026-12-05T23:46:44+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
 {"at":"2026-12-05T23:50:53+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
-{"at":"2026-12-06T00:31:09+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
-{"at":"2026-12-06T00:35:17+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-05T23:55:02+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-05T23:59:10+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:03:19+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:07:27+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:11:35+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:15:44+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:19:52+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:24:01+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:28:09+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2026-12-06T00:32:38+00:00","jenis":"PEMANAS","ok":"1/4","gagal":"/api/aiot/wasiat=000000 /api/aiot/nadi-mini=000000 /api/aiot/wallstreet=000000"}
+{"at":"2026-12-06T00:36:47+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
