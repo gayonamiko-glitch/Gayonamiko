@@ -29541,3 +29541,5 @@
 {"at":"2026-12-06T06:49:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":539,"mode":"dev.sh"}}
 {"at":"2026-12-06T06:49:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":569,"mode":"dev.sh"}}
 {"at":"2026-12-06T06:50:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":599,"mode":"dev.sh"}}
+{"at":"2026-12-06T06:50:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":629,"mode":"dev.sh"}}
+{"at":"2026-12-06T06:51:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":660,"mode":"dev.sh"}}
