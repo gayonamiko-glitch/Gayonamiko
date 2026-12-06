@@ -1,10 +1,10 @@
 {
- "at": "2026-12-06T20:58:12.275Z",
+ "at": "2026-12-06T21:00:36.848Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.0893,
- "hargaSumber": "bybit $0.0893 · gate $0.0893 · mexc $0.08931",
+ "hargaSumber": "bybit $0.0893 · gate $0.08928 · mexc $0.08938",
  "supplyToken": 1000000000,
  "holdersTotal": 69674,
  "volume24j": 19655298.94558182,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 12,
  "nRugi": 2,
- "holderUmur": 433545,
- "costUmur": -3434,
+ "holderUmur": 563021,
+ "costUmur": -18531,
  "wallets": [
   {
    "peringkat": 1,
@@ -201,8 +201,8 @@
    "avgBuy": 0.05770999999999999,
    "avgBuyN": 13,
    "avgBuySumber": "estimasi 13 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 55.65759833651015,
-   "costAt": 1796590194076,
+   "uPnlPct": 54.73921330791893,
+   "costAt": 1796590755069,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 0
@@ -220,8 +220,8 @@
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 22.959813468659977,
-   "costAt": 1796590263495,
+   "uPnlPct": 22.47976957893293,
+   "costAt": 1796590757074,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 9875010
@@ -239,8 +239,8 @@
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 22.959813468659977,
-   "costAt": 1796590265273,
+   "uPnlPct": 22.47976957893293,
+   "costAt": 1796590820879,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 9875010
@@ -258,8 +258,8 @@
    "avgBuy": 0.0753291889636623,
    "avgBuyN": 9,
    "avgBuySumber": "estimasi 9 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 19.01097201941979,
-   "costAt": 1796590336976,
+   "uPnlPct": 18.54634468861337,
+   "costAt": 1796590836047,
    "netTransferTerlihat": {
     "masuk": 6880794.011464073,
     "keluar": 0
