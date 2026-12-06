@@ -1,5 +1,5 @@
 {
- "at": "2026-12-06T10:08:55Z",
+ "at": "2026-12-06T10:09:56Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 76.7,
@@ -32,13 +32,13 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-06T10:08:55Z",
+  "at": "2026-12-06T10:09:56Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-06T09:08:43Z",
-  "prediksi": "NAIK",
-  "harga0": 0.08629,
+  "prediksiAt": "2026-12-06T09:09:44Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.0864,
   "harga60m": 0.08802,
-  "chgPct": 2.0,
-  "verdict": "TEPAT"
+  "chgPct": 1.87,
+  "verdict": "MELESET"
  }
 }
