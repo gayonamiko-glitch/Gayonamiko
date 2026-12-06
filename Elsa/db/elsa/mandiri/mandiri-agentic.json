@@ -1,48 +1,48 @@
 {
- "at": "2026-12-06T01:11:23Z",
- "detakKe": 1608,
+ "at": "2026-12-06T02:12:37Z",
+ "detakKe": 1620,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 914,
-   "teruji": 897,
-   "rata_maju5m": 0.0232,
+   "kejadian": 894,
+   "teruji": 882,
+   "rata_maju5m": 0.0372,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 494,
-   "teruji": 479,
-   "rata_maju5m": -0.0929,
+   "kejadian": 511,
+   "teruji": 488,
+   "rata_maju5m": -0.0376,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 275,
-   "teruji": 267,
-   "rata_maju5m": 0.0092,
+   "kejadian": 270,
+   "teruji": 264,
+   "rata_maju5m": 0.0367,
    "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 143,
-   "teruji": 138,
-   "rata_maju5m": 0.0783,
+   "kejadian": 139,
+   "teruji": 133,
+   "rata_maju5m": 0.0833,
    "putusan": "VALID"
   },
   "funding_panas": {
-   "kejadian": 33,
-   "teruji": 31,
-   "rata_maju5m": 0.0573,
+   "kejadian": 22,
+   "teruji": 20,
+   "rata_maju5m": 0.1118,
    "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1396,
-   "kejadian": 8,
-   "rasio": 0.006
+   "banding": 1391,
+   "kejadian": 7,
+   "rasio": 0.005
   },
   "jam_terbaik": [
    {
     "jam": "02",
-    "n": 15,
-    "rata_maju5m": 0.5499
+    "n": 22,
+    "rata_maju5m": 0.7277
    }
   ],
   "jam_terburuk": [
@@ -54,9 +54,9 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 897x: rata maju-5m +0.023% — pertahankan sebagai sinyal naik",
-  "momentum turun teruji 479x: rata maju-5m -0.093% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 138x: rata maju-5m +0.078% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 882x: rata maju-5m +0.037% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 488x: rata maju-5m -0.038% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 133x: rata maju-5m +0.083% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [
   "tape_berat_jual",
