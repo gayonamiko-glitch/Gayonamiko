@@ -1,18 +1,1 @@
-{
- "at": "2026-12-06T21:49:03.319Z",
- "atTerakhir": "2026-12-06T21:49:03.319Z",
- "detakKe": 41583,
- "aksiTeks": "runtime #367 · sasaran [kerja-dalam] persilangan · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 28%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 5251 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "persilangan",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-06T21:54:19.607Z", "atTerakhir": "2026-12-06T21:54:19.607Z", "detakKe": 41602, "aksiTeks": "sasaran [ORGAN-BAHAYA] Otak Kasus · kerja dalam persilangan/TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · umur push 0.1j", "sasaran": "Otak Kasus", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 5257 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "persilangan", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.1", "push": "TIDAK"}
