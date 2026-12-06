@@ -1,16 +1,16 @@
 {
- "at": "2026-12-06T15:59:01Z",
+ "at": "2026-12-06T16:04:03Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09001,
-  "ubah24jPct": 15.03,
-  "oi": 1114246,
-  "oiD24Pct": 10.85,
+  "harga": 0.08947,
+  "ubah24jPct": 15.24,
+  "oi": 1117744,
+  "oiD24Pct": 9.09,
   "fundingPct": 0.005,
-  "rasioLongPct": 54.5,
+  "rasioLongPct": 54.8,
   "whaleTopSharePct": 49.2,
-  "whaleDeltaPct": 0.2,
-  "takerImbMa3": 0.3572,
+  "whaleDeltaPct": 0.05,
+  "takerImbMa3": 0.3973,
   "vonis": "SELL",
   "arah": "TURUN",
   "kepastian": 46,
@@ -18,11 +18,11 @@
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 71.0,
-  "pStopPct": 76.2,
+  "pTargetPct": 70.9,
+  "pStopPct": 76.1,
   "edgeMC": -5.2,
   "takut": 38.0,
-  "organHidup": 52,
+  "organHidup": 53,
   "organBahaya": 11
  },
  "posisi": {
@@ -31,7 +31,7 @@
   "qty": 0.0,
   "entry": 0.0,
   "tp": 0.0,
-  "hargaKini": 0.09001,
+  "hargaKini": 0.08947,
   "pnlMengambangUsd": 0.0,
   "roePct": 0.0,
   "ekuitasHidupUsd": 801.7,
@@ -39,7 +39,7 @@
   "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09001 (+15.03% 24j). Vonis SELL/TURUN kepastian 46. OI 1114246 (+10.85% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.20%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.",
+  "bacaan": "Harga 0.08947 (+15.24% 24j). Vonis SELL/TURUN kepastian 46. OI 1117744 (+9.09% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta +0.05%). Monte Carlo pTarget 71% vs pStop 76% → biji BAHAYA.",
   "kuasa": "Ekuitas hidup $801.70 (-19.8% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +24.7%).",
   "putusan": "TUNGGU-IGNISI",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
