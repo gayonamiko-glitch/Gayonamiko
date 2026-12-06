@@ -1,10 +1,10 @@
 {
- "at": "2026-12-06T22:20:38.334Z",
+ "at": "2026-12-06T22:23:05.003Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.08883,
- "hargaSumber": "bybit $0.08883 · gate $0.08891 · mexc $0.08893",
+ "hargaSumber": "bybit $0.08883 · gate $0.08891 · mexc $0.08892",
  "supplyToken": 1000000000,
  "holdersTotal": 69673,
  "volume24j": 19655298.94558182,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 12,
  "nRugi": 2,
- "holderUmur": 351374,
- "costUmur": -3505,
+ "holderUmur": 489981,
+ "costUmur": -11567,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 24370134.32
    },
-   "costAt": 1796595153215
+   "costAt": 1796595705007
   },
   {
    "peringkat": 3,
@@ -49,8 +49,8 @@
    "avgBuy": 0.05823,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 52.395672333848545,
-   "costAt": 1796595222180,
+   "uPnlPct": 52.55023183925813,
+   "costAt": 1796595775339,
    "netTransferTerlihat": {
     "masuk": 55000000,
     "keluar": 10000001
@@ -65,15 +65,15 @@
    "holding": 42240799.02128387,
    "pctSupply": 4.224079902128388,
    "nilaiUsd": 3752250.1770606465,
-   "avgBuy": 0.07893519428906197,
+   "avgBuy": 0.0789352215127562,
    "avgBuyN": 141,
    "avgBuySumber": "estimasi 141 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 12.4213360076529,
+   "uPnlPct": 12.535314777883757,
    "netTransferTerlihat": {
     "masuk": 41162055.021402225,
     "keluar": 46660000
    },
-   "costAt": 1796595220399
+   "costAt": 1796595712182
   },
   {
    "peringkat": 5,
@@ -122,11 +122,11 @@
    "holding": 11405589.95839166,
    "pctSupply": 1.140558995839166,
    "nilaiUsd": 1013158.5560039313,
-   "avgBuy": 0.08886999999999999,
+   "avgBuy": 0.08883,
    "avgBuyN": 5,
    "avgBuySumber": "estimasi 5 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 1.561582964759138e-14,
-   "costAt": 1796595296318,
+   "uPnlPct": 0,
+   "costAt": 1796595784202,
    "netTransferTerlihat": {
     "masuk": 116017.59659943494,
     "keluar": 35368.03842914
