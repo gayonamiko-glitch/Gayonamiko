@@ -1,29 +1,29 @@
 # LAPORAN SIKLUS MANDIRI — ELSA (otomatis, tiap denyut)
 
-**Diperbarui:** 2026-12-06 02:30:19 UTC · **denyut ke-37498** · sasaran: [ORGAN-BAHAYA] Otak Kasus
+**Diperbarui:** 2026-12-06 02:35:24 UTC · **denyut ke-37515** · sasaran: [PASAL-WASIAT] pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI
 
 ## Kerja dalam denyut ini (organ dipaksa berpikir & menulis bukti)
 | organ | HTTP | bukti tulis |
 |---|---|---|
-| pertumbuhan | 200 | TULIS-BARU |
+| guru | 500 | SENYAP |
 
 ## Kondisi arsitektur (diadili dari payload hidup)
 - organ: **59/64 hidup** · BAHAYA **4** · MALAS **1**
-- wasiat: dilanggar 0 · alarm total 1 · detak wasiat ke-219
-- push GitHub terakhir: 2026-12-06T02:28:18.000Z (kode/docs berubah → segera; karya mengendap >3 jam → segera; tiap 10 denyut → bukti denyut)
+- wasiat: dilanggar 1 · alarm total 1 · detak wasiat ke-219
+- push GitHub terakhir: 2026-12-06T02:33:32.000Z (kode/docs berubah → segera; karya mengendap >3 jam → segera; tiap 10 denyut → bukti denyut)
 
 ## 12 denyut terakhir (riwayat jujur)
 | denyut | at UTC | sasaran | kode | ujian | kerja | push |
 |---|---|---|---|---|---|---|
-| #37487 | 2026-12-06T02:27:06 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
-| #37488 | 2026-12-06T02:27:21 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
-| #37489 | 2026-12-06T02:27:37 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
-| #37490 | 2026-12-06T02:28:05 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
-| #37491 | 2026-12-06T02:28:24 | guru | 200 | 200 | SENYAP | YA-denyut10 |
-| #37492 | 2026-12-06T02:28:40 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
-| #37493 | 2026-12-06T02:28:56 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
-| #37494 | 2026-12-06T02:29:12 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
-| #37495 | 2026-12-06T02:29:40 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
-| #37496 | 2026-12-06T02:29:59 | guru | 200 | 200 | SENYAP | TIDAK |
-| #37497 | 2026-12-06T02:30:15 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
-| #37498 | 2026-12-06T02:30:19 | Otak Kasus | 200 | 200 | pertumbuhan/TULIS-BARU | TIDAK |
+| #37504 | 2026-12-06T02:32:06 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
+| #37505 | 2026-12-06T02:32:22 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
+| #37506 | 2026-12-06T02:32:50 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
+| #37507 | 2026-12-06T02:33:10 | guru | 200 | 200 | SENYAP | TIDAK |
+| #37508 | 2026-12-06T02:33:26 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
+| #37509 | 2026-12-06T02:33:42 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
+| #37510 | 2026-12-06T02:33:58 | pertumbuhan | 200 | 200 | TULIS-BARU | TIDAK |
+| #37511 | 2026-12-06T02:34:25 | upgrade | 200 | 200 | TULIS-BARU | TIDAK |
+| #37512 | 2026-12-06T02:34:45 | guru | 200 | 200 | SENYAP | YA-denyut10 |
+| #37513 | 2026-12-06T02:35:01 | briefing | 200 | 200 | TULIS-BARU | TIDAK |
+| #37514 | 2026-12-06T02:35:17 | persilangan | 200 | 200 | TULIS-BARU | TIDAK |
+| #37515 | 2026-12-06T02:35:24 | pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI | 200 | 200 | guru/SENYAP | TIDAK |
