@@ -1,10 +1,10 @@
 {
  "versi": "dompet-hold-pendalaman-v1",
- "at": "2026-12-06T01:43:10.273Z",
+ "at": "2026-12-06T03:15:58.714Z",
  "sumber": "OKLink transfer page DOM (paginasi) + candle Gate.io + profil on-chain",
  "alamat": {
   "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c": {
-   "at": "2026-12-06T01:41:25.082Z",
+   "at": "2026-12-06T03:14:09.309Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -18,10 +18,10 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 57351
+   "durasiMs": 57222
   },
   "0xe6908e9a94a1c6cd71583832734703521577cdbd": {
-   "at": "2026-12-06T01:42:17.847Z",
+   "at": "2026-12-06T03:15:06.111Z",
    "siapa": "KONTRAK TOKEN: Pancake LPs",
    "ket": "identitas dibaca dari name() kontrak di rantai",
    "dariKapan": null,
@@ -35,10 +35,10 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 51263
+   "durasiMs": 55300
   },
   "0xdfc551421725c663edff9cf331318ab31df7851c": {
-   "at": "2026-12-06T01:43:10.273Z",
+   "at": "2026-12-06T03:15:58.714Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -52,7 +52,7 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 50925
+   "durasiMs": 51103
   }
  }
 }
