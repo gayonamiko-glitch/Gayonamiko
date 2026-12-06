@@ -30456,3 +30456,15 @@
 {"at":"2026-12-06T12:19:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":3549,"mode":"dev.sh"}}
 {"at":"2026-12-06T12:20:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3579,"mode":"dev.sh"}}
 {"at":"2026-12-06T12:20:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3609,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:21:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3640,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:21:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":3658,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-06T12:21:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":3671,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-06T12:22:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":3702,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:22:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":3732,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:23:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":3762,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:23:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":3793,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:24:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":3823,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:24:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3853,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:25:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3884,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:25:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":3914,"mode":"dev.sh"}}
+{"at":"2026-12-06T12:26:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":3944,"mode":"dev.sh"}}
