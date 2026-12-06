@@ -13147,3 +13147,7 @@
 {"at":"2026-12-06T03:06:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-06T03:07:58.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-06T03:08:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-06T03:09:00.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-06T03:09:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-06T03:10:00.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-06T03:10:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
