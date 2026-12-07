@@ -1,36 +1,31 @@
 {
- "at": "2026-12-07T08:15:00.979Z",
+ "at": "2026-12-07T14:20:00.496Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 56,
- "lompatanPct": 25.76,
- "rokJam": 8.04,
- "analog": {
-  "nAnalog": 231,
-  "pctLanjut": 85.7,
-  "medianAkhirPct": 8.04,
-  "umurJam": 4
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 62,
+ "lompatanPct": 21.41,
+ "rokJam": -3.98,
+ "analog": null,
  "bukti": [
-  "lompatan +25.76% dari dasar 0.0740300 dalam 56 jam",
-  "ROC 6j +8.04% · kaki percepatan 29 · puncak tinggi beruntun 0",
+  "lompatan +21.41% dari dasar 0.0740300 dalam 62 jam",
+  "ROC 6j -3.98% · kaki percepatan 32 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
-  "pelacak: 267 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 25 jam)",
-  "analog umur 4j (n=231): 85.7% terbukti TERUS NAIK — total akhir median +8.04% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +3.78% (dibaca tanpa filter ketakutan)"
+  "pelacak: 268 kejadian parabolik riwayat (median +7.77%, p90 +21.8%, median umur 24.5 jam)",
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j +0.03% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 25.76% dalam 56 jam, ROC 6j 8.04%, kaki 29, volume datar; 85.7% analog terbukti terus melaju (median akhir +8.04%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 21.41% / 62 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-12-07T08:25:00.979Z"
+ "kedaluwarsa": "2026-12-07T14:30:00.496Z"
 }
