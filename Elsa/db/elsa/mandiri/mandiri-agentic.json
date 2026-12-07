@@ -1,42 +1,42 @@
 {
- "at": "2026-12-07T11:59:04Z",
- "detakKe": 2016,
+ "at": "2026-12-07T13:00:29Z",
+ "detakKe": 2028,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 792,
-   "teruji": 749,
-   "rata_maju5m": 0.0984,
+   "kejadian": 796,
+   "teruji": 750,
+   "rata_maju5m": 0.0607,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 558,
-   "teruji": 527,
-   "rata_maju5m": 0.0556,
+   "kejadian": 551,
+   "teruji": 520,
+   "rata_maju5m": 0.0233,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 215,
-   "teruji": 206,
-   "rata_maju5m": 0.0109,
-   "putusan": "LEMAH"
+   "kejadian": 219,
+   "teruji": 208,
+   "rata_maju5m": -0.1104,
+   "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 151,
-   "teruji": 142,
-   "rata_maju5m": 0.0642,
+   "kejadian": 153,
+   "teruji": 144,
+   "rata_maju5m": 0.0258,
    "putusan": "VALID"
   },
   "funding_panas": {
-   "kejadian": 14,
-   "teruji": 14,
-   "rata_maju5m": -0.2436,
-   "putusan": "VALID"
+   "kejadian": 19,
+   "teruji": 19,
+   "rata_maju5m": 0.0639,
+   "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1312,
-   "kejadian": 4,
-   "rasio": 0.003
+   "banding": 1304,
+   "kejadian": 9,
+   "rasio": 0.007
   },
   "jam_terbaik": [
    {
@@ -47,19 +47,20 @@
   ],
   "jam_terburuk": [
    {
-    "jam": "00",
-    "n": 54,
-    "rata_maju5m": -0.1519
+    "jam": "12",
+    "n": 64,
+    "rata_maju5m": -0.5502
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 749x: rata maju-5m +0.098% — pertahankan sebagai sinyal naik",
-  "tape beli berat teruji 142x: rata maju-5m +0.064% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 750x: rata maju-5m +0.061% — pertahankan sebagai sinyal naik",
+  "tape jual berat teruji 208x: rata maju-5m -0.110% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 144x: rata maju-5m +0.026% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [
   "flip_momentum_turun",
-  "tape_berat_jual"
+  "funding_panas"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }
