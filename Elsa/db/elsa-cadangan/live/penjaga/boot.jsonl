@@ -2947,3 +2947,4 @@
 {"at":"2026-12-07T23:02:04.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
 {"at":"2026-12-07T23:02:04.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
 {"at":"2026-12-07T23:02:04.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-07T23:02:41.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
