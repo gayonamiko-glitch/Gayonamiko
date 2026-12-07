@@ -1,469 +1,469 @@
 {
  "versi": "dompet-hold-profil-v2",
- "at": "2026-12-06T21:41:46.842Z",
+ "at": "2026-12-07T00:31:53.539Z",
  "rpcDipakai": "RPC publik BSC rotasi (tanpa kunci)",
  "alamat": {
   "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 201916667,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0xe6908e9a94a1c6cd71583832734703521577cdbd": {
    "basis": "KONTRAK",
    "kodeLen": 29964,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "TOKEN_LAIN",
    "saldoRantai": 162896731.357229,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": "Pancake LPs",
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0xdfc551421725c663edff9cf331318ab31df7851c": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 100000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0xa8c91a938293b4e32fefda9f272e76c762d5d526": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 75333334,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0x48a54b212898f34f0b34a4ad56933df1229bba8a": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 42500000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0x192af20f5bfbcef880af27ec51b5c1ca5346307d": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 40000000.95654245,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db": {
    "basis": "KONTRAK",
    "kodeLen": 262,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "LP_DEX",
-   "saldoRantai": 37238560.14982361,
+   "saldoRantai": 37108263.0747184,
    "wbnb": 2.9645423060150584,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0x543714f349970cd3b02d6dc6a85ac8641f2bb3a3": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 32699840,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0xb433ae7e7011a2fb9a4bbb86140e0f653dcfcfba": {
    "basis": "KONTRAK",
    "kodeLen": 45926,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "LP_DEX",
-   "saldoRantai": 25374644.99659911,
-   "wbnb": 322.8193861718297,
+   "saldoRantai": 25381628.774914112,
+   "wbnb": 321.522957186126,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0xe7d0dc7b9ea56831804d4a29af06e322d61c849f": {
    "basis": "KONTRAK",
    "kodeLen": 248,
-   "kodeCekAt": "2026-12-06T21:41:16.169Z",
+   "kodeCekAt": "2026-12-07T00:31:21.672Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 34000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:24.387Z"
+   "saldoCekAt": "2026-12-07T00:31:30.382Z"
   },
   "0x5822460ad5e1f1d96282efb583ed133427365817": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 22252222,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0xa175de51934bbc40a0d5483d610e29d6e5599ed5": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 21000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0x4c31fe79290706e7ec04973bf46f11473c4b7cdb": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 21135341.203249,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0xc882b111a75c0c657fc507c04fbfcd2cc984f071": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 19221310.976101357,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0x218f94312a8a3ab93cd018838e7e0fea6917a213": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 16661666,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0x340d3dc2c2fae19d3369b13e329276f02843f9fa": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:16.647Z",
+   "kodeCekAt": "2026-12-07T00:31:22.208Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 11007124.999999998,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:26.277Z"
+   "saldoCekAt": "2026-12-07T00:31:32.308Z"
   },
   "0x12749c9de6d875f7d155cd942428f9cb5456bed0": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 10796282.30285076,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0xb0b1177e8b32bfb9744c50f1350c6a614cc1aa77": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 9771468.857477726,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x5d08b57b5bf452da4e53076dfa8fcdecb2a9b6a3": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 10000020,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x83045a075832afc8e2332e564f0152eb873a8130": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 9282835.823373001,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x974ea178cc373de002fdc071ed6fdff11a78afde": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T06:16:44.176Z",
+   "kodeCekAt": "2026-12-06T22:42:50.254Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 5000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T06:16:55.258Z"
+   "saldoCekAt": "2026-12-06T22:43:02.088Z"
   },
   "0xbde2ef62cb24d693fb220fffc9d0fdc1b496908a": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 5000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x3f115937be036dae23d792e9a5dd08dc422d61a6": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 4001000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x4ff0a588e32b024955618401820873dd69739245": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 2500155.42,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x1a432c93789097b2cb7de4002579ac439d0c1d5b": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 2234509.1329099583,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xa81d29fc6c506e8d52b9d6eb9430be072c591cce": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 2164950.74,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xdd0529834ae2064f8ac3087c8b13fd7c041d8c97": {
    "basis": "KONTRAK",
    "kodeLen": 23264,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "LP_DEX",
    "saldoRantai": 2085488.9202507797,
    "wbnb": 0.3131708157463263,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0x5274f198da8fd86cdb0cab349a6e1c13da0f39b3": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 2008422.4250824421,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xd1d484771c04e61b3e11b9441e2d38ecb13dee5b": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 2000001,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xb062765fd4d35277ecb720ee5e6fe454bd6da7c7": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 2000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0x0d0707963952f2fba59dd06f2b425ace40b492fe": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 1601966.5313174739,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xb743d3f5e241b842a92cd16ded1344ba8749453e": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:17.607Z",
+   "kodeCekAt": "2026-12-07T00:31:23.220Z",
    "jenis": "PERORANGAN",
-   "saldoRantai": 2281996.8123181835,
+   "saldoRantai": 2287081.5453388407,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:30.042Z"
+   "saldoCekAt": "2026-12-07T00:31:36.209Z"
   },
   "0xc3cbcaebb391573e2d2b2c95e2d5fac9e6437aba": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 1286186,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0x4982085c9e2f89f2ecb8131eca71afad896e89cb": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 911966.13431853,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0x7afef7433caa761c91052c9a962f58d900cc0124": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 700000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0xec204711aa3f5cc5185935875136e6658c70c9f6": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 500000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0x00dcc57badbfaa2861f073b937f3a657f2aaa998": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 421546.02600419166,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0xdeb28c06ee611c037a05105848765c792f60127e": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 343063.27329953783,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0xa1b6480e48a800dd3b3d950d48a049a8d0e06e01": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 338457.3376939,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0x6771b99a766444ae3f8e650474d8c70d13d59389": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.088Z",
+   "kodeCekAt": "2026-12-07T00:31:23.719Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 320000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:31.895Z"
+   "saldoCekAt": "2026-12-07T00:31:38.108Z"
   },
   "0xefbe446ebfdd3a7af1818e2525b55dfe3ddd4799": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 300413.03,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0x78b0ce16db26e3eea80be7cb123c9322cbbfb8d5": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 295580.7054911896,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0x7eb8317c77de6fb2e6e3495cffaaa29fee0af69a": {
    "basis": "KONTRAK",
@@ -479,35 +479,35 @@
   "0x9d171f36482678de68499c4438cac2bcf730a9af": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 282242.2104889073,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0x7799aa82f1605adb620b0c9080d64415ae401d7f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 279241.313668909,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0xf4f62f840f623d1a3bf7a1812f7fd69003e3dc78": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 273970.2799328784,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0xe65cefa35735e3b293fc459173e2edc8149c3b85": {
    "basis": "EOA",
@@ -523,277 +523,277 @@
   "0x9a3065de246f41683a292c6ebf68eadbfa84f7ba": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 256646.647057885,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0xc922de3a2bf44adba9cfdc6a30f871ea6dbbff5c": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 251849.1724795136,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0xb3aa11b53dd5f050f165e01937fda89b9cbd3376": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 238924.45073193734,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0xf7964a05404c17794f7a9c83c1e7bedcd03f7211": {
    "basis": "KONTRAK",
    "kodeLen": 188,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 237354.2618994665,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0x48199799c2b5821e06cf19d96fe21ca93a7faa79": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 225694.55695272112,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0xc84eae73417e40d91c7e5360e5975e18551e1f26": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 220951.65837948397,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0xf679d0823d1253a2b5f6a9f4209d3b1a5b26b254": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 220060.09491728086,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0xc5b80b0da14c88eafaced547973d4b3b6ce091ef": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 218000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0x4229409d13d5dc7d50b2a250b6e4a90b93aa5e5a": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 210139.58920751023,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0xd2b147fe21eed092e6e1fe5b83b8fefb69429a3d": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 205922.35873321156,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0x0d2cee24777a172a9e58a5a2e8ba28fc7b4417c0": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 200376.88097548272,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0xe47b65389a8dad780413a5f82bf486f4c7e9e76a": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 199999.99999999997,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0x61085a41ca3d0bae8a8af067aa871bd167b099a4": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 198735.2375255286,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0x1546f58a6293c14e1e23577474264442949815b5": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 198000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0xcc01295b5e7f892347a5d4a597863c930ca95399": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 196948.32554080978,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0xc037a180b8e0355d31ae342c23e39daea82a013e": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 191465.4806971583,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0x810fba0d693c3104fb2b7cf9540aa41b165b41cc": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 183020.49887187083,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0xd4acd38de8f461cba9d7f5742ca115da4ad3d96f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 239273.91831031354,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0x1586e64f49b5052650d97b5719e5ee56d392822f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 180483.81482280506,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0x9329a305aa8a9a31c8f1e790c99880e79cf24166": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 179567.54759921503,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0x422965b9514fff24ef2f2f42205779a40ef6284f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 179453.0983194225,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0x58f6bda670d887c5856edd881266ca70b5fe780c": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 177851.97795929803,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0x218fb96be671348d59ffa79675aea6f3541b8ed1": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 171836.29216606022,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0xe18adde059e4b33deba880e2a8bb17e2ba31bf4e": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 149464.52013546697,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0x427510ccb7404abff2b915cab71797177b4188da": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 165710.94732319014,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0x0faeb60e1b406c2f84454f169a2512a5792e1aa8": {
    "basis": "KONTRAK",
@@ -809,13 +809,13 @@
   "0x73909d14694364213390ca631fccef702b808d45": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 165153.7515802853,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0x60b97709d633dd4e0f0f44f6102fd50341c0afa6": {
    "basis": "KONTRAK",
@@ -831,354 +831,354 @@
   "0x9204c8a961206c3b68ba11a123ceb2d60b42e809": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 161693.41161760807,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0x9e229b12cc9081d6a510b29ccbd6311743e277ed": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.308Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
-   "saldoRantai": 116027.55193562183,
+   "saldoRantai": 131479.76503567124,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.722Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0xc1026a223b9e76b768f2f0fe262d7a5158362bc1": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 158355.6367647495,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0x06d5b707f025e2fff3cf8827879cb186d79bbb83": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 158151.8412730363,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.985Z"
   },
   "0x2838247f65661192dd513c5b1637235044d83202": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 156184.4502308243,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0xdf90902b20bc6834130443e322c8341c2cd76c0f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 154020,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0x5008d01d5d79c4fd010639a0e64acf59c79c3440": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 151283,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0x40180d7db5fc4f1cedbb43ece89d559a6d19dd65": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 149013.12,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0x576eb865959149fe977589705226eb113cc81644": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 150653.7662418607,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0xbe0e46a1b6d6b3cbce351c02729042e310951751": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 146520.76056047188,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0xc24fa7883ff4b32c2877cffa443a4808a7df1c0d": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:26.423Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 145350.4853865727,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:50.031Z"
   },
   "0x4b326a3ed5c930469726d7795ba7b44fcfff4292": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 138086.5174937398,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x537f572e9502bd2ec5d46c7ae917992cac96474f": {
    "basis": "KONTRAK",
    "kodeLen": 426,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.426Z",
    "jenis": "LP_DEX",
    "saldoRantai": 179872.28708999328,
-   "wbnb": 506.96066487144265,
+   "wbnb": 505.2406210907564,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:45.907Z"
   },
   "0xad4257baf1aa69d2c6155b58ef52d038d21799e7": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 139392.0452227798,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x6e4c05f77243c4ad77da3b0c850137107dda55f9": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 139198,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x57feef3d0bc4a97ce2c98def5cebbac71c3f373f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 139166,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x8e7eb61b67b7a4441699da9afa91210625094537": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 138695.01424540483,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x6c29a927c71f76cc1597651beec7b45820de7d15": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 138323,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0xaa0172f03592d4bfa34e940135c80471a335d22f": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 137385.71645136303,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0xf975e7e240c59146e67971e2aa5497f0f22441ff": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.680Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
-   "saldoRantai": 143390.62161394884,
+   "saldoRantai": 108369.46277394884,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.436Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0x8e3bf95e75da77bdb20935aef94a21598a37f363": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.159Z",
+   "kodeCekAt": "2026-12-07T00:31:26.932Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 136057.80000000002,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:43.915Z"
+   "saldoCekAt": "2026-12-07T00:31:50.526Z"
   },
   "0x73379dc6ad36e003288a3603802b8b7f4dbf8824": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 135763,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0xe66178fa94e24987c588b9621be1d480b784c57b": {
    "basis": "KONTRAK",
    "kodeLen": 48,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 135172.3124658886,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0x24b4a9e03bd0f579cbd268dc075da0cac4dc988d": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 133721.11,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0x3883012c8bc69725b3c3d9a60ed16325bb9244cf": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 132925.58819193245,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0x3d68b75b9e466789b354db681762848218680d7d": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 132568,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0x7b28f6e12e925ca64518fc056849f98498629bcf": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 131966,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0xf859b9f1ad9a4fc005e7295bade0efdf700db0ea": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.420Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 131626,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.420Z"
   },
   "0xb69376b3435857fbaf4de9f37081e0ce9ac0fe25": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:21.640Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 129861.2,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:45.764Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0x0791937690277ba3c460021d6d25cf710150168a": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 129096,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0x98fed459cb22f2b5cc3c907615bba7e5aed9a707": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 127500.04169346437,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0xeacb50a28630a4c44a884158ee85cbc10d2b3f10": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 125011.29367502664,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0x5929b0514dfeb8210438f7a22242c20856329288": {
    "basis": "EOA",
@@ -1194,123 +1194,123 @@
   "0x197f60c2e9261c04fd933ad8dcba26051fabadc5": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 122868,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0xcc0965af61efcbcd770f2f308b26972402480a60": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 122668,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0x1126f5d0878c52b3c427f428b6bd1e4f2872f0d9": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:27.925Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 121677.68990373527,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:52.916Z"
   },
   "0x77636f9d76dc89233ab3724a94b1f5ea8d42d0af": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:28.113Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 121206.10547171107,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:53.418Z"
   },
   "0x8a64df9127aaae276a14c15d349c39cb65ca1860": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.122Z",
+   "kodeCekAt": "2026-12-07T00:31:28.113Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 121010.8,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.244Z"
+   "saldoCekAt": "2026-12-07T00:31:53.418Z"
   },
   "0x85fbda9c55ddf97060a31f7c69e76a73ba12201c": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.308Z",
+   "kodeCekAt": "2026-12-07T00:31:28.113Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 120294.34,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.722Z"
+   "saldoCekAt": "2026-12-07T00:31:53.418Z"
   },
   "0x7817dbf38e9d1c95671625f0052c147864692fe0": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T20:39:44.322Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "PERORANGAN",
-   "saldoRantai": 115640.14255387677,
+   "saldoRantai": 211229.53384784647,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T20:40:09.927Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0xef0494df178ecc8a74c08923b0605b8b4fee95cb": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.308Z",
+   "kodeCekAt": "2026-12-07T00:31:28.113Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 116987.6574200516,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.722Z"
+   "saldoCekAt": "2026-12-07T00:31:53.418Z"
   },
   "0xededd6ce2de61941fb6ef8314a996ea0838825f2": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:20:44.390Z",
+   "kodeCekAt": "2026-12-07T00:31:22.719Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 5000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:20:55.486Z"
+   "saldoCekAt": "2026-12-07T00:31:34.328Z"
   },
   "0x6bc6e4eb05825176166fd226015c2852d9d19db8": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:22.308Z",
+   "kodeCekAt": "2026-12-06T23:44:13.023Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 116071.47088883683,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:46.722Z"
+   "saldoCekAt": "2026-12-06T23:44:37.484Z"
   },
   "0xffaf3b8c0a85efa7da7a88afff3277d565b29f04": {
    "basis": "KONTRAK",
    "kodeLen": 344,
-   "kodeCekAt": "2026-12-06T21:41:17.125Z",
+   "kodeCekAt": "2026-12-06T23:23:53.309Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
    "saldoRantai": 5000000,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:28.145Z"
+   "saldoCekAt": "2026-12-06T23:24:00.563Z"
   },
   "0xa47a0ff49ff874bc294e34a20ef26f3e0e5ab4ac": {
    "basis": "KONTRAK",
@@ -1348,13 +1348,13 @@
   "0xf80e80f3913f3e71d196610f29824352787ca637": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:19.051Z",
+   "kodeCekAt": "2026-12-07T00:31:24.725Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 226821.6099989101,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:35.926Z"
+   "saldoCekAt": "2026-12-07T00:31:41.911Z"
   },
   "0xeda77b1d09dfe915b808445879b65e332f2f3dbf": {
    "basis": "KONTRAK",
@@ -1370,35 +1370,35 @@
   "0xfed7802c2fe8cde5c0fece2dde638689261274bf": {
    "basis": "KONTRAK",
    "kodeLen": 44446,
-   "kodeCekAt": "2026-12-06T21:41:18.573Z",
+   "kodeCekAt": "2026-12-07T00:31:24.219Z",
    "jenis": "LP_DEX",
-   "saldoRantai": 270692.7863482983,
-   "wbnb": 1333.0572377949281,
+   "saldoRantai": 276116.4441453396,
+   "wbnb": 1348.7551081084619,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:34.041Z"
+   "saldoCekAt": "2026-12-07T00:31:40.020Z"
   },
   "0xd77b2038207a51cdd12aeaca6f9004f54a2a0ff4": {
    "basis": "EOA",
    "kodeLen": 0,
-   "kodeCekAt": "2026-12-06T21:41:20.200Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "PERORANGAN",
    "saldoRantai": 174268.94515228245,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:41.562Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   },
   "0x70ef00c7edb4dabfcc50fdbd97572f67a035768b": {
    "basis": "KONTRAK",
    "kodeLen": 37340,
-   "kodeCekAt": "2026-12-06T21:41:19.242Z",
+   "kodeCekAt": "2026-12-07T00:31:25.221Z",
    "jenis": "LP_DEX",
    "saldoRantai": 206922.573531,
    "wbnb": 407.41475811169965,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:37.794Z"
+   "saldoCekAt": "2026-12-07T00:31:43.868Z"
   },
   "0x4e7ed91e702ef2ff0c58e251c6e20d1dc1e31a5f": {
    "basis": "KONTRAK",
@@ -1436,13 +1436,13 @@
   "0x0a1bacf43c2353a95fb978609bf0f4bb49f82d51": {
    "basis": "KONTRAK",
    "kodeLen": 24466,
-   "kodeCekAt": "2026-12-06T21:41:19.720Z",
+   "kodeCekAt": "2026-12-07T00:31:25.922Z",
    "jenis": "STAKING_TREASURY_PERKIRAAN",
-   "saldoRantai": 186346.9083393694,
+   "saldoRantai": 172769.59692490334,
    "wbnb": null,
    "usdt": null,
    "namaKontrak": null,
-   "saldoCekAt": "2026-12-06T21:41:39.702Z"
+   "saldoCekAt": "2026-12-07T00:31:47.984Z"
   }
  }
 }
