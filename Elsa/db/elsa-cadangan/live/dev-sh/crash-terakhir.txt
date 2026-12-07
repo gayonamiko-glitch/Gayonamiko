@@ -1,3 +1,24 @@
+ GET /api/elsa 200 in 22ms (compile: 3ms, render: 19ms)
+ GET /api/bulla 404 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 16ms (compile: 1794µs, render: 14ms)
+ GET /api/elsa 200 in 18ms (compile: 1981µs, render: 16ms)
+ GET /api/elsa 200 in 31ms (compile: 2ms, render: 28ms)
+ GET /api/bulla 404 in 96ms (compile: 4ms, render: 91ms)
+ GET /api/elsa 200 in 21ms (compile: 3ms, render: 19ms)
+ GET /api/elsa 200 in 16ms (compile: 1793µs, render: 14ms)
+ GET /api/elsa 200 in 20ms (compile: 4ms, render: 15ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
+ GET /api/elsa 200 in 25ms (compile: 1931µs, render: 23ms)
+ GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
+ GET /api/elsa 200 in 29ms (compile: 2ms, render: 27ms)
+ GET /api/elsa 200 in 33ms (compile: 3ms, render: 30ms)
+ GET /api/elsa 200 in 50ms (compile: 3ms, render: 47ms)
+ GET /api/elsa/ujian-mandiri 200 in 68ms (compile: 6ms, render: 62ms)
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
   409 |       const zai = await ZAI.create();
 > 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
       |                  ^
@@ -15,26 +36,5 @@ Failed to make API request: Error: API request failed with status 401: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 2.1s (compile: 4ms, render: 2.1s)
- GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)
- GET /api/elsa 200 in 42ms (compile: 24ms, render: 18ms)
- GET /api/elsa 200 in 30ms (compile: 1945µs, render: 28ms)
- GET /api/elsa 200 in 18ms (compile: 1736µs, render: 16ms)
- GET /api/elsa/ujian-mandiri 200 in 42ms (compile: 2ms, render: 40ms)
- POST /api/elsa/pertumbuhan 200 in 77ms (compile: 4ms, render: 73ms)
- GET /api/elsa 200 in 18ms (compile: 1775µs, render: 17ms)
- GET /api/elsa/ujian-mandiri 200 in 26ms (compile: 1272µs, render: 25ms)
- POST /api/elsa/briefing 200 in 16ms (compile: 2ms, render: 13ms)
- GET /api/elsa 200 in 18ms (compile: 3ms, render: 16ms)
- GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)
- GET /api/elsa 200 in 18ms (compile: 1692µs, render: 16ms)
- GET /api/elsa/ujian-mandiri 200 in 38ms (compile: 1944µs, render: 36ms)
- POST /api/elsa/persilangan 200 in 35ms (compile: 6ms, render: 30ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 17ms (compile: 1740µs, render: 15ms)
- GET /api/elsa 200 in 46ms (compile: 19ms, render: 27ms)
- GET /api/elsa/ujian-mandiri 200 in 35ms (compile: 4ms, render: 31ms)
- POST /api/elsa/persilangan 200 in 62ms (compile: 4ms, render: 58ms)
- GET /api/elsa 200 in 3.2s (compile: 3ms, render: 3.2s)
- GET /api/elsa 200 in 98ms (compile: 29ms, render: 69ms)
+ GET /api/elsa 200 in 57ms (compile: 6ms, render: 51ms)
+ GET /api/elsa 200 in 20ms (compile: 3ms, render: 16ms)
