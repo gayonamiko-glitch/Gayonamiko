@@ -1,40 +1,40 @@
- POST /api/elsa/briefing 200 in 21ms (compile: 6ms, render: 14ms)
- GET /api/elsa 200 in 15ms (compile: 1193µs, render: 14ms)
- GET /api/bulla 404 in 28ms (compile: 4ms, render: 24ms)
- GET /api/elsa 200 in 18ms (compile: 1753µs, render: 16ms)
- GET /api/bulla 404 in 26ms (compile: 3ms, render: 23ms)
- GET /api/elsa 200 in 16ms (compile: 1634µs, render: 14ms)
- GET /api/elsa 200 in 17ms (compile: 1652µs, render: 15ms)
- GET /api/elsa 200 in 15ms (compile: 1291µs, render: 14ms)
- GET /api/elsa 200 in 23ms (compile: 1165µs, render: 22ms)
- GET /api/elsa 200 in 13ms (compile: 1246µs, render: 12ms)
- GET /api/elsa 200 in 83ms (compile: 8ms, render: 76ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 17ms (compile: 1561µs, render: 16ms)
- GET /api/elsa 200 in 41ms (compile: 1438µs, render: 39ms)
- GET /api/elsa 200 in 16ms (compile: 1624µs, render: 14ms)
- GET /api/elsa 200 in 17ms (compile: 1583µs, render: 15ms)
- GET /api/elsa 200 in 14ms (compile: 1556µs, render: 13ms)
- GET /api/elsa 200 in 14ms (compile: 1386µs, render: 13ms)
- GET /api/elsa 200 in 16ms (compile: 1647µs, render: 14ms)
- GET /api/elsa 200 in 16ms (compile: 1548µs, render: 14ms)
- GET /api/elsa 200 in 15ms (compile: 1669µs, render: 13ms)
- GET /api/bulla 404 in 158ms (compile: 135ms, render: 22ms)
- GET /api/elsa 200 in 16ms (compile: 1622µs, render: 14ms)
- GET /api/elsa 200 in 14ms (compile: 1543µs, render: 13ms)
- GET /api/elsa 200 in 14ms (compile: 1411µs, render: 13ms)
- GET /api/elsa 200 in 42ms (compile: 6ms, render: 35ms)
- GET /api/elsa/ujian-mandiri 200 in 98ms (compile: 3ms, render: 95ms)
- GET /api/elsa 200 in 70ms (compile: 2ms, render: 68ms)
- POST /api/elsa/briefing 200 in 85ms (compile: 31ms, render: 54ms)
+ POST /api/elsa 200 in 507ms (compile: 11ms, render: 496ms)
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ POST /api/elsa/guru 500 in 2.7s (compile: 5ms, render: 2.7s)
+ GET /api/elsa 200 in 2.6s (compile: 1567µs, render: 2.6s)
+ GET /api/elsa 200 in 1745ms (compile: 2ms, render: 1743ms)
+ GET /api/elsa 200 in 1626ms (compile: 1428µs, render: 1625ms)
+ GET /api/elsa 200 in 1157ms (compile: 1541µs, render: 1156ms)
+ GET /api/elsa 200 in 52ms (compile: 34ms, render: 18ms)
+ GET /api/elsa 200 in 58ms (compile: 6ms, render: 52ms)
+ GET /api/elsa 200 in 23ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 17ms (compile: 1649µs, render: 15ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 25ms (compile: 5ms, render: 20ms)
+✓ Finished filesystem cache database compaction in 11.0s
+ GET /api/elsa 200 in 18ms (compile: 1972µs, render: 16ms)
+ GET /api/elsa 200 in 18ms (compile: 3ms, render: 14ms)
+ GET /api/elsa 200 in 19ms (compile: 3ms, render: 16ms)
+ GET /api/elsa 200 in 17ms (compile: 1561µs, render: 15ms)
  GET /api/elsa 200 in 22ms (compile: 3ms, render: 19ms)
- GET /api/eul 404 in 328ms (compile: 200ms, render: 128ms)
- GET /api/eul 404 in 27ms (compile: 2ms, render: 25ms)
- GET /api/bulla 404 in 24ms (compile: 1958µs, render: 22ms)
- GET /api/elsa 200 in 18ms (compile: 1801µs, render: 16ms)
- GET /api/elsa 200 in 26ms (compile: 5ms, render: 21ms)
- GET /api/elsa 200 in 19ms (compile: 1856µs, render: 17ms)
- GET /api/elsa 200 in 33ms (compile: 1286µs, render: 31ms)
- GET /api/elsa 200 in 24ms (compile: 1743µs, render: 23ms)
- GET /api/elsa 200 in 21ms (compile: 1440µs, render: 19ms)
- GET /api/elsa 200 in 52ms (compile: 32ms, render: 20ms)
