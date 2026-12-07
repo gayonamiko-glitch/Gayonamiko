@@ -1,44 +1,44 @@
 {
- "at": "2026-12-07T16:35:47Z",
- "fase": "NETRAL",
- "skorFase": 0.3,
- "masihNaikSkor": 79.7,
+ "at": "2026-12-07T16:39:51Z",
+ "fase": "AKUMULASI-SENYAP",
+ "skorFase": 0.6,
+ "masihNaikSkor": 75.6,
  "jawabanKode": "NAIK-KUAT",
  "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
- "harga": 0.11428,
+ "harga": 0.11442,
  "puncak24j": 0.1188,
- "umurPuncakMenit": 11.1,
- "drawdownPct": 3.8,
+ "umurPuncakMenit": 15.2,
+ "drawdownPct": 3.69,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 13.6% (2026-12-07 12:23 UTC)",
-   "skor": 0.25,
+   "skor": 0.6,
    "ruangHistorisSetelahIgnisiPct": -13.8
   },
   {
    "kasus": "MELONJAK 10.7% (2026-12-07 11:52 UTC)",
-   "skor": 0.25,
+   "skor": 0.6,
    "ruangHistorisSetelahIgnisiPct": -8.9
   }
  ],
  "bukti": [
-  "momen5m +1.69%, 8/15 menit positif",
-  "puncak 24j 11 mnt lalu, harga 3.8% di bawahnya",
-  "tarik-balik 3.8% dari puncak",
-  "imbang beli +84%",
-  "perubahan 24j +27.25%",
+  "momen5m +0.98%, 12/15 menit positif",
+  "puncak 24j 15 mnt lalu, harga 3.7% di bawahnya",
+  "tarik-balik 3.7% dari puncak",
+  "imbang beli -42%",
+  "perubahan 24j +27.44%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
-  "fase terdeteksi NETRAL (skor bentuk 0.30)"
+  "ritme menit naik 12/15",
+  "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-07T16:35:47Z",
+  "at": "2026-12-07T16:39:51Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-07T15:35:24Z",
+  "prediksiAt": "2026-12-07T15:39:30Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.11021,
-  "harga60m": 0.11428,
-  "chgPct": 3.69,
+  "harga0": 0.11083,
+  "harga60m": 0.11442,
+  "chgPct": 3.24,
   "verdict": "MELESET"
  }
 }
