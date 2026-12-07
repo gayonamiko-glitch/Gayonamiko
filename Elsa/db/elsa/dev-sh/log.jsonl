@@ -35528,3 +35528,14 @@
 {"at":"2026-12-07T19:07:50.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
 {"at":"2026-12-07T19:07:50.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 2.8s (compile: 3ms, render: 2.8s)  GET /api/elsa 200 in 82ms (compile: 11ms, render: 71ms)  GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)  GET /api/elsa/ujian-mandiri 200 in 41ms (compile: 3ms, render: 38ms)  POST /api/elsa/pertu","restart_ke":1}}
 {"at":"2026-12-07T19:07:50.000Z","peristiwa":"MULAI","detail":{"pid":29836,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-07T19:08:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:08:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":46,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:09:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:09:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":111,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:10:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:10:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":171,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:11:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":201,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:11:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":232,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:12:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":262,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:12:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":292,"mode":"dev.sh"}}
+{"at":"2026-12-07T19:13:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":322,"mode":"dev.sh"}}
