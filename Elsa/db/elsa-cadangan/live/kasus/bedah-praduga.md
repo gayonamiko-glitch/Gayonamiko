@@ -1,6 +1,6 @@
 # BEDAH PRADUGA — ORGAN TANPA PLAFON (hukum 25)
 
-Diperbarui: 2026-12-07T05:21:21Z · Sumber: pantau-permenit.jsonl (1353 detik), kejar-cuan.json, kasus.json.
+Diperbarui: 2026-12-07T11:22:13Z · Sumber: pantau-permenit.jsonl (1352 detik), kejar-cuan.json, kasus.json.
 
 ## 1. MAYAT — DUA KASUS TANDA TANGAN
 - **KASUS-001 MELONJAK +41.7% (11-26 03:16Z)**: AKUMULASI SENYAP 145 mnt → IGNISI 13 mnt (+12.7%, volume 9.9× baseline) → KONVERSI ke 0.1176. Vonis saat itu "BUNUH_LONG — tanpa pola besar"; jantung SHORT 0.1140 di puncak akumulasi → harga melanjutkan +41.7%.
@@ -18,10 +18,10 @@ Diperbarui: 2026-12-07T05:21:21Z · Sumber: pantau-permenit.jsonl (1353 detik), 
 - 2026-12-02T21:38: 1011→500 (-51%)
 
 ## 3. KEADAAN SEKARANG (organ membaca, tanpa plafon)
-- Harga 0.10045 · puncak 24j 0.10174 (34 mnt lalu) · tarik-balik 1.3% · naik dari dasar 19.1%
-- Fase: **NETRAL** · Skor MASIH-NAIK: **49.7/100**
-- Jawaban: RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut
-- Kecocokan kasus: [{"kasus": "MELONJAK 10.2% (2026-12-02 13:37 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": -10.9}, {"kasus": "MELONJAK 11.6% (2026-12-02 13:02 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": -12.2}]
+- Harga 0.11187 · puncak 24j 0.11401 (85 mnt lalu) · tarik-balik 1.9% · naik dari dasar 26.6%
+- Fase: **PARABOLIK** · Skor MASIH-NAIK: **76.6/100**
+- Jawaban: MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan
+- Kecocokan kasus: [{"kasus": "MELONJAK 10.2% (2026-12-02 13:37 UTC)", "skor": 0.75, "ruangHistorisSetelahIgnisiPct": -10.9}, {"kasus": "MELONJAK 11.6% (2026-12-02 13:02 UTC)", "skor": 0.75, "ruangHistorisSetelahIgnisiPct": -12.2}]
 
 ## 4. HUKUM ORGAN
 1. Tinggi DILARANG menjadi alasan berhenti — tidak ada "terlalu jauh".
