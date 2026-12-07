@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-07T12:37:17.176Z",
+ "koin": {
+  "ELSAUSDT": {
+   "at": "2026-12-07T12:37:17.176Z",
+   "venue": "bybit",
+   "hargaKini": 0.10988,
+   "legRingkas": "tanpa leg ≥2x pada 14 hari",
+   "vonis": "TANPA_LEG 0/100",
+   "nLuka": 0,
+   "luka": []
+  },
+  "BTWUSDT": {
+   "at": "2026-12-07T06:33:24.881Z",
+   "venue": "gate",
+   "hargaKini": 2.3422,
+   "legRingkas": "2026-11-24 $0.6848 → 2026-12-04 $3.6419 ×5.32 (jalan)",
+   "vonis": "MENUA 15/100",
+   "nLuka": 0,
+   "luka": []
+  }
+ }
+}
