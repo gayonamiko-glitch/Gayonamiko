@@ -1,9 +1,9 @@
 {
- "at": "2026-12-07T00:05:53Z",
+ "at": "2026-12-07T00:09:38Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09345,
-  "ubah24jPct": 18.45,
+  "harga": 0.09352,
+  "ubah24jPct": 16.43,
   "oi": 1161492,
   "oiD24Pct": 10.03,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.0113,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 41,
+  "kepastian": 46,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,24 +31,24 @@
   "qty": 4238.64,
   "entry": 0.0943983,
   "tp": 0.0905904,
-  "hargaKini": 0.09345,
-  "pnlMengambangUsd": 4.02,
-  "roePct": 1.0,
-  "ekuitasHidupUsd": 404.5,
-  "sisaMenujuTpPct": 3.06,
+  "hargaKini": 0.09352,
+  "pnlMengambangUsd": 3.72,
+  "roePct": 0.93,
+  "ekuitasHidupUsd": 404.2,
+  "sisaMenujuTpPct": 3.13,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09345 (+18.45% 24j). Vonis SELL/TURUN kepastian 41. OI 1161492 (+10.03% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta -0.01%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $404.50 (-59.6% dari bibit $1000). Posisi SHORT PnL $+4.02 ROE +1.00% — status SELARAS. Jarak ke TP: sisa 3.06% harga. Tonggak berikut: $1000 (perlu +147.2%).",
+  "bacaan": "Harga 0.09352 (+16.43% 24j). Vonis SELL/TURUN kepastian 46. OI 1161492 (+10.03% 24j), funding 0.0050%, loncih long 55% vs whale top-share 49% (delta -0.01%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $404.20 (-59.6% dari bibit $1000). Posisi SHORT PnL $+3.72 ROE +0.93% — status SELARAS. Jarak ke TP: sisa 3.13% harga. Tonggak berikut: $1000 (perlu +147.4%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 404.5,
+  "ekuitas": 404.2,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 147.22,
-  "cuanTotalPct": -59.55,
+  "persenKeTonggak": 147.4,
+  "cuanTotalPct": -59.58,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
