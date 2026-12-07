@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2026-12-07 19:12 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-07 19:33 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.09163     MODE: PENUH
+HARGA KINI      : 0.09219     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 40.1% · magnet<=6%: BUTA)
@@ -13,15 +13,15 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 34  (fuelAhead 0 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 14  (fuelBelow 41 · panenAktif 0 · trappedLong 0 · tekananJual BUTA)
-SKOR            : +20 → ARAH: DORONG_KE_ATAS
-ZONA SEROK      : dari 0.09163 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 28  (fuelBelow 79 · panenAktif 0 · trappedLong 0 · tekananJual BUTA)
+SKOR            : +6 → ARAH: SEIMBANG (cenderung NAIK tipis +6)
+ZONA SEROK      : dari 0.09219 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.13745 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.09163 → BUTA
-SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.09163 → 0.09071
+DOMPET TUA      : 0x71db8df0… · lepas 0.13828 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.09219 → BUTA
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.09219 → 0.08942
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
@@ -31,7 +31,7 @@ TANGGA          : pompa [hidup] · puncak [mati] · turunkan [mati] · serok [hi
 ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.18519 — sisa 0.0% dengan tekanan jual BUTA%.
 
 --- VERDICT & PEMICU ---
-VERDICT         : TENANG (target tangga: TENANG)
+VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.09163 · 24j 4.0% · funding 0.00005% · OI 7d 40.1%
-YANG DICURIGAI  : skor +20 — bahan bakar menumpuk di atas, panggung disusun tanpa korek
+YANG TERLIHAT   : harga 0.09219 · 24j 5.1% · funding 0.00005% · OI 7d 40.1%
+YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
