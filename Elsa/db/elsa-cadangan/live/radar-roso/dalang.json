@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07T21:10:22.393Z",
+ "at": "2026-12-07T21:15:23.194Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -8,12 +8,13 @@
   "skor": {
    "korbanShort": 1,
    "untungShort": 0,
-   "korbanLong": 0,
+   "korbanLong": 1,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
-   "funding tipis vs rata (-0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)"
+   "funding tipis vs rata (-0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
+   "dinding ask spot imbalanced -0.47 — distribusi ke atas (FAKTA order book)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -39,7 +40,7 @@
     "nama": "LSR-PANCING",
     "kondisi": "LSR akun ritel terlalu satu sisi (umpan terpasang)",
     "ambang": "naik <0.85 · turun >1.5",
-    "nilaiKini": "0.8675",
+    "nilaiKini": "0.8712",
     "status": "DINGIN",
     "arah": "NULL"
    },
@@ -47,25 +48,25 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.11000 (+1.06%)",
-    "status": "SENJATA",
+    "nilaiKini": "0.11500 (+4.57%)",
+    "status": "DINGIN",
     "arah": "ATAS"
    },
    {
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "-0.009",
-    "status": "DINGIN",
-    "arah": "NULL"
+    "nilaiKini": "-0.466",
+    "status": "SENJATA",
+    "arah": "TURUN"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
-   "SEROK-MAGNET"
+   "SPOT-ABSORPSI"
   ],
-  "koinsidenTangga": 0,
-  "arahKoinsiden": "NULL"
+  "koinsidenTangga": 1,
+  "arahKoinsiden": "TURUN"
  },
  "f4": {
   "daftar": [
@@ -80,18 +81,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
+    "targetSerok": 0.115,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -105,44 +106,44 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
+    "targetSerok": 0.115,
     "statusPerilaku": "KOKOH"
    },
    {
     "siapa": "0x0da80086… (dompet-hold #2 (4.95%))",
     "alamat": "0x0da800862633e6b10a295c16accde5b7f01bbdd8",
-    "saldo": 39540799.02128387,
-    "pctSupply": 0.3954079902128387,
+    "saldo": 38240799.02128387,
+    "pctSupply": 0.3824079902128387,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
-    "statusPerilaku": "KOKOH"
+    "targetSerok": 0.115,
+    "statusPerilaku": "DISTRIBUSI"
    },
    {
     "siapa": "0xc882b111… (dompet-hold #5 (2.27%))",
@@ -155,18 +156,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
+    "targetSerok": 0.115,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -180,52 +181,52 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
+    "targetSerok": 0.115,
     "statusPerilaku": "KOKOH"
    },
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 14898154.16803418,
-    "pctSupply": 0.1489815416803418,
+    "saldo": 14819779.16803418,
+    "pctSupply": 0.14819779168034178,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.11
-     },
-     {
-      "k": null,
       "harga": 0.115
      },
      {
       "k": null,
       "harga": 0.12
+     },
+     {
+      "k": null,
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.11,
-    "statusPerilaku": "AKUMULASI"
+    "targetSerok": 0.115,
+    "statusPerilaku": "DISTRIBUSI"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
   "jangkar": [
-   0.11,
    0.115,
    0.12,
    0.125,
+   0.13,
    0.135,
    0.14,
    0.145,
@@ -234,7 +235,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 702,
+   "ms": 593,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -243,8 +244,8 @@
     },
     {
      "alamat": "0x0da800862633e6b10a295c16accde5b7f01bbdd8",
-     "saldo": 39540799.02128387,
-     "status": "KOKOH"
+     "saldo": 38240799.02128387,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c",
@@ -253,8 +254,8 @@
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 14898154.16803418,
-     "status": "AKUMULASI"
+     "saldo": 14819779.16803418,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -267,20 +268,20 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-07T21:10:22.393Z"
+   "at": "2026-12-07T21:15:23.195Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
-  "dorong": "DORONG NAIK",
+  "dorong": "CONDONG-NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 DORONG NAIK skor 15.4 (BBM 32, kepercayaan 53%) — funding +0.005% vs rata +0.005%, delta OI 12j -3.7%, LSR akun 0.87, imbalance -0.01; target serok 0.11000 (+1.06%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-NAIK skor 8.4 (BBM 39, kepercayaan 56%) — funding +0.005% vs rata +0.005%, delta OI 12j -3.7%, LSR akun 0.87, imbalance -0.47; target serok 0.11500 (+4.57%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.11,
+   "harga": 0.115,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 1.06
+   "jarakPct": 4.57
   },
   "kejujuran": [
    "F1 dasar sumber: 5/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -326,7 +327,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 1 (koinsiden 0) | split 2 masuk @ zona 0.10543 — 0.10869 (FAKTA harga kini 0.10869) | target serok 0.11000 = +1.06% dari harga; fuel $0 | invalidasi di 0.10237 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 32/100 · kepercayaan 53% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 1 (koinsiden 1) | split 2 masuk @ zona 0.10598 — 0.10926 (FAKTA harga kini 0.10926) | target serok 0.11500 = +4.57% dari harga; fuel $0 | invalidasi di 0.10343 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 39/100 · kepercayaan 56% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "satuan lsr_taker Gate ditebak (persen vs rasio) — dilabel CAMPURAN/PERKIRAAN",
   "delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua",
