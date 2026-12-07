@@ -1,36 +1,36 @@
 {
- "at": "2026-12-07T00:37:45.990Z",
+ "at": "2026-12-07T03:40:01.109Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 55,
+ "keyakinan": 88,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
+ "fase": "PARABOLIK",
  "hidup": true,
- "umurJam": 48,
- "lompatanPct": 16.9,
- "rokJam": -1.61,
+ "umurJam": 51,
+ "lompatanPct": 17.33,
+ "rokJam": -0.42,
  "analog": {
-  "nAnalog": 36,
-  "pctLanjut": 0,
-  "medianAkhirPct": 8.08,
-  "umurJam": 48
+  "nAnalog": 231,
+  "pctLanjut": 85.7,
+  "medianAkhirPct": 8.04,
+  "umurJam": 4
  },
  "bukti": [
-  "lompatan +16.9% dari dasar 0.0740300 dalam 48 jam",
-  "ROC 6j -1.61% · kaki percepatan 25 · puncak tinggi beruntun 0",
-  "volume tidak mengembang",
+  "lompatan +17.33% dari dasar 0.0740300 dalam 51 jam",
+  "ROC 6j -0.42% · kaki percepatan 27 · puncak tinggi beruntun 0",
+  "volume MENGEMBANG (median 6j ≥ 1.3× median 24j)",
   "pelacak: 267 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 25 jam)",
-  "analog umur 48j (n=36): 0% terbukti TERUS NAIK — total akhir median +8.08% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +3.70% (dibaca tanpa filter ketakutan)"
+  "analog umur 4j (n=231): 85.7% terbukti TERUS NAIK — total akhir median +8.04% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -4.24% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "dari": "OTAK-PARABOLIK:PARABOLIK",
    "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 16.9% dalam 48 jam, ROC 6j -1.61%, kaki 25, volume datar; 0% analog terbukti terus melaju (median akhir +8.08%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "kekuatan": 0.85,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 17.33% dalam 51 jam, ROC 6j -0.42%, kaki 27, volume mengembang; 85.7% analog terbukti terus melaju (median akhir +8.04%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-07T00:47:45.990Z"
+ "kedaluwarsa": "2026-12-07T03:50:01.109Z"
 }
