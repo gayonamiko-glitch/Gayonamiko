@@ -1,9 +1,9 @@
 {
- "at": "2026-12-07T01:37:17Z",
+ "at": "2026-12-07T01:42:22Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09109,
-  "ubah24jPct": 15.05,
+  "harga": 0.09111,
+  "ubah24jPct": 13.52,
   "oi": 1168628,
   "oiD24Pct": 9.37,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": 0.4663,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 43,
+  "kepastian": 42,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,24 +31,24 @@
   "qty": 4215.89,
   "entry": 0.0942363,
   "tp": 0.0900576,
-  "hargaKini": 0.09109,
-  "pnlMengambangUsd": 13.26,
-  "roePct": 3.34,
-  "ekuitasHidupUsd": 410.39,
-  "sisaMenujuTpPct": 1.13,
+  "hargaKini": 0.09111,
+  "pnlMengambangUsd": 13.18,
+  "roePct": 3.32,
+  "ekuitasHidupUsd": 410.31,
+  "sisaMenujuTpPct": 1.16,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09109 (+15.05% 24j). Vonis SELL/TURUN kepastian 43. OI 1168628 (+9.37% 24j), funding 0.0050%, loncih long 56% vs whale top-share 49% (delta +0.08%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $410.39 (-59.0% dari bibit $1000). Posisi SHORT PnL $+13.26 ROE +3.34% — status SELARAS. Jarak ke TP: sisa 1.13% harga. Tonggak berikut: $1000 (perlu +143.7%).",
+  "bacaan": "Harga 0.09111 (+13.52% 24j). Vonis SELL/TURUN kepastian 42. OI 1168628 (+9.37% 24j), funding 0.0050%, loncih long 56% vs whale top-share 49% (delta +0.08%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $410.31 (-59.0% dari bibit $1000). Posisi SHORT PnL $+13.18 ROE +3.32% — status SELARAS. Jarak ke TP: sisa 1.16% harga. Tonggak berikut: $1000 (perlu +143.7%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 410.39,
+  "ekuitas": 410.31,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 143.67,
-  "cuanTotalPct": -58.96,
+  "persenKeTonggak": 143.72,
+  "cuanTotalPct": -58.97,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
