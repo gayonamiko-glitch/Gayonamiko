@@ -1,9 +1,9 @@
 {
- "at": "2026-12-08T04:47:47Z",
+ "at": "2026-12-08T04:52:38Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10283,
-  "ubah24jPct": 1.1,
+  "harga": 0.10281,
+  "ubah24jPct": 2.42,
   "oi": 1379290,
   "oiD24Pct": 10.52,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.3044,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 48,
+  "kepastian": 54,
   "aksiKl": "WAIT",
   "poolSide": "ATAS",
   "poolLevel": 0.10341,
@@ -31,23 +31,23 @@
   "qty": 3848.43,
   "entry": 0.1022495,
   "tp": 0.09818879999999999,
-  "hargaKini": 0.10283,
-  "pnlMengambangUsd": -2.23,
-  "roePct": -0.57,
-  "ekuitasHidupUsd": 390.76,
-  "sisaMenujuTpPct": 4.51,
+  "hargaKini": 0.10281,
+  "pnlMengambangUsd": -2.16,
+  "roePct": -0.55,
+  "ekuitasHidupUsd": 390.83,
+  "sisaMenujuTpPct": 4.49,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10283 (+1.10% 24j). Vonis SELL/TURUN kepastian 48. OI 1379290 (+10.52% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.75%). Monte Carlo pTarget 76% vs pStop 78% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $390.76 (-60.9% dari bibit $1000). Posisi SHORT PnL $-2.23 ROE -0.57% — status SELARAS. Jarak ke TP: sisa 4.51% harga. Tonggak berikut: $1000 (perlu +155.9%).",
+  "bacaan": "Harga 0.10281 (+2.42% 24j). Vonis SELL/TURUN kepastian 54. OI 1379290 (+10.52% 24j), funding 0.0050%, loncih long 47% vs whale top-share 49% (delta -0.75%). Monte Carlo pTarget 76% vs pStop 78% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $390.83 (-60.9% dari bibit $1000). Posisi SHORT PnL $-2.16 ROE -0.55% — status SELARAS. Jarak ke TP: sisa 4.49% harga. Tonggak berikut: $1000 (perlu +155.9%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 390.76,
+  "ekuitas": 390.83,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 155.91,
+  "persenKeTonggak": 155.86,
   "cuanTotalPct": -60.92,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
