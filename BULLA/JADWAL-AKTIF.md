@@ -118,3 +118,4 @@ Fokus tunggal: **BULLA/USDT** — tidak ada koin lain yang disentuh (hukum Futak
 - JEJAK 2026-12-08T17:01:09.047Z · harga 0.006295 · MEXC-1h 0.40% · PINTU-MATI · denyut 5 mnt hidup
 - JEJAK 2026-12-08T18:00:32.368Z · harga 0.00635 · MEXC-1h 0.72% · PINTU-MATI · denyut 5 mnt hidup
 - JEJAK 2026-12-08T19:01:19.639Z · harga 0.006293 · MEXC-1h -0.51% · PINTU-MATI · denyut 5 mnt hidup
+- JEJAK 2026-12-08T20:10:57.946Z · harga 0.00641 · MEXC-1h 1.86% · PINTU-MATI · denyut 5 mnt hidup
