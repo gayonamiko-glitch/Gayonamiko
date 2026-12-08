@@ -1,8 +1,8 @@
 {
- "at": "2026-12-08T19:51:00Z",
+ "at": "2026-12-08T19:53:53Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09821,
+  "harga": 0.09841,
   "ubah24jPct": -11.37,
   "oi": 1351482,
   "oiD24Pct": 3.33,
@@ -18,9 +18,9 @@
   "poolSide": "ATAS",
   "poolLevel": 0.09512,
   "bijiMC": "IMPAS",
-  "pTargetPct": 75.2,
+  "pTargetPct": 75.3,
   "pStopPct": 79.2,
-  "edgeMC": -4.0,
+  "edgeMC": -3.9,
   "takut": 27.0,
   "organHidup": 55,
   "organBahaya": 6
@@ -31,24 +31,24 @@
   "qty": 3691.64,
   "entry": 0.0982219,
   "tp": 0.0936,
-  "hargaKini": 0.09821,
-  "pnlMengambangUsd": 0.04,
-  "roePct": 0.01,
-  "ekuitasHidupUsd": 362.64,
-  "sisaMenujuTpPct": 4.69,
+  "hargaKini": 0.09841,
+  "pnlMengambangUsd": -0.69,
+  "roePct": -0.19,
+  "ekuitasHidupUsd": 361.91,
+  "sisaMenujuTpPct": 4.89,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09821 (-11.37% 24j). Vonis SELL/TURUN kepastian 58. OI 1351482 (+3.33% 24j), funding 0.0050%, loncih long 49% vs whale top-share 50% (delta +0.33%). Monte Carlo pTarget 75% vs pStop 79% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $362.64 (-63.7% dari bibit $1000). Posisi SHORT PnL $+0.04 ROE +0.01% — status SELARAS. Jarak ke TP: sisa 4.69% harga. Tonggak berikut: $1000 (perlu +175.8%).",
+  "bacaan": "Harga 0.09841 (-11.37% 24j). Vonis SELL/TURUN kepastian 58. OI 1351482 (+3.33% 24j), funding 0.0050%, loncih long 49% vs whale top-share 50% (delta +0.33%). Monte Carlo pTarget 75% vs pStop 79% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $361.91 (-63.8% dari bibit $1000). Posisi SHORT PnL $-0.69 ROE -0.19% — status SELARAS. Jarak ke TP: sisa 4.89% harga. Tonggak berikut: $1000 (perlu +176.3%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 362.64,
+  "ekuitas": 361.91,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 175.75,
-  "cuanTotalPct": -63.74,
+  "persenKeTonggak": 176.32,
+  "cuanTotalPct": -63.81,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
