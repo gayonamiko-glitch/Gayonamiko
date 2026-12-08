@@ -1,26 +1,26 @@
 {
- "at": "2026-12-08T15:47:30.680Z",
+ "at": "2026-12-08T15:52:33.449Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ2",
  "koneksi": "MENDENGAR",
  "kejadianKoin": 0,
- "pesanTotal": 15294,
+ "pesanTotal": 15309,
  "sambungUlang": 0,
  "sejakLahir": "2026-12-05T02:47:07.035Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.10242,
+  "hargaKini": 0.10277,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
    "harga": 0.105,
-   "jarakPct": 2.52,
+   "jarakPct": 2.17,
    "fuelUsd": null,
    "dasar": "PERKIRAAN"
   },
   "magnetBawah": {
-   "harga": 0.097299,
+   "harga": 0.0976315,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN"
@@ -30,18 +30,18 @@
   "episode": 1,
   "poc": {
    "harga": 0.102112,
-   "volumeUsd": 41408
+   "volumeUsd": 41419
   },
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.105,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 2.52
+   "jarakPct": 2.17
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata) dengan fuel USD terbesar yang paling dekat dari harga kini; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
- "hargaKini": 0.10242,
+ "hargaKini": 0.10277,
  "catatanJujur": [
   "sisi kejadian ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi secara langsung",
   "quanto_multiplier 10 — bila NULL, usd kejadian = size×price (PERKIRAAN)",
