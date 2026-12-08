@@ -1,10 +1,10 @@
 {
- "at": "2026-12-08T15:03:07.550Z",
+ "at": "2026-12-08T15:06:09.064Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ2",
  "koneksi": "MENDENGAR",
  "kejadianKoin": 0,
- "pesanTotal": 15161,
+ "pesanTotal": 15170,
  "sambungUlang": 0,
  "sejakLahir": "2026-12-05T02:47:07.035Z",
  "klasterTerakhir": null,
@@ -30,7 +30,7 @@
   "episode": 1,
   "poc": {
    "harga": 0.102112,
-   "volumeUsd": 40947
+   "volumeUsd": 40946
   },
   "targetSerok": {
    "arah": "ATAS",
