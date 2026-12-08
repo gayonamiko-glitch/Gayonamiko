@@ -1,9 +1,9 @@
 {
- "at": "2026-12-08T01:04:01Z",
+ "at": "2026-12-08T01:09:16Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10557,
-  "ubah24jPct": 14.71,
+  "harga": 0.10541,
+  "ubah24jPct": 15.14,
   "oi": 1335544,
   "oiD24Pct": 13.03,
   "fundingPct": 0.005,
@@ -31,24 +31,24 @@
   "qty": 3578.71,
   "entry": 0.1073403,
   "tp": 0.10293119999999999,
-  "hargaKini": 0.10557,
-  "pnlMengambangUsd": 6.34,
-  "roePct": 1.65,
-  "ekuitasHidupUsd": 390.53,
-  "sisaMenujuTpPct": 2.5,
+  "hargaKini": 0.10541,
+  "pnlMengambangUsd": 6.91,
+  "roePct": 1.8,
+  "ekuitasHidupUsd": 391.1,
+  "sisaMenujuTpPct": 2.35,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10557 (+14.71% 24j). Vonis SELL/TURUN kepastian 48. OI 1335544 (+13.03% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.03%). Monte Carlo pTarget 76% vs pStop 77% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $390.53 (-60.9% dari bibit $1000). Posisi SHORT PnL $+6.34 ROE +1.65% — status SELARAS. Jarak ke TP: sisa 2.50% harga. Tonggak berikut: $1000 (perlu +156.1%).",
+  "bacaan": "Harga 0.10541 (+15.14% 24j). Vonis SELL/TURUN kepastian 48. OI 1335544 (+13.03% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.03%). Monte Carlo pTarget 76% vs pStop 77% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $391.10 (-60.9% dari bibit $1000). Posisi SHORT PnL $+6.91 ROE +1.80% — status SELARAS. Jarak ke TP: sisa 2.35% harga. Tonggak berikut: $1000 (perlu +155.7%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 390.53,
+  "ekuitas": 391.1,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 156.07,
-  "cuanTotalPct": -60.95,
+  "persenKeTonggak": 155.69,
+  "cuanTotalPct": -60.89,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
