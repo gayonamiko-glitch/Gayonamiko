@@ -2996,3 +2996,19 @@
 {"at":"2026-12-08T03:36:36.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
 {"at":"2026-12-08T03:36:36.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
 {"at":"2026-12-08T03:36:55.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:39:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:39:55.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-08T04:39:58.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}

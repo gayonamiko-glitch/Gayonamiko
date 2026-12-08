@@ -36954,3 +36954,22 @@
 {"at":"2026-12-08T04:35:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":3541,"mode":"dev.sh"}}
 {"at":"2026-12-08T04:36:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":3571,"mode":"dev.sh"}}
 {"at":"2026-12-08T04:36:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":3601,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:36:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":3616,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:37:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3634,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:37:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3653,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:37:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3665,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:37:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":3677,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:38:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":3707,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:38:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3722,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" 5: 0xfaa6cb  [next-server (v16.1.3)]  6: 0xf4a070  [next-server (v16.1.3)]  7: 0xf4ab1d  [next-server (v16.1.3)]  8: 0xf4b5f9  [next-server (v16.1.3)]  9: 0xf4fa70  [next-server (v16.1.3)] 10: 0x19ee761  [next-server (v16.1.3)] ","restart_ke":1}}
+{"at":"2026-12-08T04:38:51.000Z","peristiwa":"MULAI","detail":{"pid":23027,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-08T04:39:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:39:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:39:47.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"Caused by:     0: Looking up data for TaskId 26525 from database failed     1: Unable to open static sorted file referenced from 00098099.meta     2: Unable to open static sorted file 00098095.sst     3: Cannot allocate memory (os error 12) ○ Compiling /api/","restart_ke":2}}
+{"at":"2026-12-08T04:39:47.000Z","peristiwa":"MULAI","detail":{"pid":23571,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-08T04:40:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:40:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":53,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:41:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":83,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:41:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":113,"mode":"dev.sh"}}
+{"at":"2026-12-08T04:42:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":144,"mode":"dev.sh"}}
