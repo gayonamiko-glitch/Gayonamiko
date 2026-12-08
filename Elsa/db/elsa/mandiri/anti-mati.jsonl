@@ -2634,3 +2634,12 @@
 {"at":"2026-12-08T04:39:46.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-08T04:39:46.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":23118,"rss_mb":730}}
 {"at":"2026-12-08T04:39:55.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-08T11:31:22.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":462,"rss_server_mb":1740}}
+{"at":"2026-12-08T11:31:42.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":470,"rss_server_mb":1709}}
+{"at":"2026-12-08T11:32:02.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":492,"rss_server_mb":1694}}
+{"at":"2026-12-08T11:32:22.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":475,"rss_server_mb":1711}}
+{"at":"2026-12-08T11:32:42.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":421,"rss_server_mb":1758}}
+{"at":"2026-12-08T11:33:02.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":419,"rss_server_mb":1760}}
+{"at":"2026-12-08T11:33:22.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":464,"rss_server_mb":1726}}
+{"at":"2026-12-08T11:33:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":442,"rss_server_mb":1734}}
+{"at":"2026-12-08T11:34:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":379,"rss_server_mb":1785}}
