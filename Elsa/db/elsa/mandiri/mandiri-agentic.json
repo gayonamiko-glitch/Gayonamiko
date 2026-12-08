@@ -1,40 +1,40 @@
 {
- "at": "2026-12-08T07:27:51Z",
- "detakKe": 2244,
+ "at": "2026-12-08T08:29:20Z",
+ "detakKe": 2256,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 854,
-   "teruji": 818,
-   "rata_maju5m": 0.0417,
+   "kejadian": 869,
+   "teruji": 829,
+   "rata_maju5m": 0.036,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 516,
-   "teruji": 484,
-   "rata_maju5m": -0.0527,
+   "kejadian": 504,
+   "teruji": 481,
+   "rata_maju5m": -0.0625,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 190,
-   "teruji": 184,
-   "rata_maju5m": -0.0292,
+   "kejadian": 181,
+   "teruji": 177,
+   "rata_maju5m": -0.0547,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 249,
-   "teruji": 241,
-   "rata_maju5m": 0.0284,
+   "kejadian": 256,
+   "teruji": 247,
+   "rata_maju5m": 0.028,
    "putusan": "VALID"
   },
   "funding_panas": {
-   "kejadian": 35,
-   "teruji": 35,
-   "rata_maju5m": -0.1673,
+   "kejadian": 34,
+   "teruji": 34,
+   "rata_maju5m": -0.1223,
    "putusan": "VALID"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1316,
+   "banding": 1322,
    "kejadian": 13,
    "rasio": 0.01
   },
@@ -54,10 +54,10 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 818x: rata maju-5m +0.042% — pertahankan sebagai sinyal naik",
-  "momentum turun teruji 484x: rata maju-5m -0.053% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 184x: rata maju-5m -0.029% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 241x: rata maju-5m +0.028% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 829x: rata maju-5m +0.036% — pertahankan sebagai sinyal naik",
+  "momentum turun teruji 481x: rata maju-5m -0.062% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 177x: rata maju-5m -0.055% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 247x: rata maju-5m +0.028% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
