@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T06:51:47.812Z",
+ "at": "2026-12-08T06:56:48.508Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -47,8 +47,8 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.11000 (+5.60%)",
-    "status": "DINGIN",
+    "nilaiKini": "0.10500 (+1.69%)",
+    "status": "SENJATA",
     "arah": "ATAS"
    },
    {
@@ -61,7 +61,9 @@
    }
   ],
   "pemicuTerbakar": [],
-  "pemicuTersenjata": [],
+  "pemicuTersenjata": [
+   "SEROK-MAGNET"
+  ],
   "koinsidenTangga": 0,
   "arahKoinsiden": "NULL"
  },
@@ -89,7 +91,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -114,7 +116,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -139,7 +141,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -164,7 +166,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -189,7 +191,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -214,7 +216,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.0989615,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    }
   ],
@@ -232,7 +234,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 595,
+   "ms": 609,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -265,20 +267,20 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-08T06:51:47.813Z"
+   "at": "2026-12-08T06:56:48.509Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-NAIK skor 2.9 (BBM 5, kepercayaan 32%) — funding +0.005% vs rata +0.005%, delta OI 12j +1.7%, LSR akun 0.95, imbalance 0.03; target serok 0.11000 (+5.60%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-NAIK skor 2.9 (BBM 5, kepercayaan 32%) — funding +0.005% vs rata +0.005%, delta OI 12j +1.7%, LSR akun 0.95, imbalance 0.03; target serok 0.10500 (+1.69%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.11,
+   "harga": 0.105,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 5.6
+   "jarakPct": 1.69
   },
   "kejujuran": [
    "F1 dasar sumber: 5/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -324,7 +326,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 0 (koinsiden 0) | split 2 masuk @ zona 0.10104 — 0.10417 (FAKTA harga kini 0.10417) | target serok 0.11000 = +5.60% dari harga; fuel $0 | invalidasi di 0.09797 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 5/100 · kepercayaan 32% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 1 (koinsiden 0) | split 2 masuk @ zona 0.10104 — 0.10417 (FAKTA harga kini 0.10417) | target serok 0.10500 = +1.69% dari harga; fuel $0 | invalidasi di 0.09711 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 5/100 · kepercayaan 32% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "satuan lsr_taker Gate ditebak (persen vs rasio) — dilabel CAMPURAN/PERKIRAAN",
   "delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua",
