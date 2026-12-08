@@ -38686,3 +38686,13 @@
 {"at":"2026-12-08T16:16:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":1450,"mode":"dev.sh"}}
 {"at":"2026-12-08T16:17:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":1480,"mode":"dev.sh"}}
 {"at":"2026-12-08T16:17:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":1510,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:18:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":1541,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:18:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":1571,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:19:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":1601,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:19:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":1632,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:20:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":1662,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:20:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":1692,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:21:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":1723,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:21:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":1753,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:22:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":1783,"mode":"dev.sh"}}
+{"at":"2026-12-08T16:22:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":1813,"mode":"dev.sh"}}
