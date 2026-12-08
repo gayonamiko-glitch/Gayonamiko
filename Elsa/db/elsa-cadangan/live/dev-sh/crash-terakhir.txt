@@ -1,3 +1,7 @@
+ GET /api/elsa 200 in 17ms (compile: 1578µs, render: 16ms)
+ GET /api/elsa 200 in 18ms (compile: 1633µs, render: 17ms)
+ GET /api/elsa/ujian-mandiri 200 in 26ms (compile: 1166µs, render: 25ms)
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -8,33 +12,29 @@
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 17ms (compile: 1872µs, render: 15ms)
- GET /api/elsa 200 in 20ms (compile: 1591µs, render: 18ms)
- GET /api/elsa 200 in 18ms (compile: 1378µs, render: 17ms)
- POST /api/elsa/guru 500 in 2.1s (compile: 1869µs, render: 2.1s)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 20ms (compile: 1802µs, render: 18ms)
- GET /api/elsa 200 in 22ms (compile: 1957µs, render: 20ms)
- GET /api/elsa/ujian-mandiri 200 in 30ms (compile: 2ms, render: 28ms)
- POST /api/elsa 200 in 273ms (compile: 2ms, render: 271ms)
- GET /api/elsa 200 in 1429ms (compile: 2ms, render: 1427ms)
- GET /api/elsa 200 in 1020ms (compile: 1527µs, render: 1019ms)
- GET /api/elsa 200 in 27ms (compile: 3ms, render: 24ms)
- GET /api/elsa 200 in 20ms (compile: 1983µs, render: 18ms)
- GET /api/bulla 404 in 231ms (compile: 173ms, render: 59ms)
- GET /api/elsa 200 in 19ms (compile: 1808µs, render: 17ms)
- GET /api/elsa 200 in 47ms (compile: 1471µs, render: 45ms)
- GET /api/elsa 200 in 26ms (compile: 1804µs, render: 24ms)
- GET /api/elsa 200 in 18ms (compile: 1476µs, render: 16ms)
- GET /api/elsa 200 in 18ms (compile: 1676µs, render: 17ms)
- GET /api/elsa 200 in 80ms (compile: 51ms, render: 30ms)
- GET /api/elsa/ujian-mandiri 200 in 40ms (compile: 3ms, render: 37ms)
- POST /api/elsa/persilangan 200 in 59ms (compile: 3ms, render: 56ms)
- GET /api/elsa 200 in 21ms (compile: 3ms, render: 18ms)
- GET /api/elsa 200 in 57ms (compile: 1675µs, render: 55ms)
- GET /api/prom 404 in 120ms (compile: 87ms, render: 33ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 18ms)
- GET /api/prom/ujian-mandiri 404 in 200ms (compile: 135ms, render: 65ms)
- GET /api/elsa 200 in 46ms (compile: 1464µs, render: 44ms)
- GET /api/bulla 404 in 163ms (compile: 2ms, render: 161ms)
- POST /api/prom 404 in 96ms (compile: 2ms, render: 94ms)
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 15ms (compile: 1471µs, render: 14ms)
+ POST /api/elsa/guru 500 in 1980ms (compile: 3ms, render: 1977ms)
+ GET /api/elsa 200 in 25ms (compile: 5ms, render: 21ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa/ujian-mandiri 200 in 33ms (compile: 3ms, render: 30ms)
+ POST /api/elsa/briefing 200 in 15ms (compile: 3ms, render: 12ms)
+ GET /api/elsa 200 in 42ms (compile: 3ms, render: 40ms)
+ GET /api/elsa 200 in 15ms (compile: 1723µs, render: 14ms)
+ GET /api/elsa 200 in 19ms (compile: 4ms, render: 15ms)
+ GET /api/elsa 200 in 19ms (compile: 1668µs, render: 17ms)
+ GET /api/elsa/ujian-mandiri 200 in 31ms (compile: 1878µs, render: 29ms)
+ POST /api/elsa/briefing 200 in 12ms (compile: 1603µs, render: 11ms)
+ GET /api/elsa 200 in 59ms (compile: 7ms, render: 52ms)
+ GET /api/elsa 200 in 23ms (compile: 1397µs, render: 22ms)
+ GET /api/elsa 200 in 56ms (compile: 3ms, render: 53ms)
