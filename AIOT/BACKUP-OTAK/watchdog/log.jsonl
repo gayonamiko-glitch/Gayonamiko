@@ -1,22 +1,3 @@
-{"at":"2026-12-08T10:55:46+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2560) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:03:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2570) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:11:26+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2580) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:13:52+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
-{"at":"2026-12-08T11:19:26+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2590) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:27:15+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2600) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:35:05+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2610) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:42:57+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2620) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:50:48+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2630) — aplikasi & API menjawab"}
-{"at":"2026-12-08T11:58:38+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2640) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:01:03+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
-{"at":"2026-12-08T12:06:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2650) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:14:25+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2660) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:22:16+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2670) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:30:07+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2680) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:37:56+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2690) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:45:48+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2700) — aplikasi & API menjawab"}
-{"at":"2026-12-08T12:53:39+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2710) — aplikasi & API menjawab"}
-{"at":"2026-12-08T13:01:27+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2720) — aplikasi & API menjawab"}
 {"at":"2026-12-08T13:09:19+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2730) — aplikasi & API menjawab"}
 {"at":"2026-12-08T13:15:36+00:00","jenis":"ZOMBIE","pesan":"pid 31302 hidup tapi denyut beku 43219dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-08T13:15:36+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
@@ -198,3 +179,22 @@
 {"at":"2026-12-08T13:59:53+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
 {"at":"2026-12-08T13:59:55+00:00","jenis":"ZOMBIE","pesan":"pid 498 hidup tapi denyut beku 45878dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-08T13:59:55+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:00:41+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:00:43+00:00","jenis":"ZOMBIE","pesan":"pid 821 hidup tapi denyut beku 45926dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:00:43+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:01:32+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:01:34+00:00","jenis":"ZOMBIE","pesan":"pid 1217 hidup tapi denyut beku 45977dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:01:34+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:02:20+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:02:22+00:00","jenis":"ZOMBIE","pesan":"pid 1592 hidup tapi denyut beku 46025dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:02:22+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:03:10+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:03:12+00:00","jenis":"ZOMBIE","pesan":"pid 2061 hidup tapi denyut beku 46075dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:03:12+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:03:57+00:00","jenis":"ZOMBIE","pesan":"pid 2274 hidup tapi denyut beku 46120dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:03:57+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:03:59+00:00","jenis":"ZOMBIE","pesan":"pid 2573 hidup tapi denyut beku 46122dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:03:59+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-08T14:04:47+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-08T14:04:49+00:00","jenis":"ZOMBIE","pesan":"pid 2822 hidup tapi denyut beku 46172dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-08T14:04:49+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
