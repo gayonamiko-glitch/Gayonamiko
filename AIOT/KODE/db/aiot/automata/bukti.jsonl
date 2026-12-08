@@ -2751,3 +2751,31 @@
 {"at":"2026-12-08T03:57:28+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13704 umurDenyut=29dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-08T04:02:28+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13709 umurDenyut=29dtk — semua diawasi, tidak ada yang mati diam-diam"}
 {"at":"2026-12-08T04:07:29+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13714 umurDenyut=29dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:12:29+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13719 umurDenyut=29dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:17:29+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13724 umurDenyut=29dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:22:29+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13729 umurDenyut=30dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:27:29+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13734 umurDenyut=30dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:32:30+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13739 umurDenyut=30dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:37:30+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13744 umurDenyut=30dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:42:30+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13749 umurDenyut=30dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:47:30+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13754 umurDenyut=31dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:52:30+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13759 umurDenyut=31dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T04:57:31+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13764 umurDenyut=31dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:02:31+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13769 umurDenyut=31dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:07:31+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13774 umurDenyut=31dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:12:37+00:00","jenis":"TERDETEKSI","pesan":"masalah: server-tak-jawab"}
+{"at":"2026-12-08T05:12:39+00:00","jenis":"PERBAIKAN","pesan":"api=0 organ=19/19 denyutKe=13779 umurDenyut=31dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-08T05:17:39+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13784 umurDenyut=40dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:22:39+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13789 umurDenyut=40dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:27:39+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13794 umurDenyut=40dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:32:40+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13799 umurDenyut=40dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:37:40+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13804 umurDenyut=40dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:42:40+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13809 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:47:40+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13814 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:52:40+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13819 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T05:57:41+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13824 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T06:02:41+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13829 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T06:07:41+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13834 umurDenyut=41dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T06:12:41+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13839 umurDenyut=42dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T06:17:41+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13844 umurDenyut=42dtk — semua diawasi, tidak ada yang mati diam-diam"}
+{"at":"2026-12-08T06:22:42+00:00","jenis":"SIKLU","pesan":"api=200 organ=19/19 denyutKe=13849 umurDenyut=42dtk — semua diawasi, tidak ada yang mati diam-diam"}

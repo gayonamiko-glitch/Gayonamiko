@@ -1,1 +1,1 @@
-{"at":"2026-12-08T04:09:58+00:00","status":"HIDUP","pid":1382,"memMb":1294,"uptimeDetik":98834,"restartTotal":11,"dugaanBocor":0,"alasanTerakhir":"proses utama mati total"}
+{"at":"2026-12-08T06:24:37+00:00","status":"HIDUP","pid":24330,"memMb":1115,"uptimeDetik":107003,"restartTotal":12,"dugaanBocor":0,"alasanTerakhir":"memori keras 1404MB >= 1400MB (OOM prevention)"}
