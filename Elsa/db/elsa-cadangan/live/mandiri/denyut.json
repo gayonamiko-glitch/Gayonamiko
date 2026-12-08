@@ -1,18 +1,1 @@
-{
- "at": "2026-12-08T09:51:08.697Z",
- "atTerakhir": "2026-12-08T09:51:08.697Z",
- "detakKe": 49197,
- "aksiTeks": "runtime #975 · sasaran [kerja-dalam] guru · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 43%",
- "sasaran": "Naluri Pra-Kejadian AR-L10",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 404 mnt (batas 90 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "guru",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-08T09:51:56.955Z", "atTerakhir": "2026-12-08T09:51:56.955Z", "detakKe": 49201, "aksiTeks": "sasaran [ORGAN-BAHAYA] Naluri Pra-Kejadian AR-L10 · kerja dalam guru/TULIS-BARU (http 200) · ujian 200 · push YA-denyut10 · kode 200 · umur push 0.1j", "sasaran": "Naluri Pra-Kejadian AR-L10", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 405 mnt (batas 90 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "guru", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.1", "push": "YA-denyut10"}
