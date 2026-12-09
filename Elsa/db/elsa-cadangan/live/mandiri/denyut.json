@@ -1,18 +1,1 @@
-{
- "at": "2026-12-09T05:14:35.185Z",
- "atTerakhir": "2026-12-09T05:14:35.185Z",
- "detakKe": 53295,
- "aksiTeks": "runtime #232 · sasaran [kerja-dalam] persilangan · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 31%",
- "sasaran": "pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI",
- "kategori": "PASAL-WASIAT",
- "detail": "Kenali penurunan performa sebelum menjadi kerusakan; perbaiki kelemahan sebelum menjadi kegagalan.",
- "kerjaDalam": "persilangan",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.1",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-09T05:19:36.489Z", "atTerakhir": "2026-12-09T05:19:36.489Z", "detakKe": 53312, "aksiTeks": "sasaran [PASAL-WASIAT] pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI · kerja dalam briefing/TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · umur push 0.1j", "sasaran": "pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI", "kategori": "PASAL-WASIAT", "detail": "Kenali penurunan performa sebelum menjadi kerusakan; perbaiki kelemahan sebelum menjadi kegagalan.", "kerjaDalam": "briefing", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.1", "push": "TIDAK"}
