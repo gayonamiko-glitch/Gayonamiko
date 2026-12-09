@@ -1,12 +1,12 @@
 {
- "at": "2026-12-09T01:31:13.992Z",
+ "at": "2026-12-09T01:34:38.387Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.10165,
- "hargaSumber": "bybit $0.10165 · gate $0.10165 · mexc $0.10168",
+ "hargaSumber": "bybit $0.10165 · gate $0.10157 · mexc $0.10169",
  "supplyToken": 1000000000,
- "holdersTotal": 69822,
+ "holdersTotal": 69823,
  "volume24j": 20161427,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.45857930079143,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 14,
  "nRugi": 0,
- "holderUmur": 584567,
- "costUmur": -10069,
+ "holderUmur": 136247,
+ "costUmur": -7681,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 24370134.32
    },
-   "costAt": 1796779527468
+   "costAt": 1796780009375
   },
   {
    "peringkat": 3,
@@ -49,8 +49,8 @@
    "avgBuy": 0.05823,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 75.4765584750129,
-   "costAt": 1796779595356,
+   "uPnlPct": 74.56637472093425,
+   "costAt": 1796780077586,
    "netTransferTerlihat": {
     "masuk": 55000000,
     "keluar": 10000001
@@ -65,15 +65,15 @@
    "holding": 39540799.02128387,
    "pctSupply": 3.9540799021283872,
    "nilaiUsd": 4019322.220513506,
-   "avgBuy": 0.07928571032209417,
+   "avgBuy": 0.07924639695343526,
    "avgBuyN": 141,
    "avgBuySumber": "estimasi 141 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 28.72433075946023,
+   "uPnlPct": 28.27081597126615,
    "netTransferTerlihat": {
     "masuk": 39096885.57487293,
     "keluar": 50550000
    },
-   "costAt": 1796779532981
+   "costAt": 1796780075658
   },
   {
    "peringkat": 5,
@@ -187,7 +187,7 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1796779459372
+   "costAt": 1796779941072
   },
   {
    "peringkat": 9,
@@ -277,8 +277,8 @@
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 109.76009805312235,
-   "costAt": 1796779397093,
+   "uPnlPct": 110.17366291521444,
+   "costAt": 1796779939275,
    "netTransferTerlihat": {
     "masuk": 6666677,
     "keluar": 0
@@ -296,8 +296,8 @@
    "avgBuy": 0.09943,
    "avgBuyN": 2,
    "avgBuySumber": "estimasi 2 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 2.635019611787184,
-   "costAt": 1796779460460,
+   "uPnlPct": 2.3332998089107804,
+   "costAt": 1796780002647,
    "netTransferTerlihat": {
     "masuk": 6666667,
     "keluar": 0
