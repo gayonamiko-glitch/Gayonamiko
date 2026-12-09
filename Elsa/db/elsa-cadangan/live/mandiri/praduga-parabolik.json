@@ -1,5 +1,5 @@
 {
- "at": "2026-12-09T08:04:40Z",
+ "at": "2026-12-09T08:06:42Z",
  "fase": "PARABOLIK",
  "skorFase": 0.83,
  "masihNaikSkor": 64.0,
@@ -32,13 +32,13 @@
   "fase terdeteksi PARABOLIK (skor bentuk 0.83)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-09T08:04:40Z",
+  "at": "2026-12-09T08:06:42Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-09T07:03:58Z",
+  "prediksiAt": "2026-12-09T07:06:01Z",
   "prediksi": "NAIK",
-  "harga0": 0.10668,
+  "harga0": 0.10641,
   "harga60m": 0.10698,
-  "chgPct": 0.28,
-  "verdict": "SISI"
+  "chgPct": 0.54,
+  "verdict": "TEPAT"
  }
 }
