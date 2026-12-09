@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T23:05:01.002Z",
+ "at": "2026-12-09T02:05:00.951Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
@@ -7,30 +7,30 @@
  "arahParabola": "NAIK",
  "fase": "BANGKIT",
  "hidup": true,
- "umurJam": 71,
- "lompatanPct": 12.85,
- "rokJam": 3.68,
+ "umurJam": 50,
+ "lompatanPct": 8.64,
+ "rokJam": 0.57,
  "analog": {
-  "nAnalog": 232,
+  "nAnalog": 233,
   "pctLanjut": 85.8,
-  "medianAkhirPct": 8.01,
+  "medianAkhirPct": 7.99,
   "umurJam": 4
  },
  "bukti": [
-  "lompatan +12.85% dari dasar 0.0831700 dalam 71 jam",
-  "ROC 6j +3.68% · kaki percepatan 39 · puncak tinggi beruntun 0",
+  "lompatan +8.64% dari dasar 0.0855000 dalam 50 jam",
+  "ROC 6j +0.57% · kaki percepatan 28 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
-  "pelacak: 268 kejadian parabolik riwayat (median +7.77%, p90 +21.8%, median umur 24.5 jam)",
-  "analog umur 4j (n=232): 85.8% terbukti TERUS NAIK — total akhir median +8.01% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +2.81% (dibaca tanpa filter ketakutan)"
+  "pelacak: 269 kejadian parabolik riwayat (median +7.76%, p90 +21.8%, median umur 25 jam)",
+  "analog umur 4j (n=233): 85.8% terbukti TERUS NAIK — total akhir median +7.99% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j +1.83% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
    "dari": "OTAK-PARABOLIK:BANGKIT",
    "vote": "NAIK",
    "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 12.85% dalam 71 jam, ROC 6j 3.68%, kaki 39, volume datar; 85.8% analog terbukti terus melaju (median akhir +8.01%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 8.64% dalam 50 jam, ROC 6j 0.57%, kaki 28, volume datar; 85.8% analog terbukti terus melaju (median akhir +7.99%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-08T23:15:01.002Z"
+ "kedaluwarsa": "2026-12-09T02:15:00.951Z"
 }
