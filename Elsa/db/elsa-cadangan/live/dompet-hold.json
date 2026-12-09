@@ -1,10 +1,10 @@
 {
- "at": "2026-12-09T06:55:16.832Z",
+ "at": "2026-12-09T06:57:29.175Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.10713,
- "hargaSumber": "bybit $0.10713 · gate $0.10705 · mexc $0.10698",
+ "hargaSumber": "bybit $0.10713 · gate $0.10723 · mexc $0.10701",
  "supplyToken": 1000000000,
  "holdersTotal": 69822,
  "volume24j": 24329250,
@@ -15,8 +15,8 @@
  "nAvgBuy": 14,
  "nUntung": 14,
  "nRugi": 0,
- "holderUmur": 286432,
- "costUmur": -9655,
+ "holderUmur": 419379,
+ "costUmur": -9051,
  "wallets": [
   {
    "peringkat": 1,
@@ -239,8 +239,8 @@
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 45.741324921135636,
-   "costAt": 1796798824479,
+   "uPnlPct": 47.07173227266493,
+   "costAt": 1796799377671,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 9875010
@@ -258,8 +258,8 @@
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 45.42586750788643,
-   "costAt": 1796798886235,
+   "uPnlPct": 47.07173227266493,
+   "costAt": 1796799378838,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 9875010
@@ -277,8 +277,8 @@
    "avgBuy": 0.0753291889636623,
    "avgBuyN": 9,
    "avgBuySumber": "estimasi 9 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 40.755531101160976,
-   "costAt": 1796798894944,
+   "uPnlPct": 42.21578842655263,
+   "costAt": 1796799446952,
    "netTransferTerlihat": {
     "masuk": 6880794.011464073,
     "keluar": 0
@@ -296,8 +296,8 @@
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 121.09177527444639,
-   "costAt": 1796798957267,
+   "uPnlPct": 121.52601837964309,
+   "costAt": 1796799448374,
    "netTransferTerlihat": {
     "masuk": 6666677,
     "keluar": 0
