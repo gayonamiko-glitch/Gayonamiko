@@ -1,18 +1,1 @@
-{
- "at": "2026-12-09T20:23:21.164Z",
- "atTerakhir": "2026-12-09T20:23:21.164Z",
- "detakKe": 56447,
- "aksiTeks": "runtime #109 · sasaran [kerja-dalam] upgrade · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 24%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 2192 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "upgrade",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.1",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-09T20:28:25.639Z", "atTerakhir": "2026-12-09T20:28:25.639Z", "detakKe": 56464, "aksiTeks": "sasaran [ORGAN-BAHAYA] Otak Kasus · kerja dalam upgrade/TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · umur push 0.1j", "sasaran": "Otak Kasus", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 2198 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "upgrade", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.1", "push": "TIDAK"}
