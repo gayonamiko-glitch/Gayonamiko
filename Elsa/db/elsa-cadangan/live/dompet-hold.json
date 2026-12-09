@@ -1,22 +1,22 @@
 {
- "at": "2026-12-09T07:50:59.280Z",
+ "at": "2026-12-09T07:55:45.580Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.10757,
- "hargaSumber": "bybit $0.10757 · gate $0.10769 · mexc $0.10752",
+ "hargaSumber": "bybit $0.10757 · gate $0.1076 · mexc $0.10755",
  "supplyToken": 1000000000,
  "holdersTotal": 69819,
  "volume24j": 26718843,
  "nDompetTertambah": 100,
- "tercakupPctSupply": 101.28516842219683,
- "nilaiTotalTerpantau": 108952455.67175713,
+ "tercakupPctSupply": 101.28281810823934,
+ "nilaiTotalTerpantau": 108949927.43903306,
  "top10PctSupply": 88.50111147480496,
  "nAvgBuy": 14,
- "nUntung": 14,
- "nRugi": 0,
- "holderUmur": 489735,
- "costUmur": -8465,
+ "nUntung": 13,
+ "nRugi": 1,
+ "holderUmur": 151857,
+ "costUmur": -2490,
  "wallets": [
   {
    "peringkat": 1,
@@ -49,8 +49,8 @@
    "avgBuy": 0.05823,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 84.54404945904173,
-   "costAt": 1796802240774,
+   "uPnlPct": 85.5744461617723,
+   "costAt": 1796802729904,
    "netTransferTerlihat": {
     "masuk": 55000000,
     "keluar": 10000001
@@ -65,15 +65,15 @@
    "holding": 39540799.02128387,
    "pctSupply": 3.9540799021283872,
    "nilaiUsd": 4253403.750719506,
-   "avgBuy": 0.07991963442487883,
+   "avgBuy": 0.07998954143261042,
    "avgBuyN": 141,
    "avgBuySumber": "estimasi 141 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 34.30992367826106,
+   "uPnlPct": 35.09266094622931,
    "netTransferTerlihat": {
     "masuk": 38610937.679204494,
     "keluar": 51750000
    },
-   "costAt": 1796802178282
+   "costAt": 1796802727424
   },
   {
    "peringkat": 5,
@@ -84,11 +84,11 @@
    "holding": 19779426.415146425,
    "pctSupply": 1.9779426415146426,
    "nilaiUsd": 2127672.899477301,
-   "avgBuy": 0.08780671817605482,
+   "avgBuy": 0.08787443843197604,
    "avgBuyN": 8,
    "avgBuySumber": "estimasi 8 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 22.519099033287205,
-   "costAt": 1796802316653,
+   "uPnlPct": 22.91401450446933,
+   "costAt": 1796802812117,
    "netTransferTerlihat": {
     "masuk": 28665141.09497939,
     "keluar": 18639913.584785648
@@ -106,8 +106,8 @@
    "avgBuy": 0.07217059073685864,
    "avgBuyN": 141,
    "avgBuySumber": "estimasi 141 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 49.06348819042883,
-   "costAt": 1796802322509,
+   "uPnlPct": 49.21590484502027,
+   "costAt": 1796802880237,
    "netTransferTerlihat": {
     "masuk": 5382925.6922251955,
     "keluar": 7164000
@@ -122,11 +122,11 @@
    "holding": 14388577.76581327,
    "pctSupply": 1.438857776581327,
    "nilaiUsd": 1547779.3102685334,
-   "avgBuy": 0.10746,
+   "avgBuy": 0.10801000000000001,
    "avgBuyN": 6,
    "avgBuySumber": "estimasi 6 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 0,
-   "costAt": 1796802247792,
+   "uPnlPct": -1.2848613839287525e-14,
+   "costAt": 1796802803234,
    "netTransferTerlihat": {
     "masuk": 79294.414119651,
     "keluar": 91356.98358010998
@@ -144,8 +144,8 @@
    "avgBuy": 0.07291000000000002,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 47.07173227266491,
-   "costAt": 1796802384173,
+   "uPnlPct": 47.70264709916331,
+   "costAt": 1796802881801,
    "netTransferTerlihat": {
     "masuk": 11111127.999999998,
     "keluar": 11111128
@@ -163,8 +163,8 @@
    "avgBuy": 0.09943,
    "avgBuyN": 2,
    "avgBuySumber": "estimasi 2 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 7.844714874786282,
-   "costAt": 1796802385297,
+   "uPnlPct": 8.186663984712858,
+   "costAt": 1796802943414,
    "netTransferTerlihat": {
     "masuk": 11036800.319999998,
     "keluar": 0
@@ -220,8 +220,8 @@
    "avgBuy": 0.05770999999999999,
    "avgBuyN": 13,
    "avgBuySumber": "estimasi 13 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 85.65239993068795,
-   "costAt": 1796802447165,
+   "uPnlPct": 86.39750476520537,
+   "costAt": 1796802944779,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 0
@@ -447,14 +447,14 @@
    "costAt": 0
   },
   {
-   "peringkat": 25,
-   "alamat": "0x83f3aca29bc79b048b99c56013475570acc97ccf",
-   "alamatPendek": "0x83f3ac…c97ccf",
-   "label": "PancakeV3Pool",
+   "peringkat": 31,
+   "alamat": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
+   "alamatPendek": "0x73d8bd…4946db",
+   "label": "ERC1967Proxy",
    "jenis": "KONTRAK",
-   "holding": 3108156.1983847483,
-   "pctSupply": 0.31081561983847483,
-   "nilaiUsd": 334344.36226024735,
+   "holding": 3098334.500229399,
+   "pctSupply": 0.3098334500229399,
+   "nilaiUsd": 333287.8421896765,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -462,14 +462,14 @@
    "costAt": 0
   },
   {
-   "peringkat": 31,
-   "alamat": "0x73d8bd54f7cf5fab43fe4ef40a62d390644946db",
-   "alamatPendek": "0x73d8bd…4946db",
-   "label": "ERC1967Proxy",
+   "peringkat": 25,
+   "alamat": "0x83f3aca29bc79b048b99c56013475570acc97ccf",
+   "alamatPendek": "0x83f3ac…c97ccf",
+   "label": "PancakeV3Pool",
    "jenis": "KONTRAK",
-   "holding": 3093508.2926359293,
-   "pctSupply": 0.3093508292635929,
-   "nilaiUsd": 332768.6870388469,
+   "holding": 3078752.0369996643,
+   "pctSupply": 0.30787520369996646,
+   "nilaiUsd": 331181.3566200539,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -947,9 +947,9 @@
    "alamatPendek": "0x4446ad…e2a5ef",
    "label": null,
    "jenis": "DOMPET",
-   "holding": 180191.19836687433,
-   "pctSupply": 0.018019119836687435,
-   "nilaiUsd": 19383.16720832467,
+   "holding": 181266.01258361663,
+   "pctSupply": 0.01812660125836166,
+   "nilaiUsd": 19498.78497361964,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
