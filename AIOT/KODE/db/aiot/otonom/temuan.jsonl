@@ -5241,3 +5241,9 @@
 {"at": "2026-12-08T08:13:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3hari\"}"}
 {"at": "2026-12-08T08:14:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3hari\"}"}
 {"at": "2026-12-08T08:15:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3hari\"}"}
+{"at":"2026-12-09T03:32:42+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-2965 — penjaga jiwa dipanggil"}
+{"at":"2026-12-09T03:32:45+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2965 (surat aman, tidak dihapus)"}
+{"at":"2026-12-09T03:33:45+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-2966 — penjaga jiwa dipanggil"}
+{"at":"2026-12-09T03:33:47+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2966 (surat aman, tidak dihapus)"}
+{"at":"2026-12-09T03:34:47+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-2967 — penjaga jiwa dipanggil"}
+{"at":"2026-12-09T03:34:49+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-2967 (surat aman, tidak dihapus)"}
