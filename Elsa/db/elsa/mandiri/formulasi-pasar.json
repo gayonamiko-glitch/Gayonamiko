@@ -1,9 +1,9 @@
 {
- "at": "2026-12-09T06:25:55Z",
+ "at": "2026-12-09T06:31:07Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10672,
-  "ubah24jPct": 4.57,
+  "harga": 0.10631,
+  "ubah24jPct": 4.5,
   "oi": 1373414,
   "oiD24Pct": 0.86,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.0271,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 54,
+  "kepastian": 48,
   "aksiKl": "WAIT",
   "poolSide": "ATAS",
   "poolLevel": 0.09512,
@@ -31,24 +31,24 @@
   "qty": 3220.23,
   "entry": 0.1048868,
   "tp": 0.1007904,
-  "hargaKini": 0.10672,
-  "pnlMengambangUsd": -5.9,
-  "roePct": -1.75,
-  "ekuitasHidupUsd": 331.19,
-  "sisaMenujuTpPct": 5.56,
+  "hargaKini": 0.10631,
+  "pnlMengambangUsd": -4.58,
+  "roePct": -1.36,
+  "ekuitasHidupUsd": 332.51,
+  "sisaMenujuTpPct": 5.19,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10672 (+4.57% 24j). Vonis SELL/TURUN kepastian 54. OI 1373414 (+0.86% 24j), funding 0.0050%, loncih long 47% vs whale top-share 50% (delta +0.25%). Monte Carlo pTarget 79% vs pStop 75% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $331.19 (-66.9% dari bibit $1000). Posisi SHORT PnL $-5.90 ROE -1.75% — status SELARAS. Jarak ke TP: sisa 5.56% harga. Tonggak berikut: $1000 (perlu +201.9%).",
+  "bacaan": "Harga 0.10631 (+4.50% 24j). Vonis SELL/TURUN kepastian 48. OI 1373414 (+0.86% 24j), funding 0.0050%, loncih long 47% vs whale top-share 50% (delta +0.25%). Monte Carlo pTarget 79% vs pStop 75% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $332.51 (-66.7% dari bibit $1000). Posisi SHORT PnL $-4.58 ROE -1.36% — status SELARAS. Jarak ke TP: sisa 5.19% harga. Tonggak berikut: $1000 (perlu +200.7%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 331.19,
+  "ekuitas": 332.51,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 201.94,
-  "cuanTotalPct": -66.88,
+  "persenKeTonggak": 200.75,
+  "cuanTotalPct": -66.75,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
