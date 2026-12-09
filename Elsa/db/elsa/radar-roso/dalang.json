@@ -1,20 +1,19 @@
 {
- "at": "2026-12-09T13:30:57.767Z",
+ "at": "2026-12-09T13:35:58.494Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
  "f3": {
   "jenisVonisSisi": "SHORT-UMPU-LIKUIDASI",
   "skor": {
-   "korbanShort": 2,
+   "korbanShort": 1,
    "untungShort": 0,
    "korbanLong": 0,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
-   "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "dinding bid spot imbalanced 0.19 — dompet besar menampung di bawah (FAKTA order book)"
+   "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -56,17 +55,15 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.195",
-    "status": "SENJATA",
-    "arah": "NAIK"
+    "nilaiKini": "0.143",
+    "status": "DINGIN",
+    "arah": "NULL"
    }
   ],
   "pemicuTerbakar": [],
-  "pemicuTersenjata": [
-   "SPOT-ABSORPSI"
-  ],
-  "koinsidenTangga": 1,
-  "arahKoinsiden": "NAIK"
+  "pemicuTersenjata": [],
+  "koinsidenTangga": 0,
+  "arahKoinsiden": "NULL"
  },
  "f4": {
   "daftar": [
@@ -235,7 +232,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 655,
+   "ms": 638,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -268,14 +265,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-09T13:30:57.769Z"
+   "at": "2026-12-09T13:35:58.495Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-BAWAH skor -1 (BBM 17, kepercayaan 51%) — funding +0.005% vs rata +0.005%, delta OI 12j +3.0%, LSR akun 0.85, imbalance 0.19; target serok 0.11000 (+5.73%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-BAWAH skor -1.6 (BBM 14, kepercayaan 45%) — funding +0.005% vs rata +0.005%, delta OI 12j +3.0%, LSR akun 0.85, imbalance 0.14; target serok 0.11000 (+5.73%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.11,
@@ -315,7 +312,7 @@
     "tahap": "MENYIAPKAN",
     "teks": "pemicu masih dingin — bahan bakar sedang disusun tanpa korek",
     "aktif": false,
-    "tandaHidup": false
+    "tandaHidup": true
    },
    {
     "tahap": "SELESAI",
@@ -327,7 +324,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 1 (koinsiden 1) | split 2 masuk @ zona 0.10094 — 0.10406 (FAKTA harga kini 0.10406) | target serok 0.11000 = +5.73% dari harga; fuel $0 | invalidasi di 0.09785 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 17/100 · kepercayaan 51% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 0 (koinsiden 0) | split 2 masuk @ zona 0.10104 — 0.10416 (FAKTA harga kini 0.10416) | target serok 0.11000 = +5.73% dari harga; fuel $0 | invalidasi di 0.09785 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 14/100 · kepercayaan 45% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "satuan lsr_taker Gate ditebak (persen vs rasio) — dilabel CAMPURAN/PERKIRAAN",
   "delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua",
