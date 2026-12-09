@@ -1,9 +1,9 @@
 {
- "at": "2026-12-09T11:30:00Z",
+ "at": "2026-12-09T11:33:14Z",
  "kode": 200,
  "pasar": {
   "harga": 0.10503,
-  "ubah24jPct": -0.53,
+  "ubah24jPct": 0.1,
   "oi": 1398514,
   "oiD24Pct": 2.94,
   "fundingPct": 0.005,
@@ -18,9 +18,9 @@
   "poolSide": "ATAS",
   "poolLevel": 0.10341,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 76.1,
+  "pTargetPct": 76.0,
   "pStopPct": 81.3,
-  "edgeMC": -5.2,
+  "edgeMC": -5.3,
   "takut": 27.0,
   "organHidup": 54,
   "organBahaya": 7
@@ -39,7 +39,7 @@
   "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10503 (-0.53% 24j). Vonis BUY/NAIK kepastian 76. OI 1398514 (+2.94% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta +0.07%). Monte Carlo pTarget 76% vs pStop 81% → biji BAHAYA.",
+  "bacaan": "Harga 0.10503 (+0.10% 24j). Vonis BUY/NAIK kepastian 76. OI 1398514 (+2.94% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta +0.07%). Monte Carlo pTarget 76% vs pStop 81% → biji BAHAYA.",
   "kuasa": "Ekuitas hidup $336.63 (-66.3% dari bibit $1000). Posisi SHORT PnL $-0.46 ROE -0.14% — status LAWAN-VONIS. Jarak ke TP: sisa 4.04% harga. Tonggak berikut: $1000 (perlu +197.1%).",
   "putusan": "KENCENGBAN-TUTUP",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
