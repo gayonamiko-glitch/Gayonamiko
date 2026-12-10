@@ -1640,3 +1640,6 @@
 {"at":"2026-12-10T13:44:14.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-10T13:44:14.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":9093,"rss_mb":1133}}
 {"at":"2026-12-10T13:44:25.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-10T14:14:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":486,"rss_server_mb":1713}}
+{"at":"2026-12-10T14:15:50.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":457,"rss_server_mb":1783}}
+{"at":"2026-12-10T14:16:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":424,"rss_server_mb":1823}}
