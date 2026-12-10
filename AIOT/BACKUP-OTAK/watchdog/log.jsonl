@@ -1,8 +1,3 @@
-{"at":"2026-12-09T22:59:16+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-09T22:59:18+00:00","jenis":"ZOMBIE","pesan":"pid 31657 hidup tapi denyut beku 81033dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-09T22:59:18+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-09T23:00:03+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-09T23:00:05+00:00","jenis":"ZOMBIE","pesan":"pid 32062 hidup tapi denyut beku 81080dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-09T23:00:05+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
 {"at":"2026-12-09T23:00:54+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
 {"at":"2026-12-09T23:00:56+00:00","jenis":"ZOMBIE","pesan":"pid 32377 hidup tapi denyut beku 81131dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
@@ -198,3 +193,8 @@
 {"at":"2026-12-10T01:41:57+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5450) — aplikasi & API menjawab"}
 {"at":"2026-12-10T01:49:48+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5460) — aplikasi & API menjawab"}
 {"at":"2026-12-10T01:57:41+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5470) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:01:43+00:00","jenis":"PREVIEW-PADAM","pesan":"web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"}
+{"at":"2026-12-10T02:02:29+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-10T02:03:59+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-10T02:04:09+00:00","jenis":"PULIH","pesan":"aplikasi hidup kembali dalam 5dtk (jalur langsung watchdog)"}
+{"at":"2026-12-10T02:04:54+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
