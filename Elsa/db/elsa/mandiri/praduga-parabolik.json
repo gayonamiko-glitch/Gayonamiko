@@ -1,14 +1,14 @@
 {
- "at": "2026-12-10T06:20:38Z",
+ "at": "2026-12-10T06:23:43Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 57.9,
+ "masihNaikSkor": 64.3,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.1059,
+ "harga": 0.10585,
  "puncak24j": 0.11042,
- "umurPuncakMenit": 851.0,
- "drawdownPct": 4.09,
+ "umurPuncakMenit": 854.0,
+ "drawdownPct": 4.14,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,23 +22,23 @@
   }
  ],
  "bukti": [
-  "momen5m +0.24%, 7/15 menit positif",
-  "puncak 24j 851 mnt lalu, harga 4.1% di bawahnya",
+  "momen5m +0.49%, 7/15 menit positif",
+  "puncak 24j 854 mnt lalu, harga 4.1% di bawahnya",
   "tarik-balik 4.1% dari puncak",
-  "imbang beli +59%",
-  "perubahan 24j -0.72%",
+  "imbang beli +71%",
+  "perubahan 24j -0.88%",
   "funding 0.005% — dingin",
   "ritme menit naik 7/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-10T06:20:38Z",
+  "at": "2026-12-10T06:23:43Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-10T05:19:56Z",
+  "prediksiAt": "2026-12-10T05:22:58Z",
   "prediksi": "NAIK-KUAT",
-  "harga0": 0.10518,
-  "harga60m": 0.1059,
-  "chgPct": 0.68,
+  "harga0": 0.10525,
+  "harga60m": 0.10585,
+  "chgPct": 0.57,
   "verdict": "TEPAT"
  }
 }
