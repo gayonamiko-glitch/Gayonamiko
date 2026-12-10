@@ -1,9 +1,8 @@
- POST /api/elsa/briefing 200 in 17ms (compile: 4ms, render: 13ms)
- GET /api/eul 404 in 26ms (compile: 4ms, render: 22ms)
- GET /api/eul 404 in 23ms (compile: 2ms, render: 20ms)
- GET /api/elsa 200 in 17ms (compile: 1777µs, render: 15ms)
- GET /api/elsa 200 in 23ms (compile: 1311µs, render: 22ms)
- GET /api/elsa/ujian-mandiri 200 in 60ms (compile: 1431µs, render: 59ms)
+ GET /api/elsa/ujian-mandiri 200 in 29ms (compile: 1739µs, render: 27ms)
+ GET /api/eul 404 in 25ms (compile: 2ms, render: 23ms)
+ POST /api/elsa 200 in 250ms (compile: 1165µs, render: 249ms)
+ GET /api/elsa 200 in 1525ms (compile: 7ms, render: 1518ms)
+ GET /api/elsa 200 in 21ms (compile: 4ms, render: 17ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
@@ -15,8 +14,12 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/ujian-mandiri 200 in 26ms (compile: 1250µs, render: 25ms)
- POST /api/elsa 200 in 299ms (compile: 1379µs, render: 297ms)
+ GET /api/evaa 404 in 23ms (compile: 2ms, render: 21ms)
+ GET /api/btr 404 in 29ms (compile: 1865µs, render: 27ms)
+ GET /api/evaa/ujian-mandiri 404 in 22ms (compile: 2ms, render: 20ms)
+ POST /api/evaa/guru 404 in 22ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 15ms (compile: 1419µs, render: 14ms)
+ GET /api/evaa 404 in 134ms (compile: 111ms, render: 23ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
@@ -28,13 +31,10 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 2.0s (compile: 1131µs, render: 2.0s)
- GET /api/elsa 200 in 1701ms (compile: 1974µs, render: 1699ms)
- GET /api/eul 404 in 33ms (compile: 3ms, render: 30ms)
- GET /api/elsa 200 in 21ms (compile: 1964µs, render: 19ms)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 33ms (compile: 1645µs, render: 31ms)
- GET /api/elsa 200 in 28ms (compile: 1420µs, render: 26ms)
- GET /api/elsa 200 in 16ms (compile: 1591µs, render: 14ms)
- GET /api/elsa 200 in 17ms (compile: 1584µs, render: 15ms)
- GET /api/elsa 200 in 72ms (compile: 4ms, render: 68ms)
+ POST /api/elsa/guru 500 in 3.6s (compile: 2ms, render: 3.6s)
+ GET /api/elsa 200 in 15ms (compile: 1749µs, render: 13ms)
+ GET /api/elsa 200 in 14ms (compile: 1516µs, render: 13ms)
+ GET /api/elsa 200 in 13ms (compile: 1436µs, render: 12ms)
+ GET /api/elsa 200 in 13ms (compile: 1180µs, render: 12ms)
+ GET /api/eul 404 in 43ms (compile: 2ms, render: 41ms)
+ GET /api/btr 404 in 78ms (compile: 8ms, render: 70ms)

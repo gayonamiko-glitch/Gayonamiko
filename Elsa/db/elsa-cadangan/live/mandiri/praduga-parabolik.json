@@ -1,44 +1,44 @@
 {
- "at": "2026-12-10T00:11:52Z",
- "fase": "PARABOLIK",
- "skorFase": 0.79,
- "masihNaikSkor": 77.1,
+ "at": "2026-12-10T00:16:57Z",
+ "fase": "AKUMULASI-SENYAP",
+ "skorFase": 0.6,
+ "masihNaikSkor": 70.4,
  "jawabanKode": "NAIK-KUAT",
  "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
- "harga": 0.10726,
+ "harga": 0.10705,
  "puncak24j": 0.11042,
- "umurPuncakMenit": 482.7,
- "drawdownPct": 2.86,
+ "umurPuncakMenit": 487.8,
+ "drawdownPct": 3.05,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
-   "skor": 0.75,
+   "skor": 0.6,
    "ruangHistorisSetelahIgnisiPct": 13.6
   },
   {
    "kasus": "MELONJAK +11.9% (2026-12-07 14:40 UTC)",
-   "skor": 0.75,
+   "skor": 0.6,
    "ruangHistorisSetelahIgnisiPct": 17.7
   }
  ],
  "bukti": [
-  "momen5m +0.83%, 13/15 menit positif",
-  "puncak 24j 483 mnt lalu, harga 2.9% di bawahnya",
-  "tarik-balik 2.9% dari puncak",
-  "imbang beli +5%",
-  "perubahan 24j +4.61%",
+  "momen5m +0.18%, 14/15 menit positif",
+  "puncak 24j 488 mnt lalu, harga 3.0% di bawahnya",
+  "tarik-balik 3.0% dari puncak",
+  "imbang beli +40%",
+  "perubahan 24j +4.62%",
   "funding 0.005% — dingin",
-  "ritme menit naik 13/15",
-  "fase terdeteksi PARABOLIK (skor bentuk 0.79)"
+  "ritme menit naik 14/15",
+  "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-10T00:11:52Z",
+  "at": "2026-12-10T00:16:57Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-09T23:11:15Z",
-  "prediksi": "NAIK",
-  "harga0": 0.10773,
-  "harga60m": 0.10726,
-  "chgPct": -0.44,
+  "prediksiAt": "2026-12-09T23:16:21Z",
+  "prediksi": "NAIK-KUAT",
+  "harga0": 0.10711,
+  "harga60m": 0.10705,
+  "chgPct": -0.06,
   "verdict": "SISI"
  }
 }
