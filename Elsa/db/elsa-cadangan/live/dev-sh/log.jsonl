@@ -45698,3 +45698,15 @@
 {"at":"2026-12-10T09:00:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":1694,"mode":"dev.sh"}}
 {"at":"2026-12-10T09:00:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1725,"mode":"dev.sh"}}
 {"at":"2026-12-10T09:01:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":1755,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:01:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":1785,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:02:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1816,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:02:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1846,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:03:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":1876,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:03:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":1888,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-10T09:04:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1919,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:04:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1949,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:05:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1979,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:05:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":2010,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:06:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":2040,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:06:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":2070,"mode":"dev.sh"}}
+{"at":"2026-12-10T09:07:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":2100,"mode":"dev.sh"}}
