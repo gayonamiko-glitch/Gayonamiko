@@ -1636,3 +1636,7 @@
 {"at":"2026-12-10T13:42:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":462,"rss_server_mb":1723}}
 {"at":"2026-12-10T13:42:50.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":474,"rss_server_mb":1700}}
 {"at":"2026-12-10T13:43:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":358,"rss_server_mb":1811}}
+{"at":"2026-12-10T13:44:14.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-10T13:44:14.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-10T13:44:14.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":9093,"rss_mb":1133}}
+{"at":"2026-12-10T13:44:25.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
