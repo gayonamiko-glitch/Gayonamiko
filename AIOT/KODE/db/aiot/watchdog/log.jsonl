@@ -24615,3 +24615,23 @@
 {"at":"2026-12-10T01:09:56+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5410) — aplikasi & API menjawab"}
 {"at":"2026-12-10T01:17:51+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5420) — aplikasi & API menjawab"}
 {"at":"2026-12-10T01:26:33+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-10T01:32:54+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-10T01:34:33+00:00","jenis":"PREVIEW-PADAM","pesan":"web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"}
+{"at":"2026-12-10T01:35:18+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-12-10T01:35:27+00:00","jenis":"SETENGAH","pesan":"halaman hidup tapi API tak menjawab (3 detak) — menunggu siklus berikut, bukan restart buta"}
+{"at":"2026-12-10T01:36:21+00:00","jenis":"SETENGAH","pesan":"halaman hidup tapi API tak menjawab (4 detak) — menunggu siklus berikut, bukan restart buta"}
+{"at":"2026-12-10T01:37:15+00:00","jenis":"SETENGAH","pesan":"halaman hidup tapi API tak menjawab (5 detak) — menunggu siklus berikut, bukan restart buta"}
+{"at":"2026-12-10T01:38:00+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 5 detak gagal"}
+{"at":"2026-12-10T01:41:57+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5450) — aplikasi & API menjawab"}
+{"at":"2026-12-10T01:49:48+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5460) — aplikasi & API menjawab"}
+{"at":"2026-12-10T01:57:41+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5470) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:01:43+00:00","jenis":"PREVIEW-PADAM","pesan":"web preview tak menjawab — denyut hidup hilang dari mata publik, jantung lokal dijaga terus hingga menyala kembali"}
+{"at":"2026-12-10T02:02:29+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-10T02:03:59+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-10T02:04:09+00:00","jenis":"PULIH","pesan":"aplikasi hidup kembali dalam 5dtk (jalur langsung watchdog)"}
+{"at":"2026-12-10T02:04:54+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-12-10T02:07:16+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5480) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:15:07+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5490) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:22:58+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5500) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:30:47+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5510) — aplikasi & API menjawab"}
+{"at":"2026-12-10T02:38:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-5520) — aplikasi & API menjawab"}
