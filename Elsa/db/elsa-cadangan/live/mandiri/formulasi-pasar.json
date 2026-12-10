@@ -1,8 +1,8 @@
 {
- "at": "2026-12-10T13:27:24Z",
+ "at": "2026-12-10T13:30:34Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10584,
+  "harga": 0.1059,
   "ubah24jPct": 1.36,
   "oi": 1459050,
   "oiD24Pct": 3.29,
@@ -31,7 +31,7 @@
   "qty": 0.0,
   "entry": 0.0,
   "tp": 0.0,
-  "hargaKini": 0.10584,
+  "hargaKini": 0.1059,
   "pnlMengambangUsd": 0.0,
   "roePct": 0.0,
   "ekuitasHidupUsd": 616.37,
@@ -39,7 +39,7 @@
   "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10584 (+1.36% 24j). Vonis SELL/TURUN kepastian 64. OI 1459050 (+3.29% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 77% vs pStop 74% → biji MENANG.",
+  "bacaan": "Harga 0.10590 (+1.36% 24j). Vonis SELL/TURUN kepastian 64. OI 1459050 (+3.29% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 77% vs pStop 74% → biji MENANG.",
   "kuasa": "Ekuitas hidup $616.37 (-38.4% dari bibit $1000). Posisi KOSONG PnL $+0.00 ROE +0.00% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +62.2%).",
   "putusan": "TUNGGU-IGNISI",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
