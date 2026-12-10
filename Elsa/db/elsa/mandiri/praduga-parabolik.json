@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T20:31:15Z",
+ "at": "2026-12-10T20:32:18Z",
  "fase": "PARABOLIK",
  "skorFase": 0.39,
  "masihNaikSkor": 58.3,
@@ -7,7 +7,7 @@
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
  "harga": 0.10577,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 1251.4,
+ "umurPuncakMenit": 1252.4,
  "drawdownPct": 2.91,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m -0.10%, 6/15 menit positif",
-  "puncak 24j 1251 mnt lalu, harga 2.9% di bawahnya",
+  "puncak 24j 1252 mnt lalu, harga 2.9% di bawahnya",
   "tarik-balik 2.9% dari puncak",
   "imbang beli +93%",
   "perubahan 24j +0.41%",
@@ -32,13 +32,13 @@
   "fase terdeteksi PARABOLIK (skor bentuk 0.39)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-10T20:31:15Z",
+  "at": "2026-12-10T20:32:18Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-10T19:30:30Z",
+  "prediksiAt": "2026-12-10T19:31:31Z",
   "prediksi": "NAIK",
-  "harga0": 0.10504,
+  "harga0": 0.10515,
   "harga60m": 0.10577,
-  "chgPct": 0.69,
+  "chgPct": 0.59,
   "verdict": "TEPAT"
  }
 }
