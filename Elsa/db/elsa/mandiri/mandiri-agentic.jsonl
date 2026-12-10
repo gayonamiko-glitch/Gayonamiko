@@ -271,3 +271,4 @@
 {"at": "2026-12-10T10:43:30Z", "detakKe": 2844, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-10T11:45:25Z", "detakKe": 2856, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-10T12:47:12Z", "detakKe": 2868, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2026-12-10T13:49:33Z", "detakKe": 2880, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual"]}
