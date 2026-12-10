@@ -1,0 +1,40 @@
+ GET /api/elsa/ujian-mandiri 200 in 29ms (compile: 1739µs, render: 27ms)
+ GET /api/eul 404 in 25ms (compile: 2ms, render: 23ms)
+ POST /api/elsa 200 in 250ms (compile: 1165µs, render: 249ms)
+ GET /api/elsa 200 in 1525ms (compile: 7ms, render: 1518ms)
+ GET /api/elsa 200 in 21ms (compile: 4ms, render: 17ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/evaa 404 in 23ms (compile: 2ms, render: 21ms)
+ GET /api/btr 404 in 29ms (compile: 1865µs, render: 27ms)
+ GET /api/evaa/ujian-mandiri 404 in 22ms (compile: 2ms, render: 20ms)
+ POST /api/evaa/guru 404 in 22ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 15ms (compile: 1419µs, render: 14ms)
+ GET /api/evaa 404 in 134ms (compile: 111ms, render: 23ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ POST /api/elsa/guru 500 in 3.6s (compile: 2ms, render: 3.6s)
+ GET /api/elsa 200 in 15ms (compile: 1749µs, render: 13ms)
+ GET /api/elsa 200 in 14ms (compile: 1516µs, render: 13ms)
+ GET /api/elsa 200 in 13ms (compile: 1436µs, render: 12ms)
+ GET /api/elsa 200 in 13ms (compile: 1180µs, render: 12ms)
+ GET /api/eul 404 in 43ms (compile: 2ms, render: 41ms)
+ GET /api/btr 404 in 78ms (compile: 8ms, render: 70ms)
