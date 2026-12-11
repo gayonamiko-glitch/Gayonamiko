@@ -1,8 +1,8 @@
 {
- "at": "2026-12-11T02:42:21Z",
+ "at": "2026-12-11T02:43:22Z",
  "fase": "PARABOLIK",
  "skorFase": 0.53,
- "masihNaikSkor": 71.0,
+ "masihNaikSkor": 70.2,
  "jawabanKode": "NAIK-KUAT",
  "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
  "harga": 0.10738,
@@ -22,21 +22,21 @@
   }
  ],
  "bukti": [
-  "momen5m +0.40%, 9/15 menit positif",
+  "momen5m +0.40%, 8/15 menit positif",
   "puncak 24j 105 mnt lalu, harga 1.6% di bawahnya",
   "tarik-balik 1.6% dari puncak",
   "imbang beli -39%",
   "perubahan 24j +1.18%",
   "funding 0.005% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi PARABOLIK (skor bentuk 0.53)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-11T02:42:21Z",
+  "at": "2026-12-11T02:43:22Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-11T01:42:10Z",
+  "prediksiAt": "2026-12-11T01:43:10Z",
   "prediksi": "NAIK-KUAT",
-  "harga0": 0.10798,
+  "harga0": 0.10799,
   "harga60m": 0.10738,
   "chgPct": -0.56,
   "verdict": "MELESET"
