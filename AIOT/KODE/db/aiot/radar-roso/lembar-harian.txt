@@ -1,9 +1,9 @@
-=== RADAR ROSO — 2026-12-11 15:28 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-11 16:23 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.08459     MODE: PENUH
+HARGA KINI      : 0.08394     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : 100  (funding 0.00005% · OI 7d 59.5% · magnet<=6%: 100)
+BBT /0.25       : 100  (funding 0.00005% · OI 7d 54.5% · magnet<=6%: 100)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 0)
 SPW /0.20       : 93  (dompet tahan: 15 = 32.57% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 50  (kandel absorpsi 14h: 2)
@@ -13,15 +13,15 @@ AGENDA          : 58/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 51  (fuelAhead 39 · holdWall 100 · absorpsi 50 · bait 17)
-SERET           : 35  (fuelBelow 100 · panenAktif 0 · trappedLong 0 · tekananJual BUTA)
-SKOR            : +16 → ARAH: DORONG_KE_ATAS
-ZONA SEROK      : dari 0.08459 ke 0.08797  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 29  (fuelBelow 83 · panenAktif 0 · trappedLong 0 · tekananJual BUTA)
+SKOR            : +22 → ARAH: DORONG_KE_ATAS
+ZONA SEROK      : dari 0.08394 ke 0.08836  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.12688 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.08459 → 0.08797
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.08459 → 0.08374
+DOMPET TUA      : 0x71db8df0… · lepas 0.12623 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.08394 → 0.08836
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.08394 → 0.08331
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.18519 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.08459 · 24j -0.1% · funding 0.00005% · OI 7d 59.5%
-YANG DICURIGAI  : agenda 58/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
+YANG TERLIHAT   : harga 0.08394 · 24j -0.0% · funding 0.00005% · OI 7d 54.5%
+YANG DICURIGAI  : skor +22 — bahan bakar menumpuk di atas, panggung disusun tanpa korek
