@@ -1,9 +1,9 @@
 {
- "at": "2026-12-11T05:09:58Z",
+ "at": "2026-12-11T05:14:53Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10862,
-  "ubah24jPct": 2.72,
+  "harga": 0.10823,
+  "ubah24jPct": 2.53,
   "oi": 1497374,
   "oiD24Pct": 3.72,
   "fundingPct": 0.005,
@@ -11,16 +11,16 @@
   "whaleTopSharePct": 50.3,
   "whaleDeltaPct": -0.13,
   "takerImbMa3": 0.1691,
-  "vonis": "SELL",
-  "arah": "TURUN",
-  "kepastian": 55,
+  "vonis": "BUY",
+  "arah": "NAIK",
+  "kepastian": 88,
   "aksiKl": "ENTRY",
   "poolSide": "ATAS",
   "poolLevel": 0.10341,
-  "bijiMC": "MENANG",
-  "pTargetPct": 75.9,
-  "pStopPct": 65.0,
-  "edgeMC": 10.9,
+  "bijiMC": "IMPAS",
+  "pTargetPct": 74.0,
+  "pStopPct": 78.0,
+  "edgeMC": -4.0,
   "takut": 27.0,
   "organHidup": 60,
   "organBahaya": 4
@@ -28,27 +28,27 @@
  "posisi": {
   "ada": true,
   "arah": "LONG",
-  "qty": 2665.97,
-  "entry": 0.1082463,
-  "tp": 0.11049864,
-  "hargaKini": 0.10862,
-  "pnlMengambangUsd": 1.0,
-  "roePct": 0.34,
-  "ekuitasHidupUsd": 289.24,
+  "qty": 2655.96,
+  "entry": 0.1080335,
+  "tp": 0.1102227,
+  "hargaKini": 0.10823,
+  "pnlMengambangUsd": 0.52,
+  "roePct": 0.18,
+  "ekuitasHidupUsd": 286.97,
   "sisaMenujuTpPct": 0.0,
-  "statusVsVonis": "LAWAN-VONIS"
+  "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10862 (+2.72% 24j). Vonis SELL/TURUN kepastian 55. OI 1497374 (+3.72% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.13%). Monte Carlo pTarget 76% vs pStop 65% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $289.24 (-71.1% dari bibit $1000). Posisi LONG PnL $+1.00 ROE +0.34% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +245.7%).",
-  "putusan": "PANTAUAN-KETAT",
+  "bacaan": "Harga 0.10823 (+2.53% 24j). Vonis BUY/NAIK kepastian 88. OI 1497374 (+3.72% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.13%). Monte Carlo pTarget 74% vs pStop 78% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $286.97 (-71.3% dari bibit $1000). Posisi LONG PnL $+0.52 ROE +0.18% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +248.5%).",
+  "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 289.24,
+  "ekuitas": 286.97,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 245.74,
-  "cuanTotalPct": -71.08,
+  "persenKeTonggak": 248.47,
+  "cuanTotalPct": -71.3,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
