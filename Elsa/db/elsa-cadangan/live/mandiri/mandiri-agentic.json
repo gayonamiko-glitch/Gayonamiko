@@ -1,31 +1,31 @@
 {
- "at": "2026-12-11T13:25:59Z",
- "detakKe": 3156,
+ "at": "2026-12-11T14:27:49Z",
+ "detakKe": 3168,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 838,
-   "teruji": 824,
-   "rata_maju5m": 0.0506,
+   "kejadian": 869,
+   "teruji": 860,
+   "rata_maju5m": 0.0232,
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 574,
-   "teruji": 564,
-   "rata_maju5m": 0.0175,
+   "kejadian": 560,
+   "teruji": 553,
+   "rata_maju5m": 0.0105,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 135,
-   "teruji": 135,
-   "rata_maju5m": -0.0283,
+   "kejadian": 142,
+   "teruji": 139,
+   "rata_maju5m": -0.035,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 228,
+   "kejadian": 225,
    "teruji": 223,
-   "rata_maju5m": 0.0309,
-   "putusan": "VALID"
+   "rata_maju5m": 0.0181,
+   "putusan": "LEMAH"
   },
   "funding_panas": {
    "kejadian": 0,
@@ -34,9 +34,9 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1399,
-   "kejadian": 6,
-   "rasio": 0.004
+   "banding": 1418,
+   "kejadian": 7,
+   "rasio": 0.005
   },
   "jam_terbaik": [
    {
@@ -47,19 +47,19 @@
   ],
   "jam_terburuk": [
    {
-    "jam": "14",
-    "n": 59,
-    "rata_maju5m": -0.1009
+    "jam": "13",
+    "n": 56,
+    "rata_maju5m": -0.4332
    }
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum naik teruji 824x: rata maju-5m +0.051% — pertahankan sebagai sinyal naik",
-  "tape jual berat teruji 135x: rata maju-5m -0.028% — pertahankan sebagai sinyal turun",
-  "tape beli berat teruji 223x: rata maju-5m +0.031% — pertahankan sebagai sinyal naik"
+  "momentum naik teruji 860x: rata maju-5m +0.023% — pertahankan sebagai sinyal naik",
+  "tape jual berat teruji 139x: rata maju-5m -0.035% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
-  "flip_momentum_turun"
+  "flip_momentum_turun",
+  "tape_berat_beli"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }
