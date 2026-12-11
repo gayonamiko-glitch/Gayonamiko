@@ -534,3 +534,11 @@
 {"at":"2026-12-11T08:21:38.019Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.088078 (fuel $1166) magnetB=$0.083843 (fuel $763) | disk=TANPA-EPISODE | pemicu terbakar=1 senjata=1"}
 {"at":"2026-12-11T08:25:51.649Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=1 oiUsd=514407.7056 mp=0.08444 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=40% bbm=56% (A24/B13)"}
 {"at":"2026-12-11T08:26:38.154Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.087818 (fuel $1166) magnetB=$0.083596 (fuel $3265) | disk=TANPA-EPISODE | pemicu terbakar=1 senjata=1"}
+{"at":"2026-12-11T08:30:52.150Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=1 oiUsd=513246.4776 mp=0.08459 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=40% bbm=53% (A24/B12)"}
+{"at":"2026-12-11T08:31:38.254Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.087974 (fuel $1166) magnetB=$0.083744 (fuel $3265) | disk=TANPA-EPISODE | pemicu terbakar=1 senjata=1"}
+{"at":"2026-12-11T08:35:52.667Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=1 oiUsd=513489.5208 mp=0.08467 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=40% bbm=54% (A24/B12)"}
+{"at":"2026-12-11T08:36:38.354Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.088057 (fuel $1166) magnetB=$0.083823 (fuel $763) | disk=TANPA-EPISODE | pemicu terbakar=1 senjata=1"}
+{"at":"2026-12-11T08:40:53.197Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=514400.9328 mp=0.08468 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=40% bbm=56% (A4/B15)"}
+{"at":"2026-12-11T08:41:38.450Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.088067 (fuel $1166) magnetB=$0.083833 (fuel $763) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-11T08:45:53.732Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=514340.172 mp=0.08465 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=40% bbm=56% (A4/B15)"}
+{"at":"2026-12-11T08:46:38.555Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.088036 (fuel $1166) magnetB=$0.083804 (fuel $763) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
