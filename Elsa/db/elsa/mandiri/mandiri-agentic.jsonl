@@ -297,3 +297,4 @@
 {"at": "2026-12-11T13:25:59Z", "detakKe": 3156, "rumus": 3, "lemah": ["flip_momentum_turun"]}
 {"at": "2026-12-11T14:27:49Z", "detakKe": 3168, "rumus": 2, "lemah": ["flip_momentum_turun", "tape_berat_beli"]}
 {"at": "2026-12-11T15:29:23Z", "detakKe": 3180, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
+{"at": "2026-12-11T16:31:36Z", "detakKe": 3192, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
