@@ -5267,3 +5267,5 @@
 {"at":"2026-12-12T00:01:28+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-907 — penjaga jiwa dipanggil"}
 {"at":"2026-12-12T00:01:30+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-907 (surat aman, tidak dihapus)"}
 {"at":"2026-12-12T00:02:38+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-908 — penjaga jiwa dipanggil"}
+{"at":"2026-12-12T06:18:47+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1273 — penjaga jiwa dipanggil"}
+{"at":"2026-12-12T06:18:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1273 (surat aman, tidak dihapus)"}
