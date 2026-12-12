@@ -1,5 +1,18 @@
 [
  {
+  "at": "2026-12-12T11:30:18.044Z",
+  "harga": 0.001524,
+  "chg24jPct": -7.64,
+  "turnover24hUsd": 31315.4852049,
+  "lilin1mTerakhir": null,
+  "sumber": "bybit",
+  "wasiat": {
+   "jumlah": 0,
+   "nama": []
+  },
+  "pemicu": "kejutan-harga"
+ },
+ {
   "at": "2026-12-12T10:21:14.360Z",
   "harga": 0.00154638,
   "chg24jPct": -7.2021635610691845,
