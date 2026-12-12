@@ -1,3 +1,4 @@
+ GET /api/elsa/ujian-mandiri 200 in 207ms (compile: 6ms, render: 200ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:410:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
@@ -9,32 +10,31 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   411 |       const pilihan = arr(c?.choices);
   412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 18ms (compile: 1551µs, render: 16ms)
- POST /api/elsa/pertumbuhan 200 in 232ms (compile: 30ms, render: 202ms)
- GET /api/elsa 200 in 108ms (compile: 10ms, render: 99ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:410:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  408 |     try {
-  409 |       const zai = await ZAI.create();
-> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  411 |       const pilihan = arr(c?.choices);
-  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  413 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 67ms (compile: 3ms, render: 64ms)
- GET /api/pharos 404 in 35ms (compile: 7ms, render: 29ms)
- POST /api/elsa/guru 500 in 2.1s (compile: 5ms, render: 2.1s)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
- GET /api/elsa 200 in 28ms (compile: 1414µs, render: 27ms)
- GET /api/elsa/ujian-mandiri 200 in 145ms (compile: 3ms, render: 142ms)
- POST /api/elsa 200 in 702ms (compile: 19ms, render: 683ms)
- GET /api/elsa/ujian-mandiri 200 in 3.3s (compile: 1540µs, render: 3.3s)
- GET /api/elsa 200 in 509ms (compile: 4ms, render: 505ms)
- GET /api/elsa 200 in 1203ms (compile: 1895µs, render: 1201ms)
- GET /api/elsa 200 in 519ms (compile: 2ms, render: 517ms)
- GET /api/bluai 404 in 29ms (compile: 7ms, render: 22ms)
- GET /api/elsa 200 in 31ms (compile: 6ms, render: 25ms)
- GET /api/bluai 404 in 164ms (compile: 126ms, render: 38ms)
- GET /api/elsa 200 in 20ms (compile: 1980µs, render: 18ms)
+ POST /api/elsa/pertumbuhan 200 in 139ms (compile: 15ms, render: 124ms)
+ GET /api/elsa 200 in 246ms (compile: 221ms, render: 26ms)
+ GET /api/elsa/ujian-mandiri 200 in 532ms (compile: 140ms, render: 392ms)
+ POST /api/elsa 200 in 422ms (compile: 3ms, render: 420ms)
+ POST /api/elsa/guru 500 in 2.7s (compile: 4ms, render: 2.7s)
+ GET /api/elsa/ujian-mandiri 200 in 17.2s (compile: 1246µs, render: 17.2s)
+ GET /api/pharos 404 in 1163ms (compile: 532ms, render: 631ms)
+ GET /api/bluai 404 in 583ms (compile: 96ms, render: 488ms)
+ GET /api/elsa 200 in 1855ms (compile: 1736µs, render: 1853ms)
+ GET /api/bluai 404 in 31ms (compile: 3ms, render: 28ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 18ms)
+ GET /api/pharos 404 in 29ms (compile: 3ms, render: 26ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 17ms (compile: 1560µs, render: 15ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
+ GET /api/bluai 404 in 93ms (compile: 51ms, render: 41ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 18ms)
+ GET /api/bluai 404 in 100ms (compile: 77ms, render: 23ms)
+ GET /api/elsa 200 in 25ms (compile: 1869µs, render: 23ms)
+ GET /api/elsa 200 in 23ms (compile: 1473µs, render: 21ms)
+ POST /api/elsa 200 in 425ms (compile: 4ms, render: 420ms)
+ GET /api/elsa 200 in 1445ms (compile: 1884µs, render: 1443ms)
+ GET /api/elsa 200 in 32ms (compile: 1747µs, render: 30ms)
+ GET /api/elsa 200 in 54ms (compile: 1679µs, render: 53ms)
+ GET /api/elsa 200 in 18ms (compile: 1683µs, render: 16ms)
+ GET /api/pharos 404 in 45ms (compile: 14ms, render: 31ms)
+ GET /api/bluai 404 in 39ms (compile: 3ms, render: 36ms)
+✓ Finished filesystem cache database compaction in 14.9s
