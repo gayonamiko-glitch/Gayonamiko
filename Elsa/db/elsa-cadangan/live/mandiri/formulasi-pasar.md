@@ -1,26 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-12T02:07:40Z
-- **Pasar**: Harga 0.11262 (+4.28% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-12T02:07:56Z
-- **Pasar**: Harga 0.11262 (+4.28% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-12T02:08:17Z
-- **Pasar**: Harga 0.11262 (+4.29% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-12T02:08:23Z
-- **Pasar**: Harga 0.11262 (+4.29% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-12T02:08:41Z
-- **Pasar**: Harga 0.11262 (+4.29% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
-- **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-12-12T02:08:58Z
 - **Pasar**: Harga 0.11262 (+4.29% 24j). Vonis BUY/NAIK kepastian 87. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $285.52 (-71.4% dari bibit $1000). Posisi LONG PnL $+3.01 ROE +1.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +250.2%).
@@ -299,5 +279,25 @@
 - **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-12-12T02:28:54Z
 - **Pasar**: Harga 0.11347 (+5.75% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-12T02:29:23Z
+- **Pasar**: Harga 0.11347 (+5.75% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-12T02:29:59Z
+- **Pasar**: Harga 0.11347 (+6.26% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-12T02:30:15Z
+- **Pasar**: Harga 0.11347 (+6.26% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-12T02:30:31Z
+- **Pasar**: Harga 0.11347 (+6.26% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-12T02:30:59Z
+- **Pasar**: Harga 0.11347 (+6.26% 24j). Vonis SELL/TURUN kepastian 51. OI 1540772 (+2.82% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.01%). Monte Carlo pTarget 74% vs pStop 69% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $286.41 (-71.4% dari bibit $1000). Posisi SHORT PnL $-0.13 ROE -0.04% — status SELARAS. Jarak ke TP: sisa 2.34% harga. Tonggak berikut: $1000 (perlu +249.1%).
 - **Putusan siklus ini**: SABAR-PELIHARA
