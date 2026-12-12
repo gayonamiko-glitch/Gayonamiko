@@ -2835,3 +2835,4 @@
 {"at":"2026-12-12T22:36:30.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":9735,"rss_mb":482,"kode1":"000","kode2":"000","kode30":"000","recv_q":""}}
 {"at":"2026-12-12T22:36:30.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-12T22:36:39.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-12T22:59:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":492,"rss_server_mb":1724}}
