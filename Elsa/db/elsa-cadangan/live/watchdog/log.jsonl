@@ -31499,3 +31499,12 @@
 {"at":"2026-12-12T14:34:48.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-12T14:35:48.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-12T14:35:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-12T14:36:49.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-12T14:36:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-12T14:37:50.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-12T14:37:51.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-12T14:38:51.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-12T14:38:52.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-12T14:39:52.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-12T14:39:55.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-12T14:40:55.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
