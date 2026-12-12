@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T09:20:25.124Z",
+ "at": "2026-12-12T09:25:25.693Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -48,7 +48,7 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.12000 (+2.89%)",
+    "nilaiKini": "0.12000 (+2.79%)",
     "status": "SENJATA",
     "arah": "ATAS"
    },
@@ -56,7 +56,7 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "-0.086",
+    "nilaiKini": "-0.010",
     "status": "DINGIN",
     "arah": "NULL"
    }
@@ -174,8 +174,8 @@
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 15746694.972629987,
-    "pctSupply": 0.15746694972629988,
+    "saldo": 15728363.450729987,
+    "pctSupply": 0.15728363450729985,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -194,7 +194,7 @@
      }
     ],
     "targetSerok": 0.12,
-    "statusPerilaku": "KOKOH"
+    "statusPerilaku": "DISTRIBUSI"
    },
    {
     "siapa": "0x9d7440be… (dompet-hold #6 (1.79%))",
@@ -236,7 +236,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 477,
+   "ms": 444,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -255,8 +255,8 @@
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 15746694.972629987,
-     "status": "KOKOH"
+     "saldo": 15728363.450729987,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -269,20 +269,20 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-12T09:20:25.125Z"
+   "at": "2026-12-12T09:25:25.694Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-NAIK skor 9 (BBM 28, kepercayaan 50%) — funding +0.005% vs rata +0.005%, delta OI 12j +0.4%, LSR akun 0.76, imbalance -0.09; target serok 0.12000 (+2.89%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-NAIK skor 7 (BBM 10, kepercayaan 39%) — funding +0.005% vs rata +0.005%, delta OI 12j +0.4%, LSR akun 0.76, imbalance -0.01; target serok 0.12000 (+2.79%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.12,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 2.89
+   "jarakPct": 2.79
   },
   "kejujuran": [
    "F1 dasar sumber: 5/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -328,7 +328,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.11328 — 0.11678 (FAKTA harga kini 0.11678) | target serok 0.12000 = +2.89% dari harga; fuel $0 | invalidasi di 0.10969 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 28/100 · kepercayaan 50% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.11318 — 0.11668 (FAKTA harga kini 0.11668) | target serok 0.12000 = +2.79% dari harga; fuel $0 | invalidasi di 0.10979 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 10/100 · kepercayaan 39% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "satuan lsr_taker Gate ditebak (persen vs rasio) — dilabel CAMPURAN/PERKIRAAN",
   "delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua",
