@@ -1,0 +1,40 @@
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/prl 404 in 207ms (compile: 153ms, render: 54ms)
+ GET /api/elsa 200 in 21ms (compile: 1971µs, render: 19ms)
+ GET /api/btr 404 in 66ms (compile: 6ms, render: 60ms)
+ GET /api/elsa 200 in 20ms (compile: 3ms, render: 17ms)
+ GET /api/elsa 200 in 27ms (compile: 3ms, render: 23ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:410:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:475:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  408 |     try {
+  409 |       const zai = await ZAI.create();
+> 410 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  411 |       const pilihan = arr(c?.choices);
+  412 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  413 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 49ms (compile: 3ms, render: 46ms)
+ GET /api/bluai 404 in 356ms (compile: 267ms, render: 89ms)
+ GET /api/elsa 200 in 20ms (compile: 1757µs, render: 18ms)
+ POST /api/elsa/guru 500 in 2.2s (compile: 4ms, render: 2.2s)
+ GET /api/elsa 200 in 32ms (compile: 4ms, render: 29ms)
+ GET /api/prl 404 in 279ms (compile: 90ms, render: 190ms)
+ GET /api/btr/ujian-mandiri 404 in 249ms (compile: 115ms, render: 134ms)
+ GET /api/elsa 200 in 55ms (compile: 1869µs, render: 53ms)
+ GET /api/elsa 200 in 70ms (compile: 6ms, render: 64ms)
+ GET /api/elsa 200 in 58ms (compile: 5ms, render: 53ms)
+ POST /api/btr/pertumbuhan 404 in 606ms (compile: 188ms, render: 418ms)
+ GET /api/pharos 404 in 294ms (compile: 216ms, render: 78ms)
+ GET /api/btr 404 in 211ms (compile: 153ms, render: 58ms)
+ GET /api/eul 404 in 26ms (compile: 3ms, render: 23ms)
