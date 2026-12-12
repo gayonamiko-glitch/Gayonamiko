@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T03:55:39Z",
+ "at": "2026-12-12T03:56:54Z",
  "kode": 200,
  "pasar": {
   "harga": 0.11443,
@@ -18,9 +18,9 @@
   "poolSide": "ATAS",
   "poolLevel": 0.10341,
   "bijiMC": "MENANG",
-  "pTargetPct": 74.0,
+  "pTargetPct": 74.1,
   "pStopPct": 69.1,
-  "edgeMC": 4.9,
+  "edgeMC": 5.0,
   "takut": 27.0,
   "organHidup": 59,
   "organBahaya": 4
