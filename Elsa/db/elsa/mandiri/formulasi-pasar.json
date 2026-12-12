@@ -1,9 +1,9 @@
 {
- "at": "2026-12-12T01:07:53Z",
+ "at": "2026-12-12T01:12:57Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.11109,
-  "ubah24jPct": 2.88,
+  "harga": 0.11141,
+  "ubah24jPct": 2.38,
   "oi": 1540352,
   "oiD24Pct": 3.01,
   "fundingPct": 0.005,
@@ -19,8 +19,8 @@
   "poolLevel": 0.10341,
   "bijiMC": "MENANG",
   "pTargetPct": 72.7,
-  "pStopPct": 64.9,
-  "edgeMC": 7.8,
+  "pStopPct": 63.8,
+  "edgeMC": 8.9,
   "takut": 27.0,
   "organHidup": 60,
   "organBahaya": 4
@@ -31,24 +31,24 @@
   "qty": 2532.75,
   "entry": 0.1114312,
   "tp": 0.1134931,
-  "hargaKini": 0.11109,
-  "pnlMengambangUsd": -0.86,
-  "roePct": -0.31,
-  "ekuitasHidupUsd": 281.24,
+  "hargaKini": 0.11141,
+  "pnlMengambangUsd": -0.05,
+  "roePct": -0.02,
+  "ekuitasHidupUsd": 282.05,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.11109 (+2.88% 24j). Vonis BUY/NAIK kepastian 84. OI 1540352 (+3.01% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta +0.05%). Monte Carlo pTarget 73% vs pStop 65% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $281.24 (-71.9% dari bibit $1000). Posisi LONG PnL $-0.86 ROE -0.31% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +255.6%).",
+  "bacaan": "Harga 0.11141 (+2.38% 24j). Vonis BUY/NAIK kepastian 84. OI 1540352 (+3.01% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta +0.05%). Monte Carlo pTarget 73% vs pStop 64% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $282.05 (-71.8% dari bibit $1000). Posisi LONG PnL $-0.05 ROE -0.02% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +254.6%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 281.24,
+  "ekuitas": 282.05,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 255.57,
-  "cuanTotalPct": -71.88,
+  "persenKeTonggak": 254.55,
+  "cuanTotalPct": -71.8,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
