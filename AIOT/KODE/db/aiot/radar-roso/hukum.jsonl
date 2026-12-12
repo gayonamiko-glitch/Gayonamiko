@@ -449,3 +449,16 @@
 {"at":"2026-12-12T21:08:42.828Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08043}
 {"at":"2026-12-12T21:13:44.379Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08041}
 {"at":"2026-12-12T21:18:45.933Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08041}
+{"at":"2026-12-12T21:23:47.494Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08042}
+{"at":"2026-12-12T21:28:49.205Z","agenda":null,"skor":15,"dorong":29,"seret":14,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08064}
+{"at":"2026-12-12T21:33:50.787Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BISIK","zz":4.8,"harga":0.08076}
+{"at":"2026-12-12T21:38:52.296Z","agenda":null,"skor":14,"dorong":29,"seret":15,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08057}
+{"at":"2026-12-12T21:43:53.774Z","agenda":null,"skor":15,"dorong":29,"seret":14,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08068}
+{"at":"2026-12-12T21:48:55.376Z","agenda":null,"skor":14,"dorong":29,"seret":15,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08068}
+{"at":"2026-12-12T21:53:57.043Z","agenda":null,"skor":15,"dorong":29,"seret":14,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08063}
+{"at":"2026-12-12T21:58:58.903Z","agenda":null,"skor":15,"dorong":29,"seret":14,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08054}
+{"at":"2026-12-12T22:04:00.460Z","agenda":null,"skor":14,"dorong":29,"seret":15,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"TENANG","zz":4.8,"harga":0.08047}
+{"at":"2026-12-12T22:09:01.982Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BISIK","zz":4.8,"harga":0.08036}
+{"at":"2026-12-12T22:14:03.572Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.8,"harga":0.08041}
+{"at":"2026-12-12T22:19:05.159Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08041}
+{"at":"2026-12-12T22:24:06.927Z","agenda":null,"skor":-8,"dorong":29,"seret":37,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.08043}
