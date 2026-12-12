@@ -54903,3 +54903,5 @@
 {"at":"2026-12-12T12:10:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1023,"mode":"dev.sh"}}
 {"at":"2026-12-12T12:11:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":1053,"mode":"dev.sh"}}
 {"at":"2026-12-12T12:11:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1083,"mode":"dev.sh"}}
+{"at":"2026-12-12T12:12:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1114,"mode":"dev.sh"}}
+{"at":"2026-12-12T12:12:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":1141,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
