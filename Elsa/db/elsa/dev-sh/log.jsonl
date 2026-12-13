@@ -57026,3 +57026,8 @@
 {"at":"2026-12-13T00:36:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
 {"at":"2026-12-13T00:36:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
 {"at":"2026-12-13T00:37:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":111,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:37:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:38:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":171,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:38:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":202,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/prl 404 in 27ms (compile: 3ms, render: 24ms)  GET /api/elsa 200 in 17ms (compile: 1987µs, render: 15ms)  GET /api/bluai 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/pharos 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/elsa 200 in 17ms (co","restart_ke":2}}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"MULAI","detail":{"pid":15566,"heap_cap_mb":1024,"port":3000}}

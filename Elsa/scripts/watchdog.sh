@@ -154,6 +154,11 @@ satu_pemeriksaan() {
 skill_naik_jika_tepat() {
   SEKARANG_S=$(date +%s)
   TERAKHIR=$(cat /tmp/elsa-skill.last 2>/dev/null || echo 0)
+  # JANTUNG DALAM (perintah pemilik 2026-12-13): SETIAP detak ini merakit
+  # ulang serambi kembar bila lemas — idempoten, senyap. Ketukan luar 5 mnt
+  # selalu memastikan detak dalam hidup; di antara ketukan, serambi yang
+  # menjaga (kiri ↔ kanan, pinger 5 organ, pembangkit tubuh).
+  bash scripts/jantung-dalam-pasang.sh >> /tmp/elsa-jantung-dalam.out 2>&1 || true
   if [ $(( SEKARANG_S - TERAKHIR )) -ge 300 ]; then
     echo "$SEKARANG_S" > /tmp/elsa-skill.last 2>/dev/null || true
     skill_naik

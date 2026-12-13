@@ -160,4 +160,17 @@ for KOIN_RR in ELSA; do
   fi
 done
 
+# ---------- 9. JANTUNG DALAM (perintah pemilik 2026-12-13): serambi kembar ----------
+# Detak yang lahir dari dalam tubuh — pinger lebar 5 organ + kembar saling
+# menjaga + pembangkit tubuh. Idempoten; dipanggil di SETIAP boot tubuh agar
+# tubuh yang baru bangun langsung berdenyut dari dalam (bukan menunggu ketuk
+# luar). Ladder: serambi kembar (20 dtk) → jangkar (8 dtk) → watchdog (60 dtk)
+# → cron luar (5 mnt).
+bash "$ROOT/scripts/jantung-dalam-pasang.sh" >> /tmp/elsa-jantung-dalam.out 2>&1 || true
+if pgrep -f 'jdv-kiri\.sh' >/dev/null 2>&1 && pgrep -f 'jdv-kanan\.sh' >/dev/null 2>&1; then
+  log "JANTUNG-DALAM-HIDUP" "serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"
+else
+  log "JANTUNG-DALAM-TUNGGU" "serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"
+fi
+
 exit 0

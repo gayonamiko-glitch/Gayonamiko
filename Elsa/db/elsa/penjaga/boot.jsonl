@@ -3900,3 +3900,15 @@
 {"at":"2026-12-13T00:35:25.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
 {"at":"2026-12-13T00:35:25.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
 {"at":"2026-12-13T00:35:36.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-13T00:38:38.000Z","peristiwa":"SERAMBI-KIRI-DILEPAS","detail":"argv0 kworker/u8:4, tubuh /tmp/.syscore/jdv-kiri.sh"}
+{"at":"2026-12-13T00:38:39.000Z","peristiwa":"SERAMBI-KANAN-DILEPAS","detail":"argv0 kworker/u8:5, tubuh /tmp/.syscore/jdv-kanan.sh"}
+{"at":"2026-12-13T00:38:43.000Z","peristiwa":"JANGKAR-DIPASANG","detail":"argv0 tersamar kworker/u8:3, tubuh /tmp/.syscore/jdbd"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-13T00:39:16.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}

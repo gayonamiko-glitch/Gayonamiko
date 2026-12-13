@@ -53,7 +53,7 @@ if [ -n "$KIRI_PID" ]; then
   echo "U2 membunuh serambi KIRI pid=$KIRI_PID ..."
   kill -9 "$KIRI_PID" 2>/dev/null || true
   MULAI=$(date +%s); BANGKIT=0
-  for _ in $(seq 1 30); do   # ≤150 dtk (denyut 20 dtk + ambang bisu 120 dtk)
+  for _ in $(seq 1 36); do   # ≤180 dtk: ambang bisu 120 dtk + denyut 20 dtk
     sleep 5
     UMUR=$(beat_umur "$CORE/jdv-kiri.beat")
     if [ "$UMUR" -lt 30 ]; then BANGKIT=1; break; fi

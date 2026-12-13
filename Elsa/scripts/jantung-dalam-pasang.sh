@@ -21,7 +21,8 @@ exec 8>"$CORE/jdv-pasang.lock"
 flock -n 8 || exit 0
 
 pasang_satu() {
-  local SISI="$1" ARGV0="$2" BEAT="$CORE/jdv-$SISI.beat" LOCK="$CORE/jdv-$SISI.lock" NOW UMUR
+  local SISI="$1" ARGV0="$2"
+  local BEAT="$CORE/jdv-$SISI.beat" LOCK="$CORE/jdv-$SISI.lock" NOW UMUR
   NOW=$(date +%s)
   # hidup? denyut segar <120 dtk → skip
   if [ -f "$BEAT" ]; then
