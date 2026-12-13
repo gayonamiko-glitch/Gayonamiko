@@ -32690,3 +32690,6 @@
 {"at":"2026-12-13T00:39:45.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-13T00:40:50.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-13T00:41:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-13T00:42:58.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-13T00:43:59.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-13T00:45:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

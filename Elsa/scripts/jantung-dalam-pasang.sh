@@ -30,7 +30,12 @@ pasang_satu() {
   if ! flock -n 7; then return 0; fi   # kunci masih dipegang = hidup, skip
   exec 7>&-                            # kunci lepas = pasti mati → lepaskan serambi baru
   ( cd /
-    exec -a "$ARGV0" /bin/bash "$CORE/jdv-$SISI.sh" "$SISI" \
+    # ANTIDOT RACUN FD-WARISAN (hukum 21/22): anak WAJIB menutup semua fd
+    # kunci yang diwarisi (8 kunci utama installer · 7 kunci uji hidup ·
+    # 9 kunci serambi pemanggil) — bila tidak, kunci utama tertahan anak
+    # selamanya dan pemasang berikutnya mati di pintu (bug nyata pengadilan
+    # 2026-12-13: kembar tak bisa dihidupkan ulang setelah spawn pertama)
+    exec -a "$ARGV0" /bin/bash "$CORE/jdv-$SISI.sh" "$SISI" 8>&- 7>&- 9>&- \
       >> "$CORE/jdv-$SISI.out" 2>&1 &
   ) >/dev/null 2>&1
   printf '{"at":"%s","peristiwa":"SERAMBI-%s-DILEPAS","detail":"argv0 %s, tubuh %s/jdv-%s.sh"}\n' \
