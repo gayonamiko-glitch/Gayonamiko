@@ -1,13 +1,13 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-13T20:17:48.238Z",
+ "at": "2026-12-13T20:47:51.377Z",
  "harga": {
-  "mark": 0.07549,
-  "spotLast": 0.0755,
-  "chg24Pct": -5.84,
-  "oiKoin": 412475.3724,
-  "oiUsd": 412475.3724,
-  "fundingKini": 0.000217,
+  "mark": 0.07495,
+  "spotLast": 0.07476,
+  "chg24Pct": -7.01,
+  "oiKoin": 409941.6912,
+  "oiUsd": 409941.6912,
+  "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
     "r": 0.00005,
@@ -202,8 +202,8 @@
     "t": 1797192000
    }
   ],
-  "bingxOiKoin": 35237.15214,
-  "bingxOiUsd": 2660.0526150486
+  "bingxOiKoin": 36009.82996,
+  "bingxOiUsd": 2698.9367555020003
  },
  "agenda": {
   "skor": 30,
@@ -236,20 +236,20 @@
   }
  },
  "arus": {
-  "arah": "KE BAWAH",
-  "teknik": "PANEN-LONG",
-  "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
-  "kepercayaan": 48,
-  "bbm": 35,
-  "tekananAtas": 1,
-  "tekananBawah": 24,
-  "totalBobot": 24,
+  "arah": "CONDONG-ATAS",
+  "teknik": "PANEN-SHORT (persiapan)",
+  "narasi": "sisi condong atas tapi BBM 34% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "kepercayaan": 18,
+  "bbm": 34,
+  "tekananAtas": 13,
+  "tekananBawah": 11,
+  "totalBobot": 23,
   "faktor": [
    {
     "nama": "FUNDING",
     "arah": "BAWAH",
-    "bobot": 4,
-    "ket": "funding 0.0217% — LONG ramai membayar short: sisi panjang penuh, itu mangsa yang disiapkan"
+    "bobot": 1,
+    "ket": "funding 0.0050% — LONG ramai membayar short: sisi panjang penuh, itu mangsa yang disiapkan"
    },
    {
     "nama": "RASIO-AKUN",
@@ -261,13 +261,13 @@
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 1,
-    "ket": "posisi top: short 275,366 vs long 270,752 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 275,388 vs long 270,774 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
-    "arah": "BAWAH",
-    "bobot": 10,
-    "ket": "taker beli 67% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
+    "arah": "ATAS",
+    "bobot": 12,
+    "ket": "taker jual 97% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
    },
    {
     "nama": "PANEN-BERJALAN",
@@ -282,28 +282,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 07.00.00 WIB (+222 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 07.00.00 WIB (+192 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2026-12-14T00:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 222
+   "dalamMenit": 192
   },
   "strip": {
    "lsrAkun": 1,
    "lsrTaker": 0,
-   "topLongSize": 270752,
-   "topShortSize": 275366,
-   "takerSkew1j": 0.667,
-   "mp24Pct": -5.35,
+   "topLongSize": 270774,
+   "topShortSize": 275388,
+   "takerSkew1j": 0.033,
+   "mp24Pct": -5.57,
    "spanJam": 16.8,
-   "oiPos24jPct": 10,
+   "oiPos24jPct": 7,
    "liqShort24Usd": 0,
    "liqLong24Usd": 38696,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2026-12-13T20:17:48.238Z"
+  "at": "2026-12-13T20:47:51.377Z"
  },
  "kejadian": [
   {
@@ -329,8 +329,8 @@
  "penungguSerok": [],
  "onchain": {
   "netoKoin": 999,
-  "netoUsd": 75.4245,
-  "vestingKeluarUsd": 162.0985,
+  "netoUsd": 74.69523000000001,
+  "vestingKeluarUsd": 160.53119,
   "kanalKet": "DEX = tick swap lewat LP (aliran pasar, bukan gerak paus); VESTING = dompet treasury/vesting (PERKIRAAN jenis dari profil)",
   "jumlahDompet": 116
  },
@@ -627,42 +627,6 @@
   ],
   "m5": [
    {
-    "t": 1797178800,
-    "oi": 417031.2752,
-    "liq": 0,
-    "mp": 0.07624
-   },
-   {
-    "t": 1797179100,
-    "oi": 413080.4752,
-    "liq": 0,
-    "mp": 0.07556
-   },
-   {
-    "t": 1797179400,
-    "oi": 413135.1444,
-    "liq": 0,
-    "mp": 0.07557
-   },
-   {
-    "t": 1797179700,
-    "oi": 412369.7756,
-    "liq": 0,
-    "mp": 0.07543
-   },
-   {
-    "t": 1797180000,
-    "oi": 410658.816,
-    "liq": 0,
-    "mp": 0.0751
-   },
-   {
-    "t": 1797180300,
-    "oi": 411090.7984,
-    "liq": 0,
-    "mp": 0.07519
-   },
-   {
     "t": 1797180600,
     "oi": 411254.8192,
     "liq": 0,
@@ -910,28 +874,68 @@
    },
    {
     "t": 1797192900,
-    "oi": 412475.3724,
+    "oi": 412147.7076,
     "liq": 0,
-    "mp": 0.07553
+    "mp": 0.07547
+   },
+   {
+    "t": 1797193200,
+    "oi": 412038.486,
+    "liq": 0,
+    "mp": 0.07545
+   },
+   {
+    "t": 1797193500,
+    "oi": 412147.7076,
+    "liq": 0,
+    "mp": 0.07547
+   },
+   {
+    "t": 1797193800,
+    "oi": 410837.0484,
+    "liq": 0,
+    "mp": 0.07523
+   },
+   {
+    "t": 1797194100,
+    "oi": 410214.7672,
+    "liq": 0,
+    "mp": 0.07511
+   },
+   {
+    "t": 1797194400,
+    "oi": 410214.7672,
+    "liq": 0,
+    "mp": 0.07511
+   },
+   {
+    "t": 1797194700,
+    "oi": 409941.6912,
+    "liq": 0,
+    "mp": 0.07506
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 64
+   "ms": 66
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 244
-  },
-  "gateFut": {
-   "status": "HIDUP",
-   "ms": 245
+   "ms": 229
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 247
+   "ms": 232
+  },
+  "gateFut": {
+   "status": "HIDUP",
+   "ms": 240
+  },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 305
   },
   "gateStats5m": {
    "status": "HIDUP",
@@ -939,11 +943,7 @@
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 428
-  },
-  "gateSpot": {
-   "status": "HIDUP",
-   "ms": 863
+   "ms": 426
   }
  },
  "jujur": {
