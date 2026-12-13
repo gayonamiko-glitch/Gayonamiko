@@ -1,22 +1,22 @@
 {
- "at": "2026-12-13T13:35:26.109Z",
+ "at": "2026-12-13T13:37:55.281Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.11177,
- "hargaSumber": "bybit $0.11177 · gate $0.11187 · mexc $0.11191",
+ "hargaSumber": "bybit $0.11177 · gate $0.11187 · mexc $0.11195",
  "supplyToken": 1000000000,
  "holdersTotal": 69846,
  "volume24j": 19622251,
  "nDompetTertambah": 100,
- "tercakupPctSupply": 101.51986362472304,
- "nilaiTotalTerpantau": 113468751.57335295,
+ "tercakupPctSupply": 101.52059571221682,
+ "nilaiTotalTerpantau": 113469569.82754472,
  "top10PctSupply": 89.70626753877583,
  "nAvgBuy": 14,
  "nUntung": 13,
  "nRugi": 1,
- "holderUmur": 500611,
- "costUmur": -11742,
+ "holderUmur": 0,
+ "costUmur": -21635,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 24370134.32
    },
-   "costAt": 1797168508457
+   "costAt": 1797169067429
   },
   {
    "peringkat": 3,
@@ -65,15 +65,15 @@
    "holding": 39949581.704027094,
    "pctSupply": 3.9949581704027093,
    "nilaiUsd": 4465164.747059108,
-   "avgBuy": 0.09088907398379448,
+   "avgBuy": 0.0908498334156779,
    "avgBuyN": 140,
    "avgBuySumber": "estimasi 140 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 23.183123221128287,
+   "uPnlPct": 23.02719311394127,
    "netTransferTerlihat": {
     "masuk": 28183828.405178368,
     "keluar": 53160000
    },
-   "costAt": 1797168575573
+   "costAt": 1797169074480
   },
   {
    "peringkat": 5,
@@ -187,7 +187,7 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1797168499905
+   "costAt": 1797168992355
   },
   {
    "peringkat": 9,
@@ -277,8 +277,8 @@
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 131.74107047331844,
-   "costAt": 1797168435600,
+   "uPnlPct": 131.32750561122631,
+   "costAt": 1797168987295,
    "netTransferTerlihat": {
     "masuk": 6666677,
     "keluar": 0
@@ -1493,6 +1493,21 @@
    "costAt": 0
   },
   {
+   "peringkat": 95,
+   "alamat": "0x60b97709d633dd4e0f0f44f6102fd50341c0afa6",
+   "alamatPendek": "0x60b977…c0afa6",
+   "label": null,
+   "jenis": "KONTRAK",
+   "holding": 59141.63984932765,
+   "pctSupply": 0.005914163984932765,
+   "nilaiUsd": 6610.2610859593515,
+   "avgBuy": null,
+   "avgBuyN": 0,
+   "avgBuySumber": "menunggu galian transfer",
+   "uPnlPct": null,
+   "costAt": 0
+  },
+  {
    "peringkat": 100,
    "alamat": "0xc3e5259db9fab38e7ad2fe132dc4e9470a0fc4a8",
    "alamatPendek": "0xc3e525…0fc4a8",
@@ -1561,21 +1576,6 @@
    "holding": 52899.09392803739,
    "pctSupply": 0.00528990939280374,
    "nilaiUsd": 5912.531728336739,
-   "avgBuy": null,
-   "avgBuyN": 0,
-   "avgBuySumber": "menunggu galian transfer",
-   "uPnlPct": null,
-   "costAt": 0
-  },
-  {
-   "peringkat": 100,
-   "alamat": "0x9d5c459517e4628f88a82d0292b67b01bd588302",
-   "alamatPendek": "0x9d5c45…588302",
-   "label": null,
-   "jenis": "DOMPET",
-   "holding": 51820.76491176,
-   "pctSupply": 0.005182076491176,
-   "nilaiUsd": 5792.006894187415,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
