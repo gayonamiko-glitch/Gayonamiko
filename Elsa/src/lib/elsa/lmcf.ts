@@ -37,6 +37,7 @@ import {
   zigzag, statistikLeg, faseKini, petaTangga, backtestTangga, decoupling,
   type Pivot, type Tangga, type Candle,
 } from './aspek-pasar';
+import { peristiwaUntukPeta } from './tokenomik'; // KALENDER TOKENOMIK RESMI — angka ber-tanggal keras (perintah pemilik 2026-12-13)
 
 // ---------------- konstanta & path ----------------
 const ROOT = '/home/z/my-project';
@@ -549,13 +550,15 @@ function prediksiWaktu(
     });
   }
   // e) kalender FAKTA — event terjadwal (bukan karangan; sumber events.json ber-URL)
-  for (const ev of calender.filter((e) => e.hariMenuju >= 0 && e.hariMenuju <= 60 && (e.tipe === 'UNLOCK' || e.tipe === 'LISTING'))) {
+  //    + KALENDER TOKENOMIK RESMI (kalender.json ber-URL + tingkat RESMI/TERVERIFIKASI/
+  //    PERKIRAAN — tipe UNLOCK/VESTING/LISTING/DISTRIBUSI; tanggal keras, bukan estimasi)
+  for (const ev of calender.filter((e) => e.hariMenuju >= 0 && e.hariMenuju <= 60 && (e.tipe === 'UNLOCK' || e.tipe === 'VESTING' || e.tipe === 'LISTING' || e.tipe === 'DISTRIBUSI'))) {
     out.push({
       kejadian: `${ev.tipe} terjadwal: ${ev.judul}`,
       tglTengah: ev.tanggal, tglAwal: ev.tanggal, tglAkhir: ev.tanggal,
       hariTengah: ev.hariMenuju, hariAwal: ev.hariMenuju, hariAkhir: ev.hariMenuju,
-      prob: ev.tipe === 'UNLOCK' ? 100 : null, n: 1,
-      bukti: `${ev.dampak} — tanggal FAKTA ber-sumber (events.json), bukan estimasi`,
+      prob: ev.tipe === 'UNLOCK' || ev.tipe === 'VESTING' ? 100 : null, n: 1,
+      bukti: `${ev.dampak} — tanggal FAKTA ber-sumber, bukan estimasi`,
       sumber: 'kalender event ber-sumber URL',
     });
   }
@@ -1543,11 +1546,19 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
   const kenaikanAtlAth = rank?.ath && rank?.atl ? r1((rank.ath / rank.atl - 1) * 100) : null;
   const penurunanAthAtl = rank?.ath && rank?.atl ? r1((rank.atl / rank.ath - 1) * 100) : null;
 
-  // kalender event (FAKTA ber-sumber)
+  // kalender event (FAKTA ber-sumber) — events.json aspek-pasar + KALENDER TOKENOMIK RESMI
   const evRaw = bacaJson<{ events: { tanggal: string; tipe: string; judul: string; dampak: string }[] }>(F_EVENTS);
-  const kalender = (evRaw?.events ?? []).map((e) => ({
-    ...e, hariMenuju: Math.round((new Date(e.tanggal + 'T00:00:00Z').getTime() - nowMs) / HARI_MS),
-  }));
+  const kalender = [
+    ...(evRaw?.events ?? []).map((e) => ({
+      ...e, hariMenuju: Math.round((new Date(e.tanggal + 'T00:00:00Z').getTime() - nowMs) / HARI_MS),
+    })),
+    // tokenomik resmi: tanggal vesting/unlock/listing keras — mengalir ke prediksiWaktu
+    // (faktor KALENDER SUPPLY) + petaChart + GRAVITAS rencana (sumber 'kalender…')
+    ...peristiwaUntukPeta().map((e) => ({
+      tanggal: e.tanggal, tipe: e.tipe, judul: e.judul, dampak: e.dampak,
+      hariMenuju: Math.round((new Date(e.tanggal + 'T00:00:00Z').getTime() - nowMs) / HARI_MS),
+    })),
+  ];
 
   // mesin waktu + durasi
   const waktu = prediksiWaktu(candle, pivots, legs, peta, harga, events, kalender);
