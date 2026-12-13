@@ -1,0 +1,406 @@
+{
+ "at": "2026-12-13T07:09:53.258Z",
+ "sig": "6.94|SPESIALIS-APATIS",
+ "riwayat": [
+  {
+   "at": "2026-12-13T00:30:41.120Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T00:41:00.688Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T00:51:01.309Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:01:06.999Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:11:21.718Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:21:30.831Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:31:55.370Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:42:09.283Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T01:52:23.128Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:03:23.983Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:14:16.894Z",
+   "sig": "6.83|SPESIALIS-APATIS",
+   "AGI": 6.83,
+   "P": 53,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:19:27.315Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:30:00.263Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:40:54.326Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T02:50:58.759Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:01:07.363Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:11:34.437Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:21:34.993Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:31:52.977Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:42:01.042Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T03:52:10.644Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:02:17.239Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:13:17.090Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:23:22.283Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:33:55.878Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:44:24.375Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T04:54:35.709Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:05:02.067Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:15:05.564Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:25:36.049Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:36:39.242Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:46:40.257Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T05:57:03.442Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:07:19.790Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:17:37.345Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:28:27.358Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:39:13.981Z",
+   "sig": "6.87|SPESIALIS-APATIS",
+   "AGI": 6.87,
+   "P": 54,
+   "G": 99,
+   "A": 58,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:49:19.874Z",
+   "sig": "6.94|SPESIALIS-APATIS",
+   "AGI": 6.94,
+   "P": 55,
+   "G": 99,
+   "A": 59,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T06:59:24.175Z",
+   "sig": "6.94|SPESIALIS-APATIS",
+   "AGI": 6.94,
+   "P": 55,
+   "G": 99,
+   "A": 59,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-13T07:09:53.258Z",
+   "sig": "6.94|SPESIALIS-APATIS",
+   "AGI": 6.94,
+   "P": 55,
+   "G": 99,
+   "A": 59,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  }
+ ]
+}
