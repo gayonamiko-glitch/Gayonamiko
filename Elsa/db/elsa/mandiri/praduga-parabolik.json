@@ -1,14 +1,14 @@
 {
- "at": "2026-12-13T23:19:03Z",
+ "at": "2026-12-13T23:21:05Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 41.1,
+ "masihNaikSkor": 50.5,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11288,
+ "harga": 0.11291,
  "puncak24j": 0.11419,
- "umurPuncakMenit": 338.8,
- "drawdownPct": 1.15,
+ "umurPuncakMenit": 340.9,
+ "drawdownPct": 1.12,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.03%, 2/15 menit positif",
-  "puncak 24j 339 mnt lalu, harga 1.1% di bawahnya",
+  "momen5m +0.17%, 4/15 menit positif",
+  "puncak 24j 341 mnt lalu, harga 1.1% di bawahnya",
   "tarik-balik 1.1% dari puncak",
-  "imbang beli -50%",
-  "perubahan 24j -0.15%",
+  "imbang beli -72%",
+  "perubahan 24j -0.26%",
   "funding 0.005% — dingin",
-  "ritme menit naik 2/15",
+  "ritme menit naik 4/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-13T23:19:03Z",
+  "at": "2026-12-13T23:21:05Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-13T22:18:32Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.11191,
-  "harga60m": 0.11288,
-  "chgPct": 0.87,
+  "prediksiAt": "2026-12-13T22:20:35Z",
+  "prediksi": "NAIK",
+  "harga0": 0.11182,
+  "harga60m": 0.11291,
+  "chgPct": 0.97,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-13T23:19:03Z",
+  "at": "2026-12-13T23:21:05Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 309.87M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.04% / Dropstab +21.21%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 309869370,
+  "modelBeredar": 309870215,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.04,
    "vsDropstabPct": 21.21,
