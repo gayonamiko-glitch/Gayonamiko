@@ -1,13 +1,13 @@
 {
- "at": "2026-12-13T20:13:39Z",
+ "at": "2026-12-13T20:18:46Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 48.1,
+ "masihNaikSkor": 48.9,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11131,
+ "harga": 0.11132,
  "puncak24j": 0.11424,
- "umurPuncakMenit": 1275.7,
+ "umurPuncakMenit": 1280.8,
  "drawdownPct": 2.56,
  "kecocokanKasus": [
   {
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.16%, 8/15 menit positif",
-  "puncak 24j 1276 mnt lalu, harga 2.6% di bawahnya",
+  "momen5m +0.23%, 9/15 menit positif",
+  "puncak 24j 1281 mnt lalu, harga 2.6% di bawahnya",
   "tarik-balik 2.6% dari puncak",
-  "imbang beli -69%",
-  "perubahan 24j -1.86%",
+  "imbang beli -76%",
+  "perubahan 24j -1.87%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
+  "ritme menit naik 9/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-13T20:13:39Z",
+  "at": "2026-12-13T20:18:46Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-13T19:13:16Z",
-  "prediksi": "NAIK",
-  "harga0": 0.11197,
-  "harga60m": 0.11131,
-  "chgPct": -0.59,
-  "verdict": "MELESET"
+  "prediksiAt": "2026-12-13T19:18:23Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.11192,
+  "harga60m": 0.11132,
+  "chgPct": -0.54,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-13T20:13:39Z",
+  "at": "2026-12-13T20:18:46Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 309.79M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.01% / Dropstab +21.18%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 309792543,
+  "modelBeredar": 309794664,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.01,
    "vsDropstabPct": 21.18,
