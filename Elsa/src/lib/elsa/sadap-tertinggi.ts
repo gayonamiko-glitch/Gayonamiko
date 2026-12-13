@@ -470,6 +470,7 @@ async function kanalC(): Promise<KanalSadap> {
     const rb = c1.angka.rasioBeli, skew = 2 * (rb - 0.5);
     if (rb >= 0.62) { arah = 'NAIK'; sinyal = `ALIRAN-BELI (rasio txn beli 24h ${(rb * 100).toFixed(1)}%)`; }
     else if (rb <= 0.38) { arah = 'TURUN'; sinyal = `ALIRAN-JUAL (rasio txn beli 24h ${(rb * 100).toFixed(1)}%)`; }
+    else sinyal = `ALIRAN=SEIMBANG (rasio txn beli 24h ${(rb * 100).toFixed(1)}% di pita netral 38–62%)`;
     if (arah !== 'NETRAL') {
       const dLiq = dLikuidasi, kek = 40 + 20 * Math.min(1, Math.abs(skew) / 0.5) + (dLiq !== null && Math.abs(dLiq) > 3 ? 8 : 0);
       kep = kurang ? null : Math.min(85, Math.round(kek));
