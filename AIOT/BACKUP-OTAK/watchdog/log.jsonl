@@ -1,23 +1,3 @@
-{"at":"2026-12-12T15:38:56+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:39:41+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-12T15:39:43+00:00","jenis":"ZOMBIE","pesan":"pid 21309 hidup tapi denyut beku 146614dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-12T15:39:43+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:40:33+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-12T15:40:35+00:00","jenis":"ZOMBIE","pesan":"pid 21733 hidup tapi denyut beku 146666dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-12T15:40:35+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:41:20+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-12T15:41:22+00:00","jenis":"ZOMBIE","pesan":"pid 22075 hidup tapi denyut beku 146713dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-12T15:41:22+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:42:10+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-12T15:42:12+00:00","jenis":"ZOMBIE","pesan":"pid 22424 hidup tapi denyut beku 146763dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-12T15:42:12+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:42:58+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
-{"at":"2026-12-12T15:43:00+00:00","jenis":"ZOMBIE","pesan":"pid 22654 hidup tapi denyut beku 146811dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-12T15:43:00+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-12T15:46:07+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2300) — aplikasi & API menjawab"}
-{"at":"2026-12-12T15:53:58+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2310) — aplikasi & API menjawab"}
-{"at":"2026-12-12T16:01:48+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2320) — aplikasi & API menjawab"}
-{"at":"2026-12-12T16:09:44+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2330) — aplikasi & API menjawab"}
 {"at":"2026-12-12T16:17:35+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2340) — aplikasi & API menjawab"}
 {"at":"2026-12-12T16:25:30+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2350) — aplikasi & API menjawab"}
 {"at":"2026-12-12T16:33:20+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2360) — aplikasi & API menjawab"}
@@ -198,3 +178,23 @@
 {"at":"2026-12-13T04:04:29+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
 {"at":"2026-12-13T04:04:32+00:00","jenis":"ZOMBIE","pesan":"pid 13645 hidup tapi denyut beku 44473dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-13T04:04:32+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:05:20+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-3240) — aplikasi & API menjawab"}
+{"at":"2026-12-13T04:05:20+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:05:22+00:00","jenis":"ZOMBIE","pesan":"pid 14065 hidup tapi denyut beku 44523dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:05:22+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:06:07+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:06:09+00:00","jenis":"ZOMBIE","pesan":"pid 14414 hidup tapi denyut beku 44570dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:06:09+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:06:57+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:06:59+00:00","jenis":"ZOMBIE","pesan":"pid 14752 hidup tapi denyut beku 44620dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:06:59+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:07:45+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:07:47+00:00","jenis":"ZOMBIE","pesan":"pid 15087 hidup tapi denyut beku 44668dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:07:47+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:08:35+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:08:37+00:00","jenis":"ZOMBIE","pesan":"pid 15357 hidup tapi denyut beku 44718dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:08:37+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-13T04:09:23+00:00","jenis":"ZOMBIE","pesan":"pid 15699 hidup tapi denyut beku 44764dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:09:23+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-13T04:09:25+00:00","jenis":"ZOMBIE","pesan":"pid 15886 hidup tapi denyut beku 44766dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-13T04:09:25+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
