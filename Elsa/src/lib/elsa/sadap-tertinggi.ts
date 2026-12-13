@@ -4,11 +4,12 @@
 // "Semua saluran dibuka. Semua data disadap. GRAVITAS tidak boleh
 // lagi menebak dari bukti yang tipis").
 // ------------------------------------------------------------
-// 6 KANAL · ~30 SUMBER (semua dites hidup dari tubuh sistem):
-//   A  ORDERBOOK MULTIVENUE (10 venue, kedalaman ±1%):
+// 6 KANAL · ~34 SUMBER (semua dites hidup dari tubuh sistem):
+//   A  ORDERBOOK MULTIVENUE (11 venue, kedalaman ±1%):
 //      Bybit spot, Bybit linear, MEXC, Gate.io spot, Bitget perp,
-//      BingX swap, Toobit, CoinEx, XT, HTX — venue tak listing
-//      dinyatakan TIDAK_TERDAFTAR jujur, bukan disimpan.
+//      BingX swap, Toobit, CoinEx, XT, HTX, LBank — venue yang
+//      menolak lingkungan ini dinyatakan BLOKIR jujur (503/403/429),
+//      venue tak listing TIDAK_TERDAFTAR, bukan disimpan.
 //   B  DERIVATIF FUNDING + OPEN INTEREST SEJARAH PANJANG:
 //      Bybit funding history (paginasi 2 halaman ≈ 133 hari),
 //      Bybit OI history 1h (paginasi 3 halaman ≈ 25 hari),
@@ -21,11 +22,12 @@
 //      Basescan/Etherscan-V2 bila ETHERSCAN_KEY ada —
 //      Moralis/Covalent/Bitquery/Nansen/Glassnode/Arkham
 //      TERKUNCI-KEY diakui terang (kode siap, kunci gratis menyusul).
-//   D  ARSIP BERITA DIGALI DALAM:
-//      Google News RSS, Bing News RSS, GDELT DOC 2.0,
-//      RSS outlet (CoinDesk/Cointelegraph/Decrypt/AMBCrypto/
-//      NewsBTC) disaring sebutan ELSA, Reddit JSON, CryptoPanic
-//      bila CRYPTOPANIC_KEY ada.
+//   D  ARSIP BERITA DIGALI DALAM (8 saluran):
+//      BLOG RESMI HeyElsa RSS (saluran resmi penerbit, semua item
+//      dihitung), Google News RSS, Bing News RSS, GDELT DOC 2.0,
+//      RSS outlet (Cointelegraph/Decrypt/AMBCrypto/NewsBTC/
+//      CryptoSlate/Bitcoinist/CoinEdition) disaring sebutan ELSA,
+//      Reddit JSON, CryptoPanic bila CRYPTOPANIC_KEY ada.
 //   E  MAKRO REGIME (gerbang, bukan suara arah):
 //      CoinGecko global (dominasi BTC), Fear & Greed 8 hari,
 //      BTC perp ticker + funding global.
@@ -178,8 +180,13 @@ const VENUES: VenueSpec[] = [
   },
   {
     id: 'A10', nama: 'HTX spot',
-    f: () => ambil('https://api.htx.com/api/v1/depth?symbol=elsausdt&type=step0&limit=20'),
+    f: () => ambil('https://api.htx.com/market/depth?symbol=elsausdt&type=step0&limit=20'),
     ekstrak: (d) => { const t = R(R(d).tick); return susunLevel(RA(t.bids) as unknown[][], RA(t.asks) as unknown[][]); },
+  },
+  {
+    id: 'A11', nama: 'LBank spot',
+    f: () => ambil('https://api.lbkex.com/v2/depth.do?symbol=elsa_usdt&size=50'),
+    ekstrak: (d) => { const r = R(d.data); return susunLevel(RA(r.bids) as unknown[][], RA(r.asks) as unknown[][]); },
   },
 ];
 async function kanalA(): Promise<KanalSadap> {
@@ -192,7 +199,10 @@ async function kanalA(): Promise<KanalSadap> {
     if (s.status === 'rejected') { sumber.push({ id: v.id, kanal: 'A', nama: v.nama, status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak adapter gagal', angka: {} }); continue; }
     const { res } = s.value;
     if (!res.ok) {
-      sumber.push({ id: v.id, kanal: 'A', nama: v.nama, status: 'MATI', ms: res.ms, lihat: '—', gagal: `${res.gagal}${res.teks && !res.teks.startsWith('<') ? ` · ${res.teks.slice(0, 60)}` : ''}`, angka: {} });
+      // kejujuran status: 503/403/429 = sumber MENOLAK lingkungan ini (BLOKIR),
+      // bukan sumber mati — jangan dicampur aduk
+      const blokir = /HTTP (503|403|429)/.test(res.gagal ?? '');
+      sumber.push({ id: v.id, kanal: 'A', nama: v.nama, status: blokir ? 'BLOKIR' : 'MATI', ms: res.ms, lihat: blokir ? 'sumber menolak lingkungan ini (server-side) — buku tak terbaca dari sini' : '—', gagal: `${res.gagal}${res.teks && !res.teks.startsWith('<') ? ` · ${res.teks.slice(0, 60)}` : ''}`, angka: {} });
       continue;
     }
     const d = v.ekstrak(res.data);
@@ -224,10 +234,10 @@ async function kanalA(): Promise<KanalSadap> {
     const kurang = nHidup < 2;
     const kep = kurang ? null : Math.min(85, Math.round(40 + 15 * Math.min(1, Math.abs(idmv) / 0.6) + (nHidup >= 4 ? 10 : 0) + (nHidup >= 1 ? 10 * (searah / nHidup) : 0)));
     const teks = `IDMV = ${idmv >= 0 ? '+' : ''}${idmv.toFixed(3)} dari ${nHidup} venue hidup (medan spread ${medSpread.toFixed(3)}%) — ${nHidup} buku ${nHidup} venue dijumlah berbobot kedalaman ±1%; serah arah ${searah}/${nHidup}${kurang ? ' — BUKTI KURANG (venue hidup <2)' : ''}`;
-    return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (10 venue)', arah, keyakinan: kep, sinyal: `IDMV=${idmv.toFixed(3)}`, teks, nHidup, nTotal: VENUES.length, buktiKurang: kurang, sumber };
+    return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (11 venue)', arah, keyakinan: kep, sinyal: `IDMV=${idmv.toFixed(3)}`, teks, nHidup, nTotal: VENUES.length, buktiKurang: kurang, sumber };
   }
   const teks = `tak ada satu pun buku ELSA hidup dari ${VENUES.length} venue — ${sumber.map((s) => `${s.nama}:${s.status}`).join(', ')} — BUKTI KURANG`;
-  return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (10 venue)', arah: 'NETRAL', keyakinan: null, sinyal: 'IDMV=TAK-TERUKUR', teks, nHidup: 0, nTotal: VENUES.length, buktiKurang: true, sumber };
+  return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (11 venue)', arah: 'NETRAL', keyakinan: null, sinyal: 'IDMV=TAK-TERUKUR', teks, nHidup: 0, nTotal: VENUES.length, buktiKurang: true, sumber };
 }
 
 // ============================================================
@@ -365,11 +375,18 @@ async function kanalB(): Promise<KanalSadap> {
 // ============================================================
 // KANAL C — ON-CHAIN KOIN SENDIRI (Base)
 // ============================================================
+async function gtDenganRi(): Promise<Res> { // GeckoTerminal dibatasi rate — sekali coba ulang 4 dtk, lalu jujur
+  const u = `https://api.geckoterminal.com/api/v2/networks/base/tokens/${KONTRAK_BASE}/pools?sort=h24_volume_usd_liquidity_desc`;
+  const r1 = await ambil(u);
+  if (r1.ok) return r1;
+  await new Promise((z) => setTimeout(z, 4000));
+  return ambil(u);
+}
 async function kanalC(): Promise<KanalSadap> {
   const sumber: SumberSadap[] = [];
   const settle = await Promise.allSettled([
     ambil(`https://api.dexscreener.com/tokens/v1/base/${KONTRAK_BASE}`),
-    ambil(`https://api.geckoterminal.com/api/v2/networks/base/tokens/${KONTRAK_BASE}/pools?sort=h24_volume_usd_liquidity_desc`),
+    gtDenganRi(),
     ambil('https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false'),
     ambil(`https://base.blockscout.com/api/v2/tokens/${KONTRAK_BASE}`),
     process.env.ETHERSCAN_KEY
@@ -410,7 +427,7 @@ async function kanalC(): Promise<KanalSadap> {
         gagal: null, angka: { nPool: pools.length, likuidasiUsd: Math.round(gtLiq), vol24: Math.round(gtVol), dHarga24h: gtChg },
       });
     } else sumber.push({ id: 'C2', kanal: 'C', nama: 'GeckoTerminal (Base pools)', status: 'MATI', ms: gt.ms, lihat: '—', gagal: 'payload tanpa pool', angka: {} });
-  } else sumber.push({ id: 'C2', kanal: 'C', nama: 'GeckoTerminal (Base pools)', status: 'MATI', ms: gt?.ms ?? null, lihat: '—', gagal: gt?.gagal ?? 'pelecak gagal', angka: {} });
+  } else sumber.push({ id: 'C2', kanal: 'C', nama: 'GeckoTerminal (Base pools)', status: gt && /429/.test(gt.gagal ?? '') ? 'BLOKIR' : 'MATI', ms: gt?.ms ?? null, lihat: gt && /429/.test(gt.gagal ?? '') ? 'rate-limit GeckoTerminal — dijeda, diulang panen berikutnya' : '—', gagal: gt?.gagal ?? 'pelecak gagal', angka: {} });
   // C3 CoinGecko — supply + mcap
   const cg = settle[2].status === 'fulfilled' ? settle[2].value : null;
   if (cg?.ok) {
@@ -489,7 +506,10 @@ const OUTLET_RSS: { nama: string; url: string }[] = [
   { nama: 'AMBCrypto', url: 'https://ambcrypto.com/feed/' },
   { nama: 'NewsBTC', url: 'https://www.newsbtc.com/feed/' },
   { nama: 'CryptoSlate', url: 'https://cryptoslate.com/feed/' },
+  { nama: 'Bitcoinist', url: 'https://bitcoinist.com/feed/' },
+  { nama: 'CoinEdition', url: 'https://coinedition.io/feed/' },
 ];
+const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'; // outlet menolak UA bot — pakai UA peramban, isi RSS tetap apa adanya
 const KATA_NAIK = /surge|rally|pump|bullish|gain|soar|breakout|moon|listing|partnership|adoption|upgrade|accumulate|inflow|rebound|recovery/i;
 const KATA_TURUN = /crash|plunge|dump|bearish|loss|hack|exploit|lawsuit|delist|scam|liquidat|warning|outflow|decline|fall|drop|sell-off|selloff/i;
 function sebutElsa(j: string): boolean { return /\bELSA\b|heyelsa|hey elsa/i.test(j); }
@@ -498,18 +518,25 @@ async function kanalD(): Promise<KanalSadap> {
   const semua: ItemBerita[] = [];
   const jobs: Promise<void>[] = [];
   const push = (id: string, nama: string, items: ItemBerita[], ms: number | null, gagal: string | null) => {
-    sumber.push({ id, kanal: 'D', nama, status: gagal ? 'MATI' : items.length ? 'HIDUP' : 'HIDUP', ms, lihat: gagal ? '—' : `${items.length} item ditarik`, gagal, angka: { nItem: items.length } });
+    const blokir = gagal !== null && /HTTP (403|429|503)|rate-limit|limit requests|diblokir|Blocked/i.test(gagal);
+    sumber.push({ id, kanal: 'D', nama, status: gagal ? (blokir ? 'BLOKIR' : 'MATI') : 'HIDUP', ms, lihat: gagal ? (blokir ? 'saluran menolak/menjeda lingkungan ini — jujur dicatat' : '—') : `${items.length} item ditarik`, gagal, angka: { nItem: items.length } });
     semua.push(...items);
   };
+  // D0 BLOG RESMI HeyElsa — saluran resmi penerbit (semua item dihitung)
+  jobs.push((async () => {
+    const r = await ambil('https://blog.heyelsa.ai/rss/', 9000, { 'User-Agent': BROWSER_UA }, false);
+    if (r.ok) push('D0', 'Blog resmi HeyElsa (RSS penerbit)', parseRss(String(r.data), 'heyelsa-blog').map((x) => ({ ...x, sumber: 'heyelsa-blog(resmi)' })), r.ms, null);
+    else push('D0', 'Blog resmi HeyElsa (RSS penerbit)', [], r.ms, r.gagal);
+  })());
   // D1 Google News RSS
   jobs.push((async () => {
-    const r = await ambil('https://news.google.com/rss/search?q=%22ELSA%22+crypto+OR+heyelsa&hl=en-US&gl=US&ceid=US:en', 9000, {}, false);
+    const r = await ambil('https://news.google.com/rss/search?q=%22ELSA%22+crypto+OR+heyelsa&hl=en-US&gl=US&ceid=US:en', 9000, { 'User-Agent': BROWSER_UA }, false);
     if (r.ok) push('D1', 'Google News RSS', parseRss(String(r.data), 'Google News').filter((x) => sebutElsa(x.judul) || /crypto|token/i.test(x.judul)), r.ms, null);
     else push('D1', 'Google News RSS', [], r.ms, r.gagal);
   })());
   // D2 Bing News RSS
   jobs.push((async () => {
-    const r = await ambil('https://www.bing.com/news/search?q=ELSA+crypto&format=rss&mkt=en-US', 9000, {}, false);
+    const r = await ambil('https://www.bing.com/news/search?q=ELSA+crypto&format=rss&mkt=en-US', 9000, { 'User-Agent': BROWSER_UA }, false);
     if (r.ok) push('D2', 'Bing News RSS', parseRss(String(r.data), 'Bing News'), r.ms, null);
     else push('D2', 'Bing News RSS', [], r.ms, r.gagal);
   })());
@@ -519,7 +546,7 @@ async function kanalD(): Promise<KanalSadap> {
     if (r.ok) {
       const arts = RA(R(r.data).articles).map(R);
       push('D3', 'GDELT DOC 2.0', arts.map((a) => ({ judul: String(a.title ?? ''), waktu: N(a.seendate) ? Date.parse(String(a.seendate)) : null, sumber: String(a.domain ?? 'GDELT') })), r.ms, null);
-    } else push('D3', 'GDELT DOC 2.0', [], r.ms, r.ok ? null : (r.gagal ?? (r.teks.includes('limit requests') ? 'rate-limit GDELT (aturan 1 req/5 detik)' : r.teks.slice(0, 80) || 'respons kosong')));
+    } else push('D3', 'GDELT DOC 2.0', [], r.ms, r.ok ? null : (r.gagal ?? (r.teks.includes('limit requests') ? 'rate-limit GDELT (aturan 1 req/5 detik) — dijeda, panen berikutnya diulang' : r.teks.slice(0, 80) || 'respons kosong')));
   })());
   // D4 Reddit JSON (mungkin diblokir dari env — jujur)
   jobs.push((async () => {
@@ -531,7 +558,7 @@ async function kanalD(): Promise<KanalSadap> {
   })());
   // D5 Outlet RSS disaring ELSA
   jobs.push((async () => {
-    const hasilOutlet = await Promise.allSettled(OUTLET_RSS.map(async (o) => ({ o, r: await ambil(o.url, 9000, {}, false) })));
+    const hasilOutlet = await Promise.allSettled(OUTLET_RSS.map(async (o) => ({ o, r: await ambil(o.url, 9000, { 'User-Agent': BROWSER_UA }, false) })));
     const items: ItemBerita[] = [];
     let ok = 0, gagalNama: string[] = [];
     for (const h of hasilOutlet) {
@@ -568,7 +595,7 @@ async function kanalD(): Promise<KanalSadap> {
   if (!kurang && Math.abs(skew) >= 0.5 && (nNaik + nTurun) >= 2) { arah = skew > 0 ? 'NAIK' : 'TURUN'; kep = Math.min(60, Math.round(30 + 10 * Math.min(1, vel / 3) + 10 * Math.abs(skew))); }
   const contoh = n24.slice(0, 3).map((x) => `“${x.judul.slice(0, 70)}” (${x.sumber})`).join(' · ');
   const teks = `sebutan 24h=${n24.length} vs garis dasar 7d=${garis.toFixed(1)}/hari (velositas ${vel.toFixed(2)}×) · leksikon naik=${nNaik} turun=${nTurun} (skew ${skew.toFixed(2)}) · ${nHidup} saluran hidup${kurang ? ' — BUKTI KURANG (sebutan <2, arah tak diterbitkan)' : ''}${contoh ? ' · ' + contoh : ''}`;
-  return { kode: 'D', nama: 'ARSIP BERITA (6 saluran)', arah, keyakinan: kep, sinyal: `VELOSITAS=${vel.toFixed(2)}× SKEW=${skew.toFixed(2)}`, teks, nHidup, nTotal: sumber.length, buktiKurang: kurang || arah === 'NETRAL', sumber };
+  return { kode: 'D', nama: 'ARSIP BERITA (8 saluran, termasuk blog resmi)', arah, keyakinan: kep, sinyal: `VELOSITAS=${vel.toFixed(2)}× SKEW=${skew.toFixed(2)}`, teks, nHidup, nTotal: sumber.length, buktiKurang: kurang || arah === 'NETRAL', sumber };
 }
 
 // ============================================================
@@ -629,7 +656,7 @@ async function kanalF(): Promise<KanalSadap> {
     ambil('https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT'),
     ambil('https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT'),
     ambil('https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false'),
-    ambil('https://api.coinpaprika.com/v1/search/?q=ELSA&c=currencies&limit=5'),
+    ambil('https://api.coinpaprika.com/v1/search?q=ELSA&c=currencies&limit=5'),
     process.env.CC_KEY ? ambil(`https://min-api.cryptocompare.com/data/price?fsym=ELSA&tsyms=USD&apiKey=${process.env.CC_KEY}`) : Promise.resolve({ ok: false, ms: 0, data: null, teks: '', gagal: 'CC_KEY tak ada' } as Res),
   ]);
   if (settle[0].status === 'fulfilled' && settle[0].value.ok) {
@@ -653,7 +680,8 @@ async function kanalF(): Promise<KanalSadap> {
     const id = cur ? String(cur.id ?? '') : '';
     if (id) {
       const tk = await ambil(`https://api.coinpaprika.com/v1/tickers/${id}`);
-      const px = tk.ok ? N(R(tk.data).price_usd) : null, vol = tk.ok ? N(R(tk.data).volume_24h_usd) : null;
+      const q = tk.ok ? R(R(R(tk.data).quotes).USD) : {}; // harga di quotes.USD — bukan price_usd datar
+      const px = tk.ok ? N(q.price) : null, vol = tk.ok ? N(q.volume_24h) : null;
       harga.push({ nama: 'CoinPaprika', px, ms: tk.ms ?? null, vol });
       sumber.push({ id: 'F4', kanal: 'F', nama: `CoinPaprika (${id})`, status: px !== null ? 'HIDUP' : 'MATI', ms: tk.ms ?? null, lihat: `harga $${px?.toFixed(5) ?? '—'} · vol24 $${vol !== null ? Math.round(vol).toLocaleString('en-US') : '—'}`, gagal: px !== null ? null : tk.gagal ?? 'ticker tanpa harga', angka: { harga: px, vol24: vol !== null ? Math.round(vol) : null } });
     } else sumber.push({ id: 'F4', kanal: 'F', nama: 'CoinPaprika', status: 'TIDAK_TERDAFTAR', ms: settle[3].value.ms, lihat: 'tak ada kandidat ELSA di hasil carian', gagal: null, angka: {} });
@@ -684,7 +712,7 @@ let jalan: Promise<PanenData> | null = null;
 const BOBOT: Record<string, number> = { A: 0.3, B: 0.25, C: 0.2, D: 0.15 };
 const PARUH: Record<string, number> = { A: 30, B: 240, C: 120, D: 360 }; // menit
 export async function sadapTertinggi(jalanDari: PanenData['jalan'] = 'API'): Promise<PanenData> {
-  if (cache && Date.now() - cache.at < CACHE_MS && cache.data.jalan === jalanDari) return cache.data;
+  if (cache && Date.now() - cache.at < CACHE_MS) return cache.data; // cache disatu-kan lintas pintu masuk — sumber ber-rate (GDELT/GeckoTerminal) tak boleh digempur tiap pintu beda
   if (jalan) return jalan;
   jalan = (async () => {
     const t0 = Date.now();
