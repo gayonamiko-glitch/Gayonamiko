@@ -658,8 +658,12 @@ function belanjaEmas(
     };
   }
   // rencana terjadwal (sadap kalender FAKTA — tekanan/kejadian di dalam jendela)
+  // KALENDER TOKENOMIK RESMI (perintah pemilik 2026-12-13) memimpin: tanggal
+  // keras ber-sumber resmi menang atas entri spekulatif events.json — L7 tetap
+  // dipenuhi (keduanya tetap ditulis di lmcf.waktu, urutan ini hanya prioritas tampil)
   const rencana: BelanjaEmas['rencana'] = (lmcf?.waktu ?? [])
     .filter((w) => /UNLOCK|VESTING|LISTING|DELISTING/i.test(w.kejadian) && (w.sumber ?? '').includes('kalender'))
+    .sort((a, b) => ((b.sumber ?? '').includes('tokenomik') ? 1 : 0) - ((a.sumber ?? '').includes('tokenomik') ? 1 : 0))
     .slice(0, 3)
     .map((w) => ({ kejadian: w.kejadian, tgl: w.tglTengah ?? w.tglAwal ?? null, teks: w.bukti }));
   // plan B — ketakutan salah taksir dijawab

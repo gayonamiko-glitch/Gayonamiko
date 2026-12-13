@@ -474,7 +474,7 @@ function waktuKeTarget(candle: Candle[], pivots: Pivot[], arah: 'NAIK' | 'TURUN'
 
 function prediksiWaktu(
   candle: Candle[], pivots: Pivot[], legs: LegSiklus[], peta: { lantai: Tangga[]; hilal: Tangga[]; destruksi: Tangga[] },
-  harga: number, events: EventStruktur[], calender: { tanggal: string; tipe: string; judul: string; dampak: string; hariMenuju: number }[],
+  harga: number, events: EventStruktur[], calender: { tanggal: string; tipe: string; judul: string; dampak: string; hariMenuju: number; tokenomik?: boolean }[],
 ): PrediksiWaktu[] {
   const out: PrediksiWaktu[] = [];
   const tglDari = (h: Angka) => (h == null ? null : ISO(Date.now() + Math.max(1, Math.round(h)) * HARI_MS));
@@ -559,7 +559,7 @@ function prediksiWaktu(
       hariTengah: ev.hariMenuju, hariAwal: ev.hariMenuju, hariAkhir: ev.hariMenuju,
       prob: ev.tipe === 'UNLOCK' || ev.tipe === 'VESTING' ? 100 : null, n: 1,
       bukti: `${ev.dampak} — tanggal FAKTA ber-sumber, bukan estimasi`,
-      sumber: 'kalender event ber-sumber URL',
+      sumber: ev.tokenomik ? 'kalender tokenomik resmi ber-URL' : 'kalender event ber-sumber URL',
     });
   }
   return out;
@@ -1554,9 +1554,11 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
     })),
     // tokenomik resmi: tanggal vesting/unlock/listing keras — mengalir ke prediksiWaktu
     // (faktor KALENDER SUPPLY) + petaChart + GRAVITAS rencana (sumber 'kalender…')
+    // ditandai tokenomik:true — angka RESMI memimpin atas entri spekulatif (L7 tetap: keduanya ditulis)
     ...peristiwaUntukPeta().map((e) => ({
       tanggal: e.tanggal, tipe: e.tipe, judul: e.judul, dampak: e.dampak,
       hariMenuju: Math.round((new Date(e.tanggal + 'T00:00:00Z').getTime() - nowMs) / HARI_MS),
+      tokenomik: true,
     })),
   ];
 

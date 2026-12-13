@@ -45,6 +45,81 @@ KAS = "db/elsa/kasus/kasus.json"
 OUT = os.path.join(DB, "praduga-parabolik.json")
 LED = os.path.join(DB, "praduga-parabolik.jsonl")
 BEDAH = "db/elsa/kasus/bedah-praduga.md"
+TOK = "db/elsa/tokenomik/kalender.json"
+BULAN_MS = 30.4375 * 24 * 3600 * 1000  # bulan rata — sama dengan catatanDerivasi kalender
+
+def _ms(tgl):
+    import datetime
+    return datetime.datetime.strptime(tgl, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc).timestamp() * 1000
+
+def kalender_tokenomik(now=None):
+    """KALENDER TOKENOMIK RESMI (perintah pemilik 2026-12-13) — tanggal keras
+    dari kalender.json ber-sumber-URL; tekanan supply = Σ komponen linear
+    AKTIF dari derivasi ber-rumus. Nol angka karangan: file tak ada → None
+    (bukti kurang, G1)."""
+    try:
+        k = json.load(open(TOK))
+    except Exception:
+        return None
+    now_ms = now if now is not None else time.time() * 1000
+    aktif, langkah, per_bulan = [], [], 0.0
+    for d in k.get("derivasi", []):
+        mulai, selesai = _ms(d["mulai"]), _ms(d["selesai"])
+        if mulai == selesai:
+            continue  # sekali-cair (TGE) — bukan aliran bulanan
+        if d.get("nilai", 0) > 0 and mulai <= now_ms <= selesai:
+            aktif.append({"nama": d["nama"], "perBulan": d["nilai"], "rumus": d["rumus"], "selesai": d["selesai"]})
+            per_bulan += d["nilai"]
+        elif d.get("nilai", 0) > 0 and mulai > now_ms:
+            langkah.append({"tgl": d["mulai"], "nama": d["nama"], "perBulan": d["nilai"]})
+    langkah.sort(key=lambda x: x["tgl"])
+    datang = []
+    for e in k.get("peristiwa", []):
+        hari = int(round((_ms(e["tgl"]) - now_ms) / 86400000))
+        if 0 <= hari <= 120 and e["tipe"] not in ("LAIN", "TGE"):
+            datang.append({"tgl": e["tgl"], "hari": hari, "tipe": e["tipe"],
+                           "kejadian": e["kejadian"], "jumlah": e.get("jumlah"),
+                           "tingkat": e["tingkat"], "sumberUrl": e["sumberUrl"]})
+    datang.sort(key=lambda x: x["tgl"])
+    total = k["pasokan"]["total"]
+    alo = {}
+    for a in k.get("alokasi", []):
+        alo[a["nama"].split(" ")[0]] = a["token"]
+    tge_cair = alo.get("Likuidasi", 0) + 0.2 * alo.get("Komunitas", 0) + 0.2 * alo.get("Foundation", 0)
+    linear = 0.0
+    for d in k.get("derivasi", []):
+        mulai, selesai = _ms(d["mulai"]), _ms(d["selesai"])
+        if mulai == selesai:
+            continue
+        bulan = min(max(0.0, (now_ms - mulai) / BULAN_MS), max(0.0, (selesai - mulai) / BULAN_MS))
+        linear += d.get("nilai", 0) * bulan
+    model = round(tge_cair + linear)
+    cg = k["pasokan"].get("beredarCoinGecko") or 0
+    ds = k["pasokan"].get("beredarDropstab") or 0
+    langkah0 = langkah[0] if langkah else None
+    return {
+        "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "ringkas": "tekanan supply %.2fM ELSA/bulan (%.2f%% total) · model beredar %.2fM ELSA%s%s" % (
+            per_bulan / 1e6, per_bulan / total * 100 if total else 0.0, model / 1e6,
+            " · LANGKAH %s dalam %d hari: %.2fM/bulan" % (
+                langkah0["tgl"],
+                int(round((_ms(langkah0["tgl"]) - now_ms) / 86400000)),
+                (per_bulan + langkah0["perBulan"]) / 1e6) if langkah0 else "",
+            " · vs CoinGecko %+.2f%% / Dropstab %+.2f%%" % (
+                (model - cg) / cg * 100, (model - ds) / ds * 100) if cg and ds else ""),
+        "perBulanToken": round(per_bulan),
+        "perBulanPctTotal": round(per_bulan / total * 100, 2) if total else None,
+        "komponenAktif": aktif,
+        "langkahBerikut": langkah0,
+        "modelBeredar": model,
+        "adilanSilang": {
+            "vsCoinGeckoPct": round((model - cg) / cg * 100, 2) if cg else None,
+            "vsDropstabPct": round((model - ds) / ds * 100, 2) if ds else None,
+            "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)",
+        },
+        "peristiwaDatang": datang[:6],
+        "hukum": "tanggal keras ber-sumber URL + tingkat RESMI/TERVERIFIKASI/PERKIRAAN — bukan estimasi (kalender.json)",
+    }
 
 def baca_ts():
     rows = []
@@ -247,6 +322,10 @@ def tulis_bedah(peta, fase, skor, jawab, cocok, kejar, sekali=True):
             if e1/e0 <= 0.6: siklus.append(f"{jk[i].get('at','')[:16]}: {e0:.0f}→{e1:.0f} (-{(1-e1/e0)*100:.0f}%)")
         except Exception: continue
     siklus_txt = "\n".join("- "+s for s in siklus[-8:]) if siklus else "- (tidak ada)"
+    tok = kalender_tokenomik()
+    tok_txt = "- kalender.json tak terbaca — BUKTI KURANG (G1)" if not tok else "\n".join(
+        [f"- Tekanan supply: {tok['ringkas']}"] +
+        [f"- {e['tgl']} (dalam {e['hari']} hari) [{e['tipe']}·{e['tingkat']}]: {e['kejadian']}" + (f" — {e['jumlah']}" if e.get('jumlah') else "") + f" (sumber: {e['sumberUrl']})" for e in tok.get("peristiwaDatang", [])])
     txt = f"""# BEDAH PRADUGA — ORGAN TANPA PLAFON (hukum 25)
 
 Diperbarui: {now} · Sumber: pantau-permenit.jsonl ({peta['n'] if peta else 0} detik), kejar-cuan.json, kasus.json.
@@ -265,7 +344,10 @@ Diperbarui: {now} · Sumber: pantau-permenit.jsonl ({peta['n'] if peta else 0} d
 - Jawaban: {jawab}
 - Kecocokan kasus: {json.dumps(cocok, ensure_ascii=False) if cocok else "-"}
 
-## 4. HUKUM ORGAN
+## 4. KALENDER TOKENOMIK RESMI (tanggal keras, bukan tebakan)
+{tok_txt}
+
+## 5. HUKUM ORGAN
 1. Tinggi DILARANG menjadi alasan berhenti — tidak ada "terlalu jauh".
 2. Satu-satunya alasan mundur = rantai bukti mati (disebut satu-satu).
 3. Puncak historis adalah JEJAK, bukan TARGET — ruang tidak diberi plafon.
@@ -307,7 +389,8 @@ def main():
           "umurPuncakMenit": peta["w24"]["umurPuncakMenit"],
           "drawdownPct": peta["w24"]["drawdownPct"],
           "kecocokanKasus": cocok, "bukti": [x["bukti"] for x in rantai],
-          "adiliTerakhir": adili}
+          "adiliTerakhir": adili,
+          "kalenderTokenomik": kalender_tokenomik()}
     json.dump(st, open(OUT, "w"), indent=1, ensure_ascii=False)
     # bedah md: segar tiap 6 jam
     try:
