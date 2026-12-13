@@ -1,40 +1,40 @@
- GET /api/elsa/radar-roso 200 in 477ms (compile: 21ms, render: 456ms)
- GET /api/elsa 200 in 16ms (compile: 1301µs, render: 15ms)
- GET /api/elsa 200 in 28ms (compile: 1419µs, render: 26ms)
- GET /api/btr 404 in 209ms (compile: 136ms, render: 73ms)
- GET /api/elsa/ujian-mandiri 200 in 46ms (compile: 1412µs, render: 45ms)
- GET /api/elsa 200 in 14ms (compile: 1293µs, render: 13ms)
- GET /api/elsa 200 in 54ms (compile: 1257µs, render: 53ms)
- GET /api/elsa/wallstreet 200 in 846ms (compile: 21ms, render: 826ms)
- GET /api/elsa/wallstreet 200 in 1347ms (compile: 42ms, render: 1304ms)
- GET /api/elsa/radar-roso 200 in 914ms (compile: 15ms, render: 898ms)
- POST /api/elsa/persilangan 200 in 27ms (compile: 1600µs, render: 25ms)
- GET /api/elsa 200 in 16ms (compile: 1326µs, render: 14ms)
- GET /api/elsa 200 in 24ms (compile: 1640µs, render: 22ms)
- GET /api/elsa/ujian-mandiri 200 in 31ms (compile: 1439µs, render: 29ms)
- GET /api/elsa/bissbol 200 in 2.4s (compile: 2ms, render: 2.4s)
- GET /api/elsa/bissbol 200 in 1935ms (compile: 4ms, render: 1931ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1360µs, render: 2ms)
- GET /api/elsa/radar-roso 200 in 3ms (compile: 1159µs, render: 2ms)
- GET /api/elsa 200 in 67ms (compile: 1295µs, render: 66ms)
- GET /api/elsa/wallstreet 200 in 242ms (compile: 1355µs, render: 240ms)
- POST /api/elsa/pertumbuhan 200 in 261ms (compile: 55ms, render: 206ms)
- GET /api/elsa/wallstreet 200 in 453ms (compile: 1170µs, render: 452ms)
- GET /api/elsa 200 in 61ms (compile: 10ms, render: 51ms)
- GET /api/elsa/nadi 200 in 117ms (compile: 1426µs, render: 115ms)
- GET /api/elsa/nadi 200 in 123ms (compile: 5ms, render: 118ms)
- GET /api/elsa/ujian-mandiri 200 in 126ms (compile: 15ms, render: 111ms)
- POST /api/elsa 200 in 559ms (compile: 2ms, render: 557ms)
- GET /api/btr 404 in 240ms (compile: 193ms, render: 46ms)
- GET /api/elsa 200 in 582ms (compile: 51ms, render: 531ms)
- GET /api/elsa 200 in 2.5s (compile: 8ms, render: 2.5s)
- GET /api/elsa 200 in 2.2s (compile: 5ms, render: 2.2s)
- GET /api/elsa 200 in 2.8s (compile: 2ms, render: 2.8s)
-[guru-latar] mata pasar: 21 berita dipanen — FOKUS ELSA: 17 berita ELSA langsung · 4 konteks (hanya sejauh memengaruhi ELSA)
-[guru-latar] pemahaman mandiri diperbarui: 1) PASAR ELSA  
-Harga $0.1139 (+1.49% 24j), EMA21 di atas EMA50 (slope +12.55%/8h), mom20 …
- POST /api/elsa 200 in 382ms (compile: 1703µs, render: 381ms)
- GET /api/elsa 200 in 1850ms (compile: 2ms, render: 1848ms)
- GET /api/btr 404 in 55ms (compile: 25ms, render: 31ms)
- GET /api/elsa 200 in 72ms (compile: 40ms, render: 32ms)
- GET /api/elsa 200 in 42ms (compile: 3ms, render: 39ms)
+  334 |         const o = rec(r);
+  335 |         return {
+[guru] web_search gagal: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:332:22)
+    at async panenBerita (src/lib/elsa/guru.ts:370:19)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:551:33)
+  330 |     try {
+  331 |       const zai = await ZAI.create();
+> 332 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  333 |       return hasil.map((r) => {
+  334 |         const o = rec(r);
+  335 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:332:22)
+    at async panenBerita (src/lib/elsa/guru.ts:370:19)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:551:33)
+  330 |     try {
+  331 |       const zai = await ZAI.create();
+> 332 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  333 |       return hasil.map((r) => {
+  334 |         const o = rec(r);
+  335 |         return {
+[guru] web_search gagal: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 2.5s (compile: 3ms, render: 2.5s)
+ GET /api/elsa 200 in 2.7s (compile: 1855µs, render: 2.7s)
+ GET /api/elsa 200 in 2.3s (compile: 1770µs, render: 2.3s)
+ GET /api/elsa 200 in 1834ms (compile: 3ms, render: 1831ms)
+ GET /api/elsa 200 in 2.3s (compile: 1658µs, render: 2.3s)
+[guru-latar] mata pasar: TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini
+[guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI ELSA  
+1) PASAR ELSA — Harga $0.1121 (24j -1.13%), rezim EMA21 di atas E…
+ GET /api/btr 404 in 107ms (compile: 4ms, render: 103ms)
+ GET /api/elsa 200 in 47ms (compile: 1650µs, render: 46ms)
+ GET /api/btr/ujian-mandiri 404 in 291ms (compile: 271ms, render: 20ms)
+ POST /api/btr/briefing 404 in 23ms (compile: 2ms, render: 20ms)
+ GET /api/btr 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 99ms (compile: 54ms, render: 46ms)
