@@ -1,14 +1,14 @@
 {
- "at": "2026-12-13T19:47:00Z",
+ "at": "2026-12-13T19:48:01Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 49.8,
+ "masihNaikSkor": 54.5,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11199,
+ "harga": 0.11175,
  "puncak24j": 0.11424,
- "umurPuncakMenit": 1249.3,
- "drawdownPct": 1.97,
+ "umurPuncakMenit": 1250.3,
+ "drawdownPct": 2.18,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.05%, 7/15 menit positif",
-  "puncak 24j 1249 mnt lalu, harga 2.0% di bawahnya",
-  "tarik-balik 2.0% dari puncak",
-  "imbang beli +15%",
-  "perubahan 24j -0.67%",
+  "momen5m +0.50%, 8/15 menit positif",
+  "puncak 24j 1250 mnt lalu, harga 2.2% di bawahnya",
+  "tarik-balik 2.2% dari puncak",
+  "imbang beli -57%",
+  "perubahan 24j -0.89%",
   "funding 0.005% — dingin",
-  "ritme menit naik 7/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-13T19:47:00Z",
+  "at": "2026-12-13T19:48:01Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-13T18:46:49Z",
+  "prediksiAt": "2026-12-13T18:47:50Z",
   "prediksi": "NAIK",
-  "harga0": 0.11248,
-  "harga60m": 0.11199,
-  "chgPct": -0.44,
+  "harga0": 0.11221,
+  "harga60m": 0.11175,
+  "chgPct": -0.41,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-13T19:47:00Z",
+  "at": "2026-12-13T19:48:01Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 309.78M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.01% / Dropstab +21.18%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 309781496,
+  "modelBeredar": 309781918,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.01,
    "vsDropstabPct": 21.18,
