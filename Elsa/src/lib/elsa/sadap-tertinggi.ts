@@ -186,9 +186,11 @@ async function kanalA(): Promise<KanalSadap> {
   const sumber: SumberSadap[] = [];
   const hasil: { venue: VenueSpec; d: Depth; ms: number; status: StatusSadap }[] = [];
   const settle = await Promise.allSettled(VENUES.map(async (v) => ({ v, res: await v.f() })));
-  for (const s of settle) {
-    if (s.status === 'rejected') { sumber.push({ id: s.value.v.id, kanal: 'A', nama: s.value.v.nama, status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak adapter gagal', angka: {} }); continue; }
-    const { v, res } = s.value;
+  for (let i = 0; i < settle.length; i++) {
+    const v = VENUES[i];
+    const s = settle[i];
+    if (s.status === 'rejected') { sumber.push({ id: v.id, kanal: 'A', nama: v.nama, status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak adapter gagal', angka: {} }); continue; }
+    const { res } = s.value;
     if (!res.ok) {
       sumber.push({ id: v.id, kanal: 'A', nama: v.nama, status: 'MATI', ms: res.ms, lihat: '—', gagal: `${res.gagal}${res.teks && !res.teks.startsWith('<') ? ` · ${res.teks.slice(0, 60)}` : ''}`, angka: {} });
       continue;
@@ -278,10 +280,17 @@ async function kanalB(): Promise<KanalSadap> {
     const hari7 = fp.prints.filter((p) => p.ts >= Date.now() - 7 * 86400e3);
     const mean = hari7.reduce((s, p) => s + p.rate, 0) / Math.max(hari7.length, 1);
     const std = Math.sqrt(hari7.reduce((s, p) => s + (p.rate - mean) ** 2, 0) / Math.max(hari7.length - 1, 1));
+    // interval funding TERUKUR dari jarak print (median) — bukan asumsi 8h
+    const diffs: number[] = [];
+    for (let i = 1; i < fp.prints.length; i++) diffs.push(fp.prints[i].ts - fp.prints[i - 1].ts);
+    diffs.sort((a, b) => a - b);
+    const intervalJam = diffs.length ? Math.round(diffs[Math.floor(diffs.length / 2)] / 3600e3) : 8;
+    const perHari = 24 / Math.max(intervalJam, 1);
+    const spanHari = Math.round((fp.prints[fp.prints.length - 1].ts - fp.prints[0].ts) / 86400e3);
     sumber.push({
       id: 'B1', kanal: 'B', nama: 'Bybit funding history (paginasi)', status: 'HIDUP', ms: null,
-      lihat: `${fp.prints.length} print (≈${Math.round((fp.prints[fp.prints.length - 1].ts - fp.prints[0].ts) / 86400e3)} hari) · mean 7d ${(mean * 100).toFixed(4)}%/8h · kini ${(kini * 100).toFixed(4)}%`,
-      gagal: null, angka: { nPrint: fp.prints.length, mean7d: mean, std7d: std, kini, tahunan7d: Math.round(mean * 3 * 365 * 10000) / 100 },
+      lihat: `${fp.prints.length} print (${spanHari} hari · interval terukur ${intervalJam} jam) · mean 7d ${(mean * 100).toFixed(4)}% · kini ${(kini * 100).toFixed(4)}%`,
+      gagal: null, angka: { nPrint: fp.prints.length, mean7d: mean, std7d: std, kini, intervalJam, tahunan7d: Math.round(mean * perHari * 365 * 10000) / 100, spanHari },
     });
   } else sumber.push({ id: 'B1', kanal: 'B', nama: 'Bybit funding history (paginasi)', status: 'MATI', ms: null, lihat: '—', gagal: fp.gagal, angka: {} });
   // B2 OI Bybit panjang
@@ -306,7 +315,7 @@ async function kanalB(): Promise<KanalSadap> {
       const mean = rates.reduce((s, x) => s + x, 0) / rates.length;
       sumber.push({
         id: 'B3', kanal: 'B', nama: 'Bitget funding history', status: 'HIDUP', ms: r.ms,
-        lihat: `${rates.length} print · mean ${(mean * 100).toFixed(4)}%/8h · kini ${(rates[rates.length - 1] * 100).toFixed(4)}%`,
+        lihat: `${rates.length} print Bitget · mean ${(mean * 100).toFixed(4)}% per interval · kini ${(rates[rates.length - 1] * 100).toFixed(4)}%`,
         gagal: null, angka: { nPrint: rates.length, mean: mean, kini: rates[rates.length - 1] },
       });
     } else sumber.push({ id: 'B3', kanal: 'B', nama: 'Bitget funding history', status: r.ok ? 'TIDAK_TERDAFTAR' : 'MATI', ms: r.ms, lihat: r.ok ? 'payload tanpa print' : '—', gagal: r.ok ? null : `${r.gagal} · ${String(R(r.data).msg ?? '').slice(0, 60)}`, angka: {} });
@@ -347,8 +356,8 @@ async function kanalB(): Promise<KanalSadap> {
     if (arah !== 'NETRAL') {
       const kekuatan = Math.min(1, Math.abs(z) / 2) * 0.4 + Math.min(1, Math.abs(dOi24) / 10) * 0.3 + Math.min(1, Math.abs(dOi72) / 15) * 0.3;
       kep = kurang ? null : Math.min(85, Math.round(40 + 30 * kekuatan));
-      teks = `${sinyal} — mean funding 7d ${(fMean * 100).toFixed(4)}%/8h (≈${b1.angka.tahunan7d}% setahun), OI ${Math.round(b2.angka.oiKini)} ELSA Δ24=${dOi24}% Δ72=${dOi72}%, harga Δ24=${dH.toFixed(2)}%${kurang ? ' — BUKTI KURANG' : ''}`;
-    } else teks = `CSI NETRAL — funding ${(fKini * 100).toFixed(4)}%/8h (z=${z.toFixed(1)}), OIΔ24=${dOi24}%, hargaΔ24=${dH.toFixed(2)}% — tak ada sisi padat ekstrem terukur`;
+      teks = `${sinyal} — mean funding 7d ${(fMean * 100).toFixed(4)}% per interval terukur ${b1.angka.intervalJam ?? '—'} jam (≈${b1.angka.tahunan7d}% setahun), OI ${Math.round(b2.angka.oiKini)} ELSA Δ24=${dOi24}% Δ72=${dOi72}%, harga Δ24=${dH.toFixed(2)}%${kurang ? ' — BUKTI KURANG' : ''}`;
+    } else teks = `CSI NETRAL — funding ${(fKini * 100).toFixed(4)}% per interval (z=${z.toFixed(1)}), OIΔ24=${dOi24}%, hargaΔ24=${dH.toFixed(2)}% — tak ada sisi padat ekstrem terukur`;
   }
   return { kode: 'B', nama: 'DERIVATIF FUNDING+OI SEJARAH PANJANG', arah, keyakinan: kep, sinyal, teks, nHidup, nTotal: sumber.length, buktiKurang: kurang, sumber };
 }
@@ -369,7 +378,6 @@ async function kanalC(): Promise<KanalSadap> {
   ]);
   // C1 DEXScreener — txns beli/jual + likuidasi
   const ds = settle[0].status === 'fulfilled' ? settle[0].value : null;
-  let likuidasiKini: number | null = null, dLikuidasi: number | null = null, hargaDex: number | null = null;
   if (ds?.ok) {
     const pairs = RA(ds.data).map(R);
     if (pairs.length) {
@@ -377,8 +385,7 @@ async function kanalC(): Promise<KanalSadap> {
       const tx = R(top.p.txns);
       const h24 = R(tx.h24), h6 = R(tx.h6), h1 = R(tx.h1);
       const buys24 = N(R(h24).buys) ?? 0, sells24 = N(R(h24).sells) ?? 0, buys6 = N(R(h6).buys) ?? 0, sells6 = N(R(h6).sells) ?? 0, buys1 = N(R(h1).buys) ?? 0, sells1 = N(R(h1).sells) ?? 0;
-      const vol24 = N(R(R(top.p.volume).h24)), hargaDexV = N(R(R(top.p.priceUsd)));
-      likuidasiKini = top.liq; hargaDex = hargaDexV;
+      const vol24 = N(R(R(top.p.volume).h24));
       const rasioBeli = buys24 + sells24 > 0 ? buys24 / (buys24 + sells24) : null;
       sumber.push({
         id: 'C1', kanal: 'C', nama: 'DEXScreener (Base DEX flow)', status: 'HIDUP', ms: ds.ms,
@@ -408,7 +415,7 @@ async function kanalC(): Promise<KanalSadap> {
   const cg = settle[2].status === 'fulfilled' ? settle[2].value : null;
   if (cg?.ok) {
     const md = R(R(cg.data).market_data);
-    const circ = N(md.circulating_supply), tot = N(md.total_supply), chg = N(md.price_change_percentage_24h), mc = N(md.market_cap?.usd);
+    const circ = N(md.circulating_supply), tot = N(md.total_supply), chg = N(md.price_change_percentage_24h), mc = N(R(md.market_cap)?.usd);
     sumber.push({
       id: 'C3', kanal: 'C', nama: 'CoinGecko market_data', status: 'HIDUP', ms: cg.ms,
       lihat: `beredar ${circ !== null ? Math.round(circ).toLocaleString('en-US') : '—'} / ${tot !== null ? Math.round(tot).toLocaleString('en-US') : '—'} (${circ !== null && tot ? ((circ / tot) * 100).toFixed(1) + '%' : '—'}) · mcap $${mc !== null ? Math.round(mc).toLocaleString('en-US') : '—'} · Δ24h ${chg !== null ? chg.toFixed(2) + '%' : '—'}`,
@@ -439,6 +446,21 @@ async function kanalC(): Promise<KanalSadap> {
   // C6 terkunci kunci terang
   sumber.push({ id: 'C6', kanal: 'C', nama: 'Moralis / Covalent / Bitquery / Nansen / Glassnode / Arkham', status: 'TERKUNCI-KEY', ms: null, lihat: 'kunci gratis/berbayar belum tersedia di env (MORALIS_KEY/COVALENT_KEY/BITQUERY_KEY) — diakui buta, tidak ada angka karangan', gagal: null, angka: {} });
 
+  // Δ LIKUIDASI + Δ HOLDER — dari keadaan panen lalu (bukan karangan)
+  const keadaan = bacaUp<{ likuidasiUsd: number | null; holders: number | null; at: string | null }>(`${DIR_SADAP}/keadaan.json`, { likuidasiUsd: null, holders: null, at: null });
+  const holdersKini = sumber.filter((s) => s.angka.holders !== null).map((s) => s.angka.holders as number);
+  const holdersN = holdersKini.length ? holdersKini.sort((a, b) => b - a)[0] : null;
+  let dLikuidasi: number | null = null, dHolder: number | null = null;
+  const usiaKeadaan = keadaan.at ? Date.now() - Date.parse(keadaan.at) : Infinity;
+  if (usiaKeadaan > 30 * 60 * 1000) { // keadaan cukup tua → delta sah (≥30 mnt)
+    if (gtLiq !== null && keadaan.likuidasiUsd !== null && keadaan.likuidasiUsd > 0) dLikuidasi = ((gtLiq - keadaan.likuidasiUsd) / keadaan.likuidasiUsd) * 100;
+    if (holdersN !== null && keadaan.holders !== null && keadaan.holders > 0) dHolder = ((holdersN - keadaan.holders) / keadaan.holders) * 100;
+  }
+  try {
+    fs.mkdirSync(DIR_SADAP, { recursive: true });
+    fs.writeFileSync(`${DIR_SADAP}/keadaan.json`, JSON.stringify({ likuidasiUsd: gtLiq, holders: holdersN, at: new Date().toISOString() }));
+  } catch { /* keadaan gagal ditulis — delta berikutnya dihitung saat tersedia */ }
+
   // ALIRAN-DK — arah aliran koin nyata (formula sendiri)
   const c1 = sumber.find((s) => s.id === 'C1');
   const nHidup = sumber.filter((s) => s.status === 'HIDUP').length;
@@ -452,7 +474,7 @@ async function kanalC(): Promise<KanalSadap> {
       const dLiq = dLikuidasi, kek = 40 + 20 * Math.min(1, Math.abs(skew) / 0.5) + (dLiq !== null && Math.abs(dLiq) > 3 ? 8 : 0);
       kep = kurang ? null : Math.min(85, Math.round(kek));
     }
-    teks = `${sinyal} — ${c1.lihat}${dLikuidasi !== null ? ` · Δlikuidasi vs panen lalu ${dLikuidasi.toFixed(2)}%` : ''}${kurang ? ' — BUKTI KURANG' : ''}`;
+    teks = `${sinyal} — ${c1.lihat}${dLikuidasi !== null ? ` · Δlikuidasi vs panen lalu ${dLikuidasi >= 0 ? '+' : ''}${dLikuidasi.toFixed(2)}%` : ''}${dHolder !== null ? ` · Δholder ${dHolder >= 0 ? '+' : ''}${dHolder.toFixed(2)}%` : ''}${kurang ? ' — BUKTI KURANG' : ''}`;
   } else teks = `ALIRAN tak terukur: txn DEX tak terbaca (${sumber.filter((s) => s.status !== 'TERKUNCI-KEY').map((s) => `${s.nama}:${s.status}`).join(', ')})`;
   return { kode: 'C', nama: 'ON-CHAIN KOIN SENDIRI (Base)', arah, keyakinan: kep, sinyal, teks, nHidup, nTotal: sumber.length, buktiKurang: kurang, sumber };
 }
@@ -581,15 +603,15 @@ async function kanalE(): Promise<KanalSadap> {
     const l = RA(R(R(settle[2].value.data).result).list)[0];
     const fr = N(R(l)?.fundingRate), px = N(R(l)?.markPrice), pc = N(R(l)?.price24hPcnt);
     btcFund = fr;
-    sumber.push({ id: 'E3', kanal: 'E', nama: 'BTC perp ticker (Bybit)', status: 'HIDUP', ms: settle[2].value.ms, lihat: `BTC $${px?.toLocaleString('en-US', { maximumFractionDigits: 0 }) ?? '—'} · Δ24h ${pc !== null ? (pc * 100).toFixed(2) + '%' : '—'} · funding ${fr !== null ? (fr * 100).toFixed(4) + '%/8h' : '—'}`, gagal: null, angka: { funding: fr, mark: px, dHarga24h: pc !== null ? pc * 100 : null } });
+    sumber.push({ id: 'E3', kanal: 'E', nama: 'BTC perp ticker (Bybit)', status: 'HIDUP', ms: settle[2].value.ms, lihat: `BTC $${px?.toLocaleString('en-US', { maximumFractionDigits: 0 }) ?? '—'} · Δ24h ${pc !== null ? (pc * 100).toFixed(2) + '%' : '—'} · funding ${fr !== null ? (fr * 100).toFixed(4) + '% per interval' : '—'}`, gagal: null, angka: { funding: fr, mark: px, dHarga24h: pc !== null ? pc * 100 : null } });
   } else sumber.push({ id: 'E3', kanal: 'E', nama: 'BTC perp ticker (Bybit)', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
   // GERBANG REGIME — faktor disiplin tercetak
   let regime = 'NETRAL', fNaik = 1, fTurun = 1;
   const bagian: string[] = [];
   if (fg !== null && fg < 20) { regime = 'PANIK'; fNaik = 0.7; bagian.push(`F&G ${fg} <20 PANIK → suara NAIK ×0.7`); }
   else if (fg !== null && fg > 75) { regime = 'SERAKH'; fTurun = 0.7; bagian.push(`F&G ${fg} >75 SERAKH → suara TURUN ×0.7`); }
-  if (btcFund !== null && btcFund > 0.0005) { fNaik = Math.min(fNaik, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}%/8h ekstrem long → suara NAIK ×0.9`); }
-  else if (btcFund !== null && btcFund < -0.0003) { fTurun = Math.min(fTurun, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}%/8h ekstrem short → suara TURUN ×0.9`); }
+  if (btcFund !== null && btcFund > 0.0005) { fNaik = Math.min(fNaik, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}% ekstrem long → suara NAIK ×0.9`); }
+  else if (btcFund !== null && btcFund < -0.0003) { fTurun = Math.min(fTurun, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}% ekstrem short → suara TURUN ×0.9`); }
   if (dominasi !== null) bagian.push(`dominasi BTC ${dominasi.toFixed(2)}% tercatat`);
   const teks = bagian.join(' · ') || 'makro tanpa regime ekstrem terukur — tanpa pemangkasan';
   const nHidup = sumber.filter((s) => s.status === 'HIDUP').length;

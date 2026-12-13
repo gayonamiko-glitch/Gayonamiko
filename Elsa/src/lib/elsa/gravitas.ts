@@ -42,6 +42,7 @@
 import fs from 'node:fs';
 import { zigzag, type Candle, type Pivot } from './aspek-pasar';
 import type { LMCFData } from './lmcf';
+import { bacaPanen } from './sadap-tertinggi';
 
 // ---------------- konstanta & path ----------------
 const ROOT = '/home/z/my-project';
@@ -1221,6 +1222,7 @@ const AUDIT: AuditSumber[] = [
   { nama: 'RADAR ROSO', fungsiAsli: 'agenda pasar dari AKSI (likuidasi/serok/absorpsi) — bukan dari harga; vonis MERENCANAKAN/menghitung agenda', yangDipinjam: 'payload.arah + vonis (snapshot READ-ONLY)', caraPinjam: 'db/elsa/radar-roso/kesan-terakhir.json dibaca tanpa menulis; kehidupan dilaporkan (HIDUP/LAYU/USANG)' },
   { nama: 'BISSBOL ARENA', fungsiAsli: 'lemparan pra-kejadian dua arah + wasit 23 voter 7 keluarga + pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN)', yangDipinjam: 'lemparan.arah + kepastian + jenis (snapshot READ-ONLY)', caraPinjam: 'GET /api/elsa/bissbol DILARANG (mutating) — hanya snapshot; bola GRAVITAS diadili candle, bukan menyalin wasit bissbol' },
   { nama: 'DOMPET HOLD TOKEN', fungsiAsli: 'on-chain: holder, cost basis, untung/rugi agregat, supply terpantau — variabel PENDUKUNG arah', yangDipinjam: 'nUntung/nRugi + kejujuran (READ-ONLY, bukan bukti tunggal)', caraPinjam: 'db/elsa/dompet-hold.json; dipakai sebagai suara pendukung di medan tersatu, tidak pernah jadi pasal sendiri' },
+  { nama: 'SADAP TERTINGGI', fungsiAsli: 'jaring sadap terlebar 6 kanal ±30 sumber: orderbook 10 venue (IDMV), funding+OI sejarah panjang Bybit/Bitget (CSI), on-chain Base DEXScreener/GT/CoinGecko/Blockscout (ALIRAN-DK), arsip berita Google News/Bing/GDELT/outlet/Reddit (VELOSITAS), makro regime F&G/dominasi/BTC-funding (gerbang), rujukan harga lintas (koreksi deviasi)', yangDipinjam: 'panen.json: arah + keyakinan per kanal + PANEN TOTAL berbobot + gerbang regime — semua READ-ONLY snapshot', caraPinjam: 'db/elsa/sadap/panen.json dibaca tanpa menulis; sadap memanen sendiri tiap 12 menit dari instrumentation; panen >6 jam = LAYU tak dihitung; overlap dengan sumber.ts/bybit.ts dideklarasikan di buku-tanda.json (G7)' },
 ];
 
 function medanTersatu(
@@ -1275,6 +1277,33 @@ function medanTersatu(
       kehidupan: levelKehidupan(dompet.at).kehidupan,
       dasar: `holder untung ${u} vs rugi ${r} — variabel pendukung, bukan bukti tunggal`,
     });
+  }
+  // SADAP TERTINGGI — jaring sadap terlebar (6 kanal, ±30 sumber): tiap
+  // kanal jadi SATU suara teraudit dengan angka nyata di dasar; panen >6
+  // jam = LAYU tak dihitung; kanal BUKTI KURANG tidak menerbitkan arah.
+  const sadap = bacaPanen();
+  if (sadap.data && sadap.kehidupan === 'HIDUP') {
+    const k = sadap.data.kanal;
+    const suaraSadap: [string, string, 'NAIK' | 'TURUN' | 'NETRAL', number | null][] = [
+      ['A', `SADAP · orderbook ${k.A?.nTotal ?? 0} venue`, k.A?.arah ?? 'NETRAL', k.A?.keyakinan ?? null],
+      ['B', 'SADAP · funding+OI sejarah', k.B?.arah ?? 'NETRAL', k.B?.keyakinan ?? null],
+      ['C', 'SADAP · on-chain Base', k.C?.arah ?? 'NETRAL', k.C?.keyakinan ?? null],
+      ['D', 'SADAP · arsip berita', k.D?.arah ?? 'NETRAL', k.D?.keyakinan ?? null],
+    ];
+    const dasarK: Record<string, string | undefined> = { A: k.A?.teks, B: k.B?.teks, C: k.C?.teks, D: k.D?.teks };
+    for (const [kode, nama, arah, kep] of suaraSadap) {
+      const kan = k[kode];
+      if (!kan) continue;
+      const hidup = kan.nHidup;
+      if (hidup === 0) continue; // kanal mati penuh — tak ada suara palsu
+      suara.push({ nama, arah, keyakinan: kep, kehidupan: 'HIDUP', dasar: `${kan.sinyal} — ${(dasarK[kode] ?? kan.teks).slice(0, 220)}` });
+    }
+    suara.push({
+      nama: 'SADAP · PANEN TOTAL', arah: sadap.data.panen.arah, keyakinan: sadap.data.panen.keyakinan, kehidupan: 'HIDUP',
+      dasar: `${sadap.data.panen.vonis} — nilai ${sadap.data.panen.nilai} (bobot ${sadap.data.panen.bobot}) · gerbang regime: ${sadap.data.gate.teks.slice(0, 120)}${sadap.data.panen.buktiKurang.length ? ` · bukti kurang: ${sadap.data.panen.buktiKurang.join(',')}` : ''}`,
+    });
+  } else if (sadap.data) {
+    suara.push({ nama: 'SADAP · PANEN TOTAL', arah: 'NETRAL', keyakinan: null, kehidupan: 'LAYU', dasar: `panen usia ${sadap.usia !== null ? Math.round(sadap.usia / 60000) : '—'} mnt — LAYU (>6 jam), tak dihitung; sadap heartbeat akan memanen ulang` });
   }
   // perbedaan eksplisit (G6)
   const arahUtama = suara[0]?.arah ?? 'NETRAL';

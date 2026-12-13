@@ -67,6 +67,17 @@ export async function register() {
     } catch {
       /* denyut paus gagal menyala saat boot — muat payload pertama mencoba lagi */
     }
+    // V14 — SADAP TERTINGGI (perintah mutlak pemilik 2026-12-13: "Semua
+    // saluran dibuka. Semua data disadap"): tiap 12 menit 6 kanal (~30
+    // sumber) dipanen penuh — orderbook 10 venue, funding+OI sejarah
+    // panjang, on-chain Base, arsip berita, makro regime, rujukan lintas
+    // — hasil ditulis db/elsa/sadap/panen.json untuk GRAVITAS.
+    try {
+      const { mulaiSadapTertinggi } = await import('./lib/elsa/sadap-tertinggi');
+      mulaiSadapTertinggi();
+    } catch {
+      /* sadap gagal menyala saat boot — denyut berikutnya mencoba lagi */
+    }
     try {
       const { denyutDompetSekarang } = await import('./lib/elsa/dompet-jantung');
       denyutDompetSekarang(); // jantung dompet menyala + denyut kickstart
