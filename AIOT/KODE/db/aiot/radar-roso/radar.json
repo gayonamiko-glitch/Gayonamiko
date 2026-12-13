@@ -1,18 +1,14 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-13T18:47:37.172Z",
+ "at": "2026-12-13T20:17:48.238Z",
  "harga": {
-  "mark": 0.07435,
-  "spotLast": 0.07411,
-  "chg24Pct": -7.93,
-  "oiKoin": 404846.5612,
-  "oiUsd": 404846.5612,
-  "fundingKini": 0.00005,
+  "mark": 0.07549,
+  "spotLast": 0.0755,
+  "chg24Pct": -5.84,
+  "oiKoin": 412475.3724,
+  "oiUsd": 412475.3724,
+  "fundingKini": 0.000217,
   "fundingRiwayat": [
-   {
-    "r": 0.00005,
-    "t": 1796500800
-   },
    {
     "r": 0.00005,
     "t": 1796515200
@@ -200,10 +196,14 @@
    {
     "r": 0.00005,
     "t": 1797177600
+   },
+   {
+    "r": 0.00005,
+    "t": 1797192000
    }
   ],
-  "bingxOiKoin": 35201.15092,
-  "bingxOiUsd": 2617.205570902
+  "bingxOiKoin": 35237.15214,
+  "bingxOiUsd": 2660.0526150486
  },
  "agenda": {
   "skor": 30,
@@ -230,56 +230,50 @@
   },
   "bakarBahan": {
    "aktif": false,
-   "oiDelta12jPct": -8.27,
-   "hargaDelta12jPct": -5.25,
-   "ket": "OI -8.3% / harga -5.3% dalam 12 jam — tanpa pola bakar-bahan"
+   "oiDelta12jPct": -2.69,
+   "hargaDelta12jPct": -2.1,
+   "ket": "OI -2.7% / harga -2.1% dalam 12 jam — tanpa pola bakar-bahan"
   }
  },
  "arus": {
   "arah": "KE BAWAH",
   "teknik": "PANEN-LONG",
   "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
-  "kepercayaan": 47,
-  "bbm": 26,
+  "kepercayaan": 48,
+  "bbm": 35,
   "tekananAtas": 1,
-  "tekananBawah": 26,
-  "totalBobot": 27,
+  "tekananBawah": 24,
+  "totalBobot": 24,
   "faktor": [
    {
     "nama": "FUNDING",
     "arah": "BAWAH",
-    "bobot": 1,
-    "ket": "funding 0.0050% — LONG ramai membayar short: sisi panjang penuh, itu mangsa yang disiapkan"
+    "bobot": 4,
+    "ket": "funding 0.0217% — LONG ramai membayar short: sisi panjang penuh, itu mangsa yang disiapkan"
    },
    {
     "nama": "RASIO-AKUN",
-    "arah": "BAWAH",
+    "arah": "NETRAL",
     "bobot": 0,
-    "ket": "akun long:short 1.02 (median 16.7j: 1.01) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
+    "ket": "akun long:short 1.00 (median 16.8j: 1.01) — seimbang"
    },
    {
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 1,
-    "ket": "posisi top: short 275,154 vs long 270,399 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 275,366 vs long 270,752 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
     "arah": "BAWAH",
     "bobot": 10,
-    "ket": "taker beli 66% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
+    "ket": "taker beli 67% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
    },
    {
     "nama": "PANEN-BERJALAN",
     "arah": "BAWAH",
     "bobot": 10,
-    "ket": "likuidasi long riil 38,696 USD vs short 0 USD dalam 16.7j (WS Binance 0 order) — mesin redah SEDANG HIDUP"
-   },
-   {
-    "nama": "MOMENTUM",
-    "arah": "BAWAH",
-    "bobot": 5,
-    "ket": "harga -7.6% dalam 16.7j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis"
+    "ket": "likuidasi long riil 38,696 USD vs short 0 USD dalam 16.8j (WS Binance 0 order) — mesin redah SEDANG HIDUP"
    }
   ],
   "pemicuBalik": [
@@ -288,28 +282,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 03.00.00 WIB (+72 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 07.00.00 WIB (+222 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
-   "at": "2026-12-13T20:00:00.000Z",
+   "at": "2026-12-14T00:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 72
+   "dalamMenit": 222
   },
   "strip": {
-   "lsrAkun": 1.0163934426229508,
+   "lsrAkun": 1,
    "lsrTaker": 0,
-   "topLongSize": 270399,
-   "topShortSize": 275154,
-   "takerSkew1j": 0.664,
-   "mp24Pct": -7.62,
-   "spanJam": 16.7,
-   "oiPos24jPct": 0,
+   "topLongSize": 270752,
+   "topShortSize": 275366,
+   "takerSkew1j": 0.667,
+   "mp24Pct": -5.35,
+   "spanJam": 16.8,
+   "oiPos24jPct": 10,
    "liqShort24Usd": 0,
    "liqLong24Usd": 38696,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2026-12-13T18:47:37.172Z"
+  "at": "2026-12-13T20:17:48.238Z"
  },
  "kejadian": [
   {
@@ -334,26 +328,14 @@
  ],
  "penungguSerok": [],
  "onchain": {
-  "netoKoin": 603,
-  "netoUsd": 44.646119999999996,
-  "vestingKeluarUsd": 158.96388,
+  "netoKoin": 999,
+  "netoUsd": 75.4245,
+  "vestingKeluarUsd": 162.0985,
   "kanalKet": "DEX = tick swap lewat LP (aliran pasar, bukan gerak paus); VESTING = dompet treasury/vesting (PERKIRAAN jenis dari profil)",
   "jumlahDompet": 116
  },
  "deret": {
   "h1": [
-   {
-    "t": 1797015600,
-    "oi": 515929.8714,
-    "liq": 0,
-    "mp": 0.08467
-   },
-   {
-    "t": 1797019200,
-    "oi": 515439.0142,
-    "liq": 0,
-    "mp": 0.08459
-   },
    {
     "t": 1797022800,
     "oi": 517991.433,
@@ -626,126 +608,24 @@
    },
    {
     "t": 1797184800,
-    "oi": 406956.159,
+    "oi": 406531.2048,
     "liq": 0,
-    "mp": 0.07453
+    "mp": 0.07448
+   },
+   {
+    "t": 1797188400,
+    "oi": 410026.896,
+    "liq": 0,
+    "mp": 0.07508
+   },
+   {
+    "t": 1797192000,
+    "oi": 409479.2764,
+    "liq": 0,
+    "mp": 0.07498
    }
   ],
   "m5": [
-   {
-    "t": 1797173100,
-    "oi": 409586.0688,
-    "liq": 0,
-    "mp": 0.07494
-   },
-   {
-    "t": 1797173400,
-    "oi": 408536.9532,
-    "liq": 0,
-    "mp": 0.07473
-   },
-   {
-    "t": 1797173700,
-    "oi": 408796.6512,
-    "liq": 0,
-    "mp": 0.07476
-   },
-   {
-    "t": 1797174000,
-    "oi": 408796.6512,
-    "liq": 0,
-    "mp": 0.07476
-   },
-   {
-    "t": 1797174300,
-    "oi": 407757.7084,
-    "liq": 0,
-    "mp": 0.07457
-   },
-   {
-    "t": 1797174600,
-    "oi": 407046.8528,
-    "liq": 0,
-    "mp": 0.07444
-   },
-   {
-    "t": 1797174900,
-    "oi": 407046.8528,
-    "liq": 0,
-    "mp": 0.07444
-   },
-   {
-    "t": 1797175200,
-    "oi": 406910.8784,
-    "liq": 0,
-    "mp": 0.07454
-   },
-   {
-    "t": 1797175500,
-    "oi": 406528.7512,
-    "liq": 0,
-    "mp": 0.07447
-   },
-   {
-    "t": 1797175800,
-    "oi": 408493.9768,
-    "liq": 0,
-    "mp": 0.07483
-   },
-   {
-    "t": 1797176100,
-    "oi": 410466.7476,
-    "liq": 0,
-    "mp": 0.07497
-   },
-   {
-    "t": 1797176400,
-    "oi": 410904.754,
-    "liq": 0,
-    "mp": 0.07505
-   },
-   {
-    "t": 1797176700,
-    "oi": 410904.754,
-    "liq": 0,
-    "mp": 0.07505
-   },
-   {
-    "t": 1797177000,
-    "oi": 413014.9672,
-    "liq": 0,
-    "mp": 0.07522
-   },
-   {
-    "t": 1797177300,
-    "oi": 413124.7824,
-    "liq": 0,
-    "mp": 0.07524
-   },
-   {
-    "t": 1797177600,
-    "oi": 413596.3518,
-    "liq": 0,
-    "mp": 0.07533
-   },
-   {
-    "t": 1797177900,
-    "oi": 425167.0892,
-    "liq": 0,
-    "mp": 0.07763
-   },
-   {
-    "t": 1797178200,
-    "oi": 419280.84,
-    "liq": 0,
-    "mp": 0.07656
-   },
-   {
-    "t": 1797178500,
-    "oi": 420266.61,
-    "liq": 0,
-    "mp": 0.07674
-   },
    {
     "t": 1797178800,
     "oi": 417031.2752,
@@ -919,37 +799,151 @@
     "oi": 404846.5612,
     "liq": 0,
     "mp": 0.07417
+   },
+   {
+    "t": 1797187500,
+    "oi": 405985.3788,
+    "liq": 0,
+    "mp": 0.07438
+   },
+   {
+    "t": 1797187800,
+    "oi": 406094.544,
+    "liq": 0,
+    "mp": 0.0744
+   },
+   {
+    "t": 1797188100,
+    "oi": 406531.2048,
+    "liq": 0,
+    "mp": 0.07448
+   },
+   {
+    "t": 1797188400,
+    "oi": 406694.9526,
+    "liq": 0,
+    "mp": 0.07451
+   },
+   {
+    "t": 1797188700,
+    "oi": 409205.7522,
+    "liq": 0,
+    "mp": 0.07497
+   },
+   {
+    "t": 1797189000,
+    "oi": 409205.7522,
+    "liq": 0,
+    "mp": 0.07497
+   },
+   {
+    "t": 1797189300,
+    "oi": 409863.06,
+    "liq": 0,
+    "mp": 0.07505
+   },
+   {
+    "t": 1797189600,
+    "oi": 410026.896,
+    "liq": 0,
+    "mp": 0.07508
+   },
+   {
+    "t": 1797189900,
+    "oi": 409043.88,
+    "liq": 0,
+    "mp": 0.0749
+   },
+   {
+    "t": 1797190200,
+    "oi": 408333.924,
+    "liq": 0,
+    "mp": 0.07477
+   },
+   {
+    "t": 1797190500,
+    "oi": 409426.164,
+    "liq": 0,
+    "mp": 0.07497
+   },
+   {
+    "t": 1797190800,
+    "oi": 410190.732,
+    "liq": 0,
+    "mp": 0.07511
+   },
+   {
+    "t": 1797191100,
+    "oi": 410081.508,
+    "liq": 0,
+    "mp": 0.07509
+   },
+   {
+    "t": 1797191400,
+    "oi": 410136.12,
+    "liq": 0,
+    "mp": 0.0751
+   },
+   {
+    "t": 1797191700,
+    "oi": 410026.896,
+    "liq": 0,
+    "mp": 0.07508
+   },
+   {
+    "t": 1797192000,
+    "oi": 412046.031,
+    "liq": 0,
+    "mp": 0.07545
+   },
+   {
+    "t": 1797192300,
+    "oi": 413294.5344,
+    "liq": 0,
+    "mp": 0.07568
+   },
+   {
+    "t": 1797192600,
+    "oi": 412420.7616,
+    "liq": 0,
+    "mp": 0.07552
+   },
+   {
+    "t": 1797192900,
+    "oi": 412475.3724,
+    "liq": 0,
+    "mp": 0.07553
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 68
+   "ms": 64
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 239
+   "ms": 244
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 239
+   "ms": 245
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 243
-  },
-  "gateSpot": {
-   "status": "HIDUP",
-   "ms": 253
+   "ms": 247
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 434
+   "ms": 419
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 451
+   "ms": 428
+  },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 863
   }
  },
  "jujur": {
