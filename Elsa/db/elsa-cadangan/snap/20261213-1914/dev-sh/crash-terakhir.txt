@@ -1,0 +1,40 @@
+  334 |         const o = rec(r);
+  335 |         return {
+[guru] web_search gagal: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:332:22)
+    at async panenBerita (src/lib/elsa/guru.ts:370:19)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:551:33)
+  330 |     try {
+  331 |       const zai = await ZAI.create();
+> 332 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  333 |       return hasil.map((r) => {
+  334 |         const o = rec(r);
+  335 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:332:22)
+    at async panenBerita (src/lib/elsa/guru.ts:370:19)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:551:33)
+  330 |     try {
+  331 |       const zai = await ZAI.create();
+> 332 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  333 |       return hasil.map((r) => {
+  334 |         const o = rec(r);
+  335 |         return {
+[guru] web_search gagal: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 2.5s (compile: 3ms, render: 2.5s)
+ GET /api/elsa 200 in 2.7s (compile: 1855µs, render: 2.7s)
+ GET /api/elsa 200 in 2.3s (compile: 1770µs, render: 2.3s)
+ GET /api/elsa 200 in 1834ms (compile: 3ms, render: 1831ms)
+ GET /api/elsa 200 in 2.3s (compile: 1658µs, render: 2.3s)
+[guru-latar] mata pasar: TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini
+[guru-latar] pemahaman mandiri diperbarui: PEMAHAMAN MANDIRI ELSA  
+1) PASAR ELSA — Harga $0.1121 (24j -1.13%), rezim EMA21 di atas E…
+ GET /api/btr 404 in 107ms (compile: 4ms, render: 103ms)
+ GET /api/elsa 200 in 47ms (compile: 1650µs, render: 46ms)
+ GET /api/btr/ujian-mandiri 404 in 291ms (compile: 271ms, render: 20ms)
+ POST /api/btr/briefing 404 in 23ms (compile: 2ms, render: 20ms)
+ GET /api/btr 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 99ms (compile: 54ms, render: 46ms)

@@ -1,0 +1,87 @@
+{
+ "at": "2026-12-13T19:14:17Z",
+ "fase": "NETRAL",
+ "skorFase": 0.3,
+ "masihNaikSkor": 55.1,
+ "jawabanKode": "NAIK",
+ "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
+ "harga": 0.11205,
+ "puncak24j": 0.11424,
+ "umurPuncakMenit": 1216.7,
+ "drawdownPct": 1.92,
+ "kecocokanKasus": [
+  {
+   "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
+   "skor": 0.25,
+   "ruangHistorisSetelahIgnisiPct": 13.6
+  },
+  {
+   "kasus": "MELONJAK +11.9% (2026-12-07 14:40 UTC)",
+   "skor": 0.25,
+   "ruangHistorisSetelahIgnisiPct": 17.7
+  }
+ ],
+ "bukti": [
+  "momen5m +0.11%, 10/15 menit positif",
+  "puncak 24j 1217 mnt lalu, harga 1.9% di bawahnya",
+  "tarik-balik 1.9% dari puncak",
+  "imbang beli -9%",
+  "perubahan 24j -0.84%",
+  "funding 0.005% — dingin",
+  "ritme menit naik 10/15",
+  "fase terdeteksi NETRAL (skor bentuk 0.30)"
+ ],
+ "adiliTerakhir": {
+  "at": "2026-12-13T19:14:17Z",
+  "jenis": "adili",
+  "prediksiAt": "2026-12-13T18:13:52Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.11185,
+  "harga60m": 0.11205,
+  "chgPct": 0.18,
+  "verdict": "TEPAT"
+ },
+ "kalenderTokenomik": {
+  "at": "2026-12-13T19:14:17Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 309.77M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.01% / Dropstab +21.17%",
+  "perBulanToken": 18163333,
+  "perBulanPctTotal": 1.82,
+  "komponenAktif": [
+   {
+    "nama": "Komunitas linear",
+    "perBulan": 6666666.67,
+    "rumus": "(400M − 20%×400M) / 48 bulan = 320_000_000/48",
+    "selesai": "2030-01-20"
+   },
+   {
+    "nama": "Foundation linear",
+    "perBulan": 11496666.67,
+    "rumus": "(344.9M − 20%×344.9M) / 24 bulan = 275_920_000/24",
+    "selesai": "2028-11-20"
+   }
+  ],
+  "langkahBerikut": {
+   "tgl": "2027-01-20",
+   "nama": "Insider (Team+Seed+Pre-seed) linear",
+   "perBulan": 7295833.33
+  },
+  "modelBeredar": 309767937,
+  "adilanSilang": {
+   "vsCoinGeckoPct": 1.01,
+   "vsDropstabPct": 21.17,
+   "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
+  },
+  "peristiwaDatang": [
+   {
+    "tgl": "2027-01-20",
+    "hari": 37,
+    "tipe": "VESTING",
+    "kejadian": "AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan",
+    "jumlah": "175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan)",
+    "tingkat": "PERKIRAAN",
+    "sumberUrl": "https://docs.heyelsa.ai/elsa-white-paper/heyelsa-mica-whitepaper"
+   }
+  ],
+  "hukum": "tanggal keras ber-sumber URL + tingkat RESMI/TERVERIFIKASI/PERKIRAAN — bukan estimasi (kalender.json)"
+ }
+}
