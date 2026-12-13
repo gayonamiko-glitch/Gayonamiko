@@ -34,10 +34,14 @@ echo "=== UJI JANTUNG DALAM — $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="
 
 # ---- pasang pertama ----
 bash scripts/jantung-dalam-pasang.sh
-sleep 3
-N1=$(hitung_serambi)
+MULAI=$(date +%s); N1=0
+for _ in $(seq 1 12); do
+  sleep 5
+  N1=$(hitung_serambi)
+  [ "$N1" -eq 2 ] && break
+done
 [ "$N1" -eq 2 ] || { echo "GAGAL  U0 pemasangan awal: serambi hidup=$N1 (harus 2)"; GAGAL=$((GAGAL+1)); }
-[ "$N1" -eq 2 ] && echo "LULUS  U0 pemasangan awal: 2 serambi hidup (kiri+kanan)"
+[ "$N1" -eq 2 ] && echo "LULUS  U0 pemasangan awal: 2 serambi hidup (kiri+kanan) dalam $(( $(date +%s) - MULAI ))dtk"
 
 # ---- U1 IDEMPOTEN: panggil lagi, tak boleh dobel ----
 bash scripts/jantung-dalam-pasang.sh; sleep 2

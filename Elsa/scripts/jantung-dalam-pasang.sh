@@ -22,20 +22,13 @@ flock -n 8 || exit 0
 
 pasang_satu() {
   local SISI="$1" ARGV0="$2"
-  local BEAT="$CORE/jdv-$SISI.beat" LOCK="$CORE/jdv-$SISI.lock" NOW UMUR
-  NOW=$(date +%s)
-  # hidup? denyut segar <120 dtk → skip
-  if [ -f "$BEAT" ]; then
-    UMUR=$(( NOW - $(cat "$BEAT" 2>/dev/null || echo 0) ))
-    [ "$UMUR" -lt 120 ] && return 0
-  fi
-  # hidup? lock masih dipegang proses → skip (denyut lambat tapi hidup)
+  local BEAT="$CORE/jdv-$SISI.beat" LOCK="$CORE/jdv-$SISI.lock"
+  # KEHIDUPAN DIHAKIMI KUNCI, bukan beat (pelajaran pengadilan 2026-12-13:
+  # proses mati meninggalkan beat segar hingga 120 dtk — kunci flock pasti
+  # lepas saat proses mati; beat hanya bukti denyut, bukan hakim hidup/mati)
   exec 7>"$LOCK"
-  if ! flock -n 7; then return 0; fi
-  # kunci DILEPAS sebelum melepas anak — anak membuka & mengunci kuncinya
-  # sendiri (exec 9> + flock); bila kunci masih dipegang installer, anak
-  # langsung mati (pelajaran race flock)
-  exec 7>&-
+  if ! flock -n 7; then return 0; fi   # kunci masih dipegang = hidup, skip
+  exec 7>&-                            # kunci lepas = pasti mati → lepaskan serambi baru
   ( cd /
     exec -a "$ARGV0" /bin/bash "$CORE/jdv-$SISI.sh" "$SISI" \
       >> "$CORE/jdv-$SISI.out" 2>&1 &
