@@ -1,43 +1,7 @@
 {
- "at": "2026-12-13T12:00:35.749Z",
- "sig": "SELL|57|0.11046|0.1080299|0.1124483",
+ "at": "2026-12-13T12:05:24.875Z",
+ "sig": "SELL|57|0.11011|0.1076876|0.112092",
  "riwayat": [
-  {
-   "at": "2026-12-13T11:11:07.090Z",
-   "sig": "SELL|58|0.10966|0.1072475|0.1116339",
-   "arah": "SELL",
-   "keyakinan": 58,
-   "guard": "EKSEKUSI",
-   "entry": 0.10966,
-   "target": 0.1072475,
-   "targetPct": 2.2,
-   "stop": 0.1116339,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-13T11:11:37.156Z",
-   "sig": "SELL|58|0.10964|0.1072279|0.1116135",
-   "arah": "SELL",
-   "keyakinan": 58,
-   "guard": "EKSEKUSI",
-   "entry": 0.10964,
-   "target": 0.1072279,
-   "targetPct": 2.2,
-   "stop": 0.1116135,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-13T11:13:13.785Z",
-   "sig": "SELL|59|0.10973|0.1073159|0.1117051",
-   "arah": "SELL",
-   "keyakinan": 59,
-   "guard": "EKSEKUSI",
-   "entry": 0.10973,
-   "target": 0.1073159,
-   "targetPct": 2.2,
-   "stop": 0.1117051,
-   "stopPct": 1.8
-  },
   {
    "at": "2026-12-13T11:14:47.847Z",
    "sig": "SELL|58|0.11028|0.1078538|0.112265",
@@ -480,6 +444,42 @@
    "target": 0.1080299,
    "targetPct": 2.2,
    "stop": 0.1124483,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-13T12:02:13.650Z",
+   "sig": "SELL|57|0.11037|0.1079419|0.1123567",
+   "arah": "SELL",
+   "keyakinan": 57,
+   "guard": "EKSEKUSI",
+   "entry": 0.11037,
+   "target": 0.1079419,
+   "targetPct": 2.2,
+   "stop": 0.1123567,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-13T12:03:52.844Z",
+   "sig": "SELL|57|0.10998|0.1075604|0.1119596",
+   "arah": "SELL",
+   "keyakinan": 57,
+   "guard": "EKSEKUSI",
+   "entry": 0.10998,
+   "target": 0.1075604,
+   "targetPct": 2.2,
+   "stop": 0.1119596,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-13T12:05:24.875Z",
+   "sig": "SELL|57|0.11011|0.1076876|0.112092",
+   "arah": "SELL",
+   "keyakinan": 57,
+   "guard": "EKSEKUSI",
+   "entry": 0.11011,
+   "target": 0.1076876,
+   "targetPct": 2.2,
+   "stop": 0.112092,
    "stopPct": 1.8
   }
  ]
