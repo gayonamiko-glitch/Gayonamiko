@@ -57029,3 +57029,8 @@
 {"at":"2026-12-13T00:37:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh"}}
 {"at":"2026-12-13T00:38:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":171,"mode":"dev.sh"}}
 {"at":"2026-12-13T00:38:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":202,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/prl 404 in 27ms (compile: 3ms, render: 24ms)  GET /api/elsa 200 in 17ms (compile: 1987µs, render: 15ms)  GET /api/bluai 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/pharos 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/elsa 200 in 17ms (co","restart_ke":2}}
+{"at":"2026-12-13T00:39:05.000Z","peristiwa":"MULAI","detail":{"pid":15566,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-13T00:39:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":14,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:39:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":44,"mode":"dev.sh"}}
+{"at":"2026-12-13T00:40:11.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/pharos 404 in 99ms (compile: 74ms, render: 24ms)  GET /api/elsa 200 in 15ms (compile: 1962µs, render: 13ms)  GET /api/elsa 200 in 17ms (compile: 2ms, render: 15ms)  GET /api/elsa/bissbol 200 in 4ms (compile: 1301µs, render: 3ms)  GET /api/elsa/rada"}}

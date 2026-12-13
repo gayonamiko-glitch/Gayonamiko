@@ -52,14 +52,15 @@ done
 if [ -n "$KIRI_PID" ]; then
   echo "U2 membunuh serambi KIRI pid=$KIRI_PID ..."
   kill -9 "$KIRI_PID" 2>/dev/null || true
-  MULAI=$(date +%s); BANGKIT=0
+  T0=$(date +%s)
+  MULAI=$T0; BANGKIT=0
   for _ in $(seq 1 36); do   # ≤180 dtk: ambang bisu 120 dtk + denyut 20 dtk
     sleep 5
-    UMUR=$(beat_umur "$CORE/jdv-kiri.beat")
-    if [ "$UMUR" -lt 30 ]; then BANGKIT=1; break; fi
+    BEAT_KINI=$(cat "$CORE/jdv-kiri.beat" 2>/dev/null || echo 0)
+    if [ "$BEAT_KINI" -gt "$T0" ]; then BANGKIT=1; break; fi   # beat BARU setelah pembunuhan
   done
   DUR=$(( $(date +%s) - MULAI ))
-  if [ "$BANGKIT" = "1" ]; then echo "LULUS  U2 kembar menjaga kembar: KIRI hidup ulang dalam ${DUR}dtk (KANAN yang memanggil)"; else echo "GAGAL  U2 KIRI tetap mati ${DUR}dtk — KANAN gagal menjaga"; GAGAL=$((GAGAL+1)); fi
+  if [ "$BANGKIT" = "1" ]; then echo "LULUS  U2 kembar menjaga kembar: KIRI menulis beat BARU ${DUR}dtk setelah dibunuh (KANAN yang memanggil)"; else echo "GAGAL  U2 KIRI tetap mati ${DUR}dtk — KANAN gagal menjaga"; GAGAL=$((GAGAL+1)); fi
 else
   echo "GAGAL  U2 pid KIRI tak ditemukan"; GAGAL=$((GAGAL+1))
 fi
