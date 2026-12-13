@@ -1,5 +1,5 @@
 {
- "at": "2026-12-13T00:51:07Z",
+ "at": "2026-12-13T00:56:12Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
  "masihNaikSkor": 48.6,
@@ -32,13 +32,13 @@
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-13T00:51:07Z",
+  "at": "2026-12-13T00:56:12Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-12T23:50:40Z",
+  "prediksiAt": "2026-12-12T23:55:45Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.11304,
+  "harga0": 0.11292,
   "harga60m": 0.11318,
-  "chgPct": 0.12,
+  "chgPct": 0.23,
   "verdict": "TEPAT"
  }
 }
