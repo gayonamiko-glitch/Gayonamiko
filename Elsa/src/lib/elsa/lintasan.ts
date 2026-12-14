@@ -101,9 +101,12 @@ export type SisiMagnet = 'ATAS' | 'BAWAH';
 export type MagnetBerat = {
   harga: number; jenis: string; sisi: SisiMagnet; usd: number;
   jarakPct: number; tarikan: number;
-  tarikanKoreksi: number;                      // v2: T × koreksi arus — inilah yang mengurutkan
+  tarikanKoreksi: number;                      // v3: T × koreksiArus × koreksiBursa × koreksiKalender × koreksiGravitas — inilah yang mengurutkan
   komponen: { kerapatan: number; gravitasi: number; arahBensin: number; sisiSesak: number; arahOI: number; whale: number; usiaDinding: number };
   bukti: string[]; narasi: string;
+  // v3 PENGAYAAN — faktor koreksi terpisah, tiap faktor tampil di papan dengan rumusnya
+  koreksiArus: number; koreksiBursa: number; koreksiKalender: number; koreksiGravitas: number;
+  buktiV3: string[];
 };
 
 export type PolaLintasan = {
@@ -188,6 +191,7 @@ export type LintasanJiwa = {
   pola: PolaLintasan | null;
   arus: ArusMagnet[];                          // v2: verdict arus per magnet (dari candle 1j)
   jalur: JalurBaca | null;                     // v2: peta jalur antar-level (LURUS vs MAMPIR-DULU)
+  papan: PapanUrutan;                          // v3: papan urutan — satu lembar cerita, bukan teka-teki
   keyakinanTerbuka: KeyakinanLintasan[];
   keyakinanSelesai: KeyakinanLintasan[];
   jalurTerbuka: KeyakinanJalur[];              // v2: prediksi jalur yang diawasi
@@ -244,7 +248,185 @@ export type MasukanLintasan = {
   ema21: number;
   candles1d: Candle[];
   candles1h: Candle[]; // v2 PEMBACA-ARUS: mata intraday — sapuan & arus antar-level dibaca di sini (96 candle 1j nyata)
+  // v3 PENGAYAAN — perintah pemilik 2026-12-14: "harus diperdalam lagi sumber
+  // dayanya… dan formula formulanya". Empat sumber daya baru masuk peta;
+  // SEMUA opsional & jujur null bila sumbernya tidak terbaca (tanpa angka karangan).
+  bursa?: BursaBaca | null;       // kanal F sadap-tertinggi: median harga lintas-sumber (bukan acuan satu exchange)
+  kalender?: KalenderBaca | null; // kalender tokenomik RESMI: peristiwa ber-tanggal keras + tekanan supply/bulan
+  holder?: HolderBaca | null;     // sikap holder dompet-hold: terkunci/sabar/flip → dudukan
+  gravitas?: GravitasBaca | null; // gravitas v2: arah tarikan pusat massa volume 30 hari
 };
+
+export type BursaBaca = {
+  medianHarga: number | null; nSumber: number; devPct: number | null;
+  arahPanen: 'NAIK' | 'TURUN' | 'NETRAL' | null; keyakinanPanen: number | null;
+  teks: string;
+};
+export type DindingKalender = { tanggal: string; hariMenuju: number; kejadian: string; tipe: string; tingkat: string; dampak: string };
+export type KalenderBaca = { dinding: DindingKalender[]; tekananBulanPct: number | null; teks: string };
+export type HolderBaca = { terkunciPct: number; sabarPct: number; flipPct: number; teks: string };
+export type GravitasBaca = { arah: string; cm30: number | null; gpct: number | null; teks: string };
+
+// ================= v3 PENGAYAAN — perintah pemilik 2026-12-14 =================
+// "Jujur masih nampak sulit dimengerti… kita kurang formula-formula sehingga
+//  masih jadikan banyak acuan seperti teka-teki… harus diperdalam lagi sumber
+//  dayanya di Peta Waktu ini… diperkaya sumber dayanya juga dan formula-
+//  formulanya."
+// Empat sumber daya baru + empat formula baru + SATU papan urutan:
+//   ORGAN 7  — FORMULA ARUS LINTAS-BURSA  (median lintas-exchange, bukan acuan satu bursa)
+//   ORGAN 7b — FORMULA GRAVITASI          (pusat massa volume 30 hari, gravitas v2)
+//   ORGAN 8  — FORMULA TEMBOK-WAKTU       (kalender tokenomik RESMI ber-tanggal keras)
+//   ORGAN 9  — FORMULA DUDUKAN            (sikap holder dompet-hold: lantai kokoh/retak)
+//   ORGAN 10 — PAPAN URUTAN               (M1..Mn + jalur + tembok + bursa + holder
+//            dalam satu lembar cerita — jawaban "masih sulit dimengerti, masih
+//            teka-teki")
+
+// ---------------- ORGAN 7 — FORMULA ARUS LINTAS-BURSA ----------------
+// Sumber: kanal F sadap-tertinggi (Bybit, MEXC, CoinGecko, CoinPaprika, …).
+// Harga venue DI BAWAH median lintas-bursa = discount → arus naik menuju
+// konsensus; DI ATAS median = premium → arus turun. Bukti dari BANYAK bursa,
+// bukan acuan satu exchange (perintah pemilik SADAP).
+//   devPct = (median lintas-sumber − harga venue) / harga venue × 100
+//   faktorBursa(sisi) = clamp(1 + 0.20 × searah/1%, 0.80, 1.20)
+//   searah(ATAS) = +devPct ; searah(BAWAH) = −devPct
+export function koreksiBursa(m: MasukanLintasan, sisi: SisiMagnet): { faktor: number; bukti: string } {
+  const b = m.bursa;
+  if (!b || b.devPct === null || !Number.isFinite(b.devPct) || !b.medianHarga || b.nSumber < 2) {
+    return { faktor: 1, bukti: 'FORMULA ARUS LINTAS-BURSA: median lintas-sumber tak terbaca (n<2) — faktor ×1.000 (tanpa angka karangan)' };
+  }
+  const searah = sisi === 'ATAS' ? b.devPct : -b.devPct;
+  const faktor = Math.round(clamp(1 + 0.20 * clamp(searah / 1, -1, 1), 0.8, 1.2) * 1000) / 1000;
+  const bukti = `FORMULA ARUS LINTAS-BURSA: median ${b.nSumber} sumber $${b.medianHarga.toFixed(5)} vs venue $${m.harga.toPrecision(5)} = dev ${b.devPct >= 0 ? '+' : ''}${b.devPct.toFixed(2)}% → sisi ${sisi.toLowerCase()} ${searah > 0.05 ? 'DITOPANG konsensus lintas-bursa' : searah < -0.05 ? 'DILAWAN konsensus lintas-bursa' : 'netral terhadap konsensus'} (faktor ×${faktor.toFixed(3)})`;
+  return { faktor, bukti };
+}
+
+// ---------------- ORGAN 7b — FORMULA GRAVITASI (pusat massa 30 hari) ----------------
+// Sumber: gravitas v2 (kesan-terakhir). arahTarikan NARIK-ATAS/BAWAH dari
+// pusat massa volume 30 hari memperkuat sisi searah dan memangkas sisi lawan:
+//   faktorGravitas(sisi) = clamp(1 + 0.12 × searah, 0.88, 1.12)
+export function koreksiGravitas(m: MasukanLintasan, sisi: SisiMagnet): { faktor: number; bukti: string } {
+  const g = m.gravitas;
+  if (!g || !g.arah || g.arah === 'NETRAL-ORBIT') return { faktor: 1, bukti: 'FORMULA GRAVITASI: pusat massa netral/tak terbaca — faktor ×1.000' };
+  const searah = (g.arah === 'NARIK-ATAS' && sisi === 'ATAS') || (g.arah === 'NARIK-BAWAH' && sisi === 'BAWAH') ? 1 : -1;
+  const faktor = Math.round(clamp(1 + 0.12 * searah, 0.88, 1.12) * 1000) / 1000;
+  const bukti = `FORMULA GRAVITASI: ${g.arah} (pusat massa 30h ${g.cm30 !== null ? `$${g.cm30.toFixed(5)}` : '—'}) → sisi ${sisi.toLowerCase()} ${searah > 0 ? 'SEARAH gravitasi' : 'MELAWAN gravitasi'} (faktor ×${faktor.toFixed(3)})`;
+  return { faktor, bukti };
+}
+
+// ---------------- ORGAN 8 — FORMULA TEMBOK-WAKTU (kalender tokenomik RESMI) ----------------
+// Sumber: db/elsa/tokenomik/kalender.json — angka ber-TANGGAL keras dari
+// dokumen resmi penerbit (bukan tebakan). UNLOCK/VESTING/DISTRIBUSI = tembok
+// jual (menekan ke bawah); LISTING = pintu beli (menopang ke atas).
+//   pro     = clamp(1 − hariMenuju/45, 0, 1)          — dekat dinding = kuat
+//   tegangan = tekananSupply %/bulan ÷ 2 (clamp 0..1)  — default 0.5 bila tak terbaca
+//   kuat    = bearish ? pro × tegangan : pro
+//   faktorKalender(sisi) = clamp(1 + 0.18 × searah × kuat, 0.82, 1.18)
+export function koreksiKalender(m: MasukanLintasan, sisi: SisiMagnet): { faktor: number; bukti: string } {
+  const k = m.kalender;
+  if (!k || !k.dinding.length) return { faktor: 1, bukti: 'FORMULA TEMBOK-WAKTU: tidak ada peristiwa keras di jendela 45 hari — faktor ×1.000' };
+  const d = k.dinding[0];
+  const bearish = /UNLOCK|VESTING|DISTRIBUSI/.test(d.tipe);
+  const bullish = d.tipe === 'LISTING';
+  if (!bearish && !bullish) return { faktor: 1, bukti: `FORMULA TEMBOK-WAKTU: "${d.kejadian}" (${d.tipe}, ${d.tanggal}) tidak bersifat jual/beli arah — faktor ×1.000` };
+  const pro = clamp(1 - d.hariMenuju / 45, 0, 1);
+  const tegangan = k.tekananBulanPct !== null ? clamp(k.tekananBulanPct / 2, 0, 1) : 0.5;
+  const kuat = bearish ? pro * tegangan : pro;
+  const searah = (bearish ? (sisi === 'BAWAH' ? 1 : -1) : (sisi === 'ATAS' ? 1 : -1)) * kuat;
+  const faktor = Math.round(clamp(1 + 0.18 * searah, 0.82, 1.18) * 1000) / 1000;
+  const bukti = `FORMULA TEMBOK-WAKTU: dinding keras "${d.kejadian}" ${d.tanggal} (${d.hariMenuju} hari, ${d.tingkat}) → sisi ${sisi.toLowerCase()} ${searah > 0 ? 'DITOPANG' : 'DIPANGKAS'} (dekat ${(pro * 100).toFixed(0)}% × tegangan supply ${(tegangan * 100).toFixed(0)}% → faktor ×${faktor.toFixed(3)})`;
+  return { faktor, bukti };
+}
+
+// ---------------- ORGAN 9 — FORMULA DUDUKAN (sikap holder dompet-hold) ----------------
+// Sumber: db/elsa/dompet-hold.json (top-100 dompet, Blockscout Base).
+// Supply terkunci (vesting/treasury/pool/infra) + sabar (akumulasi/diam) =
+// lantai; flip/distribusi = lantai retak.
+//   D = clamp((terkunci% + sabar% − flip%) / 40, −1, +1)
+//   D > +0.2 → dudukan kokoh : sapu bawah cenderung DIBELI BALIK (rebound)
+//   D < −0.2 → dudukan retak : sapu bawah bisa jadi JATUH BERANTAI
+export function bacaDudukan(m: MasukanLintasan): { D: number | null; bukti: string } {
+  const h = m.holder;
+  if (!h) return { D: null, bukti: 'FORMULA DUDUKAN: sikap holder tak terbaca — dudukan netral (jujur, tanpa angka karangan)' };
+  const D = Math.round(clamp((h.terkunciPct + h.sabarPct - h.flipPct) / 40, -1, 1) * 1000) / 1000;
+  const bukti = `FORMULA DUDUKAN: terkunci ${h.terkunciPct.toFixed(1)}% + sabar ${h.sabarPct.toFixed(1)}% − flip/distribusi ${h.flipPct.toFixed(1)}% ÷ 40 = ${D >= 0 ? '+' : ''}${D} (${D > 0.2 ? 'DUDUKAN KOKOH — sapu bawah rawan dibeli balik' : D < -0.2 ? 'DUDUKAN RETAK — distribusi menipiskan lantai' : 'DUDUKAN NETRAL'})`;
+  return { D, bukti };
+}
+
+// ---------------- ORGAN 10 — PAPAN URUTAN (bukan teka-teki lagi) ----------------
+// Keluhan pemilik: "masih nampak sulit dimengerti… masih jadikan banyak acuan
+// seperti teka-teki". Papan menaruh SEMUA urutan + SEMUA koreksi + SEMUA sumber
+// dalam satu lembar yang dibaca seperti cerita: M1 → M2 → M3, jalur, tembok
+// waktu, bursa, holder — dan rumus setiap angka.
+export type BarisPapan = {
+  urutanKe: number; label: string; sisi: SisiMagnet; harga: number; jenis: string;
+  tarikanMentah: number; skorFinal: number; arus: StatusArus;
+  koreksiArus: number; koreksiBursa: number; koreksiKalender: number; koreksiGravitas: number;
+  sisaKorbanBelakangPct: number | null;
+  kalimat: string;
+};
+export type PapanUrutan = {
+  at: string;
+  baris: BarisPapan[];
+  jalurKalimat: string | null;
+  tembokKalimat: string | null;
+  bursaKalimat: string; holderKalimat: string; gravitasKalimat: string | null;
+  cerita: string;
+  formula: string[];
+};
+
+function bangunPapan(urutanKoreksi: MagnetBerat[], arus: ArusMagnet[], jalur: JalurBaca | null, m: MasukanLintasan, dudukan: { D: number | null; bukti: string }): PapanUrutan {
+  const baris: BarisPapan[] = [];
+  urutanKoreksi.forEach((u, i) => {
+    const a = arus.find((x) => x.harga === u.harga && x.sisi === u.sisi);
+    const sisa = a?.ukur.bensinSisaPct ?? null;
+    baris.push({
+      urutanKe: i + 1,
+      label: `M${i + 1}`,
+      sisi: u.sisi, harga: u.harga, jenis: u.jenis,
+      tarikanMentah: u.tarikan, skorFinal: u.tarikanKoreksi, arus: a?.status ?? 'ARUS-LEMAH',
+      koreksiArus: Math.round((a?.koreksi ?? 1) * 1000) / 1000,
+      koreksiBursa: u.koreksiBursa, koreksiKalender: u.koreksiKalender, koreksiGravitas: u.koreksiGravitas,
+      sisaKorbanBelakangPct: sisa,
+      kalimat: `M${i + 1} = $${u.harga.toPrecision(5)} (${u.jenis}, sisi ${u.sisi.toLowerCase()}) — tarikan mentah T ${u.tarikan} → SKOR FINAL ${u.tarikanKoreksi} (arus ${a?.status ?? '—'} ×${(a?.koreksi ?? 1).toFixed(2)} · bursa ×${u.koreksiBursa.toFixed(3)} · kalender ×${u.koreksiKalender.toFixed(3)} · gravitasi ×${u.koreksiGravitas.toFixed(3)})${sisa !== null ? ` · sisa korban di belakangnya ${(sisa * 100).toFixed(0)}%` : ''}`,
+    });
+  });
+  const b = m.bursa, k = m.kalender, h = m.holder, g = m.gravitas;
+  const bursaKalimat = b && b.devPct !== null && b.medianHarga
+    ? `BURSA: median ${b.nSumber} sumber lintas-exchange $${b.medianHarga.toFixed(5)} vs venue $${m.harga.toPrecision(5)} (dev ${b.devPct >= 0 ? '+' : ''}${b.devPct.toFixed(2)}%) — ${b.devPct > 0.05 ? 'venue DI BAWAH konsensus: arus naik menuju median' : b.devPct < -0.05 ? 'venue DI ATAS konsensus: arus turun menuju median' : 'harga venue rata dengan konsensus lintas-bursa'}`
+    : 'BURSA: median lintas-sumber belum terbaca — koreksi bursa jujur netral';
+  const tembokKalimat = k && k.dinding.length
+    ? `TEMBOOK WAKTU: "${k.dinding[0].kejadian}" ${k.dinding[0].tanggal} (${k.dinding[0].hariMenuju} hari lagi, ${k.dinding[0].tingkat}) — jalur yang melewatinya dipangkas; tekanan supply ${k.tekananBulanPct !== null ? `${k.tekananBulanPct.toFixed(2)}%/bulan` : 'magnitudo default'}`
+    : 'TEMBOOK WAKTU: tidak ada peristiwa keras di jendela 45 hari';
+  const holderKalimat = h
+    ? `HOLDER: terkunci ${h.terkunciPct.toFixed(1)}% · sabar ${h.sabarPct.toFixed(1)}% · flip/distribusi ${h.flipPct.toFixed(1)}% → dudukan D ${dudukan.D ?? '—'} (${(dudukan.D ?? 0) > 0.2 ? 'kokoh — lantai dipertahankan' : (dudukan.D ?? 0) < -0.2 ? 'retak — lantai menipis' : 'netral'})`
+    : 'HOLDER: sikap dompet belum terbaca — dudukan jujur netral';
+  const gravitasKalimat = g && g.cm30
+    ? `GRAVITASI: ${g.arah} — pusat massa volume 30 hari $${g.cm30.toFixed(5)}${g.gpct !== null ? ` (harga ${Math.abs(g.gpct).toFixed(1)}% di ${g.gpct > 0 ? 'atas' : 'bawah'} massa)` : ''}`
+    : null;
+  const jalurKalimat = jalur
+    ? `JALUR: ${jalur.jalurUtama === 'MAMPIR' ? `MAMPIR-DULU p ${(jalur.pMampir * 100).toFixed(0)}% — harga ${jalur.mampir ? `mampir dulu ke ${jalur.mampir.sisi.toLowerCase()} $${jalur.mampir.harga.toPrecision(5)}` : 'mampir ke sisi lawan'} menyapu likuiditasnya, BARU loncat ke M1 $${jalur.M1.harga.toPrecision(5)}` : `LURUS p ${(jalur.pLurus * 100).toFixed(0)}% — harga langsung ke M1 $${jalur.M1.harga.toPrecision(5)} tanpa mampir ke sisi lawan`}`
+    : null;
+  const cerita = [
+    `URUTAN TARIKAN SAAT INI: ${baris.slice(0, 3).map((b2) => `${b2.label} $${b2.harga.toPrecision(5)} (skor ${b2.skorFinal}, arus ${b2.arus})`).join(' → ')}${baris.length > 3 ? ` → ${baris.length - 3} level berikutnya di papan` : ''}.`,
+    jalurKalimat ?? '',
+    tembokKalimat,
+    bursaKalimat,
+    holderKalimat,
+  ].filter(Boolean).join(' ');
+  return {
+    at: new Date().toISOString(),
+    baris,
+    jalurKalimat, tembokKalimat, bursaKalimat, holderKalimat, gravitasKalimat,
+    cerita,
+    formula: [
+      'SKOR FINAL per level = T mentah × koreksiArus (candle 1j) × koreksiBursa (median lintas-exchange) × koreksiKalender (tembok tokenomik resmi) × koreksiGravitas (pusat massa 30 hari)',
+      'koreksiBursa = clamp(1 + 0.20 × searah/1%, 0.80–1.20) — venue di bawah median lintas-bursa menopang sisi atas, di atas median menopang sisi bawah',
+      'koreksiKalender = clamp(1 + 0.18 × searah × dekat-dinding × tegangan-supply, 0.82–1.18) — UNLOCK/VESTING menekan bawah, LISTING menopang atas',
+      'koreksiGravitas = clamp(1 + 0.12 × searah, 0.88–1.12) — NARIK-ATAS memperkuat sisi atas, NARIK-BAWAH memperkuat sisi bawah',
+      'dudukan D = clamp((terkunci% + sabar% − flip%)/40, −1..+1) — memutuskan rebound vs jatuh berantai & menyetel peluang jalur mampir',
+    ],
+  };
+}
 
 // ---------------- ingatan lintasan (bertahan restart) ----------------
 type LintasanState = {
@@ -373,7 +555,9 @@ function timbangTarikan(
     ];
     return {
       harga: mg.harga, jenis: mg.jenis, sisi, usd: mg.usd, jarakPct: Math.round(jarakPct * 100) / 100,
-      tarikan, tarikanKoreksi: tarikan, komponen, bukti, narasi: mg.narasi,
+      tarikan, tarikanKoreksi: tarikan,
+      koreksiArus: 1, koreksiBursa: 1, koreksiKalender: 1, koreksiGravitas: 1, buktiV3: [], // diisi denyut (v3)
+      komponen, bukti, narasi: mg.narasi,
     };
   });
 }
@@ -471,7 +655,11 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
   if (akumAktif) reboundAlasan.push(`akumulasi senyap spot ${m.akumulasiKlasifikasi} — orang besar MENAMPUNG saat harga diseret turun`);
   if (spotNet > 5e4) reboundAlasan.push(`netflow whale spot positif ${fmtUsd(spotNet)} — dana segar masuk, bukan kabur`);
   if (wkl === 'PUMP_JUJUR' || wkl === 'MENGUMPULKAN') reboundAlasan.push(`whale top-20 ${wkl} — pemain besar di sisi beli`);
-  const jatuhBerantai = m.korbanKaskade === 'LONG' && !akumAktif && spotNet <= 0;
+  // v3 DUDUKAN: holder kokoh → sapu bawah cenderung dibeli balik (rebound),
+  // bukan jatuh berantai; dudukan retak → kaskade bawah lebih layak
+  const dudukanPola = bacaDudukan(m);
+  if (dudukanPola.D !== null && dudukanPola.D > 0.2) reboundAlasan.push(`dudukan holder kokoh (D ${dudukanPola.D}) — ${m.holder?.teks ?? 'supply besar terkunci/sabar'}`);
+  const jatuhBerantai = m.korbanKaskade === 'LONG' && !akumAktif && spotNet <= 0 && (dudukanPola.D === null || dudukanPola.D <= 0.2);
   if (jatuhBerantai || (!reboundAlasan.length && sisaFuelBawahM1 > 0.45 && totalLong > 0)) {
     return {
       pola: 'JATUH-BERANTAI', judul: POLA_DEFS['JATUH-BERANTAI'], arahPertama: 'TURUN',
@@ -482,7 +670,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
         `urutan tarikan: M1 magnet ${M1.jenis} $${M1.harga.toPrecision(5)} (T ${M1.tarikan}) — korban ${fmtUsd(M1.usd)} long menggantung di bawah`,
         `KAKI-1: harga diseret TURUN dulu menyapu long — tarikan bawah ${bawahMax.toFixed(1)} menang ${Math.abs(marginTarikan)} poin dari atas ${atasMax.toFixed(1)}`,
         M2b ? `KAKI-2: jebol M1, korban berikutnya di $${M2b.harga.toPrecision(5)} tersapu (domino likuidasi)` : `KAKI-2: tidak ada magnet bawah kedua — setelah M1 cenderung berhenti/mantul (jujur: peta berhenti di ISTIRAHAT)`,
-        `jawaban "naik dulu?" — TIDAK: tidak ada tanda akumulasi menampung (${akumAktif ? 'terdeteksi' : 'tidak terdeteksi'}), spot net ${fmtUsd(spotNet)}`,
+        `jawaban "naik dulu?" — TIDAK: tidak ada tanda akumulasi menampung (${akumAktif ? 'terdeteksi' : 'tidak terdeteksi'}), spot net ${fmtUsd(spotNet)}${dudukanPola.D !== null ? `, dudukan holder ${dudukanPola.D} (${dudukanPola.D < -0.2 ? 'retak — lantai menipis' : 'netral'})` : ''}`,
       ],
       alasanTidakLain: `bukan SAPU-TURUN-LALU-REBOUND: ${akumAktif ? 'ternyata akumulasi aktif' : 'tidak ada akumulasi senyap, spot net tidak positif, whale tidak di sisi beli'} — sapuan tanpa penampung lanjut jatuh`,
     };
@@ -655,6 +843,13 @@ export function bacaJalur(
       + 0.10 * ekonomi
       + 0.10 * mentah;
     if (arusMampir.status === 'JEBAKAN-SEMENTARA') pMampir *= 0.65; // sudah dipanen — tidak dikunjungi lagi
+    // v3 DUDUKAN: holder kokoh → sapu bawah dibeli balik lalu lanjut (mampir naik);
+    // holder retak → mampir bawah berisiko jadi jatuh berantai (mampir turun)
+    const dudJalur = bacaDudukan(m);
+    if (mampir.sisi === 'BAWAH' && dudJalur.D !== null) {
+      if (dudJalur.D > 0.2) { pMampir = clamp(pMampir * 1.1, 0.05, 0.85); }
+      else if (dudJalur.D < -0.2) { pMampir = clamp(pMampir * 0.88, 0.05, 0.85); }
+    }
     // kepahaman jalur (≥4 sampel) memodulasi — bentuk jalur yang sering salah didiskon
     const rep = akurasiJalur('MAMPIR');
     if (rep.a !== null) pMampir *= 0.75 + 0.5 * rep.a;
@@ -667,6 +862,7 @@ export function bacaJalur(
       `${M1.jarakPct > 2 * mampir.jarakPct ? `M1 ${M1.jarakPct.toFixed(2)}% jauhnya > 2× jarak mampir — ekonomi jalur: sapu yang dekat dulu (bobot 0.10)` : 'jarak M1 tak jauh lebih panjang dari mampir — ekonomi jalur netral (bobot 0.10)'}`,
       `${mentah === 1 ? 'mampir MENTAH (0 sentuhan/0 sweep 1j) — likuiditas belum dipanen (bobot 0.10)' : 'mampir bekas digigit — sebagian likuiditas sudah dipanen (bobot 0.10 × 0.3)'}`,
       arusMampir.status === 'JEBAKAN-SEMENTARA' ? '⚠ mampir sendiri jebakan sementara (sudah sering ditusuk-tutup-balik) — peluang dipangkas ×0.65' : `arus mampir: ${arusMampir.status}`,
+      dudJalur.D !== null && mampir.sisi === 'BAWAH' && dudJalur.D > 0.2 ? `dudukan holder kokoh (D ${dudJalur.D}) — sapu bawah cenderung dibeli balik lalu lanjut ke M1 (modulasi ×1.10)` : dudJalur.D !== null && mampir.sisi === 'BAWAH' && dudJalur.D < -0.2 ? `dudukan holder retak (D ${dudJalur.D}) — mampir bawah berisiko jadi jatuh berantai, bukan mampir rebound (modulasi ×0.88)` : `dudukan holder ${dudJalur.D ?? 'tak terbaca'} — modulasi tidak menyala`,
       rep.a !== null ? `rekam jejak jalur MAMPIR: ${(rep.a * 100).toFixed(0)}% benar dari ${rep.n} sampel — modulasi ×${(0.75 + 0.5 * rep.a).toFixed(2)}` : `rekam jejak jalur MAMPIR belum cukup (${rep.n}/4 sampel) — belum memodulasi`,
     ];
   }
@@ -783,11 +979,23 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
   const tarikanBawah = beratBawah.length ? Math.max(...beratBawah.map((b) => b.tarikan)) : 0;
   st.tarikanTerakhir = { at: st.at, atas: tarikanAtas, bawah: tarikanBawah };
 
-  // 2b) v2 PEMBACA-ARUS: vonis arus SEMUA magnet dari candle 1j, lalu urutan koreksi
+  // 2b) v2 PEMBACA-ARUS + v3 PENGAYAAN: vonis arus dari candle 1j nyata, lalu
+  // tarikan koreksi FINAL = T × arus × bursa × kalender × gravitasi — empat
+  // sumber daya baru kini ikut memutuskan urutan M1..Mn
   const arus = bacaArus(semua, m);
+  const dudukan = bacaDudukan(m);
   for (const a of arus) {
     const mb = semua.find((x) => x.harga === a.harga && x.sisi === a.sisi);
-    if (mb) mb.tarikanKoreksi = a.tarikanKoreksi;
+    if (!mb) continue;
+    const bursa = koreksiBursa(m, mb.sisi);
+    const kalender = koreksiKalender(m, mb.sisi);
+    const gravitas = koreksiGravitas(m, mb.sisi);
+    mb.koreksiArus = a.koreksi;
+    mb.koreksiBursa = bursa.faktor;
+    mb.koreksiKalender = kalender.faktor;
+    mb.koreksiGravitas = gravitas.faktor;
+    mb.buktiV3 = [bursa.bukti, kalender.bukti, gravitas.bukti];
+    mb.tarikanKoreksi = Math.round(mb.tarikan * a.koreksi * bursa.faktor * kalender.faktor * gravitas.faktor * 10) / 10;
   }
   const urutanKoreksi = [...semua].sort((a, b) => b.tarikanKoreksi - a.tarikanKoreksi).slice(0, 6);
   if (urutan[0] && urutanKoreksi[0] && urutan[0].harga !== urutanKoreksi[0].harga) {
@@ -936,6 +1144,7 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
       : 'tak ada prediksi lintasan layak saat ini (tarikan tipis / magnet satu sisi kosong) — otak lintasan tetap menimbang dan jujur menunggu, TIDAK memaksakan pola',
   };
 
+  const papan = bangunPapan(urutanKoreksi, arus, jalur, m, dudukan);
   const jiwa: LintasanJiwa = {
     at: st.at, denyutKe: st.denyutKe, harga: m.harga,
     urutan: urutanKoreksi, // v2: urutan tampil = urutan KOREKSI ARUS (M1..Mn ditopang arus, T mentah tetap tampil)
@@ -943,6 +1152,7 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
     pola,
     arus,
     jalur,
+    papan, // v3 PENGAYAAN: satu lembar cerita — urutan + jalur + tembok + bursa + holder
     keyakinanTerbuka: st.terbuka,
     keyakinanSelesai: st.selesai.slice(0, 12),
     jalurTerbuka: st.jalurTerbuka,
@@ -963,6 +1173,9 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
       'v2: arus dibaca dari candle 1j NYATA — sweep (tusuk-lalu-tutup-balik) = jebakan sementara, bukan arus; fatamorgana (jarak >24× ATR 1j / bensin habis di belakangnya) didiskon dari tarikan tampil',
       'v2: urutan M1..Mn yang tampil memakai tarikan KOREKSI arus — debat m1/m2 berakhir pada urutan yang ditopang arus, T mentah tetap tampil apa adanya',
       'v2: jalur mampir (turun dulu ke m3, baru loncat ke m1) diumumkan SEBELUM kejadian & diadili candle 1j — JALUR-SALAH dihitung salah penuh',
+      'v3: SKOR FINAL = T × koreksiArus(1j) × koreksiBursa(median lintas-exchange) × koreksiKalender(tokenomik resmi) × koreksiGravitas(pusat massa) — empat sumber daya baru ikut memutuskan urutan, tiap faktor tampil dengan rumusnya di papan',
+      'v3: dudukan holder (dompet-hold) memutuskan rebound vs jatuh berantai dan menyetel peluang jalur mampir — D = (terkunci% + sabar% − flip%)/40',
+      'v3: papan urutan = M1..Mn + jalur + tembok waktu + bursa + holder dalam satu lembar cerita — peta waktu berhenti menjadi teka-teki',
     ],
   };
   tulisState(st);
@@ -1092,6 +1305,7 @@ export function bacaLintasanJiwa(): LintasanJiwa | null {
       at: st.at, denyutKe: st.denyutKe, harga: st.terbuka[0]?.m1.harga ?? 0,
       urutan: [], tarikanAtas: 0, tarikanBawah: 0, pola: null,
       arus: [], jalur: null, // ingatan tersimpan — denyut penuh membangun ulang arus & jalur
+      papan: { at: st.at, baris: [], jalurKalimat: null, tembokKalimat: null, bursaKalimat: 'ingatan tersimpan — papan urutan penuh dibangun di denyut payload berikutnya', holderKalimat: '—', gravitasKalimat: null, cerita: 'papan urutan dibangun penuh saat denyut berikutnya', formula: [] },
       keyakinanTerbuka: st.terbuka,
       keyakinanSelesai: st.selesai.slice(0, 12),
       jalurTerbuka: st.jalurTerbuka,
@@ -1112,4 +1326,6 @@ export const JUJUR_LINTASAN = [
   'urutan magnet lintas dua sisi dari SATU formula — bukan jarak terdekat, bukan praduga',
   'v2: arus per magnet dibaca dari candle 1j nyata (sentuhan/sweep/tembus/arus-masuk) — fatamorgana & jebakan sementara didiskon, arus nyata yang memutuskan urutan',
   'v2: peta jalur mengumumkan bentuk arus antar-level (LURUS vs MAMPIR-DULU) SEBELUM kejadian dan menyerahkan dirinya sendiri ke pengadilan candle 1j',
+  'v3 PENGAYAAN: empat sumber daya baru (sadap lintas-bursa, kalender tokenomik resmi, sikap holder dompet-hold, gravitas pusat massa) × empat formula baru (koreksiBursa, koreksiKalender, koreksiGravitas, dudukan D) — semua rumus terbuka di papan urutan',
+  'v3: papan urutan menaruh M1..Mn + jalur + tembok waktu + bursa + holder dalam satu lembar yang dibaca seperti cerita — peta waktu berhenti menjadi teka-teki',
 ];

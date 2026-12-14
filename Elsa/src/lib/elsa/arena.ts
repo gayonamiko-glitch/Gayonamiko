@@ -25,6 +25,12 @@ import { auditSelaras } from './selarasa';
 import { getPetaWaktu, kumpulkanMagnet, dedupMagnets, type PetaWaktuData } from './peta-waktu';
 import { getPraduga, type PradugaData } from './praduga';
 import { denyutLintasan, bacaLintasanJiwa, type LintasanJiwa } from './lintasan';
+// v3 PENGAYAAN PETA WAKTU (perintah pemilik 2026-12-14: "diperkaya sumber dayanya
+// juga dan formula formulanya") — empat sumber daya baru; semua baca file lokal,
+// tanpa fetch jaringan baru, tanpa siklus import
+import { bacaPanen } from './sadap-tertinggi';              // kanal F: median harga lintas-sumber
+import { peristiwaDalamJendela, tekananSupply } from './tokenomik'; // kalender tokenomik RESMI
+import { hitungSikap, type DompetBaku } from './dompet-sikap';     // sikap holder (dudukan)
 import { getUjianElsa, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
@@ -1198,6 +1204,56 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     const magnetsRaw = kumpulkanMagnet(modalFull, cs, hargaNow);
     const dedupAtas = dedupMagnets(magnetsRaw.atas, hargaNow).slice(0, 4);
     const dedupBawah = dedupMagnets(magnetsRaw.bawah, hargaNow).slice(0, 3);
+    // v3 PENGAYAAN — empat sumber daya baru untuk peta waktu. SEMUA baca file
+    // lokal (panen sadap, kalender tokenomik, dompet-hold, kesan gravitas);
+    // bila salah satu gagal dibaca, field-nya null dan otak lintasan jujur
+    // memvonis netral (tanpa angka karangan).
+    const bursaBaca = (() => {
+      try {
+        const p = bacaPanen();
+        const f = p.data?.kanal?.F;
+        if (!f) return null;
+        const px = (f.sumber ?? []).map((s) => s.angka?.harga ?? null).filter((x): x is number => typeof x === 'number' && Number.isFinite(x));
+        if (px.length < 2) return null;
+        const median = [...px].sort((a, b) => a - b)[Math.floor((px.length - 1) / 2)];
+        const devPct = Math.round(((median - hargaNow) / hargaNow) * 10000) / 100;
+        return { medianHarga: median, nSumber: px.length, devPct, arahPanen: p.data?.panen?.arah ?? null, keyakinanPanen: p.data?.panen?.keyakinan ?? null, teks: f.teks };
+      } catch { return null; }
+    })();
+    const kalenderBaca = (() => {
+      try {
+        const ev = peristiwaDalamJendela(45);
+        if (!ev.length) return null;
+        const kini = Date.now();
+        const dinding = ev.slice(0, 3).map((e) => ({
+          tanggal: e.tgl,
+          hariMenuju: Math.max(0, Math.round((new Date(`${e.tgl}T00:00:00Z`).getTime() - kini) / 86_400_000)),
+          kejadian: e.kejadian, tipe: e.tipe, tingkat: e.tingkat, dampak: e.dampak,
+        }));
+        const ts = tekananSupply();
+        return { dinding, tekananBulanPct: ts?.perBulanPctTotal ?? null, teks: ts?.catatan ?? 'kalender tokenomik resmi terbaca' };
+      } catch { return null; }
+    })();
+    const holderBaca = (() => {
+      try {
+        const raw = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/dompet-hold.json', 'utf8')) as { wallets?: DompetBaku[]; hargaKini?: number; volume24j?: number; supplyToken?: number };
+        if (!raw.wallets?.length) return null;
+        const sikap = hitungSikap(raw.wallets, raw.hargaKini ?? null, raw.volume24j ?? null, raw.supplyToken ?? 1_000_000_000);
+        const dari = (kunci: string[]) => sikap.rings.filter((r) => kunci.includes(r.kunci)).reduce((s, r) => s + r.pctSupply, 0);
+        const terkunci = dari(['VESTING_TERKUNCI', 'TREASURY_MULTISIG', 'INFRA_PROTOKOL', 'LIKUIDITAS_POOL']);
+        const sabar = dari(['AKUMULASI_SABAR', 'DIAM_TAK_TERLIHAT']);
+        const flip = dari(['ROTASI_FLIP', 'DISTRIBUSI']);
+        return { terkunciPct: terkunci, sabarPct: sabar, flipPct: flip, teks: `top-${raw.wallets.length} dompet: terkunci ${terkunci.toFixed(1)}% · sabar ${sabar.toFixed(1)}% · flip/distribusi ${flip.toFixed(1)}%` };
+      } catch { return null; }
+    })();
+    const gravitasBaca = (() => {
+      try {
+        const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/gravitas/kesan-terakhir.json', 'utf8')) as { payload?: { medan?: { massa?: { cm30?: number | null; gpct?: number | null; arahTarikan?: string } } } };
+        const massa = j.payload?.medan?.massa;
+        if (!massa?.cm30) return null;
+        return { arah: massa.arahTarikan ?? 'NETRAL-ORBIT', cm30: massa.cm30, gpct: massa.gpct ?? null, teks: `gravitas v2: ${massa.arahTarikan} — pusat massa 30 hari $${massa.cm30.toFixed(5)}` };
+      } catch { return null; }
+    })();
     lintasan = await denyutLintasan({
       harga: hargaNow,
       magnets: { atas: dedupAtas, bawah: dedupBawah },
@@ -1213,6 +1269,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       ema21: (() => { const e = ema(cs.map((c) => c.c), 21); return e[e.length - 1]; })(),
       candles1d: cs,
       candles1h: cs60, // v2 PEMBACA-ARUS: mata intraday — cs60 (96 candle 1j nyata) sudah diambil untuk VERIFIKASI-HASIL; kini juga menopang pengadilan & pembacaan arus
+      bursa: bursaBaca,       // v3: median lintas-exchange (bukan acuan satu bursa)
+      kalender: kalenderBaca, // v3: tembok waktu ber-tanggal keras (tokenomik resmi)
+      holder: holderBaca,     // v3: dudukan holder (lantai kokoh/retak)
+      gravitas: gravitasBaca, // v3: arah tarikan pusat massa 30 hari
     });
   } catch (e) {
     lintasan = lintasan ?? null;

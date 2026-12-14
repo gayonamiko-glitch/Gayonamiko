@@ -104,6 +104,17 @@ function tanggalDari(hari: number): string {
   return new Date(Date.now() + Math.max(0, Math.round(hari)) * 86_400_000).toISOString().slice(0, 10);
 }
 const fmtUsd = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(2)} jt` : v >= 1e3 ? `${(v / 1e3).toFixed(0)} rb` : `${Math.round(v)}`);
+// v3: parse angka ber-satuan dari kalender tokenomik ("38.16M ELSA" → 38_160_000)
+// — tanpa angka karangan: gagal parse = null, jujur
+function parseJumlah(s: string | null | undefined): number | null {
+  if (!s) return null;
+  const m = s.match(/([\d.,]+)\s*([KMB])/i);
+  if (!m) { const n = Number(s.replace(/[^\d.]/g, '')); return Number.isFinite(n) && n > 0 ? n : null; }
+  const n = Number(m[1].replace(/,/g, ''));
+  if (!Number.isFinite(n)) return null;
+  const k = { K: 1e3, M: 1e6, B: 1e9 }[m[2].toUpperCase()] ?? 1;
+  return n * k;
+}
 
 // level bulat psikologis: kelipatan 0.01 di bawah 0.1, kelipatan 0.05 di atas 0.1, kelipatan 0.1 di atas 0.5
 function levelBulatBerikut(h: number): number {
@@ -288,7 +299,10 @@ export async function getPetaWaktu(
   const totalLong = modal?.likuidasi?.totalLongUsd ?? 0;
   const fuelShortDiAtas = (lv: number) => (modal?.likuidasi?.topShort ?? []).filter((t) => t.harga > lv).reduce((s, t) => s + t.usd, 0);
 
-  const unlock = sumber?.unlock?.berikutnya ?? null;
+  // v3 PENGAYAAN: tembok unlock kini dari KALENDER TOKENOMIK RESMI
+  // (db/elsa/tokenomik/kalender.json — dokumen penerbit ber-tanggal keras);
+  // agregator (sumber.unlock) hanya FALLBACK bila kalender tak terbaca.
+  const unlock = await ambilUnlockResmi(sumber?.unlock?.berikutnya ?? null, harga);
   const unlockGate = unlock
     ? {
         tanggal: unlock.tanggal, hariDariSekarang: unlock.hariDariSekarang, token: unlock.token, usd: unlock.usd, pctVsBeredar: unlock.pctVsBeredar,
@@ -455,11 +469,11 @@ export async function getPetaWaktu(
     unlockGate,
     ujiMundur: umFinal,
     gelap,
-    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock + whale + kaskade + keterentangan EMA',
+    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock (v3: KALENDER TOKENOMIK RESMI ber-tanggal keras, agregator fallback) + whale + kaskade + keterentangan EMA',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
-      'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur',
+      'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur; v3: tanggalnya kini dari KALENDER TOKENOMIK RESMI (dokumen penerbit), agregator hanya fallback',
       'kaki tangga praduga (hukum 25) TANPA PLAFON/TANPA LANTAI: tinggi tidak pernah jadi alasan berhenti — satu-satunya peluang datang dari riwayat leg aset itu sendiri (NULL bila sampel <3)',
     ],
   };
@@ -468,6 +482,28 @@ export async function getPetaWaktu(
 }
 
 // ---------------- util waypoint ----------------
+// v3: tembok unlock RESMI — kalender tokenomik (dokumen penerbit ber-tanggal)
+// jadi sumber utama; bila kalender tak terbaca, fallback agregator (sumber.unlock).
+// Tipe cocok dengan sumber.unlock.berikutnya { tanggal, hariDariSekarang, token, usd, pctVsBeredar }.
+type UnlockResmi = { tanggal: string; hariDariSekarang: number; token: number; usd: number; pctVsBeredar: number };
+async function ambilUnlockResmi(fallback: UnlockResmi | null, harga: number): Promise<UnlockResmi | null> {
+  try {
+    const tk = await import('./tokenomik');
+    const kal = tk.bacaKalenderTokenomik();
+    const kini = Date.now();
+    const ev = (kal?.peristiwa ?? [])
+      .map((e) => ({ ...e, ms: new Date(`${e.tgl}T00:00:00Z`).getTime() }))
+      .filter((e) => Number.isFinite(e.ms) && e.ms >= kini && /UNLOCK|VESTING|DISTRIBUSI/.test(e.tipe))
+      .sort((a, b) => a.ms - b.ms)[0];
+    if (!ev) return fallback;
+    const hariDariSekarang = Math.max(0, Math.round((ev.ms - kini) / 86_400_000));
+    const token = parseJumlah(ev.jumlah) ?? fallback?.token ?? 0;
+    const beredar = kal?.pasokan?.beredarCoinGecko ?? null;
+    const pctVsBeredar = token > 0 && beredar ? (token / beredar) * 100 : (fallback?.pctVsBeredar ?? 5);
+    return { tanggal: ev.tgl, hariDariSekarang, token, usd: token * harga, pctVsBeredar };
+  } catch { return fallback; } // kalender tak terbaca — agregator tetap dipakai (jujur)
+}
+
 function e21Now(cs: Candle[]): number {
   return ema(cs.map((c) => c.c), 21)[cs.length - 1];
 }
