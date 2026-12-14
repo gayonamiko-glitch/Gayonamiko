@@ -34731,3 +34731,8 @@
 {"at":"2026-12-14T10:46:27.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-14T10:47:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-14T10:48:30.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-14T10:49:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-14T10:50:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-14T10:51:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-14T10:52:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-14T10:53:57.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}

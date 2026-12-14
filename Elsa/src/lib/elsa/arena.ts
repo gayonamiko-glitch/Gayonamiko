@@ -9,13 +9,13 @@
 // Adaptasi satu koin diumumkan jujur di UI (K=1 dari hukum V301).
 // ============================================================
 import { Candle, ema, mean, stdev } from './indicators';
-import { getCandles, ticker24h, SIMBOL, SIMBOL_LABEL, BTC } from './bybit';
+import { getCandles, ticker24h, SIMBOL, SIMBOL_LABEL } from './bybit';
 import { arahVonis } from './arah';
 import { catatNaluriHidup, adiliNaluri } from './naluri'; // AR-L10 rekam jejak naluri pra-kejadian
 import { klVonis } from './kompleks';
 import { buildSgVision } from './vision';
 import { tambahEntri, verifikasiRantai, Ledger, EntriKunci, H_CEK, sha256Hex } from './prareg';
-import { garch11, betaVsBtc, profilVolume, divRsi, kejutPump, monteCarlo, atrPctOf } from './warisan';
+import { garch11, iramaDiri, profilVolume, divRsi, kejutPump, monteCarlo, atrPctOf } from './warisan';
 import { DOCTRINE } from './doctrine-data';
 import { getModalRingkas, getModalPayload } from './modal';
 import { getAliranData, type AliranData } from './aliran';
@@ -196,9 +196,9 @@ export function klasifikasiRezim(cs: Candle[]): { rezim: string; ket: string } {
 
 // ---------------- faktor komposit (9 faktor, bobot arena sumber) ----------------
 const BOBOT_FAKTOR: Record<string, number> = {
-  mom7: 0.14, mom30: 0.12, emaAlign: 0.13, rsi: 0.12, volSurge: 0.09, atrInv: 0.12, distHigh: 0.12, btcCorr: 0.10, m4h: 0.06,
+  mom7: 0.14, mom30: 0.12, emaAlign: 0.13, rsi: 0.12, volSurge: 0.09, atrInv: 0.12, distHigh: 0.12, iramaDiri: 0.10, m4h: 0.06,
 };
-export function faktorKomposit(cs: Candle[], btc: Candle[], perubahan4j: number) {
+export function faktorKomposit(cs: Candle[], perubahan4j: number) {
   const n = cs.length;
   const price = cs[n - 1].c;
   const mom7 = ((price - cs[Math.max(0, n - 8)].c) / cs[Math.max(0, n - 8)].c) * 100;
@@ -228,7 +228,7 @@ export function faktorKomposit(cs: Candle[], btc: Candle[], perubahan4j: number)
   const e21 = ema(cs.map((c) => c.c), 21);
   const e50 = ema(cs.map((c) => c.c), 50);
   const emaAlign = (e9[n - 1] > e21[n - 1] ? 1 : -1) + (e21[n - 1] > e50[n - 1] ? 1 : -1);
-  const { beta, r2 } = betaVsBtc(cs, btc);
+  const { elastisitas, kohesi } = iramaDiri(cs);
   const skor = {
     mom7: Math.max(0, Math.min(1, 0.5 + mom7 / 20)),
     mom30: Math.max(0, Math.min(1, 0.5 + mom30 / 40)),
@@ -237,7 +237,7 @@ export function faktorKomposit(cs: Candle[], btc: Candle[], perubahan4j: number)
     volSurge: Math.max(0, Math.min(1, 0.45 + (volSurge - 1) / 2)),
     atrInv: Math.max(0, Math.min(1, 1 - atrPct / 25)),
     distHigh: Math.max(0, Math.min(1, 1 - Math.abs(distHigh) / 25)),
-    btcCorr: Math.max(0, Math.min(1, r2)),
+    iramaDiri: Math.max(0, Math.min(1, kohesi)),
     m4h: Math.max(0, Math.min(1, 0.5 + perubahan4j / 15)),
   };
   let komposit = 0;
@@ -247,7 +247,7 @@ export function faktorKomposit(cs: Candle[], btc: Candle[], perubahan4j: number)
     totalBobot += w;
   }
   komposit = komposit / totalBobot;
-  return { skor, mom7, mom30, atrPct, rsi: Math.round(rsiA), volSurge, distHigh, emaAlign, beta, r2, komposit };
+  return { skor, mom7, mom30, atrPct, rsi: Math.round(rsiA), volSurge, distHigh, emaAlign, elastisitas, kohesi, komposit };
 }
 
 // ---------------- ingatan berjenjang ----------------
@@ -310,9 +310,9 @@ function clampDrift(v: number): number {
 }
 
 // ---------------- 7 mesin warisan ----------------
-function buildWarisan(cs: Candle[], btc: Candle[], cs6h: Candle[]) {
+function buildWarisan(cs: Candle[], cs6h: Candle[]) {
   const garch = garch11(cs);
-  const beta = betaVsBtc(cs, btc);
+  const irama = iramaDiri(cs);
   const pv = profilVolume(cs);
   const div = divRsi(cs);
   const kejut = kejutPump(cs6h, garch.sigma24jPct);
@@ -327,8 +327,8 @@ function buildWarisan(cs: Candle[], btc: Candle[], cs6h: Candle[]) {
     sigma24jPct: garch.sigma24jPct,
     modelVol: garch.modelVol,
     persistensi: garch.persistensi,
-    beta: beta.beta,
-    r2Beta: beta.r2,
+    elastisitas: irama.elastisitas,
+    kohesi: irama.kohesi,
     poc: pv.poc,
     profilVolume: pv.ket,
     divRSI: div,
@@ -445,7 +445,7 @@ function hitungPertumbuhan(cs: Candle[], neuronKasus = 0) {
     { id: 'L0', name: 'PEMULA-TERADILI', desc: 'masih membangun ingatan & bukti' };
   const kurikulum = [
     { id: 'IGNISI-KALIBRASI', lever: 'P', label: 'Kalibrasi radar anti-kecolongan', why: 'radar ignisi baru menyala — latensi deteksi (tanda→MENYALA) kini diukur tiap ledakan dan harus terus mengecil; setiap kasus menanam neuron', action: 'bandingkan latensi antar kasus di tab Radar Anti-Kecolongan; kalau radar terlambat, turunkan ambang MERANGKAK', dAgiPp: 0.25 },
-    { id: 'SIZING', lever: 'G', label: 'Ukuran posisi adaptif (sizing)', why: 'cyborg baru bilang BUY/SELL, belum berapa porsi', action: 'porsi = f(keyakinan, ATR, beta BTC) → tugas ke-8/12', dAgiPp: 0.34 },
+    { id: 'SIZING', lever: 'G', label: 'Ukuran posisi adaptif (sizing)', why: 'cyborg baru bilang BUY/SELL, belum berapa porsi', action: 'porsi = f(keyakinan, ATR, elastisitas diri) → tugas ke-8/12', dAgiPp: 0.34 },
     { id: '4H-RADAR', lever: 'A', label: 'Konfirmasi 4 jam lebih dalam', why: 'm4h saat ini skor tipis — radar intraday perlu candle 4h nyata', action: 'gabung candle 4h Bybit ke dewan bukti', dAgiPp: 0.29 },
     { id: 'WYCKOFF', lever: 'P', label: 'Fase Wyckoff eksplisit', why: 'tracker episode sudah membaca pool; fase markup/distribusi belum diberi label', action: 'tambah label fase A-E di panel Kepastian Arah', dAgiPp: 0.22 },
     { id: 'FUNDING', lever: 'A', label: 'Iklim derivatif', why: 'funding rate & open interest perp ELSAUSDT belum masuk dewan', action: 'tambah endpoint funding Bybit ke dewan bukti', dAgiPp: 0.18 },
@@ -571,7 +571,7 @@ async function nilaiKemarin(cs: Candle[], cs60: Candle[]) {
   simpan();
 }
 
-async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>) {
+async function kunciHari(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>) {
   const hari = dayOf(cs[cs.length - 1].t);
   // OTAK SUMBER HIDUP — matriks sumber ikut bersaksi di dewan arah saat rencana
   // hari ini diputuskan (dipakai, bukan pajangan mati)
@@ -613,7 +613,7 @@ async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
       toko.relockHari = hari;
       simpan();
       // jatuh terus — kunci ulang rencana searah vonis baru (zaman berikutnya)
-      await kunciSlot(cs, btc, cs6h, t24, hari, { zaman: (a.zaman ?? 1) + 1, trigger: 'KUNCI ULANG SELARAS — vonis hidup berbalik sebelum sasaran tersentuh' });
+      await kunciSlot(cs, cs6h, t24, hari, { zaman: (a.zaman ?? 1) + 1, trigger: 'KUNCI ULANG SELARAS — vonis hidup berbalik sebelum sasaran tersentuh' });
       return;
     } else {
       // konflik tanpa pembatalan: sasaran sudah tersentuh / kepastian < 60 / batas relock harian
@@ -629,7 +629,7 @@ async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
   // SLOT BARU — kunci slot zaman-1 hari ini (dilarang doble: pantau-terus yang
   // membuat zaman 2,3,… lewat kunciSlot; slotTerakhirCoba mencegah spam kunci)
   if (!toko.aktif && toko.slotTerakhirCoba?.hari !== hari) {
-    await kunciSlot(cs, btc, cs6h, t24, hari, { zaman: 1, trigger: 'KUNCI HARIAN — slot pertama hari ini dari harga hidup' });
+    await kunciSlot(cs, cs6h, t24, hari, { zaman: 1, trigger: 'KUNCI HARIAN — slot pertama hari ini dari harga hidup' });
   }
 }
 
@@ -637,7 +637,7 @@ async function kunciHari(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Await
 // Dipakai tiga jalan: kunci harian, kunci-ulang selaras, dan REKALKULASI MANDIRI
 // pantau-terus. Semua memakai mesin yang sama dari harga hidup — metode segar
 // (ATR kini, vonis kini, MC seed zaman), bukan angka sisa slot lama.
-async function kunciSlot(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, hari: string, opsi: { zaman: number; trigger: string; entryHidup?: number }) {
+async function kunciSlot(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, hari: string, opsi: { zaman: number; trigger: string; entryHidup?: number }) {
   toko.slotTerakhirCoba = { hari, zaman: opsi.zaman };
   // OTAK SUMBER HIDUP — kesaksian sumber ikut dewan saat rencana zaman-N dikunci
   const sbSlot = await getSumberData().catch(() => null);

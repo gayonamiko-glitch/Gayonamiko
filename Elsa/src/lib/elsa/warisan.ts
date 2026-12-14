@@ -56,29 +56,39 @@ export function garch11(cs: Candle[]) {
   };
 }
 
-// ---------- Beta vs BTC + R² ----------
-export function betaVsBtc(cs: Candle[], btc: Candle[]) {
-  const n = Math.min(cs.length, btc.length);
-  if (n < 20) return { beta: 0, r2: 0 };
-  const rE: number[] = [];
-  const rB: number[] = [];
-  for (let i = 1; i < n; i++) {
-    rE.push((cs[i].c - cs[i - 1].c) / cs[i - 1].c);
-    rB.push((btc[i].c - btc[i - 1].c) / btc[i - 1].c);
+// ---------- Elastisitas diri + kohesi irama (HUKUM KEMURNIAN KOIN, pemilik
+// 2026-12-14: "tidak ada penyebutan koin lain dalam aspek kita") ----------
+// Dua ukuran yang DIBACA DARI MEDANNYA SENDIRI, bukan dari koin lain:
+//   · elastisitas = ATR% hari kini ÷ median ATR% 90 hari — seberapa melar
+//     medan ELSA dari bentuk normalnya sendiri (pengganti beta lintas-koin);
+//   · kohesi = kekuatan irama dirinya: dari 20 hari terakhir, berapa banyak
+//     return hari-i searah (atau konsisten melawan) momentum 5-harinya —
+//     max(ikut, lawan) dipetakan 0.5..1 → 0..1. Makin tinggi, makin bisa
+//     diandalkan iramanya sendiri sebagai sinyal.
+export function iramaDiri(cs: Candle[]) {
+  const n = cs.length;
+  if (n < 30) return { elastisitas: 1, kohesi: 0 };
+  const jend = cs.slice(Math.max(0, n - 91));
+  const nilaiAtr: number[] = [];
+  for (let i = 13; i < jend.length; i++) nilaiAtr.push(atrPctOf(jend.slice(i - 13, i + 1), 14));
+  const kini = nilaiAtr[nilaiAtr.length - 1] ?? atrPctOf(cs, 14);
+  const terurut = nilaiAtr.filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b);
+  const median = terurut.length ? terurut[Math.floor(terurut.length / 2)] : kini;
+  const elastisitas = median > 1e-12 && Number.isFinite(kini) ? Math.round((kini / median) * 100) / 100 : 1;
+  const ret: number[] = [];
+  for (let i = 1; i < n; i++) ret.push((cs[i].c - cs[i - 1].c) / Math.max(cs[i - 1].c, 1e-12));
+  const jendRet = ret.slice(-21);
+  let ikut = 0;
+  let total = 0;
+  for (let i = 5; i < jendRet.length; i++) {
+    const s5 = jendRet.slice(i - 5, i).reduce((s, x) => s + x, 0);
+    if (Math.abs(s5) < 1e-12 || Math.abs(jendRet[i]) < 1e-12) continue;
+    total++;
+    if (Math.sign(s5) === Math.sign(jendRet[i])) ikut++;
   }
-  const mb = mean(rB);
-  const me = mean(rE);
-  let cov = 0;
-  let varB = 0;
-  for (let i = 0; i < rE.length; i++) {
-    cov += (rE[i] - me) * (rB[i] - mb);
-    varB += (rB[i] - mb) ** 2;
-  }
-  const beta = varB > 1e-15 ? cov / varB : 0;
-  let varE = 0;
-  for (const r of rE) varE += (r - me) ** 2;
-  const corr = Math.sqrt(varB * varE) > 1e-15 ? cov / Math.sqrt(varB * varE) : 0;
-  return { beta: Math.round(beta * 100) / 100, r2: Math.round(corr * corr * 1000) / 1000 };
+  const raw = total >= 8 ? Math.max(ikut, total - ikut) / total : 0.5; // 0.5..1
+  const kohesi = Math.round(Math.max(0, Math.min(1, (raw - 0.5) * 2)) * 100) / 100;
+  return { elastisitas, kohesi };
 }
 
 // ---------- Profil volume: POC + Value Area 70% ----------

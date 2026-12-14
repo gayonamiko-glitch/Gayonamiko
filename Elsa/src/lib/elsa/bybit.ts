@@ -1,14 +1,14 @@
 // ============================================================
 // MICAPROFITA-ELSA · lapisan data — Bybit v5 publik (spot).
-// Koin tunggal: ELSAUSDT. Konteks pasar: BTCUSDT (iklim, bukan
-// koin tempur kedua). Cache memori + file agar hemat rate-limit.
+// KOIN TUNGGAL MUTLAK: ELSAUSDT (hukum kemurnian koin, pemilik
+// 2026-12-14: tidak ada penyebutan koin lain — segala iklim dibaca
+// dari medannya sendiri). Cache memori + file agar hemat rate-limit.
 // ============================================================
 import { Candle } from './indicators';
 import { spotKlinesCadangan, spotTickerCadangan } from './pasar-cadangan';
 
 export const SIMBOL = 'ELSAUSDT';
 export const SIMBOL_LABEL = 'ELSA/USDT';
-export const BTC = 'BTCUSDT';
 
 type CacheEntry = { at: number; data: Candle[] };
 const memCache = new Map<string, CacheEntry>();
