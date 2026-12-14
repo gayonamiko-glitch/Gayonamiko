@@ -1,13 +1,13 @@
 {
- "at": "2026-12-14T21:53:30Z",
+ "at": "2026-12-14T21:58:40Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 57.8,
- "jawabanKode": "NAIK",
- "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
+ "masihNaikSkor": 43.2,
+ "jawabanKode": "BUKA-CAMPUR",
+ "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
  "harga": 0.10461,
  "puncak24j": 0.12038,
- "umurPuncakMenit": 1047.9,
+ "umurPuncakMenit": 1052.9,
  "drawdownPct": 13.1,
  "kecocokanKasus": [
   {
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.47%, 11/15 menit positif",
-  "puncak 24j 1048 mnt lalu, harga 13.1% di bawahnya",
+  "momen5m +0.14%, 15/15 menit positif",
+  "puncak 24j 1053 mnt lalu, harga 13.1% di bawahnya",
   "tarik-balik 13.1% dari puncak",
-  "imbang beli +24%",
-  "perubahan 24j -6.09%",
+  "imbang beli -30%",
+  "perubahan 24j -6.07%",
   "funding 0.005% — dingin",
-  "ritme menit naik 11/15",
+  "ritme menit naik 15/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-14T21:53:30Z",
+  "at": "2026-12-14T21:58:40Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-14T20:53:27Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10487,
+  "prediksiAt": "2026-12-14T20:58:35Z",
+  "prediksi": "LEMAH",
+  "harga0": 0.10501,
   "harga60m": 0.10461,
-  "chgPct": -0.25,
+  "chgPct": -0.38,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-14T21:53:30Z",
+  "at": "2026-12-14T21:58:40Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 310.43M ELSA · LANGKAH 2027-01-20 dalam 36 hari: 25.46M/bulan · vs CoinGecko +1.22% / Dropstab +21.43%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 310430660,
+  "modelBeredar": 310432803,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.22,
    "vsDropstabPct": 21.43,
