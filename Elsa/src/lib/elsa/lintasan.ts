@@ -91,6 +91,7 @@ const DIR_LINTASAN = process.env.ELSA_DIR_LINTASAN || '/home/z/my-project/db/els
 const FILE_STATE = `${DIR_LINTASAN}/neuron.json`;
 const JAM = 3_600_000;
 const CAP_TERBUKA = 6;
+const CAP_JALUR_TERBUKA = 4; // v2: prediksi jalur terbuka max 4 — bentuk jalur diawasi, tidak menumpuk
 const CAP_SELESAI = 60;
 const CAP_DIARY = 40;
 const POLA_MIN = 4; // akurasi pola baru boleh memodulasi setelah ≥4 sampel
@@ -100,6 +101,7 @@ export type SisiMagnet = 'ATAS' | 'BAWAH';
 export type MagnetBerat = {
   harga: number; jenis: string; sisi: SisiMagnet; usd: number;
   jarakPct: number; tarikan: number;
+  tarikanKoreksi: number;                      // v2: T × koreksi arus — inilah yang mengurutkan
   komponen: { kerapatan: number; gravitasi: number; arahBensin: number; sisiSesak: number; arahOI: number; whale: number; usiaDinding: number };
   bukti: string[]; narasi: string;
 };
@@ -371,7 +373,7 @@ function timbangTarikan(
     ];
     return {
       harga: mg.harga, jenis: mg.jenis, sisi, usd: mg.usd, jarakPct: Math.round(jarakPct * 100) / 100,
-      tarikan, komponen, bukti, narasi: mg.narasi,
+      tarikan, tarikanKoreksi: tarikan, komponen, bukti, narasi: mg.narasi,
     };
   });
 }
@@ -506,6 +508,254 @@ function nSentuhAtas(m: MagnetBerat): string {
   return m.komponen.usiaDinding >= 0.99 ? 'MENTAH (belum diuji)' : `bekas gigit ${Math.round((1 - m.komponen.usiaDinding) * 6)}×`;
 }
 
+// ---------------- v2 ORGAN 5 — PEMBACA-ARUS per magnet (candle 1j NYATA) ----------------
+// Diagnosa akar keluhan pemilik: magnet dinilai TARIKANNYA, tidak pernah dinilai
+// ARUSNYA — jadi fatamorgana & jebakan sementara tampil sekelas dengan arus
+// sungguhan. Organ ini mengukur empat hal dari data intraday nyata:
+//   sentuhan : berapa candle 1j menyentuh level (dinding bekas gigit)
+//   sweep    : berapa candle DITUSUK (h/l menembus) lalu TUTUP BALIK (c di sisi lain)
+//              — likuiditas dipanen dan harga menolak lanjut = jebakan sementara
+//   tembus   : berapa candle ditutup MELAMPAUI level — arus sungguhan menembus
+//   arusMasuk: tubuh 4 candle terakhir menarik KE level atau MENJAUH (-1..+1)
+// lalu memvonis: ARUS-NYATA / ARUS-LEMAH / JEBAKAN-SEMENTARA / FATAMORGANA
+// dan mengoreksi tarikan: urutan M1..Mn yang tampil = urutan yang DITOPANG ARUS.
+function atr1hPct(cs: Candle[]): number {
+  const s = cs.slice(-15);
+  if (s.length < 2) return 0;
+  const tr = s.slice(1).map((c, i) => Math.max(c.h - c.l, Math.abs(c.c - s[i].c), Math.abs(c.l - s[i].c)) / Math.max(s[i].c, 1e-12) * 100);
+  return tr.reduce((a, b) => a + b, 0) / tr.length;
+}
+
+export function bacaArus(urutan: MagnetBerat[], m: MasukanLintasan): ArusMagnet[] {
+  const cs = m.candles1h.length >= 24 ? m.candles1h.slice(-96) : [];
+  const atr = cs.length ? atr1hPct(cs) : 0;
+  const totalShort = m.modal?.likuidasi?.totalShortUsd ?? 0;
+  const totalLong = m.modal?.likuidasi?.totalLongUsd ?? 0;
+  const oiSurut = m.oiD24j !== null && m.oiD24j < 0;
+
+  return urutan.map((u) => {
+    const atas = u.sisi === 'ATAS';
+    let sentuhan = 0, sweep = 0, tembus = 0;
+    for (const c of cs) {
+      if (atas) {
+        if (c.h >= u.harga * 0.997) sentuhan += 1;
+        if (c.h >= u.harga && c.c < u.harga * 0.997) sweep += 1;
+        if (c.c >= u.harga) tembus += 1;
+      } else {
+        if (c.l <= u.harga * 1.003) sentuhan += 1;
+        if (c.l <= u.harga && c.c > u.harga * 1.003) sweep += 1;
+        if (c.c <= u.harga) tembus += 1;
+      }
+    }
+    // arusMasuk: tubuh 4 candle terakhir — searah level = menuju, melawan = menjauh
+    // (dinormalisasi ATR 1j supaya tidak berat sebelah pada candle ber-tubuh lebar)
+    const ekor = cs.slice(-4);
+    let tubuh = 0;
+    for (const c of ekor) tubuh += atas ? (c.c - c.o) : (c.o - c.c);
+    const rataTubuh = ekor.length ? tubuh / ekor.length : 0;
+    const skala = atr > 0 ? atr : 1; // dinormalisasi ATR 1j — bukan angka rekaan
+    const arusMasukN = Math.max(-1, Math.min(1, (rataTubuh / Math.max(u.harga, 1e-12)) / (skala / 100)));
+    const jarakPct = u.jarakPct;
+    const jarakAtr = atr > 0 ? jarakPct / atr : Infinity;
+    // bensin di BELAKANG magnet: korban yang belum terpanen setelah level itu
+    const bensinSisaPct = atas
+      ? (totalShort > 0 ? (m.modal?.likuidasi?.topShort ?? []).filter((t) => t.harga > u.harga).reduce((s, t) => s + t.usd, 0) / totalShort : null)
+      : (totalLong > 0 ? (m.modal?.likuidasi?.topLong ?? []).filter((t) => t.harga < u.harga).reduce((s, t) => s + t.usd, 0) / totalLong : null);
+
+    // ---- vonis arus (urutan pengecekan penting: fatamorgana tak terjangkau dulu) ----
+    let status: StatusArus;
+    const bukti: string[] = [];
+    if (!cs.length) {
+      status = 'ARUS-LEMAH';
+      bukti.push('candle 1j belum tersedia — organ arus jujur: tidak menebak tanpa data intraday');
+    } else if (jarakAtr > 24) {
+      status = 'FATAMORGANA';
+      bukti.push(`jarak ${jarakPct.toFixed(2)}% = ${jarakAtr.toFixed(0)}× ATR 1j (${atr.toFixed(2)}%) — di luar jangkauan jendela 24 jam: tampak menarik, tak terjangkau`);
+    } else if (sweep >= 2 && tembus === 0) {
+      status = 'JEBAKAN-SEMENTARA';
+      bukti.push(`${sweep}× DITUSUK (h/l menembus level) dan ${sweep}× TUTUP BALIK di 96 candle 1j — likuiditas dipanen, harga menolak menetap di sisi ini`);
+      bukti.push(`0× ditutup melampaui level — arus belum pernah sungguh-sungguh melintasi ${u.harga.toPrecision(5)}`);
+    } else if (bensinSisaPct !== null && bensinSisaPct < 0.18 && (oiSurut || sweep >= 2)) {
+      status = 'FATAMORGANA';
+      bukti.push(`sisa korban di belakang level hanya ${(bensinSisaPct * 100).toFixed(0)}% dari total ${atas ? 'short' : 'long'}${oiSurut ? ' + OI 24j surut' : ''}${sweep >= 2 ? ` + ${sweep}× sweep` : ''} — bensin gerak habis di belakangnya`);
+    } else if (tembus >= 1 || arusMasukN >= 0.5 || (sweep === 0 && sentuhan === 0 && bensinSisaPct !== null && bensinSisaPct > 0.45)) {
+      status = 'ARUS-NYATA';
+      if (tembus >= 1) bukti.push(`${tembus}× candle 1j ditutup melampaui level 96 candle terakhir — arus sungguhan pernah melintas`);
+      if (arusMasukN >= 0.5) bukti.push(`arus masuk +${(arusMasukN * 100).toFixed(0)}%: tubuh 4 candle terakhir menarik KE level (${(rataTubuh / Math.max(u.harga, 1e-12) * 100).toFixed(3)}%/candle vs ATR 1j ${atr.toFixed(2)}%)`);
+      if (tembus === 0 && sweep === 0) bukti.push(`dinding MENTAH (0 sentuhan 1j, 0 sweep) dengan ${(bensinSisaPct! * 100).toFixed(0)}% korban menunggu di belakangnya — likuiditas belum dipanen`);
+    } else {
+      status = 'ARUS-LEMAH';
+      bukti.push(`sentuhan ${sentuhan}×, sweep ${sweep}×, tembus ${tembus}×, arus masuk ${(arusMasukN * 100).toFixed(0)}% — bukti tipis dua arah, tidak dipaksakan`);
+    }
+    if (bensinSisaPct !== null) bukti.push(`sisa korban di belakang level ${(bensinSisaPct * 100).toFixed(0)}%${jarakAtr !== Infinity ? ` · jarak ${jarakPct.toFixed(2)}% = ${jarakAtr.toFixed(1)}× ATR 1j` : ''}`);
+
+    const koreksi = status === 'ARUS-NYATA' ? 1 : status === 'ARUS-LEMAH' ? 0.9 : status === 'JEBAKAN-SEMENTARA' ? 0.85 : 0.6;
+    return {
+      harga: u.harga, jenis: u.jenis, sisi: u.sisi, status,
+      tarikan: u.tarikan, tarikanKoreksi: Math.round(u.tarikan * koreksi * 10) / 10, koreksi,
+      bukti,
+      ukur: { sentuhan1h: sentuhan, sweep1h: sweep, tembus1h: tembus, arusMasuk: Math.round(arusMasukN * 100) / 100, jarakAtr: jarakAtr === Infinity ? -1 : Math.round(jarakAtr * 10) / 10, bensinSisaPct: bensinSisaPct === null ? null : Math.round(bensinSisaPct * 1000) / 1000 },
+    };
+  });
+}
+
+// ---------------- v2 ORGAN 6 — PETA JALUR antar-level (LURUS vs MAMPIR-DULU) ----------------
+// Menjawab persis keluhan: "tampaknya akan tembak ke m1, namun turun dulu ke m3,
+// baru loncat ke m1" — jalur mampir kini DIUMUMKAN SEBELUM kejadian dengan peluang
+// dan bukti, dan diadili candle 1j (DITEPATI/JALUR-SALAH/MELEWAT).
+function sesakSisiLawanKe(m: MasukanLintasan, sisiMampir: SisiMagnet): number {
+  const funding = m.modal?.funding.sekarang ?? 0;
+  const rasio = m.orangRasioLong;
+  if (sisiMampir === 'BAWAH') return (funding >= 0.0006 || (rasio !== null && rasio >= 0.58)) ? 1 : 0;
+  return (funding <= -0.0002 || (rasio !== null && rasio <= 0.42)) ? 1 : 0;
+}
+
+export function bacaJalur(
+  urutanKoreksi: MagnetBerat[],
+  arus: ArusMagnet[],
+  st: LintasanState,
+  m: MasukanLintasan,
+): JalurBaca | null {
+  if (!urutanKoreksi.length) return null;
+  const M1 = urutanKoreksi[0];
+  const arusDari = (harga: number, sisi: SisiMagnet) => arus.find((a) => a.harga === harga && a.sisi === sisi);
+  const arusM1 = arusDari(M1.harga, M1.sisi);
+  const sisiMampir: SisiMagnet = M1.sisi === 'ATAS' ? 'BAWAH' : 'ATAS';
+  const bensinSisiMampirPct = m.bensinNaik + m.bensinTurun > 0
+    ? (sisiMampir === 'ATAS' ? m.bensinNaik : m.bensinTurun) / (m.bensinNaik + m.bensinTurun)
+    : 0.5;
+
+  // kandidat mampir: sisi lawan, DEKAT (≤4%), tarikan koreksi layak (≥50% M1), bukan fatamorgana
+  const kandidat = urutanKoreksi
+    .filter((u) => u.sisi === sisiMampir && u.tarikanKoreksi >= 0.5 * M1.tarikanKoreksi && u.jarakPct <= 4)
+    .filter((u) => arusDari(u.harga, u.sisi)?.status !== 'FATAMORGANA');
+  const mampir = kandidat.length
+    ? [...kandidat].sort((a, b) => (b.tarikanKoreksi - a.tarikanKoreksi) || (a.jarakPct - b.jarakPct))[0]
+    : null;
+  const arusMampir = mampir ? arusDari(mampir.harga, mampir.sisi) : undefined;
+
+  const akurasiJalur = (jenis: string): { a: number | null; n: number } => {
+    const kp = st.kepahaman[`JALUR:${jenis}`];
+    if (!kp || kp.n < POLA_MIN || kp.n === 0) return { a: null, n: kp?.n ?? 0 };
+    return { a: kp.benar / kp.n, n: kp.n };
+  };
+
+  let buktiMampir: string[] = [];
+  let pMampir = 0;
+  if (mampir && arusMampir) {
+    const dekat = Math.max(0, Math.min(1, 1 - mampir.jarakPct / 4));
+    const arusKeMampir = Math.max(0, arusMampir.ukur.arusMasuk);
+    const mentah = arusMampir.ukur.sweep1h === 0 && arusMampir.ukur.sentuhan1h === 0 ? 1 : 0.3;
+    const ekonomi = M1.jarakPct > 2 * mampir.jarakPct ? 1 : 0.25;
+    pMampir = 0.20
+      + 0.22 * bensinSisiMampirPct
+      + 0.14 * sesakSisiLawanKe(m, sisiMampir)
+      + 0.12 * dekat
+      + 0.12 * arusKeMampir
+      + 0.10 * ekonomi
+      + 0.10 * mentah;
+    if (arusMampir.status === 'JEBAKAN-SEMENTARA') pMampir *= 0.65; // sudah dipanen — tidak dikunjungi lagi
+    // kepahaman jalur (≥4 sampel) memodulasi — bentuk jalur yang sering salah didiskon
+    const rep = akurasiJalur('MAMPIR');
+    if (rep.a !== null) pMampir *= 0.75 + 0.5 * rep.a;
+    pMampir = Math.round(Math.max(0.05, Math.min(0.85, pMampir)) * 100) / 100;
+    buktiMampir = [
+      `bensin sisi ${sisiMampir.toLowerCase()} ${(bensinSisiMampirPct * 100).toFixed(0)}% dari total bensin — korban di arah mampir masih padat (bobot 0.22)`,
+      `${sesakSisiLawanKe(m, sisiMampir) ? 'sisi sesak: funding/kerumunan menunjuk sapuan dulu ke ' + sisiMampir.toLowerCase() + ' (bobot 0.14)' : 'sisi tidak sesak — sapuan lawan tidak dipaksa (bobot 0.14)'}`,
+      `mampir dekat: ${mampir.jarakPct.toFixed(2)}% dari harga (bobot 0.12 × ${(dekat * 100).toFixed(0)}%)`,
+      `arus masuk ke mampir ${(arusMampir.ukur.arusMasuk * 100).toFixed(0)}% (tubuh 4 candle 1j terakhir) (bobot 0.12)`,
+      `${M1.jarakPct > 2 * mampir.jarakPct ? `M1 ${M1.jarakPct.toFixed(2)}% jauhnya > 2× jarak mampir — ekonomi jalur: sapu yang dekat dulu (bobot 0.10)` : 'jarak M1 tak jauh lebih panjang dari mampir — ekonomi jalur netral (bobot 0.10)'}`,
+      `${mentah === 1 ? 'mampir MENTAH (0 sentuhan/0 sweep 1j) — likuiditas belum dipanen (bobot 0.10)' : 'mampir bekas digigit — sebagian likuiditas sudah dipanen (bobot 0.10 × 0.3)'}`,
+      arusMampir.status === 'JEBAKAN-SEMENTARA' ? '⚠ mampir sendiri jebakan sementara (sudah sering ditusuk-tutup-balik) — peluang dipangkas ×0.65' : `arus mampir: ${arusMampir.status}`,
+      rep.a !== null ? `rekam jejak jalur MAMPIR: ${(rep.a * 100).toFixed(0)}% benar dari ${rep.n} sampel — modulasi ×${(0.75 + 0.5 * rep.a).toFixed(2)}` : `rekam jejak jalur MAMPIR belum cukup (${rep.n}/4 sampel) — belum memodulasi`,
+    ];
+  }
+  const pLurus = Math.round((1 - pMampir) * 100) / 100;
+
+  const buktiLurus = [
+    `tarikan koreksi M1 ${M1.tarikanKoreksi} (arus ${arusM1?.status ?? '—'}) vs lawan ${sisiMampir.toLowerCase()} ${Math.max(...urutanKoreksi.filter((u) => u.sisi === sisiMampir).map((u) => u.tarikanKoreksi), 0)} — selisih menopang arus langsung`,
+    mampir ? `lawan terdekat ${mampir.jarakPct.toFixed(2)}% dengan arus ${arusMampir?.status} — bukan sisi yang menyala` : `tidak ada magnet sisi ${sisiMampir.toLowerCase()} layak mampir (jarak >4% / tarikan koreksi <50% M1 / fatamorgana)`,
+    `arus masuk ke M1 ${(arusM1?.ukur.arusMasuk ?? 0) * 100 >= 0 ? '+' : ''}${((arusM1?.ukur.arusMasuk ?? 0) * 100).toFixed(0)}% — tubuh candle 1j terakhir ${((arusM1?.ukur.arusMasuk ?? 0) >= 0 ? 'searah' : 'melawan')} M1`,
+  ];
+
+  const jalurUtama: 'LURUS' | 'MAMPIR' = pMampir > 0.5 ? 'MAMPIR' : 'LURUS';
+  return {
+    jalurUtama,
+    M1: { harga: M1.harga, jenis: M1.jenis, sisi: M1.sisi, tarikan: M1.tarikan, tarikanKoreksi: M1.tarikanKoreksi, arus: arusM1?.status ?? 'ARUS-LEMAH' },
+    mampir: mampir && arusMampir ? { harga: mampir.harga, jenis: mampir.jenis, sisi: mampir.sisi, tarikanKoreksi: mampir.tarikanKoreksi, jarakPct: mampir.jarakPct, arus: arusMampir.status } : null,
+    pLurus, pMampir,
+    buktiLurus, buktiMampir,
+    alasanTidakLain: jalurUtama === 'MAMPIR'
+      ? `bukan LURUS: ${pMampir >= 0.5 ? `peluang mampir ${(pMampir * 100).toFixed(0)}% > 50% — bensin sisi mampir padat dan/atau sisi sesak; pasar biasanya menyapu dulu yang dekat` : ''} — tapi tetap diadili: kalau harga langsung ke M1 tanpa mampir, prediksi ini ditandai JALUR-SALAH`
+      : `bukan MAMPIR: ${mampir ? `peluang mampir hanya ${(pMampir * 100).toFixed(0)}% (bensin/arus sisi mampir lemah${arusMampir?.status === 'JEBAKAN-SEMENTARA' ? ', mampir sudah dipanen' : ''})` : 'tidak ada kandidat mampir layak'} — kalau harga malah mampir dulu, prediksi ini ditandai JALUR-SALAH`,
+  };
+}
+
+// ---------------- v2 — adili prediksi jalur terbuka (candle 1j nyata) ----------------
+function jawabJalurTerbuka(st: LintasanState, cs: Candle[], now: number): string[] {
+  const acara: string[] = [];
+  for (const b of st.jalurTerbuka) {
+    if (b.status !== 'TERBUKA') continue;
+    const mulai = Date.parse(b.at);
+    const batas = Date.parse(b.deadlineAt);
+    const win = cs.filter((c) => c.t > mulai);
+    if (!win.length) continue;
+    const kena = (harga: number, arah: 'ATAS' | 'BAWAH') => win.find((c) => (arah === 'ATAS' ? c.h >= harga : c.l <= harga));
+    const tM1 = kena(b.m1.harga, b.m1.sisi);
+    const tMampir = b.mampir ? kena(b.mampir.harga, b.mampir.sisi) : null;
+    const sisiLawan: 'ATAS' | 'BAWAH' = b.m1.sisi === 'ATAS' ? 'BAWAH' : 'ATAS';
+    const tLawan = b.lawan && (!b.mampir || Math.abs(b.lawan.harga - b.mampir.harga) / Math.max(b.mampir.harga, 1e-12) >= 0.002)
+      ? kena(b.lawan.harga, sisiLawan)
+      : null;
+
+    let status: KeyakinanJalur['status'] | null = null;
+    let cerita = '';
+    if (b.jalur === 'MAMPIR') {
+      if (tMampir && tM1 && tMampir.t < tM1.t && (!tLawan || tMampir.t <= tLawan.t)) {
+        status = 'DITEPATI';
+        cerita = `JALUR MAMPIR TERBAYAR: harga MAMPIR dulu ke ${b.mampir!.jenis} $${b.mampir!.harga.toPrecision(5)} (${new Date(tMampir.t).toLocaleString('id-ID')}), BARU loncat ke M1 $${b.m1.harga.toPrecision(5)} (${new Date(tM1.t).toLocaleString('id-ID')}) — bentuk "mampir dulu, baru loncat" yang dulu mengelabui kini diprediksi SEBELUM kejadian`;
+      } else if (tM1 && (!tMampir || tM1.t < tMampir.t)) {
+        status = 'JALUR-SALAH';
+        cerita = `JALUR SALAH: harga langsung ke M1 $${b.m1.harga.toPrecision(5)} TANPA mampir ke ${b.mampir ? `$${b.mampir.harga.toPrecision(5)}` : 'sisi lawan'}${tMampir ? ` (mampir baru tersentuh setelahnya)` : ''} — prediksi MAMPIR-DULU gagal, bentuk arus dibaca keliru`;
+      } else if (tLawan && (!tMampir || tLawan.t < tMampir.t) && (!tM1 || tLawan.t < tM1.t)) {
+        status = 'JALUR-SALAH';
+        cerita = `JALUR SALAH: harga lari ke magnet jauh ${b.lawan!.jenis} $${b.lawan!.harga.toPrecision(5)} lebih dulu — bukan mampir dekat, bukan M1`;
+      } else if (now > batas) {
+        status = 'MELEWAT';
+        cerita = `kedaluwarsa 24j: ${tMampir ? 'mampir tersentuh tapi M1 tak kunjung loncat' : 'tidak ada yang terwujud'} — dihitung SALAH konservatif`;
+      }
+    } else {
+      if (tM1 && (!tMampir || tM1.t < tMampir.t) && (!tLawan || tM1.t < tLawan.t)) {
+        status = 'DITEPATI';
+        cerita = `JALUR LURUS TERBAYAR: harga menuju M1 $${b.m1.harga.toPrecision(5)} TANPA mampir ke sisi lawan (${new Date(tM1.t).toLocaleString('id-ID')}) — arus satu arah terbaca benar`;
+      } else if (tMampir && (!tM1 || tMampir.t < tM1.t)) {
+        status = 'JALUR-SALAH';
+        cerita = `JALUR SALAH: harga MAMPIR dulu ke ${b.mampir!.jenis} $${b.mampir!.harga.toPrecision(5)} sebelum M1 — bentuk mampir yang kini bisa dibaca, tapi kali ini prediksi LURUS keliru`;
+      } else if (tLawan && (!tM1 || tLawan.t < tM1.t)) {
+        status = 'JALUR-SALAH';
+        cerita = `JALUR SALAH: harga lari ke ${b.lawan!.jenis} $${b.lawan!.harga.toPrecision(5)} lebih dulu — langsung melawan prediksi LURUS`;
+      } else if (now > batas) {
+        status = 'MELEWAT';
+        cerita = `kedaluwarsa 24j tanpa sentuhan M1 $${b.m1.harga.toPrecision(5)} — dihitung SALAH konservatif`;
+      }
+    }
+    if (status) {
+      b.status = status;
+      b.dijawabAt = new Date(now).toISOString();
+      b.cerita = cerita;
+      nilaiKepahaman(st, `JALUR:${b.jalur}`, status === 'DITEPATI');
+      acara.push(`${b.id} (jalur ${b.jalur}) ${status}`);
+    }
+  }
+  const selesaiBaru = st.jalurTerbuka.filter((b) => b.status !== 'TERBUKA');
+  if (selesaiBaru.length) {
+    st.jalurSelesai = [...selesaiBaru, ...st.jalurSelesai].slice(0, 40);
+    st.jalurTerbuka = st.jalurTerbuka.filter((b) => b.status === 'TERBUKA');
+    for (const a of acara) catat(st, a);
+  }
+  return acara;
+}
+
 // ---------------- ORGAN 3+4 — denyut: jawab, lahirkan, kesaksian ----------------
 export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> {
   const st = bacaState();
@@ -514,21 +764,40 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
   st.at = new Date(now).toISOString();
   const jujur: string[] = [];
 
-  // 1) jawab keyakinan terbuka pakai candle 1j nyata (kaki-1 urutan → kaki-2 lanjutan)
-  const acara = jawabTerbuka(st, m.candles1d, now);
+  // PERBAIKAN PENGADILAN v2: dulu prediksi "diadili candle 1j" tapi diberi makan
+  // candle HARIAN — sapuan intraday mengaburkan pengadilan. Kini candle 1j nyata.
+  const csAdil = m.candles1h.length >= 24 ? m.candles1h : m.candles1d;
+
+  // 1) jawab keyakinan pola + prediksi jalur terbuka pakai candle 1j nyata
+  const acara = jawabTerbuka(st, csAdil, now);
+  const acaraJalur = jawabJalurTerbuka(st, csAdil, now);
 
   // 2) timbang tarikan SEMUA magnet (dua sisi, satu formula)
   const nSentuhAtasL = jumlahSentuhan(m.magnets.atas, m.candles1d, 'ATAS');
   const nSentuhBawahL = jumlahSentuhan(m.magnets.bawah, m.candles1d, 'BAWAH');
   const beratAtas = timbangTarikan(m.magnets.atas, 'ATAS', m.harga, m, nSentuhAtasL);
   const beratBawah = timbangTarikan(m.magnets.bawah, 'BAWAH', m.harga, m, nSentuhBawahL);
-  const urutan = [...beratAtas, ...beratBawah].sort((a, b) => b.tarikan - a.tarikan).slice(0, 6);
+  const semua = [...beratAtas, ...beratBawah];
+  const urutan = [...semua].sort((a, b) => b.tarikan - a.tarikan).slice(0, 6);
   const tarikanAtas = beratAtas.length ? Math.max(...beratAtas.map((b) => b.tarikan)) : 0;
   const tarikanBawah = beratBawah.length ? Math.max(...beratBawah.map((b) => b.tarikan)) : 0;
   st.tarikanTerakhir = { at: st.at, atas: tarikanAtas, bawah: tarikanBawah };
 
-  // 3) baca pola lintasan
-  const pola = bacaPola(urutan, m);
+  // 2b) v2 PEMBACA-ARUS: vonis arus SEMUA magnet dari candle 1j, lalu urutan koreksi
+  const arus = bacaArus(semua, m);
+  for (const a of arus) {
+    const mb = semua.find((x) => x.harga === a.harga && x.sisi === a.sisi);
+    if (mb) mb.tarikanKoreksi = a.tarikanKoreksi;
+  }
+  const urutanKoreksi = [...semua].sort((a, b) => b.tarikanKoreksi - a.tarikanKoreksi).slice(0, 6);
+  if (urutan[0] && urutanKoreksi[0] && urutan[0].harga !== urutanKoreksi[0].harga) {
+    const lama = arus.find((a) => a.harga === urutan[0].harga && a.sisi === urutan[0].sisi);
+    catat(st, `M1 BERPINDAH oleh koreksi arus: ${urutan[0].sisi} $${urutan[0].harga.toPrecision(5)} (T ${urutan[0].tarikan}, arus ${lama?.status ?? '—'}) digeser ke ${urutanKoreksi[0].sisi} $${urutanKoreksi[0].harga.toPrecision(5)} (T' ${urutanKoreksi[0].tarikanKoreksi}) — fatamorgana/jebakan tidak boleh jadi M1 hanya karena tarikan mentahnya tinggi`);
+  }
+
+  // 3) baca pola lintasan (dari urutan KOREKSI — arus yang memutuskan) + peta jalur
+  const pola = bacaPola(urutanKoreksi, m);
+  const jalur = bacaJalur(urutanKoreksi, arus, st, m);
 
   // 4) lahirkan keyakinan baru (anti-dobel 4 jam per M1+polA)
   if (pola && M1Layak(pola)) {
@@ -541,7 +810,7 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
     if (m.oiD24j !== null && m.oiD24j > 0) aturan.push('OI-TUMBUH');
     if (m.oiD24j !== null && m.oiD24j < 0) aturan.push('OI-SURUT');
     if (aturan.includes('FUNDING-PANAS') || aturan.includes('KERUMUNAN-SESAK')) aturan.push('KASKADE-KORBAN');
-    if (urutan[0] && urutan[0].komponen.usiaDinding >= 0.99) aturan.push('MAGNET-MENTAH');
+    if (urutanKoreksi[0] && urutanKoreksi[0].komponen.usiaDinding >= 0.99) aturan.push('MAGNET-MENTAH');
     if (pola.pola === 'SAPU-NAIK-LALU-ANTUK') aturan.push('BENSIN-TIPIS-DI-ATAS');
     if (m.squeezeSkor >= 55 || m.squeezeAktif) aturan.push('SQUEEZE-SKOR-TINGGI');
     if (m.akumulasiKlasifikasi && /AKUMULASI|SENYAP/i.test(m.akumulasiKlasifikasi)) aturan.push('AKUMULASI-SENYAP');
@@ -587,13 +856,49 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
     } else {
       catat(st, `${id} ditolak lahir — kapasitas keyakinan terbuka penuh (${CAP_TERBUKA}); yang lama diadili dulu`);
     }
+
+    // 4b) v2 PETA JALUR — prediksi jalur LURUS/MAMPIR lahir bersama pola, diumumkan
+    // SEBELUM kejadian, diadili candle 1j: mampir-dulu-ke-m3-loncat-ke-m1 bukan lagi
+    // kejutan, melainkan bentuk arus yang diprediksi dan diberi rapor.
+    if (jalur && st.jalurTerbuka.length < CAP_JALUR_TERBUKA) {
+      const pUtama = jalur.jalurUtama === 'MAMPIR' ? jalur.pMampir : jalur.pLurus;
+      const kpJ = st.kepahaman[`JALUR:${jalur.jalurUtama}`];
+      const akJ = kpJ && kpJ.n >= POLA_MIN ? kpJ.benar / kpJ.n : 0.5; // muda → netral, tidak berani pintar
+      const arusM1 = arus.find((a) => a.harga === jalur.M1.harga && a.sisi === jalur.M1.sisi);
+      const KJ = Math.max(0.05, Math.min(0.90,
+        0.30 + 0.28 * pUtama + 0.16 * konsistensi + 0.16 * akJ + 0.10 * (arusM1?.status === 'ARUS-NYATA' ? 1 : 0.3)));
+      const idJ = `J${String(st.berikutId).padStart(3, '0')}`;
+      const dobelJ = st.jalurTerbuka.some((x) => x.jalur === jalur.jalurUtama
+        && Math.abs(x.m1.harga - jalur.M1.harga) / Math.max(jalur.M1.harga, 1e-9) < 0.002
+        && now - Date.parse(x.at) < 4 * JAM);
+      if (!dobelJ) {
+        st.berikutId += 1;
+        const jalurBaru: KeyakinanJalur = {
+          id: idJ, at: st.at, jalur: jalur.jalurUtama,
+          m1: { harga: jalur.M1.harga, jenis: jalur.M1.jenis, sisi: jalur.M1.sisi, tarikanKoreksi: jalur.M1.tarikanKoreksi },
+          mampir: jalur.mampir ? { harga: jalur.mampir.harga, jenis: jalur.mampir.jenis, sisi: jalur.mampir.sisi } : null,
+          lawan: pola.lawan ? { harga: pola.lawan.harga, jenis: pola.lawan.jenis } : null,
+          pUtama,
+          deadlineAt: new Date(now + 24 * JAM).toISOString(),
+          keyakinan: Math.round(KJ * 1000) / 1000,
+          dasar: jalur.jalurUtama === 'MAMPIR'
+            ? `JALUR MAMPIR-DULU (p ${(pUtama * 100).toFixed(0)}%): harga mampir dulu ke ${jalur.mampir ? `${jalur.mampir.sisi.toLowerCase()} $${jalur.mampir.harga.toPrecision(5)}` : 'sisi lawan'} menyapu likuiditasnya, BARU loncat ke M1 ${jalur.M1.sisi.toLowerCase()} $${jalur.M1.harga.toPrecision(5)} — bentuk "turun dulu ke m3, baru loncat ke m1" yang dulu mengelabui`
+            : `JALUR LURUS (p ${(pUtama * 100).toFixed(0)}%): harga langsung ke M1 ${jalur.M1.sisi.toLowerCase()} $${jalur.M1.harga.toPrecision(5)} TANPA mampir ke sisi lawan — kalau harga malah mampir dulu, prediksi ditandai JALUR-SALAH`,
+          status: 'TERBUKA',
+        };
+        st.jalurTerbuka.push(jalurBaru);
+        catat(st, `${idJ} LAHIR — jalur ${jalur.jalurUtama} (p ${(pUtama * 100).toFixed(0)}%): ${jalur.jalurUtama === 'MAMPIR' ? `mampir ${jalur.mampir ? `$${jalur.mampir.harga.toPrecision(5)}` : 'sisi lawan'} dulu, baru loncat ke M1 $${jalur.M1.harga.toPrecision(5)}` : `langsung ke M1 $${jalur.M1.harga.toPrecision(5)}`}; deadline 24j; K=${jalurBaru.keyakinan} (p ${pUtama} · konsistensi ${konsistensi.toFixed(2)} · akurasi-jalur ${akJ.toFixed(2)} · arus-M1 ${arusM1?.status ?? '—'})`);
+      }
+    }
   } else if (pola) {
     catat(st, `pola ${pola.pola} terbaca tapi tidak layak lahir — tarikan M1 ${pola.M1.tarikan} < 42 atau margin terlalu tipis; otak menolak menebak tanpa kekuatan`);
   }
 
-  // 5) kalibrasi agregat + kepahaman
+  // 5) kalibrasi agregat + kepahaman (pola + jalur)
   const nTerjawab = st.selesai.length;
   const nBenar = st.selesai.filter((b) => b.status === 'DITEPATI').length;
+  const nJalurTerjawab = st.jalurSelesai.length;
+  const nJalurBenar = st.jalurSelesai.filter((b) => b.status === 'DITEPATI').length;
   const kepahaman = kepahamanList(st);
 
   // 6) VITAMIN — kesaksian top-2 ke dewan AR-E12
