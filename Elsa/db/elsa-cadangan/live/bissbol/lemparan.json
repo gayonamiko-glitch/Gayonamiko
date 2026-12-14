@@ -1,27 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1796322089585",
-   "waktuKunci": "2026-12-03T18:21:29.585Z",
-   "hargaKunci": 0.086925,
-   "arah": "TURUN",
-   "jenis": "CURVEBALL",
-   "targetUtama": 0.0866,
-   "targetJauh": null,
-   "zonaBawah": 0.0866,
-   "zonaAtas": 0.0882,
-   "pagarLawan": 0.088,
-   "pagarMelampaui": 0.0859,
-   "kepastian": 89,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "ASUMSI",
-   "hash": "4de89874fcd43271648be58b0d2f5e6bcefb46ae35cfd74cddb42e2516616bec",
-   "prev": "43cc8cef1035ccb758eb336e81616af985605156eda1d9108ff01125f6869592",
-   "waktuAdili": "2026-12-04T12:56:25.208Z",
-   "hasil": "STRIKE",
-   "catatan": "target $0.08660 tersentuh tanpa pagar lawan ditembus — lemparan TEPAT — ARSIP Bybit 1m 62 candle (rekonstruksi periode bola)"
-  },
-  {
    "id": "L-1796388985213",
    "waktuKunci": "2026-12-04T12:56:25.213Z",
    "hargaKunci": 0.08034,
@@ -2607,6 +2586,7 @@
   "prev": "dcc4f9324119a3501a6a91ece8d0771f5934234b0fa07f5ebe4aebc53013d129",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 9
  }
 }
