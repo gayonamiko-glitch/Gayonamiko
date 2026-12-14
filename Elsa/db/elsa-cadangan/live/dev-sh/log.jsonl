@@ -65582,3 +65582,10 @@
 {"at":"2026-12-14T22:45:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":510,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-14T22:45:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":522,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-14T22:45:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":534,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T22:45:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":547,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T22:45:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":556,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T22:45:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":568,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T22:46:07.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/bluai 404 in 27ms (compile: 3ms, render: 24ms)  GET /api/elsa 200 in 20ms (compile: 1877µs, render: 18ms)  GET /api/eul 404 in 293ms (compile: 233ms, render: 60ms)  GET /api/pharos 404 in 140ms (compile: 100ms, render: 40ms)  GET /api/elsa 200 in 32"}}
+{"at":"2026-12-14T22:51:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/bluai 404 in 27ms (compile: 3ms, render: 24ms)  GET /api/elsa 200 in 20ms (compile: 1877µs, render: 18ms)  GET /api/eul 404 in 293ms (compile: 233ms, render: 60ms)  GET /api/pharos 404 in 140ms (compile: 100ms, render: 40ms)  GET /api/elsa 200 in 32","restart_ke":0}}
+{"at":"2026-12-14T22:51:07.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-14T22:51:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
