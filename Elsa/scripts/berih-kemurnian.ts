@@ -11,6 +11,7 @@ import path from 'path';
 import { berihKemurnianDeep, berihKemurnian, ujiKemurnianGudang } from '../src/lib/elsa/kemurnian';
 
 const AKAR = '/home/z/my-project/db/elsa';
+const AKAR_CERMIN = '/home/z/my-project/db/elsa-cadangan';
 const GUDANG_DENYUT = `${AKAR}/nadi-gudang/denyut.json`;
 
 // ── 0) vonis SEBELUM sapu — kejujuran pra-berih
@@ -123,8 +124,15 @@ function sapuKunciSemua(dir: string) {
 sapuKunciSemua(AKAR);
 catat('kunci', `berkas dengan kunci legasi dibasahi: ${kunciDibasahi}`);
 
-// ── 3) vonis akhir — kejelian diadili ulang
+// ── 2c) cermin + snapshot cadangan juga disapu — jalur pulih tak boleh menghidupkan kembali kotoran
+sapuDir(AKAR_CERMIN);
+sapuKunciSemua(AKAR_CERMIN);
+catat('cermin', 'db/elsa-cadangan (live + snap) selesai disapu');
+
+// ── 3) vonis akhir — kejelian diadili ulang (gudang hidup + cermin)
 const vonis = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
-console.log(`KEMURNIAN: ${vonis.vonis} keras=${vonis.totalPelanggaranKeras} lemah=${vonis.totalPeringatanLemah}`);
-for (const t of vonis.temuanKeras) console.log(`  keras ${t.file} [${t.simbol}] ×${t.n}`);
-for (const t of vonis.temuanLemah) console.log(`  lemah ${t.file} [${t.simbol}] ×${t.n}`);
+const vonisCermin = ujiKemurnianGudang('db/elsa-cadangan', '/home/z/my-project');
+const kerasTotal = vonis.totalPelanggaranKeras + vonisCermin.totalPelanggaranKeras;
+console.log(`KEMURNIAN: ${kerasTotal === 0 ? 'LULUS' : 'GAGAL'} keras=${kerasTotal} lemah=${vonis.totalPeringatanLemah + vonisCermin.totalPeringatanLemah}`);
+for (const t of [...vonis.temuanKeras, ...vonisCermin.temuanKeras]) console.log(`  keras ${t.file} [${t.simbol}] ×${t.n}`);
+for (const t of [...vonis.temuanLemah, ...vonisCermin.temuanLemah]) console.log(`  lemah ${t.file} [${t.simbol}] ×${t.n}`);
