@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa/radar-roso 200 in 75ms (compile: 39ms, render: 36ms)
- GET /api/elsa 200 in 163ms (compile: 5ms, render: 158ms)
- GET /api/elsa 200 in 36ms (compile: 1615µs, render: 35ms)
- GET /api/pharos 404 in 120ms (compile: 40ms, render: 79ms)
- GET /api/eul 404 in 819ms (compile: 753ms, render: 67ms)
- GET /api/elsa/ujian-mandiri 200 in 9.0s (compile: 1240µs, render: 9.0s)
- GET /api/elsa 200 in 23ms (compile: 1779µs, render: 21ms)
- GET /api/elsa/wallstreet 200 in 1508ms (compile: 91ms, render: 1417ms)
- GET /api/elsa/bissbol 200 in 1842ms (compile: 5ms, render: 1837ms)
- GET /api/elsa 200 in 22ms (compile: 3ms, render: 18ms)
- GET /api/elsa/ujian-mandiri 200 in 39ms (compile: 2ms, render: 37ms)
- POST /api/elsa 200 in 427ms (compile: 1998µs, render: 425ms)
- GET /api/pharos 404 in 26ms (compile: 3ms, render: 24ms)
- GET /api/elsa 200 in 1013ms (compile: 1926µs, render: 1011ms)
- GET /api/elsa 200 in 1519ms (compile: 3ms, render: 1517ms)
- GET /api/elsa 200 in 1193ms (compile: 2ms, render: 1191ms)
- GET /api/elsa 200 in 465ms (compile: 1562µs, render: 463ms)
- GET /api/elsa 200 in 477ms (compile: 2ms, render: 475ms)
- GET /api/elsa/bissbol 200 in 380ms (compile: 371ms, render: 9ms)
- POST /api/elsa 200 in 423ms (compile: 4ms, render: 419ms)
- GET /api/elsa/bissbol 200 in 475ms (compile: 427ms, render: 48ms)
- GET /api/elsa/ujian-mandiri 200 in 183ms (compile: 3ms, render: 181ms)
- POST /api/elsa/pertumbuhan 200 in 103ms (compile: 4ms, render: 99ms)
- GET /api/elsa/radar-roso 200 in 412ms (compile: 3ms, render: 409ms)
- GET /api/elsa/radar-roso 200 in 448ms (compile: 7ms, render: 441ms)
- GET /api/elsa/wallstreet 200 in 535ms (compile: 3ms, render: 532ms)
- GET /api/elsa/wallstreet 200 in 537ms (compile: 1463µs, render: 535ms)
- GET /api/elsa/nadi 200 in 87ms (compile: 10ms, render: 78ms)
- GET /api/elsa/nadi 200 in 81ms (compile: 1954µs, render: 79ms)
- GET /api/elsa 200 in 1192ms (compile: 2ms, render: 1190ms)
- GET /api/elsa 200 in 27ms (compile: 2ms, render: 25ms)
- GET /api/elsa 200 in 20ms (compile: 1878µs, render: 18ms)
- GET /api/elsa 200 in 28ms (compile: 5ms, render: 23ms)
- GET /api/elsa/ujian-mandiri 200 in 44ms (compile: 4ms, render: 40ms)
- POST /api/elsa/pertumbuhan 200 in 135ms (compile: 2ms, render: 133ms)
- GET /api/elsa 200 in 28ms (compile: 1878µs, render: 26ms)
- GET /api/elsa 200 in 26ms (compile: 4ms, render: 22ms)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  329 |     try {
+  330 |       const zai = await ZAI.create();
+> 331 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  332 |       return hasil.map((r) => {
+  333 |         const o = rec(r);
+  334 |         return {
+[guru] web_search gagal: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:404:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:469:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  402 |     try {
+  403 |       const zai = await ZAI.create();
+> 404 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  405 |       const pilihan = arr(c?.choices);
+  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  407 |       const teks = pesan ? str(pesan.content) : null;
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:404:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:469:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  402 |     try {
+  403 |       const zai = await ZAI.create();
+> 404 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  405 |       const pilihan = arr(c?.choices);
+  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  407 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/pharos 404 in 30ms (compile: 3ms, render: 27ms)
+ GET /api/pharos/ujian-mandiri 404 in 27ms (compile: 3ms, render: 24ms)
+ POST /api/pharos/persilangan 404 in 26ms (compile: 3ms, render: 23ms)
+ POST /api/elsa/guru 500 in 10.9s (compile: 2ms, render: 10.9s)
+ GET /api/pharos 404 in 30ms (compile: 3ms, render: 27ms)
  GET /api/elsa 200 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 27ms (compile: 4ms, render: 23ms)
+ GET /api/elsa 200 in 33ms (compile: 5ms, render: 28ms)
  GET /api/elsa 200 in 22ms (compile: 3ms, render: 19ms)
