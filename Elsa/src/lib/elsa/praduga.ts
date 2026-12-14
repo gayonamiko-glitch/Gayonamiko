@@ -7,9 +7,9 @@
 // vonis teknis (H5 — dua otak boleh beda pendapat, ditulis berdua).
 //
 // LUKA KELAHIRAN (contoh kasus, terverifikasi dari candle nyata
-// venue, bukan batasan sistem): EVAA — dasar 2026-11-28 ≈ $1.18 →
-// puncak 2026-11-30 ≈ $11.8 (faktor ~×10, +900% dalam 2 hari;
-// satu bar 11-29 12:00 4h = +81.8%) sementara magnet peta arah
+// venue, bukan batasan sistem): sebuah leg di masa lalu — dasar
+// ≈ $1.18 → puncak ≈ $11.8 (faktor ~×10, +900% dalam 2 hari;
+// satu bar 4h = +81.8%) sementara magnet peta arah
 // (puncak 90 hari, cluster likuidasi, POC) hanya berani klaim
 // bekas — akar: SEMUA magnet peta menatap ke BELAKANG; leg hidup
 // tidak punya magnet maju. Pelajaran permanen (hukum 25):

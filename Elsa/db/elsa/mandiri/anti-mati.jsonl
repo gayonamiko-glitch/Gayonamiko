@@ -2568,3 +2568,4 @@
 {"at":"2026-12-14T11:04:21.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":29259,"rss_mb":1506}}
 {"at":"2026-12-14T11:04:53.000Z","kejadian":"BANGKIT","detail":{"detik":18,"kode":200}}
 {"at":"2026-12-14T11:04:53.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-14T11:07:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":218,"rss_server_mb":1964}}

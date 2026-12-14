@@ -36,9 +36,10 @@
 //      RSS outlet (Cointelegraph/Decrypt/AMBCrypto/NewsBTC/
 //      CryptoSlate/Bitcoinist/CoinEdition) disaring sebutan ELSA,
 //      Reddit JSON, CryptoPanic bila CRYPTOPANIC_KEY ada.
-//   E  MAKRO REGIME (gerbang, bukan suara arah):
-//      CoinGecko global (dominasi BTC), Fear & Greed 8 hari,
-//      BTC perp ticker + funding global.
+//   E  MAKRO & STATISTIK PASAR ELSA (gerbang, bukan suara arah):
+//      CoinGecko ELSA (mcap/rank/volume/Δ24h), Fear & Greed 8 hari,
+//      perp ticker ELSA + funding ELSA sendiri (hukum kemurnian koin
+//      2026-12-14: sumber koin lain dimusnahkan dari jaring sadap).
 //   F  RUJUKAN HARGA LINTAS SUMBER (koreksi deviasi):
 //      Bybit, MEXC, CoinGecko, CoinPaprika (search→ticker),
 //      CryptoCompare bila CC_KEY ada.
@@ -54,7 +55,7 @@
 //   D  VELOSITAS — sebutan 24h vs garis dasar 7d + leksikon naik/turun
 //              deterministik (daftar kata tercetak, nol hipnosis).
 //   E  GERBANG REGIME — F&G <20 PANIK: suara NAIK ×0.7; >75 SERAKH:
-//              suara TURUN ×0.7; funding BTC ekstrem: suara ×0.9.
+//              suara TURUN ×0.7; funding ELSA ekstrem: suara ×0.9.
 //   PANEN TOTAL — Σ w_k · arah · keyakinan · segar (paruh waktu per
 //              kanal) / Σ w_k kanal hidup; |PANEN| ≥1.0 SINYAL KUAT,
 //              ≥0.4 SINYAL LEMAH. Kanal <2 sumber hidup = BUKTI KURANG
@@ -750,17 +751,20 @@ async function kanalD(): Promise<KanalSadap> {
 async function kanalE(): Promise<KanalSadap> {
   const sumber: SumberSadap[] = [];
   const settle = await Promise.allSettled([
-    ambil('https://api.coingecko.com/api/v3/global'),
+    ambil('https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false'),
     ambil('https://api.alternative.me/fng/?limit=8'),
-    ambil('https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT'),
+    ambil('https://api.bybit.com/v5/market/tickers?category=linear&symbol=ELSAUSDT'),
   ]);
-  let dominasi: number | null = null;
+  let mcap: number | null = null, rank: number | null = null;
   if (settle[0].status === 'fulfilled' && settle[0].value.ok) {
-    const d = R(R(settle[0].value.data).data);
-    dominasi = N(R(d.market_cap_percentage)?.btc);
-    const chg = N(d.market_cap_change_percentage_24h_usd);
-    sumber.push({ id: 'E1', kanal: 'E', nama: 'CoinGecko global', status: 'HIDUP', ms: settle[0].value.ms, lihat: `dominasi BTC ${dominasi !== null ? dominasi.toFixed(2) + '%' : '—'} · mcap global Δ24h ${chg !== null ? chg.toFixed(2) + '%' : '—'}`, gagal: null, angka: { dominasiBtc: dominasi, dMcap24h: chg } });
-  } else sumber.push({ id: 'E1', kanal: 'E', nama: 'CoinGecko global', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
+    const d = R(settle[0].value.data);
+    const md = R(d.market_data);
+    mcap = N(md?.market_cap?.usd);
+    rank = N(d.market_cap_rank);
+    const chg = N(md?.price_change_percentage_24h);
+    const vol = N(md?.total_volume?.usd);
+    sumber.push({ id: 'E1', kanal: 'E', nama: 'CoinGecko ELSA', status: 'HIDUP', ms: settle[0].value.ms, lihat: `mcap ELSA $${mcap !== null ? Math.round(mcap).toLocaleString('en-US') : '—'} · rank #${rank ?? '—'} · Δ24h ${chg !== null ? chg.toFixed(2) + '%' : '—'} · vol $${vol !== null ? Math.round(vol).toLocaleString('en-US') : '—'}`, gagal: null, angka: { mcapElsa: mcap, rankElsa: rank, dHarga24h: chg, vol24: vol } });
+  } else sumber.push({ id: 'E1', kanal: 'E', nama: 'CoinGecko ELSA', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
   let fg: number | null = null, fgTrend = 0;
   if (settle[1].status === 'fulfilled' && settle[1].value.ok) {
     const arr = RA(R(settle[1].value.data).data).map(R);
@@ -772,21 +776,21 @@ async function kanalE(): Promise<KanalSadap> {
     }
     sumber.push({ id: 'E2', kanal: 'E', nama: 'Fear & Greed (alternative.me)', status: 'HIDUP', ms: settle[1].value.ms, lihat: `F&G kini ${fg ?? '—'} (${String(arr[0]?.value_classification ?? '—')}) · Δ7d ${fgTrend >= 0 ? '+' : ''}${fgTrend}`, gagal: null, angka: { fg, dFg7d: fgTrend } });
   } else sumber.push({ id: 'E2', kanal: 'E', nama: 'Fear & Greed (alternative.me)', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
-  let btcFund: number | null = null;
+  let elsaFund: number | null = null;
   if (settle[2].status === 'fulfilled' && settle[2].value.ok) {
     const l = RA(R(R(settle[2].value.data).result).list)[0];
     const fr = N(R(l)?.fundingRate), px = N(R(l)?.markPrice), pc = N(R(l)?.price24hPcnt);
-    btcFund = fr;
-    sumber.push({ id: 'E3', kanal: 'E', nama: 'BTC perp ticker (Bybit)', status: 'HIDUP', ms: settle[2].value.ms, lihat: `BTC $${px?.toLocaleString('en-US', { maximumFractionDigits: 0 }) ?? '—'} · Δ24h ${pc !== null ? (pc * 100).toFixed(2) + '%' : '—'} · funding ${fr !== null ? (fr * 100).toFixed(4) + '% per interval' : '—'}`, gagal: null, angka: { funding: fr, mark: px, dHarga24h: pc !== null ? pc * 100 : null } });
-  } else sumber.push({ id: 'E3', kanal: 'E', nama: 'BTC perp ticker (Bybit)', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
+    elsaFund = fr;
+    sumber.push({ id: 'E3', kanal: 'E', nama: 'ELSA perp ticker (Bybit)', status: 'HIDUP', ms: settle[2].value.ms, lihat: `ELSA $${px?.toFixed(5) ?? '—'} · Δ24h ${pc !== null ? (pc * 100).toFixed(2) + '%' : '—'} · funding ${fr !== null ? (fr * 100).toFixed(4) + '% per interval' : '—'}`, gagal: null, angka: { funding: fr, mark: px, dHarga24h: pc !== null ? pc * 100 : null } });
+  } else sumber.push({ id: 'E3', kanal: 'E', nama: 'ELSA perp ticker (Bybit)', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
   // GERBANG REGIME — faktor disiplin tercetak
   let regime = 'NETRAL', fNaik = 1, fTurun = 1;
   const bagian: string[] = [];
   if (fg !== null && fg < 20) { regime = 'PANIK'; fNaik = 0.7; bagian.push(`F&G ${fg} <20 PANIK → suara NAIK ×0.7`); }
   else if (fg !== null && fg > 75) { regime = 'SERAKH'; fTurun = 0.7; bagian.push(`F&G ${fg} >75 SERAKH → suara TURUN ×0.7`); }
-  if (btcFund !== null && btcFund > 0.0005) { fNaik = Math.min(fNaik, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}% ekstrem long → suara NAIK ×0.9`); }
-  else if (btcFund !== null && btcFund < -0.0003) { fTurun = Math.min(fTurun, 0.9); bagian.push(`funding BTC ${(btcFund * 100).toFixed(3)}% ekstrem short → suara TURUN ×0.9`); }
-  if (dominasi !== null) bagian.push(`dominasi BTC ${dominasi.toFixed(2)}% tercatat`);
+  if (elsaFund !== null && elsaFund > 0.0005) { fNaik = Math.min(fNaik, 0.9); bagian.push(`funding ELSA ${(elsaFund * 100).toFixed(3)}% ekstrem long → suara NAIK ×0.9`); }
+  else if (elsaFund !== null && elsaFund < -0.0003) { fTurun = Math.min(fTurun, 0.9); bagian.push(`funding ELSA ${(elsaFund * 100).toFixed(3)}% ekstrem short → suara TURUN ×0.9`); }
+  if (rank !== null) bagian.push(`rank ELSA #${rank} tercatat (mcap $${mcap !== null ? Math.round(mcap).toLocaleString('en-US') : '—'})`);
   const teks = bagian.join(' · ') || 'makro tanpa regime ekstrem terukur — tanpa pemangkasan';
   const nHidup = sumber.filter((s) => s.status === 'HIDUP').length;
   return { kode: 'E', nama: 'MAKRO REGIME (gerbang)', arah: 'NETRAL', keyakinan: null, sinyal: `REGIME=${regime} F_NAIK=${fNaik} F_TURUN=${fTurun}`, teks, nHidup, nTotal: sumber.length, buktiKurang: nHidup === 0, sumber };

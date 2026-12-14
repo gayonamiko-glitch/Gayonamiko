@@ -3,7 +3,7 @@
 // GET /api/elsa/aspek — jawaban lengkap aspek koin ELSA untuk tab
 // DOMPET HOLD TOKEN: fase siklus (crash→pemilihan→hilal→parabolik→
 // destruksi), peta lantai/hilal/destruksi berpeluang, sideways≠pump,
-// decoupling vs BTC (diukur), kalender event besar, pemodal/akuisisi,
+// irama diri (diukur, murni ELSA — autokorelasi lag-1), kalender event besar, pemodal/akuisisi,
 // rank + jejak, exchange listing/delisting live, track record prediksi.
 // Harga live diambil dari ticker venue (bybit/gate/mexc); struktur
 // dari candle harian sistem sendiri; rank/exchange dari penambang.
