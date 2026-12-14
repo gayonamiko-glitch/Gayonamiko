@@ -365,3 +365,4 @@
 {"at": "2026-12-14T11:40:12Z", "detakKe": 3972, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-14T12:42:06Z", "detakKe": 3984, "rumus": 3, "lemah": ["tape_berat_beli"]}
 {"at": "2026-12-14T13:43:41Z", "detakKe": 3996, "rumus": 2, "lemah": ["tape_berat_jual", "tape_berat_beli"]}
+{"at": "2026-12-14T14:45:26Z", "detakKe": 4008, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
