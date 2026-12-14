@@ -87,6 +87,42 @@ function sapuDir(dir: string) {
 sapuDir(AKAR);
 catat('sapu', `${berkasBerubah} berkas dibasahi → ${laporan.slice(0, 12).join(', ')}${laporan.length > 12 ? ' …' : ''}`);
 
+// ── 2b) kunci objek bernama koin legasi (manifest/hash map) — kunci diganti, nilai utuh
+let kunciDibasahi = 0;
+function sapuKunci(v: any): any {
+  if (Array.isArray(v)) return v.map(sapuKunci);
+  if (v && typeof v === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) {
+      const kBaru = /riwayat_btc/i.test(k) ? (kunciDibasahi++, k.replace(/riwayat_btc/gi, 'riwayat-legasi')) : k;
+      out[kBaru] = sapuKunci(x);
+    }
+    return out;
+  }
+  return v;
+}
+function sapuKunciSemua(dir: string) {
+  let daftar: fs.Dirent[] = [];
+  try { daftar = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+  for (const ent of daftar) {
+    const penuh = path.join(dir, ent.name);
+    let st: fs.Stats;
+    try { st = fs.statSync(penuh); } catch { continue; }
+    if (st.isDirectory()) { sapuKunciSemua(penuh); continue; }
+    if (!penuh.endsWith('.json')) continue;
+    try {
+      const asli = fs.readFileSync(penuh, 'utf8');
+      const baru = JSON.stringify(sapuKunci(JSON.parse(asli)));
+      if (baru !== JSON.stringify(JSON.parse(asli))) {
+        fs.writeFileSync(penuh, baru);
+        kunciDibasahi++;
+      }
+    } catch { /* bukan json utuh — lewati */ }
+  }
+}
+sapuKunciSemua(AKAR);
+catat('kunci', `berkas dengan kunci legasi dibasahi: ${kunciDibasahi}`);
+
 // ── 3) vonis akhir — kejelian diadili ulang
 const vonis = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
 console.log(`KEMURNIAN: ${vonis.vonis} keras=${vonis.totalPelanggaranKeras} lemah=${vonis.totalPeringatanLemah}`);

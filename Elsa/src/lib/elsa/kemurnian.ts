@@ -22,7 +22,7 @@ const SIMBOL_LAIN = [
   'BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'SHIB', 'PEPE', 'LTC', 'TRX',
   'AVAX', 'USDC', 'BUSD', 'FDUSD', 'TUSD', 'MATIC', 'ARB', 'WIF', 'ORDI',
   'SUI', 'SEI', 'INJ', 'FET', 'RNDR', 'HYPE', 'JUP', 'WLD', 'ENA', 'TIA',
-  'AIXBT', 'VIRTUAL', 'PENGU', 'WBTC', 'WETH', 'ADA', 'AAVE', 'ATOM', 'XLM',
+  'AIXBT', 'VIRTUAL', 'PENGU', 'WBTC', 'WETH', 'AAVE', 'ATOM', 'XLM',
   'XMR', 'EOS', 'ZEC', 'DASH', 'QNT', 'ROSE', 'OCEAN', 'GRT', 'CRV', 'SUSHI',
   'COMP', 'MKR', 'SNX', 'YFI', 'BAL', 'ZRX', 'KNC', 'ENJ', 'MANA', 'CHZ',
   'ALGO', 'ICP', 'FIL', 'THETA', 'VET', 'HBAR', 'EGLD', 'FLOW', 'XTZ', 'CAKE',
@@ -31,7 +31,7 @@ const SIMBOL_LAIN = [
 const SIMBOL_LAIN_LEMAH = [
   'DOT', 'OP', 'ME', 'ACT', 'ALT', 'TON', 'NEAR', 'LINK', 'UNI', 'ZK',
   'FX', 'ARC', 'APT', 'STRK', 'MOVE', 'BLUR', 'GMX', 'PENDLE', 'ETHFI', 'PUMP',
-  'GAS', 'GMT',
+  'GAS', 'GMT', 'ADA',
 ];
 // Nama lengkap koin lain — tak peduli huruf besar/kecil.
 const NAMA_LAIN = [
