@@ -1,14 +1,14 @@
 {
- "at": "2026-12-14T00:22:01Z",
+ "at": "2026-12-14T00:26:08Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 46.4,
+ "masihNaikSkor": 44.1,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.11222,
+ "harga": 0.11232,
  "puncak24j": 0.11419,
- "umurPuncakMenit": 402.2,
- "drawdownPct": 1.73,
+ "umurPuncakMenit": 406.2,
+ "drawdownPct": 1.64,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.03%, 9/15 menit positif",
-  "puncak 24j 402 mnt lalu, harga 1.7% di bawahnya",
-  "tarik-balik 1.7% dari puncak",
-  "imbang beli -1%",
-  "perubahan 24j -0.54%",
+  "momen5m -0.08%, 6/15 menit positif",
+  "puncak 24j 406 mnt lalu, harga 1.6% di bawahnya",
+  "tarik-balik 1.6% dari puncak",
+  "imbang beli -15%",
+  "perubahan 24j -0.11%",
   "funding 0.005% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 6/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-14T00:22:00Z",
+  "at": "2026-12-14T00:26:08Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-13T23:21:05Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.11291,
-  "harga60m": 0.11222,
-  "chgPct": -0.61,
-  "verdict": "TEPAT"
+  "prediksiAt": "2026-12-13T23:25:11Z",
+  "prediksi": "NAIK",
+  "harga0": 0.11313,
+  "harga60m": 0.11232,
+  "chgPct": -0.72,
+  "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-14T00:22:01Z",
+  "at": "2026-12-14T00:26:08Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 309.90M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.05% / Dropstab +21.22%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 309895462,
+  "modelBeredar": 309897171,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.05,
    "vsDropstabPct": 21.22,
