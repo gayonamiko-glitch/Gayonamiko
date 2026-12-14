@@ -297,7 +297,7 @@ function debatTimMerah(f: FaktorPlus, arah: 'BUY' | 'SELL', mem: { n: number; ed
 function skorKortex(f: ReturnType<typeof faktorKomposit>, kl: ReturnType<typeof klVonis>, arah: 'BUY' | 'SELL', duties: BuktiDuty[]): Kortex {
   const C = Math.max(0, Math.min(1, duties.filter((d) => d.pass).length / duties.length)); // Coherence
   const O = kl.aksi === 'ENTRY' ? 1 : kl.aksi === 'WAIT' ? 0.5 : 0; // Order-clarity (aksi tracker)
-  const R = Math.max(0, Math.min(1, (f.r2 + f.skor.emaAlign) / 2)); // Regime-reliability
+  const R = Math.max(0, Math.min(1, (f.kohesi + f.skor.emaAlign) / 2)); // Regime-reliability — kohesi irama diri (murni ELSA)
   const T = Math.max(0, Math.min(1, 1 - f.atrPct / 25)); // Volatility tolerance
   const E = Math.max(0, Math.min(1, f.komposit)); // Edge komposit
   const X = arah === 'BUY' ? 1 : toko.sellOn ? 1 : 0; // Execution-legal (SELL butuh knob)
@@ -643,9 +643,9 @@ async function kunciSlot(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<t
   const sbSlot = await getSumberData().catch(() => null);
   const vonis = arahVonis(cs, undefined, sbSlot?.kesaksian ?? undefined);
   const kl = klVonis(cs);
-  const f = faktorKomposit(cs, btc, t24?.perubahan24jPct ?? 0);
+  const f = faktorKomposit(cs, t24?.perubahan24jPct ?? 0);
   const rezim = klasifikasiRezim(cs);
-  const warisan = buildWarisan(cs, btc, cs6h);
+  const warisan = buildWarisan(cs, cs6h);
   const mem = ingatanSimbol();
   const disiplinAktif = (() => {
     const last10 = toko.bukuCuan.slice(-10);
@@ -661,7 +661,7 @@ async function kunciSlot(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<t
   // hidup: konflik → penalti keyakinan + serangan tim merah; menolak → penalti
   // penuh; seselaras → bertahan (+ adopsi rencana terbukti bila knob aktif).
   // Buku kasus (v4) tidak pernah dilayari di sini — hukum anti-bocor hidup.
-  const domino = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, arah);
+  const domino = hitungDominoHidup(cs, t24?.perubahan24jPct ?? 0, hari, arah);
   let keyakinan = vonis.kepastian - (disiplinAktif ? 5 : 0) - (Math.max(0, vonis.kepastian) >= 0 && 0);
   // debat dulu untuk memangkas keyakinan
   const debat = debatTimMerah({ ...f, m4hSkor: f.skor.m4h }, arah, mem, warisan, kl);
@@ -835,13 +835,13 @@ async function kunciSlot(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<t
 // dua kali (celah await dompet adalah pintu race yang sudah menelan ledger
 // nyata: satu slot dinilai 2× dan dompet jadi yatim). Semua panggilan diserialisasi.
 let antrePantau: Promise<unknown> = Promise.resolve();
-function pantauLive(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, cs60: Candle[]) {
-  const jalan = antrePantau.catch(() => null).then(() => pantauLiveInti(cs, btc, cs6h, t24, cs60));
+function pantauLive(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, cs60: Candle[]) {
+  const jalan = antrePantau.catch(() => null).then(() => pantauLiveInti(cs, cs6h, t24, cs60));
   antrePantau = jalan;
   return jalan;
 }
 
-async function pantauLiveInti(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, cs60: Candle[]) {
+async function pantauLiveInti(cs: Candle[], cs6h: Candle[], t24: Awaited<ReturnType<typeof ticker24h>>, cs60: Candle[]) {
   const hari = dayOf(cs[cs.length - 1].t);
   toko.pantauCekTerakhir = new Date().toISOString();
   // SAPU DOBEL — hasil pantau dengan hash+hasil+zaman sama hanya boleh SATU entri
@@ -995,7 +995,7 @@ async function pantauLiveInti(cs: Candle[], btc: Candle[], cs6h: Candle[], t24: 
     : 'REKALKULASI MANDIRI — TP kena: hasil dicatat, perhitungan diulang ke arah berikutnya dari harga hidup (P-3)';
   toko.pantauLog.push({ at: new Date().toISOString(), text: `rekalkulasi mandiri dimulai: zaman #${zamanLama} → #${zamanBaru} (${trigger})` });
   try {
-    await kunciSlot(cs, btc, cs6h, t24, hari, { zaman: zamanBaru, trigger, entryHidup: harga });
+    await kunciSlot(cs, cs6h, t24, hari, { zaman: zamanBaru, trigger, entryHidup: harga });
   } catch {
     toko.pantauLog.push({ at: new Date().toISOString(), text: 'kunci slot zaman berikutnya gagal — payload berikutnya mencoba lagi' });
   }
@@ -1025,15 +1025,13 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     ticker24h(SIMBOL),
     getCandles(SIMBOL, '60', 96), // VERIFIKASI-HASIL: candle 1j untuk mengadili urutan kena TP vs SL
   ]);
-  // BTC iklim — ANTI-MATI: venue menolak (403) tidak boleh membunuh arena;
-  // beta melawan BTC kembali 0 dan diberi label oleh sensus sumber.
-  let btc: Awaited<ReturnType<typeof getCandles>> = [];
-  try { btc = await getCandles(BTC, 'D', 200); } catch { /* iklim buta — arena tetap hidup */ }
+  // IKLIM DIRI — HUKUM KEMURNIAN KOIN (pemilik 2026-12-14): tidak ada koin lain
+  // dalam sistem; segala iklim dibaca dari medan ELSA sendiri (iramaDiri).
   // PANTAU TERUS dulu: TP/SL kena diadili LANGSUNG dari harga hidup + rekalkulasi
   // mandiri (bukan menunggu tutup candle). Lalu penilaian rollover & kunci harian.
-  await pantauLive(cs, btc, cs6h, t24, cs60);
+  await pantauLive(cs, cs6h, t24, cs60);
   await nilaiKemarin(cs, cs60);
-  await kunciHari(cs, btc, cs6h, t24);
+  await kunciHari(cs, cs6h, t24);
   const hari = dayOf(cs[cs.length - 1].t);
   // OTAK SUMBER HIDUP — diambil SEBELUM vonis supaya kesaksiannya duduk di dewan
   // arah (AR-E9): matriks yang dulu "berdiam tanpa ruh" kini dipakai memutuskan.
@@ -1091,11 +1089,11 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined, ignisi ? kesaksianIgnisi() : undefined);
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
-  const dominoHidup = hitungDominoHidup(cs, btc, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
+  const dominoHidup = hitungDominoHidup(cs, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');
   const kl = klVonis(cs);
-  const f = faktorKomposit(cs, btc, t24?.perubahan24jPct ?? 0);
+  const f = faktorKomposit(cs, t24?.perubahan24jPct ?? 0);
   const rezim = klasifikasiRezim(cs);
-  const warisan = buildWarisan(cs, btc, cs6h);
+  const warisan = buildWarisan(cs, cs6h);
   const mem = ingatanSimbol();
   const debat = debatTimMerah({ ...f, m4hSkor: f.skor.m4h }, vonis.vonis, mem, warisan, kl);
   // DOMINO: pengalaman konteks ikut tampil di debat payload (penalti dihitung terpisah & transparan)
@@ -1181,7 +1179,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
   } catch {
     modal = null;
   }
-  // OTAK ALIRAN — model kaskade teruji 500-soal (EVAA/PIEVERSE/AGT + ELSA)
+  // OTAK ALIRAN — model kaskade, diadili hidup oleh ujian ELSA (lapisan paham)
   let aliran: AliranData | null = null;
   try {
     aliran = await getAliranData();
@@ -1278,10 +1276,10 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     lintasan = lintasan ?? null;
     console.error('[OTAK-LINTASAN] denyut gagal:', e instanceof Error ? e.message : e);
   }
-  // OTAK PRADUGA PARABOLIK (praduga-v1, hukum 25) — jawaban luka EVAA ×10 yang
+  // OTAK PRADUGA PARABOLIK (praduga-v1, hukum 25) — jawaban luka leg ×10 yang
   // peta arah hanya berani klaim ×1.72: pemindai leg ≥2x + tangga tanpa plafon/
   // lantai + kalibrasi dari riwayat aset sendiri + bedah kejadian + vonis lanjut.
-  // Koin fokus dihitung di payload; koin lain hidup di /api/elsa/praduga?symbol=…
+  // Koin fokus dihitung di payload — SATU JALUR: tidak ada koin lain dalam sistem (hukum kemurnian koin)
   let praduga: PradugaData | null = null;
   try {
     praduga = await getPraduga(SIMBOL);
@@ -1364,13 +1362,13 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     duties, policy: [
       `SLOT TEMPUR K=1 — HUKUM EKSEKUSI V8: slot tempur dilarang berlabel TOLAK/WAIT; guard = penyesuaian bentuk pedang (stop dipanjangkan saat medan gas, knob dua pedang diangkat otomatis), eksekusi TIDAK pernah dibatalkan`,
       'Menonton = pecundang — pecundang tak mendapat pelajaran; dari eksekusi itulah cikal bakal penguatan kemampuan; rugi berapapun tak masalah (modal habis disuntik lagi: SUNTIKAN V2, V3, …)',
-      'Pindaian: 1 pasang (ELSAUSDT Bybit spot) · 200 candle harian · konteks BTC iklim',
+      'Pindaian: 1 pasang (ELSAUSDT Bybit spot) · 200 candle harian · iklim dibaca dari medannya sendiri (elastisitas + kohesi irama)',
       'Fee 0,2% × 2 = 0,4% per rencana (konservatif; Bybit taker 0,1% sebenarnya)',
       modal
         ? `FUNDAMENTAL MODAL: leverage terpasang (est) long ${modal.leverageDominan.long ?? `~${modal.leverageDominan.dominanTier}`}x / short ${modal.leverageDominan.short ?? `~${modal.leverageDominan.dominanTier}`}x (${modal.leverageDominan.nKaskade} episode kaskade terukur) · sensus ${modal.sensus.venuePerp} venue perp + ${modal.sensus.venueSpot} spot, OI universe ≈ ${modal.sensus.totalOiUsd !== null ? `${(modal.sensus.totalOiUsd / 1e6).toFixed(1)} jt USD` : '—'}, est. akun-posisi lintas venue ${modal.sensus.estUniverseAkun !== null ? modal.sensus.estUniverseAkun.toLocaleString('id-ID') : '—'} · akumulasi senyap spot: ${modal.akumulasiKlasifikasi.replace(/_/g, ' ').toLowerCase()} (skor ${modal.akumulasiSkor})`
         : 'FUNDAMENTAL MODAL: otak modal belum terbaca — memori menyusul',
       aliran
-        ? `FUNDAMENTAL ALIRAN (teruji ujian 500-soal): model kaskade bilang sisi berisiko likuidasi 6 jam = ${aliran.vonis.korban ?? 'tidak ada yang menonjol'} (skor ${aliran.vonis.skorKorban}, alarm ${aliran.vonis.alarmLevel}) · bias arah ${aliran.vonis.arah} (p ${aliran.vonis.pArah}) · orang Gate ${aliran.orang.long} long vs ${aliran.orang.short} short · likuidasi 6j: long $${Math.round(aliran.liq6j.longUsd)} vs short $${Math.round(aliran.liq6j.shortUsd)}${aliran.liq6j.dominan ? ` — dominasi ${aliran.liq6j.dominan}` : ''}`
+        ? `FUNDAMENTAL ALIRAN (diadili hidup oleh ujian ELSA): model kaskade bilang sisi berisiko likuidasi 6 jam = ${aliran.vonis.korban ?? 'tidak ada yang menonjol'} (skor ${aliran.vonis.skorKorban}, alarm ${aliran.vonis.alarmLevel}) · bias arah ${aliran.vonis.arah} (p ${aliran.vonis.pArah}) · orang Gate ${aliran.orang.long} long vs ${aliran.orang.short} short · likuidasi 6j: long $${Math.round(aliran.liq6j.longUsd)} vs short $${Math.round(aliran.liq6j.shortUsd)}${aliran.liq6j.dominan ? ` — dominasi ${aliran.liq6j.dominan}` : ''}`
         : 'FUNDAMENTAL ALIRAN: otak aliran belum terbaca (data Gate menyusul)',
       sumber
         ? `MATRIKS SUMBER (${sumber.sumberHidup} HIDUP + ${sumber.sumberTerwakili} terwakili, ${sumber.sumberTerkunci} terkunci/mati diakui jujur): unlock berikutnya ${sumber.unlock?.berikutnya ? `${sumber.unlock.berikutnya.tanggal} — ${sumber.unlock.berikutnya.hariDariSekarang} hari lagi, ${sumber.unlock.berikutnya.token.toLocaleString('id-ID')} ELSA (${sumber.unlock.berikutnya.pctVsBeredar.toFixed(1)}% dari beredar, ~$${Math.round(sumber.unlock.berikutnya.usd).toLocaleString('id-ID')}, ${sumber.unlock.berikutnya.rincian.map((r) => `${r.alokasi} ${r.tipe}`).join(' + ')})` : '—'} · venue pemimpin volume ${sumber.venueMemimpin ?? '—'} · dislokasi harga lintas venue ${sumber.dislokasiHargaPct !== null ? `${sumber.dislokasiHargaPct.toFixed(2)}%` : '—'} · DEX tekanan beli ${sumber.deksTekananBeliPct !== null ? `${sumber.deksTekananBeliPct.toFixed(0)}%` : '—'} · FDV/mcap ${sumber.supply?.rasioFdvMcap !== null && sumber.supply?.rasioFdvMcap !== undefined ? `${sumber.supply.rasioFdvMcap.toFixed(1)}×` : '—'}`

@@ -416,17 +416,12 @@ type Konteks = {
   sigma: number; posR: number; div: { bullish: boolean; bearish: boolean }; fp: Fp;
   targetPct: number; stopPct: number; guard: string[];
 };
-function konteksHari(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal): Konteks {
+function konteksHari(cs: Cand[], soal: Soal): Konteks {
   const idx = soal.idx;
   const win = cs.slice(0, idx + 1);
-  const btcWin: Candle[] = win.map((c) => {
-    const b = btcMap.get(hari(c.t));
-    if (!b) throw new Error(`BTC ${hari(c.t)} tak ada`);
-    return b;
-  });
   const vonis = arahVonis(win);
   const m4h = ((cs[idx].c - cs[idx - 1].c) / Math.max(cs[idx - 1].c, 1e-12)) * 100;
-  const f = faktorKomposit(win, btcWin, m4h);
+  const f = faktorKomposit(win, m4h);
   const rezim = klasifikasiRezim(win);
   const sigma = garch11(win).sigma24jPct;
   const lo60 = Math.min(...win.slice(-60).map((c) => c.l));
@@ -509,8 +504,8 @@ function cariKeputusan(pel: Pelajaran[], fp: Fp, hariSoal: string): { keputusan:
   return null;
 }
 
-function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, gagal: HasilSoal): boolean {
-  const k = konteksHari(cs, btcMap, soal);
+function tempaPelajaran(pel: Pelajaran[], cs: Cand[], soal: Soal, gagal: HasilSoal): boolean {
+  const k = konteksHari(cs, soal);
   const bp = bestPlan(cs, soal.idx);
   const aksi: 'BUY' | 'SELL' | 'TOLAK' = bp.anyWin ? bp.arah : 'TOLAK';
   const targetPct = bp.anyWin ? bp.targetPct : null;
@@ -535,7 +530,7 @@ function tempaPelajaran(pel: Pelajaran[], cs: Cand[], btcMap: Map<string, Candle
 }
 
 // ---------------- evaluasi satu soal ----------------
-function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: Pelajaran[]): HasilSoal {
+function evaluasiSoal(cs: Cand[], soal: Soal, pel: Pelajaran[]): HasilSoal {
   const horizonPenuh = soal.idx + HOR <= cs.length - 1; // 5 candle penghakiman sudah tersedia penuh
   const dasar: HasilSoal = {
     id: soal.id, hari: soal.hari, harga: soal.harga,
@@ -545,7 +540,7 @@ function evaluasiSoal(cs: Cand[], btcMap: Map<string, Candle>, soal: Soal, pel: 
     horizonPenuh, status: 'GAGAL', catatan: '',
   };
   try {
-    const k = konteksHari(cs, btcMap, soal);
+    const k = konteksHari(cs, soal);
     const kdp = cariKeputusan(pel, k.fp, soal.hari);
     let keputusan: 'BUY' | 'SELL' | 'TOLAK';
     let sumber: 'OTAK' | 'PELAJARAN' | 'KASUS' | 'GUARD';
@@ -661,7 +656,6 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   const t0 = Date.now();
   const pemicu = opts?.pemicu ?? 'PANEL';
   const cs = bacaRiwayat();
-  const btcMap = bacaBtc();
   const { soal: soalSet, tumbuh } = buatSoalSet(cs);
   const pel = baca<{ at: string; jumlah: number; pelajaran: Pelajaran[] }>('pelajaran.json', { at: '', jumlah: 0, pelajaran: [] }).pelajaran;
   const pelSebelum = pel.length;
@@ -674,7 +668,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
   let rDijalankan = 0;
   for (let r = 0; r < maxRonde; r++) {
     rDijalankan = r + 1;
-    const hasil = soalSet.map((s) => evaluasiSoal(cs, btcMap, s, pel));
+    const hasil = soalSet.map((s) => evaluasiSoal(cs, s, pel));
     if (r === 0) hasilRonde1 = hasil; // kejujuran formula saat sesi dibuka — inilah yang diadili sinaps
     const gagal = hasil.filter((h) => h.status === 'GAGAL');
     const netKum = (() => { let eq = 1; for (const h of hasil) eq *= 1 + h.netPct / 100; return Math.round((eq - 1) * 10000) / 100; })();
@@ -682,7 +676,7 @@ async function ujianTarikanTunggal(opts?: { maxRonde?: number; pemicu?: string }
     if (gagal.length) {
       for (const g of gagal) {
         const soal = soalSet.find((s) => s.id === g.id)!;
-        if (tempaPelajaran(pel, cs, btcMap, soal, g)) baru++;
+        if (tempaPelajaran(pel, cs, soal, g)) baru++;
       }
       if (baru > 0) tulis('pelajaran.json', { at: new Date().toISOString(), jumlah: pel.length, pelajaran: pel });
     }
@@ -858,9 +852,9 @@ export type Konsultasi = {
 
 // sidik-jari hidup — logika fingerprint PERSIS sama dengan ujian
 // (satu standar sidik-jari untuk ujian & hidup, dilarang dua standar)
-export function fingerprintHidup(cs: Candle[], btcWin: Candle[], m4h: number, hariIni: string) {
+export function fingerprintHidup(cs: Candle[], m4h: number, hariIni: string) {
   const vonis = arahVonis(cs);
-  const f = faktorKomposit(cs, btcWin, m4h);
+  const f = faktorKomposit(cs, m4h);
   const rezim = klasifikasiRezim(cs);
   const sigma = garch11(cs).sigma24jPct;
   const lo60 = Math.min(...cs.slice(-60).map((c) => c.l));
@@ -910,14 +904,13 @@ export function konsultasiKonteksOnly(pel: Pelajaran[], fp: Fp, hariIni: string)
 // Ini jantung validasi mesin upgrade: knob dihitung DARI ANGKA NYATA DI SINI.
 export async function ujianKonteksOnly(): Promise<{ soal: number; dijawabKonteks: number; lulus: number; gagal: number; netPct: number }> {
   const cs = bacaRiwayat();
-  const btcMap = bacaBtc();
   const { soal: soalSet } = buatSoalSet(cs);
   const pel = bacaPelajaranSemua().filter((p) => p.fpVersi < 4);
   let dijawabKonteks = 0;
   let lulus = 0;
   let net = 0;
   for (const s of soalSet) {
-    const h = evaluasiSoal(cs, btcMap, s, pel);
+    const h = evaluasiSoal(cs, s, pel);
     if (h.sumber === 'PELAJARAN') dijawabKonteks++;
     if (h.status === 'LULUS') lulus++;
     net += h.netPct;

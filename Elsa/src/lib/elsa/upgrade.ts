@@ -148,8 +148,8 @@ export async function bangunNeuron(paksa = false): Promise<{ baru: boolean; neur
 }
 
 // ---------------- konsultasi hidup (dipanggil kunciSlot & payload) ----------------
-export function hitungDominoHidup(cs: Candle[], btcWin: Candle[], m4h: number, hariIni: string, vonisVonis: 'BUY' | 'SELL') {
-  const { fp } = fingerprintHidup(cs, btcWin, m4h, hariIni);
+export function hitungDominoHidup(cs: Candle[], m4h: number, hariIni: string, vonisVonis: 'BUY' | 'SELL') {
+  const { fp } = fingerprintHidup(cs, m4h, hariIni);
   const pel = bacaPelajaranSemua();
   const konsultasi = konsultasiKonteksOnly(pel, fp, hariIni);
   const neuron = bacaNeuron();

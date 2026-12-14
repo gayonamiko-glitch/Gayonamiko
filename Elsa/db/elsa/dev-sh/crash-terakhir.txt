@@ -1,3 +1,4 @@
+Export BTC doesn't exist in target module
 [0m [90m 30 |[39m [36mimport[39m fs [36mfrom[39m [32m'fs'[39m[33m;[39m
  [90m 31 |[39m [36mimport[39m { [33mCandle[39m } [36mfrom[39m [32m'./indicators'[39m[33m;[39m
 [31m[1m>[22m[39m[90m 32 |[39m [36mimport[39m { [33mSIMBOL[39m[33m,[39m [33mBTC[39m[33m,[39m getCandles } [36mfrom[39m [32m'./bybit'[39m[33m;[39m
@@ -16,25 +17,24 @@ Import trace:
     ./src/app/api/elsa/route.ts
 
 
+ GET /api/elsa 500 in 31ms (compile: 28ms, render: 2ms)
+⨯ ./src/lib/elsa/denyut.ts:32:1
+Export BTC doesn't exist in target module
+[0m [90m 30 |[39m [36mimport[39m fs [36mfrom[39m [32m'fs'[39m[33m;[39m
+ [90m 31 |[39m [36mimport[39m { [33mCandle[39m } [36mfrom[39m [32m'./indicators'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 32 |[39m [36mimport[39m { [33mSIMBOL[39m[33m,[39m [33mBTC[39m[33m,[39m getCandles } [36mfrom[39m [32m'./bybit'[39m[33m;[39m
+ [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 33 |[39m [36mimport[39m type { [33mBarisUjianMandiri[39m } [36mfrom[39m [32m'./arena'[39m[33m;[39m [90m// type-only: tanpa sirkul runtime[39m
+ [90m 34 |[39m [36mimport[39m { catatOtonomi } [36mfrom[39m [32m'./otonomi'[39m[33m;[39m
+ [90m 35 |[39m [36mimport[39m { belajarDariUjianMandiri[33m,[39m tandaiDenyutPaham } [36mfrom[39m [32m'./paham'[39m[33m;[39m[0m
 
-./src/lib/elsa/arena.ts:18:1
-Export betaVsBtc doesn't exist in target module
-[0m [90m 16 |[39m [36mimport[39m { buildSgVision } [36mfrom[39m [32m'./vision'[39m[33m;[39m
- [90m 17 |[39m [36mimport[39m { tambahEntri[33m,[39m verifikasiRantai[33m,[39m [33mLedger[39m[33m,[39m [33mEntriKunci[39m[33m,[39m [33mH_CEK[39m[33m,[39m sha256Hex } [36mfrom[39m [32m'./prareg'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 18 |[39m [36mimport[39m { garch11[33m,[39m betaVsBtc[33m,[39m profilVolume[33m,[39m divRsi[33m,[39m kejutPump[33m,[39m monteCarlo[33m,[39m atrPctOf } [36mfrom[39m [32m'./warisan'[39m[33m;[39m
- [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 19 |[39m [36mimport[39m { [33mDOCTRINE[39m } [36mfrom[39m [32m'./doctrine-data'[39m[33m;[39m
- [90m 20 |[39m [36mimport[39m { getModalRingkas[33m,[39m getModalPayload } [36mfrom[39m [32m'./modal'[39m[33m;[39m
- [90m 21 |[39m [36mimport[39m { getAliranData[33m,[39m type [33mAliranData[39m } [36mfrom[39m [32m'./aliran'[39m[33m;[39m[0m
-
-The export betaVsBtc was not found in module [project]/src/lib/elsa/warisan.ts [app-route] (ecmascript).
-Did you mean to import gaussOf?
+The export BTC was not found in module [project]/src/lib/elsa/bybit.ts [app-route] (ecmascript).
+Did you mean to import getCandles?
 All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
 
 Import trace:
   App Route:
-    ./src/lib/elsa/arena.ts
+    ./src/lib/elsa/denyut.ts
     ./src/app/api/elsa/route.ts
 
 
- GET /api/elsa 500 in 100ms (compile: 95ms, render: 5ms)

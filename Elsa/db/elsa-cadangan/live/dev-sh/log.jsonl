@@ -63380,3 +63380,7 @@
 {"at":"2026-12-14T10:53:18.000Z","peristiwa":"MULAI","detail":{"pid":15875,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-14T10:53:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-14T10:54:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":57,"mode":"dev.sh"}}
+{"at":"2026-12-14T10:54:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":87,"mode":"dev.sh"}}
+{"at":"2026-12-14T10:55:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":118,"mode":"dev.sh"}}
+{"at":"2026-12-14T10:55:35.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"Import trace:   App Route:     ./src/lib/elsa/denyut.ts     ./src/app/api/elsa/route.ts   "}}
+{"at":"2026-12-14T10:56:38.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}

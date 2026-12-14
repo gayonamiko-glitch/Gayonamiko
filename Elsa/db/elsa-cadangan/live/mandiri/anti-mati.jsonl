@@ -2544,3 +2544,19 @@
 {"at":"2026-12-14T10:53:16.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":8524,"rss_mb":1946,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
 {"at":"2026-12-14T10:53:16.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-14T10:53:16.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":8524,"rss_mb":1940}}
+{"at":"2026-12-14T10:55:03.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"500"}}
+{"at":"2026-12-14T10:55:32.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":16007,"rss_mb":1393,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-12-14T10:55:32.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-14T10:55:32.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":16007,"rss_mb":1389}}
+{"at":"2026-12-14T10:55:58.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-14T10:56:38.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 48 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-14T10:56:44.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 54 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-14T10:57:38.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"500"}}
+{"at":"2026-12-14T10:58:06.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":21206,"umur_detik":82,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-14T10:58:26.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":224,"rss_server_mb":1339}}
+{"at":"2026-12-14T10:58:34.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":21206,"umur_detik":110,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-14T10:59:02.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":21206,"umur_detik":138,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-14T10:59:31.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":21206,"rss_mb":1292,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-12-14T10:59:31.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-14T10:59:31.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":21206,"rss_mb":1279}}
+{"at":"2026-12-14T10:59:57.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
