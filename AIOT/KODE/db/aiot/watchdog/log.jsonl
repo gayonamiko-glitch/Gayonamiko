@@ -42015,3 +42015,23 @@
 {"at":"2026-12-14T07:39:56+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
 {"at":"2026-12-14T07:39:58+00:00","jenis":"ZOMBIE","pesan":"pid 14539 hidup tapi denyut beku 143799dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-14T07:39:58+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-14T07:46:23+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1710) — aplikasi & API menjawab"}
+{"at":"2026-12-14T07:54:24+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1720) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:03:07+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-14T08:11:06+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-14T08:18:13+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1750) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:26:11+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1760) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:34:09+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1770) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:42:08+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1780) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:50:04+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1790) — aplikasi & API menjawab"}
+{"at":"2026-12-14T08:58:08+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1800) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:06:54+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-14T09:14:06+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1820) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:22:06+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1830) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:30:02+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1840) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:37:58+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1850) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:45:05+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-14T09:45:55+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1860) — aplikasi & API menjawab"}
+{"at":"2026-12-14T09:54:01+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1870) — aplikasi & API menjawab"}
+{"at":"2026-12-14T10:01:59+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1880) — aplikasi & API menjawab"}
+{"at":"2026-12-14T10:10:00+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-1890) — aplikasi & API menjawab"}
