@@ -442,7 +442,7 @@ export const KELUARGA_VOTER: Record<string, string> = {
   // tambang — posisi bersama
   TURUNAN_OI: 'TURUNAN', LONGSHORT_5M: 'TURUNAN', FUNDING_ARUS: 'TURUNAN',
   // tambang — angin pasar
-  IKLIM_BTC: 'IKLIM', TEBAR_VENUE: 'IKLIM',
+  IKLIM_DIRI: 'IKLIM', TEBAR_VENUE: 'IKLIM',
   // meteran
   KALIBRASI_ATR: 'KALIBRASI',
 };
@@ -818,7 +818,7 @@ export function hitungBissbol(m: MasukanBissbol): BissbolData {
   // ---------- WASIT V4: massa KEP-BERBOBOT + KELUARGA (formula dari banyak tab) ----------
   // kekuatan keyakinan ikut mengangkat suara: voter kep 90 mengalahkan voter kep 30
   // padahal bobot sama — ini formula yang kurang di v3 (konsensus lama hanya
-  // menghitung jumlah bobot, sehingga TAPE 48 dan BTC 90 dihitung setara).
+  // menghitung jumlah bobot, sehingga TAPE 48 dan IKLIM DIRI 90 dihitung setara).
   const massaKepNaik = voters.filter((x) => x.arah === 'NAIK' && x.hidup).reduce((s, x) => s + x.bobotEfektif * x.keyakinan, 0);
   const massaKepTurun = voters.filter((x) => x.arah === 'TURUN' && x.hidup).reduce((s, x) => s + x.bobotEfektif * x.keyakinan, 0);
   const massaKep = massaKepNaik + massaKepTurun;

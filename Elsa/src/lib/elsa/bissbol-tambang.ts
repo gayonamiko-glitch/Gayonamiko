@@ -20,7 +20,8 @@
 // V4 menggali 6 SUMBER LAGI (total 18 tambang → 23 voter) + konsensus
 // kep-berbobot + keluarga voter di otak bissbol.ts.
 // Semua sumber dilabel BUKTI venue / NULL jujur — tidak ada karangan.
-// DISIPLIN: KOIN TUNGGAL ELSAUSDT; BTCUSDT = iklim, bukan koin tempur.
+// DISIPLIN: KOIN TUNGGAL MUTLAK ELSAUSDT — hukum kemurnian koin (pemilik
+// 2026-12-14): TIDAK ADA koin lain dalam sistem; iklim dibaca dari medannya sendiri.
 // ============================================================
 import { Candle, ema, rsi, atr, clamp } from './indicators';
 import {
@@ -86,7 +87,7 @@ const DAFTAR: Baris[] = [
   { kunci: 'BUKU_MENDALAM', nama: 'BUKU ORDER MENDALAM (imbalance bid/ask ±2%)', keluarga: 'BUKU', bobot: 0.11 },
   { kunci: 'TURUNAN_OI', nama: 'TURUNAN — OI & FUNDING (posisi bersama)', keluarga: 'TURUNAN', bobot: 0.08 },
   { kunci: 'LONGSHORT_5M', nama: 'RASIO LONG/SHORT 5-MENIT (kerumunan akun)', keluarga: 'TURUNAN', bobot: 0.06 },
-  { kunci: 'IKLIM_BTC', nama: 'IKLIM BTC (angin pasar, beta konteks)', keluarga: 'IKLIM', bobot: 0.08 },
+  { kunci: 'IKLIM_DIRI', nama: 'IKLIM DIRI (angin medannya sendiri: EMA+momentum 12h ELSA)', keluarga: 'IKLIM', bobot: 0.08 },
   { kunci: 'STRUKTUR_MTF', nama: 'STRUKTUR MULTI-TIMEFRAME (EMA 5m→4h)', keluarga: 'STRUKTUR', bobot: 0.12 },
   { kunci: 'MOMENTUM_RSI', nama: 'MOMENTUM RSI+MACD (15m)', keluarga: 'STRUKTUR', bobot: 0.10 },
   { kunci: 'VWAP_SESI', nama: 'VWAP 4-JAM (garis nilai sesi)', keluarga: 'GRAVITASI', bobot: 0.09 },
@@ -230,13 +231,13 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
     }
   }
 
-  // ---- 5. IKLIM BTC (kline 60m×48, EMA9/21 + momentum 12h; Bybit → MEXC cadangan) ----
+  // ---- 5. IKLIM DIRI (kline ELSA 60m×48, EMA9/21 + momentum 12h — angin medannya sendiri; Bybit → MEXC cadangan) ----
   {
     const b = DAFTAR[4];
     try {
-      const { cs } = await klineSpotSym('BTCUSDT', '60', 48);
-      if (cs.length < 30) throw new Error('kline BTC kurang');
-      venue.push('BTC kline');
+      const { cs } = await klineSpot(SIMBOL, '60', 48);
+      if (cs.length < 30) throw new Error('kline ELSA 60m kurang');
+      venue.push('ELSA kline 60m');
       const closes = cs.map((c) => c.c);
       const e9 = ema(closes, 9), e21 = ema(closes, 21);
       const gap = ((e9[e9.length - 1] - e21[e21.length - 1]) / e21[e21.length - 1]) * 100;
@@ -244,9 +245,9 @@ export async function panenTambang(candle1mDariOrgan?: Candle[]): Promise<Tamban
       const arah: ArahVote = gap > 0.05 || mom12 > 0.6 ? 'NAIK' : gap < -0.05 || mom12 < -0.6 ? 'TURUN' : 'NETRAL';
       const kek = Math.min(90, Math.abs(gap) * 900 + Math.abs(mom12) * 9 + 16);
       hasil[b.kunci] = sumber(b, arah, kek, 'BUKTI',
-        `BTC $${closes[closes.length - 1].toFixed(0)} — EMA9 vs EMA21 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)}% · momen 12-jam ${mom12 >= 0 ? '+' : ''}${mom12.toFixed(2)}% — iklim ${arah === 'NAIK' ? 'menguntungkan (angin belakang)' : arah === 'TURUN' ? 'memburuk (angin depan)' : 'datar'}`);
+        `ELSA $${closes[closes.length - 1].toFixed(5)} — EMA9 vs EMA21 ${gap >= 0 ? '+' : ''}${gap.toFixed(2)}% · momen 12-jam ${mom12 >= 0 ? '+' : ''}${mom12.toFixed(2)}% — iklim diri ${arah === 'NAIK' ? 'menguntungkan (angin belakang)' : arah === 'TURUN' ? 'memburuk (angin depan)' : 'datar'}`);
     } catch (e) {
-      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'kline BTC tak terbaca');
+      hasil[b.kunci] = mati(b, e instanceof Error ? e.message : 'kline ELSA 60m tak terbaca');
     }
   }
 

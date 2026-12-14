@@ -47,7 +47,6 @@ const HARI_MS = 86_400_000;
 const hariIniT = Math.floor(Date.now() / HARI_MS) * HARI_MS;
 const csD = buatLurus(200, HARI_MS, state.harga, 0.62);
 csD[199].t = hariIniT; // candle harian berjalan = hari ini
-const btcD = buatLurus(200, HARI_MS, 97000, 0.9);
 const cs6h = buatLurus(200, 4 * 3_600_000, state.harga, 0.9);
 const cs60: Candle[] = buatLurus(96, 3_600_000, state.harga, 0.995);
 
@@ -71,8 +70,7 @@ globalThis.fetch = (async (url: string) => {
     const sym = new URL(u).searchParams.get('symbol') ?? '';
     const iv = new URL(u).searchParams.get('interval') ?? '';
     let cs: Candle[];
-    if (sym === 'BTCUSDT') cs = btcD;
-    else if (iv === 'D') cs = csD;
+    if (iv === 'D') cs = csD;
     else if (iv === '240') cs = cs6h;
     else cs = cs60;
     const list = cs.map((c) => [String(c.t), String(c.o), String(c.h), String(c.l), String(c.c), String(c.v)]);
@@ -122,7 +120,7 @@ cek('keadaanHarga SELL kena SL (harga naik)', kS.sentuhStop && !kS.sentuhTarget)
 
 console.log('=== B. kunci slot zaman-1 ===');
 U.toko.sellOn = true; // izinkan kedua arah (uji)
-await U.kunciSlot(csD, btcD, cs6h, t24(), hari, { zaman: 1, trigger: 'KUNCI HARIAN — uji pantau' });
+await U.kunciSlot(csD, cs6h, t24(), hari, { zaman: 1, trigger: 'KUNCI HARIAN — uji pantau' });
 const a1 = U.toko.aktif;
 cek('aktif zaman-1 terkunci', !!a1 && a1.zaman === 1);
 if (a1) {
@@ -145,7 +143,7 @@ console.log('=== C. TP kena intraday → MENANG langsung + rekalkulasi (zaman 2)
 if (!a1) { cek('prasyarat slot-1', false); } else {
   const tp = a1.arah === 'BUY' ? a1.target * 1.0004 : a1.target * 0.9996;
   await dorongKe(tp);
-  await U.pantauLive(csD, btcD, cs6h, t24(), cs60);
+  await U.pantauLive(csD, cs6h, t24(), cs60);
   const e1 = U.toko.bukuCuan[U.toko.bukuCuan.length - 1];
   cek('entri pantau tercatat', !!e1 && e1.via.includes('PANTAU TERUS'));
   cek('hasil MENANG', e1?.hasil === 'MENANG', e1 ? `${e1.hasil} net ${e1.netPct}` : '');
@@ -166,7 +164,7 @@ const a2b = U.toko.aktif;
 if (!a2b) { cek('prasyarat slot-2', false); } else {
   const sl = a2b.arah === 'BUY' ? a2b.stop * 0.9996 : a2b.stop * 1.0004;
   await dorongKe(sl);
-  await U.pantauLive(csD, btcD, cs6h, t24(), cs60);
+  await U.pantauLive(csD, cs6h, t24(), cs60);
   const e2 = U.toko.bukuCuan[U.toko.bukuCuan.length - 1];
   cek('entri pantau KALAH tercatat', e2?.hasil === 'KALAH' && e2.via.includes('PANTAU TERUS'), e2 ? `${e2.hasil} net ${e2.netPct}` : '');
   cek('zaman entri = 2', e2?.zaman === 2);
@@ -222,13 +220,13 @@ cek('events memuat REKALKULASI MANDIRI', U.toko.events.some((e) => e.text.includ
 console.log('=== G. pantau tanpa slot → repair orphan jujur ===');
 U.toko.aktif = null;
 state.harga = csD[199].c;
-await U.pantauLive(csD, btcD, cs6h, t24(), cs60);
+await U.pantauLive(csD, cs6h, t24(), cs60);
 cek('tanpa slot: tidak ada entri baru', U.toko.bukuCuan[U.toko.bukuCuan.length - 1]?.hari !== undefined);
 const dG = await getDompetPayload();
 cek('orphan: posisi dompet yatim ditutup di harga hidup', dG.posisi === null, dG.posisi ? `masih ${dG.posisi.arah}` : '');
 
 console.log('=== H. konkurensi: 3 pantauLive serentak → slot dinilai TEPAT SEKALI ===');
-await U.kunciSlot(csD, btcD, cs6h, t24(), hari, { zaman: 4, trigger: 'UJI KONKURENSI' });
+await U.kunciSlot(csD, cs6h, t24(), hari, { zaman: 4, trigger: 'UJI KONKURENSI' });
 const a4 = U.toko.aktif;
 cek('slot zaman-4 terkunci untuk uji konkurensi', !!a4 && a4.zaman === 4);
 if (a4) {
@@ -237,9 +235,9 @@ if (a4) {
   const hash4 = a4.hash;
   const nSebelum = U.toko.bukuCuan.filter((b) => b.via.includes('PANTAU TERUS')).length;
   await Promise.all([
-    U.pantauLive(csD, btcD, cs6h, t24(), cs60),
-    U.pantauLive(csD, btcD, cs6h, t24(), cs60),
-    U.pantauLive(csD, btcD, cs6h, t24(), cs60),
+    U.pantauLive(csD, cs6h, t24(), cs60),
+    U.pantauLive(csD, cs6h, t24(), cs60),
+    U.pantauLive(csD, cs6h, t24(), cs60),
   ]);
   const entri4 = U.toko.bukuCuan.filter((b) => b.hash === hash4 && b.via.includes('PANTAU TERUS'));
   cek('konkurensi: slot zaman-4 dinilai TEPAT SEKALI', entri4.length === 1, `ditemukan ${entri4.length}`);

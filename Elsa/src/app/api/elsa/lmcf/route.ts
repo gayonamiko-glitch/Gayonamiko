@@ -5,8 +5,8 @@
 // Perintah pemilik 2026-12-04: "Peta Parabolik menjadi pusat
 // integrasi dan evaluasi... satu integrated market intelligence".
 //
-// GET /api/elsa/lmcf            → koin fokus ELSAUSDT
-// GET /api/elsa/lmcf?symbol=…   → koin lain (candle venue, cache 10 mnt)
+// SATU JALUR — HUKUM KEMURNIAN KOIN (pemilik 2026-12-14): satu-satunya
+// koin di jagat sistem ini ELSAUSDT; ?symbol= koin lain TIDAK dilayani.
 // TTL 300 dtk + snapshot anti-mati db/elsa/lmcf/kesan-terakhir.json
 // (pola kesan-terakhir: route mati → payload terakhir tetap tersaji
 // dengan mode DEGRADED — pembangkangan kematian, hukum 22).
@@ -26,11 +26,7 @@ const cache = new Map<string, { at: number; val: LMCFData }>();
 
 export async function GET(req: Request) {
   try {
-    const url = new URL(req.url);
-    const symbol = (url.searchParams.get('symbol') ?? 'ELSAUSDT').toUpperCase();
-    if (!/^[A-Z0-9]{2,15}$/.test(symbol)) {
-      return NextResponse.json({ error: 'simbol tak sah (hanya huruf/angka, 2-15)' }, { status: 400 });
-    }
+    const symbol = 'ELSAUSDT'; // SATU JALUR — koin lain ditolak (hukum kemurnian koin)
     const hit = cache.get(symbol);
     if (hit && Date.now() - hit.at < TTL_MS) return NextResponse.json(hit.val);
     const data = await hitungLMCF(symbol);

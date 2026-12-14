@@ -60,7 +60,7 @@ type Payload = Record<string, unknown> & {
     mem: { level: string; n: number; edge: number; hit: number } | null;
     debat: { serangan: { dari: string; teks: string }[]; bertahan: { dari: string; teks: string }[]; tekanan: number; vonis: string };
     kortex: { C: number; O: number; R: number; T: number; E: number; X: number; skor: number; rumus: string };
-    warisan: { sigma24jPct: number; modelVol: string; persistensi: number; beta: number; r2Beta: number; poc: number; profilVolume: string; divRSI: string; breadthPct: number; kejutPump: boolean; ketKejut: string; posisiRentang: number; volSpike: number };
+    warisan: { sigma24jPct: number; modelVol: string; persistensi: number; elastisitas: number; kohesi: number; poc: number; profilVolume: string; divRSI: string; breadthPct: number; kejutPump: boolean; ketKejut: string; posisiRentang: number; volSpike: number };
     rencana: { entry: number; stop: number; target: number; highAmbisius: number; stopPct: number; targetPct: number; ambisiusPct: number; pTarget: number; pStop: number; pAmbisius: number; targetMediana: boolean; netUntungPct: number; sumberTarget: string; ketGuard: string; powerMax: number } | null;
     praRegistrasi: { waktuKunci: string; horizon: string; feePct: number; sumber: string; hash: string; nomor: number; cek: string[] } | null;
     disiplinCuan: string | null;
@@ -258,7 +258,7 @@ function PanelWiki() {
     ['Penjaga GitHub', 'Protokol pasal 8: setiap perkembangan di-commit dan di-push ke folder Elsa/ di GitHub. Push >36 jam memicu alarm karya terancam.'],
   ];
   const organ: [string, string, string][] = [
-    ['Sensorik', 'Nadi · Penglihatan · Pemeta · Tracker', 'Membaca candle ELSA/USDT + iklim BTC dari Bybit; mengubahnya menjadi fitur terukur.'],
+    ['Sensorik', 'Nadi · Penglihatan · Pemeta · Tracker', 'Membaca candle ELSA/USDT + iklim dirinya sendiri (elastisitas & kohesi irama); mengubahnya menjadi fitur terukur.'],
     ['Kognisi', 'Dewan Bukti · Debat & Kortex · Ketua Dewan · Monte Carlo', 'Menimbang bukti, menyerang vonis sendiri (tim merah), lalu memutuskan arah + keyakinan + garis eksekusi.'],
     ['Memori', 'Pra-Registrasi · Hakim Medan · Ingatan · Ujian · Pertumbuhan', 'Mengunci prediksi sebelum kejadian (hash), mengadili hasil di candle nyata, menyimpan pelajaran, mengukur pertumbuhan.'],
     ['Fundamen', 'Modal · Aliran · Sumber · Paus · Peta Waktu', 'Kondisi likuiditas, derivatif, struktur token, gerakan paus, dan jam-jam berbahaya — pemberi makan keputusan.'],
@@ -300,7 +300,7 @@ function PanelWiki() {
       <P anak={<>Setiap tab pada aplikasi ini adalah satu organ yang sedang bekerja: angka yang tampil diambil dari keadaan sistem saat itu, bukan gambar statis. Tab <em>Wiki</em> ini adalah ruang penjelasannya; jika sebuah istilah di tab lain terasa asing, glosarium di bawah adalah rujukan resminya.</>} />
 
       <H2 id="medan" anak="Medan dan pasangan tempur" />
-      <P anak={<>Sistem bekerja pada ELSA/USDT Bybit spot sebagai medan utama, dengan konteks derivatif (funding, open interest, likuidasi) dan iklim BTC sebagai latar. Dua ratus candle harian dan candle menit menjadi bahan baku pengadilan. Konsentrasi pada satu pasangan adalah keputusan desain: kedalaman pemahaman dianggap lebih bernilai daripada lebar pindai.</>} />
+      <P anak={<>Sistem bekerja pada ELSA/USDT Bybit spot sebagai medan utama — dan satu-satunya medan (hukum kemurnian koin: tidak ada koin lain dalam sistem, iklim dibaca dari medannya sendiri) — dengan konteks derivatif (funding, open interest, likuidasi). Dua ratus candle harian dan candle menit menjadi bahan baku pengadilan. Konsentrasi pada satu pasangan adalah keputusan desain: kedalaman pemahaman dianggap lebih bernilai daripada lebar pindai.</>} />
 
       <H2 id="slot" anak="Slot Tempur dan eksekusi" />
       <P anak={<>Slot Tempur adalah rencana posisi yang aktif pada satu waktu. Hukumnya: <strong>selalu dieksekusi</strong>. Kondisi medan yang berbahaya (volatilitas tinggi, likuiditas tipis) mengubah <em>bentuk</em> pedang — pelindung/SL dipanjangkan, sasaran disesuaikan — tetapi tidak pernah membatalkan eksekusi. Rugi dianggap bagian dari belajar; modal yang habis diisi kembali sebagai Suntikan berikutnya. Prinsipnya: keputusan yang ditunda adalah detik yang diserahkan kepada pasar.</>} />
@@ -343,7 +343,7 @@ function PanelWiki() {
       <P anak={<>Pemilik dapat mengirim arahan langsung melalui GitHub tanpa masuk chat: buat file <code className="rounded bg-neutral-100 px-1">Elsa/mandat/&lt;nama&gt;.md</code> di repositori. Sistem memeriksa folder ini setiap ±5 menit dan sebelum setiap push; surat dibaca, dicatat permanen, dieksekusi oleh siklus otonom, lalu dihapus dari folder pada push berikutnya. Folder kosong berarti sistem berlanjut mengembangkan diri secara otonom.</>} />
 
       <H2 id="data" anak="Sumber data dan keterbatasan" />
-      <P anak={<>Data utama: kline &amp; ticker Bybit v5 (spot ELSAUSDT, konteks BTC), statistik derivatif bila tersedia, orderbook lokal untuk estimasi slippage. Dompet adalah paper-trading $1.000 dengan fee 0,4% per putaran dan slippage terukur — bukan rekaman dana nyata. Keterbatasan diakui terbuka: bila sumber internet/LLM tidak tersedia (mis. autentikasi API ditolak), organ terkait dilaporkan jujur BAHAYA, bukan disembunyikan. Sistem tidak pernah mengarang angka.</>} />
+      <P anak={<>Data utama: kline &amp; ticker Bybit v5 (spot ELSAUSDT) + statistik iklim dirinya sendiri (elastisitas ATR &amp; kohesi irama), statistik derivatif bila tersedia, orderbook lokal untuk estimasi slippage. Dompet adalah paper-trading $1.000 dengan fee 0,4% per putaran dan slippage terukur — bukan rekaman dana nyata. Keterbatasan diakui terbuka: bila sumber internet/LLM tidak tersedia (mis. autentikasi API ditolak), organ terkait dilaporkan jujur BAHAYA, bukan disembunyikan. Sistem tidak pernah mengarang angka.</>} />
 
       <H2 id="versi" anak="Riwayat versi" />
       <table className="mt-4 w-full border-collapse text-[12.5px]">
@@ -888,7 +888,7 @@ function AplikasiUtama() {
           {err && <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">Error: {err}</div>}
           {!data && !err && (
             <div className="rounded-xl border border-white/10 bg-white/[0.03] p-6">
-              <p className="mb-2 text-sm text-neutral-300">Menyiapkan arena — membaca 200 candle ELSA/USDT + BTC iklim, menjalankan dewan bukti 8 dimensi…</p>
+              <p className="mb-2 text-sm text-neutral-300">Menyiapkan arena — membaca 200 candle ELSA/USDT + elastisitas &amp; kohesi iramanya sendiri, menjalankan dewan bukti 8 dimensi…</p>
               <div className="h-1.5 w-full max-w-md overflow-hidden rounded-full bg-white/10">
                 <div className="h-full w-1/2 animate-pulse rounded-full bg-amber-400" />
               </div>
@@ -1188,7 +1188,7 @@ function AplikasiUtama() {
                     <JudulKecil>7 mesin warisan SAKTI</JudulKecil>
                     <div className="grid gap-2 text-[12px] sm:grid-cols-2 lg:grid-cols-4">
                       <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">GARCH(1,1)</div><div className="text-neutral-400">σ24j {p.warisan.sigma24jPct}% · persistensi {p.warisan.persistensi}</div></div>
-                      <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">Beta vs BTC</div><div className="text-neutral-400">{p.warisan.beta} · R² {p.warisan.r2Beta}</div></div>
+                      <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">Elastisitas diri</div><div className="text-neutral-400">{p.warisan.elastisitas}× median ATR 90h · kohesi irama {p.warisan.kohesi}</div></div>
                       <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">POC / VA</div><div className="text-neutral-400">{p.warisan.profilVolume}</div></div>
                       <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">Divergensi RSI</div><div className="text-neutral-400">{p.warisan.divRSIKet}</div></div>
                       <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold text-neutral-200">Kejut 6 jam</div><div className="text-neutral-400">{p.warisan.ketKejut}</div></div>
@@ -2228,7 +2228,7 @@ function AplikasiUtama() {
                       <ul className="space-y-1 text-[12px] text-neutral-300">
                         <li>· Rezim ELSA: {meta.rezimKet}</li>
                         <li>· GARCH σ24j: {p.warisan.sigma24jPct}% ({p.warisan.modelVol})</li>
-                        <li>· Beta BTC: {p.warisan.beta} (R² {p.warisan.r2Beta})</li>
+                        <li>· Elastisitas diri: {p.warisan.elastisitas}× median 90h (kohesi irama {p.warisan.kohesi})</li>
                         <li>· POC: {fmtHarga(p.warisan.poc ?? null)} · {p.warisan.profilVolume}</li>
                         <li>· {p.warisan.ketKejut}</li>
                       </ul>
@@ -2329,7 +2329,7 @@ function AplikasiUtama() {
                   <Kartu>
                     <JudulKecil>iklim konteks</JudulKecil>
                     <div className="grid gap-2 text-[12px] sm:grid-cols-2">
-                      <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold">BTC (iklim, bukan koin tempur)</div><div className="text-neutral-400">beta ELSA {p?.warisan.beta} · R² {p?.warisan.r2Beta}</div></div>
+                      <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold">IKLIM DIRI (bukan koin lain — medannya sendiri)</div><div className="text-neutral-400">elastisitas {p?.warisan.elastisitas}× median 90h · kohesi {p?.warisan.kohesi}</div></div>
                       <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="font-semibold">Detak arena</div><div className="text-neutral-400">candle tutup berikutnya {Math.max(0, Math.floor((meta.selisihTutupMs ?? 0) / 3_600_000))} j {Math.max(0, Math.floor(((meta.selisihTutupMs ?? 0) % 3_600_000) / 60_000))} m</div></div>
                     </div>
                   </Kartu>
@@ -3677,7 +3677,7 @@ function TabUjianMandiri({ u, denyut, paham, luka }: { u: NonNullable<Payload['u
         </div>
         <p className="mb-3 text-sm text-neutral-300">
           Ujian mandiri kini <b>makhluk yang hidup</b>: jantung menyelidik pasar tiap {denyut?.jedaDetik ?? 60} detik;
-          begitu candle harian baru <b>tutup</b>, candle itu otomatis masuk memori riwayat (ELSA + BTC) dan <b>seluruh ujian berlaga ulang saat itu juga</b> —
+          begitu candle harian baru <b>tutup</b>, candle itu otomatis masuk memori riwayat ELSA dan <b>seluruh ujian berlaga ulang saat itu juga</b> —
           dan <b>daftar ini bertambah</b>: +1 hari diadili (kini <b className="font-mono">{hariDiadili}</b>) + 1 soal ujian ELSA 100 (100 → 101 → …). Ujian sedang berlangsung, bukan piagam — besok daftar ini bertambah lagi tanpa perintah.
           {denyut?.atTerakhir ? ` Denyut terakhir ${new Date(denyut.atTerakhir).toLocaleString('id-ID')}` : ''}.
           Latihan penuh juga diulang tiap 30 menit (drill tanpa henti). Denyut berikutnya dalam <b className="font-mono">{sisaTeks}</b>.
@@ -4399,7 +4399,7 @@ function PapanPaham({ p, tab }: { p: PahamData | null; tab: 'aliran' | 'ujian' }
       </div>
       <p className="mb-2 text-[12px] leading-snug text-neutral-300">
         {tab === 'aliran'
-          ? <>Tab ini dulu cuma model statis warisan koin lama (EVAA · PIEVERSE · AGT) — tiap vonis dihitung lalu <b>dibuang tanpa dicek candle nyata</b>: amigdala mati, koin yang dituju tak pernah dikuasai, dan itu <b>tumor</b> bagi sistem. Kini neuron paham mencatat setiap vonis, mengadilinya 6 jam kemudian dengan candle + likuidasi NYATA ELSA, dan rekam jejaknya <b>mengoreksi keyakinan vonis berikutnya</b> — pengalaman koin ini sendiri yang bicara, bukan warisan koin lama.</>
+          ? <>Tab ini dulu cuma model statis warisan lama yang tidak pernah belajar — tiap vonis dihitung lalu <b>dibuang tanpa dicek candle nyata</b>: amigdala mati, koin yang dituju tak pernah dikuasai, dan itu <b>tumor</b> bagi sistem. Kini neuron paham mencatat setiap vonis, mengadilinya 6 jam kemudian dengan candle + likuidasi NYATA ELSA, dan rekam jejaknya <b>mengoreksi keyakinan vonis berikutnya</b> — pengalaman koin ini sendiri yang bicara, bukan model buta dari masa lalu.</>
           : <>Ujian mandiri dulu hanya mengadili hari dan mencatatnya — <b>tidak ada kepahaman yang tertambang</b>, jadi ia punya ingatan tapi tak punya neuron. Kini setiap denyut jantung menambang seluruh hari yang diadili menjadi <b>kepahaman per regime medan ELSA</b> (momentum × volatilitas, diukur dari candle ELSA sendiri) + profil medan koin + pelajaran yang tampil di sini dan mengalir balik ke keyakinan aliran.</>}
       </p>
       <ul className="mb-3 space-y-1 text-[11.5px] text-neutral-400">
@@ -4677,7 +4677,7 @@ function TabAliran({ a, paham }: { a: AliranData; paham: PahamData | null }) {
       {/* ===== scoreboard ujian 500 ===== */}
       <Kartu className="border-amber-400/30">
         <div className="mb-2 flex flex-wrap items-center gap-2">
-          <JudulKecil warna="text-amber-300">scoreboard ujian 500-soal — guru masa lalu: tragedi EVAA · PIEVERSE · AGT (warisan statis)</JudulKecil>
+          <JudulKecil warna="text-amber-300">scoreboard ujian 500-soal — guru masa lalu: model warisan statis (telah dibedah, kini diadili hidup oleh candle ELSA)</JudulKecil>
           <Badge tone="amber">{totalSoal.toLocaleString('id-ID')} soal nyata dinilai</Badge>
           <Badge tone="hijau">lapisan hidup ELSA: rekam jejak vonis diadili di papan otak paham di atas</Badge>
         </div>
@@ -6127,18 +6127,17 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
 
 // ============================================================
 // TAB: PETA PARABOLIK (praduga-v1, hukum 25) — OTAK PRADUGA PARABOLIK.
-// Luka kelahiran: EVAA dasar 11-28 $1.18 → puncak 11-30 $11.8 (~×10,
+// Luka kelahiran: sebuah leg masa lalu dasar ≈$1.18 → puncak ≈$11.8 (~×10,
 // satu bar 4h +81.8%) sementara magnet peta arah hanya berani klaim
 // bekas $6.66 (meleset ×1.78). Hukum perintah:
 //   H1 dilarang menulis plafon/lantai · H2 praduga jalan apa pun arah
 //   dominan · H3 peluang HANYA dari riwayat aset itu sendiri (<3 leg =
 //   NULL jujur) · H4 meleset ≥1.5x wajib diukir · H5 dua otak ditulis
-//   berdua. Multi-koin: tiap user fokus ke koinnya masing-masing (J6);
-//   EVAA hanya contoh yang memicu lahirnya hukum ini.
+//   berdua. SATU JALUR (hukum kemurnian koin 2026-12-14): koin yang
+//   dipelajari ELSA — leg itu hanya contoh yang memicu lahirnya hukum ini.
 // ============================================================
 function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData | null; teknisArah?: string | null; teknisKepastian?: number | null }) {
   const [sym, setSym] = useState<string>(fokus?.simbol ?? 'ELSAUSDT');
-  const [input, setInput] = useState<string>(fokus?.simbol ?? 'ELSAUSDT');
   const [data, setData] = useState<PradugaData | null>(fokus);
   const [memuat, setMemuat] = useState(false);
   const [gagal, setGagal] = useState<string | null>(null);
@@ -6197,9 +6196,9 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
 
   return (
     <div className="space-y-4">
-      {/* ===== pemilih koin — sistem generik multi-koin (J6) ===== */}
+      {/* ===== pemilih koin — SATU JALUR (hukum kemurnian koin 2026-12-14) ===== */}
       <Kartu>
-        <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — pemindai leg ≥2x naik &amp; turun + tangga tanpa plafon / tanpa lantai · FOKUS SATU KOIN: ELSA (koin asal-usul luka sudah dibuang dari peta — bukan anggota kita)</JudulKecil>
+        <JudulKecil warna="text-fuchsia-300">otak praduga parabolik — pemindai leg ≥2x naik &amp; turun + tangga tanpa plafon / tanpa lantai · FOKUS SATU KOIN: ELSA (satu-satunya koin di jagat sistem — hukum kemurnian koin)</JudulKecil>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {['ELSAUSDT'].map((k) => (
             <button key={k} onClick={() => void muat(k)}
@@ -6207,14 +6206,7 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
               {k.replace('USDT', '')}
             </button>
           ))}
-          <input value={input} onChange={(e) => setInput(e.target.value.toUpperCase())}
-            onKeyDown={(e) => { if (e.key === 'Enter') void muat(input); }}
-            placeholder="KOINUSDT"
-            className="w-36 rounded-lg border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[12px] text-neutral-100 outline-none focus:border-fuchsia-400/50" />
-          <button onClick={() => void muat(input)} disabled={memuat}
-            className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-1 text-[12px] font-semibold text-fuchsia-200 hover:bg-fuchsia-500/25 disabled:opacity-50">
-            {memuat ? 'membedah…' : 'bedah koin'}
-          </button>
+          <span className="rounded-lg border border-white/10 bg-black/20 px-2.5 py-1 text-[11px] text-neutral-400">SATU JALUR — input koin lain dimusnahkan (hukum kemurnian koin 2026-12-14)</span>
           {p && <span className="ml-auto font-mono text-[11px] text-neutral-500">{p.venue} · {p.sumber.split('·')[0]}</span>}
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">praduga menolak diam-diam: {gagal} — venue candle tidak tersedia; angka karangan dilarang (J5).</p>}
@@ -6887,7 +6879,7 @@ function PanelLMCF({ sym, data }: { sym: string; data: LMCFData | null }) {
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">fase siklus (aspek-pasar, logika sama)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.fase}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.faseTeks}</div></div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">posisi dalam range ATL→ATH</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.posisiRangePct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">{m.kondisi.ddDariAthPct ?? '—'}% dari ATH · +{m.kondisi.naikDariAtlPct ?? '—'}% dari ATL</div></div>
           <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">volatilitas & volume</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.volat14Pct ?? '—'}%</div><div className="mt-1 text-[11px] text-neutral-400">stdev harian 14d · rasio vol 7d/30d {m.kondisi.volRatio ?? '—'}</div></div>
-          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">decoupling vs BTC (diukur)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.decoupling.corr30 ?? '—'}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.decoupling.vonis}</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3"><div className="text-[11px] text-neutral-400">irama diri (diukur — autokorelasi lag-1)</div><div className="mt-1 text-xl font-black text-neutral-100">{m.kondisi.iramaDiri.irama30 ?? '—'}</div><div className="mt-1 text-[11px] leading-snug text-neutral-400">{m.kondisi.iramaDiri.vonis}</div></div>
         </div>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">
           <div className="rounded-lg border border-amber-400/30 bg-black/30 p-3">
@@ -8971,7 +8963,7 @@ function TabDompetHold() {
         {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
       </Kartu>
 
-      {/* ====== ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban fase siklus, hilal, decoupling, event, rank, listing, track record ====== */}
+      {/* ====== ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban fase siklus, hilal, irama diri, event, rank, listing, track record ====== */}
       <BagianAspekPasar a={a} />
 
       {/* ====== SIKAP & MUTU HOLDER (dompet-sikap-v1, hukum 28) ====== */}
@@ -9127,7 +9119,7 @@ function TabDompetHold() {
 // ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban perintah pemilik
 // 2026-12-04: "fase crash total hilal ... dibawa dulu ke berapa ...
 // hilal naik pump pump sampai ke berapa ... dihancurkan ke berapa
-// lagi sebab jejak jejak didalam tab ini jelas ... decoupling, event
+// lagi sebab jejak jejak didalam tab ini jelas ... irama diri, event
 // besar tanggal tertentu, akuisisi, rank ke berapa, listing/delisting
 // ... bangun track record dan prediksi track record ke depan ...
 // kita quand dan riddler karena ini data pasar kita pegang."
@@ -9142,7 +9134,7 @@ type AspekPasarData = {
   peta: { lantai: AspekTangga[]; hilal: AspekTangga[]; destruksi: AspekTangga[] };
   statistikLeg: { medHilalPct: number | null; medDestruksiPct: number | null; nHilal: number; nDestruksi: number; hilalSemua: number[]; destruksiSemua: { pct: number; tgl: string }[] };
   backtest: { perTangga: { ekstensi: string; n: number; kena: number; hitPct: number | null }[]; nTotal: number; hitTotal: number; hitTotalPct: number | null };
-  decoupling: { corr30: number | null; corr60: number | null; corr90: number | null; beta30: number | null; beta60: number | null; beta90: number | null; vonis: string; formula: string };
+  iramaDiri: { irama30: number | null; irama60: number | null; irama90: number | null; vonis: string; formula: string };
   track: {
     daftar: { id: string; at: string; jenis: string; hargaTarget: number; hargaEmit: number; anchor: string; status: string; atAdili: string | null }[];
     skor: { kena: number; gagal: number; belum: number; kewaluarsa?: number; hitPct: number | null };
@@ -9284,23 +9276,23 @@ function BagianAspekPasar({ a }: { a: AspekPasarData | null }) {
         </p>
       </Kartu>
 
-      {/* ===== 2. DECOUPLING ===== */}
+      {/* ===== 2. IRAMA DIRI ===== */}
       <Kartu className="border-cyan-400/30">
-        <JudulKecil warna="text-cyan-300">decoupling — diukur, bukan diklaim: ELSA vs BTC pada candle tanggal sama</JudulKecil>
+        <JudulKecil warna="text-cyan-300">irama diri — diukur, bukan diklaim: ELSA vs dirinya sendiri pada candle tanggal sama</JudulKecil>
         <div className="mt-2 grid gap-3 lg:grid-cols-4">
-          {[['corr 30d', a.decoupling.corr30, a.decoupling.beta30], ['corr 60d', a.decoupling.corr60, a.decoupling.beta60], ['corr 90d', a.decoupling.corr90, a.decoupling.beta90]].map(([lbl, c, b], i) => (
+          {[['irama 30d', a.iramaDiri.irama30], ['irama 60d', a.iramaDiri.irama60], ['irama 90d', a.iramaDiri.irama90]].map(([lbl, c], i) => (
             <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-3">
               <div className="text-[10px] text-neutral-400">{lbl as string}</div>
-              <div className={`text-xl font-black ${(c as number | null) != null && Math.abs(c as number) < 0.35 ? 'text-cyan-300' : 'text-neutral-100'}`}>{(c as number | null) != null ? (c as number).toFixed(3) : '—'}</div>
-              <div className="text-[10px] text-neutral-500">beta {(b as number | null) != null ? (b as number).toFixed(2) : '—'}</div>
+              <div className={`text-xl font-black ${(c as number | null) != null && Math.abs(c as number) > 0.2 ? 'text-cyan-300' : 'text-neutral-100'}`}>{(c as number | null) != null ? (c as number).toFixed(3) : '—'}</div>
+              <div className="text-[10px] text-neutral-500">autokorelasi lag-1</div>
             </div>
           ))}
           <div className="rounded-lg border border-cyan-400/25 bg-cyan-500/[0.05] p-3 lg:col-span-1">
             <div className="text-[10px] text-neutral-400">vonis</div>
-            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-cyan-200">{a.decoupling.vonis}</p>
+            <p className="mt-0.5 text-[11px] font-semibold leading-snug text-cyan-200">{a.iramaDiri.vonis}</p>
           </div>
         </div>
-        <p className="mt-2 text-[10px] text-neutral-500">{a.decoupling.formula} · beta ≈ {a.decoupling.beta30 != null ? `${a.decoupling.beta30}×` : '—'} amplitudo BTC — koin bergerak jauh lebih lebar dari iklimnya.</p>
+        <p className="mt-2 text-[10px] text-neutral-500">{a.iramaDiri.formula} · makin jauh dari 0 = makin bisa diandalkan irama dirinya sendiri sebagai sinyal (momentum bila positif, tolak-balik bila negatif).</p>
       </Kartu>
 
       {/* ===== 3. EVENT BESAR ===== */}
@@ -11006,7 +10998,7 @@ function TabRadarRosoV3() {
 // renang 70%, bisa kan!! silahkan gali banyak sumber dayanya!! BISSBOLL arena
 // bukan tempat main-main! ini mereka pakai banyak data loh" → ① 12 SUMBER
 // TAMBANG data pasar NYATA (tape agresor · buku order · OI/funding · rasio L/S
-// · iklim BTC · struktur MTF · momentum · VWAP · profil volume POC · delta
+// · iklim diri · struktur MTF · momentum · VWAP · profil volume POC · delta
 // kandle · rentang 24j · kalibrasi ATR) = 17 VOTER di wasit ② KEPASTIAN V3
 // terbuka: 30+40×konsensus+16×kelengkapan+10×kesegaran+4×setuju−penalti ③
 // DIAGNOSA: sebab keraguan per faktor + INJEKSI sumber apa (+berapa poin,
@@ -11072,7 +11064,7 @@ function TabBissbolArena() {
       <Kartu className="border-amber-400/40 bg-gradient-to-r from-amber-500/[0.07] to-transparent">
         <JudulKecil warna="text-amber-300">BISSBOL ARENA — sinar cahaya sebelum harga terjadi · keputusan pasti dari 23 VOTER / 7 KELUARGA: 5 laporan + 18 SUMBER TAMBANG (hukum 43, v5 HUKUM LABEL TERKUNCI)</JudulKecil>
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
-          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) + <span className="text-sky-300 font-bold">18 SUMBER TAMBANG data pasar nyata</span> (tape agresor · buku order mendalam · OI/funding · rasio long-short · iklim BTC · struktur MTF · momentum RSI/MACD · VWAP · profil volume POC · delta kandle · rentang 24-jam · kalibrasi ATR · struktur swing 1-jam · fibonacci 72-jam · bollinger 15-menit · wick tolak · arus funding · tebar venue) masuk ke wasit — <span className="text-amber-300 font-bold">23 voter dikelompokkan 7 keluarga (AKSI &gt; STRUKTUR &gt; SINTESIS &gt; NARASI &gt; GRAVITASI/TURUNAN &gt; IKLIM)</span> — semua formula dari banyak tab dipakai, bukan salah satu. v4: kekuatan keyakinan IKUT mengangkat suara (kep-berbobot — voter kep 90 mengalahkan kep 30 walau bobot sama); bentrokan diadili, bukan dibiarkan bertanya. ZONA MARAH TERUKUR (v4): <span className="text-rose-300 font-bold">penyusupan ke arah lawan DI BAWAH pagar = perjalanan SAH — label tetap sah, bukan kegagalan</span> (contoh pemilik: label turun ke $0.0090, harga menyusup dulu ke $0.00985 dengan pagar lebar $0.0010 = masih sah); gugur HANYA bila menembus pagar (WILD PITCH) atau macet 60 menit (BALL).         kepastian bukan angka rahasia: <span className="text-amber-300 font-bold">panel DIAGNOSA menyebut sebab keraguan + sumber injeksi (+poin) + FORMULA YANG KURANG</span> — komponen penuh bisa renang 70%+, bentrok jujur lebih rendah. HUKUM LABEL TERKUNCI (v5): <span className="text-amber-300 font-bold">selama bola di udara, LEMPARAN FINAL tayang = bola terkunci — re-sintesis TIDAK PERNAH mengubah label</span>; sintesis segar hanya tampil sebagai PROYEKSI BOLA BERIKUTNYA (simpangan dicatat); arah baru hanya lewat pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN) — jawaban pemilik: "harusnya dia benar-benar bisa klaim dengan pasti, bukan main merubah-memainkan label". TARGET baru WAJIB dalam jangkauan sejam (anti BALL churn). SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun — skenario lawan dinyatakan dengan zona jatuhnya SEBELUM terjadi; dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
+          layaknya lempar bissbol: <span className="text-amber-300 font-bold">arah &amp; target diputus SEBELUM bola lepas</span> — bukan setelah harga kena. lima laporan (rezim · arena hari ini · peta waktu · wallstreet · radar roso) + <span className="text-sky-300 font-bold">18 SUMBER TAMBANG data pasar nyata</span> (tape agresor · buku order mendalam · OI/funding · rasio long-short · iklim diri · struktur MTF · momentum RSI/MACD · VWAP · profil volume POC · delta kandle · rentang 24-jam · kalibrasi ATR · struktur swing 1-jam · fibonacci 72-jam · bollinger 15-menit · wick tolak · arus funding · tebar venue) masuk ke wasit — <span className="text-amber-300 font-bold">23 voter dikelompokkan 7 keluarga (AKSI &gt; STRUKTUR &gt; SINTESIS &gt; NARASI &gt; GRAVITASI/TURUNAN &gt; IKLIM)</span> — semua formula dari banyak tab dipakai, bukan salah satu. v4: kekuatan keyakinan IKUT mengangkat suara (kep-berbobot — voter kep 90 mengalahkan kep 30 walau bobot sama); bentrokan diadili, bukan dibiarkan bertanya. ZONA MARAH TERUKUR (v4): <span className="text-rose-300 font-bold">penyusupan ke arah lawan DI BAWAH pagar = perjalanan SAH — label tetap sah, bukan kegagalan</span> (contoh pemilik: label turun ke $0.0090, harga menyusup dulu ke $0.00985 dengan pagar lebar $0.0010 = masih sah); gugur HANYA bila menembus pagar (WILD PITCH) atau macet 60 menit (BALL).         kepastian bukan angka rahasia: <span className="text-amber-300 font-bold">panel DIAGNOSA menyebut sebab keraguan + sumber injeksi (+poin) + FORMULA YANG KURANG</span> — komponen penuh bisa renang 70%+, bentrok jujur lebih rendah. HUKUM LABEL TERKUNCI (v5): <span className="text-amber-300 font-bold">selama bola di udara, LEMPARAN FINAL tayang = bola terkunci — re-sintesis TIDAK PERNAH mengubah label</span>; sintesis segar hanya tampil sebagai PROYEKSI BOLA BERIKUTNYA (simpangan dicatat); arah baru hanya lewat pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN) — jawaban pemilik: "harusnya dia benar-benar bisa klaim dengan pasti, bukan main merubah-memainkan label". TARGET baru WAJIB dalam jangkauan sejam (anti BALL churn). SEMUA arah dipahami utuh: kalau naik ya naik, kalau turun ya turun — skenario lawan dinyatakan dengan zona jatuhnya SEBELUM terjadi; dua sisi fatal dipasang lebih dulu: <span className="text-amber-300 font-bold">melonjak melampaui target = HOMERUN</span> · <span className="text-rose-300 font-bold">harga MARAH menembus pagar lawan = WILD PITCH — PALING FATAL (klaim dibantah aksi)</span> — siren dua sisi menangkapnya DINI, sebelum harga menyentuh pagar.
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className={`rounded-xl border ${arahBorder} bg-black/30 p-3`}>
