@@ -253,7 +253,7 @@ async function main() {
   resetIngatan();
   const jiwaKokoh = await denyutLintasan(masukanUji({ ...dasarPola, holder: { terkunciPct: 70, sabarPct: 10, flipPct: 3, teks: 'FIXTURE UJI' } }));
   hakim('L2.6 holder KOKOH + kaskade LONG → pola TIDAK jatuh berantai: SAPU-TURUN-LALU-REBOUND terpilih',
-    jiwaKokoh.pola?.pola === 'SAPU-TURUN-LALU-REBOUND' && /dudukan holder kokoh/.test(jiwaKokoh.pola?.lanjutan?.dasar.join(' ') ?? '') === false ? jiwaKokoh.pola?.pola === 'SAPU-TURUN-LALU-REBOUND' : false,
+    jiwaKokoh.pola?.pola === 'SAPU-TURUN-LALU-REBOUND' && (jiwaKokoh.pola.lanjutan?.dasar ?? []).join(' ').includes('dudukan holder kokoh'),
     `pola = ${jiwaKokoh.pola?.pola} (dudukan D +1.0 — sapu bawah dibeli balik)`);
 
   resetIngatan();
