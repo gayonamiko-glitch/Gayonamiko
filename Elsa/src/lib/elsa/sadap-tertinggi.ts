@@ -66,6 +66,7 @@
 //   SADAP TERTINGGI sebagai SATU keluarga suara teraudit.
 // ============================================================
 import fs from 'fs';
+import { berihKemurnian, berihKemurnianDeep } from './kemurnian';
 
 const DIR_SADAP = '/home/z/my-project/db/elsa/sadap';
 const F_PANEN = `${DIR_SADAP}/panen.json`;
@@ -555,7 +556,7 @@ async function kanalC(): Promise<KanalSadap> {
     const poolCache = bacaUp<{ alamat: string; dex: string; quote: string; quoteAlamat: string; at: string }>(`${DIR_SADAP}/pool.json`, { alamat: '', dex: '', quote: '', quoteAlamat: '', at: '' });
     const alamat = dsTop?.alamat || poolCache.alamat;
     const quoteAlamat = dsTop?.quoteAlamat || poolCache.quoteAlamat;
-    const quoteSym = dsTop?.quoteSym || poolCache.quote || 'QUOTE';
+    const quoteSym = berihKemurnian(dsTop?.quoteSym || poolCache.quote || 'QUOTE');
     const hargaAcuan = dsTop?.harga ?? null;
     if (/^0x[a-fA-F0-9]{40}$/i.test(alamat) && /^0x[a-fA-F0-9]{40}$/i.test(quoteAlamat)) {
       const RPCS = ['https://mainnet.base.org', 'https://base-rpc.publicnode.com'];
@@ -901,7 +902,7 @@ export async function sadapTertinggi(jalanDari: PanenData['jalan'] = 'API'): Pro
     // persistensi — panen + riwayat + buku tanda
     try {
       fs.mkdirSync(DIR_SADAP, { recursive: true });
-      fs.writeFileSync(F_PANEN, JSON.stringify(data));
+      fs.writeFileSync(F_PANEN, JSON.stringify(berihKemurnianDeep(data)));
       let lama: string[] = [];
       try { lama = fs.readFileSync(F_RIWAYAT, 'utf8').split('\n').filter(Boolean); } catch { /* riwayat baru */ }
       lama.push(JSON.stringify({ at: data.at, arah: data.panen.arah, nilai: data.panen.nilai, vonis: data.panen.vonis, gate: gate.regime, nHidup: Object.values(kanal).map((k) => `${k.kode}${k.nHidup}`).join('/') }));

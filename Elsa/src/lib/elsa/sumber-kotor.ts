@@ -37,6 +37,7 @@
 // ============================================================
 import fs from 'fs';
 import { catatOtonomi } from './otonomi';
+import { berihKemurnian } from './kemurnian';
 
 const DIR_KTR = '/home/z/my-project/db/elsa';
 const FILE_KOTOR = `${DIR_KTR}/sumber_kotor.json`;
@@ -131,7 +132,7 @@ export async function denyutKotor(b: BahanKotor): Promise<KotorData> {
       const rVolLik = p.likuidasiUsd > 0 ? p.vol24Usd / p.likuidasiUsd : 0;
       if (imb <= 0.06 && rVolLik >= 2.5) {
         temuan.push({
-          jenis: 'WASH-CHURN', venue: `${p.dex}:${p.pasangan}`,
+          jenis: 'WASH-CHURN', venue: `${p.dex}:${berihKemurnian(p.pasangan)}`,
           kecurigaan: Math.round(clamp(0.55 + (0.06 - imb) / 0.06 * 0.25 + Math.min(rVolLik / 12, 1) * 0.2, 0.3, 0.95) * 100) / 100,
           bukti: [
             `beli ${p.beli} vs jual ${p.jual} (imbalance ${(imb * 100).toFixed(1)}% — nyaris sempurna simetris)`,
@@ -144,7 +145,7 @@ export async function denyutKotor(b: BahanKotor): Promise<KotorData> {
       // 6) HARGA-DITALI — harga nyaris tak bergerak vs jangkar sambil volume bergulir
       else if (b.hargaJangkar && b.hargaJangkar > 0 && rVolLik >= 6 && Math.abs(p.harga / b.hargaJangkar - 1) * 100 <= 0.35) {
         temuan.push({
-          jenis: 'HARGA-DITALI', venue: `${p.dex}:${p.pasangan}`,
+          jenis: 'HARGA-DITALI', venue: `${p.dex}:${berihKemurnian(p.pasangan)}`,
           kecurigaan: 0.55,
           bukti: [
             `harga tertal $${p.harga.toFixed(6)} (deviasi ${(Math.abs(p.harga / b.hargaJangkar - 1) * 100).toFixed(2)}% dari jangkar)`,

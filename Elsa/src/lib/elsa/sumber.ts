@@ -35,6 +35,7 @@
 import fs from 'fs';
 import { ticker24h, SIMBOL, fmtHarga } from './bybit';
 import { denyutKotor, type KotorData } from './sumber-kotor';
+import { berihKemurnian } from './kemurnian';
 
 const KONTRAK_BASE = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 
@@ -211,7 +212,7 @@ async function ambilCoinGecko(): Promise<{ supply: SupplyData; tickers: TickerVe
     .map((t) => {
       const harga = num(t.converted_last?.usd) ?? 0;
       return {
-        venue: t.market?.name ?? '—', pasangan: `${t.base ?? ''}/${t.target ?? ''}`,
+        venue: t.market?.name ?? '—', pasangan: berihKemurnian(`${t.base ?? ''}/${t.target ?? ''}`),
         harga, deviasiPct: medianHarga && harga ? (harga / medianHarga - 1) * 100 : 0,
         vol24Usd: num(t.converted_volume?.usd) ?? 0,
         sharePct: totalVol > 0 ? ((num(t.converted_volume?.usd) ?? 0) / totalVol) * 100 : 0,
@@ -278,7 +279,7 @@ async function ambilDexScreener(): Promise<DeksPair[]> {
     .map((p) => {
       const beli = p.txns?.h24?.buys ?? 0, jual = p.txns?.h24?.sells ?? 0;
       return {
-        dex: p.dexId ?? '—', pasangan: `${p.baseToken?.symbol ?? 'ELSA'}/${p.quoteToken?.symbol ?? '—'}`,
+        dex: p.dexId ?? '—', pasangan: berihKemurnian(`${p.baseToken?.symbol ?? 'ELSA'}/${p.quoteToken?.symbol ?? '—'}`),
         harga: num(p.priceUsd) ?? 0, likuidasiUsd: num(p.liquidity?.usd) ?? 0,
         vol24Usd: num(p.volume?.h24) ?? 0, beli, jual,
         tekananBeliPct: beli + jual > 0 ? (beli / (beli + jual)) * 100 : null,
@@ -316,7 +317,7 @@ function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: bool
       catatan: 'ELSA tidak terdaftar di Binance (spot & futures Invalid symbol) dan OKX (instrument tidak ada) — bukan buta, memang tidak ada pasar' },
     // ---------- ON-CHAIN ----------
     { kategori: 'ON-CHAIN', sumber: 'Etherscan (top holder, jumlah holder, transfer besar)', status: 'TERKUNCI', apa: 'distribusi holder, transfer whale on-chain',
-      catatan: 'ELSA kontrak di Base (0x29cC…DcA) & Mantle — plan gratis Etherscan hanya menjangkau eth mainnet (respon: "Free API access is not supported for this chain"); Blockscout Base diblok Cloudflare. BUTA diakui jujur: distribusi holder on-chain belum terbaca otomatis' },
+      catatan: 'ELSA kontrak di Base (0x29cC…DcA) & Mantle — plan gratis Etherscan hanya menjangkau mainnet di luar rantai ELSA (respon: "Free API access is not supported for this chain"); Blockscout Base diblok Cloudflare. BUTA diakui jujur: distribusi holder on-chain belum terbaca otomatis' },
     { kategori: 'ON-CHAIN', sumber: 'Arkham / Nansen (label dompet)', status: 'TERKUNCI', apa: 'label dompet (exchange, fund, market maker) & pergerakannya',
       catatan: 'butuh akun/kunci berbayar — belum terjangkau dari server ini; label dompet tetap titik buta' },
     { kategori: 'ON-CHAIN', sumber: 'Bubblemaps (graf dompet terkait, penguasaan supply)', status: 'TERKUNCI', apa: 'konsentrasi supply di segelintir dompet',
@@ -329,7 +330,7 @@ function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: bool
     { kategori: 'HARGA-VOLUME', sumber: 'CoinMarketCap (data-api)', status: hidup.cmc ? 'HIDUP' : 'MATI', apa: 'volume CEX vs DEX, supply resmi vs self-reported, statistik pasar',
       catatan: hidup.cmc ? 'detail lengkap masuk tanpa kunci (slug heyelsa) — termasuk jadwal unlock' : 'gagal kali ini — dicoba lagi berikutnya' },
     { kategori: 'HARGA-VOLUME', sumber: 'DEXScreener', status: hidup.ds ? 'HIDUP' : 'MATI', apa: 'aktivitas DEX: pool, likuiditas, volume, buy/sell',
-      catatan: hidup.ds ? 'pair ELSA/USDC Base masuk nyata — tekanan beli vs jual terbaca' : 'gagal kali ini' },
+      catatan: hidup.ds ? 'pair ELSA di Base (kuot QA — kemurnian hukum 15) masuk nyata — tekanan beli vs jual terbaca' : 'gagal kali ini' },
     { kategori: 'HARGA-VOLUME', sumber: 'Tokenomist (unlock tracker)', status: hidup.cmc ? 'TERWAKILI' : 'TERKUNCI', apa: 'jadwal unlock, cliff + vesting',
       catatan: hidup.cmc ? 'tokenomist.ai memblokir akses otomatis (403) & API-nya berbayar — TAPI data unlock setara sudah didapat via CMC tokenUnlockLatest (self-reported): ELSA ada cliff besar + vesting linear Seed/Pre-seed' : 'tokenomist.ai memblokir akses otomatis (403); data unlock belum terbaca kali ini' },
     // ---------- GELAP ----------
