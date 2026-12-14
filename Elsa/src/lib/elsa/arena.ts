@@ -1212,6 +1212,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       korbanKaskade: aliran?.vonis.korban ?? null,
       ema21: (() => { const e = ema(cs.map((c) => c.c), 21); return e[e.length - 1]; })(),
       candles1d: cs,
+      candles1h: cs60, // v2 PEMBACA-ARUS: mata intraday — cs60 (96 candle 1j nyata) sudah diambil untuk VERIFIKASI-HASIL; kini juga menopang pengadilan & pembacaan arus
     });
   } catch (e) {
     lintasan = lintasan ?? null;

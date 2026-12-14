@@ -915,19 +915,39 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
     });
   }
 
+  // 6b) VITAMIN v2 — kesaksian JALUR ke dewan: bentuk arus antar-level ikut memutuskan
+  const jTop = [...st.jalurTerbuka].sort((a, b) => b.keyakinan - a.keyakinan)[0];
+  if (jTop) {
+    const kpJ = st.kepahaman[`JALUR:${jTop.jalur}`];
+    const repJ = kpJ && kpJ.n >= POLA_MIN ? kpJ.benar / kpJ.n : null;
+    const reputJ = repJ !== null ? Math.max(0.2, Math.min(0.9, repJ)) : 0.6;
+    kesaksian.push({
+      dari: `OTAK-LINTASAN-JALUR:${jTop.id}`,
+      vote: jTop.m1.sisi === 'ATAS' ? 'NAIK' : 'TURUN',
+      kekuatan: Math.round(jTop.keyakinan * (0.45 + 0.55 * reputJ) * 1000) / 1000,
+      cara: `jalur ${jTop.jalur} (p ${(jTop.pUtama * 100).toFixed(0)}%, K=${jTop.keyakinan}) — ${jTop.jalur === 'MAMPIR' ? `harga MAMPIR dulu ke ${jTop.mampir ? `${jTop.mampir.sisi.toLowerCase()} $${jTop.mampir.harga.toPrecision(5)}` : 'sisi lawan'} menyapu likuiditasnya, BARU loncat ke M1 $${jTop.m1.harga.toPrecision(5)}` : `langsung ke M1 $${jTop.m1.harga.toPrecision(5)} tanpa mampir`} — bentuk arus antar-level diumumkan SEBELUM kejadian & diadili candle 1j, rekam jejak jalur ${repJ !== null ? `${(repJ * 100).toFixed(0)}% (${kpJ?.n} sampel)` : `${kpJ?.n ?? 0} sampel`}`,
+    });
+  }
+
   const vitamin = {
     aktif: kesaksian.length > 0,
     teks: kesaksian.length
-      ? `${kesaksian.length} prediksi lintasan bersuara (${kesaksian.map((k) => `${k.dari.replace('OTAK-LINTASAN:', '')}=${k.vote}`).join(', ')}) dikirim ke dewan AR-E12 (bobot 0.09) · ${st.terbuka.length} prediksi terbuka diawasi · ${kepahaman.length} pola/aturan diberi rapor — urutan magnet & bentuk lintasan ikut memutuskan, bukan lagi "naik turun ya"`
+      ? `${kesaksian.length} prediksi lintasan bersuara (${kesaksian.map((k) => `${k.dari.replace('OTAK-LINTASAN:', '')}=${k.vote}`).join(', ')}) dikirim ke dewan AR-E12 (bobot 0.09) · ${st.terbuka.length} prediksi pola + ${st.jalurTerbuka.length} prediksi jalur diawasi · jalur utama ${jalur?.jalurUtama ?? '—'}${jalur ? ` (p ${((jalur.jalurUtama === 'MAMPIR' ? jalur.pMampir : jalur.pLurus) * 100).toFixed(0)}%)` : ''} · ${kepahaman.length} pola/aturan/jalur diberi rapor — arus antar-level ikut memutuskan`
       : 'tak ada prediksi lintasan layak saat ini (tarikan tipis / magnet satu sisi kosong) — otak lintasan tetap menimbang dan jujur menunggu, TIDAK memaksakan pola',
   };
 
   const jiwa: LintasanJiwa = {
     at: st.at, denyutKe: st.denyutKe, harga: m.harga,
-    urutan, tarikanAtas: Math.round(tarikanAtas * 10) / 10, tarikanBawah: Math.round(tarikanBawah * 10) / 10,
+    urutan: urutanKoreksi, // v2: urutan tampil = urutan KOREKSI ARUS (M1..Mn ditopang arus, T mentah tetap tampil)
+    tarikanAtas: Math.round(tarikanAtas * 10) / 10, tarikanBawah: Math.round(tarikanBawah * 10) / 10,
     pola,
+    arus,
+    jalur,
     keyakinanTerbuka: st.terbuka,
     keyakinanSelesai: st.selesai.slice(0, 12),
+    jalurTerbuka: st.jalurTerbuka,
+    jalurSelesai: st.jalurSelesai.slice(0, 12),
+    jalurKalibrasi: { nTerjawab: nJalurTerjawab, nBenar: nJalurBenar, akurasi: nJalurTerjawab > 0 ? nJalurBenar / nJalurTerjawab : 0 },
     kalibrasi: { nTerjawab, nBenar, akurasi: nTerjawab > 0 ? nBenar / nTerjawab : 0 },
     kepahaman,
     kesaksian,
@@ -940,6 +960,9 @@ export async function denyutLintasan(m: MasukanLintasan): Promise<LintasanJiwa> 
       'pola muda (<4 sampel) TIDAK boleh memodulasi keyakinan — otak tidak berani pintar tanpa bukti',
       'magnet MENTAH (belum diuji harga 90 candle) menang atas dinding bekas gigit — likuiditas yang sudah dipanen tak menarik lagi',
       'margin tarikan <8 poin = GANTUNG-DUA-SISI — otak dilarang menebak arah tunggal saat dua sisi sama kuat',
+      'v2: arus dibaca dari candle 1j NYATA — sweep (tusuk-lalu-tutup-balik) = jebakan sementara, bukan arus; fatamorgana (jarak >24× ATR 1j / bensin habis di belakangnya) didiskon dari tarikan tampil',
+      'v2: urutan M1..Mn yang tampil memakai tarikan KOREKSI arus — debat m1/m2 berakhir pada urutan yang ditopang arus, T mentah tetap tampil apa adanya',
+      'v2: jalur mampir (turun dulu ke m3, baru loncat ke m1) diumumkan SEBELUM kejadian & diadili candle 1j — JALUR-SALAH dihitung salah penuh',
     ],
   };
   tulisState(st);
@@ -1063,11 +1086,17 @@ export function bacaLintasanJiwa(): LintasanJiwa | null {
     });
     const nTerjawab = st.selesai.length;
     const nBenar = st.selesai.filter((b) => b.status === 'DITEPATI').length;
+    const nJalurTerjawab = st.jalurSelesai.length;
+    const nJalurBenar = st.jalurSelesai.filter((b) => b.status === 'DITEPATI').length;
     return {
       at: st.at, denyutKe: st.denyutKe, harga: st.terbuka[0]?.m1.harga ?? 0,
       urutan: [], tarikanAtas: 0, tarikanBawah: 0, pola: null,
+      arus: [], jalur: null, // ingatan tersimpan — denyut penuh membangun ulang arus & jalur
       keyakinanTerbuka: st.terbuka,
       keyakinanSelesai: st.selesai.slice(0, 12),
+      jalurTerbuka: st.jalurTerbuka,
+      jalurSelesai: st.jalurSelesai.slice(0, 12),
+      jalurKalibrasi: { nTerjawab: nJalurTerjawab, nBenar: nJalurBenar, akurasi: nJalurTerjawab > 0 ? nJalurBenar / nJalurTerjawab : 0 },
       kalibrasi: { nTerjawab, nBenar, akurasi: nTerjawab > 0 ? nBenar / nTerjawab : 0 },
       kepahaman: kepahamanList(st),
       kesaksian,
@@ -1081,4 +1110,6 @@ export function bacaLintasanJiwa(): LintasanJiwa | null {
 export const JUJUR_LINTASAN = [
   'formula tarikan: T = 100×(0.26 kerapatan korban + 0.22 gravitasi jarak + 0.16 arah bensin + 0.12 sisi sesak + 0.10 arah OI + 0.08 whale + 0.06 usia dinding) — setiap komponen tampil apa adanya',
   'urutan magnet lintas dua sisi dari SATU formula — bukan jarak terdekat, bukan praduga',
+  'v2: arus per magnet dibaca dari candle 1j nyata (sentuhan/sweep/tembus/arus-masuk) — fatamorgana & jebakan sementara didiskon, arus nyata yang memutuskan urutan',
+  'v2: peta jalur mengumumkan bentuk arus antar-level (LURUS vs MAMPIR-DULU) SEBELUM kejadian dan menyerahkan dirinya sendiri ke pengadilan candle 1j',
 ];

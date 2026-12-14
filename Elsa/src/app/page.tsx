@@ -9510,39 +9510,63 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
     s === 'DITEPATI' ? { tone: 'hijau' as const, t: s } :
     s === 'GAGAL' ? { tone: 'merah' as const, t: s } :
     s === 'URUT_SALAH' ? { tone: 'merah' as const, t: 'URUTAN SALAH' } :
+    s === 'JALUR-SALAH' ? { tone: 'merah' as const, t: 'JALUR SALAH' } :
     s === 'MELEWAT' ? { tone: 'amber' as const, t: 'MELEWAT' } : { tone: 'ungu' as const, t: s };
   const labelLanjut = (t: string) => (t === 'LANJUT_KE' ? 'LANJUT ke' : t === 'ANTUK_KE' ? 'ANTUK ke' : 'REBOUND ke');
+  // v2 PEMBACA-ARUS: verdict arus per magnet — ARUS-NYATA (hijau) / ARUS-LEMAH (netral) /
+  // JEBAKAN-SEMENTARA (amber) / FATAMORGANA (merah); urutan tampil = tarikan KOREKSI arus
+  const arusDari = new Map(l.arus.map((a) => [`${a.sisi}:${a.harga}`, a] as const));
+  const arusBadge = (s: string) =>
+    s === 'ARUS-NYATA' ? { tone: 'hijau' as const, t: 'ARUS NYATA' } :
+    s === 'JEBAKAN-SEMENTARA' ? { tone: 'amber' as const, t: 'JEBAKAN SEMENTARA' } :
+    s === 'FATAMORGANA' ? { tone: 'merah' as const, t: 'FATAMORGANA' } : { tone: 'netral' as const, t: 'ARUS LEMAH' };
   return (
     <Kartu className="border-cyan-400/40">
       <JudulKecil warna="text-cyan-300">
-        otak lintasan — mana magnet DITARIK DULU, lalu harga jadi apa (bukan lagi &quot;hmm naik turun ya&quot;)
+        otak lintasan v2 — pembaca arus antar-level: mana magnet DITARIK DULU, jalur mampirnya, lalu harga jadi apa
       </JudulKecil>
       <p className="mt-1 text-[12px] text-neutral-300">{l.vitamin.teks}</p>
 
-      {/* urutan tarikan */}
+      {/* urutan tarikan (koreksi arus) */}
       <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
         <div className="flex flex-wrap items-baseline gap-3">
           <span className="text-[12px] font-semibold text-neutral-100">URUTAN TARIKAN — tarikan atas <strong className="text-emerald-300">{l.tarikanAtas}</strong> vs bawah <strong className="text-rose-300">{l.tarikanBawah}</strong></span>
-          <span className="ml-auto text-[10px] text-neutral-500">T = 100×(0.26 kerapatan + 0.22 gravitasi + 0.16 bensin + 0.12 sisi sesak + 0.10 OI + 0.08 whale + 0.06 usia dinding)</span>
+          <span className="ml-auto text-[10px] text-neutral-500">T = 100×(0.26 kerapatan + 0.22 gravitasi + 0.16 bensin + 0.12 sisi sesak + 0.10 OI + 0.08 whale + 0.06 usia dinding) · T&apos; = T × koreksi arus (candle 1j: sweep/tembus/arus-masuk)</span>
         </div>
         <div className="mt-2 space-y-2">
-          {l.urutan.map((m, i) => (
-            <div key={i} className={`rounded-lg border p-2.5 ${i === 0 ? (m.sisi === 'ATAS' ? 'border-emerald-400/50 bg-emerald-500/5' : 'border-rose-400/50 bg-rose-500/5') : 'border-white/10 bg-black/20'}`}>
+          {l.urutan.map((m, i) => {
+            const a = arusDari.get(`${m.sisi}:${m.harga}`);
+            const ab = a ? arusBadge(a.status) : null;
+            return (
+            <div key={i} className={`rounded-lg border p-2.5 ${i === 0 ? (m.sisi === 'ATAS' ? 'border-emerald-400/50 bg-emerald-500/5' : 'border-rose-400/50 bg-rose-500/5') : 'border-white/10 bg-black/20'} ${a?.status === 'FATAMORGANA' ? 'opacity-60' : ''}`}>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`rounded px-1.5 py-0.5 font-mono text-[11px] font-black ${i === 0 ? 'bg-cyan-400 text-black' : 'bg-white/10 text-neutral-300'}`}>M{i + 1}</span>
                 <span className="font-mono text-[14px] font-bold text-neutral-100">${fmtHarga(m.harga)}</span>
                 <Badge tone={m.sisi === 'ATAS' ? 'hijau' : 'merah'}>{m.sisi}</Badge>
+                {ab && <Badge tone={ab.tone}>{ab.t}</Badge>}
                 <span className="text-[11px] text-neutral-400">{m.jenis} · korban {m.usd >= 1000 ? `$${(m.usd / 1000).toFixed(0)}rb` : '$0'}</span>
-                <span className="ml-auto font-mono text-[13px] font-black text-cyan-300">T {m.tarikan}</span>
+                <span className="ml-auto font-mono text-[13px] font-black text-cyan-300">{a && a.koreksi < 1 ? <>T {m.tarikan}→<strong>{m.tarikanKoreksi}</strong></> : <>T {m.tarikan}</>}</span>
               </div>
-              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-400/80" style={{ width: `${Math.min(100, m.tarikan)}%` }} /></div>
+              <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-400/80" style={{ width: `${Math.min(100, m.tarikanKoreksi)}%` }} /></div>
+              {a && (
+                <div className="mt-1 flex flex-wrap gap-1 text-[9px] font-mono text-neutral-500">
+                  <span className="rounded bg-white/5 px-1 py-0.5">sentuh 1j {a.ukur.sentuhan1h}×</span>
+                  <span className="rounded bg-white/5 px-1 py-0.5">sweep {a.ukur.sweep1h}×</span>
+                  <span className="rounded bg-white/5 px-1 py-0.5">tembus {a.ukur.tembus1h}×</span>
+                  <span className="rounded bg-white/5 px-1 py-0.5">arus-masuk {a.ukur.arusMasuk}</span>
+                  <span className="rounded bg-white/5 px-1 py-0.5">jarak {a.ukur.jarakAtr >= 0 ? `${a.ukur.jarakAtr}× ATR 1j` : '—'}</span>
+                  {a.ukur.bensinSisaPct !== null && <span className="rounded bg-white/5 px-1 py-0.5">sisa bensin belakang {(a.ukur.bensinSisaPct * 100).toFixed(0)}%</span>}
+                </div>
+              )}
               {i === 0 && (
                 <ul className="mt-1.5 space-y-0.5 text-[10px] leading-snug text-neutral-400">
                   {m.bukti.map((b, j) => <li key={j}>▸ {b}</li>)}
+                  {a?.bukti.map((b, j) => <li key={`a${j}`} className="text-amber-200/80">▸ arus: {b}</li>)}
                 </ul>
               )}
             </div>
-          ))}
+            );
+          })}
           {l.urutan.length === 0 && <p className="text-[12px] text-neutral-400">belum ada magnet terbaca — peta likuidasi menyusul.</p>}
         </div>
       </div>
@@ -9565,6 +9589,36 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
             </div>
           )}
           <p className="mt-2 text-[11px] text-neutral-500">kenapa bukan pola lain: {l.pola.alasanTidakLain}</p>
+        </div>
+      )}
+
+      {/* v2 PETA JALUR — pembacaan arus antar-level: LURUS vs MAMPIR-DULU */}
+      {l.jalur && (
+        <div className={`mt-3 rounded-xl border p-3 ${l.jalur.jalurUtama === 'MAMPIR' ? 'border-amber-400/40 bg-amber-500/5' : 'border-cyan-400/30 bg-cyan-500/5'}`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <strong className="text-[14px] text-neutral-100">PETA JALUR antar-level:
+              <span className={l.jalur.jalurUtama === 'MAMPIR' ? 'text-amber-300' : 'text-cyan-300'}> {l.jalur.jalurUtama === 'MAMPIR' ? 'MAMPIR-DULU' : 'LURUS'}</span>
+            </strong>
+            <Badge tone={l.jalur.jalurUtama === 'MAMPIR' ? 'amber' : 'netral'}>p mampir {(l.jalur.pMampir * 100).toFixed(0)}% · p lurus {(l.jalur.pLurus * 100).toFixed(0)}%</Badge>
+            <Badge tone={l.jalur.M1.arus === 'ARUS-NYATA' ? 'hijau' : l.jalur.M1.arus === 'FATAMORGANA' ? 'merah' : 'netral'}>M1 arus {l.jalur.M1.arus}</Badge>
+          </div>
+          <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">
+            {l.jalur.jalurUtama === 'MAMPIR' && l.jalur.mampir
+              ? <>harga kemungkinan TIDAK langsung ke M1 — arus membaca sapuan dulu ke <strong className="font-mono text-amber-200">${fmtHarga(l.jalur.mampir.harga)}</strong> ({l.jalur.mampir.sisi.toLowerCase()}, {l.jalur.mampir.jenis}, {l.jalur.mampir.jarakPct.toFixed(2)}%, arus {l.jalur.mampir.arus}) menyapu likuiditasnya, BARU loncat ke M1 <strong className="font-mono">${fmtHarga(l.jalur.M1.harga)}</strong> — bentuk &quot;turun dulu ke m3, baru loncat ke m1&quot; yang dulu selalu mengelabui kini diumumkan SEBELUM kejadian dan diadili candle 1j (JALUR-SALAH bila meleset).</>
+              : <>arus membaca harga LANGSUNG ke M1 <strong className="font-mono">${fmtHarga(l.jalur.M1.harga)}</strong> tanpa mampir ke sisi lawan{l.jalur.mampir ? ` (kandidat mampir ${l.jalur.mampir.sisi.toLowerCase()} $${fmtHarga(l.jalur.mampir.harga)} hanya p ${(l.jalur.pMampir * 100).toFixed(0)}% — lemah)` : ' (tak ada kandidat mampir layak)'}; bila harga malah mampir dulu, prediksi ditandai JALUR-SALAH.</>
+            }
+          </p>
+          <div className="mt-2 grid gap-2 md:grid-cols-2">
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+              <div className="text-[11px] font-semibold text-neutral-200">kenapa LURUS (p {(l.jalur.pLurus * 100).toFixed(0)}%)</div>
+              <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-neutral-400">{l.jalur.buktiLurus.map((b, j) => <li key={j}>▸ {b}</li>)}</ul>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2">
+              <div className="text-[11px] font-semibold text-neutral-200">kenapa MAMPIR-DULU (p {(l.jalur.pMampir * 100).toFixed(0)}%)</div>
+              <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-neutral-400">{l.jalur.buktiMampir.length ? l.jalur.buktiMampir.map((b, j) => <li key={j}>▸ {b}</li>) : <li>▸ tidak ada magnet sisi lawan layak mampir (jarak &gt;4% / tarikan koreksi &lt;50% M1 / fatamorgana) — jalur mampir tak dibuka</li>}</ul>
+            </div>
+          </div>
+          <p className="mt-2 text-[11px] text-neutral-500">{l.jalur.alasanTidakLain}</p>
         </div>
       )}
 
@@ -9604,6 +9658,43 @@ function PanelLintasan({ l }: { l: LintasanJiwa }) {
           </div>
         </div>
       </div>
+
+      {/* v2 prediksi jalur + kalibrasi jalur */}
+      {(l.jalurTerbuka.length > 0 || l.jalurSelesai.length > 0 || l.jalurKalibrasi.nTerjawab > 0) && (
+        <div className="mt-3 rounded-xl border border-amber-400/20 bg-black/30 p-3">
+          <div className="flex flex-wrap items-baseline gap-3">
+            <div className="text-[12px] font-semibold text-neutral-100">prediksi JALUR terbuka ({l.jalurTerbuka.length}) · kalibrasi jalur {l.jalurKalibrasi.nBenar}/{l.jalurKalibrasi.nTerjawab} = {Math.round(l.jalurKalibrasi.akurasi * 100)}%</div>
+            <span className="ml-auto text-[10px] text-neutral-500">diadili candle 1j nyata: LURUS salah bila harga mampir dulu; MAMPIR benar bila mampir→M1 sesuai urutan; JALUR-SALAH dihitung salah penuh</span>
+          </div>
+          <div className="mt-2 space-y-2">
+            {l.jalurTerbuka.map((b) => (
+              <div key={b.id} className="rounded-lg border border-amber-400/20 bg-black/30 p-2.5">
+                <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                  <span className="font-mono text-amber-300">{b.id}</span>
+                  <strong className="text-neutral-100">JALUR {b.jalur}</strong>
+                  <span className="text-neutral-400">p {(b.pUtama * 100).toFixed(0)}% · K={b.keyakinan}</span>
+                  <span className="ml-auto text-neutral-500">deadline {new Date(b.deadlineAt).toLocaleTimeString('id-ID')}</span>
+                </div>
+                <p className="mt-1 text-[11px] text-neutral-300">{b.dasar}</p>
+              </div>
+            ))}
+            {l.jalurSelesai.slice(0, 6).map((b) => {
+              const sb = statusBadge(b.status);
+              return (
+                <div key={b.id} className="rounded-lg border border-white/10 bg-black/20 p-2">
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="font-mono text-neutral-400">{b.id}</span>
+                    <strong className="text-neutral-100">JALUR {b.jalur}</strong>
+                    <Badge tone={sb.tone}>{sb.t}</Badge>
+                    <span className="ml-auto text-[10px] text-neutral-500">{b.dijawabAt ? new Date(b.dijawabAt).toLocaleString('id-ID') : '—'}</span>
+                  </div>
+                  {b.cerita && <p className="mt-0.5 text-[10px] leading-snug text-neutral-400">{b.cerita}</p>}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* selesai + diary */}
       {l.keyakinanSelesai.length > 0 && (
