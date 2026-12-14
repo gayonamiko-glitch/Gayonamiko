@@ -1,14 +1,14 @@
 {
- "at": "2026-12-14T06:39:28Z",
+ "at": "2026-12-14T06:44:46Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 58.6,
+ "masihNaikSkor": 60.9,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.11776,
+ "harga": 0.11707,
  "puncak24j": 0.12038,
- "umurPuncakMenit": 134.2,
- "drawdownPct": 2.18,
+ "umurPuncakMenit": 139.2,
+ "drawdownPct": 2.75,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.05%, 8/15 menit positif",
-  "puncak 24j 134 mnt lalu, harga 2.2% di bawahnya",
-  "tarik-balik 2.2% dari puncak",
-  "imbang beli +36%",
-  "perubahan 24j +8.83%",
+  "momen5m +0.44%, 7/15 menit positif",
+  "puncak 24j 139 mnt lalu, harga 2.8% di bawahnya",
+  "tarik-balik 2.8% dari puncak",
+  "imbang beli -46%",
+  "perubahan 24j +8.30%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-14T06:39:28Z",
+  "at": "2026-12-14T06:44:46Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-14T05:38:40Z",
+  "prediksiAt": "2026-12-14T05:44:01Z",
   "prediksi": "NAIK",
-  "harga0": 0.11781,
-  "harga60m": 0.11776,
-  "chgPct": -0.04,
+  "harga0": 0.1169,
+  "harga60m": 0.11707,
+  "chgPct": 0.15,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-14T06:39:28Z",
+  "at": "2026-12-14T06:44:46Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 310.05M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.10% / Dropstab +21.28%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 310051880,
+  "modelBeredar": 310054080,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.1,
    "vsDropstabPct": 21.28,
