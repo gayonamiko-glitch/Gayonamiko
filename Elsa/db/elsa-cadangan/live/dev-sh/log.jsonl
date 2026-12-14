@@ -62838,3 +62838,9 @@
 {"at":"2026-12-14T07:55:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-14T07:55:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-14T07:56:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T07:56:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T07:57:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T07:57:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 32ms (compile: 3ms, render: 29ms)  GET /api/btr 404 in 56ms (compile: 6ms, render: 50ms)  GET /api/elsa 200 in 62ms (compile: 1995µs, render: 60ms)  GET /api/pharos 404 in 118ms (compile: 3ms, render: 115ms)  GET /api/elsa 200 in 108ms (","restart_ke":1}}
+{"at":"2026-12-14T07:57:16.000Z","peristiwa":"MULAI","detail":{"pid":19007,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-14T07:57:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-14T07:58:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":57,"mode":"dev.sh"}}
