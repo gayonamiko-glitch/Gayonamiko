@@ -1,11 +1,11 @@
-=== RADAR ROSO — 2026-12-14 04:33 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-14 05:14 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.07373     MODE: PENUH
+HARGA KINI      : 0.07334     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 7.5% · magnet<=6%: BUTA)
+BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 7.2% · magnet<=6%: BUTA)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 0)
-SPW /0.20       : 100  (dompet tahan: 15 = 37.17% supply · untung-jual-tahan 0.00%)
+SPW /0.20       : 100  (dompet tahan: 15 = 37.18% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 25  (kandel absorpsi 14h: 1)
 FRV /0.10       : 17  (katup funding 0.00005% — |anomali|≥0.03% = katup terbuka · taker jual BUTA%)
 SRC /0.05       : 100  (terang+gelap: 6/6 hidup)
@@ -15,14 +15,14 @@ AGENDA          : BUTA/100
 DORONG          : 34  (fuelAhead 0 · holdWall 100 · absorpsi 25 · bait 17)
 SERET           : 26  (fuelBelow 41 · panenAktif 0 · trappedLong 45 · tekananJual BUTA)
 SKOR            : +8 → ARAH: SEIMBANG (cenderung NAIK tipis +8)
-ZONA SEROK      : dari 0.07373 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.07334 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.11059 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.07373 → BUTA
-SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.07373 → 0.07225
-GOLONGAN        : BAIT — golongan korban dominan (125/100) — senjata menyapu klaster mereka lebih dulu
+DOMPET TUA      : 0x71db8df0… · lepas 0.10980 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.07334 → BUTA
+SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.07334 → 0.07247
+GOLONGAN        : BAIT — golongan korban dominan (150/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
 FAKE_LONG       : 43/100
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.18519 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : TENANG (target tangga: TENANG)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.07373 · 24j -7.5% · funding 0.00005% · OI 7d 7.5%
+YANG TERLIHAT   : harga 0.07334 · 24j -7.5% · funding 0.00005% · OI 7d 7.2%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
