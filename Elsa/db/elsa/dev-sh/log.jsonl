@@ -63057,3 +63057,11 @@
 {"at":"2026-12-14T09:08:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":337,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-14T09:08:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":368,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-14T09:08:40.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/btr 404 in 107ms (compile: 59ms, render: 48ms)  GET /api/eul 404 in 109ms (compile: 75ms, render: 34ms)  GET /api/elsa 200 in 19ms (compile: 1897µs, render: 17ms)  GET /api/elsa/ujian-mandiri 200 in 35ms (compile: 1910µs, render: 33ms)  POST /api/e"}}
+{"at":"2026-12-14T09:13:40.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/btr 404 in 107ms (compile: 59ms, render: 48ms)  GET /api/eul 404 in 109ms (compile: 75ms, render: 34ms)  GET /api/elsa 200 in 19ms (compile: 1897µs, render: 17ms)  GET /api/elsa/ujian-mandiri 200 in 35ms (compile: 1910µs, render: 33ms)  POST /api/e","restart_ke":0}}
+{"at":"2026-12-14T09:13:42.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-14T09:13:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T09:14:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T09:14:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T09:15:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-14T09:15:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-14T09:16:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
