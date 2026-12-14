@@ -33,8 +33,8 @@
 //   D  ARSIP BERITA DIGALI DALAM (8 saluran):
 //      BLOG RESMI HeyElsa RSS (saluran resmi penerbit, semua item
 //      dihitung), Google News RSS, Bing News RSS, GDELT DOC 2.0,
-//      RSS outlet (Cointelegraph/Decrypt/AMBCrypto/NewsBTC/
-//      CryptoSlate/Bitcoinist/CoinEdition) disaring sebutan ELSA,
+//      RSS outlet (Cointelegraph/Decrypt/AMBCrypto/
+//      CryptoSlate/CoinEdition) disaring sebutan ELSA,
 //      Reddit JSON, CryptoPanic bila CRYPTOPANIC_KEY ada.
 //   E  MAKRO & STATISTIK PASAR ELSA (gerbang, bukan suara arah):
 //      CoinGecko ELSA (mcap/rank/volume/Δ24h), Fear & Greed 8 hari,
@@ -651,9 +651,9 @@ const OUTLET_RSS: { nama: string; url: string }[] = [
   { nama: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
   { nama: 'Decrypt', url: 'https://decrypt.co/feed' },
   { nama: 'AMBCrypto', url: 'https://ambcrypto.com/feed/' },
-  { nama: 'NewsBTC', url: 'https://www.newsbtc.com/feed/' },
+  { nama: 'Blockworks', url: 'https://blockworks.co/feed/' },
   { nama: 'CryptoSlate', url: 'https://cryptoslate.com/feed/' },
-  { nama: 'Bitcoinist', url: 'https://bitcoinist.com/feed/' },
+  { nama: 'Blockworks', url: 'https://blockworks.co/feed/' },
   { nama: 'CoinEdition', url: 'https://coinedition.io/feed/' },
 ];
 const BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'; // outlet menolak UA bot — pakai UA peramban, isi RSS tetap apa adanya

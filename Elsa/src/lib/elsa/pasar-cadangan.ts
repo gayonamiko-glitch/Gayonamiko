@@ -166,7 +166,7 @@ export async function perpKlinesCadangan(interval: '60' | 'D', limit: number, sy
 export async function spotKlinesCadangan(interval: 'D' | '240' | '60', limit: number, symbol = 'ELSAUSDT'): Promise<Candle[]> {
   const mexcInterval = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
   const gateInterval = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
-  const pair = symbol === 'BTCUSDT' ? 'BTC_USDT' : 'ELSA_USDT';
+  const pair = 'ELSA_USDT'; // koin tunggal — hukum kemurnian koin
   // MEXC spot (limit besar)
   try {
     const j = await getJson<string[][]>(`https://api.mexc.com/api/v3/klines?symbol=${symbol}&interval=${mexcInterval}&limit=${limit}`);
@@ -237,7 +237,7 @@ export async function fundingHistoryCadangan(limit = 24): Promise<{ at: number; 
 // ---------------- ORDERBOOK (pengganti orderbook Bybit) ----------------
 export type BukuCadangan = { bid: number; ask: number; bidLv: { p: number; usd: number }[]; askLv: { p: number; usd: number }[]; atMs: number; sumber: string };
 export async function spotOrderbookCadangan(symbol = 'ELSAUSDT'): Promise<BukuCadangan> {
-  const pair = symbol === 'BTCUSDT' ? 'BTC_USDT' : 'ELSA_USDT';
+  const pair = 'ELSA_USDT'; // koin tunggal — hukum kemurnian koin
   const j = await getJson<{ bids?: [string, string][]; asks?: [string, string][] }>(`https://api.gateio.ws/api/v4/spot/order_book?currency_pair=${pair}&limit=50`);
   const bids = (j.bids ?? []).map(([p, q]) => [Number(p), Number(q)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);
   const asks = (j.asks ?? []).map(([p, q]) => [Number(p), Number(q)] as [number, number]).filter(([p, q]) => p > 0 && q > 0);

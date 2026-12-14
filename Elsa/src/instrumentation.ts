@@ -171,5 +171,25 @@ export async function register() {
     } catch {
       /* siklus runtime gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V15 — ANTI-COLD-START + PUSH DATA LIVE (perintah pemilik 2026-12-14:
+    // "kita harus bisa miliki shell, backend sehingga sistem kita mampu
+    // menghitung dan push data live terus menerus... bukan simulasi tapi
+    // memang fetch sungguhan dan benar-benar terintegrasi dengan otak server
+    // langsung"): begitu otak hidup, payload arena penuh dibangun SEKALI dari
+    // fetch sungguhan venue (bukan simulasi, bukan angka karangan) — tab mana
+    // pun yang dibuka pertama kali tidak pernah menatap kekosongan. Denyut
+    // berkala (jantung 60 dtk · permenit · sadap 12 mnt · paus 3 mnt · guru
+    // 30 mnt) meneruskan push-nya; dev.sh memompa /api/elsa dari shell;
+    // snapshot anti-mati menjaga bila venue lambat.
+    try {
+      const { getArenaPayload } = await import('./lib/elsa/arena');
+      const g = globalThis as unknown as { __elsaWarmupBoot?: boolean };
+      if (!g.__elsaWarmupBoot) {
+        g.__elsaWarmupBoot = true;
+        setTimeout(() => { void getArenaPayload().catch(() => null); }, 2_500); // denyut pertama penuh setelah server siap
+      }
+    } catch {
+      /* warm-up gagal — muat pertama tetap membangun payload */
+    }
   }
 }
