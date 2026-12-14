@@ -73,6 +73,16 @@ async function main() {
   const F = p.kanal.F;
   hakim('U11 rujukan lintas ≥2 hidup + deviasi', F.nHidup >= 2 && /median/.test(F.teks), `${F.nHidup} sumber hidup · ${F.teks.slice(0, 140)}`);
 
+  // U12 — CIAPAN-SENDIRI: C7 DEX inventori via RPC Base (perintah pemilik
+  // 2026-12-14: "kalau perlu menciptakan sendiri... sadapasi diizinkan") —
+  // wajib hidup dengan inventori nyata dari eth_call, bukan angka karangan
+  const C7 = p.kanal.C.sumber.find((s) => s.id === 'C7');
+  hakim('U12 ciapan-sendiri RPC (C7) hidup + inventori nyata', C7?.status === 'HIDUP' && (C7.angka.depthUsd ?? 0) > 0, C7 ? `C7 ${C7.status} · ${(C7.lihat || '').slice(0, 150)}` : 'C7 hilang');
+
+  // U13 — venue diperlebar (perintah pemilik: sumber exchange banyak — tak
+  // berdiri di satu acuan) — kanal A ≥14 venue terdaftar, ≥8 hidup
+  hakim('U13 venue diperlebar ≥14 terdaftar & ≥8 hidup', A.nTotal >= 14 && A.nHidup >= 8, `${A.nTotal} venue terdaftar · ${A.nHidup} hidup · ${A.nama}`);
+
   // RINGKASAN
   console.log('\n=== PAPAN SADAP ===');
   for (const k of Object.values(p.kanal)) {

@@ -466,11 +466,13 @@ async function kanalC(): Promise<KanalSadap> {
       : Promise.resolve({ ok: false, ms: 0, data: null, teks: '', gagal: 'ETHERSCAN_KEY tak ada' } as Res),
   ]);
   // C1 DEXScreener — txns beli/jual + likuidasi
+  let dsTop: { alamat: string; harga: number | null; quoteAlamat: string; quoteSym: string; dex: string } | null = null;
   const ds = settle[0].status === 'fulfilled' ? settle[0].value : null;
   if (ds?.ok) {
     const pairs = RA(ds.data).map(R);
     if (pairs.length) {
       const top = pairs.map((p) => ({ p, liq: N(R(R(p).liquidity).usd) ?? 0 })).sort((x, y) => y.liq - x.liq)[0];
+      dsTop = { alamat: String(R(top.p).pairAddress ?? ''), harga: N(R(top.p).priceUsd), quoteAlamat: String(R(R(top.p).quoteToken).address ?? ''), quoteSym: String(R(R(top.p).quoteToken).symbol ?? ''), dex: String(R(top.p).dexId ?? '') };
       const tx = R(top.p.txns);
       const h24 = R(tx.h24), h6 = R(tx.h6), h1 = R(tx.h1);
       const buys24 = N(R(h24).buys) ?? 0, sells24 = N(R(h24).sells) ?? 0, buys6 = N(R(h6).buys) ?? 0, sells6 = N(R(h6).sells) ?? 0, buys1 = N(R(h1).buys) ?? 0, sells1 = N(R(h1).sells) ?? 0;
@@ -534,6 +536,72 @@ async function kanalC(): Promise<KanalSadap> {
   } else sumber.push({ id: 'C5', kanal: 'C', nama: 'Basescan V2 (holder list)', status: 'TERKUNCI-KEY', ms: es?.ms ?? null, lihat: 'butuh ETHERSCAN_KEY gratis (env) — kode siap; sementara holder tak terukur dari sumber ini', gagal: null, angka: {} });
   // C6 terkunci kunci terang
   sumber.push({ id: 'C6', kanal: 'C', nama: 'Moralis / Covalent / Bitquery / Nansen / Glassnode / Arkham', status: 'TERKUNCI-KEY', ms: null, lihat: 'kunci gratis/berbayar belum tersedia di env (MORALIS_KEY/COVALENT_KEY/BITQUERY_KEY) — diakui buta, tidak ada angka karangan', gagal: null, angka: {} });
+  // C7 — DEX INVENTORI VIA RPC BASE: CIAPAN-SENDIRI (perintah pemilik 2026-12-14:
+  // "kalau perlu menciptakan sendiri... sadapasi diizinkan"). TANPA pihak ketiga
+  // data: eth_call langsung dari tubuh sistem ke pool utama. Pool V2 →
+  // getReserves + token0 (harga marginal terukur); pool V3/Infinity →
+  // balanceOf kedua sisi (inventori nyata — rasio dilabel jujur, bukan harga
+  // marginal) + liquidity() in-range. Dua RPC Base untuk kawat ganda.
+  {
+    const poolCache = bacaUp<{ alamat: string; dex: string; quote: string; quoteAlamat: string; at: string }>(`${DIR_SADAP}/pool.json`, { alamat: '', dex: '', quote: '', quoteAlamat: '', at: '' });
+    const alamat = dsTop?.alamat || poolCache.alamat;
+    const quoteAlamat = dsTop?.quoteAlamat || poolCache.quoteAlamat;
+    const quoteSym = dsTop?.quoteSym || poolCache.quote || 'QUOTE';
+    const hargaAcuan = dsTop?.harga ?? null;
+    if (/^0x[a-fA-F0-9]{40}$/i.test(alamat) && /^0x[a-fA-F0-9]{40}$/i.test(quoteAlamat)) {
+      const RPCS = ['https://mainnet.base.org', 'https://base-rpc.publicnode.com'];
+      const call = async (to: string, data: string): Promise<{ ok: boolean; hasil: string | null; gagal: string | null; ms: number }> => {
+        let msTot = 0;
+        for (const rpc of RPCS) {
+          const r = await ethCall(rpc, to, data);
+          msTot += r.ms;
+          if (r.ok) return { ok: true, hasil: r.hasil, gagal: null, ms: msTot };
+        }
+        return { ok: false, hasil: null, gagal: `kedua RPC Base gagal (${RPCS.length} endpoint dites berurutan)`, ms: msTot };
+      };
+      const padPool = alamat.slice(2).toLowerCase().padStart(64, '0');
+      const resV2 = await call(alamat, '0x0902f1ac'); // getReserves — bila revert = bukan pool V2
+      const elsaB = await call(KONTRAK_BASE, `0x70a08231${padPool}`); // balanceOf(pool) ELSA
+      const quoteB = await call(quoteAlamat, `0x70a08231${padPool}`); // balanceOf(pool) quote
+      const decQr = await call(quoteAlamat, '0x313ce567'); // decimals() quote — diukur, bukan ditebak
+      const liq = await call(alamat, '0x1a686502'); // liquidity() in-range V3 — boleh revert
+      const elsaInv = hexBig(elsaB.hasil), quoteInv = hexBig(quoteB.hasil);
+      const decQn = decQr.ok && hexBig(decQr.hasil) !== null ? Number(hexBig(decQr.hasil)) : 6; // USDC/USDT Base = 6 (fallback bila revert)
+      if (elsaInv !== null && quoteInv !== null && elsaInv > 0n && quoteInv > 0n) {
+        let divQ = 1n;
+        for (let i = 0; i < decQn; i++) divQ *= 10n;
+        const elsaN = Number(elsaInv) / 1e18;
+        const quoteN = Number(quoteInv) / Number(divQ);
+        const depthUsd = hargaAcuan !== null ? quoteN + elsaN * hargaAcuan : quoteN;
+        const jenis = resV2.ok ? 'V2-MARGINAL' : 'V3-INVENTORI';
+        let hargaC: number | null = null;
+        if (resV2.ok && resV2.hasil !== null && resV2.hasil.length >= 130) {
+          // V2: reserve0/reserve1 mengikuti token0 — token0 DIUKUR via eth_call
+          const t0r = await call(alamat, '0x0dfe1681');
+          const r0 = hexBig('0x' + resV2.hasil.slice(2, 66)) ?? 0n;
+          const r1 = hexBig('0x' + resV2.hasil.slice(66, 130)) ?? 0n;
+          const t0Lower = (t0r.hasil ?? '').toLowerCase();
+          const elsaRes = t0Lower === KONTRAK_BASE.toLowerCase() ? r0 : r1;
+          const quoteRes = t0Lower === KONTRAK_BASE.toLowerCase() ? r1 : r0;
+          if (elsaRes > 0n && quoteRes > 0n) hargaC = Number(quoteRes) / Number(divQ) / (Number(elsaRes) / 1e18);
+        }
+        const skew = hargaC !== null && hargaAcuan ? ((hargaC - hargaAcuan) / hargaAcuan) * 100 : null;
+        const bagC: string[] = [
+          `pool ${alamat.slice(0, 6)}…${alamat.slice(-4)} (${quoteSym} Base · ${jenis} · ciapan-sendiri eth_call)`,
+          `inventori ${Math.round(elsaN).toLocaleString('en-US')} ELSA + ${Math.round(quoteN).toLocaleString('en-US')} ${quoteSym} = $${Math.round(depthUsd).toLocaleString('en-US')}`,
+        ];
+        if (hargaC !== null) bagC.push(`harga marginal $${hargaC.toFixed(5)}${hargaAcuan !== null ? ` · skew vs acuan $${hargaAcuan.toFixed(5)} = ${skew !== null ? (skew >= 0 ? '+' : '') + skew.toFixed(2) : '—'}%` : ''}`);
+        else if (hargaAcuan !== null) bagC.push(`rasio inventori ${(quoteN / Math.max(elsaN, 1e-12)).toFixed(5)} vs harga acuan $${hargaAcuan.toFixed(5)} — bukan harga marginal (dilabel jujur)`);
+        if (liq.ok && liq.hasil !== null) bagC.push(`liquidity in-range ${hexBig(liq.hasil)?.toString() ?? '—'}`);
+        sumber.push({ id: 'C7', kanal: 'C', nama: 'DEX inventori via RPC Base (ciapan-sendiri)', status: 'HIDUP', ms: elsaB.ms, lihat: bagC.join(' · '), gagal: null, angka: { pool: alamat, jenis, quote: quoteSym, elsaInv: Math.round(elsaN), quoteInv: Math.round(quoteN), depthUsd: Math.round(depthUsd), hargaAcuan, hargaMarginal: hargaC !== null ? Math.round(hargaC * 1e6) / 1e6 : null, skewPct: skew !== null ? Math.round(skew * 100) / 100 : null } });
+        try { fs.writeFileSync(`${DIR_SADAP}/pool.json`, JSON.stringify({ alamat, dex: dsTop?.dex ?? poolCache.dex, quote: quoteSym, quoteAlamat, at: new Date().toISOString() })); } catch { /* cache pool gagal ditulis — diambil ulang panen berikutnya */ }
+      } else {
+        sumber.push({ id: 'C7', kanal: 'C', nama: 'DEX inventori via RPC Base (ciapan-sendiri)', status: 'MATI', ms: elsaB.ms, lihat: '—', gagal: `eth_call gagal: ${elsaB.gagal ?? quoteB.gagal ?? 'saldo pool kosong'}`, angka: {} });
+      }
+    } else {
+      sumber.push({ id: 'C7', kanal: 'C', nama: 'DEX inventori via RPC Base (ciapan-sendiri)', status: 'MATI', ms: null, lihat: '—', gagal: dsTop ? `alamat pool/quote tak sah (${alamat.slice(0, 10)}… / ${quoteAlamat.slice(0, 10)}…)` : 'alamat pool tak tersedia (DexScreener gagal & cache kosong)', angka: {} });
+    }
+  }
 
   // Δ LIKUIDASI + Δ HOLDER — dari keadaan panen lalu (bukan karangan)
   const keadaan = bacaUp<{ likuidasiUsd: number | null; holders: number | null; at: string | null }>(`${DIR_SADAP}/keadaan.json`, { likuidasiUsd: null, holders: null, at: null });
