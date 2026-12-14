@@ -1,14 +1,14 @@
 {
- "at": "2026-12-14T16:42:26Z",
+ "at": "2026-12-14T16:46:32Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 45.0,
+ "masihNaikSkor": 51.4,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10614,
+ "harga": 0.10608,
  "puncak24j": 0.12038,
- "umurPuncakMenit": 737.5,
- "drawdownPct": 11.83,
+ "umurPuncakMenit": 741.5,
+ "drawdownPct": 11.88,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.01%, 13/15 menit positif",
-  "puncak 24j 738 mnt lalu, harga 11.8% di bawahnya",
-  "tarik-balik 11.8% dari puncak",
-  "imbang beli +76%",
-  "perubahan 24j -6.34%",
+  "momen5m +0.12%, 11/15 menit positif",
+  "puncak 24j 742 mnt lalu, harga 11.9% di bawahnya",
+  "tarik-balik 11.9% dari puncak",
+  "imbang beli +40%",
+  "perubahan 24j -6.54%",
   "funding 0.005% — dingin",
-  "ritme menit naik 13/15",
+  "ritme menit naik 11/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-14T16:42:26Z",
+  "at": "2026-12-14T16:46:32Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-14T15:41:31Z",
+  "prediksiAt": "2026-12-14T15:45:35Z",
   "prediksi": "LEMAH",
-  "harga0": 0.10586,
-  "harga60m": 0.10614,
-  "chgPct": 0.26,
+  "harga0": 0.10585,
+  "harga60m": 0.10608,
+  "chgPct": 0.22,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-14T16:42:26Z",
+  "at": "2026-12-14T16:46:32Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 310.30M ELSA · LANGKAH 2027-01-20 dalam 36 hari: 25.46M/bulan · vs CoinGecko +1.18% / Dropstab +21.38%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 310301751,
+  "modelBeredar": 310303452,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.18,
    "vsDropstabPct": 21.38,
