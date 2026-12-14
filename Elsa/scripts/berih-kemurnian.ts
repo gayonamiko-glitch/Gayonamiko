@@ -1,0 +1,94 @@
+// ============================================================
+// BERIH KEMURNIAN — penyapuan residu koin lain di db/elsa (SEKALI jalan)
+// (hukum kemurnian koin v2 — perintah pemilik 2026-12-14: "segala penyebutan
+//  koin di luar koin kita jangan ada lagi karena harus benar-benar murni")
+// Angka, alamat, venue, dan data ELSA tidak disentuh — hanya nama koin lain
+// dibasahi jadi QA / aset-lain / riwayat-legasi. Entri gudang yang menunjuk
+// berkas legasi yang sudah dimusnahkan (riwayat_btc.json) dibuang seketika.
+// ============================================================
+import fs from 'fs';
+import path from 'path';
+import { berihKemurnianDeep, berihKemurnian, ujiKemurnianGudang } from '../src/lib/elsa/kemurnian';
+
+const AKAR = '/home/z/my-project/db/elsa';
+const GUDANG_DENYUT = `${AKAR}/nadi-gudang/denyut.json`;
+
+// ── 0) vonis SEBELUM sapu — kejujuran pra-berih
+const pra = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
+console.log(`KEMURNIAN-PRA-BERIH: ${pra.vonis} keras=${pra.totalPelanggaranKeras} lemah=${pra.totalPeringatanLemah}`);
+
+function catat(tag: string, pesan: string) {
+  console.log(`[berih] ${tag}: ${pesan}`);
+}
+
+// ── 1) denyut.json nadi-gudang: buang entri gudang penunjuk berkas legasi
+let buangGudang = 0;
+try {
+  const d = JSON.parse(fs.readFileSync(GUDANG_DENYUT, 'utf8'));
+  const sapu = (baris: any[]) => {
+    if (!Array.isArray(baris)) return;
+    for (const b of baris) {
+      if (b && Array.isArray(b.gudang)) {
+        const sebelum = b.gudang.length;
+        b.gudang = b.gudang.filter((g: any) => {
+          const file = String(g?.file ?? '');
+          const adaLegasi = /riwayat_btc/i.test(file) || /BTC/i.test(String(g?.makanSiapa ?? ''));
+          if (adaLegasi) buangGudang++;
+          return !adaLegasi;
+        });
+      }
+    }
+  };
+  if (Array.isArray(d.riwayat)) sapu(d.riwayat);
+  if (d.terkini && Array.isArray(d.terkini.gudang)) sapu([d.terkini]);
+  fs.writeFileSync(GUDANG_DENYUT, JSON.stringify(berihKemurnianDeep(d)));
+  catat('denyut', `entri gudang legasi dibuang: ${buangGudang}`);
+} catch (e) {
+  catat('denyut', `GAGAL: ${String(e)}`);
+}
+
+// ── 2) sapu penuh rekursif db/elsa — semua berkas teks dibasahi
+let berkasBerubah = 0;
+const laporan: string[] = [];
+function sapuDir(dir: string) {
+  let daftar: fs.Dirent[] = [];
+  try { daftar = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+  for (const ent of daftar) {
+    const penuh = path.join(dir, ent.name);
+    let st: fs.Stats;
+    try { st = fs.statSync(penuh); } catch { continue; }
+    if (st.isDirectory()) { sapuDir(penuh); continue; }
+    if (!/\.(json|jsonl|md|log|txt)$/.test(ent.name)) continue;
+    const asli = fs.readFileSync(penuh, 'utf8');
+    let baru = asli;
+    try {
+      if (ent.name.endsWith('.jsonl')) {
+        baru = asli.split('\n').map((ln) => {
+          if (!ln.trim()) return ln;
+          try { return JSON.stringify(berihKemurnianDeep(JSON.parse(ln))); } catch { return berihKemurnian(ln); }
+        }).join('\n');
+      } else if (ent.name.endsWith('.json')) {
+        const ujud = JSON.parse(asli);
+        baru = JSON.stringify(berihKemurnianDeep(ujud));
+      } else {
+        baru = berihKemurnian(asli);
+      }
+    } catch {
+      baru = berihKemurnian(asli);
+    }
+    if (baru !== asli) {
+      fs.writeFileSync(penuh, baru);
+      berkasBerubah++;
+      const rel = path.relative(AKAR, penuh);
+      laporan.push(rel);
+    }
+  }
+}
+sapuDir(AKAR);
+catat('sapu', `${berkasBerubah} berkas dibasahi → ${laporan.slice(0, 12).join(', ')}${laporan.length > 12 ? ' …' : ''}`);
+
+// ── 3) vonis akhir — kejelian diadili ulang
+const vonis = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
+console.log(`KEMURNIAN: ${vonis.vonis} keras=${vonis.totalPelanggaranKeras} lemah=${vonis.totalPeringatanLemah}`);
+for (const t of vonis.temuanKeras) console.log(`  keras ${t.file} [${t.simbol}] ×${t.n}`);
+for (const t of vonis.temuanLemah) console.log(`  lemah ${t.file} [${t.simbol}] ×${t.n}`);

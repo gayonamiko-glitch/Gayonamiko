@@ -96,15 +96,15 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
       if (berkasImun.some((b) => rel.endsWith(b))) continue;
       let isi = '';
       try { isi = fs.readFileSync(penuh, 'utf8'); } catch { continue; }
-      const simbol = new RegExp(`\\b(${SIMBOL_LAIN.join('|')})\\b`, 'g');
-      const nama = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
-      const legasi = /riwayat_btc/gi;
-      const lemah = new RegExp(`\\b(${SIMBOL_LAIN_LEMAH.join('|')})\\b`, 'g');
+      const rxSimbol = new RegExp(`\\b(${SIMBOL_LAIN.join('|')})\\b`, 'g');
+      const rxNama = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
+      const rxLegasi = /riwayat_btc/gi;
+      const rxLemah = new RegExp(`\\b(${SIMBOL_LAIN_LEMAH.join('|')})\\b`, 'g');
       for (const [rx, wadah, teks] of [
-        [simbol, temuanKeras, 'simbol'],
-        [nama, temuanKeras, 'nama'],
-        [legasi, temuanKeras, 'legasi'],
-        [lemah, temuanLemah, 'simbol-lemah'],
+        [rxSimbol, temuanKeras, 'simbol'],
+        [rxNama, temuanKeras, 'nama'],
+        [rxLegasi, temuanKeras, 'legasi'],
+        [rxLemah, temuanLemah, 'simbol-lemah'],
       ] as [RegExp, Record<string, KemurnianTemuan>, string][]) {
         const cocok = isi.match(rx);
         if (cocok && cocok.length) {
