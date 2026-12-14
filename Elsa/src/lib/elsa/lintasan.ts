@@ -42,13 +42,52 @@
 // Hukum jujur: urutan salah = SALAH penuh; MELEWAT dihitung salah;
 //   pola muda (<4 sampel) tidak boleh memodulasi; magnet mentah
 //   (belum pernah diuji harga) lebih kuat dari dinding bekas gigit.
+//
+// v2 PEMBACA-ARUS (keluhan pemilik 2026-12-14): "Tampaknya akan tembak
+//   ke m1, namun yang terjadi malah turun dulu ke m3, baru kemudian
+//   loncat ke m1. Atau sebaliknya. Arus di antara level-level itu
+//   seringkali justru mengaburkan segalanya… masih terlalu sering
+//   terlambat dalam membedakan mana arus yang sungguhan dan mana yang
+//   hanya jebakan sementara." Diagnosa akar (jujur):
+//     ① otak lintasan DIBERI MAKAN candle HARIAN padahal janjinya
+//       mengadili candle 1j — sapuan intraday ke m3 tak kasat mata;
+//     ② tidak ada pembaca arus antar-level: magnet dinilai tarikannya
+//       tapi TIDAK dinilai ARUSNYA — fatamorgana & jebakan sementara
+//       tampil sekelas dengan arus sungguhan;
+//     ③ jalur mampir (turun dulu ke m3, baru loncat ke m1) tidak pernah
+//       DIUMUMKAN SEBELUM kejadian — saat terjadi, prediksi lurus
+//       ditandai URUT_SALAH, padahal itu bentuk arus yang seharusnya
+//       diprediksi.
+//   v2 memasang DUA organ baru + satu perbaikan pengadilan:
+//   ORGAN 5 — PEMBACA-ARUS per magnet (dari candle 1j NYATA):
+//     ARUS-NYATA        = bukti arus menuju level nyata (tembus/arus masuk)
+//     ARUS-LEMAH        = bukti tipis dua arah — jujur, tidak dipaksakan
+//     JEBAKAN-SEMENTARA = sering DITUSUK lalu TUTUP BALIK (sweep) —
+//                         likuiditas dipanen lalu harga menolak lanjut
+//     FATAMORGANA       = tampak menarik tapi tak terjangkau / bensin
+//                         habis di belakangnya — didiskon keras dari T
+//     tarikanKoreksi = T × koreksi(status) — URUTAN M1..Mn yang TAMPIL
+//     memakai tarikan koreksi, jadi urutan yang diperdebatkan kini
+//     urutan yang ditopang arus, bukan sekadar angka mentah.
+//   ORGAN 6 — PETA JALUR antar-level:
+//     LURUS        : harga → M1 langsung (pLurus)
+//     MAMPIR-DULU  : harga → m-mampir (sisi lawan terdekat yang layak)
+//                    → M1 (pMampir) — persis "turun dulu ke m3 baru
+//                    loncat ke m1", diumumkan SEBELUM kejadian dengan
+//                    peluang + rantai bukti, dan DIADILI candle 1j:
+//                    DITEPATI / JALUR-SALAH / MELEWAT. Otak belajar
+//                    dari rekam jejak jalur (kepahaman JALUR:).
+//   PERBAIKAN PENGADILAN: prediksi pola & jalur kini diadili candle 1j
+//     nyata (candles1h) — sapuan intraday tidak lagi mengaburkan.
 // ============================================================
 import fs from 'fs';
 import type { Candle } from './indicators';
 import { ema } from './indicators';
 import type { Magnet } from './peta-waktu';
 
-const DIR_LINTASAN = '/home/z/my-project/db/elsa/lintasan';
+// ELSA_DIR_LINTASAN: pintu uji — pengujian memakai ingatan terpisah
+// supaya ingatan hidup produksi TIDAK tersentuh fixture uji.
+const DIR_LINTASAN = process.env.ELSA_DIR_LINTASAN || '/home/z/my-project/db/elsa/lintasan';
 const FILE_STATE = `${DIR_LINTASAN}/neuron.json`;
 const JAM = 3_600_000;
 const CAP_TERBUKA = 6;
@@ -90,14 +129,68 @@ export type KeyakinanLintasan = {
 
 export type KesaksianLintasan = { dari: string; vote: 'NAIK' | 'TURUN' | 'NETRAL'; kekuatan: number; cara: string };
 
+// ---------------- v2 ORGAN 5 — tipe PEMBACA-ARUS ----------------
+export type StatusArus = 'ARUS-NYATA' | 'ARUS-LEMAH' | 'JEBAKAN-SEMENTARA' | 'FATAMORGANA';
+
+export type ArusMagnet = {
+  harga: number; jenis: string; sisi: SisiMagnet;
+  status: StatusArus;
+  tarikan: number;            // T mentah (formula v1)
+  tarikanKoreksi: number;     // T × koreksi — inilah yang menentukan urutan tampil
+  koreksi: number;            // faktor koreksi (1 = utuh, 0.85 jebakan, 0.6 fatamorgana)
+  bukti: string[];            // rantai bukti dari angka candle 1j NYATA
+  ukur: { sentuhan1h: number; sweep1h: number; tembus1h: number; arusMasuk: number; jarakAtr: number; bensinSisaPct: number | null };
+};
+
+export const ARUS_DEFS: Record<StatusArus, string> = {
+  'ARUS-NYATA': 'arus sungguhan menuju level — ada bukti tembusan/arus masuk yang diukur dari candle 1j',
+  'ARUS-LEMAH': 'bukti arus tipis dua arah — jujur: belum bisa disebut nyata, belum bisa disebut jebakan',
+  'JEBAKAN-SEMENTARA': 'level sering DITUSUK lalu TUTUP BALIK (sweep) — likuiditas dipanen, harga menolak lanjut; target sentuh-lalu-balik, bukan tembak-lalu-terus',
+  'FATAMORGANA': 'tampak menarik dari jauh tapi tak terjangkau dalam jendela 24 jam / bensin di belakangnya habis — didiskon keras dari tarikan',
+};
+
+// ---------------- v2 ORGAN 6 — tipe PETA JALUR ----------------
+export type JalurBaca = {
+  jalurUtama: 'LURUS' | 'MAMPIR';
+  M1: { harga: number; jenis: string; sisi: SisiMagnet; tarikan: number; tarikanKoreksi: number; arus: StatusArus };
+  mampir: { harga: number; jenis: string; sisi: SisiMagnet; tarikanKoreksi: number; jarakPct: number; arus: StatusArus } | null;
+  pLurus: number; pMampir: number;
+  buktiLurus: string[];       // kenapa langsung M1
+  buktiMampir: string[];      // kenapa mampir dulu ke m ("turun dulu ke m3")
+  alasanTidakLain: string;
+};
+
+export type KeyakinanJalur = {
+  id: string; at: string; jalur: 'LURUS' | 'MAMPIR';
+  m1: { harga: number; jenis: string; sisi: SisiMagnet; tarikanKoreksi: number };
+  mampir: { harga: number; jenis: string; sisi: SisiMagnet } | null;
+  lawan: { harga: number; jenis: string } | null;
+  pUtama: number;
+  deadlineAt: string;
+  keyakinan: number;
+  dasar: string;
+  status: 'TERBUKA' | 'DITEPATI' | 'JALUR-SALAH' | 'MELEWAT';
+  dijawabAt?: string; cerita?: string;
+};
+
+export const JALUR_DEFS: Record<string, string> = {
+  'LURUS': 'harga menempuh M1 TANPA mampir ke sisi lawan — arus satu arah, sapuan lawan tidak layak',
+  'MAMPIR-DULU': 'harga MAMPIR dulu ke magnet sisi lawan (m3) menyapu likuiditasnya, BARU loncat ke M1 — bentuk arus "turun dulu ke m3, baru ke m1" yang dulu selalu mengelabui',
+};
+
 export type LintasanJiwa = {
   at: string; denyutKe: number;
   harga: number;
   urutan: MagnetBerat[];                       // M1..Mn — urutan DITARIK dulu
   tarikanAtas: number; tarikanBawah: number;
   pola: PolaLintasan | null;
+  arus: ArusMagnet[];                          // v2: verdict arus per magnet (dari candle 1j)
+  jalur: JalurBaca | null;                     // v2: peta jalur antar-level (LURUS vs MAMPIR-DULU)
   keyakinanTerbuka: KeyakinanLintasan[];
   keyakinanSelesai: KeyakinanLintasan[];
+  jalurTerbuka: KeyakinanJalur[];              // v2: prediksi jalur yang diawasi
+  jalurSelesai: KeyakinanJalur[];              // v2: riwayat jalur dijawab candle 1j
+  jalurKalibrasi: { nTerjawab: number; nBenar: number; akurasi: number }; // v2: rapor bentuk jalur
   kalibrasi: { nTerjawab: number; nBenar: number; akurasi: number };
   kepahaman: { kunci: string; judul: string; n: number; benar: number; akurasi: number }[];
   kesaksian: KesaksianLintasan[];
@@ -148,12 +241,14 @@ export type MasukanLintasan = {
   korbanKaskade: 'LONG' | 'SHORT' | null;
   ema21: number;
   candles1d: Candle[];
+  candles1h: Candle[]; // v2 PEMBACA-ARUS: mata intraday — sapuan & arus antar-level dibaca di sini (96 candle 1j nyata)
 };
 
 // ---------------- ingatan lintasan (bertahan restart) ----------------
 type LintasanState = {
   v: 1; at: string; denyutKe: number; berikutId: number;
   terbuka: KeyakinanLintasan[]; selesai: KeyakinanLintasan[];
+  jalurTerbuka: KeyakinanJalur[]; jalurSelesai: KeyakinanJalur[]; // v2
   kepahaman: Record<string, { n: number; benar: number }>;
   diary: { at: string; teks: string }[];
   tarikanTerakhir: { at: string; atas: number; bawah: number } | null;
@@ -162,7 +257,7 @@ type LintasanState = {
 function bacaState(): LintasanState {
   const def: LintasanState = {
     v: 1, at: '', denyutKe: 0, berikutId: 1,
-    terbuka: [], selesai: [], kepahaman: {}, diary: [], tarikanTerakhir: null,
+    terbuka: [], selesai: [], jalurTerbuka: [], jalurSelesai: [], kepahaman: {}, diary: [], tarikanTerakhir: null,
   };
   try {
     fs.mkdirSync(DIR_LINTASAN, { recursive: true });
