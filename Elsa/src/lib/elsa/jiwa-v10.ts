@@ -349,7 +349,7 @@ const JEDA_KUSUS: Record<string, number> = {
   // SEMUA jeda lama ≥24 jam (1560/1440 mnt) DIMUSNAHKAN, langit-langit 4 jam.
   // File harian yang basi >4h kini di-ALARM-kan → jadi sasaran berburu nyata
   // (hukum 1: antrean tak pernah kosong — kelemahan berbukti dituntaskan).
-  'riwayat_harian.json': 240, 'riwayat_btc.json': 240, // memori candle — basi = alarm
+  'riwayat_harian.json': 240, // memori candle ELSA — basi = alarm (memori koin lain dimusnahkan: hukum kemurnian koin)
   'soal_set.json': 240, // soal tumbuh saat candle tutup — basi = alarm
   'ujian-mandiri/daftar.json': 240, // daftar hari diadili — basi = alarm
   'kasus/kasus.json': 180, // event-driven ledakan — langit-langit alarm 3 jam

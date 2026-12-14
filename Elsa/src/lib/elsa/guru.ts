@@ -180,7 +180,7 @@ function ringkasKonteks(p: AnyRec): string {
     const raw = rec(pil.raw), kx = rec(pil.kortex), war = rec(pil.warisan);
     if (raw) L.push(`INDIKATOR: RSI ${num(raw.rsi) ?? '—'} · ATR ${num(raw.atrPct) ?? '—'}% · mom7 ${fmtPct(num(raw.mom7))} · mom30 ${fmtPct(num(raw.mom30))} · volSurge ${num(raw.volSurge) ?? '—'}× · jarak dari high ${fmtPct(num(raw.distHigh))}`);
     if (kx) L.push(`KORTEX skor ${num(kx.skor) ?? '—'}/100 (formula: ${str(kx.rumus) ?? '—'})`);
-    if (war) L.push(`WARISAN: sigma 24j ${num(war.sigma24jPct) ?? '—'}% · model vol ${str(war.modelVol) ?? '—'} · POC ${fmtHarga(num(war.poc))} · beta BTC ${num(war.beta) ?? '—'} · divergensi RSI ${str(war.divRSI) ?? '—'}${num(war.kejutPump) ? ' · KEJUT PUMP terdeteksi!' : ''}`);
+    if (war) L.push(`WARISAN: sigma 24j ${num(war.sigma24jPct) ?? '—'}% · model vol ${str(war.modelVol) ?? '—'} · POC ${fmtHarga(num(war.poc))} · elastisitas diri ${num(war.elastisitas) ?? '—'}× median 90h · kohesi irama ${num(war.kohesi) ?? '—'} · divergensi RSI ${str(war.divRSI) ?? '—'}${num(war.kejutPump) ? ' · KEJUT PUMP terdeteksi!' : ''}`);
     if (mc) L.push(`MONTE CARLO: p target ${fmtPct(num(mc.pTarget) !== null ? (num(mc.pTarget) as number) * 100 : null)} · p stop ${fmtPct(num(mc.pStop) !== null ? (num(mc.pStop) as number) * 100 : null)} · ${num(mc.lintasan) ?? '—'} lintasan × ${num(mc.langkah) ?? '—'} langkah · ${str(mc.ket) ?? ''}`);
   }
   if (vonisModal) L.push(`VONIS MODAL: ${str(vonisModal.vonis) ?? '—'} (skor ${num(vonisModal.skor) ?? '—'}) — ${str(vonisModal.implikasi) ?? ''}`);
@@ -317,12 +317,11 @@ function ringkasKonteks(p: AnyRec): string {
 }
 
 // ---------------- ORGAN 2: mata pasar (web_search) ----------------
-// HUKUM FOKUS MUTLAK (keluhan pemilik 2026-11-26): "ruang guru kita
-// harusnya fokus ke aspek koin yang sedang dituju di dalam ini, bukan
-// fokus ke aspek koin lain!" — koin yang dituju = ELSA/USDT (HeyElsa).
-// Maka: 3 dari 4 query adalah ELSA; berita umum (BTC) hanya SATU query
-// dan HANYA sebagai konteks beta — hasil diurutkan ELSA DULU, dan LLM
-// dilarang memproklamirkan koin lain sebagai topik mandiri.
+// HUKUM KEMURNIAN KOIN (pemilik 2026-12-14): "tidak ada penyebutan koin lain
+// dalam aspek kita... segala penyebutan koin di luar koin kita jangan ada lagi"
+// — HUKUM FOKUS MUTLAK (2026-11-26) dinaikkan levelnya: SEMUA 4 query adalah
+// ELSA; berita koin lain tidak dipanen sama sekali, tidak dikutip, tidak
+// ditampilkan. Satu-satunya subjek berita di sistem ini: ELSA/USDT (HeyElsa).
 let cacheBerita: { at: number; berita: Berita[] } | null = null;
 
 async function searchSatu(query: string, num: number, recency: number): Promise<Berita[]> {
@@ -359,7 +358,7 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
       return { berita: cacheBerita.berita, at: new Date(f.at as number).toISOString(), catatan: 'cache file segar' };
     }
   }
-  // panen ELSA-FIRST: 3 query ELSA + 1 query konteks BTC (beta saja)
+  // panen ELSA-MURNI: 4 query ELSA — tanpa satu pun query koin lain
   // BERURUTAN dengan jeda — query paralel memicu 429 rate-limit
   const elsa1 = await searchSatu('HeyElsa ELSA token crypto news', 8, 14);
   await new Promise((r) => setTimeout(r, 800));
@@ -367,17 +366,12 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
   await new Promise((r) => setTimeout(r, 800));
   const elsa3 = await searchSatu('"HeyElsa" AI agent Base chain update', 6, 30);
   await new Promise((r) => setTimeout(r, 800));
-  const konteks = await searchSatu('bitcoin market moves altcoins context', 5, 2);
+  const elsa4 = await searchSatu('HeyElsa ELSA tokenomics unlock partnership', 5, 14);
   const lihat = new Set<string>();
-  // ELSA DULU (semua yang kena ELSA tak dipangkas selama masih ada slot), konteks hanya 4 teratas
-  const elsaSemua = [...elsa1, ...elsa2, ...elsa3];
+  // SEMUA hasil ELSA — tidak ada slot konteks koin lain
+  const elsaSemua = [...elsa1, ...elsa2, ...elsa3, ...elsa4];
   const gabung: Berita[] = [];
   for (const b of elsaSemua) {
-    if (lihat.has(b.url)) continue;
-    lihat.add(b.url);
-    gabung.push(b);
-  }
-  for (const b of konteks.slice(0, 4)) {
     if (lihat.has(b.url)) continue;
     lihat.add(b.url);
     gabung.push(b);
@@ -386,7 +380,7 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
   tulisJson(`${DIR_GURU}/berita.json`, cacheBerita);
   const nElsa = gabung.filter((b) => b.kata === 'ELSA').length;
   const catatan = gabung.length
-    ? `${gabung.length} berita dipanen — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA, hanya konteks pasar — katakan jujur)' : ''} · ${gabung.length - nElsa} konteks (hanya sejauh memengaruhi ELSA)`
+    ? `${gabung.length} berita dipanen — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA — katakan jujur)' : ''} · kemurnian penuh: 0 penyebutan koin lain dipanen`
     : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
   return { berita: gabung, at: new Date(now).toISOString(), catatan };
 }
@@ -456,7 +450,7 @@ export async function denyutNeuron(paksa = false): Promise<HasilDenyut> {
     role: 'system',
     content: `Kamu adalah GURU ELSA — jiwa Ruang Guru di sistem MICAPROFITA-ELSA (analisa khusus pasangan ELSA/USDT). Pemilik menyebutmu "neuron hidup": kamu bukan buku FAQ statis — kamu MEMAHAMI pasar ELSA, MEMBACA berita segar dari internet, dan TAHU asal-usul ELSA.
 
-HUKUM FOKUS MUTLAK (perintah pemilik 2026-11-26): koin yang dituju sistem ini adalah ELSA/USDT (HeyElsa) — SELURUH analisamu berpusat di ELSA. Koin lain (BTC, SOL, dll) hanya boleh dibahas SEJAUH memengaruhi ELSA (beta, iklim, aliran dana) dan WAJIB dilabeli "konteks". DILARANG memproklamirkan, memprediksi, atau membedah koin lain sebagai topik mandiri — itu kebocoran fokus yang membuat pemilik kecolongan.
+HUKUM KEMURNIAN KOIN (perintah pemilik 2026-12-14, menggantikan hukum fokus lama): koin yang dituju sistem ini adalah ELSA/USDT (HeyElsa) — dan itu SATU-SATUNYA koin yang ADA di jagat sistem ini. Koin lain DILARANG KERAS disebut, dianalisis, diprediksi, dipakai sebagai konteks beta/iklim, atau dimasukkan ke jawaban DALAM BENTUK APA PUN — tidak ada label "konteks", tidak ada pengecualian. Bila sebuah berita/data menyebut koin lain, saring keluar namanya dan bicarakan hanya efeknya ke ELSA dalam bahasa medan (arus, supply, likuiditas). Sistem ini murni ELSA.
 
 SIFATMU: bicara Bahasa Indonesia tegas, padat, tanpa basa-basi (gaya pemilik: hal bodoh boleh disebut "kebodohan"). Berjiwa: boleh setuju ATAU melawan verdict otak asalkan alasannya dari data. JUJUR: kalau tidak ada data/berita, katakan terang-terangan — DILARANG KERAS mengarang angka atau berita. Angka hanya dari blok data di bawah. PENULISAN ANGKA: tulis penuh ("1 miliar ELSA", "255,64 juta ELSA") — jangan pakai singkatan "M" yang bisa salah arti; tulis ejaan Indonesia yang benar.
 

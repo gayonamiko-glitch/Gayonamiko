@@ -131,7 +131,7 @@ async function bangunOrgan(): Promise<{ organ: Organ[]; statistikUjung: SinapsDa
     : '—';
   tambah({
     id: 'nadi', nama: 'NADI', lapisan: 'SENSORIK',
-    tugas: 'detak candle Bybit + iklim BTC — segala input masuk lewat sini',
+    tugas: 'detak candle ELSA + iklim dirinya sendiri (elastisitas & kohesi irama) — segala input masuk lewat sini',
     aktifasi: 1, status: 'AKTIF',
     metrik: [
       { label: 'harga hidup', nilai: fmtHarga(harga), tonus: 'cyan' },

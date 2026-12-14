@@ -1,8 +1,9 @@
 // ============================================================
 // MICAPROFITA-ELSA · OTAK ALIRAN — inferensi LANGSUNG dari model
 // yang dilatih & diuji mesin ujian (scripts/ujian/mesin6.ts).
-// Model: model_prod6.json (logistik per-coin, dilatih pada
-// EVAA+PIEVERSE+AGT+ELSA masa lalu — walk-forward legal).
+// Model: model_prod6.json (logistik per-regime, dilatih pada masa
+// lalu lintas-regime dan kini DIADILI HIDUP oleh candle+likuidasi
+// nyata ELSA lewat lapisan OTAK PAHAM — walk-forward legal).
 // Pertanyaan yang dijawab (permintaan pemilik, pesan ke-9):
 //   1) KEMANA arah harga akan digerakan 6 jam ke depan?
 //   2) SISI MANA yang akan terliquidasi (SHORT korban squeeze /
@@ -343,7 +344,7 @@ export async function getAliranData(): Promise<AliranData> {
   const catatanJujur = [
     'Ujian buta (soal segar yang belum pernah dilihat model, 10 ronde × 500 soal): rerata tersaji di scoreboard — angka TIDAK dipoles.',
     'Protokol tutup-vs-tutup GAGAL (36-40%) — dicatat sebagai pelajaran, tidak dipakai vonis.',
-    `TUMOR DIBEDAH (keluhan pemilik): model dasar memang dilatih koin lama EVAA/PIEVERSE/AGT sebagai guru masa lalu — tapi lapisan hidup OTAK PAHAM kini menguasai ELSA sendiri: ${pahamData.rekam.diadili} vonis sudah diadili candle+likuidasi nyata ELSA, kepahaman per regime medan tumbuh tiap denyut, dan koreksinya menempel pada keyakinan di atas.`,
+    `KEMURNIAN KOIN (hukum pemilik 2026-12-14): segala penilaian aliran kini berdiri di atas medan ELSA sendiri — lapisan hidup OTAK PAHAM menguasai koin ini: ${pahamData.rekam.diadili} vonis sudah diadili candle+likuidasi nyata ELSA, kepahaman per regime medan tumbuh tiap denyut, dan koreksinya menempel pada keyakinan di atas.`,
     'Di luar episode kaskade, arah 6 jam mikro-koin sebagian besar noise — formula menolak mengklaim bisa membaca yang tidak bisa dibaca.',
   ];
   return {

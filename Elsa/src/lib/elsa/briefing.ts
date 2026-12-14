@@ -6,10 +6,11 @@
 // dan (2026-11-26): "ruang guru kita harusnya fokus ke aspek koin
 //  yang sedang dituju di dalam ini, bukan fokus ke aspek koin lain!"
 // Jadi briefing guru punya JANTUNG sendiri (tiap 20 menit) dan
-// HUKUM FOKUS MUTLAK: 100% barisnya bicara ELSA/USDT — angka dari
-// organ ELSA (candle Bybit ELSA, radar paus ELSA, dompet ELSA,
-// kasus ELSA, ujian ELSA 100). BTC/berita lain hanya boleh muncul
-// SEJAUH MEmemengaruhi ELSA (beta) dan wajib dilabeli "konteks".
+// HUKUM KEMURNIAN KOIN (pemilik 2026-12-14): 100% barisnya bicara
+// ELSA/USDT — angka dari organ ELSA (candle ELSA, radar paus ELSA,
+// dompet ELSA, kasus ELSA, ujian ELSA 100) — dan TIDAK ADA penyebutan
+// koin lain dalam bentuk apa pun (hukum fokus lama diperketat: dulu
+// masih dibolehkan sebagai "konteks", kini nol).
 // Tiap denyut: 7 bagian (medan, vonis+sikap guru, radar, modal
 // hidup, kasus, pertumbuhan, perintah) — semua dengan angka nyata,
 // neuron tanpa data menyebutnya "belum terbaca" (dilarang mengarang).

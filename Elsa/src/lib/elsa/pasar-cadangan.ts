@@ -117,19 +117,7 @@ export async function perpTickerCadangan(): Promise<PerpTickerCadangan> {
 
 // ---------------- TICKER SPOT (pengganti tickerSpot Bybit) ----------------
 export async function spotTickerCadangan(symbol = 'ELSAUSDT'): Promise<{ lastPrice: number; turnover24h: number; volume24h: number; sumber: string }> {
-  if (symbol === 'BTCUSDT') {
-    try {
-      const j = await getJson<{ data?: Record<string, string>[] }>('https://api.bitget.com/api/v2/spot/market/tickers?symbol=BTCUSDT');
-      const r = (j.data ?? [])[0];
-      if (r) return { lastPrice: Number(r.close ?? r.lastPr ?? 0), turnover24h: Number(r.usdtVolume ?? r.quoteVolume ?? 0), volume24h: Number(r.baseVolume ?? 0), sumber: 'Bitget spot' };
-    } catch { /* lanjut */ }
-    try {
-      const j = await getJson<{ price?: string; quoteVolume?: string; volume?: string }>('https://api.mexc.com/api/v3/ticker/24hr?symbol=BTCUSDT');
-      if (j.price) return { lastPrice: Number(j.price), turnover24h: Number(j.quoteVolume ?? 0), volume24h: Number(j.volume ?? 0), sumber: 'MEXC spot' };
-    } catch { /* lanjut */ }
-    throw new Error('venue spot BTC mati');
-  }
-  // ELSA: MEXC → Gate spot
+  // HUKUM KEMURNIAN KOIN: hanya ELSAUSDT — venue cadangan MEXC → Gate spot
   try {
     const j = await getJson<{ lastPrice?: string; quoteVolume?: string; volume?: string }>('https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT');
     if (j.lastPrice) return { lastPrice: Number(j.lastPrice), turnover24h: Number(j.quoteVolume ?? 0), volume24h: Number(j.volume ?? 0), sumber: 'MEXC spot (Bybit menolak)' };
@@ -145,7 +133,7 @@ export async function spotTickerCadangan(symbol = 'ELSAUSDT'): Promise<{ lastPri
 // ---------------- KLINE PERP (pengganti klineLinear Bybit) ----------------
 export async function perpKlinesCadangan(interval: '60' | 'D', limit: number, symbol = 'ELSAUSDT'): Promise<Candle[]> {
   const bingxInterval = interval === '60' ? '1h' : '1d';
-  const bingxSymbol = symbol === 'BTCUSDT' ? 'BTC-USDT' : 'ELSA-USDT';
+  const bingxSymbol = 'ELSA-USDT'; // koin tunggal — hukum kemurnian koin
   try {
     const j = await getJson<{ data?: { open?: string; close?: string; high?: string; low?: string; volume?: string; time?: number }[] }>(`https://open-api.bingx.com/openApi/swap/v2/quote/klines?symbol=${bingxSymbol}&interval=${bingxInterval}&limit=${limit}`);
     const cs = (j.data ?? []).map((r) => ({ t: Number(r.time), o: Number(r.open), h: Number(r.high), l: Number(r.low), c: Number(r.close), v: Number(r.volume) }))

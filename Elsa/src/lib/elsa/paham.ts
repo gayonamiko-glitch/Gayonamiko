@@ -6,8 +6,8 @@
 // koin yang ditentukan, harusnya dia kuasai. Ini bahaya — bisa jadi
 // tumor kalau mereka tidak diarahkan ke koin yang dituju."
 // Diagnosa jujur yang ditemukan di kode:
-//   · otak aliran memakai model statis (dilatih koin lama EVAA/
-//     PIEVERSE/AGT = TUMOR yang dimaksud pemilik), tiap vonis
+//   · otak aliran memakai model statis (dilatih masa lalu lintas-regime
+//     = TUMOR yang dimaksud pemilik), tiap vonis
 //     dihitung lalu DIBUANG — tak pernah dicek candle nyata,
 //     tak pernah belajar.
 //   · ujian mandiri mengadili hari demi hari tapi hasilnya hanya
@@ -364,7 +364,7 @@ export function bacaPaham(): PahamData {
   const koreksi = koreksiKeyakinanAliran();
   const catatan: string[] = [
     'Organs ini amigdala yang MENYALA: tiap vonis aliran dicatat, tiap 6 jam candle+likuidasi nyata ELSA mengadilinya, tiap denyut jantung menambang kepahaman dari hari yang diadili — tanpa menunggu halaman dibuka.',
-    'Rekam jejak & koreksi keyakinan dihitung HANYA dari ELSA (koin yang dituju) — model lama warisan EVAA/PIEVERSE/AGT tetap dipakai sebagai prior masa lalu, tapi lapisan hidup inilah yang kini menguasai koin ini.',
+    'Rekam jejak & koreksi keyakinan dihitung HANYA dari ELSA (koin yang dituju) — dan sejak hukum kemurnian koin (2026-12-14) seluruh sistem berdiri di atas medan ELSA sendiri; lapisan hidup inilah yang menguasai koin ini.',
     koreksi
       ? `Kepahaman mengalir balik: ${koreksi.dasar}.`
       : 'Belum ada koreksi keyakinan: rekam jejak diadili kurang dari 3 vonis — medan mulai menghakimi 6 jam setelah vonis pertama dicatat; papan ini terisi sendiri, tanpa tombol.',

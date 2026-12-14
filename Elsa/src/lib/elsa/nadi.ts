@@ -149,7 +149,6 @@ export const GUDANG: { file: string; makan: string }[] = [
   { file: 'elsa/ujian/soal_set.json', makan: 'Ujian ELSA 100 (set soal tumbuh)' },
   { file: 'elsa/ujian-mandiri/daftar.json', makan: 'Daftar hari diadili · Pertumbuhan' },
   { file: 'elsa/riwayat_harian.json', makan: 'Memori candle ELSA (tumbuh sendiri)' },
-  { file: 'elsa/riwayat_btc.json', makan: 'Memori iklim BTC (konteks beta)' },
   { file: 'elsa/paus/ignisi.json', makan: 'Radar ignisi · Dompet · Guru' },
   { file: 'elsa/paus/neuron.json', makan: 'Jiwa paus · Guru · Persilangan' },
   { file: 'elsa/lintasan/neuron.json', makan: 'Otak lintasan · Dompet' },
