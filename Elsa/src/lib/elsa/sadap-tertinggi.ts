@@ -4,23 +4,31 @@
 // "Semua saluran dibuka. Semua data disadap. GRAVITAS tidak boleh
 // lagi menebak dari bukti yang tipis").
 // ------------------------------------------------------------
-// 6 KANAL · ~34 SUMBER (semua dites hidup dari tubuh sistem):
-//   A  ORDERBOOK MULTIVENUE (11 venue, kedalaman ±1%):
+// 6 KANAL · 45 SUMBER — SADAP v2 (perintah pemilik 2026-12-14: "kita perlu
+// mencari lebih dalam atau bila perlu menciptakan sendiri... sumber exchange
+// banyak... masuk DeFi/on-chain pun gak masalah, ambil atau sadapasi itu
+// diizinkan") — semua dites hidup dari tubuh sistem:
+//   A  ORDERBOOK MULTIVENUE (15 venue, kedalaman ±1%):
 //      Bybit spot, Bybit linear, MEXC, Gate.io spot, Bitget perp,
-//      BingX swap, Toobit, CoinEx, XT, HTX, LBank — venue yang
+//      BingX swap, Toobit, CoinEx, XT, HTX, LBank, KuCoin, Bitrue,
+//      Poloniex, Gate.io perp (publik) — venue yang
 //      menolak lingkungan ini dinyatakan BLOKIR jujur (503/403/429),
 //      venue tak listing TIDAK_TERDAFTAR, bukan disimpan.
 //   B  DERIVATIF FUNDING + OPEN INTEREST SEJARAH PANJANG:
 //      Bybit funding history (paginasi 2 halaman ≈ 133 hari),
 //      Bybit OI history 1h (paginasi 3 halaman ≈ 25 hari),
-//      Bitget funding history, Bybit perp ticker — Gate perp +
-//      Coinalyze/CoinGlass dinyatakan TERKUNCI-KEY jujur.
+//      Bitget funding history, Bybit perp ticker, Gate.io perp
+//      ticker PUBLIK (funding kini + OI + mark/index, tanpa kunci) —
+//      Gate sejarah (butuh header Timestamp) + Coinalyze/CoinGlass
+//      dinyatakan TERKUNCI-KEY jujur.
 //   C  ON-CHAIN KOIN SENDIRI (Base):
 //      DEXScreener (txns beli/jual 1h/6h/24h + likuidasi),
 //      GeckoTerminal (pool likuidasi + volume), CoinGecko
 //      (supply + mcap), Blockscout Base (transfers+holders),
-//      Basescan/Etherscan-V2 bila ETHERSCAN_KEY ada —
-//      Moralis/Covalent/Bitquery/Nansen/Glassnode/Arkham
+//      Basescan/Etherscan-V2 bila ETHERSCAN_KEY ada, Base RPC
+//      eth_call CIAPAN-SENDIRI (inventori pool DEX utama —
+//      matematika harga/depth dihitung sendiri dari raw reserves)
+//      — Moralis/Covalent/Bitquery/Nansen/Glassnode/Arkham
 //      TERKUNCI-KEY diakui terang (kode siap, kunci gratis menyusul).
 //   D  ARSIP BERITA DIGALI DALAM (8 saluran):
 //      BLOG RESMI HeyElsa RSS (saluran resmi penerbit, semua item
@@ -139,7 +147,7 @@ function parseRss(xml: string, sumber: string): ItemBerita[] {
 }
 
 // ============================================================
-// KANAL A — ORDERBOOK MULTIVENUE (10 venue)
+// KANAL A — ORDERBOOK MULTIVENUE (15 venue)
 // ============================================================
 type Depth = { bidUsd: number; askUsd: number; spreadPct: number; mid: number };
 function susunLevel(b: unknown[][] | undefined, a: unknown[][] | undefined): Depth | null {
@@ -154,6 +162,30 @@ function susunLevel(b: unknown[][] | undefined, a: unknown[][] | undefined): Dep
   if (bidUsd <= 0 && askUsd <= 0) return null;
   return { bidUsd, askUsd, spreadPct: ((asks[0][0] - bids[0][0]) / mid) * 100, mid };
 }
+function pasangDatar(v: unknown[]): unknown[][] { // Poloniex: [p,q,p,q,...] → [[p,q],...]
+  const out: unknown[][] = [];
+  for (let i = 0; i + 1 < v.length; i += 2) out.push([v[i], v[i + 1]]);
+  return out;
+}
+// eth_call langsung ke RPC Base — CIAPAN-SENDIRI (tanpa pihak ketiga data):
+async function ethCall(rpc: string, to: string, data: string, timeoutMs = 9000): Promise<{ ok: boolean; hasil: string | null; gagal: string | null; ms: number }> {
+  const t0 = Date.now();
+  const ac = new AbortController();
+  const tmr = setTimeout(() => ac.abort(), timeoutMs);
+  try {
+    const r = await fetch(rpc, { signal: ac.signal, method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
+    const j = R(await r.json());
+    const res = j.result;
+    const hasil = typeof res === 'string' && res.startsWith('0x') ? res : null;
+    return { ok: hasil !== null, hasil, gagal: hasil !== null ? null : String(JSON.stringify(j.error ?? 'tanpa hasil')).slice(0, 80), ms: Date.now() - t0 };
+  } catch (e) {
+    return { ok: false, hasil: null, gagal: e instanceof Error ? e.message : 'rpc gagal', ms: Date.now() - t0 };
+  } finally { clearTimeout(tmr); }
+}
+const hexBig = (h: string | null): bigint | null => {
+  if (!h || !h.startsWith('0x')) return null;
+  try { return BigInt(h); } catch { return null; }
+};
 type VenueSpec = { id: string; nama: string; f: () => Promise<Res>; ekstrak: (d: unknown) => Depth | null; statusKhusus?: (d: unknown) => StatusSadap };
 const VENUES: VenueSpec[] = [
   { id: 'A1', nama: 'Bybit spot', f: () => ambil('https://api.bybit.com/v5/market/orderbook?category=spot&symbol=ELSAUSDT&limit=50'), ekstrak: (d) => { const r = R(R(d).result); return susunLevel(RA(r.b) as unknown[][], RA(r.a) as unknown[][]); } },
@@ -187,6 +219,29 @@ const VENUES: VenueSpec[] = [
     id: 'A11', nama: 'LBank spot',
     f: () => ambil('https://api.lbkex.com/v2/depth.do?symbol=elsa_usdt&size=50'),
     ekstrak: (d) => { const r = R(d.data); return susunLevel(RA(r.bids) as unknown[][], RA(r.asks) as unknown[][]); },
+  },
+  { // dites hidup 2026-12-14: HTTP 200, level2_20 [[p,q],...]
+    id: 'A12', nama: 'KuCoin spot',
+    f: () => ambil('https://api.kucoin.com/api/v1/market/orderbook/level2_20?symbol=ELSA-USDT'),
+    ekstrak: (d) => { const r = R(R(d).data); return susunLevel(RA(r.bids) as unknown[][], RA(r.asks) as unknown[][]); },
+  },
+  { // dites hidup 2026-12-14: HTTP 200, [[p,q,[]],...]
+    id: 'A13', nama: 'Bitrue spot',
+    f: () => ambil('https://openapi.bitrue.com/api/v1/depth?symbol=ELSAUSDT&limit=50'),
+    ekstrak: (d) => susunLevel(RA(R(d).bids) as unknown[][], RA(R(d).asks) as unknown[][]),
+  },
+  { // dites hidup 2026-12-14: HTTP 200, bids/asks DATAR [p,q,p,q,...]
+    id: 'A14', nama: 'Poloniex spot',
+    f: () => ambil('https://api.poloniex.com/markets/ELSA_USDT/orderBook'),
+    ekstrak: (d) => susunLevel(pasangDatar(RA(R(d).bids)), pasangDatar(RA(R(d).asks))),
+  },
+  { // dites hidup 2026-12-14: HTTP 200 PUBLIK, [{s,p},...] — kontrak ELSA_USDT
+    id: 'A15', nama: 'Gate.io perp (publik)',
+    f: () => ambil('https://api.gateio.ws/api/v4/futures/usdt/order_book?contract=ELSA_USDT&limit=50'),
+    ekstrak: (d) => susunLevel(
+      RA(R(d).bids).map((x) => [N(R(x).p) ?? 0, N(R(x).s) ?? 0] as unknown[]),
+      RA(R(d).asks).map((x) => [N(R(x).p) ?? 0, N(R(x).s) ?? 0] as unknown[]),
+    ),
   },
 ];
 async function kanalA(): Promise<KanalSadap> {
@@ -234,10 +289,10 @@ async function kanalA(): Promise<KanalSadap> {
     const kurang = nHidup < 2;
     const kep = kurang ? null : Math.min(85, Math.round(40 + 15 * Math.min(1, Math.abs(idmv) / 0.6) + (nHidup >= 4 ? 10 : 0) + (nHidup >= 1 ? 10 * (searah / nHidup) : 0)));
     const teks = `IDMV = ${idmv >= 0 ? '+' : ''}${idmv.toFixed(3)} dari ${nHidup} venue hidup (medan spread ${medSpread.toFixed(3)}%) — ${nHidup} buku ${nHidup} venue dijumlah berbobot kedalaman ±1%; serah arah ${searah}/${nHidup}${kurang ? ' — BUKTI KURANG (venue hidup <2)' : ''}`;
-    return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (11 venue)', arah, keyakinan: kep, sinyal: `IDMV=${idmv.toFixed(3)}`, teks, nHidup, nTotal: VENUES.length, buktiKurang: kurang, sumber };
+    return { kode: 'A', nama: `ORDERBOOK MULTIVENUE (${VENUES.length} venue)`, arah, keyakinan: kep, sinyal: `IDMV=${idmv.toFixed(3)}`, teks, nHidup, nTotal: VENUES.length, buktiKurang: kurang, sumber };
   }
   const teks = `tak ada satu pun buku ELSA hidup dari ${VENUES.length} venue — ${sumber.map((s) => `${s.nama}:${s.status}`).join(', ')} — BUKTI KURANG`;
-  return { kode: 'A', nama: 'ORDERBOOK MULTIVENUE (11 venue)', arah: 'NETRAL', keyakinan: null, sinyal: 'IDMV=TAK-TERUKUR', teks, nHidup: 0, nTotal: VENUES.length, buktiKurang: true, sumber };
+  return { kode: 'A', nama: `ORDERBOOK MULTIVENUE (${VENUES.length} venue)`, arah: 'NETRAL', keyakinan: null, sinyal: 'IDMV=TAK-TERUKUR', teks, nHidup: 0, nTotal: VENUES.length, buktiKurang: true, sumber };
 }
 
 // ============================================================
@@ -345,8 +400,25 @@ async function kanalB(): Promise<KanalSadap> {
     } else sumber.push({ id: 'B4', kanal: 'B', nama: 'Bybit perp ticker', status: 'MATI', ms: tick.value.ms, lihat: '—', gagal: 'payload tanpa funding/mark', angka: {} });
   } else sumber.push({ id: 'B4', kanal: 'B', nama: 'Bybit perp ticker', status: 'MATI', ms: null, lihat: '—', gagal: 'pelecak gagal', angka: {} });
   // B5-B6 terkunci kunci (jujur, kode siap)
-  sumber.push({ id: 'B5', kanal: 'B', nama: 'Gate.io perp contract (funding/OI)', status: 'TERKUNCI-KEY', ms: null, lihat: 'butuh header KEY+Timestamp Gate (gratis) — belum tersedia di env', gagal: null, angka: {} });
+  sumber.push({ id: 'B5', kanal: 'B', nama: 'Gate.io perp funding HISTORY', status: 'TERKUNCI-KEY', ms: null, lihat: 'sejarah butuh header KEY+Timestamp Gate — ticker PUBLIK (funding kini + OI) kini hidup di B7; sejarah tetap terkunci', gagal: null, angka: {} });
   sumber.push({ id: 'B6', kanal: 'B', nama: 'Coinalyze / CoinGlass agregat', status: 'TERKUNCI-KEY', ms: null, lihat: 'butuh kunci gratis Coinalyze/CoinGlass (env COINALYZE_KEY/COINGLASS_KEY) — kode siap memakai', gagal: null, angka: {} });
+  // B7 — Gate.io perp ticker PUBLIK (dites hidup 2026-12-14: funding_rate +
+  // total_size OI + mark/index tanpa kunci; sejarah tetap B5 terkunci-header)
+  {
+    const g = await ambil('https://api.gateio.ws/api/v4/futures/usdt/tickers?contract=ELSA_USDT');
+    const l = RA(g.data)[0] ? R(RA(g.data)[0]) : {};
+    const fr = N(l.funding_rate), mk = N(l.mark_price), idx = N(l.index_price), tot = N(l.total_size), chg = N(l.change_percentage);
+    if (g.ok && (fr !== null || tot !== null)) {
+      sumber.push({
+        id: 'B7', kanal: 'B', nama: 'Gate.io perp ticker publik', status: 'HIDUP', ms: g.ms,
+        lihat: `funding kini ${fr !== null ? (fr * 100).toFixed(4) + '%' : '—'} · OI ${tot !== null ? Math.round(tot).toLocaleString('en-US') : '—'} ELSA · mark $${mk?.toFixed(5) ?? '—'} · index $${idx?.toFixed(5) ?? '—'} · Δ24h ${chg !== null ? chg.toFixed(2) + '%' : '—'}`,
+        gagal: null, angka: { funding: fr, oi: tot !== null ? Math.round(tot) : null, mark: mk, index: idx, dHarga24h: chg },
+      });
+    } else {
+      const blokir = g.gagal !== null && /HTTP (4|5)/.test(g.gagal);
+      sumber.push({ id: 'B7', kanal: 'B', nama: 'Gate.io perp ticker publik', status: g.ok ? 'MATI' : blokir ? 'BLOKIR' : 'MATI', ms: g.ms, lihat: '—', gagal: g.ok ? 'payload tanpa funding/total_size' : g.gagal, angka: {} });
+    }
+  }
 
   // CSI — Carry-Squeeze Index (formula sendiri)
   const b1 = sumber.find((s) => s.id === 'B1'), b2 = sumber.find((s) => s.id === 'B2'), b4 = sumber.find((s) => s.id === 'B4');
