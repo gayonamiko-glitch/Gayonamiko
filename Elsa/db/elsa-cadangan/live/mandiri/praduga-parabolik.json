@@ -1,14 +1,14 @@
 {
- "at": "2026-12-14T10:59:15Z",
+ "at": "2026-12-14T11:03:33Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 44.2,
+ "masihNaikSkor": 51.6,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.1098,
+ "harga": 0.10979,
  "puncak24j": 0.12038,
- "umurPuncakMenit": 394.0,
- "drawdownPct": 8.79,
+ "umurPuncakMenit": 397.6,
+ "drawdownPct": 8.8,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.28%, 12/15 menit positif",
-  "puncak 24j 394 mnt lalu, harga 8.8% di bawahnya",
+  "momen5m +0.21%, 10/15 menit positif",
+  "puncak 24j 398 mnt lalu, harga 8.8% di bawahnya",
   "tarik-balik 8.8% dari puncak",
-  "imbang beli +58%",
-  "perubahan 24j -0.05%",
+  "imbang beli +17%",
+  "perubahan 24j +0.05%",
   "funding 0.005% — dingin",
-  "ritme menit naik 12/15",
+  "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-14T10:59:15Z",
+  "at": "2026-12-14T11:03:33Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-14T09:58:22Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.11008,
-  "harga60m": 0.1098,
-  "chgPct": -0.25,
+  "prediksiAt": "2026-12-14T10:02:35Z",
+  "prediksi": "LEMAH",
+  "harga0": 0.11037,
+  "harga60m": 0.10979,
+  "chgPct": -0.53,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-14T10:59:15Z",
+  "at": "2026-12-14T11:03:33Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 310.16M ELSA · LANGKAH 2027-01-20 dalam 37 hari: 25.46M/bulan · vs CoinGecko +1.13% / Dropstab +21.32%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 310159537,
+  "modelBeredar": 310161323,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.13,
    "vsDropstabPct": 21.32,

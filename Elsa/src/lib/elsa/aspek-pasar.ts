@@ -4,7 +4,7 @@
 //   "fase crash total hilal ... apakah pasar ini crash dan sebenarnya
 //    akan dipulihkan dari harga dibawa ke berapa ... hilal naik pump
 //    pump sampai ke berapa ... dihancurkan ke berapa lagi sebab jejak
-//    jejak didalam tab ini jelas ... decoupling, event besar tanggal
+//    jejak didalam tab ini jelas ... irama diri, event besar tanggal
 //    tertentu, daftar perusahaan akuisisi, rank koin ke berapa,
 //    daftar exchange listing/delisting ... semua harus kita bangun
 //    track record dan prediksi track record ke depan ... kita quand
@@ -23,14 +23,14 @@
 //  5. PREDIKSI TRACK RECORD KE DEPAN = kalibrasi mundur (backtest)
 //     formula tangga atas SEMUA leg 2026 yang nyata — hit-rate per
 //     tangga jadi peluang dasar peta ke depan.
-//  6. DECOUPLING diukur, bukan diklaim: korelasi return harian ELSA
-//     vs BTC 30/60/90 hari + beta.
+//  6. IRAMA DIRI diukur, bukan diklaim (hukum kemurnian koin — pemilik
+//     2026-12-14: tidak ada koin lain dalam sistem): autokorelasi return
+//     harian ELSA terhadap dirinya lag-1, 30/60/90 hari.
 // ============================================================
 import fs from 'node:fs';
 
 const ROOT = '/home/z/my-project';
 const F_HARIAN = `${ROOT}/db/elsa/riwayat_harian.json`;
-const F_BTC = `${ROOT}/db/elsa/riwayat_btc.json`;
 const F_DOMPET = `${ROOT}/db/elsa/dompet-hold.json`;
 const DIR_ASPEK = `${ROOT}/db/elsa/aspek-pasar`;
 const F_EVENTS = `${DIR_ASPEK}/events.json`;
@@ -60,7 +60,7 @@ export type PrediksiTerekam = {
 };
 
 export type Candle = { t: number; o: number; h: number; l: number; c: number; v: number };
-// V319: statistikLeg/faseKini/petaTangga/backtestTangga/decoupling kini DIEKSPOR —
+// V319: statistikLeg/faseKini/petaTangga/backtestTangga/iramaDiriHarian kini DIEKSPOR —
 // LMCF (infrastruktur baru Peta Parabolik) wajib memakai logika yang SAMA
 // (dilarang hitung ganda, perintah pemilik §5/§6). Semua fungsi MURNI tanpa
 // efek samping — satu-satunya penulis file tetap aspekPasar() via
@@ -69,10 +69,6 @@ export type Candle = { t: number; o: number; h: number; l: number; c: number; v:
 // ---------------- baca data ----------------
 function bacaCandle(): Candle[] {
   const j = JSON.parse(fs.readFileSync(F_HARIAN, 'utf8')) as { data: Candle[] };
-  return j.data;
-}
-function bacaBtc(): Candle[] {
-  const j = JSON.parse(fs.readFileSync(F_BTC, 'utf8')) as { data: Candle[] };
   return j.data;
 }
 
@@ -329,44 +325,46 @@ export function backtestTangga(pivots: Pivot[], candle: Candle[]) {
   return { perTangga, nTotal, hitTotal, hitTotalPct: nTotal ? Math.round((hitTotal / nTotal) * 1000) / 10 : null };
 }
 
-// ---------------- decoupling (diukur, bukan diklaim) ----------------
-export function decoupling(candle: Candle[], btc: Candle[]) {
-  const el = new Map(candle.map((x) => [x.t, x]));
-  const pairs = btc.filter((x) => el.has(x.t)).map((x) => ({ t: x.t, elsa: el.get(x.t)!.c, btc: x.c }));
+// ---------------- irama diri (diukur, bukan diklaim — murni ELSA) ----------------
+// HUKUM KEMURNIAN KOIN: pengganti decoupling lintas-koin. Autokorelasi log-return
+// harian ELSA terhadap dirinya lag-1 — seberapa kuat irama kemarin menentukan hari ini.
+export function iramaDiriHarian(candle: Candle[]) {
+  const ret: number[] = [];
+  for (let i = 1; i < candle.length; i++) {
+    if (candle[i - 1].c > 0 && candle[i].c > 0) ret.push(Math.log(candle[i].c / candle[i - 1].c));
+  }
   const hitung = (n: number) => {
-    if (pairs.length < n + 1) return { corr: null, beta: null };
-    const a: number[] = [], b: number[] = [];
-    for (let i = pairs.length - n; i < pairs.length; i++) {
-      const p0 = pairs[i - 1], p1 = pairs[i];
-      if (!p0) continue;
-      if (el.get(p0.t)!.c > 0 && p1.btc > 0) {
-        a.push(Math.log(p1.elsa / pairs[i - 1].elsa));
-        b.push(Math.log(p1.btc / pairs[i - 1].btc));
-      }
-    }
-    if (a.length < 8) return { corr: null, beta: null };
+    const w = ret.slice(-n);
+    if (w.length < 12) return { corr: null as number | null };
+    const a = w.slice(1);
+    const b = w.slice(0, -1); // lag-1: hari ini vs kemarin
     const ma = a.reduce((s, x) => s + x, 0) / a.length;
     const mb = b.reduce((s, x) => s + x, 0) / b.length;
-    const cov = a.reduce((s, x, i) => s + (x - ma) * (b[i] - mb), 0) / a.length;
-    const va = a.reduce((s, x) => s + (x - ma) ** 2, 0) / a.length;
-    const vb = b.reduce((s, x) => s + (x - mb) ** 2, 0) / b.length;
-    return {
-      corr: va > 0 && vb > 0 ? Math.round((cov / Math.sqrt(va * vb)) * 1000) / 1000 : null,
-      beta: vb > 0 ? Math.round((cov / vb) * 100) / 100 : null,
-    };
+    let cov = 0;
+    let va = 0;
+    let vb = 0;
+    for (let i = 0; i < a.length; i++) {
+      cov += (a[i] - ma) * (b[i] - mb);
+      va += (a[i] - ma) ** 2;
+      vb += (b[i] - mb) ** 2;
+    }
+    return { corr: va > 0 && vb > 0 ? Math.round((cov / Math.sqrt(va * vb)) * 1000) / 1000 : null };
   };
-  const d30 = hitung(30), d60 = hitung(60), d90 = hitung(90);
-  const corr30 = d30.corr ?? 0;
-  const vonis = Math.abs(corr30) < 0.35
-    ? 'TERDECOUPLE NYATA — gerak ELSA digerakkan siklus supply-nya sendiri (unlock/vesting + arus dompet), bukan BTC.'
-    : Math.abs(corr30) < 0.6
-      ? 'SETENGAH TERKOPEL — BTC memberi arah kasar, siklus sendiri menentukan amplitudo.'
-      : 'TERKOPEL KE BTC — arah ELSA mengikuti iklim pasar.';
+  const i30 = hitung(30);
+  const i60 = hitung(60);
+  const i90 = hitung(90);
+  const c30 = i30.corr;
+  const vonis = c30 === null
+    ? 'IRAMA BELUM TERUKUR — memori harian masih tumbuh.'
+    : c30 > 0.2
+      ? 'MOMEMTUM DIRI — kalau kemarin melangkah, hari ini cenderung melanjutkan; irama dirinya sendiri yang memacu.'
+      : c30 < -0.2
+        ? 'NAPAS-PANJANG DIRI — lonjakan cenderung ditarik balik oleh medannya sendiri; irama tolak-balik yang memerintah.'
+        : 'IRAMA BEBAS — hari ini tidak terkunci pada hari kemarin; gerak digerakkan arus & siklus supply-nya sendiri, bukan pola kemarin.';
   return {
-    corr30: d30.corr, corr60: d60.corr, corr90: d90.corr,
-    beta30: d30.beta, beta60: d60.beta, beta90: d90.beta,
+    irama30: i30.corr, irama60: i60.corr, irama90: i90.corr,
     vonis,
-    formula: 'korelasi log-return harian ELSA vs BTC pada candle tanggal sama (30/60/90 candle); beta = cov/var(BTC)',
+    formula: 'autokorelasi log-return harian ELSA terhadap dirinya lag-1 (30/60/90 candle); irama = kekuatan pola dirinya sendiri',
   };
 }
 
@@ -501,12 +499,11 @@ export type AspekPasar = ReturnType<typeof aspekPasar>;
 
 export function aspekPasar(hargaLive: number | null, sumberLive: string | null) {
   const candle = bacaCandle();
-  const btc = bacaBtc();
   const nowMs = Date.now();
   const pivots = zigzag(candle);
   const stat = statistikLeg(pivots);
   const bt = backtestTangga(pivots, candle);
-  const dec = decoupling(candle, btc);
+  const dec = iramaDiriHarian(candle);
   const fase = faseKini(pivots, hargaLive, candle);
   const peluangDasar = bt.perTangga[0]?.hitPct ?? null; // hit-rate tangga pertama (x1.272) = dasar
   const peta = petaTangga(pivots, candle, hargaLive, stat, peluangDasar);
@@ -538,7 +535,7 @@ export function aspekPasar(hargaLive: number | null, sumberLive: string | null) 
       destruksiSemua: stat.destruksi.map((d) => ({ pct: Math.round(d.pct * 10) / 10, tgl: new Date(d.t).toISOString().slice(0, 10) })),
     },
     backtest: bt,
-    decoupling: dec,
+    iramaDiri: dec,
     track,
     rank,
     exchange: exch,
@@ -549,7 +546,7 @@ export function aspekPasar(hargaLive: number | null, sumberLive: string | null) 
       hilal: 'fib 0.5/0.236 leg + puncak leg + ekstensi x1.272/x1.414/x1.618/x2.0 + puncak struktur Jan 2026 + ATH gabungan-venue',
       destruksi: 'retreace 0.382/0.618 dari puncak hilal + median destruksi 2026 diterapkan ke puncak leg + full retrace',
       peluangTangga: `peluang tangga ke-i = hit-rate backtest tangga-1 × ${DEKAY_TANGGA}^i (asumsi eksplisit: parabola melambat per anak tangga, sama dgn praduga J2)`,
-      decoupling: 'korelasi log-return harian ELSA vs BTC (30/60/90 candle) + beta; vonis dari |corr30|: <0.35 terdecouple · <0.6 setengah terkopel · sisanya terkopel',
+      iramaDiri: 'autokorelasi log-return harian ELSA vs dirinya lag-1 (30/60/90 candle); vonis dari irama30: >0.2 momentum diri · <-0.2 napas-panjang diri · sisanya irama bebas',
       trackRecord: `prediksi dikunci dulu (hash-file) baru diadili harga: HILAL KENA bila high≥target, GAGAL bila harga pecah anchor ×0.98; LANTAI/DESTRUKSI KENA bila low≤target; umur >${UMUR_MAKS_PREDIKSI_HARI} hari = KEWALUARSA`,
     },
     kejujuran: [

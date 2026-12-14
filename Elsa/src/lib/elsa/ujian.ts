@@ -145,10 +145,6 @@ function bacaRiwayat(): Cand[] {
   const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/riwayat_harian.json', 'utf8')) as { data: Cand[] };
   return j.data;
 }
-function bacaBtc(): Map<string, Candle> {
-  const j = JSON.parse(fs.readFileSync('/home/z/my-project/db/elsa/riwayat_btc.json', 'utf8')) as { data: Candle[] };
-  return new Map(j.data.map((c) => [hari(c.t), c]));
-}
 
 // ---------------- NEURON UJIAN — baca/bobot/evolusi sinaps ----------------
 // Cache pendek 15 dtk: bobot FROZEN selama satu tarikan napas (file hanya

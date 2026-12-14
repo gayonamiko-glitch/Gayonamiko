@@ -9,7 +9,7 @@
 // halaman dibuka — ia menjadi JANTUNG dengan denyut nyata:
 //   1) MENYELIDIK tiap 60 detik: berapa candle yang kini ada?
 //   2) MEMORI BERTUMBUH — candle harian baru yang SUDAH TUTUP
-//      otomatis ditambahkan ke riwayat (ELSA + BTC) — ingatan
+//      otomatis ditambahkan ke riwayat ELSA — ingatan
 //      pasar tumbuh sendiri, tanpa manusia menyalin data.
 //   3) BERLAGA tiap ada pemicu: candle baru lahir ATAU jadwal
 //      30 menit tiba → ujian mandiri walk-forward diulang penuh
@@ -29,7 +29,7 @@
 // ============================================================
 import fs from 'fs';
 import { Candle } from './indicators';
-import { SIMBOL, BTC, getCandles } from './bybit';
+import { SIMBOL, getCandles } from './bybit';
 import type { BarisUjianMandiri } from './arena'; // type-only: tanpa sirkul runtime
 import { catatOtonomi } from './otonomi';
 import { belajarDariUjianMandiri, tandaiDenyutPaham } from './paham';
@@ -39,7 +39,6 @@ const FILE_STATE = `${DIR_DENYUT}/denyut.json`;
 const FILE_RIWAYAT = `${DIR_DENYUT}/riwayat.json`;
 const FILE_DAFTAR = `${DIR_DENYUT}/daftar.json`;
 const RIWAYAT_HARIAN = '/home/z/my-project/db/elsa/riwayat_harian.json';
-const RIWAYAT_BTC = '/home/z/my-project/db/elsa/riwayat_btc.json';
 const JEDA_DTIK = 60; // jantung menyelidik pasar tiap 60 detik
 const JEDA_DTK_MS = 30 * 60 * 1000; // latihan penuh tiap 30 menit (drill tanpa henti)
 const CAP_RIWAYAT = 2000;
@@ -98,10 +97,10 @@ function nCandleRiwayat(): number {
 const hariOf = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 // ---------------- pertumbuhan memori: candle tutup baru masuk riwayat ----------------
-// Riwayat (db/elsa/riwayat_harian.json + riwayat_btc.json) kini ORGAN HIDUP:
-// jantung menambahkan candle harian yang SUDAH TUTUP sendiri, sehingga
+// Riwayat (db/elsa/riwayat_harian.json) kini ORGAN HIDUP — HUKUM KEMURNIAN KOIN:
+// jantung menambahkan candle harian ELSA yang SUDAH TUTUP sendiri, sehingga
 // "ujian dari kemunculan hingga saat ini" benar-benar tumbuh hingga saat ini.
-function tumbuhkanMemori(cs: Candle[], btc: Candle[]): { tumbuh: number; hariBaru: string | null } {
+function tumbuhkanMemori(cs: Candle[]): { tumbuh: number; hariBaru: string | null } {
   const batas = Date.now() - 24 * 3600 * 1000; // hanya candle dengan tanggal < hari UTC ini (sudah tutup)
   const eslaBaru: Candle[] = [];
   try {
@@ -113,19 +112,7 @@ function tumbuhkanMemori(cs: Candle[], btc: Candle[]): { tumbuh: number; hariBar
       fs.writeFileSync(RIWAYAT_HARIAN, JSON.stringify({ data: gabung }));
     }
   } catch { /* memori tak terbaca — jangan mengarang */ }
-  let btcBaru = 0;
-  try {
-    const j = JSON.parse(fs.readFileSync(RIWAYAT_BTC, 'utf8')) as { data: Candle[] };
-    const ada = new Set(j.data.map((c) => hariOf(c.t)));
-    const tambah: Candle[] = [];
-    for (const c of btc) if (c.t <= batas && !ada.has(hariOf(c.t))) tambah.push(c);
-    if (tambah.length) {
-      const gabung = [...j.data, ...tambah].sort((a, b) => a.t - b.t);
-      fs.writeFileSync(RIWAYAT_BTC, JSON.stringify({ data: gabung }));
-      btcBaru = tambah.length;
-    }
-  } catch { /* abai */ }
-  return { tumbuh: Math.max(eslaBaru.length, btcBaru), hariBaru: eslaBaru.length ? hariOf(eslaBaru[eslaBaru.length - 1].t) : null };
+  return { tumbuh: eslaBaru.length, hariBaru: eslaBaru.length ? hariOf(eslaBaru[eslaBaru.length - 1].t) : null };
 }
 
 // ---------------- cerita denyut — ruh: ujian yang ingat & bercerita ----------------
@@ -304,8 +291,7 @@ async function tick(): Promise<void> {
     let tumbuh = 0;
     let hariBaru: string | null = null;
     if (perluMemori) {
-      const btc = await getCandles(BTC, 'D', 400);
-      const m = tumbuhkanMemori(cs, btc);
+      const m = tumbuhkanMemori(cs);
       tumbuh = m.tumbuh;
       hariBaru = m.hariBaru;
       if (hariTutupKini) st.hariTutupTerakhir = hariTutupKini;
@@ -351,7 +337,7 @@ export async function denyutPaksa(): Promise<Detak | null> {
 // ---------------- payload UI ----------------
 const CATATAN_DENYUT = [
   `jantung menyelidik pasar tiap ${JEDA_DTIK} detik; latihan penuh tiap ${JEDA_DTK_MS / 60000} menit ATAU saat candle baru tutup — tanpa perintah manusia, meski halaman tak dibuka siapa pun`,
-  'candle harian baru yang tutup otomatis masuk memori riwayat (ELSA + BTC) → daftar hari diadili BERTAMBAH SATU BARIS, ujian ELSA 100 BERTAMBAH SATU SOAL (100 → 101 → …), dan keduanya berlaga ulang saat itu juga → pelajaran difus ke neuron hidup (efek domino)',
+  'candle harian baru yang tutup otomatis masuk memori riwayat ELSA → daftar hari diadili BERTAMBAH SATU BARIS, ujian ELSA 100 BERTAMBAH SATU SOAL (100 → 101 → …), dan keduanya berlaga ulang saat itu juga → pelajaran difus ke neuron hidup (efek domino)',
   'daftar hari diadili & diary denyut disimpan kumplit dan tampil penuh di panel + endpoint kumplit — ujian yang sedang berlangsung tidak pernah tamat karena pasar tidak pernah tamat',
   'tiap denyut menulis diary lengkap (waktu, pemicu, angka, luka, streak, cerita pembanding denyut sebelumnya) — ujian yang ingat dan bercerita, bukan piagam',
 ];

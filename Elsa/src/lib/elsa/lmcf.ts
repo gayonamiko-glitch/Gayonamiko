@@ -10,7 +10,7 @@
 // PUSAT INTEGRASI: LMCF meminjam formula tab lain TANPA menghitung
 // ganda (audit implementasi asli 2026-12-04):
 //   · aspek-pasar: zigzag/statistikLeg/faseKini/petaTangga/
-//     backtestTangga/decoupling DIIMPOR (murni, kini diekspor);
+//     backtestTangga/iramaDiriHarian DIIMPOR (murni, kini diekspor);
 //     dilarang memanggil aspekPasar() — efek samping menulis
 //     track-record.jsonl.
 //   · bissbol: dibaca dari db snapshot kesan-terakhir.json READ-ONLY
@@ -34,7 +34,7 @@
 // ============================================================
 import fs from 'node:fs';
 import {
-  zigzag, statistikLeg, faseKini, petaTangga, backtestTangga, decoupling,
+  zigzag, statistikLeg, faseKini, petaTangga, backtestTangga, iramaDiriHarian,
   type Pivot, type Tangga, type Candle,
 } from './aspek-pasar';
 import { peristiwaUntukPeta } from './tokenomik'; // KALENDER TOKENOMIK RESMI — angka ber-tanggal keras (perintah pemilik 2026-12-13)
@@ -45,7 +45,6 @@ const DIR_LMCF = `${ROOT}/db/elsa/lmcf`;
 const F_PRED = process.env.LMCF_F_PRED || `${DIR_LMCF}/prediksi.jsonl`; // override khusus ujian (ujian tak boleh menyentuh ledger hidup)
 const F_MEM = process.env.LMCF_F_MEM || `${DIR_LMCF}/memori.json`;
 const F_HARIAN = `${ROOT}/db/elsa/riwayat_harian.json`;
-const F_BTC = `${ROOT}/db/elsa/riwayat_btc.json`;
 const F_RANK = `${ROOT}/db/elsa/aspek-pasar/rank.json`;
 const F_EVENTS = `${ROOT}/db/elsa/aspek-pasar/events.json`;
 const F_BISSBOL = `${ROOT}/db/elsa/bissbol/kesan-terakhir.json`;
@@ -200,7 +199,7 @@ export type LMCFData = {
   hargaKini: Angka; sumberHarga: string | null; hargaCandle: number;
   kondisi: {
     fase: string; faseTeks: string; ddDariAthPct: Angka; naikDariAtlPct: Angka; posisiRangePct: Angka;
-    volat14Pct: Angka; volRatio: Angka; decoupling: { corr30: Angka; vonis: string };
+    volat14Pct: Angka; volRatio: Angka; iramaDiri: { irama30: Angka; vonis: string };
   };
   athAtl: {
     athCandle: number; atlCandle: number;
@@ -1528,7 +1527,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
   const peta = petaTangga(pivots, candle, hargaKini, stat, peluangDasar);
   const hargaCandle = candle[candle.length - 1].c;
   const harga = hargaKini ?? hargaCandle;
-  const dec = simbol === 'ELSAUSDT' ? decoupling(candle, bacaJson<{ data: Candle[] }>(F_BTC)?.data ?? []) : { corr30: null, vonis: 'TIDAK-DIUKUR (bukan koin fokus sistem)' };
+  const dec = simbol === 'ELSAUSDT' ? iramaDiriHarian(candle) : { irama30: null, vonis: 'TIDAK-DIUKUR (bukan koin fokus sistem)' };
 
   const swings = hitungSwing(pivots);
   const events = hitungEventStruktur(candle, pivots);
@@ -1725,7 +1724,7 @@ export async function hitungLMCF(simbolRaw = 'ELSAUSDT'): Promise<LMCFData> {
       naikDariAtlPct: r1((harga / atlCandle - 1) * 100),
       posisiRangePct: r1(((harga - atlCandle) / Math.max(athCandle - atlCandle, 1e-9)) * 100),
       volat14Pct: r2(volat14), volRatio: vol30 > 0 ? r2(vol7 / vol30) : null,
-      decoupling: { corr30: dec.corr30, vonis: dec.vonis },
+      iramaDiri: { irama30: dec.irama30, vonis: dec.vonis },
     },
     athAtl: {
       athCandle, atlCandle,

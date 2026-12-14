@@ -1,40 +1,40 @@
-Export BTC doesn't exist in target module
-[0m [90m 30 |[39m [36mimport[39m fs [36mfrom[39m [32m'fs'[39m[33m;[39m
- [90m 31 |[39m [36mimport[39m { [33mCandle[39m } [36mfrom[39m [32m'./indicators'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 32 |[39m [36mimport[39m { [33mSIMBOL[39m[33m,[39m [33mBTC[39m[33m,[39m getCandles } [36mfrom[39m [32m'./bybit'[39m[33m;[39m
- [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 33 |[39m [36mimport[39m type { [33mBarisUjianMandiri[39m } [36mfrom[39m [32m'./arena'[39m[33m;[39m [90m// type-only: tanpa sirkul runtime[39m
- [90m 34 |[39m [36mimport[39m { catatOtonomi } [36mfrom[39m [32m'./otonomi'[39m[33m;[39m
- [90m 35 |[39m [36mimport[39m { belajarDariUjianMandiri[33m,[39m tandaiDenyutPaham } [36mfrom[39m [32m'./paham'[39m[33m;[39m[0m
-
-The export BTC was not found in module [project]/src/lib/elsa/bybit.ts [app-route] (ecmascript).
-Did you mean to import getCandles?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/denyut.ts
-    ./src/app/api/elsa/route.ts
-
-
- GET /api/elsa 500 in 31ms (compile: 28ms, render: 2ms)
-⨯ ./src/lib/elsa/denyut.ts:32:1
-Export BTC doesn't exist in target module
-[0m [90m 30 |[39m [36mimport[39m fs [36mfrom[39m [32m'fs'[39m[33m;[39m
- [90m 31 |[39m [36mimport[39m { [33mCandle[39m } [36mfrom[39m [32m'./indicators'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 32 |[39m [36mimport[39m { [33mSIMBOL[39m[33m,[39m [33mBTC[39m[33m,[39m getCandles } [36mfrom[39m [32m'./bybit'[39m[33m;[39m
- [90m    |[39m [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 33 |[39m [36mimport[39m type { [33mBarisUjianMandiri[39m } [36mfrom[39m [32m'./arena'[39m[33m;[39m [90m// type-only: tanpa sirkul runtime[39m
- [90m 34 |[39m [36mimport[39m { catatOtonomi } [36mfrom[39m [32m'./otonomi'[39m[33m;[39m
- [90m 35 |[39m [36mimport[39m { belajarDariUjianMandiri[33m,[39m tandaiDenyutPaham } [36mfrom[39m [32m'./paham'[39m[33m;[39m[0m
-
-The export BTC was not found in module [project]/src/lib/elsa/bybit.ts [app-route] (ecmascript).
-Did you mean to import getCandles?
-All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/denyut.ts
-    ./src/app/api/elsa/route.ts
-
-
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/ujian-mandiri 500 in 12ms (compile: 9ms, render: 3ms)
+ POST /api/elsa/persilangan 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/bissbol 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/radar-roso 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/wallstreet 500 in 16ms (compile: 14ms, render: 2ms)
+ GET /api/elsa 500 in 26ms (compile: 20ms, render: 6ms)
+ GET /api/elsa/nadi 500 in 11ms (compile: 9ms, render: 2ms)
+ GET /api/eul 500 in 9ms (compile: 6ms, render: 4ms)
+ GET /api/pharos 500 in 11ms (compile: 6ms, render: 5ms)
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/bissbol 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/radar-roso 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa/wallstreet 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa/nadi 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 17ms (compile: 14ms, render: 3ms)
+ GET /api/elsa 500 in 15ms (compile: 10ms, render: 5ms)
+ GET /api/elsa 500 in 14ms (compile: 11ms, render: 3ms)
+ GET /api/elsa 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 14ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 14ms (compile: 11ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 10ms, render: 3ms)
+ GET /api/elsa 500 in 11ms (compile: 8ms, render: 3ms)
+ GET /api/eul 500 in 9ms (compile: 6ms, render: 3ms)
+ GET /api/elsa 500 in 14ms (compile: 11ms, render: 3ms)
+ GET /api/elsa 500 in 12ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 11ms (compile: 9ms, render: 2ms)
+ GET /api/elsa 500 in 14ms (compile: 11ms, render: 3ms)
+ GET /api/elsa 500 in 11ms (compile: 9ms, render: 3ms)
+ GET /api/elsa 500 in 13ms (compile: 9ms, render: 4ms)
+ GET /api/elsa 500 in 11ms (compile: 8ms, render: 2ms)
+ GET /api/elsa 500 in 10ms (compile: 8ms, render: 2ms)
