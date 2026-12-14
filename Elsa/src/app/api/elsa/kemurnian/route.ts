@@ -14,7 +14,10 @@ export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {
-    const vonis = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
+    const hidup = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
+    const cermin = ujiKemurnianGudang('db/elsa-cadangan', '/home/z/my-project');
+    const keras = hidup.totalPelanggaranKeras + cermin.totalPelanggaranKeras;
+    const vonis = { vonis: keras === 0 ? 'LULUS' : 'GAGAL', totalPelanggaranKeras: keras, totalPeringatanLemah: hidup.totalPeringatanLemah + cermin.totalPeringatanLemah, temuanKeras: [...hidup.temuanKeras, ...cermin.temuanKeras], temuanLemah: [...hidup.temuanLemah, ...cermin.temuanLemah].slice(0, 40), berkasImun: hidup.berkasImun, at: new Date().toISOString() };
     return NextResponse.json({ ok: true, hukum: 'hukum 15 — kemurnian koin', ...vonis });
   } catch (e) {
     return NextResponse.json({ ok: false, vonis: 'GAGAL', gagal: String(e), at: new Date().toISOString() }, { status: 500 });

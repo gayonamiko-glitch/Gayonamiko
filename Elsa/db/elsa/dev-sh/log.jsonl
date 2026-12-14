@@ -64325,3 +64325,6 @@
 {"at":"2026-12-14T16:13:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":84,"mode":"dev.sh"}}
 {"at":"2026-12-14T16:13:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":96,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-14T16:13:43.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 357ms (compile: 334ms, render: 23ms)  GET /api/elsa 200 in 69ms (compile: 2ms, render: 67ms)  GET /api/elsa/ujian-mandiri 200 in 18.8s (compile: 1365µs, render: 18.8s)  POST /api/elsa/briefing 200 in 18ms (compile: 3ms, render: 15ms)  GE"}}
+{"at":"2026-12-14T16:18:43.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 357ms (compile: 334ms, render: 23ms)  GET /api/elsa 200 in 69ms (compile: 2ms, render: 67ms)  GET /api/elsa/ujian-mandiri 200 in 18.8s (compile: 1365µs, render: 18.8s)  POST /api/elsa/briefing 200 in 18ms (compile: 3ms, render: 15ms)  GE","restart_ke":0}}
+{"at":"2026-12-14T16:18:43.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-14T16:18:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
