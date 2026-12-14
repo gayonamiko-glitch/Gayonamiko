@@ -1,22 +1,22 @@
 {
- "at": "2026-12-14T06:34:41.045Z",
+ "at": "2026-12-14T06:39:11.352Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.1174,
- "hargaSumber": "bybit $0.1174 · gate $0.11765 · mexc $0.11762",
+ "hargaSumber": "bybit $0.1174 · gate $0.11748 · mexc $0.11743",
  "supplyToken": 1000000000,
- "holdersTotal": 69809,
+ "holdersTotal": 69808,
  "volume24j": 21571219,
  "nDompetTertambah": 100,
- "tercakupPctSupply": 101.50463674350006,
- "nilaiTotalTerpantau": 119166443.53686906,
+ "tercakupPctSupply": 101.50634823829192,
+ "nilaiTotalTerpantau": 119168452.83175473,
  "top10PctSupply": 89.71126755305562,
  "nAvgBuy": 14,
  "nUntung": 14,
  "nRugi": 0,
- "holderUmur": 487475,
- "costUmur": -2046,
+ "holderUmur": 132581,
+ "costUmur": -2263,
  "wallets": [
   {
    "peringkat": 1,
@@ -35,7 +35,7 @@
     "masuk": 0,
     "keluar": 24370134.32
    },
-   "costAt": 1797229606977
+   "costAt": 1797230148697
   },
   {
    "peringkat": 3,
@@ -49,8 +49,8 @@
    "avgBuy": 0.06548142857142857,
    "avgBuyN": 4,
    "avgBuySumber": "estimasi 4 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 78.44754237842791,
-   "costAt": 1797229678141,
+   "uPnlPct": 79.53181927264002,
+   "costAt": 1797230223749,
    "netTransferTerlihat": {
     "masuk": 70000000,
     "keluar": 10000001
@@ -65,15 +65,15 @@
    "holding": 39949581.704027094,
    "pctSupply": 3.9949581704027093,
    "nilaiUsd": 4690080.892052781,
-   "avgBuy": 0.09189900228953213,
+   "avgBuy": 0.0920022669424705,
    "avgBuyN": 140,
    "avgBuySumber": "estimasi 140 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 27.150455487926383,
+   "uPnlPct": 27.551204877788027,
    "netTransferTerlihat": {
     "masuk": 28183828.405178368,
     "keluar": 53160000
    },
-   "costAt": 1797229676139
+   "costAt": 1797230155172
   },
   {
    "peringkat": 5,
@@ -86,12 +86,12 @@
    "nilaiUsd": 3599116.558085662,
    "avgBuy": 0.11693,
    "avgBuyN": 4,
-   "avgBuySumber": "estimasi 4 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 0,
-   "costAt": 1797229758828,
+   "costAt": 1797230286487,
    "netTransferTerlihat": {
-    "masuk": 1948812.4019829445,
-    "keluar": 870700.9142359599
+    "masuk": 0,
+    "keluar": 0
    }
   },
   {
@@ -105,12 +105,12 @@
    "nilaiUsd": 1850344.7915231353,
    "avgBuy": 0.11692999999999999,
    "avgBuyN": 14,
-   "avgBuySumber": "estimasi 14 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 1.1868457887466396e-14,
-   "costAt": 1797229747695,
+   "costAt": 1797230224880,
    "netTransferTerlihat": {
-    "masuk": 252426.54079481802,
-    "keluar": 460140.16691567
+    "masuk": 0,
+    "keluar": 0
    }
   },
   {
@@ -124,12 +124,12 @@
    "nilaiUsd": 1808630.796225717,
    "avgBuy": 0.07346557559415164,
    "avgBuyN": 139,
-   "avgBuySumber": "estimasi 139 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 59.89801897005953,
-   "costAt": 1797229828068,
+   "costAt": 1797230287613,
    "netTransferTerlihat": {
-    "masuk": 5563549.639608197,
-    "keluar": 8964000
+    "masuk": 0,
+    "keluar": 0
    }
   },
   {
@@ -143,12 +143,12 @@
    "nilaiUsd": 1304446.4272,
    "avgBuy": 0.07291000000000002,
    "avgBuyN": 3,
-   "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 61.11644493210805,
-   "costAt": 1797229829630,
+   "costAt": 1797230349418,
    "netTransferTerlihat": {
-    "masuk": 11111127.999999998,
-    "keluar": 11111128
+    "masuk": 0,
+    "keluar": 0
    }
   },
   {
@@ -162,11 +162,11 @@
    "nilaiUsd": 1295720.357568,
    "avgBuy": 0.09943,
    "avgBuyN": 2,
-   "avgBuySumber": "estimasi 2 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 18.133360152871354,
-   "costAt": 1797229891401,
+   "costAt": 1797230350552,
    "netTransferTerlihat": {
-    "masuk": 11036800.319999998,
+    "masuk": 0,
     "keluar": 0
    }
   },
@@ -463,9 +463,9 @@
    "alamatPendek": "0x83f3ac…c97ccf",
    "label": "PancakeV3Pool",
    "jenis": "KONTRAK",
-   "holding": 2802702.8086983995,
-   "pctSupply": 0.2802702808698399,
-   "nilaiUsd": 329037.3097411921,
+   "holding": 2816282.348867233,
+   "pctSupply": 0.2816282348867233,
+   "nilaiUsd": 330631.5477570132,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -778,9 +778,9 @@
    "alamatPendek": "0x3c8338…25a0c0",
    "label": "LightVault",
    "jenis": "KONTRAK",
-   "holding": 288563.8510519626,
-   "pctSupply": 0.02885638510519626,
-   "nilaiUsd": 33877.39611350041,
+   "holding": 288562.7510519626,
+   "pctSupply": 0.028856275105196262,
+   "nilaiUsd": 33877.26697350041,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -1273,9 +1273,9 @@
    "alamatPendek": "0xdc8f36…b376db",
    "label": "UniswapV3Pool",
    "jenis": "KONTRAK",
-   "holding": 75806.29029429166,
-   "pctSupply": 0.007580629029429166,
-   "nilaiUsd": 8899.65848054984,
+   "holding": 79291.33285440528,
+   "pctSupply": 0.007929133285440527,
+   "nilaiUsd": 9308.80247710718,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -1303,9 +1303,9 @@
    "alamatPendek": "0xa75990…e3abbd",
    "label": null,
    "jenis": "DOMPET",
-   "holding": 74186.93087623775,
-   "pctSupply": 0.007418693087623774,
-   "nilaiUsd": 8709.545684870312,
+   "holding": 74238.39606605278,
+   "pctSupply": 0.007423839606605279,
+   "nilaiUsd": 8715.587698154597,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
