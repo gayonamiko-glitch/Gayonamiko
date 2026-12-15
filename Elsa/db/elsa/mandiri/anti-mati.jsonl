@@ -2672,3 +2672,12 @@
 {"at":"2026-12-15T04:56:14.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
 {"at":"2026-12-15T04:58:34.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":471,"rss_server_mb":1886}}
 {"at":"2026-12-15T04:59:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":487,"rss_server_mb":1870}}
+{"at":"2026-12-15T05:01:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":468,"rss_server_mb":1972}}
+{"at":"2026-12-15T05:01:55.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":281,"rss_server_mb":1965}}
+{"at":"2026-12-15T05:02:15.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":444,"rss_server_mb":1977}}
+{"at":"2026-12-15T05:03:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":423,"rss_server_mb":1908}}
+{"at":"2026-12-15T05:03:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":373,"rss_server_mb":2054}}
+{"at":"2026-12-15T05:03:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":352,"rss_server_mb":1857}}
+{"at":"2026-12-15T05:04:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":401,"rss_server_mb":1939}}
+{"at":"2026-12-15T05:05:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":437,"rss_server_mb":1846}}
+{"at":"2026-12-15T05:05:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":413,"rss_server_mb":1864}}
