@@ -55,6 +55,14 @@ const RX_NAMA = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
 // SELALU dibantai apa pun konteks — itu iklim koin lain, bukan jalur beli.
 const RX_LEGASI = /riwayat_btc/gi;
 
+// KATA MAJEMUK PASANGAN ASING (luka v3 nyata 2026-12-15: kunci "BTCUSDT" di
+// praduga.json era multi-koin lolos uji karena \bBTC\b tidak menangkap kata
+// majemuk "BTCUSDT"). Kini: token huruf besar berakhiran kuot (USDT/USDC/KRW/…)
+// yang simbolnya BUKAN ELSA = keras apa pun konteksnya — pasangan asing bukan
+// jalur beli ELSA (jalur asli ELSA: USDT, USDC-Base, KRW). ELSAUSDT imun.
+const KUOT_MAJEMUK = ['USDT', 'USDC', 'KRW', 'FDUSD', 'BUSD', 'TUSD', 'USDE', 'USD1'];
+const RX_MAJEMUK_ASING = new RegExp(`\\b(?!ELSA)([A-Z]{2,10})(?:${KUOT_MAJEMUK.join('|')})\\b`, 'g');
+
 const JENDELA_SEARAH = 48;
 const RX_ELSA = /elsa/i;
 
@@ -80,11 +88,14 @@ function basahTeks(isi: string, rx: RegExp, ganti: string): string {
   return out;
 }
 
-/** Basahi satu teks: koin asing tanpa sangkut-paut → "QA"/"aset-lain"; jalur searah utuh. */
+/** Basahi satu teks: koin asing tanpa sangkut-paut → "QA"/"aset-lain"; jalur searah utuh.
+ *  Kata majemuk pasangan asing (BTCUSDT → QAUSDT): kuot asli dipertahankan, simbol asing dibasahi.
+ *  Angka, alamat, venue, dan pasangan ELSA sendiri tidak pernah disentuh. */
 export function berihKemurnian(teks: string): string {
   if (!teks || typeof teks !== 'string') return teks;
   const tanpaLegasi = teks.replace(RX_LEGASI, 'riwayat-legasi');
-  return basahTeks(basahTeks(tanpaLegasi, RX_NAMA, 'aset-lain'), RX_SIMBOL, 'QA');
+  const tanpaMajemuk = tanpaLegasi.replace(RX_MAJEMUK_ASING, 'QA$1');
+  return basahTeks(basahTeks(tanpaMajemuk, RX_NAMA, 'aset-lain'), RX_SIMBOL, 'QA');
 }
 
 /** Basahi objek bersarang: hanya nilai string yang dibasahi; angka/kunci utuh. */
@@ -132,11 +143,13 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
       const rxNama = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
       const rxLegasi = new RegExp(RX_LEGASI.source, 'gi');
       const rxLemah = new RegExp(`\\b(${SIMBOL_LAIN_LEMAH.join('|')})\\b`, 'g');
-      // keras: hanya kemunculan ASING (tanpa ELSA dalam jendela) + legasi apa pun konteksnya
+      const rxMajemuk = new RegExp(RX_MAJEMUK_ASING.source, 'g');
+      // keras: hanya kemunculan ASING (tanpa ELSA dalam jendela) + legasi/majemuk apa pun konteksnya
       for (const [rx, wadah, teks, khususSearah] of [
         [rxSimbol, temuanKeras, 'simbol-asing', true],
         [rxNama, temuanKeras, 'nama-asing', true],
         [rxLegasi, temuanKeras, 'legasi', false],
+        [rxMajemuk, temuanKeras, 'pasangan-majemuk-asing', false],
         [rxLemah, temuanLemah, 'simbol-lemah', true],
       ] as [RegExp, Record<string, KemurnianTemuan>, string, boolean][]) {
         let n = 0;
@@ -170,4 +183,4 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
   };
 }
 
-export const LEGENDA_QA = 'QA = koin asing tanpa sangkut-paut ke ELSA (dibasahi); jalur searah — pasangan, kuot pool, pintu beli ELSA — tampil nama aslinya (kemurnian v3: ketajaman, bukan kebutaan)';
+export const LEGENDA_QA = 'QA = koin asing tanpa sangkut-paut ke ELSA (dibasahi); jalur searah — pasangan, kuot pool, pintu beli ELSA — tampil nama aslinya (kemurnian v3: ketajaman, bukan kebutaan) · pasangan majemuk asing (BTCUSDT dst) = keras tanpa ampun (v3.1)'
