@@ -42165,3 +42165,12 @@
 {"at":"2026-12-14T23:43:38+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2910) — aplikasi & API menjawab"}
 {"at":"2026-12-14T23:51:39+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2920) — aplikasi & API menjawab"}
 {"at":"2026-12-14T23:59:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2930) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:02:01+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-15T00:07:35+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2940) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:15:30+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2950) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:23:30+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2960) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:30:43+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2026-12-15T00:33:23+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 2 detak gagal"}
+{"at":"2026-12-15T00:39:42+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2980) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:47:36+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2990) — aplikasi & API menjawab"}
+{"at":"2026-12-15T00:55:33+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-3000) — aplikasi & API menjawab"}
