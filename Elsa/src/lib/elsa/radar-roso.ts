@@ -1340,8 +1340,8 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     pemicuHidup, pemicuTeks,
     formula: {
       nama: 'AGENDA',
-      teks: 'AGENDA = 0.25·BBT + 0.25·TTM + 0.20·SPW + 0.15·EXS + 0.10·FRV + 0.05·SRC — semua bobot terbuka, siapa pun bisa menghitung ulang dari candle venue + OI/funding Bybit + dompet-hold on-chain + probe sumber. Kalibrasi ambang = ASUMSI dilabeli.',
-      bobot: ['BBT 25%', 'TTM 25%', 'SPW 20%', 'EXS 15%', 'FRV 10%', 'SRC 5%'],
+      teks: 'AGENDA = 0.25·BBT + 0.25·TTM + 0.20·SPW + 0.15·EXS + 0.10·FRV + 0.05·SRC — semua bobot terbuka, siapa pun bisa menghitung ulang dari candle venue + OI/funding Bybit + dompet-hold on-chain + probe sumber. v5 (hukum 43): SPW menyerap LEDGER ARUS riwayat-saldo.jsonl (siapa menambah, siapa melepas bertahap — blind spot ditutup) dan SRC menyerap PANGGUNG MULTI-EXCHANGE (divergensi antar venue, panggung mati dilaporkan). Kalibrasi ambang = ASUMSI dilabeli.',
+      bobot: ['BBT 25%', 'TTM 25%', 'SPW 20% (+ledger arus)', 'EXS 15%', 'FRV 10%', 'SRC 5% (+panggung)'],
     },
     komponen,
     sweeps,

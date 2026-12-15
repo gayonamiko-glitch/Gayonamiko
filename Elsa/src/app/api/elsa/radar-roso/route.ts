@@ -1,6 +1,15 @@
 // ============================================================
 // MICAPROFITA-ELSA · API RADAR ROSO — GET /api/elsa/radar-roso
-// (radar-roso-v1, hukum 36) — saraf antara mata dan otak.
+// (radar-roso-v5, hukum 43) — saraf antara mata dan otak.
+//
+// v5 (perintah pemilik 2026-12-15 — "masih kabur" DITUTUP):
+//   · LEDGER ARUS: riwayat-saldo.jsonl (snapshot saldo hidup 60 dtk +
+//     anchor 24 jam) dihitung otak dompet-arus → siapa MENAMBAH, siapa
+//     MELEPAS bertahap, rezim akumulasi/distribusi — diinjeksi ke mesin.
+//   · MESIN PANGGUNG: harga ELSA digali SERENTAK bybit/gate/mexc/
+//     bitget/bingx + funding lintas venue — divergensi antar panggung
+//     & panggung mati DILAPORKAN (satu koin bisa dihapus di satu
+//     platform, tetap berjalan di lain — keduanya dicatat).
 //
 // TANGGA ANTI-MATI (semangat hukum 33/35 — sinyal lemah pun aliran
 // informasi tidak boleh mati):
@@ -12,7 +21,8 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
-import { hitungRoso, type RosoData, type SumberPesan, type DerivRoso } from '@/lib/elsa/radar-roso';
+import { hitungRoso, type RosoData, type SumberPesan, type DerivRoso, type PanggungData, type PanggungVenue } from '@/lib/elsa/radar-roso';
+import { hitungArus, type BarisRiwayat } from '@/lib/elsa/dompet-arus';
 import type { CandleJ } from '@/lib/elsa/wallstreet';
 // LAPISAN PASAR CADANGAN (v1) — candle & derivatif segar bila Bybit menolak
 import { perpKlinesCadangan } from '@/lib/elsa/pasar-cadangan';
@@ -21,7 +31,9 @@ export const dynamic = 'force-dynamic';
 
 const F_CANDLE = '/home/z/my-project/db/elsa/riwayat_jam.json';
 const F_DOMPET = '/home/z/my-project/db/elsa/dompet-hold.json';
+const F_RIWAYAT = '/home/z/my-project/db/elsa/dompet-hold/riwayat-saldo.jsonl';
 const F_SNAP = '/home/z/my-project/db/elsa/radar-roso/kesan-terakhir.json';
+const F_PANGGUNG = '/home/z/my-project/db/elsa/radar-roso/panggung.json';
 const KONTRAK = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 const VESTING = '0xe261b366f231b12fcb58d6bbd71e57faee82431d';
 
