@@ -1,13 +1,13 @@
 {
- "at": "2026-12-15T23:36:36Z",
+ "at": "2026-12-15T23:38:38Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 36.4,
- "jawabanKode": "LEMAH",
- "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tape-searah",
+ "masihNaikSkor": 62.2,
+ "jawabanKode": "NAIK",
+ "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
  "harga": 0.10513,
  "puncak24j": 0.10851,
- "umurPuncakMenit": 1247.2,
+ "umurPuncakMenit": 1249.2,
  "drawdownPct": 3.11,
  "kecocokanKasus": [
   {
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.12%, 4/15 menit positif",
-  "puncak 24j 1247 mnt lalu, harga 3.1% di bawahnya",
+  "momen5m +0.33%, 3/15 menit positif",
+  "puncak 24j 1249 mnt lalu, harga 3.1% di bawahnya",
   "tarik-balik 3.1% dari puncak",
-  "imbang beli -9%",
-  "perubahan 24j -0.04%",
+  "imbang beli +10%",
+  "perubahan 24j +0.01%",
   "funding 0.005% — dingin",
-  "ritme menit naik 4/15",
+  "ritme menit naik 3/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-15T23:36:36Z",
+  "at": "2026-12-15T23:38:38Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-15T22:36:14Z",
-  "prediksi": "NAIK",
-  "harga0": 0.10623,
+  "prediksiAt": "2026-12-15T22:38:17Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.10611,
   "harga60m": 0.10513,
-  "chgPct": -1.04,
-  "verdict": "MELESET"
+  "chgPct": -0.92,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-15T23:36:36Z",
+  "at": "2026-12-15T23:38:38Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.07M ELSA · LANGKAH 2027-01-20 dalam 35 hari: 25.46M/bulan · vs CoinGecko +1.43% / Dropstab +21.68%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311070131,
+  "modelBeredar": 311070972,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.43,
    "vsDropstabPct": 21.68,
