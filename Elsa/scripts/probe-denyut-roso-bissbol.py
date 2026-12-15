@@ -32,8 +32,21 @@ def masuk(pg):
         raise RuntimeError(f"goto gagal 4x: {terakhir}")
     pg.locator("input").first.fill("MICAPROFITA")
     pg.get_by_text("OK", exact=True).first.click(timeout=20000)
-    pg.wait_for_timeout(2500)
-    pg.wait_for_selector("input[type='password']", timeout=30000, state="visible")
+    # tahap 2 bisa muncul lambat / halaman reload — diulang tahan-banting
+    tahap2 = None
+    for coba in range(3):
+        try:
+            pg.wait_for_selector("input[type='password']", timeout=45000, state="visible")
+            tahap2 = True
+            break
+        except Exception:
+            try:
+                pg.locator("input").first.fill("MICAPROFITA")
+                pg.get_by_text("OK", exact=True).first.click(timeout=10000)
+            except Exception:
+                pass
+    if not tahap2:
+        raise RuntimeError("gerbang tahap 2 tidak muncul")
     pg.locator("input[type='password']").fill("20030303")
     pg.get_by_text("MASUK", exact=True).first.click(timeout=20000)
     pg.wait_for_timeout(3000)
