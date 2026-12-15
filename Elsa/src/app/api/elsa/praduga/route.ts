@@ -13,6 +13,10 @@ import { getPraduga } from '@/lib/elsa/praduga';
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
+  // SATU JALUR keras (kemurnian v3): satu-satunya koin di jagat sistem ELSA.
+  // getPraduga dulu generik multi-koin — pintu itu ditutup di gerbang sekarang,
+  // bukan hanya di UI: kunci legacy "BTCUSDT"/"BTWUSDT" di gudang adalah luka
+  // jalur ini (sudah disapu berih-majemuk.ts + uji v3.1 menjaga permanen).
   try {
     const data = await getPraduga('ELSAUSDT');
     return NextResponse.json(data);
