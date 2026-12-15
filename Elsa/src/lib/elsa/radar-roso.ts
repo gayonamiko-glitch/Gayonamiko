@@ -591,7 +591,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     const p = w.pertamaElsaAt ?? w.pertamaElsaBawah ?? null;
     return p ? (Date.now() - p) / 86400e3 : null;
   };
-  const sikapArus: { daftar: DompetArusBacaan[]; supplyPct: number }[] = {
+  const sikapArus: Record<'menunggu' | 'menyerap' | 'menambah' | 'lepasBertahap' | 'lepasBerat' | 'melihat', { daftar: DompetArusBacaan[]; supplyPct: number }> = {
     menunggu: { daftar: [], supplyPct: 0 },
     menyerap: { daftar: [], supplyPct: 0 },
     menambah: { daftar: [], supplyPct: 0 },
