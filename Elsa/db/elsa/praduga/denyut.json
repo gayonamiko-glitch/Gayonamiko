@@ -1,1 +1,1 @@
-{"at":"2026-12-15T08:14:09.226Z","status":"GAGAL","padamBeruntun":1,"sebab":"Error: HTTP 500","langkah":[{"langkah":"praduga","oke":false,"error":"Error: HTTP 500"},{"langkah":"lmcf","oke":false},{"langkah":"jalur","oke":false}]}
+{"at":"2026-12-15T08:20:08.844Z","status":"NYALA","kode":200,"latensiMs":21493,"hargaKini":0.10433,"ubah24jPct":-6.54,"vonis":"TANPA_LEG","umurDataDtk":6,"hargaSamaBeruntun":0,"otakBeku":false,"langkah":[{"langkah":"praduga","oke":true,"ms":15783},{"langkah":"lmcf","oke":true},{"langkah":"jalur","oke":true}],"catatan":null}
