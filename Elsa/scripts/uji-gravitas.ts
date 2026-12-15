@@ -39,6 +39,36 @@ console.log('FORMULA terbuka:', Object.keys(g.formula).length, '| kejujuran:', g
 console.log('IRAMA 7h:', g.medan.irama.map((x) => `${x.hari} $${x.medJt}jt(n=${x.n})`).join(' '));
 console.log('AKSI LEDGER:', g.akurasi.aksi.slice(0, 6).join(' | '));
 
+// --- UJI ORGAN v3 "HIDUP" (traektori dompet · lintas exchange · amunisi · konsensus harga) ---
+console.log('--- UJI ORGAN v3 HIDUP ---');
+let v3 = 0;
+const t = g.dompetTraektori, l = g.lintasExchange, a = g.amunisi;
+// V3-1: traektori hidup — ada baris dompet, sejak kapan terbaca, klasifikasi sah
+const klasSah = ['MENAMBAH-AMUNISI', 'DISTRIBUSI-PERLAHAN', 'PANEN-KELUAR', 'TAHAN', 'BARU-POSISI', 'KONTRAK-PASIF', 'KONTRAK-MENYALURKAN', 'KONTRAK-MENYERAP'];
+const tOK = t.baris.length > 0 && t.baris.every((b) => klasSah.includes(b.klasifikasi) && b.alamat.length > 10) && t.baris.some((b) => b.sejakKapan !== null) && t.jejakSumber.length > 10;
+console.log(`${tOK ? '✓' : '✗'} V3-1 traektori: ${t.baris.length} dompet tampil · menambah ${t.ringkas.nMenambah} · distribusi ${t.ringkas.nDistribusi} · panen ${t.ringkas.nPanen} · tahan ${t.ringkas.nTahan} · baru ${t.ringkas.nBaru} · kontrak-salur ${t.ringkas.nKontrakMenyalurkan} · lantang ${t.ringkas.lantang} · sejak-kapan terbaca ${t.baris.filter((b) => b.sejakKapan !== null).length}/${t.baris.length}`);
+if (tOK) v3++;
+// V3-2: jejak abadi ditulis (append-only)
+const jejakDompet = fs.existsSync('/home/z/my-project/db/elsa/gravitas/dompet-jejak.jsonl') ? fs.readFileSync('/home/z/my-project/db/elsa/gravitas/dompet-jejak.jsonl', 'utf8').trim().split('\n').filter(Boolean).length : 0;
+const jejakVenue = fs.existsSync('/home/z/my-project/db/elsa/gravitas/venue-jejak.jsonl') ? fs.readFileSync('/home/z/my-project/db/elsa/gravitas/venue-jejak.jsonl', 'utf8').trim().split('\n').filter(Boolean).length : 0;
+const jOK = jejakDompet > 0;
+console.log(`${jOK ? '✓' : '✗'} V3-2 jejak abadi: dompet-jejak.jsonl ${jejakDompet} baris · venue-jejak.jsonl ${jejakVenue} baris (append-only, jeda 60/30 mnt)`);
+if (jOK) v3++;
+// V3-3: lintas exchange — ≥2 venue, konsensus median, deviasi terhitung, nol NaN
+const devSah = l.venue.filter((v) => v.deviasiPct !== null).every((v) => Number.isFinite(v.deviasiPct as number));
+const lOK = l.konsensus.nVenue >= 2 && l.konsensus.harga !== null && devSah && l.venue.length > 0;
+console.log(`${lOK ? '✓' : '✗'} V3-3 lintas: ${l.konsensus.nVenue} venue hidup · konsensus $${l.konsensus.harga} · spread ${l.konsensus.spreadPct}% · ambang ekstrem ${l.ambangDevPct}% · peristiwa ${l.peristiwa.length} · vonis perbedaan ${l.perbedaanPerlakuan.length} · venue: ${l.venue.slice(0, 6).map((v) => `${v.nama} ${v.deviasiPct !== null ? `${v.deviasiPct > 0 ? '+' : ''}${v.deviasiPct}%` : '—'}(${v.landasan})`).join(' · ')}`);
+if (lOK) v3++;
+// V3-4: harga multi-venue — bukan venue tunggal; venue yang lulus ≥ 2 (multi-sumber wajib)
+const hOK = (g.hargaVenues?.length ?? 0) >= 2 && g.sumberHarga?.includes('median') === true;
+console.log(`${hOK ? '✓' : '✗'} V3-4 konsensus harga: ${g.sumberHarga} · venues: ${(g.hargaVenues ?? []).map((v) => `${v.sumber} $${v.harga}`).join(' · ')}`);
+if (hOK) v3++;
+// V3-5: amunisi — jalur bermuara ELSA disebut nama, tak ada muara lain
+const aOK = a.jalur.length > 0 && a.jalur.every((j) => j.muara === 'ELSA') && a.jalur.some((j) => j.jenis === 'JALUR-BELI');
+console.log(`${aOK ? '✓' : '✗'} V3-5 amunisi: ${a.jalur.length} jalur · ${a.jalur.map((j) => j.jenis).join(', ')}`);
+if (aOK) v3++;
+console.log(`--- VERDIK v3: ${v3}/5 ORGAN HIDUP ---`);
+
 // --- UJI BELANJA EMAS (titik buta pemilik ditutup: jalur + golden range + material) ---
 console.log('--- UJI BELANJA EMAS ---');
 let emas = 0;
@@ -60,5 +90,5 @@ console.log(`${konsisten ? '✓' : '✗'} EM3 material: laba kini ${pb?.kini.lab
 if (konsisten) emas++;
 console.log(`--- VERDIK EMAS: ${emas}/3 MESIN BELANJA BENAR ---`);
 
-if (lolos === 4 && emas === 3) console.log('UJI-GRAVITAS-VERDIK: LULUS — 4 mesin gagal + 3 mesin belanja emas bekerja, pasal hidup, ledger teradili harga nyata');
-else { console.log('UJI-GRAVITAS-VERDIK: GAGAL'); process.exit(1); }
+if (lolos === 4 && emas === 3 && v3 === 5) console.log('UJI-GRAVITAS-VERDIK: LULUS — 4 mesin gagal + 3 mesin belanja emas + 5 organ v3 (traektori · jejak abadi · lintas exchange · konsensus harga · amunisi) bekerja, pasal hidup, ledger teradili harga nyata');
+else { console.log(`UJI-GRAVITAS-VERDIK: GAGAL (kasus ${lolos}/4 · emas ${emas}/3 · v3 ${v3}/5)`); process.exit(1); }

@@ -188,14 +188,21 @@ export type BarisUkur = {
 };
 export type SuaraMedan = { nama: string; arah: string; keyakinan: Angka; kehidupan: string; dasar: string };
 export type AuditSumber = { nama: string; fungsiAsli: string; yangDipinjam: string; caraPinjam: string };
+export type HargaVenue = { sumber: string; harga: number };
+import { dompetTraektori, lintasExchange, amunisiMedan, GRAVITAS_V3_LAHIR, type DompetTraektori, type LintasExchange, type AmunisiMedan } from './gravitas-v3';
+export type { DompetTraektori, LintasExchange, AmunisiMedan, TraektoriBaris, VenueBaris, JalurAmunisi } from './gravitas-v3';
 export type GravitasData = {
   at: string; simbol: string;
   mode: 'PENUH' | 'DEGRADED' | 'TERBATAS'; modeTeks: string;
   identitas: { nama: string; lahir: string; pernyataan: string };
   hargaKini: Angka; sumberHarga: string | null; hargaCandle: number;
+  hargaVenues: HargaVenue[];   // SEMUA venue yang lulus — konsensus median, bukan venue tunggal (v3)
   sumberCandle: string; nCandle: number; rentangHari: { dari: string; ke: string };
   fase: string;
   medan: MedanData;
+  dompetTraektori: DompetTraektori; // v3 — sejak kapan + masih menambah amunisi / distribusi perlahan
+  lintasExchange: LintasExchange;   // v3 — perbedaan perlakuan antar venue + delist/listing
+  amunisi: AmunisiMedan;            // v3 — jalur beli/likuiditas/manipulasi bermuara ELSA (kemurnian v3)
   pasal: Pasal[];
   gagal: { kode: string; nama: string; rumus: string; ambang: string; ujiHidup: string; aksi: string }[];
   akurasi: {
@@ -219,28 +226,43 @@ function bacaHarian(): { candle: CandleQv[]; sumber: string } | null {
   return { candle: j.data, sumber: 'db/elsa/riwayat_harian.json — memori harian sistem (candle tutup venue, penulis denyut)' };
 }
 
-let hargaCache: { at: number; harga: number | null; sumber: string | null } | null = null;
-async function hargaLive(): Promise<{ harga: Angka; sumber: string | null }> {
-  if (hargaCache && Date.now() - hargaCache.at < 60_000) return { harga: hargaCache.harga, sumber: hargaCache.sumber };
+type HargaHasil = { harga: Angka; sumber: string | null; venues: HargaVenue[] };
+// v3 BONGKAR: dulu "venue pertama yang jawab menang semua" (ketergantungan
+// satu venue = menutup mata). Kini SEMUA venue di-fetch serentak, harga =
+// MEDIAN konsensus multi-venue + daftar per-venue disajikan utuh.
+let hargaCache: { at: number; hasil: HargaHasil } | null = null;
+async function hargaLive(): Promise<HargaHasil> {
+  if (hargaCache && Date.now() - hargaCache.at < 60_000) return hargaCache.hasil;
   const urls = [
-    { u: 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', s: 'bybit ticker' },
-    { u: 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', s: 'gate ticker' },
-    { u: 'https://api.mexc.com/api/v3/ticker?symbol=ELSAUSDT', s: 'mexc ticker' },
+    { u: 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', s: 'bybit spot', ambil: (o: { lastPrice?: string }) => o.lastPrice },
+    { u: 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', s: 'gate spot', ambil: (o: { last?: string }) => o.last },
+    { u: 'https://api.mexc.com/api/v3/ticker?symbol=ELSAUSDT', s: 'mexc spot', ambil: (o: { price?: string }) => o.price },
   ];
-  for (const { u, s } of urls) {
+  const venues: HargaVenue[] = [];
+  const hasil = await Promise.allSettled(urls.map(async ({ u, s, ambil }) => {
+    const ctl = new AbortController();
+    const to = setTimeout(() => ctl.abort(), 8_000);
     try {
-      const ctl = new AbortController();
-      const to = setTimeout(() => ctl.abort(), 8_000);
       const res = await fetch(u, { signal: ctl.signal });
       clearTimeout(to);
-      if (!res.ok) continue;
+      if (!res.ok) return null;
       const j = (await res.json()) as unknown;
       const o = (Array.isArray(j) ? j[0] : j) as { lastPrice?: string; last?: string; price?: string } | undefined;
-      const p = num(parseFloat(o?.lastPrice ?? o?.last ?? o?.price ?? ''));
-      if (p && p > 0) { hargaCache = { at: Date.now(), harga: p, sumber: s }; return { harga: p, sumber: s }; }
-    } catch { /* lanjut venue berikutnya */ }
+      const p = num(parseFloat(ambil(o ?? {}) ?? ''));
+      return p && p > 0 ? { sumber: s, harga: p } : null;
+    } catch { clearTimeout(to); return null; }
+  }));
+  for (const r of hasil) {
+    if (r.status === 'fulfilled' && r.value) venues.push(r.value);
   }
-  return { harga: null, sumber: null };
+  const hargaArr = venues.map((v) => v.harga);
+  const median = med(hargaArr);
+  const sumber = venues.length === 0 ? null
+    : venues.length >= 3 ? `median konsensus ${venues.length} venue (${venues.map((v) => v.sumber).join(' · ')})`
+    : `${venues.map((v) => v.sumber).join(' · ')} — TUNGGAL: ${3 - venues.length} venue mati, multi-sumber belum penuh`;
+  const hasilAkhir: HargaHasil = { harga: median, sumber, venues };
+  hargaCache = { at: Date.now(), hasil: hasilAkhir };
+  return hasilAkhir;
 }
 
 type LmcfSumber = { data: LMCFData | null; sumber: string };
@@ -1226,6 +1248,9 @@ const AUDIT: AuditSumber[] = [
   { nama: 'RADAR ROSO', fungsiAsli: 'agenda pasar dari AKSI (likuidasi/serok/absorpsi) — bukan dari harga; vonis MERENCANAKAN/menghitung agenda', yangDipinjam: 'payload.arah + vonis (snapshot READ-ONLY)', caraPinjam: 'db/elsa/radar-roso/kesan-terakhir.json dibaca tanpa menulis; kehidupan dilaporkan (HIDUP/LAYU/USANG)' },
   { nama: 'BISSBOL ARENA', fungsiAsli: 'lemparan pra-kejadian dua arah + wasit 23 voter 7 keluarga + pengadilan bola (STRIKE/BALL/WILD PITCH/HOMERUN)', yangDipinjam: 'lemparan.arah + kepastian + jenis (snapshot READ-ONLY)', caraPinjam: 'GET /api/elsa/bissbol DILARANG (mutating) — hanya snapshot; bola GRAVITAS diadili candle, bukan menyalin wasit bissbol' },
   { nama: 'DOMPET HOLD TOKEN', fungsiAsli: 'on-chain: holder, cost basis, untung/rugi agregat, supply terpantau — variabel PENDUKUNG arah', yangDipinjam: 'nUntung/nRugi + kejujuran (READ-ONLY, bukan bukti tunggal)', caraPinjam: 'db/elsa/dompet-hold.json; dipakai sebagai suara pendukung di medan tersatu, tidak pernah jadi pasal sendiri' },
+  { nama: 'GRAVITAS v3 · TRAEKTORI DOMPET (organ sendiri)', fungsiAsli: `per-dompet: SEJAK KAPAN (pertamaAktivitasAt on-chain) + klasifikasi MENAMBAH-AMUNISI / DISTRIBUSI-PERLAHAN / PANEN-KELUAR / TAHAN / BARU-POSISI dari arus 24j+7h + Δ holding harian (lahir ${GRAVITAS_V3_LAHIR})`, yangDipinjam: 'dompet-hold.json wallets + jejak abadi dompet-jejak.jsonl (jeda 60 mnt, append-only)', caraPinjam: 'READ-ONLY terhadap dompet-hold; jejak ditulis di domain gravitas sendiri; ambang klasifikasi = median arus dompet besar (terukur, bukan magic)' },
+  { nama: 'GRAVITAS v3 · LINTAS EXCHANGE (organ sendiri)', fungsiAsli: `per-venue: harga dinormalisasi (USDT/USDC Base/KRW via rate nyata), deviasi vs konsensus MEDIAN, share volume, peristiwa MUNCUL/HILANG (dugaan delist/listing), ambang deviasi ekstrem dari p75 jejak (lahir ${GRAVITAS_V3_LAHIR})`, yangDipinjam: 'aspek-pasar exchange-live.json + exchange-events.jsonl + jejak abadi venue-jejak.jsonl (jeda 30 mnt)', caraPinjam: 'READ-ONLY terhadap aspek-pasar; konsensus = median multi-venue — ketergantungan satu venue dilarang (multi-sumber wajib)' },
+  { nama: 'GRAVITAS v3 · AMUNISI MEDAN (organ sendiri)', fungsiAsli: 'jalur pembelian + sumber likuiditas + alat manipulasi yang bermuara ke ELSA, semua DISEBUT NAMA (kemurnian v3); yang tak berhubungan tidak muncul', yangDipinjam: 'venue pasangan USDT/USDC/KRW + sadap panen kanal A (buku order) / B (funding+OI) / C (likuiditas DEX Base) READ-ONLY', caraPinjam: 'muara wajib ELSA; landasan USDT/USDC/KRW = alat bayar bukan koin lain; sadap >6 jam = LAYU tak dihitung' },
   { nama: 'SADAP TERTINGGI', fungsiAsli: 'jaring sadap terlebar 6 kanal ±30 sumber: orderbook 10 venue (IDMV), funding+OI sejarah panjang Bybit/Bitget (CSI), on-chain Base DEXScreener/GT/CoinGecko/Blockscout (ALIRAN-DK), arsip berita Google News/Bing/GDELT/outlet/Reddit (VELOSITAS), makro & statistik pasar ELSA: F&G/mcap/rank/funding ELSA (gerbang — hukum kemurnian koin 2026-12-14), rujukan harga lintas (koreksi deviasi)', yangDipinjam: 'panen.json: arah + keyakinan per kanal + PANEN TOTAL berbobot + gerbang regime — semua READ-ONLY snapshot', caraPinjam: 'db/elsa/sadap/panen.json dibaca tanpa menulis; sadap memanen sendiri tiap 12 menit dari instrumentation; panen >6 jam = LAYU tak dihitung; overlap dengan sumber.ts/bybit.ts dideklarasikan di buku-tanda.json (G7)' },
 ];
 
@@ -1233,6 +1258,7 @@ function medanTersatu(
   lmcf: LMCFData | null,
   hargaKini: Angka,
   medan: MedanData,
+  traektori: DompetTraektori,
 ): GravitasData['medanTersatu'] {
   const suara: SuaraMedan[] = [];
   // suara gravitasi sendiri (fisika medan)
@@ -1282,6 +1308,21 @@ function medanTersatu(
       dasar: `holder untung ${u} vs rugi ${r} — variabel pendukung, bukan bukti tunggal`,
     });
   }
+  // v3 — TRAEKTORI AMUNISI: siapa menambah vs menyalurkan (bukan sekadar untung/rugi)
+  {
+    const t = traektori.ringkas;
+    const nAksi = t.nMenambah + t.nDistribusi + t.nPanen;
+    if (nAksi > 0 && traektori.baris.length > 0) {
+      const arahD = t.amunisiMasuk24j > t.panenKeluar24j * 1.1 ? 'NAIK' : t.panenKeluar24j > t.amunisiMasuk24j * 1.1 ? 'TURUN' : 'NETRAL';
+      const totAksi = t.amunisiMasuk24j + t.panenKeluar24j;
+      const kep = totAksi > 0 ? Math.min(90, Math.round((Math.abs(t.amunisiMasuk24j - t.panenKeluar24j) / totAksi) * 100)) : null;
+      suara.push({
+        nama: 'DOMPET · traektori amunisi', arah: arahD, keyakinan: kep,
+        kehidupan: levelKehidupan(traektori.at).kehidupan,
+        dasar: `${t.nMenambah} menambah (Σ +${t.amunisiMasuk24j.toLocaleString('id-ID')}/24j) vs ${t.nDistribusi + t.nPanen} menyalurkan/panen (Σ −${t.panenKeluar24j.toLocaleString('id-ID')}/24j) · kontrak ${t.nKontrakMenyalurkan} salur ${t.kontrakMenyalurkan24j.toLocaleString('id-ID')}/24j — jejak abadi dompet-jejak.jsonl`,
+      });
+    }
+  }
   // SADAP TERTINGGI — jaring sadap terlebar (6 kanal, ±30 sumber): tiap
   // kanal jadi SATU suara teraudit dengan angka nyata di dasar; panen >6
   // jam = LAYU tak dihitung; kanal BUKTI KURANG tidak menerbitkan arah.
@@ -1328,6 +1369,10 @@ function medanTersatu(
 export async function hitungGravitas(): Promise<GravitasData> {
   const hariKiniMs = Date.now();
   const harian = bacaHarian();
+  // v3 organ — tetap menyala walau candle mati (organ punya sumber sendiri)
+  const traektori = dompetTraektori();
+  const lintas = lintasExchange();
+  const amun = amunisiMedan(lintas);
   const kejujuran: string[] = [];
   if (!harian) {
     const kosong: GravitasData = {
@@ -1335,7 +1380,9 @@ export async function hitungGravitas(): Promise<GravitasData> {
       modeTeks: 'candle harian tidak tersedia — GRAVITAS menolak mengarang (G1)',
       identitas: { nama: 'GRAVITAS', lahir: '2026-12-04', pernyataan: 'Hukum gravitasi KOIN — tab lahir dari keputusan sendiri' },
       hargaKini: null, sumberHarga: null, hargaCandle: 0,
+      hargaVenues: [],
       sumberCandle: 'TIDAK-ADA', nCandle: 0, rentangHari: { dari: '—', ke: '—' }, fase: 'TIDAK-DIKETAHUI',
+      dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun,
       medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
       pasal: [], gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
       medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT },
@@ -1378,7 +1425,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
   const belanja = belanjaEmas(c, pivots, medan, pasal, hargaKini, lmcf);
 
   // MEDAN TERSATU — suara semua sumber teraudit (dipakai aduan pendukung/penolak per pasal)
-  const medanSuara = medanTersatu(lmcf, hargaKini, medan);
+  const medanSuara = medanTersatu(lmcf, hargaKini, medan, traektori);
 
   // KEJELASAN v2 (G8) — jalur A/B terukur dari histori penuh + pendukung/penolak
   // DIPISAH berangka + jalur aktif dinyatakan + jawaban langsung per pasal
@@ -1412,10 +1459,12 @@ export async function hitungGravitas(): Promise<GravitasData> {
       pernyataan: 'Hukum Gravitasi KOIN — tab ini lahir dari keputusan sendiri, bukan perintah pemilik: nama, fungsi, dan seluruh rumus dirumuskan sendiri di atas bahan yang diaudit. Pasar dipahami sebagai medan gaya: massa volume menarik harga, orbit melindungi, lantai kebal menahan, elastisitas memantulkan. Setiap klaim = pasal bernomor: angka + tanggal + band + derivasi terbuka + pemicu gagal bersenjata + vonis ledger yang diadili harga. Akurasi tidak pernah diklaim — akurasi DIBUKTIKAN.',
     },
     hargaKini, sumberHarga: live.sumber, hargaCandle,
+    hargaVenues: live.venues,
     sumberCandle: harian.sumber, nCandle: c.length,
     rentangHari: { dari: ISO(c[0].t), ke: ISO(c[c.length - 1].t) },
     fase: lmcf?.kondisi?.fase ?? 'TIDAK-DIKETAHUI',
     medan, pasal: pasalLengkap, gagal,
+    dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun,
     akurasi: {
       nLahir: hasilLedger.skor.total, nTepat: hasilLedger.skor.tepat, nTembus: hasilLedger.skor.tembus,
       nMeleset: hasilLedger.skor.meleset, nKewaluarsa: hasilLedger.skor.kewaluarsa, nGagalArah: hasilLedger.skor.meleset,
@@ -1436,6 +1485,10 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'GRAVITAS-EMAS-TENAGA': `kebutuhan = (target/kini)^(1/hari)−1 %/hari → dibanding kecepatan leg naik terukur median ${medan.kecepatan.medPctPerHari?.toFixed(2) ?? '—'}% / p75 ${medan.kecepatan.p75?.toFixed(2) ?? '—'}% (n=${medan.kecepatan.n}) — di atas p75 = jalur langsung mustahil secara statistik koin sendiri`,
       'GRAVITAS-EMAS-ZONA': 'zona emas = klaster konfluensi ±2,5% level independen di bawah harga kini (EMA 20/50/100/200 bobot 1.5/2/2.5/3 · CM30 2.5 · lantai kebal 3×kebal · FIB 0.618 2.5 · FIB 0.5 2 · cost-basis holder 2 · rung F2 1.5); peluang sentuh ≤14 hari diukur dari histori koin sendiri (n≥10)',
       'GRAVITAS-EMAS-MATERIAL': 'koin per $100 = 100/harga · nilai di hilal = koin × hilal acuan · harga kesabaran = laba(emas) − laba(kini) — semua dari angka terukur, plan B bila tak pernah turun = sinyal sah orbit (volume ≥ ambang lolos)',
+      'GRAVITAS-KONSENSUS-HARGA': `harga kini = MEDIAN ${live.venues.length} venue (${live.venues.map((v) => `${v.sumber} $${v.harga.toFixed(5)}`).join(' · ') || '—'}) — venue tunggal dilarang (v3); hargaCandle = tutup harian terakhir`,
+      'GRAVITAS-DOMPET-TRAEKTORI': `klasifikasi per dompet: |net24| > lantang median arus dompet besar ${traektori.ringkas.lantang?.toLocaleString('id-ID') ?? '—'} → MENAMBAH-AMUNISI (+) / DISTRIBUSI-PERLAHAN (−) / PANEN-KELUAR (− dan jejak harian turun); umur posisi dari pertamaAktivitasAt on-chain; Δ harian = jejak abadi dompet-jejak.jsonl (>20 jam)` ,
+      'GRAVITAS-LINTAS-DEV': `deviasi venue = (harga ternormalisasi − median konsensus)/median × 100; pasangan KRW dibagi rate ${lintas.rateKrw ?? '—'}; pasangan DEX dienali dari alamat quote; ambang ekstrem = max(0.3%, p75|deviasi jejak| × 1.5) = ${lintas.ambangDevPct ?? '—'}%`,
+      'GRAVITAS-AMUNISI': 'jalur bermuara ELSA disebut nama (USDT venue, USDC Base DEX, KRW, likuiditas DEXScreener, funding/OI, buku order) — kemurnian v3: yang tak berhubungan tidak muncul; landasan bayar bukan koin lain',
     },
     kejujuran: [
       'Semua pasal memakai candle harian nyata (sumber & rentang dicantumkan) — nol angka karangan (G1).',
@@ -1449,6 +1502,10 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'KEJELASAN v2 (G8): faktor pendukung dan penolak DIPISAH menjadi dua daftar berangka per pasal — tidak lagi dicampur satu paragraf yang memicu keraguan (jawaban kritik pemilik 2026-12-04).',
       'Jalur per pasal diukur dari SELURUH histori koin (scan penuh hari berharga serupa ±5%, bukan segelintir): jalur A langsung vs jalur B turun-dulu-ke-zona-emas — peluang, n, median hari tuntas dicantumkan; jalur yang sedang berjalan dinyatakan eksplisit.',
       'Nol angka karangan infrastruktur: pita band & pagar F1 memakai pengukuran koin sendiri (median |Δ tutup 10-hari|) bila pita LMCF tak tersedia — fallback magic 15% dihapus dari GRAVITAS.',
+      'v3 HIDUP: harga kini = median multi-venue (bybit/gate/mexc di-fetch serentak) — venue pertama yang menjawab tidak lagi menang semua; venue mati dilaporkan jujur, bukan ditutupi.',
+      'v3 TRAEKTORI: "sejak kapan" dari aktivitas on-chain pertama per dompet + Δ holding harian dari jejak abadi (dompet-jejak.jsonl) — klasifikasi akumulasi/distribusi berambang lantang median arus dompet besar, bukan tebakan.',
+      'v3 LINTAS EXCHANGE: perbedaan perlakuan antar venue (HILANG = dugaan delist, MUNCUL = listing baru, deviasi ekstrem > ambang terukur) ditampilkan utuh — exchange bisa kongkalikong atau saling menyerang; satu sumber = menutup mata.',
+      'v3 KEMURNIAN: semua jalur beli/likuiditas/manipulasi bermuara ke ELSA disebut nama; yang tidak berhubungan dengan ELSA tidak muncul; USDT/USDC/KRW adalah landasan pembayaran, bukan koin lain.',
       lmcfSrc.sumber,
     ],
   };

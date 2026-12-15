@@ -7851,7 +7851,7 @@ function TabGravitas() {
 
   useEffect(() => {
     void muat();
-    const t = setInterval(() => void muat(), 300_000); // seirama TTL route
+    const t = setInterval(() => void muat(), 30_000); // v3 HIDUP — TTL route 60 dtk, denyut tab 30 dtk (dulu 300 dtk = beku)
     return () => clearInterval(t);
   }, [muat]);
 
@@ -7866,6 +7866,7 @@ function TabGravitas() {
 
   const toneStatus = (s: string) => s === 'TEPAT' ? 'hijau' as const : s === 'TEMBUS' ? 'ungu' as const : (s === 'GAGAL-ARAH' || s === 'KEWALUARSA') ? 'merah' as const : 'amber' as const;
   const toneJenis = (j: string) => j === 'DITURUNKAN' ? 'merah' as const : 'hijau' as const;
+  const toneKlas = (k: string) => k === 'MENAMBAH-AMUNISI' ? 'hijau' as const : (k === 'DISTRIBUSI-PERLAHAN' || k === 'PANEN-KELUAR' || k === 'KONTRAK-MENYALURKAN') ? 'merah' as const : (k === 'BARU-POSISI' || k === 'KONTRAK-MENYERAP') ? 'amber' as const : 'netral' as const;
   const pasalUrut = [...g.pasal].sort((a, b) => (a.tglTengah ?? '9999').localeCompare(b.tglTengah ?? '9999'));
 
   return (
@@ -7884,11 +7885,149 @@ function TabGravitas() {
           <div className="text-right">
             <div className="text-[11px] text-neutral-400">harga kini ({g.sumberHarga ?? '—'})</div>
             <div className="text-[15px] font-black text-neutral-100">${fmtHarga(g.hargaKini)}</div>
+            {(g.hargaVenues ?? []).length > 0 && (
+              <div className="mt-0.5 max-w-[280px] text-[9px] leading-snug text-neutral-500">
+                {g.hargaVenues.map((v) => `${v.sumber} $${fmtHarga(v.harga)}`).join(' · ')} — median {g.hargaVenues.length} venue, venue tunggal dilarang
+              </div>
+            )}
             <Badge tone="netral">{g.fase} · {g.nCandle} candle {g.rentangHari.dari}→{g.rentangHari.ke}</Badge>
           </div>
         </div>
         <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-400">{g.identitas.pernyataan}</p>
         <p className="mt-1 text-[10px] text-neutral-500">{g.modeTeks}</p>
+      </Kartu>
+
+      {/* ===== v3 ORGAN TRAEKTORI DOMPET — sejak kapan + masih menambah amunisi? ===== */}
+      <Kartu className="border-teal-400/40">
+        <JudulKecil warna="text-teal-300">SEJAK KAPAN &amp; MASIH MENAMBAH AMUNISI? — v3 organ traektori: umur posisi dari aktivitas on-chain pertama, arus masuk/keluar 24j nyata, Δ holding harian dari jejak abadi — klasifikasi berambang lantang median arus dompet besar, bukan tebakan</JudulKecil>
+        <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-200">{g.dompetTraektori.teks}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+          <Badge tone="hijau">menambah {g.dompetTraektori.ringkas.nMenambah}</Badge>
+          <Badge tone="merah">distribusi {g.dompetTraektori.ringkas.nDistribusi}</Badge>
+          <Badge tone="merah">panen {g.dompetTraektori.ringkas.nPanen}</Badge>
+          <Badge tone="netral">tahan {g.dompetTraektori.ringkas.nTahan}</Badge>
+          <Badge tone="amber">posisi baru {g.dompetTraektori.ringkas.nBaru}</Badge>
+          <Badge tone="netral">kontrak salur {g.dompetTraektori.ringkas.nKontrakMenyalurkan}</Badge>
+          <span className="text-neutral-400">amunisi masuk {g.dompetTraektori.ringkas.amunisiMasuk24j.toLocaleString('id-ID')} vs keluar {g.dompetTraektori.ringkas.panenKeluar24j.toLocaleString('id-ID')} ELSA/24j · lantang {g.dompetTraektori.ringkas.lantang?.toLocaleString('id-ID') ?? '—'} · top10 {g.dompetTraektori.ringkas.top10PctSupply ?? '—'}% supply · holder {g.dompetTraektori.ringkas.holdersTotal?.toLocaleString('id-ID') ?? '—'}</span>
+        </div>
+        {(g.dompetTraektori.penambahTerbesar.length > 0 || g.dompetTraektori.distribusiTerbesar.length > 0) && (
+          <div className="mt-2 grid gap-2 md:grid-cols-2">
+            <div className="rounded border border-emerald-400/25 bg-emerald-500/[0.05] p-2">
+              <div className="text-[10px] font-black text-emerald-200">PENAMBAH AMUNISI TERBESAR (arus masuk bersih 24j, ≥ lantang)</div>
+              {g.dompetTraektori.penambahTerbesar.map((w, k) => (
+                <div key={w.alamat} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                  <span className="font-bold text-emerald-300">#{k + 1} {w.alamatPendek}</span> <span className="text-amber-200">+{Math.round(w.net24j).toLocaleString('id-ID')} ELSA/24j</span> — {w.dasar}
+                </div>
+              ))}
+              {g.dompetTraektori.penambahTerbesar.length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">tak ada penambah melewati lantang — amunisi dompet besar tak bertambah 24j terakhir</p>}
+            </div>
+            <div className="rounded border border-rose-400/25 bg-rose-500/[0.05] p-2">
+              <div className="text-[10px] font-black text-rose-200">DISTRIBUSI / PANEN TERBESAR (arus keluar bersih 24j, ≥ lantang)</div>
+              {g.dompetTraektori.distribusiTerbesar.map((w, k) => (
+                <div key={w.alamat} className="mt-1 text-[10.5px] leading-snug text-neutral-300">
+                  <span className="font-bold text-rose-300">#{k + 1} {w.alamatPendek}</span> <span className="text-amber-200">{Math.round(w.net24j).toLocaleString('id-ID')} ELSA/24j</span> — {w.dasar}
+                </div>
+              ))}
+              {g.dompetTraektori.distribusiTerbesar.length === 0 && <p className="mt-1 text-[10.5px] text-neutral-500">tak ada distribusi melewati lantang — tak ada panen perlahan 24j terakhir</p>}
+            </div>
+          </div>
+        )}
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-[10.5px] text-neutral-300">
+            <thead>
+              <tr className="border-b border-white/10 text-left text-neutral-500">
+                <th className="py-1 pr-2">#</th><th className="py-1 pr-2">dompet</th><th className="py-1 pr-2">sejak kapan</th><th className="py-1 pr-2">holding</th><th className="py-1 pr-2">arus net 24j</th><th className="py-1 pr-2">Δ jejak harian</th><th className="py-1 pr-2">pnl</th><th className="py-1 pr-2">klasifikasi</th><th className="py-1">dasar</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.dompetTraektori.baris.map((w) => (
+                <tr key={w.alamat} className="border-b border-white/5">
+                  <td className="py-1 pr-2 text-neutral-500">{w.peringkat}</td>
+                  <td className="py-1 pr-2" title={w.alamat}>
+                    <span className="font-mono text-neutral-200">{w.alamatPendek}</span>
+                    {w.label !== '(tanpa label)' && <span className="ml-1 text-[9px] text-cyan-300">{w.label}</span>}
+                    <span className="ml-1 text-[9px] text-neutral-500">{w.jenis}</span>
+                  </td>
+                  <td className="py-1 pr-2" title={w.umurTeks}>{w.sejakKapan ?? '—'}{w.umurHari !== null && <span className="text-neutral-500"> · {w.umurHari}h</span>}</td>
+                  <td className="py-1 pr-2 font-mono text-neutral-200">{Math.round(w.holding).toLocaleString('id-ID')}{w.pctSupply !== null && <span className="text-[9px] text-neutral-500"> ({w.pctSupply}%)</span>}</td>
+                  <td className={`py-1 pr-2 font-mono font-bold ${w.net24j > 0 ? 'text-emerald-300' : w.net24j < 0 ? 'text-rose-300' : 'text-neutral-500'}`}>{w.net24j > 0 ? '+' : ''}{Math.round(w.net24j).toLocaleString('id-ID')}</td>
+                  <td className="py-1 pr-2 text-[9.5px] text-neutral-400">{w.dHoldingTeks}</td>
+                  <td className={`py-1 pr-2 font-mono ${(w.uPnlPct ?? 0) > 0 ? 'text-emerald-300' : (w.uPnlPct ?? 0) < 0 ? 'text-rose-300' : 'text-neutral-500'}`}>{w.uPnlPct === null ? '—' : `${w.uPnlPct > 0 ? '+' : ''}${w.uPnlPct}%`}</td>
+                  <td className="py-1 pr-2"><Badge tone={toneKlas(w.klasifikasi)}>{w.klasifikasi}</Badge></td>
+                  <td className="py-1 text-[9.5px] leading-snug text-neutral-500">{w.dasar}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[9.5px] text-neutral-600">{g.dompetTraektori.sumber} · {g.dompetTraektori.jejakSumber}</p>
+      </Kartu>
+
+      {/* ===== v3 ORGAN LINTAS EXCHANGE — perbedaan perlakuan antar venue + amunisi ===== */}
+      <Kartu className="border-orange-400/40">
+        <JudulKecil warna="text-orange-300">PERBEDAAN PERLAKUAN ANTAR-EXCHANGE — v3 organ lintas: harga per venue dinormalisasi (USDT · USDC Base · KRW→USD rate nyata), deviasi vs konsensus MEDIAN multi-venue, dugaan delist/listing dari peristiwa venue, ambang ekstrem terukur dari jejak — bergantung satu venue = menutup mata</JudulKecil>
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className="font-bold text-orange-200">KONSENSUS MEDIAN ${fmtHarga(g.lintasExchange.konsensus.harga)}</span>
+          <Badge tone="netral">{g.lintasExchange.konsensus.nVenue} venue hidup</Badge>
+          {g.lintasExchange.konsensus.spreadPct !== null && <Badge tone={g.lintasExchange.konsensus.spreadPct > (g.lintasExchange.ambangDevPct ?? 1) ? 'merah' : 'netral'}>spread termurah→termahal {g.lintasExchange.konsensus.spreadPct}%</Badge>}
+          {g.lintasExchange.konsensus.venueTermurah && <span className="text-neutral-500">termurah {g.lintasExchange.konsensus.venueTermurah} · termahal {g.lintasExchange.konsensus.venueTermahal}</span>}
+          {g.lintasExchange.ambangDevPct !== null && <Badge tone="netral">ambang ekstrem {g.lintasExchange.ambangDevPct}% (terukur dari jejak)</Badge>}
+        </div>
+        {g.lintasExchange.perbedaanPerlakuan.length > 0 ? (
+          <div className="mt-2 rounded border border-amber-400/30 bg-amber-500/[0.06] p-2">
+            <div className="text-[10.5px] font-black text-amber-200">VONIS PERBEDAAN PERLAKUAN ({g.lintasExchange.perbedaanPerlakuan.length}) — ditampilkan utuh, tidak disembunyikan</div>
+            {g.lintasExchange.perbedaanPerlakuan.map((p, k) => <div key={k} className="mt-1 text-[10.5px] leading-snug text-neutral-200">• {p}</div>)}
+          </div>
+        ) : (
+          <p className="mt-2 text-[10.5px] text-neutral-500">tak ada perbedaan perlakuan terukur kini: tak ada venue hilang 7 hari terakhir, deviasi semua venue ≤ ambang terukur, tak ada venue menguasai &gt;40% volume — tetap dimantau tiap denyut 30 dtk</p>
+        )}
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-[10.5px] text-neutral-300">
+            <thead>
+              <tr className="border-b border-white/10 text-left text-neutral-500">
+                <th className="py-1 pr-2">venue</th><th className="py-1 pr-2">pasangan · landasan</th><th className="py-1 pr-2">harga (USD)</th><th className="py-1 pr-2">deviasi</th><th className="py-1 pr-2">vol 24j</th><th className="py-1 pr-2">share</th><th className="py-1">deviasi histori median</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.lintasExchange.venue.map((v, k) => (
+                <tr key={`${v.nama}-${k}`} className="border-b border-white/5">
+                  <td className="py-1 pr-2 font-semibold text-neutral-200">{v.nama} <span className="text-[9px] text-neutral-500">{v.jenis}</span></td>
+                  <td className="py-1 pr-2"><span className="font-mono text-[9.5px] text-neutral-400">{v.pasangan}</span> <Badge tone="netral">{v.landasan}</Badge></td>
+                  <td className="py-1 pr-2 font-mono text-neutral-200">{v.harga === null ? '—' : `$${fmtHarga(v.harga)}`}{v.landasan === 'KRW' && v.hargaMentah !== null && <span className="text-[9px] text-neutral-500"> ({v.hargaMentah} KRW)</span>}</td>
+                  <td className={`py-1 pr-2 font-mono font-bold ${v.deviasiPct === null ? 'text-neutral-500' : Math.abs(v.deviasiPct) > (g.lintasExchange.ambangDevPct ?? 999) ? 'text-rose-300' : 'text-neutral-300'}`}>{v.deviasiPct === null ? '—' : `${v.deviasiPct > 0 ? '+' : ''}${v.deviasiPct}%`}</td>
+                  <td className="py-1 pr-2 font-mono text-neutral-300">{v.volUsd === null ? '—' : `$${Math.round(v.volUsd).toLocaleString('id-ID')}`}</td>
+                  <td className="py-1 pr-2 text-neutral-400">{v.sharePct === null ? '—' : `${v.sharePct}%`}</td>
+                  <td className="py-1 text-neutral-500">{v.devHistoriPct === null ? 'jejak baru' : `${v.devHistoriPct}%`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {g.lintasExchange.peristiwa.length > 0 && (
+          <div className="mt-2 space-y-0.5">
+            <div className="text-[10.5px] font-bold text-neutral-300">PERISTIWA VENUE 7 HARI (MUNCUL/HILANG — dugaan delist/listing)</div>
+            {g.lintasExchange.peristiwa.map((p, k) => (
+              <div key={k} className="text-[10.5px] leading-snug text-neutral-400"><span className={p.tipe === 'HILANG' ? 'font-bold text-rose-300' : 'font-bold text-emerald-300'}>{p.tipe}</span> {p.at.slice(0, 10)} — {p.arti}</div>
+            ))}
+          </div>
+        )}
+
+        {/* AMUNISI MEDAN — kemurnian v3 */}
+        <div className="mt-3 rounded-lg border border-yellow-400/30 bg-yellow-500/[0.05] p-3">
+          <div className="text-[10.5px] font-black tracking-wide text-yellow-200">AMUNISI MEDAN — semua jalur pembelian · sumber likuiditas · alat manipulasi yang bermuara ke ELSA, DISEBUT NAMA (kemurnian v3); yang tak berhubungan tidak muncul</div>
+          <p className="mt-1 text-[11px] leading-relaxed text-neutral-300">{g.amunisi.teks}</p>
+          <div className="mt-2 space-y-1">
+            {g.amunisi.jalur.map((j, k) => (
+              <div key={k} className="flex flex-wrap items-baseline gap-x-2 text-[10.5px]">
+                <Badge tone={j.jenis === 'JALUR-BELI' ? 'hijau' : j.jenis === 'JALUR-DILUAR-KEBIASAAN' ? 'amber' : j.jenis === 'SUMBER-LIKUIDITAS' ? 'ungu' : 'merah'}>{j.jenis}</Badge>
+                <span className="font-semibold text-neutral-200">{j.nama}</span>
+                <span className="text-neutral-500">muara {j.muara}</span>
+                <span className="min-w-0 flex-1 text-[9.5px] leading-snug text-neutral-500">{j.bukti}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="mt-2 text-[9.5px] text-neutral-600">{g.lintasExchange.sumber} · {g.lintasExchange.jejakSumber}</p>
       </Kartu>
 
       {/* ===== PASAL BERLAKU — inti tab: angka + tanggal + band + pemicu; dijawab TANPA TEKA-TEKI (G8) ===== */}
@@ -8262,7 +8401,7 @@ function TabGravitas() {
           <div className="text-[10.5px] font-bold text-neutral-200">KEJUJURAN — {g.kejujuran.length} pasal diri</div>
           {g.kejujuran.map((s, k) => <div key={k} className="mt-1 text-[10px] leading-snug text-neutral-500">• {s}</div>)}
         </div>
-        <p className="mt-2 text-[9.5px] text-neutral-600">sumber candle: {g.sumberCandle} · snapshot anti-mati: db/elsa/gravitas/kesan-terakhir.json · ledger abadi: db/elsa/gravitas/ukuran.jsonl</p>
+        <p className="mt-2 text-[9.5px] text-neutral-600">sumber candle: {g.sumberCandle} · snapshot anti-mati: db/elsa/gravitas/kesan-terakhir.json · ledger abadi: db/elsa/gravitas/ukuran.jsonl · jejak abadi v3: db/elsa/gravitas/dompet-jejak.jsonl + venue-jejak.jsonl</p>
       </Kartu>
     </div>
   );
