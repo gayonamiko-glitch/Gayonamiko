@@ -1,1 +1,1 @@
-{"at":"2026-12-15T05:37:42.015Z","status":"GAGAL","padamBeruntun":4,"sebab":"TypeError: fetch failed","langkah":[{"langkah":"praduga","oke":false,"error":"TypeError: fetch failed"},{"langkah":"lmcf","oke":false},{"langkah":"jalur","oke":false}]}
+{"at":"2026-12-15T05:40:00.329Z","status":"NYALA","kode":200,"latensiMs":18244,"hargaKini":0.10413,"ubah24jPct":-11.68,"vonis":"TANPA_LEG","umurDataDtk":4,"hargaSamaBeruntun":0,"otakBeku":false,"langkah":[{"langkah":"praduga","oke":true,"ms":13952},{"langkah":"lmcf","oke":true},{"langkah":"jalur","oke":true}],"catatan":null}
