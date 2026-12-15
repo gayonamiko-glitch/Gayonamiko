@@ -1,30 +1,30 @@
 {
- "at": "2026-12-15T08:45:42Z",
- "detakKe": 4212,
+ "at": "2026-12-15T09:50:34Z",
+ "detakKe": 4224,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 896,
-   "teruji": 876,
-   "rata_maju5m": -0.0184,
+   "kejadian": 888,
+   "teruji": 872,
+   "rata_maju5m": -0.0032,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 497,
-   "teruji": 479,
-   "rata_maju5m": -0.0511,
+   "kejadian": 507,
+   "teruji": 487,
+   "rata_maju5m": -0.0569,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 256,
-   "teruji": 245,
-   "rata_maju5m": -0.0506,
+   "kejadian": 255,
+   "teruji": 243,
+   "rata_maju5m": -0.0318,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
-   "kejadian": 168,
-   "teruji": 162,
-   "rata_maju5m": -0.0802,
+   "kejadian": 158,
+   "teruji": 153,
+   "rata_maju5m": -0.0362,
    "putusan": "LEMAH"
   },
   "funding_panas": {
@@ -34,8 +34,8 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1361,
-   "kejadian": 2,
+   "banding": 1364,
+   "kejadian": 1,
    "rasio": 0.001
   },
   "jam_terbaik": [
@@ -54,8 +54,8 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum turun teruji 479x: rata maju-5m -0.051% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 245x: rata maju-5m -0.051% — pertahankan sebagai sinyal turun"
+  "momentum turun teruji 487x: rata maju-5m -0.057% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 243x: rata maju-5m -0.032% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
   "flip_momentum_naik",
