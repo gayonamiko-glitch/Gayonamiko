@@ -51,6 +51,9 @@ async def main():
         await cdp(ws, "Page.enable")
         await cdp(ws, "Runtime.enable")
         await cdp(ws, "Emulation.setDeviceMetricsOverride", {"width": 1400, "height": 2300, "deviceScaleFactor": 1, "mobile": False})
+        # 0. lolos gerbang: sesi sessionStorage disiapkan SEBELUM dokumen baru
+        await cdp(ws, "Page.addScriptToEvaluateOnNewDocument", {"source": "try{window.sessionStorage.setItem('micaprofita-gerbang-lolos','1')}catch(e){}"})
+        await cdp(ws, "Page.navigate", {"url": "http://127.0.0.1:3000/"})
         # 1. tunggu arena hidup (tombol tab muncul)
         ok = await wait_eval(ws, None,
             "!!Array.from(document.querySelectorAll('button')).find(b => b.textContent && b.textContent.includes('Peta Parabolik'))", 120)
