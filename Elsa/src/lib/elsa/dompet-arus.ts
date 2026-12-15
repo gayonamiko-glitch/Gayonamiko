@@ -53,6 +53,7 @@ export type Rezim = {
   jendela: string;
   net: number | null;                // token bersih top-100
   netPctSupply: number | null;
+  perHari: number | null;            // laju bersih % supply PER HARI (dinormalisasi jendela nyata)
   shareVolume: number | null;        // net vs volume 24 jam venue
   kunci: string;
   nama: string;
@@ -187,7 +188,7 @@ function rezim(net: number | null, supply: number, volume24j: number | null, har
   } else {
     teks = `net arus ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari — di bawah ambang ${ambangLembut.toFixed(3)}%/hari, pasar duduk tenang${ketJendela}`;
   }
-  return { jendela, net, netPctSupply, shareVolume, kunci, nama, teks, sampelAwal, penuh };
+  return { jendela, net, netPctSupply, perHari, shareVolume, kunci, nama, teks, sampelAwal, penuh };
 }
 
 export function hitungArus(

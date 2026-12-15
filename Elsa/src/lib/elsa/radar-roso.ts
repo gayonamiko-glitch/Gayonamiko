@@ -36,10 +36,23 @@
 // Organ murni: tidak fetch, tidak baca file — bahan diinjeksi route.
 // GENEALOGI ORGAN: v1 AGENDA (hukum 36) · v2 MESIN ARAH (hukum 37) ·
 //   v3 MESIN DALANG (hukum 39) · v4 MESIN SIKLUS — FAKE LONG LIQUIDATION
-//   pasca-pompa (hukum 41): "pasca harga naik dan diturunkan juga begitu
-//   tekniknya — SENGAJA DI BUAT ADANYA LIQUIDATION LONG FAKE!"
+//   pasca-pompa (hukum 41) · v5 MATA MELIHAT AKSI — ARUS DOMPET +
+//   PANGGUNG MULTI-EXCHANGE (hukum 43, perintah pemilik 2026-12-15):
+//   "Kita masih gagal membaca dengan jelas apakah wallet-wallet besar
+//    terus menambah posisi atau justru sudah mulai melepas secara
+//    bertahap. Jejak waktu dan arah aliran seharusnya sudah bisa
+//    terbaca. Tapi masih kabur." → riwayat-saldo.jsonl (ledger hidup
+//    60 dtk + anchor 24 jam) dipaksa masuk ke MESIN ARAH & AGENDA:
+//    dompet yang menahan = PIHAK YANG MENUNGGU; gudang yang menambah
+//    saat harga ditekan = GUDANG YANG MENYERAP LEBIH DAHULU; dompet
+//    yang turun berturut langkah kecil = PEMANEN MELEPAS SEDIKIT
+//    DEMI SEDIKIT. Dan: "Bergantung pada satu exchange = menutup
+//    mata" → PANGGUNG MULTI-EXCHANGE: harga ELSA digali serentak dari
+//    semua venue; divergensi antar-panggung & panggung mati dilaporkan,
+//    bukan disembunyikan.
 // ============================================================
 import type { CandleJ } from './wallstreet';
+import type { ArusDompet } from './dompet-arus';
 
 export type DasarRoso = 'BUKTI' | 'ASUMSI' | 'CAMPURAN';
 
@@ -56,6 +69,75 @@ export type DompetRoso = {
   holding: number; pctSupply: number | null;
   avgBuy: number | null; uPnlPct: number | null;
   netTransferTerlihat?: { masuk?: number; keluar?: number } | null;
+  pertamaElsaAt?: number | null; pertamaElsaBawah?: number | null;
+  masuk7h?: number | null; keluar7h?: number | null;
+};
+
+// ============================================================
+// ---- MESIN PANGGUNG (radar-roso-v5, hukum 43) — TIDAK TUNDUK SATU SUMBER ----
+// Perintah pemilik: "Setiap exchange punya kepentingan dan cara kerja
+// sendiri. Kadang mereka saling bekerja sama di balik layar. Bergantung
+// pada satu exchange saja sama dengan menutup mata... Satu koin bisa
+// dihapus di satu platform, sementara di platform lain tetap berjalan
+// normal." → harga ELSA digali SERENTAK dari semua venue; divergensi
+// antar-panggung dihitung terbuka; venue mati DILAPORKAN, bukan dipangkas.
+// ============================================================
+export type PanggungVenue = {
+  venue: string; jenis: 'SPOT' | 'FUTURES';
+  status: 'HIDUP' | 'MATI';
+  harga: number | null; divergensiPct: number | null;
+  funding: number | null;
+  ms: number; catatan: string;
+};
+
+export type PanggungData = {
+  at: string;
+  median: number | null;
+  divergensiPct: number | null;      // (max−min)/median × 100 antar venue hidup
+  hidup: number; mati: number;
+  venues: PanggungVenue[];
+  dasar: DasarRoso;
+  vonis: string;
+};
+
+// ============================================================
+// ---- MESIN ARUS DOMPET (radar-roso-v5, hukum 43) — MENAHAN / MENYERAP / MELEPAS ----
+// Perintah pemilik: "Dompet yang tetap menahan saat harga naik adalah
+// pihak yang menunggu waktu terbaik untuk bertindak. Gudang yang sudah
+// menyerap lebih awal adalah pihak yang membaca situasi lebih dulu."
+// Sumber BUKTI: db/elsa/dompet-hold/riwayat-saldo.jsonl — snapshot saldo
+// hidup (tiap perubahan 60 dtk + anchor 24 jam, tanpa interpolasi).
+// ============================================================
+export type SikapArus = 'MENUNGGU' | 'MENYERAP_LEBIH_DAHULU' | 'MELEPAS_BERTAHAP' | 'MENAMBAH_AMUNISI' | 'MELEPAS_BERAT' | 'MELIHAT';
+
+export type DompetArusBacaan = {
+  alamatPendek: string; label: string | null;
+  sikap: SikapArus;
+  pctSupply: number | null; holding: number;
+  deltaPct: number | null; jendela: string;
+  sejakHari: number | null;           // umur posisi dari pertamaElsa (≥ = batas bawah)
+  nTurunBerturut: number;
+  alasan: string;
+};
+
+export type BacaanArus = {
+  ada: boolean;
+  dasar: DasarRoso;
+  riwayatSejak: number | null; riwayatSampel: number; jendelaJam: number | null;
+  rezim24jKunci: string; rezim24jNama: string; rezim24jTeks: string; rezim24jPenuh: boolean;
+  rezim7hNama: string; rezim7hTeks: string;
+  net24j: number | null; netPctSupply24j: number | null; shareVolume: number | null;
+  nNaik: number; nTurun: number; nDiam: number; nBelum: number;
+  akumulasi24j: number | null; distribusi24j: number | null;
+  supplyMenungguPct: number; supplyMenyerapPct: number; supplyLepasPct: number;
+  menunggu: DompetArusBacaan[];
+  menyerapDahulu: DompetArusBacaan[];
+  lepasBertahap: DompetArusBacaan[];
+  puntiran: { alamatPendek: string; streak: number; totalLepas: number; totalLepasPct: number; sejakStreak: number; tren: string }[];
+  garisWaktu: { t: number; net: number; total: number }[];
+  vonis: string;
+  formula: string[];
+  kejujuran: string[];
 };
 
 export type SumberPesan = {
@@ -215,6 +297,8 @@ export type RosoData = {
   absorpsi: { nKandel: number; hariDiukur: number; contoh: string[]; teks: string };
   sumberLangka: SumberPesan[];
   sumberSkor: number;
+  arus: BacaanArus | null;
+  panggung: PanggungData | null;
   nadi: { candles: string; derivatif: string; dompet: string };
   vonis: string;
 };
@@ -228,6 +312,8 @@ export type MasukanRoso = {
   supplyToken: number;
   volume24j: number | null;
   sumberLangka: SumberPesan[];
+  arus?: ArusDompet | null;
+  panggung?: PanggungData | null;
 };
 
 // ---- util ----
@@ -469,11 +555,12 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     buas: 'Likuidasi yang ditelan cepat dan tanahnya bertahan bukan kekalahan posisi — itu eksekusi yang dijadwalkan.',
   };
 
-  // SPW — dompet serok, DUA TANGGA (masing-masing dilabeli jujur):
-  //   tangga 1 (BUKTI transfer): masuk > 0 & keluar = 0 dari penambang aliran
-  //   tangga 2 (CAMPURAN cost-basis): aliran belum tergalu, tapi cost basis
-  //     vs harga terukur — untung terongkok & TAK dilepas = tahan saat naik
-  const nonKontrak = m.dompet.filter((w) => w.jenis !== 'KONTRAK' && !/sablier|pool|safe|lock/i.test(w.label ?? ''));
+  // SPW — dompet serok, TIGA TANGGA (radar-roso-v5, hukum 43 — blind spot dibuka):
+  //   tangga 1 (BUKTI ledger arus): riwayat-saldo.jsonl hidup — siapa MENAMBAH,
+  //     siapa LEPAS, siapa benar-benar DIAM dijendela terpantau (60 dtk/anchor 24j)
+  //   tangga 2 (BUKTI transfer): masuk > 0 & keluar = 0 dari penambang aliran
+  //   tangga 3 (CAMPURAN cost-basis): untung terongkok & TAK dilepas = tahan saat naik
+  const nonKontrak = m.dompet.filter((w) => w.jenis !== 'KONTRAK' && w.jenis !== 'BAKAR' && !/sablier|pool|safe|lock/i.test(w.label ?? ''));
   const masukW = (w: DompetRoso) => w.netTransferTerlihat?.masuk ?? 0;
   const keluarW = (w: DompetRoso) => w.netTransferTerlihat?.keluar ?? 0;
   const aliranTergalu = nonKontrak.some((w) => masukW(w) > 0 || keluarW(w) > 0);
@@ -486,15 +573,120 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const belumDigali = m.dompet.filter((w) => masukW(w) === 0 && keluarW(w) === 0 && w.avgBuy == null).length;
   const supplyTahanPct = tahan.reduce((s, w) => s + (w.pctSupply ?? 0), 0);
   const supplyAkumPct = akum.reduce((s, w) => s + (w.pctSupply ?? 0), 0);
-  const spwNilai = Math.min(100, supplyTahanPct * 18 + supplyAkumPct * 7 + tahan.length * 2);
+
+  // ---- MESIN ARUS DOMPET (v5, hukum 43): ledger hidup → sikap per dompet ----
+  // klasifikasi: MENUNGGU (tahan untung & arus DIAM — menunggu waktu terbaik),
+  // MENYERAP_LEBIH_DAHULU (arus naik pelan — gudang yang baca lebih awal),
+  // MENAMBAH_AMUNISI (arus naik berat), MELEPAS_BERTAHAP (puntiran: turun
+  // berturut langkah kecil), MELEPAS_BERAT, MELIHAT (belum terpantau — jujur).
+  const arusRaw = m.arus ?? null;
+  const arusAda = !!(arusRaw && arusRaw.riwayatSampel >= 2);
+  const arusSikap = new Map<string, { tren: string; trenNama: string; deltaPct: number | null; jendela: string; nTurunBerturut: number; bleed: boolean; alasan: string }>();
+  if (arusAda && arusRaw) {
+    for (const [a, t] of Object.entries(arusRaw.perDompet)) {
+      arusSikap.set(a.toLowerCase(), { tren: t.tren, trenNama: t.trenNama, deltaPct: t.deltaPct, jendela: t.jendela, nTurunBerturut: t.nTurunBerturut, bleed: t.bleed, alasan: t.alasan });
+    }
+  }
+  const sejakHariOf = (w: DompetRoso): number | null => {
+    const p = w.pertamaElsaAt ?? w.pertamaElsaBawah ?? null;
+    return p ? (Date.now() - p) / 86400e3 : null;
+  };
+  const sikapArus: { daftar: DompetArusBacaan[]; supplyPct: number }[] = {
+    menunggu: { daftar: [], supplyPct: 0 },
+    menyerap: { daftar: [], supplyPct: 0 },
+    menambah: { daftar: [], supplyPct: 0 },
+    lepasBertahap: { daftar: [], supplyPct: 0 },
+    lepasBerat: { daftar: [], supplyPct: 0 },
+    melihat: { daftar: [], supplyPct: 0 },
+  };
+  for (const w of nonKontrak) {
+    const a = arusSikap.get(w.alamat.toLowerCase());
+    const sejak = sejakHariOf(w);
+    const dasar: DompetArusBacaan = {
+      alamatPendek: w.alamatPendek ?? `${w.alamat.slice(0, 8)}…${w.alamat.slice(-6)}`,
+      label: w.label, sikap: 'MELIHAT',
+      pctSupply: w.pctSupply, holding: w.holding,
+      deltaPct: a?.deltaPct ?? null, jendela: a?.jendela ?? '—',
+      sejakHari: sejak, nTurunBerturut: a?.nTurunBerturut ?? 0,
+      alasan: a?.alasan ?? 'saldo belum terlihat berubah — riwayat baru dibuka / dompet benar-benar diam (jujur, tak dikarang)',
+    };
+    let target = sikapArus.melihat; let sikap: SikapArus = 'MELIHAT';
+    if (a?.tren === 'MENAMBAH') { sikap = 'MENAMBAH_AMUNISI'; target = sikapArus.menambah; }
+    else if (a?.tren === 'NAIK_LEMBUT') { sikap = 'MENYERAP_LEBIH_DAHULU'; target = sikapArus.menyerap; }
+    else if (a && (a.tren === 'LEPAS_SEDIKIT') && a.nTurunBerturut >= 3) { sikap = 'MELEPAS_BERTAHAP'; target = sikapArus.lepasBertahap; }
+    else if (a?.tren === 'MELEPAS') { sikap = 'MELEPAS_BERAT'; target = sikapArus.lepasBerat; }
+    else if (a?.tren === 'DIAM' && w.avgBuy != null && h != null && h > w.avgBuy) { sikap = 'MENUNGGU'; target = sikapArus.menunggu; }
+    if (sikap === 'MENUNGGU') {
+      dasar.alasan = `untung ${(w.uPnlPct ?? 0).toFixed(1)}% terongkok, saldo diam dijendela ${a?.jendela ?? '—'} (${a?.deltaPct != null ? a.deltaPct.toFixed(2) + '%' : '±0'}) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik`;
+    } else if (sikap === 'MENYERAP_LEBIH_DAHULU') {
+      dasar.alasan = `saldo naik pelan ${a?.deltaPct != null ? '+' + a.deltaPct.toFixed(2) + '%' : '—'} dijendela ${a?.jendela ?? '—'} — gudang yang menyerap lebih dahulu: membaca situasi sebelum panggung bergerak`;
+    } else if (sikap === 'MELEPAS_BERTAHAP') {
+      dasar.alasan = `saldo turun berturut ${a?.nTurunBerturut ?? 0} sampel langkah kecil dijendela ${a?.jendela ?? '—'} — melepas sedikit demi sedikit: pemanen yang tak ingin ketahuan`;
+    }
+    dasar.sikap = sikap;
+    target.daftar.push(dasar);
+    target.supplyPct += w.pctSupply ?? 0;
+  }
+  const supplyMenungguPct = sikapArus.menunggu.supplyPct;
+  const supplyMenyerapPct = sikapArus.menyerap.supplyPct + sikapArus.menambah.supplyPct;
+  const supplyLepasPct = sikapArus.lepasBertahap.supplyPct + sikapArus.lepasBerat.supplyPct;
+  const puntiranArus = arusAda && arusRaw ? arusRaw.puntiran.map((p) => ({ alamatPendek: p.alamatPendek, streak: p.streak, totalLepas: p.totalLepas, totalLepasPct: p.totalLepasPct, sejakStreak: p.sejakStreak, tren: p.tren })) : [];
+  const garisArus = arusAda && arusRaw ? arusRaw.garisWaktu.slice(-60).map((g) => ({ t: g.t, net: g.net, total: g.total })) : [];
+
+  const bacaanArus: BacaanArus | null = arusAda && arusRaw ? {
+    ada: true,
+    dasar: arusRaw.garisWaktu.length >= 4 ? 'BUKTI' : 'CAMPURAN',
+    riwayatSejak: arusRaw.riwayatSejak,
+    riwayatSampel: arusRaw.riwayatSampel,
+    jendelaJam: arusRaw.riwayatSejak != null ? (Date.now() - arusRaw.riwayatSejak) / 36e5 : null,
+    rezim24jKunci: arusRaw.rezim24j.kunci,
+    rezim24jNama: arusRaw.rezim24j.nama,
+    rezim24jTeks: arusRaw.rezim24j.teks,
+    rezim24jPenuh: arusRaw.rezim24j.penuh,
+    rezim7hNama: arusRaw.rezim7h.nama,
+    rezim7hTeks: arusRaw.rezim7h.teks,
+    net24j: arusRaw.netDompet24j,
+    netPctSupply24j: arusRaw.rezim24j.netPctSupply,
+    shareVolume: arusRaw.rezim24j.shareVolume,
+    nNaik: arusRaw.nNaik, nTurun: arusRaw.nTurun, nDiam: arusRaw.nDiam, nBelum: arusRaw.nBelum,
+    akumulasi24j: arusRaw.akumulasi24j,
+    distribusi24j: arusRaw.distribusi24j,
+    supplyMenungguPct, supplyMenyerapPct, supplyLepasPct,
+    menunggu: [...sikapArus.menunggu.daftar].sort((x, y) => (y.pctSupply ?? 0) - (x.pctSupply ?? 0)).slice(0, 12),
+    menyerapDahulu: [...sikapArus.menyerap.daftar, ...sikapArus.menambah.daftar].sort((x, y) => (y.pctSupply ?? 0) - (x.pctSupply ?? 0)).slice(0, 12),
+    lepasBertahap: [...sikapArus.lepasBertahap.daftar, ...sikapArus.lepasBerat.daftar].sort((x, y) => (y.pctSupply ?? 0) - (x.pctSupply ?? 0)).slice(0, 12),
+    puntiran: puntiranArus,
+    garisWaktu: garisArus,
+    vonis: `ARUS DOMPET TERBACA (${arusRaw.garisWaktu.length >= 4 ? 'BUKTI ledger hidup' : 'ledger muda — jendela parsial, dilabel jujur'}): rezim 24 jam ${arusRaw.rezim24j.nama} — ${arusRaw.rezim24j.teks} · ${arusRaw.nNaik} dompet MENAMBAH, ${arusRaw.nTurun} MELEPAS, ${arusRaw.nDiam} DIAM, ${arusRaw.nBelum} belum terpantau. ${sikapArus.menunggu.daftar.length} dompet MENAHAN (${supplyMenungguPct.toFixed(2)}% supply, untung terongkok tidak dilepas) = pihak yang menunggu waktu terbaik; ${sikapArus.menyerap.daftar.length + sikapArus.menambah.daftar.length} dompet MENYERAP/MENAMBAH (${supplyMenyerapPct.toFixed(2)}%) = gudang yang membaca lebih awal; ${sikapArus.lepasBertahap.daftar.length + sikapArus.lepasBerat.daftar.length} dompet MELEPAS (${supplyLepasPct.toFixed(2)}%)${puntiranArus.length ? `, ${puntiranArus.length} di antaranya bertahap (puntiran) — pemanen yang tak ingin ketahuan` : ''}. Kebalikan dari kabur: arah aliran per dompet kini terbaca dari jejak waktunya.`,
+    formula: arusRaw.formula,
+    kejujuran: arusRaw.kejujuran,
+  } : {
+    ada: false, dasar: 'ASUMSI',
+    riwayatSejak: null, riwayatSampel: arusRaw?.riwayatSampel ?? 0, jendelaJam: null,
+    rezim24jKunci: 'BELUM_TERUKUR', rezim24jNama: 'BELUM TERUKUR',
+    rezim24jTeks: 'ledger riwayat-saldo belum menyimpan cukup sampel — arah aliran per dompet dinyatakan BUTA, tidak dikarang',
+    rezim24jPenuh: false, rezim7hNama: 'BELUM TERUKUR', rezim7hTeks: '—',
+    net24j: null, netPctSupply24j: null, shareVolume: null,
+    nNaik: 0, nTurun: 0, nDiam: 0, nBelum: m.dompet.length,
+    akumulasi24j: null, distribusi24j: null,
+    supplyMenungguPct: 0, supplyMenyerapPct: 0, supplyLepasPct: 0,
+    menunggu: [], menyerapDahulu: [], lepasBertahap: [], puntiran: [], garisWaktu: [],
+    vonis: 'ledger arus belum hidup cukup lama — siapa menambah siapa melepas masih BUTA; radar menolak mengarang (hukum 28) dan penambang terus merekam tiap perubahan saldo.',
+    formula: [], kejujuran: [],
+  };
+  const spwNilai = Math.min(100, supplyTahanPct * 18 + supplyAkumPct * 7 + tahan.length * 2 + supplyMenyerapPct * 5 + (bacaanArus.ada ? 4 : 0));
   const tanggaTeks = aliranTergalu
     ? 'klasifikasi dari BUKTI transfer on-chain (masuk/keluar penambang)'
     : 'aliran transfer belum tergalu — klasifikasi dari cost basis vs harga (BUKTI beli rata on-chain); aliran menyusul saat penambang kembali';
+  const arusBuktiLine = bacaanArus.ada
+    ? `ledger arus (${bacaanArus.riwayatSampel} sampel, jendela ${bacaanArus.jendelaJam != null ? bacaanArus.jendelaJam.toFixed(1) + ' jam' : '—'}): ${bacaanArus.nNaik} dompet MENAMBAH + ${sikapArus.menunggu.daftar.length} MENAHAN untung (${supplyMenungguPct.toFixed(2)}%) vs ${bacaanArus.nTurun} MELEPAS (${supplyLepasPct.toFixed(2)}%) — jejak waktu saldo, bukan tebakan`
+    : 'ledger arus belum cukup sampel — sikap waktu dompet dinyatakan BUTA, penambang terus merekam';
   komponen[2] = {
     kunci: 'SPW', nama: 'Dompet Serok (untung terongkok, tak jual)', nilai: spwNilai, bobot: 0.20,
-    dasar: aliranTergalu ? (belumDigali > nonKontrak.length ? 'CAMPURAN' : 'BUKTI') : 'CAMPURAN',
+    dasar: (aliranTergalu || bacaanArus.ada) ? (belumDigali > nonKontrak.length && !bacaanArus.ada ? 'CAMPURAN' : 'BUKTI') : 'CAMPURAN',
     bukti: [
       `${tahan.length} dompet TAHAN-SAAT-NAIK menguasai ${supplyTahanPct.toFixed(2)}% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik "redah koin, harga naik tetep hold"`,
+      arusBuktiLine,
       aliranTergalu
         ? `${akum.length} dompet AKUMULASI-DIAM menguasai ${supplyAkumPct.toFixed(2)}% supply — pengisian senyap sebelum hari serok`
         : `AKUMULASI-DIAM belum terukur (aliran transfer belum tergalu); ${belumDigali} dompet BELUM_DIGALI — sikapnya tidak dikarang (hukum 28)`,
@@ -552,7 +744,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     buas: 'Bait paling murah adalah opini orang lain — funding negatif berarti pasukan korban sudah naik ke atas panggung.',
   };
 
-  // SRC — sumber langka
+  // SRC — sumber langka (v5: panggung multi-exchange masuk bukti — tidak tunduk satu sumber)
   const srcBukti: string[] = [];
   let srcNilai = 0;
   for (const s of m.sumberLangka) {
@@ -562,6 +754,11 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     } else {
       srcBukti.push(`${s.jenis === 'GELAP' ? '[GELAP]' : '[TERANG]'} ${s.nama}: ${s.status} — dicatat, bukan disembunyikan`);
     }
+  }
+  const pg = m.panggung ?? null;
+  if (pg) {
+    srcNilai += pg.hidup * 2; // tiap venue hidup = mata tambahan
+    srcBukti.push(`[TERANG] panggung multi-exchange: ${pg.hidup} venue HIDUP / ${pg.mati} MATI — median $${pg.median != null ? hargaF(pg.median) : '—'}, divergensi antar-panggung ${pg.divergensiPct != null ? pg.divergensiPct.toFixed(2) + '%' : '—'} — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain: keduanya dilaporkan, bukan disembunyikan`);
   }
   srcNilai = Math.min(100, srcNilai * 6);
   komponen[5] = {
@@ -631,8 +828,26 @@ export function hitungRoso(m: MasukanRoso): RosoData {
         : (tekananBukti = `volume 24j seimbang ${(tekananJual * 100).toFixed(0)}/100 jual — arus tenang (BUKTI candle)`);
   }
 
-  const DORONG = 100 * (0.30 * fuelAhead + 0.25 * holdWall + 0.20 * absorpsiSinyal + 0.25 * bait);
-  const SERET = 100 * (0.35 * fuelBelow + 0.25 * panenAktif + 0.25 * trappedLong + 0.15 * tekananJual);
+  // ARUS_AKUM / ARUS_DISTRIB (v5, hukum 43) — ledger hidup masuk timbangan:
+  //   laju net % supply PER HARI dari riwayat-saldo.jsonl; ±0.5%/hari = ambang
+  //   rezim MASSAL (sama dgn otak dompet-arus); puntiran (melepas bertahap)
+  //   menambah 0.2 ke sisi SERET. Belum terpantau → netral 0.5 dilabel ASUMSI.
+  const rezimPerHari = arusAda && arusRaw?.rezim24j ? arusRaw.rezim24j.perHari : null;
+  const arusAkum = rezimPerHari != null ? clamp01(Math.max(0, rezimPerHari) / 0.5) : null;
+  const arusAkumDasar: DasarRoso = arusAkum != null && arusRaw?.garisWaktu.length ? (arusRaw!.garisWaktu.length >= 4 ? 'BUKTI' : 'CAMPURAN') : 'ASUMSI';
+  const arusDistrib = rezimPerHari != null
+    ? clamp01(Math.max(0, -rezimPerHari) / 0.5) * 0.8 + (puntiranArus.length > 0 ? 0.2 : 0)
+    : null;
+  const arusDistribDasar: DasarRoso = arusDistrib != null && arusRaw?.garisWaktu.length ? (arusRaw!.garisWaktu.length >= 4 ? 'BUKTI' : 'CAMPURAN') : 'ASUMSI';
+  const arusAkumBukti = rezimPerHari != null && arusRaw
+    ? `ledger arus: net ${arusRaw.rezim24j.netPctSupply != null ? arusRaw.rezim24j.netPctSupply.toFixed(3) + '% supply' : '—'} dijendela ${arusRaw.rezim24j.jendela} = ${rezimPerHari >= 0 ? '+' : ''}${rezimPerHari.toFixed(3)}%/hari → ${rezimPerHari >= 0.5 ? 'AKUMULASI MASSAL terbaca — kekuatan sejati mengumpulkan' : rezimPerHari >= 0.05 ? 'akumulasi lembut terbaca' : 'net tenang di bawah ambang'} (${arusRaw.rezim24j.penuh ? 'jendela penuh' : 'jendela parsial, dilabel'}) · ${bacaanArus.ada ? `${bacaanArus.nNaik} dompet menambah` : '—'}`
+    : 'ledger arus belum cukup sampel — netral dilabel ASUMSI, penambang terus merekam';
+  const arusDistribBukti = rezimPerHari != null && arusRaw
+    ? `ledger arus: laju ${rezimPerHari <= -0.5 ? 'DISTRIBUSI MASSAL' : rezimPerHari <= -0.05 ? 'lepas lembut' : 'net tenang'} (${rezimPerHari.toFixed(3)}%/hari)${puntiranArus.length ? ` · ${puntiranArus.length} dompet puntiran (melepas sedikit demi sedikit, streak ≥3)` : ''} · ${bacaanArus.ada ? `${bacaanArus.nTurun} dompet melepas` : '—'} — ${bacaanArus.ada ? 'pelepasan bertahap kini TERBACA, bukan lagi kabur' : ''}`
+    : 'ledger arus belum cukup sampel — netral dilabel ASUMSI';
+
+  const DORONG = 100 * (0.28 * fuelAhead + 0.22 * holdWall + 0.15 * absorpsiSinyal + 0.20 * bait + 0.15 * (arusAkum ?? 0.5));
+  const SERET = 100 * (0.30 * fuelBelow + 0.20 * panenAktif + 0.22 * trappedLong + 0.13 * tekananJual + 0.15 * (arusDistrib ?? 0.5));
   const skorArah = DORONG - SERET;
 
   // keputusan arah — TIDAK PERNAH MENOLAK MENJAWAB
@@ -641,8 +856,8 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     : arahKode === 'SERET_KE_BAWAH' ? 'arus DISERET KE BAWAH'
       : skorArah >= 0 ? 'seimbang, condong naik tipis' : 'seimbang, condong turun tipis';
 
-  const nBu = [fuelAheadDasar, fuelBelowDasar, holdWallDasar, absorpsiSinyal >= 0.05 ? 'BUKTI' : 'ASUMSI', bait >= 0 && frvDasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI', panenDasar, trappedDasar, tekananDasar].filter((x) => x === 'BUKTI').length;
-  const aktif = nBu / 8;
+  const nBu = [fuelAheadDasar, fuelBelowDasar, holdWallDasar, absorpsiSinyal >= 0.05 ? 'BUKTI' : 'ASUMSI', bait >= 0 && frvDasar === 'BUKTI' ? 'BUKTI' : 'ASUMSI', panenDasar, trappedDasar, tekananDasar, arusAkumDasar, arusDistribDasar].filter((x) => x === 'BUKTI').length;
+  const aktif = nBu / 10;
   const keyakinan = clamp(Math.round(45 * (Math.abs(skorArah) / 100) + 55 * aktif), 5, 95);
   const keyakinanLevel: ArahRoso['keyakinanLevel'] = keyakinan >= 70 ? 'PASTI_TERUKUR' : keyakinan >= 40 ? 'TERUKUR' : 'LEMAH_TETAP_DIJAWAB';
 
@@ -713,10 +928,12 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     { kunci: 'FUEL_BELOW', nama: 'Bahan bakar di bawah (klaster panen long ≤6%)', sisi: 'SERET', bobot: 0.35, nilai: fuelBelow * 100, dasar: fuelBelowDasar, bukti: lapisBawah.length > 0 ? `${lapisBawah.length} klaster panen terukur di bawah harga — darah panik ditarik ke sana (BUKTI candle)` : 'tidak ada klaster panen ≤6% — netral dilabel ASUMSI' },
     { kunci: 'PANEN', nama: 'Kerancakan panen (14 hari long dipanen)', sisi: 'SERET', bobot: 0.25, nilai: panenAktif * 100, dasar: panenDasar, bukti: total14r > 0 ? `${nBawah14}/${total14r} kejadian 14 hari adalah panen bawah (${Math.round(panenAktif * 100)}%) — ${panenAktif > 0.5 ? 'panen lebih sering dari ignisi atas' : 'ignisi atas lebih sering'}` : 'belum ada kejadian 14 hari — netral ASUMSI' },
     { kunci: 'TRAPPED_LONG', nama: 'Kerumunan long terjebak (korban siap panen)', sisi: 'SERET', bobot: 0.25, nilai: trappedLong * 100, dasar: trappedDasar, bukti: trappedBukti.join(' · ') || 'LSR tak terbaca — netral dilabel ASUMSI' },
-    { kunci: 'TEKANAN_JUAL', nama: 'Tekanan jual 24 jam (arah volume candle)', sisi: 'SERET', bobot: 0.15, nilai: tekananJual * 100, dasar: tekananDasar, bukti: tekananBukti },
+    { kunci: 'TEKANAN_JUAL', nama: 'Tekanan jual 24 jam (arah volume candle)', sisi: 'SERET', bobot: 0.13, nilai: tekananJual * 100, dasar: tekananDasar, bukti: tekananBukti },
+    { kunci: 'ARUS_AKUM', nama: 'Ledger arus: dompet besar MENAMBAH (net akumulasi/hari)', sisi: 'DORONG', bobot: 0.15, nilai: (arusAkum ?? 0.5) * 100, dasar: arusAkumDasar, bukti: arusAkumBukti },
+    { kunci: 'ARUS_DISTRIB', nama: 'Ledger arus: dompet besar MELEPAS (net distribusi + puntiran)', sisi: 'SERET', bobot: 0.15, nilai: (arusDistrib ?? 0.5) * 100, dasar: arusDistribDasar, bukti: arusDistribBukti },
   ];
 
-  const formulaTeksArah = 'DORONG = 0.30·fuelAhead + 0.25·holdWall + 0.20·absorpsi + 0.25·bait; SERET = 0.35·fuelBelow + 0.25·panenAktif + 0.25·trappedLong + 0.15·tekananJual; SKOR = DORONG − SERET (−100..+100); arah diputus dari SKOR (≥+10 naik, ≤−10 turun); keyakinan = 45×|SKOR|/100 + 55×(sinyal BUKTI/8) — delapan sub-sinyal semuanya bisa dihitung ulang dari candle venue + funding/OI/LSR Bybit + dompet-hold on-chain. NOL indikator TA harga: teknik ini berbeda karena membaca BAHAN BAKAR LIKUIDASI, bukan bentuk harga.';
+  const formulaTeksArah = 'DORONG = 0.28·fuelAhead + 0.22·holdWall + 0.15·absorpsi + 0.20·bait + 0.15·arusAkum; SERET = 0.30·fuelBelow + 0.20·panenAktif + 0.22·trappedLong + 0.13·tekananJual + 0.15·arusDistrib; SKOR = DORONG − SERET (−100..+100); arah diputus dari SKOR (≥+10 naik, ≤−10 turun); keyakinan = 45×|SKOR|/100 + 55×(sinyal BUKTI/10) — sepuluh sub-sinyal semuanya bisa dihitung ulang dari candle venue + funding/OI/LSR Bybit + dompet-hold on-chain + ledger riwayat-saldo.jsonl (v5: dua sinyal arus — siapa menambah, siapa melepas bertahap — kini MASUK timbangan, bukan lagi kabur). NOL indikator TA harga: teknik ini berbeda karena membaca BAHAN BAKAR LIKUIDASI, bukan bentuk harga.';
 
   const vonisArah = arahKode === 'DORONG_KE_ATAS'
     ? `JAWABAN HARI INI: arus DIBAWA KE ATAS (SKOR ${skorArah >= 0 ? '+' : ''}${skorArah.toFixed(0)} = DORONG ${DORONG.toFixed(0)} vs SERET ${SERET.toFixed(0)}) · keyakinan ${keyakinan}% ${keyakinanLevel === 'PASTI_TERUKUR' ? '(PASTI TERUKUR)' : keyakinanLevel === 'TERUKUR' ? '(TERUKUR)' : '(LEMAH — tetap dijawab)'}. Tujuan: $${hargaF(zonaBawah)}–$${hargaF(zonaAtas)}. ${zonaMagnet}. ${etaTeks}. Ini bukan dugaan: ${lapisAtas.length} klaster likuidasi short + ${tahan.length} dompet tahan ${supplyTahanPct.toFixed(1)}% supply + absorpsi ${nAbsorb} kandel — arus dinaikkan MENUJU bahan bakarnya, sesuai tesis likuidasi terencana.`
@@ -943,9 +1160,11 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const oiPanen = panen72.map((e) => e.oiDeltaPct).filter((x): x is number => x != null);
   const oiGugurNilai = oiPanen.length ? clamp01(-med(oiPanen) / 8) : oiD != null && hargaDelta7d != null && oiD < 0 && hargaDelta7d < 0 ? 0.7 : 0.35;
   const oiGugurDasar: DasarRoso = oiPanen.length ? 'BUKTI' : oiD != null && hargaDelta7d != null ? 'CAMPURAN' : 'ASUMSI';
-  // S6 SEROK_MENGINTAI (tahap SEROK, w 0.08) — absorpsi + dinding tahan bertahan setelah turun
-  const serokNilai = 0.5 * absorpsiSinyal + 0.5 * clamp01(supplyTahanPct / 25);
-  const serokDasar: DasarRoso = dasarDari([butaCandle ? null : 'BUKTI', tahan.length > 0 ? 'BUKTI' : null]);
+  // S6 SEROK_MENGINTAI (tahap SEROK, w 0.08) — absorpsi + dinding tahan + LEDGER ARUS
+  const serokNilai = arusAkum != null
+    ? 0.35 * absorpsiSinyal + 0.35 * clamp01(supplyTahanPct / 25) + 0.30 * arusAkum
+    : 0.5 * absorpsiSinyal + 0.5 * clamp01(supplyTahanPct / 25);
+  const serokDasar: DasarRoso = dasarDari([butaCandle ? null : 'BUKTI', tahan.length > 0 ? 'BUKTI' : null, arusAkum != null ? 'BUKTI' : null]);
 
   const sikSub: SiklusSub[] = [
     { kunci: 'POMPA_TERUKUR', nama: 'pompa terukur — harga direedah dari dasar', tahap: 'POMPA', bobot: 0.20, nilai: pompaNilai * 100, dasar: pompaDasar,
@@ -958,8 +1177,8 @@ export function hitungRoso(m: MasukanRoso): RosoData {
       bukti: `${panen72.length} panen bawah 72 jam terakhir${medPulih72 != null ? ` · median pemulihan ${medPulih72.toFixed(1)} jam (${medPulih72 <= 3 ? 'KILAT — tanah dijaga tangan besar' : 'lambat — belum dijadwalkan'})` : ''} · ${lapisBawah.length} klaster panen ≤6% di bawah harga (BUKTI candle) — likuidasi long yang muncul SEKARANG bukan kecelakaan: ia dijadwalkan` },
     { kunci: 'OI_GUGUR', nama: 'OI gugur saat harga jatuh — tutup paksa (bukan jual organik)', tahap: 'TURUNKAN', bobot: 0.10, nilai: oiGugurNilai * 100, dasar: oiGugurDasar,
       bukti: oiPanen.length ? `median OI di sekitar ${oiPanen.length} panen bawah = ${med(oiPanen) >= 0 ? '+' : ''}${med(oiPanen).toFixed(1)}% (BUKTI venue) — ${med(oiPanen) < -3 ? 'posisi DITUTUP PAKSA saat jatuh: likuidasi, bukan keputusan' : 'OI belum gugur berarti'}` : oiD != null && hargaDelta7d != null ? `OI 7d ${oiD >= 0 ? '+' : ''}${oiD.toFixed(1)}% vs harga ${hargaDelta7d >= 0 ? '+' : ''}${hargaDelta7d.toFixed(1)}% — bacaan campuran venue` : 'OI tak terbaca — ASUMSI netral' },
-    { kunci: 'SEROK_INTAI', nama: 'serok mengintai — absorpsi + dinding tahan tak goyah', tahap: 'SEROK', bobot: 0.08, nilai: serokNilai * 100, dasar: serokDasar,
-      bukti: `${nAbsorb} kandel absorpsi 14 hari + ${tahan.length} dompet tahan (${supplyTahanPct.toFixed(1)}% supply) tidak goyah — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain)` },
+    { kunci: 'SEROK_INTAI', nama: 'serok mengintai — absorpsi + dinding tahan + ledger arus tak goyah', tahap: 'SEROK', bobot: 0.08, nilai: serokNilai * 100, dasar: serokDasar,
+      bukti: `${nAbsorb} kandel absorpsi 14 hari + ${tahan.length} dompet tahan (${supplyTahanPct.toFixed(1)}% supply) tidak goyah${rezimPerHari != null ? ` + ledger arus ${rezimPerHari >= 0 ? '+' : ''}${rezimPerHari.toFixed(3)}%/hari — dompet tua terbaca MENAMBAH kembali di dasar` : ''} — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain/ledger)` },
   ];
   // nilai sub sudah skala 0..100 → Σ(bobot·nilai)/Σbobot langsung 0..100 (tanpa ×100 lagi)
   const wTot = sikSub.reduce((s, x) => s + x.bobot, 0);
@@ -1065,7 +1284,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
   const nadi = {
     candles: butaCandle ? 'candle venue/cache menolak — buta diakui' : `${candles.length} candle 1j (±${hariDiukur} hari)`,
     derivatif: deriv?.sumber ?? 'venue derivatif menolak — buta diakui, nilai ditandai ASUMSI',
-    dompet: m.dompet.length ? `db/elsa/dompet-hold.json · ${m.dompet.length} dompet tergalu on-chain (supply ${(m.supplyToken / 1e6).toFixed(0)}jt)` : 'dompet-hold belum tergalu',
+    dompet: m.dompet.length ? `db/elsa/dompet-hold.json · ${m.dompet.length} dompet tergalu on-chain (supply ${(m.supplyToken / 1e6).toFixed(0)}jt)${bacaanArus.ada ? ` · ledger arus ${bacaanArus.riwayatSampel} sampel hidup` : ''}` : 'dompet-hold belum tergalu',
   };
 
   const buktiAgenda = [
@@ -1077,7 +1296,7 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     `sumber langka ${komponen[5].nilai.toFixed(0)}`,
   ].join(' · ');
 
-  const vonis = `RADAR ROSO — AGENDA ${agenda.toFixed(0)}/100 · ${v.nama}. ${pemicuHidup ? `${pemicuTeks}. ` : ''}Komponen: ${buktiAgenda}. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. PASCA NAIK-PUN TEKNIKNYA SAMA: turun yang menghapus long juga direncanakan — FAKE LONG LIQUIDATION ${skorFakeLong.toFixed(0)}/100, fase kini ${faseMeta[fase].nama}. ${v.buas}`;
+  const vonis = `RADAR ROSO — AGENDA ${agenda.toFixed(0)}/100 · ${v.nama}. ${pemicuHidup ? `${pemicuTeks}. ` : ''}Komponen: ${buktiAgenda}. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. ARUS DOMPET kini TERBACA dari jejak waktunya: ${bacaanArus.ada ? `${bacaanArus.nNaik} menambah / ${bacaanArus.nTurun} melepas / ${bacaanArus.nDiam} diam (${puntiranArus.length} bertahap), rezim ${bacaanArus.rezim24jNama} — siapa menyerap lebih dahulu dan siapa melepas sedikit demi sedikit tidak lagi kabur.` : 'ledger masih muda — dibaca hidup tiap menit sampai buta itu hilang.'} PANGGUNG: ${pg ? `${pg.hidup} venue hidup, divergensi ${pg.divergensiPct != null ? pg.divergensiPct.toFixed(2) + '%' : '—'} — tidak tunduk pada satu exchange.` : 'panggung multi-exchange belum terbaca.'} PASCA NAIK-PUN TEKNIKNYA SAMA: turun yang menghapus long juga direncanakan — FAKE LONG LIQUIDATION ${skorFakeLong.toFixed(0)}/100, fase kini ${faseMeta[fase].nama}. ${v.buas}`;
 
   return {
     at,
@@ -1132,6 +1351,8 @@ export function hitungRoso(m: MasukanRoso): RosoData {
     absorpsi,
     sumberLangka: m.sumberLangka,
     sumberSkor,
+    arus: bacaanArus,
+    panggung: m.panggung ?? null,
     nadi,
     vonis,
   };
