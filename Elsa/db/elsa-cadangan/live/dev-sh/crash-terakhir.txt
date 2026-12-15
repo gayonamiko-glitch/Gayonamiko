@@ -1,40 +1,40 @@
-  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  407 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/eul 404 in 36ms (compile: 7ms, render: 29ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:404:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:469:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  402 |     try {
-  403 |       const zai = await ZAI.create();
-> 404 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  405 |       const pilihan = arr(c?.choices);
-  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  407 |       const teks = pesan ? str(pesan.content) : null;
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:404:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:469:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  402 |     try {
-  403 |       const zai = await ZAI.create();
-> 404 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  405 |       const pilihan = arr(c?.choices);
-  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  407 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 13.1s (compile: 29ms, render: 13.0s)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:404:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:469:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  402 |     try {
-  403 |       const zai = await ZAI.create();
-> 404 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  405 |       const pilihan = arr(c?.choices);
-  406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  407 |       const teks = pesan ? str(pesan.content) : null;
- POST /api/elsa/guru 500 in 4.0s (compile: 11ms, render: 4.0s)
- GET /api/elsa 200 in 84ms (compile: 7ms, render: 77ms)
- GET /api/elsa 200 in 43ms (compile: 1880µs, render: 41ms)
+○ Compiling /_error ...
+⨯ ./src/lib/elsa/peta-waktu.ts:647:7
+Ecmascript file had an error
+[0m [90m 645 |[39m   [90m// dihitung dari magnet, bensin, kecepatan, modal — sumber yang SAMA dengan[39m
+ [90m 646 |[39m   [90m// kaki di atas (satu kebenaran, bukan opini terpisah).[39m
+[31m[1m>[22m[39m[90m 647 |[39m   [36mlet[39m arus[33m:[39m [33mArusAntarLevel[39m[] [33m=[39m [][33m;[39m
+ [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 648 |[39m   [36mlet[39m fatamorgana[33m:[39m [33mFatamorgana[39m [33m=[39m {
+ [90m 649 |[39m     verdict[33m:[39m [32m'MENUNGGU_BUKTI'[39m[33m,[39m indeks[33m:[39m [35m0[39m[33m,[39m komponen[33m:[39m [][33m,[39m
+ [90m 650 |[39m     rumus[33m:[39m [32m'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA'[39m[33m,[39m[0m
+
+the name `arus` is defined multiple times
+
+Import trace:
+  App Route:
+    ./src/lib/elsa/peta-waktu.ts
+    ./src/lib/elsa/arena.ts
+    ./src/app/api/elsa/route.ts
+
+
+
+./src/lib/elsa/peta-waktu.ts:648:7
+Ecmascript file had an error
+[0m [90m 646 |[39m   [90m// kaki di atas (satu kebenaran, bukan opini terpisah).[39m
+ [90m 647 |[39m   [36mlet[39m arus[33m:[39m [33mArusAntarLevel[39m[] [33m=[39m [][33m;[39m
+[31m[1m>[22m[39m[90m 648 |[39m   [36mlet[39m fatamorgana[33m:[39m [33mFatamorgana[39m [33m=[39m {
+ [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
+ [90m 649 |[39m     verdict[33m:[39m [32m'MENUNGGU_BUKTI'[39m[33m,[39m indeks[33m:[39m [35m0[39m[33m,[39m komponen[33m:[39m [][33m,[39m
+ [90m 650 |[39m     rumus[33m:[39m [32m'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA'[39m[33m,[39m
+ [90m 651 |[39m     narasi[33m:[39m [32m'MENUNGGU BUKTI (FM 0): data belum cukup untuk mengadili arus'[39m[33m,[39m[0m
+
+the name `fatamorgana` is defined multiple times
+
+Import trace:
+  App Route:
+    ./src/lib/elsa/peta-waktu.ts
+    ./src/lib/elsa/arena.ts
+    ./src/app/api/elsa/route.ts
+
+

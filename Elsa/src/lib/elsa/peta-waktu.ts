@@ -322,6 +322,166 @@ export function dedupMagnets(list: Magnet[], harga: number, jarakMinPct = 1.8): 
   return out;
 }
 
+// ---------------- ROOT-FIX PILAR 1 — arus antar-level M1/M2/M3 ----------------
+// Menjawab keluhan akar pemilik: "Tampaknya akan tembak ke M1, namun yang
+// terjadi malah turun dulu ke M3, baru kemudian loncat ke M1." Peta kini
+// menghitung DISTRIBUSI RUTE per level — dari bukti bensin, bukan perasaan.
+function hitungArusAntarLevel(
+  jalurNaik: boolean,
+  magnetsAtas: Magnet[],
+  magnetsBawah: Magnet[],
+  harga: number,
+  bensinNaik: number,
+  bensinTurun: number,
+  kecepatan: { pctPerHariNaik: number; pctPerHariTurun: number },
+  modal: ModalData | null,
+  unlockGate: { hariDariSekarang: number; pctVsBeredar: number } | null,
+  cs: Candle[],
+): ArusAntarLevel[] {
+  const e21 = e21Now(cs);
+  const atr = atrPct(cs);
+  const distEma = (harga / Math.max(e21, 1e-12) - 1) * 100;
+  const tujuan = (jalurNaik ? magnetsAtas : magnetsBawah).slice(0, 2); // M1, M2
+  const lawan = jalurNaik ? magnetsBawah : magnetsAtas;                // M3 — lawan-arus terdalam
+  const vel = jalurNaik ? kecepatan.pctPerHariNaik : kecepatan.pctPerHariTurun;
+  const velLawan = jalurNaik ? kecepatan.pctPerHariTurun : kecepatan.pctPerHariNaik;
+  const bensinArah = jalurNaik ? bensinNaik : bensinTurun;
+  const bensinLawan = jalurNaik ? bensinTurun : bensinNaik;
+  const kataArah = jalurNaik ? 'naik' : 'turun';
+  const kataLawan = jalurNaik ? 'turun' : 'naik';
+  if (!tujuan.length && !lawan.length) return [];
+
+  // ---- gravitasi lawan-arus (peluang DETOUR_DULU) — tiap bukti punya angka ----
+  const buktiLawan: string[] = [];
+  let pLawan = 0.12; // dasar: pasar tak pernah garis lurus
+  if (bensinLawan >= 45) { pLawan += 0.14; buktiLawan.push(`bensin lawan-arus ${Math.round(bensinLawan)} (≥45) — gravitasi ${kataLawan} nyata`); }
+  if (modal && modal.funding.sekarang >= 0.0006) { pLawan += 0.10; buktiLawan.push(`funding overheat ${(modal.funding.sekarang * 100).toFixed(4)}% — arah ${kataArah} menua, rawan tarik-balik`); }
+  if (jalurNaik ? distEma > atr * 2.2 : distEma < -atr * 2.2) { pLawan += 0.12; buktiLawan.push(`harga ${distEma.toFixed(1)}% dari EMA21 (ATR ${atr.toFixed(1)}%) — terentang, mean-reversion menunggu`); }
+  if (modal?.whaleTop.klasifikasi === 'JEBAKAN' || modal?.whaleTop.klasifikasi === 'WAR_POSISI') { pLawan += 0.10; buktiLawan.push(`whale top-20: ${modal?.whaleTop.klasifikasi} — posisi besar melawan kelanjutan`); }
+  if (unlockGate && unlockGate.hariDariSekarang <= 14 && unlockGate.pctVsBeredar >= 3) { pLawan += 0.08; buktiLawan.push(`tembok unlock ${unlockGate.hariDariSekarang} hari lagi (${unlockGate.pctVsBeredar.toFixed(1)}% beredar) — tekanan jual/jual punya tanggal`); }
+  const detourM = lawan[0] ?? null;
+  if (detourM) { pLawan += 0.08; buktiLawan.push(`magnet lawan-arus ${detourM.jenis} di $${detourM.harga.toPrecision(5)} (${fmtUsd(detourM.usd)}) menarik arus dulu ke sana`); }
+  pLawan = clamp(pLawan, 0.08, 0.72);
+
+  // ---- ISTIRAHAT_DULU: bensin arah tengah-tengah → konsolidasi sebelum jalan ----
+  const pIstirahat = clamp((bensinArah >= 30 && bensinArah <= 55 ? 0.22 : 0.08) + (bensinArah < 45 ? 0.06 : 0), 0.05, 0.30);
+  // ---- TEMBAK_LONCAT: dorongan paksa (squeeze / funding negatif) ----
+  let pTembak = 0.15;
+  const buktiTembak: string[] = [];
+  if (modal?.squeeze.aktif) { pTembak += 0.15; buktiTembak.push(`short squeeze AKTIF (skor ${modal.squeeze.skor}) — penutupan paksa melompati level sampingan`); }
+  if (modal && modal.funding.sekarang <= -0.0002) { pTembak += 0.08; buktiTembak.push(`funding ${(modal.funding.sekarang * 100).toFixed(4)}% negatif — short dipaksa bayar, bahan bakar tembak`); }
+  pTembak = clamp(pTembak, 0.05, 0.45);
+  const pLangsung = clamp(1 - pLawan - pIstirahat - pTembak, 0.05, 0.80);
+
+  const distRute = (level: 'M1' | 'M2' | 'M3', hariLangsung: number, tanggalLangsung: string, detour: ArusAntarLevel['detourSasaran'], detourPct: number | null, detourHari: number | null, pLawanLv: number, pIstirahatLv: number, pTembakLv: number, pLangsungLv: number, tanggalLoncat: string | null): ArusAntarLevel => {
+    const dist: ArusRute[] = [
+      { rute: 'LANGSUNG', p: Math.round(pLangsungLv * 100) / 100, bukti: `langsung ${kataArah} ke ${level} ≈ ${hariLangsung} hari (kecepatan ${vel.toFixed(2)}%/hari)` },
+      { rute: 'DETOUR_DULU', p: Math.round(pLawanLv * 100) / 100, bukti: detour ? `${kataLawan} dulu ke M3 $${detour.toPrecision(5)} (${(detourPct ?? 0).toFixed(1)}%, ≈${detourHari ?? '?'} hari) — baru loncat ${kataArah} ke ${level} (tanggal loncat ≈ ${tanggalLoncat ?? '?'})` : 'tidak ada magnet lawan-arus terukur — detour tanpa sasaran', },
+      { rute: 'ISTIRAHAT_DULU', p: Math.round(pIstirahatLv * 100) / 100, bukti: `konsolidasi dulu (bensin arah ${Math.round(bensinArah)}) — ETA ${level} mundur 1–3 hari` },
+      { rute: 'TEMBAK_LONCAT', p: Math.round(pTembakLv * 100) / 100, bukti: buktiTembak.length ? buktiTembak.join(' · ') : 'tak ada dorongan paksa terukur (squeeze/funding negatif)' },
+    ].sort((a, b) => b.p - a.p);
+    const utama = dist[0];
+    const narasiLv =
+      utama.rute === 'DETOUR_DULU' && detour
+        ? `tampaknya akan tembak ${kataArah} ke ${level}, namun rute arus terkuat (${Math.round(utama.p * 100)}%): ${kataLawan} dulu ke M3 $${detour.toPrecision(5)}, baru kemudian loncat ${kataArah} ke ${level} — tiba ≈ ${tanggalLoncat ?? '?'}`
+        : utama.rute === 'LANGSUNG'
+          ? `arus utama (${Math.round(utama.p * 100)}%): langsung ${kataArah} ke ${level} — tiba ≈ ${tanggalLangsung}`
+          : utama.rute === 'ISTIRAHAT_DULU'
+            ? `arus utama (${Math.round(utama.p * 100)}%): konsolidasi dulu, ${level} menyusul belakangan`
+            : `arus utama (${Math.round(utama.p * 100)}%): tembak-loncat ${kataArah} ke ${level} via dorongan paksa`;
+    return {
+      level, harga: Math.round((level === 'M3' ? detour ?? 0 : tujuan[level === 'M1' ? 0 : 1]?.harga ?? 0) * 1e7) / 1e7,
+      narasi: narasiLv, ruteUtama: utama.rute, pRuteUtama: utama.p,
+      distribusi: dist, detourSasaran: detour, detourPct, detourHari, tanggalLoncat,
+      rumus: `p(DETOUR) = 0.12 + 0.14·(bensin lawan ≥45) + 0.10·(funding ≥0.06%) + 0.12·(|ΔEMA21| > 2×ATR) + 0.10·(whale jebakan) + 0.08·(tembok unlock ≤14 hari) + 0.08·(magnet lawan) — LANGSUNG = 1 − DETOUR − ISTIRAHAT − TEMBAK`,
+    };
+  };
+
+  const out: ArusAntarLevel[] = [];
+  // ---- M1 & M2: level tujuan arah dominan ----
+  tujuan.slice(0, 2).forEach((m, i) => {
+    const level: 'M1' | 'M2' = i === 0 ? 'M1' : 'M2';
+    const jarakPct = Math.abs((m.harga / harga - 1) * 100);
+    const hariLangsung = Math.max(1, Math.round(jarakPct / Math.max(vel, 0.4)));
+    const tanggalLangsung = tanggalDari(hariLangsung);
+    const detourPct = detourM ? Math.abs((detourM.harga / harga - 1) * 100) : null;
+    const detourHari = detourM ? Math.max(1, Math.round(detourPct! / Math.max(velLawan, 0.5))) : null;
+    const loncatHari = detourM ? Math.max(1, Math.round((Math.abs((m.harga - detourM.harga) / detourM.harga) * 100) / Math.max(vel, 0.4))) : null;
+    const totalHari = detourM ? (detourHari ?? 0) + (loncatHari ?? 0) : null;
+    const tanggalLoncat = totalHari ? tanggalDari(totalHari) : null;
+    // detour di dalam arah yang sama (magnet lebih jauh) bukan lawan-arus — turunkan pLawan untuk M2
+    const pLawanLv = detourM && ((jalurNaik && detourM.harga < m.harga) || (!jalurNaik && detourM.harga > m.harga)) ? clamp(pLawan + 0.05, 0.08, 0.72) : clamp(pLawan * 0.7, 0.06, 0.72);
+    const pIstirahatLv = clamp(pIstirahat * (i === 0 ? 1 : 1.15), 0.05, 0.3);
+    const pTembakLv = clamp(pTembak * (i === 0 ? 1 : 0.85), 0.05, 0.45);
+    const pLangsungLv = clamp(1 - pLawanLv - pIstirahatLv - pTembakLv, 0.05, 0.8);
+    out.push(distRute(level, hariLangsung, tanggalLangsung, detourM?.harga ?? null, detourPct, detourHari, pLawanLv, pIstirahatLv, pTembakLv, pLangsungLv, tanggalLoncat));
+  });
+  // ---- M3: level lawan-arus terdalam — kalau arus ini menang, harga singgah di sini dulu ----
+  if (detourM) {
+    const jarakLawan = Math.abs((detourM.harga / harga - 1) * 100);
+    const hariLawan = Math.max(1, Math.round(jarakLawan / Math.max(velLawan, 0.5)));
+    const m1 = tujuan[0];
+    const balikHari = m1 ? Math.max(1, Math.round((Math.abs((m1.harga - detourM.harga) / detourM.harga) * 100) / Math.max(vel, 0.4))) : null;
+    const dist3: ArusRute[] = [
+      { rute: 'DETOUR_DULU', p: Math.round(pLawan * 100) / 100, bukti: `arus ${kataLawan} menang babak ini: harga singgah M3 $${detourM.harga.toPrecision(5)} ≈ ${hariLawan} hari${balikHari ? `, lalu loncat ${kataArah} ke M1 ≈ +${balikHari} hari` : ''} — ${buktiLawan.join(' · ')}` },
+      { rute: 'LANGSUNG', p: Math.round((1 - pLawan) * 100) / 100, bukti: `M3 tak tersinggahi — arus ${kataArah} langsung menang (p ${Math.round((1 - pLawan) * 100)}%)` },
+    ].sort((a, b) => b.p - a.p);
+    out.push({
+      level: 'M3', harga: Math.round(detourM.harga * 1e7) / 1e7,
+      narasi: `M3 = ${kataLawan} terdalam (${detourM.jenis}): kalau babak ini arus ${kataLawan} yang menang (${Math.round(pLawan * 100)}%), harga tiba di sini SEBELUM M1 — setelah cluster ${fmtUsd(detourM.usd)} terbakar, justru bahan loncatan ${kataArah} balik ke M1`,
+      ruteUtama: dist3[0].rute, pRuteUtama: dist3[0].p, distribusi: dist3,
+      detourSasaran: detourM.harga, detourPct: Math.round(jarakLawan * 100) / 100, detourHari: hariLawan,
+      tanggalLoncat: balikHari ? tanggalDari(hariLawan + balikHari) : null,
+      rumus: 'M3 = magnet lawan-arus terdalam (cluster likuidasi korban / EMA21) — terbakarnya cluster di M3 JUSTRU bensin loncatan balik (kasus pemilik: turun dulu ke M3, baru loncat ke M1)',
+    });
+  }
+  return out;
+}
+
+// ---------------- ROOT-FIX PILAR 2 — fatamorgana vs arus nyata ----------------
+// Gerakan harga yang TIDAK dibayar bensin = pantulan gurun. Diperkuat
+// habis-habisan: 6 komponen terukur, rumus eksplisit, bukti per-komponen.
+function hitungFatamorgana(jalurNaik: boolean, cs: Candle[], modal: ModalData | null, bensinArah: number, harga: number): Fatamorgana {
+  const komponen: { k: string; v: number; sumber: string }[] = [];
+  // F1 — harga berjalan searah TAPI bensin arah lemah: gerakan belum dibayar
+  const win2 = cs.slice(-2);
+  const gerak2 = win2.length === 2 ? ((win2[1].c - win2[0].c) / Math.max(win2[0].c, 1e-12)) * 100 : 0;
+  const searah = jalurNaik ? gerak2 > 1.5 : gerak2 < -1.5;
+  if (searah && bensinArah < 40) komponen.push({ k: 'harga berjalan tanpa bensin', v: 25, sumber: `Δ2 hari ${gerak2.toFixed(1)}% searah dominan, bensin arah cuma ${Math.round(bensinArah)} (<40) — gerakan belum dibayar` });
+  // F2 — rally tanpa dana: OI menyusut sementara harga bergerak searah
+  const dOi = modal?.oi.delta24j ?? null;
+  const dHarga = modal?.oi.hargaDelta24j ?? null;
+  if (dOi !== null && dOi < 0 && dHarga !== null && (jalurNaik ? dHarga > 0 : dHarga < 0)) komponen.push({ k: 'berjalan tanpa dana (OI menyusut)', v: 20, sumber: `OI Δ24j ${dOi}% sementara harga ${dHarga}% — posisi ditutup, bukan didorong` });
+  // F3 — volume lesu: volume candle terakhir di bawah median 10 candle
+  const vol10 = median(cs.slice(-11, -1).map((c) => c.v));
+  const volAkhir = cs[cs.length - 1].v;
+  if (vol10 > 0 && volAkhir < vol10 * 0.75) komponen.push({ k: 'volume lesu di bawah median', v: 15, sumber: `volume terakhir ${(volAkhir / 1e3).toFixed(0)} rb < 75% median 10 hari (${(vol10 / 1e3).toFixed(0)} rb) — kerumunan tak ikut` });
+  // F4 — terentang dari EMA21 (mean-reversion menunggu)
+  const e21 = e21Now(cs);
+  const atr = atrPct(cs);
+  const distEma = (harga / Math.max(e21, 1e-12) - 1) * 100;
+  if (jalurNaik ? distEma > atr * 2.2 : distEma < -atr * 2.2) komponen.push({ k: 'terentang dari EMA21', v: 15, sumber: `harga ${distEma.toFixed(1)}% dari EMA21 vs ATR ${atr.toFixed(1)}% — karet sudah terlalu ditarik` });
+  // F5 — funding overheat: long membayar mahal, bensin arah tinggal sedikit
+  const f = modal?.funding.sekarang ?? null;
+  if (f !== null && f >= 0.0006) komponen.push({ k: 'funding overheat', v: 15, sumber: `funding ${(f * 100).toFixed(4)}%/interval — rally menua` });
+  // F6 — whale jebakan / perang posisi
+  const w = modal?.whaleTop.klasifikasi ?? null;
+  if (w === 'JEBAKAN' || w === 'WAR_POSISI') komponen.push({ k: `whale top-20: ${w}`, v: 10, sumber: modal?.whaleTop.cara ?? 'klasifikasi whale top-20' });
+  const indeks = clamp(komponen.reduce((s, x) => s + x.v, 0), 0, 100);
+  const verdict: Fatamorgana['verdict'] = indeks >= 55 ? 'FATAMORGANA' : indeks <= 35 ? 'ARUS_NYATA' : 'MENUNGGU_BUKTI';
+  const narasi =
+    verdict === 'FATAMORGANA'
+      ? `FATAMORGANA (FM ${indeks}): gerakan searah terakhir belum dibayar bensin — pantulan gurun, bukan arus. Jangan dihitung sebagai kemajuan menuju level; ${komponen[0]?.k ?? 'komponen terberat'} memimpin`
+      : verdict === 'ARUS_NYATA'
+        ? `ARUS NYATA (FM ${indeks}): gerakan searah dibayar bensin — ${komponen.length ? 'komponen lemah: ' + komponen.map((x) => x.k).join(', ') : 'tak ada komponen fatamorgana menyala'} — arus layak dipakai sebagai kemajuan peta`
+        : `MENUNGGU BUKTI (FM ${indeks}): arus belum jelas dibayar atau belum jelas palsu — peta menahan vonis fatamorgana sampai candle berikutnya`;
+  return {
+    verdict, indeks: Math.round(indeks), komponen,
+    rumus: 'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA',
+    narasi,
+  };
+}
+
 // ---------------- peta waktu utama ----------------
 export async function getPetaWaktu(
   cs: Candle[],
@@ -459,6 +619,28 @@ export async function getPetaWaktu(
     }
   }
 
+  // ---- ROOT-FIX PILAR 1+2: arus antar-level M1/M2/M3 + fatamorgana ----
+  // dihitung dari magnet, bensin, kecepatan, modal — sumber yang SAMA dengan
+  // kaki di atas (satu kebenaran, bukan opini terpisah).
+  let arus: ArusAntarLevel[] = [];
+  let fatamorgana: Fatamorgana = {
+    verdict: 'MENUNGGU_BUKTI', indeks: 0, komponen: [],
+    rumus: 'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA',
+    narasi: 'MENUNGGU BUKTI (FM 0): data belum cukup untuk mengadili arus',
+  };
+  try {
+    arus = hitungArusAntarLevel(
+      jalurNaik,
+      dedupMagnets(magnets.atas, harga),
+      dedupMagnets(magnets.bawah, harga),
+      harga, bensin.naik.skor, bensin.turun.skor, kecepatan, modal,
+      unlockGate ? { hariDariSekarang: unlockGate.hariDariSekarang, pctVsBeredar: unlockGate.pctVsBeredar } : null,
+      cs,
+    );
+    const bensinArahSekarang = jalurNaik ? bensin.naik.skor : bensin.turun.skor;
+    fatamorgana = hitungFatamorgana(jalurNaik, cs, modal, bensinArahSekarang, harga);
+  } catch { /* pilar menyusul — jangan mematikan peta waktu */ }
+
   // ---- I1 · TANGGA PRADUGA (hukum 25, praduga-v1) — leg hidup ≥2x WAJIB punya
   // tangga scale-free Fibonacci TANPA PLAFON/TANPA LANTAI, di-append sebagai kaki
   // berlabel jenisMagnet 'praduga'. Semua magnet lama adalah BEKAS yang menatap ke
@@ -516,15 +698,29 @@ export async function getPetaWaktu(
     bensinNaik: bensin.naik, bensinTurun: bensin.turun,
     kecepatan,
     kaki, titik, kakiTurun, titikTurun,
+    arus, fatamorgana,
+    rumus: [
+      { nama: 'KECEPATAN (model M4 terkalibrasi)', rumus: 'v = median |Δtutup harian, 30 candle| × efisiensi arah × 1.05 × mult-bensin — mult: 1.35 squeeze · 1.15 bensin≥65 · 0.75 bensin≤30', arti: 'berapa %/hari level ditempuh — dikalibrasi 9 pivot sejarah ELSA (tabel uji mundur)' },
+      { nama: 'ETA KAKI', rumus: 'hari = jarak% ÷ v · tanggal = hari ini + hari kumulatif · rentang jujur = [0.6×, 2.0×] × hari', arti: 'kapan harga diperkirakan TIBA di level — rentang menyimpan kejujuran, ETA tunggal berbohong' },
+      { nama: 'BENSIN NAIK/TURUN', rumus: 'skor = Σ komponen terukur (likuidasi log1p($/5e5)/3×30 · OI · squeeze 16 · kaskade 14-16 · whale 10-14 · akumulasi 10 · funding 6-16 · unlock 18 · keterentangan 14 · vonis arah) clamp 0–100', arti: 'bahan bakar tiap arah — semua komponen punya sumber tercetak, bukan perasaan' },
+      { nama: 'PELUANG KAKI', rumus: 'p = 0.42 + 0.4·(bensin/100) + 0.12·sisa-bensin-di-atas − 0.08·(funding≥0.06%) × 0.72 bila menembus tembok unlock · clamp 0.12–0.93', arti: 'peluang kaki terjadi — kumulatif dikalikan antar-kaki' },
+      { nama: 'ARUS ANTAR-LEVEL (pilar 1)', rumus: 'p(DETOUR) = 0.12 + 0.14·(bensin lawan≥45) + 0.10·(funding≥0.06%) + 0.12·(|ΔEMA21|>2ATR) + 0.10·(whale jebakan) + 0.08·(unlock≤14h) + 0.08·(magnet lawan) · LANGSUNG = 1 − DETOUR − ISTIRAHAT − TEMBAK', arti: 'jawaban akar “tampak tembak ke M1, nyatanya turun dulu ke M3, baru loncat ke M1” — distribusi rute per level, bukan garis lurus' },
+      { nama: 'FATAMORGANA (pilar 2)', rumus: 'FM = 25·(gerak searah ∧ bensin<40) + 20·(OI↓∧harga searah) + 15·(vol<75% med10) + 15·(|ΔEMA21|>2ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA', arti: 'gerakan yang tidak dibayar bensin = pantulan gurun — tidak dihitung kemajuan peta' },
+      { nama: 'KEPUTUSAN DI WAYPOINT', rumus: 'p(CURAM) = Σ 0.15–0.30 per sinyal (funding menua · tembok unlock · whale jebakan · terentang>2.6ATR · bensin sisa<25% · korban kaskade) · LANJUT bila p<0.45 ∧ bensin sisa ≥30%', arti: 'di TIAP level: lanjut, jatuh curam, atau istirahat — dengan sasaran curam + tanggalnya' },
+      { nama: 'MAGNET', rumus: 'cluster likuidasi OI×tier ± portal waktu ± resistensi 90 hari ± level bulat ± POC ± EMA ± unlock ± tangga praduga (leg≥2x, hukum 25) — dedup 1.8%', arti: 'level yang menarik harga — satu kebenaran dipakai peta & lintasan' },
+      { nama: 'UJI MUNDUR', rumus: 'engine buta (candle sebelum pivot saja) → TEPAT rasio 0.75–1.33× · DEKAT 0.6–2.0× · MELESET di luar', arti: 'akurasi terburuk di sejarah nyata — peta yang tak diuji mundur adalah dongeng' },
+    ],
     unlockGate,
     ujiMundur: umFinal,
     gelap,
-    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · keputusan di waypoint = sisa bensin + funding + tembok unlock (v3: KALENDER TOKENOMIK RESMI ber-tanggal keras, agregator fallback) + whale + kaskade + keterentangan EMA',
+    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · ROOT-FIX v4: ARUS antar-level M1/M2/M3 (distribusi rute LANGSUNG/DETOUR/ISTIRAHAT/TEMBAK, bukan garis lurus) + FATAMORGANA vs arus nyata (indeks FM 6 komponen) + RUMUS eksplisit per-kotak',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
       'unlock (cliff+vesting) adalah satu-satunya peristiwa ber-TANGGAL pasti — dipakai sebagai tembok keras di jalur; v3: tanggalnya kini dari KALENDER TOKENOMIK RESMI (dokumen penerbit), agregator hanya fallback',
       'kaki tangga praduga (hukum 25) TANPA PLAFON/TANPA LANTAI: tinggi tidak pernah jadi alasan berhenti — satu-satunya peluang datang dari riwayat leg aset itu sendiri (NULL bila sampel <3)',
+      'ROOT-FIX v4: jalur naik BUKAN garis lurus — peta menghitung rute DETOUR (turun dulu ke M3, baru loncat ke M1) dari bukti bensin; peluangnya angka terukur, bukan kalimat hiasan',
+      'ROOT-FIX v4: gerakan harga tanpa bensin diberi vonis FATAMORGANA (indeks FM) — tidak dihitung kemajuan menuju level; pengaman terhadap pantulan gurun',
     ],
   };
   cache = { at: Date.now(), data };
