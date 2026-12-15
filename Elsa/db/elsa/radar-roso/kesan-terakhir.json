@@ -1,19 +1,19 @@
 {
- "at": "2026-12-15T07:42:06.505Z",
+ "at": "2026-12-15T07:47:29.435Z",
  "payload": {
-  "at": "2026-12-15T07:42:06.505Z",
+  "at": "2026-12-15T07:47:29.435Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
-  "hargaKini": 0.10479,
+  "hargaKini": 0.10473,
   "agenda": 20.35,
   "arah": {
-   "skor": -9.226126422418094,
+   "skor": -9.164001473058999,
    "arah": "SEIMBANG",
    "kecenderungan": "seimbang, condong turun tipis",
    "keyakinan": 52,
    "keyakinanLevel": "TERUKUR",
    "dorong": 28.696626699693095,
-   "seret": 37.92275312211119,
+   "seret": 37.860628172752094,
    "sub": [
     {
      "kunci": "FUEL_AHEAD",
@@ -83,7 +83,7 @@
      "nama": "Tekanan jual 24 jam (arah volume candle)",
      "sisi": "SERET",
      "bobot": 0.15,
-     "nilai": 54.95804776289539,
+     "nilai": 54.543881433834784,
      "dasar": "BUKTI",
      "bukti": "volume 24j seimbang 55/100 jual — arus tenang (BUKTI candle)"
     }
@@ -259,7 +259,7 @@
      "nama": "SENJATA TEKAN-LONG — likuidasi long sebagai alat TEKAN TURUN",
      "tesis": "KITA berani memasang long terlihat sebagai jangkar penarik kerumunan → harga ditekan menembus klaster long → likuidasi long memaksa jual berantai → darah panik dipungut, panggung dibersihkan untuk agenda berikutnya.",
      "status": "BAHAN_KURANG",
-     "bahan": 37.92275312211119,
+     "bahan": 37.860628172752094,
      "pemicuHargaDari": 0.09921,
      "pemicuHargaKe": 0.10914,
      "mekanisme": [
@@ -295,7 +295,7 @@
    "fase": "TURUNKAN_LIKU_LONG_PALSU",
    "faseNama": "TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA",
    "faseBukti": "pasca pompa harga DITURUNKAN −13.0% dari puncak, 0 panen bawah 72 jam + 1 klaster long ≤6% di bawah, FAKE_LONG 49/100 — turunnya bukan pembongkaran: ia panen yang memakan bensin jual berantai korbannya (BUKTI candle+venue)",
-   "skorFakeLong": 48.81323665742656,
+   "skorFakeLong": 48.834882858353794,
    "skorDasar": "CAMPURAN",
    "sub": [
     {
@@ -321,7 +321,7 @@
      "nama": "harga DITURUNKAN pasca pompa",
      "tahap": "TURUNKAN",
      "bobot": 0.2,
-     "nilai": 77.12618328713279,
+     "nilai": 77.23441429176894,
      "dasar": "BUKTI",
      "bukti": "harga kini −13.0% dari puncak $0.12044 + tekanan jual 24j 55/100 (BUKTI candle) — PASCA NAIK KINI DITURUNKAN: fase tuntutan pemilik terbaca"
     },
@@ -476,9 +476,9 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 453ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 137ms — harga gelap rantai Base $0.1047 · likuiditas DEX $706rb · vol 24j $1.95jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 106ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 542ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 176ms — harga gelap rantai Base $0.1048 · likuiditas DEX $707rb · vol 24j $1.95jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 263ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] venue derivatif (funding/OI/LSR): HIDUP 0ms — Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
@@ -644,28 +644,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 453,
+    "ms": 542,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-15T07:42:06.052Z"
+    "at": "2026-12-15T07:47:28.893Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 137,
-    "hasil": "harga gelap rantai Base $0.1047 · likuiditas DEX $706rb · vol 24j $1.95jt · 17 pool — di bawah permukaan venue",
+    "ms": 176,
+    "hasil": "harga gelap rantai Base $0.1048 · likuiditas DEX $707rb · vol 24j $1.95jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-15T07:42:06.053Z"
+    "at": "2026-12-15T07:47:28.895Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 106,
+    "ms": 263,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-15T07:42:06.054Z"
+    "at": "2026-12-15T07:47:28.895Z"
    },
    {
     "nama": "venue derivatif (funding/OI/LSR)",
@@ -674,7 +674,7 @@
     "ms": 0,
     "hasil": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue",
     "rarity": 1,
-    "at": "2026-12-15T07:42:06.051Z"
+    "at": "2026-12-15T07:47:28.891Z"
    }
   ],
   "sumberSkor": 48,
