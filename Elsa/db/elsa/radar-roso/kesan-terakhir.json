@@ -1,19 +1,19 @@
 {
- "at": "2026-12-15T09:55:21.600Z",
+ "at": "2026-12-15T10:01:31.986Z",
  "payload": {
-  "at": "2026-12-15T09:55:21.600Z",
+  "at": "2026-12-15T10:01:31.986Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
   "hargaKini": 0.10424,
   "agenda": 34.2782555552,
   "arah": {
-   "skor": -5.820742655081794,
+   "skor": -6.1249443344880135,
    "arah": "SEIMBANG",
    "kecenderungan": "seimbang, condong turun tipis",
    "keyakinan": 58,
    "keyakinanLevel": "TERUKUR",
    "dorong": 32.12114213169309,
-   "seret": 37.941884786774885,
+   "seret": 38.246086466181104,
    "sub": [
     {
      "kunci": "FUEL_AHEAD",
@@ -83,9 +83,9 @@
      "nama": "Tekanan jual 24 jam (arah volume candle)",
      "sisi": "SERET",
      "bobot": 0.15,
-     "nilai": 55.08559219398676,
+     "nilai": 57.113603390028224,
      "dasar": "BUKTI",
-     "bukti": "volume 24j terakhir 55% di candle turun — tekanan jual nyata (BUKTI candle)"
+     "bukti": "volume 24j terakhir 57% di candle turun — tekanan jual nyata (BUKTI candle)"
     }
    ],
    "zona": {
@@ -190,7 +190,7 @@
    },
    "golongan": {
     "bait": 56.25,
-    "profit": 16.417664305842813,
+    "profit": 16.191779458625323,
     "dominan": "BAIT",
     "keputusan": "golongan KITA menguasai papan: short di atas bukan taruhan menang — itu munisi yang ditumpuk untuk DIMAKAN. seret harga ke klaster, jadikan mereka korban, akumulasi spot sebelum jendela dibuka; short squeeze orang umum tidak perlu diikuti — panggung kita berbeda.",
     "buas": "short squeeze adalah panggung orang umum; golongan KITA sengaja memasang short untuk DILIKUIDASI — dan berani menjadikan short orang lain korban dengan akumulasi spot.",
@@ -211,7 +211,7 @@
       "bobot": 0.25,
       "nilai": 15,
       "dasar": "BUKTI",
-      "bukti": "OI -6.0% sementara harga 7 hari -2.2% — pola campuran: munisi tidak disimpan gigih"
+      "bukti": "OI -6.2% sementara harga 7 hari -1.1% — pola campuran: munisi tidak disimpan gigih"
      },
      {
       "kunci": "FUND_TERKELOLA",
@@ -254,9 +254,9 @@
       "nama": "OI melepas saat harga jalan (tutup ambil untung)",
       "sisi": "PROFIT",
       "bobot": 0.3,
-      "nilai": 50.371193331788355,
+      "nilai": 51.86533668616289,
       "dasar": "BUKTI",
-      "bukti": "OI 7 hari -6.0% — posisi DITUTUP seiring harga jalan: mereka pulang sebelum pesta"
+      "bukti": "OI 7 hari -6.2% — posisi DITUTUP seiring harga jalan: mereka pulang sebelum pesta"
      },
      {
       "kunci": "PULIH_LAMBAT",
@@ -272,9 +272,9 @@
       "nama": "rezim harga runtuh (momen murni-untung)",
       "sisi": "PROFIT",
       "bobot": 0.15,
-      "nilai": 8.708708708708718,
+      "nilai": 4.214523018509729,
       "dasar": "BUKTI",
-      "bukti": "harga 7 hari -2.2% — rezim tidak jatuh: momen untung tidak dominan"
+      "bukti": "harga 7 hari -1.1% — rezim tidak jatuh: momen untung tidak dominan"
      }
     ]
    },
@@ -312,7 +312,7 @@
      "nama": "SENJATA TEKAN-LONG — likuidasi long sebagai alat TEKAN TURUN",
      "tesis": "KITA berani memasang long terlihat sebagai jangkar penarik kerumunan → harga ditekan menembus klaster long → likuidasi long memaksa jual berantai → darah panik dipungut, panggung dibersihkan untuk agenda berikutnya.",
      "status": "BAHAN_KURANG",
-     "bahan": 37.941884786774885,
+     "bahan": 38.246086466181104,
      "pemicuHargaDari": 0.09921,
      "pemicuHargaKe": 0.10914,
      "mekanisme": [
@@ -330,14 +330,14 @@
       }
      ],
      "bukti": [
-      "SERET 38/100 = 0.35·klaster 1 + 0.25·panen 43% + 0.25·trappedLong 21 + 0.15·tekananJual 55",
+      "SERET 38/100 = 0.35·klaster 1 + 0.25·panen 43% + 0.25·trappedLong 21 + 0.15·tekananJual 57",
       "1 klaster panen long terukur ≤6% di bawah harga (BUKTI candle)",
       "3/7 kejadian 14 hari adalah panen bawah — rezim tekan terbaca dari sejarah, bukan perasaan"
      ]
     }
    ],
    "papanBacaan": [
-    "bacaan 1 · munisi — OI -6.0% / funding 0.0050%: bait terkelola di papan, munisi disimpan gigih",
+    "bacaan 1 · munisi — OI -6.2% / funding 0.0050%: bait terkelola di papan, munisi disimpan gigih",
     "bacaan 2 · klaster — 5 klaster short ≤6% di atas + 1 klaster long ≤6% di bawah; sisi tergemuk: ATAS — KITA membaca gemuknya bahan bakar, bukan menunggu arah datang",
     "bacaan 3 · jam — 05:00 UTC terbukti jam ignisi terpadat — korek digesek oleh tangan, bukan oleh kebetulan",
     "bacaan 4 · serok — 4 dompet tahan + 0 akumulasi diam mengisi kembali di $0.07945–$0.08406 dan melepas di $0.11089: jadwal KITA, bukan ramalan"
@@ -348,7 +348,7 @@
    "fase": "TURUNKAN_LIKU_LONG_PALSU",
    "faseNama": "TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA",
    "faseBukti": "pasca pompa harga DITURUNKAN −13.5% dari puncak, 0 panen bawah 72 jam + 1 klaster long ≤6% di bawah, FAKE_LONG 53/100 — turunnya bukan pembongkaran: ia panen yang memakan bensin jual berantai korbannya (BUKTI candle+venue)",
-   "skorFakeLong": 53.29502678189504,
+   "skorFakeLong": 53.41670745365753,
    "skorDasar": "CAMPURAN",
    "sub": [
     {
@@ -374,9 +374,9 @@
      "nama": "harga DITURUNKAN pasca pompa",
      "tahap": "TURUNKAN",
      "bobot": 0.2,
-     "nilai": 79.29552156387521,
+     "nilai": 79.90392492268765,
      "dasar": "BUKTI",
-     "bukti": "harga kini −13.5% dari puncak $0.12044 + tekanan jual 24j 55/100 (BUKTI candle) — PASCA NAIK KINI DITURUNKAN: fase tuntutan pemilik terbaca"
+     "bukti": "harga kini −13.5% dari puncak $0.12044 + tekanan jual 24j 57/100 (BUKTI candle) — PASCA NAIK KINI DITURUNKAN: fase tuntutan pemilik terbaca"
     },
     {
      "kunci": "LIKU_LONG",
@@ -394,7 +394,7 @@
      "bobot": 0.1,
      "nilai": 70,
      "dasar": "CAMPURAN",
-     "bukti": "OI 7d -6.0% vs harga -2.2% — bacaan campuran venue"
+     "bukti": "OI 7d -6.2% vs harga -1.1% — bacaan campuran venue"
     },
     {
      "kunci": "SEROK_INTAI",
@@ -469,7 +469,7 @@
     "dasar": "BUKTI",
     "bukti": [
      "funding kini 0.0050% vs mean 0.0043% · rentang -0.034075…0.016372% (BUKTI Bybit linear)",
-     "OI delta 7 hari -6.0% — OI naik sementara funding tertekan = posisi short menumpuk (munisi)",
+     "OI delta 7 hari -6.2% — OI naik sementara funding tertekan = posisi short menumpuk (munisi)",
      "magnet sweep: 50% likuidasi atas 14 hari terjadi ≤6% di atas harga kini"
     ],
     "buas": "Short yang dipadatkan bukan opini — ia BAHAN BAKAR yang sudah diantarkan ke depan pintu."
@@ -529,9 +529,9 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 430ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 106ms — harga gelap rantai Base $0.1041 · likuiditas DEX $705rb · vol 24j $1.91jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 181ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 699ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 241ms — harga gelap rantai Base $0.1042 · likuiditas DEX $705rb · vol 24j $1.91jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 239ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] venue derivatif (funding/OI/LSR): HIDUP 0ms — Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
@@ -697,8 +697,8 @@
     "sikap": "TAHAN-SAAT-NAIK",
     "holding": 6666676.999999999,
     "pctSupply": 0.6666677,
-    "uPnlPct": 116.08764044313173,
-    "catatan": "untung 116.1% terongkok dan TIDAK dilepas — menunggu hari serok"
+    "uPnlPct": 115.30186720515674,
+    "catatan": "untung 115.3% terongkok dan TIDAK dilepas — menunggu hari serok"
    },
    {
     "alamatPendek": "0x4e3e7e…409e3a",
@@ -734,28 +734,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 430,
+    "ms": 699,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-15T09:55:21.169Z"
+    "at": "2026-12-15T10:01:31.287Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 106,
-    "hasil": "harga gelap rantai Base $0.1041 · likuiditas DEX $705rb · vol 24j $1.91jt · 17 pool — di bawah permukaan venue",
+    "ms": 241,
+    "hasil": "harga gelap rantai Base $0.1042 · likuiditas DEX $705rb · vol 24j $1.91jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-15T09:55:21.170Z"
+    "at": "2026-12-15T10:01:31.288Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 181,
+    "ms": 239,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-15T09:55:21.172Z"
+    "at": "2026-12-15T10:01:31.289Z"
    },
    {
     "nama": "venue derivatif (funding/OI/LSR)",
@@ -764,12 +764,12 @@
     "ms": 0,
     "hasil": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue",
     "rarity": 1,
-    "at": "2026-12-15T09:55:21.162Z"
+    "at": "2026-12-15T10:01:31.285Z"
    }
   ],
   "sumberSkor": 48,
   "nadi": {
-   "candles": "7897 candle 1j (±30 hari)",
+   "candles": "7898 candle 1j (±30 hari)",
    "derivatif": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue)",
    "dompet": "db/elsa/dompet-hold.json · 100 dompet tergalu on-chain (supply 1000jt)"
   },

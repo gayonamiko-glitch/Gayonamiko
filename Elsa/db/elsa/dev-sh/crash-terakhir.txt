@@ -1,6 +1,3 @@
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -11,7 +8,17 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/eul 404 in 30ms (compile: 5ms, render: 26ms)
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 20ms (compile: 1967µs, render: 18ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, render: 21ms)
+ POST /api/elsa/guru 200 in 61s (compile: 11ms, render: 61s)
+ GET /api/bluai 404 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/pharos 404 in 35ms (compile: 7ms, render: 28ms)
+ GET /api/eul 404 in 77ms (compile: 31ms, render: 46ms)
+ GET /api/bluai/ujian-mandiri 404 in 25ms (compile: 5ms, render: 20ms)
+ GET /api/elsa 200 in 22ms (compile: 1403µs, render: 21ms)
+ POST /api/bluai/guru 404 in 200ms (compile: 151ms, render: 49ms)
+ GET /api/pharos/ujian-mandiri 404 in 94ms (compile: 67ms, render: 28ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
     at async panenBerita (src/lib/elsa/guru.ts:371:17)
@@ -26,15 +33,8 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:569:33)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/bluai 404 in 78ms (compile: 3ms, render: 74ms)
+ POST /api/pharos/persilangan 404 in 77ms (compile: 13ms, render: 65ms)
+ GET /api/pharos 404 in 22ms (compile: 2ms, render: 20ms)
+ GET /api/btr 404 in 23ms (compile: 3ms, render: 20ms)
+ GET /api/elsa 200 in 34ms (compile: 7ms, render: 27ms)
