@@ -234,10 +234,13 @@ let hargaCache: { at: number; hasil: HargaHasil } | null = null;
 async function hargaLive(): Promise<HargaHasil> {
   if (hargaCache && Date.now() - hargaCache.at < 60_000) return hargaCache.hasil;
   const urls = [
-    { u: 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', s: 'bybit spot', ambil: (o: { lastPrice?: string }) => o.lastPrice },
-    { u: 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', s: 'gate spot', ambil: (o: { last?: string }) => o.last },
-    { u: 'https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ELSA-USDT', s: 'kucoin spot', ambil: (o: { price?: string }) => o.price },
-    { u: 'https://api.mexc.com/api/v3/ticker?symbol=ELSAUSDT', s: 'mexc spot', ambil: (o: { price?: string }) => o.price },
+    // bentuk payload BERBEDA per venue — diekstrak per-venue (bug lama: bybit
+    // result.list[0] & kucoin data.price tak pernah terbaca → dulu selalu
+    // jatuh ke venue tunggal; kini 4 venue benar-benar diambil).
+    { u: 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', s: 'bybit spot', ambil: (j: unknown) => ((j as { result?: { list?: { lastPrice?: string }[] } })?.result?.list?.[0]?.lastPrice) },
+    { u: 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', s: 'gate spot', ambil: (j: unknown) => (Array.isArray(j) ? (j[0] as { last?: string })?.last : (j as { last?: string })?.last) },
+    { u: 'https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ELSA-USDT', s: 'kucoin spot', ambil: (j: unknown) => ((j as { data?: { price?: string } })?.data?.price) },
+    { u: 'https://api.mexc.com/api/v3/ticker?symbol=ELSAUSDT', s: 'mexc spot', ambil: (j: unknown) => ((j as { price?: string })?.price) },
   ];
   const venues: HargaVenue[] = [];
   const hasil = await Promise.allSettled(urls.map(async ({ u, s, ambil }) => {
@@ -248,8 +251,7 @@ async function hargaLive(): Promise<HargaHasil> {
       clearTimeout(to);
       if (!res.ok) return null;
       const j = (await res.json()) as unknown;
-      const o = (Array.isArray(j) ? j[0] : j) as { lastPrice?: string; last?: string; price?: string } | undefined;
-      const p = num(parseFloat(ambil(o ?? {}) ?? ''));
+      const p = num(parseFloat(ambil(j) ?? ''));
       return p && p > 0 ? { sumber: s, harga: p } : null;
     } catch { clearTimeout(to); return null; }
   }));
