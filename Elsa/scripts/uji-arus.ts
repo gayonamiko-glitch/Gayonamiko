@@ -16,9 +16,9 @@ for (let h = 29; h >= 0; h--) {
   const t = now - h * JAM;
   const c: Record<string, number> = {};
   c[A] = f[A] + (30 - h) * 40_000;              // menambah terus
-  c[B] = f[B] - (30 - h) * 9_000;               // turun kecil konstan → puntiran
+  c[B] = f[B] - (30 - h) * 2_000;               // turun kecil konstan 0.1%/jam → puntiran
   if (h % 5 === 0) c[C] = f[C];                  // diam (nilai sama)
-  c[D] = h === 4 ? f[D] - 900_000 : f[D];        // lepas berat sekali
+  c[D] = h <= 4 ? f[D] - 900_000 : f[D];        // lepas berat sekali (menetap)
   baris.push({ at: t, c });
 }
 const wallets = [
