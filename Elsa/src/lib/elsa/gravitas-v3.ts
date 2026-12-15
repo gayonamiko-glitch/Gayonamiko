@@ -333,9 +333,9 @@ export type VenueBaris = {
   nama: string;
   jenis: string;
   pasangan: string;
-  landasan: 'USDT' | 'USDC' | 'KRW' | 'DEX-QUOTE-LAIN';
-  harga: Angka;              // harga ternormalisasi USD
-  hargaMentah: Angka;        // harga apa adanya di venue (KRW untuk Upbit)
+  landasan: 'USDT' | 'USDC' | 'USD' | 'KRW' | 'DEX-QUOTE-LAIN' | 'FIAT-TANPA-RATE';
+  harga: Angka;              // harga ternormalisasi USD (null = tak bisa dinormalisasi jujur)
+  hargaMentah: Angka;        // harga apa adanya di venue (KRW/THB untuk fiat pair)
   deviasiPct: Angka;         // vs konsensus median
   volUsd: Angka;
   sharePct: Angka;
@@ -366,12 +366,16 @@ function landasanDari(pasangan: string): { landasan: VenueBaris['landasan']; ala
   const p = pasangan.toUpperCase();
   if (p.includes('/KRW')) return { landasan: 'KRW', alamatQuote: null };
   if (p.includes('USDT')) return { landasan: 'USDT', alamatQuote: null };
+  if (p.includes('USDC')) return { landasan: 'USDC', alamatQuote: null };
+  if (/\/USD\b/.test(p)) return { landasan: 'USD', alamatQuote: null }; // fiat dolar langsung — 1:1
+  if (/\/(KRW|THB|BRL|IDR|VND|TRY|EUR|INR|PHP|JPY|NGN|ARS|MXN|COP|PEN|CLP|UGX|GHS|ZAR|AUD|GBP|CAD|AED|SAR|RUB|UAH|KZT|HUF|PLN|CZK|RON|SEK|NOK|DKK|CHF|NZD|HKD|SGD|TWD|MYR|MMK|LAK|KHR|BDT|PKR|LKR|NPR|KES|ETB|XAF|XOF|BIF|TZS|RWF|MWK|ZMW|BWP|NAD|MUR|SCR|MGA|AOA|GHS|GMD|SLL|LEO|CDF)\b/.test(p) || /\/[A-Z]{3}\b/.test(p)) {
+    return { landasan: 'FIAT-TANPA-RATE', alamatQuote: null }; // fiat tanpa rate lokal — TIDAK DIKONVERSI (G1: nol angka karangan)
+  }
   const hexQuote = /\/(0X[0-9A-F]{6,})/.exec(p);
   if (hexQuote) {
     const alamat = hexQuote[1].toLowerCase();
     return { landasan: alamat.startsWith(USDC_BASE) ? 'USDC' : 'DEX-QUOTE-LAIN', alamatQuote: alamat };
   }
-  if (p.includes('USDC')) return { landasan: 'USDC', alamatQuote: null };
   return { landasan: 'USDT', alamatQuote: null };
 }
 
@@ -380,7 +384,7 @@ export function lintasExchange(): LintasExchange {
   const krw = bacaJson<{ rate?: number }>(F_KRW)?.rate ?? null;
   const venueMentah = d?.venues ?? [];
 
-  // normalisasi harga per venue
+  // normalisasi harga per venue — fiat tanpa rate TIDAK DIKONVERSI (harga null jujur)
   const venue: VenueBaris[] = [];
   for (const v of venueMentah) {
     const pasangan = v.pasangan ?? '';
@@ -388,6 +392,7 @@ export function lintasExchange(): LintasExchange {
     const hargaMentah = num(v.harga);
     let harga: Angka = hargaMentah;
     if (landasan === 'KRW') harga = hargaMentah !== null && krw ? hargaMentah / krw : null;
+    else if (landasan === 'FIAT-TANPA-RATE' || landasan === 'DEX-QUOTE-LAIN') harga = null; // tak bisa dinormalisasi jujur — BUKTI KURANG, bukan dikarang
     venue.push({
       nama: v.nama ?? '—',
       jenis: v.jenis ?? '—',
@@ -523,7 +528,7 @@ export function amunisiMedan(lintas: LintasExchange): AmunisiMedan {
 
   const usdt = lintas.venue.filter((v) => v.landasan === 'USDT' && v.harga !== null);
   const dexUsdc = lintas.venue.filter((v) => v.landasan === 'USDC' && v.harga !== null);
-  const nonUsdt = lintas.venue.filter((v) => (v.landasan === 'KRW' || v.landasan === 'DEX-QUOTE-LAIN') && v.harga !== null);
+  const nonUsdt = lintas.venue.filter((v) => (v.landasan === 'KRW' || v.landasan === 'USD' || v.landasan === 'FIAT-TANPA-RATE' || v.landasan === 'DEX-QUOTE-LAIN') && v.hargaMentah !== null);
 
   if (usdt.length) {
     const vol = usdt.reduce((s, v) => s + (v.volUsd ?? 0), 0);
@@ -549,7 +554,13 @@ export function amunisiMedan(lintas: LintasExchange): AmunisiMedan {
       nama: `${v.nama} · pasangan ${v.pasangan}`,
       jenis: 'JALUR-DILUAR-KEBIASAAN',
       muara: 'ELSA',
-      bukti: `harga ${v.landasan === 'KRW' ? `${v.hargaMentah} KRW → $${(v.harga as number).toFixed(5)} (rate ${lintas.rateKrw ?? '—'} dinormalisasi)` : `quote DEX ${v.pasangan.split('/')[1] ?? '—'}`} — jalur di luar kebiasaan, tetap bermuara ke ELSA`,
+      bukti: v.landasan === 'KRW'
+        ? `harga ${v.hargaMentah} KRW → $${(v.harga as number).toFixed(5)} (rate ${lintas.rateKrw ?? '—'} dinormalisasi) — jalur di luar kebiasaan, tetap bermuara ke ELSA`
+        : v.landasan === 'USD'
+          ? `harga $${(v.harga as number).toFixed(5)} langsung dolar fiat — jalur di luar kebiasaan, tetap bermuara ke ELSA`
+          : v.landasan === 'DEX-QUOTE-LAIN'
+            ? `pair on-chain quote ${v.pasangan.split('/')[1] ?? '—'} — quote belum teridentifikasi (peg tak diverifikasi): dipantau sebagai jalur di luar kebiasaan, harga tak masuk konsensus`
+            : `harga mentah ${v.hargaMentah} ${v.pasangan.split('/')[1] ?? ''} — fiat tanpa rate lokal: TAK DIKONVERSI (nol angka karangan), dipantau sebagai jalur di luar kebiasaan`,
       hidup: true,
     });
   }
