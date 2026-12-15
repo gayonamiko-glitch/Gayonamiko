@@ -34,10 +34,10 @@ const DIR_JALUR = `${DIR_DB}/elsa/jalur`;
 const F_TERAKHIR = `${DIR_JALUR}/kesan-terakhir.json`;
 
 const TTL_MS = 60_000;
-const memCache = new Map<string, { at: number; data: JalurData }>();
+const memCache = new Map<string, { at: number; data: JalurMasukData }>();
 
 // ---------------- tipe ----------------
-export type JalurBaris = {
+export type BarisJalurMasuk = {
   pasangan: string;
   venue: string;
   jenis: 'CEX' | 'DEX';
@@ -51,7 +51,7 @@ export type JalurBaris = {
   umurDtk: number;
   sumber: string;
 };
-export type JalurData = {
+export type JalurMasukData = {
   at: string;
   simbol: string;
   hargaMedian: number | null;
@@ -61,7 +61,7 @@ export type JalurData = {
   totalVolUsd: number | null;
   kuotDominan: string | null;
   inflowOnchain: { volUsd: number; nTransfer: number; windowJam: number } | null;
-  jalur: JalurBaris[];
+  jalur: BarisJalurMasuk[];
   kejujuran: string[];
   sumber: string;
   antiMati: boolean;
@@ -107,7 +107,7 @@ async function probeTicker(venue: 'bybit' | 'gate' | 'mexc'): Promise<number | n
 }
 
 // ---------------- otak ----------------
-export async function getJalur(): Promise<JalurData> {
+export async function getJalur(): Promise<JalurMasukData> {
   const hit = memCache.get('ELSA');
   if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
 
@@ -117,7 +117,7 @@ export async function getJalur(): Promise<JalurData> {
   const krw = bacaJson<{ at: number; rate: number }>(F_KRW);
   if (!live || !Array.isArray(live.venues) || live.venues.length === 0) {
     // anti-mati: last-good tetap diberikan dengan umur jujur
-    const lg = bacaJson<JalurData>(F_TERAKHIR);
+    const lg = bacaJson<JalurMasukData>(F_TERAKHIR);
     if (lg) { lg.antiMati = true; memCache.set('ELSA', { at: Date.now(), data: lg }); return lg; }
     throw new Error('jalur: sumber venue live belum ada — menunggu penambang aspek-pasar (nol angka karangan, J4)');
   }
@@ -129,12 +129,12 @@ export async function getJalur(): Promise<JalurData> {
   const [pb, pg, pm] = await Promise.all([probeTicker('bybit'), probeTicker('gate'), probeTicker('mexc')]);
 
   const kursKrw = krw && Number.isFinite(krw.rate) && krw.rate > 0 ? krw.rate : null;
-  const baris: JalurBaris[] = [];
+  const baris: BarisJalurMasuk[] = [];
   for (const v of live.venues) {
     const atas = v.pasangan.toUpperCase();
     // kuot identification — hanya yang BISA dibuktikan, bukan dikarang
     let pasangan: string;
-    let kategori: JalurBaris['kategori'];
+    let kategori: BarisJalurMasuk['kategori'];
     let peran: string;
     if (atas.includes('/USDT')) { pasangan = 'ELSA/USDT'; kategori = 'LANDASAN'; peran = 'landasan kuot utama — pintu beli/jual ELSA volume terbesar'; }
     else if (atas.includes('/KRW')) { pasangan = 'ELSA/KRW'; kategori = 'FIAT'; peran = `jalur masuk fiat won Korea (Upbit) — arbiter premium/diskon lokal${kursKrw ? ' · dinormalisasi kurs ' + kursKrw + ' KRW/USD (tersadap)' : ''}`; }
@@ -165,7 +165,7 @@ export async function getJalur(): Promise<JalurData> {
   }
 
   // median + gap + porsi — semua dari baris yang BISA dinormalisasi
-  const valid = baris.filter((b) => b.hargaUsdt !== null) as (JalurBaris & { hargaUsdt: number })[];
+  const valid = baris.filter((b) => b.hargaUsdt !== null) as (BarisJalurMasuk & { hargaUsdt: number })[];
   const terurut = valid.map((b) => b.hargaUsdt).sort((a, b) => a - b);
   const median = terurut.length ? terurut[Math.floor(terurut.length / 2)] : null;
   const totalVol = baris.reduce((s, b) => s + (b.volUsd ?? 0), 0) || null;
@@ -179,7 +179,7 @@ export async function getJalur(): Promise<JalurData> {
   const kuotDominan = totalVol ? (baris.reduce((m, b) => ((b.volUsd ?? 0) > (m?.volUsd ?? -1) ? b : m))?.pasangan ?? null) : null;
   const inflow = rantai?.aliran ? { volUsd: rantai.aliran.volUsd, nTransfer: rantai.aliran.nTransfer, windowJam: rantai.aliran.windowJam } : null;
 
-  const data: JalurData = {
+  const data: JalurMasukData = {
     at: new Date().toISOString(),
     simbol: 'ELSAUSDT',
     hargaMedian: median !== null ? r4(median) : null,

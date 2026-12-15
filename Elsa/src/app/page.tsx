@@ -13,6 +13,7 @@ import type { SumberData } from '@/lib/elsa/sumber';
 import type { PetaWaktuData } from '@/lib/elsa/peta-waktu';
 import type { PradugaData } from '@/lib/elsa/praduga';
 import type { LMCFData, JalurData, PetaChart, Radar } from '@/lib/elsa/lmcf';
+import type { JalurMasukData } from '@/lib/elsa/jalur';
 import type { GravitasData } from '@/lib/elsa/gravitas'; // GRAVITAS (gravitas-v1) — tab lahir dari keputusan sendiri
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
@@ -6331,11 +6332,14 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
   const [memuat, setMemuat] = useState(false);
   const [gagal, setGagal] = useState<string | null>(null);
   const [lmcf, setLmcf] = useState<LMCFData | null>(null);
+  const [jalur, setJalur] = useState<JalurMasukData | null>(null);
+  const [jalurGagal, setJalurGagal] = useState<string | null>(null);
+  const [umurDtk, setUmurDtk] = useState<number | null>(null);
 
-  const muat = useCallback(async (s: string) => {
+  const muat = useCallback(async (s: string, senyap = false) => {
     const koin = s.toUpperCase().trim();
     if (!koin) return;
-    setMemuat(true);
+    if (!senyap) setMemuat(true); // denyut nadi menyegarkan diam-diam — tidak berkedip
     setGagal(null);
     try {
       const res = await fetch(`/api/elsa/praduga?symbol=${encodeURIComponent(koin)}`);
@@ -6346,7 +6350,7 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'praduga gagal dimuat');
     } finally {
-      setMemuat(false);
+      if (!senyap) setMemuat(false);
     }
   }, []);
 
@@ -6373,6 +6377,39 @@ function TabPraduga({ fokus, teknisArah, teknisKepastian }: { fokus: PradugaData
     const t = setInterval(() => void muatLmcf(sym), 300_000);
     return () => clearInterval(t);
   }, [sym, muatLmcf]);
+
+  // NADI HIDUP (perintah pemilik 2026-12-15: "grafik terasa mati… waktu seolah berhenti"):
+  // denyut otomatis 60 dtk — harga & peta jalur menyegarkan tanpa klik; umur data
+  // berdenyut tiap detik; di server, penambang parabolik mendorong data TANPA UI
+  // (anti cold start: angka selalu hangat, tidak pernah beku).
+  const muatJalur = useCallback(async () => {
+    try {
+      const res = await fetch('/api/elsa/jalur');
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error ?? `HTTP ${res.status}`);
+      setJalur(j as JalurMasukData);
+      setJalurGagal(null);
+    } catch (e) {
+      setJalurGagal(e instanceof Error ? e.message : 'jalur gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muatJalur();
+    const t = setInterval(() => void muatJalur(), 60_000);
+    return () => clearInterval(t);
+  }, [muatJalur]);
+  useEffect(() => {
+    const t = setInterval(() => {
+      void muat(sym, true);
+    }, 60_000);
+    return () => clearInterval(t);
+  }, [sym, muat]);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setUmurDtk(data?.at ? Math.max(0, Math.round((Date.now() - new Date(data.at).getTime()) / 1000)) : null);
+    }, 1000);
+    return () => clearInterval(t);
+  }, [data]);
 
   const p = data;
   const badgeVonis = (kode: string) =>

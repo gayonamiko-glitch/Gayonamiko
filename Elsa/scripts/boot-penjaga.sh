@@ -141,6 +141,19 @@ else
   log "ASPEK-DINYALAKAN" "penambang aspek pasar bangkit — rank + venue live + detektor listing/delisting (aspek-pasar-v1)"
 fi
 
+# ---------- 7b2. parabolik-penambang: JANTUNG LIVE PUSH PETA PARABOLIK (perintah pemilik 2026-12-15) ----------
+# "Shell dan backend harus benar-benar bernapas. Mampu menghitung secara nyata.
+#  Mampu mendorong data secara live tanpa jeda… Hindari cold start dengan cara
+#  apa pun." — tiap 120 dtk self-fetch praduga+lmcf+jalur (panaskan cache otak
+#  tanpa UI), detak harga -> db/elsa/praduga/denyut.{jsonl,json}, detektor
+#  OTAK-BEKU (harga identik ≥5 denyut) + GAGAL jujur retry 10 dtk.
+if pgrep -f 'node .*scripts/parabolik-penambang\.mjs' >/dev/null 2>&1; then
+  log "PARABOLIK-SKIP" "penambang parabolik sudah hidup — tidak digandakan"
+else
+  (setsid nohup node "$ROOT/scripts/parabolik-penambang.mjs" >> "$ROOT/db/elsa/mandiri/parabolik-penambang.log" 2>&1 &)
+  log "PARABOLIK-DINYALAKAN" "penambang parabolik bangkit — live push praduga+lmcf+jalur tiap 120 dtk, anti cold start, detektor otak-beku (parabolik-penambang-v1)"
+fi
+
 # ---------- 7c. rantai-penambang: on-chain ASLI via RPC publik (perintah pemilik 2026-12-15) ----------
 # "Sumber on-chain bahkan belum benar-benar berdiri matang… Fetch sungguhan.
 # Data sungguhan." — eth_call/eth_getLogs langsung Base & Mantle tanpa kunci:
