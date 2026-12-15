@@ -68587,3 +68587,15 @@
 {"at":"2026-12-15T15:15:26.000Z","peristiwa":"MULAI","detail":{"pid":302,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T15:15:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-15T15:16:02.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/pharos/ujian-mandiri 404 in 1261ms (compile: 980ms, render: 282ms)  GET /api/elsa/ujian-mandiri 200 in 2.6s (compile: 207ms, render: 2.4s)  GET /api/btr 404 in 236ms (compile: 100ms, render: 136ms)  POST /api/pharos 404 in 238ms (compile: 70ms, rende"}}
+{"at":"2026-12-15T15:21:02.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/pharos/ujian-mandiri 404 in 1261ms (compile: 980ms, render: 282ms)  GET /api/elsa/ujian-mandiri 200 in 2.6s (compile: 207ms, render: 2.4s)  GET /api/btr 404 in 236ms (compile: 100ms, render: 136ms)  POST /api/pharos 404 in 238ms (compile: 70ms, rende","restart_ke":0}}
+{"at":"2026-12-15T15:21:02.000Z","peristiwa":"MULAI","detail":{"pid":6143,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T15:21:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:21:38.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      |                      ^   338 |       return hasil.map((r) => {   339 |         const o = rec(r);   340 |         return {  GET /api/elsa 200 in 20ms (compile: 5ms, render: 15ms)  GET /api/elsa 200 in 19ms (compile: 1888µs, render: 17ms) ","restart_ke":1}}
+{"at":"2026-12-15T15:21:38.000Z","peristiwa":"MULAI","detail":{"pid":6821,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T15:21:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:22:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:22:27.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET / 200 in 2.5s (compile: 2.4s, render: 91ms)  GET /api/bluai 404 in 31ms (compile: 6ms, render: 24ms)  GET /api/btr 404 in 26ms (compile: 3ms, render: 23ms)  GET /api/elsa 200 in 21ms (compile: 3ms, render: 18ms)  GET /api/elsa 200 in 22ms (compile: 3ms, r","restart_ke":2}}
+{"at":"2026-12-15T15:22:27.000Z","peristiwa":"MULAI","detail":{"pid":7566,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T15:22:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:23:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T15:23:09.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"○ Compiling /api/elsa/briefing ...  GET /api/pharos 404 in 3.3s (compile: 3.2s, render: 108ms)  GET /api/eul 404 in 3.3s (compile: 3.2s, render: 89ms)  GET / 200 in 3.6s (compile: 3.5s, render: 114ms)  GET /api/elsa/ujian-mandiri 200 in 4.1s (compile: 263ms,"}}

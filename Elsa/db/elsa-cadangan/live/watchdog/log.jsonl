@@ -36390,3 +36390,6 @@
 {"at":"2026-12-15T15:15:45.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
 {"at":"2026-12-15T15:16:52.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-15T15:18:25.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-15T15:19:31.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-15T15:19:31.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" GET /api/elsa/wallstreet 200 in 7.1s (compile: 3ms, render: 7.1s)  GET /api/elsa 200 in 1070ms (compile: 283ms, render: 787ms)  GET /api/elsa 200 in 882ms (compile: 323ms, render: 559ms)  GET /api/elsa 200 in 992ms (compile: 497ms, render: 496ms)  GET /api/el"}}
+{"at":"2026-12-15T15:19:31.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
