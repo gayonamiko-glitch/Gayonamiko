@@ -79,9 +79,59 @@ export type PetaWaktuData = {
   unlockGate: { tanggal: string; hariDariSekarang: number; token: number; usd: number; pctVsBeredar: number; efek: string } | null;
   ujiMundur: { baris: BarisUjiMundur[]; n: number; tepat: number; dekat: number; meleset: number; rerataSelisihHari: number | null; ket: string };
   gelap: ZonaGelapData | null; // V9 — zona waktu yang masih gelap + deteksi digiring
+  arus: ArusAntarLevel[];      // ROOT-FIX pilar 1 — arus antar-level M1/M2/M3 (bukan garis lurus)
+  fatamorgana: Fatamorgana;    // ROOT-FIX pilar 2 — pemisah fatamorgana vs arus nyata
+  rumus: RumusPeta[];          // ROOT-FIX pilar 3 — seluruh rumus peta eksplisit, nol kotak hitam
   metode: string;
   kejujuran: string[];
 };
+
+// ============================================================
+// ROOT-FIX PETA WAKTU — TIGA PILAR (perintah pemilik: "Bukan ditambal…
+// digali dan diperbaiki sampai ke akarnya"):
+//
+// PILAR 1 — ARUS ANTAR-LEVEL. Keluhan akar: "Tampaknya akan tembak ke M1,
+//   namun yang terjadi malah turun dulu ke M3, baru kemudian loncat ke M1."
+//   Peta lama menggambar GARIS LURUS harga→waypoint; pasar nyata bergerak
+//   ARUS: M1 = level tujuan terdekat arah dominan, M2 = level tujuan kedua,
+//   M3 = level lawan-arus terdalam. Untuk tiap level peta kini menghitung
+//   DISTRIBUSI RUTE: LANGSUNG / DETOUR_DULU (turun dulu ke M3, baru loncat
+//   ke M1) / ISTIRAHAT_DULU (konsolidasi sebelum jalan) / TEMBAK_LONCAT
+//   (squeeze dorongan paksa) — lengkap kedalaman detour, hari detour,
+//   tanggal loncat, dan bukti bensin per-rute.
+//
+// PILAR 2 — FATAMORGANA vs ARUS NYATA. Gerakan harga yang TIDAK dibayar
+//   bensin = pantulan gurun (fatamorgana), bukan arus. Indeks FM 0–100 dari
+//   6 komponen TERUKUR (bukan perasaan): harga berjalan tanpa bensin,
+//   rally tanpa dana (OI menyusut), volume lesu di bawah median, terentang
+//   dari EMA21, funding overheat, whale jebakan. ≥55 FATAMORGANA ·
+//   ≤35 ARUS_NYATA · di antaranya MENUNGGU_BUKTI.
+//
+// PILAR 3 — RUMUS LENGKAP. Seluruh formula peta ditulis eksplisit (nama,
+//   rumus, arti) — setiap angka bisa diadili ulang; tidak ada kotak hitam.
+// ============================================================
+export type ArusRute = { rute: 'LANGSUNG' | 'DETOUR_DULU' | 'ISTIRAHAT_DULU' | 'TEMBAK_LONCAT'; p: number; bukti: string };
+export type ArusAntarLevel = {
+  level: 'M1' | 'M2' | 'M3';
+  harga: number;
+  narasi: string;              // kalimat arus: "tampak tembak ke M1, namun rute terkuat turun dulu ke M3, baru loncat ke M1"
+  ruteUtama: ArusRute['rute'];
+  pRuteUtama: number;
+  distribusi: ArusRute[];
+  detourSasaran: number | null;   // kalau DETOUR_DULU: level lawan-arus yang disinggahi dulu
+  detourPct: number | null;
+  detourHari: number | null;
+  tanggalLoncat: string | null;   // estimasi TIBA di level ini lewat rute utama (detour dihitung)
+  rumus: string;
+};
+export type Fatamorgana = {
+  verdict: 'ARUS_NYATA' | 'FATAMORGANA' | 'MENUNGGU_BUKTI';
+  indeks: number;
+  komponen: { k: string; v: number; sumber: string }[];
+  rumus: string;
+  narasi: string;
+};
+export type RumusPeta = { nama: string; rumus: string; arti: string };
 
 // ---------------- cache ----------------
 let cache: { at: number; data: PetaWaktuData } | null = null;
