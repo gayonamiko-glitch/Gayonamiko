@@ -1,8 +1,19 @@
 // ============================================================
-// MICAPROFITA-ELSA · PENAMBANG DOMPET HOLD TOKEN (dompet-hold-v1)
+// MICAPROFITA-ELSA · PENAMBANG DOMPET HOLD TOKEN (dompet-hold-v2)
 // hukum 27 — daftar dompet penyimpan ELSA (kontrak Base
 // 0x29cc30f9d113b356ce408667aa6433589cecbdca) TERTINGGI → TERENDAH,
 // lengkap: holding, %supply, VALUE, dan ESTIMASI harga beli rata-rata.
+// v2 (perintah pemilik 2026-12-15 — blind spot ditutup sampai ke akar):
+//   · RIWAYAT SALDO hidup: tiap perubahan saldo direkam ke
+//     db/elsa/dompet-hold/riwayat-saldo.jsonl (60 dtk) + anchor penuh
+//     24 jam → bahan otak dompet-arus: siapa menambah, siapa melepas
+//     sedikit demi sedikit (puntiran), rezim akumulasi/distribusi.
+//   · SEJAK KAPAN: transfer ELSA TERTUA per dompet digali (sort=asc)
+//     → pertamaElsaAt / batas jujur bila halaman tertua tanpa ELSA.
+//   · SEGARKAN CEPAT: halaman-1 holder tiap 60 dtk — perubahan saldo
+//     tampil dalam semenit, bukan menunggu 10 menit.
+//   · JENDELA ALIRAN: masuk/keluar 24 jam & 7 hari dari transfer
+//     berstempel waktu — jendela belum tertutup = NULL jujur.
 //
 // SUMBER (digali lintas medan, hukum 27):
 //   · Blockscout Base (base.blockscout.com) — dibaca lewat sesi browser
@@ -22,10 +33,14 @@ import fs from 'node:fs';
 const C = '0x29cc30f9d113b356ce408667aa6433589cecbdca';
 const BASE = 'https://base.blockscout.com';
 const DB = '/home/z/my-project/db/elsa/dompet-hold.json';
+const RIWAYAT_DIR = '/home/z/my-project/db/elsa/dompet-hold';
+const RIWAYAT = `${RIWAYAT_DIR}/riwayat-saldo.jsonl`;
 const CANDLE = '/home/z/my-project/db/elsa_cache_ELSAUSDT_D_400.json';
 const MAX_HALAMAN_HOLDER = 2;      // 2×50 = 100 dompet teratas
 const MAX_DOMPET_COST = 15;        // estimasi harga beli utk 15 dompet teratas
+const MAX_DOMPET_PERTAMA = 30;     // "sejak kapan" utk 30 dompet teratas (rotasi)
 const TRANSFER_HALAMAN_MAKS = 3;   // ≤150 transfer per dompet
+const DUST_TOKEN = 1e-4;           // ambang perubahan saldo yang dicatat (anti-noise)
 const TTL_HOLDER = 10 * 60e3;
 const TTL_COST = 60 * 60e3;
 const TTL_HARGA = 60e3;
@@ -102,6 +117,108 @@ const WEI = 1e18;
 const short = (a) => `${a.slice(0, 8)}…${a.slice(-6)}`;
 // Blockscout v2 memakai address_hash (baru) atau hash (lama) — dua-duanya didukung
 const addrOf = (o) => String(o?.hash ?? o?.address_hash ?? '').toLowerCase();
+const tokOf = (e) => String((e.token ?? {}).address_hash ?? (e.token ?? {}).address ?? '').toLowerCase();
+
+// ---------------- riwayat saldo (otak waktu dompet-arus) ----------------
+let riwayatFold = new Map();   // alamat → saldo terakhir yang sudah dicatat
+let riwayatAnchorAt = 0;       // ms anchor penuh terakhir
+
+function muatRiwayat() {
+  try {
+    if (!fs.existsSync(RIWAYAT_DIR)) fs.mkdirSync(RIWAYAT_DIR, { recursive: true });
+    const ukuran = fs.existsSync(RIWAYAT) ? fs.statSync(RIWAYAT).size : 0;
+    if (ukuran > 6 * 1024 * 1024) padatkanRiwayat();
+  } catch { /* direktori dibuat saat catat pertama */ }
+}
+
+function padatkanRiwayat() {
+  // anchor penuh TERAKHIR dipertahankan + semua baris setelahnya; sisanya dilipat
+  try {
+    const isi = fs.existsSync(RIWAYAT) ? fs.readFileSync(RIWAYAT, 'utf8').split('\n').filter(Boolean) : [];
+    let idx = -1;
+    for (let i = isi.length - 1; i >= 0; i--) { if (isi[i].includes('"f"')) { idx = i; break; } }
+    const sisa = idx >= 0 ? isi.slice(idx) : [];
+    const anchorAt = Date.now();
+    const f = {};
+    for (const [a, v] of riwayatFold) f[a] = v;
+    if (!Object.keys(f).length) for (const w of keadaan.wallets) f[w.alamat] = w.holding;
+    const baris = [JSON.stringify({ at: anchorAt, f })];
+    for (const l of sisa) { try { if (JSON.parse(l).at >= anchorAt) baris.push(l); } catch { } }
+    fs.writeFileSync(RIWAYAT, baris.join('\n') + '\n');
+    riwayatAnchorAt = anchorAt;
+    console.log(`[penambang] riwayat dipadatkan: ${isi.length} → ${baris.length} baris`);
+  } catch (e) { console.log('[penambang] padatkan gagal:', e?.message ?? e); }
+}
+
+function catatSaldo(atMs) {
+  const c = {};
+  for (const w of keadaan.wallets) {
+    const lama = riwayatFold.get(w.alamat);
+    if (lama === undefined) {
+      if (w.holding > 0) c[w.alamat] = w.holding;
+      riwayatFold.set(w.alamat, w.holding);
+    } else if (Math.abs(w.holding - lama) > Math.max(DUST_TOKEN, Math.abs(lama) * 1e-9)) {
+      c[w.alamat] = w.holding;
+      riwayatFold.set(w.alamat, w.holding);
+    }
+  }
+  try {
+    const ukuran = fs.existsSync(RIWAYAT) ? fs.statSync(RIWAYAT).size : 0;
+    if (ukuran > 6 * 1024 * 1024) { padatkanRiwayat(); return; }
+    if (riwayatAnchorAt === 0 || atMs - riwayatAnchorAt > 24 * 3600e3) {
+      const f = {};
+      for (const [a, v] of riwayatFold) f[a] = v;
+      fs.appendFileSync(RIWAYAT, JSON.stringify({ at: atMs, f }) + '\n');
+      riwayatAnchorAt = atMs;
+    } else if (Object.keys(c).length) {
+      fs.appendFileSync(RIWAYAT, JSON.stringify({ at: atMs, c }) + '\n');
+    }
+  } catch (e) { console.log('[penambang] catat riwayat gagal:', e?.message ?? e); }
+}
+
+// ---------------- segarkan cepat (halaman-1 tiap 60 dtk — data live tanpa jeda) ----------------
+async function segarkanCepat(hargaKini) {
+  const r = await bsFetch(`/api/v2/tokens/${C}/holders`);
+  if (!r || r.status !== 200 || !r.isi?.items?.length) return 0;
+  let ubah = 0;
+  for (const x of r.isi.items) {
+    const alamat = addrOf(x.address ?? {});
+    const holding = parseFloat(x.value ?? '0') / WEI;
+    if (!alamat) continue;
+    const w = keadaan.wallets.find((d) => d.alamat === alamat);
+    if (!w) continue; // pendatang baru → menunggu refresh penuh (maks 10 mnt)
+    if (Math.abs(holding - w.holding) > Math.max(DUST_TOKEN, w.holding * 1e-9)) {
+      w.holding = holding;
+      w.pctSupply = keadaan.supplyToken > 0 ? (holding / keadaan.supplyToken) * 100 : null;
+      w.nilaiUsd = hargaKini > 0 ? holding * hargaKini : null;
+      ubah++;
+    }
+  }
+  return ubah;
+}
+
+// ---------------- gali "SEJAK KAPAN" (transfer ELSA tertua, sort=asc) ----------------
+async function galiPertama(wallet) {
+  const r = await bsFetch(`/api/v2/addresses/${wallet.alamat}/token-transfers?type=ERC-20&sort=asc`);
+  wallet.__firstAt = Date.now();
+  if (!r || r.status !== 200) return;
+  const items = r.isi.items ?? [];
+  const t0 = items.length ? Date.parse(items[0].timestamp ?? '') : null;
+  const tAkhir = items.length ? Date.parse(items[items.length - 1].timestamp ?? '') : null;
+  const pertamaElsa = items.find((e) => tokOf(e) === C);
+  if (pertamaElsa) {
+    wallet.pertamaElsaAt = Date.parse(pertamaElsa.timestamp ?? '');
+    wallet.pertamaElsaNilai = parseFloat(pertamaElsa.total?.value ?? '0') / WEI;
+    wallet.pertamaElsaSumber = 'transfer ELSA tertua di halaman asc Blockscout — bukti "sejak kapan"';
+  } else if (tAkhir) {
+    // halaman tertua tanpa ELSA → umur posisi dibatasi dari atas, jujur
+    wallet.pertamaElsaBatas = tAkhir;
+    wallet.pertamaAktivitasAt = t0;
+    wallet.pertamaElsaSumber = t0
+      ? `50 transfer tertua tanpa ELSA — dompet aktif di rantai sejak ${new Date(t0).toISOString().slice(0, 10)}, ELSA pertamanya datang SETELAH ${new Date(tAkhir).toISOString().slice(0, 10)} (batas, bukan karangan)`
+      : 'halaman tertua kosong — NULL jujur';
+  }
+}
 
 // ---------------- penambangan ----------------
 async function tambangHolder(hargaKini) {
@@ -151,6 +268,10 @@ async function tambangHolder(hargaKini) {
 
 async function galiCostBasis(wallet, hargaKini) {
   let masukV = 0, masukBiaya = 0, keluarV = 0, sampel = 0, praCandle = 0, dilihat = 0;
+  // jendela aliran berstempel waktu (v2): masuk/keluar 24 jam & 7 hari
+  let masuk24 = 0, keluar24 = 0, masuk7 = 0, keluar7 = 0, tertua = null;
+  const batas24 = Date.now() - 24 * 3600e3;
+  const batas7 = Date.now() - 7 * 86400e3;
   let next = null;
   for (let i = 0; i < TRANSFER_HALAMAN_MAKS; i++) {
     const q = new URLSearchParams({ type: 'ERC-20', ...(next ?? {}) }).toString();
@@ -164,6 +285,13 @@ async function galiCostBasis(wallet, hargaKini) {
       if (!(v > 0)) continue;
       dilihat++;
       const masuk = addrOf(e.to) === wallet.alamat;
+      // jendela aliran tidak butuh harga — hitung sebelum filter pra-candle
+      const ts = Date.parse(e.timestamp ?? '');
+      if (ts) {
+        if (tertua === null || ts < tertua) tertua = ts;
+        if (masuk) { if (ts >= batas24) masuk24 += v; if (ts >= batas7) masuk7 += v; }
+        else { if (ts >= batas24) keluar24 += v; if (ts >= batas7) keluar7 += v; }
+      }
       const p = hargaPada(e.timestamp ?? '');
       if (p === undefined) { praCandle++; continue; }
       const px = p ?? hargaKini;
@@ -186,17 +314,25 @@ async function galiCostBasis(wallet, hargaKini) {
       : 'transfer ELSA tidak terbaca — NULL jujur';
   }
   wallet.netTransferTerlihat = { masuk: masukV, keluar: keluarV };
+  // jendela hanya diklaim penuh bila transfer terbaca mencapai lebih tua dari batas jendela
+  wallet.masuk24j = tertua != null && tertua <= batas24 ? masuk24 : null;
+  wallet.keluar24j = tertua != null && tertua <= batas24 ? keluar24 : null;
+  wallet.masuk7h = tertua != null && tertua <= batas7 ? masuk7 : null;
+  wallet.keluar7h = tertua != null && tertua <= batas7 ? keluar7 : null;
+  wallet.flowSumber = tertua != null
+    ? `jendela transfer terbaca hingga ${new Date(tertua).toISOString().slice(0, 10)}${tertua <= batas7 ? ' — 24 jam & 7 hari tertutup penuh' : tertua <= batas24 ? ' — 24 jam tertutup penuh' : ' — jendela parsial (NULL jujur)'}`
+    : null;
 }
 
 // ---------------- siklus ----------------
 let keadaan = { wallets: [], supplyToken: 1e9, holdersTotal: null, volume24j: null, holderAt: 0, costAt: 0, costIdx: 0 };
 
-// muat galian lama agar rotasi cost basis lanjut lintas restart (karya tidak boleh hilang)
+// muat galian lama agar rotasi cost basis & pertamaElsa lanjut lintas restart (karya tidak boleh hilang)
 function muatKeadaan() {
   try {
     const j = JSON.parse(fs.readFileSync(DB, 'utf8'));
     if (Array.isArray(j.wallets)) {
-      keadaan.wallets = j.wallets.map((w) => ({ ...w, __costAt: w.costAt ?? 0 }));
+      keadaan.wallets = j.wallets.map((w) => ({ ...w, __costAt: w.costAt ?? 0, __firstAt: w.firstAt ?? 0 }));
       keadaan.supplyToken = j.supplyToken ?? 1e9;
       keadaan.holdersTotal = j.holdersTotal ?? null;
       keadaan.volume24j = j.volume24j ?? null;
@@ -231,6 +367,10 @@ async function siklus() {
     } else console.log('[penambang] holder gagal — pakai cache lama');
   }
 
+  // segarkan cepat: halaman-1 holder (50 teratas) tiap siklus — perubahan saldo hidup dalam 60 dtk
+  const nUbah = await segarkanCepat(hargaKini);
+  if (nUbah > 0) console.log(`[penambang] segarkan cepat: ${nUbah} dompet saldo bergeser (60 dtk)`);
+
   // gali cost basis: 2 dompet dgn penggalian paling tua dulu (rotasi antar-restart)
   const kandidat = keadaan.wallets.slice(0, MAX_DOMPET_COST)
     .slice().sort((a, b) => (a.__costAt ?? 0) - (b.__costAt ?? 0));
@@ -240,6 +380,18 @@ async function siklus() {
     await tidur(800);
   }
   keadaan.costAt = Date.now();
+
+  // gali "SEJAK KAPAN": 3 dompet per siklus — transfer ELSA tertua (sort=asc)
+  const kandidatPertama = keadaan.wallets.slice(0, MAX_DOMPET_PERTAMA)
+    .filter((w) => w.jenis !== 'BAKAR' && !(w.pertamaElsaAt || w.pertamaElsaBatas))
+    .sort((a, b) => (a.__firstAt ?? 0) - (b.__firstAt ?? 0));
+  for (let j = 0; j < 3 && j < kandidatPertama.length; j++) {
+    await galiPertama(kandidatPertama[j]);
+    await tidur(700);
+  }
+
+  // rekam riwayat saldo — bahan otak dompet-arus (siapa menambah, siapa melepas)
+  catatSaldo(Date.now());
 
   // nilai selalu dihitung ulang dari harga segar
   for (const w of keadaan.wallets) w.nilaiUsd = hargaKini > 0 ? w.holding * hargaKini : null;
@@ -258,11 +410,13 @@ async function siklus() {
     top10PctSupply: top10Pct,
     nAvgBuy: dgnAvg.length, nUntung: untung, nRugi: dgnAvg.length - untung,
     holderUmur: kini - keadaan.holderAt, costUmur: kini - keadaan.costAt,
-    wallets: keadaan.wallets.map(({ __costAt, ...w }) => ({ ...w, costAt: __costAt ?? 0 })),
+    wallets: keadaan.wallets.map(({ __costAt, __firstAt, ...w }) => ({ ...w, costAt: __costAt ?? 0, firstAt: __firstAt ?? 0 })),
     kejujuran: [
       'on-chain Base saja: dompet yang duduk DI DALAM venue terpusat (hot/cold wallet exchange) tak terlihat per pemilik — tersatukan sebagai alamat exchange bila Blockscout beri label',
       'harga beli = ESTIMASI dari transfer ELSA terakhir per dompet (maks 150) — bukan pembukuan rantai penuh; transfer sebelum candle pertama venue dilewati',
-      'value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit',
+      'value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit, saldo teratas digerakkan ulang tiap 60 dtk',
+      'sejak kapan = transfer ELSA tertua per dompet (sort=asc); bila halaman tertua belum memuat ELSA → batas atas jujur (≤), bukan tanggal karangan',
+      'riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit',
       'sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata',
     ],
   };
@@ -274,10 +428,11 @@ async function siklus() {
 
 muatCandle();
 muatKeadaan();
+muatRiwayat();
 if (SUKU) {
   await siklus();
 } else {
-  console.log('[penambang] DOMPET HOLD TOKEN hidup — siklus 60 dtk, holder 10 mnt, cost basis rotasi');
+  console.log('[penambang] DOMPET HOLD TOKEN v2 hidup — siklus 60 dtk: saldo cepat + cost basis + sejak-kapan + riwayat arus; holder penuh 10 mnt');
   for (;;) {
     try { await siklus(); } catch (e) { console.log('[penambang] siklus gagal:', e?.message ?? e); }
     await tidur(60000);

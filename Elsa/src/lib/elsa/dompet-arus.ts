@@ -75,6 +75,7 @@ export type ArusDompet = {
   riwayatSejak: number | null;
   riwayatSampel: number;
   garisWaktu: TitikWaktu[];
+  perDompet: Record<string, TrenDompet>;   // alamat → bacaan tren (menambah/melepas/diam)
   rezim24j: Rezim;
   rezim7h: Rezim;
   akumulasi24j: number | null;       // Σ kenaikan saldo dompet (24j/sebagian)
@@ -214,7 +215,7 @@ export function hitungArus(
   if (garisWaktu.length > 700) garisWaktu.splice(0, garisWaktu.length - 700);
 
   // ---- per dompet: tren + puntiran ----
-  const perDompet: TrenDompet[] = [];
+  const perDompet: Record<string, TrenDompet> = {};
   const daftarPuntiran: Puntiran[] = [];
   let nNaik = 0, nTurun = 0, nDiam = 0, nBelum = 0;
   let akumulasi = 0, distribusi = 0, adaDelta = false;
@@ -223,12 +224,13 @@ export function hitungArus(
     const s = seri.get(w.alamat.toLowerCase()) ?? seri.get(w.alamat);
     if (!s || s.length < 2) {
       nBelum++;
-      perDompet.push({
+      const belum: TrenDompet = {
         alamat: w.alamat, terpantauSejak: s?.[0]?.t ?? null, jendelaHari: null,
         delta: null, deltaPct: null, jendela: 'sebagian', nContoh: s?.length ?? 0,
         nTurunBerturut: 0, bleed: false, tren: 'BELUM_TERPANTAU', trenNama: NAMA_TREN.BELUM_TERPANTAU,
         alasan: 'saldo belum terlihat berubah — riwayat baru dibuka / dompet benar-benar diam',
-      });
+      };
+      perDompet[w.alamat.toLowerCase()] = belum;
       continue;
     }
     const target24 = now - 24 * 3600e3;
@@ -241,11 +243,12 @@ export function hitungArus(
     const { tren, alasan } = klasifikasi(deltaPct);
     const bleed = tren === 'LEPAS_SEDIKIT' && streak.n >= 3;
     const labelJendela = penuh ? '24j' : jendelaHari >= (7 * 24 - 2) ? '7h' : 'sebagian';
-    perDompet.push({
+    const td: TrenDompet = {
       alamat: w.alamat, terpantauSejak: s[0].t, jendelaHari,
       delta, deltaPct, jendela: labelJendela as TrenDompet['jendela'],
       nContoh: s.length, nTurunBerturut: streak.n, bleed, tren, trenNama: NAMA_TREN[tren], alasan,
-    });
+    };
+    perDompet[w.alamat.toLowerCase()] = td;
     if (tren === 'MENAMBAH' || tren === 'NAIK_LEMBUT') { nNaik++; akumulasi += delta; adaDelta = true; }
     else if (tren === 'MELEPAS' || tren === 'LEPAS_SEDIKIT') { nTurun++; distribusi += Math.abs(delta); adaDelta = true; }
     else nDiam++;
@@ -284,6 +287,7 @@ export function hitungArus(
     at: new Date(now).toISOString(),
     riwayatSejak, riwayatSampel: sampelTotal,
     garisWaktu,
+    perDompet,
     rezim24j, rezim7h,
     akumulasi24j: adaDelta ? akumulasi : null,
     distribusi24j: adaDelta ? distribusi : null,
