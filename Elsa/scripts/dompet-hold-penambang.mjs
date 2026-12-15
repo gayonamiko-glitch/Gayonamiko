@@ -52,8 +52,10 @@ const TTL_HOLDER = 10 * 60e3;
 const TTL_COST = 60 * 60e3;
 const TTL_HARGA = 60e3;
 const TTL_FLOW = 30 * 60e3;        // jendela arus > 30 mnt → digali ulang (sweep)
-const ARUS_PER_SIKLUS = 6;         // dompet digali arus per siklus (60 dtk)
+const ARUS_PER_SIKLUS = 4;         // dompet digali arus per siklus (60 dtk)
 const ARUS_HALAMAN_CEPAT = 2;      // maks halaman transfer utk jendela cepat
+const ARUS_PARSIAL_PER_SIKLUS = 2; // dompet parsial (aktif) digali LEBIH DALAM per siklus
+const ARUS_HALAMAN_MENDALAM = 6;   // ≤300 transfer utk hot wallet (jendela 24j tak selalu kecapai → NULL jujur tetap)
 const ARUS_BASI_MS = 24 * 3600e3;  // jendela diukur > 24 jam = BASI → NULL jujur
 const SUKU = process.env.SUKU === '1'; // mode satu siklus (uji)
 
@@ -365,15 +367,16 @@ function pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, s
   wallet.flowAt = Date.now();
 }
 
-// gali arus CEPAT: 1-2 halaman transfer terbaru per dompet — tanpa harga,
+// gali arus CEPAT: 2-6 halaman transfer terbaru per dompet — tanpa harga,
 // murni jendela 24j/7h. Tujuan: jendela SELURUH dompet segar (sweep rotasi),
-// bukan cuma 15 teratas (akar blind spot v2).
-async function galiArusCepat(wallet) {
+// bukan cuma 15 teratas (akar blind spot v2). Halaman lebih dalam = utk
+// hot wallet yang 100 transfer teratasnya tak mencapai batas 24 jam.
+async function galiArusCepat(wallet, halamanMaks = ARUS_HALAMAN_CEPAT) {
   let masuk24 = 0, keluar24 = 0, masuk7 = 0, keluar7 = 0, tertua = null;
   const batas24 = Date.now() - 24 * 3600e3;
   const batas7 = Date.now() - 7 * 86400e3;
   let next = null;
-  for (let i = 0; i < ARUS_HALAMAN_CEPAT; i++) {
+  for (let i = 0; i < halamanMaks; i++) {
     const q = new URLSearchParams({ type: 'ERC-20', ...(next ?? {}) }).toString();
     const r = await bsFetch(`/api/v2/addresses/${wallet.alamat}/token-transfers?${q}`);
     if (!r || r.status !== 200) break;
@@ -395,7 +398,7 @@ async function galiArusCepat(wallet) {
     if (tertua != null && tertua <= batas24) break; // jendela 24j sudah tertutup — cukup
     await tidur(700);
   }
-  pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, `sweep arus ${ARUS_HALAMAN_CEPAT * 50} transfer terbaru`);
+  pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, `sweep arus ${halamanMaks * 50} transfer terbaru`);
 }
 
 // ---------------- siklus ----------------
@@ -464,7 +467,7 @@ async function siklus() {
     await tidur(700);
   }
 
-  // SWEEP ARUS (v3): 6 dompet dgn jendela paling usang dulu — flowAt > 30 mnt
+  // SWEEP ARUS (v3): 4 dompet dgn jendela paling usang dulu — flowAt > 30 mnt
   // = digali ulang; tanpa ini arus dompet ke-16..100 tak pernah terbaca
   // (NULL dibias 0 → "semua TAHAN" palsu) dan jendela yang ada membeku usang.
   const usang = keadaan.wallets
@@ -478,6 +481,20 @@ async function siklus() {
     await tidur(600);
   }
   if (nArus) console.log(`[penambang] sweep arus: ${nArus} dompet jendela segar (sisa usang: ${usang.length - nArus})`);
+
+  // MENDALAM PARSIAL (v3.1): hot wallet yang 100 transfer tak mencapai batas 24j
+  // digali lebih dalam (6 halaman) — mereka justru pembuat gerak terbesar;
+  // kalau tetap tak kecapai → NULL jujur (dibaca ulang tiap siklus).
+  const parsial = keadaan.wallets
+    .filter((w) => w.jenis !== 'BAKAR' && w.alamat && w.flowAt && w.masuk24j === null)
+    .sort((a, b) => (a.flowAt ?? 0) - (b.flowAt ?? 0));
+  let nDalam = 0;
+  for (let j = 0; j < ARUS_PARSIAL_PER_SIKLUS && j < parsial.length; j++) {
+    await galiArusCepat(parsial[j], ARUS_HALAMAN_MENDALAM);
+    nDalam++;
+    await tidur(600);
+  }
+  if (nDalam) console.log(`[penambang] gali dalam parsial: ${nDalam} hot wallet (sisa parsial: ${parsial.length - nDalam})`);
 
   // rekam riwayat saldo — bahan otak dompet-arus (siapa menambah, siapa melepas)
   catatSaldo(Date.now());
