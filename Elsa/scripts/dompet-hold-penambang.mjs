@@ -14,6 +14,13 @@
 //     tampil dalam semenit, bukan menunggu 10 menit.
 //   · JENDELA ALIRAN: masuk/keluar 24 jam & 7 hari dari transfer
 //     berstempel waktu — jendela belum tertutup = NULL jujur.
+//   · SWEEP ARUS (v3 2026-12-15 — akar blind spot ditutup): dulu arus
+//     hanya digali di cost-basis rotasi (15 dompet teratas, 2/siklus) →
+//     85/100 dompet arusnya TAK PERNAH terbaca dan otak pembaca membiaskan
+//     NULL→0 = "semua TAHAN" palsu. Kini setiap siklus 6 dompet
+//     paling usang jendelanya digali cepat (1-2 halaman transfer) →
+//     seluruh 100 dompet jendelanya segar ≤ ~17 mnt; flowAt dicap per
+//     dompet; jendela >24 jam dianggap BASI → NULL jujur, bukan nol.
 //
 // SUMBER (digali lintas medan, hukum 27):
 //   · Blockscout Base (base.blockscout.com) — dibaca lewat sesi browser
@@ -44,6 +51,10 @@ const DUST_TOKEN = 1e-4;           // ambang perubahan saldo yang dicatat (anti-
 const TTL_HOLDER = 10 * 60e3;
 const TTL_COST = 60 * 60e3;
 const TTL_HARGA = 60e3;
+const TTL_FLOW = 30 * 60e3;        // jendela arus > 30 mnt → digali ulang (sweep)
+const ARUS_PER_SIKLUS = 6;         // dompet digali arus per siklus (60 dtk)
+const ARUS_HALAMAN_CEPAT = 2;      // maks halaman transfer utk jendela cepat
+const ARUS_BASI_MS = 24 * 3600e3;  // jendela diukur > 24 jam = BASI → NULL jujur
 const SUKU = process.env.SUKU === '1'; // mode satu siklus (uji)
 
 // ---------------- alat ----------------
@@ -336,14 +347,55 @@ async function galiCostBasis(wallet, hargaKini) {
       : 'transfer ELSA tidak terbaca — NULL jujur';
   }
   wallet.netTransferTerlihat = { masuk: masukV, keluar: keluarV };
-  // jendela hanya diklaim penuh bila transfer terbaca mencapai lebih tua dari batas jendela
+  pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, `≤${TRANSFER_HALAMAN_MAKS * 50} transfer terakhir`);
+}
+
+// pasang jendela arus + cap flowAt (dipakai galiCostBasis & galiArusCepat)
+// jendela hanya diklaim penuh bila transfer terbaca mencapai lebih tua dari batas jendela
+function pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, sumberTeks) {
+  const batas24 = Date.now() - 24 * 3600e3;
+  const batas7 = Date.now() - 7 * 86400e3;
   wallet.masuk24j = tertua != null && tertua <= batas24 ? masuk24 : null;
   wallet.keluar24j = tertua != null && tertua <= batas24 ? keluar24 : null;
   wallet.masuk7h = tertua != null && tertua <= batas7 ? masuk7 : null;
   wallet.keluar7h = tertua != null && tertua <= batas7 ? keluar7 : null;
   wallet.flowSumber = tertua != null
-    ? `jendela transfer terbaca hingga ${new Date(tertua).toISOString().slice(0, 10)}${tertua <= batas7 ? ' — 24 jam & 7 hari tertutup penuh' : tertua <= batas24 ? ' — 24 jam tertutup penuh' : ' — jendela parsial (NULL jujur)'}`
+    ? `jendela transfer terbaca hingga ${new Date(tertua).toISOString().slice(0, 10)} (${sumberTeks})${tertua <= batas7 ? ' — 24 jam & 7 hari tertutup penuh' : tertua <= batas24 ? ' — 24 jam tertutup penuh' : ' — jendela parsial (NULL jujur)'}`
     : null;
+  wallet.flowAt = Date.now();
+}
+
+// gali arus CEPAT: 1-2 halaman transfer terbaru per dompet — tanpa harga,
+// murni jendela 24j/7h. Tujuan: jendela SELURUH dompet segar (sweep rotasi),
+// bukan cuma 15 teratas (akar blind spot v2).
+async function galiArusCepat(wallet) {
+  let masuk24 = 0, keluar24 = 0, masuk7 = 0, keluar7 = 0, tertua = null;
+  const batas24 = Date.now() - 24 * 3600e3;
+  const batas7 = Date.now() - 7 * 86400e3;
+  let next = null;
+  for (let i = 0; i < ARUS_HALAMAN_CEPAT; i++) {
+    const q = new URLSearchParams({ type: 'ERC-20', ...(next ?? {}) }).toString();
+    const r = await bsFetch(`/api/v2/addresses/${wallet.alamat}/token-transfers?${q}`);
+    if (!r || r.status !== 200) break;
+    const items = r.isi.items ?? [];
+    for (const e of items) {
+      const tok = ((e.token ?? {}).address_hash ?? (e.token ?? {}).address ?? '').toLowerCase();
+      if (tok !== C) continue;
+      const v = parseFloat(e.total?.value ?? '0') / WEI;
+      if (!(v > 0)) continue;
+      const masuk = addrOf(e.to) === wallet.alamat;
+      const ts = Date.parse(e.timestamp ?? '');
+      if (!ts) continue;
+      if (tertua === null || ts < tertua) tertua = ts;
+      if (masuk) { if (ts >= batas24) masuk24 += v; if (ts >= batas7) masuk7 += v; }
+      else { if (ts >= batas24) keluar24 += v; if (ts >= batas7) keluar7 += v; }
+    }
+    next = r.isi.next_page_params;
+    if (!next) break;
+    if (tertua != null && tertua <= batas24) break; // jendela 24j sudah tertutup — cukup
+    await tidur(700);
+  }
+  pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, `sweep arus ${ARUS_HALAMAN_CEPAT * 50} transfer terbaru`);
 }
 
 // ---------------- siklus ----------------
@@ -412,11 +464,39 @@ async function siklus() {
     await tidur(700);
   }
 
+  // SWEEP ARUS (v3): 6 dompet dgn jendela paling usang dulu — flowAt > 30 mnt
+  // = digali ulang; tanpa ini arus dompet ke-16..100 tak pernah terbaca
+  // (NULL dibias 0 → "semua TAHAN" palsu) dan jendela yang ada membeku usang.
+  const usang = keadaan.wallets
+    .filter((w) => w.jenis !== 'BAKAR' && w.alamat)
+    .filter((w) => !w.flowAt || kini - w.flowAt > TTL_FLOW)
+    .sort((a, b) => (a.flowAt ?? 0) - (b.flowAt ?? 0));
+  let nArus = 0;
+  for (let j = 0; j < ARUS_PER_SIKLUS && j < usang.length; j++) {
+    await galiArusCepat(usang[j]);
+    nArus++;
+    await tidur(600);
+  }
+  if (nArus) console.log(`[penambang] sweep arus: ${nArus} dompet jendela segar (sisa usang: ${usang.length - nArus})`);
+
   // rekam riwayat saldo — bahan otak dompet-arus (siapa menambah, siapa melepas)
   catatSaldo(Date.now());
 
   // nilai selalu dihitung ulang dari harga segar
   for (const w of keadaan.wallets) w.nilaiUsd = hargaKini > 0 ? w.holding * hargaKini : null;
+
+  // CAP BASI (v3): jendela diukur > 24 jam = basi — NULL jujur, dilarang
+  // menyamar jadi nol. Sweep rotasi mengejar ulang; sampai digali, otak
+  // pembaca melihat "arus tak terbaca", bukan "tahan".
+  let nBasi = 0;
+  for (const w of keadaan.wallets) {
+    if (w.flowAt && kini - w.flowAt > ARUS_BASI_MS && (w.masuk24j !== undefined)) {
+      w.masuk24j = null; w.keluar24j = null; w.masuk7h = null; w.keluar7h = null;
+      const hariLalu = Math.round((kini - w.flowAt) / 86400e3);
+      w.flowSumber = `jendela terakhir diukur ${hariLalu} hari lalu — BASI, NULL jujur sampai sweep digali ulang`;
+      nBasi++;
+    }
+  }
 
   const terpantau = keadaan.wallets.reduce((s, w) => s + w.holding, 0);
   const top10Pct = keadaan.wallets.slice(0, 10).reduce((s, w) => s + (w.pctSupply ?? 0), 0);
@@ -439,13 +519,14 @@ async function siklus() {
       'value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit, saldo teratas digerakkan ulang tiap 60 dtk',
       'sejak kapan = paginasi transfer ELSA per dompet sampai dasar list; dompet berat yang belum sampai dasar → batas bawah jujur (≥), bukan tanggal karangan',
       'riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit',
+      'sweep arus v3: setiap siklus 6 dompet jendelanya paling usang digali ulang (1-2 halaman transfer) — jendela seluruh dompet segar ≤ ~17 mnt; jendela >24 jam = BASI → NULL jujur (arus tak terbaca ≠ arus nol); jendela parsial (dompet sangat aktif) juga NULL jujur — nol tidak pernah dikarang',
       'sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata',
     ],
   };
   const tmp = `${DB}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 1));
   fs.renameSync(tmp, DB);
-  console.log(`[penambang] simpan ${data.wallets.length} dompet · harga ${hargaSumber} · total nilai $${(terpantau * (hargaKini || 0)).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
+  console.log(`[penambang] simpan ${data.wallets.length} dompet · harga ${hargaSumber} · sweep ${nArus} arus, basi ${nBasi} · total nilai $${(terpantau * (hargaKini || 0)).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
 }
 
 muatCandle();
