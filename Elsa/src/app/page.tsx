@@ -16,6 +16,7 @@ import type { LMCFData, JalurData, PetaChart, Radar } from '@/lib/elsa/lmcf';
 import type { JalurMasukData } from '@/lib/elsa/jalur';
 import type { GravitasData } from '@/lib/elsa/gravitas'; // GRAVITAS (gravitas-v1) — tab lahir dari keputusan sendiri
 import type { SikapHolder } from '@/lib/elsa/dompet-sikap';
+import type { ArusDompet, TitikWaktu } from '@/lib/elsa/dompet-arus'; // dompet-arus-v1 — pola waktu akumulasi/distribusi (blind spot ditutup)
 import type { WallstreetData, Kejutan, PrintTape, LevelDinding } from '@/lib/elsa/wallstreet';
 import type { OpsData } from '@/lib/elsa/wallstreet-ops';
 import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
@@ -9227,11 +9228,21 @@ type DompetHoldData = {
   nilaiTotalTerpantau: number; nAvgBuy: number; nUntung: number; nRugi: number;
   holderUmur: number; costUmur: number; kejujuran: string[];
   sikap?: SikapHolder;
+  arus?: ArusDompet;
   wallets: {
     peringkat: number; alamat: string; alamatPendek: string; label: string | null; jenis: string;
     holding: number; pctSupply: number | null; nilaiUsd: number | null;
     avgBuy: number | null; avgBuyN: number; avgBuySumber: string; uPnlPct: number | null;
     sikap?: string | null; sikapNama?: string | null;
+    pertamaElsaAt?: number | null; pertamaElsaBatas?: number | null; pertamaAktivitasAt?: number | null;
+    pertamaElsaSumber?: string;
+    masuk24j?: number | null; keluar24j?: number | null; masuk7h?: number | null; keluar7h?: number | null;
+    flowSumber?: string | null;
+    tren?: string | null; trenNama?: string | null;
+    deltaArus?: number | null; deltaArusPct?: number | null;
+    jendelaArus?: string | null; jendelaArusHari?: number | null;
+    nTurunBerturut?: number; bleed?: boolean; arusAlasan?: string | null;
+    umurPertamaHari?: number | null; umurPertamaBatasHari?: number | null; umurAktivitasHari?: number | null;
   }[];
 };
 
