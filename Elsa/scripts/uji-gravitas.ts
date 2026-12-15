@@ -44,7 +44,7 @@ console.log('--- UJI ORGAN v3 HIDUP ---');
 let v3 = 0;
 const t = g.dompetTraektori, l = g.lintasExchange, a = g.amunisi;
 // V3-1: traektori hidup — ada baris dompet, sejak kapan terbaca, klasifikasi sah
-const klasSah = ['MENAMBAH-AMUNISI', 'DISTRIBUSI-PERLAHAN', 'PANEN-KELUAR', 'TAHAN', 'BARU-POSISI', 'KONTRAK-PASIF', 'KONTRAK-MENYALURKAN', 'KONTRAK-MENYERAP'];
+const klasSah = ['MENAMBAH-AMUNISI', 'DISTRIBUSI-PERLAHAN', 'PANEN-KELUAR', 'TAHAN', 'BARU-POSISI', 'KONTRAK-PASIF', 'KONTRAK-MENYALURKAN', 'KONTRAK-MENYERAP', 'ARUS-TAK-TERBACA'];
 const tOK = t.baris.length > 0 && t.baris.every((b) => klasSah.includes(b.klasifikasi) && b.alamat.length > 10) && t.baris.some((b) => b.sejakKapan !== null) && t.jejakSumber.length > 10;
 console.log(`${tOK ? '✓' : '✗'} V3-1 traektori: ${t.baris.length} dompet tampil · menambah ${t.ringkas.nMenambah} · distribusi ${t.ringkas.nDistribusi} · panen ${t.ringkas.nPanen} · tahan ${t.ringkas.nTahan} · baru ${t.ringkas.nBaru} · kontrak-salur ${t.ringkas.nKontrakMenyalurkan} · lantang ${t.ringkas.lantang} · sejak-kapan terbaca ${t.baris.filter((b) => b.sejakKapan !== null).length}/${t.baris.length}`);
 if (tOK) v3++;
