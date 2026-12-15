@@ -36330,3 +36330,12 @@
 {"at":"2026-12-15T14:06:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T14:07:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T14:08:36.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T14:09:37.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T14:10:42.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T14:11:43.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T14:12:44.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T14:13:47.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T14:14:23.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
+{"at":"2026-12-15T14:14:43.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":000,"lulus":0}}
+{"at":"2026-12-15T14:14:44.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":4272}}
+{"at":"2026-12-15T14:14:52.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
