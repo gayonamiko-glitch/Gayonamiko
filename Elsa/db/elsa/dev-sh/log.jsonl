@@ -66487,3 +66487,17 @@
 {"at":"2026-12-15T03:28:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":236,"mode":"dev.sh"}}
 {"at":"2026-12-15T03:29:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":266,"mode":"dev.sh"}}
 {"at":"2026-12-15T03:29:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":297,"mode":"dev.sh"}}
+{"at":"2026-12-15T03:30:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":327,"mode":"dev.sh"}}
+{"at":"2026-12-15T03:30:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":357,"mode":"dev.sh"}}
+{"at":"2026-12-15T03:31:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":373,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:31:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":385,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:31:27.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa 200 in 375ms (compile: 326ms, render: 49ms)  GET /api/elsa 200 in 94ms (compile: 64ms, render: 29ms)  GET /api/e","restart_ke":2}}
+{"at":"2026-12-15T03:31:27.000Z","peristiwa":"MULAI","detail":{"pid":24877,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T03:31:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-15T03:32:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":48,"mode":"dev.sh"}}
+{"at":"2026-12-15T03:32:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":63,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:32:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":75,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:32:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":87,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:33:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":97,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:33:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":109,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T03:33:25.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa 200 in 15ms (compile: 1691µs, render: 14ms)  GET /api/elsa/ujian-mandiri 200 in 34ms (compile: 2ms, render: 32m"}}
