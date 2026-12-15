@@ -68523,3 +68523,4 @@
 {"at":"2026-12-15T14:41:17.000Z","peristiwa":"MULAI","detail":{"pid":29260,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T14:41:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-15T14:41:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:42:00.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 41ms (compile: 26ms, render: 15ms)  GET /api/elsa 200 in 26ms (compile: 1614µs, render: 24ms)  GET /api/elsa/ujian-mandiri 200 in 2.1s (compile: 545ms, render: 1568ms)  GET /api/elsa 200 in 22ms (compile: 3ms, render: 19ms)  GET /api/pha"}}
