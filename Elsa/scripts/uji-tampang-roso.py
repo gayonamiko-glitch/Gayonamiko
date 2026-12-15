@@ -1,4 +1,5 @@
 # uji-tampang-roso.py — cek visual tab RADAR ROSO (isolated chromium, tak ganggu sesi penambang)
+# melewati gerbang pengunjung (MICAPROFITA + kode) lalu masuk tab RADAR ROSO
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -6,13 +7,25 @@ URL = "http://localhost:3000"
 OUT = "/tmp/render/roso"
 
 with sync_playwright() as p:
-    b = p.chromium.launch(headless=True, args=["--no-sandbox"])
-    pg = b.new_page(viewport={"width": 1440, "height": 2200}, device_scale_factor=1)
-    pg.goto(URL, wait_until="domcontentloaded", timeout=120000)
-    # tunggu tombol tab muncul (nav dirender setelah data arena siap)
-    pg.wait_for_selector("button:has-text('RADAR ROSO')", timeout=120000, state="visible")
+    b = p.chromium.launch(headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
+    pg = b.new_page(viewport={"width": 1440, "height": 1100}, device_scale_factor=1)
+    pg.goto(URL, wait_until="domcontentloaded", timeout=180000)
+    # tahap gerbang 1: ketik MICAPROFITA di search bar → OK
+    pg.wait_for_selector("input", timeout=120000, state="visible")
+    inp = pg.locator("input").first
+    inp.fill("MICAPROFITA")
+    pg.get_by_text("OK", exact=True).first.click(timeout=20000)
+    pg.wait_for_timeout(2500)
+    # tahap gerbang 2: kode masuk
+    ada_input = pg.locator("input").count()
+    if ada_input > 0:
+        pg.locator("input").first.fill("20030303")
+        pg.locator("input").first.press("Enter")
+        pg.wait_for_timeout(3000)
+    # tunggu nav arena muncul (data arena dimuat client-side)
+    pg.wait_for_selector("button:has-text('RADAR ROSO')", timeout=180000, state="visible")
     pg.get_by_text("RADAR ROSO", exact=True).first.click(timeout=30000)
-    pg.wait_for_timeout(15000)  # tunggu fetch API + render
+    pg.wait_for_timeout(18000)  # tunggu fetch API radar-roso + render
     teks = pg.inner_text("body")
     cek = {
         "kepala_tesis": "FAKE LIQUIDATION AGENDA" in teks,
@@ -21,17 +34,17 @@ with sync_playwright() as p:
         "sinyal_10": "sepuluh sinyal" in teks,
         "menunggu_menyerap": "MENYERAP LEBIH DAHULU" in teks,
         "garis_waktu": "garis waktu net arus" in teks,
-        "venue_row": "bitget" in teks,
+        "venue_bitget": "bitget" in teks,
         "vonis": "vonis radar" in teks,
     }
     print("CEK:", cek)
-    # screenshot penuh (full page scroll)
     pg.screenshot(path=f"{OUT}-penuh.png", full_page=True)
-    # screenshot kartu arus (scroll ke posisi)
     el = pg.get_by_text("ARUS DOMPET BESAR", exact=False).first
-    if el.count() > 0:
-        el.scroll_into_view_if_needed()
+    try:
+        el.scroll_into_view_if_needed(timeout=10000)
         pg.wait_for_timeout(500)
         pg.screenshot(path=f"{OUT}-arus.png")
+    except Exception as e:
+        print("scroll arus gagal:", str(e)[:80])
     b.close()
 print("OK")
