@@ -36364,3 +36364,14 @@
 {"at":"2026-12-15T14:39:42.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T14:41:14.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-15T14:42:20.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-15T14:43:25.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-15T14:43:25.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" POST /api/elsa/briefing 200 in 316ms (compile: 233ms, render: 82ms)  GET /api/elsa 200 in 26ms (compile: 6ms, render: 20ms)  GET /api/elsa 200 in 41ms (compile: 26ms, render: 15ms)  GET /api/elsa 200 in 26ms (compile: 1614µs, render: 24ms)  GET /api/elsa/uji"}}
+{"at":"2026-12-15T14:43:29.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-15T14:43:37.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-15T14:44:42.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T14:45:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-15T14:46:54.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-15T14:46:54.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" GET /api/elsa 200 in 16ms (compile: 2ms, render: 14ms)  GET /api/eul 404 in 52ms (compile: 4ms, render: 48ms)  GET /api/pharos 404 in 67ms (compile: 16ms, render: 51ms)  GET /api/btr 404 in 37ms (compile: 4ms, render: 33ms)  GET /api/elsa 200 in 15ms (compile"}}
+{"at":"2026-12-15T14:46:57.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-15T14:47:20.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-15T14:48:56.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
