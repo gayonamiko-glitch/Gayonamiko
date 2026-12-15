@@ -7866,7 +7866,7 @@ function TabGravitas() {
 
   const toneStatus = (s: string) => s === 'TEPAT' ? 'hijau' as const : s === 'TEMBUS' ? 'ungu' as const : (s === 'GAGAL-ARAH' || s === 'KEWALUARSA') ? 'merah' as const : 'amber' as const;
   const toneJenis = (j: string) => j === 'DITURUNKAN' ? 'merah' as const : 'hijau' as const;
-  const toneKlas = (k: string) => k === 'MENAMBAH-AMUNISI' ? 'hijau' as const : (k === 'DISTRIBUSI-PERLAHAN' || k === 'PANEN-KELUAR' || k === 'KONTRAK-MENYALURKAN') ? 'merah' as const : (k === 'BARU-POSISI' || k === 'KONTRAK-MENYERAP') ? 'amber' as const : 'netral' as const;
+  const toneKlas = (k: string) => k === 'MENAMBAH-AMUNISI' ? 'hijau' as const : (k === 'DISTRIBUSI-PERLAHAN' || k === 'PANEN-KELUAR' || k === 'KONTRAK-MENYALURKAN') ? 'merah' as const : (k === 'BARU-POSISI' || k === 'KONTRAK-MENYERAP') ? 'amber' as const : k === 'ARUS-TAK-TERBACA' ? 'amber' as const : 'netral' as const;
   const pasalUrut = [...g.pasal].sort((a, b) => (a.tglTengah ?? '9999').localeCompare(b.tglTengah ?? '9999'));
 
   return (
@@ -7908,6 +7908,7 @@ function TabGravitas() {
           <Badge tone="netral">tahan {g.dompetTraektori.ringkas.nTahan}</Badge>
           <Badge tone="amber">posisi baru {g.dompetTraektori.ringkas.nBaru}</Badge>
           <Badge tone="netral">kontrak salur {g.dompetTraektori.ringkas.nKontrakMenyalurkan}</Badge>
+          {(g.dompetTraektori.ringkas.nArusTakTerbaca ?? 0) > 0 && <Badge tone="amber">arus tak terbaca {g.dompetTraektori.ringkas.nArusTakTerbaca} (sweep mengejar)</Badge>}
           <span className="text-neutral-400">amunisi masuk {g.dompetTraektori.ringkas.amunisiMasuk24j.toLocaleString('id-ID')} vs keluar {g.dompetTraektori.ringkas.panenKeluar24j.toLocaleString('id-ID')} ELSA/24j · lantang {g.dompetTraektori.ringkas.lantang?.toLocaleString('id-ID') ?? '—'} · top10 {g.dompetTraektori.ringkas.top10PctSupply ?? '—'}% supply · holder {g.dompetTraektori.ringkas.holdersTotal?.toLocaleString('id-ID') ?? '—'}</span>
         </div>
         {(g.dompetTraektori.penambahTerbesar.length > 0 || g.dompetTraektori.distribusiTerbesar.length > 0) && (
@@ -7950,7 +7951,7 @@ function TabGravitas() {
                   </td>
                   <td className="py-1 pr-2" title={w.umurTeks}>{w.sejakKapan ?? '—'}{w.umurHari !== null && <span className="text-neutral-500"> · {w.umurHari}h</span>}</td>
                   <td className="py-1 pr-2 font-mono text-neutral-200">{Math.round(w.holding).toLocaleString('id-ID')}{w.pctSupply !== null && <span className="text-[9px] text-neutral-500"> ({w.pctSupply}%)</span>}</td>
-                  <td className={`py-1 pr-2 font-mono font-bold ${w.net24j > 0 ? 'text-emerald-300' : w.net24j < 0 ? 'text-rose-300' : 'text-neutral-500'}`}>{w.net24j > 0 ? '+' : ''}{Math.round(w.net24j).toLocaleString('id-ID')}</td>
+                  <td className={`py-1 pr-2 font-mono font-bold ${!w.arusTerbaca ? 'text-neutral-600' : w.net24j > 0 ? 'text-emerald-300' : w.net24j < 0 ? 'text-rose-300' : 'text-neutral-500'}`} title={!w.arusTerbaca ? 'jendela arus belum digali/parsial/basi — nol bukan bukti diam' : undefined}>{!w.arusTerbaca ? '— tak terbaca' : w.net24j > 0 ? `+${Math.round(w.net24j).toLocaleString('id-ID')}` : w.net24j < 0 ? Math.round(w.net24j).toLocaleString('id-ID') : '0'}</td>
                   <td className="py-1 pr-2 text-[9.5px] text-neutral-400">{w.dHoldingTeks}</td>
                   <td className={`py-1 pr-2 font-mono ${(w.uPnlPct ?? 0) > 0 ? 'text-emerald-300' : (w.uPnlPct ?? 0) < 0 ? 'text-rose-300' : 'text-neutral-500'}`}>{w.uPnlPct === null ? '—' : `${w.uPnlPct > 0 ? '+' : ''}${w.uPnlPct}%`}</td>
                   <td className="py-1 pr-2"><Badge tone={toneKlas(w.klasifikasi)}>{w.klasifikasi}</Badge></td>

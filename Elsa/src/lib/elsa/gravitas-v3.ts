@@ -106,7 +106,8 @@ function tulisJejakTerjadwal(path: string, obj: Record<string, unknown>, jedaMen
 // ============================================================
 export type KlasifikasiDompet =
   | 'MENAMBAH-AMUNISI' | 'DISTRIBUSI-PERLAHAN' | 'PANEN-KELUAR' | 'TAHAN'
-  | 'BARU-POSISI' | 'KONTRAK-PASIF' | 'KONTRAK-MENYALURKAN' | 'KONTRAK-MENYERAP';
+  | 'BARU-POSISI' | 'KONTRAK-PASIF' | 'KONTRAK-MENYALURKAN' | 'KONTRAK-MENYERAP'
+  | 'ARUS-TAK-TERBACA'; // v3.1: arus belum digali / jendela parsial / jendela basi — nol TIDAK diklaim
 
 export type TraektoriBaris = {
   peringkat: number;
@@ -120,11 +121,15 @@ export type TraektoriBaris = {
   sejakKapan: string | null;   // tanggal UTC aktivitas ELSA pertama (on-chain)
   umurHari: Angka;             // sejak kapan → umur posisi hari
   umurTeks: string;            // "≥ 60 hari — galian belum sampai dasar" bila paginasi belum dasar
-  masuk24j: number;            // ELSA masuk 24 jam terakhir (on-chain)
+  masuk24j: number;            // ELSA masuk 24 jam terakhir (on-chain) — 0 bila arus tak terbaca (lihat arusTerbaca)
   keluar24j: number;
   masuk7h: number;
   keluar7h: number;
-  net24j: number;              // masuk − keluar 24j
+  net24j: number;              // masuk − keluar 24j (hanya bermakna bila arusTerbaca)
+  arusTerbaca: boolean;        // false = jendela belum digali / parsial / basi — arus 0 BUKAN bukti diam
+  arusUsang: boolean;          // true = jendela diukur > 24 jam lalu (basi) — klasifikasi ditolak
+  flowAt: Angka;               // cap waktu pengukuran jendela (ms epoch) — segar ≤ 30 mnt via sweep
+  flowSumber: string | null;   // jendela transfer terbaca hingga … (dari penambang)
   dHoldingHarian: Angka;       // Δ holding vs jejak sehari sebelumnya (jejak abadi)
   dHoldingTeks: string;
   avgBuy: Angka;               // cost basis terestimasi (harga lampau venue)
@@ -140,6 +145,7 @@ export type DompetTraektori = {
     nDompet: number; nKontrak: number;
     nMenambah: number; nDistribusi: number; nPanen: number; nTahan: number; nBaru: number;
     nKontrakMenyalurkan: number;
+    nArusTakTerbaca: number;    // v3.1: dompet/kontrak dgn jendela belum digali/parsial/basi — tidak diklaim TAHAN
     amunisiMasuk24j: number;     // Σ ELSA masuk dompet besar 24j
     panenKeluar24j: number;      // Σ ELSA keluar dompet besar 24j
     kontrakMenyalurkan24j: number; // Σ ELSA keluar kontrak (vesting/unlock) 24j
@@ -171,7 +177,7 @@ type DompetHoldJson = {
     netTransferTerlihat?: { masuk?: number; keluar?: number };
     firstAt?: number; costAt?: number;
     masuk24j?: number | null; keluar24j?: number | null; masuk7h?: number | null; keluar7h?: number | null;
-    flowSumber?: string; pertamaAktivitasAt?: number | null; pertamaElsaSumber?: string;
+    flowSumber?: string; flowAt?: number; pertamaAktivitasAt?: number | null; pertamaElsaSumber?: string;
   }[];
 };
 
@@ -208,16 +214,26 @@ export function dompetTraektori(): DompetTraektori {
   }
   const lantang = med(netAbs) ?? null;
 
-  const klasifikasiSatu = (w: NonNullable<DompetHoldJson['wallets']>[number], net: number, dHold: Angka): { k: KlasifikasiDompet; dasar: string } => {
+  const klasifikasiSatu = (w: NonNullable<DompetHoldJson['wallets']>[number], net: number, dHold: Angka, arusOk: boolean): { k: KlasifikasiDompet; dasar: string } => {
     const jenis = (w.jenis ?? '').toUpperCase();
     const hold = w.holding ?? 0;
     const lant = lantang ?? 0;
+    const umurPosisiHari = w.pertamaAktivitasAt ? (kiniMs - w.pertamaAktivitasAt) / 86_400_000 : null;
+    // v3.1 — jendela arus belum digali / parsial / basi: arus 0 BUKAN bukti diam.
+    // Nol dikarang = pengkhianatan kenyataan; kejujuran dulu, baru klasifikasi.
+    if (!arusOk) {
+      const alasan = w.flowSumber
+        ? w.flowSumber.includes('BASI')
+          ? `jendela arus basi (diukur >24 jam lalu) — arus tak terbaca, TAHAN/menambah TIDAK diklaim`
+          : `jendela arus parsial (dompet sangat aktif — transfer terbaca tak mencapai batas 24j) — arus tak terbaca, klasifikasi arus ditahan`
+        : `jendela arus belum digali penambang (sweep rotasi belum sampai) — arus tak terbaca, bukan arus nol`;
+      return { k: 'ARUS-TAK-TERBACA', dasar: `${alasan} · holding ${hold.toLocaleString('id-ID')} dipantau via saldo & jejak harian` };
+    }
     if (jenis === 'KONTRAK') {
       if (net < -lant && net < 0) return { k: 'KONTRAK-MENYALURKAN', dasar: `kontrak mengalirkan ELSA keluar ${Math.abs(net).toLocaleString('id-ID')} token/24j (≥ lantang ${lant.toLocaleString('id-ID')}) — jadwal vesting/unlock = pasokan terjadwal` };
       if (net > lant && net > 0) return { k: 'KONTRAK-MENYERAP', dasar: `kontrak menyerap ELSA masuk ${net.toLocaleString('id-ID')} token/24j (≥ lantang) — penguncian/penerimaan program` };
       return { k: 'KONTRAK-PASIF', dasar: `kontrak tanpa arus signifikan 24j (|net| < lantang ${lant.toLocaleString('id-ID')})` };
     }
-    const umurPosisiHari = w.pertamaAktivitasAt ? (kiniMs - w.pertamaAktivitasAt) / 86_400_000 : null;
     if (net > lant && net > 0) return { k: 'MENAMBAH-AMUNISI', dasar: `arus masuk bersih +${net.toLocaleString('id-ID')} token/24j > lantang terukur ${lant.toLocaleString('id-ID')}${dHold !== null && dHold > 0 ? ` · jejak harian +${Math.round(dHold).toLocaleString('id-ID')} token` : ''}` };
     if (net < -lant && net < 0) {
       const dTurun = dHold !== null && dHold < 0 && Math.abs(dHold) > lant;
@@ -226,11 +242,11 @@ export function dompetTraektori(): DompetTraektori {
         : { k: 'DISTRIBUSI-PERLAHAN', dasar: `arus keluar bersih ${net.toLocaleString('id-ID')} token/24j > lantang — holding ${hold.toLocaleString('id-ID')} masih besar, disalurkan pelan-pelan (distribusi, bukan lari)` };
     }
     if (umurPosisiHari !== null && umurPosisiHari < 7) return { k: 'BARU-POSISI', dasar: `posisi baru: aktivitas ELSA pertama ${Math.round(umurPosisiHari * 10) / 10} hari lalu, arus 24j di bawah lantang — menguntit dari awal` };
-    return { k: 'TAHAN', dasar: `|arus net 24j ${net.toLocaleString('id-ID')}| ≤ lantang ${lant.toLocaleString('id-ID')} — memegang tanpa menambah/menyalurkan` };
+    return { k: 'TAHAN', dasar: `|arus net 24j ${net.toLocaleString('id-ID')}| ≤ lantang ${lant.toLocaleString('id-ID')} — memegang tanpa menambah/menyalurkan (jendela arus terbaca penuh)` };
   };
 
   const baris: TraektoriBaris[] = [];
-  let nMenambah = 0, nDistribusi = 0, nPanen = 0, nTahan = 0, nBaru = 0, nKontrakMenyalurkan = 0;
+  let nMenambah = 0, nDistribusi = 0, nPanen = 0, nTahan = 0, nBaru = 0, nKontrakMenyalurkan = 0, nArusTakTerbaca = 0;
   let amunisiMasuk24j = 0, panenKeluar24j = 0, kontrakMenyalurkan24j = 0;
   let nDompet = 0, nKontrak = 0;
 
@@ -240,6 +256,11 @@ export function dompetTraektori(): DompetTraektori {
     const m24 = num(w.masuk24j) ?? 0, k24 = num(w.keluar24j) ?? 0;
     const m7 = num(w.masuk7h) ?? 0, k7 = num(w.keluar7h) ?? 0;
     const net = m24 - k24;
+    // v3.1 — kejujuran arus: belum digali (undefined), parsial (null), atau basi
+    // (flowAt > 24 jam) = TAK TERBACA. Dilarang membias nol → TAHAN palsu.
+    const flowAt = num(w.flowAt);
+    const arusUsang = flowAt !== null ? (kiniMs - flowAt) > 24 * 3_600_000 : false;
+    const arusTerbaca = num(w.masuk24j) !== null && num(w.keluar24j) !== null && !arusUsang;
     const alamat = w.alamat ?? '';
     const pj = prevJejak.get(alamat);
     const dHold: Angka = pj && kiniMs - pj.at > 20 * 3_600_000
@@ -248,7 +269,8 @@ export function dompetTraektori(): DompetTraektori {
     const dTeks = dHold === null
       ? 'jejak belum sehari — mulai hari ini, Δ harian menyala besok'
       : dHold > 0 ? `jejak harian +${Math.round(dHold).toLocaleString('id-ID')} token — MENAMBAH` : dHold < 0 ? `jejak harian −${Math.round(Math.abs(dHold)).toLocaleString('id-ID')} token — BERKURANG` : 'jejak harian 0 — diam';
-    const { k, dasar } = klasifikasiSatu(w, net, dHold);
+    const { k, dasar } = klasifikasiSatu(w, net, dHold, arusTerbaca);
+    if (!arusTerbaca) nArusTakTerbaca++;
     if (jenis === 'DOMPET') {
       if (k === 'MENAMBAH-AMUNISI') { nMenambah++; amunisiMasuk24j += m24; }
       else if (k === 'DISTRIBUSI-PERLAHAN') { nDistribusi++; panenKeluar24j += Math.abs(k24); }
@@ -280,6 +302,10 @@ export function dompetTraektori(): DompetTraektori {
       umurTeks,
       masuk24j: m24, keluar24j: k24, masuk7h: m7, keluar7h: k7,
       net24j: net,
+      arusTerbaca,
+      arusUsang,
+      flowAt,
+      flowSumber: w.flowSumber ?? null,
       dHoldingHarian: dHold,
       dHoldingTeks: dTeks,
       avgBuy: num(w.avgBuy),
@@ -297,23 +323,29 @@ export function dompetTraektori(): DompetTraektori {
   for (const p of distribusiTerbesar) if (!tampil.some((t) => t.alamat === p.alamat)) tampil.push(p);
 
   const dompetAktif = nMenambah + nDistribusi + nPanen + nTahan + nBaru;
-  const teks = dompetAktif === 0
-    ? `TRAEKTORI DOMPET: BUKTI KURANG — ${ws.length} wallet terbaca tapi tak satu pun berasalan arus/umur; pemantau on-chain lanjut, angka tidak dikarang (V1)`
-    : `TRAEKTORI ${nDompet} dompet besar + ${nKontrak} kontrak (harga on-chain Blockscout, arus nyata): ` +
-      `${nMenambah} MENAMBAH-AMUNISI (Σ +${Math.round(amunisiMasuk24j).toLocaleString('id-ID')} ELSA/24j) · ` +
-      `${nDistribusi} DISTRIBUSI-PERLAHAN + ${nPanen} PANEN-KELUAR (Σ −${Math.round(panenKeluar24j).toLocaleString('id-ID')} ELSA/24j) · ` +
-      `${nTahan} TAHAN · ${nBaru} posisi baru · kontrak menyalurkan ${Math.round(kontrakMenyalurkan24j).toLocaleString('id-ID')} ELSA/24j (vesting). ` +
-      (amunisiMasuk24j > panenKeluar24j
-        ? `Amunisi masuk ${Math.round(((amunisiMasuk24j - panenKeluar24j) / Math.max(1, panenKeluar24j)) * 100)}% LEBIH BESAR dari keluar — pengumpulan dominan.`
-        : panenKeluar24j > amunisiMasuk24j
-          ? `Keluar ${Math.round(((panenKeluar24j - amunisiMasuk24j) / Math.max(1, amunisiMasuk24j)) * 100)}% LEBIH BESAR dari masuk — distribusi dominan; pantau siapa menyerap.`
-          : 'Masuk vs keluar setara — keseimbangan, lantang kebisingan menahan klaim.');
+  const klausBasi = nArusTakTerbaca > 0
+    ? ` ⚠ ${nArusTakTerbaca}/${ws.length} entitas arusnya TAK TERBACA (jendela belum digali/parsial/basi — sweep penambang mengejar tiap siklus): arus nol pada baris itu BUKAN bukti diam, klasifikasinya ditahan jujur.`
+    : '';
+  const teks = ws.length === 0
+    ? `TRAEKTORI DOMPET: BUKTI KURANG — dompet-hold.json tak terbaca; angka tidak dikarang (V1)`
+    : dompetAktif === 0 && nArusTakTerbaca >= ws.length
+      ? `TRAEKTORI DOMPET: BUKTI KURANG — ${ws.length} wallet terbaca tapi jendela arus belum digali (sweep penambang jalan); nol tidak dikarang (V1)`
+      : `TRAEKTORI ${nDompet} dompet besar + ${nKontrak} kontrak (harga on-chain Blockscout, arus nyata): ` +
+        `${nMenambah} MENAMBAH-AMUNISI (Σ +${Math.round(amunisiMasuk24j).toLocaleString('id-ID')} ELSA/24j) · ` +
+        `${nDistribusi} DISTRIBUSI-PERLAHAN + ${nPanen} PANEN-KELUAR (Σ −${Math.round(panenKeluar24j).toLocaleString('id-ID')} ELSA/24j) · ` +
+        `${nTahan} TAHAN · ${nBaru} posisi baru · kontrak menyalurkan ${Math.round(kontrakMenyalurkan24j).toLocaleString('id-ID')} ELSA/24j (vesting). ` +
+        (amunisiMasuk24j > panenKeluar24j
+          ? `Amunisi masuk ${Math.round(((amunisiMasuk24j - panenKeluar24j) / Math.max(1, panenKeluar24j)) * 100)}% LEBIH BESAR dari keluar — pengumpulan dominan.`
+          : panenKeluar24j > amunisiMasuk24j
+            ? `Keluar ${Math.round(((panenKeluar24j - amunisiMasuk24j) / Math.max(1, amunisiMasuk24j)) * 100)}% LEBIH BESAR dari masuk — distribusi dominan; pantau siapa menyerap.`
+            : 'Masuk vs keluar setara — keseimbangan, lantang kebisingan menahan klaim.') + klausBasi;
 
   return {
     at: new Date(kiniMs).toISOString(),
     sumber: `db/elsa/dompet-hold.json @ ${d?.at ?? '—'} (on-chain Base Blockscout, ${d?.hargaSumber ?? 'harga —'})`,
     ringkas: {
       nDompet, nKontrak, nMenambah, nDistribusi, nPanen, nTahan, nBaru, nKontrakMenyalurkan,
+      nArusTakTerbaca,
       amunisiMasuk24j: Math.round(amunisiMasuk24j), panenKeluar24j: Math.round(panenKeluar24j),
       kontrakMenyalurkan24j: Math.round(kontrakMenyalurkan24j),
       nilaiTerpantauUsd: num(d?.nilaiTotalTerpantau), top10PctSupply: num(d?.top10PctSupply),

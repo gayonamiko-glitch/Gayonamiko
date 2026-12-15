@@ -1313,17 +1313,30 @@ function medanTersatu(
     });
   }
   // v3 — TRAEKTORI AMUNISI: siapa menambah vs menyalurkan (bukan sekadar untung/rugi)
+  // v3.1 — suara ini hanya diterbitkan bila jendela arus mayoritas TERBACA;
+  // bila banyak arus tak terbaca, keyakinan dipangkas proporsional (mata yang
+  // butuh tidak boleh bersuara sekuat mata yang melihat penuh).
   {
     const t = traektori.ringkas;
     const nAksi = t.nMenambah + t.nDistribusi + t.nPanen;
-    if (nAksi > 0 && traektori.baris.length > 0) {
+    const nTotal = t.nDompet + t.nKontrak;
+    const buta = t.nArusTakTerbaca ?? 0;
+    const butaPct = nTotal > 0 ? buta / nTotal : 1;
+    if (nAksi > 0 && traektori.baris.length > 0 && butaPct <= 0.5) {
       const arahD = t.amunisiMasuk24j > t.panenKeluar24j * 1.1 ? 'NAIK' : t.panenKeluar24j > t.amunisiMasuk24j * 1.1 ? 'TURUN' : 'NETRAL';
       const totAksi = t.amunisiMasuk24j + t.panenKeluar24j;
-      const kep = totAksi > 0 ? Math.min(90, Math.round((Math.abs(t.amunisiMasuk24j - t.panenKeluar24j) / totAksi) * 100)) : null;
+      const kepMentah = totAksi > 0 ? Math.min(90, Math.round((Math.abs(t.amunisiMasuk24j - t.panenKeluar24j) / totAksi) * 100)) : null;
+      const kep = kepMentah !== null ? Math.max(0, Math.round(kepMentah * (1 - butaPct))) : null;
       suara.push({
         nama: 'DOMPET · traektori amunisi', arah: arahD, keyakinan: kep,
         kehidupan: levelKehidupan(traektori.at).kehidupan,
-        dasar: `${t.nMenambah} menambah (Σ +${t.amunisiMasuk24j.toLocaleString('id-ID')}/24j) vs ${t.nDistribusi + t.nPanen} menyalurkan/panen (Σ −${t.panenKeluar24j.toLocaleString('id-ID')}/24j) · kontrak ${t.nKontrakMenyalurkan} salur ${t.kontrakMenyalurkan24j.toLocaleString('id-ID')}/24j — jejak abadi dompet-jejak.jsonl`,
+        dasar: `${t.nMenambah} menambah (Σ +${t.amunisiMasuk24j.toLocaleString('id-ID')}/24j) vs ${t.nDistribusi + t.nPanen} menyalurkan/panen (Σ −${t.panenKeluar24j.toLocaleString('id-ID')}/24j) · kontrak ${t.nKontrakMenyalurkan} salur ${t.kontrakMenyalurkan24j.toLocaleString('id-ID')}/24j · keyakinan dipangkas ${(butaPct * 100).toFixed(0)}% karena ${buta} entitas arus tak terbaca — jejak abadi dompet-jejak.jsonl`,
+      });
+    } else if (nAksi > 0 && butaPct > 0.5) {
+      suara.push({
+        nama: 'DOMPET · traektori amunisi', arah: 'NETRAL', keyakinan: null,
+        kehidupan: levelKehidupan(traektori.at).kehidupan,
+        dasar: `arus ${buta}/${nTotal} entitas TAK TERBACA (jendela belum digali/parsial/basi) — klaim arah amunisi DITAHAN jujur sampai sweep penambang menutup jendela; nol tidak dikarang`,
       });
     }
   }
@@ -1490,7 +1503,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'GRAVITAS-EMAS-ZONA': 'zona emas = klaster konfluensi ±2,5% level independen di bawah harga kini (EMA 20/50/100/200 bobot 1.5/2/2.5/3 · CM30 2.5 · lantai kebal 3×kebal · FIB 0.618 2.5 · FIB 0.5 2 · cost-basis holder 2 · rung F2 1.5); peluang sentuh ≤14 hari diukur dari histori koin sendiri (n≥10)',
       'GRAVITAS-EMAS-MATERIAL': 'koin per $100 = 100/harga · nilai di hilal = koin × hilal acuan · harga kesabaran = laba(emas) − laba(kini) — semua dari angka terukur, plan B bila tak pernah turun = sinyal sah orbit (volume ≥ ambang lolos)',
       'GRAVITAS-KONSENSUS-HARGA': `harga kini = MEDIAN ${live.venues.length} venue (${live.venues.map((v) => `${v.sumber} $${v.harga.toFixed(5)}`).join(' · ') || '—'}) — venue tunggal dilarang (v3); hargaCandle = tutup harian terakhir`,
-      'GRAVITAS-DOMPET-TRAEKTORI': `klasifikasi per dompet: |net24| > lantang median arus dompet besar ${traektori.ringkas.lantang?.toLocaleString('id-ID') ?? '—'} → MENAMBAH-AMUNISI (+) / DISTRIBUSI-PERLAHAN (−) / PANEN-KELUAR (− dan jejak harian turun); umur posisi dari pertamaAktivitasAt on-chain; Δ harian = jejak abadi dompet-jejak.jsonl (>20 jam)` ,
+      'GRAVITAS-DOMPET-TRAEKTORI': `klasifikasi per dompet: |net24| > lantang median arus dompet besar ${traektori.ringkas.lantang?.toLocaleString('id-ID') ?? '—'} → MENAMBAH-AMUNISI (+) / DISTRIBUSI-PERLAHAN (−) / PANEN-KELUAR (− dan jejak harian turun); umur posisi dari pertamaAktivitasAt on-chain; Δ harian = jejak abadi dompet-jejak.jsonl (>20 jam); v3.1: entitas dengan jendela arus belum digali/parsial/basi = ARUS-TAK-TERBACA — arus nol pada baris itu bukan bukti diam (dilarang membias NULL→0)` ,
       'GRAVITAS-LINTAS-DEV': `deviasi venue = (harga ternormalisasi − median konsensus)/median × 100; pasangan KRW dibagi rate ${lintas.rateKrw ?? '—'}; pasangan DEX dienali dari alamat quote; ambang ekstrem = max(0.3%, p75|deviasi jejak| × 1.5) = ${lintas.ambangDevPct ?? '—'}%`,
       'GRAVITAS-AMUNISI': 'jalur bermuara ELSA disebut nama (USDT venue, USDC Base DEX, KRW, likuiditas DEXScreener, funding/OI, buku order) — kemurnian v3: yang tak berhubungan tidak muncul; landasan bayar bukan koin lain',
     },
