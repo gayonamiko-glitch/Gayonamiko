@@ -16,17 +16,16 @@ with sync_playwright() as p:
     inp.fill("MICAPROFITA")
     pg.get_by_text("OK", exact=True).first.click(timeout=20000)
     pg.wait_for_timeout(2500)
-    # tahap gerbang 2: kode masuk
-    ada_input = pg.locator("input").count()
-    if ada_input > 0:
-        pg.locator("input").first.fill("20030303")
-        pg.locator("input").first.press("Enter")
-        pg.wait_for_timeout(3000)
+    # tahap gerbang 2: kode masuk (input type=password + tombol MASUK)
+    pg.wait_for_selector("input[type='password']", timeout=30000, state="visible")
+    pg.locator("input[type='password']").fill("20030303")
+    pg.get_by_text("MASUK", exact=True).first.click(timeout=20000)
+    pg.wait_for_timeout(4000)
     # tunggu nav arena muncul (data arena dimuat client-side)
     pg.wait_for_selector("button:has-text('RADAR ROSO')", timeout=180000, state="visible")
     pg.get_by_text("RADAR ROSO", exact=True).first.click(timeout=30000)
-    pg.wait_for_timeout(18000)  # tunggu fetch API radar-roso + render
-    teks = pg.inner_text("body")
+    pg.wait_for_timeout(20000)  # tunggu fetch API radar-roso + render
+    teks = pg.evaluate("document.body ? document.body.innerText : ''")
     cek = {
         "kepala_tesis": "FAKE LIQUIDATION AGENDA" in teks,
         "kartu_arus": "ARUS DOMPET BESAR" in teks,
@@ -38,13 +37,16 @@ with sync_playwright() as p:
         "vonis": "vonis radar" in teks,
     }
     print("CEK:", cek)
-    pg.screenshot(path=f"{OUT}-penuh.png", full_page=True)
-    el = pg.get_by_text("ARUS DOMPET BESAR", exact=False).first
     try:
+        pg.screenshot(path=f"{OUT}-penuh.png", full_page=True)
+    except Exception as e:
+        print("shot penuh gagal:", str(e)[:80])
+    try:
+        el = pg.get_by_text("ARUS DOMPET BESAR", exact=False).first
         el.scroll_into_view_if_needed(timeout=10000)
         pg.wait_for_timeout(500)
         pg.screenshot(path=f"{OUT}-arus.png")
     except Exception as e:
-        print("scroll arus gagal:", str(e)[:80])
+        print("shot arus gagal:", str(e)[:80])
     b.close()
 print("OK")
