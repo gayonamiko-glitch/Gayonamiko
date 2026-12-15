@@ -223,6 +223,49 @@ const TABS = [
 ];
 
 // ============================================================
+// STRIP KESEGARAN — bukti anti-beku di header (perintah pemilik 2026-12-15:
+// "kalau sistem menampilkan sesuatu yang beku, berarti sistem itu sudah
+// berbohong… tidak ada lagi grafik yang membeku"). Poll tiap 30 dtk:
+// venue, kanal, dan UMUR tiap lapisan data tampil apa adanya — angka beku
+// TIDAK MUNGKIN bersembunyi lagi di balik cache usang.
+// ============================================================
+type KesegaranData = {
+  verdict: 'SEHAT' | 'WASPADA' | 'BEKU';
+  terburukUsiaDetik: number;
+  terburukOrgan: string | null;
+  entri: { organ: string; venue: string; kanal: string; usiaDetik: number; beku: boolean; jumlah: number }[];
+  ambangDetik: number;
+};
+function StripKesegaran() {
+  const [k, setK] = useState<KesegaranData | null>(null);
+  useEffect(() => {
+    const muat = () => {
+      fetch('/api/elsa/kesegaran', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((j: KesegaranData) => setK(j))
+        .catch(() => null);
+    };
+    muat();
+    const iv = setInterval(muat, 30_000);
+    return () => clearInterval(iv);
+  }, []);
+  if (!k) return null;
+  const tone = k.verdict === 'SEHAT' ? 'border-emerald-400/40 text-emerald-300' : k.verdict === 'WASPADA' ? 'border-amber-400/40 text-amber-300' : 'border-rose-400/50 text-rose-300';
+  return (
+    <div className={`mt-2 flex flex-wrap items-center gap-2 rounded-lg border bg-black/30 px-2.5 py-1.5 text-[11px] ${tone}`}>
+      <strong className="uppercase tracking-widest">kesegaran: {k.verdict}</strong>
+      {k.entri.length === 0 && <span className="text-neutral-400">belum ada organ tercatat — menunggu denyut pertama</span>}
+      {k.entri.slice(0, 8).map((e, i) => (
+        <span key={i} className={`rounded border px-1.5 py-0.5 font-mono ${e.beku ? 'border-rose-400/40 text-rose-300' : 'border-white/10 text-neutral-400'}`}>
+          {e.organ} · {e.kanal.toLowerCase()} · {e.usiaDetik}s
+        </span>
+      ))}
+      <span className="text-neutral-500">USANG/CADANGAN selalu berlabel — angka beku tak pernah berpura-pura segar</span>
+    </div>
+  );
+}
+
+// ============================================================
 // V12 — TAB WIKI (permintaan pemilik 27-11-2026): "label deskripsi kita
 // terkesan mengganggu dan penjelasannya sulit dipahami — buatkan dalam
 // Wikipedia tab, karena kalau tampilannya tidak profesional terkesan
@@ -256,6 +299,10 @@ function PanelWiki() {
     ['Duel Upgrade', 'Seleksi versi otak: versi baru wajib mengalahkan versi lama pada bukti. Versi yang kalah dikembalikan — menenangkan ego dianggap ganti kulit.'],
     ['Makam Ingatan', 'Tempat pembunuhan ingatan: pelajaran usang atau kalah duel dimakamkan agar tidak mengotori keputusan baru.'],
     ['Penjaga GitHub', 'Protokol pasal 8: setiap perkembangan di-commit dan di-push ke folder Elsa/ di GitHub. Push >36 jam memicu alarm karya terancam.'],
+    ['Kesegaran', 'Bukti anti-beku (15-12-2026): tiap lapisan data mencatat venue, kanal (SEGAR/CADANGAN/USANG), dan umur — strip kesegaran di header menyala BEKU bila umur melewati ambang. Angka beku tidak pernah lagi berpura-pura hidup.'],
+    ['Arus M1/M2/M3', 'Pilar 1 akar Peta Waktu: jalur harga BUKAN garis lurus. M1/M2 = level tujuan arah dominan, M3 = level lawan-arus terdalam. Distribusi rute dihitung dari bensin: LANGSUNG, DETOUR_DULU (turun dulu ke M3, baru loncat ke M1), ISTIRAHAT_DULU, TEMBAK_LONCAT.'],
+    ['Fatamorgana (FM)', 'Pilar 2 akar Peta Waktu: indeks 0–100 dari 6 komponen terukur. Gerakan harga yang tidak dibayar bensin (FM ≥55) = pantulan gurun — tidak dihitung kemajuan menuju level. FM ≤35 = arus nyata.'],
+    ['Kemurnian v3', 'Hukum batas kejam (15-12-2026): koin yang dipelajari tetap tunggal; aset berkaitan langsung dengan ELSA (medium beli, sumber likuiditas, jalur manipulasi) wajib bernama dan dikuasai; yang tanpa sangkut-paut dibantai (dibasahi QA). Ketajaman, bukan kebutaan.'],
   ];
   const organ: [string, string, string][] = [
     ['Sensorik', 'Nadi · Penglihatan · Pemeta · Tracker', 'Membaca candle ELSA/USDT + iklim dirinya sendiri (elastisitas & kohesi irama); mengubahnya menjadi fitur terukur.'],
@@ -864,7 +911,16 @@ function AplikasiUtama() {
         <main className="min-w-0 w-full flex-1 p-4">
           <header className="mb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-black tracking-tight text-amber-300">{meta?.nama ?? 'MICAPROFITA · ARENA ELSA'}</h2>
+              {/* LABEL GOLDEN ELSA — pemilik 2026-12-15: "label harusnya golden
+                  koinmu yang dipelajari; ingat koin kita ELSA, berarti wajib
+                  masih pake label ELSA" — nama tetap ELSA, gaya emas profesional */}
+              <h2 className="flex flex-wrap items-center gap-2 text-xl font-black tracking-tight">
+                <span className="inline-flex h-8 items-center rounded-lg border border-yellow-400/60 bg-gradient-to-b from-yellow-300/25 to-amber-600/10 px-3 shadow-[0_0_18px_rgba(250,204,21,0.25)]">
+                  <span className="bg-gradient-to-b from-yellow-100 via-amber-300 to-yellow-500 bg-clip-text text-transparent">ELSA</span>
+                  <span className="ml-2 text-[9px] font-bold uppercase tracking-[0.25em] text-amber-500">golden</span>
+                </span>
+                <span className="text-neutral-300">{meta?.nama ?? 'MICAPROFITA · ARENA ELSA'}</span>
+              </h2>
               {meta && <Badge tone={meta.rezim.rezim === 'TREND_NAIK' ? 'hijau' : meta.rezim.rezim === 'SIDEWAYS' ? 'amber' : 'merah'}>rezim {meta.rezim.rezim}</Badge>}
               {p && <Badge tone={p.arah === 'BUY' ? 'hijau' : 'merah'}>{p.labelArah ?? p.arah} {p.keyakinan}%</Badge>}
               <button onClick={muat} className="ml-auto rounded-md border border-white/15 px-3 py-1 text-xs text-neutral-300 hover:bg-white/5">
@@ -883,6 +939,7 @@ function AplikasiUtama() {
                 </>
               ) : 'Menyiapkan arena…'}
             </p>
+            <StripKesegaran />
           </header>
 
           {err && <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">Error: {err}</div>}
@@ -5962,6 +6019,66 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
         <p className="mt-1 text-[11px] text-neutral-500">harga saat peta digambar ${fmtHarga(p.harga)} · margin bensin {p.marginArah > 0 ? '+' : ''}{p.marginArah} poin</p>
       </Kartu>
 
+      {/* ===== ROOT-FIX PILAR 2 — fatamorgana vs arus nyata (2026-12-15) ===== */}
+      <Kartu className={p.fatamorgana.verdict === 'FATAMORGANA' ? 'border-amber-400/50 bg-amber-500/5' : p.fatamorgana.verdict === 'ARUS_NYATA' ? 'border-emerald-400/40' : ''}>
+        <JudulKecil warna={p.fatamorgana.verdict === 'FATAMORGANA' ? 'text-amber-300' : p.fatamorgana.verdict === 'ARUS_NYATA' ? 'text-emerald-300' : 'text-neutral-300'}>
+          fatamorgana vs arus nyata — gerakan yang tidak dibayar bensin TIDAK dihitung kemajuan
+        </JudulKecil>
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge tone={p.fatamorgana.verdict === 'FATAMORGANA' ? 'amber' : p.fatamorgana.verdict === 'ARUS_NYATA' ? 'hijau' : 'netral'}>{p.fatamorgana.verdict.replace('_', ' ')}</Badge>
+          <span className="text-[12px] text-neutral-300">indeks FM <strong className="font-mono">{p.fatamorgana.indeks}</strong>/100 — ≥55 fatamorgana · ≤35 arus nyata</span>
+        </div>
+        <p className="mt-2 text-[13px] leading-relaxed text-neutral-200">{p.fatamorgana.narasi}</p>
+        {p.fatamorgana.komponen.length > 0 && (
+          <div className="mt-2 space-y-1">
+            {p.fatamorgana.komponen.map((k, i) => (
+              <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[12px] font-semibold text-neutral-100">{k.k}</span>
+                  <span className="font-mono text-[12px] font-bold text-amber-300">+{k.v}</span>
+                </div>
+                <div className="mt-0.5 text-[10px] leading-snug text-neutral-500">{k.sumber}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        <p className="mt-2 font-mono text-[10px] leading-snug text-neutral-500">{p.fatamorgana.rumus}</p>
+      </Kartu>
+
+      {/* ===== ROOT-FIX PILAR 1 — arus antar-level M1/M2/M3 (bukan garis lurus) ===== */}
+      {p.arus.length > 0 && (
+        <Kartu>
+          <JudulKecil warna="text-cyan-300">arus antar-level M1/M2/M3 — “tampaknya tembak ke M1, nyatanya turun dulu ke M3, baru loncat ke M1” kini DIHITUNG, bukan ditebak</JudulKecil>
+          <div className="space-y-2">
+            {p.arus.map((a) => (
+              <div key={a.level} className={`rounded-xl border p-3 ${a.level === 'M3' ? 'border-rose-400/30 bg-rose-500/5' : a.ruteUtama === 'LANGSUNG' ? 'border-emerald-400/30' : 'border-amber-400/30 bg-black/30'}`}>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className={`font-mono text-base font-black ${a.level === 'M3' ? 'text-rose-300' : 'text-neutral-100'}`}>{a.level}</span>
+                  {a.harga > 0 && <span className="font-mono text-[13px] text-neutral-200">${fmtHarga(a.harga)}</span>}
+                  <Badge tone={a.ruteUtama === 'LANGSUNG' ? 'hijau' : a.ruteUtama === 'DETOUR_DULU' ? 'merah' : 'amber'}>{a.ruteUtama.replace(/_/g, ' ')} {(a.pRuteUtama * 100).toFixed(0)}%</Badge>
+                </div>
+                <p className="mt-1 text-[12.5px] leading-snug text-neutral-200">{a.narasi}</p>
+                <div className="mt-2 grid gap-1 sm:grid-cols-2">
+                  {a.distribusi.map((r, i) => (
+                    <div key={i} className={`rounded-lg border px-2 py-1.5 text-[11px] ${r.rute === a.ruteUtama ? 'border-amber-400/40 bg-amber-500/5' : 'border-white/10 bg-black/20'}`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <strong className="text-neutral-100">{r.rute.replace(/_/g, ' ')}</strong>
+                        <span className="font-mono text-neutral-300">{(r.p * 100).toFixed(0)}%</span>
+                      </div>
+                      <div className="mt-0.5 text-[10px] leading-snug text-neutral-500">{r.bukti}</div>
+                    </div>
+                  ))}
+                </div>
+                {a.detourSasaran && a.level !== 'M3' && (
+                  <p className="mt-1.5 text-[11px] text-rose-200">detour terukur: turun ke ${fmtHarga(a.detourSasaran)} ({a.detourPct?.toFixed(1)}%) ≈ {a.detourHari} hari — loncat balik ≈ {a.tanggalLoncat}</p>
+                )}
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 font-mono text-[10px] leading-snug text-neutral-500">{p.arus[0]?.rumus}</p>
+        </Kartu>
+      )}
+
       {/* ===== komponen bensin (sumber diperlihatkan) ===== */}
       <div className="grid gap-4 lg:grid-cols-2">
         {(['naik', 'turun'] as const).map((sisi) => {
@@ -6109,6 +6226,20 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
           </table>
         </div>
         <p className="mt-2 text-[11px] text-neutral-500">{p.ujiMundur.ket}</p>
+      </Kartu>
+
+      {/* ===== ROOT-FIX PILAR 3 — rumus lengkap, nol kotak hitam ===== */}
+      <Kartu>
+        <JudulKecil warna="text-violet-300">rumus lengkap — setiap kotak hitam dimusnahkan; tiap angka bisa diadili ulang</JudulKecil>
+        <div className="space-y-1.5">
+          {p.rumus.map((r, i) => (
+            <div key={i} className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+              <div className="text-[12px] font-semibold text-violet-200">{r.nama}</div>
+              <div className="mt-1 font-mono text-[10.5px] leading-snug text-neutral-300">{r.rumus}</div>
+              <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{r.arti}</div>
+            </div>
+          ))}
+        </div>
       </Kartu>
 
       {/* ===== kejujuran ===== */}
