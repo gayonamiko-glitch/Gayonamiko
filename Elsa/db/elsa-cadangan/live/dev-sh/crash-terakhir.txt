@@ -5,15 +5,11 @@
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 67ms (compile: 36ms, render: 32ms)
- GET /api/elsa 200 in 49ms (compile: 2ms, render: 47ms)
- GET /api/bluai 404 in 32ms (compile: 5ms, render: 27ms)
- GET /api/elsa 200 in 23ms (compile: 1914µs, render: 21ms)
- GET /api/elsa/ujian-mandiri 200 in 55ms (compile: 3ms, render: 52ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, render: 21ms)
+ GET /api/elsa 200 in 21ms (compile: 1661µs, render: 19ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async panenBerita (src/lib/elsa/guru.ts:377:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -24,17 +20,21 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- POST /api/elsa 200 in 570ms (compile: 1601µs, render: 568ms)
- GET /api/eul 404 in 60ms (compile: 5ms, render: 55ms)
- POST /api/elsa/guru 200 in 61s (compile: 12ms, render: 61s)
- GET /api/elsa 200 in 1495ms (compile: 1421µs, render: 1493ms)
- GET /api/elsa 200 in 2.0s (compile: 2ms, render: 2.0s)
- GET /api/elsa 200 in 1804ms (compile: 1621µs, render: 1802ms)
- GET /api/elsa 200 in 908ms (compile: 29ms, render: 878ms)
- GET /api/elsa 200 in 70ms (compile: 8ms, render: 62ms)
- GET /api/pharos 404 in 402ms (compile: 377ms, render: 25ms)
- GET /api/bluai 404 in 191ms (compile: 121ms, render: 70ms)
- GET /api/elsa 200 in 62ms (compile: 1644µs, render: 61ms)
- GET /api/elsa 200 in 74ms (compile: 1727µs, render: 72ms)
- GET /api/elsa 200 in 43ms (compile: 6ms, render: 37ms)
+ GET /api/elsa 200 in 30ms (compile: 1871µs, render: 28ms)
+ GET /api/pharos 404 in 368ms (compile: 296ms, render: 73ms)
+ GET /api/btr 404 in 26ms (compile: 2ms, render: 23ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/elsa 200 in 27ms (compile: 5ms, render: 22ms)
+ GET /api/elsa/ujian-mandiri 200 in 102ms (compile: 3ms, render: 99ms)
