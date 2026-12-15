@@ -67896,3 +67896,5 @@
 {"at":"2026-12-15T11:07:29.000Z","peristiwa":"MULAI","detail":{"pid":2183,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T11:07:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-15T11:08:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T11:08:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":49,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T11:08:21.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/btr 404 in 110ms (compile: 71ms, render: 38ms)  GET /api/elsa 200 in 25ms (compile: 4ms, render: 21ms)  GET /api/eul 404 in 108ms (compile: 46ms, render: 62ms)  GET /api/btr 404 in 186ms (compile: 136ms, render: 50ms)  GET /api/btr 404 in 39ms (compi"}}
