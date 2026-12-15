@@ -2526,3 +2526,7 @@
 {"at":"2026-12-15T03:34:48.000Z","kejadian":"BANGKIT","detail":{"detik":42,"kode":200}}
 {"at":"2026-12-15T03:37:28.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":475,"rss_server_mb":1641}}
 {"at":"2026-12-15T03:37:48.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":463,"rss_server_mb":1664}}
+{"at":"2026-12-15T03:38:49.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":423,"rss_server_mb":1798}}
+{"at":"2026-12-15T03:39:09.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":275,"rss_server_mb":1691}}
+{"at":"2026-12-15T03:39:29.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":275,"rss_server_mb":1817}}
+{"at":"2026-12-15T03:39:49.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":378,"rss_server_mb":1700}}
