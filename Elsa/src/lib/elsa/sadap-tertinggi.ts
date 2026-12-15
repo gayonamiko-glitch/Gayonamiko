@@ -553,10 +553,12 @@ async function kanalC(): Promise<KanalSadap> {
   // balanceOf kedua sisi (inventori nyata — rasio dilabel jujur, bukan harga
   // marginal) + liquidity() in-range. Dua RPC Base untuk kawat ganda.
   {
-    const poolCache = bacaUp<{ alamat: string; dex: string; quote: string; quoteAlamat: string; at: string }>(`${DIR_SADAP}/pool.json`, { alamat: '', dex: '', quote: '', quoteAlamat: '', at: '' });
+    const poolCache = bacaUp<{ alamat: string; dex: string; quote: string; pasangan?: string; quoteAlamat: string; at: string }>(`${DIR_SADAP}/pool.json`, { alamat: '', dex: '', quote: '', quoteAlamat: '', at: '' });
     const alamat = dsTop?.alamat || poolCache.alamat;
     const quoteAlamat = dsTop?.quoteAlamat || poolCache.quoteAlamat;
-    const quoteSym = berihKemurnian(dsTop?.quoteSym || poolCache.quote || 'QUOTE');
+    // kemurnian v3: kuot pool ELSA = jalur beli searah — nama asli WAJIB tampil
+    // (ketajaman, bukan kebutaan). Redaksi hanya untuk koin asing tanpa sangkut-paut.
+    const quoteSym = dsTop?.quoteSym || poolCache.quote || 'QUOTE';
     const hargaAcuan = dsTop?.harga ?? null;
     if (/^0x[a-fA-F0-9]{40}$/i.test(alamat) && /^0x[a-fA-F0-9]{40}$/i.test(quoteAlamat)) {
       const RPCS = ['https://mainnet.base.org', 'https://base-rpc.publicnode.com'];
@@ -602,7 +604,7 @@ async function kanalC(): Promise<KanalSadap> {
         else if (hargaAcuan !== null) bagC.push(`rasio inventori ${(quoteN / Math.max(elsaN, 1e-12)).toFixed(5)} vs harga acuan $${hargaAcuan.toFixed(5)} — bukan harga marginal (dilabel jujur)`);
         if (liq.ok && liq.hasil !== null) bagC.push(`liquidity in-range ${hexNum(liq.hasil)?.toPrecision(6) ?? '—'}`);
         sumber.push({ id: 'C7', kanal: 'C', nama: 'DEX inventori via RPC Base (ciapan-sendiri)', status: 'HIDUP', ms: elsaB.ms, lihat: bagC.join(' · '), gagal: null, angka: { elsaInv: Math.round(elsaN), quoteInv: Math.round(quoteN), depthUsd: Math.round(depthUsd), hargaAcuan: hargaAcuan !== null ? Math.round(hargaAcuan * 1e6) / 1e6 : null, hargaMarginal: hargaC !== null ? Math.round(hargaC * 1e6) / 1e6 : null, skewPct: skew !== null ? Math.round(skew * 100) / 100 : null } });
-        try { fs.writeFileSync(`${DIR_SADAP}/pool.json`, JSON.stringify({ alamat, dex: dsTop?.dex ?? poolCache.dex, quote: quoteSym, quoteAlamat, at: new Date().toISOString() })); } catch { /* cache pool gagal ditulis — diambil ulang panen berikutnya */ }
+        try { fs.writeFileSync(`${DIR_SADAP}/pool.json`, JSON.stringify({ alamat, dex: dsTop?.dex ?? poolCache.dex, quote: quoteSym, pasangan: `ELSA/${quoteSym}`, quoteAlamat, at: new Date().toISOString() })); } catch { /* cache pool gagal ditulis — diambil ulang panen berikutnya */ }
       } else {
         sumber.push({ id: 'C7', kanal: 'C', nama: 'DEX inventori via RPC Base (ciapan-sendiri)', status: 'MATI', ms: elsaB.ms, lihat: '—', gagal: `eth_call gagal: ${elsaB.gagal ?? quoteB.gagal ?? 'saldo pool kosong'}`, angka: {} });
       }

@@ -330,7 +330,7 @@ function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: bool
     { kategori: 'HARGA-VOLUME', sumber: 'CoinMarketCap (data-api)', status: hidup.cmc ? 'HIDUP' : 'MATI', apa: 'volume CEX vs DEX, supply resmi vs self-reported, statistik pasar',
       catatan: hidup.cmc ? 'detail lengkap masuk tanpa kunci (slug heyelsa) — termasuk jadwal unlock' : 'gagal kali ini — dicoba lagi berikutnya' },
     { kategori: 'HARGA-VOLUME', sumber: 'DEXScreener', status: hidup.ds ? 'HIDUP' : 'MATI', apa: 'aktivitas DEX: pool, likuiditas, volume, buy/sell',
-      catatan: hidup.ds ? 'pair ELSA di Base (kuot QA — kemurnian hukum 15) masuk nyata — tekanan beli vs jual terbaca' : 'gagal kali ini' },
+      catatan: hidup.ds ? 'pair ELSA/USDC Base masuk nyata (jalur beli searah — kemurnian v3) — tekanan beli vs jual terbaca' : 'gagal kali ini' },
     { kategori: 'HARGA-VOLUME', sumber: 'Tokenomist (unlock tracker)', status: hidup.cmc ? 'TERWAKILI' : 'TERKUNCI', apa: 'jadwal unlock, cliff + vesting',
       catatan: hidup.cmc ? 'tokenomist.ai memblokir akses otomatis (403) & API-nya berbayar — TAPI data unlock setara sudah didapat via CMC tokenUnlockLatest (self-reported): ELSA ada cliff besar + vesting linear Seed/Pre-seed' : 'tokenomist.ai memblokir akses otomatis (403); data unlock belum terbaca kali ini' },
     // ---------- GELAP ----------

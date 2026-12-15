@@ -1,23 +1,30 @@
-// ─── KEMURNIAN ELSA (hukum 15 diperkuat — perintah pemilik 2026-12-14) ───────────
-// "Tidak ada penyebutan koin lain dalam aspek kita — nama koin, alur histori,
-//  dan alur skema harus sesuai landasan koin yang dipelajari: ELSA/USDT."
+// ─── KEMURNIAN ELSA v3 — KETAJAMAN, BUKAN KEBUTAAN (perintah pemilik 2026-12-15) ───────────
+// "Selama koin atau aset lain MEMILIKI KAITAN LANGSUNG dengan koin yang dipelajari,
+//  itu bukan hanya diperbolehkan — itu wajib diketahui… Selama hasil akhirnya tetap
+//  mengarah dan bermuara ke koin yang dituju, maka itu searah. Itu bagian dari medan
+//  perang yang sama. Yang dilarang keras: segala sesuatu yang TIDAK memiliki
+//  sangkut-paut dengan landasan koin."
 //
-// Satu gerbang tunggal: SEMUA teks yang masuk penjurnal (db/elsa/**) melewati
-// berihKemurnian() sebelum ditulis. Simbol koin lain diganti token netral "QA"
-// (aset-kuot lain) / "aset-lain" (nama lengkap) — angka, alamat, venue, dan
-// data ELSA sendiri TIDAK disentuh (dilarang angka rekaan tetap berlaku).
-// USDT dikecualikan: pasangan tanah ELSA/USDT adalah landasan (hukum 15).
+// DUA GOLONGAN:
+//  SEARAH  (wajib diketahui, nama asli tampil): jalur masuk, medium pembelian,
+//          sumber likuiditas, alat manipulasi yang bermuara ke ELSA —
+//          contoh: "ELSA/USDC" (kuot pool Base), "1 BNB to ELSA" (pintu beli),
+//          pair ELSA di venue mana pun.
+//  ASING   (dibantai, dibasahi QA/aset-lain): nama/histori/skema/analisis TANPA
+//          sangkut-paut ke ELSA — contoh: "Memori iklim BTC" (iklim koin lain).
 //
-// QA = aset kuot lain di sisi pasangan ELSA (identitas disamarkan demi kemurnian).
-// Venue (pancakeswap, bybit, dexscreener, coingecko…) TIDAK disamarkan —
-// agregasi lintas venue justru diwajibkan (sumber tak bertumpu satu exchange).
+// DETEKSI SEARAH: dalam jendela ±48 karakter dari penyebutan, ada token "ELSA"
+// (pasangan, konversi, narasi bermuara). Berkas legasi (riwayat_btc) TETAP
+// dibantai apa pun konteksnya — itu iklim koin lain, bukan jalur beli.
+// USDT dikecualikan dari leksikon: pasangan tanah ELSA/USDT (hukum 15).
+// Angka, alamat kontrak, venue, dan data ELSA sendiri TIDAK pernah disentuh.
 
 import fs from 'fs';
 import path from 'path';
 
 // Simbol koin lain — huruf besar, batas kata (USDT sengaja TIDAK ada di daftar).
-// Simbol berisiko bentrok (DOT, OP, ME, ACT, ALT, TON, NEAR, LINK, UNI, ZK,
-// FX, ARC, GAS, SAND, MANA, ETHFI) ditaruh di LEMAH — hanya dilapor, tak diubah.
+// Simbol berisiko bentrok bahasa (DOT, OP, ME, ACT, ALT, TON, NEAR, LINK, UNI, ZK,
+// FX, ARC, GAS, SAND, MANA, ETHFI, ADA) ditaruh di LEMAH — hanya dilapor, tak diubah.
 const SIMBOL_LAIN = [
   'BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'SHIB', 'PEPE', 'LTC', 'TRX',
   'AVAX', 'USDC', 'BUSD', 'FDUSD', 'TUSD', 'MATIC', 'ARB', 'WIF', 'ORDI',
@@ -41,18 +48,41 @@ const NAMA_LAIN = [
 ];
 
 const RX_SIMBOL = new RegExp(`\\b(${SIMBOL_LAIN.join('|')})\\b`, 'g');
-const RX_SIMBOL_LEMAH = new RegExp(`\\b(${SIMBOL_LAIN_LEMAH.join('|')})\\b`, 'g');
 const RX_NAMA = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
-// Referensi berkas legasi koin iklim lama (riwayat_btc.json — sudah dimusnahkan v1).
+// Referensi berkas legasi koin iklim lama (riwayat_btc.json — sudah dimusnahkan v1):
+// SELALU dibantai apa pun konteks — itu iklim koin lain, bukan jalur beli.
 const RX_LEGASI = /riwayat_btc/gi;
 
-/** Basahi satu teks: simbol koin lain → "QA", nama lengkap → "aset-lain". */
+const JENDELA_SEARAH = 48;
+const RX_ELSA = /elsa/i;
+
+/** Apakah penyebutan pada posisi ini SEARAH (bermuara ke ELSA dalam jendela ±48 char)? */
+function searah(isi: string, mulai: number, akhir: number): boolean {
+  const kiri = isi.slice(Math.max(0, mulai - JENDELA_SEARAH), mulai);
+  const kanan = isi.slice(akhir, Math.min(isi.length, akhir + JENDELA_SEARAH));
+  return RX_ELSA.test(kiri) || RX_ELSA.test(kanan);
+}
+
+/** Ganti hanya kemunculan yang TIDAK searah; yang searah dibiarkan nama aslinya. */
+function basahTeks(isi: string, rx: RegExp, ganti: string): string {
+  let out = '';
+  let terakhir = 0;
+  for (const m of isi.matchAll(rx)) {
+    const mulai = m.index ?? 0;
+    const akhir = mulai + m[0].length;
+    if (searah(isi, mulai, akhir)) continue; // jalur langsung ke ELSA — wajib diketahui
+    out += isi.slice(terakhir, mulai) + ganti;
+    terakhir = akhir;
+  }
+  out += isi.slice(terakhir);
+  return out;
+}
+
+/** Basahi satu teks: koin asing tanpa sangkut-paut → "QA"/"aset-lain"; jalur searah utuh. */
 export function berihKemurnian(teks: string): string {
   if (!teks || typeof teks !== 'string') return teks;
-  return teks
-    .replace(RX_LEGASI, 'riwayat-legasi')
-    .replace(RX_NAMA, 'aset-lain')
-    .replace(RX_SIMBOL, 'QA');
+  const tanpaLegasi = teks.replace(RX_LEGASI, 'riwayat-legasi');
+  return basahTeks(basahTeks(tanpaLegasi, RX_NAMA, 'aset-lain'), RX_SIMBOL, 'QA');
 }
 
 /** Basahi objek bersarang: hanya nilai string yang dibasahi; angka/kunci utuh. */
@@ -78,7 +108,7 @@ export type KemurnianVonis = {
   at: string;
 };
 
-/** Uji kejelian: pindai seluruh db/elsa — LULUS bila nol penyebutan koin lain. */
+/** Uji kejelian v3: pindai gudang — LULUS bila nol koin asing TANPA sangkut-paut ke ELSA. */
 export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.cwd()): KemurnianVonis {
   const temuanKeras: Record<string, KemurnianTemuan> = {};
   const temuanLemah: Record<string, KemurnianTemuan> = {};
@@ -86,33 +116,40 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
   const jalan = (dir: string) => {
     let daftar: string[] = [];
     try { daftar = fs.readdirSync(dir, { withFileTypes: true }).map((e) => e.name); } catch { return; }
-    for (const nama of daftar) {
-      const penuh = path.join(dir, nama);
+    for (const namaBerkas of daftar) {
+      const penuh = path.join(dir, namaBerkas);
       let stat: fs.Stats;
       try { stat = fs.statSync(penuh); } catch { continue; }
       if (stat.isDirectory()) { jalan(penuh); continue; }
-      if (!/\.(json|jsonl|md|log|txt)$/.test(nama)) continue;
+      if (!/\.(json|jsonl|md|log|txt)$/.test(namaBerkas)) continue;
       const rel = path.relative(akarProyek, penuh).split(path.sep).join('/');
       if (berkasImun.some((b) => rel.endsWith(b))) continue;
       let isi = '';
       try { isi = fs.readFileSync(penuh, 'utf8'); } catch { continue; }
       const rxSimbol = new RegExp(`\\b(${SIMBOL_LAIN.join('|')})\\b`, 'g');
       const rxNama = new RegExp(`\\b(${NAMA_LAIN.join('|')})\\b`, 'gi');
-      const rxLegasi = /riwayat_btc/gi;
+      const rxLegasi = new RegExp(RX_LEGASI.source, 'gi');
       const rxLemah = new RegExp(`\\b(${SIMBOL_LAIN_LEMAH.join('|')})\\b`, 'g');
-      for (const [rx, wadah, teks] of [
-        [rxSimbol, temuanKeras, 'simbol'],
-        [rxNama, temuanKeras, 'nama'],
-        [rxLegasi, temuanKeras, 'legasi'],
-        [rxLemah, temuanLemah, 'simbol-lemah'],
-      ] as [RegExp, Record<string, KemurnianTemuan>, string][]) {
-        const cocok = isi.match(rx);
-        if (cocok && cocok.length) {
+      // keras: hanya kemunculan ASING (tanpa ELSA dalam jendela) + legasi apa pun konteksnya
+      for (const [rx, wadah, teks, khususSearah] of [
+        [rxSimbol, temuanKeras, 'simbol-asing', true],
+        [rxNama, temuanKeras, 'nama-asing', true],
+        [rxLegasi, temuanKeras, 'legasi', false],
+        [rxLemah, temuanLemah, 'simbol-lemah', true],
+      ] as [RegExp, Record<string, KemurnianTemuan>, string, boolean][]) {
+        let n = 0;
+        let contoh = '';
+        for (const m of isi.matchAll(rx)) {
+          const mulai = m.index ?? 0;
+          if (khususSearah && searah(isi, mulai, mulai + m[0].length)) continue; // searah = sah
+          n++;
+          if (!contoh) contoh = m[0];
+        }
+        if (n > 0) {
           const kunci = `${rel}#${teks}`;
           const ada = wadah[kunci];
-          const simbolUtama = cocok[0];
-          if (ada) { ada.n += cocok.length; }
-          else wadah[kunci] = { file: rel, simbol: simbolUtama, n: cocok.length };
+          if (ada) { ada.n += n; }
+          else wadah[kunci] = { file: rel, simbol: contoh, n };
         }
       }
     }
@@ -131,4 +168,4 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
   };
 }
 
-export const LEGENDA_QA = 'QA = aset kuot lain di sisi pasangan ELSA — identitas disamarkan demi kemurnian (hukum 15)';
+export const LEGENDA_QA = 'QA = koin asing tanpa sangkut-paut ke ELSA (dibasahi); jalur searah — pasangan, kuot pool, pintu beli ELSA — tampil nama aslinya (kemurnian v3: ketajaman, bukan kebutaan)';

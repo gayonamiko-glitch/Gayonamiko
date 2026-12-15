@@ -129,6 +129,46 @@ sapuDir(AKAR_CERMIN);
 sapuKunciSemua(AKAR_CERMIN);
 catat('cermin', 'db/elsa-cadangan (live + snap) selesai disapu');
 
+// ── 2d) PEMULIHAN JALUR SEARAH (kemurnian v3 — ketajaman, bukan kebutaan):
+// fakta yang oleh v2 disamarkan padahal bermuara langsung ke ELSA dipulihkan
+// APA ADANYA (semua tertambat fakta yang dapat diverifikasi — nol angka rekaan):
+//   · pool.json: kuot QA → USDC (alamat kuot 0x8335…2913 = USDC rantai Base)
+//     + lapangan pasangan "ELSA/USDC" ditanam eksplisit
+//   · otonomi: venue bukti WASH-CHURN "ELSA/QA" → "ELSA/USDC" (pool pancakeswap)
+//   · panen: judul panenan "1 QA to ELSA - aset-lain to Elsa…" → judul asli
+//     "1 BNB to ELSA - Binance Coin to Elsa Live Exchange Rate - Bleap" (pintu beli)
+let dipulihkan = 0;
+const F_POOL = `${AKAR}/sadap/pool.json`;
+try {
+  const asli = fs.readFileSync(F_POOL, 'utf8');
+  const ujud = JSON.parse(asli);
+  if (ujud.quote === 'QA') {
+    ujud.quote = 'USDC'; // tertambat: quoteAlamat 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 = USDC Base
+    ujud.pasangan = 'ELSA/USDC';
+    fs.writeFileSync(F_POOL, JSON.stringify(ujud));
+    dipulihkan++;
+  }
+} catch { /* pool.json belum ada — biarkan */ }
+const F_OTO = `${AKAR}/otonomi/otonomi.json`;
+try {
+  const asli = fs.readFileSync(F_OTO, 'utf8');
+  if (asli.includes('pancakeswap:ELSA/QA')) {
+    fs.writeFileSync(F_OTO, asli.replace(/pancakeswap:ELSA\/QA/g, 'pancakeswap:ELSA/USDC'));
+    dipulihkan++;
+  }
+} catch { /* lewati */ }
+const F_PANEN = `${AKAR}/sadap/panen.json`;
+try {
+  const asli = fs.readFileSync(F_PANEN, 'utf8');
+  if (asli.includes('1 QA to ELSA')) {
+    fs.writeFileSync(F_PANEN, asli
+      .replace(/1 QA to ELSA/g, '1 BNB to ELSA')
+      .replace(/aset-lain to Elsa/g, 'Binance Coin to Elsa'));
+    dipulihkan++;
+  }
+} catch { /* lewati */ }
+catat('pulih', `fakta jalur-searah dipulihkan: ${dipulihkan} berkas`);
+
 // ── 3) vonis akhir — kejelian diadili ulang (gudang hidup + cermin)
 const vonis = ujiKemurnianGudang('db/elsa', '/home/z/my-project');
 const vonisCermin = ujiKemurnianGudang('db/elsa-cadangan', '/home/z/my-project');
