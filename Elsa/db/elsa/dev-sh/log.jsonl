@@ -68577,3 +68577,13 @@
 {"at":"2026-12-15T15:09:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":63,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
 {"at":"2026-12-15T15:10:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T15:10:09.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/jalur 200 in 206ms (compile: 79ms, render: 127ms)  GET /api/elsa/wallstreet 200 in 638ms (compile: 3ms, render: 636ms)  GET /api/elsa/lmcf 200 in 1208ms (compile: 200ms, render: 1008ms)  GET /api/bluai 404 in 33ms (compile: 5ms, render: 29ms)  G"}}
+{"at":"2026-12-15T15:15:09.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/jalur 200 in 206ms (compile: 79ms, render: 127ms)  GET /api/elsa/wallstreet 200 in 638ms (compile: 3ms, render: 636ms)  GET /api/elsa/lmcf 200 in 1208ms (compile: 200ms, render: 1008ms)  GET /api/bluai 404 in 33ms (compile: 5ms, render: 29ms)  G","restart_ke":0}}
+{"at":"2026-12-15T15:15:09.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-15T15:15:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":38,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:15:18.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  340 |         return {  GET /api/elsa 200 in 180ms (compile: 161ms, render: 19ms)  GET /api/elsa/wallstreet 200 in 1585ms (compile: 1888µs, render: 1583ms)  GET /api/elsa/wallstreet 200 in 3.0s (compile: 1711µs, render: 3.0s)  GET /api/elsa/nadi 200 in 279","restart_ke":1}}
+{"at":"2026-12-15T15:15:18.000Z","peristiwa":"MULAI","detail":{"pid":32595,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T15:15:19.000Z","peristiwa":"BERHENTI","detail":{"pid":"32595","cara":"graceful"}}
+{"at":"2026-12-15T15:15:26.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"","restart_ke":2}}
+{"at":"2026-12-15T15:15:26.000Z","peristiwa":"MULAI","detail":{"pid":302,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T15:15:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-15T15:16:02.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/pharos/ujian-mandiri 404 in 1261ms (compile: 980ms, render: 282ms)  GET /api/elsa/ujian-mandiri 200 in 2.6s (compile: 207ms, render: 2.4s)  GET /api/btr 404 in 236ms (compile: 100ms, render: 136ms)  POST /api/pharos 404 in 238ms (compile: 70ms, rende"}}
