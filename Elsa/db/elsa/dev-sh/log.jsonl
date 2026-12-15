@@ -68509,3 +68509,17 @@
 {"at":"2026-12-15T14:34:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":48,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T14:34:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":60,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T14:34:33.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 58ms (compile: 3ms, render: 55ms)  GET /api/pharos 404 in 433ms (compile: 22ms, render: 411ms)  POST /api/elsa/pertumbuhan 200 in 787ms (compile: 527ms, render: 259ms)  GET /api/elsa 200 in 60ms (compile: 39ms, render: 21ms)  GET /api/btr"}}
+{"at":"2026-12-15T14:39:33.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 58ms (compile: 3ms, render: 55ms)  GET /api/pharos 404 in 433ms (compile: 22ms, render: 411ms)  POST /api/elsa/pertumbuhan 200 in 787ms (compile: 527ms, render: 259ms)  GET /api/elsa 200 in 60ms (compile: 39ms, render: 21ms)  GET /api/btr","restart_ke":0}}
+{"at":"2026-12-15T14:39:37.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-15T14:39:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-15T14:39:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:40:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:40:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:40:31.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  338 |       return hasil.map((r) => {   339 |         const o = rec(r);   340 |         return {  GET /api/elsa 200 in 2.3s (compile: 389ms, render: 1862ms)  GET /api/elsa 200 in 36ms (compile: 13ms, render: 23ms)  GET /api/elsa 200 in 57ms (compile: 3ms, re","restart_ke":1}}
+{"at":"2026-12-15T14:40:31.000Z","peristiwa":"MULAI","detail":{"pid":28448,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T14:40:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:41:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:41:17.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 6.1s (compile: 322ms, render: 5.8s)  GET /api/pharos 404 in 817ms (compile: 658ms, render: 159ms)  GET /api/eul 404 in 806ms (compile: 672ms, render: 134ms)  GET /api/elsa 200 in 28ms (compile: 1761µs, render: 27ms)  GET /a","restart_ke":2}}
+{"at":"2026-12-15T14:41:17.000Z","peristiwa":"MULAI","detail":{"pid":29260,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T14:41:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:41:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
