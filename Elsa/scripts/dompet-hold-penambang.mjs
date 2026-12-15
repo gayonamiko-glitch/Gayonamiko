@@ -543,7 +543,7 @@ async function siklus() {
   const tmp = `${DB}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(data, null, 1));
   fs.renameSync(tmp, DB);
-  console.log(`[penambang] simpan ${data.wallets.length} dompet · harga ${hargaSumber} · sweep ${nArus} arus, basi ${nBasi} · total nilai $${(terpantau * (hargaKini || 0)).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
+  console.log(`[penambang] simpan ${data.wallets.length} dompet · harga ${hargaSumber} · sweep ${nArus} arus, dalam ${nDalam}, basi ${nBasi} · total nilai $${(terpantau * (hargaKini || 0)).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
 }
 
 muatCandle();
