@@ -23,6 +23,7 @@ import type { SensorData } from '@/lib/elsa/wallstreet-sensor';
 import type { TempurData } from '@/lib/elsa/wallstreet-tempur';
 import type { RosoData } from '@/lib/elsa/radar-roso';
 import type { BissbolData } from '@/lib/elsa/bissbol'; // V316 bissbol-v3 SUMBER TAMBANG (hukum 43) — sinar pra-kejadian + pengawas dua sisi + diagnosa kepastian + skenario dua arah
+import type { NadiHarga } from '@/lib/elsa/nadi-harga'; // nadi-harga-v1 (hukum 43) — denyut harga lintas venue untuk tampilan hidup 3 dtk
 // gerbang dipindah ke src/app/template.tsx (tahan-lemot) — dilarang
 // mengimpornya di sini lagi agar arena berat tak menumpuk gerbang
 import type { LintasanJiwa } from '@/lib/elsa/lintasan';
@@ -42,6 +43,32 @@ import {
   Kartu, JudulKecil, Badge, BarSkor, GrafikGaris, GrafikCandle, PanelModul, cariDoktrin, fmtHarga, pct, GaugeArc, GrafikBatang, PetaLikuidasi, type Modul,
 } from '@/components/elsa/panels';
 import PanelAutomata from '@/components/elsa/automata-panel'; // automata-v1 (hukum 35) — mesin penolak kematian pola deprecation
+
+// ============================================================
+// NADI HARGA (nadi-harga-v1, hukum 43) — denyut harga ELSA lintas
+// venue, poll 3 dtk. Jawaban kecacatan 2026-12-15: "radar harga gak
+// realtime" — harga kini BERDENYUT dari 7 jalur venue nyata (median
+// multi-sumber, venue mati dilaporkan), tidak menunggu denyut organ
+// 45-300 dtk. Nol angka karangan: semua venue menolak = GELAP jujur.
+// ============================================================
+function useNadiHarga(intervalMs = 3000): NadiHarga | null {
+  const [n, setN] = useState<NadiHarga | null>(null);
+  useEffect(() => {
+    let hidup = true;
+    const ambil = async () => {
+      try {
+        const r = await fetch('/api/elsa/nadi-harga', { cache: 'no-store' });
+        if (!r.ok) return;
+        const j = (await r.json()) as NadiHarga;
+        if (hidup && j && (j.status === 'HIDUP' || j.status === 'GELAP')) setN(j);
+      } catch { /* denyut lewat satu detak — diulang pada detak berikut */ }
+    };
+    void ambil();
+    const t = setInterval(() => void ambil(), intervalMs);
+    return () => { hidup = false; clearInterval(t); };
+  }, [intervalMs]);
+  return n;
+}
 
 type Bukti = { id: string; label: string; vote: string; kekuatan: number; bobot: number; cara: string };
 type RekamNaluriUI = { at: string; hari: string; zaman: number; insting: 'JUJUR' | 'BOHONG' | 'BERBALIK'; tekananBohong: number; tekananBerbalik: number; arahVonis: string; arahGerakHarga: string; harga: number; atrPct: number; cara: string; status: string; dijawabAt?: string; bukti?: string };
@@ -10421,6 +10448,8 @@ function TabWasiat({ w, prinsip }: { w?: WasiatData | null; prinsip?: { judul: s
 function TabRadarRoso() {
   const [d, setD] = useState<RosoData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
+  const nadiH = useNadiHarga(3000); // denyut harga lintas venue — harga TIDAK menunggu denyut organ
+  const punyaData = useRef(false); // anti-beku: sebelum data pertama, muat diulang tiap 5 dtk
   const muat = useCallback(async () => {
     try {
       const r = await fetch('/api/elsa/radar-roso');
@@ -10428,14 +10457,16 @@ function TabRadarRoso() {
       if (!r.ok) throw new Error((j as { error?: string }).error ?? `HTTP ${r.status}`);
       setD(j as RosoData);
       setGagal(null);
+      punyaData.current = true;
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'radar roso gagal dimuat');
     }
   }, []);
   useEffect(() => {
     void muat();
+    const cepat = setInterval(() => { if (!punyaData.current) void muat(); }, 5000); // anti-beku (v6): mata jangan mandi di skeleton selamanya
     const t = setInterval(() => void muat(), 45000);
-    return () => clearInterval(t);
+    return () => { clearInterval(cepat); clearInterval(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -10455,7 +10486,14 @@ function TabRadarRoso() {
             <div className="h-20 animate-pulse rounded-xl bg-white/5" />
           </div>
           <div className="h-24 animate-pulse rounded-xl bg-white/5" />
-          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-rose-400/60 border-t-transparent" />menggali sumber terang &amp; gelap…</div>
+          {gagal ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-300">
+              <span>mata belum melihat: {gagal} — penggalian diulang hidup tiap 5 dtk (anti-beku); yang gagal DINYATAKAN, bukan disembunyikan di balik skeleton.</span>
+              <button onClick={() => void muat()} className="rounded-md border border-rose-400/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wider hover:bg-rose-500/20">buka sekarang</button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-rose-400/60 border-t-transparent" />menggali sumber terang &amp; gelap…</div>
+          )}
         </div>
       </Kartu>
     );
@@ -10487,8 +10525,22 @@ function TabRadarRoso() {
             </div>
           </div>
           <div className="rounded-xl border border-white/10 bg-black/30 p-3">
-            <div className="text-[11px] font-bold text-neutral-300">harga kini</div>
-            <div className="mt-1 text-2xl font-black text-neutral-100">{d.hargaKini != null ? `$${fmtHarga(d.hargaKini)}` : '—'}</div>
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <div className="text-[11px] font-bold text-neutral-300">harga kini</div>
+              {nadiH?.status === 'HIDUP' ? (
+                <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />denyut hidup · {nadiH.hidup} venue</span>
+              ) : nadiH?.status === 'GELAP' ? (
+                <span className="text-[9px] font-bold uppercase tracking-wider text-rose-300">denyut gelap — venue menolak</span>
+              ) : (
+                <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-500">menyambung denyut…</span>
+              )}
+            </div>
+            <div className="mt-1 text-2xl font-black text-neutral-100">{(nadiH?.median ?? d.hargaKini) != null ? `$${fmtHarga(nadiH?.median ?? d.hargaKini)}` : '—'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">
+              {nadiH?.status === 'HIDUP'
+                ? `median ${nadiH.hidup} venue · divergensi ${nadiH.divergensiPct != null ? `${nadiH.divergensiPct.toFixed(2)}%` : '—'} · segar tiap 3 dtk${nadiH.mati > 0 ? ` · ${nadiH.mati} venue MATI dilaporkan` : ''}`
+                : 'denyut venue belum tersambung — angka dari candle radar, dilabel jujur'}
+            </div>
             <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.nadi.candles}</div>
             <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.nadi.derivatif}</div>
           </div>
@@ -11314,6 +11366,8 @@ function TabRadarRosoV3() {
   const [gagal, setGagal] = useState<string | null>(null);
   const [kini, setKini] = useState(() => Date.now());
   const [kaliMuat, setKaliMuat] = useState(() => Date.now());
+  const nadiH = useNadiHarga(3000); // harga hidup lintas venue — organ boleh 60-300 dtk, harga tidak menunggu
+  const punyaData = useRef(false); // anti-beku: sebelum data pertama, muat diulang tiap 5 dtk
   const muat = useCallback(async () => {
     try {
       const r = await fetch(`/api/radar-roso/${aktif}`);
@@ -11322,14 +11376,16 @@ function TabRadarRosoV3() {
       setD(j as OrganV3);
       setGagal(null);
       setKaliMuat(Date.now());
+      punyaData.current = true;
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'lapisan koinmu gagal dimuat');
     }
   }, [aktif]);
   useEffect(() => {
     void muat();
+    const cepat = setInterval(() => { if (!punyaData.current) void muat(); }, 5000); // anti-beku (v6)
     const t = setInterval(() => void muat(), 45000);
-    return () => clearInterval(t);
+    return () => { clearInterval(cepat); clearInterval(t); };
   }, [muat]);
   // denyut detik — kesegaran dihitung hidup di layar, bukan angka beku
   useEffect(() => {
@@ -11379,6 +11435,20 @@ function TabRadarRosoV3() {
             </span>
           )}
         </div>
+        {nadiH && (
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-emerald-400/25 bg-emerald-500/[0.05] px-3 py-1.5 text-[11px] leading-snug">
+            <span className="inline-flex items-center gap-1.5 font-black text-emerald-300"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />harga hidup {nadiH.status === 'HIDUP' && nadiH.median != null ? `$${fmtHarga(nadiH.median)}` : 'GELAP — venue menolak'}</span>
+            {nadiH.status === 'HIDUP' && (
+              <>
+                <span className="text-neutral-400">median {nadiH.hidup} venue · divergensi {nadiH.divergensiPct != null ? `${nadiH.divergensiPct.toFixed(2)}%` : '—'} · denyut 3 dtk</span>
+                {d?.gabungan?.targetSerok?.harga != null && nadiH.median != null && (
+                  <span className="text-neutral-400">· target serok {num(d.gabungan.targetSerok.harga)} → jarak hidup <b className={d.gabungan.targetSerok.harga >= nadiH.median ? 'text-emerald-300' : 'text-rose-300'}>{(((d.gabungan.targetSerok.harga - nadiH.median) / nadiH.median) * 100).toFixed(2)}%</b></span>
+                )}
+                {nadiH.mati > 0 && <span className="text-rose-300">· {nadiH.mati} venue MATI dilaporkan</span>}
+              </>
+            )}
+          </div>
+        )}
         {d?.mode === 'BANGKIT' && (
           <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-[11.5px] leading-snug text-amber-300">
             {d.pesan}
@@ -11847,6 +11917,8 @@ function TabRadarRosoV3() {
 function TabBissbolArena() {
   const [d, setD] = useState<BissbolData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
+  const nadiH = useNadiHarga(3000); // denyut harga lintas venue — bola dilacak detak per detak, bukan tiap 45 dtk
+  const punyaData = useRef(false); // anti-beku: sebelum data pertama, muat diulang tiap 5 dtk
   const muat = useCallback(async () => {
     try {
       const r = await fetch('/api/elsa/bissbol');
@@ -11854,14 +11926,16 @@ function TabBissbolArena() {
       if (!r.ok) throw new Error((j as { error?: string }).error ?? `HTTP ${r.status}`);
       setD(j as BissbolData);
       setGagal(null);
+      punyaData.current = true;
     } catch (e) {
       setGagal(e instanceof Error ? e.message : 'bissbol arena gagal dimuat');
     }
   }, []);
   useEffect(() => {
     void muat();
+    const cepat = setInterval(() => { if (!punyaData.current) void muat(); }, 5000); // anti-beku (v6): sinar jangan mandi di skeleton selamanya
     const t = setInterval(() => void muat(), 45000); // v2: siren dua sisi ikut ritme TTL 45 dtk
-    return () => clearInterval(t);
+    return () => { clearInterval(cepat); clearInterval(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -11886,7 +11960,14 @@ function TabBissbolArena() {
             {[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-white/5" />)}
           </div>
           <div className="h-28 animate-pulse rounded-xl bg-white/5" />
-          <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-400/60 border-t-transparent" />membaca 5 laporan + 18 sumber tambang pasar nyata (23 voter / 7 keluarga)…</div>
+          {gagal ? (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 p-2 text-[11px] text-rose-300">
+              <span>sinar belum menangkap lemparan: {gagal} — pembacaan diulang hidup tiap 5 dtk (anti-beku); kegagalan DINYATAKAN, bukan diarang.</span>
+              <button onClick={() => void muat()} className="rounded-md border border-rose-400/40 px-2 py-1 text-[10px] font-bold uppercase tracking-wider hover:bg-rose-500/20">tangkap sekarang</button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 text-[11px] text-neutral-500"><span className="inline-block h-3 w-3 animate-spin rounded-full border-2 border-amber-400/60 border-t-transparent" />membaca 5 laporan + 18 sumber tambang pasar nyata (23 voter / 7 keluarga)…</div>
+          )}
         </div>
       </Kartu>
     );
@@ -11932,9 +12013,22 @@ function TabBissbolArena() {
             <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{L.zonaStrike.teks}</div>
           </div>
           <div className="rounded-xl border border-white/10 bg-black/30 p-3">
-            <div className="text-[11px] font-bold text-neutral-300">harga kini · mode</div>
-            <div className="mt-1 text-2xl font-black text-neutral-100">{d.harga != null ? `$${fmtHarga(d.harga)}` : '—'}</div>
-            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.modeTeks}</div>
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <div className="text-[11px] font-bold text-neutral-300">harga kini · mode</div>
+              {nadiH?.status === 'HIDUP' ? (
+                <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider text-emerald-300"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />denyut 3 dtk · {nadiH.hidup} venue</span>
+              ) : nadiH?.status === 'GELAP' ? (
+                <span className="text-[9px] font-bold uppercase tracking-wider text-rose-300">denyut gelap — venue menolak</span>
+              ) : (
+                <span className="text-[9px] font-bold uppercase tracking-wider text-neutral-500">menyambung denyut…</span>
+              )}
+            </div>
+            <div className="mt-1 text-2xl font-black text-neutral-100">{(nadiH?.median ?? d.harga) != null ? `$${fmtHarga(nadiH?.median ?? d.harga)}` : '—'}</div>
+            <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">
+              {nadiH?.status === 'HIDUP'
+                ? `median lintas venue · divergensi ${nadiH.divergensiPct != null ? `${nadiH.divergensiPct.toFixed(2)}%` : '—'} — bola dilacak detak per detak (3 dtk), bukan tiap 45 dtk`
+                : d.modeTeks}
+            </div>
           </div>
           <div className="rounded-xl border border-white/10 bg-black/30 p-3">
             <div className="text-[11px] font-bold text-neutral-300">papan skor wasit</div>
@@ -12004,6 +12098,18 @@ function TabBissbolArena() {
                   </div>
                 )}
                 <p className="mt-2 text-[10.5px] leading-snug text-neutral-400">{P.teks} · harga kunci lemparan: <span className="font-black text-neutral-200">{P.hargaKunci != null ? `$${fmtHarga(P.hargaKunci)}` : '—'}</span> · diukur dari candle menit NYATA <Badge tone={dasarToneB(P.dasar)}>{P.dasar}</Badge></p>
+                {nadiH?.status === 'HIDUP' && nadiH.median != null && (
+                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-emerald-400/25 bg-emerald-500/[0.05] px-2.5 py-1.5 text-[10.5px] leading-snug">
+                    <span className="inline-flex items-center gap-1.5 font-black text-emerald-300"><span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />detak hidup ${fmtHarga(nadiH.median)}</span>
+                    {P.pagarLawan != null && (
+                      <span className="text-neutral-300">sisa pagar lawan (live): <b className={st.teks}>{(((P.pagarLawan - nadiH.median) / nadiH.median) * 100).toFixed(2)}%</b></span>
+                    )}
+                    {P.pagarMelampaui != null && (
+                      <span className="text-neutral-300">sisa pagar melampaui (live): <b className="text-amber-300">{(((P.pagarMelampaui - nadiH.median) / nadiH.median) * 100).toFixed(2)}%</b></span>
+                    )}
+                    <span className="text-neutral-500">diukur dari denyut venue hidup tiap 3 dtk — cekatan SEBELUM bola kena; wasit tetap mengadili dari candle menit (BUKTI)</span>
+                  </div>
+                )}
               </>
             ) : (
               <p className="mt-2 text-[11px] leading-snug text-neutral-400">{P.teks} — dua pagar tetap dinyatakan di bawah (pagar fatal dua sisi) supaya tanda bahayanya sudah terbaca sebelum bola lepas.</p>
