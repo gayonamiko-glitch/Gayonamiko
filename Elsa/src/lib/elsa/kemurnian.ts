@@ -30,8 +30,8 @@ const SIMBOL_LAIN = [
   'AVAX', 'USDC', 'BUSD', 'FDUSD', 'TUSD', 'MATIC', 'ARB', 'WIF', 'ORDI',
   'SUI', 'SEI', 'INJ', 'FET', 'RNDR', 'HYPE', 'JUP', 'WLD', 'ENA', 'TIA',
   'AIXBT', 'VIRTUAL', 'PENGU', 'WBTC', 'WETH', 'AAVE', 'ATOM', 'XLM',
-  'XMR', 'EOS', 'ZEC', 'DASH', 'QNT', 'ROSE', 'OCEAN', 'GRT', 'CRV', 'SUSHI',
-  'COMP', 'MKR', 'SNX', 'YFI', 'BAL', 'ZRX', 'KNC', 'ENJ', 'MANA', 'CHZ',
+  'XMR', 'EOS', 'ZEC', 'DASH', 'QNT', 'ROSE', 'OCEAN', 'CRV', 'SUSHI',
+  'COMP', 'MKR', 'SNX', 'YFI', 'BAL', 'ZRX', 'KNC', 'ENJ', 'CHZ',
   'ALGO', 'ICP', 'FIL', 'THETA', 'VET', 'HBAR', 'EGLD', 'FLOW', 'XTZ', 'CAKE',
   'GALA', 'AXS', 'SAND', 'ENJX', 'STRAX', 'CELO', 'KAVA', 'KSM',
 ];
@@ -39,6 +39,8 @@ const SIMBOL_LAIN_LEMAH = [
   'DOT', 'OP', 'ME', 'ACT', 'ALT', 'TON', 'NEAR', 'LINK', 'UNI', 'ZK',
   'FX', 'ARC', 'APT', 'STRK', 'MOVE', 'BLUR', 'GMX', 'PENDLE', 'ETHFI', 'PUMP',
   'GAS', 'GMT', 'ADA',
+  'GRT', // konflik bahasa dua arah: di luar = koin The Graph; DI SISTEM INI = singkatan pasal GRAVITASI (id "GRT|GRAVITASI|...") — dipakai organ sendiri, hanya dilapor
+  'MANA', // konflik bahasa: "DI MANA" = bahasa Indonesia (narasi organ); koin Decentraland tetap termasking lewat NAMA_LAIN 'Decentraland' — hanya dilapor
 ];
 // Nama lengkap koin lain — tak peduli huruf besar/kecil.
 const NAMA_LAIN = [

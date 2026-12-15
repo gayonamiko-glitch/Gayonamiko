@@ -346,3 +346,6 @@
 {"at":"2026-12-15T04:22:57.955Z","arah":"NAIK","nilai":0.413,"vonis":"SINYAL LEMAH NAIK","gate":"PANIK","nHidup":"A11/B5/C4/D4/E3/F4"}
 {"at":"2026-12-15T04:25:42.132Z","arah":"TURUN","nilai":-0.62,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C3/D4/E3/F3"}
 {"at":"2026-12-15T04:28:23.732Z","arah":"TURUN","nilai":-0.67,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C4/D4/E3/F4"}
+{"at":"2026-12-15T04:30:55.366Z","arah":"TURUN","nilai":-0.7,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C4/D3/E2/F4"}
+{"at":"2026-12-15T04:32:03.446Z","arah":"TURUN","nilai":-0.64,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C3/D4/E2/F4"}
+{"at":"2026-12-15T04:33:35.453Z","arah":"TURUN","nilai":-0.62,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C4/D4/E3/F3"}
