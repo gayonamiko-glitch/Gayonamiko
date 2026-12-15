@@ -1,14 +1,14 @@
 {
- "at": "2026-12-15T19:10:19Z",
+ "at": "2026-12-15T19:14:23Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
  "masihNaikSkor": 43.0,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10268,
+ "harga": 0.10275,
  "puncak24j": 0.10851,
- "umurPuncakMenit": 980.1,
- "drawdownPct": 5.37,
+ "umurPuncakMenit": 985.2,
+ "drawdownPct": 5.31,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.03%, 5/15 menit positif",
-  "puncak 24j 980 mnt lalu, harga 5.4% di bawahnya",
-  "tarik-balik 5.4% dari puncak",
-  "imbang beli +74%",
-  "perubahan 24j -2.65%",
+  "momen5m -0.06%, 5/15 menit positif",
+  "puncak 24j 985 mnt lalu, harga 5.3% di bawahnya",
+  "tarik-balik 5.3% dari puncak",
+  "imbang beli +88%",
+  "perubahan 24j -2.81%",
   "funding 0.005% — dingin",
   "ritme menit naik 5/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-15T19:10:19Z",
+  "at": "2026-12-15T19:14:23Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-15T18:09:38Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10267,
-  "harga60m": 0.10268,
-  "chgPct": 0.01,
+  "prediksiAt": "2026-12-15T18:13:44Z",
+  "prediksi": "NAIK",
+  "harga0": 0.10225,
+  "harga60m": 0.10275,
+  "chgPct": 0.49,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-15T19:10:19Z",
+  "at": "2026-12-15T19:14:23Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 310.96M ELSA · LANGKAH 2027-01-20 dalam 35 hari: 25.46M/bulan · vs CoinGecko +1.39% / Dropstab +21.64%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 310959777,
+  "modelBeredar": 310961463,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.39,
    "vsDropstabPct": 21.64,
