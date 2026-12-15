@@ -8,11 +8,11 @@ OUT = "/tmp/render/roso"
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 1440, "height": 2200}, device_scale_factor=1)
-    pg.goto(URL, wait_until="domcontentloaded", timeout=90000)
-    pg.wait_for_timeout(9000)
-    # klik tab RADAR ROSO
+    pg.goto(URL, wait_until="domcontentloaded", timeout=120000)
+    # tunggu tombol tab muncul (nav dirender setelah data arena siap)
+    pg.wait_for_selector("button:has-text('RADAR ROSO')", timeout=120000, state="visible")
     pg.get_by_text("RADAR ROSO", exact=True).first.click(timeout=30000)
-    pg.wait_for_timeout(12000)  # tunggu fetch API + render
+    pg.wait_for_timeout(15000)  # tunggu fetch API + render
     teks = pg.inner_text("body")
     cek = {
         "kepala_tesis": "FAKE LIQUIDATION AGENDA" in teks,
