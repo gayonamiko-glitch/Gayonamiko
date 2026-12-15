@@ -28,11 +28,11 @@ with sync_playwright() as p:
     pg.get_by_text("RADAR ROSO", exact=True).first.click(timeout=30000)
     for i in range(60):
         pg.wait_for_timeout(1000)
-        teks = pg.evaluate("document.body ? document.body.innerText : ''")
+        teks = pg.evaluate("document.body ? document.body.innerText : ''").lower()
         if "mata sedang dibuka" not in teks:
             print(f"roso: skeleton hilang {i+1}s")
             break
-    teks = pg.evaluate("document.body ? document.body.innerText : ''")
+    teks = pg.evaluate("document.body ? document.body.innerText : ''").lower()
     m1 = HARGA_RX.search(teks)
     harga_roso_1 = m1.group(1) if m1 else None
     cek_roso = {
@@ -42,7 +42,7 @@ with sync_playwright() as p:
     }
     print("CEK ROSO:", cek_roso, "| harga hidup:", harga_roso_1)
     pg.wait_for_timeout(8000)
-    teks = pg.evaluate("document.body ? document.body.innerText : ''")
+    teks = pg.evaluate("document.body ? document.body.innerText : ''").lower()
     m2 = HARGA_RX.search(teks)
     harga_roso_2 = m2.group(1) if m2 else None
     print("ROSO denyut berubah?", harga_roso_1, "→", harga_roso_2, "(", "YA" if harga_roso_1 != harga_roso_2 else "belum (harga diam itu wajar)", ")")
@@ -52,18 +52,18 @@ with sync_playwright() as p:
     # ===== TAB BISSBOL ARENA =====
     pg.wait_for_selector("button:has-text('BISSBOL ARENA')", timeout=120000, state="visible")
     pg.get_by_text("BISSBOL ARENA", exact=True).first.click(timeout=30000)
-    for i in range(60):
+    for i in range(75):
         pg.wait_for_timeout(1000)
-        teks = pg.evaluate("document.body ? document.body.innerText : ''")
-        if "sinar sedang menangkap" not in teks:
-            print(f"bissbol: skeleton hilang {i+1}s")
+        teks = pg.evaluate("document.body ? document.body.innerText : ''").lower()
+        if "papan 5 laporan" in teks or "sinar belum menangkap" in teks:
+            print(f"bissbol: selesai tunggu {i+1}s ({'PENUH' if 'papan 5 laporan' in teks else 'GAGAL-DIBACA'})")
             break
-    teks = pg.evaluate("document.body ? document.body.innerText : ''")
+    teks = pg.evaluate("document.body ? document.body.innerText : ''").lower()
     cek_bis = {
-        "lemparan_final": "LEMPARAN FINAL" in teks,
+        "lemparan_final": "lemparan final" in teks,
         "zona_strike": "zona strike" in teks,
         "detak_hidup": "detak hidup" in teks,
-        "pengawas": "PENGAWAS DUA SISI" in teks,
+        "pengawas": "pengawas dua sisi" in teks,
         "papan_5": "papan 5 laporan" in teks,
         "denyut_3dtk": "denyut 3 dtk" in teks,
     }
