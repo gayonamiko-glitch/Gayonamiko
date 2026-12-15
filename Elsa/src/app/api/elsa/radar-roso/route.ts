@@ -246,7 +246,7 @@ async function panggungData(): Promise<PanggungData> {
       const d = k?.data?.[0];
       return { harga: parseFloat(d?.lastPr ?? d?.close ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
     }),
-    dorong('bitget', 'FUTURES', 'https://api.bitget.com/api/v2/mix/market/tickers?symbol=ELSAUSDT&productType=USDT-FUTURES', (j) => {
+    dorong('bitget', 'FUTURES', 'https://api.bitget.com/api/v2/mix/market/ticker?symbol=ELSAUSDT&productType=USDT-FUTURES', (j) => {
       const k = j as { data?: { lastPr?: string; fundingRate?: string }[] };
       const d = k?.data?.[0];
       return { harga: parseFloat(d?.lastPr ?? '0') || null, funding: d?.fundingRate != null ? parseFloat(d.fundingRate) : null, catatan: 'ticker perp mix + fundingRate venue' };
