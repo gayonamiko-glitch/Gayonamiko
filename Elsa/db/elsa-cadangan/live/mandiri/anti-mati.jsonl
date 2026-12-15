@@ -2410,3 +2410,12 @@
 {"at":"2026-12-15T15:27:51.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-15T15:28:23.000Z","kejadian":"BANGKIT","detail":{"detik":42,"kode":200}}
 {"at":"2026-12-15T15:28:23.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-15T15:30:51.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-15T15:30:51.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-15T15:31:17.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-15T15:31:50.000Z","kejadian":"BANGKIT","detail":{"detik":42,"kode":200}}
+{"at":"2026-12-15T15:31:50.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-15T15:34:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":357,"rss_server_mb":1771}}
+{"at":"2026-12-15T15:34:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":318,"rss_server_mb":1631}}
+{"at":"2026-12-15T15:34:51.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":397,"rss_server_mb":1586}}
+{"at":"2026-12-15T15:35:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":320,"rss_server_mb":1708}}
