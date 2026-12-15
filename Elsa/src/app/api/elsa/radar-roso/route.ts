@@ -239,10 +239,17 @@ async function panggungData(): Promise<PanggungData> {
       const k = j as { price?: string };
       return { harga: parseFloat(k?.price ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
     }),
+    // bitget: ELSA TIDAK terdaftar di spot venue ini (ditolak nyata) tapi FUTURES-nya hidup —
+    // asimetri daftar antar-platform DILAPORKAN apa adanya (hukum 43)
     dorong('bitget', 'SPOT', 'https://api.bitget.com/api/v2/spot/market/tickers?symbol=ELSAUSDT', (j) => {
       const k = j as { data?: { lastPr?: string; close?: string }[] };
       const d = k?.data?.[0];
       return { harga: parseFloat(d?.lastPr ?? d?.close ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
+    }),
+    dorong('bitget', 'FUTURES', 'https://api.bitget.com/api/v2/mix/market/tickers?symbol=ELSAUSDT&productType=USDT-FUTURES', (j) => {
+      const k = j as { data?: { lastPr?: string; fundingRate?: string }[] };
+      const d = k?.data?.[0];
+      return { harga: parseFloat(d?.lastPr ?? '0') || null, funding: d?.fundingRate != null ? parseFloat(d.fundingRate) : null, catatan: 'ticker perp mix + fundingRate venue' };
     }),
     dorong('bingx', 'FUTURES', 'https://open-api.bingx.com/openApi/swap/v2/quote/premiumIndex?symbol=ELSA-USDT', (j) => {
       const k = j as { data?: { markPrice?: string; lastFundingRate?: string } };
@@ -376,7 +383,7 @@ export async function GET() {
       hasil: `snapshot saldo hidup penambang dompet-hold (perubahan tiap 60 dtk + anchor 24 jam) — jejak waktu siapa menambah / melepas bertahap, dibaca otak dompet-arus`, rarity: 2, at: at0,
     });
     sumberLangka.push({
-      nama: 'panggung multi-exchange (7 jalur lintas venue)', jenis: 'TERANG', status: panggung.hidup > 0 ? 'HIDUP' : 'MATI', ms: 0,
+      nama: 'panggung multi-exchange (8 jalur lintas venue)', jenis: 'TERANG', status: panggung.hidup > 0 ? 'HIDUP' : 'MATI', ms: 0,
       hasil: panggung.vonis, rarity: 2, at: at0,
     });
 

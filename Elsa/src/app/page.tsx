@@ -10979,6 +10979,156 @@ function TabRadarRoso() {
         <p className="mt-2 text-[11px] leading-snug text-neutral-500">{d.serokRingkas.teks}</p>
       </Kartu>
 
+      {/* ====== ARUS DOMPET BESAR (radar-roso-v5, hukum 43) — MENAHAN / MENYERAP / MELEPAS ====== */}
+      <Kartu className="border-violet-400/40 bg-gradient-to-r from-violet-500/[0.06] to-transparent">
+        <JudulKecil warna="text-violet-300">arus dompet besar — jejak waktu kini TERBACA: siapa MENAHAN, siapa MENYERAP lebih dahulu, siapa MELEPAS sedikit demi sedikit</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">
+          dompet yang tetap menahan saat harga naik = <span className="font-bold text-violet-300">pihak yang menunggu waktu terbaik untuk bertindak</span>; gudang yang menyerap lebih awal = <span className="font-bold text-emerald-300">pihak yang membaca situasi lebih dulu</span>; yang turun langkah kecil berulang = <span className="font-bold text-rose-300">pemanen yang melepas bertahap tanpa ingin ketahuan</span>. sumber: ledger riwayat-saldo.jsonl — snapshot saldo hidup tiap perubahan (60 dtk) + anchor 24 jam, tanpa interpolasi, tanpa karangan.
+        </p>
+        {d.arus?.ada ? (
+          <>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-neutral-300">MENAMBAH AMUNISI</div>
+                <div className="mt-1 text-xl font-black text-emerald-300">{d.arus.nNaik}</div>
+                <div className="text-[10px] text-neutral-500">saldo naik dijendela terpantau — akumulasi hidup</div>
+              </div>
+              <div className="rounded-xl border border-rose-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-neutral-300">MELEPAS POSISI</div>
+                <div className="mt-1 text-xl font-black text-rose-300">{d.arus.nTurun}</div>
+                <div className="text-[10px] text-neutral-500">saldo turun dijendela terpantau — distribusi terbaca</div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-neutral-300">DIAM / BELUM TERPANTAU</div>
+                <div className="mt-1 text-xl font-black text-neutral-300">{d.arus.nDiam} <span className="text-[12px] text-neutral-500">+ {d.arus.nBelum}</span></div>
+                <div className="text-[10px] text-neutral-500">di bawah ambang ±0.3% · belum terpantau jujur dilabel</div>
+              </div>
+              <div className="rounded-xl border border-violet-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-neutral-300">REZIM AGREGAT (24 jam / 7 hari)</div>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <Badge tone={d.arus.rezim24jKunci.includes('AKUMULASI') ? 'hijau' : (d.arus.rezim24jKunci.includes('DISTRIBUSI') || d.arus.rezim24jKunci.includes('LEPAS')) ? 'merah' : d.arus.rezim24jKunci === 'BELUM_TERUKUR' ? 'ungu' : 'netral'}>{d.arus.rezim24jNama}</Badge>
+                  <Badge tone="ungu">{d.arus.rezim7hNama}</Badge>
+                </div>
+                <div className="mt-1 text-[10px] leading-snug text-neutral-500">
+                  net {d.arus.net24j != null ? `${d.arus.net24j >= 0 ? '+' : ''}${(d.arus.net24j / 1e6).toFixed(2)}jt ELSA` : '—'} ({d.arus.netPctSupply24j != null ? `${d.arus.netPctSupply24j >= 0 ? '+' : ''}${d.arus.netPctSupply24j.toFixed(3)}% supply` : '—'}){d.arus.shareVolume != null ? ` · ${(d.arus.shareVolume * 100).toFixed(1)}% volume 24j venue` : ''}
+                </div>
+              </div>
+            </div>
+            {/* garis waktu net arus — Σ saldo nyata per titik observasi */}
+            {d.arus.garisWaktu.length >= 2 && (
+              <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="text-[10.5px] font-bold uppercase tracking-wider text-neutral-400">garis waktu net arus — Σ saldo riil per titik observasi ({d.arus.garisWaktu.length} titik{d.arus.jendelaJam != null ? ` · jendela ${d.arus.jendelaJam.toFixed(1)} jam` : ''})</div>
+                <div className="mt-2 flex h-16 items-center gap-[2px]">
+                  {(() => {
+                    const maks = Math.max(1, ...d.arus!.garisWaktu.map((g) => Math.abs(g.net)));
+                    return d.arus!.garisWaktu.map((g, i) => {
+                      const hPct = Math.max(6, (Math.abs(g.net) / maks) * 100);
+                      const warna = g.net > 0 ? 'bg-emerald-400/80' : g.net < 0 ? 'bg-rose-400/80' : 'bg-neutral-600/60';
+                      return (
+                        <div key={i} className="relative flex h-full flex-1 items-center" title={`${new Date(g.t).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })} · net ${g.net >= 0 ? '+' : ''}${(g.net / 1e3).toFixed(1)}rb · total ${(g.total / 1e6).toFixed(1)}jt`}>
+                          <div className={`w-full rounded-sm ${warna}`} style={{ height: `${hPct}%` }} />
+                        </div>
+                      );
+                    });
+                  })()}
+                </div>
+                <div className="mt-1 flex items-center justify-between text-[9.5px] text-neutral-500">
+                  <span>hijau = saldo top-100 naik (amunisi masuk)</span>
+                  <span>merah = saldo turun (pelepasan)</span>
+                </div>
+              </div>
+            )}
+            {/* tiga kolom sikap: MENUNGGU / MENYERAP / MELEPAS */}
+            <div className="mt-3 grid gap-3 lg:grid-cols-3">
+              <div className="rounded-xl border border-violet-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-violet-300">MENUNGGU — menahan saat harga naik ({d.arus.menunggu.length} · {d.arus.supplyMenungguPct.toFixed(2)}% supply)</div>
+                <div className="mt-1 text-[10px] leading-snug text-neutral-500">untung terongkok, saldo tak bergeser: penunggu hari serok.</div>
+                <div className="mt-2 max-h-64 space-y-1.5 overflow-y-auto">
+                  {d.arus.menunggu.length === 0 && <div className="text-[10.5px] text-neutral-500">belum ada yang lolos kriteria — jujur, bukan dikarang</div>}
+                  {d.arus.menunggu.map((w) => (
+                    <div key={w.alamatPendek} className="rounded-lg border border-white/10 bg-black/40 p-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] text-neutral-300">{w.alamatPendek}{w.label ? ` · ${w.label}` : ''}</span>
+                        <span className="text-[10px] font-bold text-violet-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</span>
+                      </div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{w.sejakHari != null ? `sejak ≥${w.sejakHari < 1 ? `${Math.round(w.sejakHari * 24)} jam` : `${Math.round(w.sejakHari)} hari`} · ` : ''}Δ{w.deltaPct != null ? `${w.deltaPct >= 0 ? '+' : ''}${w.deltaPct.toFixed(2)}%` : '±0'} dijendela {w.jendela}</div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500" title={w.alasan}>{w.alasan}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border border-emerald-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-emerald-300">MENYERAP LEBIH DAHULU — pembaca situasi ({d.arus.menyerapDahulu.length} · {d.arus.supplyMenyerapPct.toFixed(2)}% supply)</div>
+                <div className="mt-1 text-[10px] leading-snug text-neutral-500">saldo naik saat panggung belum bergerak: gudang yang baca lebih awal.</div>
+                <div className="mt-2 max-h-64 space-y-1.5 overflow-y-auto">
+                  {d.arus.menyerapDahulu.length === 0 && <div className="text-[10.5px] text-neutral-500">belum ada penyerap aktif terukur — radar terus mendengar</div>}
+                  {d.arus.menyerapDahulu.map((w) => (
+                    <div key={w.alamatPendek} className="rounded-lg border border-white/10 bg-black/40 p-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] text-neutral-300">{w.alamatPendek}{w.label ? ` · ${w.label}` : ''}</span>
+                        <span className="text-[10px] font-bold text-emerald-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</span>
+                      </div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{w.sejakHari != null ? `sejak ≥${w.sejakHari < 1 ? `${Math.round(w.sejakHari * 24)} jam` : `${Math.round(w.sejakHari)} hari`} · ` : ''}Δ{w.deltaPct != null ? `${w.deltaPct >= 0 ? '+' : ''}${w.deltaPct.toFixed(2)}%` : '±0'} dijendela {w.jendela}</div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500" title={w.alasan}>{w.alasan}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-xl border border-rose-400/25 bg-black/30 p-3">
+                <div className="text-[11px] font-bold text-rose-300">MELEPAS — bertahap & berat ({d.arus.lepasBertahap.length} · {d.arus.supplyLepasPct.toFixed(2)}% supply)</div>
+                <div className="mt-1 text-[10px] leading-snug text-neutral-500">puntiran = turun berturut langkah kecil — pelepasan pelan yang lolos dari pandangan sekilas.</div>
+                <div className="mt-2 max-h-64 space-y-1.5 overflow-y-auto">
+                  {d.arus.lepasBertahap.length === 0 && <div className="text-[10.5px] text-neutral-500">tidak ada pola pelepasan terukur — distribusi dinyatakan nihil, bukan diasumsikan</div>}
+                  {d.arus.lepasBertahap.map((w) => (
+                    <div key={w.alamatPendek} className="rounded-lg border border-white/10 bg-black/40 p-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] text-neutral-300">{w.alamatPendek}{w.label ? ` · ${w.label}` : ''}</span>
+                        <Badge tone={w.sikap === 'MELEPAS_BERTAHAP' ? 'merah' : 'amber'}>{w.sikap === 'MELEPAS_BERTAHAP' ? 'BERTAHAP' : 'BERAT'}</Badge>
+                      </div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}% supply · ` : ''}{w.nTurunBerturut > 0 ? `turun berturut ${w.nTurunBerturut} sampel · ` : ''}Δ{w.deltaPct != null ? `${w.deltaPct.toFixed(2)}%` : '—'}</div>
+                      <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500" title={w.alasan}>{w.alasan}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            {/* puntiran highlight */}
+            {d.arus.puntiran.length > 0 && (
+              <div className="mt-3 rounded-xl border border-rose-400/30 bg-rose-500/[0.05] p-3">
+                <div className="text-[10.5px] font-bold uppercase tracking-wider text-rose-300">detektor puntiran — melepas sedikit demi sedikit ({d.arus.puntiran.length} dompet)</div>
+                <div className="mt-2 grid gap-1.5 lg:grid-cols-2">
+                  {d.arus.puntiran.map((p) => (
+                    <div key={p.alamatPendek} className="flex items-center justify-between gap-2 rounded-lg border border-rose-400/20 bg-black/40 px-2 py-1.5">
+                      <span className="font-mono text-[10px] text-neutral-300">{p.alamatPendek}</span>
+                      <span className="text-[10px] text-neutral-400">streak {p.streak} turun berturut</span>
+                      <span className="text-[10px] font-bold text-rose-300">−{(p.totalLepas / 1e3).toFixed(1)}rb ({p.totalLepasPct.toFixed(2)}%)</span>
+                      <span className="text-[9.5px] text-neutral-500">sejak {new Date(p.sejakStreak).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <p className="mt-3 rounded-lg border border-violet-400/30 bg-black/40 p-2 text-[11.5px] leading-snug text-neutral-200">{d.arus.vonis}</p>
+            <div className="mt-2 space-y-0.5">
+              {d.arus.formula.map((f, i) => <p key={i} className="text-[10px] leading-snug text-neutral-500">· {f}</p>)}
+            </div>
+          </>
+        ) : (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-[11.5px] leading-snug text-amber-300">
+            {d.arus?.vonis ?? 'ledger arus belum hidup — siapa menambah siapa melepas dinyatakan BUTA, tidak dikarang.'}
+            <span className="mt-1 block text-[10.5px] text-amber-200/70">penambang dompet-hold merekam tiap perubahan saldo ke riwayat-saldo.jsonl — bacaan ini menyala otomatis begitu sejarah cukup; kejujuran di atas kecepatan.</span>
+          </div>
+        )}
+        {d.arus?.ada && d.arus.kejujuran.length > 0 && (
+          <details className="mt-2">
+            <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-neutral-500">kejujuran sumber arus</summary>
+            <ul className="mt-1 space-y-0.5">
+              {d.arus.kejujuran.map((k, i) => <li key={i} className="text-[10px] leading-snug text-neutral-500">· {k}</li>)}
+            </ul>
+          </details>
+        )}
+      </Kartu>
+
       {/* ====== ABSORPSI GUDANG ====== */}
       <Kartu>
         <JudulKecil warna="text-rose-300">absorpsi gudang — volume besar yang tak menggeser harga (BUKTI candle)</JudulKecil>
@@ -11008,6 +11158,60 @@ function TabRadarRoso() {
           ))}
         </div>
         <p className="mt-2 text-[10.5px] text-neutral-500">skor sumber langka {d.sumberSkor.toFixed(0)}/100 · jalur gelap bernilai 3× jalur terang — informasi yang sulit dijangkau justru yang dikejar.</p>
+      </Kartu>
+
+      {/* ====== PANGGUNG MULTI-EXCHANGE (radar-roso-v5, hukum 43) — TIDAK TUNDUK SATU SUMBER ====== */}
+      <Kartu className="border-cyan-400/40 bg-gradient-to-r from-cyan-500/[0.05] to-transparent">
+        <JudulKecil warna="text-cyan-300">panggung multi-exchange — harga ELSA digali serentak lintas venue; divergensi & panggung mati DILAPORKAN, bukan disembunyikan</JudulKecil>
+        <p className="text-[11.5px] leading-snug text-neutral-400">
+          setiap exchange punya kepentingan dan cara kerja sendiri — kadang bekerja sama di balik layar, kadang saling menyerang. satu koin bisa dihapus di satu platform sementara di platform lain tetap berjalan normal. <span className="font-bold text-cyan-300">banyak sumber adalah kebutuhan dasar supaya tidak mudah dikelabui</span> — semua jalur dipanggil paralel tiap 45 detik, gagalnya dinyatakan.
+        </p>
+        {d.panggung ? (
+          <>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Badge tone={d.panggung.dasar === 'BUKTI' ? 'hijau' : d.panggung.dasar === 'CAMPURAN' ? 'amber' : 'ungu'}>{d.panggung.dasar}</Badge>
+              <Badge tone={d.panggung.divergensiPct != null && d.panggung.divergensiPct >= 1.5 ? 'merah' : 'netral'}>
+                divergensi {d.panggung.divergensiPct != null ? `${d.panggung.divergensiPct.toFixed(2)}%` : '—'}
+              </Badge>
+              {d.panggung.mati > 0 && <Badge tone="merah">{d.panggung.mati} panggung mati</Badge>}
+              <span className="text-[10px] text-neutral-500">bacaan {new Date(d.panggung.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })}</span>
+            </div>
+            <p className="mt-2 rounded-lg border border-cyan-400/30 bg-black/40 p-2 text-[11.5px] leading-snug text-neutral-200">{d.panggung.vonis}</p>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-white/10">
+              <table className="w-full text-left text-[11px]">
+                <thead className="bg-white/5 text-[10px] uppercase tracking-wider text-neutral-400">
+                  <tr>
+                    <th className="p-2">venue</th><th className="p-2">pasar</th><th className="p-2">status</th>
+                    <th className="p-2 text-right">harga</th><th className="p-2 text-right">vs median</th>
+                    <th className="p-2 text-right">funding</th><th className="p-2">catatan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {d.panggung.venues.map((v) => (
+                    <tr key={`${v.venue}-${v.jenis}`} className={`border-t border-white/5 ${v.status === 'MATI' ? 'opacity-60' : ''}`}>
+                      <td className="p-2 font-bold text-neutral-200">{v.venue}</td>
+                      <td className="p-2"><Badge tone={v.jenis === 'FUTURES' ? 'ungu' : 'netral'}>{v.jenis}</Badge></td>
+                      <td className="p-2"><Badge tone={v.status === 'HIDUP' ? 'hijau' : 'merah'}>{v.status}</Badge></td>
+                      <td className="p-2 text-right text-neutral-100">{v.harga != null ? `$${fmtHarga(v.harga)}` : '—'}</td>
+                      <td className={`p-2 text-right font-bold ${v.divergensiPct != null && Math.abs(v.divergensiPct) >= 0.5 ? 'text-amber-300' : 'text-neutral-400'}`}>
+                        {v.divergensiPct != null ? `${v.divergensiPct >= 0 ? '+' : ''}${v.divergensiPct.toFixed(2)}%` : '—'}
+                      </td>
+                      <td className={`p-2 text-right ${v.funding != null && v.funding < 0 ? 'font-bold text-cyan-300' : 'text-neutral-400'}`}>
+                        {v.funding != null ? `${(v.funding * 100).toFixed(4)}%` : '—'}
+                      </td>
+                      <td className="p-2 text-[10px] leading-snug text-neutral-500">{v.catatan}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[10px] leading-snug text-neutral-500">funding negatif ditandai cyan — short membayar long: bait bisa sedang dipasang di panggung itu. harga saling menguji antar-panggung: yang menyimpang lebih dulu sering menjadi awal pergerakan.</p>
+          </>
+        ) : (
+          <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-[11.5px] leading-snug text-amber-300">
+            panggung lintas venue belum terbaca — radar menunggu jalur venue hidup; bergantung pada satu exchange = menutup mata.
+          </div>
+        )}
       </Kartu>
 
       {/* ====== NADI + VONIS ====== */}
