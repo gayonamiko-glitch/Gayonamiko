@@ -68541,3 +68541,13 @@
 {"at":"2026-12-15T14:53:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 688ms (compile: 59ms, render: 629ms)  GET /api/elsa/radar-roso 200 in 1535ms (compile: 604ms, render: 931ms)  GET /api/elsa 200 in 5.0s (compile: 2.2s, render: 2.8s)  GET /api/elsa 200 in 5.0s (compile: 2.1s, render: 2.9s)  GET","restart_ke":0}}
 {"at":"2026-12-15T14:53:57.000Z","peristiwa":"MULAI","detail":{"pid":10651,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T14:54:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:54:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:54:42.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)  GET /api/btr 404 in 28ms (compile: 3ms, render: 25ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/eul 404 in 216ms (compile: 137ms, render: 79ms)  GET /api/pharos 404 in 443ms (comp","restart_ke":1}}
+{"at":"2026-12-15T14:54:42.000Z","peristiwa":"MULAI","detail":{"pid":11353,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T14:55:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:55:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:55:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" POST /api/elsa/persilangan 200 in 246ms (compile: 215ms, render: 30ms)  GET /api/btr 404 in 7.0s (compile: 4.6s, render: 2.5s)  GET /api/eul 404 in 20.2s (compile: 17.7s, render: 2.5s)  GET /api/pharos 404 in 22.4s (compile: 19.9s, render: 2.5s)  GET /api/els","restart_ke":2}}
+{"at":"2026-12-15T14:55:25.000Z","peristiwa":"MULAI","detail":{"pid":12023,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T14:55:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh"}}
+{"at":"2026-12-15T14:56:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":37,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T14:56:12.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 102ms (compile: 74ms, render: 28ms)  GET /api/elsa 200 in 164ms (compile: 67ms, render: 97ms)  GET /api/eul 404 in 30.8s (compile: 29.5s, render: 1311ms)  GET /api/pharos 404 in 30.8s (compile: 29.5s, render: 1325ms)  GET /api/btr 404 in "}}
