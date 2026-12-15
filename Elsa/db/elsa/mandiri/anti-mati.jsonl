@@ -2817,3 +2817,18 @@
 {"at":"2026-12-15T19:35:01.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":259,"rss_server_mb":1730}}
 {"at":"2026-12-15T19:35:21.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":187,"rss_server_mb":1785}}
 {"at":"2026-12-15T19:36:00.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
+{"at":"2026-12-15T19:40:42.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":425,"rss_server_mb":1578}}
+{"at":"2026-12-15T19:41:02.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":496,"rss_server_mb":1575}}
+{"at":"2026-12-15T19:41:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":484,"rss_server_mb":1609}}
+{"at":"2026-12-15T19:41:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":479,"rss_server_mb":1604}}
+{"at":"2026-12-15T19:42:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":442,"rss_server_mb":1638}}
+{"at":"2026-12-15T19:42:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":327,"rss_server_mb":1804}}
+{"at":"2026-12-15T19:42:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":382,"rss_server_mb":1685}}
+{"at":"2026-12-15T19:43:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":406,"rss_server_mb":1672}}
+{"at":"2026-12-15T19:43:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":413,"rss_server_mb":1664}}
+{"at":"2026-12-15T19:43:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":395,"rss_server_mb":1678}}
+{"at":"2026-12-15T19:44:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":401,"rss_server_mb":1676}}
+{"at":"2026-12-15T19:44:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":362,"rss_server_mb":1712}}
+{"at":"2026-12-15T19:44:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":393,"rss_server_mb":1682}}
+{"at":"2026-12-15T19:45:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":375,"rss_server_mb":1698}}
+{"at":"2026-12-15T19:45:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":342,"rss_server_mb":1722}}
