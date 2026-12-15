@@ -68137,3 +68137,5 @@
 {"at":"2026-12-15T12:36:20.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  338 |       return hasil.map((r) => {   339 |         const o = rec(r);   340 |         return {  GET /api/elsa 200 in 29ms (compile: 2ms, render: 27ms)  GET /api/elsa 200 in 62ms (compile: 4ms, render: 57ms)  GET /api/elsa 200 in 57ms (compile: 8ms, render:","restart_ke":1}}
 {"at":"2026-12-15T12:36:20.000Z","peristiwa":"MULAI","detail":{"pid":6108,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T12:36:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":63,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-15T12:37:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh"}}
+{"at":"2026-12-15T12:37:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":81,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
