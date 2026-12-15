@@ -236,6 +236,7 @@ async function hargaLive(): Promise<HargaHasil> {
   const urls = [
     { u: 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', s: 'bybit spot', ambil: (o: { lastPrice?: string }) => o.lastPrice },
     { u: 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', s: 'gate spot', ambil: (o: { last?: string }) => o.last },
+    { u: 'https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=ELSA-USDT', s: 'kucoin spot', ambil: (o: { price?: string }) => o.price },
     { u: 'https://api.mexc.com/api/v3/ticker?symbol=ELSAUSDT', s: 'mexc spot', ambil: (o: { price?: string }) => o.price },
   ];
   const venues: HargaVenue[] = [];
@@ -243,7 +244,7 @@ async function hargaLive(): Promise<HargaHasil> {
     const ctl = new AbortController();
     const to = setTimeout(() => ctl.abort(), 8_000);
     try {
-      const res = await fetch(u, { signal: ctl.signal });
+      const res = await fetch(u, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ELSA-Gravitas/3.0)' } });
       clearTimeout(to);
       if (!res.ok) return null;
       const j = (await res.json()) as unknown;
@@ -258,8 +259,9 @@ async function hargaLive(): Promise<HargaHasil> {
   const hargaArr = venues.map((v) => v.harga);
   const median = med(hargaArr);
   const sumber = venues.length === 0 ? null
-    : venues.length >= 3 ? `median konsensus ${venues.length} venue (${venues.map((v) => v.sumber).join(' · ')})`
-    : `${venues.map((v) => v.sumber).join(' · ')} — TUNGGAL: ${3 - venues.length} venue mati, multi-sumber belum penuh`;
+    : venues.length >= urls.length ? `median konsensus ${venues.length} venue (${venues.map((v) => v.sumber).join(' · ')})`
+    : venues.length > 1 ? `median ${venues.length}/${urls.length} venue hidup (${venues.map((v) => v.sumber).join(' · ')}) — ${urls.length - venues.length} venue mati, dilaporkan jujur`
+    : `${venues.map((v) => v.sumber).join(' · ')} — TUNGGAL: ${urls.length - venues.length} venue mati, multi-sumber belum penuh`;
   const hasilAkhir: HargaHasil = { harga: median, sumber, venues };
   hargaCache = { at: Date.now(), hasil: hasilAkhir };
   return hasilAkhir;
