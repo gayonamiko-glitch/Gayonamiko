@@ -36490,3 +36490,9 @@
 {"at":"2026-12-15T17:05:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T17:06:50.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T17:07:52.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T17:08:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T17:09:54.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T17:10:59.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T17:12:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T17:13:02.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T17:13:02.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":4296}}
