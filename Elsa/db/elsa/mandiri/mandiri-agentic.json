@@ -1,1 +1,65 @@
-{"at":"2026-12-15T04:20:40Z","detakKe":4164,"menitDianalisis":1440,"evaluasi":{"flip_momentum_naik":{"kejadian":919,"teruji":897,"rata_maju5m":-0.0266,"putusan":"LEMAH"},"flip_momentum_turun":{"kejadian":474,"teruji":458,"rata_maju5m":-0.0961,"putusan":"VALID"},"tape_berat_jual":{"kejadian":267,"teruji":257,"rata_maju5m":-0.0614,"putusan":"VALID"},"tape_berat_beli":{"kejadian":193,"teruji":186,"rata_maju5m":-0.1083,"putusan":"LEMAH"},"funding_panas":{"kejadian":0,"teruji":0,"rata_maju5m":null,"putusan":"BELUM-CUKUP-BUKTI"},"volatilitas_ayun_pnl_gt5":{"banding":1365,"kejadian":4,"rasio":0.003},"jam_terbaik":[{"jam":"23","n":59,"rata_maju5m":0.1846}],"jam_terburuk":[{"jam":"13","n":57,"rata_maju5m":-0.365}]},"rumusTerkonfirmasi":["momentum turun teruji 458x: rata maju-5m -0.096% — pertahankan sebagai sinyal turun","tape jual berat teruji 257x: rata maju-5m -0.061% — pertahankan sebagai sinyal turun"],"pelajaranLemah":["flip_momentum_naik","tape_berat_beli"],"sumber":"pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"}
+{
+ "at": "2026-12-15T05:26:06Z",
+ "detakKe": 4176,
+ "menitDianalisis": 1440,
+ "evaluasi": {
+  "flip_momentum_naik": {
+   "kejadian": 914,
+   "teruji": 894,
+   "rata_maju5m": -0.0302,
+   "putusan": "LEMAH"
+  },
+  "flip_momentum_turun": {
+   "kejadian": 481,
+   "teruji": 465,
+   "rata_maju5m": -0.0714,
+   "putusan": "VALID"
+  },
+  "tape_berat_jual": {
+   "kejadian": 266,
+   "teruji": 256,
+   "rata_maju5m": -0.0526,
+   "putusan": "VALID"
+  },
+  "tape_berat_beli": {
+   "kejadian": 182,
+   "teruji": 176,
+   "rata_maju5m": -0.1167,
+   "putusan": "LEMAH"
+  },
+  "funding_panas": {
+   "kejadian": 0,
+   "teruji": 0,
+   "rata_maju5m": null,
+   "putusan": "BELUM-CUKUP-BUKTI"
+  },
+  "volatilitas_ayun_pnl_gt5": {
+   "banding": 1369,
+   "kejadian": 3,
+   "rasio": 0.002
+  },
+  "jam_terbaik": [
+   {
+    "jam": "23",
+    "n": 59,
+    "rata_maju5m": 0.1846
+   }
+  ],
+  "jam_terburuk": [
+   {
+    "jam": "13",
+    "n": 57,
+    "rata_maju5m": -0.365
+   }
+  ]
+ },
+ "rumusTerkonfirmasi": [
+  "momentum turun teruji 465x: rata maju-5m -0.071% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 256x: rata maju-5m -0.053% — pertahankan sebagai sinyal turun"
+ ],
+ "pelajaranLemah": [
+  "flip_momentum_naik",
+  "tape_berat_beli"
+ ],
+ "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
+}
