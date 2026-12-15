@@ -2620,3 +2620,13 @@
 {"at":"2026-12-15T04:33:26.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-15T04:33:57.000Z","kejadian":"BANGKIT","detail":{"detik":42,"kode":200}}
 {"at":"2026-12-15T04:33:57.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-15T04:36:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":280,"rss_server_mb":2036}}
+{"at":"2026-12-15T04:36:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":225,"rss_server_mb":2186}}
+{"at":"2026-12-15T04:36:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":340,"rss_server_mb":2023}}
+{"at":"2026-12-15T04:37:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":260,"rss_server_mb":2000}}
+{"at":"2026-12-15T04:37:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":213,"rss_server_mb":2046}}
+{"at":"2026-12-15T04:37:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":229,"rss_server_mb":1985}}
+{"at":"2026-12-15T04:38:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":217,"rss_server_mb":2098}}
+{"at":"2026-12-15T04:38:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":202,"rss_server_mb":2025}}
+{"at":"2026-12-15T04:38:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":274,"rss_server_mb":2089}}
+{"at":"2026-12-15T04:39:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":285,"rss_server_mb":1964}}
