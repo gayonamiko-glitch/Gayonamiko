@@ -25,6 +25,7 @@ import type { ModalData } from './modal';
 import type { SumberData } from './sumber';
 import type { AliranData } from './aliran';
 import { hitungZonaGelap, type ZonaGelapData } from './jiwa-v9'; // V9 — zona gelap peta
+import { getRantai, type RantaiData } from './rantai'; // ON-CHAIN ASLI — penambang rantai (RPC publik)
 
 // ---------------- tipe publik ----------------
 export type KomponenBensin = { k: string; v: number; sumber: string };
@@ -82,6 +83,7 @@ export type PetaWaktuData = {
   arus: ArusAntarLevel[];      // ROOT-FIX pilar 1 — arus antar-level M1/M2/M3 (bukan garis lurus)
   fatamorgana: Fatamorgana;    // ROOT-FIX pilar 2 — pemisah fatamorgana vs arus nyata
   rumus: RumusPeta[];          // ROOT-FIX pilar 3 — seluruh rumus peta eksplisit, nol kotak hitam
+  rantai: RantaiRingkas | null; // ON-CHAIN ASLI — tembok vesting nyata + aliran dompet raksasa dari rantai
   metode: string;
   kejujuran: string[];
 };
@@ -132,6 +134,23 @@ export type Fatamorgana = {
   narasi: string;
 };
 export type RumusPeta = { nama: string; rumus: string; arti: string };
+
+// Rantai ringkas — potongan data on-chain ASLI yang menempel di peta waktu
+// (kaitan langsung: SablierLockup = tembok vesting penerbit, pool USDC =
+// pintu beli ELSA di Base — wajib dikuasai, kemurnian v3)
+export type RantaiRingkas = {
+  status: 'HIDUP' | 'BUTA';
+  umurDetik: number | null;
+  sablierSaldo: number | null;
+  sablierPct: number | null;
+  holdNetflow24j: number | null;
+  sablierKeluarWindow: number | null;
+  windowJam: number | null;
+  nTransfer: number | null;
+  vonis: RantaiData['vonis'] | null;
+  besar: { hash: string; dari: string; ke: string; elsa: number; usd: number | null; waktu: string | null; arahSablier: boolean }[];
+  catatan: string[];
+};
 
 // ---------------- cache ----------------
 let cache: { at: number; data: PetaWaktuData } | null = null;
@@ -200,7 +219,7 @@ function modelKecepatan(cs: Candle[], modal: ModalData | null, bensinNaik: numbe
 }
 
 // ---------------- bensin naik & turun ----------------
-function hitungBensin(modal: ModalData | null, sumber: SumberData | null, aliran: AliranData | null, cs: Candle[], vonisArah: 'NAIK' | 'TURUN', vonisKepastian: number) {
+function hitungBensin(modal: ModalData | null, sumber: SumberData | null, aliran: AliranData | null, cs: Candle[], vonisArah: 'NAIK' | 'TURUN', vonisKepastian: number, rantai: RantaiData | null) {
   const harga = cs[cs.length - 1].c;
   const kN: KomponenBensin[] = [];
   const kT: KomponenBensin[] = [];
@@ -266,6 +285,13 @@ function hitungBensin(modal: ModalData | null, sumber: SumberData | null, aliran
   // 8) vonis otak arah (teknis) sebagai pengungkit terakhir
   const arahNaik = vonisArah === 'NAIK';
   (arahNaik ? kN : kT).push({ k: `otak arah v1.8: ${vonisArah === 'NAIK' ? 'BUY' : 'SELL'} ${vonisKepastian}%`, v: Math.round(vonisKepastian / 8), sumber: 'dewan bukti 8 dimensi (teknis + pool likuiditas)' });
+
+  // 9) ON-CHAIN ASLI — bensin yang dibayar rantai, bukan rumor (penambang rantai, RPC publik)
+  if (rantai?.status === 'HIDUP' && rantai.aliran) {
+    if (rantai.vonis.arah === 'NAIK') kN.push({ k: 'akumulasi on-chain dompet raksasa', v: 8, sumber: rantai.vonis.cara });
+    if (rantai.vonis.arah === 'TURUN') kT.push({ k: 'aliran on-chain menekan', v: rantai.vonis.kekuatan >= 6 ? 14 : 9, sumber: rantai.vonis.cara });
+    if ((rantai.aliran.sablierKeluar ?? 0) > 0) kT.push({ k: 'vesting cair nyata dari SablierLockup', v: 12, sumber: `${rantai.aliran.sablierKeluar?.toLocaleString('id-ID')} ELSA keluar kontrak vesting dalam ${rantai.aliran.windowJam} jam — terbaca dari eth_getLogs, supply baru yang bisa dijual sudah berpindah tangan` });
+  }
 
   const skorN = clamp(kN.reduce((s, x) => s + x.v, 0), 0, 100);
   const skorT = clamp(kT.reduce((s, x) => s + x.v, 0), 0, 100);
@@ -492,8 +518,9 @@ export async function getPetaWaktu(
   vonisKepastian: number,
 ): Promise<PetaWaktuData> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
+  const rantai = await getRantai().catch(() => null); // on-chain asli — penambang rantai
   const harga = cs[cs.length - 1].c;
-  const bensin = hitungBensin(modal, sumber, aliran, cs, vonisArah, vonisKepastian);
+  const bensin = hitungBensin(modal, sumber, aliran, cs, vonisArah, vonisKepastian, rantai);
   const kecepatan = modelKecepatan(cs, modal, bensin.naik.skor, bensin.turun.skor);
   const atr = atrPct(cs);
 
@@ -713,6 +740,21 @@ export async function getPetaWaktu(
     unlockGate,
     ujiMundur: umFinal,
     gelap,
+    rantai: rantai
+      ? {
+          status: rantai.status,
+          umurDetik: rantai.umurDetik,
+          sablierSaldo: rantai.sablier?.saldo ?? null,
+          sablierPct: rantai.sablier?.pct ?? null,
+          holdNetflow24j: rantai.aliran?.holdNetflow24j ?? null,
+          sablierKeluarWindow: rantai.aliran?.sablierKeluar ?? null,
+          windowJam: rantai.aliran?.windowJam ?? null,
+          nTransfer: rantai.aliran?.nTransfer ?? null,
+          vonis: rantai.status === 'HIDUP' ? rantai.vonis : null,
+          besar: rantai.aliran?.besar ?? [],
+          catatan: rantai.catatan,
+        }
+      : null,
     metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · ROOT-FIX v4: ARUS antar-level M1/M2/M3 (distribusi rute LANGSUNG/DETOUR/ISTIRAHAT/TEMBAK, bukan garis lurus) + FATAMORGANA vs arus nyata (indeks FM 6 komponen) + RUMUS eksplisit per-kotak',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
@@ -721,6 +763,9 @@ export async function getPetaWaktu(
       'kaki tangga praduga (hukum 25) TANPA PLAFON/TANPA LANTAI: tinggi tidak pernah jadi alasan berhenti — satu-satunya peluang datang dari riwayat leg aset itu sendiri (NULL bila sampel <3)',
       'ROOT-FIX v4: jalur naik BUKAN garis lurus — peta menghitung rute DETOUR (turun dulu ke M3, baru loncat ke M1) dari bukti bensin; peluangnya angka terukur, bukan kalimat hiasan',
       'ROOT-FIX v4: gerakan harga tanpa bensin diberi vonis FATAMORGANA (indeks FM) — tidak dihitung kemajuan menuju level; pengaman terhadap pantulan gurun',
+      rantai?.status === 'HIDUP' && rantai.sablier?.pct != null
+        ? `ON-CHAIN ASLI: tembok vesting SablierLockup TIDAK dikira-kira — saldo ${Math.round(rantai.sablier.saldo).toLocaleString('id-ID')} ELSA (${rantai.sablier.pct.toFixed(2)}% supply) dibaca langsung dari rantai via RPC publik tiap 10 menit; kalau token keluar dari kontrak ini (eth_getLogs), bensin turun 'vesting cair' menyala sebelum jadwal kertas bilang`
+        : 'on-chain belum terbaca kali ini — penambang rantai diakui mati, bukan dibekukan',
     ],
   };
   cache = { at: Date.now(), data };

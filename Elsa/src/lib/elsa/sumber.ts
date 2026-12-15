@@ -36,6 +36,7 @@ import fs from 'fs';
 import { ticker24h, SIMBOL, fmtHarga } from './bybit';
 import { denyutKotor, type KotorData } from './sumber-kotor';
 import { berihKemurnian } from './kemurnian';
+import { getRantai } from './rantai';
 
 const KONTRAK_BASE = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 
@@ -302,7 +303,7 @@ async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: numbe
 }
 
 // ---------------- matriks sumber (hukum kejujuran) ----------------
-function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: boolean }): BarisMatriks[] {
+function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: boolean; rantai: 'HIDUP' | 'BUTA' }): BarisMatriks[] {
   return [
     // ---------- DERIVATIF ----------
     { kategori: 'DERIVATIF', sumber: 'CoinGlass', status: 'TERWAKILI', apa: 'OI, funding, rasio long/short, likuidasi per exchange',
@@ -316,8 +317,10 @@ function bangunMatriks(hidup: { cg: boolean; cmc: boolean; ds: boolean; gt: bool
     { kategori: 'DERIVATIF', sumber: 'Binance / OKX futures', status: 'TIDAK_TERDAFTAR', apa: '—',
       catatan: 'ELSA tidak terdaftar di Binance (spot & futures Invalid symbol) dan OKX (instrument tidak ada) — bukan buta, memang tidak ada pasar' },
     // ---------- ON-CHAIN ----------
-    { kategori: 'ON-CHAIN', sumber: 'Etherscan (top holder, jumlah holder, transfer besar)', status: 'TERKUNCI', apa: 'distribusi holder, transfer whale on-chain',
-      catatan: 'ELSA kontrak di Base (0x29cC…DcA) & Mantle — plan gratis Etherscan hanya menjangkau mainnet di luar rantai ELSA (respon: "Free API access is not supported for this chain"); Blockscout Base diblok Cloudflare. BUTA diakui jujur: distribusi holder on-chain belum terbaca otomatis' },
+    { kategori: 'ON-CHAIN', sumber: 'RPC publik Base & Mantle (penambang rantai buatan sendiri)', status: hidup.rantai === 'HIDUP' ? 'HIDUP' : 'MATI', apa: 'totalSupply, saldo dompet kunci (SablierLockup vesting + dompet raksasa), saldo pool DEX, aliran Transfer (eth_getLogs) — dibaca LANGSUNG dari rantai',
+      catatan: hidup.rantai === 'HIDUP' ? 'dibangun sendiri tanpa kunci: eth_call/eth_getLogs via base-rpc.publicnode.com & rpc.mantle.xyz, denyut tiap 10 menit (scripts/rantai-penambang.mjs) — supply asli, saldo asli, aliran asli' : 'penambang rantai mati/belum menulis kondisi — diakui buta, bukan dibekukan' },
+    { kategori: 'ON-CHAIN', sumber: 'Etherscan (top holder, jumlah holder, transfer besar)', status: 'TERKUNCI', apa: 'DAFTAR lengkap top holder + jumlah holder (butuh indeks explorer)',
+      catatan: 'plan gratis Etherscan hanya mainnet (respon: "Free API access is not supported for this chain"); Blockscout Base diblok Cloudflare; explorer Mantle 502. YANG SUDAH TIDAK BUTA: saldo dompet kunci + aliran transfer besar kini terbaca langsung via RPC publik (baris di atas — penambang rantai). Sisa buta: daftar holder penuh & label dompet otomatis' },
     { kategori: 'ON-CHAIN', sumber: 'Arkham / Nansen (label dompet)', status: 'TERKUNCI', apa: 'label dompet (exchange, fund, market maker) & pergerakannya',
       catatan: 'butuh akun/kunci berbayar — belum terjangkau dari server ini; label dompet tetap titik buta' },
     { kategori: 'ON-CHAIN', sumber: 'Bubblemaps (graf dompet terkait, penguasaan supply)', status: 'TERKUNCI', apa: 'konsentrasi supply di segelintir dompet',
@@ -463,6 +466,8 @@ export async function getSumberData(): Promise<SumberData> {
   ]);
   store.updateTerakhir = new Date().toISOString();
   await simpanDenyut(store);
+  // ===== OTAK RANTAI — on-chain asli (RPC publik, penambang buatan sendiri) =====
+  const rantai = await getRantai();
   // supply: gabung CMC (unlock & self-reported) + CoinGecko (harga & FDV)
   let supply: SupplyData | null = null;
   if (cg || cmc) {
@@ -499,9 +504,13 @@ export async function getSumberData(): Promise<SumberData> {
   if (cmc) suara.push({ dari: 'CMC data-api', at: now, teks: (() => { const u = cmc.unlock.berikutnya; const cd = cmc.cexDex; return `${u ? `unlock berikutnya ${u.tanggal}: ${Math.round(u.token).toLocaleString('id-ID')} ELSA (${u.pctVsBeredar.toFixed(1)}% dari beredar, ~$${fmtId(Math.round(u.usd))}, ${u.hariDariSekarang} hari lagi)` : 'jadwal unlock tidak terbaca'}; volume 24j CEX $${fmtId(Math.round(cd.cexUsd ?? 0))} vs DEX $${fmtId(Math.round(cd.dexUsd ?? 0))} (porsi DEX ${cd.dexSharePct !== null ? `${cd.dexSharePct.toFixed(1)}%` : '—'})`; })() });
   if (ds && ds.length) suara.push({ dari: 'DEXScreener', at: now, teks: `pool terbesar ${ds[0].pasangan} di ${ds[0].dex}: likuiditas $${fmtId(Math.round(ds[0].likuidasiUsd))}, vol 24j $${fmtId(Math.round(ds[0].vol24Usd))}${deksTekananBeliPct !== null ? `; tekanan beli on-chain agregat ${deksTekananBeliPct.toFixed(0)}%` : ''}` });
   if (gt && gt.length) suara.push({ dari: 'GeckoTerminal', at: now, teks: `kedalaman ${gt.length} pool terbesar total $${fmtId(Math.round(gt.reduce((s, x) => s + x.likuidasiUsd, 0)))}; pool terdalam ${gt[0].nama} $${fmtId(Math.round(gt[0].likuidasiUsd))}` });
+  if (rantai.status === 'HIDUP') suara.push({ dari: 'Rantai-Base (RPC publik)', at: now, teks: `supply on-chain ${rantai.supplyBase?.toLocaleString('id-ID')} ELSA (Base) / ${rantai.supplyMantle === null ? 'Mantle gagal' : rantai.supplyMantle.toLocaleString('id-ID') + ' (Mantle)'}; SablierLockup ${(rantai.sablier?.pct ?? 0).toFixed(2)}% supply; ${rantai.aliran?.nTransfer ?? 0} transfer dalam ${rantai.aliran?.windowJam ?? '?'} jam (ambang besar 250rb ELSA)${rantai.aliran?.sablierKeluar ? `; VESTING CAIR ${rantai.aliran.sablierKeluar.toLocaleString('id-ID')} ELSA keluar Sablier` : ''}` });
   // ===== RUH: kesaksian → dewan bukti AR-E9 =====
   const bahan: BahanKesaksian = { cg, cmc, ds, gt, bt: bt ? { lastPrice: bt.lastPrice, perubahan24jPct: bt.perubahan24jPct } : null, dislokasi, deksTekanan: deksTekananBeliPct, kesaksian: [] };
   const kesaksianMentah = hitungKesaksian(bahan);
+  // kesaksian rantai: aliran on-chain nyata ikut memutuskan (kemurnian v3 —
+  // dompet Sablier/pool USDC adalah jalur langsung bermuara ke ELSA, wajib dikuasai)
+  if (rantai.status === 'HIDUP') kesaksianMentah.push({ dari: 'Rantai-Base (RPC publik)', vote: rantai.vonis.arah, kekuatan: rantai.vonis.kekuatan, cara: rantai.vonis.cara });
   bahan.kesaksian = kesaksianMentah;
   // ===== LAPISAN KOTOR — aliran kotor berlapis memetakan tipu daya + meracuni kepercayaan =====
   // (keluhan pemilik: "matriks sumber terlalu kaku & bersih — harus memetakan
@@ -551,7 +560,7 @@ export async function getSumberData(): Promise<SumberData> {
       });
     }
   }
-  const matriks = bangunMatriks({ cg: !!cg, cmc: !!cmc, ds: !!ds, gt: !!gt });
+  const matriks = bangunMatriks({ cg: !!cg, cmc: !!cmc, ds: !!ds, gt: !!gt, rantai: rantai.status });
   const catatanJujur: string[] = [];
   if (cmc?.unlock.berikutnya) {
     const u = cmc.unlock.berikutnya;
@@ -564,7 +573,7 @@ export async function getSumberData(): Promise<SumberData> {
   }
   if (dislokasi !== null) catatanJujur.push(`dislokasi harga lintas venue ${dislokasi.toFixed(2)}% (termahal vs termurah) — venue dengan harga tertinggi memancing jual, terendah memancing beli; arah biasanya ditentukan venue bervolume terbesar (${venueMemimpin ?? '—'})`);
   if (kotor) catatanJujur.push(`LAPISAN KOTOR (skor ${kotor.skor}/100): ${kotor.temuan.length} aliran silang terbaca (wash-churn/spoofing/pindah-kandang/harga-ditali) — sumber tercemar dipotong kepercayaannya SEBELUM masuk dewan; data yang "terlihat logis" justru diuji lebih dulu`);
-  catatanJujur.push('titik buta yang diakui: distribusi holder on-chain (Etherscan Base), label dompet (Arkham/Nansen), graf dompet (Bubblemaps), dan pasar OTC — semua butuh kunci berbayar / tanpa sumber publik');
+  catatanJujur.push('titik buta yang diakui: DAFTAR holder penuh on-chain (Etherscan Base), label dompet otomatis (Arkham/Nansen), graf dompet (Bubblemaps), dan pasar OTC — semua butuh kunci berbayar / tanpa sumber publik. YANG KINI HIDUP tanpa kunci: totalSupply, saldo dompet kunci (Sablier + dompet raksasa), saldo pool DEX, aliran Transfer besar — dibaca langsung dari RPC publik Base & Mantle tiap 10 menit (penambang rantai buatan sendiri)');
   const denyut = [
     bangunDenyut(store, 'bybit', 'Bybit v5 (venue eksekusi)'),
     bangunDenyut(store, 'coingecko', 'CoinGecko'),

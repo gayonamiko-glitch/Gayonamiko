@@ -66607,3 +66607,15 @@
 {"at":"2026-12-15T04:11:44.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
 {"at":"2026-12-15T04:11:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T04:12:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:12:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:12:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:12:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:12:59.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  340 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/pharos 404 in 24ms (compile: 3ms, render: 22ms)  GET /api/elsa 200 in 17ms (compile: 1737µs","restart_ke":1}}
+{"at":"2026-12-15T04:12:59.000Z","peristiwa":"MULAI","detail":{"pid":21114,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T04:13:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-15T04:13:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:13:50.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/pharos 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/elsa 200 in 18ms (compile: 1883µs, render: 17ms)  GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)  GET /api/elsa 200 in 18ms (co","restart_ke":2}}
+{"at":"2026-12-15T04:13:50.000Z","peristiwa":"MULAI","detail":{"pid":22031,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T04:14:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-15T04:14:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T04:14:27.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 6.1s (compile: 4.5s, render: 1549ms)  GET /api/elsa 200 in 4.7s (compile: 2.4s, render: 2.3s)  GET /api/elsa/wallstreet 200 in 6.8s (compile: 1583ms, render: 5.2s)  GET /api/elsa/wallstreet 200 in 4.8s (compile: 75ms, render: 4.8s)  GET /"}}

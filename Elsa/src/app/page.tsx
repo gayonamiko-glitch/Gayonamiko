@@ -6112,6 +6112,64 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
         </Kartu>
       )}
 
+      {/* ===== ON-CHAIN ASLI — penambang rantai (RPC publik Base/Mantle, tanpa kunci) ===== */}
+      {p.rantai && (
+        <Kartu className={p.rantai.status === 'HIDUP' ? 'border-emerald-400/40' : 'border-neutral-600/40'}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna={p.rantai.status === 'HIDUP' ? 'text-emerald-300' : 'text-neutral-400'}>
+              tembok vesting &amp; aliran on-chain asli — dibaca LANGSUNG dari rantai (RPC publik, bukan agregator, bukan karangan)
+            </JudulKecil>
+            <Badge tone={p.rantai.status === 'HIDUP' ? 'hijau' : 'netral'}>
+              {p.rantai.status === 'HIDUP' ? `HIDUP · denyut ${p.rantai.umurDetik ?? '?'} dtk lalu` : 'BUTA — jujur diakui'}
+            </Badge>
+          </div>
+          {p.rantai.status === 'HIDUP' ? (
+            <>
+              <div className="mt-2 grid grid-cols-2 gap-2 md:grid-cols-4">
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                  <div className="text-lg font-black font-mono text-rose-300">{p.rantai.sablierPct !== null ? `${p.rantai.sablierPct.toFixed(2)}%` : '—'}</div>
+                  <div className="text-[10px] text-neutral-400">tembok vesting SABLIER asli ({p.rantai.sablierSaldo !== null ? `${(p.rantai.sablierSaldo / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 1 })} jt ELSA` : '—'}) — kontrak vesting penerbit, bukan jadwal kertas</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                  <div className={`text-lg font-black font-mono ${(p.rantai.holdNetflow24j ?? 0) > 0 ? 'text-emerald-300' : (p.rantai.holdNetflow24j ?? 0) < 0 ? 'text-rose-300' : 'text-neutral-300'}`}>
+                    {p.rantai.holdNetflow24j === null ? '—' : `${p.rantai.holdNetflow24j >= 0 ? '+' : ''}${(p.rantai.holdNetflow24j / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 0 })} rb`}
+                  </div>
+                  <div className="text-[10px] text-neutral-400">netflow dompet raksasa 24j (delta saldo rantai) — akumulasi vs distribusi</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                  <div className="text-lg font-black font-mono text-cyan-300">{p.rantai.nTransfer ?? '—'}</div>
+                  <div className="text-[10px] text-neutral-400">transfer asli {p.rantai.windowJam ?? '?'} jam terakhir (eth_getLogs Base)</div>
+                </div>
+                <div className="rounded-lg border border-white/10 bg-black/30 p-2.5">
+                  <div className={`text-lg font-black font-mono ${p.rantai.sablierKeluarWindow ? 'text-rose-300' : 'text-neutral-300'}`}>
+                    {p.rantai.sablierKeluarWindow ? `${(p.rantai.sablierKeluarWindow / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 0 })} rb` : '0'}
+                  </div>
+                  <div className="text-[10px] text-neutral-400">vesting CAIR keluar Sablier dalam window — supply baru siap jual</div>
+                </div>
+              </div>
+              {p.rantai.vonis && (
+                <p className="mt-2 text-[12px] leading-snug text-neutral-300">vonis rantai: <strong className={p.rantai.vonis.arah === 'NAIK' ? 'text-emerald-300' : p.rantai.vonis.arah === 'TURUN' ? 'text-rose-300' : 'text-neutral-300'}>{p.rantai.vonis.arah}</strong> — {p.rantai.vonis.cara}</p>
+              )}
+              {p.rantai.besar.length > 0 && (
+                <div className="mt-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-300">transfer besar asli (≥250rb ELSA) — txhash bisa diverifikasi di rantai</div>
+                  <div className="mt-1 space-y-1">
+                    {p.rantai.besar.slice(0, 5).map((b) => (
+                      <div key={b.hash} className="rounded border border-white/10 bg-black/40 px-2 py-1.5 font-mono text-[10.5px] text-neutral-300">
+                        {(b.elsa / 1e3).toLocaleString('id-ID', { maximumFractionDigits: 0 })} rb ELSA{b.usd ? ` ≈ $${Math.round(b.usd).toLocaleString('id-ID')}` : ''} · {b.arahSablier ? <span className="text-amber-300">menyentuh Sablier vesting · </span> : ''}dari {b.dari.slice(0, 6)}…{b.dari.slice(-4)} ke {b.ke.slice(0, 6)}…{b.ke.slice(-4)} · {b.waktu ? b.waktu.slice(5, 16).replace('T', ' ') : '?'} · <a className="text-cyan-400 underline" href={`https://basescan.org/tx/${b.hash}`} target="_blank" rel="noreferrer">tx</a>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="mt-2 text-[12px] text-neutral-400">penambang rantai belum melahirkan data — diakui buta, bukan dibekukan. Cek db/elsa/rantai/penambang.log</p>
+          )}
+          {p.rantai.catatan.length > 0 && <p className="mt-2 font-mono text-[10px] leading-snug text-neutral-500">{p.rantai.catatan.join(' · ')}</p>}
+        </Kartu>
+      )}
+
       {/* ===== jalur utama — roadmap vertikal ===== */}
       <Kartu>
         <JudulKecil warna={p.arahDominan === 'TURUN' ? 'text-rose-300' : 'text-emerald-300'}>

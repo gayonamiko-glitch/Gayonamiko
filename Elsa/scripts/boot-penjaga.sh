@@ -141,6 +141,18 @@ else
   log "ASPEK-DINYALAKAN" "penambang aspek pasar bangkit — rank + venue live + detektor listing/delisting (aspek-pasar-v1)"
 fi
 
+# ---------- 7c. rantai-penambang: on-chain ASLI via RPC publik (perintah pemilik 2026-12-15) ----------
+# "Sumber on-chain bahkan belum benar-benar berdiri matang… Fetch sungguhan.
+# Data sungguhan." — eth_call/eth_getLogs langsung Base & Mantle tanpa kunci:
+# totalSupply + saldo SablierLockup/dompet raksasa + pool DEX + aliran Transfer
+# -> db/elsa/rantai/{kondisi.json, denyut.jsonl, transfer-terakhir.json}.
+if pgrep -f 'node .*scripts/rantai-penambang\.mjs' >/dev/null 2>&1; then
+  log "RANTAI-SKIP" "penambang rantai sudah hidup — tidak digandakan"
+else
+  (setsid nohup node "$ROOT/scripts/rantai-penambang.mjs" >> "$ROOT/db/elsa/rantai/penambang.log" 2>&1 &)
+  log "RANTAI-DINYALAKAN" "penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"
+fi
+
 # ---------- 8. organ radar-roso v3 (hukum 42): penggali + pendengar WS + dalang ----------
 # mandat pemilik 2026-12-02: TEMPLATE POLOSAN v3 — 12 sumber, F1-F5, vonis dalang,
 # WS likuidasi realtime; SATU JALUR: koin yang dipelajari ELSA/USDT (Gate/BingX/MEXC
