@@ -142,44 +142,50 @@ function klasifikasi(pct: number | null): { tren: TrenKunci; alasan: string } {
   return { tren: 'MELEPAS', alasan: `saldo turun ${pct.toFixed(2)}% — pelepasan berat, distribusi nyata` };
 }
 
-/** Streak turun berturut-turut di ujung seri + total yang dilepas dalam streak. */
-function puntirStreak(s: Sampel[]): { n: number; totalLepas: number; sejak: number | null } {
-  if (s.length < 2) return { n: 0, totalLepas: 0, sejak: null };
-  let n = 0, lepas = 0, sejak: number | null = null;
+/** Streak turun berturut-turut di ujung seri + total & langkah terbesar dalam streak. */
+function puntirStreak(s: Sampel[]): { n: number; totalLepas: number; sejak: number | null; langkahMaks: number; saldoAwal: number } {
+  if (s.length < 2) return { n: 0, totalLepas: 0, sejak: null, langkahMaks: 0, saldoAwal: 0 };
+  let n = 0, lepas = 0, langkahMaks = 0, sejak: number | null = null;
   for (let i = s.length - 1; i > 0; i--) {
     if (s[i].v < s[i - 1].v - EPS) {
-      lepas += s[i - 1].v - s[i].v;
+      const langkah = s[i - 1].v - s[i].v;
+      lepas += langkah;
+      if (langkah > langkahMaks) langkahMaks = langkah;
       n++;
       sejak = s[i - 1].t;
     } else break;
   }
-  return { n, totalLepas: lepas, sejak };
+  const saldoAwal = s[s.length - 1].v + lepas;
+  return { n, totalLepas: lepas, sejak, langkahMaks, saldoAwal };
 }
 
 function rezim(net: number | null, supply: number, volume24j: number | null, hari: number, jendela: string, sampelAwal: number | null, penuh: boolean): Rezim {
   const netPctSupply = supply > 0 && net != null ? (net / supply) * 100 : null;
+  // laju dinormalisasi per hari: % jendela ÷ panjang jendela nyata (hari)
   const perHari = netPctSupply != null ? netPctSupply / Math.max(hari, 1 / 24) : null;
   const shareVolume = volume24j && volume24j > 0 && net != null ? net / volume24j : null;
-  const ambangBerat = REZIM.berat * Math.max(hari, 1 / 24);
-  const ambangLembut = REZIM.lembut * Math.max(hari, 1 / 24);
+  // ambang tetap PER HARI (diuji terhadap laju) — tanpa skala ganda
+  const ambangBerat = REZIM.berat;
+  const ambangLembut = REZIM.lembut;
+  const ketJendela = penuh ? '' : ` (jendela parsial ${hari < 1 ? (hari * 24).toFixed(1) + ' jam' : hari.toFixed(1) + ' hari'} — laju diekstrapolasi per hari)`;
   let kunci = 'NETRAL', nama = 'NETRAL', teks = '';
   if (perHari == null) {
     teks = 'net arus belum bisa dihitung — sejarah belum cukup (jujur: NULL)';
     kunci = 'BELUM_TERUKUR'; nama = 'BELUM TERUKUR';
   } else if (perHari >= ambangBerat) {
     kunci = 'AKUMULASI_MASSAL'; nama = 'AKUMULASI MASSAL';
-    teks = `amunisi mengalir masuk: ${netPctSupply!.toFixed(3)}% supply (${hari < 1 ? (hari * 24).toFixed(1) + ' jam' : hari.toFixed(1) + ' hari'}) = ${(perHari / ambangLembut).toFixed(1)}× ambang lembut — kekuatan sejati sedang mengumpulkan`;
+    teks = `amunisi mengalir masuk: ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari (${(perHari / ambangLembut).toFixed(1)}× ambang lembut)${ketJendela} — kekuatan sejati sedang mengumpulkan`;
   } else if (perHari >= ambangLembut) {
     kunci = 'AKUMULASI_LEMBUT'; nama = 'AKUMULASI LEMBUT';
-    teks = `arus masuk lembut: ${netPctSupply!.toFixed(3)}% supply dijendela — pengumpulan pelan tapi terukur`;
+    teks = `arus masuk lembut: ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari — pengumpulan pelan tapi terukur${ketJendela}`;
   } else if (perHari <= -ambangBerat) {
     kunci = 'DISTRIBUSI_MASSAL'; nama = 'DISTRIBUSI MASSAL';
-    teks = `suplai mengalir keluar berat: ${netPctSupply!.toFixed(3)}% supply dijendela — pembagian besar sedang berjalan`;
+    teks = `suplai mengalir keluar berat: ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari${ketJendela} — pembagian besar sedang berjalan`;
   } else if (perHari <= -ambangLembut) {
     kunci = 'LEPAS_LEMBUT'; nama = 'LEPAS LEMBUT';
-    teks = `arus keluar lembut: ${netPctSupply!.toFixed(3)}% supply dijendela — pelepasan pelan, wajib diawasi`;
+    teks = `arus keluar lembut: ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari — pelepasan pelan, wajib diawasi${ketJendela}`;
   } else {
-    teks = `net arus ${netPctSupply!.toFixed(3)}% supply dijendela — di bawah ambang ${ambangLembut.toFixed(3)}%, pasar duduk tenang`;
+    teks = `net arus ${netPctSupply!.toFixed(3)}% supply dijendela = ${perHari.toFixed(3)}%/hari — di bawah ambang ${ambangLembut.toFixed(3)}%/hari, pasar duduk tenang${ketJendela}`;
   }
   return { jendela, net, netPctSupply, shareVolume, kunci, nama, teks, sampelAwal, penuh };
 }
@@ -242,6 +248,7 @@ export function hitungArus(
     const streak = puntirStreak(s);
     const { tren, alasan } = klasifikasi(deltaPct);
     const bleed = tren === 'LEPAS_SEDIKIT' && streak.n >= 3;
+    const langkahMaksPct = streak.saldoAwal > 0 ? (streak.langkahMaks / streak.saldoAwal) * 100 : 0;
     const labelJendela = penuh ? '24j' : jendelaHari >= (7 * 24 - 2) ? '7h' : 'sebagian';
     const td: TrenDompet = {
       alamat: w.alamat, terpantauSejak: s[0].t, jendelaHari,
@@ -252,12 +259,13 @@ export function hitungArus(
     if (tren === 'MENAMBAH' || tren === 'NAIK_LEMBUT') { nNaik++; akumulasi += delta; adaDelta = true; }
     else if (tren === 'MELEPAS' || tren === 'LEPAS_SEDIKIT') { nTurun++; distribusi += Math.abs(delta); adaDelta = true; }
     else nDiam++;
-    if ((streak.n >= 3 && deltaPct != null && deltaPct < 0 && deltaPct > -5) || bleed) {
-      const saldoAwal = terakhir.v + Math.abs(streak.totalLepas);
+    // puntiran = pola "melepas sedikit demi sedikit": turun berturut ≥3 sampel,
+    // tiap langkah kecil (<1% saldo) — pola pada LANGKAH, bukan jumlahnya
+    if (streak.n >= 3 && langkahMaksPct < 1.0 && streak.totalLepas > 0) {
       daftarPuntiran.push({
         alamat: w.alamat, alamatPendek: w.alamatPendek,
         streak: streak.n, totalLepas: streak.totalLepas,
-        totalLepasPct: saldoAwal > 0 ? (streak.totalLepas / saldoAwal) * 100 : 0,
+        totalLepasPct: streak.saldoAwal > 0 ? (streak.totalLepas / streak.saldoAwal) * 100 : 0,
         sejakStreak: streak.sejak ?? s[0].t, tren,
       });
     }
@@ -296,7 +304,7 @@ export function hitungArus(
     puntiran: daftarPuntiran.slice(0, 8),
     formula: [
       `tren dompet = Δsaldo/Δsaldo_ref ×100 dijendela terpantau (24 jam penuh bila sejarah menutup; bila belum → jendela sebagian, diberi label jujur); ambang: ≥+${AMBANG.berat}% MENAMBAH, +${AMBANG.lembut}%…+${AMBANG.berat}% NAIK PELAN, ±${AMBANG.lembut}% DIAM, −${AMBANG.lembut}%…−${AMBANG.berat}% LEPAS SEDIKIT-SEDIKIT, ≤−${AMBANG.berat}% MELEPAS`,
-      `puntiran (melepas sedikit demi sedikit) = streak turun berturut ≥3 sampel ATAU tren LEPAS SEDIKIT-SEDIKIT dengan streak ≥3; tiap langkah <1% dari saldo — pelepasan pelan-pelan terbaca`,
+      `puntiran (melepas sedikit demi sedikit) = streak turun berturut ≥3 sampel dengan tiap langkah <1% dari saldo streak — pola pada LANGKAHNYA, bukan jumlahnya; pelepasan pelan-pelan yang lolos dari pandangan sekilas`,
       `rezim agregat = (total top-100 sekarang − total pada anchor jendela)/supply ×100, dinormalisasi per hari; ambang: ±${REZIM.lembut}%/hari LEMBUT, ±${REZIM.berat}%/hari MASSAL; share volume = net arus / volume 24 jam venue`,
       `garis waktu = Σ saldo nyata per titik observasi (folding riwayat-saldo.jsonl) — tanpa interpolasi, tanpa angka rekaan`,
     ],

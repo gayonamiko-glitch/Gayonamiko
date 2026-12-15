@@ -1,14 +1,17 @@
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/eul 404 in 65ms (compile: 3ms, render: 62ms)
- GET /api/elsa/praduga 200 in 10ms (compile: 5ms, render: 5ms)
- GET /api/elsa/lmcf 200 in 8ms (compile: 4ms, render: 4ms)
+ GET /api/elsa 200 in 20ms (compile: 1943µs, render: 18ms)
+ GET /api/btr 404 in 24ms (compile: 2ms, render: 22ms)
+ GET /api/elsa 200 in 33ms (compile: 1843µs, render: 31ms)
+ GET /api/elsa/ujian-mandiri 200 in 38ms (compile: 2ms, render: 36ms)
+ POST /api/elsa/pertumbuhan 200 in 97ms (compile: 1824µs, render: 95ms)
+ GET /api/elsa 200 in 17ms (compile: 1862µs, render: 15ms)
+ GET /api/eul 404 in 74ms (compile: 31ms, render: 43ms)
+ GET /api/btr 404 in 23ms (compile: 2ms, render: 20ms)
+ GET /api/bluai 404 in 23ms (compile: 2ms, render: 21ms)
+ GET /api/elsa 200 in 17ms (compile: 1737µs, render: 15ms)
+ GET /api/btr 404 in 410ms (compile: 352ms, render: 58ms)
+ GET /api/elsa 200 in 35ms (compile: 4ms, render: 31ms)
+ GET /api/elsa 200 in 25ms (compile: 2ms, render: 23ms)
+ GET /api/elsa 200 in 60ms (compile: 3ms, render: 57ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:428:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
@@ -20,21 +23,18 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   429 |       const pilihan = arr(c?.choices);
   430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/jalur 200 in 429ms (compile: 9ms, render: 419ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, render: 22ms)
- GET /api/elsa/bissbol 200 in 5ms (compile: 1547µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1533µs, render: 3ms)
- GET /api/elsa 200 in 19ms (compile: 1349µs, render: 17ms)
- GET /api/elsa/bissbol 200 in 5ms (compile: 1862µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 2ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 509ms (compile: 1907µs, render: 507ms)
- GET /api/elsa/wallstreet 200 in 468ms (compile: 1322µs, render: 467ms)
- GET /api/elsa/nadi 200 in 90ms (compile: 3ms, render: 87ms)
- GET /api/elsa/nadi 200 in 102ms (compile: 1671µs, render: 100ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, render: 22ms)
- POST /api/elsa 200 in 521ms (compile: 18ms, render: 503ms)
- GET /api/eul 404 in 33ms (compile: 5ms, render: 28ms)
- GET /api/bluai 404 in 232ms (compile: 35ms, render: 198ms)
- GET /api/elsa 200 in 3.9s (compile: 2ms, render: 3.9s)
- GET /api/elsa 200 in 1537ms (compile: 1548µs, render: 1535ms)
- GET /api/elsa 200 in 700ms (compile: 1555µs, render: 699ms)
+ GET /api/elsa/ujian-mandiri 200 in 54ms (compile: 3ms, render: 51ms)
+ POST /api/elsa/briefing 200 in 28ms (compile: 3ms, render: 25ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:428:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  426 |     try {
+  427 |       const zai = await ZAI.create();
+> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 81ms (compile: 6ms, render: 75ms)
+ POST /api/elsa/persilangan 200 in 75ms (compile: 39ms, render: 36ms)
