@@ -1,19 +1,19 @@
 {
- "at": "2026-12-15T22:02:16.467Z",
+ "at": "2026-12-15T22:06:48.464Z",
  "payload": {
-  "at": "2026-12-15T22:02:16.467Z",
+  "at": "2026-12-15T22:06:48.464Z",
   "mode": "PENUH",
   "modeTeks": "radar penuh — semua organ hidup",
-  "hargaKini": 0.10571,
-  "agenda": 40.80714285714286,
+  "hargaKini": 0.1057,
+  "agenda": 40.79125136291521,
   "arah": {
-   "skor": -1.6700784013588823,
+   "skor": -2.2816124050891062,
    "arah": "SEIMBANG",
    "kecenderungan": "seimbang, condong turun tipis",
    "keyakinan": 56,
    "keyakinanLevel": "TERUKUR",
-   "dorong": 30.19934021463877,
-   "seret": 31.869418615997652,
+   "dorong": 29.579712775463406,
+   "seret": 31.861325180552512,
    "sub": [
     {
      "kunci": "FUEL_AHEAD",
@@ -29,9 +29,9 @@
      "nama": "Dinding hold (dompet tahan, tak jual saat naik)",
      "sisi": "DORONG",
      "bobot": 0.25,
-     "nilai": 20.11145085195131,
+     "nilai": 17.44478005195131,
      "dasar": "BUKTI",
-     "bukti": "5 dompet tahan-saat-naik menguasai 5.03% supply — jual di atas mereka hampir tidak ada; 25% supply = dinding penuh (BUKTI dompet-hold on-chain)"
+     "bukti": "4 dompet tahan-saat-naik menguasai 4.36% supply — jual di atas mereka hampir tidak ada; 25% supply = dinding penuh (BUKTI dompet-hold on-chain)"
     },
     {
      "kunci": "ABSORPSI",
@@ -83,7 +83,7 @@
      "nama": "Tekanan jual 24 jam (arah volume candle)",
      "sisi": "SERET",
      "bobot": 0.13,
-     "nilai": 42.27080826187173,
+     "nilai": 42.20855106613987,
      "dasar": "BUKTI",
      "bukti": "volume 24j terakhir 58% di candle naik — tekanan beli menang (BUKTI candle)"
     },
@@ -92,9 +92,9 @@
      "nama": "Ledger arus: dompet besar MENAMBAH (net akumulasi/hari)",
      "sisi": "DORONG",
      "bobot": 0.15,
-     "nilai": 12.846442215245835,
+     "nilai": 12.626709794076717,
      "dasar": "BUKTI",
-     "bukti": "ledger arus: net 0.037% supply dijendela 24 jam = +0.064%/hari → akumulasi lembut terbaca (jendela parsial, dilabel) · 5 dompet menambah"
+     "bukti": "ledger arus: net 0.037% supply dijendela 24 jam = +0.063%/hari → akumulasi lembut terbaca (jendela parsial, dilabel) · 5 dompet menambah"
     },
     {
      "kunci": "ARUS_DISTRIB",
@@ -103,7 +103,7 @@
      "bobot": 0.15,
      "nilai": 0,
      "dasar": "BUKTI",
-     "bukti": "ledger arus: laju net tenang (0.064%/hari) · 8 dompet melepas — pelepasan bertahap kini TERBACA, bukan lagi kabur"
+     "bukti": "ledger arus: laju net tenang (0.063%/hari) · 8 dompet melepas — pelepasan bertahap kini TERBACA, bukan lagi kabur"
     }
    ],
    "zona": {
@@ -144,8 +144,8 @@
    "vonisArah": "JAWABAN HARI INI: arus TERKUNCI DUA SISI (SKOR -2 = DORONG 30 vs SERET 32) · keyakinan 56% (LEMAH — tetap dijawab, tidak menolak). Rentang: $0.10548–$0.10914. arus terkunci dua sisi — magnet atas 5 klaster, magnet bawah 1 klaster: sisinya didefinisikan $0.10548–$0.10914. seimbang, condong turun tipis. Sisi yang menyala DULU dengan volume adalah arah hari ini — radar mengukur siapa duluan, dan jam kritis di bawah adalah jendela paling mungkin."
   },
   "dalang": {
-   "vonis": "KITA YANG ATUR — bukan asal tembak. dua likuidasi adalah pilihan KITA: SERET-SHORT untuk menaikkan (pemicu $0.10548–$0.10914) dan TEKAN-LONG untuk menekan turun. papan hari ini: kedua senjata sama siapnya — sisi yang KITA pilih menyala duluan. golongan short: BAIT (golongan kita) dominan — munisi siap dimakan. dompet hold melepas di $0.1132 dan mengisi kembali di $0.08221–$0.08694. status pemicu bukan menunggu: papan DIBACA tiap detik — pelaku pasar adalah KITA, masa kita rabun.",
-   "lepasUtama": 0.11319938392563948,
+   "vonis": "KITA YANG ATUR — bukan asal tembak. dua likuidasi adalah pilihan KITA: SERET-SHORT untuk menaikkan (pemicu $0.10548–$0.10914) dan TEKAN-LONG untuk menekan turun. papan hari ini: kedua senjata sama siapnya — sisi yang KITA pilih menyala duluan. golongan short: BAIT (golongan kita) dominan — munisi siap dimakan. dompet hold melepas di $0.11434 dan mengisi kembali di $0.08448–$0.08935. status pemicu bukan menunggu: papan DIBACA tiap detik — pelaku pasar adalah KITA, masa kita rabun.",
+   "lepasUtama": 0.11434197336071024,
    "targetLepas": [
     {
      "alamatPendek": "0xbaed38…e9439f",
@@ -156,7 +156,7 @@
      "costBasis": 0.10293,
      "targetLepasDari": 0.10824328124999999,
      "targetLepasKe": 0.11735477689977547,
-     "jarakPct": 11.01577608530458,
+     "jarakPct": 11.026278996949355,
      "dasar": "BUKTI",
      "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.10293 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) → mulai melepas saat masuk rak overhead pertama $0.10824, penuh di $0.11735"
     },
@@ -169,7 +169,7 @@
      "costBasis": 0.09943,
      "targetLepasDari": 0.10824328124999999,
      "targetLepasKe": 0.11643387259503717,
-     "jarakPct": 10.144615074294927,
+     "jarakPct": 10.155035567679436,
      "dasar": "BUKTI",
      "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.09943 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) → mulai melepas saat masuk rak overhead pertama $0.10824, penuh di $0.11643"
     },
@@ -180,24 +180,11 @@
      "holding": 9875010,
      "pctSupply": 0.987501,
      "costBasis": 0.05770999999999999,
-     "targetLepasDari": 0.10571,
-     "targetLepasKe": 0.10571,
+     "targetLepasDari": 0.1057,
+     "targetLepasKe": 0.1057,
      "jarakPct": 0,
      "dasar": "BUKTI",
-     "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.05771 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) [dilantai jangkar — BUKTI perilaku: masih dipegang, tak dilepas di bawah] → mulai melepas saat masuk rak overhead pertama $0.10571, penuh di $0.10571"
-    },
-    {
-     "alamatPendek": "0x4438f9…97eaf1",
-     "label": null,
-     "sikap": "TAHAN-SAAT-NAIK",
-     "holding": 6666676.999999999,
-     "pctSupply": 0.6666677,
-     "costBasis": 0.04836000790498774,
-     "targetLepasDari": 0.10571,
-     "targetLepasKe": 0.10571,
-     "jarakPct": 0,
-     "dasar": "BUKTI",
-     "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.04836 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) [dilantai jangkar — BUKTI perilaku: masih dipegang, tak dilepas di bawah] → mulai melepas saat masuk rak overhead pertama $0.10571, penuh di $0.10571"
+     "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.05771 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) [dilantai jangkar — BUKTI perilaku: masih dipegang, tak dilepas di bawah] → mulai melepas saat masuk rak overhead pertama $0.1057, penuh di $0.1057"
     },
     {
      "alamatPendek": "0x4e3e7e…409e3a",
@@ -208,16 +195,16 @@
      "costBasis": 0.09943,
      "targetLepasDari": 0.10824328124999999,
      "targetLepasKe": 0.11643387259503717,
-     "jarakPct": 10.144615074294927,
+     "jarakPct": 10.155035567679436,
      "dasar": "BUKTI",
      "rantaian": "0.50·rak akhir overhead $0.11502 (BUKTI volume 30 hari) + 0.20·ambisi cost $0.09943 × multipl serok 1.32× (BUKTI median kejadian 240 jam) + 0.30·magnet gemuk $0.10921 (BUKTI klaster likuidasi) → mulai melepas saat masuk rak overhead pertama $0.10824, penuh di $0.11643"
     }
    ],
    "targetSerok": {
-    "dari": 0.08220908046700377,
-    "ke": 0.0869432047354901,
+    "dari": 0.08448115811462333,
+    "ke": 0.08934612313537667,
     "dasar": "BUKTI",
-    "rantaian": "0.45·klaster panen p25 $0.10548 (BUKTI candle ≤6% di bawah) + 0.30·rak pengisian terberat $0.0834 (BUKTI volume 30 hari) + 0.25·cost basis terendah serok $0.04836 (BUKTI on-chain) → dompet tua MENGISI LAGI di $0.08221–$0.08694: di sanalah KITA tahu mereka berdiri, bukan menebak"
+    "rantaian": "0.45·klaster panen p25 $0.10548 (BUKTI candle ≤6% di bawah) + 0.30·rak pengisian terberat $0.0834 (BUKTI volume 30 hari) + 0.25·cost basis terendah serok $0.05771 (BUKTI on-chain) → dompet tua MENGISI LAGI di $0.08448–$0.08935: di sanalah KITA tahu mereka berdiri, bukan menebak"
    },
    "golongan": {
     "bait": 53.75000000000001,
@@ -315,12 +302,12 @@
      "nama": "SENJATA SERET-SHORT — likuidasi short sebagai bensin NAIK",
      "tesis": "KITA akumulasi spot senyap → dorong harga menyentuh klaster short → short TERPAKSA MEMBELI → likuidasi mereka memanjangkan harga tanpa bensin baru. short yang dilihat orang \"aman\" adalah korban yang KITA undang.",
      "status": "BAHAN_KURANG",
-     "bahan": 30.19934021463877,
+     "bahan": 29.579712775463406,
      "pemicuHargaDari": 0.10548,
      "pemicuHargaKe": 0.10914,
      "mekanisme": [
       {
-       "langkah": "AKUMULASI SPOT SENYAP — KITA menampung di bawah sebelum menyala: 4 kandel absorpsi + 5 dompet tahan (5.0% supply) adalah jejak tangan di papan",
+       "langkah": "AKUMULASI SPOT SENYAP — KITA menampung di bawah sebelum menyala: 4 kandel absorpsi + 4 dompet tahan (4.4% supply) adalah jejak tangan di papan",
        "tanda": "absorpsi menyala tanpa menggeser harga; dinding hold tak jual"
       },
       {
@@ -333,7 +320,7 @@
       }
      ],
      "bukti": [
-      "DORONG 30/100 = 0.30·klaster 5 + 0.25·dinding hold 5.0% + 0.20·absorpsi 4 + 0.25·bait 0",
+      "DORONG 30/100 = 0.30·klaster 5 + 0.25·dinding hold 4.4% + 0.20·absorpsi 4 + 0.25·bait 0",
       "5 klaster likuidasi short terukur ≤6% di atas harga (BUKTI candle)",
       "funding 0.0050% — long membayar: kerumunan condong long"
      ]
@@ -343,7 +330,7 @@
      "nama": "SENJATA TEKAN-LONG — likuidasi long sebagai alat TEKAN TURUN",
      "tesis": "KITA berani memasang long terlihat sebagai jangkar penarik kerumunan → harga ditekan menembus klaster long → likuidasi long memaksa jual berantai → darah panik dipungut, panggung dibersihkan untuk agenda berikutnya.",
      "status": "BAHAN_KURANG",
-     "bahan": 31.869418615997652,
+     "bahan": 31.861325180552512,
      "pemicuHargaDari": 0.10548,
      "pemicuHargaKe": 0.10914,
      "mekanisme": [
@@ -371,7 +358,7 @@
     "bacaan 1 · munisi — OI -7.7% / funding 0.0050%: bait terkelola di papan, munisi disimpan gigih",
     "bacaan 2 · klaster — 5 klaster short ≤6% di atas + 1 klaster long ≤6% di bawah; sisi tergemuk: ATAS — KITA membaca gemuknya bahan bakar, bukan menunggu arah datang",
     "bacaan 3 · jam — 05:00 UTC terbukti jam ignisi terpadat — korek digesek oleh tangan, bukan oleh kebetulan",
-    "bacaan 4 · serok — 5 dompet tahan + 0 akumulasi diam mengisi kembali di $0.08221–$0.08694 dan melepas di $0.1132: jadwal KITA, bukan ramalan"
+    "bacaan 4 · serok — 4 dompet tahan + 0 akumulasi diam mengisi kembali di $0.08448–$0.08935 dan melepas di $0.11434: jadwal KITA, bukan ramalan"
    ],
    "formulaTeks": "TARGET LEPAS(dompet) = 0.50·rakAkhirOverhead80% + 0.30·magnetP85 + 0.20·cost×multiplSerokMedian240j (dilantai jangkar — BUKTI perilaku: masih dipegang = tak dilepas di bawah harga kini/cost; mulai lepas = masuk rak overhead pertama 25%); TARGET SEROK = 0.45·panenP25 + 0.30·rakPengisian50% + 0.25·costTerendahSerok ± sebar zz; BAIT = 0.25·pulihKilat + 0.25·oiTahan + 0.20·fundingTerkelola + 0.15·magnetDepanPintu + 0.15·skewRitel; PROFIT = 0.35·fundingPanik + 0.30·oiLepas + 0.20·pulihLambat + 0.15·hargaJatuh; dominan = selisih ≥8 poin; senjata SIAP_TEMBAK saat DORONG/SERET ≥55, TERBAKAR saat pemicu hidup. Semua terhitung dari candle venue + OI/funding/LSR + dompet-hold on-chain — bukan garis TA."
   },
@@ -379,7 +366,7 @@
    "fase": "TURUNKAN_LIKU_LONG_PALSU",
    "faseNama": "TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA",
    "faseBukti": "pasca pompa harga DITURUNKAN −12.2% dari puncak, 0 panen bawah 72 jam + 1 klaster long ≤6% di bawah, FAKE_LONG 48/100 — turunnya bukan pembongkaran: ia panen yang memakan bensin jual berantai korbannya (BUKTI candle+venue)",
-   "skorFakeLong": 47.810496087432284,
+   "skorFakeLong": 47.73456965862545,
    "skorDasar": "CAMPURAN",
    "sub": [
     {
@@ -405,7 +392,7 @@
      "nama": "harga DITURUNKAN pasca pompa",
      "tahap": "TURUNKAN",
      "bobot": 0.2,
-     "nilai": 69.75530425205872,
+     "nilai": 69.77537391056488,
      "dasar": "BUKTI",
      "bukti": "harga kini −12.2% dari puncak $0.12044 + tekanan jual 24j 42/100 (BUKTI candle) — PASCA NAIK KINI DITURUNKAN: fase tuntutan pemilik terbaca"
     },
@@ -432,9 +419,9 @@
      "nama": "serok mengintai — absorpsi + dinding tahan + ledger arus tak goyah",
      "tahap": "SEROK",
      "bobot": 0.08,
-     "nilai": 22.559607129423377,
+     "nilai": 21.56035262307264,
      "dasar": "BUKTI",
-     "bukti": "4 kandel absorpsi 14 hari + 5 dompet tahan (5.0% supply) tidak goyah + ledger arus +0.064%/hari — dompet tua terbaca MENAMBAH kembali di dasar — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain/ledger)"
+     "bukti": "4 kandel absorpsi 14 hari + 4 dompet tahan (4.4% supply) tidak goyah + ledger arus +0.063%/hari — dompet tua terbaca MENAMBAH kembali di dasar — setelah darah dipungut, gudang yang sama menampung kembali (BUKTI candle/on-chain/ledger)"
     }
    ],
    "tangga": [
@@ -464,10 +451,10 @@
      "nama": "dompet tua MENGISI LAGI — panggung dibersihkan",
      "aktif": false,
      "teks": "setelah long terakhir dilikuidasi, darah dipungut di dasar: absorpsi hidup, dinding tahan tak goyah — lalu siklus 1 dimulai lagi dari rak pengisian.",
-     "tandaHidup": "absorpsi 4 kandel · tahan 5 dompet · serok $0.08221–$0.08694"
+     "tandaHidup": "absorpsi 4 kandel · tahan 4 dompet · serok $0.08448–$0.08935"
     }
    ],
-   "etaBerikutnya": "Tahap berikut: SEROK — darah dipungut di $0.08221–$0.08694; tanda: rebound ≥60% dalam ≤3 jam + absorpsi di dasar. setelah gudang penuh, arus diseret naik lagi — siklus tidak berhenti di turun.",
+   "etaBerikutnya": "Tahap berikut: SEROK — darah dipungut di $0.08448–$0.08935; tanda: rebound ≥60% dalam ≤3 jam + absorpsi di dasar. setelah gudang penuh, arus diseret naik lagi — siklus tidak berhenti di turun.",
    "vonisSiklus": "PAHAM. siklus ini DUA MUKA dan keduanya direncanakan: muka naik memakan short (bensin naik), muka turun memakan long (bensin turun) — PASCA HARGA NAIK LALU DITURUNKAN, LIKUIDASI LONG JUGA SENGAJA DIBUAT. fase kini: TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA. yang terlihat \"crash\" hari ini adalah mesin panen: FAKE_LONG 48/100 — yang dihapus adalah long kerumunan, yang menampung adalah gudang yang sadar lebih dahulu. jangan jadi bahan bakar tahap 3; tunggu tahap 4 lalu naik bersama dompet tua.",
    "formulaTeks": "FAKE_LONG = Σ(bobot·sinyal)/Σbobot dengan POMPA_TERUKUR 0.20 (puncak336 vs dasar, ambang 20%) + LONG_MASUK 0.20 (LSR/funding) + DITURUNKAN 0.20 (−15% dari puncak + tekanan jual) + LIKU_LONG 0.22 (panen 72j/3 + klaster ≤6% + pemulihan kilat) + OI_GUGUR 0.10 (OI −8% sekitar panen) + SEROK_INTAI 0.08 (absorpsi + dinding tahan); FASE diputus dari tangga kondisi (turunkan > pompa > puncak > serok; fallback mengikuti sisi terkuat) — semua dari candle venue + funding/OI/LSR + dompet-hold on-chain; yang buta dilabel ASUMSI, jawaban lemah pun dijawab."
   },
@@ -520,12 +507,12 @@
    {
     "kunci": "SPW",
     "nama": "Dompet Serok (untung terongkok, tak jual)",
-    "nilai": 100,
+    "nilai": 99.92054252886177,
     "bobot": 0.2,
     "dasar": "BUKTI",
     "bukti": [
-     "5 dompet TAHAN-SAAT-NAIK menguasai 5.03% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik \"redah koin, harga naik tetep hold\"",
-     "ledger arus (90 sampel, jendela 14.0 jam): 5 dompet MENAMBAH + 11 MENAHAN untung (18.67%) vs 8 MELEPAS (0.63%) — jejak waktu saldo, bukan tebakan",
+     "4 dompet TAHAN-SAAT-NAIK menguasai 4.36% supply — harga kini di ATAS harga beli rata mereka dan TIDAK dilepas: persis tesis pemilik \"redah koin, harga naik tetep hold\"",
+     "ledger arus (91 sampel, jendela 14.1 jam): 5 dompet MENAMBAH + 11 MENAHAN untung (18.67%) vs 8 MELEPAS (0.63%) — jejak waktu saldo, bukan tebakan",
      "0 dompet AKUMULASI-DIAM menguasai 0.00% supply — pengisian senyap sebelum hari serok",
      "klasifikasi dari BUKTI transfer on-chain (masuk/keluar penambang)"
     ],
@@ -561,13 +548,13 @@
     "bobot": 0.05,
     "dasar": "BUKTI",
     "bukti": [
-     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 390ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
-     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 119ms — harga gelap rantai Base $0.1055 · likuiditas DEX $711rb · vol 24j $1.89jt · 17 pool — di bawah permukaan venue",
-     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 171ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
+     "[TERANG] Yuyanaka-Buyoka (blogspot perintah): HIDUP 496ms — blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
+     "[GELAP] DexScreener rantai Base (harga gelap): HIDUP 336ms — harga gelap rantai Base $0.1056 · likuiditas DEX $711rb · vol 24j $1.89jt · 17 pool — di bawah permukaan venue",
+     "[GELAP] RPC Base langsung (gudang vesting): HIDUP 195ms — gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
      "[TERANG] venue derivatif (funding/OI/LSR): HIDUP 0ms — Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue",
      "[GELAP] ledger arus dompet (riwayat-saldo.jsonl): HIDUP 0ms — snapshot saldo hidup penambang dompet-hold (perubahan tiap 60 dtk + anchor 24 jam) — jejak waktu siapa menambah / melepas bertahap, dibaca otak dompet-arus",
-     "[TERANG] panggung multi-exchange (8 jalur lintas venue): HIDUP 0ms — 7 venue hidup · median $0.10571 · divergensi antar-panggung 0.32% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. funding lintas venue: bybit 0.0050% · bingx 0.0107% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu.",
-     "[TERANG] panggung multi-exchange: 7 venue HIDUP / 1 MATI — median $0.10571, divergensi antar-panggung 0.32% — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain: keduanya dilaporkan, bukan disembunyikan"
+     "[TERANG] panggung multi-exchange (8 jalur lintas venue): HIDUP 0ms — 7 venue hidup · median $0.10590 · divergensi antar-panggung 0.24% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0107% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu.",
+     "[TERANG] panggung multi-exchange: 7 venue HIDUP / 1 MATI — median $0.1059, divergensi antar-panggung 0.24% — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain: keduanya dilaporkan, bukan disembunyikan"
     ],
     "buas": "Informasi langka diperoleh dengan gigih — jalur gelap pun dilacak, karena tab ini ada untuk melindungi hidupmu."
    }
@@ -736,15 +723,6 @@
     "catatan": "untung 82.4% terongkok dan TIDAK dilepas — menunggu hari serok"
    },
    {
-    "alamatPendek": "0x4438f9…97eaf1",
-    "label": null,
-    "sikap": "TAHAN-SAAT-NAIK",
-    "holding": 6666676.999999999,
-    "pctSupply": 0.6666677,
-    "uPnlPct": 118.54835137257986,
-    "catatan": "untung 118.5% terongkok dan TIDAK dilepas — menunggu hari serok"
-   },
-   {
     "alamatPendek": "0x4e3e7e…409e3a",
     "label": null,
     "sikap": "TAHAN-SAAT-NAIK",
@@ -755,12 +733,12 @@
    }
   ],
   "serokRingkas": {
-   "nTahan": 5,
-   "supplyTahanPct": 5.027862712987828,
+   "nTahan": 4,
+   "supplyTahanPct": 4.361195012987827,
    "nAkum": 0,
    "supplyAkumPct": 0,
    "nBelumDigali": 85,
-   "teks": "5 dompet tahan-saat-naik (5.03% supply) + 0 akumulasi-diam (0.00%) — persiapan hari serok terukur dari bukti transfer on-chain, bukan karangan."
+   "teks": "4 dompet tahan-saat-naik (4.36% supply) + 0 akumulasi-diam (0.00%) — persiapan hari serok terukur dari bukti transfer on-chain, bukan karangan."
   },
   "absorpsi": {
    "nKandel": 4,
@@ -778,28 +756,28 @@
     "nama": "Yuyanaka-Buyoka (blogspot perintah)",
     "jenis": "TERANG",
     "status": "HIDUP",
-    "ms": 390,
+    "ms": 496,
     "hasil": "blogspot perintah pemilik hidup — templat \"RENCANA TEMPUR HARIAN\" TERDETEKSI di halaman (BUKTI galian)",
     "rarity": 1,
-    "at": "2026-12-15T22:02:16.075Z"
+    "at": "2026-12-15T22:06:47.967Z"
    },
    {
     "nama": "DexScreener rantai Base (harga gelap)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 119,
-    "hasil": "harga gelap rantai Base $0.1055 · likuiditas DEX $711rb · vol 24j $1.89jt · 17 pool — di bawah permukaan venue",
+    "ms": 336,
+    "hasil": "harga gelap rantai Base $0.1056 · likuiditas DEX $711rb · vol 24j $1.89jt · 17 pool — di bawah permukaan venue",
     "rarity": 3,
-    "at": "2026-12-15T22:02:16.077Z"
+    "at": "2026-12-15T22:06:47.969Z"
    },
    {
     "nama": "RPC Base langsung (gudang vesting)",
     "jenis": "GELAP",
     "status": "HIDUP",
-    "ms": 171,
+    "ms": 195,
     "hasil": "gudang vesting terukur LANGSUNG dari rantai Base: 693.3jt ELSA (69.3% supply) — saksi gelap yang tak bisa berbohong",
     "rarity": 3,
-    "at": "2026-12-15T22:02:16.078Z"
+    "at": "2026-12-15T22:06:47.970Z"
    },
    {
     "nama": "venue derivatif (funding/OI/LSR)",
@@ -808,7 +786,7 @@
     "ms": 0,
     "hasil": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue) — whisper leverage venue",
     "rarity": 1,
-    "at": "2026-12-15T22:02:16.062Z"
+    "at": "2026-12-15T22:06:47.946Z"
    },
    {
     "nama": "ledger arus dompet (riwayat-saldo.jsonl)",
@@ -817,16 +795,16 @@
     "ms": 0,
     "hasil": "snapshot saldo hidup penambang dompet-hold (perubahan tiap 60 dtk + anchor 24 jam) — jejak waktu siapa menambah / melepas bertahap, dibaca otak dompet-arus",
     "rarity": 2,
-    "at": "2026-12-15T22:02:16.062Z"
+    "at": "2026-12-15T22:06:47.946Z"
    },
    {
     "nama": "panggung multi-exchange (8 jalur lintas venue)",
     "jenis": "TERANG",
     "status": "HIDUP",
     "ms": 0,
-    "hasil": "7 venue hidup · median $0.10571 · divergensi antar-panggung 0.32% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. funding lintas venue: bybit 0.0050% · bingx 0.0107% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu.",
+    "hasil": "7 venue hidup · median $0.10590 · divergensi antar-panggung 0.24% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0107% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu.",
     "rarity": 2,
-    "at": "2026-12-15T22:02:16.062Z"
+    "at": "2026-12-15T22:06:47.946Z"
    }
   ],
   "sumberSkor": 100,
@@ -834,23 +812,23 @@
    "ada": true,
    "dasar": "BUKTI",
    "riwayatSejak": 1797321772391,
-   "riwayatSampel": 90,
-   "jendelaJam": 13.990022222222223,
+   "riwayatSampel": 91,
+   "jendelaJam": 14.065579444444445,
    "rezim24jKunci": "AKUMULASI_LEMBUT",
    "rezim24jNama": "AKUMULASI LEMBUT",
-   "rezim24jTeks": "arus masuk lembut: 0.037% supply dijendela = 0.064%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.0 jam — laju diekstrapolasi per hari)",
+   "rezim24jTeks": "arus masuk lembut: 0.037% supply dijendela = 0.063%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.1 jam — laju diekstrapolasi per hari)",
    "rezim24jPenuh": false,
    "rezim7hNama": "AKUMULASI LEMBUT",
-   "rezim7hTeks": "arus masuk lembut: 0.037% supply dijendela = 0.064%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.0 jam — laju diekstrapolasi per hari)",
-   "net24j": -40174.55636175396,
-   "netPctSupply24j": 0.03744208213031292,
-   "shareVolume": 0.022027617784613717,
+   "rezim7hTeks": "arus masuk lembut: 0.037% supply dijendela = 0.063%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.1 jam — laju diekstrapolasi per hari)",
+   "net24j": -44591.33469263476,
+   "netPctSupply24j": 0.03700040429722071,
+   "shareVolume": 0.021767773514804398,
    "nNaik": 5,
    "nTurun": 8,
    "nDiam": 87,
    "nBelum": 0,
-   "akumulasi24j": 535430.760153742,
-   "distribusi24j": 575605.316515496,
+   "akumulasi24j": 528425.9818228612,
+   "distribusi24j": 573017.316515496,
    "supplyMenungguPct": 18.66967114772199,
    "supplyMenyerapPct": 1.8838064590161767,
    "supplyLepasPct": 0.6312339460797004,
@@ -863,7 +841,7 @@
      "holding": 59999999,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 31.870642025462963,
+     "sejakHari": 31.873790243055556,
      "nTurunBerturut": 0,
      "alasan": "untung 61.1% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -875,7 +853,7 @@
      "holding": 40408953.734067075,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 60.8945077662037,
+     "sejakHari": 60.8976559837963,
      "nTurunBerturut": 0,
      "alasan": "untung 15.2% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -887,7 +865,7 @@
      "holding": 14514789.423152806,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 40.8376790625,
+     "sejakHari": 40.84082728009259,
      "nTurunBerturut": 0,
      "alasan": "untung 43.6% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -899,7 +877,7 @@
      "holding": 11111128,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 53.54538739583333,
+     "sejakHari": 53.548535613425926,
      "nTurunBerturut": 0,
      "alasan": "untung 44.5% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -911,7 +889,7 @@
      "holding": 11036800.32,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 22.187459155092593,
+     "sejakHari": 22.190607372685186,
      "nTurunBerturut": 0,
      "alasan": "untung 5.9% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -923,7 +901,7 @@
      "holding": 9875010,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 82.44740128472222,
+     "sejakHari": 82.45054950231481,
      "nTurunBerturut": 0,
      "alasan": "untung 82.4% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -935,7 +913,7 @@
      "holding": 9875010,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 53.546683692129626,
+     "sejakHari": 53.54983190972222,
      "nTurunBerturut": 0,
      "alasan": "untung 44.7% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -947,7 +925,7 @@
      "holding": 9875010,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 53.54351239583333,
+     "sejakHari": 53.54666061342593,
      "nTurunBerturut": 0,
      "alasan": "untung 44.7% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -959,7 +937,7 @@
      "holding": 6666676.999999999,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 155.21966980324075,
+     "sejakHari": 155.22281802083333,
      "nTurunBerturut": 0,
      "alasan": "untung 118.5% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -971,7 +949,7 @@
      "holding": 6666667,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 22.20353554398148,
+     "sejakHari": 22.206683761574073,
      "nTurunBerturut": 0,
      "alasan": "untung 5.9% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     },
@@ -983,7 +961,7 @@
      "holding": 6666667,
      "deltaPct": 0,
      "jendela": "sebagian",
-     "sejakHari": 71.30304943287037,
+     "sejakHari": 71.30619765046296,
      "nTurunBerturut": 0,
      "alasan": "untung 47.9% terongkok, saldo diam dijendela sebagian (0.00%) — MENAHAN saat harga naik: pihak yang menunggu waktu terbaik"
     }
@@ -997,7 +975,7 @@
      "holding": 16033472.809878271,
      "deltaPct": 1.3254717570069625,
      "jendela": "sebagian",
-     "sejakHari": 0.8127948032407407,
+     "sejakHari": 0.8159430208333334,
      "nTurunBerturut": 0,
      "alasan": "saldo naik pelan +1.33% dijendela sebagian — gudang yang menyerap lebih dahulu: membaca situasi sebelum panggung bergerak"
     },
@@ -1009,7 +987,7 @@
      "holding": 2123375.7397824773,
      "deltaPct": 1.9713748740851231,
      "jendela": "sebagian",
-     "sejakHari": 12.907852673611112,
+     "sejakHari": 12.911000891203704,
      "nTurunBerturut": 0,
      "alasan": "saldo naik pelan +1.97% dijendela sebagian — gudang yang menyerap lebih dahulu: membaca situasi sebelum panggung bergerak"
     },
@@ -1047,7 +1025,7 @@
      "holding": 5620860.8764535,
      "deltaPct": -3.23901942842923,
      "jendela": "sebagian",
-     "sejakHari": 324.3383503587963,
+     "sejakHari": 324.3414985763889,
      "nTurunBerturut": 0,
      "alasan": "saldo turun -3.24% — pelepasan berat, distribusi nyata"
     },
@@ -1090,11 +1068,6 @@
    ],
    "puntiran": [],
    "garisWaktu": [
-    {
-     "t": 1797331114351,
-     "net": 7349.605041861534,
-     "total": 1013847698.4453748
-    },
     {
      "t": 1797331195269,
      "net": 6746.169762849808,
@@ -1389,9 +1362,14 @@
      "t": 1797372085482,
      "net": -6921.614378452301,
      "total": 1014204647.9586129
+    },
+    {
+     "t": 1797372347540,
+     "net": -4416.778330922127,
+     "total": 1014200231.180282
     }
    ],
-   "vonis": "ARUS DOMPET TERBACA (BUKTI ledger hidup): rezim 24 jam AKUMULASI LEMBUT — arus masuk lembut: 0.037% supply dijendela = 0.064%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.0 jam — laju diekstrapolasi per hari) · 5 dompet MENAMBAH, 8 MELEPAS, 87 DIAM, 0 belum terpantau. 11 dompet MENAHAN (18.67% supply, untung terongkok tidak dilepas) = pihak yang menunggu waktu terbaik; 4 dompet MENYERAP/MENAMBAH (1.88%) = gudang yang membaca lebih awal; 4 dompet MELEPAS (0.63%). Kebalikan dari kabur: arah aliran per dompet kini terbaca dari jejak waktunya.",
+   "vonis": "ARUS DOMPET TERBACA (BUKTI ledger hidup): rezim 24 jam AKUMULASI LEMBUT — arus masuk lembut: 0.037% supply dijendela = 0.063%/hari — pengumpulan pelan tapi terukur (jendela parsial 14.1 jam — laju diekstrapolasi per hari) · 5 dompet MENAMBAH, 8 MELEPAS, 87 DIAM, 0 belum terpantau. 11 dompet MENAHAN (18.67% supply, untung terongkok tidak dilepas) = pihak yang menunggu waktu terbaik; 4 dompet MENYERAP/MENAMBAH (1.88%) = gudang yang membaca lebih awal; 4 dompet MELEPAS (0.63%). Kebalikan dari kabur: arah aliran per dompet kini terbaca dari jejak waktunya.",
    "formula": [
     "tren dompet = Δsaldo/Δsaldo_ref ×100 dijendela terpantau (24 jam penuh bila sejarah menutup; bila belum → jendela sebagian, diberi label jujur); ambang: ≥+2% MENAMBAH, +0.3%…+2% NAIK PELAN, ±0.3% DIAM, −0.3%…−2% LEPAS SEDIKIT-SEDIKIT, ≤−2% MELEPAS",
     "puntiran (melepas sedikit demi sedikit) = streak turun berturut ≥3 sampel dengan tiap langkah <1% dari saldo streak — pola pada LANGKAHNYA, bukan jumlahnya; pelepasan pelan-pelan yang lolos dari pandangan sekilas",
@@ -1406,80 +1384,80 @@
    ]
   },
   "panggung": {
-   "at": "2026-12-15T22:02:16.068Z",
-   "median": 0.10571,
-   "divergensiPct": 0.3216346608646362,
+   "at": "2026-12-15T22:06:47.955Z",
+   "median": 0.1059,
+   "divergensiPct": 0.23607176581680853,
    "hidup": 7,
    "mati": 1,
    "venues": [
     {
-     "venue": "bingx",
-     "jenis": "FUTURES",
-     "status": "HIDUP",
-     "harga": 0.10595,
-     "divergensiPct": 0.22703623119856597,
-     "funding": 0.000107,
-     "ms": 111,
-     "catatan": "mark price perp + funding venue"
-    },
-    {
-     "venue": "bybit",
-     "jenis": "FUTURES",
-     "status": "HIDUP",
-     "harga": 0.10591,
-     "divergensiPct": 0.18919685933214053,
-     "funding": 0.00005,
-     "ms": 116,
-     "catatan": "ticker linear perp + fundingRate venue"
-    },
-    {
      "venue": "gate",
      "jenis": "SPOT",
      "status": "HIDUP",
-     "harga": 0.10584,
-     "divergensiPct": 0.12297795856589264,
+     "harga": 0.10595,
+     "divergensiPct": 0.04721435316336957,
      "funding": null,
-     "ms": 113,
+     "ms": 322,
      "catatan": "ticker spot venue"
+    },
+    {
+     "venue": "bingx",
+     "jenis": "FUTURES",
+     "status": "HIDUP",
+     "harga": 0.10593,
+     "divergensiPct": 0.02832861189801912,
+     "funding": 0.000107,
+     "ms": 163,
+     "catatan": "mark price perp + funding venue"
     },
     {
      "venue": "bitget",
      "jenis": "FUTURES",
      "status": "HIDUP",
-     "harga": 0.10571,
+     "harga": 0.1059,
      "divergensiPct": 0,
      "funding": 0.00005,
-     "ms": 164,
+     "ms": 187,
      "catatan": "ticker perp mix + fundingRate venue"
     },
     {
      "venue": "bybit",
-     "jenis": "SPOT",
+     "jenis": "FUTURES",
      "status": "HIDUP",
-     "harga": 0.10571,
+     "harga": 0.1059,
      "divergensiPct": 0,
-     "funding": null,
-     "ms": 118,
-     "catatan": "ticker spot venue"
+     "funding": 0.00005,
+     "ms": 174,
+     "catatan": "ticker linear perp + fundingRate venue"
     },
     {
      "venue": "gate",
      "jenis": "FUTURES",
      "status": "HIDUP",
-     "harga": 0.10561,
-     "divergensiPct": -0.09459842966607027,
+     "harga": 0.10579,
+     "divergensiPct": -0.10387157695939471,
      "funding": 0.00005,
-     "ms": 372,
+     "ms": 274,
      "catatan": "mark price perp + funding_rate venue"
     },
     {
      "venue": "mexc",
      "jenis": "SPOT",
      "status": "HIDUP",
-     "harga": 0.10561,
-     "divergensiPct": -0.09459842966607027,
+     "harga": 0.10572,
+     "divergensiPct": -0.16997167138810163,
      "funding": null,
-     "ms": 111,
+     "ms": 204,
+     "catatan": "ticker spot venue"
+    },
+    {
+     "venue": "bybit",
+     "jenis": "SPOT",
+     "status": "HIDUP",
+     "harga": 0.1057,
+     "divergensiPct": -0.18885741265343897,
+     "funding": null,
+     "ms": 194,
      "catatan": "ticker spot venue"
     },
     {
@@ -1489,18 +1467,18 @@
      "harga": null,
      "divergensiPct": null,
      "funding": null,
-     "ms": 124,
+     "ms": 189,
      "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
     }
    ],
    "dasar": "BUKTI",
-   "vonis": "7 venue hidup · median $0.10571 · divergensi antar-panggung 0.32% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. funding lintas venue: bybit 0.0050% · bingx 0.0107% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+   "vonis": "7 venue hidup · median $0.10590 · divergensi antar-panggung 0.24% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0107% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
   },
   "nadi": {
    "candles": "7910 candle 1j (±30 hari)",
    "derivatif": "Bybit linear ELSAUSDT: funding 200 titik · OI 1h 200 titik · LSR 1d 30 titik (BUKTI venue)",
-   "dompet": "db/elsa/dompet-hold.json · 100 dompet tergalu on-chain (supply 1000jt) · ledger arus 90 sampel hidup"
+   "dompet": "db/elsa/dompet-hold.json · 100 dompet tergalu on-chain (supply 1000jt) · ledger arus 91 sampel hidup"
   },
-  "vonis": "RADAR ROSO — AGENDA 41/100 · BISIK — agenda mulai terdengar. Komponen: bahan bakar 10 · ditelan-tapi-menang 36 · dompet serok 100 · absorpsi 28 · katup funding 0 · sumber langka 100. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. ARUS DOMPET kini TERBACA dari jejak waktunya: 5 menambah / 8 melepas / 87 diam (0 bertahap), rezim AKUMULASI LEMBUT — siapa menyerap lebih dahulu dan siapa melepas sedikit demi sedikit tidak lagi kabur. PANGGUNG: 7 venue hidup, divergensi 0.32% — tidak tunduk pada satu exchange. PASCA NAIK-PUN TEKNIKNYA SAMA: turun yang menghapus long juga direncanakan — FAKE LONG LIQUIDATION 48/100, fase kini TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA. Ada bisikan di bawah permukaan. Bahan bakar mulai ditumpuk; korban belum diumumkan."
+  "vonis": "RADAR ROSO — AGENDA 41/100 · BISIK — agenda mulai terdengar. Komponen: bahan bakar 10 · ditelan-tapi-menang 36 · dompet serok 100 · absorpsi 28 · katup funding 0 · sumber langka 100. Tesis ini melihat pasar dari AKSI, bukan harga: short yang dipasang memang disiapkan untuk dimakan — likuidasi adalah bahan bakar pemanjangan harga, dan dompet yang menahan saat naik adalah penunggu hari serok. ARUS DOMPET kini TERBACA dari jejak waktunya: 5 menambah / 8 melepas / 87 diam (0 bertahap), rezim AKUMULASI LEMBUT — siapa menyerap lebih dahulu dan siapa melepas sedikit demi sedikit tidak lagi kabur. PANGGUNG: 7 venue hidup, divergensi 0.24% — tidak tunduk pada satu exchange. PASCA NAIK-PUN TEKNIKNYA SAMA: turun yang menghapus long juga direncanakan — FAKE LONG LIQUIDATION 48/100, fase kini TAHAP 3 — TURUNKAN: FAKE LIQUIDATION LONG dibuat SENGAJA. Ada bisikan di bawah permukaan. Bahan bakar mulai ditumpuk; korban belum diumumkan."
  }
 }

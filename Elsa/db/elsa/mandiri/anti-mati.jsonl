@@ -1684,3 +1684,19 @@
 {"at":"2026-12-15T22:01:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":361,"rss_server_mb":1530}}
 {"at":"2026-12-15T22:01:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":353,"rss_server_mb":1533}}
 {"at":"2026-12-15T22:02:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":357,"rss_server_mb":1529}}
+{"at":"2026-12-15T22:02:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":346,"rss_server_mb":1523}}
+{"at":"2026-12-15T22:02:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":309,"rss_server_mb":1577}}
+{"at":"2026-12-15T22:03:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":170,"rss_server_mb":1735}}
+{"at":"2026-12-15T22:03:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":257,"rss_server_mb":1648}}
+{"at":"2026-12-15T22:03:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":171,"rss_server_mb":1672}}
+{"at":"2026-12-15T22:04:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":302,"rss_server_mb":1654}}
+{"at":"2026-12-15T22:04:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":232,"rss_server_mb":1662}}
+{"at":"2026-12-15T22:05:00.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":324,"rss_server_mb":1567}}
+{"at":"2026-12-15T22:05:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":239,"rss_server_mb":1639}}
+{"at":"2026-12-15T22:05:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":268,"rss_server_mb":1614}}
+{"at":"2026-12-15T22:06:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":179,"rss_server_mb":1711}}
+{"at":"2026-12-15T22:06:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":222,"rss_server_mb":1674}}
+{"at":"2026-12-15T22:06:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":421,"rss_server_mb":1497}}
+{"at":"2026-12-15T22:07:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":129,"rss_server_mb":1745}}
+{"at":"2026-12-15T22:07:31.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-15T22:07:31.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
