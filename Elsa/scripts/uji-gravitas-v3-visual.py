@@ -27,7 +27,7 @@ async def evalx(ws, expr):
 
 async def main():
     proc = subprocess.Popen([CHROME, "--headless=new", "--remote-debugging-port=%d" % PORT,
-        "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage",
+        "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--no-proxy-server",
         "--renderer-process-limit=1", "--js-flags=--max-old-space-size=256",
         "--user-data-dir=/tmp/chrome-gravitas-v3", "--window-size=1280,1800", "about:blank"],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

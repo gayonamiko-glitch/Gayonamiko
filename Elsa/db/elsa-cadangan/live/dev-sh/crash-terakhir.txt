@@ -1,40 +1,18 @@
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
 - Network:       http://21.0.13.221:3000
 - Environments: .env
 
 ✓ Starting...
-✓ Ready in 6.3s
+✓ Ready in 6.7s
+⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
 ○ Compiling /api/elsa ...
- GET /api/elsa/praduga 200 in 9.1s (compile: 8.8s, render: 300ms)
- GET /api/elsa/radar-roso 200 in 2.5s (compile: 1274ms, render: 1225ms)
- GET /api/elsa/jalur 200 in 2.6s (compile: 1917ms, render: 670ms)
- GET /api/elsa/radar-roso 200 in 2.7s (compile: 1089ms, render: 1630ms)
- GET /api/elsa 200 in 5.1s (compile: 2.5s, render: 2.6s)
- GET /api/elsa 200 in 6.1s (compile: 3.5s, render: 2.6s)
- GET /api/elsa/wallstreet 200 in 1561ms (compile: 10ms, render: 1551ms)
- GET /api/elsa/lmcf 200 in 4.4s (compile: 2.1s, render: 2.3s)
- GET /api/elsa/wallstreet 200 in 4.5s (compile: 2.1s, render: 2.4s)
- GET /api/elsa/wallstreet 200 in 4.7s (compile: 2.1s, render: 2.6s)
- GET /api/elsa 200 in 11.8s (compile: 6.5s, render: 5.3s)
- GET /api/elsa 200 in 4.9s (compile: 129ms, render: 4.8s)
- GET /api/elsa 200 in 13.1s (compile: 7.3s, render: 5.8s)
- GET /api/elsa 200 in 27.3s (compile: 21.1s, render: 6.2s)
- GET /api/elsa 200 in 7.2s (compile: 1216ms, render: 6.0s)
- GET /api/elsa 200 in 7.2s (compile: 1382ms, render: 5.8s)
- GET /api/elsa 200 in 7.3s (compile: 1433ms, render: 5.8s)
- GET /api/elsa/bissbol 200 in 8.4s (compile: 1091ms, render: 7.3s)
- GET /api/elsa 200 in 24.1s (compile: 18.3s, render: 5.8s)
- GET /api/elsa 200 in 19.5s (compile: 13.7s, render: 5.8s)
- GET /api/elsa 200 in 23.9s (compile: 18.1s, render: 5.8s)
- GET /api/elsa/radar-roso 200 in 19ms (compile: 16ms, render: 4ms)
- GET /api/elsa 200 in 67ms (compile: 21ms, render: 45ms)
- GET /api/eul 404 in 27.5s (compile: 26.9s, render: 680ms)
- GET /api/pharos 404 in 27.5s (compile: 26.9s, render: 656ms)
- GET /api/pharos 404 in 27.5s (compile: 26.9s, render: 608ms)
- GET /api/elsa/bissbol 200 in 7.6s (compile: 36ms, render: 7.6s)
- GET / 200 in 27.8s (compile: 25.9s, render: 1882ms)
- GET /api/btr 404 in 16.5s (compile: 15.6s, render: 890ms)
- GET /api/elsa/radar-roso 200 in 78ms (compile: 70ms, render: 8ms)
- GET /api/elsa/ujian-mandiri 200 in 601ms (compile: 214ms, render: 387ms)
- GET /api/elsa/ujian-mandiri 200 in 777ms (compile: 517ms, render: 260ms)
- POST /api/elsa 200 in 720ms (compile: 20ms, render: 701ms)
- POST /api/elsa/pertumbuhan 200 in 382ms (compile: 256ms, render: 126ms)
+ GET /api/elsa 200 in 6.3s (compile: 5.6s, render: 711ms)
+ GET /api/elsa 200 in 5.0s (compile: 3.2s, render: 1858ms)
+ GET /api/elsa/radar-roso 200 in 688ms (compile: 59ms, render: 629ms)
+ GET /api/elsa/radar-roso 200 in 1535ms (compile: 604ms, render: 931ms)
+ GET /api/elsa 200 in 5.0s (compile: 2.2s, render: 2.8s)
+ GET /api/elsa 200 in 5.0s (compile: 2.1s, render: 2.9s)
+ GET /api/elsa/wallstreet 200 in 2.4s (compile: 198ms, render: 2.2s)
+ GET /api/elsa/wallstreet 200 in 3.4s (compile: 874ms, render: 2.5s)
