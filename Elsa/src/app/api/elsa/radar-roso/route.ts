@@ -173,6 +173,117 @@ async function derivatifRoso(): Promise<{ deriv: DerivRoso | null; oiSeries: { t
   }
 }
 
+// ---- LEDGER ARUS (v5): riwayat-saldo.jsonl → otak dompet-arus ----
+// dibaca penuh hanya saat berkas berubah — radar 45 dtk tetap murah
+let cacheRiwayat: { baris: BarisRiwayat[]; mtime: number; ukuran: number } | null = null;
+function bacaRiwayatArus(): BarisRiwayat[] {
+  try {
+    const st = fs.statSync(F_RIWAYAT);
+    if (cacheRiwayat && cacheRiwayat.mtime === st.mtimeMs && cacheRiwayat.ukuran === st.size) return cacheRiwayat.baris;
+    const isi = fs.readFileSync(F_RIWAYAT, 'utf8');
+    const baris: BarisRiwayat[] = [];
+    for (const l of isi.split('\n')) {
+      if (!l.trim()) continue;
+      try {
+        const j = JSON.parse(l) as { at: number; f?: Record<string, number>; c?: Record<string, number> };
+        if (typeof j.at === 'number' && (j.f || j.c)) baris.push(j);
+      } catch { /* baris rusak dilewati — sejarah tak boleh gagal seluruhnya */ }
+    }
+    cacheRiwayat = { baris, mtime: st.mtimeMs, ukuran: st.size };
+    return baris;
+  } catch { return []; }
+}
+
+// ============================================================
+// ---- MESIN PANGGUNG (v5): harga ELSA digali SERENTAK semua venue ----
+// "Bergantung pada satu exchange = menutup mata. Satu koin bisa dihapus
+// di satu platform, sementara di platform lain tetap berjalan normal."
+// → tiap venue dipanggil paralel, gagal = MATI dilaporkan (bukan dipangkas);
+//   median & divergensi dihitung terbuka; snapshot disimpan untuk anti-mati.
+// ============================================================
+async function panggungData(): Promise<PanggungData> {
+  const at0 = new Date().toISOString();
+  const venues: PanggungVenue[] = [];
+  const dorong = async (venue: string, jenis: 'SPOT' | 'FUTURES', url: string, pilih: (j: unknown) => { harga: number | null; funding: number | null; catatan: string }) => {
+    const t0 = Date.now();
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(9000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const j = (await r.json()) as unknown;
+      const { harga, funding, catatan } = pilih(j);
+      if (harga == null || !(harga > 0)) throw new Error('harga kosong dari jawaban venue');
+      venues.push({ venue, jenis, status: 'HIDUP', harga, divergensiPct: null, funding, ms: Date.now() - t0, catatan });
+    } catch (e) {
+      venues.push({ venue, jenis, status: 'MATI', harga: null, divergensiPct: null, funding: null, ms: Date.now() - t0, catatan: `ditolak: ${e instanceof Error ? e.message.slice(0, 70) : 'gagal'} — dilaporkan, bukan disembunyikan` });
+    }
+  };
+  await Promise.all([
+    dorong('bybit', 'SPOT', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => {
+      const k = j as { result?: { list?: { lastPrice?: string }[] } };
+      return { harga: parseFloat(k?.result?.list?.[0]?.lastPrice ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
+    }),
+    dorong('bybit', 'FUTURES', 'https://api.bybit.com/v5/market/tickers?category=linear&symbol=ELSAUSDT', (j) => {
+      const k = j as { result?: { list?: { lastPrice?: string; fundingRate?: string }[] } };
+      const l = k?.result?.list?.[0];
+      return { harga: parseFloat(l?.lastPrice ?? '0') || null, funding: l?.fundingRate != null ? parseFloat(l.fundingRate) : null, catatan: 'ticker linear perp + fundingRate venue' };
+    }),
+    dorong('gate', 'SPOT', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => {
+      const k = j as { last?: string }[];
+      return { harga: parseFloat(Array.isArray(k) ? k[0]?.last ?? '0' : '0') || null, funding: null, catatan: 'ticker spot venue' };
+    }),
+    dorong('gate', 'FUTURES', 'https://api.gateio.ws/api/v4/futures/usdt/contracts/ELSA_USDT', (j) => {
+      const k = j as { mark_price?: string; funding_rate?: string };
+      return { harga: parseFloat(k?.mark_price ?? '0') || null, funding: k?.funding_rate != null ? parseFloat(k.funding_rate) : null, catatan: 'mark price perp + funding_rate venue' };
+    }),
+    dorong('mexc', 'SPOT', 'https://api.mexc.com/api/v3/ticker/price?symbol=ELSAUSDT', (j) => {
+      const k = j as { price?: string };
+      return { harga: parseFloat(k?.price ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
+    }),
+    dorong('bitget', 'SPOT', 'https://api.bitget.com/api/v2/spot/market/tickers?symbol=ELSAUSDT', (j) => {
+      const k = j as { data?: { lastPr?: string; close?: string }[] };
+      const d = k?.data?.[0];
+      return { harga: parseFloat(d?.lastPr ?? d?.close ?? '0') || null, funding: null, catatan: 'ticker spot venue' };
+    }),
+    dorong('bingx', 'FUTURES', 'https://open-api.bingx.com/openApi/swap/v2/quote/premiumIndex?symbol=ELSA-USDT', (j) => {
+      const k = j as { data?: { markPrice?: string; lastFundingRate?: string } };
+      return { harga: parseFloat(k?.data?.markPrice ?? '0') || null, funding: k?.data?.lastFundingRate != null ? parseFloat(k.data.lastFundingRate) : null, catatan: 'mark price perp + funding venue' };
+    }),
+  ]);
+  const hidup = venues.filter((v) => v.status === 'HIDUP');
+  const mati = venues.length - hidup.length;
+  const hargaLive = hidup.filter((v) => v.harga != null).map((v) => v.harga as number).sort((a, b) => a - b);
+  const median = hargaLive.length ? hargaLive[Math.floor(hargaLive.length / 2)] : null;
+  for (const v of venues) v.divergensiPct = v.harga != null && median ? ((v.harga - median) / median) * 100 : null;
+  const divergensiPct = hargaLive.length >= 2 && median ? ((hargaLive[hargaLive.length - 1] - hargaLive[0]) / median) * 100 : null;
+  const hidupFunding = hidup.filter((v) => v.funding != null);
+  const vonis = hargaLive.length === 0
+    ? 'SEMUA PANGGUNG MENOLAK — radar menyimpan snapshot panggung terakhir dan menolak berpura-pura harga hidup (anti-mati, dilabel).'
+    : `${hidup.length} venue hidup · median $${median?.toFixed(5)} · divergensi antar-panggung ${divergensiPct != null ? divergensiPct.toFixed(2) + '%' : '—'}` +
+      (mati > 0 ? ` · ${mati} venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih.` : ' · semua panggung sehat, harga saling menguji.') +
+      (divergensiPct != null && divergensiPct >= 1.5 ? ' DIVERGENSI TINGGI — panggung tidak sependapat: pembuncahan/likuiditas berbeda antar venue, pergerakan bisa dimulai dari panggung yang menyimpang.' : divergensiPct != null && divergensiPct <= 0.3 ? ' harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala.' : '') +
+      (hidupFunding.length >= 2 ? ` funding lintas venue: ${hidupFunding.map((v) => `${v.venue} ${(v.funding! * 100).toFixed(4)}%`).join(' · ')} — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu.` : '');
+  const data: PanggungData = {
+    at: at0, median, divergensiPct, hidup: hidup.length, mati,
+    venues: venues.sort((a, b) => (a.harga ?? -1) < (b.harga ?? -1) ? 1 : -1),
+    dasar: hidup.length >= 3 ? 'BUKTI' : hidup.length > 0 ? 'CAMPURAN' : 'ASUMSI',
+    vonis,
+  };
+  try {
+    fs.mkdirSync('/home/z/my-project/db/elsa/radar-roso', { recursive: true });
+    fs.writeFileSync(F_PANGGUNG, JSON.stringify(data, null, 1));
+  } catch { /* abai — snapshot adalah bantuan, bukan syarat */ }
+  return data;
+}
+
+function panggungUsang(): PanggungData | null {
+  try {
+    if (!fs.existsSync(F_PANGGUNG)) return null;
+    const j = JSON.parse(fs.readFileSync(F_PANGGUNG, 'utf8')) as PanggungData;
+    const umurMnt = Math.round((Date.now() - new Date(j.at).getTime()) / 60000);
+    return { ...j, dasar: 'CAMPURAN', vonis: `snapshot panggung usang ${umurMnt} menit (panggung hidup menolak) — bacaan terakhir tetap disajikan, dilabel jujur: ${j.vonis}` };
+  } catch { return null; }
+}
+
 // ---- JARING PENYELAM: probe jalur terang & jalur gelap ----
 async function probe(nama: string, jenis: 'TERANG' | 'GELAP', rarity: number, fn: () => Promise<string>): Promise<SumberPesan> {
   const at = new Date().toISOString();
@@ -232,14 +343,17 @@ export async function GET() {
   if (hit && Date.now() - hit.at < TTL) return NextResponse.json(hit.val as RosoData);
 
   try {
-    const [cRes, dRes, dompetRaw, ...probes] = await Promise.all([
+    const [cRes, dRes, dompetRaw, panggung, ...probes] = await Promise.all([
       candleRoso(),
       derivatifRoso(),
       Promise.resolve(bacaJson<{ supplyToken?: number; volume24j?: number | null; wallets?: {
         alamat: string; alamatPendek?: string; label: string | null; jenis: string; holding: number;
         pctSupply: number | null; avgBuy: number | null; uPnlPct: number | null;
         netTransferTerlihat?: { masuk?: number; keluar?: number } | null;
+        pertamaElsaAt?: number | null; pertamaElsaBawah?: number | null;
+        masuk7h?: number | null; keluar7h?: number | null;
       }[] }>(F_DOMPET)),
+      panggungData(),
       probe('Yuyanaka-Buyoka (blogspot perintah)', 'TERANG', 1, probeBuyoka),
       probe('DexScreener rantai Base (harga gelap)', 'GELAP', 3, probeDex),
       probe('RPC Base langsung (gudang vesting)', 'GELAP', 3, probeVesting),
@@ -257,18 +371,37 @@ export async function GET() {
         hasil: 'semua venue menolak — komponen funding/OI ditandai ASUMSI, radar menolak mengarang', rarity: 1, at: at0,
       });
     }
+    sumberLangka.push({
+      nama: 'ledger arus dompet (riwayat-saldo.jsonl)', jenis: 'GELAP', status: 'HIDUP', ms: 0,
+      hasil: `snapshot saldo hidup penambang dompet-hold (perubahan tiap 60 dtk + anchor 24 jam) — jejak waktu siapa menambah / melepas bertahap, dibaca otak dompet-arus`, rarity: 2, at: at0,
+    });
+    sumberLangka.push({
+      nama: 'panggung multi-exchange (7 jalur lintas venue)', jenis: 'TERANG', status: panggung.hidup > 0 ? 'HIDUP' : 'MATI', ms: 0,
+      hasil: panggung.vonis, rarity: 2, at: at0,
+    });
 
     const hargaKini = cRes.data.length ? cRes.data[cRes.data.length - 1].c : null;
+    const walletsRaw = (dompetRaw?.wallets ?? []).map((w) => ({ ...w, netTransferTerlihat: { masuk: w.netTransferTerlihat?.masuk ?? 0, keluar: w.netTransferTerlihat?.keluar ?? 0 } }));
+
+    // OTAK ARUS (v5): ledger hidup → siapa menambah / melepas bertahap — tidak lagi kabur
+    const arus = hitungArus(
+      bacaRiwayatArus(),
+      walletsRaw.map((w) => ({ alamat: w.alamat, alamatPendek: w.alamatPendek ?? `${w.alamat.slice(0, 8)}…${w.alamat.slice(-6)}`, jenis: w.jenis, holding: w.holding })),
+      dompetRaw?.supplyToken ?? 0,
+      dompetRaw?.volume24j ?? null,
+    );
 
     const payload = hitungRoso({
       candles: cRes.data,
       hargaKini,
       derivatif: dRes.deriv,
       oiSeries: dRes.oiSeries,
-      dompet: (dompetRaw?.wallets ?? []).map((w) => ({ ...w, netTransferTerlihat: { masuk: w.netTransferTerlihat?.masuk ?? 0, keluar: w.netTransferTerlihat?.keluar ?? 0 } })),
+      dompet: walletsRaw,
       supplyToken: dompetRaw?.supplyToken ?? 0,
       volume24j: dompetRaw?.volume24j ?? null,
       sumberLangka,
+      arus,
+      panggung,
     });
     if (!cRes.data.length) {
       payload.mode = 'DEGRADED';
@@ -293,6 +426,9 @@ export async function GET() {
         mode: 'DEGRADED',
         modeTeks: `snapshot usang ${umurMnt} menit — sumber hidup menolak (${e instanceof Error ? e.message.slice(0, 60) : 'gagal'}); radar tetap bicara dari wasiat datanya, tidak bisu (hukum 36)`,
       };
+      // panggung punya snapshot sendiri — angkat bacaan terakhirnya bila lebih baru
+      const pg = panggungUsang();
+      if (pg) degradasi.panggung = pg;
       return NextResponse.json(degradasi);
     }
     return NextResponse.json({ error: 'radar-roso gagal dan belum punya snapshot' }, { status: 503 });

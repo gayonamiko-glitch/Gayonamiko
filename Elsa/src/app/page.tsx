@@ -10471,7 +10471,7 @@ function TabRadarRoso() {
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
           orang umum berkata &ldquo;koin naik karena short squeeze&rdquo;. di sini BEDA: short dipasang <span className="text-rose-300 font-bold">memang untuk dimakan</span> — likuidasi adalah bahan bakar pemanjangan harga, dan korban likuidasi adalah bukti agenda, bukan cerita kalah-menang. <span className="text-orange-300 font-bold">pasca harga naik lalu diturunkan pun tekniknya sama: likuidasi LONG juga sengaja dibuat</span> — turun yang menghapus long adalah panen, bukan pembongkaran. dompet yang menahan saat naik = penunggu hari serok; gudang yang menyerap lebih dahulu = yang sadar lebih dahulu. <span className="text-rose-300">gigih, licik, picik pun boleh — radar ini ada untuk melindungi hidupmu.</span>
         </p>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="rounded-xl border border-rose-400/30 bg-black/30 p-3">
             <div className="text-[11px] font-bold text-neutral-300">INDEKS AGENDA</div>
             <div className="mt-1 flex items-baseline gap-2">
@@ -10507,6 +10507,62 @@ function TabRadarRoso() {
             <div className={`mt-1 text-[13px] font-black ${d.pemicuHidup ? 'text-rose-300' : 'text-neutral-400'}`}>{d.pemicuHidup ? 'HIDUP' : 'MENUNGGU'}</div>
             <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.pemicuTeks}</div>
           </div>
+          {/* v5 (hukum 43): arus dompet — siapa menambah, siapa melepas — tidak lagi kabur */}
+          <div className="rounded-xl border border-violet-400/30 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">arus dompet besar 24 jam</div>
+            {d.arus?.ada ? (
+              <>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <span className="text-2xl font-black text-emerald-300">{d.arus.nNaik}</span>
+                  <span className="text-[10px] text-neutral-500">menambah</span>
+                  <span className="text-2xl font-black text-rose-300">{d.arus.nTurun}</span>
+                  <span className="text-[10px] text-neutral-500">melepas</span>
+                  <span className="text-2xl font-black text-neutral-300">{d.arus.nDiam}</span>
+                  <span className="text-[10px] text-neutral-500">diam</span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <Badge tone={d.arus.rezim24jKunci.includes('AKUMULASI') ? 'hijau' : (d.arus.rezim24jKunci.includes('DISTRIBUSI') || d.arus.rezim24jKunci.includes('LEPAS')) ? 'merah' : d.arus.rezim24jKunci === 'BELUM_TERUKUR' ? 'ungu' : 'netral'}>{d.arus.rezim24jNama}</Badge>
+                  {!d.arus.rezim24jPenuh && <span className="text-[9.5px] text-neutral-500">jendela parsial — dilabel jujur</span>}
+                </div>
+                <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">{d.arus.rezim24jTeks}</div>
+              </>
+            ) : (
+              <>
+                <div className="mt-1 text-[13px] font-black text-neutral-400">BELUM TERUKUR</div>
+                <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">ledger arus masih muda — penambang merekam tiap perubahan saldo (60 dtk); yang buta dinyatakan, bukan dikarang</div>
+              </>
+            )}
+          </div>
+          {/* v5 (hukum 43): panggung multi-exchange — tidak tunduk pada satu sumber */}
+          <div className="rounded-xl border border-cyan-400/30 bg-black/30 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">panggung multi-exchange</div>
+            {d.panggung ? (
+              <>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <span className="text-2xl font-black text-cyan-300">{d.panggung.hidup}</span>
+                  <span className="text-[10px] text-neutral-500">venue hidup</span>
+                  {d.panggung.mati > 0 && (
+                    <>
+                      <span className="text-2xl font-black text-rose-300">{d.panggung.mati}</span>
+                      <span className="text-[10px] text-neutral-500">mati — dilaporkan</span>
+                    </>
+                  )}
+                </div>
+                <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">
+                  median {d.panggung.median != null ? `$${fmtHarga(d.panggung.median)}` : '—'} · divergensi antar-panggung{' '}
+                  <span className={d.panggung.divergensiPct != null && d.panggung.divergensiPct >= 1.5 ? 'font-bold text-amber-300' : 'text-neutral-300'}>
+                    {d.panggung.divergensiPct != null ? `${d.panggung.divergensiPct.toFixed(2)}%` : '—'}
+                  </span>
+                </div>
+                <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">harga saling menguji lintas venue — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya dibaca.</div>
+              </>
+            ) : (
+              <>
+                <div className="mt-1 text-[13px] font-black text-neutral-400">BELUM TERBACA</div>
+                <div className="mt-1 text-[10.5px] leading-snug text-neutral-500">panggung lintas venue belum terbaca — bergantung satu exchange = menutup mata</div>
+              </>
+            )}
+          </div>
         </div>
         {d.mode === 'DEGRADED' && (
           <div className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] leading-snug text-amber-300">
@@ -10525,7 +10581,7 @@ function TabRadarRoso() {
       <Kartu className="border-rose-400/50 bg-gradient-to-br from-rose-500/[0.09] via-transparent to-transparent">
         <JudulKecil warna="text-rose-300">jawaban pasti hari ini — MESIN ARAH (bisa dihitung · bisa diformulakan · bisa dideteksi)</JudulKecil>
         <p className="text-[11.5px] leading-snug text-neutral-400">
-          teknik berbeda: kami TIDAK membaca bentuk harga — kami membaca <span className="font-bold text-rose-300">bahan bakar likuidasi terencana</span> (klaster sweep + dompet hold + absorpsi + umpan funding). SKOR = DORONG − SERET diputus dari delapan sinyal aksi, nol indikator TA harga. jawaban lemah pun DIJAWAB dan dilabel — radar tidak pernah menolak menjawab.
+          teknik berbeda: kami TIDAK membaca bentuk harga — kami membaca <span className="font-bold text-rose-300">bahan bakar likuidasi terencana</span> (klaster sweep + dompet hold + absorpsi + umpan funding + <span className="font-bold text-violet-300">ledger arus dompet</span>). SKOR = DORONG − SERET diputus dari sepuluh sinyal aksi — v5: dua sinyal baru dari ledger riwayat-saldo (siapa menambah, siapa melepas bertahap — blind spot ditutup) — nol indikator TA harga. jawaban lemah pun DIJAWAB dan dilabel — radar tidak pernah menolak menjawab.
         </p>
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.15fr_1fr]">
           {/* kiri: vonis arah besar */}
@@ -10571,7 +10627,7 @@ function TabRadarRoso() {
         {/* delapan sinyal + jam kritis */}
         <div className="mt-3 grid gap-3 lg:grid-cols-2">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">delapan sinyal — tiap satu dilabel BUKTI/ASUMSI</div>
+            <div className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">sepuluh sinyal — tiap satu dilabel BUKTI/ASUMSI · dua dari ledger arus dompet (v5)</div>
             <div className="mt-2 space-y-1.5">
               {d.arah.sub.map((s) => (
                 <div key={s.kunci} className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-2 py-1.5">
