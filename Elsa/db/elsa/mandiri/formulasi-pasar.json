@@ -1,9 +1,9 @@
 {
- "at": "2026-12-15T18:24:07Z",
+ "at": "2026-12-15T18:29:19Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10188,
-  "ubah24jPct": -3.06,
+  "harga": 0.10186,
+  "ubah24jPct": -3.11,
   "oi": 1579694,
   "oiD24Pct": 0.68,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.2723,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 59,
+  "kepastian": 57,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,23 +31,23 @@
   "qty": 2174.31,
   "entry": 0.103679,
   "tp": 0.10135991999999999,
-  "hargaKini": 0.10188,
-  "pnlMengambangUsd": 3.91,
-  "roePct": 1.74,
-  "ekuitasHidupUsd": 229.19,
-  "sisaMenujuTpPct": 0.51,
+  "hargaKini": 0.10186,
+  "pnlMengambangUsd": 3.96,
+  "roePct": 1.75,
+  "ekuitasHidupUsd": 229.24,
+  "sisaMenujuTpPct": 0.49,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10188 (-3.06% 24j). Vonis SELL/TURUN kepastian 59. OI 1579694 (+0.68% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta +0.02%). Monte Carlo pTarget 67% vs pStop 67% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $229.19 (-77.1% dari bibit $1000). Posisi SHORT PnL $+3.91 ROE +1.74% — status SELARAS. Jarak ke TP: sisa 0.51% harga. Tonggak berikut: $1000 (perlu +336.3%).",
+  "bacaan": "Harga 0.10186 (-3.11% 24j). Vonis SELL/TURUN kepastian 57. OI 1579694 (+0.68% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta +0.02%). Monte Carlo pTarget 67% vs pStop 67% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $229.24 (-77.1% dari bibit $1000). Posisi SHORT PnL $+3.96 ROE +1.75% — status SELARAS. Jarak ke TP: sisa 0.49% harga. Tonggak berikut: $1000 (perlu +336.2%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 229.19,
+  "ekuitas": 229.24,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 336.32,
+  "persenKeTonggak": 336.23,
   "cuanTotalPct": -77.08,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
