@@ -59,11 +59,13 @@ async function pastikanBrowser() {
 
 async function bsFetch(path) {
   // fetch DARI konteks halaman Blockscout (membawa clearance Cloudflare)
-  for (let percobaan = 0; percobaan < 2; percobaan++) {
+  // 429 = throttle server → mundur perlahan (5→15→30 dtk); gagal transport → sesi baru
+  let mundur = [5000, 15000, 30000];
+  for (let percobaan = 0; percobaan < 4; percobaan++) {
     if (!(await pastikanBrowser())) return null;
     const js = `(async()=>{try{const r=await fetch("${BASE}${path}",{headers:{accept:"application/json"}});const t=await r.text();return JSON.stringify({s:r.status,b:t})}catch(e){return JSON.stringify({s:0,b:String(e&&e.message||e)})}})()`;
     const r = spawnSync('agent-browser', ['eval', js, '--json'], { encoding: 'utf8', timeout: 45000, maxBuffer: 64 * 1024 * 1024 });
-    if (r.error || r.status !== 0) { browserHidup = false; continue; }
+    if (r.error || r.status !== 0) { browserHidup = false; await tidur(2000); continue; }
     try {
       // agent-browser --json: {ok:true,data:{result:"..."}}
       let out = r.stdout.trim();
@@ -72,6 +74,7 @@ async function bsFetch(path) {
       if (typeof hasil === 'string') hasil = JSON.parse(hasil);
       const isi = typeof hasil === 'string' ? JSON.parse(hasil) : hasil;
       if (!isi || typeof isi.s === 'undefined') return null;
+      if (isi.s === 429 && mundur.length) { await tidur(mundur.shift()); continue; } // throttle → mundur, bukan menyerah
       if (isi.s !== 200) return { status: isi.s, isi: null };
       return { status: 200, isi: JSON.parse(isi.b) };
     } catch { browserHidup = false; continue; }
@@ -197,26 +200,45 @@ async function segarkanCepat(hargaKini) {
   return ubah;
 }
 
-// ---------------- gali "SEJAK KAPAN" (transfer ELSA tertua, sort=asc) ----------------
-async function galiPertama(wallet) {
-  const r = await bsFetch(`/api/v2/addresses/${wallet.alamat}/token-transfers?type=ERC-20&sort=asc`);
+// ---------------- gali "SEJAK KAPAN" (jalan paginasi transfer sampai dasar) ----------------
+// Blockscout instansi ini menolak sort=asc (422) — maka paginasi desc dijalan-
+// kan sampai habis: halaman terakhir = transfer tertua. Sampai dasar → tanggal
+// ELSA PERTAMA eksak. Belum sampai (dompet berat) → batas bawah jujur (≥).
+async function galiPertama(wallet, halamanMaks = 6) {
+  let next = null;
+  let pertamaElsaTs = null, pertamaElsaNilai = null;
+  let tertuaElsaTs = null, tertuaAktivitasTs = null;
+  let sampaiDasar = false;
+  for (let i = 0; i < halamanMaks; i++) {
+    const q = new URLSearchParams({ type: 'ERC-20', ...(next ?? {}) }).toString();
+    const r = await bsFetch(`/api/v2/addresses/${wallet.alamat}/token-transfers?${q}`);
+    if (!r || r.status !== 200) { wallet.__firstAt = Date.now(); return; }
+    const items = r.isi.items ?? [];
+    for (const e of items) {
+      const ts = Date.parse(e.timestamp ?? '');
+      if (ts && (tertuaAktivitasTs === null || ts < tertuaAktivitasTs)) tertuaAktivitasTs = ts;
+      if (tokOf(e) === C && ts) {
+        if (tertuaElsaTs === null || ts < tertuaElsaTs) { tertuaElsaTs = ts; pertamaElsaNilai = parseFloat(e.total?.value ?? '0') / WEI; }
+      }
+    }
+    next = r.isi.next_page_params;
+    if (!next) { sampaiDasar = true; break; }
+    await tidur(1000); // paginasi pelan — hormati throttle Blockscout
+  }
   wallet.__firstAt = Date.now();
-  if (!r || r.status !== 200) return;
-  const items = r.isi.items ?? [];
-  const t0 = items.length ? Date.parse(items[0].timestamp ?? '') : null;
-  const tAkhir = items.length ? Date.parse(items[items.length - 1].timestamp ?? '') : null;
-  const pertamaElsa = items.find((e) => tokOf(e) === C);
-  if (pertamaElsa) {
-    wallet.pertamaElsaAt = Date.parse(pertamaElsa.timestamp ?? '');
-    wallet.pertamaElsaNilai = parseFloat(pertamaElsa.total?.value ?? '0') / WEI;
-    wallet.pertamaElsaSumber = 'transfer ELSA tertua di halaman asc Blockscout — bukti "sejak kapan"';
-  } else if (tAkhir) {
-    // halaman tertua tanpa ELSA → umur posisi dibatasi dari atas, jujur
-    wallet.pertamaElsaBatas = tAkhir;
-    wallet.pertamaAktivitasAt = t0;
-    wallet.pertamaElsaSumber = t0
-      ? `50 transfer tertua tanpa ELSA — dompet aktif di rantai sejak ${new Date(t0).toISOString().slice(0, 10)}, ELSA pertamanya datang SETELAH ${new Date(tAkhir).toISOString().slice(0, 10)} (batas, bukan karangan)`
-      : 'halaman tertua kosong — NULL jujur';
+  wallet.pertamaAktivitasAt = tertuaAktivitasTs;
+  if (sampaiDasar && tertuaElsaTs != null) {
+    // dasar tercapai → ini BENAR-BENAR transfer ELSA pertama
+    wallet.pertamaElsaAt = tertuaElsaTs;
+    wallet.pertamaElsaNilai = pertamaElsaNilai;
+    wallet.pertamaElsaSumber = 'paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak "sejak kapan")';
+  } else if (tertuaElsaTs != null) {
+    // dompet berat, dasar belum tercapai → batas bawah jujur: umur ≥ X
+    wallet.pertamaElsaBawah = tertuaElsaTs;
+    wallet.pertamaElsaNilai = pertamaElsaNilai;
+    wallet.pertamaElsaSumber = `paginasi ${halamanMaks} halaman belum sampai dasar — transfer ELSA tertua terbaca ${new Date(tertuaElsaTs).toISOString().slice(0, 10)} → umur posisi ≥ ${(Math.round((Date.now() - tertuaElsaTs) / 86400e3))} hari (bisa lebih tua, galian lanjut)`;
+  } else if (sampaiDasar && tertuaAktivitasTs == null) {
+    wallet.pertamaElsaSumber = 'tak ada transfer ERC-20 terbaca — NULL jujur';
   }
 }
 
@@ -381,11 +403,11 @@ async function siklus() {
   }
   keadaan.costAt = Date.now();
 
-  // gali "SEJAK KAPAN": 3 dompet per siklus — transfer ELSA tertua (sort=asc)
+  // gali "SEJAK KAPAN": 2 dompet per siklus — jalan paginasi sampai dasar list
   const kandidatPertama = keadaan.wallets.slice(0, MAX_DOMPET_PERTAMA)
-    .filter((w) => w.jenis !== 'BAKAR' && !(w.pertamaElsaAt || w.pertamaElsaBatas))
+    .filter((w) => w.jenis !== 'BAKAR' && !(w.pertamaElsaAt || w.pertamaElsaBawah))
     .sort((a, b) => (a.__firstAt ?? 0) - (b.__firstAt ?? 0));
-  for (let j = 0; j < 3 && j < kandidatPertama.length; j++) {
+  for (let j = 0; j < 2 && j < kandidatPertama.length; j++) {
     await galiPertama(kandidatPertama[j]);
     await tidur(700);
   }
@@ -415,7 +437,7 @@ async function siklus() {
       'on-chain Base saja: dompet yang duduk DI DALAM venue terpusat (hot/cold wallet exchange) tak terlihat per pemilik — tersatukan sebagai alamat exchange bila Blockscout beri label',
       'harga beli = ESTIMASI dari transfer ELSA terakhir per dompet (maks 150) — bukan pembukuan rantai penuh; transfer sebelum candle pertama venue dilewati',
       'value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit, saldo teratas digerakkan ulang tiap 60 dtk',
-      'sejak kapan = transfer ELSA tertua per dompet (sort=asc); bila halaman tertua belum memuat ELSA → batas atas jujur (≤), bukan tanggal karangan',
+      'sejak kapan = paginasi transfer ELSA per dompet sampai dasar list; dompet berat yang belum sampai dasar → batas bawah jujur (≥), bukan tanggal karangan',
       'riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit',
       'sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata',
     ],

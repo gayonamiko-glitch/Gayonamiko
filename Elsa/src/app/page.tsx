@@ -9234,7 +9234,7 @@ type DompetHoldData = {
     holding: number; pctSupply: number | null; nilaiUsd: number | null;
     avgBuy: number | null; avgBuyN: number; avgBuySumber: string; uPnlPct: number | null;
     sikap?: string | null; sikapNama?: string | null;
-    pertamaElsaAt?: number | null; pertamaElsaBatas?: number | null; pertamaAktivitasAt?: number | null;
+    pertamaElsaAt?: number | null; pertamaElsaBawah?: number | null; pertamaAktivitasAt?: number | null;
     pertamaElsaSumber?: string;
     masuk24j?: number | null; keluar24j?: number | null; masuk7h?: number | null; keluar7h?: number | null;
     flowSumber?: string | null;
@@ -9242,7 +9242,7 @@ type DompetHoldData = {
     deltaArus?: number | null; deltaArusPct?: number | null;
     jendelaArus?: string | null; jendelaArusHari?: number | null;
     nTurunBerturut?: number; bleed?: boolean; arusAlasan?: string | null;
-    umurPertamaHari?: number | null; umurPertamaBatasHari?: number | null; umurAktivitasHari?: number | null;
+    umurPertamaHari?: number | null; umurPertamaBawahHari?: number | null; umurAktivitasHari?: number | null;
   }[];
 };
 
@@ -9476,12 +9476,12 @@ function TabDompetHold() {
       const hari = (Date.now() - w.pertamaElsaAt) / 86400e3;
       return hari < 1 ? `${Math.max(1, Math.round(hari * 24))} jam` : `${hari.toFixed(0)} hari`;
     }
-    if (w.umurPertamaBatasHari != null) return `≤ ${Math.max(1, w.umurPertamaBatasHari).toFixed(0)} hari`;
+    if (w.umurPertamaBawahHari != null) return `≥ ${Math.max(1, w.umurPertamaBawahHari).toFixed(0)} hari`;
     return '—';
   };
   const sejakJudul = (w: DompetHoldData['wallets'][number]) => {
     if (w.pertamaElsaAt) return `transfer ELSA pertama terbaca ${new Date(w.pertamaElsaAt).toLocaleString('id-ID')} — ${w.pertamaElsaSumber ?? ''}`;
-    if (w.pertamaElsaBatas) return `${w.pertamaElsaSumber ?? 'batas jujur'} (umur posisi ≤ ${Math.max(1, (Date.now() - w.pertamaElsaBatas) / 86400e3).toFixed(0)} hari)`;
+    if (w.pertamaElsaBawah) return `${w.pertamaElsaSumber ?? 'batas bawah jujur'} (umur posisi ≥ ${Math.max(1, (Date.now() - w.pertamaElsaBawah) / 86400e3).toFixed(0)} hari — bisa lebih tua)`;
     return 'transfer tertua dompet ini belum digali — menunggu rotasi penambang, tak dikarang';
   };
   const mutuWarna = (s: number | undefined) => (s == null ? 'text-neutral-500' : s >= 70 ? 'text-emerald-300' : s >= 50 ? 'text-amber-300' : 'text-rose-300');

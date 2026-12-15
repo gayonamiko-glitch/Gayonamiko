@@ -79,7 +79,7 @@ export async function GET() {
         peringkat: number; alamat: string; alamatPendek: string; label: string | null; jenis: string;
         holding: number; pctSupply: number | null; nilaiUsd: number | null;
         avgBuy: number | null; avgBuyN: number; avgBuySumber: string; uPnlPct: number | null; costAt?: number;
-        pertamaElsaAt?: number | null; pertamaElsaBatas?: number | null; pertamaAktivitasAt?: number | null;
+        pertamaElsaAt?: number | null; pertamaElsaBawah?: number | null; pertamaAktivitasAt?: number | null;
         pertamaElsaNilai?: number | null; pertamaElsaSumber?: string;
         masuk24j?: number | null; keluar24j?: number | null; masuk7h?: number | null; keluar7h?: number | null;
         flowSumber?: string | null;
@@ -112,7 +112,7 @@ export async function GET() {
         nTurunBerturut: t?.nTurunBerturut ?? 0, bleed: t?.bleed ?? false,
         arusAlasan: t?.alasan ?? null,
         umurPertamaHari: w.pertamaElsaAt ? (Date.now() - w.pertamaElsaAt) / 86400e3 : null,
-        umurPertamaBatasHari: w.pertamaElsaBatas ? (Date.now() - w.pertamaElsaBatas) / 86400e3 : null,
+        umurPertamaBawahHari: w.pertamaElsaBawah ? (Date.now() - w.pertamaElsaBawah) / 86400e3 : null,
         umurAktivitasHari: w.pertamaAktivitasAt ? (Date.now() - w.pertamaAktivitasAt) / 86400e3 : null,
       };
     });
