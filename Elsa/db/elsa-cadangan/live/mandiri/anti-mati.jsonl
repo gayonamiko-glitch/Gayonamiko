@@ -2384,3 +2384,8 @@
 {"at":"2026-12-15T02:08:18.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-15T02:08:49.000Z","kejadian":"BANGKIT","detail":{"detik":42,"kode":200}}
 {"at":"2026-12-15T02:09:29.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":489,"rss_server_mb":1679}}
+{"at":"2026-12-15T02:09:49.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":495,"rss_server_mb":1710}}
+{"at":"2026-12-15T02:10:09.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":401,"rss_server_mb":1742}}
+{"at":"2026-12-15T02:10:29.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":461,"rss_server_mb":1644}}
+{"at":"2026-12-15T02:10:50.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":475,"rss_server_mb":1702}}
+{"at":"2026-12-15T02:11:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":341,"rss_server_mb":1834}}
