@@ -9642,7 +9642,7 @@ function TabDompetHold() {
         <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
           <table className="w-full min-w-[1060px] text-left text-[12px]">
             <thead className="bg-white/5 text-neutral-300">
-              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>sikap</th><th title="umur posisi: transfer ELSA pertama yang terbaca — bukti \"sejak kapan\"">sejak kapan</th><th title="tren saldo dari riwayat hidup: masih menambah atau melepas">tren arus</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
+              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>sikap</th><th title={'umur posisi: transfer ELSA pertama yang terbaca — bukti "sejak kapan"'}>sejak kapan</th><th title="tren saldo dari riwayat hidup: masih menambah atau melepas">tren arus</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
             </thead>
             <tbody className="font-mono">
               {(d?.wallets ?? []).map((w) => (
