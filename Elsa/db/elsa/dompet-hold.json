@@ -1,22 +1,22 @@
 {
- "at": "2026-12-15T08:00:10.947Z",
+ "at": "2026-12-15T08:02:52.393Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
- "hargaKini": 0.10474,
- "hargaSumber": "bybit $0.10474 · gate $0.10476 · mexc $0.10479",
+ "hargaKini": 0.10463,
+ "hargaSumber": "bybit $0.10463 · gate $0.10488 · mexc $0.1049",
  "supplyToken": 1000000000,
  "holdersTotal": 69759,
  "volume24j": 15769073,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.38302271373098,
- "nilaiTotalTerpantau": 106188577.99036182,
+ "nilaiTotalTerpantau": 106077056.66537672,
  "top10PctSupply": 89.6743828017235,
  "nAvgBuy": 14,
  "nUntung": 12,
  "nRugi": 2,
- "holderUmur": 9147031,
- "costUmur": -7406,
+ "holderUmur": 9284286,
+ "costUmur": -9315,
  "wallets": [
   {
    "peringkat": 1,
@@ -26,7 +26,7 @@
    "jenis": "KONTRAK",
    "holding": 693316543.6800001,
    "pctSupply": 69.331654368,
-   "nilaiUsd": 72617974.78504321,
+   "nilaiUsd": 72541709.9652384,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -35,7 +35,8 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1797321338645
+   "costAt": 1797321338645,
+   "firstAt": 1797321766435
   },
   {
    "peringkat": 3,
@@ -45,7 +46,7 @@
    "jenis": "DOMPET",
    "holding": 59999999,
    "pctSupply": 5.9999999,
-   "nilaiUsd": 6284399.89526,
+   "nilaiUsd": 6277799.89537,
    "avgBuy": 0.06548142857142857,
    "avgBuyN": 4,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -54,7 +55,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 1797321769063
   },
   {
    "peringkat": 2,
@@ -64,7 +66,7 @@
    "jenis": "DOMPET",
    "holding": 40408953.734067075,
    "pctSupply": 4.040895373406707,
-   "nilaiUsd": 4232433.814106185,
+   "nilaiUsd": 4227988.829195438,
    "avgBuy": 0.09200672689643816,
    "avgBuyN": 140,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -73,7 +75,8 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1797321403770
+   "costAt": 1797321403770,
+   "firstAt": 1797321771690
   },
   {
    "peringkat": 5,
@@ -83,7 +86,7 @@
    "jenis": "DOMPET",
    "holding": 30656870.171087407,
    "pctSupply": 3.0656870171087407,
-   "nilaiUsd": 3211000.581719695,
+   "nilaiUsd": 3207628.3260008753,
    "avgBuy": 0.10465000000000002,
    "avgBuyN": 4,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -92,7 +95,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 4,
@@ -102,7 +106,7 @@
    "jenis": "DOMPET",
    "holding": 15823733.68892754,
    "pctSupply": 1.582373368892754,
-   "nilaiUsd": 1657377.8665782707,
+   "nilaiUsd": 1655637.2558724885,
    "avgBuy": 0.10465000000000003,
    "avgBuyN": 8,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -111,7 +115,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 6,
@@ -121,7 +126,7 @@
    "jenis": "DOMPET",
    "holding": 14514789.423152806,
    "pctSupply": 1.4514789423152807,
-   "nilaiUsd": 1520279.044181025,
+   "nilaiUsd": 1518682.4173444782,
    "avgBuy": 0.0735166561390631,
    "avgBuyN": 139,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -130,7 +135,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 7,
@@ -140,7 +146,7 @@
    "jenis": "DOMPET",
    "holding": 11111128,
    "pctSupply": 1.1111128,
-   "nilaiUsd": 1163779.54672,
+   "nilaiUsd": 1162557.32264,
    "avgBuy": 0.07291000000000002,
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -149,7 +155,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 8,
@@ -159,7 +166,7 @@
    "jenis": "DOMPET",
    "holding": 11036800.32,
    "pctSupply": 1.103680032,
-   "nilaiUsd": 1155994.4655168,
+   "nilaiUsd": 1154780.4174816,
    "avgBuy": 0.09943,
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -168,7 +175,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 9,
@@ -178,7 +186,7 @@
    "jenis": "DOMPET",
    "holding": 10000000,
    "pctSupply": 1,
-   "nilaiUsd": 1047400,
+   "nilaiUsd": 1046300,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -187,7 +195,13 @@
     "masuk": 0,
     "keluar": 0
    },
-   "costAt": 1797321335916
+   "costAt": 1797321763699,
+   "masuk24j": null,
+   "keluar24j": null,
+   "masuk7h": null,
+   "keluar7h": null,
+   "flowSumber": null,
+   "firstAt": 0
   },
   {
    "peringkat": 9,
@@ -197,16 +211,17 @@
    "jenis": "DOMPET",
    "holding": 9875010,
    "pctSupply": 0.987501,
-   "nilaiUsd": 1034308.5474,
+   "nilaiUsd": 1033222.2963,
    "avgBuy": 0.05770999999999999,
    "avgBuyN": 13,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 81.14711488476868,
-   "costAt": 1797321134918,
+   "costAt": 1797321675294,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 10,
@@ -216,16 +231,17 @@
    "jenis": "DOMPET",
    "holding": 9875010,
    "pctSupply": 0.987501,
-   "nilaiUsd": 1034308.5474,
+   "nilaiUsd": 1033222.2963,
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 43.3822520916198,
-   "costAt": 1797321200085,
+   "costAt": 1797321678031,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 11,
@@ -235,16 +251,17 @@
    "jenis": "DOMPET",
    "holding": 9875010,
    "pctSupply": 0.987501,
-   "nilaiUsd": 1034308.5474,
+   "nilaiUsd": 1033222.2963,
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 43.49197640927171,
-   "costAt": 1797321202830,
+   "costAt": 1797321743232,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 12,
@@ -254,16 +271,17 @@
    "jenis": "KONTRAK",
    "holding": 8120166.963971847,
    "pctSupply": 0.8120166963971847,
-   "nilaiUsd": 850506.2878064113,
+   "nilaiUsd": 849613.0694403744,
    "avgBuy": 0.07643118364486787,
    "avgBuyN": 11,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 36.88130290655905,
-   "costAt": 1797321268008,
+   "costAt": 1797321745958,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 13,
@@ -273,16 +291,22 @@
    "jenis": "DOMPET",
    "holding": 6666676.999999999,
    "pctSupply": 0.6666677,
-   "nilaiUsd": 698267.7489799999,
+   "nilaiUsd": 697534.4145099999,
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 116.77002246558376,
-   "costAt": 1797321270749,
+   "costAt": 1797321760971,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "masuk24j": null,
+   "keluar24j": null,
+   "masuk7h": null,
+   "keluar7h": null,
+   "flowSumber": null,
+   "firstAt": 0
   },
   {
    "peringkat": 14,
@@ -292,7 +316,7 @@
    "jenis": "DOMPET",
    "holding": 6666667,
    "pctSupply": 0.6666667000000001,
-   "nilaiUsd": 698266.70158,
+   "nilaiUsd": 697533.36821,
    "avgBuy": 0.09943,
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
@@ -301,7 +325,8 @@
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 15,
@@ -311,7 +336,7 @@
    "jenis": "DOMPET",
    "holding": 6666667,
    "pctSupply": 0.6666667000000001,
-   "nilaiUsd": 698266.70158,
+   "nilaiUsd": 697533.36821,
    "avgBuy": 0.05537000000000001,
    "avgBuyN": 4,
    "avgBuySumber": "estimasi 4 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
@@ -320,7 +345,8 @@
    "netTransferTerlihat": {
     "masuk": 6666667,
     "keluar": 6666667
-   }
+   },
+   "firstAt": 0
   },
   {
    "peringkat": 16,
@@ -330,12 +356,13 @@
    "jenis": "DOMPET",
    "holding": 6418374.578712343,
    "pctSupply": 0.6418374578712343,
-   "nilaiUsd": 672260.5533743309,
+   "nilaiUsd": 671554.5321706724,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 17,
@@ -345,12 +372,13 @@
    "jenis": "DOMPET",
    "holding": 5809016.034408563,
    "pctSupply": 0.5809016034408563,
-   "nilaiUsd": 608436.3394439529,
+   "nilaiUsd": 607797.3476801679,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 19,
@@ -360,12 +388,13 @@
    "jenis": "DOMPET",
    "holding": 5677781.64,
    "pctSupply": 0.567778164,
-   "nilaiUsd": 594690.8489736,
+   "nilaiUsd": 594066.2929932,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 18,
@@ -375,12 +404,13 @@
    "jenis": "KONTRAK",
    "holding": 5272467.993869034,
    "pctSupply": 0.5272467993869033,
-   "nilaiUsd": 552238.2976778426,
+   "nilaiUsd": 551658.326198517,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 19,
@@ -390,12 +420,13 @@
    "jenis": "DOMPET",
    "holding": 5250590.728553,
    "pctSupply": 0.5250590728553001,
-   "nilaiUsd": 549946.8729086412,
+   "nilaiUsd": 549369.3079285003,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 21,
@@ -405,12 +436,13 @@
    "jenis": "KONTRAK",
    "holding": 4812817.95,
    "pctSupply": 0.481281795,
-   "nilaiUsd": 504094.552083,
+   "nilaiUsd": 503565.1421085,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 29,
@@ -420,12 +452,13 @@
    "jenis": "KONTRAK",
    "holding": 3489212.91,
    "pctSupply": 0.348921291,
-   "nilaiUsd": 365460.1601934,
+   "nilaiUsd": 365076.3467733,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 25,
@@ -435,12 +468,13 @@
    "jenis": "KONTRAK",
    "holding": 3174638.8573966445,
    "pctSupply": 0.31746388573966444,
-   "nilaiUsd": 332511.67392372456,
+   "nilaiUsd": 332162.4636494109,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 24,
@@ -450,12 +484,13 @@
    "jenis": "KONTRAK",
    "holding": 2998452.911927,
    "pctSupply": 0.2998452911927,
-   "nilaiUsd": 314057.957995234,
+   "nilaiUsd": 313728.128174922,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 31,
@@ -465,12 +500,13 @@
    "jenis": "KONTRAK",
    "holding": 2971616.367978307,
    "pctSupply": 0.2971616367978307,
-   "nilaiUsd": 311247.09838204784,
+   "nilaiUsd": 310920.22058157023,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 28,
@@ -480,12 +516,13 @@
    "jenis": "DOMPET",
    "holding": 2237699.069313224,
    "pctSupply": 0.2237699069313224,
-   "nilaiUsd": 234376.60051986706,
+   "nilaiUsd": 234130.4536222426,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 30,
@@ -495,12 +532,13 @@
    "jenis": "DOMPET",
    "holding": 2089428,
    "pctSupply": 0.20894279999999998,
-   "nilaiUsd": 218846.68872,
+   "nilaiUsd": 218616.85164,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 26,
@@ -510,12 +548,13 @@
    "jenis": "DOMPET",
    "holding": 2082325.3019824775,
    "pctSupply": 0.20823253019824775,
-   "nilaiUsd": 218102.7521296447,
+   "nilaiUsd": 217873.69634642662,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 27,
@@ -525,12 +564,13 @@
    "jenis": "DOMPET",
    "holding": 1849820.346938266,
    "pctSupply": 0.1849820346938266,
-   "nilaiUsd": 193750.18313831397,
+   "nilaiUsd": 193546.70290015076,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 32,
@@ -540,12 +580,13 @@
    "jenis": "DOMPET",
    "holding": 1333630.1833,
    "pctSupply": 0.13336301833,
-   "nilaiUsd": 139684.425398842,
+   "nilaiUsd": 139537.726078679,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 33,
@@ -555,12 +596,13 @@
    "jenis": "DOMPET",
    "holding": 972000,
    "pctSupply": 0.0972,
-   "nilaiUsd": 101807.28,
+   "nilaiUsd": 101700.36,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 48,
@@ -570,12 +612,13 @@
    "jenis": "DOMPET",
    "holding": 920177.0178621919,
    "pctSupply": 0.09201770178621918,
-   "nilaiUsd": 96379.34085088597,
+   "nilaiUsd": 96278.12137892113,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 23,
@@ -585,12 +628,13 @@
    "jenis": "DOMPET",
    "holding": 859876,
    "pctSupply": 0.0859876,
-   "nilaiUsd": 90063.41224,
+   "nilaiUsd": 89968.82588,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 34,
@@ -600,12 +644,13 @@
    "jenis": "DOMPET",
    "holding": 849522.1911999999,
    "pctSupply": 0.08495221911999999,
-   "nilaiUsd": 88978.95430628798,
+   "nilaiUsd": 88885.50686525599,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 33,
@@ -615,12 +660,13 @@
    "jenis": "DOMPET",
    "holding": 595251.6842872722,
    "pctSupply": 0.05952516842872721,
-   "nilaiUsd": 62346.66141224888,
+   "nilaiUsd": 62281.18372697729,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 82,
@@ -630,12 +676,13 @@
    "jenis": "KONTRAK",
    "holding": 512430.8621402243,
    "pctSupply": 0.05124308621402244,
-   "nilaiUsd": 53672.00850056709,
+   "nilaiUsd": 53615.64110573167,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 38,
@@ -645,12 +692,13 @@
    "jenis": "DOMPET",
    "holding": 434169.8763001925,
    "pctSupply": 0.04341698763001925,
-   "nilaiUsd": 45474.952843682164,
+   "nilaiUsd": 45427.194157289145,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 39,
@@ -660,12 +708,13 @@
    "jenis": "DOMPET",
    "holding": 408374.91830763133,
    "pctSupply": 0.040837491830763135,
-   "nilaiUsd": 42773.1889435413,
+   "nilaiUsd": 42728.26770252747,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 42,
@@ -675,12 +724,13 @@
    "jenis": "DOMPET",
    "holding": 402130,
    "pctSupply": 0.040213,
-   "nilaiUsd": 42119.0962,
+   "nilaiUsd": 42074.8619,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 42,
@@ -690,12 +740,13 @@
    "jenis": "KONTRAK",
    "holding": 350198.657,
    "pctSupply": 0.0350198657,
-   "nilaiUsd": 36679.80733418,
+   "nilaiUsd": 36641.28548191,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 45,
@@ -705,12 +756,13 @@
    "jenis": "DOMPET",
    "holding": 328109.276402284,
    "pctSupply": 0.032810927640228395,
-   "nilaiUsd": 34366.165610375225,
+   "nilaiUsd": 34330.073589970976,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 46,
@@ -720,12 +772,13 @@
    "jenis": "DOMPET",
    "holding": 305300.35545103624,
    "pctSupply": 0.030530035545103622,
-   "nilaiUsd": 31977.159229941535,
+   "nilaiUsd": 31943.576190841923,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 47,
@@ -735,12 +788,13 @@
    "jenis": "DOMPET",
    "holding": 302931.5241853347,
    "pctSupply": 0.03029315241853347,
-   "nilaiUsd": 31729.047843171953,
+   "nilaiUsd": 31695.725375511567,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 38,
@@ -750,12 +804,13 @@
    "jenis": "DOMPET",
    "holding": 293248.48557084,
    "pctSupply": 0.029324848557084,
-   "nilaiUsd": 30714.846378689785,
+   "nilaiUsd": 30682.58904527699,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 56,
@@ -765,12 +820,13 @@
    "jenis": "KONTRAK",
    "holding": 288563.8510519626,
    "pctSupply": 0.02885638510519626,
-   "nilaiUsd": 30224.17775918256,
+   "nilaiUsd": 30192.435735566847,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 49,
@@ -780,12 +836,13 @@
    "jenis": "DOMPET",
    "holding": 275942.5228255789,
    "pctSupply": 0.027594252282557893,
-   "nilaiUsd": 28902.219840751135,
+   "nilaiUsd": 28871.866163240324,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 40,
@@ -795,12 +852,13 @@
    "jenis": "DOMPET",
    "holding": 271400.2539109988,
    "pctSupply": 0.027140025391099883,
-   "nilaiUsd": 28426.462594638015,
+   "nilaiUsd": 28396.608566707808,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 50,
@@ -810,12 +868,13 @@
    "jenis": "DOMPET",
    "holding": 269364.47092590004,
    "pctSupply": 0.02693644709259,
-   "nilaiUsd": 28213.23468477877,
+   "nilaiUsd": 28183.60459297692,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 53,
@@ -825,12 +884,13 @@
    "jenis": "DOMPET",
    "holding": 230966.03132517682,
    "pctSupply": 0.02309660313251768,
-   "nilaiUsd": 24191.38212099902,
+   "nilaiUsd": 24165.97585755325,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 51,
@@ -840,12 +900,13 @@
    "jenis": "DOMPET",
    "holding": 226321.1425416634,
    "pctSupply": 0.02263211425416634,
-   "nilaiUsd": 23704.876469813826,
+   "nilaiUsd": 23679.981144134243,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 52,
@@ -855,12 +916,13 @@
    "jenis": "DOMPET",
    "holding": 220724.72849514493,
    "pctSupply": 0.022072472849514493,
-   "nilaiUsd": 23118.708062581478,
+   "nilaiUsd": 23094.428342447012,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 53,
@@ -870,12 +932,13 @@
    "jenis": "DOMPET",
    "holding": 192830.63218531053,
    "pctSupply": 0.019283063218531054,
-   "nilaiUsd": 20197.080415089426,
+   "nilaiUsd": 20175.86904554904,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 54,
@@ -885,12 +948,13 @@
    "jenis": "DOMPET",
    "holding": 186057.86821909432,
    "pctSupply": 0.018605786821909432,
-   "nilaiUsd": 19487.701117267938,
+   "nilaiUsd": 19467.234751763837,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 56,
@@ -900,12 +964,13 @@
    "jenis": "DOMPET",
    "holding": 175003,
    "pctSupply": 0.0175003,
-   "nilaiUsd": 18329.81422,
+   "nilaiUsd": 18310.56389,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 57,
@@ -915,12 +980,13 @@
    "jenis": "DOMPET",
    "holding": 160548.16896233,
    "pctSupply": 0.016054816896233,
-   "nilaiUsd": 16815.815217114443,
+   "nilaiUsd": 16798.154918528588,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 58,
@@ -930,12 +996,13 @@
    "jenis": "DOMPET",
    "holding": 151098.31415903,
    "pctSupply": 0.015109831415903002,
-   "nilaiUsd": 15826.037425016802,
+   "nilaiUsd": 15809.41661045931,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 59,
@@ -945,12 +1012,13 @@
    "jenis": "DOMPET",
    "holding": 143533.4066032651,
    "pctSupply": 0.014353340660326508,
-   "nilaiUsd": 15033.689007625986,
+   "nilaiUsd": 15017.900332899626,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 76,
@@ -960,12 +1028,13 @@
    "jenis": "DOMPET",
    "holding": 141786.61127987248,
    "pctSupply": 0.014178661127987248,
-   "nilaiUsd": 14850.729665453844,
+   "nilaiUsd": 14835.133138213057,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 60,
@@ -975,12 +1044,13 @@
    "jenis": "DOMPET",
    "holding": 138535.58366620154,
    "pctSupply": 0.013853558366620155,
-   "nilaiUsd": 14510.217033197949,
+   "nilaiUsd": 14494.978118994666,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 62,
@@ -990,12 +1060,13 @@
    "jenis": "DOMPET",
    "holding": 128339.91614050229,
    "pctSupply": 0.012833991614050229,
-   "nilaiUsd": 13442.32281655621,
+   "nilaiUsd": 13428.205425780754,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 63,
@@ -1005,12 +1076,13 @@
    "jenis": "DOMPET",
    "holding": 126677.58925247751,
    "pctSupply": 0.012667758925247753,
-   "nilaiUsd": 13268.210698304494,
+   "nilaiUsd": 13254.276163486722,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 64,
@@ -1020,12 +1092,13 @@
    "jenis": "DOMPET",
    "holding": 124109.09289139097,
    "pctSupply": 0.012410909289139096,
-   "nilaiUsd": 12999.18638944429,
+   "nilaiUsd": 12985.534389226237,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 65,
@@ -1035,12 +1108,13 @@
    "jenis": "KONTRAK",
    "holding": 122568.84652101196,
    "pctSupply": 0.012256884652101197,
-   "nilaiUsd": 12837.860984610792,
+   "nilaiUsd": 12824.378411493482,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 66,
@@ -1050,12 +1124,13 @@
    "jenis": "DOMPET",
    "holding": 114644.406,
    "pctSupply": 0.0114644406,
-   "nilaiUsd": 12007.85508444,
+   "nilaiUsd": 11995.24419978,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 67,
@@ -1065,12 +1140,13 @@
    "jenis": "DOMPET",
    "holding": 105340.23956944438,
    "pctSupply": 0.010534023956944439,
-   "nilaiUsd": 11033.336692503604,
+   "nilaiUsd": 11021.749266150966,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 68,
@@ -1080,12 +1156,13 @@
    "jenis": "DOMPET",
    "holding": 104305.57952745,
    "pctSupply": 0.010430557952745,
-   "nilaiUsd": 10924.966399705112,
+   "nilaiUsd": 10913.492785957093,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 69,
@@ -1095,12 +1172,13 @@
    "jenis": "DOMPET",
    "holding": 102590.9024,
    "pctSupply": 0.010259090240000001,
-   "nilaiUsd": 10745.371117376,
+   "nilaiUsd": 10734.086118112,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 70,
@@ -1110,12 +1188,13 @@
    "jenis": "DOMPET",
    "holding": 100617.95898161946,
    "pctSupply": 0.010061795898161946,
-   "nilaiUsd": 10538.725023734823,
+   "nilaiUsd": 10527.657048246845,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 71,
@@ -1125,12 +1204,13 @@
    "jenis": "DOMPET",
    "holding": 100010,
    "pctSupply": 0.010001,
-   "nilaiUsd": 10475.0474,
+   "nilaiUsd": 10464.0463,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 72,
@@ -1140,12 +1220,13 @@
    "jenis": "DOMPET",
    "holding": 99996,
    "pctSupply": 0.009999599999999999,
-   "nilaiUsd": 10473.58104,
+   "nilaiUsd": 10462.58148,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 73,
@@ -1155,12 +1236,13 @@
    "jenis": "DOMPET",
    "holding": 99861.46673332567,
    "pctSupply": 0.009986146673332566,
-   "nilaiUsd": 10459.49002564853,
+   "nilaiUsd": 10448.505264307865,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 74,
@@ -1170,12 +1252,13 @@
    "jenis": "DOMPET",
    "holding": 93614.7901140799,
    "pctSupply": 0.00936147901140799,
-   "nilaiUsd": 9805.213116548728,
+   "nilaiUsd": 9794.91548963618,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 75,
@@ -1185,12 +1268,13 @@
    "jenis": "DOMPET",
    "holding": 91555.8839423987,
    "pctSupply": 0.00915558839423987,
-   "nilaiUsd": 9589.56328412684,
+   "nilaiUsd": 9579.492136893175,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 77,
@@ -1200,12 +1284,13 @@
    "jenis": "DOMPET",
    "holding": 86995.201,
    "pctSupply": 0.0086995201,
-   "nilaiUsd": 9111.87735274,
+   "nilaiUsd": 9102.30788063,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 78,
@@ -1215,12 +1300,13 @@
    "jenis": "KONTRAK",
    "holding": 86276.92821227264,
    "pctSupply": 0.008627692821227264,
-   "nilaiUsd": 9036.645460953438,
+   "nilaiUsd": 9027.154998850086,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 79,
@@ -1230,12 +1316,13 @@
    "jenis": "DOMPET",
    "holding": 74695.01018491469,
    "pctSupply": 0.0074695010184914696,
-   "nilaiUsd": 7823.555366767964,
+   "nilaiUsd": 7815.338915647624,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 80,
@@ -1245,12 +1332,13 @@
    "jenis": "DOMPET",
    "holding": 74249.07633,
    "pctSupply": 0.007424907632999999,
-   "nilaiUsd": 7776.848254804199,
+   "nilaiUsd": 7768.680856407899,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 81,
@@ -1260,12 +1348,13 @@
    "jenis": "KONTRAK",
    "holding": 72781.11237363,
    "pctSupply": 0.007278111237363001,
-   "nilaiUsd": 7623.093710014007,
+   "nilaiUsd": 7615.0877876529075,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 82,
@@ -1275,12 +1364,13 @@
    "jenis": "DOMPET",
    "holding": 70189.70385745897,
    "pctSupply": 0.007018970385745897,
-   "nilaiUsd": 7351.669582030252,
+   "nilaiUsd": 7343.948714605932,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 83,
@@ -1290,12 +1380,13 @@
    "jenis": "DOMPET",
    "holding": 68818.24758,
    "pctSupply": 0.006881824757999999,
-   "nilaiUsd": 7208.023251529199,
+   "nilaiUsd": 7200.4532442954,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 84,
@@ -1305,12 +1396,13 @@
    "jenis": "DOMPET",
    "holding": 66968.64112719,
    "pctSupply": 0.006696864112718999,
-   "nilaiUsd": 7014.295471661881,
+   "nilaiUsd": 7006.92892113789,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 85,
@@ -1320,12 +1412,13 @@
    "jenis": "DOMPET",
    "holding": 66638.96860517767,
    "pctSupply": 0.006663896860517767,
-   "nilaiUsd": 6979.765571706309,
+   "nilaiUsd": 6972.43528515974,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 87,
@@ -1335,12 +1428,13 @@
    "jenis": "DOMPET",
    "holding": 63216.2557,
    "pctSupply": 0.00632162557,
-   "nilaiUsd": 6621.270622018,
+   "nilaiUsd": 6614.316833891,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 88,
@@ -1350,12 +1444,13 @@
    "jenis": "KONTRAK",
    "holding": 62983.980573911016,
    "pctSupply": 0.006298398057391102,
-   "nilaiUsd": 6596.94212531144,
+   "nilaiUsd": 6590.01388744831,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 89,
@@ -1365,12 +1460,13 @@
    "jenis": "DOMPET",
    "holding": 62516.342632100845,
    "pctSupply": 0.006251634263210085,
-   "nilaiUsd": 6547.961727286242,
+   "nilaiUsd": 6541.084929596712,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 90,
@@ -1380,12 +1476,13 @@
    "jenis": "DOMPET",
    "holding": 62337.0881532269,
    "pctSupply": 0.006233708815322691,
-   "nilaiUsd": 6529.186613168985,
+   "nilaiUsd": 6522.329533472131,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 91,
@@ -1395,12 +1492,13 @@
    "jenis": "DOMPET",
    "holding": 61429.56358517041,
    "pctSupply": 0.0061429563585170405,
-   "nilaiUsd": 6434.1324899107485,
+   "nilaiUsd": 6427.37523791638,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 92,
@@ -1410,12 +1508,13 @@
    "jenis": "DOMPET",
    "holding": 61041.27841025862,
    "pctSupply": 0.006104127841025862,
-   "nilaiUsd": 6393.463500690488,
+   "nilaiUsd": 6386.74896006536,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 93,
@@ -1425,12 +1524,13 @@
    "jenis": "KONTRAK",
    "holding": 59544.918977641435,
    "pctSupply": 0.0059544918977641435,
-   "nilaiUsd": 6236.734813718164,
+   "nilaiUsd": 6230.184872630623,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 94,
@@ -1440,12 +1540,13 @@
    "jenis": "DOMPET",
    "holding": 57761.717402854665,
    "pctSupply": 0.005776171740285467,
-   "nilaiUsd": 6049.962280774997,
+   "nilaiUsd": 6043.608491860684,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 95,
@@ -1455,12 +1556,13 @@
    "jenis": "DOMPET",
    "holding": 54710.50453765763,
    "pctSupply": 0.005471050453765763,
-   "nilaiUsd": 5730.37824527426,
+   "nilaiUsd": 5724.360089775118,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 96,
@@ -1470,12 +1572,13 @@
    "jenis": "DOMPET",
    "holding": 54257.62275934,
    "pctSupply": 0.005425762275934,
-   "nilaiUsd": 5682.943407813272,
+   "nilaiUsd": 5676.975069309745,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 97,
@@ -1485,12 +1588,13 @@
    "jenis": "DOMPET",
    "holding": 53699.486300000004,
    "pctSupply": 0.00536994863,
-   "nilaiUsd": 5624.484195062,
+   "nilaiUsd": 5618.5772515690005,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 98,
@@ -1500,12 +1604,13 @@
    "jenis": "KONTRAK",
    "holding": 52899.09392803739,
    "pctSupply": 0.00528990939280374,
-   "nilaiUsd": 5540.651098022637,
+   "nilaiUsd": 5534.832197690553,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 99,
@@ -1515,12 +1620,13 @@
    "jenis": "DOMPET",
    "holding": 51820.76491176,
    "pctSupply": 0.005182076491176,
-   "nilaiUsd": 5427.706916857743,
+   "nilaiUsd": 5422.006632717449,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 100,
@@ -1530,12 +1636,13 @@
    "jenis": "DOMPET",
    "holding": 51569.741338338245,
    "pctSupply": 0.005156974133833824,
-   "nilaiUsd": 5401.414707777548,
+   "nilaiUsd": 5395.742036230331,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 100,
@@ -1545,12 +1652,13 @@
    "jenis": "DOMPET",
    "holding": 50496.00941110184,
    "pctSupply": 0.005049600941110184,
-   "nilaiUsd": 5288.952025718807,
+   "nilaiUsd": 5283.397464683586,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 100,
@@ -1560,12 +1668,13 @@
    "jenis": "DOMPET",
    "holding": 49996,
    "pctSupply": 0.0049996,
-   "nilaiUsd": 5236.58104,
+   "nilaiUsd": 5231.08148,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   },
   {
    "peringkat": 100,
@@ -1575,18 +1684,21 @@
    "jenis": "DOMPET",
    "holding": 49804.9169,
    "pctSupply": 0.00498049169,
-   "nilaiUsd": 5216.566996105999,
+   "nilaiUsd": 5211.088455247,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "costAt": 0
+   "costAt": 0,
+   "firstAt": 0
   }
  ],
  "kejujuran": [
   "on-chain Base saja: dompet yang duduk DI DALAM venue terpusat (hot/cold wallet exchange) tak terlihat per pemilik — tersatukan sebagai alamat exchange bila Blockscout beri label",
   "harga beli = ESTIMASI dari transfer ELSA terakhir per dompet (maks 150) — bukan pembukuan rantai penuh; transfer sebelum candle pertama venue dilewati",
-  "value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit",
+  "value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit, saldo teratas digerakkan ulang tiap 60 dtk",
+  "sejak kapan = transfer ELSA tertua per dompet (sort=asc); bila halaman tertua belum memuat ELSA → batas atas jujur (≤), bukan tanggal karangan",
+  "riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit",
   "sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata"
  ]
 }

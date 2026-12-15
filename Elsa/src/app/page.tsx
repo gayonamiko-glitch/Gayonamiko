@@ -9246,6 +9246,185 @@ type DompetHoldData = {
   }[];
 };
 
+// ============================================================
+// GARIS ARUS (dompet-arus-v1) — grafik waktu amunisi top-100:
+// garis = total saldo nyata per titik observasi (tangga, bukan
+// interpolasi); batang = net per langkah (hijau masuk, merah keluar).
+// ============================================================
+function GarisArus({ poin }: { poin: TitikWaktu[] }) {
+  if (poin.length < 2) {
+    return (
+      <p className="text-[11px] leading-relaxed text-neutral-500">
+        garis waktu belum punya cukup titik observasi — saldo direkam tiap 60 dtk sejak modul hidup + anchor penuh 24 jam.
+        Grafik lahir dari data, bukan diisi angka hiasan.
+      </p>
+    );
+  }
+  const w = 560, tinggiL = 108, tinggiB = 56, tinggi = tinggiL + tinggiB;
+  const totals = poin.map((p) => p.total);
+  const min = Math.min(...totals), max = Math.max(...totals);
+  const pad = (max - min) * 0.12 || Math.abs(max) * 0.002 || 1;
+  const bawah = min - pad, atas = max + pad;
+  const yTop = (v: number) => 6 + (1 - (v - bawah) / Math.max(atas - bawah, 1e-9)) * (tinggiL - 12);
+  const x = (i: number) => 6 + (i / Math.max(poin.length - 1, 1)) * (w - 12);
+  let path = '';
+  poin.forEach((p, i) => {
+    const px = x(i).toFixed(1);
+    if (i === 0) { path = `M${px},${yTop(p.total).toFixed(1)}`; return; }
+    path += ` L${px},${yTop(poin[i - 1].total).toFixed(1)} L${px},${yTop(p.total).toFixed(1)}`;
+  });
+  const nets = poin.slice(1).map((p) => p.net);
+  const netMaks = Math.max(...nets.map(Math.abs), 1e-9);
+  const baseB = tinggiL + tinggiB / 2;
+  const barW = Math.max(1.2, (w - 12) / Math.max(poin.length - 1, 1) - 1.2);
+  const labelT = (t: number) => new Date(t).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  return (
+    <svg viewBox={`0 0 ${w} ${tinggi}`} className="w-full">
+      <path d={path} fill="none" stroke="#22d3ee" strokeWidth="1.6" />
+      <circle cx={x(poin.length - 1)} cy={yTop(poin[poin.length - 1].total)} r="3" fill="#22d3ee" />
+      <line x1={0} x2={w} y1={baseB} y2={baseB} stroke="rgba(255,255,255,0.12)" />
+      {poin.slice(1).map((p, i) => {
+        const cx = x(i + 1);
+        const y = baseB - (p.net / netMaks) * (tinggiB / 2 - 4);
+        const atas = Math.min(y, baseB), tinggiBar = Math.abs(baseB - y);
+        return <rect key={p.t} x={cx - barW / 2} y={atas} width={barW} height={tinggiBar} fill={p.net >= 0 ? '#34d399' : '#fb7185'} opacity="0.8" />;
+      })}
+      <text x={4} y={tinggiL + 4} fill="#a3a3a3" fontSize="9">{labelT(poin[0].t)}</text>
+      <text x={w - 4} y={tinggiL + 4} textAnchor="end" fill="#a3a3a3" fontSize="9">{labelT(poin[poin.length - 1].t)}</text>
+    </svg>
+  );
+}
+
+// ============================================================
+// ORGAN ARUS AMUNISI (dompet-arus-v1, perintah pemilik 2026-12-15) —
+// jawaban blind spot: sejak kapan wallet mengumpulkan, masih menambah
+// atau melepas sedikit demi sedikit (puntiran), rezim akumulasi vs
+// distribusi. Semua dari riwayat saldo nyata — bukan snapshot tunggal.
+// ============================================================
+function BagianArusAmunisi({ d }: { d: DompetHoldData | null }) {
+  const a = d?.arus;
+  const rezimTone = (k: string) =>
+    (k === 'AKUMULASI_MASSAL' || k === 'AKUMULASI_LEMBUT' ? 'hijau'
+      : k === 'DISTRIBUSI_MASSAL' || k === 'LEPAS_LEMBUT' ? 'merah' : 'netral') as 'hijau' | 'merah' | 'netral';
+  const fmtToken = (v: number | null | undefined) => {
+    if (v == null) return '—';
+    const tanda = v >= 0 ? '+' : '−';
+    const n = Math.abs(v);
+    if (n >= 1e6) return `${tanda}${(n / 1e6).toFixed(2)}M`;
+    if (n >= 1e3) return `${tanda}${(n / 1e3).toFixed(1)}k`;
+    return `${tanda}${n.toFixed(0)}`;
+  };
+  const waktuStr = (t: number | null | undefined) =>
+    t == null ? '—' : new Date(t).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const flowByAddr = new Map((d?.wallets ?? []).map((w) => [w.alamat, w]));
+  const belumHidup = !a || a.riwayatSampel === 0;
+  const umurRiwayatJam = a?.riwayatSejak ? (Date.now() - a.riwayatSejak) / 3600e3 : null;
+
+  return (
+    <Kartu className="border-emerald-400/40">
+      <JudulKecil warna="text-emerald-300">arus amunisi — sejak kapan mereka mengumpulkan · masih menambah atau sudah melepas sedikit demi sedikit · rezim akumulasi vs distribusi (dibaca dari riwayat saldo hidup, bukan snapshot tunggal)</JudulKecil>
+      {belumHidup ? (
+        <p className="mt-2 text-[12px] leading-relaxed text-amber-300">
+          otak arus baru dibuka — penambang v2 mulai merekam perubahan saldo tiap 60 detik; pola waktu pertama muncul setelah dompet-dompet terlihat bergerak. Tidak ada angka yang dikarang sambil menunggu.
+        </p>
+      ) : (
+        <>
+          {/* rezim 24 jam & 7 hari */}
+          <div className="mt-2 grid gap-3 lg:grid-cols-2">
+            {[a!.rezim24j, a!.rezim7h].map((r) => (
+              <div key={r.jendela} className="rounded-xl border border-white/10 bg-black/30 p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone={rezimTone(r.kunci)}>{r.jendela.toUpperCase()} — {r.nama}</Badge>
+                  {r.netPctSupply != null && <span className="font-mono text-[13px] font-black text-neutral-100">{r.netPctSupply >= 0 ? '+' : ''}{r.netPctSupply.toFixed(3)}% supply</span>}
+                  {r.net != null && <span className="font-mono text-[11px] text-neutral-400">{fmtToken(r.net)} token</span>}
+                  {r.shareVolume != null && <span className="text-[10px] text-neutral-500">· {Math.abs(r.shareVolume * 100).toFixed(1)}% dari volume 24j venue</span>}
+                  {!r.penuh && <span className="text-[10px] text-amber-300">· jendela parsial</span>}
+                </div>
+                <p className="mt-1.5 text-[12px] leading-relaxed text-neutral-300">{r.teks}</p>
+                <p className="mt-1 text-[10px] text-neutral-500">dasar: observasi {waktuStr(r.sampelAwal)} → sekarang</p>
+              </div>
+            ))}
+          </div>
+
+          {/* garis waktu + net per langkah */}
+          <div className="mt-3 rounded-xl border border-white/10 bg-black/30 p-3">
+            <div className="flex flex-wrap items-baseline gap-3">
+              <span className="text-[12px] font-semibold text-neutral-100">garis waktu amunisi top-100 — garis = saldo nyata · batang hijau = masuk · batang merah = keluar</span>
+              <span className="ml-auto text-[10px] text-neutral-500">{a!.riwayatSampel} observasi · sejak {waktuStr(a!.riwayatSejak)}</span>
+            </div>
+            <div className="mt-2"><GarisArus poin={a!.garisWaktu} /></div>
+          </div>
+
+          {/* hitungan arus */}
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="rounded-lg border border-emerald-400/20 bg-black/30 p-3">
+              <div className="text-[11px] text-neutral-400">dompet MENAMBAH amunisi</div>
+              <div className="text-xl font-black text-emerald-300">{a!.nNaik}</div>
+              <div className="text-[10px] text-neutral-500">Σ masuk {fmtToken(a!.akumulasi24j)} token</div>
+            </div>
+            <div className="rounded-lg border border-rose-400/20 bg-black/30 p-3">
+              <div className="text-[11px] text-neutral-400">dompet MELEPAS posisi</div>
+              <div className="text-xl font-black text-rose-300">{a!.nTurun}</div>
+              <div className="text-[10px] text-neutral-500">Σ keluar {fmtToken(a!.distribusi24j)} token</div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] text-neutral-400">diam (di bawah ambang)</div>
+              <div className="text-xl font-black text-neutral-100">{a!.nDiam}</div>
+              <div className="text-[10px] text-neutral-500">net gabungan {fmtToken(a!.netDompet24j)}</div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+              <div className="text-[11px] text-neutral-400">belum terpantau (jujur)</div>
+              <div className="text-xl font-black text-neutral-300">{a!.nBelum}</div>
+              <div className="text-[10px] text-neutral-500">saldo belum terlihat berubah</div>
+            </div>
+            <div className="rounded-lg border border-amber-400/20 bg-black/30 p-3">
+              <div className="text-[11px] text-neutral-400">usia sejarah arus</div>
+              <div className="text-xl font-black text-amber-300">{umurRiwayatJam != null ? `${umurRiwayatJam < 24 ? umurRiwayatJam.toFixed(1) + ' jam' : (umurRiwayatJam / 24).toFixed(1) + ' hari'}` : '—'}</div>
+              <div className="text-[10px] text-neutral-500">jendela penuh 24 jam otomatis terbentuk</div>
+            </div>
+          </div>
+
+          {/* puntiran — melepas sedikit demi sedikit */}
+          <div className="mt-3 rounded-xl border border-amber-400/30 bg-black/30 p-3">
+            <div className="text-[12px] font-semibold text-neutral-100">PUNTIRAN — dompet yang melepas SEDIKIT DEMI SEDIKIT (streak turun ≥3 langkah, tiap langkah &lt;1% saldo)</div>
+            {a!.puntiran.length === 0 ? (
+              <p className="mt-1.5 text-[12px] text-neutral-400">belum ada pola puntiran terbaca — dompet yang turun pelan-pelan akan tertangkap di sini begitu streak terbentuk.</p>
+            ) : (
+              <div className="mt-2 space-y-1.5">
+                {a!.puntiran.map((p) => {
+                  const w = flowByAddr.get(p.alamat);
+                  return (
+                    <div key={p.alamat} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-white/10 bg-black/20 px-2.5 py-1.5 text-[12px]">
+                      <a href={`https://base.blockscout.com/address/${p.alamat}`} target="_blank" rel="noreferrer" className="font-mono font-bold text-neutral-100 hover:text-cyan-300">{p.alamatPendek}</a>
+                      <Badge tone="amber">{p.streak} langkah turun beruntun</Badge>
+                      <span className="text-rose-300">lepas {fmtToken(-p.totalLepas)} token ({p.totalLepasPct.toFixed(2)}% saldo streak)</span>
+                      <span className="text-neutral-500">sejak {waktuStr(p.sejakStreak)}</span>
+                      {w?.keluar24j != null && <span className="text-neutral-400">· keluar 24j {fmtToken(-w.keluar24j)}</span>}
+                      {w?.masuk24j != null && <span className="text-emerald-300">· masuk 24j {fmtToken(w.masuk24j)}</span>}
+                      <span className="ml-auto text-[10px] text-neutral-500">{w?.label ?? 'dompet on-chain'}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* formula terbuka */}
+          <div className="mt-3 rounded-xl border border-white/10 bg-black/20 p-3">
+            <div className="text-[11px] font-bold text-neutral-300">FORMULA TERBUKA — siapa pun bisa menghitung ulang dari riwayat-saldo.jsonl</div>
+            <ul className="mt-1.5 space-y-1">
+              {(a!.formula ?? []).map((f, i) => <li key={i} className="font-mono text-[10px] leading-relaxed text-neutral-400">▸ {f}</li>)}
+            </ul>
+          </div>
+        </>
+      )}
+      <ul className="mt-2 space-y-0.5 text-[10px] leading-snug text-neutral-500">
+        {(a?.kejujuran ?? ['sejarah saldo hidup direkam di db/elsa/dompet-hold/riwayat-saldo.jsonl — tiap perubahan 60 dtk + anchor penuh 24 jam']).map((k, i) => <li key={i}>▸ {k}</li>)}
+      </ul>
+    </Kartu>
+  );
+}
+
 function TabDompetHold() {
   const [d, setD] = useState<DompetHoldData | null>(null);
   const [a, setA] = useState<AspekPasarData | null>(null);
@@ -9281,6 +9460,30 @@ function TabDompetHold() {
     : k === 'DISTRIBUSI' ? 'merah'
     : k === 'VESTING_TERKUNCI' || k === 'TREASURY_MULTISIG' ? 'ungu'
     : 'netral';
+  // dompet-arus-v1: tren menambah/melepas dari riwayat saldo hidup
+  const trenBadge = (k: string | null | undefined): 'hijau' | 'merah' | 'amber' | 'netral' =>
+    k === 'MENAMBAH' || k === 'NAIK_LEMBUT' ? 'hijau' : k === 'LEPAS_SEDIKIT' ? 'amber' : k === 'MELEPAS' ? 'merah' : 'netral';
+  const fmtTokenArus = (v: number | null | undefined) => {
+    if (v == null) return '—';
+    const tanda = v >= 0 ? '+' : '−';
+    const n = Math.abs(v);
+    if (n >= 1e6) return `${tanda}${(n / 1e6).toFixed(2)}M`;
+    if (n >= 1e3) return `${tanda}${(n / 1e3).toFixed(1)}k`;
+    return `${tanda}${n.toFixed(0)}`;
+  };
+  const sejakStr = (w: DompetHoldData['wallets'][number]) => {
+    if (w.pertamaElsaAt) {
+      const hari = (Date.now() - w.pertamaElsaAt) / 86400e3;
+      return hari < 1 ? `${Math.max(1, Math.round(hari * 24))} jam` : `${hari.toFixed(0)} hari`;
+    }
+    if (w.umurPertamaBatasHari != null) return `≤ ${Math.max(1, w.umurPertamaBatasHari).toFixed(0)} hari`;
+    return '—';
+  };
+  const sejakJudul = (w: DompetHoldData['wallets'][number]) => {
+    if (w.pertamaElsaAt) return `transfer ELSA pertama terbaca ${new Date(w.pertamaElsaAt).toLocaleString('id-ID')} — ${w.pertamaElsaSumber ?? ''}`;
+    if (w.pertamaElsaBatas) return `${w.pertamaElsaSumber ?? 'batas jujur'} (umur posisi ≤ ${Math.max(1, (Date.now() - w.pertamaElsaBatas) / 86400e3).toFixed(0)} hari)`;
+    return 'transfer tertua dompet ini belum digali — menunggu rotasi penambang, tak dikarang';
+  };
   const mutuWarna = (s: number | undefined) => (s == null ? 'text-neutral-500' : s >= 70 ? 'text-emerald-300' : s >= 50 ? 'text-amber-300' : 'text-rose-300');
 
   return (
@@ -9321,6 +9524,9 @@ function TabDompetHold() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">penambang menolak diam-diam: {gagal} — daftar dilarang dikarang, sumber harus rantai nyata.</p>}
       </Kartu>
+
+      {/* ====== ARUS AMUNISI (dompet-arus-v1) — sejak kapan, menambah/melepas, puntiran, rezim ====== */}
+      <BagianArusAmunisi d={d} />
 
       {/* ====== ASPEK PASAR ELSA (aspek-pasar-v1) — jawaban fase siklus, hilal, irama diri, event, rank, listing, track record ====== */}
       <BagianAspekPasar a={a} />
@@ -9434,9 +9640,9 @@ function TabDompetHold() {
       <Kartu className="border-emerald-400/30">
         <JudulKecil warna="text-emerald-300">daftar dompet — holding tertinggi → terendah · harga beli = ESTIMASI dari transfer on-chain dompet itu sendiri (bukan pembukuan penuh; NULL = tidak cukup bukti, jujur)</JudulKecil>
         <div className="mt-2 overflow-x-auto rounded-lg border border-white/10">
-          <table className="w-full min-w-[820px] text-left text-[12px]">
+          <table className="w-full min-w-[1060px] text-left text-[12px]">
             <thead className="bg-white/5 text-neutral-300">
-              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>sikap</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
+              <tr><th className="px-2 py-1.5">#</th><th>dompet</th><th>jenis</th><th>sikap</th><th title="umur posisi: transfer ELSA pertama yang terbaca — bukti \"sejak kapan\"">sejak kapan</th><th title="tren saldo dari riwayat hidup: masih menambah atau melepas">tren arus</th><th>holding</th><th>% supply</th><th>value</th><th>harga beli (est.)</th><th>PnL (est.)</th></tr>
             </thead>
             <tbody className="font-mono">
               {(d?.wallets ?? []).map((w) => (
@@ -9448,6 +9654,20 @@ function TabDompetHold() {
                   </td>
                   <td><Badge tone={jenisBadge(w.jenis).tone}>{w.jenis}</Badge></td>
                   <td>{w.sikap ? <Badge tone={sikapBadge(w.sikap)}>{w.sikapNama}</Badge> : <span className="text-neutral-500">—</span>}</td>
+                  <td className="text-neutral-200" title={sejakJudul(w)}>
+                    {sejakStr(w) !== '—' ? <span className={w.pertamaElsaAt ? 'text-cyan-300' : 'text-neutral-400'}>{sejakStr(w)}</span> : <span className="text-[11px] text-neutral-500">belum digali</span>}
+                  </td>
+                  <td title={w.arusAlasan ?? 'riwayat saldo dompet ini belum cukup'}>
+                    {w.tren && w.tren !== 'BELUM_TERPANTAU' ? (
+                      <div className="flex flex-col gap-0.5">
+                        <Badge tone={trenBadge(w.tren)}>{w.trenNama}</Badge>
+                        <span className={`text-[10px] ${w.deltaArus != null && w.deltaArus >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+                          {fmtTokenArus(w.deltaArus)} token ({w.deltaArusPct != null ? `${w.deltaArusPct > 0 ? '+' : ''}${w.deltaArusPct.toFixed(2)}%` : '—'} · {w.jendelaArus === '24j' ? '24 jam' : w.jendelaArus === '7h' ? '±7 hari' : 'jendela sebagian'})
+                        </span>
+                        {w.bleed && <span className="text-[10px] text-amber-300">puntiran ×{w.nTurunBerturut}</span>}
+                      </div>
+                    ) : <span className="text-[11px] text-neutral-500">belum terpantau</span>}
+                  </td>
                   <td className="font-black text-neutral-100">{w.holding.toLocaleString('en-US', { maximumFractionDigits: 0 })}</td>
                   <td className="text-amber-300">{w.pctSupply != null ? `${w.pctSupply.toFixed(2)}%` : '—'}</td>
                   <td className="text-emerald-300">${w.nilaiUsd != null ? Math.round(w.nilaiUsd).toLocaleString('en-US') : '—'}</td>
@@ -9455,11 +9675,11 @@ function TabDompetHold() {
                   <td className={w.uPnlPct == null ? 'text-neutral-500' : w.uPnlPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{w.uPnlPct != null ? `${w.uPnlPct > 0 ? '+' : ''}${w.uPnlPct.toFixed(0)}%` : '—'}</td>
                 </tr>
               ))}
-              {d && d.wallets.length === 0 && <tr><td colSpan={9} className="px-2 py-3 text-neutral-500">penambang masih menggali rantai — daftar belum lahir, dilarang dikarang.</td></tr>}
+              {d && d.wallets.length === 0 && <tr><td colSpan={11} className="px-2 py-3 text-neutral-500">penambang masih menggali rantai — daftar belum lahir, dilarang dikarang.</td></tr>}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-neutral-500">segarkan harga &amp; sikap tiap 30 detik · daftar holder segar maks 10 menit · umur galian cost basis {umur(d?.costUmur)} · kontrak <span className="font-mono">{d?.kontrak}</span> ({d?.rantai})</p>
+        <p className="mt-2 text-[11px] text-neutral-500">segarkan harga &amp; sikap tiap 30 detik · daftar holder segar maks 10 menit · saldo teratas diperbarui tiap 60 dtk · umur galian cost basis {umur(d?.costUmur)} · sejak kapan digali rotasi 3 dompet/siklus (30 teratas) · kontrak <span className="font-mono">{d?.kontrak}</span> ({d?.rantai})</p>
       </Kartu>
 
       <Kartu className="border-amber-400/30">
