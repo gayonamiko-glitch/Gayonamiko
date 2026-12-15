@@ -36418,3 +36418,8 @@
 {"at":"2026-12-15T15:51:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T15:52:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-15T15:53:26.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T15:54:27.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T15:55:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T15:56:46.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T15:57:47.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T15:58:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
