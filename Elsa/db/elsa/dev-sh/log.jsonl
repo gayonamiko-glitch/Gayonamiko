@@ -66410,3 +66410,6 @@
 {"at":"2026-12-15T02:57:34.000Z","peristiwa":"MULAI","detail":{"pid":31548,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-15T02:58:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}
 {"at":"2026-12-15T02:58:16.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 500 in 5.0s  GET /api/elsa 500 in 5.0s  GET /api/elsa/bissbol 500 in 8.0s  GET /api/elsa/bissbol 500 in 8.0s  GET /api/elsa 500 in 4.9s  GET /api/elsa 500 in 30.0s "}}
+{"at":"2026-12-15T03:03:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 500 in 5.0s  GET /api/elsa 500 in 5.0s  GET /api/elsa/bissbol 500 in 8.0s  GET /api/elsa/bissbol 500 in 8.0s  GET /api/elsa 500 in 4.9s  GET /api/elsa 500 in 30.0s ","restart_ke":0}}
+{"at":"2026-12-15T03:03:17.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-15T03:03:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
