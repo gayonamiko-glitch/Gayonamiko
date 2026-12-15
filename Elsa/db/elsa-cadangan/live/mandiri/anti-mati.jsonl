@@ -2630,3 +2630,15 @@
 {"at":"2026-12-15T04:38:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":202,"rss_server_mb":2025}}
 {"at":"2026-12-15T04:38:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":274,"rss_server_mb":2089}}
 {"at":"2026-12-15T04:39:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":285,"rss_server_mb":1964}}
+{"at":"2026-12-15T04:39:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":257,"rss_server_mb":2032}}
+{"at":"2026-12-15T04:39:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":190,"rss_server_mb":2075}}
+{"at":"2026-12-15T04:40:53.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
+{"at":"2026-12-15T04:41:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":441,"rss_server_mb":1874}}
+{"at":"2026-12-15T04:41:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":442,"rss_server_mb":1885}}
+{"at":"2026-12-15T04:42:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":480,"rss_server_mb":1806}}
+{"at":"2026-12-15T04:42:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":484,"rss_server_mb":1871}}
+{"at":"2026-12-15T04:43:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":377,"rss_server_mb":1821}}
+{"at":"2026-12-15T04:43:34.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":304,"rss_server_mb":1973}}
+{"at":"2026-12-15T04:43:54.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":420,"rss_server_mb":1859}}
+{"at":"2026-12-15T04:44:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":387,"rss_server_mb":1914}}
+{"at":"2026-12-15T04:44:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":288,"rss_server_mb":1826}}

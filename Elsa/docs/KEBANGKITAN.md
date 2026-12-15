@@ -70,6 +70,9 @@ Yang otomatis menyala lewat `kebangkitan.sh` + `boot-penjaga.sh`:
 `scripts/anti-mati.sh` (pembangkang kematian, denyut 20 dtk) →
 `scripts/permenit-supervisor.sh` → `scripts/pantau-permenit.sh` (mata ELSA/USDT
 tiap 60 dtk) → runtime `siklus-runtime.ts` (for(;;) di dalam server) →
+`scripts/rantai-penambang.mjs` (on-chain ASLI: eth_call/eth_getLogs RPC publik
+Base & Mantle — supply, saldo Sablier/dompet raksasa, pool DEX, aliran Transfer
+tiap 10 mnt → `db/elsa/rantai/*`) →
 `scripts/nadi-prev.sh` (nadi preview publik, dipanggil watchdog).
 Semua idempoten — dipanggil dua kali tidak digandakan (flock + pgrep).
 
