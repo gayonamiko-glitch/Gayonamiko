@@ -25,6 +25,7 @@ import fs from 'fs';
 import ZAI from 'z-ai-web-dev-sdk';
 import { getArenaPayload } from './arena';
 import { bacaKirimUntukGuru } from './persilangan';
+import { berihKemurnianDeep } from './kemurnian';
 
 const DIR_GURU = '/home/z/my-project/db/elsa/guru';
 const BERITA_TTL_MS = 30 * 60 * 1000; // mata pasar segar tiap 30 menit
@@ -317,15 +318,20 @@ function ringkasKonteks(p: AnyRec): string {
 }
 
 // ---------------- ORGAN 2: mata pasar (web_search) ----------------
-// HUKUM KEMURNIAN KOIN (pemilik 2026-12-14): "tidak ada penyebutan koin lain
-// dalam aspek kita... segala penyebutan koin di luar koin kita jangan ada lagi"
-// — HUKUM FOKUS MUTLAK (2026-11-26) dinaikkan levelnya: SEMUA 4 query adalah
-// ELSA; berita koin lain tidak dipanen sama sekali, tidak dikutip, tidak
-// ditampilkan. Satu-satunya subjek berita di sistem ini: ELSA/USDT (HeyElsa).
+// HUKUM KEMURNIAN KOIN v3 (pemilik 2026-12-15 — ketajaman, bukan kebutaan):
+// subjek berita tetap SATU pusat: ELSA/USDT (HeyElsa). Namun JALUR SEARAH
+// ikut dipanen (wajib diketahui): pintu beli ELSA di rantai/venue-nya
+// (Base/USDC sebagai medium pembelian langsung). Koin asing tanpa
+// sangkut-paut tetap TIDAK dipanen — dan hasil panen dibasahi
+// berihKemurnianDeep sebelum disimpan, jadi penyebutan asing yang lolos
+// dari snippet dibasahi QA apa pun konteksnya.
 let cacheBerita: { at: number; berita: Berita[] } | null = null;
 
 async function searchSatu(query: string, num: number, recency: number): Promise<Berita[]> {
-  for (let coba = 0; coba < 2; coba++) {
+  // ANTI-429 (bocoran mematikan 2026-12-15: berita kosong racun ke belakang):
+  // 3 percobaan dengan jundul menanjak 1s/4s/9s — rate-limit transien tak boleh
+  // mematikan panen satu hari penuh.
+  for (let coba = 0; coba < 3; coba++) {
     try {
       const zai = await ZAI.create();
       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
@@ -341,8 +347,8 @@ async function searchSatu(query: string, num: number, recency: number): Promise<
         };
       }).filter((b) => b.judul !== '—');
     } catch (e) {
-      if (coba === 1) console.error('[guru] web_search gagal:', e instanceof Error ? e.message : e);
-      await new Promise((r) => setTimeout(r, 700));
+      if (coba === 2) console.error('[guru] web_search gagal (3 percobaan):', e instanceof Error ? e.message : e);
+      await new Promise((r) => setTimeout(r, 1000 + coba * coba * 4000)); // 1s / 5s / 9s — menanjak
     }
   }
   return [];
@@ -358,30 +364,48 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
       return { berita: cacheBerita.berita, at: new Date(f.at as number).toISOString(), catatan: 'cache file segar' };
     }
   }
-  // panen ELSA-MURNI: 4 query ELSA — tanpa satu pun query koin lain
+  // panen ELSA-MURNI + JALUR SEARAH (kemurnian v3 — ketajaman, bukan kebutaan):
+  // 4 query ELSA langsung + 1 query jalur beli ELSA di rantai/venue-nya
+  // (Base/USDC = medium pembelian langsung — WAJIB diketahui, hukum v3).
   // BERURUTAN dengan jeda — query paralel memicu 429 rate-limit
   const elsa1 = await searchSatu('HeyElsa ELSA token crypto news', 8, 14);
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 1200));
   const elsa2 = await searchSatu('ELSAUSDT HeyElsa price Bybit listing', 6, 14);
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 1200));
   const elsa3 = await searchSatu('"HeyElsa" AI agent Base chain update', 6, 30);
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 1200));
   const elsa4 = await searchSatu('HeyElsa ELSA tokenomics unlock partnership', 5, 14);
+  await new Promise((r) => setTimeout(r, 1200));
+  const elsa5 = await searchSatu('ELSA token Base chain USDC liquidity pair ELSA', 5, 30); // jalur searah v3
   const lihat = new Set<string>();
-  // SEMUA hasil ELSA — tidak ada slot konteks koin lain
-  const elsaSemua = [...elsa1, ...elsa2, ...elsa3, ...elsa4];
+  // SEMUA hasil ELSA/jalur — dibasahi kemurnian v3 sebelum disimpan: koin asing
+  // tanpa sangkut-paut dimatikan QA, jalur searah (USDC/Base) tetap bernama
+  const elsaSemua = [...elsa1, ...elsa2, ...elsa3, ...elsa4, ...elsa5].map((b) =>
+    berihKemurnianDeep(b) as Berita,
+  );
   const gabung: Berita[] = [];
   for (const b of elsaSemua) {
     if (lihat.has(b.url)) continue;
     lihat.add(b.url);
     gabung.push(b);
   }
+  // ANTI-POISON (bocoran mematikan 2026-12-15): panen kosong (429 dsb) TIDAK
+  // BOLEH menimpa hasil sebelumnya — cache kosong membuat berita "membeku"
+  // kosong berhari-hari. Panen kosong → pertahankan hasil lama (berlabel umur),
+  // jangan tulis file, jangan isi cache.
+  if (!gabung.length) {
+    const lama = bacaJson(`${DIR_GURU}/berita.json`) as { at?: number; berita?: Berita[] } | null;
+    const umurMnt = lama?.at ? Math.round((now - (lama.at as number)) / 60000) : null;
+    const beritaLama = Array.isArray(lama?.berita) ? (lama!.berita as Berita[]) : [];
+    const catatan = umurMnt !== null
+      ? `PANEN KOSONG (sumber internet menolak / rate-limit) — ${beritaLama.length} berita terakhir ditahan dari ${umurMnt} mnt lalu (berlabel umur, jujur) — jendela berikutnya mencoba lagi`
+      : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
+    return { berita: beritaLama, at: umurMnt !== null ? new Date(lama!.at as number).toISOString() : null, catatan };
+  }
   cacheBerita = { at: now, berita: gabung };
   tulisJson(`${DIR_GURU}/berita.json`, cacheBerita);
   const nElsa = gabung.filter((b) => b.kata === 'ELSA').length;
-  const catatan = gabung.length
-    ? `${gabung.length} berita dipanen — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA — katakan jujur)' : ''} · kemurnian penuh: 0 penyebutan koin lain dipanen`
-    : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
+  const catatan = `${gabung.length} berita dipanen — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA — katakan jujur)' : ''} · jalur searah v3: query pintu beli ELSA ikut dipanen · kemurnian v3: koin asing tanpa sangkut-paut dibasahi sebelum disimpan`;
   return { berita: gabung, at: new Date(now).toISOString(), catatan };
 }
 

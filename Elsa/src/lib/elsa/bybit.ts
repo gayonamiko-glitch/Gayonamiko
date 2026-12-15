@@ -6,6 +6,7 @@
 // ============================================================
 import { Candle } from './indicators';
 import { spotKlinesCadangan, spotTickerCadangan } from './pasar-cadangan';
+import { catatKesegaran } from './kesegaran';
 
 export const SIMBOL = 'ELSAUSDT';
 export const SIMBOL_LABEL = 'ELSA/USDT';
@@ -33,7 +34,14 @@ async function klineBybit(category: 'spot', symbol: string, interval: 'D' | '240
 }
 
 export async function getCandles(symbol: string, interval: 'D' | '240' | '60', limit = 200): Promise<Candle[]> {
+  // PENGUNCI LEAK PLACEHOLDER (bocoran mematikan 2026-12-15): simbol tak sah
+  // GAGAL CEPAT — tak pernah lagi melahirkan cache "undefined" yang membekukan
+  // grafik secara diam-diam (db/elsa_cache_undefined_D_200.json sudah dimusnahkan).
+  if (!symbol || typeof symbol !== 'string' || !/^[A-Z0-9]{2,20}$/.test(symbol)) {
+    throw new Error(`simbol tidak sah — lapisan data menolak: ${String(symbol)}`);
+  }
   const key = `${symbol}_${interval}_${limit}`;
+  const organ = `candle-${interval}-${limit}`;
   const hit = memCache.get(key);
   if (hit && Date.now() - hit.at < TTL_MS) return hit.data;
   // coba cache file usia < TTL agar halaman pertama tetap cepat
@@ -50,6 +58,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
   try {
     const data = await klineBybit('spot', symbol, interval, limit);
     memCache.set(key, { at: Date.now(), data });
+    catatKesegaran(organ, 'bybit', 'SEGAR', Date.now(), data.length); // bukti anti-beku
     try {
       const fs = await import('fs');
       fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
@@ -68,6 +77,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
       if (segar.length) {
         console.warn(`[bybit-cadangan] ${symbol} ${interval} — Bybit menolak (${e instanceof Error ? e.message : String(e)}), pakai venue cadangan SEGAR (${segar.length} candle)`);
         memCache.set(key, { at: Date.now(), data: segar });
+        catatKesegaran(organ, 'venue-cadangan', 'CADANGAN', Date.now(), segar.length); // jujur: bukan venue utama
         try {
           const fs = await import('fs');
           fs.mkdirSync(process.env.ELSA_DB_DIR ?? '/home/z/my-project/db', { recursive: true });
@@ -89,6 +99,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
       if (fs.existsSync(fp)) {
         const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
         console.warn(`[bybit-anti-mati] ${symbol} ${interval} gagal (${e instanceof Error ? e.message : String(e)}) — pakai cache usang ${Math.round((Date.now() - j.at) / 60000)} mnt`);
+        catatKesegaran(organ, 'cache-usang', 'USANG', j.at, j.data.length); // beku DITANDAI — tak disembunyikan
         return j.data;
       }
     } catch {
@@ -99,6 +110,9 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
 }
 
 export async function ticker24h(symbol: string) {
+  if (!symbol || typeof symbol !== 'string' || !/^[A-Z0-9]{2,20}$/.test(symbol)) {
+    throw new Error(`simbol tidak sah — ticker menolak: ${String(symbol)}`);
+  }
   const url = `https://api.bybit.com/v5/market/tickers?category=spot&symbol=${symbol}`;
   try {
     const res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
@@ -106,6 +120,7 @@ export async function ticker24h(symbol: string) {
       const j = await res.json();
       const row = j.result?.list?.[0];
       if (row) {
+        catatKesegaran('ticker', 'bybit', 'SEGAR', Date.now(), 1); // bukti anti-beku
         return {
           lastPrice: Number(row.lastPrice),
           prevPrice24h: Number(row.prevPrice24h),
@@ -123,6 +138,7 @@ export async function ticker24h(symbol: string) {
   // LAPISAN PASAR CADANGAN — ticker spot segar dari MEXC/Gate/Bitget
   try {
     const c = await spotTickerCadangan(symbol);
+    catatKesegaran('ticker', 'venue-cadangan', 'CADANGAN', Date.now(), 1); // jujur: bukan venue utama
     return {
       lastPrice: c.lastPrice,
       prevPrice24h: c.lastPrice,

@@ -1,40 +1,20 @@
-○ Compiling /_error ...
-⨯ ./src/lib/elsa/peta-waktu.ts:647:7
-Ecmascript file had an error
-[0m [90m 645 |[39m   [90m// dihitung dari magnet, bensin, kecepatan, modal — sumber yang SAMA dengan[39m
- [90m 646 |[39m   [90m// kaki di atas (satu kebenaran, bukan opini terpisah).[39m
-[31m[1m>[22m[39m[90m 647 |[39m   [36mlet[39m arus[33m:[39m [33mArusAntarLevel[39m[] [33m=[39m [][33m;[39m
- [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 648 |[39m   [36mlet[39m fatamorgana[33m:[39m [33mFatamorgana[39m [33m=[39m {
- [90m 649 |[39m     verdict[33m:[39m [32m'MENUNGGU_BUKTI'[39m[33m,[39m indeks[33m:[39m [35m0[39m[33m,[39m komponen[33m:[39m [][33m,[39m
- [90m 650 |[39m     rumus[33m:[39m [32m'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA'[39m[33m,[39m[0m
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.13.221:3000
+- Environments: .env
 
-the name `arus` is defined multiple times
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/peta-waktu.ts
-    ./src/lib/elsa/arena.ts
-    ./src/app/api/elsa/route.ts
-
-
-
-./src/lib/elsa/peta-waktu.ts:648:7
-Ecmascript file had an error
-[0m [90m 646 |[39m   [90m// kaki di atas (satu kebenaran, bukan opini terpisah).[39m
- [90m 647 |[39m   [36mlet[39m arus[33m:[39m [33mArusAntarLevel[39m[] [33m=[39m [][33m;[39m
-[31m[1m>[22m[39m[90m 648 |[39m   [36mlet[39m fatamorgana[33m:[39m [33mFatamorgana[39m [33m=[39m {
- [90m     |[39m       [31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m[31m[1m^[22m[39m
- [90m 649 |[39m     verdict[33m:[39m [32m'MENUNGGU_BUKTI'[39m[33m,[39m indeks[33m:[39m [35m0[39m[33m,[39m komponen[33m:[39m [][33m,[39m
- [90m 650 |[39m     rumus[33m:[39m [32m'FM = 25·(gerak searah 2 hari ∧ bensin<40) + 20·(OI↓ ∧ harga searah) + 15·(volume <75% median10) + 15·(|ΔEMA21|>2×ATR) + 15·(funding≥0.06%) + 10·(whale jebakan) — ≥55 FATAMORGANA · ≤35 ARUS_NYATA'[39m[33m,[39m
- [90m 651 |[39m     narasi[33m:[39m [32m'MENUNGGU BUKTI (FM 0): data belum cukup untuk mengadili arus'[39m[33m,[39m[0m
-
-the name `fatamorgana` is defined multiple times
-
-Import trace:
-  App Route:
-    ./src/lib/elsa/peta-waktu.ts
-    ./src/lib/elsa/arena.ts
-    ./src/app/api/elsa/route.ts
-
-
+✓ Starting...
+✓ Ready in 7.5s
+○ Compiling /api/elsa ...
+ GET /api/elsa 500 in 5.3s
+ GET /api/elsa 500 in 5.1s
+ GET /api/elsa 500 in 8.0s
+ GET /api/elsa 500 in 8.0s
+ GET /api/elsa 500 in 6.0s
+ GET /api/elsa 500 in 20.0s
+ GET /api/elsa 500 in 5.0s
+ GET /api/elsa 500 in 5.0s
+ GET /api/elsa/bissbol 500 in 8.0s
+ GET /api/elsa/bissbol 500 in 8.0s
+ GET /api/elsa 500 in 4.9s
+ GET /api/elsa 500 in 30.0s
