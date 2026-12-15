@@ -22,12 +22,17 @@
 import fs from 'fs';
 import path from 'path';
 
-// Simbol koin lain — huruf besar, batas kata (USDT sengaja TIDAK ada di daftar).
+// Simbol koin lain — huruf besar, batas kata (landasan bayar ELSA sengaja TIDAK
+// di daftar keras: USDT · USDC-Base · KRW — kemurnian v3 mandat pemilik
+// 2026-12-15: "aset/koin lain yang berfungsi sebagai jalur pembelian, sumber
+// likuiditas, atau alat manipulasi terhadap koin utama wajib dikuasai …
+// Termasuk yang tidak lewat USDT" → landasan bayar bermuara ELSA tampil nama
+// aslinya, bukan disamarkan; pasangan asing tetap dibantai lewat RX_MAJEMUK_ASING).
 // Simbol berisiko bentrok bahasa (DOT, OP, ME, ACT, ALT, TON, NEAR, LINK, UNI, ZK,
 // FX, ARC, GAS, SAND, MANA, ETHFI, ADA) ditaruh di LEMAH — hanya dilapor, tak diubah.
 const SIMBOL_LAIN = [
   'BTC', 'ETH', 'SOL', 'XRP', 'BNB', 'DOGE', 'SHIB', 'PEPE', 'LTC', 'TRX',
-  'AVAX', 'USDC', 'BUSD', 'FDUSD', 'TUSD', 'MATIC', 'ARB', 'WIF', 'ORDI',
+  'AVAX', 'BUSD', 'FDUSD', 'TUSD', 'MATIC', 'ARB', 'WIF', 'ORDI',
   'SUI', 'SEI', 'INJ', 'FET', 'RNDR', 'HYPE', 'JUP', 'WLD', 'ENA', 'TIA',
   'AIXBT', 'VIRTUAL', 'PENGU', 'WBTC', 'WETH', 'AAVE', 'ATOM', 'XLM',
   'XMR', 'EOS', 'ZEC', 'DASH', 'QNT', 'ROSE', 'OCEAN', 'CRV', 'SUSHI',
@@ -35,6 +40,9 @@ const SIMBOL_LAIN = [
   'ALGO', 'ICP', 'FIL', 'THETA', 'VET', 'HBAR', 'EGLD', 'FLOW', 'XTZ', 'CAKE',
   'GALA', 'AXS', 'SAND', 'ENJX', 'STRAX', 'CELO', 'KAVA', 'KSM',
 ];
+// KERETA BAYAR ELSA — tampil nama aslinya di mana pun (hukum 15 + kemurnian v3):
+// pasangan tanah (USDT), kuot DEX Base (USDC), pasar fiat terdaftar (KRW).
+// Ini BUKAN koin iklim — muara tetap satu: ELSA.
 const SIMBOL_LAIN_LEMAH = [
   'DOT', 'OP', 'ME', 'ACT', 'ALT', 'TON', 'NEAR', 'LINK', 'UNI', 'ZK',
   'FX', 'ARC', 'APT', 'STRK', 'MOVE', 'BLUR', 'GMX', 'PENDLE', 'ETHFI', 'PUMP',
@@ -183,4 +191,4 @@ export function ujiKemurnianGudang(akarGudang = 'db/elsa', akarProyek = process.
   };
 }
 
-export const LEGENDA_QA = 'QA = koin asing tanpa sangkut-paut ke ELSA (dibasahi); jalur searah — pasangan, kuot pool, pintu beli ELSA — tampil nama aslinya (kemurnian v3: ketajaman, bukan kebutaan) · pasangan majemuk asing (BTCUSDT dst) = keras tanpa ampun (v3.1)'
+export const LEGENDA_QA = 'QA = koin asing tanpa sangkut-paut ke ELSA (dibasahi); jalur searah — pasangan, kuot pool, pintu beli ELSA — tampil nama aslinya (kemurnian v3: ketajaman, bukan kebutaan) · kereta bayar ELSA (USDT · USDC-Base · KRW) = landasan bermuara ELSA, tampil utuh di mana pun (mandat pemilik 2026-12-15: jalur tidak-lewat-USDT wajib dikuasai & disebut nama) · pasangan majemuk asing (BTCUSDT dst) = keras tanpa ampun (v3.1)'
