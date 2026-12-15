@@ -66375,3 +66375,15 @@
 {"at":"2026-12-15T02:44:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":170,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T02:44:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":182,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-15T02:44:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 43ms (compile: 4ms, render: 39ms)  GET /api/bluai 404 in 72ms (compile: 7ms, render: 65ms)  GET /api/elsa 200 in 75ms (compile: 8ms, render: 67ms)  GET /api/bluai/ujian-mandiri 404 in 767ms (compile: 712ms, render: 55ms)  POST /api/bluai/"}}
+{"at":"2026-12-15T02:49:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 43ms (compile: 4ms, render: 39ms)  GET /api/bluai 404 in 72ms (compile: 7ms, render: 65ms)  GET /api/elsa 200 in 75ms (compile: 8ms, render: 67ms)  GET /api/bluai/ujian-mandiri 404 in 767ms (compile: 712ms, render: 55ms)  POST /api/bluai/","restart_ke":0}}
+{"at":"2026-12-15T02:49:57.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-15T02:50:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-15T02:50:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T02:50:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T02:50:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T02:50:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-15T02:50:58.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  405 |       const pilihan = arr(c?.choices);   406 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   407 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 4.0s (compile: 11ms, render: 4.0s)  GET /api/el","restart_ke":1}}
+{"at":"2026-12-15T02:50:58.000Z","peristiwa":"MULAI","detail":{"pid":25788,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-15T02:51:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-15T02:51:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":55,"mode":"dev.sh"}}
+{"at":"2026-12-15T02:52:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":85,"mode":"dev.sh"}}
