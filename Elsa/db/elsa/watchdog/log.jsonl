@@ -36233,3 +36233,12 @@
 {"at":"2026-12-15T12:30:19.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-15T12:30:48.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
 {"at":"2026-12-15T12:31:08.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":000,"lulus":0}}
+{"at":"2026-12-15T12:31:25.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T12:31:39.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
+{"at":"2026-12-15T12:31:59.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":000,"lulus":0}}
+{"at":"2026-12-15T12:32:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T12:33:40.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-15T12:34:41.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T12:34:50.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-15T12:35:41.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-15T12:36:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
