@@ -1,8 +1,27 @@
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 34ms (compile: 1790µs, render: 32ms)
+> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 20ms (compile: 1745µs, render: 19ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:428:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  426 |     try {
+  427 |       const zai = await ZAI.create();
+> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 21ms (compile: 3ms, render: 18ms)
+ GET /api/eul 404 in 106ms (compile: 80ms, render: 26ms)
+ GET /api/elsa 200 in 23ms (compile: 1589µs, render: 21ms)
+ POST /api/elsa 200 in 628ms (compile: 8ms, render: 620ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:371:17)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -13,28 +32,9 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/elsa 200 in 45ms (compile: 18ms, render: 27ms)
- GET /api/elsa 200 in 132ms (compile: 6ms, render: 126ms)
- GET /api/elsa/radar-roso 200 in 513ms (compile: 69ms, render: 445ms)
- GET /api/elsa/wallstreet 200 in 716ms (compile: 43ms, render: 673ms)
- GET /api/elsa 200 in 26ms (compile: 1899µs, render: 24ms)
- GET /api/elsa/radar-roso 200 in 49ms (compile: 46ms, render: 3ms)
- GET /api/elsa 200 in 51ms (compile: 3ms, render: 48ms)
- GET /api/elsa/wallstreet 200 in 200ms (compile: 34ms, render: 166ms)
-✓ Finished filesystem cache database compaction in 11.6s
- GET /api/bluai 404 in 33ms (compile: 6ms, render: 27ms)
- GET /api/elsa/bissbol 200 in 1070ms (compile: 2ms, render: 1068ms)
- GET /api/elsa/bissbol 200 in 1935ms (compile: 4ms, render: 1931ms)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 3ms, render: 4ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1220µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 399ms (compile: 2ms, render: 397ms)
- GET /api/elsa/wallstreet 200 in 447ms (compile: 2ms, render: 445ms)
- GET /api/elsa/ujian-mandiri 200 in 17.8s (compile: 1339µs, render: 17.8s)
- GET /api/elsa 200 in 44ms (compile: 26ms, render: 18ms)
- GET /api/elsa 200 in 135ms (compile: 117ms, render: 18ms)
- GET /api/elsa/nadi 200 in 158ms (compile: 46ms, render: 112ms)
- GET /api/elsa/nadi 200 in 81ms (compile: 4ms, render: 77ms)
- GET /api/elsa/ujian-mandiri 200 in 47ms (compile: 3ms, render: 44ms)
- POST /api/elsa/briefing 200 in 23ms (compile: 6ms, render: 18ms)
- GET /api/elsa 200 in 19ms (compile: 2ms, render: 16ms)
- GET /api/elsa 200 in 32ms (compile: 1980µs, render: 30ms)
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/pharos 404 in 465ms (compile: 415ms, render: 50ms)
+ GET /api/pharos 404 in 23ms (compile: 1894µs, render: 21ms)
+ GET /api/pharos/ujian-mandiri 404 in 22ms (compile: 1786µs, render: 20ms)
+ POST /api/pharos/persilangan 404 in 20ms (compile: 1738µs, render: 18ms)
+ GET /api/pharos 404 in 21ms (compile: 1897µs, render: 19ms)
