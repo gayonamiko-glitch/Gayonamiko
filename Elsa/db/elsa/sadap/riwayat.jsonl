@@ -682,3 +682,4 @@
 {"at":"2026-12-16T10:08:06.797Z","arah":"TURUN","nilai":-0.62,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C4/D4/E2/F4"}
 {"at":"2026-12-16T10:13:07.986Z","arah":"TURUN","nilai":-0.65,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C4/D4/E2/F4"}
 {"at":"2026-12-16T10:18:46.038Z","arah":"TURUN","nilai":-0.65,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A11/B5/C3/D4/E3/F4"}
+{"at":"2026-12-16T10:25:00.291Z","arah":"NETRAL","nilai":0,"vonis":"NETRAL — tak ada sinyal dari bukti lebar","gate":"PANIK","nHidup":"A11/B5/C4/D4/E3/F3"}
