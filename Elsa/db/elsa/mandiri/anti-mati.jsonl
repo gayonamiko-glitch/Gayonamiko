@@ -1812,3 +1812,17 @@
 {"at":"2026-12-16T20:06:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":359,"rss_server_mb":1577}}
 {"at":"2026-12-16T20:06:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":307,"rss_server_mb":1641}}
 {"at":"2026-12-16T20:07:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":315,"rss_server_mb":1653}}
+{"at":"2026-12-16T20:07:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":159,"rss_server_mb":1648}}
+{"at":"2026-12-16T20:08:08.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T20:08:08.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-16T20:08:34.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-16T20:08:56.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-16T20:09:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":265,"rss_server_mb":1815}}
+{"at":"2026-12-16T20:09:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":462,"rss_server_mb":1729}}
+{"at":"2026-12-16T20:09:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":459,"rss_server_mb":1635}}
+{"at":"2026-12-16T20:10:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":454,"rss_server_mb":1633}}
+{"at":"2026-12-16T20:10:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":438,"rss_server_mb":1704}}
+{"at":"2026-12-16T20:11:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":317,"rss_server_mb":1743}}
+{"at":"2026-12-16T20:11:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":448,"rss_server_mb":1603}}
+{"at":"2026-12-16T20:12:06.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":391,"rss_server_mb":1660}}
+{"at":"2026-12-16T20:12:26.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":203,"rss_server_mb":1884}}
