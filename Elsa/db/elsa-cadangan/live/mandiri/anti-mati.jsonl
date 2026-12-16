@@ -2598,3 +2598,17 @@
 {"at":"2026-12-16T04:59:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":266,"rss_server_mb":1781}}
 {"at":"2026-12-16T04:59:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":230,"rss_server_mb":1806}}
 {"at":"2026-12-16T04:59:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":368,"rss_server_mb":1674}}
+{"at":"2026-12-16T05:00:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":332,"rss_server_mb":1694}}
+{"at":"2026-12-16T05:00:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":286,"rss_server_mb":1730}}
+{"at":"2026-12-16T05:00:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":303,"rss_server_mb":1724}}
+{"at":"2026-12-16T05:01:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":236,"rss_server_mb":1735}}
+{"at":"2026-12-16T05:01:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":278,"rss_server_mb":1694}}
+{"at":"2026-12-16T05:02:00.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":266,"rss_server_mb":1719}}
+{"at":"2026-12-16T05:02:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":154,"rss_server_mb":1831}}
+{"at":"2026-12-16T05:02:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":154,"rss_server_mb":1808}}
+{"at":"2026-12-16T05:03:00.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":229,"rss_server_mb":1775}}
+{"at":"2026-12-16T05:03:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":233,"rss_server_mb":1781}}
+{"at":"2026-12-16T05:03:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":190,"rss_server_mb":1832}}
+{"at":"2026-12-16T05:04:00.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":217,"rss_server_mb":1798}}
+{"at":"2026-12-16T05:04:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":221,"rss_server_mb":1815}}
+{"at":"2026-12-16T05:04:59.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
