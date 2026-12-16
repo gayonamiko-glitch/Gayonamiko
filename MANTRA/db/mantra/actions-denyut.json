@@ -1,5 +1,18 @@
 [
  {
+  "at": "2026-12-16T04:28:20.810Z",
+  "harga": 0.0013096,
+  "chg24jPct": -25.5141805973829,
+  "turnover24hUsd": 12558223.76464803,
+  "lilin1mTerakhir": null,
+  "sumber": "coingecko",
+  "wasiat": {
+   "jumlah": 0,
+   "nama": []
+  },
+  "pemicu": "kejutan-harga"
+ },
+ {
   "at": "2026-12-16T03:26:48.193Z",
   "harga": 0.00132128,
   "chg24jPct": -12.851805102898844,
