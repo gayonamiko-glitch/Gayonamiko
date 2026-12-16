@@ -1,28 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1797297494190",
-   "waktuKunci": "2026-12-15T01:18:14.190Z",
-   "hargaKunci": 0.10554,
-   "arah": "NAIK",
-   "jenis": "KNUCKLEBALL",
-   "targetUtama": 0.1061,
-   "targetJauh": 0.1066,
-   "zonaBawah": 0.1044,
-   "zonaAtas": 0.1062,
-   "pagarLawan": 0.1042,
-   "pagarMelampaui": 0.107,
-   "kepastian": 61,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "BUKTI",
-   "hash": "bb8ba02f81bbae54e87e6aaf6be1e8847845e5c000882342ffed8b05dbc47fcf",
-   "prev": "2d216b54ef1f3885ac3f0160176b8f7906dc1bc13f9d37a6d978df6bebcb8a93",
-   "waktuAdili": "2026-12-15T01:36:30.333Z",
-   "hasil": "STRIKE",
-   "catatan": "target $0.10610 tersentuh tanpa pagar lawan pecah — lemparan TEPAT — Bybit 1m fresh 240 candle (BUKTI venue)",
-   "simpangan": 4
-  },
-  {
    "id": "L-1797298590335",
    "waktuKunci": "2026-12-15T01:36:30.335Z",
    "hargaKunci": 0.1062,
@@ -2616,6 +2594,7 @@
   "prev": "71fc0db9598000103f0a10c559749bd00c767c4b448f893f060637280732d852",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 2
  }
 }
