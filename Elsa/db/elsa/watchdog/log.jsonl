@@ -36935,3 +36935,16 @@
 {"at":"2026-12-16T00:32:57.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-16T00:33:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-16T00:35:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:36:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:36:52.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-16T00:37:02.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:38:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:39:04.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:40:06.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:41:07.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:42:08.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:43:09.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T00:43:40.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
+{"at":"2026-12-16T00:44:00.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":000,"lulus":0}}
+{"at":"2026-12-16T00:44:22.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-16T00:44:22.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

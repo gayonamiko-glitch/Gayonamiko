@@ -1,5 +1,5 @@
 // ============================================================
-// MICAPROFITA-ELSA · PENAMBANG PARABOLIK (parabolik-penambang-v1)
+// MICAPROFITA-ELSA · PENAMBANG PARABOLIK (parabolik-penambang-v2 — gravitas ikut dihangatkan)
 // JANTUNG LIVE PUSH PETA PARABOLIK (perintah pemilik 2026-12-15:
 //  "Shell dan backend harus benar-benar bernapas. Mampu menghitung
 //   secara nyata. Mampu mendorong data secara live tanpa jeda.
@@ -8,9 +8,12 @@
 //
 // Siklus 120 detik, senyap:
 //  1. SELF-FETCH otak server (127.0.0.1:3000):
-//     /api/elsa/praduga → panaskan cache leg/tangga/kalibrasi + tulis gudang
-//     /api/elsa/lmcf    → panaskan snapshot siklus hidup (kesan-terakhir)
-//     /api/elsa/jalur   → panaskan peta jalur masuk (kesan-terakhir)
+//     /api/elsa/praduga   → panaskan cache leg/tangga/kalibrasi + tulis gudang
+//     /api/elsa/lmcf      → panaskan snapshot siklus hidup (kesan-terakhir)
+//     /api/elsa/jalur     → panaskan peta jalur masuk (kesan-terakhir)
+//     /api/elsa/gravitas  → panaskan tab GRAVITAS v3 (traektori sejak-kapan,
+//                           lintas exchange, amunisi medan — kesan-terakhir
+//                           segar ≤120 dtk; penambang-parabolik-v2)
 //     → TANPA UI TERBUKA sekalipun, otak tetap menghitung & mendorong
 //       (anti cold start: pengunjung berikutnya menerima angka hangat).
 //  2. db/elsa/praduga/denyut.jsonl — detak harga hidup (rotasi 2000 baris):
@@ -74,13 +77,15 @@ async function siklus() {
     langkah.push({ langkah: 'praduga', oke: false, error: String(e).slice(0, 120) });
   }
 
-  // 2+3 — lmcf & jalur dipanaskan paralel (gagal satu tidak mematikan lain)
-  const [lmcf, jalur] = await Promise.allSettled([
+  // 2+3+4 — lmcf & jalur & gravitas dipanaskan paralel (gagal satu tidak mematikan lain)
+  const [lmcf, jalur, gravitas] = await Promise.allSettled([
     penuh('/api/elsa/lmcf'),
     penuh('/api/elsa/jalur'),
+    penuh('/api/elsa/gravitas'),
   ]);
   langkah.push({ langkah: 'lmcf', oke: lmcf.status === 'fulfilled' });
   langkah.push({ langkah: 'jalur', oke: jalur.status === 'fulfilled' });
+  langkah.push({ langkah: 'gravitas', oke: gravitas.status === 'fulfilled' });
 
   const sekarang = new Date().toISOString();
   if (praduga && typeof praduga.hargaKini === 'number') {
