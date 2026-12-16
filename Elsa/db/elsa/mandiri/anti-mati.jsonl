@@ -2242,3 +2242,6 @@
 {"at":"2026-12-16T02:10:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":183,"rss_server_mb":1733}}
 {"at":"2026-12-16T02:10:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":221,"rss_server_mb":1696}}
 {"at":"2026-12-16T02:11:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":184,"rss_server_mb":1688}}
+{"at":"2026-12-16T02:16:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":460,"rss_server_mb":1625}}
+{"at":"2026-12-16T02:16:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":461,"rss_server_mb":1629}}
+{"at":"2026-12-16T02:17:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":499,"rss_server_mb":1592}}
