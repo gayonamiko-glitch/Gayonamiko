@@ -2146,3 +2146,19 @@
 {"at":"2026-12-16T11:53:54.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":396,"rss_server_mb":1641}}
 {"at":"2026-12-16T11:54:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":365,"rss_server_mb":1654}}
 {"at":"2026-12-16T11:54:34.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":466,"rss_server_mb":1560}}
+{"at":"2026-12-16T11:54:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":345,"rss_server_mb":1616}}
+{"at":"2026-12-16T11:55:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":329,"rss_server_mb":1692}}
+{"at":"2026-12-16T11:55:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":235,"rss_server_mb":1740}}
+{"at":"2026-12-16T11:55:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":248,"rss_server_mb":1730}}
+{"at":"2026-12-16T11:56:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":221,"rss_server_mb":1749}}
+{"at":"2026-12-16T11:56:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":330,"rss_server_mb":1709}}
+{"at":"2026-12-16T11:56:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":314,"rss_server_mb":1726}}
+{"at":"2026-12-16T11:57:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":337,"rss_server_mb":1703}}
+{"at":"2026-12-16T11:57:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":309,"rss_server_mb":1638}}
+{"at":"2026-12-16T11:57:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":365,"rss_server_mb":1648}}
+{"at":"2026-12-16T11:58:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":229,"rss_server_mb":1774}}
+{"at":"2026-12-16T11:58:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":218,"rss_server_mb":1716}}
+{"at":"2026-12-16T11:59:08.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T11:59:08.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-16T11:59:34.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-16T11:59:52.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
