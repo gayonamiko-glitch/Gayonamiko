@@ -1,8 +1,8 @@
 {
- "at": "2026-12-16T03:48:23Z",
+ "at": "2026-12-16T03:53:29Z",
  "fase": "IGNISI",
- "skorFase": 0.07,
- "masihNaikSkor": 45.2,
+ "skorFase": 0.06,
+ "masihNaikSkor": 43.6,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
  "harga": 0.10436,
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m -0.20%, 4/15 menit positif",
+  "momen5m -0.20%, 2/15 menit positif",
   "puncak 24j 1034 mnt lalu, harga 2.3% di bawahnya",
   "tarik-balik 2.3% dari puncak",
   "imbang beli +68%",
   "perubahan 24j -0.67%",
   "funding 0.005% — dingin",
-  "ritme menit naik 4/15",
-  "fase terdeteksi IGNISI (skor bentuk 0.07)"
+  "ritme menit naik 2/15",
+  "fase terdeteksi IGNISI (skor bentuk 0.06)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-16T03:48:23Z",
+  "at": "2026-12-16T03:53:29Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-16T02:47:56Z",
-  "prediksi": "LEMAH",
-  "harga0": 0.10518,
+  "prediksiAt": "2026-12-16T02:53:05Z",
+  "prediksi": "NAIK",
+  "harga0": 0.10508,
   "harga60m": 0.10436,
-  "chgPct": -0.78,
-  "verdict": "TEPAT"
+  "chgPct": -0.69,
+  "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-16T03:48:23Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.17M ELSA · LANGKAH 2027-01-20 dalam 35 hari: 25.46M/bulan · vs CoinGecko +1.46% / Dropstab +21.72%",
+  "at": "2026-12-16T03:53:29Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.18M ELSA · LANGKAH 2027-01-20 dalam 35 hari: 25.46M/bulan · vs CoinGecko +1.47% / Dropstab +21.72%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311174469,
+  "modelBeredar": 311176585,
   "adilanSilang": {
-   "vsCoinGeckoPct": 1.46,
+   "vsCoinGeckoPct": 1.47,
    "vsDropstabPct": 21.72,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
