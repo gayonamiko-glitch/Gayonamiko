@@ -1724,3 +1724,18 @@
 {"at":"2026-12-16T08:59:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":327,"rss_server_mb":1668}}
 {"at":"2026-12-16T08:59:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":189,"rss_server_mb":1753}}
 {"at":"2026-12-16T09:00:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":302,"rss_server_mb":1680}}
+{"at":"2026-12-16T09:00:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":234,"rss_server_mb":1692}}
+{"at":"2026-12-16T09:01:07.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T09:01:07.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-16T09:01:33.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-16T09:01:51.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-16T09:02:12.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":475,"rss_server_mb":1534}}
+{"at":"2026-12-16T09:02:32.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":437,"rss_server_mb":1561}}
+{"at":"2026-12-16T09:02:52.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":413,"rss_server_mb":1480}}
+{"at":"2026-12-16T09:03:12.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":301,"rss_server_mb":1581}}
+{"at":"2026-12-16T09:03:32.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":424,"rss_server_mb":1464}}
+{"at":"2026-12-16T09:03:52.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":344,"rss_server_mb":1547}}
+{"at":"2026-12-16T09:04:12.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":303,"rss_server_mb":1588}}
+{"at":"2026-12-16T09:04:32.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":321,"rss_server_mb":1571}}
+{"at":"2026-12-16T09:04:52.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":349,"rss_server_mb":1586}}
+{"at":"2026-12-16T09:05:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":281,"rss_server_mb":1661}}
