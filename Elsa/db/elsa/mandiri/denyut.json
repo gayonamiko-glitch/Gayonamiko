@@ -1,18 +1,1 @@
-{
- "at": "2026-12-16T09:57:02.236Z",
- "atTerakhir": "2026-12-16T09:57:02.236Z",
- "detakKe": 86437,
- "aksiTeks": "runtime #9 · sasaran [kerja-dalam] upgrade · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 30%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 11647 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "upgrade",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.1",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-16T10:02:11.097Z", "atTerakhir": "2026-12-16T10:02:11.097Z", "detakKe": 86446, "aksiTeks": "sasaran [BERBURU] gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih) · kerja dalam briefing/SENYAP (http 502) · ujian 502 · push TIDAK · kode 000000 · umur push 0.1j", "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)", "kategori": "BERBURU", "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi", "kerjaDalam": "briefing", "kerjaHttp": "502", "kerjaBukti": "SENYAP", "kodeHttp": "000000", "ujianHttp": "502", "umurPushJam": "0.1", "push": "TIDAK"}
