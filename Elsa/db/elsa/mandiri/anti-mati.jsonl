@@ -1893,3 +1893,14 @@
 {"at":"2026-12-16T20:38:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":265,"rss_server_mb":1624}}
 {"at":"2026-12-16T20:38:55.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":303,"rss_server_mb":1644}}
 {"at":"2026-12-16T20:39:15.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":406,"rss_server_mb":1609}}
+{"at":"2026-12-16T20:39:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":249,"rss_server_mb":1649}}
+{"at":"2026-12-16T20:39:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":391,"rss_server_mb":1520}}
+{"at":"2026-12-16T20:40:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":341,"rss_server_mb":1561}}
+{"at":"2026-12-16T20:40:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":319,"rss_server_mb":1662}}
+{"at":"2026-12-16T20:40:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":282,"rss_server_mb":1645}}
+{"at":"2026-12-16T20:41:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":205,"rss_server_mb":1737}}
+{"at":"2026-12-16T20:41:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":190,"rss_server_mb":1709}}
+{"at":"2026-12-16T20:41:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":175,"rss_server_mb":1739}}
+{"at":"2026-12-16T20:43:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":295,"rss_server_mb":1586}}
+{"at":"2026-12-16T20:43:39.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T20:43:39.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}

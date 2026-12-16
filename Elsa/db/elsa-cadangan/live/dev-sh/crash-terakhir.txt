@@ -1,22 +1,22 @@
-      |                      ^
-  338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 20ms (compile: 1904µs, render: 18ms)
+ GET /api/pharos 404 in 27ms (compile: 3ms, render: 24ms)
+ GET /api/elsa 200 in 21ms (compile: 1877µs, render: 19ms)
+ POST /api/elsa 200 in 658ms (compile: 1314µs, render: 657ms)
+ GET /api/bluai 404 in 26ms (compile: 4ms, render: 22ms)
+ GET /api/elsa 200 in 582ms (compile: 1531µs, render: 580ms)
+ GET /api/elsa 200 in 1706ms (compile: 3ms, render: 1703ms)
+ GET /api/elsa 200 in 528ms (compile: 1259µs, render: 527ms)
+ GET /api/elsa/bissbol 200 in 7ms (compile: 4ms, render: 3ms)
+ GET /api/elsa/bissbol 200 in 9ms (compile: 7ms, render: 2ms)
+ GET /api/btr 404 in 66ms (compile: 6ms, render: 60ms)
+ GET /api/elsa/radar-roso 200 in 7ms (compile: 4ms, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 5ms (compile: 1071µs, render: 4ms)
+ GET /api/elsa 200 in 27ms (compile: 3ms, render: 24ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -27,14 +27,14 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 22ms (compile: 2ms, render: 20ms)
+ GET /api/elsa/wallstreet 200 in 1839ms (compile: 6ms, render: 1832ms)
+ GET /api/elsa/wallstreet 200 in 1863ms (compile: 1068µs, render: 1862ms)
+ GET /api/elsa/nadi 200 in 57ms (compile: 4ms, render: 53ms)
+ GET /api/elsa/nadi 200 in 50ms (compile: 2ms, render: 48ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/elsa/ujian-mandiri 200 in 76ms (compile: 7ms, render: 69ms)
+ GET /api/bluai 404 in 85ms (compile: 45ms, render: 40ms)
+ POST /api/elsa/pertumbuhan 200 in 119ms (compile: 5ms, render: 114ms)
+ GET /api/elsa 200 in 19ms (compile: 1756µs, render: 17ms)
