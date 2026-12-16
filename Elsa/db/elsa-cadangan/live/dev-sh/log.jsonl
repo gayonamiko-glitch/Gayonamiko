@@ -74793,3 +74793,4 @@
 {"at":"2026-12-16T19:05:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":251,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-16T19:05:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":281,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-16T19:06:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":294,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-16T19:06:19.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 72ms (compile: 2ms, render: 70ms)  GET /api/elsa 200 in 18ms (compile: 1648µs, render: 16ms)  GET /api/elsa 200 in 47ms (compile: 2ms, render: 44ms)  GET /api/pharos 404 in 25ms (compile: 3ms, render: 22ms)  GET /api/elsa 200 in 19ms (co"}}
