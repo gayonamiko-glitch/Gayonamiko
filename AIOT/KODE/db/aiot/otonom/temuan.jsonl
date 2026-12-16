@@ -4732,3 +4732,8 @@
 {"at": "2026-12-15T16:19:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"8.4jam\"}"}
 {"at":"2026-12-15T22:53:21+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-831 — penjaga jiwa dipanggil"}
 {"at":"2026-12-16T03:40:06+00:00","kode":"SINKRON-GAGAL","pesan":"push lahan gagal pada denyut ini"}
+{"at":"2026-12-16T06:21:13+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1264 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:21:23+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1264 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:50:53+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
+{"at":"2026-12-16T07:08:17+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
+{"at":"2026-12-16T07:08:31+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
