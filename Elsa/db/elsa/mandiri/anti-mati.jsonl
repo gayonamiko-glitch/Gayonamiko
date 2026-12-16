@@ -2118,3 +2118,19 @@
 {"at":"2026-12-16T01:20:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":267,"rss_server_mb":1726}}
 {"at":"2026-12-16T01:20:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":318,"rss_server_mb":1663}}
 {"at":"2026-12-16T01:21:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":283,"rss_server_mb":1670}}
+{"at":"2026-12-16T01:21:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":291,"rss_server_mb":1627}}
+{"at":"2026-12-16T01:21:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":281,"rss_server_mb":1667}}
+{"at":"2026-12-16T01:22:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":273,"rss_server_mb":1673}}
+{"at":"2026-12-16T01:22:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":270,"rss_server_mb":1658}}
+{"at":"2026-12-16T01:22:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":243,"rss_server_mb":1690}}
+{"at":"2026-12-16T01:23:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":176,"rss_server_mb":1746}}
+{"at":"2026-12-16T01:23:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":293,"rss_server_mb":1629}}
+{"at":"2026-12-16T01:23:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":394,"rss_server_mb":1562}}
+{"at":"2026-12-16T01:24:04.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":345,"rss_server_mb":1608}}
+{"at":"2026-12-16T01:24:24.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":313,"rss_server_mb":1640}}
+{"at":"2026-12-16T01:24:45.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":219,"rss_server_mb":1711}}
+{"at":"2026-12-16T01:25:05.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":177,"rss_server_mb":1712}}
+{"at":"2026-12-16T01:25:25.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":211,"rss_server_mb":1703}}
+{"at":"2026-12-16T01:25:53.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T01:25:53.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-16T01:26:19.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
