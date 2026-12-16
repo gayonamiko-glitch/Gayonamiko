@@ -1,40 +1,40 @@
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/elsa 200 in 18ms (compile: 1688µs, render: 17ms)
+ GET /api/elsa 200 in 21ms (compile: 1429µs, render: 20ms)
+ GET /api/pharos 404 in 102ms (compile: 58ms, render: 44ms)
+ GET /api/elsa 200 in 28ms (compile: 2ms, render: 26ms)
+ GET /api/elsa 200 in 33ms (compile: 1181µs, render: 32ms)
+ GET /api/eul 404 in 203ms (compile: 150ms, render: 54ms)
+ GET /api/elsa/ujian-mandiri 200 in 71ms (compile: 1905µs, render: 69ms)
+ POST /api/elsa/briefing 200 in 24ms (compile: 2ms, render: 22ms)
+ GET /api/elsa 200 in 22ms (compile: 1285µs, render: 21ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 18ms (compile: 1930µs, render: 16ms)
- GET /api/bluai 404 in 222ms (compile: 199ms, render: 23ms)
- GET /api/elsa 200 in 18ms (compile: 1656µs, render: 16ms)
- POST /api/elsa 200 in 386ms (compile: 1223µs, render: 385ms)
- GET /api/pharos 404 in 28ms (compile: 2ms, render: 26ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 3.3s (compile: 1658µs, render: 3.3s)
+ GET /api/elsa 200 in 103ms (compile: 62ms, render: 42ms)
+ GET /api/eul 404 in 409ms (compile: 356ms, render: 53ms)
+ GET /api/elsa 200 in 31ms (compile: 3ms, render: 29ms)
+ POST /api/elsa/pertumbuhan 200 in 182ms (compile: 4ms, render: 178ms)
+ GET /api/elsa 200 in 76ms (compile: 1837µs, render: 74ms)
+ GET /api/elsa 200 in 43ms (compile: 1225µs, render: 42ms)
