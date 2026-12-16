@@ -6539,3 +6539,83 @@
 {"at":"2026-12-16T14:05:29+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25359 umurDenyut=27dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
 {"at":"2026-12-16T14:10:30+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
 {"at":"2026-12-16T14:10:32+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25364 umurDenyut=30dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:15:33+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:15:35+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25369 umurDenyut=33dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:20:36+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:20:39+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25374 umurDenyut=36dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:25:39+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:25:42+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25379 umurDenyut=39dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:30:42+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu"}
+{"at":"2026-12-16T14:30:45+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=25384 umurDenyut=42dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:35:45+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:35:47+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=25389 umurDenyut=45dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:40:47+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:40:50+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25394 umurDenyut=47dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:45:50+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:45:53+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25399 umurDenyut=50dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:50:53+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:50:56+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25404 umurDenyut=53dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T14:55:56+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T14:55:59+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25409 umurDenyut=56dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:00:59+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:01:02+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25414 umurDenyut=59dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:06:03+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:06:05+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25420 umurDenyut=3dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:11:06+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:11:08+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25425 umurDenyut=6dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:16:09+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:16:11+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25430 umurDenyut=9dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:21:12+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:21:15+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25435 umurDenyut=12dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:26:15+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:26:18+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25440 umurDenyut=15dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:31:18+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:31:21+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25445 umurDenyut=18dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:36:21+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:36:24+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25450 umurDenyut=21dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:41:25+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:41:27+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25455 umurDenyut=25dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:46:28+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:46:31+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25460 umurDenyut=28dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:51:32+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:51:34+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25465 umurDenyut=32dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T15:56:35+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T15:56:38+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25470 umurDenyut=35dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:01:38+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:01:41+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25475 umurDenyut=39dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:06:41+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:06:44+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25480 umurDenyut=41dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:11:44+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu"}
+{"at":"2026-12-16T16:11:47+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=25485 umurDenyut=44dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:16:47+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:16:50+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25490 umurDenyut=47dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:21:50+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:21:53+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25495 umurDenyut=50dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:26:53+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:26:56+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25500 umurDenyut=53dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:31:56+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:31:59+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25505 umurDenyut=56dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:36:59+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:37:02+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25510 umurDenyut=59dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:42:02+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:42:05+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25516 umurDenyut=2dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:47:05+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:47:08+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25521 umurDenyut=5dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:52:08+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T16:52:11+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25526 umurDenyut=8dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T16:57:11+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu"}
+{"at":"2026-12-16T16:57:14+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=25531 umurDenyut=12dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:02:14+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:02:16+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25536 umurDenyut=15dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:07:16+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:07:19+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25541 umurDenyut=17dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:12:20+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:12:22+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25546 umurDenyut=20dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:17:23+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:17:25+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25551 umurDenyut=23dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:22:26+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:22:29+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25556 umurDenyut=26dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:27:29+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:27:32+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25561 umurDenyut=29dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-16T17:32:32+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-16T17:32:35+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=25566 umurDenyut=32dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
