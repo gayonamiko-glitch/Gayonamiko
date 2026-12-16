@@ -1,3 +1,6 @@
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:373:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
   335 |     try {
@@ -18,8 +21,10 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   429 |       const pilihan = arr(c?.choices);
   430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/eul 404 in 25ms (compile: 3ms, render: 22ms)
- GET /api/bluai 404 in 146ms (compile: 115ms, render: 31ms)
+ GET /api/elsa 200 in 18ms (compile: 1819µs, render: 16ms)
+ GET /api/elsa 200 in 23ms (compile: 1993µs, render: 21ms)
+ GET /api/bluai 404 in 84ms (compile: 59ms, render: 25ms)
+ GET /api/bluai 404 in 22ms (compile: 2ms, render: 19ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:428:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
@@ -31,10 +36,5 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   429 |       const pilihan = arr(c?.choices);
   430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/pharos 404 in 24ms (compile: 4ms, render: 20ms)
- GET /api/elsa 200 in 19ms (compile: 1537µs, render: 17ms)
- POST /api/elsa/briefing 200 in 15ms (compile: 2ms, render: 13ms)
- GET /api/elsa 200 in 25ms (compile: 2ms, render: 23ms)
- GET /api/elsa 200 in 71ms (compile: 1380µs, render: 70ms)
- GET /api/elsa 200 in 17ms (compile: 1750µs, render: 16ms)
- GET /api/elsa 200 in 48ms (compile: 9ms, render: 38ms)
+ GET /api/elsa 200 in 21ms (compile: 1601µs, render: 20ms)
+ POST /api/elsa 200 in 448ms (compile: 1356µs, render: 446ms)
