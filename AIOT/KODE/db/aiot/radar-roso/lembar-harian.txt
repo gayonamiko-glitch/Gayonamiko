@@ -1,31 +1,31 @@
-=== RADAR ROSO — 2026-12-16 04:10 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-16 07:06 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.07032     MODE: PENUH
+HARGA KINI      : 0.07023     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : 84  (funding 0.00005% · OI 7d 11.4% · magnet<=6%: 100)
+BBT /0.25       : 84  (funding 0.00005% · OI 7d 11.6% · magnet<=6%: 100)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 0)
 SPW /0.20       : 88  (dompet tahan: 15 = 30.81% supply · untung-jual-tahan 0.00%)
-EXS /0.15       : 25  (kandel absorpsi 14h: 1)
+EXS /0.15       : 0  (kandel absorpsi 14h: 0)
 FRV /0.10       : 17  (katup funding 0.00005% — |anomali|≥0.03% = katup terbuka · taker jual BUTA%)
 SRC /0.05       : 100  (terang+gelap: 6/6 hidup)
-AGENDA          : 49/100
+AGENDA          : 45/100
 
 --- v2 ARAH (hukum 37) ---
-DORONG          : 41  (fuelAhead 21 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 44  (fuelBelow 100 · panenAktif 0 · trappedLong 35 · tekananJual BUTA)
-SKOR            : -3 → ARAH: SEIMBANG (cenderung TURUN tipis -3)
-ZONA SEROK      : dari 0.07032 ke 0.06962  (dasar: CAMPURAN — klaster magnet fuel nyata)
+DORONG          : 36  (fuelAhead 21 · holdWall 100 · absorpsi 0 · bait 17)
+SERET           : 38  (fuelBelow 100 · panenAktif 0 · trappedLong 11 · tekananJual BUTA)
+SKOR            : -2 → ARAH: SEIMBANG (cenderung TURUN tipis -2)
+ZONA SEROK      : dari 0.07023 ke 0.06963  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.10548 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.07032 → 0.07313
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.07032 → 0.06962
+DOMPET TUA      : 0x71db8df0… · lepas 0.10550 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.07023 → 0.07314
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.07023 → 0.06963
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
-FAKE_LONG       : 43/100
+FAKE_LONG       : 42/100
 FASE            : POMPA_BAHAN_BAKAR (TANGGA)
 TANGGA          : pompa [hidup] · puncak [mati] · turunkan [mati] · serok [hidup]
 ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.18519 — sisa 0.0% dengan tekanan jual BUTA%.
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.18519 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.07032 · 24j -5.8% · funding 0.00005% · OI 7d 11.4%
-YANG DICURIGAI  : agenda 49/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
+YANG TERLIHAT   : harga 0.07023 · 24j -1.8% · funding 0.00005% · OI 7d 11.6%
+YANG DICURIGAI  : agenda 45/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
