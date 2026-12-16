@@ -37556,3 +37556,8 @@
 {"at":"2026-12-16T11:00:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-16T11:01:19.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-16T11:02:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T11:03:20.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-16T11:04:21.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T11:05:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T11:06:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-16T11:07:26.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
