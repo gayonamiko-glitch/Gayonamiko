@@ -1,0 +1,91 @@
+{
+ "at": "2026-12-16T07:34:47.609Z",
+ "median": 0.10235,
+ "divergensiPct": 0.21494870542256764,
+ "hidup": 7,
+ "mati": 1,
+ "venues": [
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.10244,
+   "divergensiPct": 0.08793356130923961,
+   "funding": 0.00005,
+   "ms": 122,
+   "catatan": "ticker linear perp + fundingRate venue"
+  },
+  {
+   "venue": "bingx",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.1024,
+   "divergensiPct": 0.048851978505137644,
+   "funding": 0.000327,
+   "ms": 106,
+   "catatan": "mark price perp + funding venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10235,
+   "divergensiPct": 0,
+   "funding": null,
+   "ms": 324,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bitget",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.10235,
+   "divergensiPct": 0,
+   "funding": 0.00005,
+   "ms": 140,
+   "catatan": "ticker perp mix + fundingRate venue"
+  },
+  {
+   "venue": "mexc",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10233,
+   "divergensiPct": -0.01954079140204421,
+   "funding": null,
+   "ms": 113,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.1023,
+   "divergensiPct": -0.04885197850512408,
+   "funding": 0.00005,
+   "ms": 272,
+   "catatan": "mark price perp + funding_rate venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10222,
+   "divergensiPct": -0.12701514411332804,
+   "funding": null,
+   "ms": 137,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bitget",
+   "jenis": "SPOT",
+   "status": "MATI",
+   "harga": null,
+   "divergensiPct": null,
+   "funding": null,
+   "ms": 179,
+   "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
+  }
+ ],
+ "dasar": "BUKTI",
+ "vonis": "7 venue hidup · median $0.10235 · divergensi antar-panggung 0.21% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0327% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+}
