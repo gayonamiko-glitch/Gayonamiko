@@ -2337,3 +2337,18 @@
 {"at":"2026-12-16T23:37:40.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":167,"rss_server_mb":1623}}
 {"at":"2026-12-16T23:39:01.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":121,"rss_server_mb":1798}}
 {"at":"2026-12-16T23:39:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":376,"rss_server_mb":1515}}
+{"at":"2026-12-16T23:40:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":285,"rss_server_mb":1585}}
+{"at":"2026-12-16T23:40:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":146,"rss_server_mb":1492}}
+{"at":"2026-12-16T23:40:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":305,"rss_server_mb":1520}}
+{"at":"2026-12-16T23:41:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":364,"rss_server_mb":1564}}
+{"at":"2026-12-16T23:41:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":269,"rss_server_mb":1600}}
+{"at":"2026-12-16T23:41:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":291,"rss_server_mb":1612}}
+{"at":"2026-12-16T23:42:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":320,"rss_server_mb":1564}}
+{"at":"2026-12-16T23:42:38.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":249,"rss_server_mb":1582}}
+{"at":"2026-12-16T23:42:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":217,"rss_server_mb":1566}}
+{"at":"2026-12-16T23:43:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":291,"rss_server_mb":1511}}
+{"at":"2026-12-16T23:43:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":268,"rss_server_mb":1580}}
+{"at":"2026-12-16T23:44:08.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-16T23:44:08.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-16T23:44:34.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-16T23:44:53.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
