@@ -1,40 +1,40 @@
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 17ms (compile: 1719µs, render: 15ms)
- GET /api/elsa 200 in 25ms (compile: 1655µs, render: 23ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/elsa/ujian-mandiri 200 in 8.0s (compile: 1263µs, render: 8.0s)
+ GET /api/elsa 200 in 3.5s (compile: 1941µs, render: 3.5s)
+ GET /api/elsa 200 in 3.2s (compile: 1201µs, render: 3.2s)
+ GET /api/elsa 200 in 3.2s (compile: 1401µs, render: 3.2s)
+ GET /api/elsa 200 in 3.0s (compile: 1235µs, render: 3.0s)
+ GET /api/elsa 200 in 2.7s (compile: 1322µs, render: 2.7s)
+ GET /api/elsa 200 in 1049ms (compile: 1891µs, render: 1048ms)
+ GET /api/elsa 200 in 17ms (compile: 1534µs, render: 15ms)
+ GET /api/elsa 200 in 36ms (compile: 13ms, render: 23ms)
+ GET /api/eul 404 in 29ms (compile: 4ms, render: 25ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/ujian-mandiri 200 in 35ms (compile: 2ms, render: 32ms)
- POST /api/elsa/pertumbuhan 200 in 105ms (compile: 1671µs, render: 103ms)
- GET /api/elsa 200 in 28ms (compile: 1556µs, render: 27ms)
- GET /api/elsa 200 in 16ms (compile: 1570µs, render: 14ms)
- GET /api/elsa 200 in 15ms (compile: 1358µs, render: 14ms)
- GET /api/elsa 200 in 16ms (compile: 1542µs, render: 14ms)
- GET /api/eul 404 in 24ms (compile: 2ms, render: 22ms)
- GET /api/elsa 200 in 17ms (compile: 1671µs, render: 16ms)
- POST /api/elsa 200 in 368ms (compile: 1083µs, render: 366ms)
- GET /api/elsa 200 in 3.9s (compile: 1782µs, render: 3.9s)
- GET /api/elsa 200 in 3.4s (compile: 1407µs, render: 3.4s)
- GET /api/elsa 200 in 1462ms (compile: 1707µs, render: 1460ms)
- GET /api/elsa/ujian-mandiri 200 in 40ms (compile: 3ms, render: 37ms)
- POST /api/elsa/pertumbuhan 200 in 104ms (compile: 3ms, render: 101ms)
- GET /api/elsa 200 in 18ms (compile: 1764µs, render: 16ms)
- GET /api/elsa 200 in 17ms (compile: 1552µs, render: 16ms)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
