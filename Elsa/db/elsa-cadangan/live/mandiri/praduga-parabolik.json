@@ -1,14 +1,14 @@
 {
- "at": "2026-12-16T17:58:21Z",
+ "at": "2026-12-16T18:01:25Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 61.7,
+ "masihNaikSkor": 55.3,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10284,
+ "harga": 0.10337,
  "puncak24j": 0.10675,
- "umurPuncakMenit": 1251.9,
- "drawdownPct": 3.66,
+ "umurPuncakMenit": 1254.9,
+ "drawdownPct": 3.17,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.79%, 9/15 menit positif",
-  "puncak 24j 1252 mnt lalu, harga 3.7% di bawahnya",
-  "tarik-balik 3.7% dari puncak",
-  "imbang beli -25%",
-  "perubahan 24j +0.53%",
+  "momen5m +0.23%, 9/15 menit positif",
+  "puncak 24j 1255 mnt lalu, harga 3.2% di bawahnya",
+  "tarik-balik 3.2% dari puncak",
+  "imbang beli -30%",
+  "perubahan 24j +1.42%",
   "funding 0.005% — dingin",
   "ritme menit naik 9/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-16T17:58:21Z",
+  "at": "2026-12-16T18:01:25Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-16T16:57:30Z",
+  "prediksiAt": "2026-12-16T17:00:35Z",
   "prediksi": "LEMAH",
-  "harga0": 0.10047,
-  "harga60m": 0.10284,
-  "chgPct": 2.36,
+  "harga0": 0.10127,
+  "harga60m": 0.10337,
+  "chgPct": 2.07,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-16T17:58:21Z",
+  "at": "2026-12-16T18:01:25Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.53M ELSA · LANGKAH 2027-01-20 dalam 34 hari: 25.46M/bulan · vs CoinGecko +1.58% / Dropstab +21.86%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311526698,
+  "modelBeredar": 311527969,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.58,
    "vsDropstabPct": 21.86,
