@@ -1,40 +1,40 @@
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
- GET /api/elsa 200 in 50ms (compile: 1851µs, render: 48ms)
- GET /api/elsa/ujian-mandiri 200 in 5.9s (compile: 1747µs, render: 5.9s)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
- GET /api/frax 404 in 26ms (compile: 3ms, render: 23ms)
- GET /api/elsa 200 in 22ms (compile: 1670µs, render: 21ms)
- GET /api/pharos 404 in 33ms (compile: 5ms, render: 28ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 18ms (compile: 1694µs, render: 16ms)
+ GET /api/elsa 200 in 21ms (compile: 1907µs, render: 20ms)
+ GET /api/elsa 200 in 19ms (compile: 3ms, render: 16ms)
+ POST /api/elsa 200 in 363ms (compile: 19ms, render: 344ms)
+ GET /api/elsa 200 in 1172ms (compile: 1635µs, render: 1170ms)
+ GET /api/elsa 200 in 3.8s (compile: 2ms, render: 3.8s)
+ GET /api/elsa 200 in 2.6s (compile: 2ms, render: 2.6s)
+ GET /api/eul 404 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/frax 404 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/btr 404 in 36ms (compile: 3ms, render: 34ms)
+ GET /api/elsa 200 in 25ms (compile: 1414µs, render: 24ms)
+ GET /api/eul 404 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 20ms (compile: 1623µs, render: 18ms)
+ GET /api/elsa 200 in 25ms (compile: 1997µs, render: 23ms)
+ GET /api/elsa 200 in 55ms (compile: 2ms, render: 53ms)
+ GET /api/elsa 200 in 45ms (compile: 2ms, render: 43ms)
+ GET /api/elsa 200 in 55ms (compile: 3ms, render: 52ms)
+ GET /api/elsa 200 in 30ms (compile: 1620µs, render: 29ms)
+ GET /api/elsa 200 in 51ms (compile: 2ms, render: 49ms)
+ GET /api/frax 404 in 29ms (compile: 3ms, render: 26ms)
+ GET /api/elsa 200 in 48ms (compile: 5ms, render: 43ms)
+ GET /api/elsa/ujian-mandiri 200 in 199ms (compile: 14ms, render: 186ms)
+ GET /api/elsa 200 in 83ms (compile: 5ms, render: 77ms)
+ POST /api/elsa/briefing 200 in 42ms (compile: 19ms, render: 23ms)
+ GET /api/elsa/ujian-mandiri 200 in 95ms (compile: 1762µs, render: 93ms)
+ GET /api/elsa 200 in 28ms (compile: 1649µs, render: 26ms)
+ POST /api/elsa 200 in 755ms (compile: 2ms, render: 753ms)
+ GET /api/btr 404 in 443ms (compile: 410ms, render: 32ms)
+ GET /api/eul 404 in 181ms (compile: 146ms, render: 35ms)
+ GET /api/elsa 200 in 2.2s (compile: 4ms, render: 2.2s)
+ GET /api/elsa 200 in 1901ms (compile: 4ms, render: 1897ms)
+ GET /api/elsa 200 in 1893ms (compile: 3ms, render: 1890ms)
+ GET /api/elsa 200 in 100ms (compile: 20ms, render: 80ms)
+ GET /api/elsa/bissbol 200 in 96ms (compile: 65ms, render: 31ms)
+ GET /api/elsa/bissbol 200 in 106ms (compile: 98ms, render: 9ms)
+ GET /api/elsa/radar-roso 200 in 15ms (compile: 5ms, render: 10ms)
+ GET /api/elsa/radar-roso 200 in 9ms (compile: 1935µs, render: 7ms)
