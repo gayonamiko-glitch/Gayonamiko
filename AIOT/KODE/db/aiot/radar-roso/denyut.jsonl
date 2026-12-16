@@ -669,3 +669,11 @@
 {"at":"2026-12-16T11:46:42.512Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386221.341 mp=0.06806 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=32% bbm=32% (A14/B1)"}
 {"at":"2026-12-16T11:51:12.220Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.073505 (fuel $638) magnetB=$0.066018 (fuel $2308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
 {"at":"2026-12-16T11:51:43.037Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385485.034 mp=0.06803 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=31% bbm=31% (A14/B1)"}
+{"at":"2026-12-16T11:56:12.282Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.073472 (fuel $638) magnetB=$0.066669 (fuel $2308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-16T11:56:43.562Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385212.2244 mp=0.06821 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=30% bbm=31% (A2/B13)"}
+{"at":"2026-12-16T12:01:12.385Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.073667 (fuel $638) magnetB=$0.066164 (fuel $2308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-16T12:01:44.078Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=384876.2056 mp=0.06861 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=30% bbm=31% (A2/B13)"}
+{"at":"2026-12-16T12:06:12.494Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.073413 (fuel $638) magnetB=$0.066552 (fuel $2308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-16T12:06:44.828Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386912.3216 mp=0.06845 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=31% bbm=34% (A2/B13)"}
+{"at":"2026-12-16T12:11:12.599Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.073242 (fuel $638) magnetB=$0.066396 (fuel $2308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
+{"at":"2026-12-16T12:11:45.350Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=387589.8442 mp=0.06865 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=31% bbm=34% (A2/B13)"}
