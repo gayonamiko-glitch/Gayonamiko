@@ -1985,3 +1985,4 @@
 {"at":"2026-12-17T08:43:28.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
 {"at":"2026-12-17T08:43:28.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-17T08:43:54.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-17T08:44:02.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}

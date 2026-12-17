@@ -151,7 +151,7 @@ if pgrep -f 'node .*scripts/parabolik-penambang\.mjs' >/dev/null 2>&1; then
   log "PARABOLIK-SKIP" "penambang parabolik sudah hidup — tidak digandakan"
 else
   (setsid nohup node "$ROOT/scripts/parabolik-penambang.mjs" >> "$ROOT/db/elsa/mandiri/parabolik-penambang.log" 2>&1 &)
-  log "PARABOLIK-DINYALAKAN" "penambang parabolik bangkit — live push praduga+lmcf+jalur tiap 120 dtk, anti cold start, detektor otak-beku (parabolik-penambang-v1)"
+  log "PARABOLIK-DINYALAKAN" "penambang parabolik bangkit — live push praduga+lmcf+jalur+gravitas+wallstreet+tokenomik tiap 120 dtk, anti cold start, detektor otak-beku (parabolik-penambang-v3)"
 fi
 
 # ---------- 7c. rantai-penambang: on-chain ASLI via RPC publik (perintah pemilik 2026-12-15) ----------
