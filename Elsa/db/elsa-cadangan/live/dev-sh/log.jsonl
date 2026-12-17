@@ -79188,3 +79188,10 @@
 {"at":"2026-12-17T17:22:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":312,"mode":"dev.sh"}}
 {"at":"2026-12-17T17:22:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":327,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-17T17:22:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":339,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T17:23:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":364,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T17:23:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":394,"mode":"dev.sh"}}
+{"at":"2026-12-17T17:23:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":407,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T17:23:53.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 98ms (compile: 1763µs, render: 96ms)  GET /api/elsa 200 in 44ms (compile: 1539µs, render: 42ms)  GET /api/btr 404 in 31ms (compile: 3ms, render: 27ms)  GET /api/elsa 200 in 145ms (compile: 8ms, render: 138ms)  GET /api/elsa 200 in 59ms ","restart_ke":2}}
+{"at":"2026-12-17T17:23:54.000Z","peristiwa":"MULAI","detail":{"pid":27732,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-17T17:24:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T17:24:27.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/radar-roso 200 in 1311ms (compile: 224ms, render: 1088ms)  GET /api/elsa 200 in 6.1s (compile: 1799ms, render: 4.3s)  GET /api/elsa 200 in 4.2s (compile: 100ms, render: 4.1s)  GET /api/elsa/wallstreet 200 in 6.8s (compile: 1137ms, render: 5.6s) "}}
