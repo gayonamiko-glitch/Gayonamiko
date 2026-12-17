@@ -1,6 +1,6 @@
 // ============================================================
-// MICAPROFITA-ELSA · API MOSSAD (mossad-v3) — PENGENDALI PASAR
-// GET /api/elsa/mossad → VONIS DUA ARAH + goyangan + musuh + budak.
+// MICAPROFITA-ELSA · API MOSSAD (mossad-v4) — AGENT-SEJAJAR PENGENDALI PASAR
+// GET /api/elsa/mossad → VONIS DUA ARAH + OPRES + lintas venue + dompet on-chain + Teri + musuh + budak + mata intelijen.
 // v3 (doktrin pemilik): "kalau kita hold, wait, tunggu, atau beku justru
 // kita bukan pengendali pasar — hanya ada DUA arah: buy dan sell."
 // Tiap laporan WAJIB berakhir arah NAIK=BELI / TURUN=JUAL (tak pernah

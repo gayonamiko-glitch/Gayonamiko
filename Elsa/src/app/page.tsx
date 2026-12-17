@@ -12136,6 +12136,12 @@ type MossadDataUI = {
     aksiTibaTiba: { ambangTeks: string; gelem: MossadGelemUI[]; teks: string };
   };
   budak?: { daftar: { label: string; sisi: string; venue: string; usd: number; n: number; arah: string; teks: string }[]; totalUsd: number; teks: string };
+  // --- v4: infrastruktur agent-sejajar ---
+  lintasVenue?: { at: string | null; nVenue: number; daftar: { nama: string; jenis: string; pasangan: string; hargaUsd: number; simpanganPct: number; volUsd: number }[]; palingAtas: string | null; palingAtasPct: number | null; palingBawah: string | null; palingBawahPct: number | null; spreadMaksPct: number | null; rataSimpanganPct: number | null; krwPremiumPct: number | null; dislokasiDexPct: number | null; sisi: 'NAIK' | 'TURUN' | null; sisiNilai: number; sisiTeks: string; formula: string };
+  dompetBudak?: { at: string | null; nDompet: number; nBaris: number; daftar: { alamat: string; pendek: string; holding: number; delta: number; tindakan: string; teks: string }[]; netDelta: number; nilai: number; sisi: string | null; sisiTeks: string; teks: string; formula: string };
+  teri?: { panik: number; label: string; lsr: number | null; lsrTeks: string; krwPremiumPct: number | null; krwTeks: string; nKecil: number; nBesar: number; rasioKecil: number; sisi: string | null; sisiNilai: number; sisiTeks: string; teks: string; formula: string };
+  mata?: { nama: string; umurMenit: number | null; status: string; teks: string }[];
+  opres?: { nBuku: number; nDinilai: number; nTembus: number; nTikung: number; nSungkem: number; akurasi: number | null; streak: number; teks: string; formula: string; daftar: { id: string; dibuka: string; arah: string; hargaMasuk: number; sasaran: number | null; jarakPct: number | null; keyakinan: number; ttlMenit: number; sasaranTeks: string; ditutup: string | null; hasil: string | null; hargaTutup: number | null; catatan: string | null }[] };
   vonis: { kalimat: string; arketipe: string; arketipeTeks: string; keyakinan: number; dasar: string[] };
   perintah: { kode: string; teks: string; berlakuMenit: number; cabutBila: string; sasaran: string[]; antrean: { kode: string; teks: string }[]; jmlSenjata: number };
   senyapan: { umurRadarMenit: number | null; umurDalangMenit: number | null; nSenjata: number; nTerbakar: number; daftar: MossadSenjataUI[]; sumber: string };
@@ -12196,9 +12202,9 @@ function TabMossad() {
     <div className="space-y-4">
       {/* ====== KEPALA ====== */}
       <Kartu className="border-cyan-400/40 bg-gradient-to-r from-cyan-500/[0.07] to-transparent">
-        <JudulKecil warna="text-cyan-300">MOSSAD v3 PENGENDALI — vonis DUA ARAH tiap laporan · peta goyangan · registri mossad lain · whale=budak</JudulKecil>
+        <JudulKecil warna="text-cyan-300">MOSSAD v4 AGENT-SEJAJAR — vonis DUA ARAH · OPRES pembukuan · lintas venue · dompet on-chain · Teri & whale=budak · mata intelijen</JudulKecil>
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
-          vonis pemilik: &ldquo;kalau kita malah hold, wait, tunggu, atau beku justru kita bukan pengendali pasar! Pengendali yang tahu arah punya jawaban jelas — hanya ada DUA arah: buy dan sell… di pasar ini ada mosad lainnya bahkan lebih tinggi… kita tahu pasar akan digoyang kemana diapakan… whale whale semuanya budak kita.&rdquo; MOSSAD v3 menjawab: <span className="text-cyan-300">tiap laporan berakhir arah BELI atau JUAL (tak pernah netral), mengumumkan titik balik SEBELUM terjadi, membaca tier mossad lain dari aksi tiba-tiba, dan membaca whale layaknya budak — kita yang pegang pasar, bukan mereka.</span>
+          vonis pemilik: &ldquo;kalau kita malah hold, wait, tunggu, atau beku justru kita bukan pengendali pasar! Pengendali yang tahu arah punya jawaban jelas — hanya ada DUA arah: buy dan sell… di pasar ini ada mosad lainnya bahkan lebih tinggi… kita tahu pasar akan digoyang kemana diapakan… whale whale semuanya budak kita.&rdquo; Pertanyaan pemilik v4: &ldquo;perlu ditingkatkan infrastructure apalagi?&rdquo; MOSSAD v4 menjawab dengan 5 MATA BARU: <span className="text-cyan-300">OPRES — tiap vonis dibukukan & diadili (akurasi pengendali nyata) · MATA LINTAS VENUE — 26 venue CEX+DEX dibaca, aksi tiba-tiba mulai di venue yang leader · DOMPET BUDAK ON-CHAIN — delta holding whale di rantai per jam · TERI=BUDAK — panik kerumunan jadi munisi arah · MATA INTELIJEN — umur tiap sensor mengikat keyakinan; rabun diakui, tak sok yakin.</span>
         </p>
         {umurDtk != null && (
           <span className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${umurDtk <= 120 ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300' : umurDtk <= 300 ? 'border-amber-400/50 bg-amber-500/10 text-amber-300' : 'border-rose-500/60 bg-rose-500/10 text-rose-300'}`}>
@@ -12225,6 +12231,42 @@ function TabMossad() {
             ))}
           </ul>
           <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">{d.pengendali.formula}</p>
+        </Kartu>
+      )}
+
+      {/* ====== K6 — OPRES: PEMBUKUAN OPERASI (vonis diadili, akurasi nyata) ====== */}
+      {d.opres && (
+        <Kartu className={d.opres.akurasi != null && d.opres.akurasi >= 50 ? 'border-emerald-400/50 bg-emerald-500/[0.05]' : d.opres.akurasi != null && d.opres.akurasi < 35 ? 'border-rose-500/50 bg-rose-500/[0.05]' : ''}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-cyan-300">OPRES — OPERASI &amp; PEMBUKUAN VONIS: pengendali yang tak diadili bukan pengendali</JudulKecil>
+            <div className="flex items-center gap-2">
+              {d.opres.akurasi != null ? <Badge tone={d.opres.akurasi >= 50 ? 'hijau' : d.opres.akurasi >= 35 ? 'amber' : 'merah'}>akurasi {d.opres.akurasi}%</Badge> : <Badge tone="netral">pembukuan baru dibuka</Badge>}
+              {d.opres.streak >= 2 && <Badge tone="hijau">streak {d.opres.streak}</Badge>}
+              <Badge tone="netral">{d.opres.nBuku} op</Badge>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[12px] leading-snug text-neutral-200">{d.opres.teks}</p>
+          {d.opres.daftar.length > 0 && (
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full text-[11px]">
+                <thead className="bg-cyan-500/10 text-cyan-200"><tr><th className="px-2 py-1 text-left">op id</th><th className="text-left">dibuka</th><th className="text-left">vonis</th><th className="text-left">masuk</th><th className="text-left">sasaran</th><th className="text-left">hasil</th><th className="text-left">catatan wasit</th></tr></thead>
+                <tbody>
+                  {d.opres.daftar.map((o) => (
+                    <tr key={o.id} className="border-t border-white/5">
+                      <td className="px-2 py-1 font-mono text-neutral-300">{o.id}</td>
+                      <td className="whitespace-nowrap text-neutral-400">{new Date(o.dibuka).toLocaleTimeString('id-ID', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit' })}</td>
+                      <td className={o.arah === 'NAIK' ? 'font-bold text-emerald-300' : 'font-bold text-rose-300'}>{o.arah === 'NAIK' ? 'BELI' : 'JUAL'} {Math.round(o.keyakinan)}%</td>
+                      <td className="font-mono">{o.hargaMasuk.toFixed(5)}</td>
+                      <td className="font-mono text-neutral-400">{o.sasaran != null ? `${o.sasaran.toFixed(5)} (${o.jarakPct != null ? (o.jarakPct >= 0 ? '+' : '') + o.jarakPct.toFixed(2) + '%' : '—'})` : '—'}</td>
+                      <td>{o.hasil == null ? <Badge tone="amber">TERBANG</Badge> : o.hasil === 'TEMBUS' ? <Badge tone="hijau">TEMBUS</Badge> : o.hasil === 'TIKUNG' ? <Badge tone="merah">TIKUNG</Badge> : <Badge tone="netral">SUNGKEM</Badge>}</td>
+                      <td className="text-[10px] leading-snug text-neutral-500">{o.catatan ?? `TTL ${o.ttlMenit} mnt — menunggu pengadilan harga`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">{d.opres.formula}</p>
         </Kartu>
       )}
 
@@ -12365,6 +12407,92 @@ function TabMossad() {
         </Kartu>
       )}
 
+      {/* ====== v4 — K7 MATA LINTAS VENUE (aksi tiba-tiba mulai di venue leader) ====== */}
+      {d.lintasVenue && (
+        <Kartu>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-cyan-300">MATA LINTAS VENUE — 26 venue CEX+DEX dibaca serentak; aksi tiba-tiba MULAI di venue yang leader</JudulKecil>
+            <div className="flex items-center gap-2">
+              {d.lintasVenue.sisi && <Badge tone={d.lintasVenue.sisi === 'NAIK' ? 'hijau' : 'merah'}>sisi venue: {d.lintasVenue.sisi}</Badge>}
+              <Badge tone="netral">{d.lintasVenue.nVenue} venue</Badge>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[12px] leading-snug text-neutral-200">{d.lintasVenue.sisiTeks}</p>
+          <div className="mt-2 grid gap-2 text-[11.5px] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">venue paling ATAS (arus beli menumpuk)</div><b className="text-emerald-300">{d.lintasVenue.palingAtas ?? '—'}{d.lintasVenue.palingAtasPct != null ? ` +${d.lintasVenue.palingAtasPct.toFixed(2)}%` : ''}</b></div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">venue paling BAWAH (tekanan jual)</div><b className="text-rose-300">{d.lintasVenue.palingBawah ?? '—'}{d.lintasVenue.palingBawahPct != null ? ` ${d.lintasVenue.palingBawahPct.toFixed(2)}%` : ''}</b></div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">premium Upbit KRW (Teri Korea)</div><b className={d.lintasVenue.krwPremiumPct != null && d.lintasVenue.krwPremiumPct >= 0.5 ? 'text-emerald-300' : d.lintasVenue.krwPremiumPct != null && d.lintasVenue.krwPremiumPct <= -0.5 ? 'text-rose-300' : 'text-neutral-200'}>{d.lintasVenue.krwPremiumPct != null ? `${d.lintasVenue.krwPremiumPct >= 0 ? '+' : ''}${d.lintasVenue.krwPremiumPct.toFixed(2)}%` : '—'}</b></div>
+            <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">dislokasi DEX vs CEX (arus rantai)</div><b className={d.lintasVenue.dislokasiDexPct != null && Math.abs(d.lintasVenue.dislokasiDexPct) >= 0.15 ? 'text-amber-300' : 'text-neutral-200'}>{d.lintasVenue.dislokasiDexPct != null ? `${d.lintasVenue.dislokasiDexPct >= 0 ? '+' : ''}${d.lintasVenue.dislokasiDexPct.toFixed(3)}%` : '—'}</b></div>
+          </div>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-[11px]">
+              <thead className="bg-cyan-500/10 text-cyan-200"><tr><th className="px-2 py-1 text-left">venue</th><th className="text-left">jenis</th><th className="text-left">pasangan</th><th className="text-left">harga USD</th><th className="text-left">simpangan vs Bybit</th><th className="text-left">vol 24j</th></tr></thead>
+              <tbody>
+                {d.lintasVenue.daftar.map((v) => (
+                  <tr key={v.nama} className="border-t border-white/5">
+                    <td className="px-2 py-1 font-bold text-neutral-100">{v.nama}</td>
+                    <td><Badge tone={v.jenis === 'DEX' ? 'amber' : 'netral'}>{v.jenis}</Badge></td>
+                    <td className="font-mono text-[10px] text-neutral-400">{v.pasangan}</td>
+                    <td className="font-mono">{v.hargaUsd.toFixed(5)}</td>
+                    <td className={v.simpanganPct >= 0.08 ? 'font-bold text-emerald-300' : v.simpanganPct <= -0.08 ? 'font-bold text-rose-300' : 'text-neutral-400'}>{v.simpanganPct >= 0 ? '+' : ''}{v.simpanganPct.toFixed(2)}%</td>
+                    <td className="font-mono text-neutral-400">${Math.round(v.volUsd).toLocaleString('id-ID')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">{d.lintasVenue.formula}</p>
+        </Kartu>
+      )}
+
+      {/* ====== v4 — K8 LEDGER DOMPET BUDAK ON-CHAIN ====== */}
+      {d.dompetBudak && (
+        <Kartu className={d.dompetBudak.sisi ? (d.dompetBudak.sisi === 'NAIK' ? 'border-emerald-400/40' : 'border-rose-400/40') : ''}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-cyan-300">LEDGER DOMPET BUDAK ON-CHAIN — whale di rantai juga diintai per jam (gravitas)</JudulKecil>
+            <div className="flex items-center gap-2">
+              {d.dompetBudak.sisi && <Badge tone={d.dompetBudak.sisi === 'NAIK' ? 'hijau' : 'merah'}>net {d.dompetBudak.sisi === 'NAIK' ? 'MENIMBUN' : 'MELEPAS'}</Badge>}
+              <Badge tone="netral">{d.dompetBudak.nDompet} dompet · {d.dompetBudak.nBaris} snapshot</Badge>
+            </div>
+          </div>
+          <p className="mt-1.5 text-[12px] leading-snug text-neutral-200">{d.dompetBudak.teks}</p>
+          <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+            {d.dompetBudak.daftar.map((b) => (
+              <div key={b.alamat} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="font-mono text-[10.5px] text-neutral-300">{b.pendek}</span>
+                  <span className="flex items-center gap-1.5">
+                    <span className={`font-mono text-[10.5px] ${b.tindakan === 'MENIMBUN' ? 'text-emerald-300' : b.tindakan === 'MELEPAS' ? 'text-rose-300' : 'text-neutral-400'}`}>{b.delta >= 0 ? '+' : ''}{b.delta.toLocaleString('id-ID', { maximumFractionDigits: 0 })} ELSA</span>
+                    <Badge tone={b.tindakan === 'MENIMBUN' ? 'hijau' : b.tindakan === 'MELEPAS' ? 'merah' : 'netral'}>{b.tindakan}</Badge>
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{b.teks}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">{d.dompetBudak.formula}</p>
+        </Kartu>
+      )}
+
+      {/* ====== v4 — K9 TERI=BUDAK (kerumunan = munisi arah) ====== */}
+      {d.teri && (
+        <Kartu className={d.teri.panik >= 66 ? 'border-rose-500/50 bg-rose-500/[0.06]' : d.teri.panik >= 33 ? 'border-amber-400/40' : ''}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-cyan-300">TERI = BUDAK — &ldquo;Teri dan whale semuanya budak kita&rdquo;: panik kerumunan = munisi arah</JudulKecil>
+            <div className="flex items-center gap-2">
+              <Badge tone={d.teri.panik >= 66 ? 'merah' : d.teri.panik >= 33 ? 'amber' : 'hijau'}>{d.teri.label} · panik {d.teri.panik}/100</Badge>
+              {d.teri.sisi && <Badge tone={d.teri.sisi === 'NAIK' ? 'hijau' : 'merah'}>munisi: {d.teri.sisi}</Badge>}
+            </div>
+          </div>
+          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/40">
+            <div className={`h-full ${d.teri.panik >= 66 ? 'bg-rose-500' : d.teri.panik >= 33 ? 'bg-amber-400' : 'bg-emerald-400'}`} style={{ width: `${Math.min(100, d.teri.panik)}%` }} />
+          </div>
+          <p className="mt-2 text-[12px] leading-snug text-neutral-200">{d.teri.teks}</p>
+          <p className="mt-1 text-[11px] text-neutral-300"><b className="text-amber-300">bacaan pengendali:</b> {d.teri.sisiTeks}</p>
+          <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">{d.teri.formula}</p>
+        </Kartu>
+      )}
+
       {/* ====== S2 — PETA MEDAN (di mana musuh bekerja) ====== */}
       <Kartu>
         <JudulKecil warna="text-cyan-300">PETA MEDAN — pintu yang dijaga &amp; zona yang disiagakan</JudulKecil>
@@ -12405,6 +12533,28 @@ function TabMossad() {
         </div>
         <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">sumber: {d.senyapan.sumber} — status SENJATA/DINGIN/TERBAKAR lahir dari organ sendiri; MOSSAD hanya membaca, tidak mengarang.</p>
       </Kartu>
+
+      {/* ====== v4 — K10 MATA INTELIJEN (kesehatan organ sensor) ====== */}
+      {d.mata && (
+        <Kartu>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <JudulKecil warna="text-cyan-300">MATA INTELIJEN — umur tiap organ sensor; jumlah mata terbuka mengikat keyakinan (rabun diakui jujur)</JudulKecil>
+            <Badge tone={d.mata.filter((m) => m.status === 'TERBUKA').length >= 5 ? 'hijau' : 'amber'}>{d.mata.filter((m) => m.status === 'TERBUKA').length}/{d.mata.length} TERBUKA</Badge>
+          </div>
+          <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+            {d.mata.map((m) => (
+              <div key={m.nama} className="rounded-lg border border-white/10 bg-black/30 p-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                  <span className="text-[11.5px] font-bold text-neutral-100">{m.nama}</span>
+                  <Badge tone={m.status === 'TERBUKA' ? 'hijau' : m.status === 'KABUT' ? 'amber' : 'merah'}>{m.status}{m.umurMenit != null ? ` · ${m.umurMenit} mnt` : ''}</Badge>
+                </div>
+                <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{m.teks}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">TERBUKA ≤ 15 mnt · KABUT ≤ 60 mnt · TERTUTUP &gt; 60 mnt — mata terbuka ≥5 → keyakinan bebas ≤90; 4 → ≤75; ≤3 → ≤60</p>
+        </Kartu>
+      )}
 
       {/* ====== M5 — TINGKAT ANCAMAN ====== */}
       <Kartu className={d.ancaman.skor >= 50 ? 'border-rose-500/40 bg-rose-500/[0.05]' : ''}>

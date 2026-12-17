@@ -53,6 +53,29 @@
 //        penawarnya selalu AKSI BERARAH, bukan pembekuan (beku = budak).
 //   K5 — LEDGER WHALE=BUDAK: tangan besar dibaca layaknya budak yang tak
 //        tahu dirinya diintai — setiap cetakan mereka jadi mata arah.
+// ---- v4 (2026-12-17, INFRASTRUKTUR AGENT-SEJAJAR — pertanyaan pemilik:
+//      "mossad ini perlu ditingkatkan infrastructure apalagi? tab
+//      lainnya gmn? semuanya harus sebanding sejajar dengan favorit") —
+//      audit jujur atas v3: vonis kuat TAPI masih 4 kebutaan; v4 menambal
+//      semua dengan MATA BARU, semuanya membaca file organ nyata (nol
+//      angka karangan):
+//   K6 — OPRES (OPERASI & PEMBUKUAN VONIS): tiap vonis pengendali dibuka
+//        sbg OPERASI ber-id (opres.jsonl append-only); diadili otomatis:
+//        sasaran disentuh = TEMBUS · gerbang lawan dijebol = TIKUNG · TTL
+//        habis = SUNGKEM. Akurasi pengendali = pembukuan nyata —
+//        pengendali yang tak diadili bukan pengendali.
+//   K7 — MATA LINTAS VENUE: exchange-live.json (26 venue CEX+DEX;
+//        Upbit KRW dikonversi pakai rate db) → simpangan tiap venue vs
+//        Bybit, siapa paling atas/bawah, dislokasi DEX vs CEX, premium
+//        KRW — aksi tiba-tiba MULAI di venue yang leader.
+//   K8 — LEDGER DOMPET BUDAK ON-CHAIN: gravitas/dompet-jejak.jsonl →
+//        delta holding per alamat (MENIMBUN/MELEPAS/DIAM) — whale di
+//        rantai juga budak; jejaknya masuk skor dua arah.
+//   K9 — TERI=BUDAK: meter kerumunan (LSR pancing + premium KRW + rasio
+//        cetakan kecil vs besar) — Teri yang panik adalah munisi arah.
+//   K10 — MATA INTELIJEN: tiap organ sensor diintai umurnya
+//        (TERBUKA/KABUT/TERTUTUP); jumlah mata terbuka MEMBATASI
+//        keyakinan — rabun diakui jujur, tidak sok yakin.
 // DISIPLIN HUKUM:
 //  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
 //  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti
@@ -74,7 +97,13 @@ const F_DINDING = `${ROOT}/db/elsa/paus/dinding-senyap.json`;
 const F_LEMPARAN = `${ROOT}/db/elsa/bissbol/lemparan.json`;
 const F_RADAR = `${ROOT}/db/elsa/radar-roso/kesan-terakhir.json`;
 const F_DALANG = `${ROOT}/db/elsa/radar-roso/dalang.json`;
+// ---- v4: file mata baru (semuanya organ nyata, nol karangan) ----
+const F_OPRES = `${DIR}/opres.jsonl`;
+const F_EXCHANGE_LIVE = `${ROOT}/db/elsa/aspek-pasar/exchange-live.json`;
+const F_DOMPET_JEJAK = `${ROOT}/db/elsa/gravitas/dompet-jejak.jsonl`;
+const F_KRW = `${ROOT}/db/elsa_krw_rate.json`;
 const MAKS_KASUS = 1000;
+const MAKS_OP = 300;
 
 // ---- bobot formula M5 (TERLIHAT, tidak pernah berubah diam-diam) ----
 const BOBOT = { penyerapan: 0.3, pengekangan: 0.25, cetakanBesar: 0.25, giringan: 0.2 } as const;
@@ -114,7 +143,7 @@ export type MossadGelem = {
 
 export type MossadData = {
   at: string;
-  agent: 'MOSSAD-v3';
+  agent: 'MOSSAD-v4';
   hargaKini: number | null;
   ancaman: {
     skor: number;
@@ -209,6 +238,66 @@ export type MossadData = {
     aksiTibaTiba: { ambangTeks: string; gelem: MossadGelem[]; teks: string };
   };
   budak: { daftar: { label: string; sisi: string; venue: string; usd: number; n: number; arah: string; teks: string }[]; totalUsd: number; teks: string };
+  // --- v4: infrastruktur agent-sejajar ---
+  lintasVenue: MossadLintasVenue;
+  dompetBudak: MossadDompetBudak;
+  teri: MossadTeri;
+  mata: MossadMata[];
+  opres: MossadOpres;
+};
+
+// ============ v4 TIPE ============
+export type MossadVenue = {
+  nama: string; jenis: string; pasangan: string;
+  hargaUsd: number; simpanganPct: number; volUsd: number;
+};
+
+export type MossadLintasVenue = {
+  at: string | null; nVenue: number;
+  daftar: MossadVenue[];
+  palingAtas: string | null; palingAtasPct: number | null;
+  palingBawah: string | null; palingBawahPct: number | null;
+  spreadMaksPct: number | null;
+  rataSimpanganPct: number | null;
+  krwPremiumPct: number | null;
+  dislokasiDexPct: number | null;
+  sisi: 'NAIK' | 'TURUN' | null;
+  sisiNilai: number;
+  sisiTeks: string;
+  formula: string;
+};
+
+export type MossadDompetBudak = {
+  at: string | null; nDompet: number; nBaris: number;
+  daftar: { alamat: string; pendek: string; holding: number; delta: number; tindakan: 'MENIMBUN' | 'MELEPAS' | 'DIAM'; teks: string }[];
+  netDelta: number; nilai: number; sisi: 'NAIK' | 'TURUN' | null; sisiTeks: string;
+  teks: string; formula: string;
+};
+
+export type MossadTeri = {
+  panik: number; label: string;
+  lsr: number | null; lsrTeks: string;
+  krwPremiumPct: number | null; krwTeks: string;
+  nKecil: number; nBesar: number; rasioKecil: number;
+  sisi: 'NAIK' | 'TURUN' | null; sisiNilai: number; sisiTeks: string;
+  teks: string; formula: string;
+};
+
+export type MossadMata = { nama: string; umurMenit: number | null; status: 'TERBUKA' | 'KABUT' | 'TERTUTUP'; teks: string };
+
+export type MossadOp = {
+  id: string; dibuka: string; arah: 'NAIK' | 'TURUN';
+  hargaMasuk: number; sasaran: number | null; jarakPct: number | null;
+  keyakinan: number; ttlMenit: number; sasaranTeks: string;
+  ditutup: string | null; hasil: 'TEMBUS' | 'TIKUNG' | 'SUNGKEM' | null;
+  hargaTutup: number | null; catatan: string | null;
+};
+
+export type MossadOpres = {
+  nBuku: number; nDinilai: number; nTembus: number; nTikung: number; nSungkem: number;
+  akurasi: number | null; streak: number;
+  teks: string; formula: string;
+  daftar: MossadOp[];
 };
 
 // ---- v2: tipe sensor berat ----
@@ -410,9 +499,248 @@ function catatGelemKasus(gelem: MossadGelem[]): void {
   }
 }
 
+// ================= v4 — K7 MATA LINTAS VENUE =================
+// "aksi tiba-tiba" biasanya MULAI di satu venue. exchange-live.json
+// (penambang aspek-pasar, ticker CoinGecko pasarkan nyata) memuat 26
+// venue CEX+DEX. Upbit menawar ELSA/KRW — dikonversi pakai rate
+// db/elsa_krw_rate.json (organ sendiri). Simpangan tiap venue vs Bybit
+// = constelasi harga: yang paling atas = arus beli menumpuk di situ.
+function bacaKrwRate(): number | null {
+  const j = bacaJson<{ rate?: number }>(F_KRW);
+  return j?.rate && Number.isFinite(j.rate) && j.rate > 0 ? j.rate : null;
+}
+
+function bacaLintasVenue(hargaBybit: number | null): MossadLintasVenue {
+  const j = bacaJson<{ at?: string; venues?: { nama?: string; jenis?: string; pasangan?: string; harga?: number; volUsd?: number }[] }>(F_EXCHANGE_LIVE);
+  const rate = bacaKrwRate();
+  const daftar: MossadVenue[] = [];
+  for (const v of j?.venues ?? []) {
+    const harga = Number(v?.harga ?? 0);
+    if (!v?.nama || !Number.isFinite(harga) || harga <= 0) continue;
+    const pasangan = String(v.pasangan ?? '');
+    const krw = pasangan.includes('KRW');
+    if (krw && !rate) continue; // tanpa rate → venue KRW dijujurkan tak dibaca
+    const hargaUsd = krw ? harga / (rate as number) : harga;
+    daftar.push({
+      nama: String(v.nama).slice(0, 32), jenis: String(v.jenis ?? '—'), pasangan,
+      hargaUsd,
+      simpanganPct: hargaBybit && hargaBybit > 0 ? ((hargaUsd - hargaBybit) / hargaBybit) * 100 : 0,
+      volUsd: Number(v.volUsd ?? 0),
+    });
+  }
+  const usdCex = daftar.filter((v) => v.jenis === 'CEX' && !v.pasangan.includes('KRW') && v.volUsd >= 100_000);
+  const lainBybit = usdCex.filter((v) => v.nama !== 'Bybit');
+  const rataSimp = lainBybit.length ? lainBybit.reduce((s, v) => s + v.simpanganPct, 0) / lainBybit.length : null;
+  const dex = daftar.filter((v) => v.jenis === 'DEX');
+  const medCex = (() => { const a = usdCex.map((v) => v.hargaUsd).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; })();
+  const medDex = (() => { const a = dex.map((v) => v.hargaUsd).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; })();
+  const dislokasiDex = medCex && medDex ? ((medDex - medCex) / medCex) * 100 : null;
+  const krwPrem = (() => {
+    const up = daftar.find((v) => v.pasangan.includes('KRW'));
+    return up && hargaBybit ? up.simpanganPct : null;
+  })();
+  const atas = [...daftar].filter((v) => v.volUsd >= 50_000).sort((a, b) => b.simpanganPct - a.simpanganPct)[0] ?? null;
+  const bawah = [...daftar].filter((v) => v.volUsd >= 50_000).sort((a, b) => a.simpanganPct - b.simpanganPct)[0] ?? null;
+  const spreadMaks = atas && bawah ? atas.simpanganPct - bawah.simpanganPct : null;
+  // sisi: rata-rata venue lain vs Bybit (ambang ±0.08%) — venue lain rata-
+  // rata lebih tinggi = arus menarik ke atas, Bybit tertinggal → NAIK.
+  // Dislokasi DEX di atas CEX ≥ 0.15% (arus rantai membeli) menambah nilai.
+  let sisi: 'NAIK' | 'TURUN' | null = null;
+  let sisiNilai = 0;
+  let sisiTeks = 'harga lintas venue sejajar — tak ada keterpisanan di atas ambang';
+  if (rataSimp != null && Math.abs(rataSimp) >= 0.08) {
+    sisi = rataSimp > 0 ? 'NAIK' : 'TURUN';
+    sisiNilai = sat(Math.abs(rataSimp) / 0.5);
+    sisiTeks = `venue lain rata-rata ${rataSimp >= 0 ? '+' : ''}${rataSimp.toFixed(3)}% vs Bybit — arus ${rataSimp >= 0 ? 'menarik ke ATAS (Bybit tertinggal)' : 'menekan ke BAWAH (Bybit paling awal)'}`;
+  }
+  if (dislokasiDex != null && Math.abs(dislokasiDex) >= 0.15 && Math.abs(dislokasiDex) > Math.abs(rataSimp ?? 0)) {
+    sisi = dislokasiDex > 0 ? 'NAIK' : 'TURUN';
+    sisiNilai = sat(Math.abs(dislokasiDex) / 0.6);
+    sisiTeks = `DISLOKASI DEX vs CEX ${dislokasiDex >= 0 ? '+' : ''}${dislokasiDex.toFixed(3)}% — ${dislokasiDex > 0 ? 'arus rantai (DEX) MEMBELI lebih mahal, harga layanan mengikuti ke atas' : 'arus rantai menjual di bawah harga CEX — tekanan turun dari rantai'}`;
+  }
+  return {
+    at: j?.at ?? null, nVenue: daftar.length, daftar: daftar.sort((a, b) => b.volUsd - a.volUsd).slice(0, 10),
+    palingAtas: atas?.nama ?? null, palingAtasPct: atas?.simpanganPct ?? null,
+    palingBawah: bawah?.nama ?? null, palingBawahPct: bawah?.simpanganPct ?? null,
+    spreadMaksPct: spreadMaks, rataSimpanganPct: rataSimp,
+    krwPremiumPct: krwPrem, dislokasiDexPct: dislokasiDex,
+    sisi, sisiNilai, sisiTeks,
+    formula: 'simpangan = (harga venue dalam USD − Bybit)/Bybit; sisi = sign(rata simpangan venue CEX lain ≥±0.08%) atau sign(dislokasi DEX vs CEX ≥±0.15%) · nilai = sat(|x|/0.5–0.6%)',
+  };
+}
+
+// ================= v4 — K8 LEDGER DOMPET BUDAK ON-CHAIN =================
+// Whale di rantai juga budak: gravitas mengintai holding per alamat tiap
+// jam. Delta antara dua snapshot terakhir = MENIMBUN / MELEPAS / DIAM —
+// jejak mereka masuk skor dua arah (bobot 0.08).
+function bacaDompetBudak(): MossadDompetBudak {
+  type Baris = { at: string; alamat: string; holding: number };
+  const baris: Baris[] = [];
+  try {
+    const isi = fs.readFileSync(F_DOMPET_JEJAK, 'utf8').trim();
+    if (isi) for (const l of isi.split('\n')) {
+      try { const k = JSON.parse(l); if (k?.alamat) baris.push({ at: String(k.at ?? ''), alamat: String(k.alamat), holding: Number(k.holding ?? 0) }); } catch { /* baris rusak diabaikan */ }
+    }
+  } catch { /* file belum ada */ }
+  const at = baris.length ? baris[baris.length - 1].at : null;
+  const urut = new Map<string, Baris[]>();
+  for (const b of baris) { const a = urut.get(b.alamat) ?? []; a.push(b); urut.set(b.alamat, a); }
+  const usdId2 = (t: number) => (Math.abs(t) >= 1e9 ? `${(t / 1e9).toFixed(2)}M` : Math.abs(t) >= 1e6 ? `${(t / 1e6).toFixed(1)}jt` : Math.round(t).toLocaleString('id-ID'));
+  const daftar: MossadDompetBudak['daftar'] = [];
+  let netDelta = 0, totalHold = 0;
+  for (const [alamat, seq] of urut) {
+    const last = seq[seq.length - 1];
+    totalHold += last.holding;
+    const delta = seq.length >= 2 ? last.holding - seq[seq.length - 2].holding : 0;
+    netDelta += delta;
+    const tindakan: 'MENIMBUN' | 'MELEPAS' | 'DIAM' = delta > 0 ? 'MENIMBUN' : delta < 0 ? 'MELEPAS' : 'DIAM';
+    const pendek = `${alamat.slice(0, 8)}…${alamat.slice(-6)}`;
+    daftar.push({
+      alamat, pendek, holding: last.holding, delta, tindakan,
+      teks: tindakan === 'DIAM'
+        ? `hold ${usdId2(last.holding)} ELSA diam — tak bergerak antar snapshot; tetap diintai tiap jam`
+        : `hold ${usdId2(last.holding)} ELSA ${tindakan} ${delta >= 0 ? '+' : ''}${usdId2(delta)} antar snapshot — ${tindakan === 'MENIMBUN' ? 'mengumpulkan suplai: jejaknya mata kita ke atas' : 'mengosongkan tas: jejaknya mata kita ke bawah'}; ia tak tahu sedang diintai`,
+    });
+  }
+  daftar.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+  const nilai = totalHold > 0 ? sat(Math.abs(netDelta) / totalHold / 0.02) : 0;
+  const sisi: 'NAIK' | 'TURUN' | null = netDelta > 0 ? 'NAIK' : netDelta < 0 ? 'TURUN' : null;
+  const teks = daftar.length
+    ? `${daftar.length} dompet besar diintai (ledger ${baris.length} snapshot, terakhir ${at ?? '—'}) — net Δ ${netDelta >= 0 ? '+' : ''}${usdId2(netDelta)} ELSA: ${netDelta > 0 ? 'tangan rantai MENIMBUN → dorongan atas terbaca' : netDelta < 0 ? 'tangan rantai MELEPAS → tekanan bawah terbaca' : 'rantai diam — tak ada pergerakan di atas ambang'}; whale rantai = budak juga.`
+    : 'tak ada dompet besar diintai jendela ini — mata rantai menunggu jejak pertama (jujur, tidak mengarang).';
+  return {
+    at, nDompet: daftar.length, nBaris: baris.length, daftar: daftar.slice(0, 8),
+    netDelta, nilai, sisi,
+    sisiTeks: sisi ? `dompet on-chain net ${sisi === 'NAIK' ? 'MENIMBUN' : 'MELEPAS'} ${usdId2(Math.abs(netDelta))} ELSA → sisi ${sisi}` : 'dompet on-chain diam',
+    teks,
+    formula: 'sisi = sign(netΔ holding) · nilai = sat(|netΔ| ÷ total holding ÷ 2%) · bobot 0.08 — sumber gravitas/dompet-jejak.jsonl',
+  };
+}
+
+// ================= v4 — K9 TERI=BUDAK =================
+// "Teri dan whale semuanya budak kita" — Teri = kerumunan. Meter: LSR
+// pancing (dalang), premium Upbit KRW (Teri Korea mengejar), rasio cetakan
+// kecil vs besar di tape. Panik tinggi = munisi arah pengendali.
+function bacaTeri(nCetakan: number, nBesar: number, lsr: number | null, krwPremiumPct: number | null): MossadTeri {
+  const rasioKecil = nCetakan > 0 ? (nCetakan - nBesar) / nCetakan : 0;
+  const skorLsr = lsr != null ? sat(Math.abs(lsr - 1) / 0.25) : 0;
+  const skorKrw = krwPremiumPct != null ? sat(Math.abs(krwPremiumPct) / 2) : 0;
+  const panik = Math.round(100 * sat(0.45 * skorLsr + 0.3 * skorKrw + 0.25 * rasioKecil));
+  const label = panik < 33 ? 'TERI SENYAP' : panik < 66 ? 'TERI BERKAGET' : 'TERI PANIK';
+  const lsrTeks = lsr != null ? `LSR ${lsr.toFixed(2)} — ${lsr > 1.1 ? 'kerumunan kelebihan LONG' : lsr < 0.9 ? 'kerumunan kelebihan SHORT' : 'seimbang'}` : 'LSR tak terbaca (dalang senyap)';
+  const krwTeks = krwPremiumPct != null ? `premium Upbit KRW ${krwPremiumPct >= 0 ? '+' : ''}${krwPremiumPct.toFixed(2)}% — ${krwPremiumPct >= 0.5 ? 'Teri Korea MENGEJAR beli (dorongan atas)' : krwPremiumPct <= -0.5 ? 'Teri Korea melepas (tekanan bawah)' : 'premien seimbang'}` : 'KRW premium tak terbaca';
+  // sisi: LSR = terlalu searah → arah kerumunan biasanya dibantah (doctrin
+  // PK-05); KRW premium = momentum searah (Teri mengejar = dorongan).
+  let sisi: 'NAIK' | 'TURUN' | null = null;
+  let sisiNilai = 0;
+  let sisiTeks = 'kerumunan seimbang — tak ada munisi Teri menonjol';
+  if (lsr != null && Math.abs(lsr - 1) >= 0.1) {
+    sisi = lsr > 1.1 ? 'TURUN' : 'NAIK';
+    sisiNilai = sat(Math.abs(lsr - 1) / 0.25) * 0.8;
+    sisiTeks = `Teri terlalu searah (${lsr > 1.1 ? 'LONG' : 'SHORT'}-berat LSR ${lsr.toFixed(2)}) — kerumunan jadi munisi, arah mereka biasanya DIBANTAH → sisi ${sisi}`;
+  }
+  if (krwPremiumPct != null && Math.abs(krwPremiumPct) >= 0.5) {
+    const sKrw: 'NAIK' | 'TURUN' = krwPremiumPct > 0 ? 'NAIK' : 'TURUN';
+    const vKrw = sat(Math.abs(krwPremiumPct) / 2) * 0.6;
+    if (sisi === sKrw) sisiNilai = Math.max(sisiNilai, vKrw);
+    else if (sisi == null) { sisi = sKrw; sisiNilai = vKrw; sisiTeks = `Teri Korea ${sKrw === 'NAIK' ? 'mengejar beli' : 'melepas'} (premium KRW ${krwPremiumPct >= 0 ? '+' : ''}${krwPremiumPct.toFixed(2)}%) → sisi ${sKrw}`; }
+    else sisiTeks += ` · premium KRW ${krwPremiumPct >= 0 ? '+' : ''}${krwPremiumPct.toFixed(2)}% melawan — nilai Teri dijaga tipis`; // sisi dikunci LSR (bobot lebih besar)
+  }
+  const teks = `${label} (skor panik ${panik}/100): ${nCetakan} cetakan 6 jam — ${nKecilText(nCetakan, nBesar)}; ${lsrTeks}; ${krwTeks}. Teri punya nilai budak yang sama dengan whale: jejaknya dijadikan mata arah, teriakannya jadi munisi.`;
+  return { panik, label, lsr, lsrTeks, krwPremiumPct, krwTeks, nKecil: nCetakan - nBesar, nBesar, rasioKecil, sisi, sisiNilai, sisiTeks, teks, formula: 'panik = 100×sat(0.45·sat(|LSR−1|/0.25) + 0.3·sat(|premiumKRW|/2%) + 0.25·rasio kecil) · sisi: LSR kontra (0.8·sat), KRW momentum (0.6·sat), bobot 0.06' };
+}
+
+const nKecilText = (n: number, besar: number): string => {
+  const kecil = Math.max(0, n - besar);
+  return `${kecil} cetakan kecil vs ${besar} besar (${n > 0 ? Math.round((kecil / n) * 100) : 0}% kecil) — ${kecil > besar ? 'tape didorong kerumunan' : 'tape didorong tangan besar'}`;
+};
+
+// ================= v4 — K6 OPRES (OPERASI & PEMBUKUAN VONIS) =================
+// Pengendali yang tak diadili bukan pengendali. Tiap vonis = OPERASI
+// ber-id; diadili otomatis: sasaran disentuh = TEMBUS · gerbang lawan
+// dijebol = TIKUNG · TTL habis tanpa hasil = SUNGKEM · vonis berbalik =
+// ditutup di harga kini. Akurasi = TEMBUS ÷ op diadili.
+function bacaOpres(): MossadOp[] {
+  try {
+    const isi = fs.readFileSync(F_OPRES, 'utf8').trim();
+    if (!isi) return [];
+    return isi.split('\n').slice(-MAKS_OP).map((l) => { try { return JSON.parse(l) as MossadOp; } catch { return null; } }).filter(Boolean) as MossadOp[];
+  } catch { return []; }
+}
+
+function tulisOpres(ops: MossadOp[]): void {
+  fs.mkdirSync(DIR, { recursive: true });
+  const tmp = `${F_OPRES}.tmp`;
+  fs.writeFileSync(tmp, ops.slice(-MAKS_OP).map((o) => JSON.stringify(o)).join('\n') + '\n');
+  fs.renameSync(tmp, F_OPRES);
+}
+
+function kelolaOpres(arg: {
+  sekarang: number; arah: 'NAIK' | 'TURUN'; keyakinan: number;
+  sasaranZona: number | null; jarakPct: number | null; sasaranTeks: string;
+  hargaKini: number | null; gerbangAtas: number | null; gerbangBawah: number | null;
+  ttlMenit: number;
+}): MossadOpres {
+  const ops = bacaOpres();
+  let diubah = false;
+  let op = ops.length && ops[ops.length - 1].ditutup == null ? ops[ops.length - 1] : null;
+  if (op && arg.hargaKini != null) {
+    const umurMenit = (arg.sekarang - Date.parse(op.dibuka)) / 60000;
+    const selesai = (hasil: MossadOp['hasil'], cat: string) => {
+      op.ditutup = new Date(arg.sekarang).toISOString();
+      op.hasil = hasil;
+      op.hargaTutup = arg.hargaKini as number;
+      op.catatan = cat;
+      diubah = true;
+    };
+    if (arg.arah !== op.arah) {
+      const untung = op.arah === 'NAIK' ? arg.hargaKini >= op.hargaMasuk : arg.hargaKini <= op.hargaMasuk;
+      selesai(untung ? 'TEMBUS' : 'TIKUNG', `vonis berbalik ${arg.arah} — op ditutup di harga kini (${untung ? 'arah op terbukti' : 'arah op dipatahkan'})`);
+    } else if (op.arah === 'NAIK') {
+      if (op.sasaran != null && arg.hargaKini >= op.sasaran) selesai('TEMBUS', `sasaran ${op.sasaranTeks} disentuh — vonis NAIK terbukti`);
+      else if (arg.gerbangBawah != null && arg.hargaKini <= arg.gerbangBawah) selesai('TIKUNG', `lantai ${arg.gerbangBawah} dijebol — vonis NAIK dibantah pasar`);
+      else if (umurMenit > op.ttlMenit) selesai('SUNGKEM', `TTL ${op.ttlMenit} mnt habis tanpa sentuh sasaran/lantai`);
+    } else {
+      if (op.sasaran != null && arg.hargaKini <= op.sasaran) selesai('TEMBUS', `sasaran ${op.sasaranTeks} disentuh — vonis TURUN terbukti`);
+      else if (arg.gerbangAtas != null && arg.hargaKini >= arg.gerbangAtas) selesai('TIKUNG', `ceiling ${arg.gerbangAtas} ditembus — vonis TURUN dibantah pasar`);
+      else if (umurMenit > op.ttlMenit) selesai('SUNGKEM', `TTL ${op.ttlMenit} mnt habis tanpa sentuh sasaran/ceiling`);
+    }
+  }
+  if (!op || op.ditutup != null) {
+    if (arg.hargaKini != null) {
+      ops.push({
+        id: `OP-${String(arg.sekarang).slice(-8)}-${arg.arah === 'NAIK' ? 'B' : 'S'}`,
+        dibuka: new Date(arg.sekarang).toISOString(), arah: arg.arah,
+        hargaMasuk: arg.hargaKini, sasaran: arg.sasaranZona, jarakPct: arg.jarakPct,
+        keyakinan: arg.keyakinan, ttlMenit: arg.ttlMenit, sasaranTeks: arg.sasaranTeks,
+        ditutup: null, hasil: null, hargaTutup: null, catatan: null,
+      });
+      diubah = true;
+    }
+  }
+  if (diubah) tulisOpres(ops);
+  const buku = ops.filter((o) => o.ditutup != null);
+  const nTembus = buku.filter((o) => o.hasil === 'TEMBUS').length;
+  const nTikung = buku.filter((o) => o.hasil === 'TIKUNG').length;
+  const nSungkem = buku.filter((o) => o.hasil === 'SUNGKEM').length;
+  const akurasi = buku.length ? (nTembus / buku.length) * 100 : null;
+  let streak = 0;
+  for (let i = buku.length - 1; i >= 0; i--) { if (buku[i].hasil === 'TEMBUS') streak++; else break; }
+  const teks = buku.length
+    ? `pembukuan nyata: ${buku.length} op diadili — TEMBUS ${nTembus} · TIKUNG ${nTikung} · SUNGKEM ${nSungkem} → akurasi pengendali ${akurasi!.toFixed(0)}%${streak >= 2 ? ` · streak ${streak}` : ''}. Pengendali yang tak diadili bukan pengendali.`
+    : 'pembukuan dibuka — op pertama sedang terbang; hasil diadili otomatis saat sasaran disentuh / gerbang lawan dijebol / TTL habis.';
+  return {
+    nBuku: ops.length, nDinilai: buku.length, nTembus, nTikung, nSungkem,
+    akurasi: akurasi != null ? Math.round(akurasi) : null, streak,
+    teks,
+    formula: 'TEMBUS = sasaran disentuh · TIKUNG = gerbang lawan dijebol (atau vonis berbalik dengan arah dipatahkan) · SUNGKEM = TTL habis · akurasi = TEMBUS ÷ op diadili — ledger append-only db/elsa/mossad/opres.jsonl',
+    daftar: ops.slice(-8).reverse(),
+  };
+}
+
 export async function hitungMossad(): Promise<MossadData> {
   const sekarang = Date.now();
-  const tape = bacaJson<{ cetakan?: Cetakan[] }>(F_TAPE);
+  const tape = bacaJson<{ at?: string; cetakan?: Cetakan[] }>(F_TAPE);
   const lempar = bacaJson<{ rantai?: Record<string, unknown>[]; terbuka?: Record<string, unknown> | null }>(F_LEMPARAN);
   const dinding = bacaJson<{ levels?: unknown[] }>(F_DINDING);
 
@@ -524,7 +852,7 @@ export async function hitungMossad(): Promise<MossadData> {
   // sendiri, MOSSAD tidak mengarang status baru.
   const radar = bacaJson<RadarFile>(F_RADAR);
   const dalang = bacaJson<DalangFile>(F_DALANG);
-  const umurMenit = (iso?: string): number | null => {
+  const umurMenit = (iso?: string | null): number | null => {
     if (!iso) return null;
     const ms = Date.parse(iso);
     return Number.isFinite(ms) ? Math.max(0, Math.round((sekarang - ms) / 60000)) : null;
@@ -557,6 +885,16 @@ export async function hitungMossad(): Promise<MossadData> {
 
   // ================= S2 — DETEKSI GERBANG =================
   const gerbang = deteksiGerbang(k240, hargaKini);
+
+  // ============ v4 — MATA BARU: LINTAS VENUE + DOMPET ON-CHAIN + TERI ============
+  const lv = bacaLintasVenue(hargaKini);
+  const dbt = bacaDompetBudak();
+  const lsrNilai = (() => {
+    if (!lsrDalang) return null;
+    const x = parseFloat(String(lsrDalang.nilaiKini ?? '').replace(',', '.'));
+    return Number.isFinite(x) && x > 0 ? x : null;
+  })();
+  const teri = bacaTeri(w.length, besar.length, lsrNilai, lv.krwPremiumPct);
 
   // ============================================================
   // v3 — DOKTRIN PENGENDALI (hukum dua arah):
@@ -594,6 +932,10 @@ export async function hitungMossad(): Promise<MossadData> {
   if (gelemTerakhir && Date.parse(gelemTerakhir.mulai) >= sekarang - 30 * 60e3) {
     tambahSisi(gelemTerakhir.arah === 'NAIK' ? sisiNaik : sisiTurun, `AKSI TIBA-TIBA ${gelemTerakhir.arah} (${gelemTerakhir.nCandle} candle)`, 1, 0.2);
   }
+  // ---- v4: injeksi mata baru ke skor dua arah (semua bobot TERLIHAT) ----
+  if (lv.sisi) tambahSisi(lv.sisi === 'NAIK' ? sisiNaik : sisiTurun, lv.sisiTeks, lv.sisiNilai, 0.06);
+  if (dbt.sisi && dbt.nilai > 0) tambahSisi(dbt.sisi === 'NAIK' ? sisiNaik : sisiTurun, dbt.sisiTeks, dbt.nilai, 0.08);
+  if (teri.sisi && teri.sisiNilai > 0) tambahSisi(teri.sisi === 'NAIK' ? sisiNaik : sisiTurun, teri.sisiTeks, teri.sisiNilai, 0.06);
   const skorNaik = sisiNaik.reduce((s, x) => s + x.nilai * x.bobot, 0);
   const skorTurun = sisiTurun.reduce((s, x) => s + x.nilai * x.bobot, 0);
   // tie-breaker dua lapis — pengendali TETAP menjawab, netral dilarang:
@@ -616,6 +958,20 @@ export async function hitungMossad(): Promise<MossadData> {
   }
   let keyakinanPeng = Math.round(Math.min(90, Math.max(38, 45 + 45 * (Math.abs(skorNaik - skorTurun) / Math.max(1e-9, skorNaik + skorTurun)))));
   if ((umurRadarMenit ?? 999) > 15 || statusM1 === 'SUNYI') keyakinanPeng = Math.min(keyakinanPeng, 65);
+  // ---- v4 K10 MATA INTELIJEN: rabun diakui jujur — jumlah mata terbuka
+  //      MEMBATASI keyakinan (5+ terbuka → bebas ≤90; 4 → ≤75; ≤3 → ≤60) ----
+  const statusMata = (umur: number | null): MossadMata['status'] => umur == null ? 'TERTUTUP' : umur <= 15 ? 'TERBUKA' : umur <= 60 ? 'KABUT' : 'TERTUTUP';
+  const mata: MossadMata[] = [
+    { nama: 'TAPE (cetakan taker 6j)', umurMenit: umurMenit(tape?.at), status: statusMata(umurMenit(tape?.at)), teks: 'mata jilat tangan besar per cetakan' },
+    { nama: 'KLINE 1m venue', umurMenit: k240.length >= 60 ? 0 : null, status: k240.length >= 60 ? 'TERBUKA' : 'TERTUTUP', teks: 'gerbang/kompresi/aksi tiba-tiba dari candle nyata' },
+    { nama: 'RADAR-ROSO', umurMenit: umurRadarMenit, status: statusMata(umurRadarMenit), teks: 'sensor DORONG/SERET + zona + fuel likuidasi' },
+    { nama: 'DALANG (funding/OI/LSR/buku)', umurMenit: umurDalangMenit, status: statusMata(umurDalangMenit), teks: 'senjata terpasang papan futures' },
+    { nama: 'LINTAS VENUE (26 venue)', umurMenit: umurMenit(lv.at), status: statusMata(umurMenit(lv.at)), teks: 'constelasi harga CEX+DEX+KRW' },
+    { nama: 'DOMPET ON-CHAIN (gravitas)', umurMenit: umurMenit(dbt.at), status: statusMata(umurMenit(dbt.at)), teks: 'delta holding whale per jam' },
+  ];
+  const nMataTerbuka = mata.filter((m) => m.status === 'TERBUKA').length;
+  const capMata = nMataTerbuka >= 5 ? 90 : nMataTerbuka === 4 ? 75 : 60;
+  keyakinanPeng = Math.min(keyakinanPeng, capMata);
 
   // ---- K2 — PETA GOYANGAN: digoyang KEMANA & DIAPAKAN + titik balik ----
   const naik = arahPeng === 'NAIK';
@@ -655,6 +1011,14 @@ export async function hitungMossad(): Promise<MossadData> {
     ? `bila harga MENOLAK di ${sasaranTeks} ATAU FUEL_AHEAD terbakar lalu arus melemah → VONIS BERBALIK TURUN, sasaran lantai ${fx(gerbang.bawah?.harga)}`
     : `bila harga BERTAHAN di ${sasaranTeks} DAN FUEL_BELOW terbakar tanpa lanjutan → VONIS BERBALIK NAIK, sasaran ceiling ${fx(gerbang.atas?.harga)}`;
 
+  // ---- v4 K6 OPRES: vonis dibukukan & diadili (append-only) ----
+  const opres = kelolaOpres({
+    sekarang, arah: arahPeng, keyakinan: keyakinanPeng,
+    sasaranZona, jarakPct, sasaranTeks,
+    hargaKini, gerbangAtas: gerbang.atas?.harga ?? null, gerbangBawah: gerbang.bawah?.harga ?? null,
+    ttlMenit: 90,
+  });
+
   // ---- K4 — ANTI-PERBUDAKAN: beku = budak; penawar selalu AKSI BERARAH ----
   let terperbudak = false;
   let tandaBudak = 'tak ada — pengendali bebas bergerak, tak sedang diarahkan tangan lain';
@@ -681,7 +1045,7 @@ export async function hitungMossad(): Promise<MossadData> {
   for (const x of [...sisiNaik].sort((a, b) => b.nilai * b.bobot - a.nilai * a.bobot).slice(0, 3)) alasanPeng.push(`sisi NAIK: ${x.nama} ${Math.round(x.nilai * 100)}/100 × bobot ${x.bobot}`);
   for (const x of [...sisiTurun].sort((a, b) => b.nilai * b.bobot - a.nilai * a.bobot).slice(0, 3)) alasanPeng.push(`sisi TURUN: ${x.nama} ${Math.round(x.nilai * 100)}/100 × bobot ${x.bobot}`);
   alasanPeng.push(`S_NAIK ${skorNaik.toFixed(3)} vs S_TURUN ${skorTurun.toFixed(3)} → argmax = ${arahPeng}${tieBreak.length ? ' · ' + tieBreak.join(' · ') : ''}`);
-  alasanPeng.push(`keyakinan = 45 + 45 × |S_NAIK−S_TURUN| ÷ (S_NAIK+S_TURUN) = ${keyakinanPeng}%${(umurRadarMenit ?? 999) > 15 || statusM1 === 'SUNYI' ? ' — dibatasi 65% (sensor senyap/tape sunyi, jujur)' : ''}`);
+  alasanPeng.push(`keyakinan = 45 + 45 × |S_NAIK−S_TURUN| ÷ (S_NAIK+S_TURUN) = ${keyakinanPeng}%${(umurRadarMenit ?? 999) > 15 || statusM1 === 'SUNYI' ? ' — dibatasi 65% (sensor senyap/tape sunyi, jujur)' : ''}${nMataTerbuka < 5 ? ` · dibatasi ${capMata}% (mata terbuka ${nMataTerbuka}/${mata.length} — rabun diakui, tidak sok yakin)` : ''}`);
 
   // ---- K3 — REGISTRI MOSSAD LAIN: "ada mosad lainnya bahkan lebih tinggi" ----
   let skorMusuh = 0;
@@ -865,10 +1229,15 @@ export async function hitungMossad(): Promise<MossadData> {
   laporan.push(`MOSSAD LAIN: tier ${tierMusuh} (skor ${skorMusuh}) — ${teksMusuh}`);
   laporan.push(`AKSI TIBA-TIBA: ${teksTiba}.`);
   laporan.push(`WHALE=BUDAK: ${teksBudak}`);
+  laporan.push(`OPRES v4: ${opres.teks}`);
+  laporan.push(`LINTAS VENUE v4: ${lv.sisiTeks}${lv.palingAtas && lv.palingAtasPct != null ? ` · paling atas ${lv.palingAtas} ${lv.palingAtasPct >= 0 ? '+' : ''}${lv.palingAtasPct.toFixed(2)}% vs Bybit` : ''}${lv.krwPremiumPct != null ? ` · premium KRW ${lv.krwPremiumPct >= 0 ? '+' : ''}${lv.krwPremiumPct.toFixed(2)}%` : ''} · ${lv.nVenue} venue dibaca.`);
+  laporan.push(`DOMPET ON-CHAIN v4: ${dbt.teks}`);
+  laporan.push(`TERI=BUDAK v4: ${teri.teks}`);
+  laporan.push(`MATA INTELIJEN v4: ${nMataTerbuka}/${mata.length} TERBUKA — ${mata.filter((m) => m.status !== 'TERBUKA').map((m) => `${m.nama} ${m.status}`).join(' · ') || 'semua mata terbuka'}.`);
 
   const data: MossadData = {
     at: new Date(sekarang).toISOString(),
-    agent: 'MOSSAD-v3',
+    agent: 'MOSSAD-v4',
     hargaKini,
     ancaman: {
       skor, band,
@@ -929,6 +1298,11 @@ export async function hitungMossad(): Promise<MossadData> {
       },
     },
     budak: { daftar: budakDaftar, totalUsd: totalUsdBudak, teks: teksBudak },
+    lintasVenue: lv,
+    dompetBudak: dbt,
+    teri,
+    mata,
+    opres,
     senyapan: { umurRadarMenit, umurDalangMenit, nSenjata, nTerbakar, daftar: daftarSenjata, sumber: 'db/elsa/radar-roso/kesan-terakhir.json + db/elsa/radar-roso/dalang.json' },
     medan: {
       gerbangAtas: gerbang.atas?.harga ?? null, sentuhanAtas: gerbang.atas?.n ?? 0,
