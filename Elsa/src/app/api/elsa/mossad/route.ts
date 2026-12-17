@@ -1,9 +1,11 @@
 // ============================================================
-// MICAPROFITA-ELSA · API MOSSAD (mossad-v2) — PUSAT FUSI INTELIJEN PASAR
-// GET /api/elsa/mossad → vonis + perintah lapangan + berkas musuh.
-// v2: tiap laporan WAJIB ditutup KEPUTUSAN (vonis satu kalimat + perintah
-// PL-xx untuk BISSBOL & Peta Waktu) — intelijen tanpa keputusan adalah
-// arsip mati (vonis pemilik 2026-12-17: "masih cupu, masih rabun").
+// MICAPROFITA-ELSA · API MOSSAD (mossad-v3) — PENGENDALI PASAR
+// GET /api/elsa/mossad → VONIS DUA ARAH + goyangan + musuh + budak.
+// v3 (doktrin pemilik): "kalau kita hold, wait, tunggu, atau beku justru
+// kita bukan pengendali pasar — hanya ada DUA arah: buy dan sell."
+// Tiap laporan WAJIB berakhir arah NAIK=BELI / TURUN=JUAL (tak pernah
+// netral) + PETA GOYANGAN (digoyang kemana & diapakan) + registri
+// MOSSAD LAIN (lebih tinggi/sejajar) + AKSI TIBA-TIBA + WHALE=BUDAK.
 // TTL 60 dtk + snapshot anti-mati db/elsa/mossad/laporan.json
 // (route mati → payload terakhir tetap tersaji mode DEGRADED — hukum 22).
 // Organ di domain sendiri: menulis laporan.json + kasus.jsonl di

@@ -1,15 +1,12 @@
- GET /api/elsa 200 in 2.3s (compile: 1576µs, render: 2.3s)
- GET /api/pharos 404 in 27ms (compile: 3ms, render: 24ms)
- GET /api/elsa/praduga 200 in 8ms (compile: 4ms, render: 4ms)
- GET /api/elsa/lmcf 200 in 7ms (compile: 3ms, render: 3ms)
- GET /api/elsa/tokenomik 200 in 16ms (compile: 13ms, render: 3ms)
- GET /api/elsa/jalur 200 in 151ms (compile: 9ms, render: 142ms)
- GET /api/elsa/gravitas 200 in 168ms (compile: 12ms, render: 157ms)
- GET /api/elsa/mossad 200 in 140ms (compile: 8ms, render: 132ms)
- GET /api/elsa/wallstreet 200 in 257ms (compile: 15ms, render: 242ms)
+Import trace:
+  App Route:
+    ./src/lib/elsa/mossad.ts
+    ./src/app/api/elsa/mossad/route.ts
+
+
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async panenBerita (src/lib/elsa/guru.ts:373:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -21,20 +18,23 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/btr 404 in 37ms (compile: 3ms, render: 34ms)
- GET /api/elsa 200 in 20ms (compile: 1937µs, render: 18ms)
- GET /api/elsa/bissbol 200 in 6ms (compile: 2ms, render: 3ms)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1922µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 428ms (compile: 1333µs, render: 426ms)
- GET /api/elsa/nadi 200 in 46ms (compile: 3ms, render: 43ms)
- GET /api/elsa 200 in 20ms (compile: 1869µs, render: 18ms)
- GET /api/elsa/bissbol 200 in 4ms (compile: 1485µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 6ms (compile: 3ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 141ms (compile: 1315µs, render: 139ms)
- GET /api/elsa/nadi 200 in 39ms (compile: 1553µs, render: 37ms)
- GET /api/bluai 404 in 39ms (compile: 3ms, render: 37ms)
- GET /api/pharos 404 in 25ms (compile: 3ms, render: 22ms)
- GET /api/elsa 200 in 21ms (compile: 1537µs, render: 19ms)
- GET /api/elsa 200 in 18ms (compile: 3ms, render: 16ms)
- POST /api/elsa/pertumbuhan 200 in 165ms (compile: 3ms, render: 162ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
+○ Compiling /_error ...
+ GET /api/elsa 500 in 1316ms (compile: 1228ms, render: 88ms)
+ GET /api/elsa 500 in 1200ms (compile: 1184ms, render: 16ms)
+ GET /api/elsa/mossad 500 in 4.2s (compile: 4.1s, render: 53ms)
+ GET /api/bluai 500 in 14ms (compile: 8ms, render: 6ms)
+ GET /api/elsa 500 in 20ms (compile: 14ms, render: 6ms)
+ GET /api/elsa 500 in 17ms (compile: 13ms, render: 5ms)
+ GET /api/btr 500 in 13ms (compile: 8ms, render: 5ms)
+ GET /api/bluai 500 in 14ms (compile: 8ms, render: 6ms)
+ GET /api/bluai/ujian-mandiri 500 in 14ms (compile: 9ms, render: 6ms)
+ POST /api/bluai/guru 500 in 16ms (compile: 7ms, render: 9ms)
+ GET /api/bluai 500 in 13ms (compile: 8ms, render: 5ms)
+ GET /api/elsa 500 in 18ms (compile: 13ms, render: 5ms)
+ GET /api/bluai 500 in 13ms (compile: 8ms, render: 5ms)
+ GET /api/elsa 500 in 18ms (compile: 13ms, render: 5ms)
+ GET /api/elsa 500 in 22ms (compile: 17ms, render: 5ms)
+ GET /api/btr 500 in 119ms (compile: 114ms, render: 6ms)
+ GET /api/elsa 500 in 27ms (compile: 20ms, render: 6ms)
+ GET /api/elsa/ujian-mandiri 500 in 31ms (compile: 14ms, render: 17ms)
+ GET /api/elsa 500 in 23ms (compile: 19ms, render: 4ms)
