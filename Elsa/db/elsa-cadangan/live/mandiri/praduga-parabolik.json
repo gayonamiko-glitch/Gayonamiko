@@ -1,14 +1,14 @@
 {
- "at": "2026-12-17T05:54:40Z",
+ "at": "2026-12-17T05:59:56Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 59.3,
+ "masihNaikSkor": 60.9,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10969,
+ "harga": 0.10951,
  "puncak24j": 0.1118,
- "umurPuncakMenit": 67.2,
- "drawdownPct": 1.89,
+ "umurPuncakMenit": 72.2,
+ "drawdownPct": 2.05,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m -0.08%, 10/15 menit positif",
-  "puncak 24j 67 mnt lalu, harga 1.9% di bawahnya",
-  "tarik-balik 1.9% dari puncak",
-  "imbang beli +13%",
-  "perubahan 24j +4.56%",
+  "momen5m +0.41%, 7/15 menit positif",
+  "puncak 24j 72 mnt lalu, harga 2.0% di bawahnya",
+  "tarik-balik 2.0% dari puncak",
+  "imbang beli -65%",
+  "perubahan 24j +4.35%",
   "funding 0.005% — dingin",
-  "ritme menit naik 10/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-17T05:54:40Z",
+  "at": "2026-12-17T05:59:56Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-17T04:54:19Z",
-  "prediksi": "NAIK",
-  "harga0": 0.10871,
-  "harga60m": 0.10969,
-  "chgPct": 0.9,
+  "prediksiAt": "2026-12-17T04:59:33Z",
+  "prediksi": "NAIK-KUAT",
+  "harga0": 0.10856,
+  "harga60m": 0.10951,
+  "chgPct": 0.88,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-17T05:54:40Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.82M ELSA · LANGKAH 2027-01-20 dalam 34 hari: 25.46M/bulan · vs CoinGecko +1.68% / Dropstab +21.97%",
+  "at": "2026-12-17T05:59:56Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.83M ELSA · LANGKAH 2027-01-20 dalam 34 hari: 25.46M/bulan · vs CoinGecko +1.68% / Dropstab +21.98%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,10 +65,10 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311823544,
+  "modelBeredar": 311825726,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.68,
-   "vsDropstabPct": 21.97,
+   "vsDropstabPct": 21.98,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
   "peristiwaDatang": [
