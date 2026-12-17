@@ -4,9 +4,9 @@
 //    kalau dijabarkan layaknya sebuah negara — harus saling dukung
 //    mendukung, jadi pasar bukan mempermainkan kita"): kursi intelijen
 //    dibuka — MOSSAD kini DIBACA balik oleh pemerintah (dulu hanya
-//    menulis laporan untuk lemari arsip). Sumbangannya:
-//    artiData blok intelijen, keyakinan berbobot mata terbuka (K10),
-//    pembatal dari perintah agent (PK-xx) + penawar perbudakan.
+//    menulis laporan untuk lemari arsip). Sumbangannya: blok artiData
+//    intelijen, keyakinan berbobot mata terbuka (K10), pembatal dari
+//    perintah agent (PK-xx) + penawar perbudakan.
 // Perintah pemilik 2026-12-02:
 //   "ada keputusan final di paling bawah — yakni dari semua itu
 //    MAKA akan gimana, dan kemudian akan gimana gitu loh!!
@@ -368,6 +368,9 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       `keputusan disintesis dari ${m.radar!.sumber.filter((s) => s.status === 'HIDUP').length}/${m.radar!.sumber.length} sumber hidup — API tidak mengarang angka baru`,
       'keyakinan adalah PERKIRAAN berformula; bukti FAKTA hanya dari organ yang bisa dibuka ulang',
       `batas kesegaran = 2× siklus organ (radar 620s · nadi 130s · dalang 620s) — kini ${kesegaran.radar.umurDetik ?? 'NULL'}/${kesegaran.likuidasi.umurDetik ?? 'NULL'}/${kesegaran.dalang.umurDetik ?? 'NULL'}s`,
+      m.mossad?.status === 'FRESH'
+        ? `kursi intelijen MOSSAD hidup (umur ${m.mossad.umurDetik ?? '?'}s ≤ 1200s) — doktrin negara: saling dukung mendukung`
+        : 'kursi intelijen MOSSAD tak segar/tutup — keyakinan memakai formula organ murni (NULL jujur)',
     ],
   };
 }

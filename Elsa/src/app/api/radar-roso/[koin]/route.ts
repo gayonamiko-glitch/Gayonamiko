@@ -16,6 +16,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungKeputusanFinal, type MasukanKeputusan } from '@/lib/elsa/keputusan-final';
+import { bacaIntelMossad } from '@/lib/elsa/mossad-intel';
 
 export const dynamic = 'force-dynamic';
 
@@ -94,6 +95,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ koin: string }
       likuidasi: umur(`${DIR}/likuidasi-nadi.json`),
       dalang: umur(`${DIR}/dalang.json`),
     },
+    // v4 doktrin negara: kursi intelijen MOSSAD — saling dukung mendukung
+    mossad: bacaIntelMossad(),
   });
 
   return NextResponse.json({
