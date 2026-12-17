@@ -1,5 +1,9 @@
+  340 |         return {
+ GET /api/elsa 200 in 21ms (compile: 1599µs, render: 19ms)
+ GET /api/elsa 200 in 19ms (compile: 1722µs, render: 17ms)
+Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -10,6 +14,8 @@
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
+ GET /api/elsa 200 in 19ms (compile: 1560µs, render: 17ms)
 Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
     at async panenBerita (src/lib/elsa/guru.ts:377:17)
@@ -23,18 +29,12 @@ Failed to invoke remote function: Error: Function invoke failed with status 401:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/elsa 200 in 21ms (compile: 1868µs, render: 19ms)
- GET /api/elsa 200 in 25ms (compile: 2ms, render: 23ms)
-Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:377:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
+ GET /api/elsa 200 in 18ms (compile: 1482µs, render: 17ms)
+ GET /api/elsa 200 in 19ms (compile: 1553µs, render: 17ms)
+ GET /api/elsa 200 in 15ms (compile: 1112µs, render: 14ms)
+ GET /api/elsa 200 in 23ms (compile: 1490µs, render: 22ms)
+ GET /api/elsa 200 in 18ms (compile: 1496µs, render: 17ms)
+ GET /api/elsa 200 in 20ms (compile: 1617µs, render: 19ms)
+ GET /api/elsa 200 in 23ms (compile: 1563µs, render: 21ms)
+ GET /api/btr 404 in 29ms (compile: 5ms, render: 24ms)
