@@ -1,6 +1,6 @@
 {
- "at": "2026-12-17T13:30:00Z",
- "detakKe": 1920,
+ "at": "2026-12-17T14:02:15Z",
+ "detakKe": 1921,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
@@ -51,7 +51,21 @@
     "n": 15,
     "rata_maju5m": -0.2397
    }
-  ]
+  ],
+  "mossad_v4_opres": {
+   "kejadian": 1,
+   "teruji": 1,
+   "rata_maju5m": null,
+   "putusan": "VALID",
+   "catatan": "op pertama OP-15343101-S TERBANG (sasaran 0.10868 -1.17%, TTL 90 mnt) — diadili otomatis saat sasaran/gerbang/TTL"
+  },
+  "mata_tape_revif": {
+   "kejadian": 1,
+   "teruji": 1,
+   "rata_maju5m": null,
+   "putusan": "VALID",
+   "catatan": "tape mati 8856 mnt → revif KuCoin+HTX+Bitget; M1 105 cetakan/6j (sebelumnya sunyi)"
+  }
  },
  "rumusTerkonfirmasi": [
   "momentum naik teruji 832x: rata maju-5m +0.041% — pertahankan sebagai sinyal naik",
