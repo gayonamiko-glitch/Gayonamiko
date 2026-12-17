@@ -1,14 +1,14 @@
 {
- "at": "2026-12-17T12:24:25Z",
+ "at": "2026-12-17T12:26:29Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 58.6,
+ "masihNaikSkor": 65.8,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.1087,
+ "harga": 0.10872,
  "puncak24j": 0.1122,
- "umurPuncakMenit": 162.4,
- "drawdownPct": 3.12,
+ "umurPuncakMenit": 164.4,
+ "drawdownPct": 3.1,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.38%, 9/15 menit positif",
-  "puncak 24j 162 mnt lalu, harga 3.1% di bawahnya",
+  "momen5m +0.07%, 8/15 menit positif",
+  "puncak 24j 164 mnt lalu, harga 3.1% di bawahnya",
   "tarik-balik 3.1% dari puncak",
-  "imbang beli +72%",
-  "perubahan 24j +13.91%",
+  "imbang beli +23%",
+  "perubahan 24j +13.45%",
   "funding 0.005% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-17T12:24:25Z",
+  "at": "2026-12-17T12:26:29Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-17T11:24:12Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10829,
-  "harga60m": 0.1087,
-  "chgPct": 0.38,
+  "prediksiAt": "2026-12-17T11:26:17Z",
+  "prediksi": "NAIK",
+  "harga0": 0.10811,
+  "harga60m": 0.10872,
+  "chgPct": 0.56,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-17T12:24:25Z",
+  "at": "2026-12-17T12:26:29Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.99M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.73% / Dropstab +22.04%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311985059,
+  "modelBeredar": 311985913,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.73,
    "vsDropstabPct": 22.04,
