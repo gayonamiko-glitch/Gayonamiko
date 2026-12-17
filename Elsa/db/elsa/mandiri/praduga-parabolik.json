@@ -1,48 +1,48 @@
 {
- "at": "2026-12-17T07:02:16Z",
- "fase": "AKUMULASI-SENYAP",
- "skorFase": 0.6,
- "masihNaikSkor": 65.5,
+ "at": "2026-12-17T07:07:27Z",
+ "fase": "NETRAL",
+ "skorFase": 0.3,
+ "masihNaikSkor": 60.1,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.1081,
+ "harga": 0.10879,
  "puncak24j": 0.1118,
- "umurPuncakMenit": 134.6,
- "drawdownPct": 3.31,
+ "umurPuncakMenit": 139.7,
+ "drawdownPct": 2.69,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 13.6
   },
   {
    "kasus": "MELONJAK +11.9% (2026-12-07 14:40 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 17.7
   }
  ],
  "bukti": [
-  "momen5m +0.49%, 14/15 menit positif",
-  "puncak 24j 135 mnt lalu, harga 3.3% di bawahnya",
-  "tarik-balik 3.3% dari puncak",
-  "imbang beli -77%",
-  "perubahan 24j +3.89%",
+  "momen5m -0.50%, 10/15 menit positif",
+  "puncak 24j 140 mnt lalu, harga 2.7% di bawahnya",
+  "tarik-balik 2.7% dari puncak",
+  "imbang beli +87%",
+  "perubahan 24j +4.85%",
   "funding 0.005% — dingin",
-  "ritme menit naik 14/15",
-  "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
+  "ritme menit naik 10/15",
+  "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-17T07:02:16Z",
+  "at": "2026-12-17T07:07:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-17T06:02:00Z",
-  "prediksi": "NAIK-KUAT",
-  "harga0": 0.10947,
-  "harga60m": 0.1081,
-  "chgPct": -1.25,
+  "prediksiAt": "2026-12-17T06:07:11Z",
+  "prediksi": "NAIK",
+  "harga0": 0.10973,
+  "harga60m": 0.10879,
+  "chgPct": -0.86,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-17T07:02:16Z",
+  "at": "2026-12-17T07:07:27Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.85M ELSA · LANGKAH 2027-01-20 dalam 34 hari: 25.46M/bulan · vs CoinGecko +1.69% / Dropstab +21.99%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311851559,
+  "modelBeredar": 311853704,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.69,
    "vsDropstabPct": 21.99,
