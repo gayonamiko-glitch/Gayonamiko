@@ -53,11 +53,16 @@ mossad = None
 try:
     raw = json.load(open(f'{R}/mossad/laporan.json'))
     m = raw.get('payload', {})
+    if isinstance(m, list):  # denyut bisa menulis payload sebagai daftar beat
+        m = m[-1] if m and isinstance(m[-1], dict) else {}
+    if not isinstance(m, dict):
+        raise ValueError('payload bukan dict')
     age = now - os.path.getmtime(f'{R}/mossad/laporan.json')
-    v = m.get('vonis', {})
-    mata = m.get('mata', {})
+    v = m.get('vonis', {}) if isinstance(m.get('vonis'), dict) else {}
+    mata = m.get('mata', {}) if isinstance(m.get('mata'), dict) else {}
+    terbuka = m.get('terbuka', mata.get('terbuka'))
     mossad = v.get('keyakinan')
-    print(f"keyakinan={mossad} umur={int(age)}s arah={v.get('arah')} ancaman={v.get('ancamanBand')} mata={mata.get('terbuka')}/{mata.get('total')}")
+    print(f"keyakinan={mossad} umur={int(age)}s arketipe={v.get('arketipe')} ancaman={m.get('ancaman')} mata={terbuka}/{mata.get('total', 10)}")
 except Exception as e:
     print('laporan tak terbaca:', e)
 
@@ -87,8 +92,9 @@ try:
     satuan = bs / tot_b if tot_b else 0
     kompak = round(100 * satuan * (0.4 + 0.6 * km))
     print(f"KOMPAK dewan (searah {mayor}): satuan={satuan:.2f} kekuatanMayor={km:.2f} -> kompak={kompak}/100")
-    print('>> CATATAN TELAAH: kompak ini BELUM DIHITUNG siapa pun di keputusan final —')
-    print('>> keyakinan keputusan final (radar-roso) hanya = 0.35*kepercayaanF1 + 0.25*BBM + 0.25*kesegaran + 0.15*MOSSAD')
+    print('>> CATATAN TELAAH (diperbarui v4.2 sidang gabungan 2026-12-17): kompak kini DIHITUNG')
+    print('>> keputusan final sebagai ketaatanDewan bobot 0.20 + pembangkang/kursi bisu jadi pembatal;')
+    print('>> cross-check bawah: rumusKeyakinan hidup dari /api/radar-roso/ELSA harus memuat 0.20×ketaatanDewan')
 except Exception as e:
     print('arena payload gagal:', e)
 
@@ -96,7 +102,7 @@ except Exception as e:
 if f1:
     print('\n== SIMULASI KEYAKINAN (data hidup kini) ==')
     kes = 100  # organ fresh di atas
-    lama = round(0.35 * kepercayaan_sekarang + 0.25 * (bbm or 0) + 0.25 * kes + 0.15 * (mossad or 0))
+    lama = round(0.35 * kepercayaan_sekarang + 0.25 * (bbm or 0) + 0.25 * kes + 0.15 * (mossad or 0))  # formula v3 lama pra-sidang
     mossad_key = mossad if mossad is not None else 0
     kompak_v = kompak if kompak is not None else 0
     # v5 penuh: 0.28 kep + 0.20 BBM + 0.18 keseg + 0.14 MOSSAD + 0.20 kompak
