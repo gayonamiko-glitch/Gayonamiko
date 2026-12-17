@@ -2015,3 +2015,13 @@
 {"at":"2026-12-17T23:09:54.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":201,"rss_server_mb":1882}}
 {"at":"2026-12-17T23:10:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":221,"rss_server_mb":1876}}
 {"at":"2026-12-17T23:10:34.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":156,"rss_server_mb":1931}}
+{"at":"2026-12-17T23:11:02.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-17T23:11:02.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-17T23:11:28.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-17T23:11:48.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-17T23:12:48.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":420,"rss_server_mb":1696}}
+{"at":"2026-12-17T23:13:28.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":405,"rss_server_mb":1717}}
+{"at":"2026-12-17T23:13:50.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":329,"rss_server_mb":1759}}
+{"at":"2026-12-17T23:14:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":471,"rss_server_mb":1635}}
+{"at":"2026-12-17T23:14:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":489,"rss_server_mb":1615}}
+{"at":"2026-12-17T23:15:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":415,"rss_server_mb":1680}}
