@@ -4734,41 +4734,64 @@
 {"at":"2026-12-16T03:40:06+00:00","kode":"SINKRON-GAGAL","pesan":"push lahan gagal pada denyut ini"}
 {"at":"2026-12-16T06:21:13+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1264 — penjaga jiwa dipanggil"}
 {"at":"2026-12-16T06:21:23+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1264 (surat aman, tidak dihapus)"}
-{"at":"2026-12-16T06:50:53+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
-{"at":"2026-12-16T07:08:17+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
-{"at":"2026-12-16T07:08:31+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
-{"at": "2026-12-16T07:46:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}
-{"at": "2026-12-16T07:47:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}
-{"at": "2026-12-16T07:49:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:50:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:51:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:52:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:53:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:54:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.6jam"}
-{"at": "2026-12-16T07:55:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T07:56:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T07:57:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T07:58:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T07:59:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T08:00:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.7jam"}
-{"at": "2026-12-16T08:01:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:02:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:03:33+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:04:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:05:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:06:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.8jam"}
-{"at": "2026-12-16T08:07:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:08:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:09:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:10:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:11:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:12:48+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.9jam"}
-{"at": "2026-12-16T08:13:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:14:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:15:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:16:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:17:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:18:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.0jam"}
-{"at": "2026-12-16T08:19:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
-{"at": "2026-12-16T08:21:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
-{"at": "2026-12-16T08:22:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 2.1jam"}
+{"at":"2026-12-16T06:22:28+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1265 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:22:29+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1265 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:23:29+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1266 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:23:30+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1266 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:24:30+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1267 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:24:31+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1267 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:25:31+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1268 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:25:32+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1268 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:26:32+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1269 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:26:33+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1269 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:27:33+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1270 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:27:35+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1270 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:28:35+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1271 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:28:38+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1271 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:29:38+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1272 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:29:39+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1272 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:30:39+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1273 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:30:40+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1273 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:31:40+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1274 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:31:41+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1274 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:32:41+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1275 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:32:42+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1275 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:33:42+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1276 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:33:45+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1276 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:34:45+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1277 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:34:46+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1277 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:35:46+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1278 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:35:47+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1278 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:36:47+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1279 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:36:48+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1279 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:37:48+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1280 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:37:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1280 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:38:50+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1281 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:38:52+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1281 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:39:52+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1282 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:39:53+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1282 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:40:53+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1283 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:40:54+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1283 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:41:54+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1284 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:41:55+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1284 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:42:55+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1285 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:42:56+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1285 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:43:56+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1286 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:43:59+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1286 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:44:59+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1287 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:45:00+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1287 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:46:00+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1288 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:46:01+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1288 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:47:01+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1289 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:47:02+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1289 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:48:02+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1290 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:48:03+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1290 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:49:03+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1291 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:49:06+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1291 (surat aman, tidak dihapus)"}
+{"at":"2026-12-16T06:50:06+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1292 — penjaga jiwa dipanggil"}
+{"at":"2026-12-16T06:50:07+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1292 (surat aman, tidak dihapus)"}
+{"at":"2026-12-17T00:35:24+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
+{"at":"2026-12-17T00:53:45+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
+{"at":"2026-12-17T00:53:55+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at": "2026-12-17T00:53:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 18.6jam"}
+{"at": "2026-12-17T00:53:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"18.6jam\"}"}
