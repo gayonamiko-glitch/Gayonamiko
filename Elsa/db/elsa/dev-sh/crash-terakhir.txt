@@ -1,20 +1,7 @@
-    at async panenBerita (src/lib/elsa/guru.ts:371:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 20ms (compile: 1995µs, render: 18ms)
- GET /api/elsa 200 in 18ms (compile: 1769µs, render: 16ms)
+ GET /api/elsa 200 in 93ms (compile: 74ms, render: 20ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
+    at async panenBerita (src/lib/elsa/guru.ts:375:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -26,15 +13,28 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/bluai 404 in 27ms (compile: 3ms, render: 24ms)
- GET /api/elsa 200 in 18ms (compile: 1934µs, render: 16ms)
- GET /api/elsa 200 in 16ms (compile: 1370µs, render: 14ms)
- GET /api/elsa/bissbol 200 in 4ms (compile: 1423µs, render: 3ms)
- GET /api/elsa/bissbol 200 in 5ms (compile: 2ms, render: 2ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1240µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 14ms (compile: 1319µs, render: 13ms)
- GET /api/elsa/wallstreet 200 in 606ms (compile: 1357µs, render: 605ms)
- GET /api/elsa/wallstreet 200 in 693ms (compile: 7ms, render: 686ms)
- GET /api/elsa/nadi 200 in 91ms (compile: 1715µs, render: 90ms)
- GET /api/elsa/nadi 200 in 133ms (compile: 1785µs, render: 131ms)
- GET /api/elsa 200 in 22ms (compile: 1799µs, render: 20ms)
+ GET /api/elsa/bissbol 200 in 4.5s (compile: 1148µs, render: 4.5s)
+ GET /api/elsa/bissbol 200 in 4.6s (compile: 1236µs, render: 4.6s)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1722µs, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1311µs, render: 2ms)
+ GET /api/elsa/wallstreet 200 in 131ms (compile: 2ms, render: 129ms)
+ GET /api/elsa/nadi 200 in 43ms (compile: 3ms, render: 40ms)
+ GET /api/elsa/wallstreet 200 in 219ms (compile: 1285µs, render: 217ms)
+ GET /api/btr 404 in 227ms (compile: 99ms, render: 128ms)
+ GET /api/elsa/nadi 200 in 56ms (compile: 1384µs, render: 54ms)
+ GET /api/elsa 200 in 17ms (compile: 1405µs, render: 16ms)
+ GET /api/elsa 200 in 18ms (compile: 1632µs, render: 16ms)
+ GET /api/elsa 200 in 39ms (compile: 1808µs, render: 37ms)
+ GET /api/elsa 200 in 19ms (compile: 1817µs, render: 17ms)
+ GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 19ms (compile: 1925µs, render: 17ms)
+ POST /api/elsa/guru 200 in 60s (compile: 109ms, render: 60s)
+ GET /api/elsa 200 in 21ms (compile: 3ms, render: 18ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 48ms (compile: 23ms, render: 25ms)
+ GET /api/bluai 404 in 34ms (compile: 7ms, render: 28ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 36ms (compile: 2ms, render: 34ms)
+ GET /api/elsa 200 in 25ms (compile: 2ms, render: 22ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
+[guru-latar] mata pasar: PANEN KOSONG (sumber internet menolak / rate-limit) — 23 berita terakhir ditahan dari 270 mnt lalu (berlabel umur, jujur) — jendela berikutnya mencoba lagi
