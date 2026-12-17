@@ -8435,6 +8435,14 @@ function TabWallstreet() {
     return () => clearInterval(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // NAPAS ABADI (wallstreet-v4): umur data berdenyut per detik — data server
+  // dihangatkan penambang tiap 120 dtk, jadi umur tak pernah melewati ambang.
+  const [kini, setKini] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setKini(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const umurDtk = d?.at ? Math.max(0, Math.round((kini - Date.parse(d.at)) / 1000)) : null;
 
   const kejutanBadge = (k: Kejutan) =>
     k.jenis === 'PUMP'
@@ -8452,6 +8460,11 @@ function TabWallstreet() {
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
           wealth transfer ritel → institusi · retail = exit liquidity · smart money vs dumb money · narasi dibaca mentalist · garis manipulasi dipasang tanggal per tanggal — <span className="text-amber-300">buas, licik, dan jujur pada bukti.</span>
         </p>
+        {umurDtk != null && (
+          <span className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${umurDtk <= 120 ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300' : umurDtk <= 300 ? 'border-amber-400/50 bg-amber-500/10 text-amber-300' : 'border-rose-500/60 bg-rose-500/10 text-rose-300'}`}>
+            NAPAS ABADI · umur data {umurDtk} dtk{umurDtk <= 120 ? ' — segar' : umurDtk <= 300 ? ' — menyusut' : ' — BEKU, wajib diperiksa'}
+          </span>
+        )}
         <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <div className="rounded-lg border border-white/10 bg-black/30 p-3">
             <div className="text-[11px] text-neutral-400">price kini</div>
@@ -8490,6 +8503,31 @@ function TabWallstreet() {
         </div>
         {gagal && <p className="mt-2 text-[12px] text-rose-300">mesin menolak berbohong: {gagal} — tidak ada angka karangan di tab Wall Street.</p>}
       </Kartu>
+
+      {/* ====== AUDIT FORMULA W-SERIES (wallstreet-v4) — nol formula tersembunyi ====== */}
+      {(d?.auditFormula?.length ?? 0) > 0 && (
+        <Kartu className="border-sky-400/30 bg-gradient-to-r from-sky-500/[0.05] to-transparent">
+          <JudulKecil warna="text-sky-300">AUDIT FORMULA W1–W{d!.auditFormula.length} — setiap angka tab dilacak ke formula TERLIHAT dengan input hidup sekarang; satu angka tak berformula = kebohongan dan wajib dilaporkan</JudulKecil>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full text-left text-[11px]">
+              <thead className="bg-sky-500/10 text-sky-200"><tr><th className="px-2 py-1">kode</th><th className="py-1">nama</th><th className="py-1">formula (dibaca dari kode mesin)</th><th className="py-1">input hidup</th><th className="py-1">hasil sekarang</th><th className="py-1">dasar</th></tr></thead>
+              <tbody>
+                {d!.auditFormula.map((a) => (
+                  <tr key={a.kode} className="border-t border-white/5 align-top">
+                    <td className="px-2 py-1.5 font-black text-sky-300 whitespace-nowrap">{a.kode}</td>
+                    <td className="py-1.5 text-neutral-200">{a.nama}</td>
+                    <td className="py-1.5 text-neutral-400 max-w-[280px]">{a.formula}</td>
+                    <td className="py-1.5 text-neutral-400 max-w-[220px]">{a.input}</td>
+                    <td className="py-1.5 font-bold text-neutral-100">{a.hasil}</td>
+                    <td className="py-1.5">{wsDasarChip(a.dasar)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-1 text-[10.5px] text-neutral-500">rumus bukan karangan — dibaca langsung dari <code className="text-neutral-400">hitungWallstreet()</code> (wallstreet.ts); nilai input &amp; hasil adalah keadaan hidup saat data dimuat, data server dihangatkan penambang tiap 120 dtk (anti cold start).</p>
+        </Kartu>
+      )}
 
       {/* ====== RENCANA TEMPUR HARIAN (wallstreet-tempur-v1, hukum 34) ====== */}
       <RencanaTempur t={tempur} />

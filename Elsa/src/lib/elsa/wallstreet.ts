@@ -172,6 +172,19 @@ export type AliranModalJ = {
   teks: string;
 };
 
+// ---- audit formula W-series (wallstreet-v4): setiap angka tab dilacak ke
+//      formula TERLIHAT dgn input hidup sekarang — rumus dibaca langsung dari
+//      kode hitungWallstreet, nol formula tersembunyi (mandat pemilik
+//      "nol formula tersembunyi, bila satu angka tak bisa dilacak =
+//      kebohongan dan wajib dilaporkan", diwarisi pola F1-F7 parabolik)
+export type AuditFormula = {
+  kode: string; nama: string;
+  formula: string;      // rumus asli dari kode mesin
+  input: string;        // nilai input hidup saat ini
+  hasil: string;        // hasil terukur saat ini
+  dasar: DasarJ;
+};
+
 export type WallstreetData = {
   at: string; hargaKini: number | null; hargaSumber: string;
   volume24j: number | null; supplyToken: number;
@@ -200,6 +213,8 @@ export type WallstreetData = {
   asimSkor: SkorSenjata;
   bendera: Bendera[];
   biayaSmartTerbobot: { nilai: number; premiumPct: number | null } | null;
+  // ---- v4 (hukum 40-era): audit formula W-series terbuka
+  auditFormula: AuditFormula[];
 };
 
 export type MasukanWallstreet = {
@@ -981,6 +996,97 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
     teks: `Sisi pintar neto ${(netoPintar / 1e6).toFixed(1)}jt ELSA (${netoPintarPct >= 0 ? '+' : ''}${netoPintarPct.toFixed(2)}% supply) vs sisi cepat ${(netoCepat / 1e6).toFixed(1)}jt ELSA. ${oi != null ? `Perp: OI ${(oi / 1e6).toFixed(1)}jt ELSA${oiDelta != null ? ` (${oiDelta > 0 ? '+' : ''}${oiDelta.toFixed(1)}% 7 hari)` : ''}, funding ${fundKini != null ? `${(fundKini * 100).toFixed(3)}% kini` : '—'} / mean ${fundMean != null ? `${(fundMean * 100).toFixed(3)}%` : '—'}.` : 'Derivatif belum terbaca.'} ${lsrB != null ? `Akun ritel: ${lsrB.toFixed(1)}% beli vs ${lsrS!.toFixed(1)}% jual.` : ''} — Aliran modal adalah jejak darah yang tidak bisa dibohongi; yang bisa bohong hanya cara bacanya.`,
   };
 
+  // ============================================================
+  // 11) AUDIT FORMULA W-SERIES (wallstreet-v4) — setiap angka tab
+  //     dilacak ke formula terlihat; input & hasil = keadaan hidup sekarang.
+  // ============================================================
+  const auditFormula: AuditFormula[] = [
+    {
+      kode: 'W1', nama: 'momen harga 7j / 30j',
+      formula: '(hargaKini − close[−nJam]) ÷ close[−nJam] × 100',
+      input: `nJam 168 (7 hari) & 720 (30 hari) · ${candles.length} candle 1j`,
+      hasil: `7j ${momen7j != null ? (momen7j >= 0 ? '+' : '') + momen7j.toFixed(1) + '%' : 'NULL jujur (candle kurang)'} · 30j ${momen30j != null ? (momen30j >= 0 ? '+' : '') + momen30j.toFixed(1) + '%' : 'NULL jujur'}`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W2', nama: 'neraca negative-sum (biaya sistem)',
+      formula: 'total24j = vol24j × [tarifVenue% × (1−porsiDex%) + porsiDex% × tarifDex% + geser%] · perTahun = ×365',
+      input: `vol24j ${volume24j != null ? `$${Math.round(volume24j).toLocaleString('en-US')}` : '—'} · tarif venue ${tarifVenuePct}% (ASUMSI jadwal publik) · DEX ${tarifDexPct}% × porsi ${porsiDexPct}% · geser ${geserPct}%`,
+      hasil: volume24j ? `$${Math.round(total24j).toLocaleString('en-US')}/hari · $${Math.round(neraca.perTahun).toLocaleString('en-US')}/tahun lenyap` : 'volume belum terbaca — nol karangan',
+      dasar: 'ASUMSI',
+    },
+    {
+      kode: 'W3', nama: 'imbalance tape (kacamata pasar)',
+      formula: '(takerBeli − takerJual) ÷ (takerBeli + takerJual) × 100 · >+12% BELI_DOMINAN · <−12% JUAL_DOMINAN',
+      input: `${k.nPrint} cetakan dalam ${k.rentangMenit} menit · beli $${Math.round(k.beliUsd).toLocaleString('en-US')} vs jual $${Math.round(k.jualUsd).toLocaleString('en-US')}`,
+      hasil: `imbalance ${k.imbansPct > 0 ? '+' : ''}${k.imbansPct.toFixed(0)}% → ${k.tekanKini.replace('_', ' ')}`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W4', nama: 'detektor kejutan pump/dump',
+      formula: 'ret6j = close[i+6]÷close[i]−1 · volX = mean(v 6j) ÷ median(v 30 hari) · PUMP: ret ≥ +15% & volX ≥ 2.0× · DUMP: ret ≤ −12% & volX ≥ 2.0× · nasib: retrace/pantul ≥ 15% → DISTRIBUSI/BERTAHAN · jeda anti-dobel 12 jam',
+      input: `AMB_PUMP ${AMB_PUMP} · AMB_DUMP ${AMB_DUMP} · AMB_VOLX ${AMB_VOLX} · jendela ${JENDELA} jam · ${candles.length} candle`,
+      hasil: `${kejutan.length} kejutan terdeteksi (${nPump} pump · ${kejutan.length - nPump} dump) · ${kejutan7hari} dalam 7 hari`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W5', nama: 'fase aktif skema 5 fase',
+      formula: 'pohon keputusan: m7>25 & flipDist>5 → F4 · m7>10 → F3 · m7<−12 → F5 · m30>30 → F3 · flipDist>8 → F4 · else F2',
+      input: `m7 ${momen7j != null ? momen7j.toFixed(1) + '%' : '—'} · m30 ${momen30j != null ? momen30j.toFixed(1) + '%' : '—'} · flip+distribusi ${pctFlipDist.toFixed(2)}% supply`,
+      hasil: `FASE ${faseNomor} — ${faseAlasan}`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W6', nama: 'skor teater pasar',
+      formula: 'base fase {1:20, 2:35, 3:65, 4:85, 5:45} + min(24, kejutan7hari×8) + (|imbans|>30→+10) + (volSpike24>2→+10) + (m7>20→+15) · clamp 0–100',
+      input: `fase ${faseNomor} (base ${({ 1: 20, 2: 35, 3: 65, 4: 85, 5: 45 } as Record<number, number>)[faseNomor] ?? 30}) · kejutan7hari ${kejutan7hari} (×8) · imbans ${k.imbansPct.toFixed(0)}% · volSpike24 ${volSpike24.toFixed(1)}× · m7 ${momen7j != null ? momen7j.toFixed(1) + '%' : '—'}`,
+      hasil: `${skorTeater}/100 → ${labelTeater}`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W7', nama: 'skor tujuh pilar (gabung komponen)',
+      formula: 'skor pilar = Σ(skor_komponen × bobot_komponen) ÷ Σbobot_komponen · tiap komponen clamp 0–100',
+      input: `7 pilar × ${pilar.reduce((s, p) => s + p.komponen.length, 0)} komponen berbobot (bobot tiap komponen tercetak di kartu pilar)`,
+      hasil: pilar.map((p) => `P${p.nomor} ${p.skor}`).join(' · '),
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W8', nama: 'premium harga vs cost-basis on-chain',
+      formula: 'biayaTerbobot = Σ(avgBuy × holding) ÷ Σholding · premium = (hargaKini − biayaTerbobot) ÷ biayaTerbobot × 100',
+      input: `${denganAvg.length} dompet berbiaya · bobot ${bobotSemua > 0 ? `${(bobotSemua / 1e6).toFixed(1)}jt ELSA` : '—'} · biaya terbobot ${biayaTerbobot != null ? `$${biayaTerbobot.toPrecision(3)}` : '—'}`,
+      hasil: premiumPct != null ? `premium +${premiumPct.toFixed(1)}% di atas biaya terbobot` : 'biaya belum tergali — NULL jujur',
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W9', nama: 'aliran modal per ring (neto transfer)',
+      formula: 'neto(ring) = ΣtransferMasuk − ΣtransferKeluar (yang TERLIHAT on-chain) · netoUsd = neto × hargaKini',
+      input: `${m.wallets.length} dompet × 6 kelompok ring · harga $${h > 0 ? h.toPrecision(3) : '—'}`,
+      hasil: `pintar neto ${(netoPintar / 1e6).toFixed(1)}jt · cepat neto ${(netoCepat / 1e6).toFixed(1)}jt ELSA`,
+      dasar: 'BUKTI',
+    },
+    {
+      kode: 'W10', nama: 'lag narasi vs harga',
+      formula: 'ekstrem = candle |Δ%| maksimum dalam ±72 jam kejadian · lagHari = (tKejadian − tEkstrem) ÷ 864e5 · |lag| ≤ 1.5 hari = BARENG',
+      input: `${narasiTergali} kejadian ber-tanggal · ${lagList.length} bisa diukur`,
+      hasil: lagList.length ? `lag median ${lagMedian > 0 ? '+' : ''}${lagMedian.toFixed(1)} hari (${lagMedian > 0 ? 'harga bergerak DULU' : 'narasi ditembak dulu'})` : 'belum bisa diukur — jujur',
+      dasar: 'SUMBER',
+    },
+    {
+      kode: 'W11', nama: 'unlock terjadwal (jadwal exit mereka)',
+      formula: 'sum12 = Σ jumlah unlock (now, now+365h] · pctSum12 = sum12 ÷ supply × 100',
+      input: `${jadwalMs.length} tranche tergali · supply ${m.supplyToken > 0 ? `${(m.supplyToken / 1e6).toFixed(0)}jt` : '—'}`,
+      hasil: dekat ? `terdekat ${(dekat.jumlah / 1e6).toFixed(1)}jt (${dekat.pct}%) dalam ${hariLagi} hari · 12 bulan ${(sum12 / 1e6).toFixed(0)}jt (${unlockInfo.pctSum12Bulan.toFixed(1)}% supply)` : 'jadwal belum tergali',
+      dasar: 'SUMBER',
+    },
+    {
+      kode: 'W12', nama: 'bendera peringatan (ambang tetap)',
+      formula: 'PUMP_DUMP: kejutan7 ≥2 MERAH / =1 KUNING · DISTRIBUSI: F4 MERAH / flipDist>8 KUNING · EUFORIA: turnover≥20 & premium≥40 MERAH / ≥12 atau ≥30 KUNING · SQUEEZE: skew≤−15 MERAH / ≤−8 KUNING · UNLOCK: ≤14 hari MERAH / ≤45 KUNING',
+      input: `kejutan7 ${kejutan7hari} · fase ${faseNomor} · turnover ${suhuTurnover != null ? suhuTurnover.toFixed(1) + '%' : '—'} · premium ${premiumPct != null ? premiumPct.toFixed(0) + '%' : '—'} · skew ${lsrSkew != null ? lsrSkew.toFixed(1) : '—'} · unlock ${hariLagi != null ? hariLagi + ' hari' : '—'}`,
+      hasil: bendera.map((b) => `${b.kunci}:${b.level}`).join(' · '),
+      dasar: 'BUKTI',
+    },
+  ];
+
   return {
     at, hargaKini, hargaSumber: m.hargaSumber,
     volume24j, supplyToken: m.supplyToken,
@@ -996,5 +1102,7 @@ export function hitungWallstreet(m: MasukanWallstreet): WallstreetData {
     // v2 (hukum 32)
     pilar, mesin, aliranModal, timelineNarasi, unlock: unlockInfo,
     exitLiq, asimSkor, bendera, biayaSmartTerbobot,
+    // v4 (audit formula W-series)
+    auditFormula,
   };
 }
