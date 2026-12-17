@@ -76206,3 +76206,10 @@
 {"at":"2026-12-17T02:49:02.000Z","peristiwa":"MULAI","detail":{"pid":2936,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-17T02:49:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":27,"mode":"dev.sh"}}
 {"at":"2026-12-17T02:49:39.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/bluai/ujian-mandiri 404 in 145ms (compile: 59ms, render: 86ms)  GET /api/eul/ujian-mandiri 404 in 31ms (compile: 4ms, render: 27ms)  POST /api/bluai 404 in 75ms (compile: 3ms, render: 72ms)  POST /api/eul/persilangan 404 in 47ms (compile: 3ms, render"}}
+{"at":"2026-12-17T02:54:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/bluai/ujian-mandiri 404 in 145ms (compile: 59ms, render: 86ms)  GET /api/eul/ujian-mandiri 404 in 31ms (compile: 4ms, render: 27ms)  POST /api/bluai 404 in 75ms (compile: 3ms, render: 72ms)  POST /api/eul/persilangan 404 in 47ms (compile: 3ms, render","restart_ke":0}}
+{"at":"2026-12-17T02:54:39.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-17T02:54:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-17T02:55:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-17T02:55:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-17T02:56:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-17T02:56:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
