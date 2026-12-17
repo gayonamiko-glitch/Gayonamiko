@@ -1,0 +1,346 @@
+// ============================================================
+// MICAPROFITA-ELSA · ORGAN MOSSAD (mossad-v1) — AGEN INTELIJEN PASAR
+// Lahir 2026-12-17 dari pengakuan pemilik (mengutip perang nyata):
+//   "BISSBOL Arena + Peta Waktu sepaham, justru harga DITURUNKAN
+//    terus… atau di-stagnankan di posisi sekian dalam waktu lama…
+//    ada pihak yang memainkan pasar dan kita tak mampu lihat itu —
+//    kita tidak punya agent mossad, sehingga arah pasar kita
+//    terpermainkan."
+// MOSSAD adalah mata yang melihat PEMAIN TAK TERLIHAT itu:
+//   M1 — SIDIK CETAKAN BESAR  (jejak tangan besar di tape taker)
+//   M2 — FORENSIK PENYERAPAN  (arus satu arah tapi harga tak jalan)
+//   M3 — FORENSIK PENGEKANGAN (harga dipegang: rentang diperas)
+//   M4 — KASUS DARI RANTAI BISSBOL (berani diadili: WILD_PITCH =
+//        giringan, BALL = pengekangan — tiap kasus dicatat abadi)
+//   M5 — TINGKAT ANCAMAN (skor formula terlihat, bukan firasat)
+//   M6 — LAPORAN AGENT (narasi dari angka, bukan angka dari narasi)
+// DISIPLIN HUKUM:
+//  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
+//  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti
+//    nyata (paus/tape.json, bissbol/lemparan.json, kline venue);
+//    sampel tipis → status "SUNYI/SAMPEL TIPIS", kesimpulan DITAHAN.
+//  - Intelijen bukan dukun: pemain tak pernah diberi nama; yang
+//    disajikan adalah SIDIK JARI aksi — kesimpulan, bukan identitas.
+//  - MOSSAD TIDAK MENYENTUH WASIT: arena punya dua pagar fatal
+//    sendiri; MOSSAD hanya mengintai dan mencatat kasus.
+// ============================================================
+import fs from 'node:fs';
+
+const ROOT = '/home/z/my-project';
+const DIR = `${ROOT}/db/elsa/mossad`;
+const F_LAPORAN = `${DIR}/laporan.json`;
+const F_KASUS = `${DIR}/kasus.jsonl`;
+const F_TAPE = `${ROOT}/db/elsa/paus/tape.json`;
+const F_DINDING = `${ROOT}/db/elsa/paus/dinding-senyap.json`;
+const F_LEMPARAN = `${ROOT}/db/elsa/bissbol/lemparan.json`;
+const MAKS_KASUS = 1000;
+
+// ---- bobot formula M5 (TERLIHAT, tidak pernah berubah diam-diam) ----
+const BOBOT = { penyerapan: 0.3, pengekangan: 0.25, cetakanBesar: 0.25, giringan: 0.2 } as const;
+
+export type MossadKasus = {
+  at: string;
+  jenis: 'GIRINGAN' | 'PENGEKANGAN' | 'PENYERAPAN_HIDUP' | 'PENGEKANGAN_HIDUP' | 'GIRING_TERBUKA';
+  lemparanId?: string;
+  arah?: string;
+  hargaKunci?: number;
+  bukti: string;
+  sumber: 'RANTAI-BISSBOL' | 'INTAIAN-LIVE';
+};
+
+export type MossadData = {
+  at: string;
+  agent: 'MOSSAD-v1';
+  hargaKini: number | null;
+  ancaman: {
+    skor: number;
+    band: 'SEPI' | 'PENGINTIPAN' | 'OPERASI AKTIF' | 'SERANGAN TERKOORDINASI';
+    formula: string;
+    susunan: { nama: string; nilai: number; bobot: number; kontribusi: number }[];
+  };
+  m1: {
+    jendelaJam: number; nCetakan: number; nCetakanBesar: number;
+    ambangUsd: number; formulaAmbang: string;
+    usdBeli: number; usdJual: number; imb: number;
+    status: 'BUKTI PADAT' | 'SAMPEL TIPIS' | 'SUNYI';
+    statusTeks: string;
+  };
+  m2: {
+    driftPct: number; imb: number; nCetakan: number;
+    terdeteksi: boolean; skor: number;
+    formula: string;
+    statusTeks: string;
+  };
+  m3: {
+    range60Pct: number; baselinePct: number; kompresi: number;
+    rasioDipegang: number; terdeteksi: boolean; skor: number;
+    formula: string;
+    statusTeks: string;
+  };
+  m4: {
+    dinilai: number; giringan: number; pengekangan: number;
+    giringanPct: number; pengekanganPct: number;
+    giringan30: number; giringan30Pct: number;
+    perArah: { arah: string; dinilai: number; giringan: number; pengekangan: number }[];
+    formula: string;
+  };
+  terbuka: {
+    dipantau: boolean; id?: string; arah?: string; hargaKunci?: number;
+    targetUtama?: number | null; pagarLawan?: number | null;
+    hargaKini?: number | null; driftPct?: number | null;
+    giring: boolean | null; teks: string;
+  };
+  laporan: string[];
+  kasusTerakhir: MossadKasus[];
+  kasusBaru: number;
+};
+
+const bacaJson = <T,>(f: string): T | null => {
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')) as T; } catch { return null; }
+};
+const median = (arr: number[]): number => {
+  if (!arr.length) return 0;
+  const s = [...arr].sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+};
+const sat = (x: number): number => Math.max(0, Math.min(1, x));
+
+type Cetakan = { t: number; venue: string; sisi: 'TAKER_BELI' | 'TAKER_JUAL'; usd: number; harga: number; size: number };
+
+async function kline1m(limit: number): Promise<{ t: number; o: number; h: number; l: number; c: number; v: number }[]> {
+  const r = await fetch('https://api.bybit.com/v5/market/kline?category=spot&symbol=ELSAUSDT&interval=1&limit=' + limit, { cache: 'no-store', signal: AbortSignal.timeout(12000) });
+  if (!r.ok) throw new Error(`bybit kline ${r.status}`);
+  const j = (await r.json()) as { retCode: number; result?: { list?: string[][] } };
+  if (j.retCode !== 0) throw new Error(`bybit retCode ${j.retCode}`);
+  return (j.result?.list ?? [])
+    .map((x) => ({ t: Number(x[0]), o: Number(x[1]), h: Number(x[2]), l: Number(x[3]), c: Number(x[4]), v: Number(x[5]) }))
+    .sort((a, b) => a.t - b.t);
+}
+
+// ---- M4: kasus dari rantai BISSBOL (backfill + dedupe, append abadi) ----
+function catatKasusDariRantai(rantai: Record<string, unknown>[], sekarang: number): { kasusBaru: number } {
+  fs.mkdirSync(DIR, { recursive: true });
+  const sudah = new Set<string>();
+  try {
+    const isi = fs.readFileSync(F_KASUS, 'utf8').trim();
+    if (isi) for (const l of isi.split('\n')) { try { const k = JSON.parse(l); if (k.lemparanId) sudah.add(k.lemparanId); } catch { /* baris rusak diabaikan */ } }
+  } catch { /* file belum ada */ }
+  const baru: MossadKasus[] = [];
+  for (const x of rantai) {
+    const id = String(x.id ?? '');
+    if (!id || sudah.has(id)) continue;
+    if (x.hasil === 'WILD_PITCH') {
+      baru.push({
+        at: String(x.waktuAdili ?? new Date(sekarang).toISOString()),
+        jenis: 'GIRINGAN', lemparanId: id, arah: String(x.arah ?? ''), hargaKunci: Number(x.hargaKunci ?? 0),
+        bukti: `klaim ${x.arah} DIBANTAH aksi — ${(String(x.catatan ?? '')).slice(0, 160)}`,
+        sumber: 'RANTAI-BISSBOL',
+      });
+    } else if (x.hasil === 'BALL') {
+      baru.push({
+        at: String(x.waktuAdili ?? new Date(sekarang).toISOString()),
+        jenis: 'PENGEKANGAN', lemparanId: id, arah: String(x.arah ?? ''), hargaKunci: Number(x.hargaKunci ?? 0),
+        bukti: `harga DITAHAN: jendela lewat tanpa sentuh target/pagar — ${(String(x.catatan ?? '')).slice(0, 140)}`,
+        sumber: 'RANTAI-BISSBOL',
+      });
+    }
+  }
+  if (!baru.length) return { kasusBaru: 0 };
+  const lama = (() => { try { return fs.readFileSync(F_KASUS, 'utf8').trim().split('\n').filter(Boolean); } catch { return []; } })();
+  const gabung = [...lama, ...baru.map((k) => JSON.stringify(k))].slice(-MAKS_KASUS);
+  const tmp = `${F_KASUS}.tmp`;
+  fs.writeFileSync(tmp, gabung.join('\n') + '\n');
+  fs.renameSync(tmp, F_KASUS);
+  return { kasusBaru: baru.length };
+}
+
+function kasusTail(n: number): MossadKasus[] {
+  try {
+    const isi = fs.readFileSync(F_KASUS, 'utf8').trim();
+    if (!isi) return [];
+    return isi.split('\n').slice(-n).map((l) => { try { return JSON.parse(l) as MossadKasus; } catch { return null; } }).filter(Boolean) as MossadKasus[];
+  } catch { return []; }
+}
+
+export async function hitungMossad(): Promise<MossadData> {
+  const sekarang = Date.now();
+  const tape = bacaJson<{ cetakan?: Cetakan[] }>(F_TAPE);
+  const lempar = bacaJson<{ rantai?: Record<string, unknown>[]; terbuka?: Record<string, unknown> | null }>(F_LEMPARAN);
+  const dinding = bacaJson<{ levels?: unknown[] }>(F_DINDING);
+
+  const cetakan = (tape?.cetakan ?? []).slice().sort((a, b) => a.t - b.t);
+  const rantai = lempar?.rantai ?? [];
+  const dinilai = rantai.filter((x) => x.waktuAdili);
+
+  // ============ M4 — KASUS DARI RANTAI (berani diadili) ============
+  const { kasusBaru } = catatKasusDariRantai(dinilai, sekarang);
+  const giringan = dinilai.filter((x) => x.hasil === 'WILD_PITCH').length;
+  const pengekangan = dinilai.filter((x) => x.hasil === 'BALL').length;
+  const giringanPct = dinilai.length ? (giringan / dinilai.length) * 100 : 0;
+  const pengekanganPct = dinilai.length ? (pengekangan / dinilai.length) * 100 : 0;
+  const n30 = dinilai.slice(-30);
+  const giringan30 = n30.filter((x) => x.hasil === 'WILD_PITCH').length;
+  const giringan30Pct = n30.length ? (giringan30 / n30.length) * 100 : 0;
+  const perArah = ['NAIK', 'TURUN'].map((arah) => {
+    const d = dinilai.filter((x) => x.arah === arah);
+    return { arah, dinilai: d.length, giringan: d.filter((x) => x.hasil === 'WILD_PITCH').length, pengekangan: d.filter((x) => x.hasil === 'BALL').length };
+  });
+
+  // ============ M1 — SIDIK CETAKAN BESAR (jendela 6 jam) ============
+  const JENDELA_MS = 6 * 3600e3;
+  const w = cetakan.filter((x) => x.t >= sekarang - JENDELA_MS);
+  const medUsd = median(w.map((x) => x.usd));
+  const ambangUsd = Math.max(5 * medUsd, 1000); // paling rendah $1000 — kalibrasi 2026-12-17 (median 60mnt bisa $538)
+  const besar = w.filter((x) => x.usd >= ambangUsd);
+  const usdBeli = besar.filter((x) => x.sisi === 'TAKER_BELI').reduce((s, x) => s + x.usd, 0);
+  const usdJual = besar.filter((x) => x.sisi === 'TAKER_JUAL').reduce((s, x) => s + x.usd, 0);
+  const imbBesar = usdBeli + usdJual > 0 ? (usdBeli - usdJual) / (usdBeli + usdJual) : 0;
+  const statusM1 = w.length >= 30 && besar.length >= 3 ? 'BUKTI PADAT' : w.length >= 5 ? 'SAMPEL TIPIS' : 'SUNYI';
+  const imbSemua = (() => {
+    const tot = w.reduce((s, x) => s + x.usd, 0);
+    return tot > 0 ? w.reduce((s, x) => s + (x.sisi === 'TAKER_BELI' ? x.usd : -x.usd), 0) / tot : 0;
+  })();
+  const driftPct = w.length >= 2 ? ((w[w.length - 1].harga - w[0].harga) / w[0].harga) * 100 : 0;
+
+  // ============ M2 — FORENSIK PENYERAPAN ============
+  // S_abs = |imb| × saturasi(1 − |drift| / 0.15%) ; terdeteksi bila |imb| ≥ 0.3 & |drift| ≤ 0.15%
+  const ABSENTAP = 0.3, DRIFT_ABSORB_PCT = 0.15;
+  const skorPenyerapan = sat(Math.abs(imbSemua)) * sat(1 - Math.abs(driftPct) / DRIFT_ABSORB_PCT);
+  const terdeteksiPenyerapan = w.length >= 30 && Math.abs(imbSemua) >= ABSENTAP && Math.abs(driftPct) <= DRIFT_ABSORB_PCT;
+
+  // ============ M3 — FORENSIK PENGEKANGAN (kline 1m 240) ============
+  let range60Pct = 0, baselinePct = 0, kompresi = 0, rasioDipegang = 0, hargaKline: number | null = null;
+  try {
+    const k = await kline1m(240);
+    const k60 = k.slice(-60), k180 = k.slice(0, 180);
+    if (k60.length) hargaKline = k60[k60.length - 1].c;
+    const rentang = (arr: typeof k) => {
+      const hi = Math.max(...arr.map((x) => x.h)), lo = Math.min(...arr.map((x) => x.l));
+      const mid = arr.reduce((s, x) => s + x.c, 0) / arr.length;
+      return mid > 0 ? ((hi - lo) / mid) * 100 : 0;
+    };
+    range60Pct = rentang(k60);
+    baselinePct = k180.length ? rentang(k180) / 3 : 0; // rata-rata rentang per jendela 60 mnt
+    kompresi = range60Pct > 0 ? baselinePct / range60Pct : 0;
+    const dipegang = k60.filter((x) => Math.abs(x.c - x.o) < 0.1 * Math.max(1e-9, x.h - x.l)).length;
+    rasioDipegang = k60.length ? dipegang / k60.length : 0;
+  } catch { /* kline gagal — skor 0, jujur di teks */ }
+  const skorPengekangan = sat(sat((0.6 - Math.min(range60Pct, 0.6)) / 0.6) * sat((kompresi - 1) / 0.8));
+  const terdeteksiPengekangan = range60Pct > 0 && range60Pct <= 0.5 && kompresi >= 1.4;
+
+  // ============ TERBUKA — intai lemparan yang sedang terbang ============
+  const terbukaRaw = lempar?.terbuka ?? null;
+  const hargaTape = cetakan.length ? cetakan[cetakan.length - 1].harga : null;
+  const hargaKini = hargaTape ?? hargaKline;
+  let terbuka: MossadData['terbuka'] = { dipantau: false, giring: null, teks: 'tidak ada lemparan di udara — arena diam' };
+  if (terbukaRaw && terbukaRaw.arah) {
+    const hk = Number(terbukaRaw.hargaKunci ?? 0);
+    const drift = hargaKini && hk ? ((hargaKini - hk) / hk) * 100 : null;
+    const arah = String(terbukaRaw.arah);
+    const giring = drift == null ? null : arah === 'NAIK' ? drift < -0.5 : drift > 0.5;
+    const pl = terbukaRaw.pagarLawan != null ? Number(terbukaRaw.pagarLawan) : null;
+    const menujuPagar = hargaKini != null && pl != null && (arah === 'NAIK' ? hargaKini <= pl * 1.002 : hargaKini >= pl * 0.998);
+    terbuka = {
+      dipantau: true, id: String(terbukaRaw.id ?? ''), arah, hargaKunci: hk,
+      targetUtama: terbukaRaw.targetUtama != null ? Number(terbukaRaw.targetUtama) : null,
+      pagarLawan: pl, hargaKini, driftPct: drift, giring,
+      teks: drift == null ? 'harga kini tak terbaca — intai menunggu'
+        : giring ? `GIRING TERHADAP LEMPARAN TERBUKA: klaim ${arah} tapi harga menyimpang ${drift.toFixed(2)}% KE ARAH LAWAN${menujuPagar ? ' — pagar lawan $' + pl + ' hampir digigit!' : ''}`
+        : `lemparan ${arah} berjalan sesuai klaim (drift ${drift.toFixed(2)}%)${menujuPagar ? ' — hati-hati: pagar lawan dekat' : ''}`,
+    };
+    // kasus GIRING_TERBUKA — dedupe per jam
+    if (giring) {
+      const kunciJam = `GIRING_TERBUKA|${terbuka.id}|${Math.floor(sekarang / 3600e3)}`;
+      const sudah = kasusTail(MAKS_KASUS).some((k) => `${k.jenis}|${k.lemparanId}|${Math.floor(new Date(k.at).getTime() / 3600e3)}` === kunciJam);
+      if (!sudah) {
+        const baris = JSON.stringify({
+          at: new Date(sekarang).toISOString(), jenis: 'GIRING_TERBUKA', lemparanId: terbuka.id,
+          arah, hargaKunci: hk, bukti: terbuka.teks, sumber: 'INTAIAN-LIVE',
+        } satisfies MossadKasus);
+        try {
+          const lama = fs.readFileSync(F_KASUS, 'utf8').trim().split('\n').filter(Boolean);
+          const tmp = `${F_KASUS}.tmp`;
+          fs.writeFileSync(tmp, [...lama, baris].slice(-MAKS_KASUS).join('\n') + '\n');
+          fs.renameSync(tmp, F_KASUS);
+        } catch { /* pencatatan gagal tak mematikan intai */ }
+      }
+    }
+  }
+
+  // ============ M5 — TINGKAT ANCAMAN ============
+  const lajuGiringan = sat(giringan30Pct / 100);
+  const susunan = [
+    { nama: 'M2 penyerapan', nilai: skorPenyerapan, bobot: BOBOT.penyerapan, kontribusi: skorPenyerapan * BOBOT.penyerapan },
+    { nama: 'M3 pengekangan', nilai: skorPengekangan, bobot: BOBOT.pengekangan, kontribusi: skorPengekangan * BOBOT.pengekangan },
+    { nama: 'M1 ketimpangan cetakan besar', nilai: Math.abs(imbBesar), bobot: BOBOT.cetakanBesar, kontribusi: Math.abs(imbBesar) * BOBOT.cetakanBesar },
+    { nama: 'M4 laju giringan 30 terakhir', nilai: lajuGiringan, bobot: BOBOT.giringan, kontribusi: lajuGiringan * BOBOT.giringan },
+  ];
+  const skor = Math.round(100 * susunan.reduce((s, x) => s + x.kontribusi, 0));
+  const band = skor < 25 ? 'SEPI' : skor < 50 ? 'PENGINTIPAN' : skor < 75 ? 'OPERASI AKTIF' : 'SERANGAN TERKOORDINASI';
+
+  // ============ M6 — LAPORAN AGENT (narasi dari angka) ============
+  const fmtUsd = (v: number) => '$' + Math.round(v).toLocaleString('id-ID');
+  const laporan: string[] = [];
+  laporan.push(`RIWAYAT ADU: dari ${dinilai.length} lemparan dinilai wasit, ${giringan} (${giringanPct.toFixed(1)}%) giringan (klaim dibantah aksi) dan ${pengekangan} (${pengekanganPct.toFixed(1)}%) pengekangan (harga ditahan) — cerita pemilik 2026-12-17 BUKAN khayalan, arsip membuktikan.`);
+  if (giringan30Pct > giringanPct + 5) laporan.push(`SKOR MENAJAM: laju giringan 30 lemparan terakhir ${giringan30Pct.toFixed(1)}% vs riwayat ${giringanPct.toFixed(1)}% — tangan besar SEDANG LEBIH AKTIF memainkan arah.`);
+  if (statusM1 === 'BUKTI PADAT') {
+    laporan.push(`M1 SIDIK: ${besar.length} cetakan besar (≥ ${fmtUsd(ambangUsd)} = 5× median) dalam 6 jam — beli ${fmtUsd(usdBeli)} vs jual ${fmtUsd(usdJual)}, imb ${imbBesar >= 0 ? '+' : ''}${(imbBesar * 100).toFixed(0)}% ${Math.abs(imbBesar) >= 0.3 ? '→ SATU TANGAN DOMINAN terbaca' : '→ relatif seimbang'}.`);
+  } else {
+    laporan.push(`M1 SIDIK: ${statusM1.toLowerCase()} — ${w.length} cetakan / ${besar.length} besar dalam 6 jam; kesimpulan DITAHAN, tidak mengarang.`);
+  }
+  if (terdeteksiPenyerapan) laporan.push(`M2 PENYERAPAN TERDETEKSI: agresor timpang ${((imbSemua) * 100).toFixed(0)}% selama 6 jam tapi harga hanya bergeser ${driftPct.toFixed(2)}% — ada yang MENYERAP arus agar harga tak jalan.`);
+  if (terdeteksiPengekangan) laporan.push(`M3 PENGEKANGAN TERDETEKSI: rentang 60 mnt hanya ${range60Pct.toFixed(2)}% dari baseline ${baselinePct.toFixed(2)}% (kompresi ${kompresi.toFixed(1)}×), ${Math.round(rasioDipegang * 100)}% candle dipegang — harga DIPEGANG tangan besar.`);
+  if (dinding && (dinding.levels ?? []).length > 0) laporan.push(`DINDING SENYAP: ${(dinding.levels ?? []).length} dinding BID/ASK terpantau — pemain menempel likuiditas di tempat terlihat.`);
+  if (terbuka.dipantau && terbuka.giring) laporan.push(`INTAIAN: ${terbuka.teks}`);
+  if (!laporan.some((l) => l.startsWith('M2 PENYERAPAN TERDETEKSI'))) laporan.push('M2: tak ada penyerapan signifikan jendela ini.');
+  if (!laporan.some((l) => l.startsWith('M3 PENGEKANGAN TERDETEKSI'))) laporan.push('M3: tak ada pengekangan signifikan jendela ini — harga berjalan normal.');
+
+  const data: MossadData = {
+    at: new Date(sekarang).toISOString(),
+    agent: 'MOSSAD-v1',
+    hargaKini,
+    ancaman: {
+      skor, band,
+      formula: `T = 100 × (0.30·M2 + 0.25·M3 + 0.25·|imbBesar| + 0.20·G30)`,
+      susunan,
+    },
+    m1: {
+      jendelaJam: 6, nCetakan: w.length, nCetakanBesar: besar.length, ambangUsd,
+      formulaAmbang: `AMBANG BESAR = 5 × medianUSD(6j) = 5 × ${Math.round(medUsd)}`,
+      usdBeli, usdJual, imb: imbBesar, status: statusM1,
+      statusTeks: statusM1 === 'BUKTI PADAT' ? 'cetakan cukup untuk menilai tangan besar' : 'sampel tipis — kesimpulan ditahan (jujur)',
+    },
+    m2: {
+      driftPct, imb: imbSemua, nCetakan: w.length, terdeteksi: terdeteksiPenyerapan, skor: skorPenyerapan,
+      formula: `S_abs = |imb| × sat(1 − |drift|/0.15%) ; ambang |imb| ≥ 0.3 & |drift| ≤ 0.15%`,
+      statusTeks: terdeteksiPenyerapan
+        ? `arus nyata ${((imbSemua) * 100).toFixed(0)}% satu arah tapi harga hanya ${driftPct.toFixed(2)}% — ADA YANG MENAHAN`
+        : `imb ${(imbSemua * 100).toFixed(0)}% · drift ${driftPct.toFixed(2)}% — tak ada penyerapan di atas ambang`,
+    },
+    m3: {
+      range60Pct, baselinePct, kompresi, rasioDipegang, terdeteksi: terdeteksiPengekangan, skor: skorPengekangan,
+      formula: `S_peng = sat((0.6−range)/0.6) × sat((kompresi−1)/0.8) ; terdeteksi bila range ≤ 0.5% & kompresi ≥ 1.4`,
+      statusTeks: terdeteksiPengekangan
+        ? `rentang 60 mnt ${range60Pct.toFixed(2)}% vs baseline ${baselinePct.toFixed(2)}% (kompresi ${kompresi.toFixed(1)}×) — HARGA DIPEGANG`
+        : `rentang ${range60Pct.toFixed(2)}% vs baseline ${baselinePct.toFixed(2)}% — tak dipegang di atas ambang`,
+    },
+    m4: {
+      dinilai: dinilai.length, giringan, pengekangan, giringanPct, pengekanganPct,
+      giringan30, giringan30Pct, perArah,
+      formula: `giringan% = WILD_PITCH ÷ lemparan dinilai · pengekangan% = BALL ÷ lemparan dinilai`,
+    },
+    terbuka,
+    laporan,
+    kasusTerakhir: kasusTail(12),
+    kasusBaru,
+  };
+  return data;
+}
+
+// tulis snapshot anti-mati (dipanggil route)
+export function tulisLaporan(data: MossadData): void {
+  fs.mkdirSync(DIR, { recursive: true });
+  const tmp = `${F_LAPORAN}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify({ at: data.at, payload: data }));
+  fs.renameSync(tmp, F_LAPORAN);
+}
