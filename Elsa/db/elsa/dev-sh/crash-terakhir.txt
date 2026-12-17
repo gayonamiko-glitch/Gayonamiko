@@ -1,26 +1,5 @@
- GET /api/elsa 200 in 114ms (compile: 7ms, render: 107ms)
- GET /api/elsa/wallstreet 200 in 5.2s (compile: 858ms, render: 4.3s)
- POST /api/elsa/briefing 200 in 1201ms (compile: 1175ms, render: 27ms)
- GET /api/elsa/wallstreet 200 in 5.2s (compile: 212ms, render: 5.0s)
- GET /api/elsa 200 in 58ms (compile: 10ms, render: 49ms)
- GET /api/elsa/bissbol 200 in 7.7s (compile: 884ms, render: 6.8s)
- GET /api/elsa/bissbol 200 in 7.8s (compile: 825ms, render: 6.9s)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1745µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 10ms (compile: 4ms, render: 7ms)
- GET /api/elsa 200 in 133ms (compile: 46ms, render: 88ms)
- GET /api/elsa/wallstreet 200 in 405ms (compile: 1345µs, render: 404ms)
- GET /api/elsa/wallstreet 200 in 511ms (compile: 84ms, render: 427ms)
- GET /api/elsa/nadi 200 in 728ms (compile: 616ms, render: 112ms)
- GET /api/elsa/nadi 200 in 94ms (compile: 51ms, render: 43ms)
- GET /api/btr 404 in 14.1s (compile: 13.6s, render: 572ms)
- GET /api/eul 404 in 17.0s (compile: 16.5s, render: 491ms)
- GET /api/bluai 404 in 23.5s (compile: 23.0s, render: 478ms)
- GET /api/bluai 404 in 23.5s (compile: 23.0s, render: 463ms)
- GET /api/eul 404 in 23.5s (compile: 23.0s, render: 450ms)
- GET /api/pharos 404 in 23.5s (compile: 23.0s, render: 438ms)
-Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:371:17)
+    at async panenBerita (src/lib/elsa/guru.ts:373:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -32,9 +11,30 @@ Failed to invoke remote function: Error: Function invoke failed with status 401:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
- GET /api/bluai/ujian-mandiri 404 in 145ms (compile: 59ms, render: 86ms)
- GET /api/eul/ujian-mandiri 404 in 31ms (compile: 4ms, render: 27ms)
- POST /api/bluai 404 in 75ms (compile: 3ms, render: 72ms)
- POST /api/eul/persilangan 404 in 47ms (compile: 3ms, render: 44ms)
- GET /api/eul 404 in 156ms (compile: 3ms, render: 152ms)
- GET /api/elsa/ujian-mandiri 200 in 5.1s (compile: 3ms, render: 5.1s)
+ GET /api/elsa 200 in 18ms (compile: 1574µs, render: 17ms)
+ GET /api/elsa 200 in 19ms (compile: 1719µs, render: 18ms)
+ GET /api/elsa 200 in 21ms (compile: 1495µs, render: 20ms)
+Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
+ GET /api/elsa 200 in 20ms (compile: 1786µs, render: 18ms)
+ GET /api/elsa/praduga 200 in 7ms (compile: 3ms, render: 4ms)
+ GET /api/elsa/lmcf 200 in 7ms (compile: 3ms, render: 4ms)
+ GET /api/elsa/jalur 200 in 253ms (compile: 8ms, render: 245ms)
+ GET /api/elsa/gravitas 200 in 278ms (compile: 19ms, render: 259ms)
+ GET /api/pharos 404 in 42ms (compile: 2ms, render: 40ms)
+ GET /api/btr 404 in 84ms (compile: 64ms, render: 19ms)
+ GET /api/elsa 200 in 2.2s (compile: 1525µs, render: 2.2s)
+ GET /api/elsa 200 in 2.7s (compile: 1543µs, render: 2.7s)
+ GET /api/elsa 200 in 473ms (compile: 1442µs, render: 472ms)
