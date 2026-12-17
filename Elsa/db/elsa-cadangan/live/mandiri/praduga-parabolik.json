@@ -1,14 +1,14 @@
 {
- "at": "2026-12-17T17:38:05Z",
+ "at": "2026-12-17T17:41:11Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 60.7,
+ "masihNaikSkor": 67.1,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.11286,
+ "harga": 0.11253,
  "puncak24j": 0.11443,
- "umurPuncakMenit": 108.8,
- "drawdownPct": 1.37,
+ "umurPuncakMenit": 112.0,
+ "drawdownPct": 1.66,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.18%, 8/15 menit positif",
-  "puncak 24j 109 mnt lalu, harga 1.4% di bawahnya",
-  "tarik-balik 1.4% dari puncak",
-  "imbang beli -48%",
-  "perubahan 24j +10.25%",
+  "momen5m +0.35%, 8/15 menit positif",
+  "puncak 24j 112 mnt lalu, harga 1.7% di bawahnya",
+  "tarik-balik 1.7% dari puncak",
+  "imbang beli -83%",
+  "perubahan 24j +9.48%",
   "funding 0.005% — dingin",
   "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-17T17:38:05Z",
+  "at": "2026-12-17T17:41:11Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-17T16:37:06Z",
+  "prediksiAt": "2026-12-17T16:40:16Z",
   "prediksi": "NAIK-KUAT",
-  "harga0": 0.11235,
-  "harga60m": 0.11286,
-  "chgPct": 0.45,
-  "verdict": "TEPAT"
+  "harga0": 0.11234,
+  "harga60m": 0.11253,
+  "chgPct": 0.17,
+  "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-17T17:38:05Z",
+  "at": "2026-12-17T17:41:11Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.12M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.77% / Dropstab +22.09%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312115044,
+  "modelBeredar": 312116328,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.77,
    "vsDropstabPct": 22.09,
