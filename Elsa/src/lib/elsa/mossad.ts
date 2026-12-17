@@ -14,6 +14,23 @@
 //        giringan, BALL = pengekangan — tiap kasus dicatat abadi)
 //   M5 — TINGKAT ANCAMAN (skor formula terlihat, bukan firasat)
 //   M6 — LAPORAN AGENT (narasi dari angka, bukan angka dari narasi)
+// ---- v2 (2026-12-17, vonis pemilik: "masih cupu, masih rabun, saat
+//      baca gak tau gak punya keputusan kejelasan — Mossad asli
+//      obrak-abrik pasar") — v1 kepanjangan arsip mati: banyak baca,
+//      TANPA KEPUTUSAN; satu venue, TANPA sensor berat. v2 = pusat fusi:
+//   S1 — INHALA SENSOR BERAT: radar-roso (bahan bakar likuidasi atas/
+//        bawah, dompet besar akum/distrib, zona, jam kritis) + dalang
+//        (funding, OI, LSR, magnet serok, imbalance order book — status
+//        SENJATA/DINGIN/TERBAKAR dari organ sendiri)
+//   S2 — DETEKSI GERBANG: level yang berulang disentuh lalu ditolak —
+//        pintu yang DIJAGA tangan besar (atas = ceiling, bawah = lantai)
+//   S3 — VONIS INTELIJEN: satu kalimat keputusan + arketipe musuh
+//        (PENGEMUDI/PENJAGA GERBANG/PENGGERUS/OPERATOR MEDAN/
+//        BERKAMUFLASE) + keyakinan formula 35+13×sinyal hidup
+//   S4 — PERINTAH LAPANGAN: keputusan TEGAS dengan kode PL-xx, sasaran
+//        (BISSBOL ARENA + PETA WAKTU), TTL, syarat pencabutan —
+//        intelijen yang tak mengubah keputusan bukan intelijen, itu
+//        arsip mati (vonis pemilik: "Mossad asli obrak-abrik pasar")
 // DISIPLIN HUKUM:
 //  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
 //  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti
@@ -33,6 +50,8 @@ const F_KASUS = `${DIR}/kasus.jsonl`;
 const F_TAPE = `${ROOT}/db/elsa/paus/tape.json`;
 const F_DINDING = `${ROOT}/db/elsa/paus/dinding-senyap.json`;
 const F_LEMPARAN = `${ROOT}/db/elsa/bissbol/lemparan.json`;
+const F_RADAR = `${ROOT}/db/elsa/radar-roso/kesan-terakhir.json`;
+const F_DALANG = `${ROOT}/db/elsa/radar-roso/dalang.json`;
 const MAKS_KASUS = 1000;
 
 // ---- bobot formula M5 (TERLIHAT, tidak pernah berubah diam-diam) ----
@@ -48,9 +67,18 @@ export type MossadKasus = {
   sumber: 'RANTAI-BISSBOL' | 'INTAIAN-LIVE';
 };
 
+export type MossadSenjata = {
+  kunci: string;
+  nama: string;
+  status: string; // SENJATA/DINGIN/TERBAKAR (dalang) atau DORONG/SERET (radar)
+  arah: string;
+  nilaiTeks: string;
+  bukti: string;
+};
+
 export type MossadData = {
   at: string;
-  agent: 'MOSSAD-v1';
+  agent: 'MOSSAD-v2';
   hargaKini: number | null;
   ancaman: {
     skor: number;
@@ -93,7 +121,103 @@ export type MossadData = {
   laporan: string[];
   kasusTerakhir: MossadKasus[];
   kasusBaru: number;
+  // --- v2: pusat fusi ---
+  vonis: {
+    kalimat: string;
+    arketipe: string;
+    arketipeTeks: string;
+    keyakinan: number;
+    dasar: string[];
+  };
+  perintah: {
+    kode: string;
+    teks: string;
+    berlakuMenit: number;
+    cabutBila: string;
+    sasaran: string[];
+    antrean: { kode: string; teks: string }[];
+    jmlSenjata: number;
+  };
+  senyapan: {
+    umurRadarMenit: number | null;
+    umurDalangMenit: number | null;
+    nSenjata: number;
+    nTerbakar: number;
+    daftar: MossadSenjata[];
+    sumber: string;
+  };
+  medan: {
+    gerbangAtas: number | null;
+    sentuhanAtas: number;
+    gerbangBawah: number | null;
+    sentuhanBawah: number;
+    zonaBawah: number | null;
+    zonaAtas: number | null;
+    magnetTeks: string | null;
+  };
 };
+
+// ---- v2: tipe sensor berat ----
+type K = { t: number; o: number; h: number; l: number; c: number; v: number };
+type RadarSub = { kunci?: string; nama?: string; sisi?: string; nilai?: number; dasar?: string; bukti?: string };
+type RadarFile = {
+  at?: string;
+  payload?: {
+    at?: string;
+    hargaKini?: number;
+    arah?: {
+      dorong?: number;
+      seret?: number;
+      kecenderungan?: string;
+      keyakinan?: number;
+      zona?: { bawah?: number; atas?: number; magnet?: string };
+      sub?: RadarSub[];
+      vonisArah?: string;
+    };
+    dalang?: { vonis?: string };
+  };
+};
+type DalangFile = {
+  at?: string;
+  f3?: { jenisVonisSisi?: string; teknikJawab?: string; bukti?: string[] };
+  f5?: {
+    daftar?: { nama?: string; kondisi?: string; ambang?: string; nilaiKini?: string | number; status?: string; arah?: string }[];
+    pemicuTersenjata?: string[];
+    pemicuTerbakar?: string[];
+  };
+};
+
+const potong = (s: unknown, n: number): string => String(s ?? '').slice(0, n);
+
+// ---- S2: deteksi gerbang — level yang berulang disentuh lalu ditolak ----
+// Klaster relatif 0.15% pada high (ceiling) & low (lantai) 180 candle
+// terakhir; gerbang = klaster di atas/bawah harga kini dengan sentuhan
+// terbanyak. Angka murni dari kline venue — nol karangan.
+function deteksiGerbang(k: K[], hargaKini: number | null): { atas: { harga: number; n: number } | null; bawah: { harga: number; n: number } | null } {
+  if (!hargaKini || k.length < 60) return { atas: null, bawah: null };
+  const TOL = 0.0015;
+  const klaster = (vals: number[]): { harga: number; n: number }[] => {
+    const urut = [...vals].sort((a, b) => a - b);
+    const out: { harga: number; n: number }[] = [];
+    let grup: number[] = [];
+    const flush = () => {
+      if (grup.length) {
+        out.push({ harga: grup.reduce((s, x) => s + x, 0) / grup.length, n: grup.length });
+        grup = [];
+      }
+    };
+    for (const v of urut) {
+      if (!grup.length || Math.abs(v - grup[grup.length - 1]) / Math.max(1e-9, grup[0]) <= TOL) grup.push(v);
+      else { flush(); grup = [v]; }
+    }
+    flush();
+    return out;
+  };
+  const potongan = k.slice(-180);
+  const atas = klaster(potongan.map((x) => x.h)).filter((g) => g.harga > hargaKini * 1.001).sort((a, b) => b.n - a.n || a.harga - b.harga)[0] ?? null;
+  const bawah = klaster(potongan.map((x) => x.l)).filter((g) => g.harga < hargaKini * 0.999).sort((a, b) => b.n - a.n || b.harga - a.harga)[0] ?? null;
+  return { atas, bawah };
+}
 
 const bacaJson = <T,>(f: string): T | null => {
   try { return JSON.parse(fs.readFileSync(f, 'utf8')) as T; } catch { return null; }
@@ -210,8 +334,10 @@ export async function hitungMossad(): Promise<MossadData> {
 
   // ============ M3 — FORENSIK PENGEKANGAN (kline 1m 240) ============
   let range60Pct = 0, baselinePct = 0, kompresi = 0, rasioDipegang = 0, hargaKline: number | null = null;
+  let k240: K[] = [];
   try {
     const k = await kline1m(240);
+    k240 = k;
     const k60 = k.slice(-60), k180 = k.slice(0, 180);
     if (k60.length) hargaKline = k60[k60.length - 1].c;
     const rentang = (arr: typeof k) => {
