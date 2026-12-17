@@ -1,40 +1,40 @@
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:377:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
- GET /api/elsa 200 in 3.4s (compile: 1787µs, render: 3.4s)
- GET /api/elsa 200 in 1894ms (compile: 1815µs, render: 1892ms)
- GET /api/elsa 200 in 3.5s (compile: 2ms, render: 3.5s)
- GET /api/elsa 200 in 20ms (compile: 1947µs, render: 18ms)
-Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
+  427 |       const zai = await ZAI.create();
+> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 21ms (compile: 1775µs, render: 20ms)
+ GET /api/elsa 200 in 19ms (compile: 3ms, render: 16ms)
+ GET /api/btr 404 in 83ms (compile: 46ms, render: 36ms)
+ GET /api/bluai 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
+ GET /api/elsa 200 in 20ms (compile: 1656µs, render: 18ms)
+ POST /api/elsa 200 in 394ms (compile: 1207µs, render: 393ms)
+ GET /api/btr 404 in 25ms (compile: 3ms, render: 22ms)
+ GET /api/pharos 404 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/bluai 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 1667ms (compile: 25ms, render: 1642ms)
+ GET /api/elsa 200 in 2.6s (compile: 1922µs, render: 2.6s)
+ GET /api/elsa 200 in 19ms (compile: 3ms, render: 16ms)
+ GET /api/elsa 200 in 88ms (compile: 23ms, render: 65ms)
+ GET /api/elsa 200 in 75ms (compile: 3ms, render: 71ms)
+ GET /api/elsa 200 in 61ms (compile: 6ms, render: 55ms)
+ GET /api/pharos 404 in 279ms (compile: 143ms, render: 136ms)
+ GET /api/elsa/radar-roso 200 in 489ms (compile: 12ms, render: 477ms)
+ GET /api/elsa/radar-roso 200 in 1094ms (compile: 32ms, render: 1061ms)
+ GET /api/elsa/wallstreet 200 in 2.2s (compile: 25ms, render: 2.1s)
+ GET /api/elsa/wallstreet 200 in 2.4s (compile: 23ms, render: 2.4s)
+ GET /api/elsa/bissbol 200 in 3.5s (compile: 3ms, render: 3.5s)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1490µs, render: 3ms)
+ GET /api/elsa/bissbol 200 in 3.5s (compile: 4ms, render: 3.5s)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1328µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 136ms (compile: 1544µs, render: 134ms)
+ GET /api/elsa/wallstreet 200 in 215ms (compile: 1239µs, render: 214ms)
+ GET /api/elsa/nadi 200 in 203ms (compile: 5ms, render: 197ms)
+ GET /api/elsa/nadi 200 in 204ms (compile: 143ms, render: 61ms)
+ GET /api/elsa 200 in 27ms (compile: 1738µs, render: 25ms)
+ GET /api/elsa 200 in 55ms (compile: 1325µs, render: 53ms)
+ GET /api/elsa 200 in 24ms (compile: 1388µs, render: 23ms)
+ GET /api/pharos 404 in 89ms (compile: 65ms, render: 24ms)
+ GET /api/elsa 200 in 22ms (compile: 1761µs, render: 20ms)
