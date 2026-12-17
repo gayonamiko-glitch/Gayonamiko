@@ -1,36 +1,36 @@
 {
- "at": "2026-12-17T22:00:01.023Z",
+ "at": "2026-12-17T22:40:00.854Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "keyakinan": 88,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
+ "fase": "PARABOLIK",
  "hidup": true,
- "umurJam": 8,
- "lompatanPct": 22.39,
- "rokJam": 6.29,
+ "umurJam": 9,
+ "lompatanPct": 19.57,
+ "rokJam": 2.77,
  "analog": {
-  "nAnalog": 216,
-  "pctLanjut": 81.9,
-  "medianAkhirPct": 8.08,
-  "umurJam": 8
+  "nAnalog": 194,
+  "pctLanjut": 78.9,
+  "medianAkhirPct": 8.06,
+  "umurJam": 12
  },
  "bukti": [
-  "lompatan +22.39% dari dasar 0.0568600 dalam 8 jam",
-  "ROC 6j +6.29% · kaki percepatan 6 · puncak tinggi beruntun 2",
-  "volume tidak mengembang",
-  "pelacak: 270 kejadian parabolik riwayat (median +7.77%, p90 +21.8%, median umur 24.5 jam)",
-  "analog umur 8j (n=216): 81.9% terbukti TERUS NAIK — total akhir median +8.08% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +0.28% (dibaca tanpa filter ketakutan)"
+  "lompatan +19.57% dari dasar 0.0568600 dalam 9 jam",
+  "ROC 6j +2.77% · kaki percepatan 6 · puncak tinggi beruntun 0",
+  "volume MENGEMBANG (median 6j ≥ 1.3× median 24j)",
+  "pelacak: 270 kejadian parabolik riwayat (median +7.76%, p90 +21.8%, median umur 24.5 jam)",
+  "analog umur 12j (n=194): 78.9% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -2.01% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "dari": "OTAK-PARABOLIK:PARABOLIK",
    "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 22.39% dalam 8 jam, ROC 6j 6.29%, kaki 6, volume datar; 81.9% analog terbukti terus melaju (median akhir +8.08%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "kekuatan": 0.85,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 19.57% dalam 9 jam, ROC 6j 2.77%, kaki 6, volume mengembang; 78.9% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-17T22:10:01.023Z"
+ "kedaluwarsa": "2026-12-17T22:50:00.854Z"
 }
