@@ -79753,3 +79753,25 @@
 {"at":"2026-12-17T20:06:30.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/bluai 404 in 135ms (compile: 42ms, render: 93ms)  GET /api/elsa 200 in 25ms (compile: 1767µs, render: 23ms)  GET /api/elsa 200 in 18ms (compile: 1721µs, render: 17ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/eul 404 in 45ms"}}
 {"at":"2026-12-17T20:11:30.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/bluai 404 in 135ms (compile: 42ms, render: 93ms)  GET /api/elsa 200 in 25ms (compile: 1767µs, render: 23ms)  GET /api/elsa 200 in 18ms (compile: 1721µs, render: 17ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/eul 404 in 45ms","restart_ke":0}}
 {"at":"2026-12-17T20:11:30.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-17T20:11:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:11:48.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  339 |         const o = rec(r);   340 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa 200 in 23ms (compile: 3ms, render: 21ms)  GET /api/el","restart_ke":1}}
+{"at":"2026-12-17T20:11:48.000Z","peristiwa":"MULAI","detail":{"pid":19249,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-17T20:12:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-17T20:12:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":44,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:12:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":56,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:12:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":69,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:13:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":81,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:13:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":93,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:13:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":105,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:13:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":117,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:13:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":129,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:14:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:14:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":154,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:14:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":166,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:14:44.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/pharos 404 in 28ms (compile: 5ms, render: 23ms)  GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms) [guru-latar] mata pasar: PANEN KOSONG (sumber internet menolak / rate-limit) — 25 berita terakhir ditahan dari 71 mnt lalu (berlabel umur, jujur","restart_ke":2}}
+{"at":"2026-12-17T20:14:44.000Z","peristiwa":"MULAI","detail":{"pid":21423,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-17T20:15:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-17T20:15:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":41,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:15:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":71,"mode":"dev.sh"}}
+{"at":"2026-12-17T20:16:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":84,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T20:16:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":114,"mode":"dev.sh"}}
