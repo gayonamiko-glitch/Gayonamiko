@@ -235,6 +235,7 @@ const TABS = [
   { id: 'wallstreet', label: 'WALLSTREET' },
   { id: 'radarroso', label: 'RADAR ROSO' },
   { id: 'bissbol', label: 'BISSBOL ARENA' },
+  { id: 'mossad', label: 'MOSSAD' },
   { id: 'arah', label: 'Kepastian Arah' },
   { id: 'modal', label: 'Fundamen Modal' },
   { id: 'aliran', label: 'Aliran & Ujian 500' },
@@ -1441,6 +1442,9 @@ function AplikasiUtama() {
 
               {/* ============ TAB: BISSBOL ARENA (bissbol-v1, hukum 43) ============ */}
               {tab === 'bissbol' && <TabBissbolArena />}
+
+              {/* ============ TAB: MOSSAD (mossad-v1 — agen intelijen pasar, 2026-12-17) ============ */}
+              {tab === 'mossad' && <TabMossad />}
 
               {/* ============ TAB: FUNDAMEN MODAL ============ */}
               {tab === 'modal' && !modalData && (
