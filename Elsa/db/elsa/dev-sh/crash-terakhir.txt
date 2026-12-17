@@ -1,25 +1,20 @@
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
+    at async llm (src/lib/elsa/guru.ts:428:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
- GET /api/elsa 200 in 18ms (compile: 1574µs, render: 17ms)
- GET /api/elsa 200 in 19ms (compile: 1719µs, render: 18ms)
- GET /api/elsa 200 in 21ms (compile: 1495µs, render: 20ms)
+  426 |     try {
+  427 |       const zai = await ZAI.create();
+> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  429 |       const pilihan = arr(c?.choices);
+  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  431 |       const teks = pesan ? str(pesan.content) : null;
 Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async panenBerita (src/lib/elsa/guru.ts:375:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:571:15)
   335 |     try {
   336 |       const zai = await ZAI.create();
 > 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
@@ -27,14 +22,19 @@ Failed to invoke remote function: Error: Function invoke failed with status 401:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
- GET /api/elsa 200 in 20ms (compile: 1786µs, render: 18ms)
- GET /api/elsa/praduga 200 in 7ms (compile: 3ms, render: 4ms)
- GET /api/elsa/lmcf 200 in 7ms (compile: 3ms, render: 4ms)
- GET /api/elsa/jalur 200 in 253ms (compile: 8ms, render: 245ms)
- GET /api/elsa/gravitas 200 in 278ms (compile: 19ms, render: 259ms)
- GET /api/pharos 404 in 42ms (compile: 2ms, render: 40ms)
- GET /api/btr 404 in 84ms (compile: 64ms, render: 19ms)
- GET /api/elsa 200 in 2.2s (compile: 1525µs, render: 2.2s)
- GET /api/elsa 200 in 2.7s (compile: 1543µs, render: 2.7s)
- GET /api/elsa 200 in 473ms (compile: 1442µs, render: 472ms)
+ GET /api/elsa 200 in 20ms (compile: 1820µs, render: 18ms)
+ POST /api/elsa 200 in 406ms (compile: 1226µs, render: 405ms)
+Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:571:15)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/elsa/kesegaran 200 in 7ms (compile: 2ms, render: 5ms)
