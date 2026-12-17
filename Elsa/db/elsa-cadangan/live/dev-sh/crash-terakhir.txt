@@ -1,13 +1,14 @@
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 72ms (compile: 11ms, render: 61ms)
- GET /api/pharos 404 in 665ms (compile: 621ms, render: 44ms)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 41ms (compile: 2ms, render: 39ms)
- GET /api/bluai 404 in 80ms (compile: 44ms, render: 36ms)
+ GET /api/elsa/wallstreet 200 in 2.2s (compile: 21ms, render: 2.1s)
+ GET /api/bluai 404 in 29ms (compile: 4ms, render: 26ms)
+ GET /api/elsa/bissbol 200 in 2.9s (compile: 3ms, render: 2.9s)
+ GET /api/elsa/bissbol 200 in 3.2s (compile: 1712µs, render: 3.2s)
+ GET /api/elsa/radar-roso 200 in 6ms (compile: 1460µs, render: 5ms)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1376µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 121ms (compile: 1261µs, render: 120ms)
+ GET /api/elsa/wallstreet 200 in 178ms (compile: 1325µs, render: 176ms)
+ GET /api/elsa/nadi 200 in 46ms (compile: 1784µs, render: 44ms)
+ GET /api/elsa/nadi 200 in 52ms (compile: 1419µs, render: 51ms)
+ GET /api/eul 404 in 229ms (compile: 199ms, render: 30ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
     at async panenBerita (src/lib/elsa/guru.ts:373:17)
@@ -21,7 +22,7 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/pharos 404 in 42ms (compile: 6ms, render: 37ms)
+ GET /api/elsa 200 in 1983ms (compile: 1860µs, render: 1982ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
     at async panenBerita (src/lib/elsa/guru.ts:373:17)
@@ -35,6 +36,5 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/elsa 200 in 29ms (compile: 5ms, render: 24ms)
- GET /api/elsa 200 in 18ms (compile: 1616µs, render: 17ms)
- GET /api/elsa 200 in 76ms (compile: 4ms, render: 72ms)
+ GET /api/elsa 200 in 38ms (compile: 6ms, render: 32ms)
+ GET /api/btr 404 in 28ms (compile: 5ms, render: 24ms)
