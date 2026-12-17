@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-17T20:23:33.396Z",
+ "atTerakhir": "2026-12-17T20:23:33.396Z",
+ "detakKe": 91254,
+ "aksiTeks": "runtime #2 · sasaran [kerja-dalam] persilangan · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 25%",
+ "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)",
+ "kategori": "BERBURU",
+ "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi",
+ "kerjaDalam": "persilangan",
+ "kerjaHttp": 200,
+ "kerjaBukti": "TULIS-BARU",
+ "kodeHttp": 200,
+ "ujianHttp": 200,
+ "umurPushJam": "0.0",
+ "push": "TIDAK",
+ "sumber": "RUNTIME-V14",
+ "ramKetat": false
+}
