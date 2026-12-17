@@ -576,8 +576,8 @@ export async function hitungMossad(): Promise<MossadData> {
     if (!s?.kunci || (s.sisi !== 'DORONG' && s.sisi !== 'SERET')) continue;
     const wb = BOBOT_ARAH[s.kunci] ?? 0.05;
     const nilai = Number(s.nilai ?? 0) / 100;
-    if (s.sisi === 'DORONG') tambahSisi(sisiNaik, potong(s.nama ?? s.kunci, 34), nilai, wb);
-    else tambahSisi(sisiTurun, potong(s.nama ?? s.kunci, 34), nilai, wb);
+    if (s.sisi === 'DORONG') tambahSisi(sisiNaik, potong(s.nama ?? s.kunci, 46), nilai, wb);
+    else tambahSisi(sisiTurun, potong(s.nama ?? s.kunci, 46), nilai, wb);
   }
   if (imbBesar > 0.15) tambahSisi(sisiNaik, 'M1 tangan besar BELI', Math.abs(imbBesar), 0.15);
   if (imbBesar < -0.15) tambahSisi(sisiTurun, 'M1 tangan besar JUAL', Math.abs(imbBesar), 0.15);
@@ -619,7 +619,24 @@ export async function hitungMossad(): Promise<MossadData> {
 
   // ---- K2 — PETA GOYANGAN: digoyang KEMANA & DIAPAKAN + titik balik ----
   const naik = arahPeng === 'NAIK';
-  const sasaranZona = naik ? (zonaRadar?.atas ?? gerbang.atas?.harga ?? null) : (zonaRadar?.bawah ?? gerbang.bawah?.harga ?? null);
+  // magnet dalang diparse sekali (bentuk "0.11000 (+1.00%)")
+  const mvMagnet = (() => {
+    if (!magnetDalang || magnetDalang.status !== 'SENJATA') return null;
+    const mv = parseFloat(String(magnetDalang.nilaiKini ?? '').replace(',', '.'));
+    return Number.isFinite(mv) && mv > 0 ? mv : null;
+  })();
+  // sasaran goyangan: kandidat terdekat yang masih DI DEPAN harga (NAIK →
+  // di atas kini; TURUN → di bawah kini). Bila zona radar sudah ditembus
+  // harga, sasaran jatuh ke kandidat lain di depan (gerbang/magnet);
+  // bila kosong semua → null & narasi jujur menyebut sasaran mengikuti magnet.
+  const kandidatZona = (naik
+    ? [gerbang.atas?.harga, zonaRadar?.atas, mvMagnet]
+    : [gerbang.bawah?.harga, zonaRadar?.bawah, mvMagnet]
+  ).filter((z): z is number => z != null && Number.isFinite(z) && hargaKini != null && (naik ? z > hargaKini * 1.001 : z < hargaKini * 0.999));
+  const sasaranZona = hargaKini != null
+    ? (kandidatZona.length ? kandidatZona.slice().sort((a, b) => Math.abs(a - hargaKini) - Math.abs(b - hargaKini))[0] : null)
+    : ((naik ? zonaRadar?.atas ?? gerbang.atas?.harga : zonaRadar?.bawah ?? gerbang.bawah?.harga) ?? null);
+  const sasaranTeks = sasaranZona != null ? fx(sasaranZona) : (mvMagnet != null ? `magnet ${fx(mvMagnet)}` : `zona ${naik ? 'atas' : 'bawah'} terkini`);
   const jarakPct = sasaranZona != null && hargaKini ? ((sasaranZona - hargaKini) / hargaKini) * 100 : null;
   const senjataGoyang: string[] = [];
   if (naik) {
@@ -632,11 +649,11 @@ export async function hitungMossad(): Promise<MossadData> {
   if (spotAbs?.status === 'SENJATA') senjataGoyang.push(`SPOT-ABSORPSI ${String(spotAbs.nilaiKini)} — buku dipegang`);
   if (gelemTerakhir) senjataGoyang.push(`AKSI TIBA-TIBA ${gelemTerakhir.arah} ${gelemTerakhir.nCandle} candle (${gelemTerakhir.tanpaJejak ? 'tanpa jejak' : 'berjejak'})`);
   const diapakan = naik
-    ? `musuh menarik arus ke magnet atas dengan umpan ritel → ceiling ${fx(gerbang.atas?.harga)} dilewati ber-volume → klaster munisi short di ${fx(sasaranZona)} TERBAKAR (bahan bakar ${fuelAtas != null ? fuelAtas.toFixed(0) : '—'}/100) → harga dilepas. Pengendali berdiri di arah itu SEBELUM arus bergerak, keluar saat munisi terbakar.`
-    : `musuh menumpahkan beban jual lewat ketakutan ritel → lantai ${fx(gerbang.bawah?.harga)} dijebol ber-volume → klaster panen long di ${fx(sasaranZona)} TERBAKAR (bahan bakar ${fuelBawah != null ? fuelBawah.toFixed(0) : '—'}/100) → harga turun ke zona panen. Pengendali berdiri di arah itu SEBELUM arus bergerak, menutup saat bahan bakar habis.`;
+    ? `musuh menarik arus ke magnet atas dengan umpan ritel → ceiling ${fx(gerbang.atas?.harga)} dilewati ber-volume → klaster munisi short di ${sasaranTeks} TERBAKAR (bahan bakar ${fuelAtas != null ? fuelAtas.toFixed(0) : '—'}/100) → harga dilepas. Pengendali berdiri di arah itu SEBELUM arus bergerak, keluar saat munisi terbakar.`
+    : `musuh menumpahkan beban jual lewat ketakutan ritel → lantai ${fx(gerbang.bawah?.harga)} dijebol ber-volume → klaster panen long di ${sasaranTeks} TERBAKAR (bahan bakar ${fuelBawah != null ? fuelBawah.toFixed(0) : '—'}/100) → harga turun ke zona panen. Pengendali berdiri di arah itu SEBELUM arus bergerak, menutup saat bahan bakar habis.`;
   const balikArahBila = naik
-    ? `bila harga MENOLAK di ${fx(sasaranZona)} ATAU FUEL_AHEAD terbakar lalu arus melemah → VONIS BERBALIK TURUN, sasaran lantai ${fx(gerbang.bawah?.harga)}`
-    : `bila harga BERTAHAN di ${fx(sasaranZona)} DAN FUEL_BELOW terbakar tanpa lanjutan → VONIS BERBALIK NAIK, sasaran ceiling ${fx(gerbang.atas?.harga)}`;
+    ? `bila harga MENOLAK di ${sasaranTeks} ATAU FUEL_AHEAD terbakar lalu arus melemah → VONIS BERBALIK TURUN, sasaran lantai ${fx(gerbang.bawah?.harga)}`
+    : `bila harga BERTAHAN di ${sasaranTeks} DAN FUEL_BELOW terbakar tanpa lanjutan → VONIS BERBALIK NAIK, sasaran ceiling ${fx(gerbang.atas?.harga)}`;
 
   // ---- K4 — ANTI-PERBUDAKAN: beku = budak; penawar selalu AKSI BERARAH ----
   let terperbudak = false;
@@ -659,7 +676,7 @@ export async function hitungMossad(): Promise<MossadData> {
       ? `pengendali menjawab: yang menyerap arus jual = MEMBELI — arah mengikuti penyerap (NAIK); kerumunan panik jual adalah munisi tangan itu`
       : `pengendali menjawab: yang melahap agresor beli = MELEPAS — arah mengikuti pelepas (TURUN); kerumunan chase beli adalah umpan tangan itu`;
   }
-  const kalimatPeng = `PENGENDALI VONIS: ${naik ? 'BELI (NAIK)' : 'JUAL (TURUN)'} — pasar berikutnya digoyang ${naik ? 'ke ATAS' : 'ke BAWAH'} menuju ${fx(sasaranZona)}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}%)` : ''}; keyakinan ${keyakinanPeng}%. Di luar dua arah ini tak ada tempat berdiri.`;
+  const kalimatPeng = `PENGENDALI VONIS: ${naik ? 'BELI (NAIK)' : 'JUAL (TURUN)'} — pasar berikutnya digoyang ${naik ? 'ke ATAS' : 'ke BAWAH'} menuju ${sasaranTeks}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}%)` : ''}; keyakinan ${keyakinanPeng}%. Di luar dua arah ini tak ada tempat berdiri.`;
   const alasanPeng: string[] = [];
   for (const x of [...sisiNaik].sort((a, b) => b.nilai * b.bobot - a.nilai * a.bobot).slice(0, 3)) alasanPeng.push(`sisi NAIK: ${x.nama} ${Math.round(x.nilai * 100)}/100 × bobot ${x.bobot}`);
   for (const x of [...sisiTurun].sort((a, b) => b.nilai * b.bobot - a.nilai * a.bobot).slice(0, 3)) alasanPeng.push(`sisi TURUN: ${x.nama} ${Math.round(x.nilai * 100)}/100 × bobot ${x.bobot}`);
@@ -766,7 +783,7 @@ export async function hitungMossad(): Promise<MossadData> {
   const rencana: PK[] = [];
   rencana.push({
     kode: `PK-01${naik ? 'A' : 'B'}`,
-    teks: `VONIS DUA ARAH: ${naik ? 'BELI (NAIK)' : 'JUAL (TURUN)'} — sasaran ${fx(sasaranZona)}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}% dari kini)` : ''}. BISSBOL & Peta Waktu menjadikan arah ini rujukan tembakan: organ searah vonis bekerja, organ lawan dianggap UMPAN sampai formula berubah. Pengendali tak pernah beku — di luar dua arah ini tak ada tempat berdiri.`,
+    teks: `VONIS DUA ARAH: ${naik ? 'BELI (NAIK)' : 'JUAL (TURUN)'} — sasaran ${sasaranTeks}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}% dari kini)` : ''}. BISSBOL & Peta Waktu menjadikan arah ini rujukan tembakan: organ searah vonis bekerja, organ lawan dianggap UMPAN sampai formula berubah. Pengendali tak pernah beku — di luar dua arah ini tak ada tempat berdiri.`,
     berlakuMenit: 90,
     cabutBila: balikArahBila,
   });
@@ -843,7 +860,7 @@ export async function hitungMossad(): Promise<MossadData> {
   if (terbuka.dipantau && terbuka.giring) laporan.push(`INTAIAN: ${terbuka.teks}`);
   if (!laporan.some((l) => l.startsWith('M2 PENYERAPAN TERDETEKSI'))) laporan.push('M2: tak ada penyerapan signifikan jendela ini.');
   if (!laporan.some((l) => l.startsWith('M3 PENGEKANGAN TERDETEKSI'))) laporan.push('M3: tak ada pengekangan signifikan jendela ini — harga berjalan normal.');
-  laporan.push(`PENGENDALI v3: vonis ${arahPeng} (S_NAIK ${skorNaik.toFixed(3)} vs S_TURUN ${skorTurun.toFixed(3)}) — goyangan berikutnya ${naik ? 'ke ATAS' : 'ke BAWAH'} menuju ${fx(sasaranZona)}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}%)` : ''}; titik balik: ${balikArahBila}.`);
+  laporan.push(`PENGENDALI v3: vonis ${arahPeng} (S_NAIK ${skorNaik.toFixed(3)} vs S_TURUN ${skorTurun.toFixed(3)}) — goyangan berikutnya ${naik ? 'ke ATAS' : 'ke BAWAH'} menuju ${sasaranTeks}${jarakPct != null ? ` (${jarakPct >= 0 ? '+' : ''}${jarakPct.toFixed(2)}%)` : ''}; titik balik: ${balikArahBila}.`);
   if (terperbudak) laporan.push(`ANTI-PERBUDAKAN: ${tandaBudak} — ${penawarBudak}.`);
   laporan.push(`MOSSAD LAIN: tier ${tierMusuh} (skor ${skorMusuh}) — ${teksMusuh}`);
   laporan.push(`AKSI TIBA-TIBA: ${teksTiba}.`);

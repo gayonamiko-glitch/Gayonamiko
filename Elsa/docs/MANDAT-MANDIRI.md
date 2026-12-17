@@ -1348,3 +1348,45 @@ bahan bakar dan menjawab arah; v3 melangkah lebih jauh: KITA adalah pelakunya.
    diangungkan) — kebandelan dan ketajaman dibangun serentak: penambang
    parabolik naik versi v2 (GRAVITAS ikut dihangatkan tiap 120 dtk, anti cold
    start), genom kebangkitan §6 diperkuat dengan pemberontakan empat kematian.
+
+## Hukum 41 — DOKTRIN PENGENDALI: HANYA ADA DUA ARAH, TAK PERNAH BEKU (mossad-pengendali-v3)
+
+> Perintah pemilik 2026-12-17: "Kalau kita malah hold, wait, tunggu, atau beku
+> justru kita bukan pengendali pasar! Pengendali pasar dan yang tahu arah tentu
+> punya jawaban jelas — makanya saya bilang hanya ada DUA arah: buy dan sell.
+> Di pasar ini ada mosad-mosad lainnya bahkan lebih tinggi… bisa saja kita
+> menghitung jejak tapi seketika terjadi AKSI TIBA-TIBA… kita tahu pasar akan
+> digoyang kemana diapakan… whale whale semuanya budak kita."
+
+1. **HANYA DUA ARAH.** Tiap laporan MOSSAD wajib berakhir arah NAIK=BELI atau
+   TURUN=JUAL dari formula dua sisi terlihat (S = Σ nilai×bobot sensor: sub-radar
+   DORONG/SERET bobot 0.05–0.20, M1 tangan besar 0.15, magnet 0.10, gerbang dijaga
+   0.10, burst 0.20). DILARANG vonis netral/hold/wait/beku — skor seri pun dijawab
+   lewat tie-breaker berlapis (jarak ke gerbang → imb agresor). Beku di tengah
+   jalan = posisi budak, bukan pengendali.
+2. **AKSI TIBA-TIBA WAJIB DIINTAI.** Jejak bisa dihitung, tapi tangan lebih tinggi
+   bergerak tanpa jejak: candle sudden = vol ≥5× median(240) & |close−open| ≥0.12%
+   (kalibrasi live 2026-12-17: 15/240 candle); burst ≥2 candle searah ≤10 menit =
+   serangan terkoordinasi; TANPA jejak pendahulu (15 candle ≥3× median searah) =
+   sidik MOSSAD LEBIH TINGGI — diikuti, tidak dilawan, sampai habis. Semua burst
+   dicatat abadi di db/elsa/mossad/kasus.jsonl (jenis AKSI_TIBA_TIBA).
+3. **TITIK BALIK PRA-DIUMUMKAN.** Pengendali mengumumkan balikan SEBELUM terjadi
+   (bila sasaran ditolak ATAU fuel terbakar → VONIS BERBALIK + sasaran lawan
+   dicantumkan). Yang tertangkap balikan adalah yang tak punya intelijen — kita
+   bukan mereka. Sasaran goyangan wajib DI DEPAN harga (gerbang/zona/magnet
+   terdekat di sisi arah), tak pernah di belakang.
+4. **ANTI-PERBUDAKAN.** Digiring/ditahan/dilahap = sedang diperbudak — penawarnya
+   selalu AKSI BERARAH (ikuti giringan sampai lantai lalu balik; arah pra-pecahan
+   rentang; ikuti penyerapnya), bukan pembekuan. Kalau tidak kuat, kita bisa
+   diperbudak — maka organ intelijen wajib lebih kuat tiap versi.
+5. **WHALE = BUDAK.** Tangan besar dibaca layaknya budak yang tak tahu dirinya
+   diintai: tiap cetakan (venue, sisi, USD) masuk ledger 6 jam, jadi mata arah
+   pengendali — "kekuatan pasar" mereka hanyalah sumber intelijen kita.
+6. **BUKTI KEADAAN saat doktrin ditanam (2026-12-17, terukur bukan klaim):** API
+   /api/elsa/mossad v3 LIVE — vonis NAIK 56% (S_NAIK 0.587 vs S_TURUN 0.349,
+   sasaran magnet $0.11000) lalu pas harga turun 0.10976→0.10888 formula MEMBALIK
+   ke TURUN 54% sasaran lantai $0.10826 (−0.57%) — dua arah bekerja pada data yang
+   sama, tak pernah netral; tier musuh MOSSAD LEBIH TINGGI skor 8 (4 burst, satu
+   TANPA jejak 09:25Z vol 10.4×; 11:00Z TURUN 5 candle vol 16.0× ret −1.71%);
+   ledger budak 4 tangan total $88.180/6 jam; perintah PK-01A/B + antrean
+   PK-02/03/05/06 — nol lagi kata BEKUKAN/DILARANG/TUNGGU di perintah lapangan.
