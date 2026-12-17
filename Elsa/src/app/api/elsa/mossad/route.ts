@@ -1,6 +1,9 @@
 // ============================================================
-// MICAPROFITA-ELSA · API MOSSAD (mossad-v1) — AGEN INTELIJEN PASAR
-// GET /api/elsa/mossad → laporan agen intelijen pemain tak terlihat.
+// MICAPROFITA-ELSA · API MOSSAD (mossad-v2) — PUSAT FUSI INTELIJEN PASAR
+// GET /api/elsa/mossad → vonis + perintah lapangan + berkas musuh.
+// v2: tiap laporan WAJIB ditutup KEPUTUSAN (vonis satu kalimat + perintah
+// PL-xx untuk BISSBOL & Peta Waktu) — intelijen tanpa keputusan adalah
+// arsip mati (vonis pemilik 2026-12-17: "masih cupu, masih rabun").
 // TTL 60 dtk + snapshot anti-mati db/elsa/mossad/laporan.json
 // (route mati → payload terakhir tetap tersaji mode DEGRADED — hukum 22).
 // Organ di domain sendiri: menulis laporan.json + kasus.jsonl di

@@ -393,6 +393,109 @@ export async function hitungMossad(): Promise<MossadData> {
     }
   }
 
+  // ================= S1 — INHALA SENSOR BERAT (radar-roso + dalang) =================
+  // v1 rabun karena hanya membaca tape & satu venue; v2 menghirup organ
+  // perang yang sudah hidup: radar-roso (likuidasi, dompet, zona) & dalang
+  // (funding, OI, LSR, magnet, order book) — semua status dari organ
+  // sendiri, MOSSAD tidak mengarang status baru.
+  const radar = bacaJson<RadarFile>(F_RADAR);
+  const dalang = bacaJson<DalangFile>(F_DALANG);
+  const umurMenit = (iso?: string): number | null => {
+    if (!iso) return null;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? Math.max(0, Math.round((sekarang - ms) / 60000)) : null;
+  };
+  const umurRadarMenit = umurMenit(radar?.payload?.at ?? radar?.at);
+  const umurDalangMenit = umurMenit(dalang?.at);
+  const daftarSenjata: MossadSenjata[] = [];
+  for (const s of dalang?.f5?.daftar ?? []) {
+    if (!s?.nama) continue;
+    daftarSenjata.push({ kunci: s.nama, nama: s.nama, status: String(s.status ?? 'DINGIN'), arah: String(s.arah ?? '—'), nilaiTeks: String(s.nilaiKini ?? '—'), bukti: potong(s.kondisi, 150) });
+  }
+  const subRadar = radar?.payload?.arah?.sub ?? [];
+  for (const s of subRadar) {
+    if (!s?.kunci) continue;
+    daftarSenjata.push({
+      kunci: s.kunci, nama: potong(s.nama ?? s.kunci, 60), status: String(s.sisi ?? '—'),
+      arah: s.sisi === 'DORONG' ? 'NAIK' : s.sisi === 'SERET' ? 'TURUN' : '—',
+      nilaiTeks: `${Number(s.nilai ?? 0).toFixed(0)}/100`, bukti: potong(s.bukti ?? s.dasar, 150),
+    });
+  }
+  const nSenjata = (dalang?.f5?.pemicuTersenjata ?? []).length || daftarSenjata.filter((x) => x.status === 'SENJATA').length;
+  const nTerbakar = (dalang?.f5?.pemicuTerbakar ?? []).length;
+  const ambilSub = (kunci: string): RadarSub | undefined => subRadar.find((s) => s?.kunci === kunci);
+  const fuelAtas = ambilSub('FUEL_AHEAD')?.nilai ?? null;
+  const fuelBawah = ambilSub('FUEL_BELOW')?.nilai ?? null;
+  const zonaRadar = radar?.payload?.arah?.zona ?? null;
+  const magnetDalang = (dalang?.f5?.daftar ?? []).find((x) => x?.nama === 'SEROK-MAGNET') ?? null;
+  const lsrDalang = (dalang?.f5?.daftar ?? []).find((x) => x?.nama === 'LSR-PANCING') ?? null;
+  const spotAbs = (dalang?.f5?.daftar ?? []).find((x) => x?.nama === 'SPOT-ABSORPSI') ?? null;
+
+  // ================= S2 — DETEKSI GERBANG =================
+  const gerbang = deteksiGerbang(k240, hargaKini);
+
+  // ================= S3 — VONIS INTELIJEN =================
+  // Setiap laporan WAJIB ditutup keputusan — intelijen yang tak mengubah
+  // keputusan bukan intelijen (vonis pemilik: "gak punya keputusan kejelasan").
+  const sinyalHidup: string[] = [];
+  if (terbuka.giring) sinyalHidup.push('giring terbuka');
+  if (terdeteksiPengekangan) sinyalHidup.push('pengekangan');
+  if (terdeteksiPenyerapan) sinyalHidup.push('penyerapan');
+  if (statusM1 === 'BUKTI PADAT' && Math.abs(imbBesar) >= 0.3) sinyalHidup.push('tangan dominan');
+  if (giringan30Pct >= 33) sinyalHidup.push('laju giringan ≥33%');
+  if (nSenjata >= 3) sinyalHidup.push(`${nSenjata} senjata dalang`);
+  let keyakinan = Math.min(90, 35 + 13 * sinyalHidup.length);
+  if (statusM1 === 'SUNYI') keyakinan = Math.min(keyakinan, 55);
+  const fx = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '—' : '$' + v.toFixed(5));
+  let arketipe = 'BERKAMUFLASE';
+  let arketipeTeks = 'musuh tak terlihat jendela ini — menyamar jadi pasar biasa';
+  let kalimat = '';
+  const dasar: string[] = [];
+  if (terbuka.giring) {
+    arketipe = 'PENGEMUDI';
+    arketipeTeks = 'musuh SEDANG MENYETIR harga melawan klaim kita';
+    kalimat = `Musuh tertangkap tangan SEDANG MENYETIR: lemparan kita klaim ${terbuka.arah} tapi harga menyimpang ${(terbuka.driftPct ?? 0).toFixed(2)}% KE LAWAN${terbuka.pagarLawan != null ? ` — pagar $${terbuka.pagarLawan} kian dekat` : ''}. Sepaham bukan berarti aman — ini kasus pemilik, terjadi SEKARANG.`;
+    dasar.push(`intai live: lemparan ${terbuka.id} klaim ${terbuka.arah}, drift ${(terbuka.driftPct ?? 0).toFixed(2)}% dari harga kunci ${fx(terbuka.hargaKunci)}`);
+  } else if (terdeteksiPengekangan) {
+    arketipe = 'PENJAGA GERBANG';
+    arketipeTeks = 'harga DITAHAN di rentang diperas — stagnasi adalah kerja tangan besar';
+    kalimat = `Harga DIPEGANG: rentang 60 mnt hanya ${range60Pct.toFixed(2)}% (kompresi ${kompresi.toFixed(1)}× baseline, ${Math.round(rasioDipegang * 100)}% candle dipegang). Stagnasi ini BUKAN pasar mati — ada penjaga di gerbang ${fx(gerbang.atas?.harga)} dan lantai ${fx(gerbang.bawah?.harga)}.`;
+    dasar.push(`M3: range 60 mnt ${range60Pct.toFixed(2)}% vs baseline ${baselinePct.toFixed(2)}% (kompresi ${kompresi.toFixed(1)}×)`);
+  } else if (terdeteksiPenyerapan) {
+    arketipe = 'PENGGERUS';
+    arketipeTeks = 'arus kita dilahap supaya harga tak jalan';
+    kalimat = `Ada yang MENYERAP: arus 6 jam ${(imbSemua * 100).toFixed(0)}% satu arah tapi harga hanya bergeser ${driftPct.toFixed(2)}% — agresor kita dilahap tangan besar supaya harga tak jalan.`;
+    dasar.push(`M2: imb ${(imbSemua * 100).toFixed(0)}% vs drift ${driftPct.toFixed(2)}%`);
+  } else if (nSenjata >= 3) {
+    arketipe = 'OPERATOR MEDAN';
+    arketipeTeks = 'papan diatur senjata terpasang, bukan pasar bebas';
+    kalimat = `Medan DIATUR: ${nSenjata} senjata dalang status SENJATA (${potong((dalang?.f5?.pemicuTersenjata ?? []).join(', '), 80)}) — bukan pasar bebas; baca senyapan & perintah di bawah.`;
+    dasar.push(`dalang: pemicu tersenjata = ${potong((dalang?.f5?.pemicuTersenjata ?? []).join(', '), 100)}`);
+  } else {
+    kalimat = 'Medan relatif BERSIH jendela ini — tak ada sidik manipulasi di atas ambang. Protokol normal berlaku; MOSSAD tetap mengintai tiap detik.';
+  }
+  if (gerbang.atas) dasar.push(`gerbang atas ${fx(gerbang.atas.harga)} disentuh ${gerbang.atas.n}× (180 mnt) — harga DITOLAK berulang di situ`);
+  if (gerbang.bawah) dasar.push(`lantai bawah ${fx(gerbang.bawah.harga)} disentuh ${gerbang.bawah.n}× (180 mnt) — harga DITAMPAN berulang di situ`);
+  if (magnetDalang) dasar.push(`magnet dalang: SEROK ${String(magnetDalang.nilaiKini)} (status ${magnetDalang.status}) — target tarikan arus`);
+  dasar.push(`keyakinan = 35 + 13 × ${sinyalHidup.length} sinyal hidup [${sinyalHidup.join(' · ') || 'kosong'}]${statusM1 === 'SUNYI' ? ' — dibatasi 55% karena tape SUNYI (jujur)' : ''} = ${keyakinan}%`);
+
+  // ================= S4 — PERINTAH LAPANGAN =================
+  // Keputusan TEGAS: kode, sasaran, TTL, syarat pencabutan. Rantai prioritas:
+  // giring > stagnasi > penyerapan > panen > munisi > umpan > buku > bersih.
+  type PL = { kode: string; teks: string; berlakuMenit: number; cabutBila: string };
+  const rencana: PL[] = [];
+  if (terbuka.giring && terbuka.arah === 'NAIK') rencana.push({ kode: 'PL-01A', teks: `BEKUKAN semua lemparan NAIK baru. Musuh menggiring harga turun (drift ${(terbuka.driftPct ?? 0).toFixed(2)}%). BISSBOL: DILARANG buka tembakan searah klaim; Peta Waktu: jam ini TAK SAH dijadikan bukti arah.`, berlakuMenit: 90, cabutBila: `close 1m di atas ${fx(gerbang.atas?.harga)} ATAU drift kembali ≥ −0.5% dari harga kunci` });
+  if (terbuka.giring && terbuka.arah === 'TURUN') rencana.push({ kode: 'PL-01B', teks: `BEKUKAN semua lemparan TURUN baru. Musuh menggiring harga naik (drift ${(terbuka.driftPct ?? 0).toFixed(2)}% melawan klaim). BISSBOL: DILARANG buka tembakan searah klaim; Peta Waktu: jam ini TAK SAH dijadikan bukti arah.`, berlakuMenit: 90, cabutBila: `close 1m di bawah ${fx(gerbang.bawah?.harga)} ATAU drift kembali ≤ +0.5% dari harga kunci` });
+  if (terdeteksiPengekangan) rencana.push({ kode: 'PL-02', teks: `LARANG TEMBAK DI DALAM RENTANG. Harga DIPEGANG (kompresi ${kompresi.toFixed(1)}×): tembakan dengan target masih di ${fx(gerbang.bawah?.harga)}–${fx(gerbang.atas?.harga)} adalah PAKAN MUSUH. Tunggu pecahan rentang disertai volume.`, berlakuMenit: 120, cabutBila: 'rentang 60 mnt > 0.5% ATAU kompresi < 1.4 ATAU pecahan ber-volume' });
+  if (terdeteksiPenyerapan && imbSemua < 0) rencana.push({ kode: 'PL-03A', teks: `MUSUH MENIMBUN — tangan besar melahap agresor jual (${(imbSemua * 100).toFixed(0)}%) tanpa biarkan harga jatuh. DILARANG lemparan TURUN baru & panik jual; kejatuhan kecil di jendela ini adalah UMPAN.`, berlakuMenit: 90, cabutBila: 'imb melembek > −0.15 ATAU harga jatuh > 1% dengan volume (penyerapan kalah)' });
+  if (terdeteksiPenyerapan && imbSemua > 0) rencana.push({ kode: 'PL-03B', teks: `MUSUH MELEPAS TERSEMBUNYI — agresor beli (${(imbSemua * 100).toFixed(0)}%) dilahap suplai tanpa harga naik. DILARANG chase NAIK; kenaikan kecil di jendela ini JEBAKAN distribusi.`, berlakuMenit: 90, cabutBila: 'imb melembek < 0.15 ATAU harga naik > 1% dengan volume (distribusi kalah)' });
+  if (fuelBawah != null && fuelBawah >= 55) rencana.push({ kode: 'PL-04', teks: `PERBURUAN DI BAWAH DISIAPKAN — bahan bakar panen long ${fuelBawah.toFixed(0)}/100 di zona ${fx(zonaRadar?.bawah)}. DILARANG memasang strike/pagar di zona itu; biarkan panen selesai dulu, baru menilai arah.`, berlakuMenit: 120, cabutBila: 'klaster panen terbakar (radar-roso status TERBAKAR)' });
+  if (fuelAtas != null && fuelAtas >= 55) rencana.push({ kode: 'PL-05', teks: `MUNISI ATAS TERPASANG — klaster likuidasi short ${fuelAtas.toFixed(0)}/100 di zona ${fx(zonaRadar?.atas)}. Jangan tutup sisi naik sebelum zona itu tercapai; musuh belum selesai menyedot bahan bakar di atas.`, berlakuMenit: 120, cabutBila: 'munisi atas terbakar (sweep terjadi)' });
+  if (lsrDalang?.status === 'SENJATA') rencana.push({ kode: 'PL-06', teks: `UMPAN RITEL TERPASANG — LSR ${String(lsrDalang.nilaiKini)} arah ${String(lsrDalang.arah)}: kerumunan dipancing agar jadi munisi likuidasi. DILARANG ikuti arah kerumunan; arah musuh biasanya KEBALIKANNYA.`, berlakuMenit: 90, cabutBila: 'LSR kembali ke zona netral (0.85–1.5)' });
+  if (spotAbs?.status === 'SENJATA') rencana.push({ kode: 'PL-07', teks: `ORDER BOOK DIPEGANG — imbalance spot ${String(spotAbs.nilaiKini)} arah ${String(spotAbs.arah)}: harga dikendalikan di buku, bukan di tape. Tembakan yang mengabaikan buku sering jadi pakan; tunggu imbalance melembek.`, berlakuMenit: 90, cabutBila: 'imbalance kembali ke dalam ±0.15' });
+  const utamaPL: PL = rencana[0] ?? { kode: 'PL-00', teks: 'MEDAN BERSIH — tak ada perintah khusus jendela ini. Protokol normal berlaku: BISSBOL & Peta Waktu bekerja tanpa intervensi intelijen. MOSSAD tetap mengintai tiap detik.', berlakuMenit: 60, cabutBila: 'sinyal mana pun menyala (giring/pengekangan/penyerapan/senjata dalang)' };
+  const antreanPL = rencana.slice(1).map((p) => ({ kode: p.kode, teks: p.teks }));
+
   // ============ M5 — TINGKAT ANCAMAN ============
   const lajuGiringan = sat(giringan30Pct / 100);
   const susunan = [
@@ -423,7 +526,7 @@ export async function hitungMossad(): Promise<MossadData> {
 
   const data: MossadData = {
     at: new Date(sekarang).toISOString(),
-    agent: 'MOSSAD-v1',
+    agent: 'MOSSAD-v2',
     hargaKini,
     ancaman: {
       skor, band,
@@ -459,6 +562,15 @@ export async function hitungMossad(): Promise<MossadData> {
     laporan,
     kasusTerakhir: kasusTail(12),
     kasusBaru,
+    vonis: { kalimat, arketipe, arketipeTeks, keyakinan, dasar },
+    perintah: { kode: utamaPL.kode, teks: utamaPL.teks, berlakuMenit: utamaPL.berlakuMenit, cabutBila: utamaPL.cabutBila, sasaran: ['BISSBOL ARENA', 'PETA WAKTU'], antrean: antreanPL, jmlSenjata: nSenjata },
+    senyapan: { umurRadarMenit, umurDalangMenit, nSenjata, nTerbakar, daftar: daftarSenjata, sumber: 'db/elsa/radar-roso/kesan-terakhir.json + db/elsa/radar-roso/dalang.json' },
+    medan: {
+      gerbangAtas: gerbang.atas?.harga ?? null, sentuhanAtas: gerbang.atas?.n ?? 0,
+      gerbangBawah: gerbang.bawah?.harga ?? null, sentuhanBawah: gerbang.bawah?.n ?? 0,
+      zonaBawah: zonaRadar?.bawah ?? null, zonaAtas: zonaRadar?.atas ?? null,
+      magnetTeks: magnetDalang ? `${String(magnetDalang.nilaiKini)} · status ${magnetDalang.status}` : null,
+    },
   };
   return data;
 }
