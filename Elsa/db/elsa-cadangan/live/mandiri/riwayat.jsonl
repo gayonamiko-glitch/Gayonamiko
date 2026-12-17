@@ -1,14 +1,3 @@
-{"at":"2026-12-16T23:46:52.731Z","detakKe":88415,"kategori":"BERBURU","sasaran":"gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)","kode":"000000","ujian":"502","kerja":"guru/SENYAP","push":"TIDAK","umurPushJam":"0.0"}
-{"at":"2026-12-16T23:47:17.845Z","detakKe":88416,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":23}
-{"at":"2026-12-16T23:47:33.563Z","detakKe":88417,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":16}
-{"at":"2026-12-16T23:47:49.275Z","detakKe":88418,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":20}
-{"at":"2026-12-16T23:48:07.738Z","detakKe":88419,"kategori":"ORGAN-BAHAYA","sasaran":"Otak Kasus","kode":"200","ujian":"200","kerja":"upgrade/TULIS-BARU","push":"TIDAK","umurPushJam":"0.0"}
-{"at":"2026-12-16T23:48:17.181Z","detakKe":88420,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":23}
-{"at":"2026-12-16T23:49:33.718Z","detakKe":88421,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"TIDAK","heapPct":18}
-{"at":"2026-12-16T23:49:49.365Z","detakKe":88422,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":31}
-{"at":"2026-12-16T23:50:04.847Z","detakKe":88423,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":28}
-{"at":"2026-12-16T23:50:20.593Z","detakKe":88424,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":30}
-{"at":"2026-12-16T23:51:13.053Z","detakKe":88425,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":23}
 {"at":"2026-12-16T23:51:29.192Z","detakKe":88426,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":16}
 {"at":"2026-12-16T23:51:44.948Z","detakKe":88427,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":23}
 {"at":"2026-12-16T23:52:13.211Z","detakKe":88428,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":18}
@@ -497,3 +486,14 @@
 {"at":"2026-12-17T04:17:49.680Z","detakKe":88911,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":26}
 {"at":"2026-12-17T04:18:05.132Z","detakKe":88912,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":24}
 {"at":"2026-12-17T04:18:20.779Z","detakKe":88913,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":29}
+{"at":"2026-12-17T04:18:49.680Z","detakKe":88914,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":25}
+{"at":"2026-12-17T04:20:09.265Z","detakKe":88915,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":27}
+{"at":"2026-12-17T04:20:24.808Z","detakKe":88916,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":18}
+{"at":"2026-12-17T04:20:40.663Z","detakKe":88917,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":21}
+{"at":"2026-12-17T04:21:08.553Z","detakKe":88918,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":33}
+{"at":"2026-12-17T04:21:51.669Z","detakKe":88919,"kategori":"PASAL-WASIAT","sasaran":"pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI","kode":"200","ujian":"200","kerja":"upgrade/TULIS-BARU","push":"TIDAK","umurPushJam":"0.0"}
+{"at":"2026-12-17T04:22:25.049Z","detakKe":88920,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"TIDAK","heapPct":21}
+{"at":"2026-12-17T04:22:40.590Z","detakKe":88921,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":35}
+{"at":"2026-12-17T04:22:56.279Z","detakKe":88922,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":38}
+{"at":"2026-12-17T04:23:11.872Z","detakKe":88923,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":31}
+{"at":"2026-12-17T04:23:39.778Z","detakKe":88924,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":29}
