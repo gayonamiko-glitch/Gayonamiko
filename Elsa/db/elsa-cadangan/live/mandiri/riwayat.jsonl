@@ -1,6 +1,3 @@
-{"at":"2026-12-17T11:00:27.640Z","detakKe":89802,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":31}
-{"at":"2026-12-17T11:02:05.891Z","detakKe":89803,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":25}
-{"at":"2026-12-17T11:02:21.512Z","detakKe":89804,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"TIDAK","heapPct":20}
 {"at":"2026-12-17T11:02:38.330Z","detakKe":89805,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":23}
 {"at":"2026-12-17T11:03:07.434Z","detakKe":89806,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":33}
 {"at":"2026-12-17T11:04:24.885Z","detakKe":89807,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-kode","heapPct":23}
@@ -497,3 +494,6 @@
 {"at":"2026-12-17T14:41:56.068Z","detakKe":90298,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":23}
 {"at":"2026-12-17T14:42:12.726Z","detakKe":90299,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":24}
 {"at":"2026-12-17T14:42:42.064Z","detakKe":90300,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":21}
+{"at":"2026-12-17T14:43:34.711Z","detakKe":90301,"kategori":"ORGAN-BAHAYA","sasaran":"Otak Kasus","kode":"200","ujian":"200","kerja":"guru/SENYAP","push":"YA-kode","umurPushJam":"0.0"}
+{"at":"2026-12-17T14:44:18.574Z","detakKe":90302,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":30}
+{"at":"2026-12-17T14:44:35.971Z","detakKe":90303,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"TULIS-BARU","kode":200,"ujian":200,"push":"YA-kode","heapPct":26}

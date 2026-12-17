@@ -292,7 +292,7 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
     const pct = (x: number) => (r.total > 0 ? Math.round((x / r.total) * 100) : 0);
     artiData.push({
       blok: `SIDANG GABUNGAN (dewan ${dewan.totalKursi} kursi · vonis dewan ${dewan.vonisDewan ?? '?'} · kepastian dewan ${dewan.kepastianDewan ?? '?'}% · ${dewan.versi ?? '?'})`,
-      makna: `ketaatan dewan ke vonis final ${dorong}: kompak ${kompak}/100 — bobot searah ${pct(r.searah)}%, melawan ${pct(r.melawan)}%, bisu (NETRAL) ${pct(r.bisu)}% dari ${r.total.toFixed(2)} bobot${pembangkang.length ? ` · pembangkang terberat: ${pembangkang.map((p) => `${p.id} ${p.label} ${p.vote}`).join(' & ')}` : ''}${bisuTerbesar ? ` · kursi bisu terbesar: ${bisuTerbesar.id} ${bisuTerbesar.label} (bobot ${bisuTerbesar.bobot.toFixed(2)}, kekuatan ${bisuTerbesar.kekuatan.toFixed(2)})` : ''} — dewan kompak = sumbangan keyakinan; dewan bisu/melawan = keyakinan dihukum jujur (bila tak kompak, negara dirombak)`,
+      makna: `ketaatan dewan ke vonis final ${dorongAwal}: kompak ${kompak}/100 — bobot searah ${pct(r.searah)}%, melawan ${pct(r.melawan)}%, bisu (NETRAL) ${pct(r.bisu)}% dari ${r.total.toFixed(2)} bobot${pembangkang.length ? ` · pembangkang terberat: ${pembangkang.map((p) => `${p.id} ${p.label} ${p.vote}`).join(' & ')}` : ''}${bisuTerbesar ? ` · kursi bisu terbesar: ${bisuTerbesar.id} ${bisuTerbesar.label} (bobot ${bisuTerbesar.bobot.toFixed(2)}, kekuatan ${bisuTerbesar.kekuatan.toFixed(2)})` : ''} — dewan kompak = sumbangan keyakinan; dewan bisu/melawan = keyakinan dihukum jujur (bila tak kompak, negara dirombak)`,
       dasar: 'FAKTA',
     });
   }
