@@ -1,14 +1,14 @@
 {
- "at": "2026-12-17T07:52:11Z",
+ "at": "2026-12-17T07:57:22Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 68.1,
- "jawabanKode": "NAIK",
- "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10775,
+ "masihNaikSkor": 50.9,
+ "jawabanKode": "BUKA-CAMPUR",
+ "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
+ "harga": 0.10786,
  "puncak24j": 0.1118,
- "umurPuncakMenit": 185.3,
- "drawdownPct": 3.62,
+ "umurPuncakMenit": 190.3,
+ "drawdownPct": 3.52,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.07%, 11/15 menit positif",
-  "puncak 24j 185 mnt lalu, harga 3.6% di bawahnya",
-  "tarik-balik 3.6% dari puncak",
-  "imbang beli +42%",
-  "perubahan 24j +5.76%",
+  "momen5m -0.14%, 7/15 menit positif",
+  "puncak 24j 190 mnt lalu, harga 3.5% di bawahnya",
+  "tarik-balik 3.5% dari puncak",
+  "imbang beli +11%",
+  "perubahan 24j +5.81%",
   "funding 0.005% — dingin",
-  "ritme menit naik 11/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-17T07:52:11Z",
+  "at": "2026-12-17T07:57:22Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-17T06:51:52Z",
+  "prediksiAt": "2026-12-17T06:57:03Z",
   "prediksi": "NAIK",
-  "harga0": 0.10946,
-  "harga60m": 0.10775,
-  "chgPct": -1.56,
+  "harga0": 0.10865,
+  "harga60m": 0.10786,
+  "chgPct": -0.73,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-17T07:52:11Z",
+  "at": "2026-12-17T07:57:22Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 311.87M ELSA · LANGKAH 2027-01-20 dalam 34 hari: 25.46M/bulan · vs CoinGecko +1.69% / Dropstab +21.99%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 311872241,
+  "modelBeredar": 311874388,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.69,
    "vsDropstabPct": 21.99,
