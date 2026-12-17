@@ -87,6 +87,13 @@
 //      2. ARAH BRAIN: MOSSAD duduk di kursi saksi ke-14 (AR-E14, bobot
 //         0.12) — suara intelijen masuk dewan sebelum pedang diangkat.
 //      Negara bukan lagi kantor intelijen yang melapor ke lemari arsip.
+// ---- v4.2 (2026-12-17, NADI SENDIRI — perintah pemilik "lanjutkan yang
+//      harus dilanjutkan"): kelemahan jujur tercatat — laporan dulu hanya
+//      segar bila tab dibuka (polling UI); >20 menit tak dihitung = duta
+//      KABUT, negara gelap. v4.2: MOSSAD berdenyut SENDIRI dari dalam
+//      server (instrumentation.ts V16) tiap 3 menit — hitung + tulis
+//      laporan.json tanpa menunggu pembuka panel. Pagar tetap: batas
+//      FRESH 1200s mossad-intel tetap berlaku; snapshot anti-mati tetap.
 // DISIPLIN HUKUM:
 //  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
 //  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti

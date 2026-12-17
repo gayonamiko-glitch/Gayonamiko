@@ -191,5 +191,33 @@ export async function register() {
     } catch {
       /* warm-up gagal — muat pertama tetap membangun payload */
     }
+    // V16 — MOSSAD NADI (doktrin negara 2026-12-17, perintah pemilik
+    // "lanjutkan yang harus dilanjutkan" — penutup kelemahan jujur yang
+    // tercatat di buku agentic): laporan intelijen dulu hanya segar bila tab
+    // MOSSAD dibuka (hitung via polling UI); bila >20 menit tak dihitung,
+    // duta mossad-intel menganggap KABUT dan membisu — negara gelap buatan
+    // kelalaian polling. Kini MOSSAD berdenyut SENDIRI dari dalam server
+    // tiap 3 menit: hitung + tulis laporan.json tanpa menunggu pembuka
+    // panel — kursi intelijen KEPUTUSAN FINAL, saksi AR-E14 dewan ARAH, dan
+    // seluruh organ penerima intel tak pernah lagi menatap kabut. Pagar
+    // disiplin tetap hidup: batas FRESH 1200s mossad-intel tetap berlaku
+    // (denyut gagal = KABUT jujur, bukan sok segar), snapshot anti-mati
+    // route tetap tersaji bila mesin intai sakit, ujian tetap murni candle.
+    try {
+      const { hitungMossad, tulisLaporan } = await import('./lib/elsa/mossad');
+      const g = globalThis as unknown as { __elsaMossadTimer?: NodeJS.Timeout };
+      if (!g.__elsaMossadTimer) {
+        const denyutMossad = async () => {
+          try {
+            const data = await hitungMossad();
+            tulisLaporan(data);
+          } catch { /* denyut kalah satu beat — beat berikutnya mencoba; snapshot anti-mati tetap tersaji */ }
+        };
+        setTimeout(() => { void denyutMossad(); }, 20_000); // denyut pertama setelah organ sekitar hangat
+        g.__elsaMossadTimer = setInterval(() => { void denyutMossad(); }, 3 * 60 * 1000);
+      }
+    } catch {
+      /* mossad nadi gagal menyala saat boot — denyut berikutnya mencoba */
+    }
   }
 }
