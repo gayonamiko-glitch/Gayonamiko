@@ -190,6 +190,28 @@ async function gateSpotTrades(): Promise<TradeB[]> {
   const j = (await getJson(`https://api.gateio.ws/api/v4/spot/trades?currency_pair=ELSA_USDT&limit=1000`)) as { side: string; amount: string; price: string; create_time: string }[];
   return (Array.isArray(j) ? j : []).map((t) => ({ price: Number(t.price), size: Number(t.amount), side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Math.round(Number(t.create_time) * 1000), src: 'gate-spot' }));
 }
+// LAPISAN JILAT TAMBAHAN (v4-tape): Bybit recent-trades diblokir CloudFront
+// (x-cache: Error from cloudfront, 6 hari) — mata tape TIDAK BOLEH buta hanya
+// karena satu venue mati (hukum anti-mati). KuCoin = venue volume TERBESAR
+// ELSA ($12jt/24j), HTX + Bitget menambah jendela. Taker = FAKTA yang sama.
+async function kucoinSpotTrades(): Promise<TradeB[]> {
+  const j = (await getJson('https://api.kucoin.com/api/v1/market/histories?symbol=ELSA-USDT')) as { code?: string; data?: { price?: string; size?: string; side?: string; time?: number }[] };
+  return (j.data ?? []).map((t) => ({ price: Number(t.price), size: Number(t.size), side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Math.round(Number(t.time ?? 0) / 1e6), src: 'kucoin-spot' }))
+    .filter((t) => t.price > 0 && t.size > 0 && t.time > 0);
+}
+async function htxSpotTrades(): Promise<TradeB[]> {
+  const j = (await getJson('https://api.huobi.pro/market/history/trade?symbol=elsausdt&size=60')) as { data?: { data?: { amount?: number; price?: number; direction?: string; ts?: number }[] }[] };
+  return (j.data ?? []).flatMap((tick) => (tick.data ?? []).map((t) => ({ price: Number(t.price), size: Number(t.amount), side: (t.direction === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Number(t.ts ?? 0), src: 'htx-spot' })))
+    .filter((t) => t.price > 0 && t.size > 0 && t.time > 0);
+}
+async function bitgetFills(perp: boolean): Promise<TradeB[]> {
+  const url = perp
+    ? 'https://api.bitget.com/api/v2/mix/market/fills?symbol=ELSAUSDT&productType=USDT-FUTURES&limit=500'
+    : 'https://api.bitget.com/api/v2/spot/market/fills?symbol=ELSAUSDT&limit=500';
+  const j = (await getJson(url)) as { data?: { price?: string; size?: string; side?: string; ts?: string }[] };
+  return (j.data ?? []).map((t) => ({ price: Number(t.price), size: Number(t.size), side: (t.side === 'buy' ? 'Buy' : 'Sell') as 'Buy' | 'Sell', time: Number(t.ts ?? 0), src: perp ? 'bitget-perp' : 'bitget-spot' }))
+    .filter((t) => t.price > 0 && t.size > 0 && t.time > 0);
+}
 type BukuB = { bid: number; ask: number; bidLv: LevelBuku[]; askLv: LevelBuku[]; atMs: number };
 async function bybitOrderbook(category: 'spot' | 'linear'): Promise<BukuB> {
   try {
@@ -620,8 +642,8 @@ function sinyalKualitas(
   const out: SinyalKualitas[] = [];
   const tSpot = spot.length ? Math.max(...spot.map((t) => t.time)) : 0;
   const tFut = fut.length ? Math.max(...fut.map((t) => t.time)) : 0;
-  out.push({ sumber: 'tape spot (Bybit+Gate)', umurMenit: tSpot ? umurMenit(tSpot) : null, catatan: `${spot.length} trade — sisi taker = FAKTA; jendela menit` });
-  out.push({ sumber: 'tape futures (Bybit)', umurMenit: tFut ? umurMenit(tFut) : null, catatan: `${fut.length} trade — cetakan paus futures` });
+  out.push({ sumber: 'tape spot (Bybit+Gate+KuCoin+HTX+Bitget)', umurMenit: tSpot ? umurMenit(tSpot) : null, catatan: `${spot.length} trade — sisi taker = FAKTA; jendela menit` });
+  out.push({ sumber: 'tape futures (Bybit+Bitget)', umurMenit: tFut ? umurMenit(tFut) : null, catatan: `${fut.length} trade — cetakan paus futures` });
   const statAkhir = stats.length ? Number(stats[stats.length - 1].time) * 1000 : 0;
   out.push({ sumber: 'statistik Gate 1h (OI/taker/liq)', umurMenit: statAkhir ? umurMenit(statAkhir) : null, catatan: `${stats.length} jam — resolusi jam, bukan per-print (diakui)` });
   out.push({ sumber: 'orderbook 3 venue', umurMenit: bukuAtMs ? umurMenit(bukuAtMs) : null, catatan: 'dinding paus terbaca LEVEL-LEVEL, bukan sekadar jumlah ±2%' });
@@ -643,7 +665,11 @@ export async function getPausData(): Promise<PausData> {
     gateStats().catch(() => [] as StatG[]), gateCandles().catch(() => new Map<number, number>()), gateSpotTrades().catch(() => [] as TradeB[]),
     bybitKerumunan(),
   ]);
-  const spot = [...spotBy, ...spotGate]; // gabung jendela cetakan spot (Bybit/Gate/MEXC sesuai yang hidup)
+  const [kuSp, htxSp, bgSp, bgPerp] = await Promise.all([
+    kucoinSpotTrades().catch(() => [] as TradeB[]), htxSpotTrades().catch(() => [] as TradeB[]),
+    bitgetFills(false).catch(() => [] as TradeB[]), bitgetFills(true).catch(() => [] as TradeB[]),
+  ]);
+  const spot = [...spotBy, ...spotGate, ...kuSp, ...htxSp, ...bgSp]; // gabung jendela cetakan spot (Bybit/Gate/MEXC/KuCoin/HTX/Bitget sesuai yang hidup — mata tak buta satu venue)
   const gateBookMid = gateBook.bidLv.length && gateBook.askLv.length ? (gateBook.bidLv[0].p + gateBook.askLv[0].p) / 2 : 0;
   const harga = tickFut.harga || tickSpot.harga || gateBookMid;
   const venueBybitMati = bookSumber.spot !== 'BYBIT-SPOT' || bookSumber.fut !== 'BYBIT-FUT' || spot.some((t) => t.src?.includes('bingx') || t.src?.includes('mexc')) || fut.some((t) => t.src?.includes('bingx'));
@@ -684,8 +710,9 @@ export async function getPausData(): Promise<PausData> {
     const spanMs = now - Math.min(...trades.map((t) => t.time));
     return { cetakan, ambang, menit: Math.max(1, Math.round(spanMs / 60_000)) };
   };
+  const futGab = [...fut, ...bgPerp]; // futures: Bybit(+bingx cadangan) + Bitget perp
   const spotC = buatCetakan(spot, 'SPOT');
-  const futC = buatCetakan(fut, 'FUTURES');
+  const futC = buatCetakan(futGab, 'FUTURES');
   const cetakan = [...spotC.cetakan, ...futC.cetakan].sort((a, b) => b.usd - a.usd).slice(0, 28);
 
   // V3 — AMBANG KELAS PAUS: neuron jiwa hanya lahir dari cetakan sebesar ini.
@@ -702,7 +729,7 @@ export async function getPausData(): Promise<PausData> {
   let senyap: SenyapData;
   try {
     const spotTape = tambahTape(spot, 'spot', spotC.ambang);
-    const futTape = tambahTape(fut, 'futures', futC.ambang);
+    const futTape = tambahTape(futGab, 'futures', futC.ambang);
     const gabung = [...spotTape.tape, ...futTape.tape].sort((a, b) => b.t - a.t).slice(0, CAP_TAPE);
     const temuanAwal: TemuanSenyap[] = [
       ...deteksiTwap(gabung, pausUsd, medianSemua),

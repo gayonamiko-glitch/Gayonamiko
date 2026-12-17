@@ -961,8 +961,9 @@ export async function hitungMossad(): Promise<MossadData> {
   // ---- v4 K10 MATA INTELIJEN: rabun diakui jujur — jumlah mata terbuka
   //      MEMBATASI keyakinan (5+ terbuka → bebas ≤90; 4 → ≤75; ≤3 → ≤60) ----
   const statusMata = (umur: number | null): MossadMata['status'] => umur == null ? 'TERTUTUP' : umur <= 15 ? 'TERBUKA' : umur <= 60 ? 'KABUT' : 'TERTUTUP';
+  const umurTapeMenit = cetakan.length ? Math.max(0, Math.round((sekarang - cetakan[cetakan.length - 1].t) / 60000)) : null;
   const mata: MossadMata[] = [
-    { nama: 'TAPE (cetakan taker 6j)', umurMenit: umurMenit(tape?.at), status: statusMata(umurMenit(tape?.at)), teks: 'mata jilat tangan besar per cetakan' },
+      { nama: 'TAPE (cetakan taker 6j)', umurMenit: umurTapeMenit, status: statusMata(umurTapeMenit), teks: 'mata jilat tangan besar per cetakan — Bybit+Gate+KuCoin+HTX+Bitget' },
     { nama: 'KLINE 1m venue', umurMenit: k240.length >= 60 ? 0 : null, status: k240.length >= 60 ? 'TERBUKA' : 'TERTUTUP', teks: 'gerbang/kompresi/aksi tiba-tiba dari candle nyata' },
     { nama: 'RADAR-ROSO', umurMenit: umurRadarMenit, status: statusMata(umurRadarMenit), teks: 'sensor DORONG/SERET + zona + fuel likuidasi' },
     { nama: 'DALANG (funding/OI/LSR/buku)', umurMenit: umurDalangMenit, status: statusMata(umurDalangMenit), teks: 'senjata terpasang papan futures' },
