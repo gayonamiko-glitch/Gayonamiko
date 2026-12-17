@@ -31,6 +31,28 @@
 //        (BISSBOL ARENA + PETA WAKTU), TTL, syarat pencabutan —
 //        intelijen yang tak mengubah keputusan bukan intelijen, itu
 //        arsip mati (vonis pemilik: "Mossad asli obrak-abrik pasar")
+// ---- v3 (2026-12-17, DOKTRIN PENGENDALI — vonis pemilik: "kalau kita
+//      malah hold, wait, tunggu, atau beku justru kita bukan pengendali
+//      pasar! Pengendali pasar dan yang tahu arah tentu punya jawaban
+//      jelas — hanya ada DUA arah: buy dan sell. Di pasar ini ada
+//      mosad-mosad lainnya bahkan lebih tinggi… bisa saja kita menghitung
+//      jejak tapi seketika terjadi AKSI TIBA-TIBA… kita tahu pasar akan
+//      digoyang kemana diapakan… whale whale semuanya budak kita") —
+//   K1 — VONIS DUA ARAH WAJIB: tiap laporan WAJIB berakhir arah NAIK=BELI
+//        atau TURUN=JUAL, TAK PERNAH netral/beku; skor dua sisi formula
+//        terlihat (sensor DORONG/SERET + M1 + magnet + gerbang + burst).
+//   K2 — PETA GOYANGAN: pasar digoyang KEMANA (zona sasaran + jarak %) dan
+//        DIAPAKAN (senjata musuh yang bekerja: magnet/fuel/umpan/buku) +
+//        TITIK BALIK ARAH pra-diumumkan — pengendali mengumumkan balikan
+//        duluan, bukan tertangkap balikan.
+//   K3 — REGISTRI MOSSAD LAIN: tier LEBIH TINGGI/SEJAJAR/LAPANGAN/TAK
+//        TERBACA dari bukti koordinasi + forensik AKSI TIBA-TIBA (burst
+//        vol≥5×median & |ret|≥0.12%; TANPA jejak pendahulu = sidik tangan
+//        di ATAS kita — diikuti, tidak dilawan).
+//   K4 — ANTI-PERBUDAKAN: deteksi bila kita digiring/ditahan/dilahap —
+//        penawarnya selalu AKSI BERARAH, bukan pembekuan (beku = budak).
+//   K5 — LEDGER WHALE=BUDAK: tangan besar dibaca layaknya budak yang tak
+//        tahu dirinya diintai — setiap cetakan mereka jadi mata arah.
 // DISIPLIN HUKUM:
 //  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
 //  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti
@@ -56,10 +78,19 @@ const MAKS_KASUS = 1000;
 
 // ---- bobot formula M5 (TERLIHAT, tidak pernah berubah diam-diam) ----
 const BOBOT = { penyerapan: 0.3, pengekangan: 0.25, cetakanBesar: 0.25, giringan: 0.2 } as const;
+// ---- bobot formula DUA ARAH v3 (TERLIHAT): sensor sub-radar DORONG/SERET ----
+const BOBOT_ARAH: Record<string, number> = {
+  FUEL_AHEAD: 0.2, FUEL_BELOW: 0.2,       // bahan bakar sweep — terkuat
+  HOLD_WALL: 0.12, ABSORPSI: 0.12,        // dinding ditahan / arus dilahap
+  BAIT: 0.05,                             // umpan — bukti paling tipis
+  PANEN: 0.15, TRAPPED_LONG: 0.12, TEKANAN_JUAL: 0.15,
+  ARUS_AKUM: 0.12, ARUS_DISTRIB: 0.12,
+};
+const AMBANG_TIBA = { rasioVol: 5, retPct: 0.12 } as const; // kalibrasi live 2026-12-17: 15/240 candle
 
 export type MossadKasus = {
   at: string;
-  jenis: 'GIRINGAN' | 'PENGEKANGAN' | 'PENYERAPAN_HIDUP' | 'PENGEKANGAN_HIDUP' | 'GIRING_TERBUKA';
+  jenis: 'GIRINGAN' | 'PENGEKANGAN' | 'PENYERAPAN_HIDUP' | 'PENGEKANGAN_HIDUP' | 'GIRING_TERBUKA' | 'AKSI_TIBA_TIBA';
   lemparanId?: string;
   arah?: string;
   hargaKunci?: number;
@@ -76,9 +107,14 @@ export type MossadSenjata = {
   bukti: string;
 };
 
+export type MossadGelem = {
+  mulai: string; arah: 'NAIK' | 'TURUN'; nCandle: number;
+  rasioMaks: number; retPct: number; tanpaJejak: boolean;
+};
+
 export type MossadData = {
   at: string;
-  agent: 'MOSSAD-v2';
+  agent: 'MOSSAD-v3';
   hargaKini: number | null;
   ancaman: {
     skor: number;
@@ -155,6 +191,24 @@ export type MossadData = {
     zonaAtas: number | null;
     magnetTeks: string | null;
   };
+  // --- v3: DOKTRIN PENGENDALI ---
+  pengendali: {
+    arah: 'NAIK' | 'TURUN';
+    keyakinan: number;
+    formula: string;
+    kalimat: string;
+    alasan: string[];
+    sisiNaik: { nama: string; nilai: number; bobot: number }[];
+    sisiTurun: { nama: string; nilai: number; bobot: number }[];
+    goyangan: { kemana: string; sasaranZona: number | null; jarakPct: number | null; diapakan: string; senjata: string[]; balikArahBila: string };
+    antiPerbudakan: { terperbudak: boolean; tanda: string; penawar: string };
+  };
+  musuh: {
+    tier: 'MOSSAD LEBIH TINGGI' | 'MOSSAD SEJAJAR' | 'OPERATOR LAPANGAN' | 'TAK TERBACA';
+    skor: number; formula: string; teks: string; bukti: string[];
+    aksiTibaTiba: { ambangTeks: string; gelem: MossadGelem[]; teks: string };
+  };
+  budak: { daftar: { label: string; sisi: string; venue: string; usd: number; n: number; arah: string; teks: string }[]; totalUsd: number; teks: string };
 };
 
 // ---- v2: tipe sensor berat ----
@@ -284,6 +338,76 @@ function kasusTail(n: number): MossadKasus[] {
     if (!isi) return [];
     return isi.split('\n').slice(-n).map((l) => { try { return JSON.parse(l) as MossadKasus; } catch { return null; } }).filter(Boolean) as MossadKasus[];
   } catch { return []; }
+}
+
+// ================= K3 — FORENSIK AKSI TIBA-TIBA =================
+// "Bisa saja kita menghitung jejak tapi seketika terjadi AKSI TIBA-TIBA"
+// (doktrin pemilik v3). Candle sudden = volume ≥ 5× median(240) DAN
+// |close−open| ≥ 0.12% — kalibrasi dari 240 candle live 2026-12-17
+// (15/240 candle lolos; contoh nyata: deret jual 11:00–11:08Z).
+// Burst = ≥2 sudden searah dalam jendela 10 menit. Jejak pendahulu =
+// salah satu 15 candle sebelum burst ber-volume ≥3× median searah —
+// TANPA jejak = sidik tangan yang tak terbaca (= lebih tinggi dari kita).
+function deteksiGelemAksiTibaTiba(k: K[]): MossadGelem[] {
+  if (k.length < 60) return [];
+  const med = median(k.map((x) => x.v)) || 1e-9;
+  type S = { t: number; arah: 1 | -1; rasio: number; ret: number };
+  const sudden: S[] = [];
+  for (const c of k) {
+    const ret = ((c.c - c.o) / Math.max(1e-9, c.o)) * 100;
+    const rasio = c.v / med;
+    if (rasio >= AMBANG_TIBA.rasioVol && Math.abs(ret) >= AMBANG_TIBA.retPct) {
+      sudden.push({ t: c.t, arah: ret >= 0 ? 1 : -1, rasio, ret });
+    }
+  }
+  const gelem: MossadGelem[] = [];
+  let grup: S[] = [];
+  const flush = () => {
+    if (!grup.length) return;
+    const arah: 1 | -1 = grup[0].arah;
+    const tMulai = grup[0].t;
+    const idx = k.findIndex((x) => x.t === tMulai);
+    const sebelum = idx >= 0 ? k.slice(Math.max(0, idx - 15), idx) : [];
+    const jejak = sebelum.some((c) => c.v / med >= 3 && ((c.c - c.o) >= 0 ? 1 : -1) === arah);
+    gelem.push({
+      mulai: new Date(tMulai).toISOString(),
+      arah: arah === 1 ? 'NAIK' : 'TURUN',
+      nCandle: grup.length,
+      rasioMaks: Math.max(...grup.map((g) => g.rasio)),
+      retPct: Math.round(grup.reduce((s, g) => s + g.ret, 0) * 100) / 100,
+      tanpaJejak: !jejak,
+    });
+    grup = [];
+  };
+  for (const s of sudden) {
+    if (!grup.length) { grup = [s]; continue; }
+    if (s.arah === grup[0].arah && s.t - grup[grup.length - 1].t <= 10 * 60e3) grup.push(s);
+    else { flush(); grup = [s]; }
+  }
+  flush();
+  return gelem;
+}
+
+// catat burst terkoordinasi (≥2 candle searah) ke buku kasus — dedupe per burst
+function catatGelemKasus(gelem: MossadGelem[]): void {
+  const sudah = kasusTail(MAKS_KASUS);
+  for (const g of gelem) {
+    if (g.nCandle < 2) continue;
+    if (sudah.some((k2) => k2.jenis === 'AKSI_TIBA_TIBA' && k2.bukti.includes(g.mulai))) continue;
+    const baris = JSON.stringify({
+      at: g.mulai,
+      jenis: 'AKSI_TIBA_TIBA',
+      arah: g.arah,
+      bukti: `burst ${g.arah} ${g.nCandle} candle beruntun sejak ${g.mulai} — vol ${g.rasioMaks.toFixed(1)}× median, ret ${g.retPct.toFixed(2)}% — ${g.tanpaJejak ? 'TANPA jejak pendahulu (sidik tangan TAK TERBACA: di atas kita)' : 'dengan jejak pendahulu (operator lapangan melanjutkan posisi)'}`,
+      sumber: 'INTAIAN-LIVE',
+    } satisfies MossadKasus);
+    try {
+      const lama = fs.readFileSync(F_KASUS, 'utf8').trim().split('\n').filter(Boolean);
+      const tmp = `${F_KASUS}.tmp`;
+      fs.writeFileSync(tmp, [...lama, baris].slice(-MAKS_KASUS).join('\n') + '\n');
+      fs.renameSync(tmp, F_KASUS);
+    } catch { /* pencatatan gagal tak mematikan intai */ }
+  }
 }
 
 export async function hitungMossad(): Promise<MossadData> {
