@@ -1,6 +1,8 @@
 // ============================================================
-// MICAPROFITA-ELSA · PENAMBANG PARABOLIK (parabolik-penambang-v3 — jantung live push
-// ENAM endpoint: praduga+lmcf+jalur+gravitas+wallstreet+tokenomik semua dihangatkan)
+// MICAPROFITA-ELSA · PENAMBANG PARABOLIK (parabolik-penambang-v4 — jantung live push
+// TUJUH endpoint: praduga+lmcf+jalur+gravitas+wallstreet+tokenomik+MOSSAD
+// semua dihangatkan; mossad-v1 = agen intelijen pemain tak terlihat,
+// perintah pemilik 2026-12-17)
 // JANTUNG LIVE PUSH PETA PARABOLIK (perintah pemilik 2026-12-15:
 //  "Shell dan backend harus benar-benar bernapas. Mampu menghitung
 //   secara nyata. Mampu mendorong data secara live tanpa jeda.
@@ -20,6 +22,9 @@
 //                           ada pengunjung; kini napas abadi; penambang-v3)
 //     /api/elsa/tokenomik → panaskan kalender unlock + tekanan supply
 //                           (snapshot kesan-terakhir segar ≤120 dtk; v3)
+//     /api/elsa/mossad    → panaskan AGEN INTELIJEN PASAR (kasus giringan
+//                           & pengekangan, sidik cetakan besar, tingkat
+//                           ancaman — intai pemain tak terlihat; v4)
 //     → TANPA UI TERBUKA sekalipun, otak tetap menghitung & mendorong
 //       (anti cold start: pengunjung berikutnya menerima angka hangat).
 //  2. db/elsa/praduga/denyut.jsonl — detak harga hidup (rotasi 2000 baris):
@@ -83,20 +88,22 @@ async function siklus() {
     langkah.push({ langkah: 'praduga', oke: false, error: String(e).slice(0, 120) });
   }
 
-  // 2+3+4+5 — lmcf & jalur & gravitas & wallstreet & tokenomik dipanaskan
-  // paralel (gagal satu tidak mematikan lain)
-  const [lmcf, jalur, gravitas, wallstreet, tokenomik] = await Promise.allSettled([
+  // 2+3+4+5+6 — lmcf & jalur & gravitas & wallstreet & tokenomik & mossad
+  // dipanaskan paralel (gagal satu tidak mematikan lain)
+  const [lmcf, jalur, gravitas, wallstreet, tokenomik, mossad] = await Promise.allSettled([
     penuh('/api/elsa/lmcf'),
     penuh('/api/elsa/jalur'),
     penuh('/api/elsa/gravitas'),
     penuh('/api/elsa/wallstreet'),
     penuh('/api/elsa/tokenomik'),
+    penuh('/api/elsa/mossad'),
   ]);
   langkah.push({ langkah: 'lmcf', oke: lmcf.status === 'fulfilled' });
   langkah.push({ langkah: 'jalur', oke: jalur.status === 'fulfilled' });
   langkah.push({ langkah: 'gravitas', oke: gravitas.status === 'fulfilled' });
   langkah.push({ langkah: 'wallstreet', oke: wallstreet.status === 'fulfilled' });
   langkah.push({ langkah: 'tokenomik', oke: tokenomik.status === 'fulfilled' });
+  langkah.push({ langkah: 'mossad', oke: mossad.status === 'fulfilled' });
 
   const sekarang = new Date().toISOString();
   if (praduga && typeof praduga.hargaKini === 'number') {

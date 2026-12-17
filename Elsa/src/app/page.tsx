@@ -12096,6 +12096,246 @@ function TabRadarRosoV3() {
 // disimulasikan nyata) ④ SKENARIO DUA ARAH: peluang lawan + zona jatuhnya
 // dinyatakan SEBELUM terjadi — kalau naik ya naik, kalau turun ya turun.
 // ============================================================
+// ============================================================
+// MOSSAD — AGEN INTELIJEN PASAR (mossad-v1, lahir 2026-12-17)
+// Pengakuan pemilik: "BISSBOL + Peta Waktu sepaham, justru harga
+// DITURUNKAN terus… atau di-stagnankan lama… ada pihak yang memainkan
+// pasar dan kita tak mampu lihat — kita tidak punya agent mossad."
+// Sekarang punya: mata yang mengintai PEMAIN TAK TERLIHAT dari jejak
+// nyata: M1 sidik cetakan besar · M2 penyerapan · M3 pengekangan ·
+// M4 kasus dari rantai BISSBOL (berani diadili) · M5 tingkat ancaman
+// formula terlihat · M6 laporan dari angka — tanpa satu angka karangan.
+// ============================================================
+type MossadKasusUI = { at: string; jenis: string; lemparanId?: string; arah?: string; hargaKunci?: number; bukti: string; sumber: string };
+type MossadDataUI = {
+  at: string; agent: string; hargaKini: number | null;
+  ancaman: { skor: number; band: string; formula: string; susunan: { nama: string; nilai: number; bobot: number; kontribusi: number }[] };
+  m1: { jendelaJam: number; nCetakan: number; nCetakanBesar: number; ambangUsd: number; formulaAmbang: string; usdBeli: number; usdJual: number; imb: number; status: string; statusTeks: string };
+  m2: { driftPct: number; imb: number; nCetakan: number; terdeteksi: boolean; skor: number; formula: string; statusTeks: string };
+  m3: { range60Pct: number; baselinePct: number; kompresi: number; rasioDipegang: number; terdeteksi: boolean; skor: number; formula: string; statusTeks: string };
+  m4: { dinilai: number; giringan: number; pengekangan: number; giringanPct: number; pengekanganPct: number; giringan30: number; giringan30Pct: number; perArah: { arah: string; dinilai: number; giringan: number; pengekangan: number }[]; formula: string };
+  terbuka: { dipantau: boolean; id?: string; arah?: string; hargaKunci?: number; targetUtama?: number | null; pagarLawan?: number | null; hargaKini?: number | null; driftPct?: number | null; giring: boolean | null; teks: string };
+  laporan: string[];
+  kasusTerakhir: MossadKasusUI[];
+  kasusBaru: number;
+  mode?: string; modeTeks?: string;
+};
+function TabMossad() {
+  const [d, setD] = useState<MossadDataUI | null>(null);
+  const [gagal, setGagal] = useState<string | null>(null);
+  const muat = useCallback(async () => {
+    try {
+      const r = await fetch('/api/elsa/mossad', { cache: 'no-store' });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `HTTP ${r.status}`);
+      setD(j as MossadDataUI);
+      setGagal(null);
+    } catch (e) {
+      setGagal(e instanceof Error ? e.message : 'mossad gagal dimuat');
+    }
+  }, []);
+  useEffect(() => {
+    void muat();
+    const t = setInterval(() => void muat(), 60000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // NAPAS ABADI (mossad-v1): umur data berdenyut per detik — server
+  // dihangatkan penambang tiap 120 dtk, umur tak pernah melewati ambang.
+  const [kini, setKini] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setKini(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const umurDtk = d?.at ? Math.max(0, Math.round((kini - Date.parse(d.at)) / 1000)) : null;
+  if (!d) {
+    return (
+      <Kartu>
+        <JudulKecil warna="text-cyan-300">MOSSAD — agen intelijen pasar</JudulKecil>
+        <p className="text-sm text-neutral-400">{gagal ? `intai terganggu: ${gagal} — diulang 60 dtk` : 'mengintai… membuka arsip lemparan & tape taker (10-20 dtk pertama)'}</p>
+      </Kartu>
+    );
+  }
+  const bandTone = (b: string) => (b === 'SERANGAN TERKOORDINASI' || b === 'OPERASI AKTIF' ? 'merah' : b === 'PENGINTIPAN' ? 'amber' : 'hijau') as 'merah' | 'amber' | 'hijau';
+  const jenisTone = (j: string) => (j === 'GIRINGAN' || j === 'GIRING_TERBUKA' ? 'merah' : 'amber') as 'merah' | 'amber';
+  const usd = (v: number) => '$' + Math.round(v).toLocaleString('id-ID');
+  const hp = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '—' : '$' + v.toFixed(5));
+  return (
+    <div className="space-y-4">
+      {/* ====== KEPALA ====== */}
+      <Kartu className="border-cyan-400/40 bg-gradient-to-r from-cyan-500/[0.07] to-transparent">
+        <JudulKecil warna="text-cyan-300">MOSSAD — agen intelijen pemain tak terlihat · mata yang dulu kita tidak punya</JudulKecil>
+        <p className="mt-1 text-[12px] leading-snug text-neutral-300">
+          pengakuan pemilik: &ldquo;BISSBOL + Peta Waktu sepaham, justru harga diturunkan terus — atau di-stagnankan lama — ada pihak yang memainkan pasar dan kita tak mampu lihat itu.&rdquo; MOSSAD menjawab: <span className="text-cyan-300">mengintai dari jejak nyata — tape taker, kline 1m, dinding, dan arsip adu BISSBOL — tanpa satu angka karangan.</span>
+        </p>
+        {umurDtk != null && (
+          <span className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${umurDtk <= 120 ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300' : umurDtk <= 300 ? 'border-amber-400/50 bg-amber-500/10 text-amber-300' : 'border-rose-500/60 bg-rose-500/10 text-rose-300'}`}>
+            NAPAS ABADI · umur data {umurDtk} dtk{umurDtk <= 120 ? ' — segar' : umurDtk <= 300 ? ' — menyusut' : ' — BEKU, wajib diperiksa'}
+          </span>
+        )}
+        {d.modeTeks && <p className="mt-1.5 text-[11px] text-amber-300">{d.modeTeks}</p>}
+      </Kartu>
+
+      {/* ====== M5 — TINGKAT ANCAMAN ====== */}
+      <Kartu className={d.ancaman.skor >= 50 ? 'border-rose-500/40 bg-rose-500/[0.05]' : ''}>
+        <div className="flex items-center justify-between">
+          <JudulKecil warna="text-cyan-300">TINGKAT ANCAMAN PEMAIN — {d.ancaman.band}</JudulKecil>
+          <Badge tone={bandTone(d.ancaman.band)}>skor {d.ancaman.skor}/100</Badge>
+        </div>
+        <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-black/40">
+          <div className={`h-full ${d.ancaman.skor >= 50 ? 'bg-rose-500' : d.ancaman.skor >= 25 ? 'bg-amber-400' : 'bg-emerald-400'}`} style={{ width: `${Math.min(100, d.ancaman.skor)}%` }} />
+        </div>
+        <p className="mt-2 font-mono text-[10.5px] text-neutral-400">{d.ancaman.formula}</p>
+        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {d.ancaman.susunan.map((s) => (
+            <div key={s.nama} className="rounded-lg border border-white/10 bg-black/30 p-2">
+              <div className="text-[11px] text-neutral-400">{s.nama}</div>
+              <div className="text-lg font-black text-neutral-100">{(s.nilai * 100).toFixed(0)}<span className="text-[11px] text-neutral-500">%</span></div>
+              <div className="text-[10px] text-neutral-500">× bobot {s.bobot} → +{(s.kontribusi * 100).toFixed(1)} poin</div>
+            </div>
+          ))}
+        </div>
+      </Kartu>
+
+      {/* ====== M4 — ARSIP MEMBUKTIKAN ====== */}
+      <Kartu className="border-rose-500/30 bg-rose-500/[0.04]">
+        <JudulKecil warna="text-rose-300">ANDA BENAR — ARSIP SENDIRI MEMBUKTIKAN PEMAIN ITU ADA</JudulKecil>
+        <div className="mt-2 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">giringan — klaim dibantah aksi</div>
+            <div className="text-2xl font-black text-rose-300">{d.m4.giringanPct.toFixed(1)}%</div>
+            <div className="text-[10.5px] text-neutral-500">{d.m4.giringan} dari {d.m4.dinilai} lemparan dinilai (WILD_PITCH)</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">pengekangan — harga ditahan mati</div>
+            <div className="text-2xl font-black text-amber-300">{d.m4.pengekanganPct.toFixed(1)}%</div>
+            <div className="text-[10.5px] text-neutral-500">{d.m4.pengekangan} dari {d.m4.dinilai} lemparan dinilai (BALL)</div>
+          </div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-3">
+            <div className="text-[11px] text-neutral-400">laju giringan 30 terakhir</div>
+            <div className={`text-2xl font-black ${d.m4.giringan30Pct > d.m4.giringanPct ? 'text-rose-300' : 'text-neutral-100'}`}>{d.m4.giringan30Pct.toFixed(1)}%</div>
+            <div className="text-[10.5px] text-neutral-500">{d.m4.giringan30Pct > d.m4.giringanPct ? 'MENAJAM — tangan besar sedang lebih buas' : 'melandai vs riwayat penuh'}</div>
+          </div>
+        </div>
+        <p className="mt-2 font-mono text-[10.5px] text-neutral-400">{d.m4.formula}</p>
+        <table className="mt-2 w-full text-[11.5px]">
+          <thead className="bg-rose-500/10 text-rose-200"><tr><th className="px-2 py-1 text-left">arah klaim</th><th className="text-left">dinilai</th><th className="text-left">giringan</th><th className="text-left">pengekangan</th></tr></thead>
+          <tbody>
+            {d.m4.perArah.map((a) => (
+              <tr key={a.arah} className="border-t border-white/5">
+                <td className="px-2 py-1 font-bold">{a.arah}</td>
+                <td>{a.dinilai}</td>
+                <td className={a.giringan / Math.max(1, a.dinilai) > 0.4 ? 'text-rose-300 font-bold' : ''}>{a.giringan} ({((a.giringan / Math.max(1, a.dinilai)) * 100).toFixed(0)}%)</td>
+                <td className="text-amber-300">{a.pengekangan}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Kartu>
+
+      {/* ====== TERBUKA — INTAIAN LIVE ====== */}
+      {d.terbuka.dipantau && (
+        <Kartu className={d.terbuka.giring ? 'border-rose-500/50 bg-rose-500/[0.06]' : ''}>
+          <div className="flex items-center justify-between">
+            <JudulKecil warna={d.terbuka.giring ? 'text-rose-300' : 'text-cyan-300'}>INTAIAN LIVE — bola di udara {d.terbuka.id}</JudulKecil>
+            <Badge tone={d.terbuka.giring ? 'merah' : 'hijau'}>{d.terbuka.giring ? 'DIGIRING LAWAN' : 'SESUAI KLAIM'}</Badge>
+          </div>
+          <div className="mt-2 grid gap-3 sm:grid-cols-4 text-[12px]">
+            <div><div className="text-[10.5px] text-neutral-500">klaim arena</div><b>{d.terbuka.arah}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">harga kunci</div><b className="font-mono">{hp(d.terbuka.hargaKunci)}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">harga kini</div><b className="font-mono">{hp(d.terbuka.hargaKini)}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">drift dari kunci</div><b className={`font-mono ${(d.terbuka.driftPct ?? 0) < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>{(d.terbuka.driftPct ?? 0) >= 0 ? '+' : ''}{(d.terbuka.driftPct ?? 0).toFixed(2)}%</b></div>
+          </div>
+          <p className={`mt-2 text-[12px] ${d.terbuka.giring ? 'text-rose-200 font-bold' : 'text-neutral-300'}`}>{d.terbuka.teks}</p>
+        </Kartu>
+      )}
+
+      {/* ====== M1+M2+M3 — TIGA MATA FORENSIK ====== */}
+      <div className="grid gap-4 lg:grid-cols-3">
+        <Kartu>
+          <div className="flex items-center justify-between">
+            <JudulKecil warna="text-cyan-300">M1 · SIDIK CETAKAN BESAR</JudulKecil>
+            <Badge tone={d.m1.status === 'BUKTI PADAT' ? 'hijau' : 'amber'}>{d.m1.status}</Badge>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+            <div><div className="text-[10.5px] text-neutral-500">cetakan {d.m1.jendelaJam}j</div><b>{d.m1.nCetakan}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">cetakan besar</div><b className="text-cyan-300">{d.m1.nCetakanBesar}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">agresor beli (besar)</div><b className="text-emerald-300">{usd(d.m1.usdBeli)}</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">agresor jual (besar)</div><b className="text-rose-300">{usd(d.m1.usdJual)}</b></div>
+          </div>
+          <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-black/40">
+            <div className="h-full bg-emerald-400" style={{ width: `${(d.m1.usdBeli / Math.max(1, d.m1.usdBeli + d.m1.usdJual)) * 100}%` }} />
+          </div>
+          <p className="mt-1.5 text-[10.5px] text-neutral-400">imb besar {(d.m1.imb * 100).toFixed(0)}% · {d.m1.statusTeks}</p>
+          <p className="mt-1 font-mono text-[9.5px] text-neutral-500">{d.m1.formulaAmbang} · sumber: db/elsa/paus/tape.json</p>
+        </Kartu>
+        <Kartu className={d.m2.terdeteksi ? 'border-amber-400/50 bg-amber-500/[0.05]' : ''}>
+          <div className="flex items-center justify-between">
+            <JudulKecil warna="text-amber-300">M2 · FORENSIK PENYERAPAN</JudulKecil>
+            <Badge tone={d.m2.terdeteksi ? 'merah' : 'netral'}>{d.m2.terdeteksi ? 'TERDETEKSI' : 'AMAN'}</Badge>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+            <div><div className="text-[10.5px] text-neutral-500">imb agresor semua</div><b>{(d.m2.imb * 100).toFixed(0)}%</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">drift harga 6j</div><b>{d.m2.driftPct.toFixed(2)}%</b></div>
+          </div>
+          <p className={`mt-2 text-[11.5px] ${d.m2.terdeteksi ? 'text-amber-200 font-bold' : 'text-neutral-400'}`}>{d.m2.statusTeks}</p>
+          <p className="mt-1 font-mono text-[9.5px] text-neutral-500">{d.m2.formula}</p>
+        </Kartu>
+        <Kartu className={d.m3.terdeteksi ? 'border-amber-400/50 bg-amber-500/[0.05]' : ''}>
+          <div className="flex items-center justify-between">
+            <JudulKecil warna="text-amber-300">M3 · FORENSIK PENGEKANGAN</JudulKecil>
+            <Badge tone={d.m3.terdeteksi ? 'merah' : 'netral'}>{d.m3.terdeteksi ? 'DIPEGANG' : 'JALAN NORMAL'}</Badge>
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-[12px]">
+            <div><div className="text-[10.5px] text-neutral-500">rentang 60 mnt</div><b>{d.m3.range60Pct.toFixed(2)}%</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">baseline rentang</div><b>{d.m3.baselinePct.toFixed(2)}%</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">kompresi</div><b className={d.m3.kompresi >= 1.4 ? 'text-amber-300' : ''}>{d.m3.kompresi.toFixed(1)}×</b></div>
+            <div><div className="text-[10.5px] text-neutral-500">candle dipegang</div><b>{Math.round(d.m3.rasioDipegang * 100)}%</b></div>
+          </div>
+          <p className={`mt-2 text-[11.5px] ${d.m3.terdeteksi ? 'text-amber-200 font-bold' : 'text-neutral-400'}`}>{d.m3.statusTeks}</p>
+          <p className="mt-1 font-mono text-[9.5px] text-neutral-500">{d.m3.formula}</p>
+        </Kartu>
+      </div>
+
+      {/* ====== M6 — LAPORAN AGENT ====== */}
+      <Kartu>
+        <JudulKecil warna="text-cyan-300">LAPORAN AGENT — narasi lahir dari angka, bukan angka lahir dari narasi</JudulKecil>
+        <ul className="mt-2 space-y-1.5">
+          {d.laporan.map((l, i) => (
+            <li key={i} className="flex gap-2 text-[12px] leading-snug text-neutral-200">
+              <span className="text-cyan-400">▸</span><span>{l}</span>
+            </li>
+          ))}
+        </ul>
+      </Kartu>
+
+      {/* ====== KASUS TERAKHIR ====== */}
+      <Kartu>
+        <JudulKecil warna="text-rose-300">BUKU KASUS — setiap giringan &amp; pengekangan dicatat abadi ({d.kasusTerakhir.length} terakhir{d.kasusBaru ? ` · +${d.kasusBaru} baru dari backfill arsip` : ''})</JudulKecil>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-[11.5px]">
+            <thead className="bg-rose-500/10 text-rose-200"><tr><th className="px-2 py-1 text-left">waktu adu</th><th className="text-left">jenis</th><th className="text-left">klaim</th><th className="text-left">harga kunci</th><th className="text-left">bukti</th></tr></thead>
+            <tbody>
+              {d.kasusTerakhir.slice().reverse().map((k, i) => (
+                <tr key={`${k.lemparanId ?? k.at}-${i}`} className="border-t border-white/5">
+                  <td className="px-2 py-1 whitespace-nowrap text-neutral-400">{new Date(k.at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</td>
+                  <td className="px-1"><Badge tone={jenisTone(k.jenis)}>{k.jenis}</Badge></td>
+                  <td className="font-bold">{k.arah ?? '—'}</td>
+                  <td className="font-mono">{hp(k.hargaKunci)}</td>
+                  <td className="max-w-[420px] truncate text-neutral-400" title={k.bukti}>{k.bukti}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-2 text-[10.5px] text-neutral-500">ledger append-only: db/elsa/mossad/kasus.jsonl · wasit arena TIDAK disentuh MOSSAD — dua pagar fatal arena tetap suci; MOSSAD hanya mengintai &amp; mencatat.</p>
+      </Kartu>
+
+      <p className="text-[10.5px] leading-snug text-neutral-500">batasan jujur agen intelijen: MOSSAD membaca jejak publik (tape taker lintas venue, kline 1m Bybit, dinding senyap, arsip adu BISSBOL) — pemain TIDAK PERNAH diberi nama; yang disajikan adalah sidik jari aksi, kesimpulan dari bukti, bukan identitas. sampel tipis → kesimpulan ditahan, tidak pernah mengarang. harga kini sumber: cetakan tape terakhir {hp(d.hargaKini)}.</p>
+    </div>
+  );
+}
+
 function TabBissbolArena() {
   const [d, setD] = useState<BissbolData | null>(null);
   const [gagal, setGagal] = useState<string | null>(null);
