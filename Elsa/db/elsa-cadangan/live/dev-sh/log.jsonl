@@ -79645,3 +79645,4 @@
 {"at":"2026-12-17T19:35:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":547,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-17T19:35:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":556,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-17T19:35:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":569,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-17T19:35:30.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 23ms (compile: 1716µs, render: 22ms)  GET /api/elsa/bissbol 200 in 3ms (compile: 1062µs, render: 2ms)  GET /api/elsa/radar-roso 200 in 4ms (compile: 1104µs, render: 2ms)  GET /api/elsa/wallstreet 200 in 483ms (compile: 15ms, render: 46"}}
