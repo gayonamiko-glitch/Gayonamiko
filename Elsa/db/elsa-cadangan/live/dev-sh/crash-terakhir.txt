@@ -1,19 +1,17 @@
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/ujian-mandiri 200 in 12.5s (compile: 1455µs, render: 12.5s)
- GET /api/elsa 200 in 18ms (compile: 2ms, render: 16ms)
- GET /api/elsa/bissbol 200 in 3ms (compile: 1169µs, render: 2ms)
- GET /api/elsa 200 in 17ms (compile: 1120µs, render: 16ms)
- GET /api/elsa/bissbol 200 in 4ms (compile: 1574µs, render: 3ms)
- GET /api/pharos 404 in 59ms (compile: 21ms, render: 39ms)
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
+ GET /api/bluai 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 18ms (compile: 1409µs, render: 17ms)
+ GET /api/elsa/bissbol 200 in 5ms (compile: 2ms, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 6ms (compile: 2ms, render: 3ms)
+ GET /api/elsa 200 in 17ms (compile: 1277µs, render: 15ms)
+ GET /api/elsa/bissbol 200 in 4ms (compile: 1210µs, render: 2ms)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1224µs, render: 3ms)
 Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
     at async llm (src/lib/elsa/guru.ts:428:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
@@ -25,16 +23,18 @@ Failed to make API request: Error: API request failed with status 401: {"error":
   429 |       const pilihan = arr(c?.choices);
   430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/radar-roso 200 in 459ms (compile: 1160µs, render: 458ms)
- GET /api/elsa/radar-roso 200 in 413ms (compile: 3ms, render: 410ms)
- GET /api/elsa/wallstreet 200 in 1460ms (compile: 1276µs, render: 1459ms)
- GET /api/elsa/wallstreet 200 in 1466ms (compile: 1327µs, render: 1464ms)
- GET /api/elsa/nadi 200 in 180ms (compile: 33ms, render: 147ms)
- GET /api/elsa/nadi 200 in 91ms (compile: 1512µs, render: 90ms)
- GET /api/elsa 200 in 25ms (compile: 1457µs, render: 23ms)
- POST /api/elsa 200 in 388ms (compile: 1117µs, render: 387ms)
- GET /api/elsa 200 in 1246ms (compile: 1751µs, render: 1244ms)
- GET /api/elsa 200 in 18ms (compile: 1868µs, render: 17ms)
- GET /api/eul 404 in 29ms (compile: 4ms, render: 25ms)
- GET /api/btr 404 in 29ms (compile: 5ms, render: 23ms)
- GET /api/elsa 200 in 29ms (compile: 1953µs, render: 27ms)
+ GET /api/elsa/wallstreet 200 in 719ms (compile: 2ms, render: 716ms)
+ GET /api/elsa/wallstreet 200 in 700ms (compile: 1173µs, render: 699ms)
+ GET /api/elsa/nadi 200 in 75ms (compile: 4ms, render: 71ms)
+ GET /api/elsa/nadi 200 in 40ms (compile: 1502µs, render: 39ms)
+ GET /api/eul 404 in 37ms (compile: 2ms, render: 35ms)
+ GET /api/btr 404 in 24ms (compile: 3ms, render: 22ms)
+ GET /api/elsa 200 in 19ms (compile: 1925µs, render: 17ms)
+ GET /api/elsa 200 in 19ms (compile: 1726µs, render: 17ms)
+ GET /api/elsa 200 in 18ms (compile: 1733µs, render: 17ms)
+ GET /api/elsa 200 in 52ms (compile: 1693µs, render: 50ms)
+ GET /api/pharos 404 in 118ms (compile: 92ms, render: 26ms)
+ GET /api/elsa 200 in 35ms (compile: 1717µs, render: 33ms)
+ POST /api/elsa 200 in 585ms (compile: 11ms, render: 573ms)
+ GET /api/bluai 404 in 27ms (compile: 3ms, render: 24ms)
+ GET /api/btr 404 in 28ms (compile: 5ms, render: 24ms)
