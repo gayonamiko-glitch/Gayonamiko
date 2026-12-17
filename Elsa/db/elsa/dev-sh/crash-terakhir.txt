@@ -1,40 +1,40 @@
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/bluai 404 in 24ms (compile: 2ms, render: 22ms)
-Failed to make API request: Error: API request failed with status 401: {"error":"missing X-Token header"}
-    at async llm (src/lib/elsa/guru.ts:428:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:493:16)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/btr 404 in 40ms (compile: 6ms, render: 34ms)
+Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:377:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  426 |     try {
-  427 |       const zai = await ZAI.create();
-> 428 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  429 |       const pilihan = arr(c?.choices);
-  430 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  431 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/wallstreet 200 in 1787ms (compile: 33ms, render: 1754ms)
- GET /api/elsa/wallstreet 200 in 2.6s (compile: 18ms, render: 2.6s)
- GET /api/elsa 200 in 19ms (compile: 1699µs, render: 17ms)
- GET /api/elsa/bissbol 200 in 3.3s (compile: 1305µs, render: 3.3s)
- GET /api/elsa/bissbol 200 in 3.4s (compile: 1564µs, render: 3.4s)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1558µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 6ms (compile: 1553µs, render: 4ms)
- GET /api/eul 404 in 116ms (compile: 11ms, render: 105ms)
- GET /api/elsa 200 in 18ms (compile: 1244µs, render: 17ms)
- GET /api/elsa/wallstreet 200 in 232ms (compile: 2ms, render: 229ms)
- POST /api/elsa 200 in 459ms (compile: 4ms, render: 455ms)
- GET /api/elsa/wallstreet 200 in 669ms (compile: 3ms, render: 666ms)
- GET /api/elsa/nadi 200 in 105ms (compile: 21ms, render: 83ms)
- GET /api/elsa/nadi 200 in 170ms (compile: 3ms, render: 167ms)
- GET /api/eul/ujian-mandiri 404 in 298ms (compile: 90ms, render: 208ms)
- GET /api/btr 404 in 314ms (compile: 254ms, render: 60ms)
- POST /api/eul/guru 404 in 24ms (compile: 2ms, render: 22ms)
- GET /api/eul 404 in 27ms (compile: 2ms, render: 25ms)
- GET /api/elsa 200 in 1621ms (compile: 82ms, render: 1540ms)
- GET /api/bluai 404 in 26ms (compile: 3ms, render: 23ms)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:377:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/elsa 200 in 29ms (compile: 4ms, render: 25ms)
+ POST /api/elsa/briefing 200 in 47ms (compile: 3ms, render: 44ms)
+ GET /api/elsa 200 in 26ms (compile: 3ms, render: 23ms)
