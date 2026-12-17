@@ -38449,3 +38449,9 @@
 {"at":"2026-12-17T02:48:14.000Z","peristiwa":"PELINDUNG-DB-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-17T02:48:14.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
 {"at":"2026-12-17T02:48:14.000Z","peristiwa":"ROSO-O1-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-17T02:48:14.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-17T02:48:14.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-17T02:48:42.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-17T02:49:49.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-17T02:50:50.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-17T02:51:52.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
