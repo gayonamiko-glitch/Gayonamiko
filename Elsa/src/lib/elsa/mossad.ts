@@ -76,6 +76,17 @@
 //   K10 — MATA INTELIJEN: tiap organ sensor diintai umurnya
 //        (TERBUKA/KABUT/TERTUTUP); jumlah mata terbuka MEMBATASI
 //        keyakinan — rabun diakui jujur, tidak sok yakin.
+// ---- v4.1 (2026-12-17, DOKTRIN NEGARA — perintah pemilik: "Ingat semua
+//      tab ini kalau dijabarkan layaknya sebuah negara! Makanya harus
+//      saling dukung mendukung — jadi pasar bukan mempermainkan kita") —
+//      audit grep jujur: 'mossad' hanya dirujuk 3 file (dirinya sendiri,
+//      UI, route-nya) = laporan ditulis TAPI tak pernah dibaca organ lain.
+//      v4.1 membalik pintu: mossad-intel.ts lahir sebagai DUTA —
+//      1. KEPUTUSAN FINAL membaca intel: blok artiData + 15% keyakinan
+//         berbobot mata terbuka (K10) + pembatal dari perintah PK-xx.
+//      2. ARAH BRAIN: MOSSAD duduk di kursi saksi ke-14 (AR-E14, bobot
+//         0.12) — suara intelijen masuk dewan sebelum pedang diangkat.
+//      Negara bukan lagi kantor intelijen yang melapor ke lemari arsip.
 // DISIPLIN HUKUM:
 //  - KOIN TUNGGAL ELSA/USDT (hukum 15) — semua sumber hanya ELSA.
 //  - DILARANG ANGKA REKAAN: setiap angka lahir dari file/bukti
@@ -143,7 +154,7 @@ export type MossadGelem = {
 
 export type MossadData = {
   at: string;
-  agent: 'MOSSAD-v4';
+  agent: 'MOSSAD-v4.1';
   hargaKini: number | null;
   ancaman: {
     skor: number;
@@ -1238,7 +1249,7 @@ export async function hitungMossad(): Promise<MossadData> {
 
   const data: MossadData = {
     at: new Date(sekarang).toISOString(),
-    agent: 'MOSSAD-v4',
+    agent: 'MOSSAD-v4.1',
     hargaKini,
     ancaman: {
       skor, band,

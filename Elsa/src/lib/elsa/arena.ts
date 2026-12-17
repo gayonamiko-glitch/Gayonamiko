@@ -38,6 +38,7 @@ import { catatOtonomi, bacaOtonomi } from './otonomi';
 import { bacaMandat } from './mandat'; // V12 — kotak surat pemilik di GitHub Elsa/mandat/
 import { getPausData, type PausData } from './paus';
 import { kesaksianIgnisi, denyutIgnisi, bacaIgnisi, rekonsiliasiPaus, type IgnisiData } from './ignisi';
+import { kesaksianMossadList } from './mossad-intel'; // doktrin negara: MOSSAD duduk di dewan arah
 import { denyutKasus, bacaKasus, type Kasus } from './kasus';
 import { dompetBuka, dompetTutup, getDompetPayload, type DompetData } from './dompet';
 import { HUKUM_PANTAU, MAX_SLOT_HARIAN, keadaanHarga, garisVonisHidup, labelArahOf, type GarisVonis, type PantauData } from './pantau';
@@ -1086,7 +1087,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
     console.error('[RADAR-IGNISI] denyut gagal:', e instanceof Error ? e.message : e);
     ignisi = bacaIgnisi();
   }
-  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined, ignisi ? kesaksianIgnisi() : undefined);
+  const vonis = arahVonis(cs, undefined, sumber?.kesaksian ?? undefined, paus?.jiwa?.kesaksian ?? undefined, modalJiwaFull?.jiwa?.kesaksian ?? undefined, lintasanAwal?.kesaksian ?? undefined, ignisi ? kesaksianIgnisi() : undefined, kesaksianMossadList());
   // DOMINO UJIAN→HIDUP — konsultasi pelajaran konteks untuk tampilan & penalti nyata
   // (sikap neuron: SESELARAS / KONFLIK / MENOLAK / TANPA_BUKTI — buku kasus v4 tak pernah dilayari)
   const dominoHidup = hitungDominoHidup(cs, t24?.perubahan24jPct ?? 0, hari, vonis.vonis as 'BUY' | 'SELL');

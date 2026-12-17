@@ -321,6 +321,18 @@ function e13Ignisi(ks: SumberKesaksian[]): Bukti {
   };
 }
 
+function e14Mossad(ks: SumberKesaksian[]): Bukti {
+  const naik = ks.filter((k) => k.vote === 'NAIK').reduce((s, k) => s + k.kekuatan, 0);
+  const turun = ks.filter((k) => k.vote === 'TURUN').reduce((s, k) => s + k.kekuatan, 0);
+  const net = naik - turun;
+  const vote = net > 0.2 ? 'NAIK' : net < -0.2 ? 'TURUN' : 'NETRAL';
+  const kekuatan = clamp(Math.abs(net), 0, 0.9);
+  return {
+    id: 'AR-E14', label: 'Agen MOSSAD', vote, kekuatan, bobot: 0.12,
+    cara: `intelijen pasar bersuara (${ks.length} kesaksian): ${ks.map((k) => `${k.dari}=${k.vote}(${Math.round(k.kekuatan * 100) / 100})`).join(' · ')} — netto ${net >= 0 ? '+' : ''}${Math.round(net * 100) / 100}; ${ks[0]?.cara ?? 'NULL jujur'} — intelijen yang melihat PEMAIN TAK TERLIHAT (giringan/pengekangan/aksi tiba-tiba) kini duduk di dewan, bukan di lemari arsip`,
+  };
+}
+
 function eksekusiStop(kl: ReturnType<typeof klVonis>, arah: 'NAIK' | 'TURUN', entry: number, atrV: number) {
   const P = kl.pool;
   if (P.swept && P.depthAtr >= 0.4) {
@@ -435,7 +447,7 @@ export function naluriPra(
   return { insting, tekananBohong: Math.round(tekananBohong * 1000) / 1000, tekananBerbalik: Math.round(tekananBerbalik * 1000) / 1000, arahGerakHarga: gerak, komponen, cara };
 }
 
-export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], ignisiVoto?: SumberKesaksian[]) {
+export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAIN_VERSI, sumberVoto?: SumberKesaksian[], pausVoto?: SumberKesaksian[], modalVoto?: SumberKesaksian[], lintasanVoto?: SumberKesaksian[], ignisiVoto?: SumberKesaksian[], mossadVoto?: SumberKesaksian[]) {
   const kl = klVonis(cs);
   const f = kl.fitur;
   const n = cs.length;
@@ -461,6 +473,11 @@ export function arahVonis(cs: import('./indicators').Candle[], versi = ARAH_BRAI
   // E13 — radar ignisi hidup ikut duduk di dewan (kesaksian per-menit;
   // ujian/riwayat tetap murni candle — anti bocor data masa depan)
   if (ignisiVoto && ignisiVoto.length) bukti.push(e13Ignisi(ignisiVoto));
+  // E14 — agen intelijen MOSSAD ikut duduk di dewan (doktrin negara 2026-12-17:
+  // "semua tab layaknya sebuah negara — harus saling dukung mendukung");
+  // suaranya dibobot mata terbuka (K10) oleh mossad-intel; ujian/riwayat
+  // tetap murni candle — anti bocor data masa depan
+  if (mossadVoto && mossadVoto.length) bukti.push(e14Mossad(mossadVoto));
   let skor = 0;
   let bobotNaik = 0;
   let bobotTurun = 0;
