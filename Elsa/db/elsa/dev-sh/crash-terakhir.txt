@@ -1,32 +1,40 @@
-⚠ Invalid next.config.ts options detected: 
-⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
-⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
-▲ Next.js 16.1.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://21.0.9.27:3000
-- Environments: .env
-
-✓ Starting...
-✓ Ready in 5.8s
-○ Compiling /api/elsa ...
- GET /api/elsa 200 in 5.9s (compile: 5.8s, render: 109ms)
- GET /api/elsa 200 in 5.4s (compile: 5.2s, render: 205ms)
- GET /api/elsa 200 in 6.6s (compile: 6.5s, render: 137ms)
- GET /api/elsa/radar-roso 200 in 6.8s (compile: 4.1s, render: 2.7s)
- GET /api/elsa 200 in 18.4s (compile: 15.4s, render: 2.9s)
- GET /api/elsa/radar-roso 200 in 1746ms (compile: 71ms, render: 1675ms)
- GET /api/elsa/radar-roso 200 in 7.3s (compile: 4.4s, render: 2.9s)
- GET /api/elsa/radar-roso 200 in 2.1s (compile: 311ms, render: 1797ms)
- GET /api/elsa/wallstreet 200 in 5.0s (compile: 629ms, render: 4.4s)
- GET /api/elsa/wallstreet 200 in 3.3s (compile: 109ms, render: 3.2s)
- GET /api/elsa/wallstreet 200 in 3.0s (compile: 45ms, render: 3.0s)
- GET /api/elsa 200 in 4.4s (compile: 86ms, render: 4.3s)
- GET /api/elsa/nadi 200 in 368ms (compile: 190ms, render: 178ms)
- GET /api/elsa/wallstreet 200 in 5.6s (compile: 301ms, render: 5.3s)
- GET /api/elsa/nadi 200 in 283ms (compile: 6ms, render: 277ms)
- GET /api/elsa 200 in 5.6s (compile: 13ms, render: 5.6s)
- GET /api/elsa 200 in 5.2s (compile: 62ms, render: 5.2s)
- GET /api/bluai 404 in 6.5s (compile: 5.9s, render: 566ms)
- GET /api/btr 404 in 21.8s (compile: 21.4s, render: 440ms)
- GET /api/pharos 404 in 24.2s (compile: 23.8s, render: 450ms)
- GET /api/eul 404 in 17.7s (compile: 17.3s, render: 489ms)
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 30ms (compile: 3ms, render: 27ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:373:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/bluai 404 in 39ms (compile: 6ms, render: 33ms)
+ GET /api/elsa/praduga 200 in 7ms (compile: 3ms, render: 4ms)
+ GET /api/elsa/lmcf 200 in 30ms (compile: 26ms, render: 4ms)
+ GET /api/elsa/tokenomik 200 in 72ms (compile: 70ms, render: 3ms)
+ GET /api/pharos 404 in 32ms (compile: 3ms, render: 30ms)
+ GET /api/elsa/mossad 200 in 176ms (compile: 74ms, render: 102ms)
+ GET /api/elsa/jalur 200 in 321ms (compile: 31ms, render: 290ms)
+ GET /api/elsa/gravitas 200 in 375ms (compile: 39ms, render: 336ms)
+ GET /api/elsa/wallstreet 200 in 498ms (compile: 57ms, render: 442ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:373:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
