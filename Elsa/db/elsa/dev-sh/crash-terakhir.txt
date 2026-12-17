@@ -1,29 +1,11 @@
- GET /api/btr 404 in 26ms (compile: 3ms, render: 23ms)
+ GET /api/elsa 200 in 70ms (compile: 3ms, render: 67ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 99ms (compile: 25ms, render: 74ms)
+ GET /api/elsa/radar-roso 200 in 699ms (compile: 15ms, render: 683ms)
+ GET /api/elsa/radar-roso 200 in 539ms (compile: 19ms, render: 520ms)
 Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  335 |     try {
-  336 |       const zai = await ZAI.create();
-> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  338 |       return hasil.map((r) => {
-  339 |         const o = rec(r);
-  340 |         return {
- GET /api/eul 404 in 26ms (compile: 3ms, render: 24ms)
- GET /api/bluai 404 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 8.9s (compile: 1415µs, render: 8.9s)
- GET /api/elsa 200 in 2.8s (compile: 2ms, render: 2.8s)
- GET /api/elsa 200 in 2.7s (compile: 1872µs, render: 2.7s)
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 19ms (compile: 1773µs, render: 17ms)
- GET /api/elsa 200 in 22ms (compile: 1688µs, render: 20ms)
- GET /api/elsa 200 in 23ms (compile: 3ms, render: 21ms)
-Failed to invoke remote function: Error: Function invoke failed with status 401: {"error":"missing X-Token header"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -35,6 +17,24 @@ Failed to invoke remote function: Error: Function invoke failed with status 401:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 401: {"error":"missing X-Token header"}
+ GET /api/elsa/wallstreet 200 in 3.4s (compile: 40ms, render: 3.3s)
+ GET /api/eul 404 in 38ms (compile: 8ms, render: 30ms)
+ GET /api/elsa/wallstreet 200 in 4.0s (compile: 19ms, render: 4.0s)
+ GET /api/elsa 200 in 18ms (compile: 1716µs, render: 16ms)
+ GET /api/elsa/bissbol 200 in 4.7s (compile: 2ms, render: 4.7s)
+ GET /api/elsa/radar-roso 200 in 7ms (compile: 1690µs, render: 5ms)
+ GET /api/elsa/bissbol 200 in 4.5s (compile: 1778µs, render: 4.5s)
+ GET /api/elsa/radar-roso 200 in 4ms (compile: 1364µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 125ms (compile: 1346µs, render: 124ms)
+ GET /api/elsa/wallstreet 200 in 222ms (compile: 1662µs, render: 220ms)
+ GET /api/elsa/nadi 200 in 128ms (compile: 3ms, render: 125ms)
+ GET /api/elsa/nadi 200 in 83ms (compile: 15ms, render: 68ms)
  GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/eul 404 in 236ms (compile: 210ms, render: 25ms)
- GET /api/elsa 200 in 30ms (compile: 3ms, render: 26ms)
+ GET /api/elsa 200 in 16ms (compile: 1541µs, render: 15ms)
+ GET /api/elsa/ujian-mandiri 200 in 39ms (compile: 3ms, render: 36ms)
+ POST /api/elsa/briefing 200 in 19ms (compile: 3ms, render: 16ms)
+ GET /api/elsa 200 in 18ms (compile: 1469µs, render: 17ms)
+ GET /api/elsa 200 in 18ms (compile: 1361µs, render: 17ms)
+ GET /api/bluai 404 in 48ms (compile: 4ms, render: 44ms)
+ GET /api/elsa 200 in 29ms (compile: 1359µs, render: 28ms)
+ GET /api/pharos 404 in 44ms (compile: 10ms, render: 34ms)
