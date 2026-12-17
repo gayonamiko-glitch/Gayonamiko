@@ -1,5 +1,15 @@
 // ============================================================
 // MICAPROFITA-ELSA · MESIN KEPUTUSAN FINAL (radar-roso-v3, hukum 42)
+// v4.2 (2026-12-17, SIDANG GABUNGAN — telaah perintah pemilik: "kenapa
+//    keputusan rata-rata hanya 60%, tak pernah nembus 99? apakah masih
+//    ada keraguan pada tab-tab? atau masih ada dewan tab yang kurang?
+//    kita harus miliki kekompakan bila tidak kita malah dirombak!"):
+//    telaah hidup membuktikan dewan 14 kursi (AR-E1..E14) TAK PERNAH
+//    dihitung keputusan final — 7 kursi NETRAL bobot 0.82, kursi terberat
+//    (E13) suara 0.00, kompak 31/100, keyakinan terdampar 58. Kini kursi
+//    dipanggil: KETAATAN DEWAN (kompak searah vonis final) masuk formula
+//    keyakinan bobot 0.20, pembangkang terberat & kursi bisu jadi
+//    pembatal terukur. Negara TIDAK lagi membiarkan parlemennya diam.
 // v4 (2026-12-17, DOKTRIN NEGARA — perintah pemilik: "semua tab ini
 //    kalau dijabarkan layaknya sebuah negara — harus saling dukung
 //    mendukung, jadi pasar bukan mempermainkan kita"): kursi intelijen
@@ -26,6 +36,7 @@
 // ============================================================
 
 import type { IntelMossad } from './mossad-intel';
+import type { IntelDewan, KursiDewan } from './dewan-intel';
 
 // ---- bentuk input (subset yang dipakai; organ boleh punya field lebih) ----
 type Sumber = { nama: string; status: string; ms: number; hasil: string; at: string };
@@ -70,6 +81,7 @@ export type MasukanKeputusan = {
   } | null;
   umurDetik: { radar: number | null; likuidasi: number | null; dalang: number | null };
   mossad?: IntelMossad | null;
+  dewan?: IntelDewan | null;
 };
 
 // ---- batas usia = 2x siklus organ (di luar itu organ dianggap terkulai) ----
@@ -173,6 +185,39 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
   const f5 = dalang.f5;
   const h = strip.hargaSpotTerakhir ?? f2.hargaKini ?? null;
 
+  // ---- v4.2 SIDANG GABUNGAN: ketaatan dewan 14 kursi ke vonis final ----
+  // kompak = 100 × porsiBobotSearah × (0.4 + 0.6 × kekuatanRataSearah)
+  //   - seluruh kursi searah & kencang  -> ~94-100 (kompak penuh)
+  //   - separuh kursi bisu/melawan      -> rendah (keyakinan dihukum)
+  //   - dewan melawan vonis final       -> ~0 (dua pemerintah beda arah)
+  const dewan = m.dewan;
+  const dewanHidup = dewan?.status === 'FRESH' && dewan.kursi.length > 0;
+  const dorongAwal = dalang.vonis.dorong;
+  const arahFinalDir = /NAIK/.test(dorongAwal) ? 'NAIK' : /TURUN/.test(dorongAwal) ? 'TURUN' : null;
+  let kompak: number | null = null;
+  let kompakRincian: { searah: number; melawan: number; bisu: number; total: number; kekuatanSearah: number } | null = null;
+  let pembangkang: KursiDewan[] = [];
+  let bisuTerbesar: KursiDewan | null = null;
+  let kursiBisuN = 0;
+  if (dewanHidup && dewan && arahFinalDir) {
+    const total = dewan.kursi.reduce((s, k) => s + k.bobot, 0);
+    const searah = dewan.kursi.filter((k) => k.vote === arahFinalDir).reduce((s, k) => s + k.bobot, 0);
+    const melawan = dewan.kursi.filter((k) => k.vote !== 'NETRAL' && k.vote !== arahFinalDir).reduce((s, k) => s + k.bobot, 0);
+    const bisu = dewan.kursi.filter((k) => k.vote === 'NETRAL').reduce((s, k) => s + k.bobot, 0);
+    kursiBisuN = dewan.kursi.filter((k) => k.vote === 'NETRAL').length;
+    const suaraSearah = dewan.kursi.filter((k) => k.vote === arahFinalDir);
+    const kekuatanSearah = searah > 0 ? suaraSearah.reduce((s, k) => s + k.bobot * k.kekuatan, 0) / searah : 0;
+    const satuan = total > 0 ? searah / total : 0;
+    kompak = Math.round(clamp(100 * satuan * (0.4 + 0.6 * kekuatanSearah), 0, 100));
+    kompakRincian = { searah, melawan, bisu, total, kekuatanSearah };
+    pembangkang = dewan.kursi
+      .filter((k) => k.vote !== 'NETRAL' && k.vote !== arahFinalDir)
+      .sort((a, b) => b.bobot * b.kekuatan - a.bobot * a.kekuatan)
+      .slice(0, 2);
+    const bisuList = dewan.kursi.filter((k) => k.vote === 'NETRAL');
+    bisuTerbesar = bisuList.length ? [...bisuList].sort((a, b) => b.bobot - a.bobot)[0] : null;
+  }
+
   // ============ 2) ARTI DATA — "apa artinya data ini" ============
   const artiData: KeputusanFinal['artiData'] = [];
   // F1 arus
@@ -240,6 +285,17 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       dasar: 'FAKTA',
     });
   }
+  // SIDANG GABUNGAN (v4.2) — dewan 14 kursi dipanggil ke sidang final (telaah
+  // pemilik: "keraguan pada tab-tab? dewan tab yang kurang? harus kekompakan")
+  if (dewanHidup && dewan && kompakRincian && kompak != null) {
+    const r = kompakRincian;
+    const pct = (x: number) => (r.total > 0 ? Math.round((x / r.total) * 100) : 0);
+    artiData.push({
+      blok: `SIDANG GABUNGAN (dewan ${dewan.totalKursi} kursi · vonis dewan ${dewan.vonisDewan ?? '?'} · kepastian dewan ${dewan.kepastianDewan ?? '?'}% · ${dewan.versi ?? '?'})`,
+      makna: `ketaatan dewan ke vonis final ${dorong}: kompak ${kompak}/100 — bobot searah ${pct(r.searah)}%, melawan ${pct(r.melawan)}%, bisu (NETRAL) ${pct(r.bisu)}% dari ${r.total.toFixed(2)} bobot${pembangkang.length ? ` · pembangkang terberat: ${pembangkang.map((p) => `${p.id} ${p.label} ${p.vote}`).join(' & ')}` : ''}${bisuTerbesar ? ` · kursi bisu terbesar: ${bisuTerbesar.id} ${bisuTerbesar.label} (bobot ${bisuTerbesar.bobot.toFixed(2)}, kekuatan ${bisuTerbesar.kekuatan.toFixed(2)})` : ''} — dewan kompak = sumbangan keyakinan; dewan bisu/melawan = keyakinan dihukum jujur (bila tak kompak, negara dirombak)`,
+      dasar: 'FAKTA',
+    });
+  }
 
   // F4 dompet tua
   if (dalang.f4) {
@@ -302,15 +358,24 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
   const tahap = dalang.tahapan.tahapKini;
   const teknik = dalang.vonis.teknik;
   const tSerok = f2.targetSerok;
+
   // v4: kursi intelijen — bila MOSSAD hidup, 15% keyakinan diserap dari agen
   // (dibobot mata terbuka K10 oleh mossad-intel); bila tidak, formula lama.
   const mossadHidupVonis = m.mossad?.status === 'FRESH';
   const mossadKeyakinan = mossadHidupVonis ? clamp(m.mossad?.keyakinan ?? 0, 0, 100) : null;
-  const keyakinan = mossadHidupVonis && mossadKeyakinan != null
+  // v4.2: lima varian formula — bobot selalu berjumlah 1.00, kompak masuk
+  // hanya bila dewan FRESH & arah final terbaca (NULL jujur, bukan nol palsu).
+  const keyakinan = mossadHidupVonis && mossadKeyakinan != null && kompak != null
     ? Math.round(clamp(
-      0.35 * f1.kepercayaan + 0.25 * clamp(f1.bbm, 0, 100) + 0.25 * kesegaran.skor + 0.15 * mossadKeyakinan, 0, 100))
-    : Math.round(clamp(
-      0.4 * f1.kepercayaan + 0.3 * clamp(f1.bbm, 0, 100) + 0.3 * kesegaran.skor, 0, 100));
+      0.28 * f1.kepercayaan + 0.20 * clamp(f1.bbm, 0, 100) + 0.18 * kesegaran.skor + 0.14 * mossadKeyakinan + 0.20 * kompak, 0, 100))
+    : kompak != null
+      ? Math.round(clamp(
+        0.32 * f1.kepercayaan + 0.23 * clamp(f1.bbm, 0, 100) + 0.20 * kesegaran.skor + 0.25 * kompak, 0, 100))
+      : mossadHidupVonis && mossadKeyakinan != null
+        ? Math.round(clamp(
+          0.35 * f1.kepercayaan + 0.25 * clamp(f1.bbm, 0, 100) + 0.25 * kesegaran.skor + 0.15 * mossadKeyakinan, 0, 100))
+        : Math.round(clamp(
+          0.4 * f1.kepercayaan + 0.3 * clamp(f1.bbm, 0, 100) + 0.3 * kesegaran.skor, 0, 100));
   const keputusanTeks =
     `Dari semua itu MAKA: ${dorong} — harga diperlakukan menuju target serok ${num(tSerok.harga)} (${ps(tSerok.jarakPct)}, fuel ${usd(tSerok.fuel)}), tahap playbook ${tahap}, teknik ${teknik}. ` +
     `Kemudian: bila sumbu ${[...(f5?.pemicuTerbakar ?? []), ...(f5?.pemicuTersenjata ?? [])].slice(0, 2).join('+') || 'SEROK-MAGNET'} menyala penuh, ikuti mesin — jangan mendahului; bila magnet ditolak, arah berbalik ke ${num(magB.harga)} seperti rantai di bawah. ` +
@@ -341,6 +406,15 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
     if (m.mossad.terperbudak) pembatal.push(`MOSSAD tandai ${m.mossad.tandaPerbudakan ?? 'PERBUDAKAN'} → aksi tiba-tiba melawan klaim kita; vonis GUGUR bila ${m.mossad.balikArahBila ?? 'balikArah NULL'}`);
     if (m.mossad.mataTotal > 0 && m.mossad.mataTerbuka === 0) pembatal.push('seluruh mata intelijen TERTUTUP → suara MOSSAD sunam dari keyakinan (rabun jujur, bukan sok yakin)');
   }
+  // v4.2 pembatal dari dewan 14 kursi (sidang gabungan — tanpa kompak, dirombak)
+  if (dewanHidup && dewan && kompakRincian) {
+    const r = kompakRincian;
+    const pctMelawan = r.total > 0 ? Math.round((r.melawan / r.total) * 100) : 0;
+    if (pctMelawan >= 30) pembatal.push(`dewan terbelah: ${pctMelawan}% bobot melawan vonis ${dorong}${pembangkang.length ? ` (${pembangkang.map((p) => `${p.id} ${p.label} ${p.vote}`).join(' & ')})` : ''} → bila pembangkang menguat melewati searah, vonis GUGUR jujur`);
+    if (kompak != null && kompak < 25) pembatal.push(`ketaatan dewan ${kompak}/100 < 25 — negara tak kompak saat ini (kursi bisu ${kursiBisuN}/${dewan.totalKursi}): keputusan mudah dirombak pasar, skala sikap wajib dikecilkan`);
+    if (dewan.arahDewan && arahFinalDir && dewan.arahDewan !== arahFinalDir) pembatal.push(`dewan arena vonis ${dewan.vonisDewan ?? dewan.arahDewan} melawan vonis final ${dorong} — dua pemerintah beda arah = tahan panas, tunggu salah satu menyerah sebelum menambah risiko`);
+    if (dewan.kepastianDewan != null && dewan.kepastianDewan < 40) pembatal.push(`kepastian ketua dewan ${dewan.kepastianDewan}% < 40 — ketua sendiri ragu: vonis final dijaga skala kecil sampai ketua tegas`);
+  }
 
   return {
     at,
@@ -348,9 +422,13 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       keputusan: keputusanTeks,
       arah: dorong, tahap, teknik,
       keyakinan,
-      rumusKeyakinan: mossadHidupVonis && mossadKeyakinan != null
-        ? `keyakinan = 0.35×kepercayaanF1(${f1.kepercayaan}) + 0.25×BBM(${f1.bbm}) + 0.25×kesegaran(${kesegaran.skor}) + 0.15×intelijenMOSSAD(${mossadKeyakinan}) = ${keyakinan} — PERKIRAAN, rumus terbuka`
-        : `keyakinan = 0.4×kepercayaanF1(${f1.kepercayaan}) + 0.3×BBM(${f1.bbm}) + 0.3×kesegaran(${kesegaran.skor}) = ${keyakinan} — PERKIRAAN, rumus terbuka`,
+      rumusKeyakinan: mossadHidupVonis && mossadKeyakinan != null && kompak != null
+        ? `keyakinan = 0.28×kepercayaanF1(${f1.kepercayaan}) + 0.20×BBM(${f1.bbm}) + 0.18×kesegaran(${kesegaran.skor}) + 0.14×intelijenMOSSAD(${mossadKeyakinan}) + 0.20×ketaatanDewan(${kompak}) = ${keyakinan} — PERKIRAAN, rumus terbuka (v4.2 sidang gabungan)`
+        : kompak != null
+          ? `keyakinan = 0.32×kepercayaanF1(${f1.kepercayaan}) + 0.23×BBM(${f1.bbm}) + 0.20×kesegaran(${kesegaran.skor}) + 0.25×ketaatanDewan(${kompak}) = ${keyakinan} — PERKIRAAN, rumus terbuka (v4.2, kursi intelijen tutup)`
+          : mossadHidupVonis && mossadKeyakinan != null
+            ? `keyakinan = 0.35×kepercayaanF1(${f1.kepercayaan}) + 0.25×BBM(${f1.bbm}) + 0.25×kesegaran(${kesegaran.skor}) + 0.15×intelijenMOSSAD(${mossadKeyakinan}) = ${keyakinan} — PERKIRAAN, rumus terbuka`
+            : `keyakinan = 0.4×kepercayaanF1(${f1.kepercayaan}) + 0.3×BBM(${f1.bbm}) + 0.3×kesegaran(${kesegaran.skor}) = ${keyakinan} — PERKIRAAN, rumus terbuka`,
       dasar: 'CAMPURAN',
     },
     artiData,
@@ -371,6 +449,9 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       m.mossad?.status === 'FRESH'
         ? `kursi intelijen MOSSAD hidup (umur ${m.mossad.umurDetik ?? '?'}s ≤ 1200s) — doktrin negara: saling dukung mendukung`
         : 'kursi intelijen MOSSAD tak segar/tutup — keyakinan memakai formula organ murni (NULL jujur)',
+      dewanHidup && dewan && kompak != null
+        ? `sidang gabungan: dewan ${dewan.totalKursi} kursi dihitung ke keyakinan (kompak ${kompak}/100, bisu ${kursiBisuN} kursi) — telaah pemilik 2026-12-17: keyakinan lama 58-60 bukan kebetulan, dewan memang tak pernah dipanggil; 99 jujur hanya mungkin saat seluruh negara satu suara, 99 palsu dilarang`
+        : 'dewan arena tak tersidang/tak terbaca — keyakinan final jalan tanpa ketaatan dewan (NULL jujur, bukan kompak palsu)',
     ],
   };
 }

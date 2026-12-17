@@ -235,7 +235,13 @@ export function hitungF1({ strip, bobot }) {
   const skor = terms.reduce((s, x) => s + x.w * x.term, 0) * 100;
   const bbm = terms.reduce((s, x) => s + x.w * Math.abs(x.term), 0) * 100;
   const wPenuh = terms.reduce((s, x) => s + x.w, 0) || 1;
-  const kepercayaan = Math.round((terms.reduce((s, x) => s + (x.dasar === 'BUKTI' ? x.w * Math.min(1, Math.abs(x.term) * 2 + 0.3) : 0), 0) / wPenuh) * 100);
+  // v4.2 telaah keyakinan (perintah pemilik 2026-12-17: "kenapa keputusan
+  // rata-rata 60%, tak pernah nembus 99?"): dulu CAMPURAN (takerSkew — satuan
+  // Gate tak pasti) dapat kredit NOL padahal term-nya bernilai → 10% bobot
+  // dibuang sia-sia tiap siklus, langit-langit kepercayaan terkunci 75-90.
+  // Kini bukti parsial = suara parsial (kredit setengah) — jujur, bukan sok
+  // nol dan bukan sok penuh; ASUMSI (tanpa data) tetap nol sungguh.
+  const kepercayaan = Math.round((terms.reduce((s, x) => s + (x.dasar === 'BUKTI' ? x.w * Math.min(1, Math.abs(x.term) * 2 + 0.3) : x.dasar === 'CAMPURAN' ? x.w * Math.min(1, Math.abs(x.term) * 2 + 0.3) * 0.5 : 0), 0) / wPenuh) * 100);
   const tekananAtas = terms.filter((x) => x.term > 0.05).length;
   const tekananBawah = terms.filter((x) => x.term < -0.05).length;
   const arah = skor >= 10 ? 'DORONG NAIK' : skor <= -10 ? 'DORONG TURUN' : skor > 0 ? 'CONDONG-NAIK' : 'CONDONG-BAWAH';

@@ -17,6 +17,7 @@ import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { hitungKeputusanFinal, type MasukanKeputusan } from '@/lib/elsa/keputusan-final';
 import { bacaIntelMossad } from '@/lib/elsa/mossad-intel';
+import { bacaDewan } from '@/lib/elsa/dewan-intel';
 
 export const dynamic = 'force-dynamic';
 
@@ -97,6 +98,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ koin: string }
     },
     // v4 doktrin negara: kursi intelijen MOSSAD — saling dukung mendukung
     mossad: bacaIntelMossad(),
+    // v4.2 sidang gabungan: dewan 14 kursi arena dipanggil ke sidang final
+    // (telaah pemilik "kenapa keyakinan rata-rata 60, tak pernah 99" — dewan
+    // dulu tak pernah dihitung; kini kompak searah vonis final masuk formula)
+    dewan: await bacaDewan(),
   });
 
   return NextResponse.json({
