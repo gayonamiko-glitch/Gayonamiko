@@ -12097,18 +12097,31 @@ function TabRadarRosoV3() {
 // dinyatakan SEBELUM terjadi — kalau naik ya naik, kalau turun ya turun.
 // ============================================================
 // ============================================================
-// MOSSAD — AGEN INTELIJEN PASAR (mossad-v1, lahir 2026-12-17)
-// Pengakuan pemilik: "BISSBOL + Peta Waktu sepaham, justru harga
+// MOSSAD — PUSAT FUSI INTELIJEN PASAR (mossad-v2, 2026-12-17)
+// Pengakuan pemilik v1: "BISSBOL + Peta Waktu sepaham, justru harga
 // DITURUNKAN terus… atau di-stagnankan lama… ada pihak yang memainkan
 // pasar dan kita tak mampu lihat — kita tidak punya agent mossad."
-// Sekarang punya: mata yang mengintai PEMAIN TAK TERLIHAT dari jejak
-// nyata: M1 sidik cetakan besar · M2 penyerapan · M3 pengekangan ·
-// M4 kasus dari rantai BISSBOL (berani diadili) · M5 tingkat ancaman
-// formula terlihat · M6 laporan dari angka — tanpa satu angka karangan.
+// Vonis pemilik atas v1: "masih cupu, masih rabun, saat baca gak tau
+// gak punya keputusan kejelasan — hanya kode-kode biasa — Mossad asli
+// obrak-abrik pasar." JAWABAN v2 (bedah total urutan briefing):
+//   1. VONIS INTELIJEN — satu kalimat keputusan + arketipe musuh +
+//      keyakinan formula, DI ATAS semua data
+//   2. PERINTAH LAPANGAN — kode PL-xx TEGAS untuk BISSBOL & Peta Waktu
+//      dengan TTL & syarat pencabutan (intelijen yang mengubah keputusan)
+//   3. PETA MEDAN — gerbang/lantai yang dijaga + zona panen/munisi + magnet
+//   4. SENYAPAN MUSUH — funding/OI/LSR/magnet/order-book dalang + bahan
+//      bakar likuidasi & dompet besar radar-roso (sensor berat dulu diabaikan)
+//   5-9. forensik v1 tetap: ancaman M5, arsip M4, intai terbuka, M1-M3,
+//      laporan agent, buku kasus — tanpa satu angka karangan.
 // ============================================================
 type MossadKasusUI = { at: string; jenis: string; lemparanId?: string; arah?: string; hargaKunci?: number; bukti: string; sumber: string };
+type MossadSenjataUI = { kunci: string; nama: string; status: string; arah: string; nilaiTeks: string; bukti: string };
 type MossadDataUI = {
   at: string; agent: string; hargaKini: number | null;
+  vonis: { kalimat: string; arketipe: string; arketipeTeks: string; keyakinan: number; dasar: string[] };
+  perintah: { kode: string; teks: string; berlakuMenit: number; cabutBila: string; sasaran: string[]; antrean: { kode: string; teks: string }[]; jmlSenjata: number };
+  senyapan: { umurRadarMenit: number | null; umurDalangMenit: number | null; nSenjata: number; nTerbakar: number; daftar: MossadSenjataUI[]; sumber: string };
+  medan: { gerbangAtas: number | null; sentuhanAtas: number; gerbangBawah: number | null; sentuhanBawah: number; zonaBawah: number | null; zonaAtas: number | null; magnetTeks: string | null };
   ancaman: { skor: number; band: string; formula: string; susunan: { nama: string; nilai: number; bobot: number; kontribusi: number }[] };
   m1: { jendelaJam: number; nCetakan: number; nCetakanBesar: number; ambangUsd: number; formulaAmbang: string; usdBeli: number; usdJual: number; imb: number; status: string; statusTeks: string };
   m2: { driftPct: number; imb: number; nCetakan: number; terdeteksi: boolean; skor: number; formula: string; statusTeks: string };
@@ -12160,13 +12173,14 @@ function TabMossad() {
   const jenisTone = (j: string) => (j === 'GIRINGAN' || j === 'GIRING_TERBUKA' ? 'merah' : 'amber') as 'merah' | 'amber';
   const usd = (v: number) => '$' + Math.round(v).toLocaleString('id-ID');
   const hp = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? '—' : '$' + v.toFixed(5));
+  const statusTone = (s: string) => (s === 'SENJATA' || s === 'SERET' ? 'merah' : s === 'TERBAKAR' ? 'amber' : s === 'DINGIN' || s === 'DORONG' ? 'hijau' : 'netral') as 'merah' | 'amber' | 'hijau' | 'netral';
   return (
     <div className="space-y-4">
       {/* ====== KEPALA ====== */}
       <Kartu className="border-cyan-400/40 bg-gradient-to-r from-cyan-500/[0.07] to-transparent">
-        <JudulKecil warna="text-cyan-300">MOSSAD — agen intelijen pemain tak terlihat · mata yang dulu kita tidak punya</JudulKecil>
+        <JudulKecil warna="text-cyan-300">MOSSAD v2 — pusat fusi intelijen pemain tak terlihat · setiap laporan ditutup VONIS + PERINTAH LAPANGAN</JudulKecil>
         <p className="mt-1 text-[12px] leading-snug text-neutral-300">
-          pengakuan pemilik: &ldquo;BISSBOL + Peta Waktu sepaham, justru harga diturunkan terus — atau di-stagnankan lama — ada pihak yang memainkan pasar dan kita tak mampu lihat itu.&rdquo; MOSSAD menjawab: <span className="text-cyan-300">mengintai dari jejak nyata — tape taker, kline 1m, dinding, dan arsip adu BISSBOL — tanpa satu angka karangan.</span>
+          vonis pemilik atas v1: &ldquo;masih cupu… masih rabun… saat baca gak tau, gak punya keputusan kejelasan — hanya kode-kode biasa.&rdquo; MOSSAD v2 menjawab: <span className="text-cyan-300">menghirup sensor berat (radar likuidasi, dompet besar, funding, OI, LSR, magnet, order book), mendeteksi gerbang yang dijaga, dan menutup tiap laporan dengan perintah TEGAS untuk BISSBOL &amp; Peta Waktu — Mossad asli tidak menampilkan kode, ia menyerahkan keputusan.</span>
         </p>
         {umurDtk != null && (
           <span className={`mt-1.5 inline-block rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${umurDtk <= 120 ? 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300' : umurDtk <= 300 ? 'border-amber-400/50 bg-amber-500/10 text-amber-300' : 'border-rose-500/60 bg-rose-500/10 text-rose-300'}`}>
@@ -12174,6 +12188,92 @@ function TabMossad() {
           </span>
         )}
         {d.modeTeks && <p className="mt-1.5 text-[11px] text-amber-300">{d.modeTeks}</p>}
+      </Kartu>
+
+      {/* ====== S3 — VONIS INTELIJEN (keputusan dulu, bukti menyusul) ====== */}
+      <Kartu className={d.vonis.arketipe === 'BERKAMUFLASE' ? 'border-emerald-400/40 bg-emerald-500/[0.05]' : 'border-rose-500/50 bg-rose-500/[0.06]'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <JudulKecil warna={d.vonis.arketipe === 'BERKAMUFLASE' ? 'text-emerald-300' : 'text-rose-300'}>VONIS INTELIJEN — apa yang MOSSAD lihat SEKARANG</JudulKecil>
+          <div className="flex items-center gap-2">
+            <Badge tone={d.vonis.arketipe === 'BERKAMUFLASE' ? 'hijau' : 'merah'}>{d.vonis.arketipe}</Badge>
+            <Badge tone="netral">keyakinan {d.vonis.keyakinan}%</Badge>
+          </div>
+        </div>
+        <p className="mt-1 text-[11px] text-neutral-400">{d.vonis.arketipeTeks}</p>
+        <p className="mt-2 text-[13.5px] font-bold leading-snug text-neutral-100">{d.vonis.kalimat}</p>
+        <ul className="mt-2 space-y-1">
+          {d.vonis.dasar.map((b, i) => (
+            <li key={i} className="flex gap-2 text-[11.5px] leading-snug text-neutral-300"><span className={d.vonis.arketipe === 'BERKAMUFLASE' ? 'text-emerald-400' : 'text-rose-400'}>▪</span><span>{b}</span></li>
+          ))}
+        </ul>
+      </Kartu>
+
+      {/* ====== S4 — PERINTAH LAPANGAN (intelijen yang mengubah keputusan) ====== */}
+      <Kartu className="border-cyan-400/50 bg-cyan-500/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <JudulKecil warna="text-cyan-300">PERINTAH LAPANGAN — keputusan tegas, bukan pepatah</JudulKecil>
+          <Badge tone="hijau">{d.perintah.kode}</Badge>
+        </div>
+        <p className="mt-2 text-[13px] font-bold leading-snug text-neutral-100">{d.perintah.teks}</p>
+        <div className="mt-2 flex flex-wrap gap-1.5 text-[10.5px]">
+          {d.perintah.sasaran.map((s) => (
+            <span key={s} className="rounded-full border border-cyan-400/40 bg-black/30 px-2 py-0.5 font-bold text-cyan-300">sasaran: {s}</span>
+          ))}
+          <span className="rounded-full border border-white/10 bg-black/30 px-2 py-0.5 text-neutral-300">berlaku {d.perintah.berlakuMenit} menit</span>
+          <span className="rounded-full border border-white/10 bg-black/30 px-2 py-0.5 text-neutral-300">{d.perintah.jmlSenjata} senjata musuh terpasang</span>
+        </div>
+        <p className="mt-1.5 text-[11px] text-neutral-400"><b className="text-amber-300">cabut bila:</b> {d.perintah.cabutBila}</p>
+        {d.perintah.antrean.length > 0 && (
+          <div className="mt-2 border-t border-white/10 pt-2">
+            <div className="text-[10.5px] font-bold uppercase tracking-wide text-neutral-400">perintah berdiri (menyala bersamaan):</div>
+            <ul className="mt-1 space-y-1.5">
+              {d.perintah.antrean.map((p) => (
+                <li key={p.kode} className="flex gap-2 text-[11.5px] leading-snug text-neutral-300"><span className="shrink-0"><Badge tone="amber">{p.kode}</Badge></span><span>{p.teks}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </Kartu>
+
+      {/* ====== S2 — PETA MEDAN (di mana musuh bekerja) ====== */}
+      <Kartu>
+        <JudulKecil warna="text-cyan-300">PETA MEDAN — pintu yang dijaga &amp; zona yang disiagakan</JudulKecil>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3 lg:grid-cols-6 text-[12px]">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">gerbang atas (ceiling)</div><b className="font-mono text-rose-300">{hp(d.medan.gerbangAtas)}</b><div className="text-[10px] text-neutral-500">{d.medan.sentuhanAtas}× disentuh 180 mnt</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">lantai bawah</div><b className="font-mono text-emerald-300">{hp(d.medan.gerbangBawah)}</b><div className="text-[10px] text-neutral-500">{d.medan.sentuhanBawah}× disentuh 180 mnt</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">zona panen bawah</div><b className="font-mono">{hp(d.medan.zonaBawah)}</b></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">zona munisi atas</div><b className="font-mono">{hp(d.medan.zonaAtas)}</b></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">magnet serok dalang</div><b className="text-amber-300">{d.medan.magnetTeks ?? '—'}</b></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-[10.5px] text-neutral-500">harga kini</div><b className="font-mono">{hp(d.hargaKini)}</b></div>
+        </div>
+      </Kartu>
+
+      {/* ====== S1 — SENYAPAN MUSUH (sensor berat: funding · OI · LSR · magnet · buku) ====== */}
+      <Kartu>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <JudulKecil warna="text-cyan-300">SENYAPAN MUSUH — senjata yang terpasang di medan (funding · OI · LSR · magnet · order book · likuidasi · dompet)</JudulKecil>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={d.senyapan.nSenjata > 0 ? 'merah' : 'hijau'}>{d.senyapan.nSenjata} senjata</Badge>
+            <Badge tone="netral">{d.senyapan.nTerbakar} terbakar</Badge>
+            <Badge tone={d.senyapan.umurRadarMenit != null && d.senyapan.umurRadarMenit <= 15 ? 'hijau' : 'amber'}>radar {d.senyapan.umurRadarMenit ?? '?'} mnt</Badge>
+            <Badge tone={d.senyapan.umurDalangMenit != null && d.senyapan.umurDalangMenit <= 15 ? 'hijau' : 'amber'}>dalang {d.senyapan.umurDalangMenit ?? '?'} mnt</Badge>
+          </div>
+        </div>
+        <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
+          {d.senyapan.daftar.map((s) => (
+            <div key={s.kunci} className="rounded-lg border border-white/10 bg-black/30 p-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <span className="text-[11.5px] font-bold text-neutral-100">{s.nama}</span>
+                <span className="flex items-center gap-1.5">
+                  <span className={`text-[10px] font-mono ${s.arah === 'NAIK' ? 'text-emerald-300' : s.arah === 'TURUN' ? 'text-rose-300' : 'text-neutral-400'}`}>{s.nilaiTeks}{s.arah !== '—' ? ` → ${s.arah}` : ''}</span>
+                  <Badge tone={statusTone(s.status)}>{s.status}</Badge>
+                </span>
+              </div>
+              <p className="mt-0.5 text-[10px] leading-snug text-neutral-500">{s.bukti}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-1.5 font-mono text-[9.5px] text-neutral-500">sumber: {d.senyapan.sumber} — status SENJATA/DINGIN/TERBAKAR lahir dari organ sendiri; MOSSAD hanya membaca, tidak mengarang.</p>
       </Kartu>
 
       {/* ====== M5 — TINGKAT ANCAMAN ====== */}
@@ -12331,7 +12431,7 @@ function TabMossad() {
         <p className="mt-2 text-[10.5px] text-neutral-500">ledger append-only: db/elsa/mossad/kasus.jsonl · wasit arena TIDAK disentuh MOSSAD — dua pagar fatal arena tetap suci; MOSSAD hanya mengintai &amp; mencatat.</p>
       </Kartu>
 
-      <p className="text-[10.5px] leading-snug text-neutral-500">batasan jujur agen intelijen: MOSSAD membaca jejak publik (tape taker lintas venue, kline 1m Bybit, dinding senyap, arsip adu BISSBOL) — pemain TIDAK PERNAH diberi nama; yang disajikan adalah sidik jari aksi, kesimpulan dari bukti, bukan identitas. sampel tipis → kesimpulan ditahan, tidak pernah mengarang. harga kini sumber: cetakan tape terakhir {hp(d.hargaKini)}.</p>
+      <p className="text-[10.5px] leading-snug text-neutral-500">batasan jujur agen intelijen: MOSSAD membaca jejak publik (tape taker lintas venue, kline 1m Bybit, dinding senyap, arsip adu BISSBOL, radar-roso likuidasi &amp; dompet on-chain, dalang funding/OI/LSR/order book) — pemain TIDAK PERNAH diberi nama; yang disajikan adalah sidik jari aksi, kesimpulan dari bukti, bukan identitas. sampel tipis → kesimpulan ditahan, tidak pernah mengarang. harga kini sumber: cetakan tape terakhir {hp(d.hargaKini)}.</p>
     </div>
   );
 }

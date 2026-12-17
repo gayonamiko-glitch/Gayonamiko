@@ -1,9 +1,9 @@
 {
- "at": "2026-12-17T11:25:19Z",
+ "at": "2026-12-17T11:30:28Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10784,
-  "ubah24jPct": 9.85,
+  "harga": 0.10804,
+  "ubah24jPct": 10.39,
   "oi": 1616410,
   "oiD24Pct": 1.84,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": -0.3363,
   "vonis": "BUY",
   "arah": "NAIK",
-  "kepastian": 58,
+  "kepastian": 61,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
@@ -31,24 +31,24 @@
   "qty": 1974.54,
   "entry": 0.1081902,
   "tp": 0.11253840000000001,
-  "hargaKini": 0.10784,
-  "pnlMengambangUsd": -0.69,
-  "roePct": -0.32,
-  "ekuitasHidupUsd": 213.15,
+  "hargaKini": 0.10804,
+  "pnlMengambangUsd": -0.3,
+  "roePct": -0.14,
+  "ekuitasHidupUsd": 213.54,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10784 (+9.85% 24j). Vonis BUY/NAIK kepastian 58. OI 1616410 (+1.84% 24j), funding 0.0050%, loncih long 43% vs whale top-share 50% (delta +0.02%). Monte Carlo pTarget 61% vs pStop 66% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $213.15 (-78.7% dari bibit $1000). Posisi LONG PnL $-0.69 ROE -0.32% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +369.2%).",
+  "bacaan": "Harga 0.10804 (+10.39% 24j). Vonis BUY/NAIK kepastian 61. OI 1616410 (+1.84% 24j), funding 0.0050%, loncih long 43% vs whale top-share 50% (delta +0.02%). Monte Carlo pTarget 61% vs pStop 66% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $213.54 (-78.6% dari bibit $1000). Posisi LONG PnL $-0.30 ROE -0.14% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +368.3%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 213.15,
+  "ekuitas": 213.54,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 369.16,
-  "cuanTotalPct": -78.69,
+  "persenKeTonggak": 368.29,
+  "cuanTotalPct": -78.65,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
