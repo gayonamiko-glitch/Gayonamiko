@@ -1,10 +1,10 @@
 {
- "at": "2026-12-17T22:32:48.644Z",
+ "at": "2026-12-17T22:35:14.675Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.11038,
- "hargaSumber": "bybit $0.11038 · gate $0.11068 · mexc $0.11042",
+ "hargaSumber": "bybit $0.11038 · gate $0.11046 · mexc $0.11051",
  "supplyToken": 1000000000,
  "holdersTotal": 69599,
  "volume24j": 27855810,
@@ -15,8 +15,8 @@
  "nAvgBuy": 15,
  "nUntung": 15,
  "nRugi": 0,
- "holderUmur": 511273,
- "costUmur": -6219,
+ "holderUmur": 0,
+ "costUmur": -9489,
  "wallets": [
   {
    "peringkat": 1,
@@ -360,8 +360,8 @@
    "avgBuy": 0.07291,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 53.27115621999725,
-   "costAt": 1797545837452,
+   "uPnlPct": 51.39212728020848,
+   "costAt": 1797546836263,
    "netTransferTerlihat": {
     "masuk": 9875010,
     "keluar": 9875010
@@ -376,7 +376,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-10-23 (≤150 transfer terakhir) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797545837452
+   "flowAt": 1797546836263
   },
   {
    "peringkat": 33,
@@ -420,8 +420,8 @@
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 130.872584262925,
-   "costAt": 1797545958907,
+   "uPnlPct": 128.24644738864004,
+   "costAt": 1797546837844,
    "netTransferTerlihat": {
     "masuk": 6666677,
     "keluar": 0
@@ -436,7 +436,7 @@
    "pertamaElsaAt": 1783961157000,
    "pertamaElsaNilai": 10,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1797545958907
+   "flowAt": 1797546837844
   },
   {
    "peringkat": 14,
@@ -750,7 +750,7 @@
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
    "costAt": 0,
-   "firstAt": 1797546724921,
+   "firstAt": 1797546852127,
    "pertamaAktivitasAt": 1797417459000,
    "masuk24j": null,
    "keluar24j": null,
@@ -1353,7 +1353,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-01-22 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797544815531
+   "flowAt": 1797546855302
   },
   {
    "peringkat": 52,
@@ -1370,12 +1370,12 @@
    "uPnlPct": null,
    "costAt": 0,
    "firstAt": 0,
-   "masuk24j": 0,
-   "keluar24j": 0,
+   "masuk24j": null,
+   "keluar24j": null,
    "masuk7h": null,
    "keluar7h": null,
-   "flowSumber": "jendela transfer terbaca hingga 2026-12-14 (sweep arus 300 transfer terbaru) — 24 jam tertutup penuh",
-   "flowAt": 1797544854803
+   "flowSumber": null,
+   "flowAt": 1797546866153
   },
   {
    "peringkat": 100,
@@ -1397,7 +1397,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": "jendela transfer terbaca hingga 2026-12-17 (sweep arus 300 transfer terbaru) — jendela parsial (NULL jujur)",
-   "flowAt": 1797545494944
+   "flowAt": 1797546914040
   },
   {
    "peringkat": 53,
@@ -1834,8 +1834,8 @@
    "keluar24j": null,
    "masuk7h": null,
    "keluar7h": null,
-   "flowSumber": null,
-   "flowAt": 1797545377390,
+   "flowSumber": "jendela transfer terbaca hingga 2026-12-17 (sweep arus 300 transfer terbaru) — jendela parsial (NULL jujur)",
+   "flowAt": 1797546892462,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2013,7 +2013,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-01-22 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797544945104
+   "flowAt": 1797546872041
   },
   {
    "peringkat": 82,
@@ -2189,7 +2189,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-06-25 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797544821277
+   "flowAt": 1797546860627
   },
   {
    "peringkat": 90,
