@@ -78074,3 +78074,5 @@
 {"at":"2026-12-17T11:45:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":123,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-17T11:45:24.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      |                      ^   338 |       return hasil.map((r) => {   339 |         const o = rec(r);   340 |         return {  GET /api/btr 404 in 30ms (compile: 4ms, render: 27ms)  GET /api/elsa 200 in 41ms (compile: 7ms, render: 34ms) ","restart_ke":2}}
 {"at":"2026-12-17T11:45:24.000Z","peristiwa":"MULAI","detail":{"pid":3841,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-17T11:45:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-17T11:46:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":54,"mode":"dev.sh"}}
