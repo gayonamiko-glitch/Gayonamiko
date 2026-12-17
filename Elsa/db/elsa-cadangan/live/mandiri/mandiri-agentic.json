@@ -1,5 +1,5 @@
 {
- "at": "2026-12-17T14:23:53Z",
+ "at": "2026-12-17T14:26:57Z",
  "detakKe": 1932,
  "menitDianalisis": 1440,
  "evaluasi": {
@@ -61,5 +61,6 @@
   "flip_momentum_turun",
   "tape_berat_jual"
  ],
- "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
+ "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)",
+ "detakTerakhir": 1922
 }
