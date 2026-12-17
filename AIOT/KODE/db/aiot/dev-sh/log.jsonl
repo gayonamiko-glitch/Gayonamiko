@@ -44338,22 +44338,38 @@
 {"at":"2026-12-17T23:08:00+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
 {"at":"2026-12-17T23:09:30+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
 {"at":"2026-12-17T23:09:30+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:11:00+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:11:00+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:12:00+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:13:30+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:13:30+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:14:30+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:16:00+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:16:00+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:17:01+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:18:31+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:18:31+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:20:01+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:20:01+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:21:31+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:21:31+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:23:01+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:23:01+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:24:31+00:00","jenis":"DIAGNOSA","pesan":"proses utama mati total | ekorLog: /usr/bin/bash: line 1: next: command not found  | jejakOom: 0 | disk: 81%","memMb":1107,"uptimeDetik":78734}
-{"at":"2026-12-17T23:24:31+00:00","jenis":"CEGAH_LOOP","pesan":"restart 3x dalam 900s — berhenti, butuh diagnosis manusia. Server tidak dipaksa.","memMb":1107,"uptimeDetik":78734}
+{"at":"2026-12-17T23:29:33+00:00","jenis":"LAHIR","pesan":"penjaga jiwa menyala (warn 800MB / hard 1400MB, sampling 30s)","memMb":0,"uptimeDetik":0}
+{"at":"2026-12-17T23:30:04+00:00","jenis":"TEKANAN","pesan":"memori 1353MB >= warn 800MB — mode hemat aktif","memMb":1353,"uptimeDetik":60}
+{"at":"2026-12-17T23:30:44+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1444MB >= 1400MB (OOM prevention) | ekorLog:  GET /api/aiot/wasiat 200 in 274ms (compile: 2ms, render: 272ms)  GET /api/aiot/wasiat 200 in 222ms (compile: 3ms, render: 219ms)  GET /api/aiot/nadi-mini 200 in 411ms (compile: 352ms, render: 59ms)  GET /api/aiot/wasiat 200 in 246ms (compile: 3ms, render: 242ms)  GET /api/aiot/wasiat 200 in 136ms (compile: 6ms, render: 130ms)  GET /api/aiot/wallstreet 200 in 8.8s (compile: 1997ms, render: 6.8s)  GET / 200 in 28ms (compile: 2ms, render: 26ms)  GET /api/aiot/modal 200 in 3.8s (compile: 1839ms, render: 1998ms)  GET / 200 in 84ms (compile: 9ms, render: 75ms)  GET / 200 in 60ms (compile: 1953µs,  | jejakOom: 0 | disk: 44%","memMb":1444,"uptimeDetik":90}
+{"at":"2026-12-17T23:30:47+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1444,"uptimeDetik":90}
+{"at":"2026-12-17T23:31:16+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 8dtk","memMb":1444,"uptimeDetik":90}
+{"at":"2026-12-17T23:31:47+00:00","jenis":"TEKANAN","pesan":"memori 1076MB >= warn 800MB — mode hemat aktif","memMb":1076,"uptimeDetik":164}
+{"at":"2026-12-17T23:32:22+00:00","jenis":"TEKANAN","pesan":"memori 1144MB >= warn 800MB — mode hemat aktif","memMb":1144,"uptimeDetik":194}
+{"at":"2026-12-17T23:32:58+00:00","jenis":"TEKANAN","pesan":"memori 1117MB >= warn 800MB — mode hemat aktif","memMb":1117,"uptimeDetik":224}
+{"at":"2026-12-17T23:33:33+00:00","jenis":"TEKANAN","pesan":"memori 1168MB >= warn 800MB — mode hemat aktif","memMb":1168,"uptimeDetik":254}
+{"at":"2026-12-17T23:34:09+00:00","jenis":"TEKANAN","pesan":"memori 1124MB >= warn 800MB — mode hemat aktif","memMb":1124,"uptimeDetik":284}
+{"at":"2026-12-17T23:34:45+00:00","jenis":"TEKANAN","pesan":"memori 1143MB >= warn 800MB — mode hemat aktif","memMb":1143,"uptimeDetik":314}
+{"at":"2026-12-17T23:35:20+00:00","jenis":"TEKANAN","pesan":"memori 1227MB >= warn 800MB — mode hemat aktif","memMb":1227,"uptimeDetik":344}
+{"at":"2026-12-17T23:35:56+00:00","jenis":"TEKANAN","pesan":"memori 1267MB >= warn 800MB — mode hemat aktif","memMb":1267,"uptimeDetik":374}
+{"at":"2026-12-17T23:36:31+00:00","jenis":"TEKANAN","pesan":"memori 1229MB >= warn 800MB — mode hemat aktif","memMb":1229,"uptimeDetik":404}
+{"at":"2026-12-17T23:37:07+00:00","jenis":"TEKANAN","pesan":"memori 1293MB >= warn 800MB — mode hemat aktif","memMb":1293,"uptimeDetik":434}
+{"at":"2026-12-17T23:37:42+00:00","jenis":"TEKANAN","pesan":"memori 1239MB >= warn 800MB — mode hemat aktif","memMb":1239,"uptimeDetik":464}
+{"at":"2026-12-17T23:38:18+00:00","jenis":"TEKANAN","pesan":"memori 1092MB >= warn 800MB — mode hemat aktif","memMb":1092,"uptimeDetik":494}
+{"at":"2026-12-17T23:38:53+00:00","jenis":"TEKANAN","pesan":"memori 1278MB >= warn 800MB — mode hemat aktif","memMb":1278,"uptimeDetik":524}
+{"at":"2026-12-17T23:39:29+00:00","jenis":"TEKANAN","pesan":"memori 1050MB >= warn 800MB — mode hemat aktif","memMb":1050,"uptimeDetik":554}
+{"at":"2026-12-17T23:40:04+00:00","jenis":"TEKANAN","pesan":"memori 1194MB >= warn 800MB — mode hemat aktif","memMb":1194,"uptimeDetik":584}
+{"at":"2026-12-17T23:40:40+00:00","jenis":"TEKANAN","pesan":"memori 1228MB >= warn 800MB — mode hemat aktif","memMb":1228,"uptimeDetik":614}
+{"at":"2026-12-17T23:41:16+00:00","jenis":"TEKANAN","pesan":"memori 1061MB >= warn 800MB — mode hemat aktif","memMb":1061,"uptimeDetik":644}
+{"at":"2026-12-17T23:41:51+00:00","jenis":"TEKANAN","pesan":"memori 1080MB >= warn 800MB — mode hemat aktif","memMb":1080,"uptimeDetik":674}
+{"at":"2026-12-17T23:42:27+00:00","jenis":"TEKANAN","pesan":"memori 1137MB >= warn 800MB — mode hemat aktif","memMb":1137,"uptimeDetik":704}
+{"at":"2026-12-17T23:43:02+00:00","jenis":"TEKANAN","pesan":"memori 1104MB >= warn 800MB — mode hemat aktif","memMb":1104,"uptimeDetik":734}
+{"at":"2026-12-17T23:43:38+00:00","jenis":"TEKANAN","pesan":"memori 1044MB >= warn 800MB — mode hemat aktif","memMb":1044,"uptimeDetik":764}
+{"at":"2026-12-17T23:44:14+00:00","jenis":"TEKANAN","pesan":"memori 1217MB >= warn 800MB — mode hemat aktif","memMb":1217,"uptimeDetik":794}
+{"at":"2026-12-17T23:44:49+00:00","jenis":"TEKANAN","pesan":"memori 1049MB >= warn 800MB — mode hemat aktif","memMb":1049,"uptimeDetik":824}
+{"at":"2026-12-17T23:45:25+00:00","jenis":"TEKANAN","pesan":"memori 1120MB >= warn 800MB — mode hemat aktif","memMb":1120,"uptimeDetik":854}
+{"at":"2026-12-17T23:46:01+00:00","jenis":"TEKANAN","pesan":"memori 1236MB >= warn 800MB — mode hemat aktif","memMb":1236,"uptimeDetik":884}
+{"at":"2026-12-17T23:46:37+00:00","jenis":"TEKANAN","pesan":"memori 1121MB >= warn 800MB — mode hemat aktif","memMb":1121,"uptimeDetik":914}
+{"at":"2026-12-17T23:47:12+00:00","jenis":"TEKANAN","pesan":"memori 1132MB >= warn 800MB — mode hemat aktif","memMb":1132,"uptimeDetik":944}
+{"at":"2026-12-17T23:47:48+00:00","jenis":"TEKANAN","pesan":"memori 1112MB >= warn 800MB — mode hemat aktif","memMb":1112,"uptimeDetik":974}
+{"at":"2026-12-17T23:48:24+00:00","jenis":"TEKANAN","pesan":"memori 1125MB >= warn 800MB — mode hemat aktif","memMb":1125,"uptimeDetik":1004}
+{"at":"2026-12-17T23:48:59+00:00","jenis":"TEKANAN","pesan":"memori 1197MB >= warn 800MB — mode hemat aktif","memMb":1197,"uptimeDetik":1034}
