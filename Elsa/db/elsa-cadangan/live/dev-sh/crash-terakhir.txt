@@ -1,12 +1,12 @@
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1982µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1651µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 133ms (compile: 1786µs, render: 132ms)
- GET /api/elsa/wallstreet 200 in 142ms (compile: 1233µs, render: 140ms)
- GET /api/elsa/nadi 200 in 81ms (compile: 3ms, render: 78ms)
- GET /api/elsa/nadi 200 in 63ms (compile: 2ms, render: 60ms)
+ GET /api/elsa 200 in 83ms (compile: 43ms, render: 40ms)
+ GET /api/eul 404 in 29.7s (compile: 27.9s, render: 1844ms)
+ POST /api/elsa/briefing 200 in 529ms (compile: 505ms, render: 24ms)
+ GET /api/elsa/nadi 200 in 2.2s (compile: 257ms, render: 1909ms)
+ GET /api/elsa/jalur 200 in 1669ms (compile: 553ms, render: 1115ms)
+ GET /api/bluai 404 in 19.3s (compile: 16.5s, render: 2.8s)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -17,10 +17,15 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/elsa 200 in 22ms (compile: 1748µs, render: 20ms)
+ GET /api/elsa/nadi 200 in 2.2s (compile: 22ms, render: 2.2s)
+ GET /api/elsa 200 in 93ms (compile: 30ms, render: 63ms)
+ GET /api/btr 404 in 3.0s (compile: 2.2s, render: 808ms)
+ GET /api/eul 404 in 3.6s (compile: 2.8s, render: 772ms)
+ GET /api/pharos 404 in 2.5s (compile: 1929ms, render: 568ms)
+ GET /api/eul 404 in 2.7s (compile: 2.3s, render: 393ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:375:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -31,10 +36,5 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   338 |       return hasil.map((r) => {
   339 |         const o = rec(r);
   340 |         return {
- GET /api/bluai 404 in 145ms (compile: 3ms, render: 142ms)
- GET /api/pharos 404 in 27ms (compile: 4ms, render: 23ms)
- GET /api/btr 404 in 29ms (compile: 4ms, render: 25ms)
- GET /api/elsa 200 in 28ms (compile: 6ms, render: 22ms)
- GET /api/elsa 200 in 35ms (compile: 5ms, render: 30ms)
- GET /api/elsa 200 in 31ms (compile: 3ms, render: 27ms)
- GET /api/elsa/praduga 200 in 319ms (compile: 312ms, render: 7ms)
+ GET /api/elsa/wallstreet 200 in 12.9s (compile: 76ms, render: 12.9s)
+ GET /api/elsa/wallstreet 200 in 12.7s (compile: 65ms, render: 12.6s)
