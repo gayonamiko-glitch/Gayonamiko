@@ -1,5 +1,12 @@
 // ============================================================
 // MICAPROFITA-ELSA · MESIN KEPUTUSAN FINAL (radar-roso-v3, hukum 42)
+// v4 (2026-12-17, DOKTRIN NEGARA — perintah pemilik: "semua tab ini
+//    kalau dijabarkan layaknya sebuah negara — harus saling dukung
+//    mendukung, jadi pasar bukan mempermainkan kita"): kursi intelijen
+//    dibuka — MOSSAD kini DIBACA balik oleh pemerintah (dulu hanya
+//    menulis laporan untuk lemari arsip). Sumbangannya:
+//    artiData blok intelijen, keyakinan berbobot mata terbuka (K10),
+//    pembatal dari perintah agent (PK-xx) + penawar perbudakan.
 // Perintah pemilik 2026-12-02:
 //   "ada keputusan final di paling bawah — yakni dari semua itu
 //    MAKA akan gimana, dan kemudian akan gimana gitu loh!!
@@ -17,6 +24,8 @@
 // ATURAN DISIPLIN v3 tetap berlaku: FAKTA (bisa dibuka ulang) vs
 // PERKIRAAN (rumus di samping); NULL jujur; vonis tak menggantung.
 // ============================================================
+
+import type { IntelMossad } from './mossad-intel';
 
 // ---- bentuk input (subset yang dipakai; organ boleh punya field lebih) ----
 type Sumber = { nama: string; status: string; ms: number; hasil: string; at: string };
@@ -60,6 +69,7 @@ export type MasukanKeputusan = {
     f4: { daftar: { siapa: string; statusPerilaku: string }[]; jenisTangga: string } | null;
   } | null;
   umurDetik: { radar: number | null; likuidasi: number | null; dalang: number | null };
+  mossad?: IntelMossad | null;
 };
 
 // ---- batas usia = 2x siklus organ (di luar itu organ dianggap terkulai) ----
@@ -135,7 +145,14 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
         arah: 'TUNGGU-BUKTI', tahap: 'MENUNGGU-ORGAN', teknik: 'NULL jujur',
         keyakinan: 0, rumusKeyakinan: 'keyakinan = 0 selama organ belum lengkap (NULL jujur, bukan angka karangan)', dasar: 'PERKIRAAN',
       },
-      artiData: [{ blok: 'organ', makna: `organ yang menyala: penggali ${kesegaran.radar.status} · nadi WS ${kesegaran.likuidasi.status} · dalang ${kesegaran.dalang.status} — yang belum lahir dilaporkan jujur, bukan diisi paksa`, dasar: 'FAKTA' }],
+      artiData: [
+        { blok: 'organ', makna: `organ yang menyala: penggali ${kesegaran.radar.status} · nadi WS ${kesegaran.likuidasi.status} · dalang ${kesegaran.dalang.status} — yang belum lahir dilaporkan jujur, bukan diisi paksa`, dasar: 'FAKTA' },
+        ...(m.mossad?.status === 'FRESH' && m.mossad.arah ? [{
+          blok: `MOSSAD intelijen (${m.mossad.agent ?? 'agent'} · umur ${m.mossad.umurDetik ?? '?'}s)`,
+          makna: `organ radar boleh buta, agen intelijen TETAP BERMATA: musuh ${m.mossad.arketipe ?? 'tak terbaca'} · ancaman ${m.mossad.ancamanBand ?? 'NULL'} · pengendali klaim arah ${m.mossad.arah} (keyakinan ${m.mossad.keyakinan ?? 'NULL'}%) · perintah ${m.mossad.perintahKode ?? '—'} — tapi vonis final tetap TUNGGU-BUKTI: intelijen tak menggantikan bukti organ, ia hanya menandai ke mana bukti akan datang`,
+          dasar: 'FAKTA' as const,
+        }] : []),
+      ],
       akanTerjadi: [
         { urut: 1, bila: 'organ 1 penggali menulis radar.json (siklus 300s)', maka: 'F1 menjawab arah DORONG NAIK/TURUN — tidak menggantung', dasar: 'FAKTA' },
         { urut: 2, bila: 'organ 2 nadi WS menangkap kejadian likuidasi', maka: 'F2 membangun klaster magnet & target serok ber-angka', dasar: 'FAKTA' },
@@ -208,6 +225,22 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       dasar: 'FAKTA',
     });
   }
+  // MOSSAD intelijen (v4 — doktrin negara: saling dukung mendukung)
+  const mossad = m.mossad;
+  const mossadHidup = mossad?.status === 'FRESH';
+  if (mossadHidup && mossad) {
+    const gerbangTeks = mossad.gerbangBawah != null && mossad.sentuhanBawah != null && mossad.sentuhanBawah > 0
+      ? `gerbang bawah ${num(mossad.gerbangBawah)} dijaga (${mossad.sentuhanBawah}× disentuh lalu ditolak)`
+      : mossad.gerbangAtas != null && mossad.sentuhanAtas != null && mossad.sentuhanAtas > 0
+        ? `gerbang atas ${num(mossad.gerbangAtas)} dijaga (${mossad.sentuhanAtas}× disentuh lalu ditolak)`
+        : 'tidak ada gerbang yang dijaga tangan besar saat ini';
+    artiData.push({
+      blok: `MOSSAD intelijen (${mossad.agent ?? 'agent'} · musuh ${mossad.arketipe ?? 'tak terbaca'} · umur ${mossad.umurDetik ?? '?'}s · mata ${mossad.mataTerbuka}/${mossad.mataTotal})`,
+      makna: `${mossad.vonisKalimat ?? 'agent tanpa vonis'} — ancaman ${mossad.ancamanBand ?? 'NULL'} (skor ${mossad.ancamanSkor ?? 'NULL'}) · ${gerbangTeks} · Teri ${mossad.teriLabel ?? 'NULL'} (panik ${mossad.teriPanik ?? 'NULL'}/100) · venue: ${mossad.venueSisiTeks ?? 'NULL'} · perintah lapangan ${mossad.perintahKode ?? '—'}${mossad.opresAkurasi != null ? ` · akurasi OPRES ${mossad.opresAkurasi}% dari ${mossad.opresDinilai} op diadili` : ' · OPRES belum ada op selesai'}${mossad.terperbudak ? ` · ⚠ DIGIRING: ${mossad.tandaPerbudakan ?? 'tanda NULL'} — penawar: ${mossad.penawarPerbudakan ?? 'NULL'}` : ''}`,
+      dasar: 'FAKTA',
+    });
+  }
+
   // F4 dompet tua
   if (dalang.f4) {
     const status = dalang.f4.daftar.map((d) => d.statusPerilaku);
@@ -269,8 +302,15 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
   const tahap = dalang.tahapan.tahapKini;
   const teknik = dalang.vonis.teknik;
   const tSerok = f2.targetSerok;
-  const keyakinan = Math.round(clamp(
-    0.4 * f1.kepercayaan + 0.3 * clamp(f1.bbm, 0, 100) + 0.3 * kesegaran.skor, 0, 100));
+  // v4: kursi intelijen — bila MOSSAD hidup, 15% keyakinan diserap dari agen
+  // (dibobot mata terbuka K10 oleh mossad-intel); bila tidak, formula lama.
+  const mossadHidupVonis = m.mossad?.status === 'FRESH';
+  const mossadKeyakinan = mossadHidupVonis ? clamp(m.mossad?.keyakinan ?? 0, 0, 100) : null;
+  const keyakinan = mossadHidupVonis && mossadKeyakinan != null
+    ? Math.round(clamp(
+      0.35 * f1.kepercayaan + 0.25 * clamp(f1.bbm, 0, 100) + 0.25 * kesegaran.skor + 0.15 * mossadKeyakinan, 0, 100))
+    : Math.round(clamp(
+      0.4 * f1.kepercayaan + 0.3 * clamp(f1.bbm, 0, 100) + 0.3 * kesegaran.skor, 0, 100));
   const keputusanTeks =
     `Dari semua itu MAKA: ${dorong} — harga diperlakukan menuju target serok ${num(tSerok.harga)} (${ps(tSerok.jarakPct)}, fuel ${usd(tSerok.fuel)}), tahap playbook ${tahap}, teknik ${teknik}. ` +
     `Kemudian: bila sumbu ${[...(f5?.pemicuTerbakar ?? []), ...(f5?.pemicuTersenjata ?? [])].slice(0, 2).join('+') || 'SEROK-MAGNET'} menyala penuh, ikuti mesin — jangan mendahului; bila magnet ditolak, arah berbalik ke ${num(magB.harga)} seperti rantai di bawah. ` +
@@ -295,6 +335,12 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
   if (strip.deltaOI12j != null) pembatal.push(`OI gugur >3% dalam 12j → sumbu padam, keputusan mundur ke SIAGA`);
   pembatal.push(`organ jadi USANG (penggali >${BATAS.radar}s · nadi >${BATAS.likuidasi}s · dalang >${BATAS.dalang}s) → keputusan turun ke TUNGGU-BUKTI jujur, tidak dipertahankan`);
   if (m.likuidasi!.koneksi !== 'MENDENGAR') pembatal.push('WS tetap PUTUS → klaster magnet hanya PERKIRAAN — keputusan menyusut ke arah kasar');
+  // v4 pembatal dari agen intelijen (dua arah, tanpa beku)
+  if (mossadHidup && m.mossad) {
+    if (m.mossad.perintahCabut) pembatal.push(`MOSSAD ${m.mossad.perintahKode ?? 'PK'} dicabut: ${m.mossad.perintahCabut} → suara intelijen ditarik, keyakinan kembali ke formula organ`);
+    if (m.mossad.terperbudak) pembatal.push(`MOSSAD tandai ${m.mossad.tandaPerbudakan ?? 'PERBUDAKAN'} → aksi tiba-tiba melawan klaim kita; vonis GUGUR bila ${m.mossad.balikArahBila ?? 'balikArah NULL'}`);
+    if (m.mossad.mataTotal > 0 && m.mossad.mataTerbuka === 0) pembatal.push('seluruh mata intelijen TERTUTUP → suara MOSSAD sunam dari keyakinan (rabun jujur, bukan sok yakin)');
+  }
 
   return {
     at,
@@ -302,7 +348,9 @@ export function hitungKeputusanFinal(m: MasukanKeputusan): KeputusanFinal {
       keputusan: keputusanTeks,
       arah: dorong, tahap, teknik,
       keyakinan,
-      rumusKeyakinan: `keyakinan = 0.4×kepercayaanF1(${f1.kepercayaan}) + 0.3×BBM(${f1.bbm}) + 0.3×kesegaran(${kesegaran.skor}) = ${keyakinan} — PERKIRAAN, rumus terbuka`,
+      rumusKeyakinan: mossadHidupVonis && mossadKeyakinan != null
+        ? `keyakinan = 0.35×kepercayaanF1(${f1.kepercayaan}) + 0.25×BBM(${f1.bbm}) + 0.25×kesegaran(${kesegaran.skor}) + 0.15×intelijenMOSSAD(${mossadKeyakinan}) = ${keyakinan} — PERKIRAAN, rumus terbuka`
+        : `keyakinan = 0.4×kepercayaanF1(${f1.kepercayaan}) + 0.3×BBM(${f1.bbm}) + 0.3×kesegaran(${kesegaran.skor}) = ${keyakinan} — PERKIRAAN, rumus terbuka`,
       dasar: 'CAMPURAN',
     },
     artiData,
