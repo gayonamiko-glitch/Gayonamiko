@@ -42,8 +42,13 @@ export type StateOrgan = {
 
 type BarisLog = { at: string; id: string; ok: boolean; durMs: number; intervalAktualMs: number | null; catatan?: string };
 
-const state: Record<string, StateOrgan> = {};
-const jalanSekarang = new Set<string>();
+// state DIBAGI via globalThis — dev bundler membuat instance modul terpisah
+// untuk instrumentation vs route; state tunggal global menjamin route status
+// membaca denyut yang sama dengan yang benar-benar berjalan.
+const gStore = globalThis as unknown as { __elsaOrganStore?: { state: Record<string, StateOrgan>; jalan: Set<string> } };
+const store = gStore.__elsaOrganStore ??= { state: {}, jalan: new Set<string>() };
+const state = store.state;
+const jalanSekarang = store.jalan;
 
 function logBaris(b: BarisLog): void {
   try {
