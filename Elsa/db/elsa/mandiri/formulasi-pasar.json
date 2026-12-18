@@ -1,8 +1,8 @@
 {
- "at": "2026-12-18T05:34:03Z",
+ "at": "2026-12-18T05:36:18Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10405,
+  "harga": 0.10367,
   "ubah24jPct": -5.25,
   "oi": 1616694,
   "oiD24Pct": 0.19,
@@ -19,8 +19,8 @@
   "poolLevel": 0.10961,
   "bijiMC": "BAHAYA",
   "pTargetPct": 56.2,
-  "pStopPct": 69.2,
-  "edgeMC": -13.0,
+  "pStopPct": 69.1,
+  "edgeMC": -12.9,
   "takut": 41.0,
   "organHidup": 56,
   "organBahaya": 7
@@ -31,24 +31,24 @@
   "qty": 2022.54,
   "entry": 0.1045319,
   "tp": 0.10202496,
-  "hargaKini": 0.10405,
-  "pnlMengambangUsd": 0.97,
-  "roePct": 0.46,
-  "ekuitasHidupUsd": 212.39,
-  "sisaMenujuTpPct": 1.95,
+  "hargaKini": 0.10367,
+  "pnlMengambangUsd": 1.74,
+  "roePct": 0.82,
+  "ekuitasHidupUsd": 213.16,
+  "sisaMenujuTpPct": 1.59,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10405 (-5.25% 24j). Vonis SELL/TURUN kepastian 76. OI 1616694 (+0.19% 24j), funding 0.0024%, loncih long 40% vs whale top-share 51% (delta +0.09%). Monte Carlo pTarget 56% vs pStop 69% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $212.39 (-78.8% dari bibit $1000). Posisi SHORT PnL $+0.97 ROE +0.46% — status SELARAS. Jarak ke TP: sisa 1.95% harga. Tonggak berikut: $1000 (perlu +370.8%).",
+  "bacaan": "Harga 0.10367 (-5.25% 24j). Vonis SELL/TURUN kepastian 76. OI 1616694 (+0.19% 24j), funding 0.0024%, loncih long 40% vs whale top-share 51% (delta +0.09%). Monte Carlo pTarget 56% vs pStop 69% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $213.16 (-78.7% dari bibit $1000). Posisi SHORT PnL $+1.74 ROE +0.82% — status SELARAS. Jarak ke TP: sisa 1.59% harga. Tonggak berikut: $1000 (perlu +369.1%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 212.39,
+  "ekuitas": 213.16,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 370.82,
-  "cuanTotalPct": -78.76,
+  "persenKeTonggak": 369.12,
+  "cuanTotalPct": -78.68,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
