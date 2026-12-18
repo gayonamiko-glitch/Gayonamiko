@@ -39743,3 +39743,8 @@
 {"at":"2026-12-18T00:37:06.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":2052}}
 {"at":"2026-12-18T00:38:06.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T00:39:09.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T00:40:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T00:41:14.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T00:42:16.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T00:43:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T00:44:26.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
