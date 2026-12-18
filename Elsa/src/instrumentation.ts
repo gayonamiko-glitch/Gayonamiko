@@ -219,34 +219,31 @@ export async function register() {
     } catch {
       /* mossad nadi gagal menyala saat boot — denyut berikutnya mencoba */
     }
-    // V17 — DENYUT ARENA (telaah sumber daya 2026-12-18, perintah pemilik:
-    // "manakah tab-tab yang masih kekurangan sumber daya ... semua tab itu
-    // harusnya saling meningkatkan keyakinan"): telaah membuktikan payload
-    // arena TANPA denyut sendiri — dulu hanya warm-up sekali saat boot,
-    // hidupnya menggantung pump dev.sh (proses shell yang bisa mati saat
-    // sandbox didaur) atau pembuka panel. Padahal dari payload arena lahir
-    // kesaksian kursi dewan E9-E14, jiwa modal (E11), otak lintasan (E12),
-    // naluri AR-L10, dan rantai keputusan final — negara inti ikut gelap
-    // buatan kelalaian polling. Kini arena berdenyut SENDIRI tiap 3 menit
-    // dari dalam proses server: denyut organ lain (sumber 5 mnt, paus 3 mnt,
-    // ignisi 60 dtk, mossad 3 mnt, dompet 60 dtk) menulis state lebih dulu,
-    // jadi tiap denyut arena membaca negara yang segar — modal & lintasan
-    // ikut ter-hitung walau tak ada satu pun pembuka panel. Pagar disiplin:
-    // interval 3 mnt selaras siklus organ (bukan fork-bomb, bukan koin lain),
-    // kegagalan satu beat dibiarkan jujur (beat berikutnya mencoba).
+    // V19 — DENYUT ORGAN TERKONSOLIDASI (mandat E12 2026-12-18: "Arena V17
+    // denyut 3 mnt belum terbukti; Bissbol belum punya denyut mandiri; M4
+    // masih polling; Wallstreet/Gravitas payload diterima tapi proses belum
+    // terverifikasi; Praduga & Lintasan belum divalidasi hasil pasar
+    // aktual"). Registri organ menutup SEMUA kekurangan itu SEKALIGUS dari
+    // dalam proses server, tanpa chat, tanpa polling UI:
+    //   arena(3 mnt, cache dilumpuhkan tiap beat = proses nyata terbukti) ·
+    //   lintasan(5 mnt, M1+pola dikunci ke buku bukti) · bissbol(5 mnt,
+    //   denyut mandiri — lemparan.json segar, M4 tak lagi menunggu polling) ·
+    //   wallstreet(5 mnt, alur proses divalidasi struktur→keluaran) ·
+    //   gravitas(5 mnt, timestamp/duplikat/stale/NaN diuji) · praduga(10 mnt,
+    //   prediksi DIKUNCI sebelum hasil) · bukti(10 mnt, prediksi diadili
+    //   harga pasar aktual — anti-repaint struktural) · kalender(15 mnt,
+    //   listing/unlock multi-sumber + verifikasi silang + status siklus).
+    // Jejak per-beat (waktu/status/durasi/interval aktual/alasan gagal):
+    //   db/elsa/organ/denyut-<id>.jsonl + state db/elsa/organ/denyut.json;
+    //   pemulihan: beat gagal beruntun → GANGGUAN tercatat → beat berikutnya
+    //   mencoba lagi (anti mati senyap). V17 (timer arena polos) diganti —
+    //   fungsinya kini bagian registri DENGAN jejak audit.
     try {
-      const { getArenaPayload } = await import('./lib/elsa/arena');
-      const g = globalThis as unknown as { __elsaArenaDenyutTimer?: NodeJS.Timeout };
-      if (!g.__elsaArenaDenyutTimer) {
-        const denyutArena = async () => {
-          try {
-            await getArenaPayload();
-          } catch { /* denyut arena kalah satu beat — beat berikutnya mencoba */ }
-        };
-        g.__elsaArenaDenyutTimer = setInterval(() => { void denyutArena(); }, 3 * 60 * 1000);
-      }
+      const { nyalakanOrgan } = await import('./lib/elsa/organ');
+      const { organDefs } = await import('./lib/elsa/organ-beat');
+      nyalakanOrgan(organDefs);
     } catch {
-      /* arena denyut gagal menyala saat boot — muat payload pertama mencoba lagi */
+      /* registri organ gagal menyala saat boot — muat payload pertama mencoba lagi */
     }
     // V18 — KOLEKTOR LIKUIDASI RIIL (E11 + F2, mandat pemilik 2026-12-18:
     // "Peta likuidasi masih tebakan... integrasikan data likuidasi AKTUAL...

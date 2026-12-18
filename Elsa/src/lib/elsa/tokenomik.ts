@@ -19,6 +19,7 @@
 // jaringan di sini — kalender = FAKTA tersimpan, bukan karangan runtime.
 // ============================================================
 import fs from 'fs';
+import { bacaKalenderAuto, type PeristiwaAuto } from './kalender-auto';
 
 export const DIR_TOKENOMIK = '/home/z/my-project/db/elsa/tokenomik';
 export const F_KALENDER = `${DIR_TOKENOMIK}/kalender.json`;
@@ -33,7 +34,44 @@ export type PeristiwaTokenomik = {
   dampak: string;
   sumberUrl: string;
   tingkat: TingkatKalender;
+  // AUTO (mandat E12.3/Guru) — peristiwa hasil panen otomatis multi-sumber
+  statusSiklus?: 'UMUMKAN' | 'DIKONFIRMASI' | 'BERUBAH' | 'TERLAKSANA';
+  sumberNama?: string;
+  nKonfirmasi?: number;
+  otomatis?: boolean;
 };
+
+/** Panen otomatis (kalender-auto.json) → bentuk PeristiwaTokenomik.
+ *  Verifikasi silang ≥2 sumber = TERVERIFIKASI; berita pihak ketiga =
+ *  PERKIRAAN; pengumuman resmi venue = RESMI. Tanpa angka karangan:
+ *  jumlah tetap null bila sumber tak menyebutnya. */
+function autoKePeristiwa(a: PeristiwaAuto): PeristiwaTokenomik {
+  const tipe: PeristiwaTokenomik['tipe'] = a.tipe === 'LISTING' || a.tipe === 'UNLOCK' || a.tipe === 'DISTRIBUSI' ? a.tipe : 'LAIN';
+  return {
+    tgl: a.tgl, tglAkhir: null, tipe,
+    kejadian: a.kejadian,
+    jumlah: null,
+    dampak: `${a.dampak} [AUTO · ${a.sumberNama} · ${a.statusSiklus} · konfirmasi ${a.nKonfirmasi} sumber]`,
+    sumberUrl: a.sumberUrl,
+    tingkat: a.tingkat,
+    statusSiklus: a.statusSiklus,
+    sumberNama: a.sumberNama,
+    nKonfirmasi: a.nKonfirmasi,
+    otomatis: true,
+  };
+}
+
+/** Gabungan kalender RESMI (kalender.json — dokumen penerbit) + panen
+ *  OTOMATIS (kalender-auto.json — exchange announcements + berita).
+ *  Manual menang atas duplikat (tgl+tipe sama); tanpa menimpa resmi. */
+function gabunganPeristiwa(): PeristiwaTokenomik[] {
+  const k = bacaKalenderTokenomik();
+  const manual = k?.peristiwa ?? [];
+  const auto = (bacaKalenderAuto()?.peristiwa ?? []).map(autoKePeristiwa);
+  const kunciManual = new Set(manual.map((e) => `${e.tgl}|${e.tipe}`));
+  const tambahan = auto.filter((e) => e.tipe !== 'LAIN' && !kunciManual.has(`${e.tgl}|${e.tipe}`));
+  return [...manual, ...tambahan];
+}
 export type DerivasiTokenomik = {
   nama: string; rumus: string; nilai: number; satuan: string;
   mulai: string; selesai: string;
@@ -71,7 +109,7 @@ export function peristiwaUntukPeta(): { tanggal: string; tipe: string; judul: st
   if (!k) return [];
   const kini = Date.now();
   const out: { tanggal: string; tipe: string; judul: string; dampak: string; tingkat: string; sumberUrl: string }[] = [];
-  for (const e of k.peristiwa) {
+  for (const e of gabunganPeristiwa()) {
     const t = new Date(`${e.tgl}T00:00:00Z`).getTime();
     if (!Number.isFinite(t) || t < kini) continue; // yang sudah lewat tidak masuk peta depan
     const jumlahTxt = e.jumlah ? ` · ${e.jumlah}` : '';
@@ -187,7 +225,7 @@ export function peristiwaDalamJendela(hari: number, nowMs: number = Date.now()):
   const k = bacaKalenderTokenomik();
   if (!k) return [];
   const ke = nowMs + hari * 24 * 3600 * 1000;
-  return k.peristiwa
+  return gabunganPeristiwa()
     .filter((e) => {
       const t = new Date(`${e.tgl}T00:00:00Z`).getTime();
       if (!Number.isFinite(t)) return false;
