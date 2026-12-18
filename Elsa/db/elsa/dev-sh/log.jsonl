@@ -82189,3 +82189,7 @@
 {"at":"2026-12-18T08:38:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-18T08:38:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-18T08:38:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 141ms (compile: 1213µs, render: 140ms)  GET /api/elsa/nadi 200 in 98ms (compile: 58ms, render: 40ms)  GET /api/elsa/nadi 200 in 69ms (compile: 1454µs, render: 67ms)  GET /api/pharos 404 in 57ms (compile: 3ms, render: 54ms)  G"}}
+{"at":"2026-12-18T08:43:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 141ms (compile: 1213µs, render: 140ms)  GET /api/elsa/nadi 200 in 98ms (compile: 58ms, render: 40ms)  GET /api/elsa/nadi 200 in 69ms (compile: 1454µs, render: 67ms)  GET /api/pharos 404 in 57ms (compile: 3ms, render: 54ms)  G","restart_ke":0}}
+{"at":"2026-12-18T08:43:58.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-18T08:44:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-18T08:44:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
