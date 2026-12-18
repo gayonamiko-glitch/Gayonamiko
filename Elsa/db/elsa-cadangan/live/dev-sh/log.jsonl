@@ -81883,3 +81883,4 @@
 {"at":"2026-12-18T07:15:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-18T07:16:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-18T07:16:11.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  463 |       const zai = await ZAI.create(); > 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;       |                  ^   465 |       const pilihan = arr(c?.choices);   466 |       const pes"}}
+{"at":"2026-12-18T07:19:54.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
