@@ -105,6 +105,11 @@
 //    sendiri; MOSSAD hanya mengintai dan mencatat kasus.
 // ============================================================
 import fs from 'node:fs';
+// MOSSAD-MATA v5 (mandat 2026-12-18): indikator mandiri dengan jalur ambil-data
+// SENDIRI (LSR terstruktur Bybit/Gate, KRW premium langsung, lintas venue
+// langsung, dompet rantai snapshot sendiri, tape besar langsung) + denyut
+// operasional per mata (status koneksi, terakhir, sampel, hasil uji)
+import { hitungMataMossad, type MataOperasional } from './mossad-mata';
 
 const ROOT = '/home/z/my-project';
 const DIR = `${ROOT}/db/elsa/mossad`;
@@ -261,6 +266,7 @@ export type MossadData = {
   dompetBudak: MossadDompetBudak;
   teri: MossadTeri;
   mata: MossadMata[];
+  mataOperasional: MataOperasional[]; // v5 — denyut tiap indikator mandiri (koneksi/terakhir/sampel/hasil uji)
   opres: MossadOpres;
 };
 
@@ -639,14 +645,14 @@ function bacaDompetBudak(): MossadDompetBudak {
 // "Teri dan whale semuanya budak kita" — Teri = kerumunan. Meter: LSR
 // pancing (dalang), premium Upbit KRW (Teri Korea mengejar), rasio cetakan
 // kecil vs besar di tape. Panik tinggi = munisi arah pengendali.
-function bacaTeri(nCetakan: number, nBesar: number, lsr: number | null, krwPremiumPct: number | null): MossadTeri {
+function bacaTeri(nCetakan: number, nBesar: number, lsr: number | null, krwPremiumPct: number | null, lsrSumber: string | null = null, krwSumber: string | null = null): MossadTeri {
   const rasioKecil = nCetakan > 0 ? (nCetakan - nBesar) / nCetakan : 0;
   const skorLsr = lsr != null ? sat(Math.abs(lsr - 1) / 0.25) : 0;
   const skorKrw = krwPremiumPct != null ? sat(Math.abs(krwPremiumPct) / 2) : 0;
   const panik = Math.round(100 * sat(0.45 * skorLsr + 0.3 * skorKrw + 0.25 * rasioKecil));
   const label = panik < 33 ? 'TERI SENYAP' : panik < 66 ? 'TERI BERKAGET' : 'TERI PANIK';
-  const lsrTeks = lsr != null ? `LSR ${lsr.toFixed(2)} — ${lsr > 1.1 ? 'kerumunan kelebihan LONG' : lsr < 0.9 ? 'kerumunan kelebihan SHORT' : 'seimbang'}` : 'LSR tak terbaca (dalang senyap)';
-  const krwTeks = krwPremiumPct != null ? `premium Upbit KRW ${krwPremiumPct >= 0 ? '+' : ''}${krwPremiumPct.toFixed(2)}% — ${krwPremiumPct >= 0.5 ? 'Teri Korea MENGEJAR beli (dorongan atas)' : krwPremiumPct <= -0.5 ? 'Teri Korea melepas (tekanan bawah)' : 'premien seimbang'}` : 'KRW premium tak terbaca';
+  const lsrTeks = lsr != null ? `LSR ${lsr.toFixed(2)} [${lsrSumber ?? 'sumber tak tercatat'}] — ${lsr > 1.1 ? 'kerumunan kelebihan LONG' : lsr < 0.9 ? 'kerumunan kelebihan SHORT' : 'seimbang'}` : 'LSR tak terbaca (mata terstruktur + dalang keduanya senyap — diakui)';
+  const krwTeks = krwPremiumPct != null ? `premium Upbit KRW ${krwPremiumPct >= 0 ? '+' : ''}${krwPremiumPct.toFixed(2)}% [${krwSumber ?? 'upbit/modal'}] — ${krwPremiumPct >= 0.5 ? 'Teri Korea MENGEJAR beli (dorongan atas)' : krwPremiumPct <= -0.5 ? 'Teri Korea melepas (tekanan bawah)' : 'premien seimbang'}` : 'KRW premium tak terbaca';
   // sisi: LSR = terlalu searah → arah kerumunan biasanya dibantah (doctrin
   // PK-05); KRW premium = momentum searah (Teri mengejar = dorongan).
   let sisi: 'NAIK' | 'TURUN' | null = null;
@@ -905,14 +911,25 @@ export async function hitungMossad(): Promise<MossadData> {
   const gerbang = deteksiGerbang(k240, hargaKini);
 
   // ============ v4 — MATA BARU: LINTAS VENUE + DOMPET ON-CHAIN + TERI ============
+  // v5 MOSSAD-MATA: tiap indikator berdenyut SENDIRI dengan jalur ambil-data
+  // sendiri (dilarang menunggu modul lain) + denyut operasional dicatat.
+  const mataHasil = await hitungMataMossad().catch(() => null);
   const lv = bacaLintasVenue(hargaKini);
   const dbt = bacaDompetBudak();
   const lsrNilai = (() => {
+    // FONDASI UTAMA = data TERSTRUKTUR (mandat: parsing teks hanya jalur cadangan)
+    if (mataHasil?.lsr?.lsrTeri != null && Number.isFinite(mataHasil.lsr.lsrTeri)) return mataHasil.lsr.lsrTeri;
+    // JALUR CADANGAN (diakui jujur): parsing teks nilaiKini dari dalang
     if (!lsrDalang) return null;
     const x = parseFloat(String(lsrDalang.nilaiKini ?? '').replace(',', '.'));
     return Number.isFinite(x) && x > 0 ? x : null;
   })();
-  const teri = bacaTeri(w.length, besar.length, lsrNilai, lv.krwPremiumPct);
+  const lsrSumber = mataHasil?.lsr?.lsrTeri != null
+    ? mataHasil.lsr.sumber
+    : 'parsing teks dalang (JALUR CADANGAN — mata terstruktur mati denyut ini)';
+  const krwPremiumMata = mataHasil?.krw?.krwPremiumPct ?? null;
+  const krwSumber = mataHasil?.krw?.sumber ?? null;
+  const teri = bacaTeri(w.length, besar.length, lsrNilai, krwPremiumMata ?? lv.krwPremiumPct, lsrSumber, krwSumber);
 
   // ============================================================
   // v3 — DOKTRIN PENGENDALI (hukum dua arah):
@@ -1253,6 +1270,7 @@ export async function hitungMossad(): Promise<MossadData> {
   laporan.push(`DOMPET ON-CHAIN v4: ${dbt.teks}`);
   laporan.push(`TERI=BUDAK v4: ${teri.teks}`);
   laporan.push(`MATA INTELIJEN v4: ${nMataTerbuka}/${mata.length} TERBUKA — ${mata.filter((m) => m.status !== 'TERBUKA').map((m) => `${m.nama} ${m.status}`).join(' · ') || 'semua mata terbuka'}.`);
+  laporan.push(`MATA OPERASIONAL v5: ${mataHasil?.teks ?? 'mata operasional gagal denyut ini — diakui MATI, retry 2x/denyut sudah terpasang (jujur, bukan sok hidup)'}`);
 
   const data: MossadData = {
     at: new Date(sekarang).toISOString(),
@@ -1321,6 +1339,7 @@ export async function hitungMossad(): Promise<MossadData> {
     dompetBudak: dbt,
     teri,
     mata,
+    mataOperasional: mataHasil?.mataOperasional ?? [],
     opres,
     senyapan: { umurRadarMenit, umurDalangMenit, nSenjata, nTerbakar, daftar: daftarSenjata, sumber: 'db/elsa/radar-roso/kesan-terakhir.json + db/elsa/radar-roso/dalang.json' },
     medan: {

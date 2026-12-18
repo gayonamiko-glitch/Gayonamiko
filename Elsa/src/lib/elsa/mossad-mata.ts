@@ -138,8 +138,10 @@ async function lsrAmbil(): Promise<LsrTerstruktur> {
     fs.appendFileSync(F_LSR_LEDGER, JSON.stringify({ at, buy: byok ? buy : null, sell: byok ? sell : null, gateLong: gok ? gl : null, gateShort: gok ? gs : null, lsrTeri }) + '\n');
   } catch { /* ledger gagal tak mematikan mata */ }
   const hasilUji = `validasi bentuk: Bybit ${byok ? 'LULUS (buy+sell≈1)' : 'GAGAL'}, Gate ${gok ? `LULUS (${gl}L/${gs}S akun nyata)` : 'GAGAL'} · lsrTeri=${lsrTeri?.toFixed(3) ?? 'NULL'}`;
-  (bacaStore()['lsr'] ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: '', err: null, riwayat: [] }).hasilUji = hasilUji;
-  tulisStore(bacaStore());
+  // catat hasil uji ke denyut mata (read-modify-write satu file — anti-race)
+  const s = bacaStore();
+  (s.lsr ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: '', err: null, riwayat: [] }).hasilUji = hasilUji;
+  tulisStore(s);
   return {
     lsrTeri, buy: byok ? buy : null, sell: byok ? sell : null,
     gateLong: gok ? gl : null, gateShort: gok ? gs : null,
