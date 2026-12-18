@@ -1,14 +1,14 @@
 {
- "at": "2026-12-18T09:43:51Z",
+ "at": "2026-12-18T09:49:09Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 45.9,
+ "masihNaikSkor": 42.4,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10519,
+ "harga": 0.10508,
  "puncak24j": 0.11611,
- "umurPuncakMenit": 868.0,
- "drawdownPct": 9.4,
+ "umurPuncakMenit": 873.1,
+ "drawdownPct": 9.5,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.23%, 12/15 menit positif",
-  "puncak 24j 868 mnt lalu, harga 9.4% di bawahnya",
-  "tarik-balik 9.4% dari puncak",
-  "imbang beli +0%",
-  "perubahan 24j -4.91%",
+  "momen5m +0.28%, 14/15 menit positif",
+  "puncak 24j 873 mnt lalu, harga 9.5% di bawahnya",
+  "tarik-balik 9.5% dari puncak",
+  "imbang beli -34%",
+  "perubahan 24j -4.74%",
   "funding 0.005% — dingin",
-  "ritme menit naik 12/15",
+  "ritme menit naik 14/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-18T09:43:51Z",
+  "at": "2026-12-18T09:49:09Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-18T08:43:27Z",
+  "prediksiAt": "2026-12-18T08:48:52Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10538,
-  "harga60m": 0.10519,
-  "chgPct": -0.18,
+  "harga0": 0.10559,
+  "harga60m": 0.10508,
+  "chgPct": -0.48,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-18T09:43:51Z",
+  "at": "2026-12-18T09:49:09Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.52M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.90% / Dropstab +22.25%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312515259,
+  "modelBeredar": 312517458,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.9,
    "vsDropstabPct": 22.25,
