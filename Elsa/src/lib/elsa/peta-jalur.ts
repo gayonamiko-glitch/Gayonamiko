@@ -139,7 +139,7 @@ export type PetaJalur = {
 async function probeJalur(j: JalurKemampuan): Promise<HasilJalur> {
   const t0 = Date.now();
   try {
-    const r = await fetch(j.url, { signal: AbortSignal.timeout(9_000), cache: 'no-store', headers: { accept: 'application/json' } });
+    const r = await fetch(j.url, { signal: AbortSignal.timeout(9_000), cache: 'no-store', headers: { accept: 'application/json', 'user-agent': 'Mozilla/5.0 (compatible; ELSA-jaringan)' } });
     const ms = Date.now() - t0;
     if (!r.ok) return { nama: j.nama, status: 'MATI', ms, catatan: `HTTP ${r.status}` };
     const teks = (await r.text()).slice(0, 4000);
@@ -148,8 +148,10 @@ async function probeJalur(j: JalurKemampuan): Promise<HasilJalur> {
     if (j.kunci) {
       try {
         const obj = JSON.parse(teks) as Record<string, unknown>;
-        const res = (typeof obj['result'] === 'object' && obj['result'] !== null ? obj['result'] : obj) as Record<string, unknown>;
-        sah = typeof res === 'object' && j.kunci.every((k) => k in res);
+        // dukung kunci 2-lapis ['result','list'] (bentuk v5 Bybit) DAN 1-lapis ['data'] (FNG)
+        sah = j.kunci.length === 2
+          ? typeof obj[j.kunci[0]] === 'object' && obj[j.kunci[0]] !== null && j.kunci[1] in (obj[j.kunci[0]] as object)
+          : j.kunci[0] in obj;
       } catch {
         sah = teks.includes(j.kunci[0]); // fallback longgar — bukti konten
       }
