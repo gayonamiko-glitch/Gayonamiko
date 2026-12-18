@@ -82180,3 +82180,12 @@
 {"at":"2026-12-18T08:37:10.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 175ms (compile: 4ms, render: 172ms)  GET /api/elsa/wallstreet 200 in 248ms (compile: 1667µs, render: 246ms)  GET /api/elsa/nadi 200 in 113ms (compile: 56ms, render: 58ms)  GET /api/elsa/nadi 200 in 230ms (compile: 30ms, render","restart_ke":0}}
 {"at":"2026-12-18T08:37:30.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
 {"at":"2026-12-18T08:37:34.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-18T08:37:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":38,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-18T08:37:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 328ms (compile: 20ms, render: 308ms)  GET /api/elsa/wallstreet 200 in 420ms (compile: 5ms, render: 416ms)  > nextjs_tailwind_shadcn_ts@0.2.1 dev > bash scripts/boot-penjaga.sh; next dev -p 3000 2>&1 | tee dev.log  ","restart_ke":1}}
+{"at":"2026-12-18T08:37:39.000Z","peristiwa":"MULAI","detail":{"pid":25947,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-18T08:38:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-18T08:38:15.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/btr 404 in 1202ms (compile: 178ms, render: 1024ms)  GET /api/elsa 200 in 55ms (compile: 4ms, render: 51ms)  GET /api/pharos 404 in 529ms (compile: 325ms, render: 204ms)  GET /api/btr 404 in 588ms (compile: 410ms, render: 178ms)  GET /api/bluai 404 in","restart_ke":2}}
+{"at":"2026-12-18T08:38:15.000Z","peristiwa":"MULAI","detail":{"pid":26799,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-18T08:38:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-18T08:38:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-18T08:38:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 141ms (compile: 1213µs, render: 140ms)  GET /api/elsa/nadi 200 in 98ms (compile: 58ms, render: 40ms)  GET /api/elsa/nadi 200 in 69ms (compile: 1454µs, render: 67ms)  GET /api/pharos 404 in 57ms (compile: 3ms, render: 54ms)  G"}}

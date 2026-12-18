@@ -1,43 +1,7 @@
 {
- "at": "2026-12-18T08:34:05.709Z",
- "sig": "SELL|63|0.1055|0.103179|0.106766",
+ "at": "2026-12-18T08:40:27.894Z",
+ "sig": "SELL|76|0.10526|0.1029443|0.1065231",
  "riwayat": [
-  {
-   "at": "2026-12-18T07:19:45.930Z",
-   "sig": "SELL|84|0.10404|0.1017511|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 84,
-   "guard": "EKSEKUSI",
-   "entry": 0.10404,
-   "target": 0.1017511,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 1.68
-  },
-  {
-   "at": "2026-12-18T07:21:13.248Z",
-   "sig": "SELL|84|0.1038|0.1015164|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 84,
-   "guard": "EKSEKUSI",
-   "entry": 0.1038,
-   "target": 0.1015164,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 1.92
-  },
-  {
-   "at": "2026-12-18T07:22:45.217Z",
-   "sig": "SELL|85|0.1037|0.1014186|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 85,
-   "guard": "EKSEKUSI",
-   "entry": 0.1037,
-   "target": 0.1014186,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 2.02
-  },
   {
    "at": "2026-12-18T07:24:37.517Z",
    "sig": "SELL|84|0.10404|0.1017511|0.1057912",
@@ -480,6 +444,42 @@
    "target": 0.103179,
    "targetPct": 2.2,
    "stop": 0.106766,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:37:19.763Z",
+   "sig": "SELL|76|0.10504|0.1027291|0.1063005",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10504,
+   "target": 0.1027291,
+   "targetPct": 2.2,
+   "stop": 0.1063005,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:40:00.782Z",
+   "sig": "SELL|76|0.10514|0.1028269|0.1064017",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10514,
+   "target": 0.1028269,
+   "targetPct": 2.2,
+   "stop": 0.1064017,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:40:27.894Z",
+   "sig": "SELL|76|0.10526|0.1029443|0.1065231",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10526,
+   "target": 0.1029443,
+   "targetPct": 2.2,
+   "stop": 0.1065231,
    "stopPct": 1.2
   }
  ]

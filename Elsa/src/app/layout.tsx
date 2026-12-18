@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
+import PerisaiJson from "@/components/elsa/perisai-json";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +50,8 @@ export default function RootLayout({
       >
         {children}
         <Toaster />
+        {/* PERISAI JSON V1 — mandate 2026-12-18: "Error: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON" DILARANG terjadi lagi. json() klien dibersenjatai + GET bertransisi diulang sekali. */}
+        <PerisaiJson />
       </body>
     </html>
   );

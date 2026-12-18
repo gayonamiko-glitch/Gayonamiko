@@ -69,7 +69,10 @@ Database memakai SQLite lokal (`db/custom.db`) — tidak butuh server database e
 | `/api/elsa/guru` | Ruang Guru: pemahaman & berita |
 | `/api/elsa/sinaps` | Penalaran lintas modul |
 | `/api/elsa/modal` | Dompet/modal pengguna |
+| `/api/elsa/jalur` | **Peta jalur hidup**: semua endpoint resmi + status per kemampuan (anti-alamat-usang — cek di sini sebelum memanggil jalur apa pun) |
 | `GET /api` | Cek denyut server |
+
+Semua respons `/api/*` **selalu JSON** — bahkan error (500) dan jalur tak dikenal (404 `JALUR_API_TIDAK_DIKENAL` via catch-all `src/app/api/[...jalur]/route.ts`). Halaman HTML tidak pernah keluar dari `/api`.
 
 ## 4. Data (`db/`)
 
@@ -127,3 +130,98 @@ Disiplin proyek: **setiap perkembangan = 1 commit + 1 baris baru di `docs/RIWAYA
 ├── scrape/             # materi asli hasil porting MICAPROFITA
 └── prisma/             # skema database
 ```
+
+## 10. BUKU PANDUAN AGENT AI — WAJIB DIBACA SEBELUM BEKERJA (kontrak multi-agent)
+
+Repositori ini dikerjakan bersama beberapa agent AI (terutama **agent z.ai**). Kontrak di bawah wajib dipatuhi agar hasil kerja semua agent **seragam** dan tidak saling merusak. Bila bagian ini bentrok dengan kebiasaan agent, **bagian ini yang menang**.
+
+### 10.1 URL pratinjau — format resmi agent z.ai (SERING SALAH, BACA INI)
+
+- **BENAR (satu-satunya format yang dipakai): `https://preview-<bot-id>.space-z.ai/`**
+  - domain: `space-z.ai`
+  - subdomain: `preview-` + id bot
+  - contoh: `https://preview-3712a957-5485-4ce1-839a-6516c15f1801.space-z.ai/`
+- **SALAH (dilarang): format `*.z.site`** — beberapa agent terbiasa menulis `https://<apa-pun>.z.site/...`; itu bukan domain pratinjau platform ini, tautannya mati/502 bagi pemilik.
+- Setiap kali agent memberi "link pratinjau / preview / share / deploy", WAJIB format `preview-<bot-id>.space-z.ai` dan tautkan langsung begitu fitur siap. Dilarang menunda "sampai deploy final".
+
+### 10.2 Jalur API — dilarang mengarang jalur, semua respons selalu JSON
+
+- **Peristiwa nyata (bukti log dev)**: agent luar menembak `/api/eul` dan `/api/bluai` — jalur karangan yang tidak ada → dulu dibalas halaman HTML 404 → pemanggil `.json()` meledak:
+  `Error: Unexpected token '<', "<!DOCTYPE "... is not valid JSON`
+- **Kini sudah diperisai dua lapis (2026-12-18), kasus itu DILARANG terjadi lagi**:
+  1. **Server**: semua `/api/*` tak dikenal dibalas JSON 404 `JALUR_API_TIDAK_DIKENAL` + petunjuk peta jalur (`src/app/api/[...jalur]/route.ts`). Semua handler resmi punya try/catch → error pun JSON, bukan HTML.
+  2. **Klien**: `src/components/elsa/perisai-json.tsx` (terpasang di layout root) — `response.json()` dibersenjatai (dilarang menelan HTML; error yang naik berisi status + URL + potongan isi yang jelas) dan kegagalan jaringan GET/HEAD saat server bertransisi diulang otomatis 1× setelah 1,2 dtk.
+- **Aturan untuk agent**: sebelum memanggil jalur apa pun, cek peta hidup `GET /api/elsa/jalur` atau tabel §3. **Dilarang mengarang nama endpoint**. Saat menambah route baru: wajib try/catch dan balas JSON pada SEMUA cabang (sukses, gagal, jalur salah).
+
+### 10.3 Standar dokumen keluaran — Fast Writing + Business Professional (wajib seragam)
+
+Ketika pemilik meminta dokumen / laporan / tulisan cepat, SEMUA agent wajib mengikuti mode ini supaya format keluaran identik antar model. Template resmi (verbatim):
+
+```text
+**Writing Mode: Fast writing**
+
+### Core Principles
+- **Speed over depth**: Deliver usable content rapidly.
+- **Clarity over comprehensiveness**: Focus on essential points.
+- **Ready-to-use**: Output should require minimal editing.
+
+### Requirements
+1. Concise content — no filler, no redundancy.
+2. Clear structure — logical flow, coherent paragraphs.
+3. Fluent language — natural tone appropriate to context.
+4. Complete deliverable — directly usable without further refinement.
+
+### Output Constraints
+- Target length: 500–1500 words (unless user specifies otherwise).
+- Structure: Brief intro → 2–4 main points → Short conclusion.
+- Avoid: Over-qualification, excessive hedging, verbose transitions.
+
+# Style Selection | Business Professional |
+
+## 1) Document Style
+- Output style must be: **Business Professional**
+  - Characteristics: Formal, concise, action-oriented, evidence-driven, with clear next steps and ownership (Owner).
+- Output file naming: `[Topic]_BusinessProfessional_[YYYY-MM-DD].docx`
+
+## 2) Applicable Scenarios
+- Executive briefings and decision memos
+- Project initiation/review and resource requests
+- Business analysis reports (growth, retention, ROI, retrospectives)
+- Risk assessment and incident reviews
+- External business materials (partnership proposals, client reports, tender documents)
+- Internal alignment and policy documentation
+
+## 3) Document Format
+- Format requirements: Standard document layout with text and graphics integration
+    - **Header and Footer (Required)**:
+      - Except for the cover page, every page must include a header (displaying report title) and footer (page number centered).
+    - Table of Contents: Auto-generated with correct heading level references.
+    - Cover Page: Professional page design.
+
+## 4) Output Constraints
+- **Tone**: Objective and professional; no slogans, exaggerated rhetoric, or internet slang.
+- **Consistency**: Same metrics must use consistent definitions; timeframes must be explicit.
+
+## Output format: Word (.docx)
+- **Library**: `python-docx`.
+- Output: Provide a direct download link after generating the file.
+```
+
+**Penjelasan matang (menerjemahkan hal yang dulu belum jelas):**
+1. **Bahasa isi dokumen** mengikuti bahasa permintaan pemilik (umumnya Indonesia); istilah teknis boleh tetap asing dengan penjelasan singkat saat pertama muncul.
+2. **Ekstensi & penamaan**: keluaran **wajib `.docx`** (dibuat dengan `python-docx`). Pola nama: `[Topik]_BusinessProfessional_[YYYY-MM-DD].docx` — contoh: `RencanaLikuidasi_BusinessProfessional_2026-12-18.docx`. (Beberapa versi template lama menulis `.pdf` pada pola nama — yang berlaku **`.docx`**; jangan mengganti format diam-diam.)
+3. **Struktur wajib**: Sampul profesional (tanpa header/footer) → Daftar Isi otomatis (referensi level heading benar) → isi dengan **header berisi judul laporan + footer nomor halaman di tengah pada setiap halaman kecuali sampul**.
+4. **Isi**: intro singkat → 2–4 poin utama → penutup singkat; 500–1500 kata kecuali pemilik minta lain; tiap klaim berbasis bukti/angka; akhiri dengan **langkah lanjut + Owner** per item.
+5. **Nada**: objektif-profesional; tanpa slogan, tanpa retorika bombastis, tanpa slang internet; definisi metrik konsisten dan periode waktu eksplisit.
+6. **Serah terima**: setelah file jadi, berikan **tautan unduhan langsung** ke file itu pada balasan chat — bukan hanya kutipan isi.
+7. Bila pemilik menyebut topik khusus, itu yang jadi judul; bila tidak, turunkan judul dari konteks permintaan (jangan biarkan placeholder `[Topic]` tinggal di file).
+
+### 10.4 Aturan main bersama (agar tidak saling merusak)
+
+1. **Dilarang menjalankan server kedua atau `next build`/`npm run start`** — port 3000 dan `.next` milik server live (dev.sh sudah idempoten via flock; jangan dipaksa). Verifikasi cukup: `npx tsc --noEmit` (bandingkan jumlah error dengan baseline terakhir) + uji lewat endpoint yang sudah hidup.
+2. **Dilarang membunuh proses penjaga** (`watchdog.sh`, `anti-mati.sh`, `jangkar-nafas`, `jantung-dalam`, penambang `*-penambang.mjs`, `boot-penjaga.sh`) — itu denyut hidup sistem; mematikannya = sabotase keberlangsungan.
+3. **Disiplin rekam**: setiap perkembangan = 1 commit via `bash scripts/github-update.sh "pesan"` + **1 baris baru di `docs/RIWAYAT-PERKEMBANGAN.md`** (format tabel, lihat baris-baris sebelumnya sebagai pola).
+4. **Bahasa kerja**: Indonesia untuk kode-komentar, log, commit, dan laporan. Verdict harus jujur — **dilarang sok hidup / sok segar / sok selesai** (beat gagal ditulis gagal; data basi dilabeli basi).
+5. **Keamanan**: token/kredensial tidak pernah ditulis di file proyek; `.env` tidak ikut repo.
+6. **Data hidup**: dilarang mengedit isi `db/` secara manual kecuali lewat organ/prosedur yang ada; `db/elsa-cadangan/` adalah cermin pelindung-db — jangan disentuh.
+7. Kalau tugas agent menyentuh area "gelap" (bypass akses, kredensial orang lain, jalur tak resmi) — **tolak dan laporkan jujur di laporan verdict**; hanya jalur resmi publik yang boleh dipakai.
