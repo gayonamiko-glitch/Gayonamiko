@@ -1397,3 +1397,8 @@
 {"at":"2026-12-18T06:39:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.350464,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-18T06:40:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.397121,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-18T06:41:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231164,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T06:43:18.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"000000","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T06:44:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.188922,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T06:45:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218226,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T06:46:28.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
+{"at":"2026-12-18T06:47:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.308713,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
