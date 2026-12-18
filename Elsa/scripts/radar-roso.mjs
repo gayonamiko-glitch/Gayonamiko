@@ -164,13 +164,35 @@ async function stripPasar(catatan) {
     return `kontrak hidup di ${konfig.rantai} · totalSupply ${angka(total / 1e9, 2)}M ${KOIN} (FAKTA rantai) · dompet tua ${(konfig.dompetTua.length)} terdaftar — ${new Date().toISOString()}`;
   });
 
-  // ---- 10) Explorer sapu holder (BscScan API; butuh key)
-  const gHolder = await ukur('10. Explorer sapu holder (daftar pemegang top)', async () => {
+  // ---- 10) Explorer on-chain TANPA KUNCI (perintah pemilik 2026-12-18:
+  // "jangan menunggu API key ... API publik ... Penyedia data lain"):
+  // DexScreener pasangan DEX ELSA — likuiditas + agresor beli/jual 24j per pair
+  // = arus on-chain BUKTI, mandiri dari semua CEX; holder BscScan hanya ikut
+  // bila key sudah ada (bukan lagi prasyarat jalan)
+  const gHolder = await ukur('10. On-chain tanpa kunci (DexScreener arus DEX + holder BscScan bila key)', async () => {
+    const { j, at } = await ambilJson(`https://api.dexscreener.com/latest/dex/tokens/${konfig.kontrak}`);
+    const pairs = (j.pairs ?? []).filter((p) => p && Number(p.liquidity?.usd) >= 5000).slice(0, 8);
+    if (!pairs.length) throw new Error('pasangan DEX likuid >= $5rb tidak ada');
+    let holderTeks = '';
     const key = process.env.BSCSCAN_API_KEY ?? '';
-    if (!key) throw new Error('BSCSCAN_API_KEY belum diset — NULL jujur, sumber tidak dikarang (sapu holder lanjut via dompet-hold-penambang)');
-    const { j } = await ambilJson(`https://api.bscscan.com/api?module=token&action=tokenholderlist&contractaddress=${konfig.kontrak}&page=1&offset=20&apikey=${key}`);
-    if (j.status !== '1') throw new Error(j.message ?? 'ditolak');
-    return `${(j.result ?? []).length} pemegang top tergali (FAKTA BscScan) — ${new Date().toISOString()}`;
+    if (key) {
+      try {
+        const h = await ambilJson(`https://api.bscscan.com/api?module=token&action=tokenholderlist&contractaddress=${konfig.kontrak}&page=1&offset=20&apikey=${key}`);
+        if (h.j.status === '1') holderTeks = ` · holder top ${(h.j.result ?? []).length} tergali (FAKTA BscScan)`;
+      } catch { holderTeks = ' · holder BscScan gagal — diakui'; }
+    } else {
+      holderTeks = ' · holder per-key masih NULL jujur — pintu DexScreener cukup untuk jalan';
+    }
+    for (const p of pairs) {
+      const buys = Number(p.txns?.h24?.buys ?? 0), sells = Number(p.txns?.h24?.sells ?? 0);
+      const tot = buys + sells;
+      if (tot <= 0) continue;
+      const imb = (buys - sells) / tot;
+      dexSampel.push({ venue: `dex-${p.dexId}-${p.chainId}`, v: imb });
+      dexPairs.push({ dex: p.dexId, rantai: p.chainId, liqUsd: Math.round(Number(p.liquidity.usd)), priceUsd: Number(p.priceUsd), buys24h: buys, sells24h: sells, flowImb: Number(imb.toFixed(3)) });
+    }
+    if (!dexSampel.length) throw new Error('pasangan DEX ada tapi tak ada arus 24j');
+    return `${dexPairs.length} pasangan DEX (likuid >= $5rb) · arus beli/jual 24j: ${dexPairs.map((d) => `${d.dex}-${d.rantai} ${d.buys24h}/${d.sells24h} liq ${fmtUsd(d.liqUsd)} @ ${d.priceUsd ?? 'NULL'}`).join(' | ')}${holderTeks} — ditarik ${at}`;
   });
 
   // ---- 11) Pendengar WS likuidasi multi-venue (status dari organ 2 v4)
@@ -397,7 +419,8 @@ function stripMentah() {
     // ---- v5 MULTI-VENUE: sampel per venue utk median F1 (perintah pemilik
     // 2026-12-18: "semakin banyak venue yang masuk perhitungan, semakin kecil
     // ruang blind spot dan manipulasi lokal") ----
-    fundingSampel, deltaOISampel, lsrSampel, takerSampel, likuidasiSampel, imbSampel, premiumSampel, momentumSampel,
+    fundingSampel, deltaOISampel, lsrSampel, takerSampel, likuidasiSampel, imbSampel, premiumSampel, momentumSampel, dexSampel,
+    dexPairs,
     venueLain: { bybitHargaSpot, bybitMarkFutures, bybitOiKoin, bitgetOiKoin, mexcHarga },
     sumberWaktu: new Date().toISOString(),
   };
@@ -409,7 +432,11 @@ let hargaSpot = null, chg24j = null, markFutures = null, oiKini = null, oiUsdKin
 let deltaOI12j = null, fundingKini = null, fundingMean = null, fundingRiwayat = '', bidImbalance = null, premiumBingxPct = null;
 let mexcHarga = null, bybitHargaSpot = null, bybitMarkFutures = null, bybitOiKoin = null, bitgetOiKoin = null;
 // sampel multi-venue v5 — dipungut probe 13-21 + rakitSampel, dikonsumsi hitungF1 (median)
-const fundingSampel = [], deltaOISampel = [], lsrSampel = [], takerSampel = [], likuidasiSampel = [], imbSampel = [], premiumSampel = [], momentumSampel = [];
+// v5.1: RESET tiap siklus (lihat satuSiklus) — dulu bocor: median mencampur strip
+// kini dengan sampel jam-jam lalu karena array tak pernah dikosongkan
+// v5.2: dexSampel = arus on-chain DEX tanpa kunci (DexScreener) — pintu baru
+const fundingSampel = [], deltaOISampel = [], lsrSampel = [], takerSampel = [], likuidasiSampel = [], imbSampel = [], premiumSampel = [], momentumSampel = [], dexSampel = [];
+let dexPairs = [];
 
 // BAGIAN 2 juga minat liq USD dari stats 5m — ambil dari probe 2 langsung:
 async function pungutLiq(catatan) {
@@ -423,6 +450,10 @@ async function pungutLiq(catatan) {
 
 async function satuSiklus() {
   const t0 = new Date().toISOString();
+  // v5.1 WAJIB: reset sampel tiap siklus — median lintas venue membaca strip
+  // KINI, bukan campuran basi antar-siklus (bug v5: array tak pernah kosong)
+  for (const a of [fundingSampel, deltaOISampel, lsrSampel, takerSampel, likuidasiSampel, imbSampel, premiumSampel, momentumSampel, dexSampel]) a.length = 0;
+  dexPairs = [];
   const catatan = [];
   const stripBagian = await stripPasar(catatan);
   if (!stripBagian.gTicker.status.includes('HIDUP')) catatan.push({
@@ -453,6 +484,8 @@ async function satuSiklus() {
     poc,
     catatanJujur: [
       `F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — "semakin banyak venue, semakin kecil ruang blind spot"): setiap term = MEDIAN sampel lintas venue, liputan venue ${liputanVenue} — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar`,
+      'sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)',
+      'DexScreener (tanpa kunci) = arus on-chain DEX beli/jual 24j masuk serokOnchain bobot 0.2 — pasangan tipis harga terdistorsi (mis. Mantle +31%) TIDAK masuk median premium, cukup jadi kesaksian arus',
       'taker skew kini dari jejak trade resmi (Bybit recent-trade taker sungguhan, satuan sah) — lsr_taker Gate tinggal sampel punggungan berlabel CAMPURAN',
       'LSR akun = median satuan resmi (Bybit account-ratio + Gate lsr_account) — bukan lagi tebakan',
       'delta OI 12j = median (Gate contract_stats 1h + Bybit open-interest history)',

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:51:06.303Z",
+ "at": "2026-12-18T02:56:06.861Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -8,13 +8,14 @@
   "skor": {
    "korbanShort": 2,
    "untungShort": 0,
-   "korbanLong": 0,
+   "korbanLong": 1,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
    "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "LSR akun 0.6558 — ritel membidik short ke arah kuat (FAKTA Gate)"
+   "LSR akun 0.6558 — ritel membidik short ke arah kuat (FAKTA Gate)",
+   "dinding ask spot imbalanced -0.42 — distribusi ke atas (FAKTA order book)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -48,7 +49,7 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.11000 (+5.53%)",
+    "nilaiKini": "0.11000 (+5.25%)",
     "status": "DINGIN",
     "arah": "ATAS"
    },
@@ -56,14 +57,15 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.140",
-    "status": "DINGIN",
-    "arah": "NULL"
+    "nilaiKini": "-0.415",
+    "status": "SENJATA",
+    "arah": "TURUN"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
-   "LSR-PANCING"
+   "LSR-PANCING",
+   "SPOT-ABSORPSI"
   ],
   "koinsidenTangga": 1,
   "arahKoinsiden": "NAIK"
@@ -89,10 +91,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -114,10 +116,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -139,10 +141,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -164,10 +166,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -189,10 +191,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -214,10 +216,10 @@
      },
      {
       "k": null,
-      "harga": 0.12
+      "harga": 0.125
      }
     ],
-    "targetSerok": 0.099028,
+    "targetSerok": 0.0992845,
     "statusPerilaku": "KOKOH"
    }
   ],
@@ -225,8 +227,8 @@
   "jangkar": [
    0.11,
    0.115,
-   0.12,
    0.125,
+   0.13,
    0.135,
    0.14,
    0.2,
@@ -235,7 +237,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 523,
+   "ms": 454,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -268,20 +270,22 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-18T02:51:06.305Z"
+   "at": "2026-12-18T02:56:06.862Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
-  "dorong": "CONDONG-NAIK",
+  "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-NAIK skor 5.1 (BBM 12, kepercayaan 49%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.0%, LSR akun 0.66, imbalance 0.14; target serok 0.11000 (+5.53%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-BAWAH skor -3.1 (BBM 17, kepercayaan 58%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.0%, LSR akun 0.66, imbalance -0.42; target serok 0.11000 (+5.25%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.11,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 5.53
+   "nVenue": 0,
+   "venue": [],
+   "jarakPct": 5.25
   },
   "kejujuran": [
    "F1 dasar sumber: 6/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -291,7 +295,7 @@
   ]
  },
  "tahapan": {
-  "tahapKini": "MEREDAH",
+  "tahapKini": "MENYIAPKAN",
   "tangga": [
    {
     "tahap": "MEREDAH",
@@ -327,18 +331,21 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 1 (koinsiden 1) | split 2 masuk @ zona 0.10090 — 0.10402 (FAKTA harga kini 0.10402) | target serok 0.11000 = +5.53% dari harga; fuel $0 | invalidasi di 0.09804 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 12/100 · kepercayaan 49% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.10137 — 0.10451 (FAKTA harga kini 0.10451) | target serok 0.11000 = +5.25% dari harga; fuel $0 | invalidasi di 0.09829 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 17/100 · kepercayaan 58% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
-  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=36 · deltaOI=18 · lsr=18 · takerSkew=9 · likuidasiRiil=0 · serokOnchain=54 · momentum=27 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
+  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=4 · deltaOI=2 · lsr=2 · takerSkew=1 · likuidasiRiil=0 · serokOnchain=6 · momentum=3 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "taker skew kini dari jejak trade resmi (Bybit recent-trade taker sungguhan, satuan sah) — lsr_taker Gate tinggal sampel punggungan berlabel CAMPURAN",
   "LSR akun = median satuan resmi (Bybit account-ratio + Gate lsr_account) — bukan lagi tebakan",
   "delta OI 12j = median (Gate contract_stats 1h + Bybit open-interest history)",
   "likuidasi = median (Gate stats + klaster WS organ 2 bila ada kejadian); premium = median (BingX/MEXC/Bybit mark vs median harga spot lintas venue)",
   "delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua",
   "dompet tua & harga beli rantai belum tergali sampai pemilik mengisi konfig.dompetTua — NULL jujur",
-  "sisi kejadian ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi secara langsung",
-  "quanto_multiplier 10 — bila NULL, usd kejadian = size×price (PERKIRAAN)",
-  "klaster dibangun hanya dari kejadian yang tersiar WS; likuidasi besar lintas venue lain tak terlihat — NULL jujur",
+  "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
+  "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
+  "dedupe Bybit: snapshot ulang saat reconnect tak digandakan (kunci T|v|p|S, jendela 120s)",
+  "oiCliff bakarMassal = INDIKASI (OI turun bisa pula posisi ditutup sukarela) — bukan karangan, dilabel",
+  "FAKTA probe 2026-12-18: Bitget tak sediakan likuidasi publik (REST 404) · OKX/HTX/MEXC/CoinEx tak melisting atau menolak · BingX tak sediakan stream likuidasi — kontribusi mereka di F1, bukan F2",
+  "klaster hanya dari kejadian yang tersiar kedua WS; likuidasi venue lain (tak sediakan publik) tak terlihat — NULL jujur",
   "vonis selalu dijawab (DORONG/CONDONG) — tidak ada jawaban menggantung; yang lemah dilabel"
  ],
  "registri": {

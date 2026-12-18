@@ -282,17 +282,34 @@ export function hitungF1({ strip, bobot }) {
   // t6 serok/onchain: dinding bid spot + premium futures ditekan = akumulasi
   // v5: imb median lintas venue (Gate/Bybit/Bitget order book) + premium
   // median lintas venue (BingX/MEXC/Bybit mark vs median spot)
+  // v5.2: pilar ketiga TANPA KUNCI (perintah pemilik 2026-12-18 "jangan
+  // menunggu API key — penyedia data lain"): arus DEX on-chain DexScreener,
+  // (beli-jual)/total transaksi 24j per pasangan — bukti akumulasi di rantai,
+  // mandiri dari semua CEX. Bobot jadi 0.5 imb / 0.3 premium / 0.2 dex bila
+  // dex ada; tanpa dex, formula lama 0.6/0.4 tetap jalan (kompatibel).
   const imbMed = jumSampel(strip.imbSampel) > 0 ? median(strip.imbSampel.map((s) => s.v)) : strip.bidImbalance;
   const premMed = jumSampel(strip.premiumSampel) > 0 ? median(strip.premiumSampel.map((s) => s.v)) : strip.premiumFuturesPct;
+  const dexMed = jumSampel(strip.dexSampel) > 0 ? median(strip.dexSampel.map((s) => s.v)) : null;
   let termSerok = null, dasarSerok = 'ASUMSI', rumusSerok = 'NULL', nSerok = 0;
-  if (imbMed != null) {
+  if (imbMed != null && dexMed != null) {
+    const premium = premMed ?? 0;
+    termSerok = 0.5 * clamp(imbMed / 0.3, -1, 1) + 0.3 * clamp(-premium / 0.3, -1, 1) + 0.2 * clamp(dexMed / 0.5, -1, 1);
+    dasarSerok = premMed != null ? 'BUKTI' : 'CAMPURAN';
+    nSerok = jumSampel(strip.imbSampel) + jumSampel(strip.premiumSampel) + jumSampel(strip.dexSampel);
+    rumusSerok = `term = 0.5×median-imb(${jumSampel(strip.imbSampel)} venue: ${imbMed.toFixed(3)}) + 0.3×(-median-premium/${jumSampel(strip.premiumSampel)} venue: ${premium.toFixed(3)}%) + 0.2×median-dex-flow/${jumSampel(strip.dexSampel)} pasangan: ${dexMed.toFixed(3)} (beli-jual 24j on-chain)`;
+  } else if (imbMed != null) {
     const premium = premMed ?? 0;
     termSerok = 0.6 * clamp(imbMed / 0.3, -1, 1) + 0.4 * clamp(-premium / 0.3, -1, 1);
     dasarSerok = premMed != null ? 'BUKTI' : 'CAMPURAN';
     nSerok = jumSampel(strip.imbSampel) + jumSampel(strip.premiumSampel);
     rumusSerok = `term = 0.6×median-imb(${jumSampel(strip.imbSampel)} venue: ${imbMed.toFixed(3)}) + 0.4×(-median-premium/${jumSampel(strip.premiumSampel)} venue: ${premium.toFixed(3)}%)`;
+  } else if (dexMed != null) {
+    termSerok = clamp(dexMed / 0.5, -1, 1);
+    dasarSerok = 'CAMPURAN';
+    nSerok = jumSampel(strip.dexSampel);
+    rumusSerok = `term = median-dex-flow/${nSerok} pasangan = ${dexMed.toFixed(3)} (beli-jual 24j on-chain, tanpa kunci)`;
   }
-  t('serokOnchain', 'Serok/onchain (dinding bid + premium, median venue)', termSerok, dasarSerok, rumusSerok, nSerok);
+  t('serokOnchain', 'Serok/onchain (dinding bid + premium + arus DEX, median venue)', termSerok, dasarSerok, rumusSerok, nSerok);
 
   // t7 momentum 24 jam (kelanjutan, bobot kecil)
   // v5: chg24j median lintas venue (Gate/Bybit/Bitget/BingX)
