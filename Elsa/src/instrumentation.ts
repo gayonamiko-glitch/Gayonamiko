@@ -219,5 +219,34 @@ export async function register() {
     } catch {
       /* mossad nadi gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V17 — DENYUT ARENA (telaah sumber daya 2026-12-18, perintah pemilik:
+    // "manakah tab-tab yang masih kekurangan sumber daya ... semua tab itu
+    // harusnya saling meningkatkan keyakinan"): telaah membuktikan payload
+    // arena TANPA denyut sendiri — dulu hanya warm-up sekali saat boot,
+    // hidupnya menggantung pump dev.sh (proses shell yang bisa mati saat
+    // sandbox didaur) atau pembuka panel. Padahal dari payload arena lahir
+    // kesaksian kursi dewan E9-E14, jiwa modal (E11), otak lintasan (E12),
+    // naluri AR-L10, dan rantai keputusan final — negara inti ikut gelap
+    // buatan kelalaian polling. Kini arena berdenyut SENDIRI tiap 3 menit
+    // dari dalam proses server: denyut organ lain (sumber 5 mnt, paus 3 mnt,
+    // ignisi 60 dtk, mossad 3 mnt, dompet 60 dtk) menulis state lebih dulu,
+    // jadi tiap denyut arena membaca negara yang segar — modal & lintasan
+    // ikut ter-hitung walau tak ada satu pun pembuka panel. Pagar disiplin:
+    // interval 3 mnt selaras siklus organ (bukan fork-bomb, bukan koin lain),
+    // kegagalan satu beat dibiarkan jujur (beat berikutnya mencoba).
+    try {
+      const { getArenaPayload } = await import('./lib/elsa/arena');
+      const g = globalThis as unknown as { __elsaArenaDenyutTimer?: NodeJS.Timeout };
+      if (!g.__elsaArenaDenyutTimer) {
+        const denyutArena = async () => {
+          try {
+            await getArenaPayload();
+          } catch { /* denyut arena kalah satu beat — beat berikutnya mencoba */ }
+        };
+        g.__elsaArenaDenyutTimer = setInterval(() => { void denyutArena(); }, 3 * 60 * 1000);
+      }
+    } catch {
+      /* arena denyut gagal menyala saat boot — muat payload pertama mencoba lagi */
+    }
   }
 }
