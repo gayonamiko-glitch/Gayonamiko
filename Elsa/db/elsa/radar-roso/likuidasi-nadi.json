@@ -1,32 +1,55 @@
 {
- "at": "2026-12-18T02:48:48.579Z",
+ "at": "2026-12-18T02:54:03.402Z",
  "koin": "ELSA",
- "organ": "radar-roso-v3-organ2",
+ "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
+ "venueHidup": 2,
+ "venue": {
+  "gate": {
+   "koneksi": "MENDENGAR",
+   "pesanTotal": 2,
+   "kejadianKoin": 0,
+   "sambungUlang": 0,
+   "atTerakhir": "2026-12-18T02:53:48.077Z"
+  },
+  "bybit": {
+   "koneksi": "MENDENGAR",
+   "pesanTotal": 1,
+   "kejadianKoin": 0,
+   "sambungUlang": 0,
+   "atTerakhir": null
+  }
+ },
  "kejadianKoin": 0,
- "pesanTotal": 7955,
- "sambungUlang": 1,
- "sejakLahir": "2026-12-17T02:48:14.590Z",
+ "pesanTotal": 3,
+ "sambungUlang": 0,
+ "sejakLahir": "2026-12-18T02:53:47.266Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.10447,
+  "hargaKini": 0.10454,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
    "harga": 0.11,
-   "jarakPct": 5.29,
+   "jarakPct": 5.22,
    "fuelUsd": null,
-   "dasar": "PERKIRAAN"
+   "dasar": "PERKIRAAN",
+   "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.0992465,
+   "harga": 0.099313,
    "jarakPct": -5,
    "fuelUsd": null,
-   "dasar": "PERKIRAAN"
+   "dasar": "PERKIRAAN",
+   "nVenue": 0
   },
   "amunisiAtasUsd": 0,
   "amunisiBawahUsd": 0,
+  "amunisiVenue": {
+   "atas": [],
+   "bawah": []
+  },
   "episode": 1,
   "poc": {
    "harga": 0.105707,
@@ -37,14 +60,34 @@
    "harga": 0.11,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 5.29
+   "nVenue": 0,
+   "venue": [],
+   "jarakPct": 5.22
   },
-  "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata) dengan fuel USD terbesar yang paling dekat dari harga kini; senyap = jangkar psikologis PERKIRAAN (diakui)"
+  "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
- "hargaKini": 0.10447,
+ "oiCliff": {
+  "gate": {
+   "oiUsd": 1686668.676,
+   "drop5mPct": null,
+   "nSampel": 1
+  },
+  "bybit": {
+   "oiUsd": 2945355.64,
+   "drop5mPct": null,
+   "nSampel": 1
+  },
+  "bakarMassal": false,
+  "dasar": "INDIKASI",
+  "bukti": null
+ },
+ "hargaKini": 0.10454,
  "catatanJujur": [
-  "sisi kejadian ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi secara langsung",
-  "quanto_multiplier 10 — bila NULL, usd kejadian = size×price (PERKIRAAN)",
-  "klaster dibangun hanya dari kejadian yang tersiar WS; likuidasi besar lintas venue lain tak terlihat — NULL jujur"
+  "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
+  "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
+  "dedupe Bybit: snapshot ulang saat reconnect tak digandakan (kunci T|v|p|S, jendela 120s)",
+  "oiCliff bakarMassal = INDIKASI (OI turun bisa pula posisi ditutup sukarela) — bukan karangan, dilabel",
+  "FAKTA probe 2026-12-18: Bitget tak sediakan likuidasi publik (REST 404) · OKX/HTX/MEXC/CoinEx tak melisting atau menolak · BingX tak sediakan stream likuidasi — kontribusi mereka di F1, bukan F2",
+  "klaster hanya dari kejadian yang tersiar kedua WS; likuidasi venue lain (tak sediakan publik) tak terlihat — NULL jujur"
  ]
 }

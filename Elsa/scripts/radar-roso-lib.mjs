@@ -327,13 +327,20 @@ export function hitungF1({ strip, bobot }) {
 // ================= F2 — MAGNET & BAHAN BAKAR =================
 // klaster dari kejadian likuidasi nyata (WS) + jangkar PERKIRAAN
 // bila pasar senyap. magnet = klaster fuel terbesar yang paling dekat.
+// V4 MULTI-VENUE (perintah pemilik 2026-12-18: "Nadi Likuidasi belum memiliki
+// WebSocket likuidasi Bybit sebagai sumber pembanding — perluas cakupan
+// sebanyak mungkin"): tiap kejadian membawa `venue`; klaster magnet yang
+// dikuasai DUA venue atau lebih = konfirmasi lintas venue — bacaan tak lagi
+// bergantung pada kesaksian satu pintu.
 export function hitungF2({ harga, kejadian, poc, episode }) {
   const bins = new Map();
   for (const k of kejadian) {
     if (!k.harga || !k.usd) continue;
     const rak = Math.round((k.harga / harga) * 200) / 200; // rak 0.5%
-    const b = bins.get(rak) ?? { harga: rak * harga, usd: 0, n: 0 };
+    const b = bins.get(rak) ?? { harga: rak * harga, usd: 0, n: 0, venue: {} };
     b.usd += k.usd; b.n += 1;
+    const vn = k.venue ?? 'tanpa-label';
+    b.venue[vn] = (b.venue[vn] ?? 0) + 1;
     bins.set(rak, b);
   }
   const semua = [...bins.values()];
@@ -353,17 +360,23 @@ export function hitungF2({ harga, kejadian, poc, episode }) {
     ? { arah: 'ATAS', harga: magnetAtasEkor.harga, fuel: amunisiAtas, dasar: amunisiAtas > 0 ? 'BUKTI' : 'PERKIRAAN' }
     : { arah: 'BAWAH', harga: magnetBawahEkor.harga, fuel: amunisiBawah, dasar: amunisiBawah > 0 ? 'BUKTI' : 'PERKIRAAN' };
   const jarak = ((target.harga - harga) / harga) * 100;
+  // v4: liputan venue per sisi — sisi yang disaksikan ≥2 venue = BUKTI lintas pintu
+  const vAtas = [...new Set(atas.flatMap((b) => Object.keys(b.venue ?? {})))];
+  const vBawah = [...new Set(bawah.flatMap((b) => Object.keys(b.venue ?? {})))];
+  target.nVenue = (target.arah === 'ATAS' ? vAtas : vBawah).length;
+  target.venue = target.arah === 'ATAS' ? vAtas : vBawah;
   return {
     hargaKini: harga,
-    klasterAtas: atas.slice(-6).map((b) => ({ harga: Number(b.harga.toPrecision(6)), fuelUsd: Math.round(b.usd), n: b.n })),
-    klasterBawah: bawah.slice(0, 6).map((b) => ({ harga: Number(b.harga.toPrecision(6)), fuelUsd: Math.round(b.usd), n: b.n })),
-    magnetAtas: { harga: Number(magnetAtasEkor.harga.toPrecision(6)), jarakPct: Number((((magnetAtasEkor.harga - harga) / harga) * 100).toFixed(2)), fuelUsd: magnetAtasEkor.usd == null ? null : Math.round(magnetAtasEkor.usd), dasar: magnetAtasEkor.dasar ?? 'BUKTI' },
-    magnetBawah: { harga: Number(magnetBawahEkor.harga.toPrecision(6)), jarakPct: Number((((magnetBawahEkor.harga - harga) / harga) * 100).toFixed(2)), fuelUsd: magnetBawahEkor.usd == null ? null : Math.round(magnetBawahEkor.usd), dasar: magnetBawahEkor.dasar ?? 'BUKTI' },
+    klasterAtas: atas.slice(-6).map((b) => ({ harga: Number(b.harga.toPrecision(6)), fuelUsd: Math.round(b.usd), n: b.n, nVenue: Object.keys(b.venue ?? {}).length, venue: b.venue ?? {} })),
+    klasterBawah: bawah.slice(0, 6).map((b) => ({ harga: Number(b.harga.toPrecision(6)), fuelUsd: Math.round(b.usd), n: b.n, nVenue: Object.keys(b.venue ?? {}).length, venue: b.venue ?? {} })),
+    magnetAtas: { harga: Number(magnetAtasEkor.harga.toPrecision(6)), jarakPct: Number((((magnetAtasEkor.harga - harga) / harga) * 100).toFixed(2)), fuelUsd: magnetAtasEkor.usd == null ? null : Math.round(magnetAtasEkor.usd), dasar: magnetAtasEkor.dasar ?? 'BUKTI', nVenue: magnetAtas ? Object.keys(magnetAtas.venue ?? {}).length : 0 },
+    magnetBawah: { harga: Number(magnetBawahEkor.harga.toPrecision(6)), jarakPct: Number((((magnetBawahEkor.harga - harga) / harga) * 100).toFixed(2)), fuelUsd: magnetBawahEkor.usd == null ? null : Math.round(magnetBawahEkor.usd), dasar: magnetBawahEkor.dasar ?? 'BUKTI', nVenue: magnetBawah ? Object.keys(magnetBawah.venue ?? {}).length : 0 },
     amunisiAtasUsd: Math.round(amunisiAtas), amunisiBawahUsd: Math.round(amunisiBawah),
+    amunisiVenue: { atas: vAtas, bawah: vBawah },
     episode,
     poc: poc ? { harga: Number(poc.harga.toPrecision(6)), volumeUsd: Math.round(poc.usd) } : null,
     targetSerok: { ...target, jarakPct: Number(jarak.toFixed(2)) },
-    rumusTeks: 'magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata) dengan fuel USD terbesar yang paling dekat dari harga kini; senyap = jangkar psikologis PERKIRAAN (diakui)',
+    rumusTeks: 'magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)',
   };
 }
 

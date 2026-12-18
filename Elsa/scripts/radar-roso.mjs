@@ -173,15 +173,17 @@ async function stripPasar(catatan) {
     return `${(j.result ?? []).length} pemegang top tergali (FAKTA BscScan) — ${new Date().toISOString()}`;
   });
 
-  // ---- 11) Pendengar WS likuidasi (status dari organ 2)
-  const gWs = await ukur('11. Pendengar WS likuidasi (per-order realtime)', async () => {
+  // ---- 11) Pendengar WS likuidasi multi-venue (status dari organ 2 v4)
+  const gWs = await ukur('11. Pendengar WS likuidasi multi-venue (Gate + Bybit allLiquidation)', async () => {
     const fp = path.join(DIR, 'likuidasi-nadi.json');
     if (!fs.existsSync(fp)) throw new Error('nadi likuidasi belum lahir — organ 2 belum bernapas');
     const j = JSON.parse(fs.readFileSync(fp, 'utf8'));
     const umur = Date.now() - new Date(j.at).getTime();
     if (umur > 4 * 60_000) throw new Error(`nadi ${Math.round(umur / 60000)} mnt usang — organ 2 mati`);
     if (j.koneksi !== 'MENDENGAR') throw new Error(`koneksi ${j.koneksi}`);
-    return `${j.kejadianKoin} kejadian ${KOIN} · ${j.pesanTotal} pesan · sambung ulang ${j.sambungUlang} · klaster terakhir ${j.klasterTerakhir ? `${j.klasterTerakhir.sisi} ${fmtUsd(j.klasterTerakhir.usd)} @ ${angka(j.klasterTerakhir.harga, 5)}` : 'NULL'}`;
+    const v = j.venue ?? {};
+    const oc = j.oiCliff ?? {};
+    return `venue hidup ${j.venueHidup ?? '?'}/2 (gate ${v.gate?.koneksi ?? 'NULL'} · bybit ${v.bybit?.koneksi ?? 'NULL'}) · kejadian gate ${v.gate?.kejadianKoin ?? '?'} + bybit ${v.bybit?.kejadianKoin ?? '?'} · ${j.pesanTotal} pesan · sambung ulang ${j.sambungUlang} · klaster terakhir ${j.klasterTerakhir ? `${j.klasterTerakhir.sisi} ${fmtUsd(j.klasterTerakhir.usd)} @ ${angka(j.klasterTerakhir.harga, 5)} (${j.klasterTerakhir.venue ?? '?'}/${j.klasterTerakhir.dasar ?? '?'})` : 'NULL'} · OI cliff gate ${oc.gate?.drop5mPct ?? 'NULL'}% bybit ${oc.bybit?.drop5mPct ?? 'NULL'}%${oc.bakarMassal ? ' — BAKAR MASSAL (INDIKASI)' : ''}`;
   });
 
   // ---- 12) Sumber gelap terjadwal (lapisan-4)
