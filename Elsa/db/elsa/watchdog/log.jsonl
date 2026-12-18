@@ -40063,3 +40063,9 @@
 {"at":"2026-12-18T06:08:17.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
 {"at":"2026-12-18T06:08:25.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
 {"at":"2026-12-18T06:09:30.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-18T06:10:36.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-12-18T06:12:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T06:13:08.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T06:14:10.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T06:14:22.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-18T06:15:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

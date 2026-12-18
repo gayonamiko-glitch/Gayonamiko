@@ -16,11 +16,13 @@ async function main() {
   console.log('=== E11 MODAL LIKUIDASI RIIL ===');
   const lk = modal?.likuidasiRiil;
   if (lk) {
-    console.log('venues:', lk.perVenue.map((v) => `${v.venue}:${v.status}`).join(', '));
-    console.log('totalRiil24j:', lk.totalRiilUsd, 'magnetRiil:', lk.magnetRiil ? `${lk.magnetRiil.sisi} ${lk.magnetRiil.jarakPct}%` : 'null');
-    console.log('kalibrasi:', lk.kalibrasi?.teks?.slice(0, 130));
-    console.log('ket:', lk.ket?.slice(0, 260));
-  } else console.log('NULL — cek /api/elsa/modal');
+    if (lk.perVenue) {
+      console.log('venues:', lk.perVenue.map((v) => `${v.venue}:${v.status}`).join(', '));
+    } else {
+      console.log('(bentuk ringkas) totalRiil24j:', lk.totalRiilUsd, 'n24j:', lk.n24j, 'magnetRiil:', lk.magnetRiil ? `${lk.magnetRiil.sisi} ${lk.magnetRiil.jarakPct}%` : 'null');
+    }
+    console.log('ket:', (lk.ket ?? '').slice(0, 220));
+  } else console.log('NULL');
 
   console.log('=== MOSSAD MATA OPERASIONAL ===');
   const m = await (await fetch('http://localhost:3000/api/elsa/mossad', { signal: AbortSignal.timeout(90_000) })).json();

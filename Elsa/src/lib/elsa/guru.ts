@@ -402,11 +402,21 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
   const nSdk = gabung.length;
   // MULTI-SUMBER MERGE: hasil RSS/CMS digabung (dedupe URL + judul); hasil SDK
   // tetap dipertahankan — dua jalur saling menguji, tidak saling menimpa.
+  // KEMURNIAN v3 berlaku JUGA ke sumber guru: tiap item dibasahi, koin asing
+  // tanpa sangkut-paut matikan QA, dan PASAR dibatasi 6 tajuk terbaru supaya
+  // konteks tetap fokus ELSA (hukum 15/33).
+  let nPasar = 0;
+  const PASAR_MAKS = 6;
   for (const b of sumberBerita) {
     if (!b.judul || b.judul === '—') continue;
     if (lihat.has(b.url)) continue;
+    const dibasih = berihKemurnianDeep(b as unknown as Berita) as Berita;
+    if (dibasih.kata !== 'ELSA') {
+      if (nPasar >= PASAR_MAKS) continue;
+      nPasar++;
+    }
     lihat.add(b.url);
-    gabung.push(b);
+    gabung.push(dibasih);
   }
   // ANTI-LUMPUH SATU SDK: panen SDK kosong tapi RSS hidup → berita tetap mengalir
   const catatanSumber = `${sumberGuru.teks}${Object.keys(sumberGuru.ditolak).length ? ` · ditolak jujur: ${Object.entries(sumberGuru.ditolak).map(([k, v]) => `${k} [${v}]`).join(', ')}` : ''}`;
