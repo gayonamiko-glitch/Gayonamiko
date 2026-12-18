@@ -39857,3 +39857,9 @@
 {"at":"2026-12-18T02:35:40.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T02:36:57.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T02:38:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T02:39:12.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T02:39:13.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":2076}}
+{"at":"2026-12-18T02:40:18.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-18T02:41:19.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T02:42:21.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T02:43:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
