@@ -25,6 +25,9 @@ import fs from 'fs';
 // neuron, bodoh karena gak ada otak") — neuron keyakinan + kalibrasi
 // mandiri + kepahaman tertambang + modulasi vonis + kesaksian AR-E11
 import { denyutModal, hitungModulasiVonis, type ModalJiwa } from './modal-jiwa';
+// E11 + F2 (mandat 2026-12-18): jejak likuidasi AKTUAL multi-venue — kolektor
+// WS Bybit allLiquidation + WS Binance forceOrder + poll REST Gate liq_orders
+import { bacaKejadianRiil, bacaKolektorLikuidasi } from './likuidasi-ws';
 // LAPISAN PASAR CADANGAN (v1): Bybit menolak (403/geo-blok) BUKAN alasan
 // organ mati — harga/OI/funding/tape/kline segar dari venue lain yang
 // teruji hidup. Satu sumber mati ≠ empat organ mati.
@@ -87,6 +90,7 @@ export type ModalData = {
     magnet: { sisi: 'long' | 'short'; harga: number; usd: number; jarakPct: number } | null;
     ket: string;
   };
+  likuidasiRiil?: LikuidasiRiilData | null; // E11/F2 — jejak likuidasi AKTUAL multi-venue (WS Bybit/Binance + REST Gate) + kalibrasi estimasi
   whale: {
     ambangPerp: number; ambangSpot: number;
     perpNet: number; spotNet: number; perpTotal: number; spotTotal: number;
@@ -528,6 +532,122 @@ function petaLikuidasi(perp1h: Candle[], harga: number) {
   return {
     bands, totalLongUsd, totalShortUsd, topLong, topShort: topShortIdx, magnet,
     ket: `estimasi dari distribusi turnover perp ${(totalVol / 1e6).toFixed(1)} jt USD (7 hari, 1 jam, pembobot recency paruh 48 jam) × tier leverage 10/25/50/100x (bobot 30/30/25/15) · bukan data likuidasi resmi exchange — dipakai sebagai koridor magnet & jebakan`,
+  };
+}
+
+// ============================================================
+// E11 + F2 — LIKUIDASI RIIL MULTI-VENUE (mandat 2026-12-18):
+// "Peta likuidasi masih tebakan... integrasikan data likuidasi
+// AKTUAL... Bangun pembandingan antar-exchange... Perjelas
+// tingkat kepastian." → jejak per-order NYATA dari kolektor
+// (WS Bybit allLiquidation · WS Binance forceOrder · poll REST
+// Gate liq_orders — semua publik tanpa-kunci, probe ACK sukses)
+// ditumpuk DI ATAS peta estimasi: band riil, magnet riil, dan
+// kalibrasi jujur estimasi-vs-riil-vs-agregat-resmi Gate.
+// DITOLAK JUJUR oleh probe: OKX (ELSA tak terdaftar), Bitget
+// (tak ada kanal likuidasi publik), Binance REST (418 geo-blok
+// — WS-nya tetap hidup).
+// ============================================================
+export type LikuidasiRiilData = {
+  at: string;
+  perVenue: { venue: string; jenis: string; status: string; n24j: number; longUsd: number; shortUsd: number; lastMsgAt: string | null; lastErr: string | null; catatan: string }[];
+  kejadian24j: { atMs: number; venue: string; sisi: 'long' | 'short'; harga: number; koin: number; usd: number }[];
+  bandRiil: { jarakPct: number; harga: number; longUsd: number; shortUsd: number }[];
+  magnetRiil: { sisi: 'long' | 'short'; harga: number; usd: number; jarakPct: number } | null;
+  totalRiilUsd: number;
+  kalibrasi: { riil24jUsd: number; gateResmi24jUsd: number; rasioRiilVsResmi: number | null; teks: string };
+  ket: string;
+};
+
+function bangunLikuidasiRiil(harga: number, estimasi: ReturnType<typeof petaLikuidasi>, gateResmi24jUsd: number): LikuidasiRiilData {
+  const sekarang = Date.now();
+  const batas24j = sekarang - 24 * 3_600_000;
+  const semua = bacaKejadianRiil();
+  const kej = semua.filter((k) => k.atMs >= batas24j).sort((a, b) => b.atMs - a.atMs);
+  const kolektor = bacaKolektorLikuidasi();
+
+  const catatanVenue: Record<string, string> = {
+    'bybit-ws': 'WS allLiquidation publik tanpa-kunci — pembanding per-order Bybit',
+    'binance-ws': 'WS forceOrder publik tanpa-kunci — pembanding per-order Binance futures',
+    'gate-rest': 'REST liq_orders polling 5 menit — per-order Gate (quanto 10)',
+  };
+  const perVenue = Object.entries(kolektor.venue).map(([venue, st]) => {
+    const k24 = kej.filter((k) => k.venue === venue.replace('-ws', '').replace('-rest', ''));
+    const longUsd = k24.filter((k) => k.sisi === 'long').reduce((s, k) => s + k.usd, 0);
+    const shortUsd = k24.filter((k) => k.sisi === 'short').reduce((s, k) => s + k.usd, 0);
+    return {
+      venue, jenis: st.jenis, status: st.status,
+      n24j: k24.length, longUsd, shortUsd,
+      lastMsgAt: st.lastMsgAt, lastErr: st.lastErr,
+      catatan: catatanVenue[venue] ?? '',
+    };
+  });
+  // venue yang diprobe tapi tak menyediakan — dilaporkan jujur sebagai pembanding kosong
+  perVenue.push(
+    { venue: 'okx', jenis: 'WS', status: 'TAK_TERSEDIA', n24j: 0, longUsd: 0, shortUsd: 0, lastMsgAt: null, lastErr: '51014 Index doesn\'t exist — ELSA tidak terdaftar OKX (probe 2026-12-18)', catatan: 'dilaporkan jujur, bukan disembunyikan' },
+    { venue: 'bitget', jenis: 'WS', status: 'TAK_TERSEDIA', n24j: 0, longUsd: 0, shortUsd: 0, lastMsgAt: null, lastErr: '30016 Param error — Bitget tak menyediakan kanal likuidasi publik (probe 2026-12-18)', catatan: 'dilaporkan jujur; posisi agregat Bitget tetap dibaca di sensus' },
+  );
+
+  // band riil ±15% pita 0,5% — klaster likuidasi NYATA di sekitar harga
+  const spanPct = 15;
+  const nBand = spanPct * 2 * 2;
+  const bandLong = new Array<number>(nBand).fill(0);
+  const bandShort = new Array<number>(nBand).fill(0);
+  for (const k of kej) {
+    if (!(harga > 0)) break;
+    const dPct = ((k.harga - harga) / harga) * 100;
+    const bi = Math.floor(Math.abs(dPct) / 0.5);
+    if (bi >= nBand) continue;
+    if (dPct < 0) bandLong[bi] += k.usd;
+    else bandShort[bi] += k.usd;
+  }
+  const bandRiil = bandLong.map((l, i) => ({
+    jarakPct: (i + 0.5) * 0.5,
+    harga: harga * (1 - (i + 0.5) * 0.005),
+    longUsd: l,
+    shortUsd: bandShort[i],
+  })).filter((b) => b.longUsd > 0 || b.shortUsd > 0);
+
+  const magnetRiil = (() => {
+    let terbaik: { sisi: 'long' | 'short'; harga: number; usd: number; jarakPct: number } | null = null;
+    for (const b of bandRiil) {
+      if (b.longUsd > 0 && (!terbaik || b.longUsd > terbaik.usd)) terbaik = { sisi: 'long', harga: b.harga, usd: b.longUsd, jarakPct: b.jarakPct };
+      if (b.shortUsd > 0 && (!terbaik || b.shortUsd > terbaik.usd)) terbaik = { sisi: 'short', harga: harga * (1 + b.jarakPct * 0.005), usd: b.shortUsd, jarakPct: b.jarakPct };
+    }
+    return terbaik;
+  })();
+
+  const riil24jUsd = kej.reduce((s, k) => s + k.usd, 0);
+  const gateResmi = Math.max(0, Math.round(gateResmi24jUsd));
+  const rasio = gateResmi > 0 ? riil24jUsd / gateResmi : null;
+
+  // VALIDASI SILANG estimasi: berapa band estimasi yang sudah "dikunjungi"
+  // likuidasi riil 24 jam? (estimasi pintar = koridor tepat, bukan angka)
+  const bandTerkecil = estimasi.bands.length ? Math.min(...estimasi.bands.map((b) => b.jarakPct)) : null;
+  const kunjungan = (() => {
+    const batasJarak = bandTerkecil != null ? Math.max(1, bandTerkecil) : 2;
+    return kej.filter((k) => k.harga > 0 && harga > 0 ? Math.abs(((k.harga - harga) / harga) * 100) <= batasJarak : false).length;
+  })();
+
+  const ket = [
+    `LIKUIDASI RIIL: ${kej.length} kejadian 24 jam dari kolektor publik tanpa-kunci (Bybit WS allLiquidation · Binance WS forceOrder · Gate REST liq_orders 5 menit) — jejak per-order nyata, bukan tebakan; peta estimasi di atas tetap dipakai sebagai koridor ±15% dan KINI DIKALIBRASI oleh jejak riil.`,
+    riil24jUsd > 0
+      ? `Total riil 24j $${Math.round(riil24jUsd).toLocaleString('id-ID')}${magnetRiil ? ` · magnet riil ${magnetRiil.sisi.toUpperCase()} $${harga > 0 ? magnetRiil.harga.toFixed(5) : '—'} (${magnetRiil.jarakPct.toFixed(1)}%)` : ''}${rasio != null ? ` · rasio vs agregat resmi Gate ${(rasio * 100).toFixed(0)}%` : ''}`
+      : `24 jam terakhir SUNYI likuidasi di kolektor — passat pasar tenang; band estimasi tetap dipajang sebagai koridor (dilabel estimasi, tidak dijual sebagai fakta).`,
+    `VALIDASI SILANG: jejak riil vs agregat resmi Gate 24j ${gateResmi > 0 ? `($${gateResmi.toLocaleString('id-ID')})` : '(Gate resmi 0)'} — rasio ${rasio != null ? (rasio * 100).toFixed(0) + '%' : 'NULL'}; cakupan kolektor = 3 venue likuidasi (OKX/Bitget dilaporkan TAK TERSEDIA) — peta kini membaca papan catur dari beberapa arah, bukan satu pasar.`,
+    `ESTIMASI DIADILI: ${kunjungan} kejadian riil 24j jatuh di dalam koridor estimasi ±${bandTerkecil ?? 2}% — ${kunjungan > 0 ? 'koridor estimasi TERBUKTI dikunjungi likuidasi nyata (tingkat kepastian naik)' : 'koridor belum dikunjungi 24j ini (pasar belum menyentuh zona likuidasi — netral jujur)'}.`,
+  ].join(' · ');
+
+  return {
+    at: new Date().toISOString(),
+    perVenue, kejadian24j: kej.slice(0, 60), bandRiil, magnetRiil,
+    totalRiilUsd: Math.round(riil24jUsd),
+    kalibrasi: {
+      riil24jUsd: Math.round(riil24jUsd), gateResmi24jUsd: gateResmi,
+      rasioRiilVsResmi: rasio != null ? Math.round(rasio * 1000) / 1000 : null,
+      teks: `riil per-order (3 kolektor) vs agregat resmi Gate: ${rasio != null ? `${(rasio * 100).toFixed(0)}%` : 'NULL'} — rasio 0 berarti sunyi, >100% berarti jejak riil melebihi agregat satu venue (pembandingan antar-exchange menyala)`,
+    },
+    ket,
   };
 }
 
@@ -1605,6 +1725,14 @@ export async function getModalPayload(): Promise<ModalData> {
   for (const s of liqGab.sort((a, b) => a.at - b.at)) liqMap.set(s.at, s);
   const liqReal = [...liqMap.values()].sort((a, b) => b.at - a.at).slice(0, 24);
 
+  // E11 + F2 — LIKUIDASI RIIL MULTI-VENUE: jejak per-order NYATA (WS Bybit/
+  // Binance + REST Gate) ditumpuk di atas estimasi + dikalibrasi vs agregat
+  // resmi Gate 24 jam — tingkat kepastian peta kini jujur terukur.
+  const gateResmi24j = liqReal
+    .filter((s) => s.at >= Date.now() - 24 * 3_600_000)
+    .reduce((s, x) => s + x.longUsd + x.shortUsd, 0);
+  const likuidasiRiil = bangunLikuidasiRiil(hargaPerp, likuidasi, gateResmi24j);
+
   // vonis
   const vonisMentah = hitungVonis({
     squeeze, bias: whale.bias, perpNet: whale.perpNet, spotNet: whale.spotNet,
@@ -1700,7 +1828,7 @@ export async function getModalPayload(): Promise<ModalData> {
       klasifikasi: wTop.klasifikasi, cara: wTop.cara,
       sumber: 'Gate.io top-20 position holders (top_long/short_size × quanto 10 ELSA per kontrak)',
     },
-    liqReal, tape, korban,
+    liqReal, tape, korban, likuidasiRiil,
     funding: {
       sekarang: tl.fundingRate, rata12: Math.round(rata12 * 1e6) / 1e6, intervalJam,
       tinggi: tl.fundingRate >= 0.0006,

@@ -44,6 +44,9 @@
 import fs from 'fs';
 import { denyutPaus, type PausJiwa } from './paus-jiwa';
 import { denyutPredator, type PredatorData } from './paus-predator';
+// E10 (mandat 2026-12-18): identitas on-chain Blockscout tanpa-kunci — label
+// dompet (TERVERIFIKASI/KOMUNITAS/POLA), transfer besar, jejak antar-denyut
+import { pausOnchain, type PausOnchain } from './paus-onchain';
 // LAPISAN PASAR CADANGAN (v1): Bybit menolak (403) ≠ radar buta — tape segar
 // dari BingX/MEXC, orderbook Gate, ticker Bitget/BingX. Jejak paus terus dibaca.
 import { perpTradesCadangan, spotTradesCadangan, spotOrderbookCadangan, perpOrderbookCadangan } from './pasar-cadangan';
@@ -155,6 +158,7 @@ export type PausData = {
   jejak: { cetakanPausJumlah: number; cetakanPausUsd: number; netSpotUsd: number; takerFutures24jUsd: number; liq24j: { longUsd: number; shortUsd: number } };
   senyap: SenyapData; // V4 — lapisan deteksi paus masuk tanpa diketahui
   predator?: PredatorData | null; // V5 — NALURI PREDATOR: pergerakan besar sedang DIBENTUK (bau/fase/sergap)
+  onchain?: PausOnchain | null; // E10 — identitas on-chain tanpa-kunci (Blockscout): label, aliran besar, jejak antar-denyut
   vonis: string[];
   jujur: string[];
 };
@@ -715,6 +719,16 @@ export async function getPausData(): Promise<PausData> {
   const futC = buatCetakan(futGab, 'FUTURES');
   const cetakan = [...spotC.cetakan, ...futC.cetakan].sort((a, b) => b.usd - a.usd).slice(0, 28);
 
+  // ---- E10 RADAR PAUS ON-CHAIN (Blockscout tanpa-kunci, jalan PARALEL dengan lapisan senyap) ----
+  // tape besar (≥ $25rb) dikirim untuk validasi silang transfer on-chain ↔ cetakan venue
+  const tapeBesarSilang = [...spot, ...futGab]
+    .map((t) => ({ at: t.time, usd: Math.round(t.price * t.size) }))
+    .filter((x) => x.usd >= 25_000);
+  const onchainProm = pausOnchain(harga, tapeBesarSilang).catch((e) => {
+    console.error('[RADAR-PAUS] onchain gagal:', e instanceof Error ? e.message : e);
+    return null as PausOnchain | null;
+  });
+
   // V3 — AMBANG KELAS PAUS: neuron jiwa hanya lahir dari cetakan sebesar ini.
   // $500-an kerumunan tidak lagi menyamar jadi paus (keluhan kualitas pemilik).
   const medianSemua = (() => {
@@ -884,7 +898,7 @@ export async function getPausData(): Promise<PausData> {
     'V2 KUALITAS: neuron jiwa hanya lahir dari cetakan KELAS PAUS (≥ 15× median, clamp $2000–8000) dan dicocokkan antar denyut lewat SIDIK UKURAN — kerumunan $500-an tidak lagi menyamar jadi paus (keluhan "kualitas rendah" dijawab di akarnya).',
     'DINDING PAUS: orderbook 3 venue dibaca LEVEL-LEVEL; dinding besar dilacak lintas denyut (lahir → digigit → PATAH DIMAKAN / MUNDUR = terduga bait) — bukti medan "siapa makan siapa", bukan sekadar jumlah ±2%.',
     'KERUMUNAN ≠ PAUS: rasio long/short akun Bybit = crowd kecil — dipakai sebagai peta bahan bakar likuidasi; untuk ELSA sering kosong — kalau kosong, radar bilang kosong.',
-    'Sisi taker (beli/jual) = FAKTA dari tape bursa — bukan ramalan. Identitas dompetnya TIDAK terbaca dari sini: butuh kunci on-chain (Etherscan/Arkham/Nansen) untuk nama & wallet; diakui buta di lapisan itu.',
+    'Sisi taker (beli/jual) = FAKTA dari tape bursa — bukan ramalan. E10: identitas dompet kini DICARI dari rantai Base (Blockscout tanpa-kunci) — label TERVERIFIKASI/KOMUNITAS/POLA dipisah jujur; sisa buta: profil penuh Arkham/Nansen (butuh akun), pasar OTC, dan dompet di rantai lain.',
     'Klasifikasi LONG BARU vs TUTUP SHORT memakai ΔOI per jam Gate (Bybit OI-history untuk ELSA kosong — diakui). Kalau OI datar, dipilah sebagai AGRESIF tanpa klaim buka/tutup.',
     'Gate: 1 kontrak = 10 ELSA (quanto_multiplier resmi) — semua angka USD sudah dikalikan 10. Angka USD per jam memakai harga tutup jam itu.',
     'recent-trade hanya menampung jendela terakhir (dilaporkan menitnya); forensik 24 jam penuh memakai agregat per jam Gate — resolusi jam, bukan per-print.',
@@ -893,6 +907,7 @@ export async function getPausData(): Promise<PausData> {
     ...senyap.jujur,
   ];
 
+  const onchain = await onchainProm; // denyut on-chain selesai paralel dengan senyap — diambil di sini
   const data: PausData = {
     at: new Date().toISOString(), harga,
     jendela: { spotMenit: spotC.menit, futuresMenit: futC.menit, spotTrades: spot.length, futuresTrades: fut.length },
@@ -909,8 +924,18 @@ export async function getPausData(): Promise<PausData> {
     auditDana,
     jejak: { cetakanPausJumlah: cetakan.length, cetakanPausUsd: Math.round(cetakanPausUsd), netSpotUsd: Math.round(netSpotUsd), takerFutures24jUsd: Math.round(takerFut24), liq24j },
     senyap, // V4 — lapisan deteksi paus masuk tanpa diketahui (kecolongan ditutup)
+    onchain, // E10 — identitas on-chain tanpa-kunci (null jujur bila Blockscout menolak)
     vonis, jujur,
   };
+  // E10 — temuan on-chain masuk vonis utama: paus rantai Base ikut bicara di kesimpulan
+  if (onchain) {
+    if (onchain.aliran.length) {
+      const keEx = onchain.aliran.filter((a) => a.jenis === 'KE_EXCHANGE').reduce((s, a) => s + a.usd, 0);
+      const dariEx = onchain.aliran.filter((a) => a.jenis === 'DARI_EXCHANGE').reduce((s, a) => s + a.usd, 0);
+      vonis.push(`PAUS ON-CHAIN (Base): ${onchain.aliran.length} transfer besar ≥ $${(onchain.ambangUsd / 1000).toFixed(0)}rb — masuk exchange $${Math.round(keEx).toLocaleString('id-ID')} vs keluar exchange $${Math.round(dariEx).toLocaleString('id-ID')} → ${keEx > dariEx * 1.3 ? 'TEKANAN JUAL POTENSIAL (bahan mengalir ke venue)' : dariEx > keEx * 1.3 ? 'PENARIKAN/AKUMULASI (bahan keluar venue)' : 'arus rantai seimbang'} · ${onchain.validasiSilang.teks}`);
+    }
+    if (onchain.top10Pct > 0) vonis.push(`KONSENTRASI RANTAI: top-10 dompet = ${onchain.top10Pct.toFixed(1)}% supply (whale non-kontrak ${onchain.whaleNonKontrakPct.toFixed(1)}%)${onchain.vestingSisa ? ` · vesting terukur langsung ${Math.round(onchain.vestingSisa / 1e6).toLocaleString('id-ID')}jt ELSA (${((onchain.vestingSisa / Math.max(1, onchain.supply ?? 1)) * 100).toFixed(1)}%)` : ''}`);
+  }
   // JIWA — satu denyut penuh per ronde data segar: neuron dikenali,
   // keyakinan dihitung, duel dijawab & dibentuk, kalibrasi diperbarui,
   // kesaksian disiapkan untuk dewan AR-E10. Gagal jiwa ≠ gagal radar.

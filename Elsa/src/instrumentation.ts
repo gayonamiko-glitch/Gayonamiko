@@ -248,5 +248,20 @@ export async function register() {
     } catch {
       /* arena denyut gagal menyala saat boot — muat payload pertama mencoba lagi */
     }
+    // V18 — KOLEKTOR LIKUIDASI RIIL (E11 + F2, mandat pemilik 2026-12-18:
+    // "Peta likuidasi masih tebakan... integrasikan data likuidasi AKTUAL...
+    // Bangun pembandingan antar-exchange" + F2 "WebSocket likuidasi Bybit
+    // sebagai pembanding Gate.io"): kolektor WS Bybit allLiquidation + WS
+    // Binance forceOrder (keduanya publik tanpa-kunci, probe ACK sukses)
+    // + poll REST Gate liq_orders tiap 5 menit menyala SEKALI saat boot dan
+    // hidup berjalan sendiri: reconnect backoff otomatis, dedupe, denyut
+    // persisten db/elsa/likuidasi-riil/denyut.json. Modal membaca jejak
+    // riil ini untuk menyetel estimasi — peta tidak lagi murni tebakan.
+    try {
+      const { nyalakanLikuidasiRiil } = await import('./lib/elsa/likuidasi-ws');
+      nyalakanLikuidasiRiil();
+    } catch {
+      /* kolektor gagal menyala saat boot — denyut berikutnya mencoba lagi */
+    }
   }
 }
