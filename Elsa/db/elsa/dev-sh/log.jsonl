@@ -82302,3 +82302,18 @@
 {"at":"2026-12-18T09:37:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":3081,"mode":"dev.sh"}}
 {"at":"2026-12-18T09:38:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":3112,"mode":"dev.sh"}}
 {"at":"2026-12-18T09:38:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":3142,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:39:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":3172,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:39:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":3203,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:40:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":3233,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:40:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":3261,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-18T09:40:53.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-18T09:40:53.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 135ms (compile: 1457µs, render: 133ms)  GET /api/elsa/bissbol 200 in 27ms (compile: 13ms, render: 15ms)  GET /api/elsa/bissbol 200 in 21ms (compile: 6ms, render: 15ms)  GET /api/elsa/radar-roso 200 in 8ms (compile: 4ms, render: 4ms)  GET","restart_ke":1}}
+{"at":"2026-12-18T09:40:54.000Z","peristiwa":"MULAI","detail":{"pid":14702,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-18T09:41:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-18T09:41:27.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 1445ms (compile: 16ms, render: 1429ms)  GET /api/elsa/wallstreet 200 in 1848ms (compile: 47ms, render: 1801ms)  GET /api/elsa/wallstreet 200 in 1088ms (compile: 3ms, render: 1086ms)  GET /api/elsa/lmcf 200 in 1997ms (compile: 3","restart_ke":2}}
+{"at":"2026-12-18T09:41:27.000Z","peristiwa":"MULAI","detail":{"pid":15315,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-18T09:41:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:42:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:42:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:43:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":111,"mode":"dev.sh"}}
+{"at":"2026-12-18T09:43:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":141,"mode":"dev.sh"}}
