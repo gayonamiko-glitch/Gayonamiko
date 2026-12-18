@@ -1,14 +1,14 @@
 {
- "at": "2026-12-18T03:25:12Z",
+ "at": "2026-12-18T03:30:38Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 37.1,
+ "masihNaikSkor": 39.8,
  "jawabanKode": "LEMAH",
- "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah",
- "harga": 0.10411,
+ "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam",
+ "harga": 0.1042,
  "puncak24j": 0.11611,
- "umurPuncakMenit": 489.1,
- "drawdownPct": 10.34,
+ "umurPuncakMenit": 494.3,
+ "drawdownPct": 10.26,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.14%, 8/15 menit positif",
-  "puncak 24j 489 mnt lalu, harga 10.3% di bawahnya",
+  "momen5m -0.02%, 5/15 menit positif",
+  "puncak 24j 494 mnt lalu, harga 10.3% di bawahnya",
   "tarik-balik 10.3% dari puncak",
-  "imbang beli -43%",
-  "perubahan 24j +1.97%",
+  "imbang beli +1%",
+  "perubahan 24j +2.12%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
+  "ritme menit naik 5/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-18T03:25:12Z",
+  "at": "2026-12-18T03:30:38Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-18T02:24:14Z",
+  "prediksiAt": "2026-12-18T02:30:26Z",
   "prediksi": "NAIK",
-  "harga0": 0.10456,
-  "harga60m": 0.10411,
-  "chgPct": -0.43,
+  "harga0": 0.10455,
+  "harga60m": 0.1042,
+  "chgPct": -0.33,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-18T03:25:12Z",
+  "at": "2026-12-18T03:30:38Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.36M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.85% / Dropstab +22.18%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312358342,
+  "modelBeredar": 312360600,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.85,
    "vsDropstabPct": 22.18,
