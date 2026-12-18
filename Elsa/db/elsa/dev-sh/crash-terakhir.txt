@@ -7,25 +7,4 @@
 - Environments: .env
 
 ✓ Starting...
-✓ Ready in 7.3s
- GET /api/elsa 200 in 4.4s (compile: 3.5s, render: 934ms)
- GET /api/elsa 200 in 4.5s (compile: 3.4s, render: 1048ms)
- GET /api/elsa 200 in 4.6s (compile: 3.5s, render: 1080ms)
- GET /api/elsa/radar-roso 200 in 1526ms (compile: 615ms, render: 911ms)
- GET /api/elsa 200 in 1975ms (compile: 12ms, render: 1964ms)
- GET /api/elsa 200 in 3.4s (compile: 5ms, render: 3.4s)
- GET /api/elsa/wallstreet 200 in 1968ms (compile: 561ms, render: 1407ms)
- GET /api/elsa 200 in 6.9s (compile: 3.5s, render: 3.4s)
- GET /api/elsa/bissbol 200 in 2.4s (compile: 309ms, render: 2.1s)
- GET /api/elsa/bissbol 200 in 2.3s (compile: 213ms, render: 2.1s)
- GET /api/elsa 200 in 6.9s (compile: 3.4s, render: 3.5s)
- GET /api/elsa 200 in 5.0s (compile: 1486ms, render: 3.5s)
- GET /api/elsa 200 in 6.9s (compile: 3.4s, render: 3.5s)
- GET /api/elsa 200 in 6.9s (compile: 3.4s, render: 3.5s)
- GET /api/elsa 200 in 2.1s (compile: 46ms, render: 2.0s)
- GET /api/elsa 200 in 3.4s (compile: 4ms, render: 3.4s)
- GET /api/elsa/wallstreet 200 in 2.0s (compile: 734ms, render: 1296ms)
- GET /api/elsa/radar-roso 200 in 1926ms (compile: 427ms, render: 1499ms)
- GET /api/elsa 200 in 4.6s (compile: 993ms, render: 3.6s)
- GET /api/elsa 200 in 1034ms (compile: 101ms, render: 932ms)
 [?25h

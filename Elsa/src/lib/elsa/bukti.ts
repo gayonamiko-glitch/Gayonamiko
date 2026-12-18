@@ -111,7 +111,9 @@ export async function catatPraduga(d: { at: string; hargaKini: number; vonis: { 
     }
   }
   const bukaAda = new Set(muatLedger().filter((x) => x.kind === 'PREDIKSI' && x.status === 'TERBUKA').map((x) => `${x.jenis}|${x.arah}|${x.target?.toFixed(5) ?? '-'}`));
+  const hashPernahP = new Set(muatLedger().map((x) => x.hash));
   for (const e of entri) {
+    if (hashPernahP.has(e.hash)) continue;
     const kunci = `${e.jenis}|${e.arah}|${e.target?.toFixed(5) ?? '-'}`;
     if (bukaAda.has(kunci)) continue; // prediksi serupa masih terbuka — jangan duplikat
     tulisEntri(e);
@@ -123,6 +125,7 @@ export async function catatLintasan(j: { at: string; harga: number; pola: { pola
   const jamKunci = new Date().toISOString().slice(0, 13);
   const entri: EntriBukti[] = [];
   const sudahPernah = new Set(muatLedger().map((x) => x.id));
+  const hashPernah = new Set(muatLedger().map((x) => x.hash));
   // 0) salinan BUKTI prediksi pola lintasan yang TERBUKA — audit empiris
   //    independen (bukti menilai dari harga aktual, bukan kalibrasi internal)
   for (const t of j.terbuka ?? []) {
@@ -159,6 +162,7 @@ export async function catatLintasan(j: { at: string; harga: number; pola: { pola
   }
   const bukaAda = new Set(muatLedger().filter((x) => x.kind === 'PREDIKSI' && x.status === 'TERBUKA').map((x) => `${x.jenis}|${x.arah}|${x.target?.toFixed(5) ?? '-'}`));
   for (const e of entri) {
+    if (hashPernah.has(e.hash)) continue; // kunci kuat — hash konten, bukan hanya id
     if (sudahPernah.has(e.id)) continue; // salinan pol- sudah pernah dicatat
     if (e.jenis === 'LINTASAN-POLA' && e.id.startsWith('pol-')) { tulisEntri(e); continue; }
     if (bukaAda.has(`${e.jenis}|${e.arah}|${e.target?.toFixed(5) ?? '-'}`)) continue;
