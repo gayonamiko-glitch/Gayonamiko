@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T06:16:29.942Z",
+ "at": "2026-12-18T06:21:30.633Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -48,23 +48,22 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.10500 (+1.15%)",
-    "status": "SENJATA",
+    "nilaiKini": "0.11000 (+5.65%)",
+    "status": "DINGIN",
     "arah": "ATAS"
    },
    {
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.092",
+    "nilaiKini": "0.006",
     "status": "DINGIN",
     "arah": "NULL"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
-   "LSR-PANCING",
-   "SEROK-MAGNET"
+   "LSR-PANCING"
   ],
   "koinsidenTangga": 1,
   "arahKoinsiden": "NAIK"
@@ -82,18 +81,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -107,18 +106,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -132,18 +131,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -157,18 +156,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -182,18 +181,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -207,36 +206,36 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.105
-     },
-     {
-      "k": null,
       "harga": 0.11
      },
      {
       "k": null,
       "harga": 0.115
+     },
+     {
+      "k": null,
+      "harga": 0.12
      }
     ],
-    "targetSerok": 0.105,
+    "targetSerok": 0.098914,
     "statusPerilaku": "KOKOH"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
   "jangkar": [
-   0.105,
    0.11,
    0.115,
    0.12,
    0.125,
-   0.13,
    0.135,
-   0.2
+   0.14,
+   0.2,
+   0.21
   ],
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 569,
+   "ms": 461,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -269,22 +268,22 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-18T06:16:29.962Z"
+   "at": "2026-12-18T06:21:30.634Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-BAWAH skor -1.8 (BBM 19, kepercayaan 55%) — funding +0.005% vs rata +0.005%, delta OI 12j +1.5%, LSR akun 0.61, imbalance 0.09; target serok 0.10500 (+1.15%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-BAWAH skor -2.7 (BBM 19, kepercayaan 57%) — funding +0.005% vs rata +0.005%, delta OI 12j +1.5%, LSR akun 0.61, imbalance 0.01; target serok 0.11000 (+5.65%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.105,
+   "harga": 0.11,
    "fuel": 0,
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 1.15
+   "jarakPct": 5.65
   },
   "kejujuran": [
    "F1 dasar sumber: 6/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -330,7 +329,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.10044 — 0.10355 (FAKTA harga kini 0.10355) | target serok 0.10500 = +1.15% dari harga; fuel $0 | invalidasi di 0.09763 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 19/100 · kepercayaan 55% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 1 (koinsiden 1) | split 2 masuk @ zona 0.10093 — 0.10405 (FAKTA harga kini 0.10405) | target serok 0.11000 = +5.65% dari harga; fuel $0 | invalidasi di 0.09792 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 19/100 · kepercayaan 57% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=4 · deltaOI=2 · lsr=2 · takerSkew=1 · likuidasiRiil=0 · serokOnchain=9 · momentum=3 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)",
