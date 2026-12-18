@@ -151,6 +151,16 @@ export const angka = (x, d = 4) => (x == null || !Number.isFinite(x) ? 'NULL' : 
 export const pctStr = (x, d = 2) => (x == null || !Number.isFinite(x) ? 'NULL' : `${x >= 0 ? '+' : ''}${x.toFixed(d)}%`);
 
 // jangkar psikologis: level bulat di bawah/atas harga (grid %)
+// MEDIAN MULTI-VENUE (perintah pemilik 2026-12-18: "Radar Roso tidak boleh
+// lagi dihitung dari sumber yang terbatas — semakin banyak venue yang masuk
+// perhitungan, semakin kecil ruang blind spot dan manipulasi lokal"):
+// nilai term = median sampel lintas venue — satu venue disekat/429/giring
+// tidak lagi bisa memutar radar; median tahan manipulasi lokal.
+export function median(xs) {
+  const a = (xs ?? []).filter((x) => Number.isFinite(Number(x))).map(Number).sort((x, y) => x - y);
+  if (!a.length) return null;
+  return a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2;
+}
 export function jangkarPsikologis(harga) {
   if (!harga || !Number.isFinite(harga) || harga <= 0) return [];
   const kandidat = [];
@@ -174,64 +184,130 @@ export function jangkarPsikologis(harga) {
 export function hitungF1({ strip, bobot }) {
   const w = bobot ?? seedKonfig().bobotF1;
   const terms = [];
-  const t = (kunci, nama, term, dasar, rumus) => {
+  const t = (kunci, nama, term, dasar, rumus, nVenue = 0) => {
     const nilai = term == null || !Number.isFinite(term) ? 0 : clamp(term, -1, 1);
-    terms.push({ kunci, nama, term: nilai, w: w[kunci] ?? 0, dasar, rumus });
+    terms.push({ kunci, nama, term: nilai, w: w[kunci] ?? 0, dasar, rumus, nVenue });
   };
+  // daftar sampel lintas venue: [{venue, v}] — v pasti angka; cetak ke rumus
+  const cetakSampel = (arr) => (arr ?? []).filter((s) => s && Number.isFinite(Number(s.v))).map((s) => `${s.venue} ${Number(s.v).toFixed(3)}`).join(' · ');
+  const jumSampel = (arr) => (arr ?? []).filter((s) => s && Number.isFinite(Number(s.v))).length;
 
   // t1 funding: funding di bawah rata-rata = short menumpuk = bensin NAIK
-  const dFunding = strip.fundingKini != null && strip.fundingMean != null ? strip.fundingKini - strip.fundingMean : null;
-  t('funding', 'Katup funding (funding vs rata 100 titik)',
+  // v5 MULTI-VENUE: deviasi funding (kini − rata riwayat) dihitung PER VENUE
+  // (Gate 100 titik · Bybit 100 titik · Bitget · BingX) → median
+  let dFunding = null, nFunding = 0, rumusFunding = 'NULL';
+  if (Array.isArray(strip.fundingSampel) && strip.fundingSampel.length) {
+    const smp = strip.fundingSampel.filter((s) => Number.isFinite(Number(s.v)));
+    dFunding = median(smp.map((s) => s.v));
+    nFunding = smp.length;
+    rumusFunding = `median deviasi ${nFunding} venue (${cetakSampel(smp)}) = ${dFunding != null ? dFunding.toExponential(2) : 'NULL'}`;
+  } else if (strip.fundingKini != null && strip.fundingMean != null) {
+    dFunding = strip.fundingKini - strip.fundingMean;
+    nFunding = 1;
+    rumusFunding = `deviasi Gate tunggal = ${dFunding.toExponential(2)}`;
+  }
+  t('funding', 'Katup funding (funding vs rata, median venue)',
     dFunding != null ? -dFunding / 0.0003 : null,
     dFunding != null ? 'BUKTI' : 'ASUMSI',
-    `term = -(fundingKini - fundingMean)/0.0003 = ${dFunding != null ? (-dFunding / 0.0003).toFixed(3) : 'NULL'}`);
+    `term = -median(fundingKini-fundingMean)/0.0003 = ${dFunding != null ? (-dFunding / 0.0003).toFixed(3) : 'NULL'} (${rumusFunding})`,
+    nFunding);
 
-  // t2 delta OI 12 jam × arah kerumunan (dari funding)
+  // t2 delta OI 12 jam × arah kerumunan (dari funding median)
+  // v5: delta OI per venue (Gate contract_stats 1h × Bybit open-interest history)
+  let dOI = null, nOI = 0;
+  if (Array.isArray(strip.deltaOISampel) && strip.deltaOISampel.length) {
+    const smp = strip.deltaOISampel.filter((s) => Number.isFinite(Number(s.v)));
+    dOI = median(smp.map((s) => s.v));
+    nOI = smp.length;
+  } else if (strip.deltaOI12j != null) {
+    dOI = strip.deltaOI12j; nOI = 1;
+  }
   const dirKerumunan = dFunding != null ? (dFunding < 0 ? 1 : dFunding > 0 ? -1 : 0) : null;
-  t('deltaOI', 'OI berat 12 jam × arah kerumunan',
-    strip.deltaOI12j != null && dirKerumunan != null ? (strip.deltaOI12j / 12) * dirKerumunan : null,
-    strip.deltaOI12j != null ? 'BUKTI' : 'ASUMSI',
-    `term = deltaOI12j/12 × dirKerumunan(${dirKerumunan ?? 'NULL'}) = ${strip.deltaOI12j != null ? ((strip.deltaOI12j / 12) * (dirKerumunan ?? 0)).toFixed(3) : 'NULL'}`);
+  t('deltaOI', 'OI berat 12 jam × arah kerumunan (median venue)',
+    dOI != null && dirKerumunan != null ? (dOI / 12) * dirKerumunan : null,
+    dOI != null ? 'BUKTI' : 'ASUMSI',
+    `term = median(deltaOI12j)/12 × dirKerumunan(${dirKerumunan ?? 'NULL'}) = ${dOI != null ? ((dOI / 12) * (dirKerumunan ?? 0)).toFixed(3) : 'NULL'} (${nOI} venue)`,
+    nOI);
 
   // t3 LSR akun: ritel long ramai (>1) = bensin TURUN
-  t('lsr', 'LSR akun (kerumunan ritel)',
-    strip.lsrAkun != null ? -(strip.lsrAkun - 1) / 0.6 : null,
-    strip.lsrAkun != null ? 'BUKTI' : 'ASUMSI',
-    `term = -(lsrAkun-1)/0.6 = ${strip.lsrAkun != null ? (-(strip.lsrAkun - 1) / 0.6).toFixed(3) : 'NULL'}`);
-
-  // t4 taker skew 1 jam: taker membeli agresif = kerumunan long = TURUN
-  let termSkew = null, dasarSkew = 'ASUMSI', rumusSkew = 'NULL';
-  if (strip.takerSkew1j != null) {
-    let skew; // Gate kirim persentase (>3) atau rasio (<=3) — pembedaan satuan dilabel
-    if (strip.takerSkew1j > 3) { skew = strip.takerSkew1j / 100; dasarSkew = 'CAMPURAN'; rumusSkew = `skew=lsr_taker%/100=${skew.toFixed(3)} (satuan % ditebak — PERKIRAAN)`; }
-    else { skew = strip.takerSkew1j / (1 + strip.takerSkew1j); dasarSkew = 'CAMPURAN'; rumusSkew = `skew=lsr_taker/(1+lsr_taker)=${skew.toFixed(3)} (satuan rasio — PERKIRAAN)`; }
-    termSkew = -(skew - 0.5) / 0.35;
+  // v5: sampel rasio resmi (Bybit account-ratio satuan resmi + Gate lsr_account) → median
+  let lsrMed = null, nLsr = 0;
+  if (Array.isArray(strip.lsrSampel) && strip.lsrSampel.length) {
+    const smp = strip.lsrSampel.filter((s) => Number.isFinite(Number(s.v)));
+    lsrMed = median(smp.map((s) => s.v));
+    nLsr = smp.length;
+  } else if (strip.lsrAkun != null) {
+    lsrMed = strip.lsrAkun; nLsr = 1;
   }
-  t('takerSkew', 'Taker skew 1 jam', termSkew, dasarSkew, rumusSkew);
+  t('lsr', 'LSR akun (kerumunan ritel, median venue)',
+    lsrMed != null ? -(lsrMed - 1) / 0.6 : null,
+    lsrMed != null ? 'BUKTI' : 'ASUMSI',
+    `term = -(median(LSR)-1)/0.6 = ${lsrMed != null ? (-(lsrMed - 1) / 0.6).toFixed(3) : 'NULL'} (${nLsr} venue)`,
+    nLsr);
+
+  // t4 taker skew: taker membeli agresif = kerumunan long = TURUN
+  // v5: satuan resmi dari jejak trade (Bybit recent-trade / Bitget fills —
+  // sisi taker sungguhan, rasio beli 0..1) — bukan lagi lsr_taker Gate yang
+  // satuannya ditebak. Gate tetap masuk sebagai sampel CAMPURAN punggungan.
+  const sahSkew = (Array.isArray(strip.takerSampel) ? strip.takerSampel : []).filter((s) => Number.isFinite(Number(s.v)) && s.sah);
+  const tebakSkew = (Array.isArray(strip.takerSampel) ? strip.takerSampel : []).filter((s) => Number.isFinite(Number(s.v)) && !s.sah);
+  let termSkew = null, dasarSkew = 'ASUMSI', rumusSkew = 'NULL', nSkew = 0;
+  if (sahSkew.length) {
+    const skew = median(sahSkew.map((s) => s.v));
+    termSkew = -(skew - 0.5) / 0.35;
+    dasarSkew = 'BUKTI'; nSkew = sahSkew.length;
+    rumusSkew = `median rasio taker-beli (satuan resmi) ${sahSkew.length} venue (${cetakSampel(sahSkew)}) = ${skew.toFixed(3)}`;
+  } else if (tebakSkew.length) {
+    const skew = median(tebakSkew.map((s) => s.v));
+    termSkew = -(skew - 0.5) / 0.35;
+    dasarSkew = 'CAMPURAN'; nSkew = tebakSkew.length;
+    rumusSkew = `median rasio taker (satuan ditebak) ${tebakSkew.length} venue (${cetakSampel(tebakSkew)}) = ${skew.toFixed(3)}`;
+  }
+  t('takerSkew', 'Taker skew (jejak trade lintas venue)', termSkew, dasarSkew, rumusSkew, nSkew);
 
   // t5 likuidasi riil 24j: short dibantai lebih banyak = NAIK sudah terbukti
-  const totLiq = (strip.liqLong24jUsd ?? 0) + (strip.liqShort24jUsd ?? 0);
-  t('likuidasiRiil', 'Likuidasi riil 24 jam (balikan)',
-    totLiq > 0 ? ((strip.liqShort24jUsd - strip.liqLong24jUsd) / totLiq) : null,
-    totLiq > 0 ? 'BUKTI' : 'ASUMSI',
-    `term = (liqShort-liqLong)/total = ${totLiq > 0 ? (((strip.liqShort24jUsd - strip.liqLong24jUsd) / totLiq)).toFixed(3) : 'NULL'}`);
+  // v5: sampel per sumber (Gate stats 1h + klaster WS nadi organ 2) → median
+  let termLiq = null, nLiq = 0, rumusLiq = 'NULL';
+  const smpLiq = (Array.isArray(strip.likuidasiSampel) ? strip.likuidasiSampel : []).filter((s) => Number.isFinite(Number(s.v)));
+  if (smpLiq.length) {
+    termLiq = median(smpLiq.map((s) => s.v));
+    nLiq = smpLiq.length;
+    rumusLiq = `median (short-long)/total ${nLiq} sumber (${cetakSampel(smpLiq)}) = ${termLiq.toFixed(3)}`;
+  } else {
+    const totLiq = (strip.liqLong24jUsd ?? 0) + (strip.liqShort24jUsd ?? 0);
+    if (totLiq > 0) { termLiq = (strip.liqShort24jUsd - strip.liqLong24jUsd) / totLiq; nLiq = 1; rumusLiq = `Gate tunggal (short-long)/total = ${termLiq.toFixed(3)}`; }
+  }
+  t('likuidasiRiil', 'Likuidasi riil 24 jam (balikan, median sumber)', termLiq, nLiq > 0 ? 'BUKTI' : 'ASUMSI', `term = ${rumusLiq}`, nLiq);
 
   // t6 serok/onchain: dinding bid spot + premium futures ditekan = akumulasi
-  let termSerok = null, dasarSerok = 'ASUMSI', rumusSerok = 'NULL';
-  if (strip.bidImbalance != null) {
-    const premium = strip.premiumFuturesPct ?? 0;
-    termSerok = 0.6 * clamp(strip.bidImbalance / 0.3, -1, 1) + 0.4 * clamp(-premium / 0.3, -1, 1);
-    dasarSerok = strip.premiumFuturesPct != null ? 'BUKTI' : 'CAMPURAN';
-    rumusSerok = `term = 0.6×imb/0.3(${strip.bidImbalance.toFixed(3)}) + 0.4×(-premium/0.3)(${premium.toFixed(3)}%)`;
+  // v5: imb median lintas venue (Gate/Bybit/Bitget order book) + premium
+  // median lintas venue (BingX/MEXC/Bybit mark vs median spot)
+  const imbMed = jumSampel(strip.imbSampel) > 0 ? median(strip.imbSampel.map((s) => s.v)) : strip.bidImbalance;
+  const premMed = jumSampel(strip.premiumSampel) > 0 ? median(strip.premiumSampel.map((s) => s.v)) : strip.premiumFuturesPct;
+  let termSerok = null, dasarSerok = 'ASUMSI', rumusSerok = 'NULL', nSerok = 0;
+  if (imbMed != null) {
+    const premium = premMed ?? 0;
+    termSerok = 0.6 * clamp(imbMed / 0.3, -1, 1) + 0.4 * clamp(-premium / 0.3, -1, 1);
+    dasarSerok = premMed != null ? 'BUKTI' : 'CAMPURAN';
+    nSerok = jumSampel(strip.imbSampel) + jumSampel(strip.premiumSampel);
+    rumusSerok = `term = 0.6×median-imb(${jumSampel(strip.imbSampel)} venue: ${imbMed.toFixed(3)}) + 0.4×(-median-premium/${jumSampel(strip.premiumSampel)} venue: ${premium.toFixed(3)}%)`;
   }
-  t('serokOnchain', 'Serok/onchain (dinding bid + premium)', termSerok, dasarSerok, rumusSerok);
+  t('serokOnchain', 'Serok/onchain (dinding bid + premium, median venue)', termSerok, dasarSerok, rumusSerok, nSerok);
 
   // t7 momentum 24 jam (kelanjutan, bobot kecil)
-  t('momentum', 'Momentum 24 jam',
-    strip.chg24j != null ? strip.chg24j / 8 : null,
-    strip.chg24j != null ? 'BUKTI' : 'ASUMSI',
-    `term = chg24j/8 = ${strip.chg24j != null ? (strip.chg24j / 8).toFixed(3) : 'NULL'}`);
-
+  // v5: chg24j median lintas venue (Gate/Bybit/Bitget/BingX)
+  let mom = null, nMom = 0;
+  if (jumSampel(strip.momentumSampel) > 0) {
+    mom = median(strip.momentumSampel.map((s) => s.v));
+    nMom = jumSampel(strip.momentumSampel);
+  } else if (strip.chg24j != null) {
+    mom = strip.chg24j; nMom = 1;
+  }
+  t('momentum', 'Momentum 24 jam (median venue)',
+    mom != null ? mom / 8 : null,
+    mom != null ? 'BUKTI' : 'ASUMSI',
+    `term = median(chg24j)/8 = ${mom != null ? (mom / 8).toFixed(3) : 'NULL'} (${nMom} venue: ${jumSampel(strip.momentumSampel) > 0 ? cetakSampel(strip.momentumSampel) : 'fallback Gate'})`,
+    nMom);
   const skor = terms.reduce((s, x) => s + x.w * x.term, 0) * 100;
   const bbm = terms.reduce((s, x) => s + x.w * Math.abs(x.term), 0) * 100;
   const wPenuh = terms.reduce((s, x) => s + x.w, 0) || 1;

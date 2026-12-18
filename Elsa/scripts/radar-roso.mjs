@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   bacaKonfig, tulisAtom, tanamTemplate, dirKoin, tidur, rpcList,
-  ambilJson, ukur, hitungF1, pocDariCandle, angka, pctStr, fmtUsd, clamp,
+  ambilJson, ukur, hitungF1, pocDariCandle, angka, pctStr, fmtUsd, clamp, seedKonfig, median,
 } from './radar-roso-lib.mjs';
 
 // FOKUS SATU JALUR: koin yang dipelajari = ELSA (perintah pemilik 2026-12-02 —
@@ -20,6 +20,7 @@ const DIR = dirKoin(KOIN);
 const F_RADAR = path.join(DIR, 'radar.json');
 const F_PID = path.join(DIR, 'pid');
 const F_LOCK = path.join(DIR, 'radar.lock');
+const F_NADI = path.join(DIR, 'likuidasi-nadi.json');
 const SIKLUS_MS = 300_000;
 const SUKU = process.env.SUKU === '1';
 
