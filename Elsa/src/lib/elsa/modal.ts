@@ -1859,6 +1859,7 @@ export type ModalRingkas = {
   portalTurun: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number; estAkun: number | null } | null;
   portalNaik: { dPct: number; triggerHarga: number; prob24j: number; korbanUsd: number; hargaAkhir: number; estAkun: number | null } | null;
   sidikJumlah: number;
+  likuidasiRiil?: { totalRiilUsd: number; n24j: number; magnetRiil: { sisi: string; harga: number; jarakPct: number } | null; ket: string } | null; // E11/F2
   otak: {
     kalibrasiN: number; kalibrasiBenar: number; kalibrasiAkurasi: number;
     keyakinanTerbukaN: number; aturanSiap: number;
@@ -1886,6 +1887,8 @@ export async function getModalRingkas(): Promise<ModalRingkas> {
     portalTurun: d.portal.bencanaTurun ? { dPct: d.portal.bencanaTurun.dPct, triggerHarga: d.portal.bencanaTurun.triggerHarga, prob24j: d.portal.bencanaTurun.prob24j, korbanUsd: d.portal.bencanaTurun.korbanUsd, hargaAkhir: d.portal.bencanaTurun.hargaAkhir, estAkun: d.portal.bencanaTurun.estAkunKorban } : null,
     portalNaik: d.portal.bencanaNaik ? { dPct: d.portal.bencanaNaik.dPct, triggerHarga: d.portal.bencanaNaik.triggerHarga, prob24j: d.portal.bencanaNaik.prob24j, korbanUsd: d.portal.bencanaNaik.korbanUsd, hargaAkhir: d.portal.bencanaNaik.hargaAkhir, estAkun: d.portal.bencanaNaik.estAkunKorban } : null,
     sidikJumlah: d.sidikWhale.akun.length,
+    // E11/F2 — jejak likuidasi riil terekspos di payload ringkas (peta bukan tebakan)
+    likuidasiRiil: d.likuidasiRiil ? { totalRiilUsd: d.likuidasiRiil.totalRiilUsd, n24j: d.likuidasiRiil.kejadian24j.length, magnetRiil: d.likuidasiRiil.magnetRiil ? { sisi: d.likuidasiRiil.magnetRiil.sisi, harga: d.likuidasiRiil.magnetRiil.harga, jarakPct: d.likuidasiRiil.magnetRiil.jarakPct } : null, ket: d.likuidasiRiil.ket } : null,
     otak: d.jiwa ? {
       kalibrasiN: d.jiwa.kalibrasi.nTerjawab, kalibrasiBenar: d.jiwa.kalibrasi.nBenar, kalibrasiAkurasi: d.jiwa.kalibrasi.akurasi,
       keyakinanTerbukaN: d.jiwa.keyakinanTerbuka.length,

@@ -230,6 +230,12 @@ const ATURAN_DEFS: Record<string, string> = {
 
 type ModalBaca = {
   likuidasi: { totalShortUsd: number; totalLongUsd: number; topShort: { harga: number; usd: number; jarakPct: number }[]; topLong: { harga: number; usd: number; jarakPct: number }[] } | null;
+  // E11/F2 — likuidasi RIIL multi-venue (bentuk minimal untuk bukti tambahan)
+  likuidasiRiil?: {
+    totalRiilUsd: number;
+    magnetRiil: { sisi: 'long' | 'short'; harga: number; usd: number; jarakPct: number } | null;
+    kalibrasi: { riil24jUsd: number; gateResmi24jUsd: number; rasioRiilVsResmi: number | null };
+  } | null;
   funding: { sekarang: number };
   whaleTop: { klasifikasi: string };
   whale: { spotNet: number };
@@ -585,6 +591,16 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
   const spotNet = m.modal?.whale.spotNet ?? 0;
   const wkl = m.modal?.whaleTop.klasifikasi ?? '';
   const emaBalik = m.ema21 > 0 ? m.ema21 : M1.harga;
+  // E11/F2 — BUKTI LIKUIDASI RIIL: bila magnet riil 24 jam sejajar M1 (±2%),
+  // jejak per-order NYATA (WS Bybit/Binance + REST Gate) menguatkan rantai;
+  // bila tidak, sumber riil diakui diam — tidak ada yang dikarang.
+  const magnetRiil = m.modal?.likuidasiRiil?.magnetRiil ?? null;
+  const riilCocok = magnetRiil != null
+    && ((M1.sisi === 'ATAS' && magnetRiil.sisi === 'short') || (M1.sisi === 'BAWAH' && magnetRiil.sisi === 'long'))
+    && Math.abs(magnetRiil.harga / M1.harga - 1) * 100 <= 2;
+  const buktiRiil = riilCocok && magnetRiil
+    ? `BUKTI LIKUIDASI RIIL: jejak per-order 24 jam terkonsentrasi di $${magnetRiil.harga.toPrecision(5)} (${magnetRiil.sisi}, +${magnetRiil.jarakPct.toFixed(1)}%) — $${Math.round(magnetRiil.usd).toLocaleString('id-ID')} likuidasi NYATA; M1 bukan tebakan`
+    : null;
 
   // GANTUNG-DUA-SISI: tarikan dua sisi nyaris sama
   if (Math.abs(marginTarikan) <= 8) {
@@ -602,6 +618,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
         `M1 = magnet ${M1.sisi.toLowerCase()} $${M1.harga.toPrecision(5)} (T ${M1.tarikan}) paling dulu tertarik karena ${M1.bukti[0]}`,
         `setelah M1 disentuh, tarikan berpindah ke sisi ${sisiLawan.toLowerCase()} (likuiditas sisi M1 sudah dipanen) — target balik $${balik?.harga.toPrecision(5) ?? '—'}`,
         `bukan pola berantai: tidak ada sisi dominan — kaskade butuh margin tarikan ≥8 poin`,
+        ...(buktiRiil ? [buktiRiil] : []),
       ],
       alasanTidakLain: `margin tarikan ${Math.abs(marginTarikan)} poin < 8 — dua sisi sama kuat, pola berantai dilarang lahir (otak tidak memaksakan arah yang tidak ada buktinya)`,
     };
@@ -627,6 +644,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
           `KAKI-1: harga diseret ke atas menyapu ${fmtUsd(M1.usd)} short — bukan karena bullish, tapi karena likuiditas menggantung di situ`,
           `KAKI-2: di M1 bensin naik tinggal ${(sisaFuelAtasM1 * 100).toFixed(0)}%${rallyTua ? ' + rally sudah tua (funding/whale/spot negatif)' : ''} — harga ANTUK turun ke $${(antukTarget?.harga ?? emaBalik).toPrecision(5)}`,
           `jawaban "naik lalu turun, atau turun dulu?" — TURUN DULU TIDAK: tarikan bawah ${bawahMax.toFixed(1)} < atas ${atasMax.toFixed(1)} (selisih ${Math.abs(marginTarikan)} poin), jadi sapu atas yang MULAI dulu, turunnya SETELAHnya`,
+          ...(buktiRiil ? [buktiRiil] : []),
         ],
         alasanTidakLain: `bukan SISIR-NAIK-BERANTAI: sisa bensin di atas M1 ${(sisaFuelAtasM1 * 100).toFixed(0)}% ${bensinTipis ? '(<30% — tidak cukup untuk kaki kedua naik)' : 'dan rally tua'} — kaskade butuh bensin padat`,
       };
@@ -643,6 +661,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
         `KAKI-1: harga diseret naik menyapu M1 — squeeze bensinnya ada di sisi short yang tergantung`,
         M2 ? `KAKI-2: setelah M1 terbakar, magnet atas berikutnya $${M2.harga.toPrecision(5)} (T ${M2.tarikan}) jadi tarikan baru — SISIR berlanjut` : `KAKI-2: tidak ada magnet atas kedua — setelah M1 peta berhenti di ISTIRAHAT (bukan fantasi lanjut)`,
         `jawaban "turun dulu?" — TIDAK: tarikan bawah ${bawahMax.toFixed(1)} kalah ${Math.abs(marginTarikan)} poin dari atas, dan bensin bawah bukan sisi yang menyala hari ini`,
+        ...(buktiRiil ? [buktiRiil] : []),
       ],
       alasanTidakLain: `bukan SAPU-NAIK-LALU-ANTUK: sisa bensin di atas M1 ${(sisaFuelAtasM1 * 100).toFixed(0)}% (≥30%), funding ${(funding * 100).toFixed(4)}%, whale ${wkl || '—'} — belum ada tanda bensin habis`,
     };
@@ -671,6 +690,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
         `KAKI-1: harga diseret TURUN dulu menyapu long — tarikan bawah ${bawahMax.toFixed(1)} menang ${Math.abs(marginTarikan)} poin dari atas ${atasMax.toFixed(1)}`,
         M2b ? `KAKI-2: jebol M1, korban berikutnya di $${M2b.harga.toPrecision(5)} tersapu (domino likuidasi)` : `KAKI-2: tidak ada magnet bawah kedua — setelah M1 cenderung berhenti/mantul (jujur: peta berhenti di ISTIRAHAT)`,
         `jawaban "naik dulu?" — TIDAK: tidak ada tanda akumulasi menampung (${akumAktif ? 'terdeteksi' : 'tidak terdeteksi'}), spot net ${fmtUsd(spotNet)}${dudukanPola.D !== null ? `, dudukan holder ${dudukanPola.D} (${dudukanPola.D < -0.2 ? 'retak — lantai menipis' : 'netral'})` : ''}`,
+        ...(buktiRiil ? [buktiRiil] : []),
       ],
       alasanTidakLain: `bukan SAPU-TURUN-LALU-REBOUND: ${akumAktif ? 'ternyata akumulasi aktif' : 'tidak ada akumulasi senyap, spot net tidak positif, whale tidak di sisi beli'} — sapuan tanpa penampung lanjut jatuh`,
     };
@@ -687,6 +707,7 @@ function bacaPola(urutan: MagnetBerat[], m: MasukanLintasan): PolaLintasan | nul
       `KAKI-1: harga diseret turun menyapu M1 — ini sapu likuiditas, bukan patah struktur`,
       `KAKI-2: ${reboundAlasan.length ? reboundAlasan.join('; ') : 'penampung terbaca'} — harga REBOUND ke $${(reboundTarget?.harga ?? emaBalik).toPrecision(5)}`,
       `jawaban "malah turun terus?" — TIDAK: sisa korban long di bawah M1 ${(sisaFuelBawahM1 * 100).toFixed(0)}% + tanda penampung — turunnya BERHENTI di M1`,
+      ...(buktiRiil ? [buktiRiil] : []),
     ],
     alasanTidakLain: `bukan JATUH-BERANTAI: ada penampung (${reboundAlasan.join(', ') || 'konteks akumulasi'}) — sapu bawah dengan penampung = bahan bakar rebound, bukan domino`,
   };

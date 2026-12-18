@@ -595,6 +595,17 @@ export function statusNeuron(): StatusNeuron {
 // mandiri + membaca bus persilangan, walau panel tak dibuka siapa pun.
 export async function denyutGuruLatar(): Promise<void> {
   try {
+    // GURU-SUMBER v1 (mandat 2026-12-18): sumber multi-feed berdenyut SENDIRI
+    // tiap latar — cache SDK yang masih segar TIDAK boleh membuat sumber guru
+    // kelaparan (RSS/CMS punya denyut independen dari panen SDK).
+    try {
+      const hg = await panenSumberGuru(null);
+      fs.mkdirSync(DIR_GURU, { recursive: true });
+      fs.writeFileSync(`${DIR_GURU}/sumber-terakhir.json`, JSON.stringify({ at: new Date().toISOString(), kalender: hg.kalender, denyut: hg.denyut, teks: hg.teks }));
+      console.log(`[guru-latar] sumber guru: ${hg.teks}`);
+    } catch (e) {
+      console.error('[guru-latar] sumber guru gagal:', e instanceof Error ? e.message : e);
+    }
     const { berita, catatan } = await panenBerita(false);
     console.log(`[guru-latar] mata pasar: ${catatan}`);
     const h = await denyutNeuron(false);
