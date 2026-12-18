@@ -67,23 +67,27 @@ function tulisStore(s: DenyutStore): void {
 }
 
 async function ukur(nama: string, fn: () => Promise<BeritaSumber[]>): Promise<BeritaSumber[]> {
-  const s = bacaStore();
-  const st = (s[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
-  const at = new Date().toISOString();
   const t0 = Date.now();
+  const at = new Date().toISOString();
   for (let i = 0; i < 2; i++) {
     try {
       const r = await fn();
+      // RMW per id — enam sumber berjalan paralel, tulis mentah saling menimpa
+      const s = bacaStore();
+      const st = (s[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
       st.status = 'HIDUP'; st.lastOkAt = at; st.ms = Date.now() - t0; st.nItem = r.length; st.nOk++; st.err = null;
       tulisStore(s);
       return r;
     } catch (e) {
-      st.err = (e instanceof Error ? e.message : 'gagal').slice(0, 120);
       if (i === 0) await new Promise((r2) => setTimeout(r2, 800));
+      else {
+        const s = bacaStore();
+        const st = (s[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
+        st.nGagal++; st.ms = Date.now() - t0; st.status = 'MATI'; st.err = (e instanceof Error ? e.message : 'gagal').slice(0, 120);
+        tulisStore(s);
+      }
     }
   }
-  st.nGagal++; st.ms = Date.now() - t0; st.status = 'MATI';
-  tulisStore(s);
   return [];
 }
 
