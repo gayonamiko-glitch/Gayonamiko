@@ -1,23 +1,3 @@
- GET /api/elsa 200 in 42ms (compile: 3ms, render: 39ms)
- GET /api/elsa/radar-roso 200 in 707ms (compile: 14ms, render: 692ms)
- GET /api/pharos 404 in 115ms (compile: 67ms, render: 49ms)
- GET /api/elsa/radar-roso 200 in 933ms (compile: 13ms, render: 920ms)
- GET /api/elsa/wallstreet 200 in 1665ms (compile: 20ms, render: 1645ms)
- GET /api/elsa/wallstreet 200 in 1296ms (compile: 19ms, render: 1277ms)
- GET /api/bluai 404 in 23ms (compile: 2ms, render: 21ms)
- GET /api/elsa/bissbol 200 in 2.8s (compile: 3ms, render: 2.8s)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1539µs, render: 3ms)
- GET /api/elsa/bissbol 200 in 2.3s (compile: 1316µs, render: 2.3s)
- GET /api/elsa/radar-roso 200 in 3ms (compile: 1196µs, render: 2ms)
- GET /api/elsa/wallstreet 200 in 227ms (compile: 4ms, render: 223ms)
- GET /api/elsa/nadi 200 in 38ms (compile: 1878µs, render: 36ms)
- GET /api/elsa/wallstreet 200 in 365ms (compile: 1243µs, render: 364ms)
- GET /api/elsa/nadi 200 in 39ms (compile: 1354µs, render: 38ms)
- GET /api/btr 404 in 24ms (compile: 3ms, render: 22ms)
- GET /api/eul 404 in 22ms (compile: 2ms, render: 20ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:337:22)
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -29,12 +9,32 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 19ms (compile: 1527µs, render: 17ms)
- GET /api/elsa 200 in 18ms (compile: 1365µs, render: 17ms)
- GET /api/pharos 404 in 23ms (compile: 3ms, render: 21ms)
- GET /api/elsa 200 in 25ms (compile: 1642µs, render: 23ms)
- GET /api/elsa 200 in 20ms (compile: 1735µs, render: 18ms)
- GET /api/elsa 200 in 23ms (compile: 1484µs, render: 21ms)
- GET /api/bluai 404 in 283ms (compile: 238ms, render: 45ms)
- GET /api/btr 404 in 29ms (compile: 4ms, render: 24ms)
- GET /api/eul 404 in 101ms (compile: 74ms, render: 27ms)
+[guru-latar] denyut gagal: API request failed with status 429: {"error":"Too many requests, please try again later"}
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:444:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:472:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/btr 404 in 46ms (compile: 17ms, render: 29ms)
+ GET /api/btr 404 in 62ms (compile: 13ms, render: 49ms)
