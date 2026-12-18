@@ -498,6 +498,7 @@ export async function getSumberData(): Promise<SumberData> {
   // dengan pemeriksaan kualitas, validasi silang, pemulihan otomatis =====
   const cgVolTotal = tickers.reduce((s, t) => s + t.vol24Usd, 0);
   const jaringan = await ambilJaringan(store, { btHarga: bt?.lastPrice ?? null, cgHarga: cg?.supply.hargaUsd ?? null, cgVolTotal });
+  await simpanDenyut(store); // detak jaringan juga WAJIB persisten — dulu hilang saat restart (bug v2.1)
   // tekanan beli DEX agregat
   const dexPairs = ds ?? [];
   const totBeli = dexPairs.reduce((s, p) => s + p.beli, 0);
