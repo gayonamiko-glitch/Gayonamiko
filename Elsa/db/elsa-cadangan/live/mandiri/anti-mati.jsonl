@@ -1665,3 +1665,6 @@
 {"at":"2026-12-18T07:30:48.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-18T07:31:01.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
 {"at":"2026-12-18T07:31:01.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-18T07:33:21.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-18T07:35:47.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":490,"rss_server_mb":1596}}
+{"at":"2026-12-18T07:35:56.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
