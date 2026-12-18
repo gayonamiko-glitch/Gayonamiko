@@ -7038,3 +7038,27 @@
 {"at":"2026-12-18T04:58:24+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26638 umurDenyut=21dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
 {"at":"2026-12-18T05:03:24+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
 {"at":"2026-12-18T05:03:26+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26643 umurDenyut=24dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:08:26+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:08:29+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26648 umurDenyut=27dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:13:29+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:13:32+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26653 umurDenyut=30dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:18:32+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:18:35+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26658 umurDenyut=33dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:23:35+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:23:38+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26663 umurDenyut=36dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:28:38+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:28:41+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26668 umurDenyut=38dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:33:41+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:33:44+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26673 umurDenyut=42dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:38:44+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:38:47+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26678 umurDenyut=44dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:43:48+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:43:50+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26683 umurDenyut=48dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:48:51+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:48:54+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26688 umurDenyut=51dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:53:54+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:53:57+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26693 umurDenyut=54dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T05:58:57+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T05:59:00+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=26698 umurDenyut=57dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2026-12-18T06:04:01+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-usia"}
+{"at":"2026-12-18T06:04:03+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=18/19 denyutKe=26704 umurDenyut=1dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
