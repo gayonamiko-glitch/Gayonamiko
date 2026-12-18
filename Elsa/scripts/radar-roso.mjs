@@ -26,8 +26,8 @@ const SUKU = process.env.SUKU === '1';
 
 // singleton — organ yang hidup tidak digandakan (flock gaya siklus-mandiri)
 fs.mkdirSync(DIR, { recursive: true });
-// singleton: lockfile + cek pid hidup — organ yang hidup tidak digandakan,
-// lock usang (pid sudah mati) diambil alih
+// mode SUKU=1 = uji satu siklus: TIDAK memegang lock/pid (radar utama tetap hidup)
+if (!SUKU) {
 if (fs.existsSync(F_LOCK)) {
   try {
     const pidLama = Number(fs.readFileSync(F_LOCK, 'utf8').trim());
@@ -45,13 +45,17 @@ try {
   console.log(`[radar-roso ${KOIN}] kunci diambil proses lain — keluar`);
   process.exit(0);
 }
+}
 
 const konfig = bacaKonfig(KOIN);
 tanamTemplate(KOIN);
-fs.writeFileSync(F_PID, String(process.pid));
-console.log(`[radar-roso ${KOIN}] organ 1 hidup pid=${process.pid} siklus=${SIKLUS_MS / 1000}s`);
+if (!SUKU) fs.writeFileSync(F_PID, String(process.pid));
+console.log(`[radar-roso ${KOIN}] organ 1 hidup pid=${process.pid} siklus=${SIKLUS_MS / 1000}s${SUKU ? ' (MODE UJI SUKU — tanpa lock)' : ''}`);
 
-const S = konfig.simbol;
+// simbol multi-venue v5 (perintah pemilik 2026-12-18: "Masukkan Bybit.
+// Masukkan Bitget. Masukkan sumber-sumber lain"): gabung seed + konfig di
+// disk — konfig lama tanpa kunci baru tetap jalan (fallback seed)
+const S = { ...seedKonfig(KOIN).simbol, bybitFutures: `${KOIN}USDT`, bybitSpot: `${KOIN}USDT`, bitget: `${KOIN}USDT`, ...konfig.simbol };
 const RPCS = rpcList(konfig.rantai); // ELSA = Base
 
 async function rpcRantai(method, params) {
@@ -145,6 +149,7 @@ async function stripPasar(catatan) {
     const { j, at } = await ambilJson(`https://api.mexc.com/api/v3/ticker/price?symbol=${S.mexc}`);
     const p = Number(j.price);
     if (!p) throw new Error('kosong');
+    mexcHarga = p;
     const prem = hargaSpot ? ((p - hargaSpot) / hargaSpot) * 100 : null;
     return `harga ${angka(p, 5)} · premium vs Gate ${pctStr(prem, 2)} — ditarik ${at}`;
   });
@@ -192,6 +197,175 @@ async function stripPasar(catatan) {
     if (!hidup.length) throw new Error('daftar gelap kosong');
     return hidup.join(' · ');
   });
+
+  // ================= PROBE MULTI-VENUE v5 =================
+  // perintah pemilik 2026-12-18: "Radar Roso tidak boleh lagi dihitung dari
+  // sumber yang terbatas ... Masukkan Bybit. Masukkan Bitget. Masukkan
+  // sumber-sumber lain yang relevan dan signifikan. Semakin banyak venue
+  // yang masuk ke dalam perhitungan, semakin kecil ruang blind spot dan
+  // manipulasi lokal." Setiap term F1 kini memungut sampel PER VENUE dan
+  // memakai MEDIAN — satu venue disekat/429/digiring tak lagi memutar radar.
+
+  // ---- 13) Bybit funding history (100 titik — satuan resmi)
+  const bFunding = await ukur('13. Bybit funding history (multi-venue)', async () => {
+    const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/funding/history?category=linear&symbol=${S.bybitFutures}&limit=100`);
+    const list = (j.result?.list ?? []).map((x) => ({ r: Number(x.fundingRate), t: Number(x.fundingRateTimestamp) }))
+      .filter((p) => Number.isFinite(p.r) && Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
+    if (!list.length) throw new Error('kosong');
+    const d = list[list.length - 1].r - list.reduce((s, p) => s + p.r, 0) / list.length;
+    if (Number.isFinite(d)) fundingSampel.push({ venue: 'bybit', v: d });
+    return `${list.length} titik · kini ${pctStr(list[list.length - 1].r * 100, 4)} · deviasi vs rata ${pctStr(d * 100, 4)} — ditarik ${at}`;
+  });
+
+  // ---- 14) Bybit OI history 1h (delta 12 jam — satuan resmi)
+  const bOi = await ukur('14. Bybit OI history 1h (delta 12 jam)', async () => {
+    const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/open-interest?category=linear&symbol=${S.bybitFutures}&intervalTime=1h&limit=14`);
+    const list = (j.result?.list ?? []).map((x) => ({ oi: Number(x.openInterest), t: Number(x.timestamp) }))
+      .filter((p) => Number.isFinite(p.oi) && p.oi >= 0).sort((a, b) => a.t - b.t);
+    if (!list.length) throw new Error('kosong');
+    const kini = list[list.length - 1].oi;
+    const lama = list.find((x) => Date.now() - x.t >= 12 * 3600_000) ?? list[0];
+    if (lama.oi > 0) {
+      const d = ((kini - lama.oi) / lama.oi) * 100;
+      deltaOISampel.push({ venue: 'bybit', v: d });
+    }
+    return `${list.length} titik · OI ${angka(kini, 0)} koin · delta 12j ${pctStr(lama.oi > 0 ? ((kini - lama.oi) / lama.oi) * 100 : null, 1)} — ditarik ${at}`;
+  });
+
+  // ---- 15) Bybit account-ratio (LSR akun satuan RESMI — kalibrasi t3)
+  const bLsr = await ukur('15. Bybit long-short account ratio (satuan resmi)', async () => {
+    const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${S.bybitFutures}&period=5min&limit=1`);
+    const row = j.result?.list?.[0];
+    const beli = Number(row?.buyAccountRatio), jual = Number(row?.sellAccountRatio);
+    if (!(jual > 0)) throw new Error('rasio NULL');
+    const lsr = beli / jual;
+    if (Number.isFinite(lsr)) lsrSampel.push({ venue: 'bybit', v: lsr });
+    return `akun long ${(beli * 100).toFixed(1)}% vs short ${(jual * 100).toFixed(1)}% → LSR ${lsr.toFixed(3)} (satuan resmi Bybit) — ditarik ${at}`;
+  });
+
+  // ---- 16) Bybit recent-trade (jejak TAKER asli — satuan resmi t4)
+  const bTrade = await ukur('16. Bybit recent-trade linear (taker sungguhan)', async () => {
+    const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/recent-trade?category=linear&symbol=${S.bybitFutures}&limit=1000`);
+    const list = j.result?.list ?? [];
+    let beli = 0, tot = 0;
+    for (const x of list) {
+      const v = Number(x.size) * Number(x.price ?? 0);
+      if (!Number.isFinite(v) || v <= 0) continue;
+      tot += v;
+      if ((x.side ?? '').toUpperCase() === 'BUY') beli += v;
+    }
+    if (tot <= 0) throw new Error('kosong');
+    const rasio = beli / tot;
+    takerSampel.push({ venue: 'bybit', v: rasio, sah: true });
+    return `${list.length} jejak terakhir · taker-beli ${(rasio * 100).toFixed(1)}% dari volume USD (satuan resmi) — ditarik ${at}`;
+  });
+
+  // ---- 17) Bybit ticker spot+futures (momentum venue + mark premium)
+  const bTicker = await ukur('17. Bybit ticker spot+futures (chg24j, mark)', async () => {
+    const a = await ambilJson(`https://api.bybit.com/v5/market/tickers?category=spot&symbol=${S.bybitSpot}`);
+    const b = await ambilJson(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${S.bybitFutures}`);
+    const sp = a.j.result?.list?.[0], fp = b.j.result?.list?.[0];
+    bybitHargaSpot = Number(sp?.lastPrice) || null;
+    bybitMarkFutures = Number(fp?.markPrice) || bybitHargaSpot;
+    let chg = sp?.price24hPcnt != null ? Number(sp.price24hPcnt) * 100 : null;
+    if (!Number.isFinite(chg) && fp?.price24hPcnt != null) chg = Number(fp.price24hPcnt) * 100;
+    if (Number.isFinite(chg)) momentumSampel.push({ venue: 'bybit', v: chg });
+    return `spot ${angka(bybitHargaSpot, 5)} · chg24j ${pctStr(chg, 2)} · mark futures ${angka(bybitMarkFutures, 5)} — ditarik ${at}`;
+  });
+
+  // ---- 18) Bybit spot order book (imbalance venue)
+  const bOb = await ukur('18. Bybit spot order book (imbalance)', async () => {
+    const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${S.bybitSpot}&limit=50`);
+    const bid = (j.result?.b ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    const ask = (j.result?.s ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    if (bid + ask <= 0) throw new Error('kosong');
+    const imb = (bid - ask) / (bid + ask);
+    imbSampel.push({ venue: 'bybit', v: imb });
+    return `bid ${fmtUsd(bid)} vs ask ${fmtUsd(ask)} · imbalance ${imb.toFixed(3)} — ditarik ${at}`;
+  });
+
+  // ---- 19) Bitget funding history + OI (satuan resmi)
+  const bgFund = await ukur('19. Bitget funding history + OI (multi-venue)', async () => {
+    const h = await ambilJson(`https://api.bitget.com/api/v2/mix/market/history-fund-rate?symbol=${S.bitget}&productType=USDT-FUTURES&limit=100`);
+    const list = (h.j.data ?? []).map((x) => ({ r: Number(x.fundingRate), t: Number(x.fundingTime) }))
+      .filter((p) => Number.isFinite(p.r) && Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
+    if (!list.length) throw new Error('kosong');
+    const d = list[list.length - 1].r - list.reduce((s, p) => s + p.r, 0) / list.length;
+    if (Number.isFinite(d)) fundingSampel.push({ venue: 'bitget', v: d });
+    const o = await ambilJson(`https://api.bitget.com/api/v2/mix/market/open-interest?symbol=${S.bitget}&productType=USDT-FUTURES`);
+    const oiRow = (o.j.data?.openInterestList ?? []).find((x) => x.symbol === S.bitget);
+    bitgetOiKoin = oiRow ? Number(oiRow.size) : null;
+    return `${list.length} titik funding · deviasi vs rata ${pctStr(d * 100, 4)} · OI ${angka(bitgetOiKoin, 0)} koin — ditarik ${h.at}`;
+  });
+
+  // ---- 20) Bitget spot order book + ticker (imbalance venue, chg24j)
+  const bgOb = await ukur('20. Bitget spot order book + ticker (imbalance, chg24j)', async () => {
+    const a = await ambilJson(`https://api.bitget.com/api/v2/spot/market/orderbook?symbol=${S.bitget}&limit=50`);
+    const bid = (a.j.data?.bids ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    const ask = (a.j.data?.asks ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    if (bid + ask <= 0) throw new Error('kosong');
+    const imb = (bid - ask) / (bid + ask);
+    imbSampel.push({ venue: 'bitget', v: imb });
+    let chg = null;
+    try {
+      const b = await ambilJson(`https://api.bitget.com/api/v2/spot/market/tickers?symbol=${S.bitget}`);
+      const row = b.j.data?.[0];
+      const raw = Number(row?.change24h);
+      if (Number.isFinite(raw)) chg = Math.abs(raw) <= 3 ? raw * 100 : raw; // Bitget kirim desimal ATAU persen
+    } catch { /* chg NULL jujur */ }
+    if (Number.isFinite(chg)) momentumSampel.push({ venue: 'bitget', v: chg });
+    return `bid ${fmtUsd(bid)} vs ask ${fmtUsd(ask)} · imbalance ${imb.toFixed(3)} · chg24j ${pctStr(chg, 2)} — ditarik ${a.at}`;
+  });
+
+  // ---- 21) BingX funding history (deviasi venue)
+  const bxFund = await ukur('21. BingX funding history (multi-venue)', async () => {
+    const { j, at } = await ambilJson(`https://open-api.bingx.com/openApi/swap/v2/quote/fundingRate?symbol=${S.bingx}&limit=32`);
+    const list = (j.data ?? []).map((x) => ({ r: Number(x.fundingRate), t: Number(x.fundingTime) }))
+      .filter((p) => Number.isFinite(p.r) && Number.isFinite(p.t)).sort((a, b) => a.t - b.t);
+    if (!list.length) throw new Error('kosong');
+    const d = list[list.length - 1].r - list.reduce((s, p) => s + p.r, 0) / list.length;
+    if (Number.isFinite(d)) fundingSampel.push({ venue: 'bingx', v: d });
+    return `${list.length} titik · deviasi vs rata ${pctStr(d * 100, 4)} — ditarik ${at}`;
+  });
+
+  // rakit sampel lintas-venue (dipanggil SETELAH semua probe):
+  //   likuidasi: Gate stats + klaster WS organ 2 (bila ada kejadian)
+  //   premium: BingX/MEXC/Bybit mark vs MEDIAN harga spot lintas venue
+  //   momentum: Gate chg24j + Bybit + Bitget (median di lib)
+  function rakitSampel() {
+    // likuidasi — sumber WS nadi (klaster amunisi atas/bawah)
+    try {
+      if (fs.existsSync(F_NADI)) {
+        const nadi = JSON.parse(fs.readFileSync(F_NADI, 'utf8'));
+        const f2n = nadi.f2 ?? {};
+        const atas = Number(f2n.amunisiAtasUsd ?? 0), bawah = Number(f2n.amunisiBawahUsd ?? 0);
+        const tot = atas + bawah;
+        if (tot > 0) likuidasiSampel.push({ venue: 'ws-nadi', v: (bawah - atas) / tot });
+      }
+    } catch { /* nadi tak terbaca — NULL jujur */ }
+    // premium vs median harga spot lintas venue (bukan lagi vs Gate tunggal)
+    const hargaRef = median([hargaSpot, mexcHarga, bybitHargaSpot].filter((x) => Number.isFinite(Number(x))));
+    if (hargaRef) {
+      if (Number.isFinite(markFutures)) premiumSampel.push({ venue: 'bingx-mark', v: ((markFutures - hargaRef) / hargaRef) * 100 });
+      if (Number.isFinite(mexcHarga)) premiumSampel.push({ venue: 'mexc', v: ((mexcHarga - hargaRef) / hargaRef) * 100 });
+      if (Number.isFinite(bybitMarkFutures)) premiumSampel.push({ venue: 'bybit-mark', v: ((bybitMarkFutures - hargaRef) / hargaRef) * 100 });
+    }
+    // momentum venue Gate (yang lain masuk di probe masing-masing)
+    if (Number.isFinite(chg24j)) momentumSampel.push({ venue: 'gate', v: chg24j });
+    // lsr venue Gate (lsr_account rasio — sah)
+    if (Number.isFinite(lsrAkun5m)) lsrSampel.push({ venue: 'gate', v: lsrAkun5m });
+    // deltaOI venue Gate
+    if (Number.isFinite(deltaOI12j)) deltaOISampel.push({ venue: 'gate', v: deltaOI12j });
+    // taker skew Gate (lsr_taker — satuan ditebak, sah=false → CAMPURAN)
+    if (Number.isFinite(lsrTaker5m)) {
+      const r = lsrTaker5m > 3 ? lsrTaker5m / 100 : lsrTaker5m / (1 + lsrTaker5m);
+      takerSampel.push({ venue: 'gate-lsr_taker', v: r, sah: false });
+    }
+    // imb venue Gate (masuk di probe 5 lewat state bidImbalance)
+    if (Number.isFinite(bidImbalance)) imbSampel.push({ venue: 'gate', v: bidImbalance });
+    // funding deviasi Gate
+    if (Number.isFinite(fundingKini) && Number.isFinite(fundingMean)) fundingSampel.push({ venue: 'gate', v: fundingKini - fundingMean });
+  }
 
   catatan.push(...[gKontrak, gStats5m, gStats1h, gFunding, gOb, gTicker, gBingx, gMexc, gRantai, gHolder, gWs, gGelap]);
   return { gStats5m, gTicker };
