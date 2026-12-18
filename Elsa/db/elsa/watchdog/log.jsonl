@@ -40103,3 +40103,5 @@
 {"at":"2026-12-18T06:48:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T06:49:39.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-18T06:51:16.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-18T06:52:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T06:53:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
