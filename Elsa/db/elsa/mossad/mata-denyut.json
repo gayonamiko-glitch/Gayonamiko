@@ -1,1 +1,1 @@
-{"dompet":{"lastOkAt":"2026-12-18T05:43:34.314Z","ms":576,"sampel":1,"hasilUji":"belum diuji","err":null,"riwayat":[{"ok":true,"at":"2026-12-18T05:43:34.314Z"}]}}
+{"dompet":{"lastOkAt":"2026-12-18T05:46:24.333Z","ms":678,"sampel":3,"hasilUji":"belum diuji","err":null,"riwayat":[{"ok":true,"at":"2026-12-18T05:43:34.314Z"},{"ok":true,"at":"2026-12-18T05:45:33.474Z"},{"ok":true,"at":"2026-12-18T05:46:24.333Z"}]},"krw":{"lastOkAt":null,"ms":1013,"sampel":0,"hasilUji":"belum diuji","err":"HTTP 429","riwayat":[{"ok":false,"at":"2026-12-18T05:47:00.170Z"}]}}

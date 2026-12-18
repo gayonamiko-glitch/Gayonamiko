@@ -26,6 +26,10 @@ import ZAI from 'z-ai-web-dev-sdk';
 import { getArenaPayload } from './arena';
 import { bacaKirimUntukGuru } from './persilangan';
 import { berihKemurnianDeep } from './kemurnian';
+// GURU-SUMBER v1 (mandat 2026-12-18): berita MULTI-SUMBER (RSS 5 feed +
+// pengumuman resmi exchange CMS) + kalender listing/unlock OTOMATIS berstatus
+// — SDK web_search tidak lagi satu-satunya jalur (anti-lumpuh satu SDK)
+import { panenSumberGuru, statusSumberGuru, type BeritaSumber } from './guru-sumber';
 
 const DIR_GURU = '/home/z/my-project/db/elsa/guru';
 const BERITA_TTL_MS = 30 * 60 * 1000; // mata pasar segar tiap 30 menit
@@ -96,6 +100,8 @@ export type StatusNeuron = {
   hidup: boolean; at: string; harga: number | null; nCandle: number;
   beritaJumlah: number; beritaAt: string | null; pemahamanAt: string | null;
   sumberData: string[]; catatan: string;
+  sumberGuru?: { hidup: number; total: number; teks: string }; // v1 multi-sumber
+  kalender?: { judul: string; tanggal: string | null; status: string; nSumber: number }[]; // kalender otomatis
 };
 
 // ---------------- ORGAN 1: asal-usul ELSA ----------------
@@ -377,6 +383,10 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
   const elsa4 = await searchSatu('HeyElsa ELSA tokenomics unlock partnership', 5, 14);
   await new Promise((r) => setTimeout(r, 1200));
   const elsa5 = await searchSatu('ELSA token Base chain USDC liquidity pair ELSA', 5, 30); // jalur searah v3
+  // GURU-SUMBER v1: panen multi-sumber PARALEL dengan SDK — RSS 5 feed +
+  // pengumuman resmi exchange. SDK mati/rate-limit ≠ Guru kelaparan.
+  const sumberGuru = await panenSumberGuru(null); // unlock dari tokenomik disambung di denyut konteks
+  const sumberBerita = sumberGuru.berita as unknown as Berita[]; // BeritaSumber ⊃ Berita (struktur kompatibel)
   const lihat = new Set<string>();
   // SEMUA hasil ELSA/jalur — dibasahi kemurnian v3 sebelum disimpan: koin asing
   // tanpa sangkut-paut dimatikan QA, jalur searah (USDC/Base) tetap bernama
@@ -389,6 +399,17 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
     lihat.add(b.url);
     gabung.push(b);
   }
+  const nSdk = gabung.length;
+  // MULTI-SUMBER MERGE: hasil RSS/CMS digabung (dedupe URL + judul); hasil SDK
+  // tetap dipertahankan — dua jalur saling menguji, tidak saling menimpa.
+  for (const b of sumberBerita) {
+    if (!b.judul || b.judul === '—') continue;
+    if (lihat.has(b.url)) continue;
+    lihat.add(b.url);
+    gabung.push(b);
+  }
+  // ANTI-LUMPUH SATU SDK: panen SDK kosong tapi RSS hidup → berita tetap mengalir
+  const catatanSumber = `${sumberGuru.teks}${Object.keys(sumberGuru.ditolak).length ? ` · ditolak jujur: ${Object.entries(sumberGuru.ditolak).map(([k, v]) => `${k} [${v}]`).join(', ')}` : ''}`;
   // ANTI-POISON (bocoran mematikan 2026-12-15): panen kosong (429 dsb) TIDAK
   // BOLEH menimpa hasil sebelumnya — cache kosong membuat berita "membeku"
   // kosong berhari-hari. Panen kosong → pertahankan hasil lama (berlabel umur),
@@ -398,14 +419,19 @@ export async function panenBerita(paksa = false): Promise<{ berita: Berita[]; at
     const umurMnt = lama?.at ? Math.round((now - (lama.at as number)) / 60000) : null;
     const beritaLama = Array.isArray(lama?.berita) ? (lama!.berita as Berita[]) : [];
     const catatan = umurMnt !== null
-      ? `PANEN KOSONG (sumber internet menolak / rate-limit) — ${beritaLama.length} berita terakhir ditahan dari ${umurMnt} mnt lalu (berlabel umur, jujur) — jendela berikutnya mencoba lagi`
-      : 'TIDAK ADA berita berhasil dipanen — sumber internet bermasalah saat ini';
+      ? `PANEN KOSONG (SDK + ${sumberGuru.denyut.filter((d) => d.status === 'HIDUP').length} sumber guru MATI semuanya) — ${beritaLama.length} berita terakhir ditahan dari ${umurMnt} mnt lalu (berlabel umur, jujur) — jendela berikutnya mencoba lagi`
+      : 'TIDAK ADA berita berhasil dipanen — seluruh sumber (SDK + RSS + CMS) bermasalah saat ini';
     return { berita: beritaLama, at: umurMnt !== null ? new Date(lama!.at as number).toISOString() : null, catatan };
   }
   cacheBerita = { at: now, berita: gabung };
   tulisJson(`${DIR_GURU}/berita.json`, cacheBerita);
+  // snapshot sumber guru untuk statusNeuron (denyut kalender + kesehatan sumber)
+  try {
+    fs.mkdirSync(DIR_GURU, { recursive: true });
+    fs.writeFileSync(`${DIR_GURU}/sumber-terakhir.json`, JSON.stringify({ at: new Date().toISOString(), kalender: sumberGuru.kalender, denyut: sumberGuru.denyut, teks: sumberGuru.teks }));
+  } catch { /* abai */ }
   const nElsa = gabung.filter((b) => b.kata === 'ELSA').length;
-  const catatan = `${gabung.length} berita dipanen — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA — katakan jujur)' : ''} · jalur searah v3: query pintu beli ELSA ikut dipanen · kemurnian v3: koin asing tanpa sangkut-paut dibasahi sebelum disimpan`;
+  const catatan = `${gabung.length} berita dipanen (SDK ${nSdk} + sumber-guru ${gabung.length - nSdk}) — FOKUS ELSA: ${nElsa} berita ELSA langsung${nElsa === 0 ? ' (PERINGATAN FOKUS: tidak ada berita ELSA — katakan jujur)' : ''} · jalur searah v3: query pintu beli ELSA ikut dipanen · kemurnian v3: koin asing tanpa sangkut-paut dibasahi sebelum disimpan · MULTI-SUMBER: ${catatanSumber}`;
   return { berita: gabung, at: new Date(now).toISOString(), catatan };
 }
 
@@ -555,6 +581,9 @@ export function statusNeuron(): StatusNeuron {
     catatan: segarPem
       ? 'neuron hidup — pemahaman mandiri masih segar'
       : 'neuron hidup menunggu denyut pertama (guru akan berpikir mandiri otomatis)',
+    // GURU-SUMBER v1 — denyut operasional multi-sumber + kalender otomatis
+    sumberGuru: (() => { const s = statusSumberGuru(); return { hidup: s.hidup, total: s.total, teks: s.teks }; })(),
+    kalender: (() => { const s = statusSumberGuru(); return s.kalender.map((e) => ({ judul: e.judul, tanggal: e.tanggal, status: e.status, nSumber: e.nSumber })); })(),
   };
 }
 
