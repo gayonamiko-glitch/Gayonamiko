@@ -1243,3 +1243,7 @@
 {"at":"2026-12-18T03:54:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227729,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-18T03:56:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.297116,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-18T03:57:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.182573,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T03:58:24.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T03:59:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219957,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T04:00:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.201340,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-18T04:01:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290166,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
