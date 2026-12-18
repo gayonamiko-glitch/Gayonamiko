@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 30ms (compile: 1899µs, render: 28ms)
- GET /api/eul 404 in 33ms (compile: 5ms, render: 28ms)
- GET /api/elsa 200 in 19ms (compile: 1916µs, render: 17ms)
- GET /api/eul 404 in 26ms (compile: 3ms, render: 23ms)
- GET /api/eul/ujian-mandiri 404 in 25ms (compile: 3ms, render: 22ms)
- POST /api/eul/persilangan 404 in 234ms (compile: 193ms, render: 41ms)
- GET /api/eul 404 in 22ms (compile: 2ms, render: 20ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:381:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:470:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:498:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  341 |     try {
-  342 |       const zai = await ZAI.create();
-> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 23ms (compile: 1695µs, render: 21ms)
- GET /api/elsa 200 in 25ms (compile: 2ms, render: 23ms)
- GET /api/eul 404 in 26ms (compile: 3ms, render: 23ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 19ms (compile: 1710µs, render: 17ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/btr 404 in 27ms (compile: 3ms, render: 24ms)
- GET /api/btr/ujian-mandiri 404 in 24ms (compile: 3ms, render: 22ms)
- POST /api/btr/guru 404 in 50ms (compile: 2ms, render: 48ms)
- POST /api/elsa/guru 200 in 60s (compile: 4ms, render: 60s)
- GET /api/btr 404 in 205ms (compile: 31ms, render: 174ms)
- GET /api/eul 404 in 408ms (compile: 376ms, render: 31ms)
- GET /api/bluai 404 in 24ms (compile: 3ms, render: 21ms)
- GET /api/btr 404 in 26ms (compile: 3ms, render: 23ms)
- GET /api/eul 404 in 27ms (compile: 3ms, render: 24ms)
- GET /api/bluai 404 in 40ms (compile: 4ms, render: 36ms)
-[guru-latar] mata pasar: 35 berita dipanen (SDK 0 + sumber-guru 35) — FOKUS ELSA: 13 berita ELSA langsung · jalur searah v3: query pintu beli ELSA ikut dipanen · kemurnian v3: koin asing tanpa sangkut-paut dibasahi sebelum disimpan · MULTI-SUMBER: SUMBER GURU 2/2 HIDUP — berita 51 tajuk (ELSA 13) · kalender otomatis 2 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur. · ditolak jujur: rss-cryptoslate [403 (probe 2026-12-18)], bybit-announcements [403 (probe 2026-12-18)]
+    ./src/app/api/elsa/route.ts
+
+
+⨯ ./src/lib/elsa/guru-sumber.ts:269:9
+Ecmascript file had an error
+[0m [90m 267 |[39m     fs[33m.[39mwriteFileSync([32m`${DIR}/sumber-terakhir.json`[39m[33m,[39m [33mJSON[39m[33m.[39mstringify({ at[33m:[39m [36mnew[39m [33mDate[39m()[33m.[39mtoISOString()[33m,[39m kalender }))[33m;[39m
+ [90m 268 |[39m   } [36mcatch[39m { [90m/* abai */[39m }
+[31m[1m>[22m[39m[90m 269 |[39m   [36mconst[39m s [33m=[39m bacaStore()[33m;[39m
+ [90m     |[39m         [31m[1m^[22m[39m
+ [90m 270 |[39m   [36mconst[39m denyut[33m:[39m { id[33m:[39m string[33m;[39m status[33m:[39m [32m'HIDUP'[39m [33m|[39m [32m'MATI'[39m[33m;[39m lastOkAt[33m:[39m string [33m|[39m [36mnull[39m[33m;[39m ms[33m:[39m number [33m|[39m [36mnull[39m[33m;[39m nItem[33m:[39m number }[] [33m=[39m [33mObject[39m[33m.[39mentries(s)
+ [90m 271 |[39m     [33m.[39mfilter(([k]) [33m=>[39m k [33m!==[39m [32m'ditolak'[39m)
+ [90m 272 |[39m     [33m.[39mmap(([id[33m,[39m st]) [33m=>[39m {[0m
+
+the name `s` is defined multiple times
+
+Import trace:
+  App Route:
+    ./src/lib/elsa/guru-sumber.ts
+    ./src/lib/elsa/guru.ts
+    ./src/lib/elsa/nyalakan-v6.ts
+    ./src/app/api/elsa/route.ts
+
+
+ GET /api/elsa 500 in 622ms (compile: 616ms, render: 7ms)
+ GET /api/elsa 500 in 1638ms (compile: 1634ms, render: 3ms)
+ GET /api/elsa 500 in 2.1s (compile: 2.1s, render: 3ms)
+ GET /api/elsa/bissbol 500 in 8.0s (compile: 8.0s, render: 3ms)
+ GET /api/elsa/bissbol 500 in 8.1s (compile: 8.1s, render: 3ms)
+ GET /api/elsa 500 in 12.3s (compile: 12.3s, render: 4ms)
+ GET /api/elsa 500 in 21.4s (compile: 21.3s, render: 139ms)
+ GET /api/pharos 500 in 21.5s (compile: 21.3s, render: 133ms)
+ GET /api/pharos 500 in 21.5s (compile: 21.3s, render: 128ms)
+ GET /api/elsa 500 in 21.5s (compile: 21.4s, render: 123ms)
+ GET /api/eul 500 in 1490ms (compile: 1395ms, render: 95ms)
+ GET /api/elsa 500 in 1752ms (compile: 1670ms, render: 83ms)
+ GET /api/elsa 500 in 1984ms (compile: 1905ms, render: 79ms)
+ GET /api/bluai 500 in 4.2s (compile: 4.1s, render: 72ms)
+ GET /api/elsa 500 in 5.7s (compile: 5.7s, render: 69ms)
+ GET /api/bluai 500 in 6.8s (compile: 6.8s, render: 65ms)
+ GET /api/elsa/praduga 500 in 16.4s (compile: 16.3s, render: 28ms)

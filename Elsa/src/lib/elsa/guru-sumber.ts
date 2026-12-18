@@ -66,29 +66,22 @@ function tulisStore(s: DenyutStore): void {
   try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(F_DENYUT, JSON.stringify(s)); } catch { /* abai */ }
 }
 
-async function ukur(nama: string, fn: () => Promise<BeritaSumber[]>): Promise<BeritaSumber[]> {
+// SINGLE-WRITER: tiap sumber mengembalikan hasil denyut-nya, ditulis ke store
+// SEKALI di akhir panen — enam sumber paralel tidak lagi saling menimpa file.
+type UkurHasil = { ok: boolean; ms: number; nItem: number; err: string | null };
+async function ukur(nama: string, fn: () => Promise<BeritaSumber[]>): Promise<{ items: BeritaSumber[]; u: UkurHasil }> {
   const t0 = Date.now();
-  const at = new Date().toISOString();
+  let errAkhir = 'gagal';
   for (let i = 0; i < 2; i++) {
     try {
       const r = await fn();
-      // RMW per id — enam sumber berjalan paralel, tulis mentah saling menimpa
-      const s = bacaStore();
-      const st = (s[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
-      st.status = 'HIDUP'; st.lastOkAt = at; st.ms = Date.now() - t0; st.nItem = r.length; st.nOk++; st.err = null;
-      tulisStore(s);
-      return r;
+      return { items: r, u: { ok: true, ms: Date.now() - t0, nItem: r.length, err: null } };
     } catch (e) {
+      errAkhir = (e instanceof Error ? e.message : 'gagal').slice(0, 120);
       if (i === 0) await new Promise((r2) => setTimeout(r2, 800));
-      else {
-        const s = bacaStore();
-        const st = (s[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
-        st.nGagal++; st.ms = Date.now() - t0; st.status = 'MATI'; st.err = (e instanceof Error ? e.message : 'gagal').slice(0, 120);
-        tulisStore(s);
-      }
     }
   }
-  return [];
+  return { items: [], u: { ok: false, ms: Date.now() - t0, nItem: 0, err: errAkhir } };
 }
 
 // ---------------- parser RSS (tanpa dependensi) ----------------
@@ -236,7 +229,7 @@ export type HasilSumberGuru = {
 };
 
 export async function panenSumberGuru(unlockSumber: { tanggal: string | null; teks: string } | null = null): Promise<HasilSumberGuru> {
-  const [gId, gEn, ct, dc, bc, cms] = await Promise.all([
+  const hasil = await Promise.all([
     ukur('rss-gnews-id', rssGoogleId),
     ukur('rss-gnews-en', rssGoogleEn),
     ukur('rss-cointelegraph', rssCointelegraph),
@@ -244,6 +237,21 @@ export async function panenSumberGuru(unlockSumber: { tanggal: string | null; te
     ukur('rss-bitcoincom', rssBitcoinCom),
     ukur('binance-cms', cmsBinance),
   ]);
+  // DENYUT DIKUMPUL LALU DITULIS SEKALI — anti lost-update paralel
+  const at = new Date().toISOString();
+  const sDenyut = bacaStore();
+  const pasangan: [string, { items: BeritaSumber[]; u: UkurHasil }][] = [
+    ['rss-gnews-id', hasil[0]], ['rss-gnews-en', hasil[1]], ['rss-cointelegraph', hasil[2]],
+    ['rss-decrypt', hasil[3]], ['rss-bitcoincom', hasil[4]], ['binance-cms', hasil[5]],
+  ];
+  for (const [nama, h] of pasangan) {
+    const st = (sDenyut[nama] ??= { status: 'MATI', lastOkAt: null, ms: null, nItem: 0, nOk: 0, nGagal: 0, err: null });
+    st.ms = h.u.ms; st.nItem = h.u.nItem; st.err = h.u.err;
+    if (h.u.ok) { st.status = 'HIDUP'; st.lastOkAt = at; st.nOk++; }
+    else { st.status = 'MATI'; st.nGagal++; }
+  }
+  tulisStore(sDenyut);
+  const [gId, gEn, ct, dc, bc, cms] = hasil.map((h) => h.items);
   const semua = [...gId, ...gEn, ...ct, ...dc, ...bc, ...cms];
   // dedupe lintas sumber (Google News menyalin tajuk)
   const lihat = new Set<string>();
