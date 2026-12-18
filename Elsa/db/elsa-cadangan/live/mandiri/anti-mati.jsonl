@@ -1591,3 +1591,17 @@
 {"at":"2026-12-18T06:52:48.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":382,"rss_server_mb":1809}}
 {"at":"2026-12-18T06:53:08.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":367,"rss_server_mb":1844}}
 {"at":"2026-12-18T06:53:28.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":136,"rss_server_mb":1777}}
+{"at":"2026-12-18T06:54:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":435,"rss_server_mb":1742}}
+{"at":"2026-12-18T06:54:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":281,"rss_server_mb":1879}}
+{"at":"2026-12-18T06:55:09.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":440,"rss_server_mb":1787}}
+{"at":"2026-12-18T06:55:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":300,"rss_server_mb":1880}}
+{"at":"2026-12-18T06:55:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":261,"rss_server_mb":1933}}
+{"at":"2026-12-18T06:56:31.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":10628,"rss_mb":743,"kode1":"000","kode2":"000","kode30":"000","recv_q":""}}
+{"at":"2026-12-18T06:56:31.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-18T06:56:57.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-18T06:57:19.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-18T06:57:47.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-18T06:57:47.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-18T06:58:13.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-18T06:58:37.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-18T06:58:37.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}

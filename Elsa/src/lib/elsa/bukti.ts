@@ -118,10 +118,23 @@ export async function catatPraduga(d: { at: string; hargaKini: number; vonis: { 
   }
 }
 
-export async function catatLintasan(j: { at: string; harga: number; pola: { pola: string; arahPertama: 'NAIK' | 'TURUN' } | null; urutan: { harga: number; sisi: 'ATAS' | 'BAWAH'; jenis: string }[] | null }): Promise<void> {
+export async function catatLintasan(j: { at: string; harga: number; pola: { pola: string; arahPertama: 'NAIK' | 'TURUN' } | null; urutan: { harga: number; sisi: 'ATAS' | 'BAWAH'; jenis: string }[] | null; terbuka?: { id: string; pola: string; arahPertama: 'NAIK' | 'TURUN'; m1Harga: number; deadlineAt: string; keyakinan: number }[] }): Promise<void> {
   if (!(j.harga > 0)) return;
   const jamKunci = new Date().toISOString().slice(0, 13);
   const entri: EntriBukti[] = [];
+  const sudahPernah = new Set(muatLedger().map((x) => x.id));
+  // 0) salinan BUKTI prediksi pola lintasan yang TERBUKA — audit empiris
+  //    independen (bukti menilai dari harga aktual, bukan kalibrasi internal)
+  for (const t of j.terbuka ?? []) {
+    if (sudahPernah.has(`pol-${t.id}`)) continue;
+    const hJ = Math.min(72, Math.max(2, Math.round((Date.parse(t.deadlineAt) - Date.parse(j.at)) / 3_600_000) || 6));
+    entri.push({
+      id: `pol-${t.id}`, at: j.at, jenis: 'LINTASAN-POLA', arah: t.arahPertama, hargaMulai: j.harga, target: null, rentang: null,
+      horizonJam: hJ, jatuhTempo: t.deadlineAt,
+      keterangan: `pola ${t.pola} (M1 $${t.m1Harga}) keyakinan ${Math.round(t.keyakinan * 100)}% — salinan bukti independen prediksi internal lintasan`,
+      sumber: 'lintasan.keyakinanTerbuka', hash: crypto.createHash('sha256').update(`pol-${t.id}|${t.pola}`).digest('hex').slice(0, 16), kind: 'PREDIKSI', status: 'TERBUKA',
+    });
+  }
   // 1) M1 — magnet pertama yang DIKLAIM ditarik duluan — diadili sentuh 6 jam
   const m1 = j.urutan && j.urutan.length > 0 ? j.urutan[0] : undefined;
   if (m1 && m1.harga > 0 && Math.abs((m1.harga - j.harga) / j.harga) * 100 > 0.4) {
@@ -146,6 +159,8 @@ export async function catatLintasan(j: { at: string; harga: number; pola: { pola
   }
   const bukaAda = new Set(muatLedger().filter((x) => x.kind === 'PREDIKSI' && x.status === 'TERBUKA').map((x) => `${x.jenis}|${x.arah}|${x.target?.toFixed(5) ?? '-'}`));
   for (const e of entri) {
+    if (sudahPernah.has(e.id)) continue; // salinan pol- sudah pernah dicatat
+    if (e.jenis === 'LINTASAN-POLA' && e.id.startsWith('pol-')) { tulisEntri(e); continue; }
     if (bukaAda.has(`${e.jenis}|${e.arah}|${e.target?.toFixed(5) ?? '-'}`)) continue;
     tulisEntri(e);
   }

@@ -56,10 +56,18 @@ async function panenBybit(): Promise<{ ev: PeristiwaAuto[]; st: SumberStatus }> 
   const ev: PeristiwaAuto[] = [];
   let nBaris = 0;
   try {
-    const r = await fetch('https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=100', { signal: AbortSignal.timeout(15_000), cache: 'no-store' });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const j = (await r.json()) as { retCode?: number; result?: { list?: { title: string; description?: string; url: string; dateTimestamp: number; startDateTimestamp?: number; type?: { key?: string; title?: string } }[] } };
-    const L = j.result?.list ?? [];
+    // 3 kanal pengumuman resmi — cakupan lebih luas tanpa kunci
+    const kanal = ['new_crypto', 'latest_announcements', 'product_news'];
+    const L: { title: string; description?: string; url: string; dateTimestamp: number; startDateTimestamp?: number; type?: { key?: string; title?: string } }[] = [];
+    const terlihat = new Set<string>();
+    for (const k of kanal) {
+      try {
+        const r = await fetch(`https://api.bybit.com/v5/announcements/index?locale=en-US&type=${k}&limit=100`, { signal: AbortSignal.timeout(15_000), cache: 'no-store' });
+        if (!r.ok) continue;
+        const j = (await r.json()) as { retCode?: number; result?: { list?: { title: string; description?: string; url: string; dateTimestamp: number; startDateTimestamp?: number; type?: { key?: string; title?: string } }[] } };
+        for (const a of j.result?.list ?? []) if (!terlihat.has(a.url)) { terlihat.add(a.url); L.push(a); }
+      } catch { /* kanal gagal — kanal lain menyusul */ }
+    }
     nBaris = L.length;
     for (const a of L) {
       const teks = `${a.title} ${a.description ?? ''}`.toUpperCase();
@@ -132,18 +140,47 @@ async function probeSumber(nama: string, url: string): Promise<SumberStatus> {
   }
 }
 
+// ---- S5: Binance CMS (publik, probe hidup — parser artikel) ----
+async function panenBinance(): Promise<{ ev: PeristiwaAuto[]; st: SumberStatus }> {
+  const ev: PeristiwaAuto[] = [];
+  let nBaris = 0;
+  try {
+    const r = await fetch('https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query?type=1&pageNo=1&pageSize=20&catalog=48', { signal: AbortSignal.timeout(12_000), cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = (await r.json()) as { data?: { list?: { title?: string; releaseTime?: number; url?: string; catalogName?: string }[] } };
+    const L = j.data?.list ?? [];
+    nBaris = L.length;
+    for (const a of L) {
+      const teks = (a.title ?? '').toUpperCase();
+      if (!teks.includes('ELSA')) continue;
+      const ms = a.releaseTime ?? Date.now();
+      const masaDepan = ms > Date.now();
+      ev.push({
+        tgl: tglDari(ms), tipe: 'LISTING',
+        kejadian: (a.title ?? 'pengumuman Binance').slice(0, 160),
+        dampak: masaDepan ? 'pengumuman Binance — jadwal masa depan' : 'pengumuman Binance (rekam jejak)',
+        sumberUrl: a.url ?? 'https://www.binance.com/en/support/announcement',
+        sumberNama: 'binance-cms', nKonfirmasi: 1,
+        statusSiklus: masaDepan ? 'UMUMKAN' : 'TERLAKSANA', tingkat: 'RESMI',
+      });
+    }
+    return { ev, st: { nama: 'binance-cms', status: 'HIDUP', nBaris, nCocok: ev.length, catatan: 'CMS publik dijawab — parser artikel aktif (saringan ELSA)' } };
+  } catch (e) {
+    return { ev, st: { nama: 'binance-cms', status: 'MATI', nBaris: 0, nCocok: 0, catatan: e instanceof Error ? e.message.slice(0, 90) : 'gagal' } };
+  }
+}
+
 // ---------------- panen penuh (dipanggil organ 'kalender') ----------------
 export async function panenKalender(): Promise<LaporanPanen & { ringkas: Record<string, unknown> }> {
-  const [bybit, news] = await Promise.all([panenBybit(), panenNews()]);
+  const [bybit, news, binance] = await Promise.all([panenBybit(), panenNews(), panenBinance()]);
   const pendamping = await Promise.all([
     probeSumber('gate-announcements', 'https://api.gateio.ws/api/v4/announcements?limit=5'),
     probeSumber('bitget-announcements', 'https://api.bitget.com/api/v2/public/announcements?language=en_US&pageSize=5'),
-    probeSumber('binance-cms', 'https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query?type=1&pageNo=1&pageSize=5'),
     probeSumber('defillama-emissions', 'https://api.llama.fi/emissions'),
   ]);
 
   // verifikasi silang: hari + tipe sama → naikkan nKonfirmasi + status DIKONFIRMASI
-  const gabung: PeristiwaAuto[] = [...bybit.ev, ...news.ev];
+  const gabung: PeristiwaAuto[] = [...bybit.ev, ...news.ev, ...binance.ev];
   const terlihat = new Map<string, PeristiwaAuto[]>();
   for (const e of gabung) {
     const kunci = `${e.tgl}|${e.tipe}`;
@@ -174,7 +211,7 @@ export async function panenKalender(): Promise<LaporanPanen & { ringkas: Record<
     }
   }
 
-  const sumber = [bybit.st, news.st, ...pendamping];
+  const sumber = [bybit.st, news.st, binance.st, ...pendamping];
   const laporan: LaporanPanen & { ringkas: Record<string, unknown> } = {
     at: new Date().toISOString(),
     sumber,

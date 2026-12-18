@@ -158,6 +158,7 @@ const lintasanBeat = async (): Promise<Record<string, unknown>> => {
     at: jiwa.at, harga: jiwa.harga,
     pola: jiwa.pola ? { pola: jiwa.pola.pola, arahPertama: jiwa.pola.arahPertama } : null,
     urutan: jiwa.urutan.slice(0, 2).map((u) => ({ harga: u.harga, sisi: u.sisi, jenis: u.jenis })),
+    terbuka: jiwa.keyakinanTerbuka.slice(0, 8).map((t) => ({ id: t.id, pola: t.pola, arahPertama: t.arahPertama, m1Harga: t.m1.harga, deadlineAt: t.deadlineAt, keyakinan: t.keyakinan })),
   });
   return {
     catatan: 'M1 + pola DIKUNCI ke buku bukti; pengadilan lintasan internal tetap jalan (kalibrasi pola/jalur)',
