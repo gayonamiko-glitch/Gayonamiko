@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T02:41:05.083Z",
+ "at": "2026-12-18T02:46:05.634Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -8,13 +8,14 @@
   "skor": {
    "korbanShort": 2,
    "untungShort": 0,
-   "korbanLong": 0,
+   "korbanLong": 1,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
    "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "LSR akun 0.6558 — ritel membidik short ke arah kuat (FAKTA Gate)"
+   "LSR akun 0.6558 — ritel membidik short ke arah kuat (FAKTA Gate)",
+   "dinding ask spot imbalanced -0.56 — distribusi ke atas (FAKTA order book)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -48,22 +49,24 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.11000 (+5.63%)",
-    "status": "DINGIN",
+    "nilaiKini": "0.10500 (+1.07%)",
+    "status": "SENJATA",
     "arah": "ATAS"
    },
    {
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.012",
-    "status": "DINGIN",
-    "arah": "NULL"
+    "nilaiKini": "-0.563",
+    "status": "SENJATA",
+    "arah": "TURUN"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
-   "LSR-PANCING"
+   "LSR-PANCING",
+   "SEROK-MAGNET",
+   "SPOT-ABSORPSI"
   ],
   "koinsidenTangga": 1,
   "arahKoinsiden": "NAIK"
@@ -92,7 +95,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -117,7 +120,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -142,7 +145,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -167,7 +170,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -192,7 +195,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -217,7 +220,7 @@
       "harga": 0.12
      }
     ],
-    "targetSerok": 0.098933,
+    "targetSerok": 0.105,
     "statusPerilaku": "KOKOH"
    }
   ],
@@ -226,7 +229,7 @@
    0.11,
    0.115,
    0.12,
-   0.13,
+   0.125,
    0.135,
    0.14,
    0.2,
@@ -235,7 +238,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 449,
+   "ms": 576,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -268,20 +271,20 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-18T02:41:05.084Z"
+   "at": "2026-12-18T02:46:05.634Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-NAIK skor 6.4 (BBM 12, kepercayaan 50%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.0%, LSR akun 0.66, imbalance 0.01; target serok 0.11000 (+5.63%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-NAIK skor 5.7 (BBM 12, kepercayaan 49%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.0%, LSR akun 0.66, imbalance -0.56; target serok 0.10500 (+1.07%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.11,
+   "harga": 0.105,
    "fuel": 0,
    "dasar": "PERKIRAAN",
-   "jarakPct": 5.63
+   "jarakPct": 1.07
   },
   "kejujuran": [
    "F1 dasar sumber: 6/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -327,9 +330,9 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 1 (koinsiden 1) | split 2 masuk @ zona 0.10113 — 0.10426 (FAKTA harga kini 0.10426) | target serok 0.11000 = +5.63% dari harga; fuel $0 | invalidasi di 0.09794 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 12/100 · kepercayaan 50% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 3 (koinsiden 1) | split 2 masuk @ zona 0.10102 — 0.10414 (FAKTA harga kini 0.10414) | target serok 0.10500 = +1.07% dari harga; fuel $0 | invalidasi di 0.09771 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 12/100 · kepercayaan 49% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
-  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=28 · deltaOI=14 · lsr=14 · takerSkew=7 · likuidasiRiil=0 · serokOnchain=42 · momentum=21 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
+  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=32 · deltaOI=16 · lsr=16 · takerSkew=8 · likuidasiRiil=0 · serokOnchain=48 · momentum=24 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "taker skew kini dari jejak trade resmi (Bybit recent-trade taker sungguhan, satuan sah) — lsr_taker Gate tinggal sampel punggungan berlabel CAMPURAN",
   "LSR akun = median satuan resmi (Bybit account-ratio + Gate lsr_account) — bukan lagi tebakan",
   "delta OI 12j = median (Gate contract_stats 1h + Bybit open-interest history)",

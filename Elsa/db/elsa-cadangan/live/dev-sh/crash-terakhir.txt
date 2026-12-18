@@ -1,4 +1,33 @@
-    at async panenBerita (src/lib/elsa/guru.ts:373:17)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:569:33)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/pharos 404 in 193ms (compile: 171ms, render: 22ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:569:33)
+  335 |     try {
+  336 |       const zai = await ZAI.create();
+> 337 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  338 |       return hasil.map((r) => {
+  339 |         const o = rec(r);
+  340 |         return {
+ GET /api/pharos 404 in 24ms (compile: 3ms, render: 21ms)
+ GET /api/elsa 200 in 1493ms (compile: 2ms, render: 1490ms)
+ GET /api/elsa 200 in 1651ms (compile: 1909µs, render: 1650ms)
+ GET /api/eul 404 in 25ms (compile: 4ms, render: 21ms)
+ GET /api/bluai 404 in 22ms (compile: 3ms, render: 19ms)
+ GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:337:22)
+    at async panenBerita (src/lib/elsa/guru.ts:371:17)
     at async denyutGuruLatar (src/lib/elsa/guru.ts:569:33)
   335 |     try {
   336 |       const zai = await ZAI.create();
@@ -8,33 +37,4 @@
   339 |         const o = rec(r);
   340 |         return {
 [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 23ms (compile: 3ms, render: 21ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, render: 20ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, render: 21ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 22ms (compile: 1847µs, render: 20ms)
- POST /api/elsa/guru 200 in 61s (compile: 1722µs, render: 61s)
- GET /api/elsa 200 in 26ms (compile: 2ms, render: 24ms)
- GET /api/elsa 200 in 29ms (compile: 2ms, render: 27ms)
- GET /api/elsa 200 in 21ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, render: 19ms)
- GET /api/elsa 200 in 62ms (compile: 3ms, render: 59ms)
- GET /api/elsa 200 in 48ms (compile: 1585µs, render: 46ms)
- GET /api/elsa 200 in 47ms (compile: 2ms, render: 45ms)
- GET /api/elsa/radar-roso 200 in 479ms (compile: 20ms, render: 459ms)
- GET /api/elsa/wallstreet 200 in 430ms (compile: 20ms, render: 410ms)
- GET /api/elsa/radar-roso 200 in 478ms (compile: 17ms, render: 461ms)
- GET /api/bluai 404 in 77ms (compile: 50ms, render: 28ms)
- GET /api/bluai/ujian-mandiri 404 in 25ms (compile: 2ms, render: 22ms)
- POST /api/bluai 404 in 22ms (compile: 2ms, render: 20ms)
- GET /api/elsa/wallstreet 200 in 1645ms (compile: 19ms, render: 1626ms)
- GET /api/elsa 200 in 35ms (compile: 1599µs, render: 34ms)
- GET /api/elsa/bissbol 200 in 1662ms (compile: 1511µs, render: 1660ms)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1541µs, render: 4ms)
- GET /api/elsa/bissbol 200 in 1980ms (compile: 3ms, render: 1978ms)
- GET /api/elsa/radar-roso 200 in 4ms (compile: 1786µs, render: 2ms)
- GET /api/elsa/wallstreet 200 in 128ms (compile: 1342µs, render: 126ms)
- GET /api/elsa/wallstreet 200 in 183ms (compile: 1503µs, render: 181ms)
- GET /api/elsa/nadi 200 in 65ms (compile: 3ms, render: 62ms)
- GET /api/elsa/nadi 200 in 76ms (compile: 4ms, render: 72ms)
+ GET /api/elsa 200 in 20ms (compile: 2ms, render: 18ms)
