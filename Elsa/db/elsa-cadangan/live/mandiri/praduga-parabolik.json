@@ -1,14 +1,14 @@
 {
- "at": "2026-12-18T09:58:41Z",
+ "at": "2026-12-18T10:02:54Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 52.9,
+ "masihNaikSkor": 41.2,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10498,
+ "harga": 0.10528,
  "puncak24j": 0.11611,
- "umurPuncakMenit": 880.3,
- "drawdownPct": 9.59,
+ "umurPuncakMenit": 887.4,
+ "drawdownPct": 9.33,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.12%, 13/15 menit positif",
-  "puncak 24j 880 mnt lalu, harga 9.6% di bawahnya",
-  "tarik-balik 9.6% dari puncak",
-  "imbang beli +53%",
-  "perubahan 24j -4.55%",
+  "momen5m -0.03%, 8/15 menit positif",
+  "puncak 24j 887 mnt lalu, harga 9.3% di bawahnya",
+  "tarik-balik 9.3% dari puncak",
+  "imbang beli +91%",
+  "perubahan 24j -4.04%",
   "funding 0.005% — dingin",
-  "ritme menit naik 13/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-18T09:58:41Z",
+  "at": "2026-12-18T10:02:54Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-18T08:58:16Z",
+  "prediksiAt": "2026-12-18T09:01:54Z",
   "prediksi": "LEMAH",
-  "harga0": 0.10512,
-  "harga60m": 0.10498,
-  "chgPct": -0.13,
+  "harga0": 0.10535,
+  "harga60m": 0.10528,
+  "chgPct": -0.07,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-18T09:58:41Z",
+  "at": "2026-12-18T10:02:54Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.52M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.90% / Dropstab +22.25%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312521406,
+  "modelBeredar": 312523153,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.9,
    "vsDropstabPct": 22.25,
