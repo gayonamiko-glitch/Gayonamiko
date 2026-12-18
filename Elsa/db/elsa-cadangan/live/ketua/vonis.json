@@ -1,43 +1,7 @@
 {
- "at": "2026-12-18T08:03:43.812Z",
- "sig": "SELL|76|0.10487|0.1025629|0.1061284",
+ "at": "2026-12-18T08:09:04.246Z",
+ "sig": "SELL|76|0.10525|0.1029345|0.106513",
  "riwayat": [
-  {
-   "at": "2026-12-18T06:50:34.789Z",
-   "sig": "SELL|84|0.10413|0.1018391|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 84,
-   "guard": "EKSEKUSI",
-   "entry": 0.10413,
-   "target": 0.1018391,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 1.6
-  },
-  {
-   "at": "2026-12-18T06:52:38.554Z",
-   "sig": "SELL|84|0.10403|0.1017413|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 84,
-   "guard": "EKSEKUSI",
-   "entry": 0.10403,
-   "target": 0.1017413,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 1.69
-  },
-  {
-   "at": "2026-12-18T06:55:10.302Z",
-   "sig": "SELL|84|0.104|0.101712|0.1057912",
-   "arah": "SELL",
-   "keyakinan": 84,
-   "guard": "EKSEKUSI",
-   "entry": 0.104,
-   "target": 0.101712,
-   "targetPct": 2.2,
-   "stop": 0.1057912,
-   "stopPct": 1.72
-  },
   {
    "at": "2026-12-18T06:57:11.184Z",
    "sig": "SELL|84|0.10403|0.1017413|0.1057912",
@@ -480,6 +444,42 @@
    "target": 0.1025629,
    "targetPct": 2.2,
    "stop": 0.1061284,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:05:52.314Z",
+   "sig": "SELL|76|0.10492|0.1026118|0.106179",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10492,
+   "target": 0.1026118,
+   "targetPct": 2.2,
+   "stop": 0.106179,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:07:28.297Z",
+   "sig": "SELL|76|0.10475|0.1024455|0.106007",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10475,
+   "target": 0.1024455,
+   "targetPct": 2.2,
+   "stop": 0.106007,
+   "stopPct": 1.2
+  },
+  {
+   "at": "2026-12-18T08:09:04.246Z",
+   "sig": "SELL|76|0.10525|0.1029345|0.106513",
+   "arah": "SELL",
+   "keyakinan": 76,
+   "guard": "EKSEKUSI",
+   "entry": 0.10525,
+   "target": 0.1029345,
+   "targetPct": 2.2,
+   "stop": 0.106513,
    "stopPct": 1.2
   }
  ]
