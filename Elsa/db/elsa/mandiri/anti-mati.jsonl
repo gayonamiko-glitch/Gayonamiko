@@ -1803,3 +1803,4 @@
 {"at":"2026-12-18T09:41:25.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
 {"at":"2026-12-18T09:41:46.000Z","kejadian":"BANGKIT","detail":{"detik":12,"kode":200}}
 {"at":"2026-12-18T09:58:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":153,"rss_server_mb":1949}}
+{"at":"2026-12-18T10:14:32.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
