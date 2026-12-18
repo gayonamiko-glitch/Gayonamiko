@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T07:03:36.973Z",
+ "at": "2026-12-18T07:08:40.452Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,38 +7,38 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 747,
+   "pesanTotal": 763,
    "kejadianKoin": 0,
    "sambungUlang": 0,
-   "atTerakhir": "2026-12-18T07:03:19.978Z"
+   "atTerakhir": "2026-12-18T07:08:40.131Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 746,
+   "pesanTotal": 762,
    "kejadianKoin": 0,
    "sambungUlang": 0,
    "atTerakhir": null
   }
  },
  "kejadianKoin": 0,
- "pesanTotal": 1493,
+ "pesanTotal": 1525,
  "sambungUlang": 0,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.10427,
+  "hargaKini": 0.10408,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
    "harga": 0.11,
-   "jarakPct": 5.5,
+   "jarakPct": 5.69,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.0990565,
+   "harga": 0.098876,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
@@ -62,7 +62,7 @@
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 5.5
+   "jarakPct": 5.69
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
@@ -73,15 +73,15 @@
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2914293.6,
-   "drop5mPct": -0.02,
+   "oiUsd": 2913296.59,
+   "drop5mPct": -0.03,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.10427,
+ "hargaKini": 0.10408,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
