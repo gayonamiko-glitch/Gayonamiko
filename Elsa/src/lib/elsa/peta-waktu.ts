@@ -317,6 +317,15 @@ export function kumpulkanMagnet(modal: ModalData | null, cs: Candle[], harga: nu
       if (t.harga < harga * 0.996) bawah.push({ harga: t.harga, jenis: 'likuidasi-long', usd: t.usd, narasi: `cluster likuidasi LONG ${t.jarakPct.toFixed(1)}% — ${fmtUsd(t.usd)} long terancam (magnet turun)`, sumberBensin: ['peta likuidasi Bybit×Gate'] });
     }
   }
+  // E11/F2 (mandat 2026-12-18): magnet dari LIKUIDASI RIIL — jejak per-order
+  // NYATA (WS Bybit/Binance + REST Gate) menandai titik yang TERBUKTI menarik
+  // likuidasi, bukan tebakan; bobot sumber berbeda agar bisa ditelusuri.
+  if (modal?.likuidasiRiil?.magnetRiil) {
+    const mr = modal.likuidasiRiil.magnetRiil;
+    const narasiRiil = `magnet LIKUIDASI RIIL ${mr.sisi.toUpperCase()} (+${mr.jarakPct.toFixed(1)}%) — ${fmtUsd(mr.usd)} likuidasi nyata 24 jam terkonsentrasi di sini (jejak per-order WS Bybit/Binance + REST Gate — bukan estimasi)`;
+    if (mr.sisi === 'short' && mr.harga > harga * 1.004) atas.push({ harga: mr.harga, jenis: 'likuidasi-short', usd: mr.usd, narasi: narasiRiil, sumberBensin: ['likuidasi riil multi-venue (kolektor WS)'] });
+    if (mr.sisi === 'long' && mr.harga < harga * 0.996) bawah.push({ harga: mr.harga, jenis: 'likuidasi-long', usd: mr.usd, narasi: narasiRiil, sumberBensin: ['likuidasi riil multi-venue (kolektor WS)'] });
+  }
   if (modal?.portal.bencanaNaik?.triggerHarga && modal.portal.bencanaNaik.triggerHarga > harga * 1.01) {
     const pn = modal.portal.bencanaNaik;
     atas.push({ harga: pn.triggerHarga, jenis: 'portal-waktu', usd: pn.korbanUsd, narasi: `portal waktu naik: trigger ${((pn.triggerHarga / harga - 1) * 100).toFixed(1)}% (p24j ${(pn.prob24j * 100).toFixed(0)}%) — ${fmtUsd(pn.korbanUsd)} short tersapu → kaskade ke ${pn.hargaAkhir.toPrecision(5)}`, sumberBensin: ['portal waktu likuidasi'] });

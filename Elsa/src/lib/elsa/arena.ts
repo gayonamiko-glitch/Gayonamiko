@@ -1257,7 +1257,7 @@ async function bangunPayload(): Promise<Record<string, unknown>> {
       harga: hargaNow,
       magnets: { atas: dedupAtas, bawah: dedupBawah },
       bensinNaik: petaWaktu.bensinNaik.skor, bensinTurun: petaWaktu.bensinTurun.skor,
-      modal: modalFull ? { likuidasi: modalFull.likuidasi ?? null, funding: modalFull.funding ?? { sekarang: 0 }, whaleTop: modalFull.whaleTop ?? { klasifikasi: '' }, whale: modalFull.whale ?? { spotNet: 0 } } : null,
+      modal: modalFull ? { likuidasi: modalFull.likuidasi ?? null, likuidasiRiil: modalFull.likuidasiRiil ?? null, funding: modalFull.funding ?? { sekarang: 0 }, whaleTop: modalFull.whaleTop ?? { klasifikasi: '' }, whale: modalFull.whale ?? { spotNet: 0 } } : null,
       oiD24j: modalFull?.oi.delta24j ?? null,
       hargaDelta24j: modalFull?.oi.hargaDelta24j ?? null,
       orangRasioLong: modalFull?.orang.rasioLong ?? null,

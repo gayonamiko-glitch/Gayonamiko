@@ -40041,3 +40041,7 @@
 {"at":"2026-12-18T05:44:45.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T05:45:47.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-18T05:46:57.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T05:48:04.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-18T05:49:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T05:50:09.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-18T05:51:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

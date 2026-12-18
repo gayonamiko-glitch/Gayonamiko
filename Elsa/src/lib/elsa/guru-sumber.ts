@@ -116,7 +116,7 @@ function toBerita(items: RssItem[], sumberId: string): BeritaSumber[] {
   return items.map((it) => ({
     judul: it.judul, url: it.link, host: sumberId, tanggal: it.tanggal,
     ringkas: it.ringkas,
-    kata: /elsa|heyelsa/i.test(it.judul) || /elsa|heyelsa/i.test(it.ringkas) ? 'ELSA' : 'PASAR',
+    kata: (/elsa|heyelsa/i.test(it.judul) || /elsa|heyelsa/i.test(it.ringkas) ? 'ELSA' : 'PASAR') as 'ELSA' | 'PASAR',
     sumberId,
   }));
 }
@@ -145,7 +145,7 @@ async function cmsBinance(): Promise<BeritaSumber[]> {
     host: 'binance-cms',
     tanggal: a.releaseDate ? new Date(a.releaseDate).toISOString() : '—',
     ringkas: `pengumuman resmi exchange katalog "${a.catalogName ?? 'New Cryptocurrency Listing'}" — bahan kalender listing otomatis`,
-    kata: /elsa|heyelsa/i.test(String(a.title ?? '')) ? 'ELSA' : 'PASAR',
+    kata: (/elsa|heyelsa/i.test(String(a.title ?? '')) ? 'ELSA' : 'PASAR') as 'ELSA' | 'PASAR',
     sumberId: 'binance-cms',
   })).filter((b) => b.judul !== '—');
 }
@@ -259,9 +259,12 @@ export async function panenSumberGuru(unlockSumber: { tanggal: string | null; te
     fs.writeFileSync(`${DIR}/sumber-terakhir.json`, JSON.stringify({ at: new Date().toISOString(), kalender }));
   } catch { /* abai */ }
   const s = bacaStore();
-  const denyut = Object.entries(s)
+  const denyut: { id: string; status: 'HIDUP' | 'MATI'; lastOkAt: string | null; ms: number | null; nItem: number }[] = Object.entries(s)
     .filter(([k]) => k !== 'ditolak')
-    .map(([id, st]) => ({ id, status: st.status, lastOkAt: st.lastOkAt, ms: st.ms, nItem: st.nItem }));
+    .map(([id, st]) => {
+      const d = st as DenyutSumber;
+      return { id, status: d.status, lastOkAt: d.lastOkAt, ms: d.ms, nItem: d.nItem };
+    });
   const hidup = denyut.filter((d) => d.status === 'HIDUP').length;
   const teks = `SUMBER GURU ${hidup}/${denyut.length} HIDUP — berita ${berita.length} tajuk (ELSA ${berita.filter((b) => b.kata === 'ELSA').length}) · kalender otomatis ${kalender.length} event (${kalender.filter((e) => e.status === 'DIKONFIRMASI').length} DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.`;
   return {

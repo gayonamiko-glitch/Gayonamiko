@@ -571,7 +571,7 @@ function bangunLikuidasiRiil(harga: number, estimasi: ReturnType<typeof petaLiku
     'binance-ws': 'WS forceOrder publik tanpa-kunci — pembanding per-order Binance futures',
     'gate-rest': 'REST liq_orders polling 5 menit — per-order Gate (quanto 10)',
   };
-  const perVenue = Object.entries(kolektor.venue).map(([venue, st]) => {
+  const perVenue: { venue: string; jenis: string; status: string; n24j: number; longUsd: number; shortUsd: number; lastMsgAt: string | null; lastErr: string | null; catatan: string }[] = Object.entries(kolektor.venue).map(([venue, st]) => {
     const k24 = kej.filter((k) => k.venue === venue.replace('-ws', '').replace('-rest', ''));
     const longUsd = k24.filter((k) => k.sisi === 'long').reduce((s, k) => s + k.usd, 0);
     const shortUsd = k24.filter((k) => k.sisi === 'short').reduce((s, k) => s + k.usd, 0);

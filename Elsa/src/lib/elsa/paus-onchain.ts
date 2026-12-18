@@ -65,7 +65,7 @@ export type PausOnchain = {
   aliran: AliranOnchain[];
   top10Pct: number; whaleNonKontrakPct: number;
   validasiSilang: { cocokTape: number; totalTransfer: number; teks: string };
-  denyut: { status: 'HIDUP' | 'MATI'; lastOkAt: string | null; ms: number | null; nOk: number; nGagal: number; riwayat: { ok: boolean; at: string }[] };
+  denyut: { status: 'HIDUP' | 'MATI'; lastOkAt: string | null; ms: number | null; nOk: number; nGagal: number; riwayat: { ok: boolean; at: string }[]; teks: string };
   jujur: string[];
 };
 
@@ -119,7 +119,8 @@ function klasifikasi(a?: BsAddr | null): { label: string; jenis: JenisLabel } {
 const isExchange = (a?: BsAddr | null) => /exchange|binance|coinbase|gate|okx|bybit|upbit|mexc|kucoin|htx|bitget/i.test(tagsOf(a).join(' '));
 const isDex = (a?: BsAddr | null) => /router|pool|pair|pancake|uniswap|aggregation|v3|v2|lbp|curve|balancer/i.test(`${tagsOf(a).join(' ')} ${a?.name ?? ''}`);
 
-type ProfilLama = { [alamat: string]: { pertama: string; nSnap: number } };
+type ProfilPrev = { pertama: string; nSnap: number; holdingTerakhir?: number; label?: string; jenisLabel?: JenisLabel };
+type ProfilLama = Record<string, ProfilPrev>;
 
 function bacaProfilLama(): ProfilLama {
   try {
@@ -144,6 +145,23 @@ function bacaDenyut(): { nOk: number; nGagal: number; riwayat: { ok: boolean; at
     const j = JSON.parse(fs.readFileSync(F_DENYUT, 'utf8')) as { nOk?: number; nGagal?: number; riwayat?: { ok: boolean; at: string }[] };
     return { nOk: j.nOk ?? 0, nGagal: j.nGagal ?? 0, riwayat: Array.isArray(j.riwayat) ? j.riwayat.slice(-24) : [] };
   } catch { return { nOk: 0, nGagal: 0, riwayat: [] }; }
+}
+
+// ---- transfer diperluas: ikut cursor next_page_params sampai 3 halaman ----
+// (50 transfer terakhir saja didominasi swap DEX kecil — jendela paus kurang gemuk)
+async function ambilTransfers(): Promise<BsTransfer[]> {
+  const out: BsTransfer[] = [];
+  let path = `/tokens/${KONTRAK}/transfers`;
+  for (let i = 0; i < 3; i++) {
+    const j = (await ambilBs(path)) as { items?: BsTransfer[]; next_page_params?: Record<string, unknown> | null };
+    out.push(...(j.items ?? []));
+    const np = j.next_page_params;
+    if (!np || out.length >= 150) break;
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(np)) q.set(k, String(v));
+    path = `/tokens/${KONTRAK}/transfers?${q.toString()}`;
+  }
+  return out;
 }
 
 function tulisDenyut(d: { nOk: number; nGagal: number; riwayat: { ok: boolean; at: string }[] }, lastOkAt: string | null, ms: number | null): void {
@@ -175,7 +193,7 @@ export async function pausOnchain(hargaRef: number | null, tapeBesar: { at: numb
     const [info, holdersJ, transferJ] = await Promise.all([
       ambilBs(`/tokens/${KONTRAK}`),
       ambilBs(`/tokens/${KONTRAK}/holders`),
-      ambilBs(`/tokens/${KONTRAK}/transfers`),
+      ambilTransfers().then((items) => ({ items })),
     ] as [Promise<Record<string, unknown>>, Promise<{ items?: BsHolder[] }>, Promise<{ items?: BsTransfer[] }>]);
     ms = Date.now() - t0;
     ok = true;
@@ -201,13 +219,13 @@ export async function pausOnchain(hargaRef: number | null, tapeBesar: { at: numb
       const holding = weiTo(it.value);
       const sharePct = supply && supply > 0 ? (holding / supply) * 100 : 0;
       const kl = klasifikasi(it.address);
-      const prev = lama[alamat];
-      const delta = prev ? holding - Number((prev as unknown as { holdingTerakhir?: number }).holdingTerakhir ?? 0) : 0;
-      return { alamat, holding, sharePct, ...kl, kontrak: !!it.address?.is_contract, prev };
+      const prev: ProfilPrev | undefined = lama[alamat];
+      const delta = prev?.holdingTerakhir != null ? holding - prev.holdingTerakhir : 0;
+      return { alamat, holding, sharePct, ...kl, kontrak: !!it.address?.is_contract, delta, prev };
     });
     for (const p of profilMentah) {
       if (!p.alamat) continue;
-      const sudah = kini[p.alamat] ?? { pertama: at, nSnap: 0 };
+      const sudah: ProfilPrev = kini[p.alamat] ?? { pertama: at, nSnap: 0 };
       kini[p.alamat] = { ...sudah, pertama: sudah.pertama ?? at, nSnap: sudah.nSnap + 1, holdingTerakhir: p.holding, label: p.label, jenisLabel: p.jenis };
       profil.push({
         alamat: p.alamat, pendek: pendek(p.alamat), label: p.label, jenisLabel: p.jenis, kontrak: p.kontrak,

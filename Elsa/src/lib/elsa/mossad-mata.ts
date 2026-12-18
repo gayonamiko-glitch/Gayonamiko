@@ -55,6 +55,9 @@ async function ambilJson<T>(url: string, timeoutMs = 10_000): Promise<T> {
 }
 
 // ---------------- denyut registry per mata ----------------
+// READ-MODIFY-WRITE per id: lima mata berjalan PARALEL — tulis mentah akan
+// saling menimpa (lost-update). Setiap pencatatan membaca ulang disk dan
+// menyentuh HANYA id miliknya, jadi denyut mata lain tidak hilang.
 type DenyutStore = Record<string, { lastOkAt: string | null; ms: number | null; sampel: number; hasilUji: string; err: string | null; riwayat: { ok: boolean; at: string }[] }>;
 function bacaStore(): DenyutStore {
   try { return JSON.parse(fs.readFileSync(F_DENYUT, 'utf8')) as DenyutStore; } catch { return {}; }
@@ -62,31 +65,37 @@ function bacaStore(): DenyutStore {
 function tulisStore(s: DenyutStore): void {
   try { fs.mkdirSync(DIR, { recursive: true }); fs.writeFileSync(F_DENYUT, JSON.stringify(s)); } catch { /* abai */ }
 }
-
-/** PEMULIHAN + PEMBARUAN: jalankan satu mata dengan retry 2x + catat denyutnya. */
-async function ukurMata<T>(id: string, fn: () => Promise<T>): Promise<T | null> {
-  const store = bacaStore();
-  const st = (store[id] ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: 'belum diuji', err: null, riwayat: [] });
+function catat(id: string, ok: boolean, ms: number, err?: string | null, hasilUji?: string): void {
+  const s = bacaStore();
+  const st = (s[id] ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: 'belum diuji', err: null, riwayat: [] });
   const at = new Date().toISOString();
+  st.ms = ms;
+  st.riwayat = [...st.riwayat, { ok, at }].slice(-24);
+  if (ok) { st.lastOkAt = at; st.sampel++; st.err = null; } else { st.err = (err ?? 'gagal').slice(0, 140); }
+  if (hasilUji) st.hasilUji = hasilUji;
+  tulisStore(s);
+}
+/** hanya set hasilUji tanpa menghitung denyut (dipanggil di dalam fn agar sampel tidak ganda) */
+function catatHasilUji(id: string, teks: string): void {
+  const s = bacaStore();
+  const st = (s[id] ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: 'belum diuji', err: null, riwayat: [] });
+  st.hasilUji = teks;
+  tulisStore(s);
+}
+
+/** PEMULIHAN + PEMBARUAN: jalankan satu mata dengan retry 2x + catat denyutnya (RMW per id). */
+async function ukurMata<T>(id: string, fn: () => Promise<T>): Promise<T | null> {
   const t0 = Date.now();
   for (let i = 0; i < 2; i++) {
     try {
       const r = await fn();
-      st.ms = Date.now() - t0;
-      st.lastOkAt = at;
-      st.err = null;
-      st.riwayat = [...st.riwayat, { ok: true, at }].slice(-24);
-      st.sampel++; // tiap denyut sukses = 1 sampel denyut mandiri
-      tulisStore(store);
+      catat(id, true, Date.now() - t0);
       return r;
     } catch (e) {
-      st.err = (e instanceof Error ? e.message : 'gagal').slice(0, 140);
       if (i === 0) await new Promise((r) => setTimeout(r, 900));
+      else catat(id, false, Date.now() - t0, e instanceof Error ? e.message : 'gagal');
     }
   }
-  st.ms = Date.now() - t0;
-  st.riwayat = [...st.riwayat, { ok: false, at }].slice(-24);
-  tulisStore(store);
   return null;
 }
 
@@ -138,10 +147,8 @@ async function lsrAmbil(): Promise<LsrTerstruktur> {
     fs.appendFileSync(F_LSR_LEDGER, JSON.stringify({ at, buy: byok ? buy : null, sell: byok ? sell : null, gateLong: gok ? gl : null, gateShort: gok ? gs : null, lsrTeri }) + '\n');
   } catch { /* ledger gagal tak mematikan mata */ }
   const hasilUji = `validasi bentuk: Bybit ${byok ? 'LULUS (buy+sell≈1)' : 'GAGAL'}, Gate ${gok ? `LULUS (${gl}L/${gs}S akun nyata)` : 'GAGAL'} · lsrTeri=${lsrTeri?.toFixed(3) ?? 'NULL'}`;
-  // catat hasil uji ke denyut mata (read-modify-write satu file — anti-race)
-  const s = bacaStore();
-  (s.lsr ??= { lastOkAt: null, ms: null, sampel: 0, hasilUji: '', err: null, riwayat: [] }).hasilUji = hasilUji;
-  tulisStore(s);
+  // catat hasil uji ke denyut mata (tanpa hitung denyut — anti sampel ganda)
+  catatHasilUji('lsr', hasilUji);
   return {
     lsrTeri, buy: byok ? buy : null, sell: byok ? sell : null,
     gateLong: gok ? gl : null, gateShort: gok ? gs : null,

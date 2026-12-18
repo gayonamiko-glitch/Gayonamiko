@@ -174,7 +174,7 @@ function bukaBinance(): void {
         const s = String(ev.data);
         if (s === 'pong') return;
         try {
-          const j = JSON.parse(s) as { data?: { e?: string; o?: { S?: string; q?: string; ap?: string; T?: number } } };
+          const j = JSON.parse(s) as { data?: { e?: string; o?: { S?: string; q?: string; p?: string; ap?: string; z?: string; T?: number } } };
           const o = j.data?.o;
           if (!o) return;
           const harga = Number(o.ap ?? o.p), koin = Number(o.q ?? o.z), atMs = Number(o.T);
