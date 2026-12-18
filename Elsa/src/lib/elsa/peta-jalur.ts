@@ -24,7 +24,7 @@ const SIMBOL = 'ELSAUSDT';
 const SIMBOL_G = 'ELSA_USDT';
 const KONTRAK = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 
-export type JalurKemampuan = { nama: string; url: string; kunci: string[] };
+export type JalurKemampuan = { nama: string; url: string; kunci: string[] | null };
 export type Kemampuan = { id: string; label: string; jalur: JalurKemampuan[] };
 
 // jalur = URL AKTUAL yang dipakai kode produksi (bukan jalur hipotesis)
@@ -148,7 +148,8 @@ async function probeJalur(j: JalurKemampuan): Promise<HasilJalur> {
     if (j.kunci) {
       try {
         const obj = JSON.parse(teks) as Record<string, unknown>;
-        sah = j.kunci.every((k) => k in (obj as object)) || j.kunci.every((k) => k in (JSON.parse((obj as { result?: unknown })?.result as string ?? '{}') as object));
+        const res = (typeof obj['result'] === 'object' && obj['result'] !== null ? obj['result'] : obj) as Record<string, unknown>;
+        sah = typeof res === 'object' && j.kunci.every((k) => k in res);
       } catch {
         sah = teks.includes(j.kunci[0]); // fallback longgar — bukti konten
       }

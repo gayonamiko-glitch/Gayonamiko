@@ -11,6 +11,7 @@ import { getPraduga } from './praduga';
 import { bacaLintasanJiwa } from './lintasan';
 import { catatPraduga, catatLintasan, adiliPrediksiTertunda } from './bukti';
 import { panenKalender } from './kalender-auto';
+import { petaJalur } from './peta-jalur';
 import type { OrganDef } from './organ';
 
 const BASE = 'http://127.0.0.1:3000';
@@ -185,6 +186,16 @@ const kalenderBeat = async (): Promise<Record<string, unknown>> => {
   };
 };
 
+// ---------------- JALUR — peta endpoint hidup per-kemampuan (RESETSKILLALL) ----------------
+const jalurBeat = async (): Promise<Record<string, unknown>> => {
+  const p = await petaJalur();
+  return {
+    catatan: p.catatan, ...p.ringkas,
+    alarm: p.alarm.slice(0, 3).map((a) => `${a.kemampuan}:${a.status}`),
+    detail: p.kemampuan.filter((k) => k.status !== 'LENGKAP').map((k) => `${k.id} ${k.status} hidup=${k.hidup.join('+')}`),
+  };
+};
+
 export const organDefs: OrganDef[] = [
   { id: 'arena', label: 'ARENA V17 (payload induk)', intervalTargetMs: 180_000, catatan: 'mandat E12.1 — denyut 3 mnt terbukti, bukan deklaratif', beat: arenaBeat, jedaAwalMs: 0 },
   { id: 'lintasan', label: 'LINTASAN (E12)', intervalTargetMs: 300_000, catatan: 'mandat E12.6 — perjalanan harga dikunci + diadili', beat: lintasanBeat, jedaAwalMs: 30_000 },
@@ -194,4 +205,5 @@ export const organDefs: OrganDef[] = [
   { id: 'praduga', label: 'PRADUGA', intervalTargetMs: 600_000, catatan: 'mandat E12.5 — prediksi dikunci sebelum hasil', beat: pradugaBeat, jedaAwalMs: 90_000 },
   { id: 'bukti', label: 'BUKTI EMPIRIS', intervalTargetMs: 600_000, catatan: 'mandat E12.5/6 — prediksi diadili harga pasar aktual', beat: buktiBeat, jedaAwalMs: 120_000 },
   { id: 'kalender', label: 'KALENDER OTOMATIS', intervalTargetMs: 900_000, catatan: 'mandat E12.3 — unlock/listing multi-sumber + verifikasi silang', beat: kalenderBeat, jedaAwalMs: 150_000 },
+  { id: 'jalur', label: 'PETA JALUR (anti-alamat-usang)', intervalTargetMs: 900_000, catatan: 'mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting', beat: jalurBeat, jedaAwalMs: 60_000 },
 ];
