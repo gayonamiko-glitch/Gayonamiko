@@ -82193,3 +82193,11 @@
 {"at":"2026-12-18T08:43:58.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
 {"at":"2026-12-18T08:44:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-18T08:44:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-18T08:45:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-18T08:45:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-18T08:46:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-18T08:46:26.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 77ms (compile: 3ms, render: 74ms)  GET /api/btr 404 in 132ms (compile: 124ms, render: 8ms)  GET /api/elsa 200 in 107ms (compile: 4ms, render: 103ms)  GET /api/bluai 404 in 158ms (compile: 149ms, render: 9ms)  GET /api/elsa 200 in 214ms (c","restart_ke":1}}
+{"at":"2026-12-18T08:46:26.000Z","peristiwa":"MULAI","detail":{"pid":1032,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-18T08:46:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-18T08:47:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-18T08:47:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
