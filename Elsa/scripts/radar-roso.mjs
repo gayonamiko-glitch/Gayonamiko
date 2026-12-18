@@ -236,8 +236,8 @@ async function stripPasar(catatan) {
   const bLsr = await ukur('15. Bybit long-short account ratio (satuan resmi)', async () => {
     const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${S.bybitFutures}&period=5min&limit=1`);
     const row = j.result?.list?.[0];
-    const beli = Number(row?.buyAccountRatio), jual = Number(row?.sellAccountRatio);
-    if (!(jual > 0)) throw new Error('rasio NULL');
+    const beli = Number(row?.buyRatio ?? row?.buyAccountRatio), jual = Number(row?.sellRatio ?? row?.sellAccountRatio);
+    if (!(jual > 0) || !Number.isFinite(beli)) throw new Error('rasio NULL');
     const lsr = beli / jual;
     if (Number.isFinite(lsr)) lsrSampel.push({ venue: 'bybit', v: lsr });
     return `akun long ${(beli * 100).toFixed(1)}% vs short ${(jual * 100).toFixed(1)}% → LSR ${lsr.toFixed(3)} (satuan resmi Bybit) — ditarik ${at}`;
@@ -270,14 +270,15 @@ async function stripPasar(catatan) {
     let chg = sp?.price24hPcnt != null ? Number(sp.price24hPcnt) * 100 : null;
     if (!Number.isFinite(chg) && fp?.price24hPcnt != null) chg = Number(fp.price24hPcnt) * 100;
     if (Number.isFinite(chg)) momentumSampel.push({ venue: 'bybit', v: chg });
-    return `spot ${angka(bybitHargaSpot, 5)} · chg24j ${pctStr(chg, 2)} · mark futures ${angka(bybitMarkFutures, 5)} — ditarik ${at}`;
+    return `spot ${angka(bybitHargaSpot, 5)} · chg24j ${pctStr(chg, 2)} · mark futures ${angka(bybitMarkFutures, 5)} — ditarik ${a.at}`;
   });
 
   // ---- 18) Bybit spot order book (imbalance venue)
   const bOb = await ukur('18. Bybit spot order book (imbalance)', async () => {
     const { j, at } = await ambilJson(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${S.bybitSpot}&limit=50`);
-    const bid = (j.result?.b ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
-    const ask = (j.result?.s ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    const bids = Array.isArray(j.result?.b) ? j.result.b : [], asks = Array.isArray(j.result?.a) ? j.result.a : [];
+    const bid = bids.reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    const ask = asks.reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
     if (bid + ask <= 0) throw new Error('kosong');
     const imb = (bid - ask) / (bid + ask);
     imbSampel.push({ venue: 'bybit', v: imb });
@@ -298,23 +299,25 @@ async function stripPasar(catatan) {
     return `${list.length} titik funding · deviasi vs rata ${pctStr(d * 100, 4)} · OI ${angka(bitgetOiKoin, 0)} koin — ditarik ${h.at}`;
   });
 
-  // ---- 20) Bitget spot order book + ticker (imbalance venue, chg24j)
-  const bgOb = await ukur('20. Bitget spot order book + ticker (imbalance, chg24j)', async () => {
-    const a = await ambilJson(`https://api.bitget.com/api/v2/spot/market/orderbook?symbol=${S.bitget}&limit=50`);
-    const bid = (a.j.data?.bids ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
-    const ask = (a.j.data?.asks ?? []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+  // ---- 20) Bitget futures order book + ticker (imbalance venue, chg24j)
+  // catatan: pair SPOT ELSAUSDT tak ada di Bitget (400 "does not exist") —
+  // jadi imbalance dipungut dari book futures Bitget (bukti venue, dilabel)
+  const bgOb = await ukur('20. Bitget futures order book + ticker (imbalance, chg24j)', async () => {
+    const a = await ambilJson(`https://api.bitget.com/api/v2/mix/market/orderbook?symbol=${S.bitget}&productType=USDT-FUTURES&limit=50`);
+    const bid = (Array.isArray(a.j.data?.bids) ? a.j.data.bids : []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
+    const ask = (Array.isArray(a.j.data?.asks) ? a.j.data.asks : []).reduce((s, [p, v]) => s + Number(p) * Number(v), 0);
     if (bid + ask <= 0) throw new Error('kosong');
     const imb = (bid - ask) / (bid + ask);
-    imbSampel.push({ venue: 'bitget', v: imb });
+    imbSampel.push({ venue: 'bitget-futures', v: imb });
     let chg = null;
     try {
-      const b = await ambilJson(`https://api.bitget.com/api/v2/spot/market/tickers?symbol=${S.bitget}`);
-      const row = b.j.data?.[0];
+      const b = await ambilJson(`https://api.bitget.com/api/v2/mix/market/tickers?symbol=${S.bitget}&productType=USDT-FUTURES`);
+      const row = (b.j.data ?? []).find((x) => x.symbol === S.bitget);
       const raw = Number(row?.change24h);
       if (Number.isFinite(raw)) chg = Math.abs(raw) <= 3 ? raw * 100 : raw; // Bitget kirim desimal ATAU persen
     } catch { /* chg NULL jujur */ }
     if (Number.isFinite(chg)) momentumSampel.push({ venue: 'bitget', v: chg });
-    return `bid ${fmtUsd(bid)} vs ask ${fmtUsd(ask)} · imbalance ${imb.toFixed(3)} · chg24j ${pctStr(chg, 2)} — ditarik ${a.at}`;
+    return `bid ${fmtUsd(bid)} vs ask ${fmtUsd(ask)} · imbalance ${imb.toFixed(3)} (book futures) · chg24j ${pctStr(chg, 2)} — ditarik ${a.at}`;
   });
 
   // ---- 21) BingX funding history (deviasi venue)
@@ -365,9 +368,14 @@ async function stripPasar(catatan) {
     if (Number.isFinite(bidImbalance)) imbSampel.push({ venue: 'gate', v: bidImbalance });
     // funding deviasi Gate
     if (Number.isFinite(fundingKini) && Number.isFinite(fundingMean)) fundingSampel.push({ venue: 'gate', v: fundingKini - fundingMean });
+    // likuidasi Gate stats 1h (sumber kedua selain WS nadi)
+    const totLiqG = liqLongUsd + liqShortUsd;
+    if (totLiqG > 0) likuidasiSampel.push({ venue: 'gate', v: (liqShortUsd - liqLongUsd) / totLiqG });
   }
 
-  catatan.push(...[gKontrak, gStats5m, gStats1h, gFunding, gOb, gTicker, gBingx, gMexc, gRantai, gHolder, gWs, gGelap]);
+  rakitSampel(); // rakit sampel lintas venue SETELAH semua probe selesai
+  catatan.push(...[gKontrak, gStats5m, gStats1h, gFunding, gOb, gTicker, gBingx, gMexc, gRantai, gHolder, gWs, gGelap,
+    bFunding, bOi, bLsr, bTrade, bTicker, bOb, bgFund, bgOb, bxFund]);
   return { gStats5m, gTicker };
 }
 
@@ -384,6 +392,11 @@ function stripMentah() {
     bidImbalance,
     premiumFuturesPct: premiumBingxPct,
     liqLong24jUsd: liqLongUsd, liqShort24jUsd: liqShortUsd,
+    // ---- v5 MULTI-VENUE: sampel per venue utk median F1 (perintah pemilik
+    // 2026-12-18: "semakin banyak venue yang masuk perhitungan, semakin kecil
+    // ruang blind spot dan manipulasi lokal") ----
+    fundingSampel, deltaOISampel, lsrSampel, takerSampel, likuidasiSampel, imbSampel, premiumSampel, momentumSampel,
+    venueLain: { bybitHargaSpot, bybitMarkFutures, bybitOiKoin, bitgetOiKoin, mexcHarga },
     sumberWaktu: new Date().toISOString(),
   };
 }
@@ -392,6 +405,9 @@ function stripMentah() {
 let lsrTaker5m = null, lsrAkun5m = null, liqLongUsd = 0, liqShortUsd = 0;
 let hargaSpot = null, chg24j = null, markFutures = null, oiKini = null, oiUsdKini = null, topLong = null, topShort = null;
 let deltaOI12j = null, fundingKini = null, fundingMean = null, fundingRiwayat = '', bidImbalance = null, premiumBingxPct = null;
+let mexcHarga = null, bybitHargaSpot = null, bybitMarkFutures = null, bybitOiKoin = null, bitgetOiKoin = null;
+// sampel multi-venue v5 — dipungut probe 13-21 + rakitSampel, dikonsumsi hitungF1 (median)
+const fundingSampel = [], deltaOISampel = [], lsrSampel = [], takerSampel = [], likuidasiSampel = [], imbSampel = [], premiumSampel = [], momentumSampel = [];
 
 // BAGIAN 2 juga minat liq USD dari stats 5m — ambil dari probe 2 langsung:
 async function pungutLiq(catatan) {
@@ -425,6 +441,7 @@ async function satuSiklus() {
 
   const f1 = hitungF1({ strip, bobot: konfig.bobotF1 });
 
+  const liputanVenue = f1.terms.map((x) => `${x.kunci}=${x.nVenue ?? 0}`).join(' · ');
   const payload = {
     at: t0, koin: KOIN, organ: 'radar-roso-v3-organ1',
     klaim: konfig.kontrak ? `MEKANIK DALANG — koin ${konfig.nama} (${konfig.rantai}) kontrak ${konfig.kontrak}` : 'kontrak NULL jujur — isi konfig.json',
@@ -433,10 +450,12 @@ async function satuSiklus() {
     f1,
     poc,
     catatanJujur: [
-      'satuan lsr_taker Gate ditebak (persen vs rasio) — dilabel CAMPURAN/PERKIRAAN',
+      `F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — "semakin banyak venue, semakin kecil ruang blind spot"): setiap term = MEDIAN sampel lintas venue, liputan venue ${liputanVenue} — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar`,
+      'taker skew kini dari jejak trade resmi (Bybit recent-trade taker sungguhan, satuan sah) — lsr_taker Gate tinggal sampel punggungan berlabel CAMPURAN',
+      'LSR akun = median satuan resmi (Bybit account-ratio + Gate lsr_account) — bukan lagi tebakan',
+      'delta OI 12j = median (Gate contract_stats 1h + Bybit open-interest history)',
+      'likuidasi = median (Gate stats + klaster WS organ 2 bila ada kejadian); premium = median (BingX/MEXC/Bybit mark vs median harga spot lintas venue)',
       'delta OI 12j dari rentang titik 1j pertama yang >= 12 jam — bisa mundur lebih tua',
-      'likuidasi USD 24j dari stats 1h terakhir (akumulasi interval) — bukan total harian murni',
-      'premium lintas venue pakai BingX mark vs Gate spot — MEXC hanya ditulis di sumber 8',
       'dompet tua & harga beli rantai belum tergali sampai pemilik mengisi konfig.dompetTua — NULL jujur',
     ],
   };
