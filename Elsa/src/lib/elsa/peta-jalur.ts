@@ -42,7 +42,7 @@ export const KEMAMPUAN: Kemampuan[] = [
     jalur: [
       { nama: 'bybit', url: `https://api.bybit.com/v5/market/kline?category=spot&symbol=${SIMBOL}&interval=60&limit=10`, kunci: ['result', 'list'] },
       { nama: 'gate', url: `https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${SIMBOL_G}&interval=1h&limit=10`, kunci: null },
-      { nama: 'mexc', url: `https://api.mexc.com/api/v3/klines?symbol=${SIMBOL}&interval=1h&limit=10`, kunci: null },
+      { nama: 'mexc', url: `https://api.mexc.com/api/v3/klines?symbol=${SIMBOL}&interval=60m&limit=10`, kunci: null },
     ],
   },
   {
@@ -71,6 +71,7 @@ export const KEMAMPUAN: Kemampuan[] = [
     id: 'open-interest', label: 'open interest (bahan bakar likuidasi)',
     jalur: [
       { nama: 'bybit', url: 'https://api.bybit.com/v5/market/open-interest?category=linear&symbol=ELSAUSDT&intervalTime=1h&limit=5', kunci: ['result', 'list'] },
+      { nama: 'gate', url: `https://api.gateio.ws/api/v4/futures/usdt/contracts/${SIMBOL_G}`, kunci: null },
     ],
   },
   {
@@ -89,6 +90,7 @@ export const KEMAMPUAN: Kemampuan[] = [
     id: 'pengumuman', label: 'pengumuman listing venue (kalender otomatis)',
     jalur: [
       { nama: 'bybit-announcements', url: 'https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=5', kunci: ['result', 'list'] },
+      { nama: 'binance-cms', url: 'https://www.binance.com/bapi/apex/v1/public/apex/cms/article/list/query?type=1&pageNo=1&pageSize=5&catalog=48', kunci: null },
     ],
   },
   {
@@ -143,7 +145,8 @@ async function probeJalur(j: JalurKemampuan): Promise<HasilJalur> {
     const ms = Date.now() - t0;
     if (!r.ok) return { nama: j.nama, status: 'MATI', ms, catatan: `HTTP ${r.status}` };
     const teks = (await r.text()).slice(0, 4000);
-    // JSON sah ATAU RSS (teks XML) — kunci struktural bila dituntut
+    // JSON sah ATAU RSS (teks XML) — kunci struktural bila dituntut.
+    // Array kosong `[]` adalah payload sah (likuidasi sedang nol ≠ alamat mati).
     let sah = teks.length > 20;
     if (j.kunci) {
       try {
@@ -155,6 +158,8 @@ async function probeJalur(j: JalurKemampuan): Promise<HasilJalur> {
       } catch {
         sah = teks.includes(j.kunci[0]); // fallback longgar — bukti konten
       }
+    } else {
+      try { JSON.parse(teks); sah = true; } catch { sah = teks.length > 20; }
     }
     if (!sah) return { nama: j.nama, status: 'MATI', ms, catatan: 'payload tak sesuai struktur (alamat hidup tapi format berganti)' };
     return { nama: j.nama, status: 'HIDUP', ms, catatan: `200 sah ${ms}ms` };

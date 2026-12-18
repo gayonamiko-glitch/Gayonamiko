@@ -81982,3 +81982,6 @@
 {"at":"2026-12-18T07:25:43.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"daemon tidak ditemukan"}}
 {"at":"2026-12-18T07:25:46.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/eul 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/elsa 200 in 58ms (compile: 4ms, render: 54ms)  POST /api/elsa 200 in 1013ms (compile: 2ms, render: 1011ms)  GET /api/elsa/ujian-mandiri 200"}}
 {"at":"2026-12-18T07:26:08.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-18T07:29:03.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-18T07:30:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/eul 404 in 24ms (compile: 3ms, render: 21ms)  GET /api/elsa 200 in 19ms (compile: 2ms, render: 17ms)  GET /api/elsa 200 in 58ms (compile: 4ms, render: 54ms)  POST /api/elsa 200 in 1013ms (compile: 2ms, render: 1011ms)  GET /api/elsa/ujian-mandiri 200","restart_ke":0}}
+{"at":"2026-12-18T07:30:46.000Z","peristiwa":"MULAI","detail":{"pid":7950,"heap_cap_mb":1024,"port":3000}}
