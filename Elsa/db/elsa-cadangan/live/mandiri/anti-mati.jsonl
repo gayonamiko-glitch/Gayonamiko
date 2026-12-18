@@ -2738,3 +2738,16 @@
 {"at":"2026-12-18T04:26:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":222,"rss_server_mb":1755}}
 {"at":"2026-12-18T04:27:27.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
 {"at":"2026-12-18T04:27:27.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-18T04:27:53.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-18T04:28:13.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-18T04:28:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":453,"rss_server_mb":1652}}
+{"at":"2026-12-18T04:29:22.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-18T04:29:22.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-18T04:29:48.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-18T04:30:07.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
+{"at":"2026-12-18T04:30:27.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":459,"rss_server_mb":1661}}
+{"at":"2026-12-18T04:30:47.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":371,"rss_server_mb":1669}}
+{"at":"2026-12-18T04:31:07.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":368,"rss_server_mb":1666}}
+{"at":"2026-12-18T04:31:47.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":426,"rss_server_mb":1697}}
+{"at":"2026-12-18T04:32:08.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":272,"rss_server_mb":1776}}
+{"at":"2026-12-18T04:32:28.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":234,"rss_server_mb":1801}}

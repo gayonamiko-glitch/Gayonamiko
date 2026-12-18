@@ -1,14 +1,14 @@
 {
- "at": "2026-12-18T04:26:58Z",
+ "at": "2026-12-18T04:32:28Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 36.3,
- "jawabanKode": "LEMAH",
- "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah",
- "harga": 0.10518,
+ "masihNaikSkor": 47.3,
+ "jawabanKode": "BUKA-CAMPUR",
+ "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
+ "harga": 0.10502,
  "puncak24j": 0.11611,
- "umurPuncakMenit": 551.5,
- "drawdownPct": 9.41,
+ "umurPuncakMenit": 556.9,
+ "drawdownPct": 9.55,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m -0.04%, 7/15 menit positif",
-  "puncak 24j 552 mnt lalu, harga 9.4% di bawahnya",
-  "tarik-balik 9.4% dari puncak",
-  "imbang beli -44%",
-  "perubahan 24j +1.44%",
+  "momen5m +0.15%, 11/15 menit positif",
+  "puncak 24j 557 mnt lalu, harga 9.6% di bawahnya",
+  "tarik-balik 9.6% dari puncak",
+  "imbang beli -58%",
+  "perubahan 24j +0.15%",
   "funding 0.005% — dingin",
-  "ritme menit naik 7/15",
+  "ritme menit naik 11/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-18T04:26:58Z",
+  "at": "2026-12-18T04:32:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-18T03:26:29Z",
+  "prediksiAt": "2026-12-18T03:31:40Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10411,
-  "harga60m": 0.10518,
-  "chgPct": 1.03,
-  "verdict": "MELESET"
+  "harga0": 0.10436,
+  "harga60m": 0.10502,
+  "chgPct": 0.63,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-18T04:26:58Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.38M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.86% / Dropstab +22.19%",
+  "at": "2026-12-18T04:32:28Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.39M ELSA · LANGKAH 2027-01-20 dalam 33 hari: 25.46M/bulan · vs CoinGecko +1.86% / Dropstab +22.19%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312383944,
+  "modelBeredar": 312386217,
   "adilanSilang": {
    "vsCoinGeckoPct": 1.86,
    "vsDropstabPct": 22.19,
