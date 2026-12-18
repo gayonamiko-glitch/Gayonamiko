@@ -1,40 +1,22 @@
- GET /api/elsa 200 in 17.3s (compile: 10.8s, render: 6.5s)
- GET /api/elsa 200 in 3.1s (compile: 13ms, render: 3.1s)
- GET /api/elsa 200 in 3.1s (compile: 42ms, render: 3.1s)
- GET /api/elsa 200 in 2.7s (compile: 2ms, render: 2.7s)
- GET /api/elsa 200 in 2.6s (compile: 2ms, render: 2.6s)
- GET /api/elsa 200 in 3.2s (compile: 8ms, render: 3.2s)
- GET /api/elsa 200 in 5.1s (compile: 15ms, render: 5.1s)
- GET /api/elsa 200 in 5.2s (compile: 37ms, render: 5.2s)
- POST /api/elsa 200 in 6.1s (compile: 3ms, render: 6.1s)
- GET /api/elsa 200 in 81ms (compile: 32ms, render: 48ms)
- GET /api/elsa 200 in 97ms (compile: 61ms, render: 36ms)
- GET /api/elsa/ujian-mandiri 200 in 91ms (compile: 16ms, render: 75ms)
- POST /api/elsa/briefing 200 in 213ms (compile: 192ms, render: 21ms)
- GET /api/pharos 404 in 23.6s (compile: 22.4s, render: 1220ms)
- GET / 200 in 23.7s (compile: 21.2s, render: 2.5s)
- GET / 200 in 23.7s (compile: 22.5s, render: 1179ms)
- GET /api/btr 404 in 5.8s (compile: 4.8s, render: 1039ms)
- GET /api/eul 404 in 23.6s (compile: 22.6s, render: 1022ms)
- GET /api/bluai 404 in 23.6s (compile: 22.6s, render: 1012ms)
- GET /api/bluai 404 in 23.6s (compile: 22.6s, render: 997ms)
- GET /api/elsa 200 in 62ms (compile: 8ms, render: 54ms)
- POST /api/elsa/persilangan 200 in 154ms (compile: 103ms, render: 51ms)
- GET /api/elsa/bissbol 200 in 7.8s (compile: 423ms, render: 7.3s)
- GET /api/elsa/bissbol 200 in 7.8s (compile: 383ms, render: 7.4s)
- GET /api/elsa/radar-roso 200 in 48ms (compile: 41ms, render: 7ms)
- GET /api/elsa/radar-roso 200 in 17ms (compile: 6ms, render: 11ms)
- GET /api/elsa 200 in 125ms (compile: 16ms, render: 109ms)
- GET /api/elsa/wallstreet 200 in 7.2s (compile: 690ms, render: 6.5s)
- GET /api/btr/ujian-mandiri 404 in 769ms (compile: 580ms, render: 189ms)
- GET /api/elsa/wallstreet 200 in 7.3s (compile: 459ms, render: 6.8s)
- GET /api/elsa 200 in 58ms (compile: 7ms, render: 51ms)
- GET /api/elsa/ujian-mandiri 200 in 2.5s (compile: 40ms, render: 2.5s)
- POST /api/btr 404 in 549ms (compile: 463ms, render: 86ms)
- GET /api/elsa 200 in 63ms (compile: 9ms, render: 53ms)
- GET /api/elsa/wallstreet 200 in 1463ms (compile: 32ms, render: 1431ms)
- GET /api/elsa/kesegaran 200 in 214ms (compile: 208ms, render: 6ms)
- GET /api/elsa/nadi 200 in 135ms (compile: 64ms, render: 72ms)
- GET /api/elsa/wallstreet 200 in 1754ms (compile: 7ms, render: 1747ms)
- GET /api/elsa/nadi 200 in 74ms (compile: 4ms, render: 70ms)
- GET /api/elsa/modal 200 in 123ms (compile: 116ms, render: 8ms)
+⚠ Invalid next.config.ts options detected: 
+⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.9.27:3000
+- Environments: .env
+
+✓ Starting...
+○ Compiling instrumentation Node.js ...
+✓ Ready in 8.6s
+○ Compiling /api/elsa ...
+ GET /api/elsa/praduga 200 in 16.5s (compile: 16.3s, render: 223ms)
+ GET /api/elsa/jalur 200 in 4.4s (compile: 4.0s, render: 383ms)
+ GET /api/elsa/tokenomik 200 in 4.8s (compile: 4.8s, render: 42ms)
+ GET /api/elsa/mossad 200 in 6.7s (compile: 5.7s, render: 989ms)
+ GET /api/elsa/radar-roso 200 in 5.0s (compile: 1349ms, render: 3.7s)
+ GET /api/elsa/radar-roso 200 in 2.8s (compile: 214ms, render: 2.6s)
+ GET /api/elsa/radar-roso 200 in 5.3s (compile: 1290ms, render: 4.0s)
+ GET /api/elsa/radar-roso 200 in 3.9s (compile: 275ms, render: 3.6s)
+ GET /api/elsa 200 in 4.5s (compile: 1019ms, render: 3.5s)
+ GET /api/elsa 200 in 28.6s (compile: 24.5s, render: 4.1s)
