@@ -1,18 +1,1 @@
-{
- "at": "2026-12-18T02:23:15.908Z",
- "atTerakhir": "2026-12-18T02:23:15.908Z",
- "detakKe": 92009,
- "aksiTeks": "runtime #4 · sasaran [kerja-dalam] upgrade · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 18%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 14068 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "upgrade",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.1",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-18T02:27:36.475Z", "atTerakhir": "2026-12-18T02:27:36.475Z", "detakKe": 92016, "aksiTeks": "sasaran [PASAL-WASIAT] pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI · kerja dalam guru/SENYAP (http 502) · ujian 200 · push TIDAK · kode 200 · umur push 0.0j", "sasaran": "pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI", "kategori": "PASAL-WASIAT", "detail": "Kenali penurunan performa sebelum menjadi kerusakan; perbaiki kelemahan sebelum menjadi kegagalan.", "kerjaDalam": "guru", "kerjaHttp": "502", "kerjaBukti": "SENYAP", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.0", "push": "TIDAK"}
