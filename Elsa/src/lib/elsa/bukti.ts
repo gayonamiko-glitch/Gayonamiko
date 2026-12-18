@@ -123,8 +123,8 @@ export async function catatLintasan(j: { at: string; harga: number; pola: { pola
   const jamKunci = new Date().toISOString().slice(0, 13);
   const entri: EntriBukti[] = [];
   // 1) M1 — magnet pertama yang DIKLAIM ditarik duluan — diadili sentuh 6 jam
-  const m1 = j.urutan?.[0];
-  if (m1?.harga > 0 && Math.abs((m1.harga - j.harga) / j.harga) * 100 > 0.4) {
+  const m1 = j.urutan && j.urutan.length > 0 ? j.urutan[0] : undefined;
+  if (m1 && m1.harga > 0 && Math.abs((m1.harga - j.harga) / j.harga) * 100 > 0.4) {
     const arah = m1.sisi === 'ATAS' ? 'NAIK' : 'TURUN';
     const id = crypto.createHash('sha256').update(`LINTASAN-URUTAN|${arah}|${m1.harga.toFixed(5)}|${jamKunci}`).digest('hex').slice(0, 16);
     entri.push({
