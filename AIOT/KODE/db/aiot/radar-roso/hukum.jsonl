@@ -459,3 +459,10 @@
 {"at":"2026-12-18T23:55:18.894Z","agenda":50,"skor":4,"dorong":50,"seret":46,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":5,"harga":0.06097}
 {"at":"2026-12-19T00:00:20.441Z","agenda":50,"skor":-12,"dorong":50,"seret":62,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.0611}
 {"at":"2026-12-19T00:05:21.994Z","agenda":50,"skor":5,"dorong":50,"seret":45,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.06137}
+{"at":"2026-12-19T00:10:23.587Z","agenda":50,"skor":5,"dorong":50,"seret":45,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.06133}
+{"at":"2026-12-19T00:15:25.238Z","agenda":50,"skor":5,"dorong":50,"seret":45,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.06137}
+{"at":"2026-12-19T00:20:26.828Z","agenda":50,"skor":4,"dorong":50,"seret":46,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.0614}
+{"at":"2026-12-19T00:25:28.522Z","agenda":50,"skor":4,"dorong":50,"seret":46,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.0614}
+{"at":"2026-12-19T00:30:30.139Z","agenda":50,"skor":5,"dorong":50,"seret":45,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"MERENCANAKAN","zz":4.8,"harga":0.06153}
+{"at":"2026-12-19T00:35:31.722Z","agenda":50,"skor":-11,"dorong":50,"seret":61,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.06172}
+{"at":"2026-12-19T00:40:33.360Z","agenda":50,"skor":-11,"dorong":50,"seret":61,"fakeLong":53,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.8,"harga":0.06196}

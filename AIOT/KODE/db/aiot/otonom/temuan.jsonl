@@ -5850,3 +5850,17 @@
 {"at": "2026-12-19T00:08:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
 {"at": "2026-12-19T00:10:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
 {"at": "2026-12-19T00:10:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-19T00:11:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-19T00:11:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-19T00:12:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.2jam"}
+{"at": "2026-12-19T00:12:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-19T00:13:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-19T00:13:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-19T00:14:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.3jam"}
+{"at": "2026-12-19T00:14:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-19T01:10:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"28mnt\"}"}
+{"at": "2026-12-19T01:11:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"29mnt\"}"}
+{"at": "2026-12-19T01:12:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"30mnt\"}"}
+{"at": "2026-12-19T01:13:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"31mnt\"}"}
+{"at": "2026-12-19T01:14:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"32mnt\"}"}
+{"at": "2026-12-19T01:15:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"33mnt\"}"}
