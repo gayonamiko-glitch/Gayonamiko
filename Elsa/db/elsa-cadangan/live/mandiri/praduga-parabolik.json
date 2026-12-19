@@ -1,8 +1,8 @@
 {
- "at": "2026-12-19T13:17:12Z",
+ "at": "2026-12-19T13:18:14Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 58.4,
+ "masihNaikSkor": 57.6,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
  "harga": 0.10564,
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m +0.25%, 13/15 menit positif",
+  "momen5m +0.25%, 12/15 menit positif",
   "puncak 24j 336 mnt lalu, harga 3.0% di bawahnya",
   "tarik-balik 3.0% dari puncak",
   "imbang beli -78%",
   "perubahan 24j +0.12%",
   "funding 0.006% — dingin",
-  "ritme menit naik 13/15",
+  "ritme menit naik 12/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T13:17:11Z",
+  "at": "2026-12-19T13:18:14Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T12:16:12Z",
-  "prediksi": "NAIK",
-  "harga0": 0.10578,
+  "prediksiAt": "2026-12-19T12:17:13Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.10586,
   "harga60m": 0.10564,
-  "chgPct": -0.13,
-  "verdict": "SISI"
+  "chgPct": -0.21,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T13:17:12Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.20M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.12% / Dropstab +22.51%",
+  "at": "2026-12-19T13:18:14Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.20M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.13% / Dropstab +22.51%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313200411,
+  "modelBeredar": 313200845,
   "adilanSilang": {
-   "vsCoinGeckoPct": 2.12,
+   "vsCoinGeckoPct": 2.13,
    "vsDropstabPct": 22.51,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
