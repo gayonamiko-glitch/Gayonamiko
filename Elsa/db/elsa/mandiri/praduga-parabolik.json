@@ -1,14 +1,14 @@
 {
- "at": "2026-12-19T09:15:11Z",
+ "at": "2026-12-19T09:20:21Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 57.5,
+ "masihNaikSkor": 60.1,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10591,
+ "harga": 0.10616,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 96.9,
- "drawdownPct": 2.78,
+ "umurPuncakMenit": 101.9,
+ "drawdownPct": 2.55,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.09%, 11/15 menit positif",
-  "puncak 24j 97 mnt lalu, harga 2.8% di bawahnya",
-  "tarik-balik 2.8% dari puncak",
-  "imbang beli +0%",
-  "perubahan 24j +0.59%",
+  "momen5m -0.16%, 10/15 menit positif",
+  "puncak 24j 102 mnt lalu, harga 2.5% di bawahnya",
+  "tarik-balik 2.5% dari puncak",
+  "imbang beli +100%",
+  "perubahan 24j +0.78%",
   "funding 0.005% — dingin",
-  "ritme menit naik 11/15",
+  "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T09:15:11Z",
+  "at": "2026-12-19T09:20:21Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T08:15:11Z",
+  "prediksiAt": "2026-12-19T08:20:21Z",
   "prediksi": "NAIK",
-  "harga0": 0.10795,
-  "harga60m": 0.10591,
-  "chgPct": -1.89,
+  "harga0": 0.10805,
+  "harga60m": 0.10616,
+  "chgPct": -1.75,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T09:15:11Z",
+  "at": "2026-12-19T09:20:21Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.10M ELSA · LANGKAH 2027-01-20 dalam 32 hari: 25.46M/bulan · vs CoinGecko +2.09% / Dropstab +22.47%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313100120,
+  "modelBeredar": 313102264,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.09,
    "vsDropstabPct": 22.47,
