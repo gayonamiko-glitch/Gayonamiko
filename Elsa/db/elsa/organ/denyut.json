@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T04:17:41.756Z",
+ "at": "2026-12-19T04:18:19.458Z",
  "organ": [
   {
    "id": "arena",
@@ -89,17 +89,17 @@
    "label": "WALLSTREET",
    "intervalTargetMs": 300000,
    "catatan": "mandat E12.3 — alur proses payload terverifikasi",
-   "denyutKe": 24,
-   "nOk": 24,
+   "denyutKe": 25,
+   "nOk": 25,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T02:17:29.983Z",
-   "atTerakhirCoba": "2026-12-19T04:12:51.425Z",
-   "atBerhasilTerakhir": "2026-12-19T04:12:51.425Z",
-   "durMsTerakhir": 13542,
-   "durMsRata": 8524,
-   "intervalAktualMsTerakhir": 300004,
+   "atTerakhirCoba": "2026-12-19T04:17:51.430Z",
+   "atBerhasilTerakhir": "2026-12-19T04:17:51.430Z",
+   "durMsTerakhir": 12468,
+   "durMsRata": 9707,
+   "intervalAktualMsTerakhir": 300005,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -107,7 +107,7 @@
     "strukturValid": "8/8",
     "umurPayloadDetik": 0,
     "stale": false,
-    "hargaKini": 0.105635,
+    "hargaKini": 0.10596,
     "fase": "FASE 3 · RETAIL MASUK — uang kerja keras mengalir, harga naik karena permintaan"
    }
   },
@@ -116,17 +116,17 @@
    "label": "GRAVITAS",
    "intervalTargetMs": 300000,
    "catatan": "mandat E12.4 — timestamp/duplikat/stale/NaN teruji",
-   "denyutKe": 24,
-   "nOk": 24,
+   "denyutKe": 25,
+   "nOk": 25,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T02:17:29.983Z",
-   "atTerakhirCoba": "2026-12-19T04:13:11.424Z",
-   "atBerhasilTerakhir": "2026-12-19T04:13:11.424Z",
-   "durMsTerakhir": 8039,
-   "durMsRata": 8155,
-   "intervalAktualMsTerakhir": 319991,
+   "atTerakhirCoba": "2026-12-19T04:18:11.430Z",
+   "atBerhasilTerakhir": "2026-12-19T04:18:11.430Z",
+   "durMsTerakhir": 8028,
+   "durMsRata": 8117,
+   "intervalAktualMsTerakhir": 300006,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -224,17 +224,17 @@
    "label": "PETA JALUR (anti-alamat-usang)",
    "intervalTargetMs": 900000,
    "catatan": "mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting",
-   "denyutKe": 8,
-   "nOk": 8,
+   "denyutKe": 9,
+   "nOk": 9,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T02:17:30.001Z",
-   "atTerakhirCoba": "2026-12-19T04:02:31.421Z",
-   "atBerhasilTerakhir": "2026-12-19T04:02:31.421Z",
-   "durMsTerakhir": 47575,
-   "durMsRata": 47521,
-   "intervalAktualMsTerakhir": 900024,
+   "atTerakhirCoba": "2026-12-19T04:17:31.436Z",
+   "atBerhasilTerakhir": "2026-12-19T04:17:31.436Z",
+   "durMsTerakhir": 46832,
+   "durMsRata": 47314,
+   "intervalAktualMsTerakhir": 900015,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -250,10 +250,10 @@
      "likuidasi-rest:PADAM"
     ],
     "detail": [
-     "open-interest GENTING hidup=bybit(46ms)",
-     "lsr GENTING hidup=bybit(46ms)",
+     "open-interest GENTING hidup=bybit(50ms)",
+     "lsr GENTING hidup=bybit(49ms)",
      "likuidasi-rest PADAM hidup=",
-     "pengumuman GENTING hidup=bybit-announcements(69ms)"
+     "pengumuman GENTING hidup=bybit-announcements(54ms)"
     ]
    }
   }
