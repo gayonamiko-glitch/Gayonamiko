@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-19T22:30:37.399Z",
+ "at": "2026-12-19T22:35:37.928Z",
  "harga": {
-  "mark": 0.05931,
-  "spotLast": 0.05943,
-  "chg24Pct": -3.03,
-  "oiKoin": 368390.5344,
-  "oiUsd": 368390.5344,
+  "mark": 0.05916,
+  "spotLast": 0.05916,
+  "chg24Pct": -2.8,
+  "oiKoin": 368142.2928,
+  "oiUsd": 368142.2928,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 70445.35851,
-  "bingxOiUsd": 4178.1142132281
+  "bingxOiUsd": 4167.5474094516
  },
  "agenda": {
   "skor": 0,
@@ -221,8 +221,8 @@
   "arah": "KE BAWAH",
   "teknik": "PANEN-LONG",
   "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
-  "kepercayaan": 31,
-  "bbm": 36,
+  "kepercayaan": 30,
+  "bbm": 35,
   "tekananAtas": 2,
   "tekananBawah": 13,
   "totalBobot": 15,
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 07.00.00 WIB (+89 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 07.00.00 WIB (+84 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2026-12-20T00:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 89
+   "dalamMenit": 84
   },
   "strip": {
    "lsrAkun": 0.9333333333333333,
@@ -271,15 +271,15 @@
    "topLongSize": 310128,
    "topShortSize": 313903,
    "takerSkew1j": 1,
-   "mp24Pct": -3.84,
+   "mp24Pct": -3.9,
    "spanJam": 16.7,
-   "oiPos24jPct": 10,
+   "oiPos24jPct": 9,
    "liqShort24Usd": 0,
    "liqLong24Usd": 19,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2026-12-19T22:30:37.399Z"
+  "at": "2026-12-19T22:35:37.928Z"
  },
  "kejadian": [
   {
@@ -603,12 +603,6 @@
   ],
   "m5": [
    {
-    "t": 1797705000,
-    "oi": 375368.2754,
-    "liq": 0,
-    "mp": 0.06049
-   },
-   {
     "t": 1797705300,
     "oi": 375554.4392,
     "liq": 0,
@@ -889,37 +883,43 @@
     "oi": 368390.5344,
     "liq": 0,
     "mp": 0.05936
+   },
+   {
+    "t": 1797719400,
+    "oi": 368142.2928,
+    "liq": 0,
+    "mp": 0.05932
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 61
+   "ms": 62
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 250
+   "ms": 233
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 254
+   "ms": 240
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 255
+   "ms": 242
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 290
+   "ms": 268
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 466
+   "ms": 417
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 466
+   "ms": 430
   }
  },
  "jujur": {
