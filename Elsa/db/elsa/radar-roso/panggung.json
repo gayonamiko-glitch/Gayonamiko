@@ -1,7 +1,7 @@
 {
- "at": "2026-12-19T03:11:51.241Z",
- "median": 0.10565,
- "divergensiPct": 0.19876952200661427,
+ "at": "2026-12-19T03:15:54.508Z",
+ "median": 0.10557,
+ "divergensiPct": 0.17050298380221618,
  "hidup": 2,
  "mati": 6,
  "venues": [
@@ -9,20 +9,20 @@
    "venue": "bitget",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.10565,
+   "harga": 0.10557,
    "divergensiPct": 0,
    "funding": 0.00005,
-   "ms": 80,
+   "ms": 93,
    "catatan": "ticker perp mix + fundingRate venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.10544,
-   "divergensiPct": -0.19876952200661427,
+   "harga": 0.10539,
+   "divergensiPct": -0.17050298380221618,
    "funding": null,
-   "ms": 30,
+   "ms": 113,
    "catatan": "ticker spot venue"
   },
   {
@@ -52,18 +52,8 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 91,
+   "ms": 87,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "MATI",
-   "harga": null,
-   "divergensiPct": null,
-   "funding": null,
-   "ms": 12,
-   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   },
   {
    "venue": "bingx",
@@ -72,7 +62,17 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 8,
+   "ms": 38,
+   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "MATI",
+   "harga": null,
+   "divergensiPct": null,
+   "funding": null,
+   "ms": 47,
    "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   },
   {
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 10,
+   "ms": 49,
    "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "CAMPURAN",
- "vonis": "2 venue hidup · median $0.10565 · divergensi antar-panggung 0.20% · 6 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala."
+ "vonis": "2 venue hidup · median $0.10557 · divergensi antar-panggung 0.17% · 6 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala."
 }
