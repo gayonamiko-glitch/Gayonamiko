@@ -15,8 +15,8 @@
 3. **1 perkembangan = 1 commit + 1 baris RIWAYAT.** `bash scripts/github-update.sh "pesan"` + 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
 4. **Perkembangan hanya sah di repo.** Progres yang hanya ada di kepala atau di ruang chat = progres hilang (miss progress).
 5. **Pergantian haluan koin bukan ganti simbol.** Ia adalah migrasi identitas menyeluruh: data, tab, modul, penamaan, aset, konfigurasi, dan seluruh pengujian.
-6. **Seluruh identitas terkait koin mengikuti koin baru.** Dilarang data sudah koin B tetapi label, ikon, penamaan internal, atau pengujian masih koin A.
-7. **Nama produk universal tidak berubah.** "GOLDEN ELSA", nama organ, jalur penyimpanan `db/elsa/`, dokumen hukum/wasiat adalah identitas PRODUK — tidak tergantung koin.
+6. **Seluruh identitas terkait koin mengikuti koin baru.** Dilarang data sudah koin B tetapi label, ikon, FOLDER namespace, penamaan internal, atau pengujian masih koin A.
+7. **Namespace `elsa` ikut koin; sejarah tidak ditulis ulang.** Seluruh penamaan yang lahir KARENA koinnya ELSA — folder `src/lib/elsa/` → `src/lib/<koin>/`, `src/app/api/elsa/`, `src/components/elsa/`, penyimpanan `db/elsa/` → `db/<koin>/`, label "GOLDEN ELSA", gudang GitHub, genome cron — pindah ke koin baru dengan PROTOKOL KEAMANAN §4.4. Yang kekal: nama organ fungsional (arena, lintasan, bissbol...), dokumen sejarah ber-tanggal, dan arsip bukti.
 8. **Semua pengujian dijalankan ulang setelah migrasi.** Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh, dan ujian lainnya — dengan seed, parameter, dan sumber data koin baru.
 9. **Verifikasi dengan bukti terukur.** `tsc` 0 error baru, denyut 9/9 organ HIDUP, grep sisa koin lama 0, hasil ujian tersimpan. "Buktikan melalui pengujian nyata, bukan sekadar klaim."
 10. **Bahasa Indonesia, verdict jujur.** Dilarang sok hidup/sok segar; tugas menyentuh akses tak resmi = tolak + laporkan jujur.
@@ -117,21 +117,22 @@
 
 ## 4. PROSEDUR PERGANTIAN HALUAN KOIN — MIGRASI IDENTITAS MENYELURUH
 
-### 4.1 Definisi wajib: tiga kelas identitas
+### 4.1 Definisi wajib: empat kelas identitas (diralaskan mandat pemilik 2026-12-19: "Jadi Elsa pun berubah sesuai koin yang dipinta")
 
 | Kelas | Ciri | Contoh nyata di repo ini | Nasib saat migrasi |
 |---|---|---|---|
-| **IDENTITAS PRODUK** (KEEP) | Menamai sistem/agent, bukan koin | Nama "GOLDEN ELSA", nama organ (arena, lintasan, bissbol...), jalur `db/elsa/`, dokumen `docs/WASIAT.md`/hukum, arsitektur modul, `scripts/` penjaga | **TIDAK BERUBAH** |
-| **IDENTITAS KOIN** (UBAH) | Menamai pair/simbol/sumber harga | `SIMBOL = 'ELSAUSDT'` & `SIMBOL_LABEL = 'ELSA/USDT'` (`src/lib/elsa/bybit.ts`), literal `'ELSAUSDT'` di `peta-jalur.ts`, `pasar-cadangan.ts`, `lmcf/route.ts`, `dompet-hold/route.ts`, seed ujian `` sha256Hex(`ELSAUSDT\|${soal.hari}`) `` (`ujian.ts`), state default UI `useState('ELSAUSDT')` (`page.tsx`), endpoint Bybit/MEXC/Gate berparameter koin | **SEMUA MENGIKUTI KOIN BARU** |
+| **NAMESPACE KOIN** (UBAH) | Segala penamaan "elsa" yang lahir KARENA koinnya ELSA | Folder `src/lib/elsa/` (±112 file) → `src/lib/<koin>/`, `src/app/api/elsa/` → `src/app/api/<koin>/`, `src/components/elsa/` → `src/components/<koin>/`, `db/elsa/` → `db/<koin>/`, `db/elsa-cadangan/` → `db/<koin>-cadangan/`, label "GOLDEN ELSA"/"otak ELSA/USDT", gudang GitHub folder `Elsa/`, genome cron, `SIMBOL='ELSAUSDT'` & `SIMBOL_LABEL='ELSA/USDT'` (`bybit.ts`), literal `'ELSAUSDT'` di `peta-jalur.ts`/`pasar-cadangan.ts`/`lmcf`/`dompet-hold`, seed ujian `` sha256Hex(`ELSAUSDT\|${soal.hari}`) `` (`ujian.ts`), state default UI `useState('ELSAUSDT')` (`page.tsx`), endpoint Bybit/MEXC/Gate berparameter koin, aset visual koin | **MENGIKUTI KOIN BARU** — `src/lib/<koin>/`, `db/<koin>/`, "GOLDEN <KOIN>" — WAJIB lewat PROTOKOL KEAMANAN §4.4 (asal-rename = split-brain data & penjaga bingung) |
+| **FUNGSIONAL KOIN-AGNOSTIK** (KEEP) | Nama organ/modul yang kata-katanya netral koin | nama organ (arena, lintasan, bissbol, wallstreet, gravitas, praduga, bukti, kalender, jalur, mossad, paus, sumber...), arsitektur modul, panduan ini | **TIDAK BERUBAH** |
+| **SEJARAH/ARSIP** (KEEP, TIDAK DITULIS ULANG) | Catatan ber-tanggal & bukti masa lalu | baris lama `docs/RIWAYAT-PERKEMBANGAN.md`, `docs/WASIAT.md`/hukum tertulis lama, arsip bukti koin lama di `db/` | **KEKAL SEBAGAI BUKTI** — sejarah tidak pernah dimusnahkan, cukup diarsipkan |
 | **CAMPURAN** (PUTUSAN MANDAT) | Label memuat nama koin di dalam nama modul | Tab "Ujian ELSA 100", "Ujian & Upgrade", teks penjelasan yang menyebut "ELSA/USDT" | **Default: ikut koin baru** ("Ujian <KOIN> 100"), kecuali mandat pemilik menetapkan tetap. Putusan dicatat di mandat migrasi. |
 
-Ketentuan pemilik: data analisis sudah koin B tetapi aset visual/nama modul/penamaan internal masih koin A = **PELANGGARAN KERAS**. Sebaliknya, nama produk universal tidak boleh ikut terganti.
+Ketentuan pemilik: data analisis sudah koin B tetapi folder/label/aset/penamaan internal masih "elsa" = **PELANGGARAN KERAS**. Dua hal yang TIDAK boleh ikut terganti: nama organ fungsional dan SEJARAH (riwayat/arsip tidak pernah ditulis ulang).
 
 ### 4.2 Sembilan langkah migrasi (dikerjakan berurutan, tidak boleh melompat)
 
 - **Langkah 0 — Mandat jelas.** Simbol baru, tanggal efektif, dan putusan kelas CAMPURAN ditulis dalam mandat pemilik. Mandat kabur = berhenti dan tanyakan, dilarang mengarang koin.
 - **Langkah 1 — Bekukan kebenaran lama.** Commit sebelum menyentuh apa pun + simpan arsip `db/` lama (dilarang musnah; arsipkan).
-- **Langkah 2 — Pusat simbol.** Ubah sumber satu pintu: `SIMBOL`, `SIMBOL_LABEL` di `src/lib/elsa/bybit.ts`; `SIMBOL`, `SIMBOL_G` di `peta-jalur.ts`; default parameter `symbol`/`pair` di `pasar-cadangan.ts` (`'ELSAUSDT'`, `'ELSA_USDT'`).
+- **Langkah 2 — Pindahkan namespace koin & pusat simbol (sekali gerak).** `src/lib/elsa/` → `src/lib/<koin>/`, `src/app/api/elsa/` → `src/app/api/<koin>/`, `src/components/elsa/` → `src/components/<koin>/`, `db/elsa/` → `db/<koin>/`, `db/elsa-cadangan/` → `db/<koin>-cadangan/`, label "GOLDEN ELSA" → "GOLDEN <KOIN>", gudang GitHub + genome cron + script penjaga/kebangkitan diselaraskan path-nya — SEMUA DALAM SATU COMMIT BURST dengan `npx tsc --noEmit` sebagai wasit (0 error baru sebelum commit); lalu ubah sumber satu pintu: `SIMBOL`, `SIMBOL_LABEL` (`bybit.ts`), `SIMBOL`, `SIMBOL_G` (`peta-jalur.ts`), default `symbol`/`pair` di `pasar-cadangan.ts`. Urutan aman & mitigasi: PROTOKOL KEAMANAN §4.4 — WAJIB, bukan pilihan.
 - **Langkah 3 — Sapu literal.** `grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts` → ubah satu per satu sesuai kelas 4.1 (saat ini ±42 literal `ELSA/USDT` dan tersebar di ±112 file berisi "ELSA" — tiap lokasi DIKLASIFIKASI, bukan asal ganti).
 - **Langkah 4 — Tab & UI.** Konstanta `TABS` di `src/app/page.tsx` (29 tab), state default (`useState('ELSAUSDT')`), badge, teks penjelasan (`P anak={...}`), daftar pair di UI (`['ELSAUSDT'].map(...)`).
 - **Langkah 5 — Sumber data & pair.** `bybit.ts`, `jaringan.ts`, `nadi-harga.ts`, `pasar-cadangan.ts`, `sinaps.ts`, `paus-jiwa.ts`, `guru-sumber.ts`, `ignisi.ts`, modal.ts, serta endpoint eksternal di route (Bybit v5, MEXC, Gate) — pastikan simbol/format tukar sesuai bursa (Bybit `ELSAUSDT`, Gate `ELSA_USDT`, dsb.).
@@ -144,6 +145,30 @@ Ketentuan pemilik: data analisis sudah koin B tetapi aset visual/nama modul/pena
 - Dilarang migrasi setengah (data baru + label lama, atau sebaliknya).
 - Dilarang menulis ulang/menghapus riwayat lama atau arsip bukti koin sebelumnya — sejarah tidak boleh dimusnahkan, cukup diarsipkan.
 - Dilarang memperkenalkan koin kedua secara diam-diam: sistem ini satu pair satu kebenaran (hukum kemurnian koin; saat ini hukum 15 = ELSA/USDT). Pergantian hanya lewat mandat pemilik.
+- Dilarang rename namespace hanya di `src/` tanpa menyelaraskan `db/`, script penjaga, cron, dan gudang — itu **GAGAL migrasi namespace** (lihat §4.4 B1–B4).
+
+### 4.4 PROTOKOL KEAMANAN PENAMAAN ULANG NAMESPACE — WAJIB (jawaban "apakah aman buat agent?")
+
+**Jujur di depan: rename `src/lib/elsa` → `src/lib/<koin>` TANPA protokol ini TIDAK AMAN.** Enam bahaya nyata yang sudah diantisipasi:
+
+| Kode | Bahaya | Mitigasi wajib |
+|---|---|---|
+| B1 | **Split-brain data** — server hidup (sandbox lain) masih memegang string `db/elsa/...` sampai reload; folder dipindah duluan → server lama MENCIPTAKAN KEMBALI `db/elsa/` dan menulis ke sana sementara kode baru menulis `db/<koin>/` → denyut bercabang, data hilang | Kode dulu satu commit burst; data dipindah sesudahnya; symlink jembatan (pita 2); verifikasi denyut mendarat di path baru (pita 3) |
+| B2 | **Penjaga salah menilai** — watchdog/anti-mati/boot-penjaga/kebangkitan membaca path `db/elsa` + identitas ELSA; repo setengah-renamed → penjaga menganggap tubuh kosong dan mencoba bangkitkan saat sistem sehat | Semua script penjaga ikut diselaraskan DALAM commit burst yang sama; dilarang rename hanya di `src` |
+| B3 | **Cron mati diam-diam** — payload job 561380/561381 mengandung path `db/elsa/mandiri/...` | Rotasi cron: penerus dibuat dulu (pesan path baru), baru lama dihapus; `db/<koin>/mandiri/genome-cron.json` diperbarui |
+| B4 | **Gudang salah clone** — gudang GitHub folder `Elsa/` + identitas clone di `docs/KEBANGKITAN.md` §3 (ZERO KILLER mengclone versi lama) | `github-update.sh` (folder sink) + KEBANGKITAN diperbarui dalam commit yang sama; folder gudang lama dibiarkan sebagai arsip, DILARANG dihapus |
+| B5 | **Import pecah** — ±112 file mengimpor dari `src/lib/elsa`; satu terlewat = build gagal | `npx tsc --noEmit` sebagai wasit: 0 error baru sebelum commit; tsc menyebutkan tiap import terlewat |
+| B6 | **Sejarah musnah** | PINDAH (bukan hapus); baris RIWAYAT lama & arsip kekal; dilarang menulis ulang |
+
+**Urutan aman (7 pita, berurutan, tidak boleh melompat):**
+
+1. **KODE dulu — satu commit burst**: `git mv` semua folder namespace + perbaiki seluruh import + SIMBOL + label + script penjaga + kebangkitan + github-update.sh + genome. Wasit: `npx tsc --noEmit` = 0 error baru. Belum hijau = belum commit.
+2. **DATA — pindah + jembatan**: pindahkan `db/elsa` → `db/<koin>` (bukan hapus), lalu buat symlink transitional `db/elsa` → `db/<koin>` agar pembaca lama (proses belum reload, script tua) tidak mati. Umur symlink maks 24 jam, dicatat RIWAYAT, dibuang setelah verifikasi penuh.
+3. **VERIFIKASI denyut**: `db/<koin>/organ/denyut.json` bertambah segar + `db/elsa/` TIDAK diciptakan kembali (tinggal symlink) → cut-over tuntas terbukti.
+4. **CRON**: rotasi dua job platform ke pesan path baru (penerus dulu, lama belakangan, MAKS 2 job).
+5. **GUDANG**: folder sink GitHub + KEBANGKITAN §3 dalam commit yang sama; folder lama = arsip kekal.
+6. **ESCAPE HATCH**: bila meja uji tak kunjung hijau → `git revert` commit burst, kembali ke kebenaran lama, mulai ulang. DILARANG meninggalkan repo setengah-renamed walau satu menit.
+7. **SAPU AKHIR**: `grep -ri "elsa" src scripts` → 0 kecuali baris SEJARAH/KEEP yang dicatat namanya; lanjut checklist §7.
 
 ---
 
@@ -175,7 +200,8 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 
 | File | Keterikatan koin |
 |---|---|
-| `src/lib/elsa/bybit.ts` | **SIMBOL & SIMBOL_LABEL (sumber satu pintu)** |
+| **Seluruh folder namespace `src/lib/elsa/`, `src/app/api/elsa/`, `src/components/elsa/`, `db/elsa/`, `db/elsa-cadangan/`** | **NAMESPACE IKUT KOIN — pindah ke `src/lib/<koin>/` dst. lewat PROTOKOL KEAMANAN §4.4 (kode satu commit burst → data pindah+symlink → cron/gudang dirotasi)** |
+| `src/lib/elsa/bybit.ts` (pasca-rename: `src/lib/<koin>/bybit.ts`) | **SIMBOL & SIMBOL_LABEL (sumber satu pintu)** |
 | `src/lib/elsa/peta-jalur.ts` | SIMBOL + SIMBOL_G (format Gate) |
 | `src/lib/elsa/pasar-cadangan.ts` | default `symbol`/`pair` semua fungsi cadangan |
 | `src/app/api/elsa/lmcf/route.ts`, `dompet-hold/route.ts` | literal simbol di endpoint eksternal (Bybit, MEXC) |
@@ -213,7 +239,7 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 
 1. `grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts` → sisa koin lama = 0, kecuali baris kelas KEEP yang dicatat namanya di mandat migrasi.
 2. `npx tsc --noEmit` → total = baseline 139, **0 error baru**.
-3. `db/elsa/organ/denyut.json` → 9/9 organ HIDUP, umur beat segar; `cron list` → 2 job berkala menyala; `ps` → penjaga hidup.
+3. `db/elsa/organ/denyut.json` → 9/9 organ HIDUP, umur beat segar; `cron list` → 2 job berkala menyala; `ps` → penjaga hidup. (Pasca-rename namespace: path menjadi `db/<koin>/organ/denyut.json` — denyut mendarat di path baru + `db/elsa` tidak diciptakan kembali + payload cron & folder gudang mengarah ke koin baru = cut-over §4.4 tuntas.)
 4. Empat ujian inti (Bagian 6) dijalankan ulang, bukti tersimpan di `db/elsa/mandiri/`.
 5. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
 6. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
@@ -231,6 +257,7 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 - Schedule hanya dipahami/dicatat, tidak dibuktikan hidup → **GAGAL schedule**.
 - Agent mengintegrasikan sebagian fungsi, mekanisme lain tertinggal (mis. tambah endpoint tanpa perisai JSON, tanpa denyut) → **GAGAL integrasi**.
 - Ganti koin di sumber data tetapi label/aset/penamaan/pengujian masih koin lama → **GAGAL migrasi**.
+- Rename namespace setengah (kode pindah, data/cron/penjaga/gudang tertinggal) atau tanpa protokol §4.4 → **GAGAL migrasi namespace (split-brain)**.
 - Ujian tidak dijalankan ulang setelah perubahan → **GAGAL pengujian**.
 - Progres tidak di-commit / RIWAYAT kosong → **MISS PROGRESS**.
 - Verdict tanpa bukti terukur → **TIDAK SAH**.
@@ -245,9 +272,11 @@ cron list                                      # via tool cron agent: 2 job stat
 python3 -c "import json;d=json.load(open('db/elsa/organ/denyut.json'));[print(o['id'],o['status'],o['denyutKe']) for o in d['organ']]"
 ps aux | grep -E "watchdog|anti-mati|pantau-permenit|jangkar|jantung-dalam|dev.sh" | grep -v grep
 
-# B. SAPU IDENTITAS KOIN (sebelum & sesudah migrasi)
+# B. SAPU IDENTITAS KOIN + NAMESPACE (sebelum & sesudah migrasi)
 grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts | wc -l
 grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts
+grep -rli "elsa" src scripts | wc -l            # namespace: target 0 pasca-rename (kecuali SEJARAH/KEEP yang dicatat)
+ls db/ ; ls src/lib/ | grep -i "<koin>"          # bukti folder baru ada, lama tinggal symlink/arsip
 
 # C. VERIFIKASI TEKNIS
 npx tsc --noEmit 2>&1 | grep -c "error TS"     # harus tetap 139, 0 baru
@@ -258,4 +287,4 @@ bun scripts/uji-perisai.ts                     # 44/44 harus lulus
 # Aliran 500 / Ujian 100 / Mandiri / Menyeluruh: jalankan lewat endpoint & tab masing-masing, catat hasil db/elsa/mandiri/
 ```
 
-*Akhir panduan — diperbarui 2026-12-19, mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
+*Akhir panduan — diperbarui 2026-12-19 (revisi namespace: "Elsa pun berubah sesuai koin yang dipinta" + PROTOKOL KEAMANAN §4.4), mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
