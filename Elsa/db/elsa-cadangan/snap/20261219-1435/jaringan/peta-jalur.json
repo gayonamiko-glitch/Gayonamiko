@@ -1,0 +1,220 @@
+{
+ "at": "2026-12-19T14:33:26.504Z",
+ "kemampuan": [
+  {
+   "id": "candle-1d",
+   "label": "candle harian (arena/praduga/warisan)",
+   "nJalur": 3,
+   "nHidup": 3,
+   "hidup": [
+    "bybit(48ms)",
+    "gate(754ms)",
+    "mexc(140ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 754
+  },
+  {
+   "id": "candle-1h",
+   "label": "candle 1 jam (verifikasi hasil/lintasan)",
+   "nJalur": 3,
+   "nHidup": 3,
+   "hidup": [
+    "bybit(43ms)",
+    "gate(129ms)",
+    "mexc(75ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 129
+  },
+  {
+   "id": "candle-1m",
+   "label": "candle menit (bissbol pengadilan bola)",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "bybit(53ms)",
+    "mexc(103ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 103
+  },
+  {
+   "id": "ticker",
+   "label": "harga hidup (median lintas venue)",
+   "nJalur": 3,
+   "nHidup": 3,
+   "hidup": [
+    "bybit(139ms)",
+    "gate(95ms)",
+    "mexc(145ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 145
+  },
+  {
+   "id": "funding",
+   "label": "funding rate derivatif",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "bybit(88ms)",
+    "bingx(208ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 208
+  },
+  {
+   "id": "open-interest",
+   "label": "open interest (bahan bakar likuidasi)",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "bybit(108ms)",
+    "gate(108ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 108
+  },
+  {
+   "id": "lsr",
+   "label": "long/short ratio akun ritel",
+   "nJalur": 1,
+   "nHidup": 1,
+   "hidup": [
+    "bybit(76ms)"
+   ],
+   "mati": [],
+   "status": "GENTING",
+   "detikTerakhir": 76
+  },
+  {
+   "id": "likuidasi-rest",
+   "label": "likuidasi riil Gate (REST pembanding WS)",
+   "nJalur": 1,
+   "nHidup": 1,
+   "hidup": [
+    "gate(94ms)"
+   ],
+   "mati": [],
+   "status": "GENTING",
+   "detikTerakhir": 94
+  },
+  {
+   "id": "pengumuman",
+   "label": "pengumuman listing venue (kalender otomatis)",
+   "nJalur": 2,
+   "nHidup": 1,
+   "hidup": [
+    "bybit-announcements(63ms)"
+   ],
+   "mati": [
+    {
+     "nama": "binance-cms",
+     "catatan": "HTTP 400"
+    }
+   ],
+   "status": "GENTING",
+   "detikTerakhir": 171
+  },
+  {
+   "id": "harga-agregat",
+   "label": "harga agregator independen (pembanding venue)",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "llama(53ms)",
+    "paprika(403ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 403
+  },
+  {
+   "id": "onchain-base",
+   "label": "on-chain Base (holder/supply/terbakar)",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "blockscout-token(243ms)",
+    "blockscout-holders(996ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 996
+  },
+  {
+   "id": "berita",
+   "label": "berita RSS (guru/wallstreet konteks)",
+   "nJalur": 3,
+   "nHidup": 2,
+   "hidup": [
+    "google-news-elsa(293ms)",
+    "cointelegraph(37ms)"
+   ],
+   "mati": [
+    {
+     "nama": "decrypt",
+     "catatan": "The operation was aborted due to timeout"
+    }
+   ],
+   "status": "LENGKAP",
+   "detikTerakhir": 9001
+  },
+  {
+   "id": "makro",
+   "label": "makro (FNG + TVL chain)",
+   "nJalur": 2,
+   "nHidup": 2,
+   "hidup": [
+    "alternative-me-fng(833ms)",
+    "llama-chains(43ms)"
+   ],
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 833
+  }
+ ],
+ "alarm": [
+  {
+   "at": "2026-12-19T14:33:14.770Z",
+   "kemampuan": "lsr",
+   "status": "GENTING",
+   "teks": "JALUR GENTING — tinggal bybit hidup;  mati — satu perubahan alamat lagi = kebutaan"
+  },
+  {
+   "at": "2026-12-19T14:33:14.864Z",
+   "kemampuan": "likuidasi-rest",
+   "status": "GENTING",
+   "teks": "JALUR GENTING — tinggal gate hidup;  mati — satu perubahan alamat lagi = kebutaan"
+  },
+  {
+   "at": "2026-12-19T14:33:15.035Z",
+   "kemampuan": "pengumuman",
+   "status": "GENTING",
+   "teks": "JALUR GENTING — tinggal bybit-announcements hidup; binance-cms mati — satu perubahan alamat lagi = kebutaan"
+  }
+ ],
+ "ringkas": {
+  "nKemampuan": 13,
+  "nLengkap": 10,
+  "nGenting": 3,
+  "nPadam": 0,
+  "nJalurHidup": 26
+ },
+ "catatan": "3 kemampuan GENTING + 0 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus",
+ "ringkas2": {
+  "catatan": "peta jalur selesai",
+  "nKemampuan": 13,
+  "nLengkap": 10,
+  "nGenting": 3,
+  "nPadam": 0,
+  "nJalurHidup": 26
+ }
+}
