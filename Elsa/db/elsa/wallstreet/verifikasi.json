@@ -1,8 +1,8 @@
 {
- "at": "2026-12-19T02:47:52.716Z",
- "atPayload": "2026-12-19T02:47:52.692Z",
+ "at": "2026-12-19T02:52:40.130Z",
+ "atPayload": "2026-12-19T02:52:40.113Z",
  "umurPayloadDetik": 0,
- "strukturValid": "8/8",
+ "strukturValid": "7/8",
  "rincian": [
   {
    "atribut": "at",
@@ -18,7 +18,7 @@
   },
   {
    "atribut": "dinding orderbook",
-   "valid": true
+   "valid": false
   },
   {
    "atribut": "faseAktif",
@@ -40,7 +40,7 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.10464,
+  "hargaKini": 0.10461,
   "fase": "FASE 4 · EXIT BESAR — pihak besar menjual ke permintaan retail",
   "nBendera": 5
  },
