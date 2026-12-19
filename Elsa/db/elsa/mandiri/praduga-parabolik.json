@@ -1,14 +1,14 @@
 {
- "at": "2026-12-19T01:35:37Z",
+ "at": "2026-12-19T01:40:47Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 60.0,
+ "masihNaikSkor": 67.8,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10659,
+ "harga": 0.10626,
  "puncak24j": 0.10768,
- "umurPuncakMenit": 56.4,
- "drawdownPct": 1.01,
+ "umurPuncakMenit": 61.5,
+ "drawdownPct": 1.32,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.22%, 7/15 menit positif",
-  "puncak 24j 56 mnt lalu, harga 1.0% di bawahnya",
-  "tarik-balik 1.0% dari puncak",
-  "imbang beli -19%",
-  "perubahan 24j +1.81%",
+  "momen5m +0.45%, 9/15 menit positif",
+  "puncak 24j 62 mnt lalu, harga 1.3% di bawahnya",
+  "tarik-balik 1.3% dari puncak",
+  "imbang beli -56%",
+  "perubahan 24j +1.07%",
   "funding 0.005% — dingin",
-  "ritme menit naik 7/15",
+  "ritme menit naik 9/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T01:35:37Z",
+  "at": "2026-12-19T01:40:47Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T00:34:02Z",
+  "prediksiAt": "2026-12-19T00:39:12Z",
   "prediksi": "NAIK",
-  "harga0": 0.10717,
-  "harga60m": 0.10659,
-  "chgPct": -0.54,
+  "harga0": 0.10719,
+  "harga60m": 0.10626,
+  "chgPct": -0.87,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T01:35:37Z",
+  "at": "2026-12-19T01:40:47Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.91M ELSA · LANGKAH 2027-01-20 dalam 32 hari: 25.46M/bulan · vs CoinGecko +2.03% / Dropstab +22.40%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312909674,
+  "modelBeredar": 312911817,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.03,
    "vsDropstabPct": 22.4,
