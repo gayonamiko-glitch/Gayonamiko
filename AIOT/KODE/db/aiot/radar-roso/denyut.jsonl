@@ -1,406 +1,3 @@
-{"at":"2026-12-18T20:27:03.629Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=388151.196 mp=0.06235 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=44% (A2/B18)"}
-{"at":"2026-12-18T20:30:10.891Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069832 (fuel $569) magnetB=$0.061727 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:32:04.152Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=388271.961 mp=0.06234 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=44% (A2/B18)"}
-{"at":"2026-12-18T20:35:10.990Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069821 (fuel $569) magnetB=$0.061717 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:37:04.665Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=388271.961 mp=0.06198 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=44% (A2/B18)"}
-{"at":"2026-12-18T20:40:11.092Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070037 (fuel $569) magnetB=$0.06136 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:42:05.149Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386093.106 mp=0.06209 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=41% bbm=42% (A2/B18)"}
-{"at":"2026-12-18T20:45:11.183Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070162 (fuel $569) magnetB=$0.061469 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:47:05.675Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386902.395 mp=0.06203 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=43% (A2/B18)"}
-{"at":"2026-12-18T20:50:11.241Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070094 (fuel $569) magnetB=$0.06141 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:52:06.195Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385080.48 mp=0.06192 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=30% bbm=41% (A14/B6)"}
-{"at":"2026-12-18T20:55:11.337Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.06997 (fuel $569) magnetB=$0.061301 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T20:57:06.720Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385080.48 mp=0.06167 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=30% bbm=41% (A14/B6)"}
-{"at":"2026-12-18T21:00:11.439Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070304 (fuel $569) magnetB=$0.060437 (fuel $1205) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:02:07.241Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=384334.2 mp=0.06183 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=14% bbm=25% (A8/B6)"}
-{"at":"2026-12-18T21:05:11.537Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069868 (fuel $569) magnetB=$0.061212 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:07:07.742Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385204.86 mp=0.06194 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=14% bbm=25% (A8/B6)"}
-{"at":"2026-12-18T21:10:11.639Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:12:08.250Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385204.86 mp=0.06194 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=20% bbm=31% (A10/B6)"}
-{"at":"2026-12-18T21:15:11.741Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:17:08.799Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385204.86 mp=0.06194 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=20% bbm=31% (A10/B6)"}
-{"at":"2026-12-18T21:20:11.816Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:22:09.317Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385204.86 mp=0.06194 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=25% bbm=36% (A12/B6)"}
-{"at":"2026-12-18T21:25:11.904Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T21:27:09.835Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385204.86 mp=0.06194 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=25% bbm=36% (A12/B6)"}
-{"at":"2026-12-18T21:30:11.965Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T22:14:37.850Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-18T22:14:37.873Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069992 (fuel $569) magnetB=$0.061321 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T22:16:59.267Z","jenis":"LAHIR","pesan":"radar roso menyala — pengendus niat likuidasi + MESIN ARAH (FAKE LIQUIDATION AGENDA, perintah pemilik 2026-12-01)"}
-{"at":"2026-12-18T22:16:59.757Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383717.6296 mp=0.06163 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=39% bbm=36% (A2/B18)"}
-{"at":"2026-12-18T22:19:37.987Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070258 (fuel $569) magnetB=$0.059781 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-18T22:22:00.389Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383468.624 mp=0.06162 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=38% bbm=35% (A2/B18)"}
-{"at":"2026-12-18T22:24:38.093Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070247 (fuel $569) magnetB=$0.059771 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-18T22:27:00.988Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383468.624 mp=0.06168 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=37% bbm=33% (A2/B18)"}
-{"at":"2026-12-18T22:29:38.199Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069698 (fuel $569) magnetB=$0.059213 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-18T22:32:01.607Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383717.6296 mp=0.06159 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=37% bbm=33% (A2/B18)"}
-{"at":"2026-12-18T22:34:38.304Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070213 (fuel $569) magnetB=$0.059742 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-18T22:37:02.208Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=381999.1344 mp=0.06129 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=36% bbm=31% (A2/B18)"}
-{"at":"2026-12-18T22:39:38.412Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069871 (fuel $569) magnetB=$0.059451 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-18T22:42:02.726Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=378988.2976 mp=0.0609 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=6% bbm=6% (A3/B6)"}
-{"at":"2026-12-18T22:44:38.514Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070035 (fuel $569) magnetB=$0.059682 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T22:47:03.574Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=377371.3472 mp=0.06067 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=6% bbm=6% (A3/B6)"}
-{"at":"2026-12-18T22:49:38.604Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.069771 (fuel $569) magnetB=$0.059457 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T22:52:04.600Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=377546.9906 mp=0.06067 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=7% bbm=7% (A3/B6)"}
-{"at":"2026-12-18T22:54:38.707Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.069771 (fuel $569) magnetB=$0.059457 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T22:57:05.131Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=377546.9906 mp=0.06068 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=26% bbm=31% (A15/B6)"}
-{"at":"2026-12-18T22:59:38.802Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069782 (fuel $569) magnetB=$0.059466 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T23:02:06.467Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=377111.6704 mp=0.06061 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=26% bbm=31% (A15/B6)"}
-{"at":"2026-12-18T23:04:38.876Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069701 (fuel $569) magnetB=$0.059398 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:07:07.234Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=376551.973 mp=0.06058 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=26% bbm=31% (A15/B6)"}
-{"at":"2026-12-18T23:09:38.966Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070273 (fuel $569) magnetB=$0.059368 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:12:08.233Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=377512.993 mp=0.06076 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=32% (A15/B6)"}
-{"at":"2026-12-18T23:14:39.060Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069874 (fuel $569) magnetB=$0.059545 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:17:09.329Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=378318.9384 mp=0.06081 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=33% (A15/B6)"}
-{"at":"2026-12-18T23:19:39.162Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069932 (fuel $569) magnetB=$0.059594 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:22:10.240Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=378629.8514 mp=0.06109 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=33% (A15/B6)"}
-{"at":"2026-12-18T23:24:39.257Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070254 (fuel $569) magnetB=$0.059257 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-18T23:27:10.823Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=381405.137 mp=0.06121 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=29% bbm=36% (A15/B6)"}
-{"at":"2026-12-18T23:29:39.353Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069779 (fuel $569) magnetB=$0.059374 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:32:11.912Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=380658.869 mp=0.06093 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=28% bbm=35% (A15/B6)"}
-{"at":"2026-12-18T23:34:39.447Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.07007 (fuel $569) magnetB=$0.059711 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:37:13.272Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=378855.388 mp=0.06091 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=35% bbm=33% (A3/B18)"}
-{"at":"2026-12-18T23:39:39.548Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070046 (fuel $569) magnetB=$0.059692 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:42:14.199Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=378420.065 mp=0.06087 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=35% bbm=33% (A3/B18)"}
-{"at":"2026-12-18T23:44:39.648Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.07 (fuel $569) magnetB=$0.059653 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:47:15.226Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=380584.44 mp=0.06104 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=36% bbm=35% (A3/B18)"}
-{"at":"2026-12-18T23:49:39.749Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070196 (fuel $569) magnetB=$0.059209 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:52:15.999Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=379338.2684 mp=0.06097 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=35% bbm=34% (A3/B18)"}
-{"at":"2026-12-18T23:54:39.801Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070115 (fuel $569) magnetB=$0.059751 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
-{"at":"2026-12-18T23:57:16.451Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=379338.2684 mp=0.0611 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=35% bbm=34% (A3/B18)"}
-{"at":"2026-12-18T23:59:39.896Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070265 (fuel $569) magnetB=$0.059267 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:02:16.964Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=380341.39 mp=0.06137 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=36% bbm=35% (A3/B18)"}
-{"at":"2026-12-19T00:04:39.973Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069962 (fuel $569) magnetB=$0.059529 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:07:17.474Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=381107.9684 mp=0.06133 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=36% bbm=36% (A3/B18)"}
-{"at":"2026-12-19T00:09:40.067Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069916 (fuel $569) magnetB=$0.05949 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T00:12:18.027Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=382707.428 mp=0.06137 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=28% bbm=28% (A3/B14)"}
-{"at":"2026-12-19T00:14:40.156Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069962 (fuel $569) magnetB=$0.059529 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:17:18.560Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=382707.428 mp=0.0614 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=28% bbm=28% (A3/B14)"}
-{"at":"2026-12-19T00:19:40.261Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069996 (fuel $569) magnetB=$0.059558 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T00:22:19.080Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=382727.076 mp=0.0614 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=29% bbm=29% (A3/B14)"}
-{"at":"2026-12-19T00:24:40.364Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069996 (fuel $569) magnetB=$0.059558 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T00:27:19.583Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=385010.6048 mp=0.06153 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=31% bbm=32% (A3/B15)"}
-{"at":"2026-12-19T00:29:40.467Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070144 (fuel $569) magnetB=$0.059684 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T00:32:20.117Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383572.6656 mp=0.06172 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=39% bbm=38% (A2/B18)"}
-{"at":"2026-12-19T00:34:40.567Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.069744 (fuel $569) magnetB=$0.061103 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:37:20.578Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386063.8016 mp=0.06196 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=40% bbm=41% (A2/B18)"}
-{"at":"2026-12-19T00:39:40.668Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070015 (fuel $569) magnetB=$0.06134 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:42:22.366Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386063.8016 mp=0.06197 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=40% bbm=41% (A2/B18)"}
-{"at":"2026-12-19T00:44:40.758Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070026 (fuel $569) magnetB=$0.06135 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T00:47:32.966Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T00:49:40.859Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T00:52:43.546Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T00:54:40.957Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T00:57:54.126Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T00:59:41.053Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:03:04.720Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:04:41.151Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:08:15.308Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:09:41.251Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:09:58.067Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:09:58.070Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:13:25.887Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:13:35.240Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:13:35.243Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:14:38.730Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:14:38.734Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:16:21.569Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:16:21.587Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:18:36.486Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:19:46.777Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:19:46.781Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:20:01.238Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:20:01.242Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:22:47.228Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:22:47.235Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:23:47.073Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:24:55.471Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:24:55.474Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:26:26.847Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:26:26.857Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:28:57.620Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:29:12.895Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:29:12.902Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:30:03.636Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:30:03.639Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:34:08.214Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:34:38.860Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:34:38.863Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:35:11.799Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:35:11.802Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:38:18.759Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:38:18.763Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:39:18.804Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:40:19.959Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:40:19.963Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:41:04.985Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:41:04.988Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:44:29.398Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:44:44.390Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:44:44.399Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:45:27.993Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:45:27.996Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:47:31.083Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:47:31.086Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:49:39.989Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:50:36.295Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:50:36.301Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:51:11.029Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:51:11.038Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:53:56.957Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:53:56.962Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:54:50.584Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T01:55:44.301Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:55:44.305Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T01:57:36.498Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T01:57:36.501Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:00:01.176Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:00:22.424Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:00:22.434Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:00:52.399Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:00:52.402Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:04:01.788Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:04:01.797Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:05:11.787Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:06:00.563Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:06:00.566Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:06:47.786Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:06:47.791Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:10:22.381Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:10:27.196Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:10:27.200Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:11:08.660Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:11:08.663Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:13:13.157Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:13:13.160Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:15:32.978Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:16:16.714Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:16:16.717Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:16:52.616Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:16:52.619Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:19:38.618Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:19:38.622Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:20:43.572Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:21:24.894Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:21:24.897Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:23:18.200Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:23:18.207Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:25:54.152Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:26:04.996Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:26:05.002Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:26:33.090Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:26:33.093Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:29:44.407Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:29:44.410Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:31:04.731Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:31:41.237Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:31:41.240Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:32:30.704Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:32:30.712Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:36:10.284Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:36:10.287Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:36:15.300Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:36:49.503Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:36:49.506Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:38:56.624Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:38:56.635Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:41:25.867Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:41:57.865Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:41:57.868Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:42:36.110Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:42:36.114Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:45:22.106Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:45:22.115Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:46:36.448Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:47:06.649Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:47:06.652Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:49:01.419Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:49:01.425Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:51:47.030Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:51:47.321Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:51:47.324Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:52:14.611Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:52:14.615Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:55:26.952Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:55:26.959Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:56:57.618Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T02:57:22.704Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:57:22.707Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T02:58:12.937Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T02:58:12.946Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:01:52.443Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:01:52.451Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:02:08.210Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:02:31.581Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:02:31.588Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:07:18.632Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:07:18.642Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:07:18.805Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:07:40.066Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:07:40.069Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:10:05.015Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:10:05.026Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:12:29.396Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:12:48.227Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:12:48.230Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:13:44.469Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:13:44.491Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:16:31.040Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:16:31.046Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:17:39.924Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:17:57.374Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:17:57.377Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:20:10.513Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:20:10.516Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:22:50.496Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:22:56.527Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:22:56.530Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:23:05.693Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:23:05.698Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:26:35.812Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:26:35.817Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:28:01.089Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:28:13.618Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:28:13.621Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:29:21.925Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:29:21.936Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:33:01.402Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:33:01.405Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:33:11.681Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:33:21.738Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:33:21.741Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:35:47.845Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:35:47.849Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:38:22.273Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:38:28.602Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:38:28.608Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:38:34.184Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:38:34.187Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:41:20.161Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:41:20.165Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:43:32.868Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:43:36.599Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:43:36.602Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:44:59.516Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:44:59.521Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:47:45.635Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:47:45.641Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:48:43.482Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:48:44.520Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:48:44.524Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:51:25.761Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:51:25.766Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:53:52.695Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:53:52.698Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:53:54.080Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T03:54:11.893Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:54:11.900Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:57:51.534Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:57:51.537Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:59:01.402Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T03:59:01.408Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T03:59:04.686Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:00:37.515Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:00:37.525Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:04:09.450Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:04:09.453Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:04:15.253Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:04:17.517Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:04:17.529Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:07:03.776Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:07:03.779Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:09:17.642Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:09:17.646Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:09:25.839Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:10:43.361Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:10:43.367Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:13:29.603Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:13:29.606Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:14:26.261Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:14:26.264Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:14:36.410Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:17:09.829Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:17:09.841Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:19:34.360Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:19:34.363Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:19:47.009Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:20:49.270Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:20:49.290Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:24:28.449Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:24:28.483Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:24:42.420Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:24:42.429Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:24:57.605Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:27:14.636Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:27:14.645Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:29:50.544Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:29:50.551Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:30:08.202Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:30:53.955Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:30:53.963Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:33:40.093Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:33:40.096Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:34:58.584Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:34:58.587Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T04:35:18.792Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=0.06227 | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T04:35:34.155Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T04:35:34.176Z","jenis":"DALANG","pesan":"DORONG=TANPA-DATA teknik=OBSERVASI | magnetA=- magnetB=- | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T04:40:19.381Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386935.8168 mp=0.06227 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=9% bbm=16% (A0/B2)"}
-{"at":"2026-12-19T04:40:34.277Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.069742 (fuel $569) magnetB=$0.061647 (fuel $5418) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T04:45:19.904Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386935.8168 mp=0.06225 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=9% bbm=16% (A0/B2)"}
-{"at":"2026-12-19T04:45:34.365Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.06972 (fuel $569) magnetB=$0.061628 (fuel $5418) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T04:50:20.422Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386749.4016 mp=0.06226 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=16% bbm=16% (A0/B7)"}
-{"at":"2026-12-19T04:50:34.469Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.069731 (fuel $569) magnetB=$0.061637 (fuel $5418) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T04:55:20.951Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386935.8168 mp=0.06226 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=16% bbm=16% (A0/B7)"}
-{"at":"2026-12-19T04:55:34.563Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.069731 (fuel $569) magnetB=$0.061637 (fuel $5418) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T05:00:21.514Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386811.54 mp=0.06212 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=16% bbm=16% (A0/B7)"}
-{"at":"2026-12-19T05:00:34.657Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070196 (fuel $569) magnetB=$0.061499 (fuel $4110) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T05:05:22.259Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=386736.9536 mp=0.06167 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=16% bbm=16% (A0/B7)"}
-{"at":"2026-12-19T05:05:34.789Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070304 (fuel $569) magnetB=$0.059203 (fuel $9068) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T05:10:22.814Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383899.3376 mp=0.06161 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=41% (A12/B6)"}
-{"at":"2026-12-19T05:10:34.889Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070235 (fuel $569) magnetB=$0.059762 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T05:15:23.389Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383463.7248 mp=0.06172 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=40% (A12/B6)"}
-{"at":"2026-12-19T05:15:34.994Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.069744 (fuel $569) magnetB=$0.061103 (fuel $5029) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T05:20:23.897Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=383960.334 mp=0.06153 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=28% bbm=41% (A13/B6)"}
-{"at":"2026-12-19T05:20:35.099Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070144 (fuel $569) magnetB=$0.059684 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=0"}
-{"at":"2026-12-19T05:25:24.503Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=382938.108 mp=0.06147 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=27% bbm=40% (A13/B6)"}
-{"at":"2026-12-19T05:25:35.203Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070076 (fuel $569) magnetB=$0.059626 (fuel $1649) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
-{"at":"2026-12-19T05:30:35.109Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:30:35.305Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:35:35.407Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:35:45.707Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:40:35.478Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:40:56.286Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:45:35.581Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:46:06.882Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:50:35.655Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:50:57.020Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:50:57.023Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:51:05.720Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:51:05.723Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:51:17.480Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:53:36.893Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:53:36.899Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:54:32.405Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:54:32.410Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:56:10.682Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:56:10.685Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T05:56:28.089Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T05:58:11.827Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T05:58:11.831Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:00:58.054Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T06:00:58.085Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:01:19.089Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T06:01:19.092Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:01:38.684Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T06:04:37.344Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T06:04:37.354Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:06:27.040Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T06:06:27.047Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:06:49.279Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
-{"at":"2026-12-19T06:07:23.326Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
-{"at":"2026-12-19T06:07:23.331Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
-{"at":"2026-12-19T06:11:03.013Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
 {"at":"2026-12-19T06:11:03.019Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
 {"at":"2026-12-19T06:11:34.949Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
 {"at":"2026-12-19T06:11:34.952Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
@@ -781,3 +378,114 @@
 {"at":"2026-12-19T12:22:20.508Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.069817 (fuel $569) magnetB=$0.062835 (fuel $8754) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
 {"at":"2026-12-19T12:26:31.806Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=396101.7084 mp=0.06357 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=50% bbm=75% (A12/B1)"}
 {"at":"2026-12-19T12:27:20.605Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.069927 (fuel $569) magnetB=$0.062934 (fuel $8754) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T12:31:32.345Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=397076.7036 mp=0.0637 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=49% bbm=76% (A12/B2)"}
+{"at":"2026-12-19T12:32:20.712Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.07007 (fuel $569) magnetB=$0.063063 (fuel $5786) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T12:36:32.906Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=396515.3322 mp=0.06382 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=49% bbm=75% (A12/B2)"}
+{"at":"2026-12-19T12:37:20.808Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.070202 (fuel $569) magnetB=$0.063182 (fuel $5786) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T12:41:33.492Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=398450.2224 mp=0.06349 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=49% bbm=76% (A12/B2)"}
+{"at":"2026-12-19T12:42:20.905Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.069839 (fuel $569) magnetB=$0.062855 (fuel $8754) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T12:46:35.020Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=397951.224 mp=0.06343 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=49% bbm=75% (A12/B2)"}
+{"at":"2026-12-19T12:47:21.009Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=$0.069773 (fuel $569) magnetB=$0.062796 (fuel $8754) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T12:51:45.595Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T12:52:21.110Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T12:56:56.139Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T12:57:21.212Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:02:06.737Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:02:21.316Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:07:17.332Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:07:21.387Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:12:21.486Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:12:26.686Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:12:26.689Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:12:27.928Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:13:22.545Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:13:22.549Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:16:09.346Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:16:09.352Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:16:58.131Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:16:58.134Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:17:38.530Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:19:44.383Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:19:44.394Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:21:17.300Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:21:17.305Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:22:49.127Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:23:24.222Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:23:24.228Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:26:10.628Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:26:10.635Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:26:25.654Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:26:25.657Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:27:59.702Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:29:50.086Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:29:50.091Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:31:33.992Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:31:33.998Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:32:36.509Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:32:36.522Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:33:10.295Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:36:16.391Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:36:16.404Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:36:42.069Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:36:42.073Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:38:20.890Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:39:02.601Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:39:02.608Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:41:50.178Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:41:50.183Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:42:42.411Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:42:42.414Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:43:31.485Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:45:28.815Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:45:28.822Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:46:58.679Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:46:58.685Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:48:42.080Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:49:08.559Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:49:08.564Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:51:54.732Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:51:54.739Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:52:07.313Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:52:07.316Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:53:52.666Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=? mp=? | ARUS=TANPA-DATA teknik=? kepercayaan=0% bbm=0% (A0/B0)"}
+{"at":"2026-12-19T13:55:34.389Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:55:34.399Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:57:15.540Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:57:15.549Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:57:23.632Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:57:23.635Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:58:24.285Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:58:24.289Z","jenis":"DALANG-TUNGGU","pesan":"mark kosong di radar.json"}
+{"at":"2026-12-19T13:58:54.477Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389733.7856 mp=0.06253 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=23% bbm=37% (A0/B5)"}
+{"at":"2026-12-19T13:59:20.064Z","jenis":"LAHIR","pesan":"otak dalang menyala — MEKANIK DALANG v2: target lepas dompet + magnet likuidasi + diskriminasi umpan/untung + papan pemicu (perintah pemilik 2026-12-02)"}
+{"at":"2026-12-19T13:59:20.100Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070034 (fuel $569) magnetB=$0.061905 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:03:56.080Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389153.1168 mp=0.06257 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=27% bbm=40% (A0/B7)"}
+{"at":"2026-12-19T14:04:20.208Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070078 (fuel $569) magnetB=$0.061944 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:08:56.612Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390142.6384 mp=0.06265 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=38% bbm=52% (A0/B11)"}
+{"at":"2026-12-19T14:09:20.316Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070168 (fuel $569) magnetB=$0.062024 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:13:57.147Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390204.9416 mp=0.06268 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=19% bbm=34% (A0/B3)"}
+{"at":"2026-12-19T14:14:20.409Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070202 (fuel $569) magnetB=$0.062053 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:18:58.630Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390516.4576 mp=0.06261 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=30% bbm=48% (A8/B2)"}
+{"at":"2026-12-19T14:19:20.478Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070123 (fuel $569) magnetB=$0.061984 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:24:00.899Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389955.7288 mp=0.06263 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=42% bbm=59% (A12/B2)"}
+{"at":"2026-12-19T14:24:20.588Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.070146 (fuel $569) magnetB=$0.062004 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:29:02.518Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=388156.412 mp=0.0626 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=40% bbm=55% (A12/B1)"}
+{"at":"2026-12-19T14:29:20.693Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.070112 (fuel $569) magnetB=$0.061974 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:34:13.108Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390116.338 mp=0.0625 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=42% bbm=59% (A12/B1)"}
+{"at":"2026-12-19T14:34:20.798Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.07 (fuel $569) magnetB=$0.061875 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:39:14.649Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390250.0352 mp=0.0626 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=32% bbm=49% (A8/B1)"}
+{"at":"2026-12-19T14:39:20.903Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070112 (fuel $569) magnetB=$0.061974 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:44:16.755Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390224.3382 mp=0.06256 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=40% bbm=56% (A11/B1)"}
+{"at":"2026-12-19T14:44:21.002Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=$0.070067 (fuel $569) magnetB=$0.061934 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:49:18.777Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390037.3596 mp=0.06278 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=31% bbm=47% (A8/B1)"}
+{"at":"2026-12-19T14:49:21.106Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070314 (fuel $569) magnetB=$0.062152 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:54:21.211Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070314 (fuel $569) magnetB=$0.062152 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:54:29.383Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=390801.576 mp=0.06256 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=33% bbm=51% (A9/B1)"}
+{"at":"2026-12-19T14:59:21.311Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=$0.070067 (fuel $569) magnetB=$0.061934 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2026-12-19T14:59:30.661Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389703.7568 mp=0.06255 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=22% bbm=36% (A0/B4)"}
+{"at":"2026-12-19T15:04:21.416Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=$0.070056 (fuel $569) magnetB=$0.061925 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-19T15:04:32.003Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389098.53 mp=0.06277 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=37% bbm=51% (A0/B10)"}
+{"at":"2026-12-19T15:09:21.498Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070302 (fuel $569) magnetB=$0.062142 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-19T15:09:32.796Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389880.1228 mp=0.06276 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=58% (A1/B13)"}
+{"at":"2026-12-19T15:14:21.600Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=$0.070291 (fuel $569) magnetB=$0.062132 (fuel $1308) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-19T15:14:34.397Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=389275.9 mp=0.06266 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=42% bbm=57% (A1/B13)"}
