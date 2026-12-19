@@ -84012,3 +84012,10 @@
 {"at":"2026-12-19T00:27:36.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/eul/ujian-mandiri 404 in 14ms (compile: 8ms, render: 6ms)  POST /api/eul 404 in 72ms (compile: 68ms, render: 5ms)  GET /api/elsa 200 in 6.5s (compile: 4ms, render: 6.5s)  GET /api/elsa 200 in 4.9s (compile: 14ms, render: 4.9s)  GET /api/elsa 200 in 4","restart_ke":1}}
 {"at":"2026-12-19T00:27:36.000Z","peristiwa":"MULAI","detail":{"pid":18577,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-19T00:28:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:28:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":58,"node_rss_mb":0,"uptime_detik":59,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:29:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":87,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-19T00:29:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  GET /api/bluai 404 in 141ms (compile: 132ms, render: 9ms)  GET /api/pharos 404 in 149ms (compile: 143ms, render: 6ms)  GET /api/btr 404 in 41ms (compile: 9ms, r","restart_ke":2}}
+{"at":"2026-12-19T00:29:07.000Z","peristiwa":"MULAI","detail":{"pid":20218,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-19T00:29:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:29:49.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 111ms (compile: 5ms, render: 106ms)  GET /api/elsa/bissbol 200 in 7ms (compile: 3ms, render: 3ms)  GET /api/elsa/bissbol 200 in 13ms (compile: 11ms, render: 3ms)  GET /api/elsa/radar-roso 200 in 5ms (compile: 2ms, render: 3ms)  GET /api/e"}}
+{"at":"2026-12-19T00:32:46.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
