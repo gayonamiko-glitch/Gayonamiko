@@ -86793,3 +86793,14 @@
 {"at":"2026-12-19T23:09:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":265,"mode":"dev.sh"}}
 {"at":"2026-12-19T23:09:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":281,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-19T23:09:47.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 185ms (compile: 6ms, render: 179ms)  GET /api/elsa/wallstreet 200 in 398ms (compile: 3ms, render: 395ms)  GET /api/elsa/nadi 200 in 191ms (compile: 54ms, render: 138ms)  GET /api/elsa/nadi 200 in 125ms (compile: 7ms, render: 11"}}
+{"at":"2026-12-19T23:14:47.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 185ms (compile: 6ms, render: 179ms)  GET /api/elsa/wallstreet 200 in 398ms (compile: 3ms, render: 395ms)  GET /api/elsa/nadi 200 in 191ms (compile: 54ms, render: 138ms)  GET /api/elsa/nadi 200 in 125ms (compile: 7ms, render: 11","restart_ke":0}}
+{"at":"2026-12-19T23:14:47.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-19T23:14:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:15:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:15:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:16:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:16:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:17:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:18:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:18:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:19:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
