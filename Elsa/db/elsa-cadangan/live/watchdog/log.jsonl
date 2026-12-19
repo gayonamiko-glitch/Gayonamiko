@@ -41141,3 +41141,4 @@
 {"at":"2026-12-19T00:39:12.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
 {"at":"2026-12-19T00:49:15.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
 {"at":"2026-12-19T00:49:23.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-19T00:50:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
