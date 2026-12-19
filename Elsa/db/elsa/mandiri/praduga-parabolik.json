@@ -1,14 +1,14 @@
 {
- "at": "2026-12-19T01:24:58Z",
+ "at": "2026-12-19T01:30:14Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 63.0,
+ "masihNaikSkor": 56.1,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10629,
+ "harga": 0.10667,
  "puncak24j": 0.10768,
- "umurPuncakMenit": 45.8,
- "drawdownPct": 1.29,
+ "umurPuncakMenit": 51.0,
+ "drawdownPct": 0.94,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.27%, 11/15 menit positif",
-  "puncak 24j 46 mnt lalu, harga 1.3% di bawahnya",
-  "tarik-balik 1.3% dari puncak",
-  "imbang beli -60%",
-  "perubahan 24j +1.20%",
+  "momen5m -0.36%, 7/15 menit positif",
+  "puncak 24j 51 mnt lalu, harga 0.9% di bawahnya",
+  "tarik-balik 0.9% dari puncak",
+  "imbang beli -37%",
+  "perubahan 24j +1.73%",
   "funding 0.005% — dingin",
-  "ritme menit naik 11/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T01:24:58Z",
+  "at": "2026-12-19T01:30:14Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T00:23:47Z",
+  "prediksiAt": "2026-12-19T00:29:24Z",
   "prediksi": "NAIK",
-  "harga0": 0.1066,
-  "harga60m": 0.10629,
-  "chgPct": -0.29,
+  "harga0": 0.10645,
+  "harga60m": 0.10667,
+  "chgPct": 0.21,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T01:24:58Z",
+  "at": "2026-12-19T01:30:14Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 312.91M ELSA · LANGKAH 2027-01-20 dalam 32 hari: 25.46M/bulan · vs CoinGecko +2.03% / Dropstab +22.40%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 312905264,
+  "modelBeredar": 312907446,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.03,
    "vsDropstabPct": 22.4,
