@@ -84036,3 +84036,7 @@
 {"at":"2026-12-19T00:41:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":38,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-12-19T00:41:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 2.9s (compile: 41ms, render: 2.9s)  GET /api/elsa/bissbol 200 in 5.0s (compile: 309ms, render: 4.7s)  GET /api/elsa/bissbol 200 in 5.1s (compile: 56ms, render: 5.0s)  GET /api/elsa/radar-roso 200 in 16ms (compile: 8ms, render: ","restart_ke":1}}
 {"at":"2026-12-19T00:41:46.000Z","peristiwa":"MULAI","detail":{"pid":3681,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-19T00:42:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:42:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":63,"node_rss_mb":0,"uptime_detik":59,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:43:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":90,"mode":"dev.sh"}}
+{"at":"2026-12-19T00:43:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":120,"mode":"dev.sh"}}
