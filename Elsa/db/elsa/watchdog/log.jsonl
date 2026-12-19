@@ -41146,3 +41146,8 @@
 {"at":"2026-12-19T00:52:29.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-19T00:53:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-19T00:54:41.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-19T00:55:43.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-19T00:56:44.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-19T00:57:46.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-19T00:58:53.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-19T00:59:54.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
