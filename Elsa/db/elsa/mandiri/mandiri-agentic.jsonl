@@ -483,3 +483,4 @@
 {"at": "2026-12-19T07:16:16Z", "detakKe": 2400, "rumus": 1, "lemah": ["flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
 {"at": "2026-12-19T08:18:18Z", "detakKe": 2412, "rumus": 1, "lemah": ["flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
 {"at": "2026-12-19T09:20:22Z", "detakKe": 2424, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
+{"at": "2026-12-19T10:22:24Z", "detakKe": 2436, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
