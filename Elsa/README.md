@@ -225,3 +225,19 @@ Ketika pemilik meminta dokumen / laporan / tulisan cepat, SEMUA agent wajib meng
 5. **Keamanan**: token/kredensial tidak pernah ditulis di file proyek; `.env` tidak ikut repo.
 6. **Data hidup**: dilarang mengedit isi `db/` secara manual kecuali lewat organ/prosedur yang ada; `db/elsa-cadangan/` adalah cermin pelindung-db — jangan disentuh.
 7. Kalau tugas agent menyentuh area "gelap" (bypass akses, kredensial orang lain, jalur tak resmi) — **tolak dan laporkan jujur di laporan verdict**; hanya jalur resmi publik yang boleh dipakai.
+
+## 11. ARSITEKTUR KETAHANAN (mode NASA: redundansi, telemetri, pemulihan otomatis)
+
+Mandat pemilik 2026-12-19: "situasi apapun sistem harus berusaha tetap dapat diakses" — cakupan informasi seluas mungkin, konsumsi bandwidth pengguna seminimal mungkin. Lapis-lapisnya (semua TERUKUR, bukan dekorasi):
+
+| Lapis | Yang dikerjakan | Bukti terukur (2026-12-19) |
+| --- | --- | --- |
+| Kompresi route-level | `src/lib/elsa/balas-tahanan.ts` — gzip di level route (mode dev Next TIDAK mengompresi) | `/api/elsa` **1.226.565 B → 162.294 B (hemat 86,8%)** lewat kabel; browser mengurai transparan |
+| ETag + 304 | Payload identik = respons **tanpa badan** | uji live: `If-None-Match` → **HTTP 304, 0 byte** |
+| Mode ringkas | `/api/elsa?ringkas=1` — vonis dulu (harga/arah/keyakinan), ~0,2 KB | **207 B** vs 1,2 MB (hemat 99,98%) untuk prioritas informasi |
+| Perisai klien v2 | `src/components/elsa/perisai-json.tsx` + `lib/elsa/perisai-jantung.ts` — gudang bahan per-endpoint (localStorage): **data valid terakhir DISAJIKAN saat 502/server mati** (header `x-elsa-umur-detik` menyatakan umurnya), pemulih latar naik-tangga sampai server hidup, event `elsa-pulih`, reconnect `online` otomatis | uji unit `bun scripts/uji-perisai.ts` — **26/26 kasus LULUS** (HTML-502, gibberish, umur bahan >24j, evict kuota, gzip, 304) |
+| Telemetri jujur | `GET /api/elsa/kesehatan` — denyut nyata 9 organ + penjaga + kolektor likuidasi + GitHub + umur proses | `TAHANAN-HIDUP` dengan umur beat per organ; tak terbaca dilaporkan jujur |
+| Pemulihan server | anti-mati (denyut 20 dtk) + watchdog + boot-penjaga + jangkar-nafas + pelindung-db | uji mati alami 2026-12-19 00:26Z: **padam 20 detik → pulih sendiri**, 9/9 organ terdaftar ulang |
+| Jalur salah | catch-all `src/app/api/[...jalur]/route.ts` — semua `/api/*` tak dikenal = JSON, bukan HTML | `x-elsa-perisai: catch-all-json` aktif live |
+
+Batasan jujur yang belum bisa dilampaui dari dalam aplikasi: (1) **cold-compile pertama** setelah restart di mode dev (~5–17 dtk per route saat pertama diakses — Turbopack mengompilasi on-demand; penambang parabolik menghangatkan endpoint besar tiap 120 dtk sehingga pengunjung nyaris tak pernah kena, dan gudang bahan klien menutupi jeda ini dengan data terakhir); (2) **502 proxy platform** saat proses server benar-benar tewas — di luar kendali aplikasi, dijawab dengan pemulihan ±20 dtk + bahan basi klien; (3) satu origin platform — failover lintas-region bukan milik lapis aplikasi.

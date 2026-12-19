@@ -84003,3 +84003,8 @@
 {"at":"2026-12-19T00:20:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-19T00:21:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-19T00:21:16.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 26ms (compile: 1906µs, render: 24ms)  POST /api/elsa/persilangan 200 in 18ms (compile: 3ms, render: 15ms)  GET /api/elsa 200 in 30ms (compile: 3ms, render: 27ms)  GET /api/pharos 404 in 64ms (compile: 59ms, render: 5ms)  GET /api/elsa 20"}}
+{"at":"2026-12-19T00:23:47.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-19T00:26:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 26ms (compile: 1906µs, render: 24ms)  POST /api/elsa/persilangan 200 in 18ms (compile: 3ms, render: 15ms)  GET /api/elsa 200 in 30ms (compile: 3ms, render: 27ms)  GET /api/pharos 404 in 64ms (compile: 59ms, render: 5ms)  GET /api/elsa 20","restart_ke":0}}
+{"at":"2026-12-19T00:26:26.000Z","peristiwa":"PORT-IKAT","detail":{"alasan":"server lain hidup di port 3000 — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-19T00:26:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T00:27:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
