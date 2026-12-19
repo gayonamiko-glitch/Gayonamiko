@@ -1,0 +1,261 @@
+# AGENT INTEGRATION AND COIN MIGRATION — PANDUAN WAJIB SELURUH AGENT
+
+> **Status: KONTRAK KERAS, BUKAN SARAN.** Berlaku untuk agent bawaan, agent z.ai, dan seluruh agent eksternal lainnya yang menyentuh repositori ini.
+>
+> **Asal mandat pemilik** (2026-12-19): agent baru yang mempelajari proyek selama ini meninggalkan aspek penting — jadwal yang sudah berjalan tidak diterapkan, integrasi server hanya sebagian, dan pergantian haluan koin tidak menular ke seluruh sistem. Dokumen ini lahir agar kualitas pekerjaan agent mana pun **identik**, tanpa miss progress, tanpa integrasi setengah, tanpa identitas koin campur aduk.
+>
+> **WAJIB**: `AGENTS.md` mengarahkan setiap agent membaca dokumen ini SEBELUM baris pertama pekerjaan. Membaca tanpa menjalankan = gagal.
+
+---
+
+## 0. INTISARI — 10 HUKUM KERJA AGENT
+
+1. **Jadwal dijalankan, bukan dipahami.** Agent yang mengambil alih wajib membuktikan schedule hidup (bukti: `cron list` + `denyut.json` + `ps`), bukan sekadar mencatatnya.
+2. **Integrasi menyeluruh, bukan parsial.** Struktur server, endpoint, payload, penyimpanan, sinkronisasi, dan seluruh otomasi harus dipahami dan dijaga utuh sebelum menulis kode.
+3. **1 perkembangan = 1 commit + 1 baris RIWAYAT.** `bash scripts/github-update.sh "pesan"` + 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
+4. **Perkembangan hanya sah di repo.** Progres yang hanya ada di kepala atau di ruang chat = progres hilang (miss progress).
+5. **Pergantian haluan koin bukan ganti simbol.** Ia adalah migrasi identitas menyeluruh: data, tab, modul, penamaan, aset, konfigurasi, dan seluruh pengujian.
+6. **Seluruh identitas terkait koin mengikuti koin baru.** Dilarang data sudah koin B tetapi label, ikon, penamaan internal, atau pengujian masih koin A.
+7. **Nama produk universal tidak berubah.** "GOLDEN ELSA", nama organ, jalur penyimpanan `db/elsa/`, dokumen hukum/wasiat adalah identitas PRODUK — tidak tergantung koin.
+8. **Semua pengujian dijalankan ulang setelah migrasi.** Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh, dan ujian lainnya — dengan seed, parameter, dan sumber data koin baru.
+9. **Verifikasi dengan bukti terukur.** `tsc` 0 error baru, denyut 9/9 organ HIDUP, grep sisa koin lama 0, hasil ujian tersimpan. "Buktikan melalui pengujian nyata, bukan sekadar klaim."
+10. **Bahasa Indonesia, verdict jujur.** Dilarang sok hidup/sok segar; tugas menyentuh akses tak resmi = tolak + laporkan jujur.
+
+---
+
+## 1. STANDAR PELAKSANAAN SCHEDULE — WAJIB DIJALANKAN
+
+### 1.1 Peta schedule hidup sistem (kondisi terbukti 2026-12-19)
+
+| Lapis | Jadwal | Mekanisme | Interval | Bukti hidup |
+|---|---|---|---|---|
+| Agent-side | **Watchdog Otak ELSA/USDT** (job 561380) | platform cron (`cron` tool, `fixed_rate`) | 300 dtk | `cron list` → status 1, `run_count` naik (4396 pada 08:50:27Z) |
+| Agent-side | **DENYUT-DALAM ELSA (8-jam + rotator NADI)** (job 561381) | platform cron (`fixed_rate`) | 28800 dtk (8 jam) | `cron list` → status 1, `run_count` naik |
+| Server V19 | 9 organ: arena(3 mnt), lintasan, bissbol, wallstreet, gravitas (5 mnt), praduga, bukti (10 mnt), kalender, jalur (15 mnt) | `src/instrumentation.ts` `registerOrgan()` | 3–15 mnt | `db/elsa/organ/denyut.json` → `status: HIDUP`, `atBerhasilTerakhir` segar |
+| Server V18 | Kolektor likuidasi riil (Bybit allLiquidation + Binance forceOrder + Gate REST) | boot `instrumentation.ts` | kontinu | `db/elsa/likuidasi-riil/` |
+| Server latar | sumber (5 mnt), paus (3 mnt), kasus (10 mnt), guru-latar (30 mnt), mossad (3 mnt) | `setInterval` di `instrumentation.ts` | 3–30 mnt | file db terkait bertambah umur segar |
+| Shell penjaga | `anti-mati.sh`, `watchdog.sh`, `jangkar-nafas.sh`, `jantung-dalam.sh`, `pantau-permenit.sh` (sink git permenit), `boot-penjaga.sh` | daemon idempoten (flock) | 8 dtk–5 mnt | `ps` + `db/elsa/dev-sh/` + commit sink permenit |
+
+### 1.2 Kewajiban agent saat mengambil alih pekerjaan (5 langkah + bukti wajib)
+
+1. **`cron list`** — pastikan tepat 2 job berkala di atas ada, `status: 1`, `run_count` naik, `last_run_at` tidak beku (watchdog > 2 jam beku = rusak). Hilang/beku → pasang ulang dari `db/elsa/mandiri/genome-cron.json` (jobA = watchdog 300 dtk, jobB = denyut-dalam 28800 dtk). **Penerus dibuat dulu, baru lama dihapus.**
+2. **Baca `db/elsa/organ/denyut.json`** — 9 organ `HIDUP`, umur beat terakhir < 2× interval target. Ada `GAGAL`/beat usang → jalankan `bash scripts/boot-penjaga.sh` (idempoten).
+3. **`ps` penjaga shell** — `watchdog.sh`, `anti-mati.sh`, `pantau-permenit.sh`, `siklus-mandiri.sh`, `jangkar-nafas.sh`; yang mati dihidupkan `setsid nohup ...` atau `boot-penjaga.sh`.
+4. **Larangan mutlak**: MAKS 2 job berkala total; dilarang `kind=cron` baru (platform tolak); dilarang fork-bomb; dilarang mematikan penjaga mana pun; dilarang menambah jadwal ketiga.
+5. **Catat rotasi/pemasangan ulang** 1 baris di `docs/RIWAYAT-PERKEMBANGAN.md`.
+
+**Definisi selesai**: takeover schedule dinyatakan sah HANYA setelah ketiga bukti (cron list + denyut + ps) tercatat. Jadwal yang hanya "sudah dipahami" = schedule rusak.
+
+### 1.3 Protokol pesan watchdog (detik demi detik)
+
+- `HIDUP` → senyap, kirim APA PUN tidak ke pemilik.
+- `PULIH` → satu kalimat: sistem pulih otomatis.
+- `GAGAL` → satu baris jujur kode HTTP (tercatat `db/elsa/mandiri/penyelam-gagal.jsonl`); detak berikutnya lanjut.
+- Semua pembangkangan/suplai di luar itu SENYAP. Dilarang menyebut kuota sebagai alasan diam.
+
+---
+
+## 2. MEKANISME INTEGRASI SERVER — KELENGKAPAN SETARA BAWAAN
+
+### 2.1 Topologi satu kebenaran
+
+- **Satu server hidup** berjalan di sandbox lain, berbagi filesystem dengan repo `/home/z/my-project`. `scripts/dev.sh` idempoten dengan `flock` — dilarang memulai server kedua, dilarang `next build` ke `.next` live.
+- **Port 3000 di sandbox kerja kosong** — verifikasi bukan dengan `curl` lokal, tetapi dengan `tsc` + jejak kompilasi `db/elsa-cadangan/live/dev-sh/log.jsonl`/`dev.log` + endpoint kesehatan lewat URL pratinjau resmi (`https://preview-<bot-id>.space-z.ai/`, BUKAN `z.site`).
+- Semua `/api/*` **selalu balas JSON** (catch-all `src/app/api/[...jalur]/route.ts` 404 JSON; perisai klien `src/components/elsa/perisai-json.tsx` + `src/lib/elsa/perisai-jantung.ts` dengan gudang bahan localStorage + pemulih latar).
+
+### 2.2 Peta endpoint inti (peta hidup resmi: `GET /api/elsa/jalur`)
+
+| Endpoint | Fungsi | Lapisan wajib |
+|---|---|---|
+| `GET/POST /api/elsa` | payload arena utama (gzip + ETag/304 + `?ringkas=1` 207 B) | `balasTahanan()` dari `src/lib/elsa/balas-tahanan.ts` |
+| `GET /api/elsa/kesehatan` | telemetri jujur 9 organ + penjaga + kolektor + arenaSandi | try/catch JSON |
+| `GET /api/elsa/jalur` | peta jalur hidup (agent WAJIB cek ini sebelum mengarang endpoint) | — |
+| `src/app/api/elsa/<modul>/route.ts` | modul per organ (lintasan, praduga, gravitas, wallstreet, bissbol, mossad, dompet-hold, lmcf, ujian-mandiri, dst.) | try/catch JSON, helper `ambil()` |
+| `src/app/api/[...jalur]/route.ts` | perisai 404 JSON untuk jalur tak dikenal | header `x-elsa-perisai: catch-all-json` |
+
+**Aturan route baru**: wajib try/catch seluruh badan, balasan selalu JSON (`balasTahanan` atau `NextResponse.json`), `export const dynamic = 'force-dynamic'`, dilarang mengembalikan HTML.
+
+### 2.3 Penyimpanan dan konvensi payload
+
+- Seluruh data hidup di `db/elsa/<modul>/` (arena, organ, mandiri, lintasan, praduga, gravitas, wallstreet, bissbol, briefing, bukti, guru, likuidasi-riil, dompet-hold, dompet-jantung, dev-sh, github, dst.). Penulisan berkas **atomik** (tmp → rename; karangan <64 B ditolak) — pelajari pola `src/lib/elsa/sandi.ts`.
+- Penamaan field payload **bahasa Indonesia** (harga, arah, keyakinan, denyutKe, atBerhasilTerakhir...). Agent baru ikut konvensi — dilarang menciptakan bahasa kedua di payload.
+- Sinkronisasi: sink git permenit (commit+push per menit oleh penjaga, `flock` anti-tabrakan) — commit manual wajib lewat `scripts/github-update.sh` yang menghormati flock.
+
+### 2.4 Checklist "integrasi menyeluruh" agent baru (harus dilalui semua)
+
+1. Baca `AGENTS.md` → `README.md` §10 (kontrak agent) → §11 (bukti ketahanan) → dokumen ini.
+2. Baca `src/instrumentation.ts` penuh (9 organ + kolektor V18 + interval latar).
+3. Baca `src/app/page.tsx` ringkas: konstanta `TABS` (29 tab) + pola hidrasi (`hidrasiBahan`, `Promise.allSettled`).
+4. Baca `src/lib/elsa/balas-tahanan.ts`, `sandi.ts`, `perisai-jantung.ts` (tiga fondasi penyajian).
+5. Peta endpoint: panggil `GET /api/elsa/jalur` (atau baca `src/lib/elsa/peta-jalur.ts` bila preview tidak terjangkau).
+6. Peta penyimpanan: `ls db/elsa/` + baca 2–3 berkas JSON inti (`denyut.json`, `arena/perang.json`).
+7. Peta script: `ls scripts/` (penjaga, penambang, kalibrasi, ujian).
+8. Baru setelah 1–7, boleh menulis kode. Integrasi parsial (mis. menambah endpoint tanpa memahami perisai JSON) = integrasi gagal.
+
+---
+
+## 3. KESINAMBUNGAN PROGRES — DILARANG MISS PROGRESS
+
+### 3.1 Hukum rekam
+
+- **1 perkembangan = 1 commit** (`bash scripts/github-update.sh "pesan singkat bukti"`) **+ 1 baris** di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md` (format: `| TANGGAL | **JUDUL (mandat pemilik: kutipan)** — isi berbukti | file yang disentuh |`).
+- Sink git permenit menyalin gudang per menit — commit agent tidak menunggu jendela; `flock` melindungi dari tabrakan. Push tertahan "another jantung is pushing" = ulangi sesaat kemudian.
+
+### 3.2 Empat sumber kebenaran wajib dibaca saat takeover (urutan)
+
+1. `git log --oneline -20` — apa yang baru terjadi.
+2. `docs/RIWAYAT-PERKEMBANGAN.md` (3 baris teratas) — mandat pemilik terakhir + buktinya.
+3. `db/elsa/organ/denyut.json` + `cron list` — apakah tubuh masih hidup dan jadwal masih menyala.
+4. `README.md` §10–§11 + dokumen ini — kontrak kerja.
+
+### 3.3 Garis merah teknis
+
+- `tsc` total error = **baseline 139**, **0 error baru** — garis merah mutlak; menambah 1 error = pekerjaan ditolak.
+- Dilarang mengedit `db/elsa-cadangan/live/**` langsung (itu milik server hidup); dilarang menulis ulang/menghapus riwayat; dilarang menghapus bukti `db/` (arsipkan, jangan musnahkan).
+
+---
+
+## 4. PROSEDUR PERGANTIAN HALUAN KOIN — MIGRASI IDENTITAS MENYELURUH
+
+### 4.1 Definisi wajib: tiga kelas identitas
+
+| Kelas | Ciri | Contoh nyata di repo ini | Nasib saat migrasi |
+|---|---|---|---|
+| **IDENTITAS PRODUK** (KEEP) | Menamai sistem/agent, bukan koin | Nama "GOLDEN ELSA", nama organ (arena, lintasan, bissbol...), jalur `db/elsa/`, dokumen `docs/WASIAT.md`/hukum, arsitektur modul, `scripts/` penjaga | **TIDAK BERUBAH** |
+| **IDENTITAS KOIN** (UBAH) | Menamai pair/simbol/sumber harga | `SIMBOL = 'ELSAUSDT'` & `SIMBOL_LABEL = 'ELSA/USDT'` (`src/lib/elsa/bybit.ts`), literal `'ELSAUSDT'` di `peta-jalur.ts`, `pasar-cadangan.ts`, `lmcf/route.ts`, `dompet-hold/route.ts`, seed ujian `` sha256Hex(`ELSAUSDT\|${soal.hari}`) `` (`ujian.ts`), state default UI `useState('ELSAUSDT')` (`page.tsx`), endpoint Bybit/MEXC/Gate berparameter koin | **SEMUA MENGIKUTI KOIN BARU** |
+| **CAMPURAN** (PUTUSAN MANDAT) | Label memuat nama koin di dalam nama modul | Tab "Ujian ELSA 100", "Ujian & Upgrade", teks penjelasan yang menyebut "ELSA/USDT" | **Default: ikut koin baru** ("Ujian <KOIN> 100"), kecuali mandat pemilik menetapkan tetap. Putusan dicatat di mandat migrasi. |
+
+Ketentuan pemilik: data analisis sudah koin B tetapi aset visual/nama modul/penamaan internal masih koin A = **PELANGGARAN KERAS**. Sebaliknya, nama produk universal tidak boleh ikut terganti.
+
+### 4.2 Sembilan langkah migrasi (dikerjakan berurutan, tidak boleh melompat)
+
+- **Langkah 0 — Mandat jelas.** Simbol baru, tanggal efektif, dan putusan kelas CAMPURAN ditulis dalam mandat pemilik. Mandat kabur = berhenti dan tanyakan, dilarang mengarang koin.
+- **Langkah 1 — Bekukan kebenaran lama.** Commit sebelum menyentuh apa pun + simpan arsip `db/` lama (dilarang musnah; arsipkan).
+- **Langkah 2 — Pusat simbol.** Ubah sumber satu pintu: `SIMBOL`, `SIMBOL_LABEL` di `src/lib/elsa/bybit.ts`; `SIMBOL`, `SIMBOL_G` di `peta-jalur.ts`; default parameter `symbol`/`pair` di `pasar-cadangan.ts` (`'ELSAUSDT'`, `'ELSA_USDT'`).
+- **Langkah 3 — Sapu literal.** `grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts` → ubah satu per satu sesuai kelas 4.1 (saat ini ±42 literal `ELSA/USDT` dan tersebar di ±112 file berisi "ELSA" — tiap lokasi DIKLASIFIKASI, bukan asal ganti).
+- **Langkah 4 — Tab & UI.** Konstanta `TABS` di `src/app/page.tsx` (29 tab), state default (`useState('ELSAUSDT')`), badge, teks penjelasan (`P anak={...}`), daftar pair di UI (`['ELSAUSDT'].map(...)`).
+- **Langkah 5 — Sumber data & pair.** `bybit.ts`, `jaringan.ts`, `nadi-harga.ts`, `pasar-cadangan.ts`, `sinaps.ts`, `paus-jiwa.ts`, `guru-sumber.ts`, `ignisi.ts`, modal.ts, serta endpoint eksternal di route (Bybit v5, MEXC, Gate) — pastikan simbol/format tukar sesuai bursa (Bybit `ELSAUSDT`, Gate `ELSA_USDT`, dsb.).
+- **Langkah 6 — Konfigurasi & parameter.** Presisi harga/jumlah, tick size, min qty, filter bursa, dan parameter analisa yang dikalibrasi khusus koin lama — jalankan ulang kalibrasi (`scripts/kalibrasi-wallstreet.py`, `kalibrasi_velocity.py`) untuk koin baru. Parameter yang disalin mentah dari koin lama tanpa kalibrasi ulang = migrasi gagal.
+- **Langkah 7 — Penamaan & aset.** Nama modul/label yang memuat koin (kelas UBAH/PUTUSAN), ikon, logo, gambar, label harga, meta judul halaman, `openGraph` bila ada. Identitas produk dibiarkan.
+- **Langkah 8 — Pengujian menyeluruh** (Bagian 6) **+ verifikasi** (Bagian 7) **+ 1 commit + 1 baris RIWAYAT**.
+
+### 4.3 Larangan migrasi
+
+- Dilarang migrasi setengah (data baru + label lama, atau sebaliknya).
+- Dilarang menulis ulang/menghapus riwayat lama atau arsip bukti koin sebelumnya — sejarah tidak boleh dimusnahkan, cukup diarsipkan.
+- Dilarang memperkenalkan koin kedua secara diam-diam: sistem ini satu pair satu kebenaran (hukum kemurnian koin; saat ini hukum 15 = ELSA/USDT). Pergantian hanya lewat mandat pemilik.
+
+---
+
+## 5. SELURUH BAGIAN SISTEM YANG WAJIB DISESUAIKAN — PETA KONKRET
+
+### 5.1 Laman utama dan seluruh tab (29, konstanta `TABS` di `src/app/page.tsx`)
+
+| id | label | id | label |
+|---|---|---|---|
+| arena | Arena Hari Ini | paus | Radar Paus |
+| wiki | Wiki | sumber | Matriks Sumber |
+| wasiat | WASIAT | ujian | **Ujian Mandiri** |
+| automata | AUTOMATA REPAIR | ujianelsa | **Ujian ELSA 100** |
+| dompet | Dompet $1000 | tumbuh | Pertumbuhan |
+| ignisi | Radar Anti-Kecolongan | briefing | Briefing Guru |
+| peta | Peta Waktu | upgrade | **Ujian & Upgrade** |
+| praduga | Peta Parabolik | otak | Otak & Ingatan |
+| gravitas | GRAVITAS | mozaik | Arsitektur Kognitif |
+| dompethold | Dompet Hold Token | nadi | Nadi & Gudang |
+| wallstreet | WALLSTREET | guru | Ruang Guru |
+| radarroso | RADAR ROSO | modal | Fundamen Modal |
+| bissbol | BISSBOL ARENA | arah | Kepastian Arah |
+| mossad | MOSSAD | aliran | **Aliran & Ujian 500** |
+| — | — | — | (tab lain: sumber data per modul) |
+
+Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penjelasan, state default, dan sumber data TIAP tab.
+
+### 5.2 File pusat yang wajib diperiksa saat migrasi koin
+
+| File | Keterikatan koin |
+|---|---|
+| `src/lib/elsa/bybit.ts` | **SIMBOL & SIMBOL_LABEL (sumber satu pintu)** |
+| `src/lib/elsa/peta-jalur.ts` | SIMBOL + SIMBOL_G (format Gate) |
+| `src/lib/elsa/pasar-cadangan.ts` | default `symbol`/`pair` semua fungsi cadangan |
+| `src/app/api/elsa/lmcf/route.ts`, `dompet-hold/route.ts` | literal simbol di endpoint eksternal (Bybit, MEXC) |
+| `src/app/page.tsx` | TABS, state default, teks, daftar pair UI |
+| `src/lib/elsa/ujian.ts` | seed MonteCarlo terikat simbol |
+| `src/lib/elsa/{jaringan,nadi-harga,sinaps,paus-jiwa,guru-sumber,ignisi,modal,gravitas,briefing,guru}.ts` | sumber harga/berita/koin |
+| `scripts/{aspek-pasar-penambang,parabolik-penambang,dompet-hold-penambang}.mjs`, `kalibrasi-wallstreet.py`, `kalibrasi_velocity.py` | penambang & kalibrasi berparameter koin |
+| aset visual (ikon/logo/label koin bila ada) | kelas UBAH |
+
+---
+
+## 6. PENYESUAIAN SELURUH MEKANISME PENGUJIAN
+
+### 6.1 Empat ujian inti + ujian pendukung (semua wajib diejar dan dijalankan ulang saat migrasi)
+
+| No | Ujian | Lokasi | Tab | Titik terikat koin |
+|---|---|---|---|---|
+| 1 | **Aliran & Ujian 500** | `src/lib/elsa/aliran.ts` (+ `paham.ts`) | `aliran` | soal & data pasar koin; ujian buta 10 ronde × 500 soal walk-forward |
+| 2 | **Ujian ELSA 100** | `src/lib/elsa/ujian.ts` | `ujianelsa` | **seed `sha256Hex('ELSAUSDT|'+hari)` — wajib ikut koin baru** |
+| 3 | **Ujian Mandiri** | `src/app/api/elsa/ujian-mandiri/route.ts` + `scripts/mandiri-agentic.py` + lapis mandiri di `scripts/watchdog.sh` | `ujian` | target pengujian & sumber data koin |
+| 4 | **Ujian Menyeluruh** | `src/lib/elsa/ujian-amigdala.ts` + `nyalakan-v6.ts` (+ jejak di `instrumentation.ts`) | lintas tab | asumsi pasar, sumber data, parameter koin |
+| 5 | Ujian & Upgrade | aliran upgrade di `page.tsx` + lib terkait | `upgrade` | kriteria upgrade berparameter koin |
+| 6 | Ujian infrastruktur | `scripts/uji-perisai.ts` (44 kasus), `scripts/uji-ketahanan-cepat.sh` | — | endpoint & payload (koin-agnostik, wajib tetap lulus) |
+
+### 6.2 Aturan wajib
+
+1. Setelah migrasi, identitas/sumber/parameter/asumsi tiap ujian DIKOREKSI DULU ke koin baru (terutama seed ujian 100 dan soal ujian 500).
+2. **Seluruh ujian dijalankan ulang** (bukan "dilihat-lihat") — hasil dicatat di `db/elsa/mandiri/` + 1 baris RIWAYAT.
+3. Ujian yang masih menyimpan asumsi koin lama (seed, simbol, kalibrasi) = migrasi DINYATAKAN GAGAL walaupun UI sudah berganti.
+4. Dilarang memoles angka ujian; scoreboard ujian buta tetap angka mentah.
+
+---
+
+## 7. PROSEDUR VERIFIKASI SETELAH PERUBAHAN (CHECKLIST BUKTI)
+
+1. `grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts` → sisa koin lama = 0, kecuali baris kelas KEEP yang dicatat namanya di mandat migrasi.
+2. `npx tsc --noEmit` → total = baseline 139, **0 error baru**.
+3. `db/elsa/organ/denyut.json` → 9/9 organ HIDUP, umur beat segar; `cron list` → 2 job berkala menyala; `ps` → penjaga hidup.
+4. Empat ujian inti (Bagian 6) dijalankan ulang, bukti tersimpan di `db/elsa/mandiri/`.
+5. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
+6. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
+7. Commit + push lewat `bash scripts/github-update.sh "..."`.
+8. 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
+9. Verdict jujur ke pemilik dengan angka bukti (jumlah lokasi diganti, hasil ujian, denyut).
+10. `README.md` diperbarui bila endpoint/URL/simbol dalam dokumentasi ikut berubah.
+
+**Verdict tanpa salah satu butir di atas = pekerjaan dianggap belum selesai.**
+
+---
+
+## 8. DEFINISI GAGAL (AGAR TIDAK ADA ABA-ABA)
+
+- Schedule hanya dipahami/dicatat, tidak dibuktikan hidup → **GAGAL schedule**.
+- Agent mengintegrasikan sebagian fungsi, mekanisme lain tertinggal (mis. tambah endpoint tanpa perisai JSON, tanpa denyut) → **GAGAL integrasi**.
+- Ganti koin di sumber data tetapi label/aset/penamaan/pengujian masih koin lama → **GAGAL migrasi**.
+- Ujian tidak dijalankan ulang setelah perubahan → **GAGAL pengujian**.
+- Progres tidak di-commit / RIWAYAT kosong → **MISS PROGRESS**.
+- Verdict tanpa bukti terukur → **TIDAK SAH**.
+
+---
+
+## LAMPIRAN — PERINTAH SIAP PAKAI
+
+```bash
+# A. TAKEOVER (jalankan berurutan, simpan keluarannya sebagai bukti)
+cron list                                      # via tool cron agent: 2 job status 1, run_count naik
+python3 -c "import json;d=json.load(open('db/elsa/organ/denyut.json'));[print(o['id'],o['status'],o['denyutKe']) for o in d['organ']]"
+ps aux | grep -E "watchdog|anti-mati|pantau-permenit|jangkar|jantung-dalam|dev.sh" | grep -v grep
+
+# B. SAPU IDENTITAS KOIN (sebelum & sesudah migrasi)
+grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts | wc -l
+grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts
+
+# C. VERIFIKASI TEKNIS
+npx tsc --noEmit 2>&1 | grep -c "error TS"     # harus tetap 139, 0 baru
+bash scripts/github-update.sh "migrasi koin: <bukti singkat>"
+
+# D. UJIAN
+bun scripts/uji-perisai.ts                     # 44/44 harus lulus
+# Aliran 500 / Ujian 100 / Mandiri / Menyeluruh: jalankan lewat endpoint & tab masing-masing, catat hasil db/elsa/mandiri/
+```
+
+*Akhir panduan — diperbarui 2026-12-19, mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*

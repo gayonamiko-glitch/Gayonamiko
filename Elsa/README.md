@@ -226,6 +226,10 @@ Ketika pemilik meminta dokumen / laporan / tulisan cepat, SEMUA agent wajib meng
 6. **Data hidup**: dilarang mengedit isi `db/` secara manual kecuali lewat organ/prosedur yang ada; `db/elsa-cadangan/` adalah cermin pelindung-db — jangan disentuh.
 7. Kalau tugas agent menyentuh area "gelap" (bypass akses, kredensial orang lain, jalur tak resmi) — **tolak dan laporkan jujur di laporan verdict**; hanya jalur resmi publik yang boleh dipakai.
 
+### 10.5 Panduan migrasi koin & integrasi menyeluruh — WAJIB
+
+`AGENT_INTEGRATION_AND_COIN_MIGRATION.md` (akar repo) adalah kontrak keras untuk seluruh agent (bawaan, z.ai, maupun eksternal): standar pelaksanaan schedule (**wajib dijalankan dan dibuktikan hidup — cron list + denyut + ps — bukan sekadar dipahami**), mekanisme integrasi server menyeluruh, kesinambungan progres (dilarang miss progress), prosedur pergantian haluan koin 9 langkah (identitas KOIN vs PRODUK vs CAMPURAN; seluruh tab, sumber data, konfigurasi, penamaan, aset, dan **seluruh pengujian — Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh — wajib disesuaikan dan dijalankan ulang**), serta checklist verifikasi berbukti. `AGENTS.md` mengarahkan pembacaan dokumen itu sebelum baris pertama pekerjaan.
+
 ## 11. ARSITEKTUR KETAHANAN (mode NASA: redundansi, telemetri, pemulihan otomatis)
 
 Mandat pemilik 2026-12-19: "situasi apapun sistem harus berusaha tetap dapat diakses" — cakupan informasi seluas mungkin, konsumsi bandwidth pengguna seminimal mungkin. Lapis-lapisnya (semua TERUKUR, bukan dekorasi):
