@@ -1,6 +1,3 @@
-{"at":"2026-12-19T21:23:19+00:00","jenis":"ZOMBIE","pesan":"pid 14859 hidup tapi denyut beku 414289dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-19T21:23:19+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-19T21:23:19+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
 {"at":"2026-12-19T21:23:21+00:00","jenis":"ZOMBIE","pesan":"pid 14989 hidup tapi denyut beku 397747dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-19T21:23:21+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
 {"at":"2026-12-19T21:23:21+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
@@ -198,3 +195,6 @@
 {"at":"2026-12-19T21:47:28+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
 {"at":"2026-12-19T21:48:58+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
 {"at":"2026-12-19T21:49:58+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
+{"at":"2026-12-19T21:52:14+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-19T21:53:44+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-19T21:54:44+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
