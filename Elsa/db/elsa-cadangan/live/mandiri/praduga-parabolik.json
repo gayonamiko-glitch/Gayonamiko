@@ -1,14 +1,14 @@
 {
- "at": "2026-12-19T17:34:52Z",
+ "at": "2026-12-19T17:39:02Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 60.9,
- "jawabanKode": "NAIK",
- "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.10533,
+ "masihNaikSkor": 40.2,
+ "jawabanKode": "BUKA-CAMPUR",
+ "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
+ "harga": 0.10522,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 596.7,
- "drawdownPct": 3.31,
+ "umurPuncakMenit": 600.8,
+ "drawdownPct": 3.41,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m +0.01%, 11/15 menit positif",
-  "puncak 24j 597 mnt lalu, harga 3.3% di bawahnya",
-  "tarik-balik 3.3% dari puncak",
-  "imbang beli +38%",
-  "perubahan 24j -0.05%",
-  "funding 0.027% — dingin",
-  "ritme menit naik 11/15",
+  "momen5m -0.18%, 9/15 menit positif",
+  "puncak 24j 601 mnt lalu, harga 3.4% di bawahnya",
+  "tarik-balik 3.4% dari puncak",
+  "imbang beli -36%",
+  "perubahan 24j -0.25%",
+  "funding 0.029% — dingin",
+  "ritme menit naik 9/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T17:34:52Z",
+  "at": "2026-12-19T17:39:02Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T16:33:51Z",
-  "prediksi": "NAIK",
-  "harga0": 0.1051,
-  "harga60m": 0.10533,
-  "chgPct": 0.22,
-  "verdict": "SISI"
+  "prediksiAt": "2026-12-19T16:39:01Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.10536,
+  "harga60m": 0.10522,
+  "chgPct": -0.13,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T17:34:52Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.31M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.16% / Dropstab +22.55%",
+  "at": "2026-12-19T17:39:02Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.31M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.16% / Dropstab +22.56%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,10 +65,10 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313307195,
+  "modelBeredar": 313308919,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.16,
-   "vsDropstabPct": 22.55,
+   "vsDropstabPct": 22.56,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
   "peristiwaDatang": [
