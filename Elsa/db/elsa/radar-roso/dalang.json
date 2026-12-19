@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T09:29:43.851Z",
+ "at": "2026-12-19T09:34:44.536Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -218,7 +218,7 @@
      }
     ],
     "targetSerok": 0.11,
-    "statusPerilaku": "DISTRIBUSI"
+    "statusPerilaku": "KOKOH"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
@@ -235,7 +235,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 584,
+   "ms": 498,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -255,7 +255,7 @@
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
      "saldo": 6736189.914170246,
-     "status": "DISTRIBUSI"
+     "status": "KOKOH"
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -268,14 +268,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-19T09:29:43.852Z"
+   "at": "2026-12-19T09:34:44.536Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-BAWAH skor -3.9 (BBM 23, kepercayaan 67%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.3%, LSR akun 0.57, imbalance 0.13; target serok 0.11000 (+4.19%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-BAWAH skor -5.6 (BBM 23, kepercayaan 67%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.3%, LSR akun 0.57, imbalance 0.13; target serok 0.11000 (+4.19%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.11,
