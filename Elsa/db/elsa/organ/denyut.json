@@ -1,27 +1,27 @@
 {
- "at": "2026-12-19T10:19:07.457Z",
+ "at": "2026-12-19T10:21:19.439Z",
  "organ": [
   {
    "id": "arena",
    "label": "ARENA V17 (payload induk)",
    "intervalTargetMs": 180000,
    "catatan": "mandat E12.1 — denyut 3 mnt terbukti, bukan deklaratif",
-   "denyutKe": 76,
-   "nOk": 76,
+   "denyutKe": 77,
+   "nOk": 77,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T06:33:14.531Z",
-   "atTerakhirCoba": "2026-12-19T10:18:19.426Z",
-   "atBerhasilTerakhir": "2026-12-19T10:18:19.426Z",
+   "atTerakhirCoba": "2026-12-19T10:21:19.428Z",
+   "atBerhasilTerakhir": "2026-12-19T10:21:19.428Z",
    "durMsTerakhir": 11,
    "durMsRata": 10,
-   "intervalAktualMsTerakhir": 180003,
+   "intervalAktualMsTerakhir": 180002,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
     "catatan": "payload penuh dibangun ulang (cache dilumpuhkan) — modal & lintasan ikut terhitung",
-    "harga": 0.10557,
+    "harga": 0.10547,
     "arah": "SELL",
     "keyakinan": 44,
     "lintasanAda": true,
@@ -224,17 +224,17 @@
    "label": "PETA JALUR (anti-alamat-usang)",
    "intervalTargetMs": 900000,
    "catatan": "mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting",
-   "denyutKe": 15,
-   "nOk": 15,
+   "denyutKe": 16,
+   "nOk": 16,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T06:33:34.577Z",
-   "atTerakhirCoba": "2026-12-19T10:03:38.842Z",
-   "atBerhasilTerakhir": "2026-12-19T10:03:38.842Z",
-   "durMsTerakhir": 47444,
-   "durMsRata": 48705,
-   "intervalAktualMsTerakhir": 900429,
+   "atTerakhirCoba": "2026-12-19T10:18:39.432Z",
+   "atBerhasilTerakhir": "2026-12-19T10:18:39.432Z",
+   "durMsTerakhir": 47580,
+   "durMsRata": 48368,
+   "intervalAktualMsTerakhir": 900590,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -250,10 +250,10 @@
      "likuidasi-rest:PADAM"
     ],
     "detail": [
-     "open-interest GENTING hidup=bybit(46ms)",
-     "lsr GENTING hidup=bybit(45ms)",
+     "open-interest GENTING hidup=bybit(71ms)",
+     "lsr GENTING hidup=bybit(48ms)",
      "likuidasi-rest PADAM hidup=",
-     "pengumuman GENTING hidup=bybit-announcements(73ms)"
+     "pengumuman GENTING hidup=bybit-announcements(179ms)"
     ]
    }
   }
