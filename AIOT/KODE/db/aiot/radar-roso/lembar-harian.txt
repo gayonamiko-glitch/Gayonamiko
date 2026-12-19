@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2026-12-19 22:30 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-19 22:35 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05931     MODE: PENUH
+HARGA KINI      : 0.05916     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : 40  (funding 0.00005% · OI 7d 0.2% · magnet<=6%: 0)
@@ -13,15 +13,15 @@ AGENDA          : 34/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 30  (fuelAhead 4 · holdWall 100 · absorpsi 0 · bait 17)
-SERET           : 52  (fuelBelow 100 · panenAktif 50 · trappedLong 18 · tekananJual BUTA)
+SERET           : 52  (fuelBelow 100 · panenAktif 50 · trappedLong 17 · tekananJual BUTA)
 SKOR            : -22 → ARAH: SERET_KE_BAWAH
-ZONA SEROK      : dari 0.05931 ke 0.05755  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.05916 ke 0.05753  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08900 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05931 → 0.07001
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05931 → 0.05755
+DOMPET TUA      : 0x71db8df0… · lepas 0.08897 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05916 → 0.06999
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05916 → 0.05753
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05931 · 24j -3.0% · funding 0.00005% · OI 7d 0.2%
+YANG TERLIHAT   : harga 0.05916 · 24j -2.8% · funding 0.00005% · OI 7d 0.2%
 YANG DICURIGAI  : skor -22 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
