@@ -10,6 +10,7 @@
 // ============================================================
 import fs from 'node:fs';
 import { balasTahanan } from '@/lib/elsa/balas-tahanan';
+import { infoSandi } from '@/lib/elsa/sandi';
 
 export const dynamic = 'force-dynamic';
 
@@ -65,6 +66,11 @@ export async function GET(req: Request): Promise<Response> {
   const likuidasi = bacaFile(`${B}/likuidasi-riil/denyut.json`);
   const github = bacaFile(`${B}/github/terakhir.json`);
 
+  // 6) SANDI TERAKHIR — bukti lapisan serve-instant (mandat kecepatan 2026-12-19):
+  //    payload arena penuh hasil hitung terakhir tersedia di disk untuk disajikan
+  //    seketika saat cache kedaluwarsa / proses baru / sumber luar mati.
+  const arenaSandi = infoSandi();
+
   const semuaOrganHidup = organDaftar.length > 0 && organDaftar.every((o) => o.status === 'HIDUP' && (o.gagalBeruntun ?? 0) === 0);
 
   const payload = {
@@ -75,6 +81,7 @@ export async function GET(req: Request): Promise<Response> {
     penjaga: { peristiwaTerakhir: penjagaBaris },
     likuidasiRiil: { ada: likuidasi.ada, umurDetik: likuidasi.umurDetik, total: (likuidasi.isi as { total?: number } | undefined)?.total ?? null },
     github: { ada: github.ada, umurDetik: github.umurDetik },
+    arenaSandi: { ...arenaSandi, keterangan: 'payload arena penuh hasil hitung terakhir — disajikan seketika saat cache kedaluwarsa/proses baru; umur >30 mnt tak dipercaya' },
     catatan: 'Setiap angka diukur langsung dari berkas denyut — bukan status dekoratif. Organ bukan HIDUP atau beat >2× interval target = layak dicurigai dan dilaporkan apa adanya.',
   };
   return balasTahanan(req, payload);

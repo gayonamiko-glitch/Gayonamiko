@@ -6,6 +6,7 @@
 // satu koin. Data hidup: Bybit spot.
 // ============================================================
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { hidrasiBahan } from '@/lib/elsa/perisai-jantung'; // hidrasi seketika dari gudang bahan (mandat kecepatan 2026-12-19)
 import { DOCTRINE } from '@/lib/elsa/doctrine-data';
 import type { AliranData } from '@/lib/elsa/aliran';
 import type { PahamData } from '@/lib/elsa/paham';
@@ -839,28 +840,53 @@ function AplikasiUtama() {
   const [cari, setCari] = useState('');
   const [berjalan, setBerjalan] = useState(false);
   const [modalData, setModalData] = useState<ModalFull | null>(null);
+  // MANDAT KECEPATAN (2026-12-19): umur data yang sedang tampil (dari gudang bahan
+  // / penyajian tahanan) — bila terisi, badge jujur ditampilkan di bawah judul.
+  const [umurDataDetik, setUmurDataDetik] = useState<number | null>(null);
 
   const muat = useCallback(async () => {
     setBerjalan(true);
-    try {
-      const r = await fetch('/api/elsa', { cache: 'no-store' });
-      const j = (await r.json()) as Payload;
+    // MANDAT KECEPATAN (2026-12-19): arena & modal berangkat SERENTAK (bukan
+    // berurutan) — yang cepat datang duluan; yang lambat tak menahan yang lain.
+    const ambil = async (url: string): Promise<{ j: unknown; umur: number | null }> => {
+      const r = await fetch(url, { cache: 'no-store' });
+      const h = r.headers.get('x-elsa-umur-detik'); // penyajian tahanan (bahan basi/304) menyatakan umur
+      const j = await r.json();
+      return { j, umur: h ? Number(h) : null };
+    };
+    const [r1, r2] = await Promise.allSettled([
+      ambil('/api/elsa'),
+      ambil('/api/elsa/modal'),
+    ]);
+    if (r1.status === 'fulfilled') {
+      const j = r1.value.j as Payload;
       if (j.error) setErr(String(j.error));
       else {
         setData(j);
         setErr(null);
+        setUmurDataDetik(r1.value.umur);
       }
-    } catch (e) {
-      setErr(e instanceof Error ? e.message : 'gagal memuat');
+    } else {
+      setErr(r1.reason instanceof Error ? r1.reason.message : 'gagal memuat');
     }
-    try {
-      const r2 = await fetch('/api/elsa/modal', { cache: 'no-store' });
-      const j2 = (await r2.json()) as ModalFull & { error?: string };
+    if (r2.status === 'fulfilled') {
+      const j2 = r2.value.j as ModalFull & { error?: string };
       if (!j2.error) setModalData(j2);
-    } catch {
-      /* otak modal menyusul di poll berikutnya */
     }
     setBerjalan(false);
+  }, []);
+
+  // HIDRASI SEKETIKA (mandat 2026-12-19): bahan baik terakhir dari gudang digambar
+  // DULU sebelum jaringan menjawab — pengguna melihat data dalam < 1 detik saat
+  // membuka kembali, bukan menatap layar kosong; unduhan segar menimpa diam-diam.
+  useEffect(() => {
+    const hidrasi = hidrasiBahan<Payload>('/api/elsa');
+    if (hidrasi) {
+      setData((prev) => prev ?? hidrasi.data);
+      if (hidrasi.umurDetik > 0) setUmurDataDetik(hidrasi.umurDetik);
+    }
+    const hidrasiModal = hidrasiBahan<ModalFull & { error?: string }>('/api/elsa/modal');
+    if (hidrasiModal && !hidrasiModal.data.error) setModalData((prev) => prev ?? hidrasiModal.data);
   }, []);
 
   useEffect(() => {
@@ -889,6 +915,14 @@ function AplikasiUtama() {
             <h1 className="text-lg font-black tracking-tight">MICAPROFITA · ARENA ELSA</h1>
           </div>
           <p className="mb-4 text-[12px] text-neutral-400">Cyborg pemburu profit harian — difokus satu koin: <span className="font-semibold text-amber-300">ELSA/USDT</span> · data hidup Bybit</p>
+          {/* JUJUR MENGENAI UMUR DATA (mandat ketahanan 2026-12-19): bila yang tampil
+              adalah data terakhir dari gudang bahan (server sedang lambat/di balik
+              proxy), pengguna diberi tahu — bukan sok segar. */}
+          {umurDataDetik != null && (
+            <p className="mb-3 rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-1.5 text-[11px] leading-snug text-amber-200">
+              data terakhir ({umurDataDetik < 90 ? `${umurDataDetik} dtk` : `${Math.max(1, Math.round(umurDataDetik / 60))} mnt`} lalu) — segarkan dari server berjalan di latar
+            </p>
+          )}
           <input
             value={cari}
             onChange={(e) => setCari(e.target.value)}

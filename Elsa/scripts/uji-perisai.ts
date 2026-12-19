@@ -9,12 +9,15 @@ import {
   adiliJson,
   bahanBasiLayak,
   etagBahan,
+  hidrasiBahan,
   kunciBahan,
   layakSebagaiBahan,
   simpanBahan,
   bacaBahan,
 } from '../src/lib/elsa/perisai-jantung';
 import { balasTahanan } from '../src/lib/elsa/balas-tahanan';
+import { bacaSandi, tulisSandiAman, infoSandi } from '../src/lib/elsa/sandi';
+import fs from 'node:fs';
 import zlib from 'node:zlib';
 
 let nLulus = 0;
@@ -95,6 +98,52 @@ adili('tanpa Accept-Encoding = teks polos (tak pernah gagalkan respons)', res3.h
 const reqBeda = new Request('http://t/api/elsa', { headers: { 'If-None-Match': etag } });
 const res4 = await balasTahanan(reqBeda, { beda: 'payload berubah' });
 adili('payload BERBEDA → 200 (304 dilarang menipu)', res4.status === 200);
+
+console.log('P5 — HEADER TAMBAHAN (telemetri jujur x-elsa-sandi):');
+const reqSandi = new Request('http://t/api/elsa');
+const res5 = await balasTahanan(reqSandi, { a: 1 }, { headerTambahan: { 'x-elsa-sandi': 'umur-detik=12' } });
+adili('header telemetri ikut keluar', res5.headers.get('x-elsa-sandi') === 'umur-detik=12');
+const res6 = await balasTahanan(reqSandi, { a: 1 });
+adili('tanpa opsi = tanpa header sandi', res6.headers.get('x-elsa-sandi') === null);
+
+console.log('P6 — SANDI TERAKHIR (serve-instant server, tulis atomik):');
+const JALUR_UJI = '/tmp/uji-sandi-perisai.json';
+try { fs.unlinkSync(JALUR_UJI); } catch { /* belum ada */ }
+try { fs.unlinkSync(JALUR_UJI + '.tmp'); } catch { /* belum ada */ }
+const SANDI_PAYLOAD = { meta: { harga: 0.1055 }, pilihan: { arah: 'SELL' }, besar: 'x'.repeat(10_000) };
+adili('tulis sandi atomik = true', tulisSandiAman(SANDI_PAYLOAD, JALUR_UJI) === true);
+adili('tidak ada sisa .tmp (rename atomik)', !fs.existsSync(JALUR_UJI + '.tmp'));
+const s1 = bacaSandi<typeof SANDI_PAYLOAD>(JALUR_UJI);
+adili('sandi terbaca utuh', !!s1 && s1.payload.meta.harga === 0.1055);
+adili('umur sandi ≥ 0 (angka jujur)', !!s1 && s1.umurMs >= 0);
+const info1 = infoSandi(JALUR_UJI);
+adili('info sandi: ada + byte > 0', info1.ada === true && (info1.byte ?? 0) > 0);
+// timpa sandi lama — bahan terbaru menang
+const SANDI_2 = { meta: { harga: 9.9999 } };
+tulisSandiAman(SANDI_2, JALUR_UJI);
+const s2 = bacaSandi<{ meta: { harga: number } }>(JALUR_UJI);
+adili('sandi terbaru menimpa lama', s2?.payload.meta.harga === 9.9999);
+// sandi rusak = null (jujur, bukan karangan)
+fs.writeFileSync(JALUR_UJI, '{ setengah rusak', 'utf8');
+adili('sandi rusak → null (jujur)', bacaSandi(JALUR_UJI) === null);
+adili('info sandi rusak → ada=false', infoSandi(JALUR_UJI).ada === false);
+// payload karangan (<64 byte) tidak layak jadi sandi
+try { fs.unlinkSync(JALUR_UJI); } catch { /* abaikan */ }
+adili('payload karangan ditolak (terlalu kecil)', tulisSandiAman({ kecil: 1 }, JALUR_UJI) === false);
+// sandi tak ada = null
+try { fs.unlinkSync(JALUR_UJI); } catch { /* abaikan */ }
+adili('tanpa sandi → null (bukan 500)', bacaSandi(JALUR_UJI) === null);
+
+console.log('P7 — HIDRASI SEKETIKA (gambar pertama dari gudang):');
+simpanBahan('http://t/api/elsa', JSON_1, null);
+const h1 = hidrasiBahan<{ harga: number }>('http://t/api/elsa');
+adili('hidrasi menghasilkan data utuh', h1?.data.harga === 0.1055);
+adili('hidrasi menyertakan umur jujur', h1 != null && h1.umurDetik >= 0);
+adili('endpoint tanpa bahan → null (layar kosong tak diakali)', hidrasiBahan('http://t/api/tak-ada') === null);
+simpanBahan('http://t/api/rusak', 'bukan json sama sekali', null);
+adili('bahan rusak di gudang → null (jujur)', hidrasiBahan('http://t/api/rusak') === null);
+const besok = Date.now() + 25 * 60 * 60 * 1000;
+adili('bahan >24 jam tak dihidrasi (bukan sok segar)', hidrasiBahan('http://t/api/elsa', besok) === null);
 
 console.log('\n================ VONIS UJI ================');
 console.log(`LULUS ${nLulus} / GAGAL ${nGagal}`);

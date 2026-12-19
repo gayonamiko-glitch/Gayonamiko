@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getArenaPayload, setSellOn, invalideCachePayload, jalankanUpgradePenuh } from '@/lib/elsa/arena';
+import { getArenaPayload, setSellOn, invalideCachePayload, jalankanUpgradePenuh, sandiDisajikanUmurDetik } from '@/lib/elsa/arena';
 import { jalankanUjian } from '@/lib/elsa/ujian';
 import { dompetReset, dompetTutupPaksa, dompetUjiDampak } from '@/lib/elsa/dompet';
 import { denyutPaksa } from '@/lib/elsa/denyut';
@@ -32,8 +32,13 @@ export async function GET(req: Request) {
     nyalakanJantungV6(); // penyala cadangan — idempoten (jantung V6 hidup walau proses boot sebelum pembaruan)
     const payload = (await getArenaPayload()) as Record<string, unknown>;
     const url = new URL(req.url);
-    if (url.searchParams.has('ringkas')) return balasTahanan(req, ringkas(payload));
-    return balasTahanan(req, payload); // gzip + ETag/304 otomatis
+    // TELEMETRI JUJUR (mandat 2026-12-19): bila respons disajikan dari SANDI TERAKHIR
+    // (bahan baik terakhir dari disk, hitung ulang masih jalan di latar), umurnya
+    // dinyatakan di header — pengguna/bukti tahu ini data terakhir, bukan sok segar.
+    const umurSandi = sandiDisajikanUmurDetik();
+    const opsi = umurSandi != null ? { headerTambahan: { 'x-elsa-sandi': `umur-detik=${umurSandi}` } } : undefined;
+    if (url.searchParams.has('ringkas')) return balasTahanan(req, ringkas(payload), opsi);
+    return balasTahanan(req, payload, opsi); // gzip + ETag/304 otomatis
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal memuat arena' }, { status: 500 });
   }
@@ -111,7 +116,8 @@ export async function POST(req: Request) {
       invalideCachePayload();
     }
     const payload = await getArenaPayload();
-    return balasTahanan(req, payload); // gzip — POST tak ikut 304 (aksi, bukan baca)
+    const umurSandiPost = sandiDisajikanUmurDetik();
+    return balasTahanan(req, payload, umurSandiPost != null ? { headerTambahan: { 'x-elsa-sandi': `umur-detik=${umurSandiPost}` } } : undefined); // gzip — POST tak ikut 304 (aksi, bukan baca)
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal' }, { status: 500 });
   }

@@ -145,6 +145,22 @@ export function adiliJson<T>(teks: string, status: number, url: string): T {
   return parsed as T;
 }
 
+/**
+ * HIDRASI SEKETIKA (mandat kecepatan 2026-12-19): saat aplikasi baru menyala,
+ * bahan baik terakhir dari gudang disajikan sebagai gambar pertama (stale-while-
+ * revalidate klien) — pengguna melihat data dulu, bukan layar kosong; unduhan
+ * segar menyusul di belakangnya. JSON rusak di gudang = null (jujur).
+ */
+export function hidrasiBahan<T>(url: string, kini = Date.now()): { data: T; umurDetik: number } | null {
+  const b = bahanBasiLayak(url, kini);
+  if (!b) return null;
+  try {
+    return { data: JSON.parse(b.teks) as T, umurDetik: b.umurDetik };
+  } catch {
+    return null;
+  }
+}
+
 /** Status layak disimpan sebagai bahan baik? (200 dengan JSON sah) */
 export function layakSebagaiBahan(status: number, teks: string): boolean {
   if (status !== 200) return false;

@@ -37,7 +37,7 @@ function ifNoneMatchCocok(inm: string | null, etag: string): boolean {
 export async function balasTahanan(
   req: Request,
   payload: unknown,
-  opsi?: { status?: number; boleh304?: boolean }
+  opsi?: { status?: number; boleh304?: boolean; headerTambahan?: Record<string, string> }
 ): Promise<Response> {
   const teks = JSON.stringify(payload);
   const etag = etagDari(teks);
@@ -58,6 +58,7 @@ export async function balasTahanan(
     'Cache-Control': 'no-cache',
     'x-elsa-etag': etag,
     'x-elsa-bahan': `byte=${teks.length}`,
+    ...(opsi?.headerTambahan ?? {}), // telemetri jujur opsional (mis. x-elsa-sandi)
   };
 
   // --- gzip di level route: satu-satunya jalan kompresi di mode dev ---

@@ -34,6 +34,7 @@ import { hitungSikap, type DompetBaku } from './dompet-sikap';     // sikap hold
 import { getUjianElsa, type UjianElsaData } from './ujian';
 import { bangunNeuron, bacaUpgradeData, hitungDominoHidup, catatDominoHidup, tindakanDominoOf, type DominoAktif, type UpgradeData } from './upgrade';
 import { denyutSekarang, bacaDenyut, type DenyutData } from './denyut';
+import { bacaSandi, tulisSandiAman } from './sandi'; // SANDI TERAKHIR — serve-instant + bangun-latar (mandat 2026-12-19)
 import { catatOtonomi, bacaOtonomi } from './otonomi';
 import { bacaMandat } from './mandat'; // V12 — kotak surat pemilik di GitHub Elsa/mandat/
 import { getPausData, type PausData } from './paus';
@@ -1008,14 +1009,42 @@ let memPayload: { at: number; payload: unknown } | null = null;
 // masing-masing menjalankan pantau/kunci/nilai; race nyata pernah dinilai 2×).
 let antrePayload: Promise<unknown> | null = null;
 
+// SANDI TERAKHIR — kecepatan + ketahanan (mandat 2026-12-19, standar CIA/FBI/NASA:
+// "hasil yang sudah ada ditampilkan seketika, jangan menunggu seluruh proses selesai").
+// Cache kedaluwarsa / proses dingin tak lagi membuat pengguna menunggu hitung ulang
+// berat (Bybit + seluruh analisa): bahan baik terakhir dari disk disajikan SEKETIKA,
+// pembangunan ulang jalan satu-penerbangan di latar. Sumber luar mati pun pengguna
+// tetap menerima data valid terakhir — bukan layar kosong, bukan 500.
+const SANDI_BATAS_SERAH_MS = 30 * 60 * 1000; // sandi >30 menit tak dipercaya mewakili payload
+let umurSandiDisajikan: number | null = null; // telemetri pelayan untuk header x-elsa-sandi
+
+export function sandiDisajikanUmurDetik(): number | null { return umurSandiDisajikan; }
+
 export function getArenaPayload(): Promise<Record<string, unknown>> {
   // JANTUNG UJIAN MANDIRI — tiap muat payload, jantung diberi kesempatan detak
   // (kalau ada pemicu jatuh tempo: candle baru / jadwal 30 menit — fire-and-forget)
   try { denyutSekarang(); } catch { /* jantung tak boleh menggagalkan muat */ }
-  if (memPayload && Date.now() - memPayload.at < 60_000) return Promise.resolve(memPayload.payload as Record<string, unknown>);
-  if (!antrePayload) {
-    antrePayload = bangunPayload().finally(() => { antrePayload = null; });
+  if (memPayload && Date.now() - memPayload.at < 60_000) {
+    umurSandiDisajikan = null;
+    return Promise.resolve(memPayload.payload as Record<string, unknown>);
   }
+  const sandi = bacaSandi<Record<string, unknown>>();
+  if (!antrePayload) {
+    antrePayload = bangunPayload()
+      .then((p) => { tulisSandiAman(p); return p; })
+      .finally(() => { antrePayload = null; });
+  }
+  if (sandi && sandi.umurMs <= SANDI_BATAS_SERAH_MS) {
+    // pengguna dilayani sandi SEKARANG; janji bangun diikat catch agar tak ada
+    // unhandledRejection — sandi terakhir tetap hidup walau sumber luar mati
+    umurSandiDisajikan = Math.round(sandi.umurMs / 1000);
+    void (antrePayload as Promise<Record<string, unknown>>).catch((e) => {
+      // pasal 7: kegagalan tidak mati diam — sebab dicatat, sandi tetap disajikan
+      console.error('[ARENA] bangun-latar GAGAL (sandi terakhir tetap hidup):', e instanceof Error ? e.message : e);
+    });
+    return Promise.resolve(sandi.payload);
+  }
+  umurSandiDisajikan = null;
   return antrePayload as Promise<Record<string, unknown>>;
 }
 
@@ -1930,8 +1959,14 @@ export async function jalankanUpgradePenuh(paksa = false): Promise<UpgradeData> 
 }
 
 // invalidasi cache payload — dipanggil route setelah aksi yang mengubah data
-// (mis. ujian ulang) agar GET berikutnya langsung menyajikan keadaan terbaru
-export function invalideCachePayload() { memPayload = null; }
+// (mis. ujian ulang) agar GET berikutnya langsung menyajikan keadaan terbaru.
+// MANDAT KECEPATAN (2026-12-19): invalidasi juga MENYULUT bangun ulang di latar
+// (bukan menunggu GET berikutnya) supaya data terbaru mendarat cepat tanpa
+// membuat permintaan yang sedang berjalan menunggu.
+export function invalideCachePayload() {
+  memPayload = null;
+  void getArenaPayload().catch(() => null); // sandi disajikan seketika (dibuang) + bangun latar menyala
+}
 
 export function resetIngatan() {
   toko.ingatan = [];
