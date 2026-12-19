@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T07:13:43.178Z",
+ "at": "2026-12-19T07:13:46.484Z",
  "organ": [
   {
    "id": "arena",
@@ -89,17 +89,17 @@
    "label": "WALLSTREET",
    "intervalTargetMs": 300000,
    "catatan": "mandat E12.3 — alur proses payload terverifikasi",
-   "denyutKe": 8,
-   "nOk": 8,
+   "denyutKe": 9,
+   "nOk": 9,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-19T06:33:34.557Z",
-   "atTerakhirCoba": "2026-12-19T07:08:34.966Z",
-   "atBerhasilTerakhir": "2026-12-19T07:08:34.966Z",
-   "durMsTerakhir": 12775,
-   "durMsRata": 7973,
-   "intervalAktualMsTerakhir": 300027,
+   "atTerakhirCoba": "2026-12-19T07:13:35.136Z",
+   "atBerhasilTerakhir": "2026-12-19T07:13:35.136Z",
+   "durMsTerakhir": 11348,
+   "durMsRata": 8986,
+   "intervalAktualMsTerakhir": 300170,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -107,7 +107,7 @@
     "strukturValid": "8/8",
     "umurPayloadDetik": 0,
     "stale": false,
-    "hargaKini": 0.10711999999999999,
+    "hargaKini": 0.10747000000000001,
     "fase": "FASE 3 · RETAIL MASUK — uang kerja keras mengalir, harga naik karena permintaan"
    }
   },
