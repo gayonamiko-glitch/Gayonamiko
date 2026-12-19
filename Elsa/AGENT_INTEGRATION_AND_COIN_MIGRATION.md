@@ -2,7 +2,7 @@
 
 > **Status: KONTRAK KERAS, BUKAN SARAN.** Berlaku untuk agent bawaan, agent z.ai, dan seluruh agent eksternal lainnya yang menyentuh repositori ini.
 >
-> **Asal mandat pemilik** (2026-12-19): agent baru yang mempelajari proyek selama ini meninggalkan aspek penting — jadwal yang sudah berjalan tidak diterapkan, integrasi server hanya sebagian, dan pergantian haluan koin tidak menular ke seluruh sistem. Dokumen ini lahir agar kualitas pekerjaan agent mana pun **identik**, tanpa miss progress, tanpa integrasi setengah, tanpa identitas koin campur aduk.
+> **Asal mandat pemilik** (2026-12-19): agent baru yang mempelajari proyek selama ini meninggalkan aspek penting — jadwal yang sudah berjalan tidak diterapkan, integrasi server hanya sebagian, dan pergantian haluan koin tidak menular ke seluruh sistem. Dokumen ini lahir agar kualitas pekerjaan agent mana pun **identik**, tanpa miss progress, tanpa integrasi setengah, tanpa identitas koin campur aduk. Mandat penyempurna (2026-12-19): ujian keabadian seperti resetskillall adalah pengujian kekebalan sistem — agent yang tidak paham aturannya atau menolak menjalankannya menciptakan **DNA cacat**; hukumnya ditulis di Bagian 7.
 >
 > **WAJIB**: `AGENTS.md` mengarahkan setiap agent membaca dokumen ini SEBELUM baris pertama pekerjaan. Membaca tanpa menjalankan = gagal.
 
@@ -18,7 +18,7 @@
 6. **Seluruh identitas terkait koin mengikuti koin baru.** Dilarang data sudah koin B tetapi label, ikon, FOLDER namespace, penamaan internal, atau pengujian masih koin A.
 7. **Namespace `elsa` ikut koin; sejarah tidak ditulis ulang.** Seluruh penamaan yang lahir KARENA koinnya ELSA — folder `src/lib/elsa/` → `src/lib/<koin>/`, `src/app/api/elsa/`, `src/components/elsa/`, penyimpanan `db/elsa/` → `db/<koin>/`, label "GOLDEN ELSA", gudang GitHub, genome cron — pindah ke koin baru dengan PROTOKOL KEAMANAN §4.4. Yang kekal: nama organ fungsional (arena, lintasan, bissbol...), dokumen sejarah ber-tanggal, dan arsip bukti.
 8. **Semua pengujian dijalankan ulang setelah migrasi — dari riwayat koin BARU yang mulai nol.** Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh — dengan seed, parameter, sumber data, dan RIWAYAT KOIN BARU; riwayat koin lama diarsipkan, dilarang dipakai/di-sambung-ekor (§6.3).
-9. **Verifikasi dengan bukti terukur.** `tsc` 0 error baru, denyut 9/9 organ HIDUP, grep sisa koin lama 0, hasil ujian tersimpan. "Buktikan melalui pengujian nyata, bukan sekadar klaim."
+9. **Verifikasi dengan bukti terukur — termasuk ujian keabadian.** `tsc` 0 error baru, denyut 9/9 organ HIDUP, grep sisa koin lama 0, hasil ujian tersimpan, **ujian kekebalan sistem (Bagian 7: resetskillall & sejenisnya) benar-benar dijalankan — "semuanya lolos" tanpa ujian keabadian = DNA cacat (§7.2)**. "Buktikan melalui pengujian nyata, bukan sekadar klaim."
 10. **Bahasa Indonesia, verdict jujur.** Dilarang sok hidup/sok segar; tugas menyentuh akses tak resmi = tolak + laporkan jujur.
 
 ---
@@ -90,7 +90,8 @@
 5. Peta endpoint: panggil `GET /api/elsa/jalur` (atau baca `src/lib/elsa/peta-jalur.ts` bila preview tidak terjangkau).
 6. Peta penyimpanan: `ls db/elsa/` + baca 2–3 berkas JSON inti (`denyut.json`, `arena/perang.json`).
 7. Peta script: `ls scripts/` (penjaga, penambang, kalibrasi, ujian).
-8. Baru setelah 1–7, boleh menulis kode. Integrasi parsial (mis. menambah endpoint tanpa memahami perisai JSON) = integrasi gagal.
+8. **Pemeriksaan DNA (§7.4)**: keempat kromosom keabadian ada (genome cron, kit kebangkitan, ujian keabadian, kontrak) dan verdict keabadian terakhir terbaca.
+9. Baru setelah 1–8, boleh menulis kode. Integrasi parsial (mis. menambah endpoint tanpa memahami perisai JSON) = integrasi gagal.
 
 ---
 
@@ -138,7 +139,7 @@ Ketentuan pemilik: data analisis sudah koin B tetapi folder/label/aset/penamaan 
 - **Langkah 5 — Sumber data & pair.** `bybit.ts`, `jaringan.ts`, `nadi-harga.ts`, `pasar-cadangan.ts`, `sinaps.ts`, `paus-jiwa.ts`, `guru-sumber.ts`, `ignisi.ts`, modal.ts, serta endpoint eksternal di route (Bybit v5, MEXC, Gate) — pastikan simbol/format tukar sesuai bursa (Bybit `ELSAUSDT`, Gate `ELSA_USDT`, dsb.).
 - **Langkah 6 — Konfigurasi & parameter.** Presisi harga/jumlah, tick size, min qty, filter bursa, dan parameter analisa yang dikalibrasi khusus koin lama — jalankan ulang kalibrasi (`scripts/kalibrasi-wallstreet.py`, `kalibrasi_velocity.py`) untuk koin baru. Parameter yang disalin mentah dari koin lama tanpa kalibrasi ulang = migrasi gagal.
 - **Langkah 7 — Penamaan & aset.** Nama modul/label yang memuat koin (kelas UBAH/PUTUSAN), ikon, logo, gambar, label harga, meta judul halaman, `openGraph` bila ada. Identitas produk dibiarkan.
-- **Langkah 8 — Pengujian menyeluruh** (Bagian 6) **+ verifikasi** (Bagian 7) **+ 1 commit + 1 baris RIWAYAT**.
+- **Langkah 8 — Pengujian menyeluruh** (Bagian 6) **+ DNA keabadian** (Bagian 7) **+ verifikasi** (Bagian 8) **+ 1 commit + 1 baris RIWAYAT**.
 
 ### 4.3 Larangan migrasi
 
@@ -169,7 +170,7 @@ Ketentuan pemilik: data analisis sudah koin B tetapi folder/label/aset/penamaan 
 4. **CRON**: rotasi dua job platform ke pesan path baru (penerus dulu, lama belakangan, MAKS 2 job).
 5. **GUDANG**: folder sink GitHub + KEBANGKITAN §3 dalam commit yang sama; folder lama = arsip kekal.
 6. **ESCAPE HATCH**: bila meja uji tak kunjung hijau → `git revert` commit burst, kembali ke kebenaran lama, mulai ulang. DILARANG meninggalkan repo setengah-renamed walau satu menit.
-7. **SAPU AKHIR**: `grep -ri "elsa" src scripts` → 0 kecuali baris SEJARAH/KEEP yang dicatat namanya; lanjut checklist §7.
+7. **SAPU AKHIR**: `grep -ri "elsa" src scripts` → 0 kecuali baris SEJARAH/KEEP yang dicatat namanya; lanjut checklist §8.
 
 ---
 
@@ -261,25 +262,82 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 
 ---
 
-## 7. PROSEDUR VERIFIKASI SETELAH PERUBAHAN (CHECKLIST BUKTI)
+## 7. DNA KEABADIAN — UJIAN KEKEBALAN SISTEM: WAJIB DIJALANKAN, DILARANG DILEWATI, DILARANG DITOLAK DIAM-DIAM
+
+> Mandat pemilik (2026-12-19): *"ujian kayak resetskillall atau ujian-ujian sejenisnya itu untuk pengujian keabadian... ditakutkan malah mereka — semisal agent z.ai — gak paham aturan ini, sehingga misal semuanya lolos tapi di ujian kekebalan sistem mereka malah gak ada, atau malah ada agent yang menolaknya — kan jadinya seperti ada DNA yang jadi cacat kelak... pahamkan gmn saat mereka mulai integrasikan ke server dan ke otaknya, dan semisal dengan keadaan koin yang dipinta berbeda mereka berjalan dengan seksama"*
+
+### 7.1 Apa itu ujian keabadian — dan mengapa ia sengaja tampak "berbahaya"
+
+**Definisi: ujian keabadian adalah ujian yang sengaja MENGHAMPIRKAN sistem untuk membuktikan ia hidup kembali.** Ia bukan ujian fitur; ia ujian bahwa sistem tidak bisa mati diam-diam dan selalu tahu cara bangkit.
+
+| Ujian keabadian | Lokasi | Apa yang dihamperkan | Bukti lulus |
+|---|---|---|---|
+| **UJIAN SIMULASI RESETSKILLALL** (mandat 2026-11-29) | `scripts/uji-resetskillall.sh` | **T-A** schedule dihilangkan 90 dtk → jantung internal (permenit 60s, jangkar 6s, anti-mati 20s, dev.sh 30s) tetap berdenyut; **T-B** otak DIBUNUH mass-kill apapun caranya (node, next-server, dev.sh, watchdog, anti-mati, siklus, permenit, pelindung-db) → diukur detik kematian → HTTP 200 → siapa yang menghidupkan; **T-C** ingatan kembali (manifest `db/` pra vs pasca = NOL file hilang); **T-D** genome rebuild tersedia | baris `RESETSKILLALL-VERDIK:` di `db/elsa/mandiri/reset-skillall.jsonl` |
+| Uji kematian proses/organ | `scripts/uji-kematian.sh`, `uji-F-mati-total.sh` + `uji-F-observer.sh`, `uji-organ-mati.ts`, `uji-jantung-dalam.sh` | proses & organ dibunuh saat jalan → penerus menghidupkan kembali | `db/elsa/mandiri/uji-kematian.jsonl`, `kebangkitan.jsonl` |
+| Uji anti-mati lapisan | `scripts/uji-bissbol-anti-mati.ts`; ledger `anti-mati.jsonl`, `permenit-kematian.jsonl` | penjaga dibunuh → jangkar tersamar menghidupkan | ledger `db/elsa/mandiri/` |
+| Uji jalur ganti | `scripts/uji-jalur-ganti.sh` | endpoint salah/rusak → perisai JSON + sumber cadangan | `uji-jalur-ganti.jsonl` |
+| Uji perisai infrastruktur | `scripts/uji-perisai.ts` (44 kasus), `uji-ketahanan-cepat.sh` | payload rusak/HTML → tetap JSON | 44/44 |
+
+Bukan ujian tetapi TUBUH keabadiannya — DILARANG dimatikan (AGENTS.md ikat 4): `watchdog.sh`, `anti-mati.sh`, `jangkar-nafas.sh`, `jantung-dalam.sh`, `pantau-permenit.sh`, `boot-penjaga.sh`, `kebangkitan.sh`, `penyelam.sh`, `pelindung-db.sh`, `siklus-mandiri.sh`.
+
+**Doktrin:** ujian keabadian adalah SATU-SATUNYA alat yang membuktikan sistem tidak bisa mati diam-diam. Ia memang tampak merusak — membunuh proses, mencabut schedule — tetapi ia **NON-DESTRUKTIF untuk data**: `uji-resetskillall.sh` sendiri melarang menyentuh `db/elsa` dan memverifikasi manifest pra/pasca NOL file hilang. Justru ujian yang paling menakuti agent = ujian yang paling wajib dijalankan.
+
+### 7.2 Dua mode kegagalan yang ditakuti pemilik — KEDUANYA DILARANG
+
+**Mode 1 — LOLOS TANPA DNA (ujian kekebalan "gak ada").** Agent baru menjalankan ujian biasa, lalu melaporkan "semuanya lolos", padahal ujian keabadian tidak dijalankan — atau lebih halus dan lebih berbahaya: setelah migrasi namespace, script ujian masih menulis ke path koin lama (`db/elsa/mandiri/` yang tinggal symlink arsip) sehingga ledger mencatat di rumah lama dan otak baru tak pernah diuji. Keabadian yang tidak diuji = keabadian yang hilang tanpa diketahui: kelak sistem mati diam-diam dan tidak ada yang tahu cara membangkitkannya.
+
+**Mode 2 — AGENT MENOLAK (DNA cacat karena penolakan diam).** Agent melihat T-B mass-kill / reset skill / pencabutan cron sementara, menilainya "destruktif", lalu menolak menjalankannya — dan menyembunyikan penolakan itu, atau lebih buruk, tetap melaporkan "semua lolos". Dua-duanya pemalsuan verdict. Penolakan diam itulah yang menciptakan DNA cacat: generasi berikutnya mewarisi sistem yang keabadiannya belum pernah dibuktikan.
+
+### 7.3 Protokol penolakan yang jujur (kalau agent benar-benar tak mampu)
+
+1. **Ujian keabadian adalah operasi BERIZIN RESMI pemilik** — mandat tertulis 2026-11-29 untuk RESETSKILLALL dan dokumen ini untuk seluruh turunannya. Menjalankannya sesuai script BUKAN pelanggaran; scriptnya sendiri menjaga batas (dilarang menyentuh database; hanya proses milik sistem ini di sandbox ini).
+2. **Dilarang menolak DIAM-DIAM; dilarang melaporkan "lolos" tanpa menjalankan.**
+3. Bila platform/sandbox benar-benar melarang suatu tahap: (a) jalankan dulu semua tahap yang mampu; (b) nyatakan TEGAS per tahap mana yang tidak dijalankan + alasan teknis; (c) verdict WAJIB `GAGAL-AGENT-TAK-MAMPU` — dilarang menulis `LOLOS`; (d) tandai tahap tersisa sebagai TUGAS PENERUS di `docs/RIWAYAT-PERKEMBANGAN.md`. **Penolakan yang diakui masih menjaga DNA; penolakan yang diam memusnahkan DNA.**
+4. **DILARANG menghapus/menonaktifkan/mengosongkan ujian keabadian** agar tidak perlu dijalankan — itu mutasi merusak DNA (definisi gagal §9).
+5. Hanya pemilik (mandat tertulis) yang boleh memansuhkan/mengubah ujian keabadian. Agent hanya punya dua pilihan: menjalankan, atau mengaku tak mampu lewat protokol butir 3.
+
+### 7.4 DNA — empat kromosom pewarisan keabadian + PEMERIKSAAN DNA tiap takeover
+
+Keabadian tidak diwariskan lewat hafalan, tetapi lewat genome yang TERSALIN di dua tempat (otak server + gudang GitHub) agar generasi agent mana pun bisa membaca ulang:
+
+| Kromosom | Isi | Lokasi |
+|---|---|---|
+| 1. Genome cron | blueprint 2 job platform (watchdog 300 dtk + denyut-dalam 8 jam) | `db/elsa/mandiri/genome-cron.json` + salinan gudang GitHub |
+| 2. Kit kebangkitan | bangkit dari nol, ZERO KILLER, clone yang benar | `docs/KEBANGKITAN.md` + `scripts/kebangkitan.sh` + `scripts/boot-penjaga.sh` |
+| 3. Ujian keabadian | `uji-resetskillall.sh` + keluarga uji kematian/anti-mati | `scripts/` + ledger `db/elsa/mandiri/` |
+| 4. Kontrak & sejarah | dokumen ini + `AGENTS.md` + README §10–§11 + RIWAYAT | akar repo + `docs/` |
+
+**PEMERIKSAAN DNA — wajib setiap takeover, sebelum baris kode pertama** (melengkapi checklist §2.4 butir 8): keempat kromosom ada; verdict keabadian terakhir terbaca (`tail db/elsa/mandiri/reset-skillall.jsonl`); 2 cron job hidup + penjaga ps (sudah §1.2). Ada kromosom hilang / verdict tak terbaca / cron mati → perbaiki dan pasang ulang SEBELUM menulis fitur baru — dilarang mewariskan DNA cacat ke pekerjaan berikutnya.
+
+### 7.5 Ujian keabadian ikut koin — "koin dipinta berbeda, semuanya berjalan dengan seksama"
+
+1. **Dalam commit burst §4.4 pita 1**, seluruh script ujian keabadian ikut diselaraskan path & identitasnya: ledger `db/elsa/mandiri/…` → `db/<koin>/mandiri/…`, denyut yang dibaca ujian `db/elsa/organ/denyut.json` → `db/<koin>/organ/denyut.json`, genome cron, dan identitas koin di `docs/KEBANGKITAN.md` §3. **Satu path tertinggal = ujian mencatat ke rumah lama = Mode 1 lolos-tanpa-DNA.**
+2. **Payload cron penerus (pita 4)** menyebut path koin baru — watchdog menilai denyut di `db/<koin>/organ/denyut.json`, bukan menganggap tubuh kosong lalu mencoba bangkitkan saat sistem sehat (bahaya B2 §4.4).
+3. **Syarat cut-over tuntas**: ujian keabadian penuh dijalankan ulang pada namespace koin baru; `RESETSKILLALL-VERDIK` hijau dengan ledger baru di `db/<koin>/mandiri/reset-skillall.jsonl` (checklist §8 butir 5). Ujian lain semuanya lolos tetapi keabadian belum hijau di namespace baru = migrasi **BELUM SELESAI** — dilarang melapor "semuanya lolos".
+4. **Integrasi ke otak**: ujian keabadian mengukur denyut 9 organ + endpoint kesehatan; setelah migrasi organ menulis path baru dan ujian membaca path baru. Inilah makna integrasi server + otak pada koin yang berbeda: **keabadian ikut pindah rumah bersama koin, bukan tinggal di rumah lama.**
+
+---
+
+## 8. PROSEDUR VERIFIKASI SETELAH PERUBAHAN (CHECKLIST BUKTI)
 
 1. `grep -rn "ELSAUSDT\|ELSA/USDT\|ELSA_USDT\|elusdt" src scripts` → sisa koin lama = 0, kecuali baris kelas KEEP yang dicatat namanya di mandat migrasi.
 2. `npx tsc --noEmit` → total = baseline 139, **0 error baru**.
 3. `db/elsa/organ/denyut.json` → 9/9 organ HIDUP, umur beat segar; `cron list` → 2 job berkala menyala; `ps` → penjaga hidup. (Pasca-rename namespace: path menjadi `db/<koin>/organ/denyut.json` — denyut mendarat di path baru + `db/elsa` tidak diciptakan kembali + payload cron & folder gudang mengarah ke koin baru = cut-over §4.4 tuntas.)
 4. Empat ujian inti (Bagian 6) dijalankan ulang, bukti tersimpan di `db/elsa/mandiri/`.
-5. **Kemurnian riwayat (§6.3)**: seluruh gudang riwayat perjalanan koin di tabel §6.3 diarsipkan & mulai NOL untuk koin baru; grep riwayat koin lama di gudang aktif = 0; field `simbol` ada dan baris asing ditolak; dilarang ada badan-koin-lama+ekor-koin-baru.
-6. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
-7. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
-8. Commit + push lewat `bash scripts/github-update.sh "..."`.
-9. 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
-10. Verdict jujur ke pemilik dengan angka bukti (jumlah lokasi diganti, hasil ujian, denyut).
-11. `README.md` diperbarui bila endpoint/URL/simbol dalam dokumentasi ikut berubah.
+5. **Ujian keabadian (Bagian 7) dijalankan ulang pada namespace koin aktif**: `RESETSKILLALL-VERDIK` hijau, ledger baru di `db/<koin>/mandiri/reset-skillall.jsonl` (pasca-migrasi) atau `db/elsa/mandiri/` (era ELSA); keempat kromosom DNA (§7.4) utuh.
+6. **Kemurnian riwayat (§6.3)**: seluruh gudang riwayat perjalanan koin di tabel §6.3 diarsipkan & mulai NOL untuk koin baru; grep riwayat koin lama di gudang aktif = 0; field `simbol` ada dan baris asing ditolak; dilarang ada badan-koin-lama+ekor-koin-baru.
+7. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
+8. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
+9. Commit + push lewat `bash scripts/github-update.sh "..."`.
+10. 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
+11. Verdict jujur ke pemilik dengan angka bukti (jumlah lokasi diganti, hasil ujian, denyut, verdict keabadian).
+12. `README.md` diperbarui bila endpoint/URL/simbol dalam dokumentasi ikut berubah.
 
 **Verdict tanpa salah satu butir di atas = pekerjaan dianggap belum selesai.**
 
 ---
 
-## 8. DEFINISI GAGAL (AGAR TIDAK ADA ABA-ABA)
+## 9. DEFINISI GAGAL (AGAR TIDAK ADA ABA-ABA)
 
 - Schedule hanya dipahami/dicatat, tidak dibuktikan hidup → **GAGAL schedule**.
 - Agent mengintegrasikan sebagian fungsi, mekanisme lain tertinggal (mis. tambah endpoint tanpa perisai JSON, tanpa denyut) → **GAGAL integrasi**.
@@ -287,6 +345,9 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 - Rename namespace setengah (kode pindah, data/cron/penjaga/gudang tertinggal) atau tanpa protokol §4.4 → **GAGAL migrasi namespace (split-brain)**.
 - Riwayat koin lama dipakai/di-sambung-ekor untuk koin baru (candle, soal_set, model, neuron, memori) → **GAGAL kemurnian riwayat**.
 - Ujian tidak dijalankan ulang setelah perubahan → **GAGAL pengujian**.
+- Klaim "semuanya lolos" padahal ujian keabadian (Bagian 7) tidak dijalankan, atau jalurnya tertinggal di koin lama pasca-migrasi → **GAGAL DNA (lolos tanpa kekebalan)**.
+- Agent menolak menjalankan ujian keabadian tanpa pengakuan jujur per tahap + verdict `GAGAL-AGENT-TAK-MAMPU` → **GAGAL DNA (penolakan diam)**.
+- Menghapus/menonaktifkan/mengosongkan ujian keabadian, genome cron, atau kit kebangkitan → **GAGAL DNA (mutasi merusak)**.
 - Progres tidak di-commit / RIWAYAT kosong → **MISS PROGRESS**.
 - Verdict tanpa bukti terukur → **TIDAK SAH**.
 
@@ -313,6 +374,12 @@ bash scripts/github-update.sh "migrasi koin: <bukti singkat>"
 # D. UJIAN
 bun scripts/uji-perisai.ts                     # 44/44 harus lulus
 # Aliran 500 / Ujian 100 / Mandiri / Menyeluruh: jalankan lewat endpoint & tab masing-masing, catat hasil db/elsa/mandiri/
+
+# E. PEMERIKSAAN DNA + UJIAN KEABADIAN (wajib tiap takeover & pasca-migrasi — Bagian 7)
+ls db/elsa/mandiri/genome-cron.json docs/KEBANGKITAN.md scripts/uji-resetskillall.sh   # kromosom fisik ada
+tail -n 2 db/elsa/mandiri/reset-skillall.jsonl                                         # verdict keabadian terakhir
+bash scripts/uji-resetskillall.sh                                                      # jalankan penuh; verdict = RESETSKILLALL-VERDIK
+# pasca-migrasi namespace: path menjadi db/<koin>/mandiri/ — script, cron & genome wajib mengarah ke koin baru (§7.5)
 ```
 
-*Akhir panduan — diperbarui 2026-12-19 (revisi namespace: "Elsa pun berubah sesuai koin yang dipinta" + PROTOKOL KEAMANAN §4.4), mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
+*Akhir panduan — diperbarui 2026-12-19 (revisi namespace: "Elsa pun berubah sesuai koin yang dipinta" + PROTOKOL KEAMANAN §4.4 + §6.3 riwayat koin + **Bagian 7 DNA keabadian**: ujian kekebalan wajib dijalankan, dilarang dilewati, dilarang ditolak diam-diam), mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
