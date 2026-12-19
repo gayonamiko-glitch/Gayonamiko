@@ -1,7 +1,7 @@
 {
- "at": "2026-12-19T13:53:41.729Z",
+ "at": "2026-12-19T13:53:44.948Z",
  "payload": {
-  "at": "2026-12-19T13:53:41.729Z",
+  "at": "2026-12-19T13:53:44.948Z",
   "mode": "PENUH",
   "modeTeks": "sinar menyala: 5/5 laporan hidup + tambang 18/18 (umur laporan REZIM:0m · ARENA:0m · PETA:1m · WALLSTREET:0m · RADAR_ROSO:0m) · LABEL TERKUNCI v5: tayangan mengikuti bola L-1797687594068 (TURUN → $0.10410, umur 14 mnt) · bola masih di udara — menunggu candle menit berjalan",
   "harga": 0.10482,
@@ -122,9 +122,9 @@
     "keluarga": "BUKU",
     "bobot": 0.11,
     "arah": "NETRAL",
-    "kekuatan": 18,
+    "kekuatan": 16,
     "dasar": "BUKTI",
-    "detail": "bid $22402 vs ask $20234 dalam ±2% (Bybit spot orderbook) → imbalance +5.1% · dinding terberat: ask $0.10678 / bid $0.10299",
+    "detail": "bid $22402 vs ask $20619 dalam ±2% (Bybit spot orderbook) → imbalance +4.1% · dinding terberat: ask $0.10678 / bid $0.10299",
     "levelBawah": 0.10299,
     "levelAtas": 0.10678,
     "gagal": null
