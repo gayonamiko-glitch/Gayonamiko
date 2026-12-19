@@ -4710,3 +4710,63 @@
 {"at": "2026-12-19T13:54:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"70mnt\"}"}
 {"at": "2026-12-19T13:55:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"71mnt\"}"}
 {"at": "2026-12-19T13:56:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"72mnt\"}"}
+{"at":"2026-12-19T21:41:02+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1317 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:41:11+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1317 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:42:12+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1318 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:42:13+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1318 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:43:13+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1319 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:43:14+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1319 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:44:14+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1320 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:44:17+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1320 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:45:18+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1321 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:45:18+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1321 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:46:19+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1322 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:46:19+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1322 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:47:20+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1323 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:47:20+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1323 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:48:21+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1324 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:48:21+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1324 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:49:22+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1325 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:49:24+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1325 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:50:25+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1326 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:50:26+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1326 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:51:26+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1327 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:51:27+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1327 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:52:27+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1328 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:52:28+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1328 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:53:28+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1329 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:53:30+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1329 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:54:31+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1330 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:54:31+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1330 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:55:32+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1331 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:55:32+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1331 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:56:33+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1332 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:56:33+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1332 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:57:34+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1333 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:57:34+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1333 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:58:34+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1334 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:58:37+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1334 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T21:59:37+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1335 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T21:59:38+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1335 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:00:38+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1336 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:00:39+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1336 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:01:39+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1337 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:01:42+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1337 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:02:42+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1338 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:02:43+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1338 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:03:43+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1339 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:03:46+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1339 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:04:46+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1340 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:04:47+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1340 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:05:47+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1341 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:05:48+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1341 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:06:48+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1342 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:06:49+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1342 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:07:49+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1343 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:07:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1343 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:08:50+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1344 — penjaga jiwa dipanggil"}
+{"at":"2026-12-19T22:08:53+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1344 (surat aman, tidak dihapus)"}
+{"at":"2026-12-19T22:10:23+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
+{"at":"2026-12-19T22:32:31+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
+{"at":"2026-12-19T22:32:41+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at": "2026-12-19T22:32:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 1.5jam"}

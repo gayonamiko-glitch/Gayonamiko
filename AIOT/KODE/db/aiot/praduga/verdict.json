@@ -1,31 +1,36 @@
 {
- "at": "2026-12-19T20:55:00.510Z",
+ "at": "2026-12-19T22:32:14.548Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 55,
- "lompatanPct": 3.87,
- "rokJam": -5.19,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 57,
+ "lompatanPct": 4.52,
+ "rokJam": -1.54,
+ "analog": {
+  "nAnalog": 234,
+  "pctLanjut": 85.9,
+  "medianAkhirPct": 7.97,
+  "umurJam": 4
+ },
  "bukti": [
-  "lompatan +3.87% dari dasar 0.0568600 dalam 55 jam",
-  "ROC 6j -5.19% · kaki percepatan 28 · puncak tinggi beruntun 0",
+  "lompatan +4.52% dari dasar 0.0568600 dalam 57 jam",
+  "ROC 6j -1.54% · kaki percepatan 29 · puncak tinggi beruntun 1",
   "volume tidak mengembang",
   "pelacak: 270 kejadian parabolik riwayat (median +7.76%, p90 +21.8%, median umur 24.5 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -4.09% (dibaca tanpa filter ketakutan)"
+  "analog umur 4j (n=234): 85.9% terbukti TERUS NAIK — total akhir median +7.97% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -2.81% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 3.87% / 55 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 4.52% dalam 57 jam, ROC 6j -1.54%, kaki 29, volume datar; 85.9% analog terbukti terus melaju (median akhir +7.97%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-19T21:05:00.510Z"
+ "kedaluwarsa": "2026-12-19T22:42:14.548Z"
 }
