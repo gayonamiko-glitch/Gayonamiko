@@ -21,7 +21,7 @@ const JALUR_BAKU = '/home/z/my-project/db/elsa/arena/sandi-terakhir.json';
 const MEMO_MS = 10_000; // baca berulang ≤10 dtk dipuaskan dari memo — hindari urai 1,2 MB tiap permintaan
 
 export type SandiUmur = { payload: unknown; umurMs: number };
-let memo: { mtimeMs: number; bacaMs: number; sandi: SandiUmur } | null = null;
+let memo: { kunci: string; bacaMs: number; sandi: SandiUmur } | null = null;
 
 /** Tulis sandi secara ATOMIK (tmp → rename). Gagal disk = false, tak pernah melempar. */
 export function tulisSandiAman(payload: unknown, jalur: string = JALUR_BAKU): boolean {
@@ -43,12 +43,15 @@ export function tulisSandiAman(payload: unknown, jalur: string = JALUR_BAKU): bo
 export function bacaSandi<T = unknown>(jalur: string = JALUR_BAKU): (SandiUmur & { payload: T }) | null {
   try {
     const st = fs.statSync(jalur);
-    if (memo && memo.mtimeMs === st.mtimeMs && Date.now() - memo.bacaMs < MEMO_MS) {
+    // kunci memo = mtime + ukuran — dua tulisan dalam milidetik yang sama pun
+    // tak mungkin dikira bahan lama (pelajaran uji nyata P6)
+    const kunci = `${st.mtimeMs}:${st.size}`;
+    if (memo && memo.kunci === kunci && Date.now() - memo.bacaMs < MEMO_MS) {
       return memo.sandi as SandiUmur & { payload: T };
     }
     const payload = JSON.parse(fs.readFileSync(jalur, 'utf8')) as T;
     const sandi: SandiUmur = { payload, umurMs: Math.max(0, Date.now() - st.mtimeMs) };
-    memo = { mtimeMs: st.mtimeMs, bacaMs: Date.now(), sandi };
+    memo = { kunci, bacaMs: Date.now(), sandi };
     return sandi as SandiUmur & { payload: T };
   } catch {
     return null;

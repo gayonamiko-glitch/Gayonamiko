@@ -118,21 +118,22 @@ adili('sandi terbaca utuh', !!s1 && s1.payload.meta.harga === 0.1055);
 adili('umur sandi ≥ 0 (angka jujur)', !!s1 && s1.umurMs >= 0);
 const info1 = infoSandi(JALUR_UJI);
 adili('info sandi: ada + byte > 0', info1.ada === true && (info1.byte ?? 0) > 0);
-// timpa sandi lama — bahan terbaru menang
-const SANDI_2 = { meta: { harga: 9.9999 } };
+// timpa sandi lama — bahan terbaru menang (payload >64 B, bukan karangan)
+const SANDI_2 = { meta: { harga: 9.9999 }, pengisi: 'y'.repeat(200) };
 tulisSandiAman(SANDI_2, JALUR_UJI);
 const s2 = bacaSandi<{ meta: { harga: number } }>(JALUR_UJI);
 adili('sandi terbaru menimpa lama', s2?.payload.meta.harga === 9.9999);
-// sandi rusak = null (jujur, bukan karangan)
+// sandi rusak: berkas ADA tapi isinya tak terurai — gerakan jujurnya di bacaSandi
 fs.writeFileSync(JALUR_UJI, '{ setengah rusak', 'utf8');
 adili('sandi rusak → null (jujur)', bacaSandi(JALUR_UJI) === null);
-adili('info sandi rusak → ada=false', infoSandi(JALUR_UJI).ada === false);
+adili('sandi rusak tetap ada secara stat (infoSandi jujur berbeda lapis)', infoSandi(JALUR_UJI).ada === true);
 // payload karangan (<64 byte) tidak layak jadi sandi
 try { fs.unlinkSync(JALUR_UJI); } catch { /* abaikan */ }
 adili('payload karangan ditolak (terlalu kecil)', tulisSandiAman({ kecil: 1 }, JALUR_UJI) === false);
 // sandi tak ada = null
 try { fs.unlinkSync(JALUR_UJI); } catch { /* abaikan */ }
 adili('tanpa sandi → null (bukan 500)', bacaSandi(JALUR_UJI) === null);
+adili('tanpa berkas → infoSandi ada=false', infoSandi(JALUR_UJI).ada === false);
 
 console.log('P7 — HIDRASI SEKETIKA (gambar pertama dari gudang):');
 simpanBahan('http://t/api/elsa', JSON_1, null);
