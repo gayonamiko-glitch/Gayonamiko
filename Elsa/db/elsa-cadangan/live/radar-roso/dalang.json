@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T01:43:49.119Z",
+ "at": "2026-12-19T01:48:49.688Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -199,8 +199,8 @@
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 6830233.814070245,
-    "pctSupply": 0.06830233814070245,
+    "saldo": 6803670.814070244,
+    "pctSupply": 0.06803670814070244,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -219,7 +219,7 @@
      }
     ],
     "targetSerok": 0.11,
-    "statusPerilaku": "KOKOH"
+    "statusPerilaku": "DISTRIBUSI"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
@@ -236,7 +236,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 469,
+   "ms": 472,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -255,8 +255,8 @@
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 6830233.814070245,
-     "status": "KOKOH"
+     "saldo": 6803670.814070244,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -269,14 +269,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-19T01:43:49.120Z"
+   "at": "2026-12-19T01:48:49.689Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "DORONG NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 DORONG NAIK skor 15.1 (BBM 15, kepercayaan 50%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.2%, LSR akun 0.50, imbalance 0.12; target serok 0.11000 (+2.71%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 DORONG NAIK skor 15 (BBM 15, kepercayaan 50%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.2%, LSR akun 0.50, imbalance 0.12; target serok 0.11000 (+2.71%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.11,
