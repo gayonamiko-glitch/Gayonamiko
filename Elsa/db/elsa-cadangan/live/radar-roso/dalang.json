@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T09:49:46.279Z",
+ "at": "2026-12-19T09:54:46.829Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -235,7 +235,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 452,
+   "ms": 440,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -268,14 +268,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-19T09:49:46.279Z"
+   "at": "2026-12-19T09:54:46.830Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-BAWAH",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 CONDONG-BAWAH skor -4.3 (BBM 23, kepercayaan 65%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.3%, LSR akun 0.57, imbalance 0.13; target serok 0.11000 (+4.19%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 CONDONG-BAWAH skor -3.8 (BBM 23, kepercayaan 65%) — funding +0.005% vs rata +0.005%, delta OI 12j -0.3%, LSR akun 0.57, imbalance 0.13; target serok 0.11000 (+4.19%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.11,
