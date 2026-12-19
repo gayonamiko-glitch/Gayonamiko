@@ -1,79 +1,79 @@
 {
- "at": "2026-12-19T22:43:10.851Z",
- "median": 0.10394,
- "divergensiPct": 0.15393496247834662,
+ "at": "2026-12-19T22:47:38.172Z",
+ "median": 0.10387,
+ "divergensiPct": 0.1732935400019251,
  "hidup": 7,
  "mati": 1,
  "venues": [
   {
+   "venue": "bitget",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.10399,
+   "divergensiPct": 0.11552902666794561,
+   "funding": 0.000205,
+   "ms": 83,
+   "catatan": "ticker perp mix + fundingRate venue"
+  },
+  {
    "venue": "bybit",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.104,
-   "divergensiPct": 0.05772561092937331,
+   "harga": 0.10394,
+   "divergensiPct": 0.06739193222297162,
    "funding": 0.00005,
-   "ms": 102,
+   "ms": 86,
    "catatan": "ticker linear perp + fundingRate venue"
   },
   {
    "venue": "bingx",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.10396,
-   "divergensiPct": 0.019241870309786652,
-   "funding": 0.000218,
-   "ms": 72,
+   "harga": 0.10393,
+   "divergensiPct": 0.05776451333396612,
+   "funding": 0.0002,
+   "ms": 59,
    "catatan": "mark price perp + funding venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.10394,
-   "divergensiPct": 0,
-   "funding": null,
-   "ms": 403,
-   "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "bitget",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.10394,
-   "divergensiPct": 0,
-   "funding": 0.000218,
-   "ms": 81,
-   "catatan": "ticker perp mix + fundingRate venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.10388,
-   "divergensiPct": -0.057725610929386655,
-   "funding": 0.00005,
-   "ms": 253,
-   "catatan": "mark price perp + funding_rate venue"
-  },
-  {
-   "venue": "mexc",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.10386,
-   "divergensiPct": -0.07696748123918666,
-   "funding": null,
-   "ms": 48,
-   "catatan": "ticker spot venue"
   },
   {
    "venue": "bybit",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.10384,
-   "divergensiPct": -0.09620935154897331,
+   "harga": 0.10387,
+   "divergensiPct": 0,
    "funding": null,
-   "ms": 94,
+   "ms": 85,
    "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10385,
+   "divergensiPct": -0.019254837777997615,
+   "funding": null,
+   "ms": 340,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "mexc",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10382,
+   "divergensiPct": -0.04813709444498736,
+   "funding": null,
+   "ms": 22,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.10381,
+   "divergensiPct": -0.057764513333979486,
+   "funding": 0.00005,
+   "ms": 335,
+   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "bitget",
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 89,
+   "ms": 82,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "7 venue hidup · median $0.10394 · divergensi antar-panggung 0.15% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0218% · bitget 0.0218% · bybit 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.10387 · divergensi antar-panggung 0.17% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0200% · bybit 0.0050% · bitget 0.0205% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
