@@ -86843,3 +86843,17 @@
 {"at":"2026-12-19T23:38:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-19T23:38:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-19T23:39:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:39:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:40:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:40:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:41:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:41:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:42:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:42:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:43:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-19T23:43:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-19T23:43:30.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 58ms (compile: 45ms, render: 13ms)  GET /api/elsa 200 in 228ms (compile: 6ms, render: 223ms)  GET /api/elsa 200 in 229ms (compile: 22ms, render: 207ms)  GET /api/elsa 200 in 65ms (compile: 9ms, render: 56ms)  GET /api/elsa 200 ","restart_ke":1}}
+{"at":"2026-12-19T23:43:30.000Z","peristiwa":"MULAI","detail":{"pid":9611,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-19T23:43:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-19T23:44:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-19T23:44:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
