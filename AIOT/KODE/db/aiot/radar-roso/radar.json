@@ -1,6 +1,6 @@
 {
  "versi": "radar-roso-v1",
- "at": "2026-12-19T09:18:21.013Z",
+ "at": "2026-12-19T09:39:03.394Z",
  "harga": {
   "mark": null,
   "spotLast": null,
@@ -9,7 +9,7 @@
   "oiUsd": null,
   "fundingKini": null,
   "fundingRiwayat": [],
-  "bingxOiKoin": 57913.00664,
+  "bingxOiKoin": 66169.55922,
   "bingxOiUsd": null
  },
  "agenda": {
@@ -64,7 +64,7 @@
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 90
+   "ms": 68
   },
   "gateStats5m": {
    "status": "MATI",
