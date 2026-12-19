@@ -1,48 +1,48 @@
 {
- "at": "2026-12-19T12:53:26Z",
- "fase": "AKUMULASI-SENYAP",
- "skorFase": 0.6,
- "masihNaikSkor": 52.2,
- "jawabanKode": "BUKA-CAMPUR",
- "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10554,
+ "at": "2026-12-19T12:57:33Z",
+ "fase": "NETRAL",
+ "skorFase": 0.3,
+ "masihNaikSkor": 58.6,
+ "jawabanKode": "NAIK",
+ "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
+ "harga": 0.10617,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 314.9,
- "drawdownPct": 3.12,
+ "umurPuncakMenit": 318.9,
+ "drawdownPct": 2.54,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 13.6
   },
   {
    "kasus": "MELONJAK +11.9% (2026-12-07 14:40 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 17.7
   }
  ],
  "bukti": [
-  "momen5m -0.23%, 10/15 menit positif",
-  "puncak 24j 315 mnt lalu, harga 3.1% di bawahnya",
-  "tarik-balik 3.1% dari puncak",
-  "imbang beli +85%",
-  "perubahan 24j -0.42%",
-  "funding 0.005% — dingin",
-  "ritme menit naik 10/15",
-  "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
+  "momen5m -0.59%, 8/15 menit positif",
+  "puncak 24j 319 mnt lalu, harga 2.5% di bawahnya",
+  "tarik-balik 2.5% dari puncak",
+  "imbang beli +75%",
+  "perubahan 24j +0.30%",
+  "funding 0.009% — dingin",
+  "ritme menit naik 8/15",
+  "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-19T12:53:26Z",
+  "at": "2026-12-19T12:57:33Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T11:53:24Z",
+  "prediksiAt": "2026-12-19T11:57:32Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.10585,
-  "harga60m": 0.10554,
-  "chgPct": -0.29,
+  "harga0": 0.10574,
+  "harga60m": 0.10617,
+  "chgPct": 0.41,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-19T12:53:26Z",
+  "at": "2026-12-19T12:57:33Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.19M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.12% / Dropstab +22.51%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313190566,
+  "modelBeredar": 313192272,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.12,
    "vsDropstabPct": 22.51,
