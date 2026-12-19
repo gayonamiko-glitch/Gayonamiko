@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T02:20:45.639Z",
+ "at": "2026-12-19T02:22:15.659Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -9,20 +9,20 @@
    "koneksi": "PUTUS",
    "pesanTotal": 3927,
    "kejadianKoin": 0,
-   "sambungUlang": 311,
+   "sambungUlang": 316,
    "atTerakhir": "2026-12-19T00:43:54.501Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 4216,
+   "pesanTotal": 4221,
    "kejadianKoin": 0,
    "sambungUlang": 0,
    "atTerakhir": null
   }
  },
  "kejadianKoin": 0,
- "pesanTotal": 8143,
- "sambungUlang": 311,
+ "pesanTotal": 8148,
+ "sambungUlang": 316,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": null,
  "kejadian": [],
@@ -74,12 +74,12 @@
   },
   "bybit": {
    "oiUsd": 2908132.54,
-   "drop5mPct": -2.06,
+   "drop5mPct": -1.9,
    "nSampel": 30
   },
-  "bakarMassal": true,
+  "bakarMassal": false,
   "dasar": "INDIKASI",
-  "bukti": "OI turun mendadak (Gate 0.00% · Bybit -2.06% dalam 5m) — bakar massal tersiar walau per-order WS senyap; INDIKASI (posisi juga bisa ditutup sukarela)"
+  "bukti": null
  },
  "hargaKini": 0.1071,
  "catatanJujur": [
