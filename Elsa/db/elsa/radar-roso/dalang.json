@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T04:24:08.181Z",
+ "at": "2026-12-19T04:29:08.767Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -149,8 +149,8 @@
    {
     "siapa": "0xc882b111… (dompet-hold #5 (2.27%))",
     "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-    "saldo": 31957604.746954344,
-    "pctSupply": 0.3195760474695435,
+    "saldo": 32078408.187091697,
+    "pctSupply": 0.320784081870917,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -169,7 +169,7 @@
      }
     ],
     "targetSerok": 0.11,
-    "statusPerilaku": "KOKOH"
+    "statusPerilaku": "AKUMULASI"
    },
    {
     "siapa": "0x9d7440be… (dompet-hold #6 (1.79%))",
@@ -236,7 +236,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 487,
+   "ms": 461,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -260,8 +260,8 @@
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
-     "saldo": 31957604.746954344,
-     "status": "KOKOH"
+     "saldo": 32078408.187091697,
+     "status": "AKUMULASI"
     },
     {
      "alamat": "0x9d7440be4ada17bb1d4793fc6be15f618c5bff98",
@@ -269,7 +269,7 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-19T04:24:08.182Z"
+   "at": "2026-12-19T04:29:08.767Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
