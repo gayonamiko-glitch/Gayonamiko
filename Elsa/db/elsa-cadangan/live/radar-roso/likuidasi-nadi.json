@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T17:32:59.126Z",
+ "at": "2026-12-19T17:35:00.610Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,38 +7,38 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 2184901,
+   "pesanTotal": 2198327,
    "kejadianKoin": 0,
    "sambungUlang": 2209,
-   "atTerakhir": "2026-12-19T17:32:59.123Z"
+   "atTerakhir": "2026-12-19T17:35:00.592Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 6953,
+   "pesanTotal": 6959,
    "kejadianKoin": 0,
    "sambungUlang": 0,
    "atTerakhir": null
   }
  },
  "kejadianKoin": 0,
- "pesanTotal": 2191854,
+ "pesanTotal": 2205286,
  "sambungUlang": 2209,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.1053,
+  "hargaKini": 0.10523,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
    "harga": 0.11,
-   "jarakPct": 4.46,
+   "jarakPct": 4.53,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.100035,
+   "harga": 0.0999685,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
@@ -53,7 +53,7 @@
   "episode": 1,
   "poc": {
    "harga": 0.105707,
-   "volumeUsd": 12124
+   "volumeUsd": 12135
   },
   "targetSerok": {
    "arah": "ATAS",
@@ -62,7 +62,7 @@
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 4.46
+   "jarakPct": 4.53
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
@@ -73,15 +73,15 @@
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2908780.94,
-   "drop5mPct": 0.11,
+   "oiUsd": 2905423.85,
+   "drop5mPct": 0.03,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.1053,
+ "hargaKini": 0.10523,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
