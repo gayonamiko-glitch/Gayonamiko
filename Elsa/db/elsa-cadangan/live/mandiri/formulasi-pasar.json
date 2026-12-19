@@ -1,8 +1,8 @@
 {
- "at": "2026-12-19T12:33:42Z",
+ "at": "2026-12-19T12:36:52Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10572,
+  "harga": 0.10537,
   "ubah24jPct": -0.13,
   "oi": 1610544,
   "oiD24Pct": -1.3,
@@ -19,8 +19,8 @@
   "poolLevel": 0.10935,
   "bijiMC": "BAHAYA",
   "pTargetPct": 52.2,
-  "pStopPct": 73.6,
-  "edgeMC": -21.4,
+  "pStopPct": 73.9,
+  "edgeMC": -21.7,
   "takut": 41.0,
   "organHidup": 56,
   "organBahaya": 7
@@ -31,24 +31,24 @@
   "qty": 1845.83,
   "entry": 0.1056273,
   "tp": 0.10326702,
-  "hargaKini": 0.10572,
-  "pnlMengambangUsd": -0.17,
-  "roePct": -0.09,
-  "ekuitasHidupUsd": 194.8,
-  "sisaMenujuTpPct": 2.32,
+  "hargaKini": 0.10537,
+  "pnlMengambangUsd": 0.47,
+  "roePct": 0.24,
+  "ekuitasHidupUsd": 195.44,
+  "sisaMenujuTpPct": 2.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10572 (-0.13% 24j). Vonis SELL/TURUN kepastian 63. OI 1610544 (-1.30% 24j), funding 0.0050%, loncih long 37% vs whale top-share 51% (delta -0.04%). Monte Carlo pTarget 52% vs pStop 74% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $194.80 (-80.5% dari bibit $1000). Posisi SHORT PnL $-0.17 ROE -0.09% — status SELARAS. Jarak ke TP: sisa 2.32% harga. Tonggak berikut: $1000 (perlu +413.3%).",
+  "bacaan": "Harga 0.10537 (-0.13% 24j). Vonis SELL/TURUN kepastian 63. OI 1610544 (-1.30% 24j), funding 0.0050%, loncih long 37% vs whale top-share 51% (delta -0.04%). Monte Carlo pTarget 52% vs pStop 74% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $195.44 (-80.5% dari bibit $1000). Posisi SHORT PnL $+0.47 ROE +0.24% — status SELARAS. Jarak ke TP: sisa 2.00% harga. Tonggak berikut: $1000 (perlu +411.7%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 194.8,
+  "ekuitas": 195.44,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 413.35,
-  "cuanTotalPct": -80.52,
+  "persenKeTonggak": 411.65,
+  "cuanTotalPct": -80.46,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
