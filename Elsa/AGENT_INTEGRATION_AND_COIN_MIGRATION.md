@@ -17,7 +17,7 @@
 5. **Pergantian haluan koin bukan ganti simbol.** Ia adalah migrasi identitas menyeluruh: data, tab, modul, penamaan, aset, konfigurasi, dan seluruh pengujian.
 6. **Seluruh identitas terkait koin mengikuti koin baru.** Dilarang data sudah koin B tetapi label, ikon, FOLDER namespace, penamaan internal, atau pengujian masih koin A.
 7. **Namespace `elsa` ikut koin; sejarah tidak ditulis ulang.** Seluruh penamaan yang lahir KARENA koinnya ELSA — folder `src/lib/elsa/` → `src/lib/<koin>/`, `src/app/api/elsa/`, `src/components/elsa/`, penyimpanan `db/elsa/` → `db/<koin>/`, label "GOLDEN ELSA", gudang GitHub, genome cron — pindah ke koin baru dengan PROTOKOL KEAMANAN §4.4. Yang kekal: nama organ fungsional (arena, lintasan, bissbol...), dokumen sejarah ber-tanggal, dan arsip bukti.
-8. **Semua pengujian dijalankan ulang setelah migrasi.** Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh, dan ujian lainnya — dengan seed, parameter, dan sumber data koin baru.
+8. **Semua pengujian dijalankan ulang setelah migrasi — dari riwayat koin BARU yang mulai nol.** Aliran & Ujian 500, Ujian ELSA 100, Ujian Mandiri, Ujian Menyeluruh — dengan seed, parameter, sumber data, dan RIWAYAT KOIN BARU; riwayat koin lama diarsipkan, dilarang dipakai/di-sambung-ekor (§6.3).
 9. **Verifikasi dengan bukti terukur.** `tsc` 0 error baru, denyut 9/9 organ HIDUP, grep sisa koin lama 0, hasil ujian tersimpan. "Buktikan melalui pengujian nyata, bukan sekadar klaim."
 10. **Bahasa Indonesia, verdict jujur.** Dilarang sok hidup/sok segar; tugas menyentuh akses tak resmi = tolak + laporkan jujur.
 
@@ -146,6 +146,7 @@ Ketentuan pemilik: data analisis sudah koin B tetapi folder/label/aset/penamaan 
 - Dilarang menulis ulang/menghapus riwayat lama atau arsip bukti koin sebelumnya — sejarah tidak boleh dimusnahkan, cukup diarsipkan.
 - Dilarang memperkenalkan koin kedua secara diam-diam: sistem ini satu pair satu kebenaran (hukum kemurnian koin; saat ini hukum 15 = ELSA/USDT). Pergantian hanya lewat mandat pemilik.
 - Dilarang rename namespace hanya di `src/` tanpa menyelaraskan `db/`, script penjaga, cron, dan gudang — itu **GAGAL migrasi namespace** (lihat §4.4 B1–B4).
+- Dilarang melanjutkan riwayat koin lama ke koin baru (candle di-ekor, soal lama, model lama, memori neuron) — arsipkan lalu mulai NOL (§6.3); riwayat disambung setengah jalan = pemalsuan sejarah.
 
 ### 4.4 PROTOKOL KEAMANAN PENAMAAN ULANG NAMESPACE — WAJIB (jawaban "apakah aman buat agent?")
 
@@ -233,6 +234,31 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 3. Ujian yang masih menyimpan asumsi koin lama (seed, simbol, kalibrasi) = migrasi DINYATAKAN GAGAL walaupun UI sudah berganti.
 4. Dilarang memoles angka ujian; scoreboard ujian buta tetap angka mentah.
 
+### 6.3 RIWAYAT KOIN — DILARANG DICAMPUR, DILARANG DITARIK SETENGAH JALAN (mandat pemilik 2026-12-19: "yang saya takutkan justru mereka malah ambil riwayat koin dari data yang sama dengan data koin lama... kalau koinnya beda jelas historinya beda... riwayat kalau ditarik setengah jalan bahaya — coba amati pasti tab-tab di sana gmn mekanismenya")
+
+**Hukum: riwayat perjalanan koin = IDENTITAS KOIN penuh (kelas UBAH §4.1).** Ujian di sistem ini hidup dari memori perjalanan koin sejak awal — memori koin A tidak pernah sah menguji/menghakimi koin B: bukan sebagian, bukan di ekor, bukan untuk menggenapi.
+
+**Peta mekanisme nyata yang diamati langsung di kode (2026-12-19):**
+
+| Gudang riwayat | Mekanisme (teramati) | Dibaca oleh | Nasib saat migrasi koin |
+|---|---|---|---|
+| `db/elsa/riwayat_harian.json` (candle harian sejak listing, TANPA field simbol) | organ `denyut.ts tumbuhkanMemori()` menambah candle tutup baru DI EKOR — "ujian dari kemunculan hingga kini" tumbuh tiap hari | Ujian ELSA 100 (`ujian.ts:145`), Paham, Gravitas, LMCF, Guru, Denyut | **ARSIPKAN → MULAI NOL.** Dilarang menambah candle koin baru di ekor candle koin lama (dua koin disambung = sejarah fiktif) |
+| `db/elsa/ujian/soal_set.json` (+ `tumbuhRiwayat`, seed) | 100 soal dibangun dari riwayat NYATA sejak listing; soal tumbuh di ekor, idx lama menunjuk hari lama (`ujian.ts:258`) | tab Ujian ELSA 100 | **REBUILT DARI NOL** dari candle koin baru; riwayat baru belum cukup → ujian melapor jujur "riwayat kurang", BUKAN meminjam candle koin lama; seed sudah terikat simbol (`<KOIN>USDT\|hari`) |
+| `db/aliran/model_prod6.json`, `laporan6.json`, `hukum_kasus.json` — **CATATAN: di LUAR `db/elsa/`, mudah lolos dari sapu namespace!** | model terlatih dari riwayat ELSA | tab Aliran & Ujian 500 | **ARSIPKAN → LATIH ULANG** dari candle koin baru; model lama dilarang menghakimi koin baru |
+| `db/elsa/paham/` (OTAK PAHAM — rekam jejak vonis diadili candle nyata) | tumbuh per vonis pada medan ELSA | tab Arena (alasan "NEURON PAHAM") | **MULAI NOL** — penguasaan koin lama tidak berlaku di medan koin baru |
+| `db/elsa/lintasan/neuron.json` | pola lintasan bernama dari perjalanan harga ELSA | organ lintasan | **MULAI NOL** |
+| `db/elsa/praduga.json` + `db/elsa/praduga/denyut.json(.jsonl)` | **SUDAH DIKUNCI PER-KOIN** (`db.koin[simbol].luka`, `praduga.ts:565`) — pola yang BENAR | tab Peta Parabolik | aman by-design: luka koin lama terkunci di kuncinya sendiri; jadikan PATOKAN untuk gudang lain |
+| `db/elsa/gravitas/memori.json`, `verifikasi.json`, `*-jejak.jsonl`, `ukuran.jsonl` | memori & verifikasi dari riwayat_harian | tab GRAVITAS | **ARSIPKAN → MULAI NOL** |
+| `db/elsa/lmcf/memori.json`, `prediksi.jsonl` | memori prediksi dari riwayat_harian | tab terkait LMCF | **ARSIPKAN → MULAI NOL** |
+| `db/elsa/bukti/prediksi.jsonl`, `kalibrasi.json`; `db/elsa/aspek-pasar/track-record.jsonl`, `rank-track.jsonl` | salinan bukti prediksi & rekam jejak LANTAI berharga era koin lama (`anchor $0.04278` dst.) | Radar Anti-Kecolongan, penambang aspek-pasar | **ARSIPKAN → MULAI NOL** — anchor harga koin lama dilarang diadili koin baru |
+| `db/elsa/arena/perang.json`, `db/elsa/dompet-jantung/jurnal.json`, `db/elsa/briefing/riwayat.json`, `db/elsa/arah/naluri.json`, `db/elsa/dompet-hold.json`, `db/elsa/guru/*` | jurnal perang/jurnal dompet/briefing/naluri koin lama | tab Arena, Dompet, Briefing, Guru, Dompet Hold | **ARSIPKAN → MULAI NOL** |
+
+**Tiga aturan keras:**
+
+1. **Disambung = pemalsuan.** Dilarang menyambung candle/memori koin baru di ekor riwayat koin lama. Riwayat yang ditarik setengah jalan (badan koin lama + ekor koin baru) membuat ujian menghakimi sejarah fiktif dua koin — lebih bahaya daripada riwayat kosong.
+2. **Kosong jujur > penuh palsu.** Riwayat koin baru mulai NOL. Bila ujian butuh N hari dan riwayat baru belum cukup, ujian WAJIB melapor "riwayat kurang: hanya N/100 hari" — dilarang meminjam candle koin lama untuk menggenapi (sudah ada preseden jujur: `ujian.ts:237` melempar "riwayat kurang untuk dasar 100 soal").
+3. **Penjaga simbol (perbaikan kode wajib saat migrasi):** tiap rekam riwayat wajib membawa field `simbol`; tiap pembaca gudang riwayat menolak/karantina baris dengan `simbol ≠ SIMBOL` aktif — pola `praduga.db.koin[simbol]` adalah patokan. Hukum kemurnian koin yang sudah hidup di `denyut.ts` (penulis riwayat_harian; jiwa-v10: "memori koin lain dimusnahkan") diperluas ke SELURUH gudang di tabel di atas.
+
 ---
 
 ## 7. PROSEDUR VERIFIKASI SETELAH PERUBAHAN (CHECKLIST BUKTI)
@@ -241,12 +267,13 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 2. `npx tsc --noEmit` → total = baseline 139, **0 error baru**.
 3. `db/elsa/organ/denyut.json` → 9/9 organ HIDUP, umur beat segar; `cron list` → 2 job berkala menyala; `ps` → penjaga hidup. (Pasca-rename namespace: path menjadi `db/<koin>/organ/denyut.json` — denyut mendarat di path baru + `db/elsa` tidak diciptakan kembali + payload cron & folder gudang mengarah ke koin baru = cut-over §4.4 tuntas.)
 4. Empat ujian inti (Bagian 6) dijalankan ulang, bukti tersimpan di `db/elsa/mandiri/`.
-5. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
-6. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
-7. Commit + push lewat `bash scripts/github-update.sh "..."`.
-8. 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
-9. Verdict jujur ke pemilik dengan angka bukti (jumlah lokasi diganti, hasil ujian, denyut).
-10. `README.md` diperbarui bila endpoint/URL/simbol dalam dokumentasi ikut berubah.
+5. **Kemurnian riwayat (§6.3)**: seluruh gudang riwayat perjalanan koin di tabel §6.3 diarsipkan & mulai NOL untuk koin baru; grep riwayat koin lama di gudang aktif = 0; field `simbol` ada dan baris asing ditolak; dilarang ada badan-koin-lama+ekor-koin-baru.
+6. `GET /api/elsa/kesehatan` → `TAHANAN-HIDUP` (bukan status dekoratif).
+7. Seluruh 29 tab tergambar tanpa label koin lama tersisa.
+8. Commit + push lewat `bash scripts/github-update.sh "..."`.
+9. 1 baris di atas tabel `docs/RIWAYAT-PERKEMBANGAN.md`.
+10. Verdict jujur ke pemilik dengan angka bukti (jumlah lokasi diganti, hasil ujian, denyut).
+11. `README.md` diperbarui bila endpoint/URL/simbol dalam dokumentasi ikut berubah.
 
 **Verdict tanpa salah satu butir di atas = pekerjaan dianggap belum selesai.**
 
@@ -258,6 +285,7 @@ Tab tebal = ujian inti yang diatur Bagian 6. Saat migrasi: cek label, teks penje
 - Agent mengintegrasikan sebagian fungsi, mekanisme lain tertinggal (mis. tambah endpoint tanpa perisai JSON, tanpa denyut) → **GAGAL integrasi**.
 - Ganti koin di sumber data tetapi label/aset/penamaan/pengujian masih koin lama → **GAGAL migrasi**.
 - Rename namespace setengah (kode pindah, data/cron/penjaga/gudang tertinggal) atau tanpa protokol §4.4 → **GAGAL migrasi namespace (split-brain)**.
+- Riwayat koin lama dipakai/di-sambung-ekor untuk koin baru (candle, soal_set, model, neuron, memori) → **GAGAL kemurnian riwayat**.
 - Ujian tidak dijalankan ulang setelah perubahan → **GAGAL pengujian**.
 - Progres tidak di-commit / RIWAYAT kosong → **MISS PROGRESS**.
 - Verdict tanpa bukti terukur → **TIDAK SAH**.
