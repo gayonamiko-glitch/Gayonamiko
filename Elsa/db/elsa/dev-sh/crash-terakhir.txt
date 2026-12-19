@@ -1,9 +1,5 @@
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 1157ms (compile: 1120ms, render: 37ms)
+ GET /api/pharos 404 in 571ms (compile: 567ms, render: 4ms)
 Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
     at async llm (src/lib/elsa/guru.ts:464:18)
     at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
@@ -15,26 +11,30 @@ Failed to make API request: Error: API request failed with status 429: {"error":
   465 |       const pilihan = arr(c?.choices);
   466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
   467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 702ms (compile: 680ms, render: 22ms)
- POST /api/elsa/guru 500 in 2.1s (compile: 1789µs, render: 2.1s)
- GET /api/pharos 404 in 1742ms (compile: 1738ms, render: 4ms)
- GET /api/elsa 200 in 1890ms (compile: 1836ms, render: 54ms)
-○ Compiling / ...
- GET /api/bluai 404 in 3.0s (compile: 2.9s, render: 5ms)
- GET /api/elsa/bissbol 200 in 3.1s (compile: 3.1s, render: 5ms)
- GET /api/elsa 200 in 1791ms (compile: 1614ms, render: 176ms)
- GET /api/elsa 200 in 2.1s (compile: 1998ms, render: 107ms)
- GET /api/elsa/radar-roso 200 in 193ms (compile: 189ms, render: 4ms)
- GET /api/elsa/radar-roso 200 in 214ms (compile: 212ms, render: 3ms)
- GET /api/elsa 200 in 370ms (compile: 269ms, render: 101ms)
- GET /api/btr 404 in 386ms (compile: 382ms, render: 4ms)
- GET /api/elsa/wallstreet 200 in 793ms (compile: 186ms, render: 608ms)
- GET /api/elsa/wallstreet 200 in 992ms (compile: 219ms, render: 773ms)
- GET /api/elsa/bissbol 200 in 1484ms (compile: 192ms, render: 1292ms)
- GET /api/elsa/nadi 200 in 923ms (compile: 742ms, render: 181ms)
- GET /api/elsa 200 in 838ms (compile: 755ms, render: 83ms)
- GET /api/elsa/radar-roso 200 in 1144ms (compile: 1140ms, render: 4ms)
- GET /api/elsa 200 in 1427ms (compile: 1322ms, render: 105ms)
- GET /api/elsa/wallstreet 200 in 1186ms (compile: 936ms, render: 249ms)
- GET /api/elsa/nadi 200 in 885ms (compile: 781ms, render: 104ms)
- GET /api/elsa 200 in 298ms (compile: 268ms, render: 30ms)
+ GET /api/pharos 404 in 712ms (compile: 698ms, render: 15ms)
+ GET /api/elsa 200 in 929ms (compile: 724ms, render: 205ms)
+ GET /api/bluai 404 in 569ms (compile: 566ms, render: 3ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:464:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  462 |     try {
+  463 |       const zai = await ZAI.create();
+> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  465 |       const pilihan = arr(c?.choices);
+  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  467 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/btr 404 in 906ms (compile: 903ms, render: 4ms)
+ GET /api/elsa 200 in 576ms (compile: 511ms, render: 65ms)
+ POST /api/elsa/guru 500 in 3.2s (compile: 659ms, render: 2.6s)
+ GET /api/elsa 200 in 118ms (compile: 27ms, render: 91ms)
+ GET /api/elsa 200 in 57ms (compile: 6ms, render: 50ms)
+ GET /api/elsa 200 in 101ms (compile: 3ms, render: 98ms)
+ GET /api/elsa/ujian-mandiri 200 in 99ms (compile: 7ms, render: 92ms)
+ GET /api/elsa 200 in 105ms (compile: 8ms, render: 96ms)
+ POST /api/elsa/persilangan 200 in 111ms (compile: 20ms, render: 91ms)
+ GET /api/ace 404 in 105ms (compile: 101ms, render: 4ms)
+ GET /api/elsa 200 in 83ms (compile: 5ms, render: 78ms)
+ GET /api/ace 404 in 5ms (compile: 2ms, render: 2ms)
+ GET /api/pharos 404 in 6ms (compile: 2ms, render: 4ms)
