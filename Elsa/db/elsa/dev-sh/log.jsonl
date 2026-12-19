@@ -84081,3 +84081,6 @@
 {"at":"2026-12-19T01:02:56.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/mossad 200 in 25.9s (compile: 2.8s, render: 23.1s)  GET /api/elsa 200 in 49ms (compile: 2ms, render: 46ms)  POST /api/elsa/persilangan 200 in 105ms (compile: 81ms, render: 23ms)  GET /api/elsa 200 in 64ms (compile: 5ms, render: 59ms)  GET /api/e","restart_ke":2}}
 {"at":"2026-12-19T01:02:56.000Z","peristiwa":"MULAI","detail":{"pid":21058,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-19T01:03:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-19T01:03:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":61,"node_rss_mb":0,"uptime_detik":56,"mode":"dev.sh"}}
+{"at":"2026-12-19T01:04:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":87,"mode":"dev.sh"}}
+{"at":"2026-12-19T01:04:30.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" POST /api/btr 404 in 1111ms (compile: 1102ms, render: 10ms)  GET /api/elsa/wallstreet 200 in 11.8s (compile: 167ms, render: 11.7s)  GET /api/pharos 404 in 831ms (compile: 827ms, render: 4ms)  GET /api/elsa 200 in 697ms (compile: 609ms, render: 87ms)  GET /api"}}
