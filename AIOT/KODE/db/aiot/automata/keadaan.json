@@ -1,14 +1,14 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-19T10:07:57.221Z",
+ "at": "2026-12-19T12:25:25.920Z",
  "server": {
   "api": 200,
   "hidup": true
  },
  "denyut": {
-  "denyutKe": 28345,
-  "at": "2026-12-19T10:07:00+00:00",
-  "umurDetik": 57
+  "denyutKe": 28483,
+  "at": "2026-12-19T12:25:00+00:00",
+  "umurDetik": 26
  },
  "organ": [
   {
@@ -20,7 +20,7 @@
    "toleransiDataDetik": 1800,
    "pid": 2428,
    "hidup": true,
-   "umurDataDetik": 23,
+   "umurDataDetik": 12,
    "dataTelat": false
   },
   {
@@ -32,7 +32,7 @@
    "toleransiDataDetik": 900,
    "pid": 2379,
    "hidup": true,
-   "umurDataDetik": 115,
+   "umurDataDetik": 2,
    "dataTelat": false
   },
   {
@@ -44,7 +44,7 @@
    "toleransiDataDetik": 3600,
    "pid": 2427,
    "hidup": true,
-   "umurDataDetik": 50,
+   "umurDataDetik": 39,
    "dataTelat": false
   },
   {
@@ -56,7 +56,7 @@
    "toleransiDataDetik": 900,
    "pid": 1303,
    "hidup": true,
-   "umurDataDetik": 56,
+   "umurDataDetik": 25,
    "dataTelat": false
   },
   {
@@ -68,7 +68,7 @@
    "toleransiDataDetik": 3600,
    "pid": 1353,
    "hidup": true,
-   "umurDataDetik": 155,
+   "umurDataDetik": 24,
    "dataTelat": false
   },
   {
@@ -78,9 +78,9 @@
    "siklusDetik": 600,
    "output": "db/aiot/dompet-hold/holders.json",
    "toleransiDataDetik": 3600,
-   "pid": 23671,
+   "pid": 28272,
    "hidup": true,
-   "umurDataDetik": 373767,
+   "umurDataDetik": 382015,
    "dataTelat": true
   },
   {
@@ -92,7 +92,7 @@
    "toleransiDataDetik": 7200,
    "pid": 1483,
    "hidup": true,
-   "umurDataDetik": 1172,
+   "umurDataDetik": 717,
    "dataTelat": false
   },
   {
@@ -104,7 +104,7 @@
    "toleransiDataDetik": 9900,
    "pid": 1545,
    "hidup": true,
-   "umurDataDetik": 2091,
+   "umurDataDetik": 4772,
    "dataTelat": false
   },
   {
@@ -114,9 +114,9 @@
    "siklusDetik": 900,
    "output": "db/aiot/dompet-hold/usia.json",
    "toleransiDataDetik": 25200,
-   "pid": 23695,
+   "pid": 28186,
    "hidup": true,
-   "umurDataDetik": 357223,
+   "umurDataDetik": 365471,
    "dataTelat": true
   },
   {
@@ -128,7 +128,7 @@
    "toleransiDataDetik": 1800,
    "pid": 1709,
    "hidup": true,
-   "umurDataDetik": 66,
+   "umurDataDetik": 72,
    "dataTelat": false
   },
   {
@@ -138,10 +138,10 @@
    "siklusDetik": 600,
    "output": "db/aiot/wallstreet/tempur.json",
    "toleransiDataDetik": 2700,
-   "pid": 23722,
+   "pid": 7438,
    "hidup": true,
-   "umurDataDetik": 16945,
-   "dataTelat": true
+   "umurDataDetik": 476,
+   "dataTelat": false
   },
   {
    "nama": "wallstreet-paus",
@@ -150,9 +150,9 @@
    "siklusDetik": 600,
    "output": "db/aiot/wallstreet/paus.json",
    "toleransiDataDetik": 2700,
-   "pid": 23747,
+   "pid": 28221,
    "hidup": true,
-   "umurDataDetik": 102836,
+   "umurDataDetik": 111084,
    "dataTelat": true
   },
   {
@@ -162,10 +162,10 @@
    "siklusDetik": 600,
    "output": "db/aiot/wallstreet/kejutan.json",
    "toleransiDataDetik": 2700,
-   "pid": 23772,
+   "pid": 7536,
    "hidup": true,
-   "umurDataDetik": 16942,
-   "dataTelat": true
+   "umurDataDetik": 473,
+   "dataTelat": false
   },
   {
    "nama": "automata-repair",
@@ -188,7 +188,7 @@
    "toleransiDataDetik": 1800,
    "pid": 1827,
    "hidup": true,
-   "umurDataDetik": 17,
+   "umurDataDetik": 148,
    "dataTelat": false
   },
   {
@@ -200,7 +200,7 @@
    "toleransiDataDetik": 2400,
    "pid": 2867,
    "hidup": true,
-   "umurDataDetik": 181,
+   "umurDataDetik": 234,
    "dataTelat": false
   },
   {
@@ -212,7 +212,7 @@
    "toleransiDataDetik": 900,
    "pid": 1860,
    "hidup": true,
-   "umurDataDetik": 0,
+   "umurDataDetik": 23,
    "dataTelat": false
   },
   {
@@ -222,10 +222,10 @@
    "siklusDetik": 300,
    "output": "db/aiot/radar-roso/dalang.json",
    "toleransiDataDetik": 2400,
-   "pid": 23805,
+   "pid": 10652,
    "hidup": true,
-   "umurDataDetik": 16942,
-   "dataTelat": true
+   "umurDataDetik": 185,
+   "dataTelat": false
   },
   {
    "nama": "radar-roso-hukum",
@@ -234,24 +234,20 @@
    "siklusDetik": 300,
    "output": "db/aiot/radar-roso/doktrin.json",
    "toleransiDataDetik": 2400,
-   "pid": 23820,
+   "pid": 10194,
    "hidup": true,
-   "umurDataDetik": 16868,
-   "dataTelat": true
+   "umurDataDetik": 212,
+   "dataTelat": false
   }
  ],
  "organHidup": 19,
  "organTotal": 19,
  "dataTelatDaftar": [
-  "dompet-hold-sapu:6229mnt",
-  "dompet-hold-usia:5954mnt",
-  "wallstreet-tempur:282mnt",
-  "wallstreet-paus:1714mnt",
-  "wallstreet-kejutan:282mnt",
-  "radar-roso-dalang:282mnt",
-  "radar-roso-hukum:281mnt"
+  "dompet-hold-sapu:6367mnt",
+  "dompet-hold-usia:6091mnt",
+  "wallstreet-paus:1851mnt"
  ],
- "dataTelatJumlah": 7,
+ "dataTelatJumlah": 3,
  "perbaikan": [],
  "wajibBaca": [
   "db/aiot/automata/WASIAT-ABADI.md",
