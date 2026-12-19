@@ -4,14 +4,36 @@ import { jalankanUjian } from '@/lib/elsa/ujian';
 import { dompetReset, dompetTutupPaksa, dompetUjiDampak } from '@/lib/elsa/dompet';
 import { denyutPaksa } from '@/lib/elsa/denyut';
 import { nyalakanJantungV6 } from '@/lib/elsa/nyalakan-v6';
+import { balasTahanan } from '@/lib/elsa/balas-tahanan';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+// RINGKAS (mandat ketahanan 2026-12-19): satu set kecil (~0,2 KB vs 1,2 MB)
+// untuk masuk cepat di jaringan buruk — sisa informasi menyusul lewat
+// payload penuh saat koneksi kuat. Prioritas informasi: vonis dulu.
+function ringkas(payload: Record<string, unknown>): Record<string, unknown> {
+  const meta = (payload.meta ?? {}) as { harga?: number; at?: string };
+  const pilihan = (payload.pilihan ?? {}) as { arah?: string; keyakinan?: number; kode?: string };
+  return {
+    ringkas: true as const,
+    at: meta.at ?? new Date().toISOString(),
+    harga: meta.harga ?? null,
+    arah: pilihan.arah ?? null,
+    keyakinan: pilihan.keyakinan ?? null,
+    lintasanAda: !!payload.lintasan,
+    modalAda: !!payload.modal,
+    pradugaAda: !!payload.praduga,
+    petunjuk: 'payload penuh: /api/elsa (gzip + ETag otomatis)',
+  };
+}
+
+export async function GET(req: Request) {
   try {
     nyalakanJantungV6(); // penyala cadangan — idempoten (jantung V6 hidup walau proses boot sebelum pembaruan)
-    const payload = await getArenaPayload();
-    return NextResponse.json(payload);
+    const payload = (await getArenaPayload()) as Record<string, unknown>;
+    const url = new URL(req.url);
+    if (url.searchParams.has('ringkas')) return balasTahanan(req, ringkas(payload));
+    return balasTahanan(req, payload); // gzip + ETag/304 otomatis
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal memuat arena' }, { status: 500 });
   }
@@ -89,7 +111,7 @@ export async function POST(req: Request) {
       invalideCachePayload();
     }
     const payload = await getArenaPayload();
-    return NextResponse.json(payload);
+    return balasTahanan(req, payload); // gzip — POST tak ikut 304 (aksi, bukan baca)
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'gagal' }, { status: 500 });
   }
