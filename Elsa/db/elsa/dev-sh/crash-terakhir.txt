@@ -1,40 +1,40 @@
-○ Compiling / ...
- GET /api/elsa 200 in 309ms (compile: 258ms, render: 51ms)
- GET /api/pharos 404 in 167ms (compile: 163ms, render: 4ms)
- GET /api/elsa 200 in 935ms (compile: 856ms, render: 80ms)
- GET /api/elsa 200 in 999ms (compile: 922ms, render: 77ms)
- GET /api/elsa/ujian-mandiri 200 in 909ms (compile: 740ms, render: 169ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/pharos 404 in 1138ms (compile: 1128ms, render: 10ms)
- GET /api/elsa 200 in 275ms (compile: 54ms, render: 222ms)
- GET /api/elsa 200 in 237ms (compile: 148ms, render: 89ms)
- POST /api/elsa/guru 500 in 3.0s (compile: 451ms, render: 2.6s)
- GET /api/elsa 200 in 168ms (compile: 107ms, render: 61ms)
- GET /api/elsa/radar-roso 200 in 18ms (compile: 14ms, render: 3ms)
- GET /api/elsa 200 in 228ms (compile: 2ms, render: 226ms)
- GET /api/elsa/radar-roso 200 in 18ms (compile: 15ms, render: 3ms)
- GET /api/elsa 200 in 211ms (compile: 2ms, render: 209ms)
- GET /api/elsa 200 in 192ms (compile: 38ms, render: 154ms)
- GET /api/elsa 200 in 137ms (compile: 8ms, render: 129ms)
- GET /api/elsa/wallstreet 200 in 252ms (compile: 26ms, render: 227ms)
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 28ms (compile: 1717µs, render: 26ms)
+ GET /api/elsa 200 in 52ms (compile: 1905µs, render: 50ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 74ms (compile: 24ms, render: 50ms)
+ POST /api/elsa 200 in 823ms (compile: 5ms, render: 817ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:379:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa 200 in 53ms (compile: 14ms, render: 39ms)
+✓ Finished filesystem cache database compaction in 13.2s
+ GET /api/elsa/wallstreet 200 in 8.0s (compile: 1880µs, render: 8.0s)
+ GET /api/elsa/wallstreet 200 in 7.9s (compile: 29ms, render: 7.9s)
+ GET /api/elsa/nadi 200 in 50ms (compile: 5ms, render: 45ms)
+ GET /api/elsa/nadi 200 in 70ms (compile: 3ms, render: 67ms)
+ GET /api/elsa 200 in 85ms (compile: 20ms, render: 65ms)
