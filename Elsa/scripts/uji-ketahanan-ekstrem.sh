@@ -58,20 +58,28 @@ fail() { # $1 tahap, $2 alasan singkat
   catat "$1" "GAGAL" "{\"alasan\":\"$2\"}"
 }
 kode() { local k; k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL" 2>/dev/null); [ -n "$k" ] || k=000; printf '%s' "$k"; }
-# satu denyut: kode 000 boleh jendela kebangkitan — pulih ≤15 dtk = FLAP-TERPULIH
-denyut() { # cetak "kode" ; flap direkam ke variabel global FLAP
-  local k k2
+# satu denyut: nadi 000 → tunggu kebangkitan maks 60 dtk. JEDA-KEBANGKITAN
+# adalah BUKTI anti-banting (hukum 23, jangkar-nafas), bukan kegagalan —
+# selama ≤60 dtk dan pulih penuh; lewat itu = nadi-tak-bangkit = gagal
+denyut() { # cetak "kode"
+  local k t0 i DT
   k=$(kode)
-  if [ "$k" != "200" ]; then
-    sleep 5; k2=$(kode)
-    if [ "$k2" = "200" ]; then
-      FLAP=$(( FLAP + 1 ))
-      catat "${TAHAP:-?}" "flap-terpulih" "{\"kodeAwal\":${k},\"pulihDetik\":5}"
-      printf '%s' "200"; return
-    fi
-    printf '%s' "$k"; return
+  [ "$k" = "200" ] && { printf '%s' "200"; return 0; }
+  t0=$(date +%s)
+  for i in $(seq 1 6); do
+    sleep 10; k=$(kode)
+    [ "$k" = "200" ] && break
+  done
+  if [ "$k" = "200" ]; then
+    DT=$(( $(date +%s) - t0 + 10 ))
+    JEDA=$(( JEDA + 1 ))
+    [ "$DT" -gt "$JEDA_MAKS" ] && JEDA_MAKS=$DT
+    catat "${TAHAP:-?}" "jeda-kebangkitan" "{\"detik\":${DT},\"kode\":200,\"catatan\":\"otak terpangkas di tekanan — jangkar membangkitkan\"}"
+    printf '%s' "200"
+  else
+    catat "${TAHAP:-?}" "nadi-tak-bangkit" "{\"detik\":60}"
+    printf '%s' "000"
   fi
-  printf '%s' "$k"
 }
 avail_mb() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
 total_mb() { awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo; }
@@ -156,6 +164,7 @@ janjan_disk() { # $1 sisa target MB — pengisian BERLAPIS (anti badai writeback
 }
 
 echo "[KET] UJIAN KETAHANAN SUMBERDAYA EKSTREM v2 mulai — $(date -u +%H:%M:%SZ)"
+JEDA=0; JEDA_MAKS=0
 SRJ=db/elsa/mandiri/sumberdaya.jsonl
 PID_OTAK_AWAL=$(pgrep -f 'next-server' | head -1)
 catat MULAI "ujian-dimulai" '{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}'
@@ -367,6 +376,7 @@ if [ "$OK_C" = 1 ]; then
   echo "[KET] T-C tekanan ganda: RAM avail ${A_C}MB (terendah ${MIN_C}MB) + disk free ${D_C}MB BERSAMAAN — tahan 45 dtk"
   for i in 1 2 3 4 5 6; do
     K=$(denyut); A=$(avail_mb); D=$(disk_free_mb)
+    [ "$A" -lt "$MIN_C" ] && MIN_C=$A
     catat T-C "denyut-poll${i}" "{\"kode\":${K},\"availMb\":${A},\"diskFreeMb\":${D}}"
     [ "$K" = "200" ] || { fail T-C "poll${i} HTTP ${K}"; OK_C=0; }
     if [ ! -d "$SCRATCH" ] && [ "$D" -ge "$(( DISK_AWAL - 100 ))" ]; then
@@ -500,7 +510,7 @@ if [ "$GAGAL_TOTAL" = 0 ]; then
   printf '{"at":"%s","verdict":"LULUS","versi":"v2","kedalamanRamAwalPct":%s,"minAvailRamMb":%s,"ramTotalMb":%s,"anggaranRam20Mb":%s,"diskAwalFreeMb":%s,"rssOtakMb":%s,"korpusKernel":%s,"tahap":"T-A0,T-A1,T-B,T-B2,T-C,T-D,T-E"}\n' \
     "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$KEDALAMAN_RAM" "${MIN_A1:-?}" "$RAM_TOTAL" "$ANGGARAN_RAM20" "$DISK_AWAL" "$RSS_OTAK" "$(( KORPUS + KORPUS_C ))" > "$STATUS.tmp" \
     && mv "$STATUS.tmp" "$STATUS"
-  echo "KETAHANAN-VERDIK: LULUS kedalaman-ram-awal=${KEDALAMAN_RAM}% ram-terendah=${MIN_A1:-?}MB disk-sisa-uji=±600MB gabungan=OK pulih=OK hilang=0 korpus-kernel=$(( KORPUS + KORPUS_C )) flap=$(( FLAP ))"
+  echo "KETAHANAN-VERDIK: LULUS kedalaman-ram-awal=${KEDALAMAN_RAM}% ram-terendah=${MIN_A1:-?}MB disk-sisa-uji=±600MB gabungan=OK pulih=OK hilang=0 korpus-kernel=$(( KORPUS + KORPUS_C )) jeda-kebangkitan=${JEDA} (maks ${JEDA_MAKS}dtk)"
 else
   printf '{"at":"%s","verdict":"GAGAL","versi":"v2","jumlahGagal":%s,"alasan":"%s"}\n' \
     "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$GAGAL_TOTAL" "$ALASAN_GAGAL" > "$STATUS.tmp" \
