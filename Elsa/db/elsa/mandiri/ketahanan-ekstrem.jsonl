@@ -34,3 +34,25 @@
 {"at":"2026-12-20T10:39:16.000Z","tahap":"T-A1","kejadian":"watchdog-di-tekanan","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
 {"at":"2026-12-20T10:39:23.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":268}}
 {"at":"2026-12-20T10:39:30.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":354}}
+{"at":"2026-12-20T10:39:37.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":231}}
+{"at":"2026-12-20T10:39:40.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":2698,"awalMb":1952}}
+{"at":"2026-12-20T10:39:40.000Z","tahap":"T-A1","kejadian":"LULUS","detail":{"minAvailMb":91,"korpusKernel":1,"flap":0}}
+{"at":"2026-12-20T10:39:44.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2400,"sisaFreeMb":675}}
+{"at":"2026-12-20T10:39:49.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":000,"diskFreeMb":3075}}
+{"at":"2026-12-20T10:39:49.000Z","tahap":"T-B","kejadian":"GAGAL","detail":{"alasan":"poll1 HTTP 000 di diskFree 3075MB"}}
+{"at":"2026-12-20T10:39:49.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":3075,"catatan":"penjaga-sumberdaya membebaskan ruang lebih dulu"}}
+{"at":"2026-12-20T10:39:49.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":3075}}
+{"at":"2026-12-20T10:40:22.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":97,"diskFreeMb":3074,"dijanjanMb":2400}}
+{"at":"2026-12-20T10:40:22.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":844,"diskFreeMb":3074}}
+{"at":"2026-12-20T10:40:22.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":3074}}
+{"at":"2026-12-20T10:40:29.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":484,"diskFreeMb":3074}}
+{"at":"2026-12-20T10:40:29.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":3074}}
+{"at":"2026-12-20T10:40:36.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":429,"diskFreeMb":3048}}
+{"at":"2026-12-20T10:40:36.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":3048}}
+{"at":"2026-12-20T10:40:38.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T10:40:39.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"analisis penuh rusak (kosong)"}}
+{"at":"2026-12-20T10:40:46.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":150,"diskFreeMb":2779}}
+{"at":"2026-12-20T10:40:53.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":317,"diskFreeMb":3108}}
+{"at":"2026-12-20T10:40:53.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":5,"diskFreeKembaliMb":3108}}
+{"at":"2026-12-20T10:41:00.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":354,"diskFreeMb":3103}}
+{"at":"2026-12-20T10:41:00.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":3103}}
