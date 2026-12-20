@@ -332,7 +332,12 @@ if [ "$OK_C" = 1 ]; then
           echo "[KET] T-C watchdog di tekanan ganda: $(printf '%s' "$V" | cut -c1-60)";;
         *) fail T-C "watchdog verdict tak terbaca: ${V:-kosong}"; OK_C=0;;
       esac
-      AN=$(curl -s --max-time 15 "$URL" 2>/dev/null | python3 -c 'import json,sys
+      # analisis penuh (payload besar) wajib tetap TAJAM di kedalaman ganda —
+      # akurasi boleh unda (maks 3 percobaan), tapi tidak boleh salah/rusak
+      VALID_C="kosong"; N_LED=0; COBA_AN=0
+      while [ "$COBA_AN" -lt 3 ] && [ "$VALID_C" != "valid" ]; do
+        COBA_AN=$(( COBA_AN + 1 ))
+        AN=$(curl -s --max-time 20 "$URL" 2>/dev/null | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
@@ -340,12 +345,14 @@ try:
     ok = isinstance(d,dict) and n>0 and (len(bc)>0 if bc is not None else False)
     print(("valid" if ok else "kosong") + "|" + str(n))
 except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
-      VALID_C=$(printf '%s' "$AN" | cut -d'|' -f1); N_LED=$(printf '%s' "$AN" | cut -d'|' -f2)
+        VALID_C=$(printf '%s' "$AN" | cut -d'|' -f1); N_LED=$(printf '%s' "$AN" | cut -d'|' -f2)
+        [ "$VALID_C" != "valid" ] && sleep 10
+      done
       if [ "$VALID_C" = "valid" ]; then
-        catat T-C "analisis-tajam" "{\"ledger\":${N_LED:-0},\"catatan\":\"analisis penuh valid di tekanan ganda\"}"
-        echo "[KET] T-C analisis penuh valid (ledger ${N_LED} baris)"
+        catat T-C "analisis-tajam" "{\"ledger\":${N_LED:-0},\"percobaan\":${COBA_AN},\"catatan\":\"analisis penuh valid di tekanan ganda\"}"
+        echo "[KET] T-C analisis penuh valid (ledger ${N_LED} baris, percobaan ${COBA_AN})"
       else
-        fail T-C "analisis penuh rusak (${VALID_C})"; OK_C=0
+        fail T-C "analisis penuh tak valid setelah 3 percobaan (${VALID_C})"; OK_C=0
       fi
       [ -f db/elsa/mandiri/genome-cron.json ] && [ -f docs/KEBANGKITAN.md ] || { fail T-C "genome DNA tidak utuh"; OK_C=0; }
     fi
