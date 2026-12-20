@@ -8,17 +8,14 @@
 
 ✓ Starting...
 ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-✓ Ready in 5.3s
+✓ Ready in 5.1s
 ○ Compiling / ...
- GET /api/elsa 200 in 1513ms (compile: 1479ms, proxy.ts: 2ms, render: 32ms)
- GET /api/elsa/bissbol 200 in 8.1s (compile: 7.3s, proxy.ts: 1868µs, render: 780ms)
- GET /api/elsa/bissbol 200 in 8.2s (compile: 7.4s, proxy.ts: 1972µs, render: 728ms)
- GET /api/elsa 200 in 12.7s (compile: 11.8s, proxy.ts: 8ms, render: 873ms)
- GET /api/elsa 200 in 406ms (compile: 301ms, proxy.ts: 9ms, render: 96ms)
- GET /api/elsa 200 in 13.1s (compile: 12.1s, proxy.ts: 121ms, render: 862ms)
- GET /api/elsa 200 in 13.1s (compile: 12.1s, proxy.ts: 119ms, render: 888ms)
- GET /api/elsa 200 in 13.1s (compile: 12.0s, proxy.ts: 114ms, render: 1025ms)
- GET /api/elsa 200 in 12.7s (compile: 11.6s, proxy.ts: 8ms, render: 1083ms)
- GET /api/elsa 200 in 1669ms (compile: 315ms, proxy.ts: 4ms, render: 1349ms)
- GET /api/elsa/ujian-mandiri 200 in 821ms (compile: 498ms, proxy.ts: 26ms, render: 297ms)
- GET /api/elsa 200 in 2.1s (compile: 231ms, proxy.ts: 248ms, render: 1666ms)
+ GET /api/elsa 200 in 5.7s (compile: 5.6s, proxy.ts: 6ms, render: 48ms)
+ GET /api/elsa 200 in 6.0s (compile: 5.5s, proxy.ts: 6ms, render: 467ms)
+ GET /api/elsa 200 in 138ms (compile: 45ms, proxy.ts: 16ms, render: 78ms)
+ GET /api/elsa 200 in 13.1s (compile: 12.2s, proxy.ts: 108ms, render: 755ms)
+ GET /api/elsa 200 in 13.1s (compile: 12.1s, proxy.ts: 106ms, render: 842ms)
+ GET /api/elsa 200 in 11.5s (compile: 11.0s, proxy.ts: 4ms, render: 493ms)
+ GET /api/elsa 200 in 402ms (compile: 359ms, proxy.ts: 13ms, render: 30ms)
+ GET /api/elsa 200 in 261ms (compile: 57ms, proxy.ts: 7ms, render: 198ms)
+ GET /api/elsa 200 in 218ms (compile: 103ms, proxy.ts: 4ms, render: 111ms)
