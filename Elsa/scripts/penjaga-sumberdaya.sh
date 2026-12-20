@@ -25,10 +25,12 @@ cd /home/z/my-project
 LEDGER=db/elsa/mandiri/sumberdaya.jsonl
 HEMAT=db/elsa/mandiri/mode-hemat.json
 SCRATCH=db/elsa/mandiri/uji-disk-scratch
+SCRATCH_TMP=/tmp/elsa-uji-disk-scratch
 RAM_L1_PCT=10
 RAM_L2_PCT=5
 DISK_L1_MB=800
-DISK_L2_MB=500
+DISK_L2_MB=800
+DISK_KRITIS_MB=300
 mkdir -p db/elsa/mandiri
 
 log() { printf '{"at":"%s","kejadian":"%s","detail":%s}\n' \
@@ -51,12 +53,16 @@ PYEOF
 rotasi() {
   local BEBAS=0 S f sz
   # 1) scratch ujian sendiri — sasaran rotasi pertama, selalu aman
-  if [ -d "$SCRATCH" ]; then
-    S=$(du -sm "$SCRATCH" 2>/dev/null | cut -f1); S=${S:-0}
-    rm -rf "$SCRATCH"
-    BEBAS=$((BEBAS + S))
-    log "ROTASI-SCRATCH" "{\"mb\":${S}}"
-  fi
+  #    (dua lokasi: lama di db/elsa — tak boleh dipakai lagi karena jadi
+  #    sasaran cermin pelindung-db; baru di /tmp di luar cermin & git)
+  for SCR in "$SCRATCH_TMP" "$SCRATCH"; do
+    if [ -d "$SCR" ]; then
+      S=$(du -sm "$SCR" 2>/dev/null | cut -f1); S=${S:-0}
+      rm -rf "$SCR"
+      BEBAS=$((BEBAS + S))
+      log "ROTASI-SCRATCH" "{\"mb\":${S},\"lokasi\":\"${SCR}\"}"
+    fi
+  done
   # 2) log /tmp ELSA > 10MB → sisakan ekor 1500 baris
   for f in /tmp/elsa-*.out /tmp/watchdog.out; do
     [ -f "$f" ] || continue
@@ -97,7 +103,7 @@ fi
 # ---------- daemon tunggal (flock — dilarang digandakan) ----------
 exec 9>/tmp/elsa-sumberdaya.lock
 flock -n 9 || exit 0
-log MULAI '{"penjaga":"sumberdaya","ramL1Pct":10,"ramL2Pct":5,"diskL1Mb":800,"diskL2Mb":500,"denyutDetik":30}'
+log MULAI '{"penjaga":"sumberdaya","ramL1Pct":10,"ramL2Pct":5,"diskL1Mb":800,"diskL2Mb":800,"diskKritisMb":300,"denyutDetik":10}'
 LEVEL_TERAKHIR=0
 EVENT_TERAKHIR=0
 while true; do
@@ -121,5 +127,16 @@ while true; do
     B=$(rotasi)
     log "ROTASI-OTOMATIS" "{\"dibebaskanMb\":${B},\"diskFreeMb\":$(disk_free_mb)}"
   fi
-  sleep 30
+  if [ "$D" -lt "$DISK_KRITIS_MB" ]; then
+    log "DISK-KRITIS" "{\"diskFreeMb\":${D},\"tindakan\":\"rotasi darurat + potong ekor semua log /tmp di atas 2MB\"}"
+    for f2 in /tmp/elsa-*.out /tmp/watchdog.out; do
+      [ -f "$f2" ] || continue
+      sz2=$(stat -c%s "$f2" 2>/dev/null || echo 0)
+      if [ "${sz2:-0}" -gt 2097152 ]; then
+        tail -n 800 "$f2" > "$f2.cut" 2>/dev/null && mv "$f2.cut" "$f2"
+      fi
+    done
+    log "DISK-KRITIS-SELESAI" "{\"diskFreeMb\":$(disk_free_mb)}"
+  fi
+  sleep 10
 done

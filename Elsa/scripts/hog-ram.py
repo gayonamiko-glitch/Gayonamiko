@@ -12,7 +12,8 @@
 import json, signal, sys, time
 
 TARGET_MB = int(sys.argv[1]) if len(sys.argv) > 1 else 120
-STEP_MB = 16
+STEP_MB = int(sys.argv[2]) if len(sys.argv) > 2 else 16
+PACE_S = float(sys.argv[3]) if len(sys.argv) > 3 else 0.05
 blocks = []
 
 
@@ -47,7 +48,7 @@ while avail_mb() > TARGET_MB:
     for i in range(0, len(b), 4096):
         b[i] = 1  # sentuh tiap halaman agar benar-benar berpenghuni (bukan sparse)
     blocks.append(b)
-    time.sleep(0.05)
+    time.sleep(PACE_S)
 
 print(json.dumps({"pigokMb": len(blocks) * STEP_MB, "ambangMb": TARGET_MB,
                   "availMb": avail_mb()}), flush=True)

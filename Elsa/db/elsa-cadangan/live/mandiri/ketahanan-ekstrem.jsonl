@@ -21,3 +21,5 @@
 {"at":"2026-12-20T10:29:54.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1124,"diskFreeMb":600}}
 {"at":"2026-12-20T10:30:02.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":480,"diskFreeMb":183}}
 {"at":"2026-12-20T10:30:10.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":418,"diskFreeMb":618}}
+{"at":"2026-12-20T10:30:50.000Z","tahap":"T-D","kejadian":"GAGAL","detail":{"alasan":"pulih tak penuh (kode 000, RAM 357/1847MB, disk 1713/3139MB, wd=GAGAL:WD-VERDIK: GAGAL kode=000 penjaga=0)"}}
+{"at":"2026-12-20T10:30:50.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":244,"filePasca":245,"hilang":0,"baru":1}}
