@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 27ms (compile: 4ms, proxy.ts: 3ms, render: 21ms)
- GET /api/elsa/bissbol 200 in 10ms (compile: 3ms, proxy.ts: 2ms, render: 4ms)
- GET /api/elsa/radar-roso 200 in 8ms (compile: 3ms, proxy.ts: 1999µs, render: 4ms)
- GET /api/elsa 200 in 24ms (compile: 1872µs, proxy.ts: 1833µs, render: 20ms)
- GET /api/elsa/bissbol 200 in 11ms (compile: 4ms, proxy.ts: 1803µs, render: 5ms)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 2ms, proxy.ts: 1726µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 482ms (compile: 4ms, proxy.ts: 2ms, render: 475ms)
- GET /api/elsa 200 in 97ms (compile: 9ms, proxy.ts: 2ms, render: 86ms)
- GET /api/elsa/nadi 200 in 197ms (compile: 43ms, proxy.ts: 2ms, render: 151ms)
- GET /api/elsa/wallstreet 200 in 620ms (compile: 1881µs, proxy.ts: 2ms, render: 616ms)
- GET /api/elsa/ujian-mandiri 200 in 13.1s (compile: 3ms, proxy.ts: 4ms, render: 13.1s)
- GET /api/elsa/nadi 200 in 65ms (compile: 2ms, proxy.ts: 2ms, render: 61ms)
- GET /api/elsa 200 in 52ms (compile: 5ms, proxy.ts: 3ms, render: 44ms)
- GET /api/elsa 200 in 72ms (compile: 24ms, proxy.ts: 3ms, render: 45ms)
- GET /api/elsa 200 in 91ms (compile: 1852µs, proxy.ts: 3ms, render: 86ms)
- GET /api/elsa 200 in 94ms (compile: 10ms, proxy.ts: 5ms, render: 79ms)
- GET /api/elsa/ujian-mandiri 200 in 66ms (compile: 20ms, proxy.ts: 4ms, render: 42ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
-  341 |     try {
-  342 |       const zai = await ZAI.create();
-> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:379:17)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
-  341 |     try {
-  342 |       const zai = await ZAI.create();
-> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
- POST /api/elsa 200 in 868ms (compile: 10ms, proxy.ts: 9ms, render: 850ms)
+ GET /api/elsa/jalur 200 in 1098ms (compile: 819ms, proxy.ts: 2ms, render: 277ms)
+ GET /api/elsa 200 in 105ms (compile: 6ms, proxy.ts: 8ms, render: 90ms)
+ GET /api/elsa 200 in 27ms (compile: 3ms, proxy.ts: 3ms, render: 22ms)
+ GET /api/elsa 200 in 270ms (compile: 249ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/ujian-mandiri 200 in 480ms (compile: 429ms, proxy.ts: 2ms, render: 49ms)
+ GET /api/elsa 200 in 207ms (compile: 11ms, proxy.ts: 1868µs, render: 193ms)
+ GET /api/elsa 200 in 211ms (compile: 83ms, proxy.ts: 3ms, render: 126ms)
+ GET /api/elsa/mossad 200 in 3.1s (compile: 1013ms, proxy.ts: 2ms, render: 2.1s)
+ POST /api/elsa/persilangan 200 in 156ms (compile: 132ms, proxy.ts: 11ms, render: 14ms)
+ GET /api/elsa/radar-roso 200 in 1145ms (compile: 720ms, proxy.ts: 3ms, render: 421ms)
+ GET /api/elsa/radar-roso 200 in 1413ms (compile: 804ms, proxy.ts: 4ms, render: 604ms)
+ GET /api/elsa/wallstreet 200 in 2.6s (compile: 2ms, proxy.ts: 3ms, render: 2.6s)
+ GET /api/elsa/lmcf 200 in 4.0s (compile: 1085ms, proxy.ts: 3ms, render: 2.9s)
+ GET /api/elsa/wallstreet 200 in 4.0s (compile: 871ms, proxy.ts: 4ms, render: 3.2s)
+ GET /api/elsa/wallstreet 200 in 2.6s (compile: 1575µs, proxy.ts: 1843µs, render: 2.6s)
+ GET /api/elsa/wallstreet 200 in 2.0s (compile: 22ms, proxy.ts: 4ms, render: 1980ms)
+ GET /api/elsa/lmcf 200 in 3.1s (compile: 2ms, proxy.ts: 2ms, render: 3.1s)
+ GET /api/elsa/gravitas 200 in 4.2s (compile: 931ms, proxy.ts: 3ms, render: 3.3s)
+ GET /api/elsa/wallstreet 200 in 2.2s (compile: 60ms, proxy.ts: 1991µs, render: 2.1s)
+ GET /api/elsa/bissbol 200 in 4.1s (compile: 469ms, proxy.ts: 2ms, render: 3.6s)
+ GET /api/elsa/bissbol 200 in 3.7s (compile: 61ms, proxy.ts: 2ms, render: 3.6s)
+ GET /api/elsa 200 in 1755ms (compile: 1711ms, proxy.ts: 3ms, render: 41ms)
+○ Compiling / ...
+ GET /api/elsa/radar-roso 200 in 2.4s (compile: 2.4s, proxy.ts: 2ms, render: 4ms)
+ GET /api/elsa/radar-roso 200 in 2.4s (compile: 2.4s, proxy.ts: 2ms, render: 3ms)
+ GET /api/elsa 200 in 1152ms (compile: 1080ms, proxy.ts: 2ms, render: 70ms)
+ GET /api/elsa 200 in 2.1s (compile: 1926ms, proxy.ts: 2ms, render: 176ms)
+ GET /api/elsa/wallstreet 200 in 2.8s (compile: 2.4s, proxy.ts: 10ms, render: 365ms)
+ GET /api/elsa/wallstreet 200 in 4.6s (compile: 2.4s, proxy.ts: 7ms, render: 2.2s)
+ GET /api/elsa 200 in 899ms (compile: 831ms, proxy.ts: 8ms, render: 60ms)
+ GET /api/elsa 200 in 1021ms (compile: 945ms, proxy.ts: 3ms, render: 73ms)
+ GET /api/elsa 200 in 588ms (compile: 506ms, proxy.ts: 7ms, render: 75ms)
+ GET /api/elsa 200 in 451ms (compile: 324ms, proxy.ts: 2ms, render: 125ms)
+ GET /api/elsa/bissbol 200 in 423ms (compile: 414ms, proxy.ts: 6ms, render: 3ms)
+ GET /api/elsa/lmcf 200 in 438ms (compile: 399ms, proxy.ts: 29ms, render: 9ms)
+ GET /api/elsa 200 in 96ms (compile: 22ms, proxy.ts: 37ms, render: 37ms)
+ GET /api/elsa/wallstreet 200 in 1112ms (compile: 586ms, proxy.ts: 6ms, render: 520ms)
+ GET /api/elsa/nadi 200 in 6.3s (compile: 5.8s, proxy.ts: 2ms, render: 470ms)
+ POST /api/elsa/briefing 200 in 2.8s (compile: 2.7s, proxy.ts: 11ms, render: 58ms)
+ GET /api/elsa/nadi 200 in 4.7s (compile: 4.1s, proxy.ts: 1764µs, render: 549ms)

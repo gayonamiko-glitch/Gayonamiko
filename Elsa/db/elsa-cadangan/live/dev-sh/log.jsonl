@@ -88415,3 +88415,12 @@
 {"at":"2026-12-20T12:11:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":73,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T12:11:29.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  POST "}}
 {"at":"2026-12-20T12:14:15.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-20T12:16:29.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  POST ","restart_ke":0}}
+{"at":"2026-12-20T12:16:29.000Z","peristiwa":"MULAI","detail":{"pid":24278,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:16:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:17:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:17:05.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 947ms (compile: 895ms, proxy.ts: 4ms, render: 48ms)  GET /api/elsa 200 in 1164ms (compile: 989ms, proxy.ts: 3ms, render: 172ms)  GET /api/elsa 200 in 1161ms (compile: 1018ms, proxy.ts: 31ms, render: 111ms)  GET /api/elsa 200 in 119ms (com","restart_ke":1}}
+{"at":"2026-12-20T12:17:05.000Z","peristiwa":"MULAI","detail":{"pid":24987,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:17:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:17:42.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/lmcf 200 in 438ms (compile: 399ms, proxy.ts: 29ms, render: 9ms)  GET /api/elsa 200 in 96ms (compile: 22ms, proxy.ts: 37ms, render: 37ms)  GET /api/elsa/wallstreet 200 in 1112ms (compile: 586ms, proxy.ts: 6ms, render: 520ms)  GET /api/elsa/nadi 2","restart_ke":2}}
+{"at":"2026-12-20T12:17:42.000Z","peristiwa":"MULAI","detail":{"pid":26664,"heap_cap_mb":1024,"port":3000}}
