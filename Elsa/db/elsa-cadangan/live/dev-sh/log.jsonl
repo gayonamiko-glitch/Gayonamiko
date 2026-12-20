@@ -88048,3 +88048,13 @@
 {"at":"2026-12-20T09:38:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":45,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T09:38:30.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/radar-roso 200 in 26ms (compile: 21ms, proxy.ts: 1670µs, render: 4ms)  GET /api/elsa/wallstreet 200 in 152ms (compile: 1845µs, proxy.ts: 4ms, render: 146ms)  GET /api/elsa/wallstreet 200 in 217ms (compile: 10ms, proxy.ts: 5ms, render: 202ms)  "}}
 {"at":"2026-12-20T09:40:30.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-20T09:40:36.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-12-20T09:40:36.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"○ Compiling / ... [?25h  > nextjs_tailwind_shadcn_ts@0.2.1 dev > bash scripts/boot-penjaga.sh; next dev -p 3000 2>&1 | tee dev.log  ","restart_ke":1}}
+{"at":"2026-12-20T09:40:36.000Z","peristiwa":"MULAI","detail":{"pid":25263,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T09:41:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:41:03.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 6.5s (compile: 5.3s, proxy.ts: 1706µs, render: 1196ms)  GET /api/elsa 200 in 6.2s (compile: 4.9s, proxy.ts: 1543µs, render: 1270ms)  6.8s (compile: 5.7s, proxy.ts: 1527µs, render: 1083ms)  GET /api/elsa 200 in 6.7s (compile: 5.5s, prox","restart_ke":2}}
+{"at":"2026-12-20T09:41:03.000Z","peristiwa":"MULAI","detail":{"pid":25921,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T09:41:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:41:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:41:41.000Z","peristiwa":"BERHENTI","detail":{"pid":"25921","cara":"graceful"}}
+{"at":"2026-12-20T09:41:44.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/ujian-mandiri 200 in 434ms (compile: 145ms, proxy.ts: 9ms, render: 281ms)  GET /api/elsa/ujian-mandiri 200 in 449ms (compile: 232ms, proxy.ts: 9ms, render: 208ms)  GET /api/elsa 200 in 1925ms (compile: 448ms, proxy.ts: 81ms, render: 1396ms)  GET"}}
