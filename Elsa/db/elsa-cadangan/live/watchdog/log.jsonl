@@ -43103,3 +43103,6 @@
 {"at":"2026-12-20T09:55:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-20T09:56:18.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-20T09:57:23.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-20T09:58:29.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-20T09:58:29.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" POST /api/elsa/pertumbuhan 200 in 333ms (compile: 3ms, proxy.ts: 4ms, render: 326ms)  POST /api/elsa/briefing 200 in 1888ms (compile: 1842ms, proxy.ts: 5ms, render: 40ms)  GET /api/elsa 200 in 416ms (compile: 215ms, proxy.ts: 9ms, render: 192ms)  GET /api/els"}}
+{"at":"2026-12-20T09:58:29.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}

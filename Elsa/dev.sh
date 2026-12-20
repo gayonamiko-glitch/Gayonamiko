@@ -43,24 +43,35 @@ mulai_server() {
   # V14.2b — PORT-IKAT: platform boot menjalankan next dev sendiri dan bisa
   # restart sewaktu-waktu (bukti 07:43Z: BERHENTI 9294 → dev.sh balapan →
   # 3× EADDRINUSE → anti-loop tidur → server henti 5 mnt). Bila port dipegang
-  # server lain yang dalam 60 dtk ternyata hidup (HTTP 200), dev.sh MEMELUKNYA
+  # server lain yang dalam 120 dtk ternyata hidup (HTTP 200), dev.sh MEMELUKNYA
   # (mode IKAT) — tidak meluncurkan, tidak tabrakan.
-  for _ in $(seq 1 12); do
+  # V20.1 — sabar 120 dtk BUKAN 60: bukti 2026-12-20 — kompilasi dingin halaman
+  # 13.318 baris (pemanas V20) bisa memblokir jawaban >60 dtk; pemegang port
+  # yang sedang MENGOMPILASI dihakimi mayat dan dibunuh di tengah kompilasi →
+  # boot ulang → kompilasi lagi → lingkaran mati. Port terikat TCP + proses ada
+  # = HIDUP, bukan mayat.
+  for _ in $(seq 1 24); do
     if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then break; fi
-    KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
-    if [ "$KODE_UJI" = "200" ]; then
-      log "PORT-IKAT" "{\"alasan\":\"server lain hidup di port ${PORT} — dipeluk, tidak diluncurkan\"}"
-      return 0
+    if pgrep -f 'next dev -p ${PORT}|next-server' >/dev/null 2>&1; then
+      KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+      if [ "$KODE_UJI" = "200" ]; then
+        log "PORT-IKAT" "{\"alasan\":\"server lain hidup di port ${PORT} — dipeluk, tidak diluncurkan\"}"
+        return 0
+      fi
+      log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses hidup terlihat (pgrep) — kemungkinan sedang kompilasi, sabar\"}"
+      sleep 5
+      continue
     fi
     log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses lama sekarat masih pegang port\"}"
     sleep 5
   done
-  # V17.1 — port masih dipegang SETELAH 60 dtk tanpa sekali pun balas 200:
-  # pemegang port adalah MAYAT (server beku). Mengulang launch = EADDRINUSE
-  # balapan tanpa akhir. Mandat tujuh: "merecah pun gak masalah" — pukul
-  # pemegang port, luncurkan otak baru.
+  # V17.1 — port masih dipegang SETELAH 120 dtk, TANPA proses next hidup dan
+  # TANPA sekali pun balas 200: barulah pemegang port adalah MAYAT sejati
+  # (server beku tanpa jiwa). Mengulang launch = EADDRINUSE balapan tanpa
+  # akhir. Mandat tujuh: "merecah pun gak masalah" — pukul pemegang port,
+  # luncurkan otak baru.
   if ss -tln 2>/dev/null | grep -q ":${PORT} "; then
-    log "PORT-MAYAT-DIPEUKUL" "{\"port\":${PORT},\"alasan\":\"pemegang port tidak pernah balas 200 dalam 60 dtk — dibunuh agar otak hidup lagi\"}"
+    log "PORT-MAYAT-DIPEUKUL" "{\"port\":${PORT},\"alasan\":\"pemegang port tanpa proses next hidup & tanpa balas 200 dalam 120 dtk — dibunuh agar otak hidup lagi\"}"
     fuser -k "${PORT}/tcp" 2>/dev/null || pkill -KILL -f 'next-server' 2>/dev/null || true
     sleep 3
   fi
@@ -129,6 +140,14 @@ while true; do
     # dianggap mati → restart balapan dengan server boot platform). IKAT harus sabar.
     KODE_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
     if [ "$KODE_HTTP" = "200" ]; then HIDUP=1; IKAT=1; fi
+  fi
+  # V20.1 — server yang sedang MENGOMPILASI (port terikat TCP + proses next
+  # ada) tetap HIDUP di mata supervisor — bukti 2026-12-20: kompilasi dingin
+  # halaman 13.318 baris memblokir jawaban puluhan detik; supervisor yang
+  # membunuh server yang sedang mengompilasi = lingkaran mati abadi.
+  if [ "$HIDUP" = "0" ] && ss -tln 2>/dev/null | grep -q ":${PORT} " && pgrep -f 'next dev -p|next-server' >/dev/null 2>&1; then
+    HIDUP=1
+    log "HIDUP-KOMPILASI" "{\"alasan\":\"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati\"}"
   fi
 
   # sampling memori (adaptive: interval 30 dtk normal, 10 dtk saat RAM ketat)
