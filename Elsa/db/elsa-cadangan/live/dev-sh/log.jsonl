@@ -88440,3 +88440,16 @@
 {"at":"2026-12-20T12:24:57.000Z","peristiwa":"MULAI","detail":{"pid":1423,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T12:25:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
 {"at":"2026-12-20T12:25:27.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"○ Compiling / ...  GET /api/elsa 200 in 1396ms (compile: 1334ms, proxy.ts: 2ms, render: 60ms)  GET /api/elsa/praduga 200 in 1681ms (compile: 1673ms, proxy.ts: 2ms, render: 6ms)  GET /api/elsa/wallstreet 200 in 470ms (compile: 9ms, proxy.ts: 6ms, render: 455m"}}
+{"at":"2026-12-20T12:30:28.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"○ Compiling / ...  GET /api/elsa 200 in 1396ms (compile: 1334ms, proxy.ts: 2ms, render: 60ms)  GET /api/elsa/praduga 200 in 1681ms (compile: 1673ms, proxy.ts: 2ms, render: 6ms)  GET /api/elsa/wallstreet 200 in 470ms (compile: 9ms, proxy.ts: 6ms, render: 455m","restart_ke":0}}
+{"at":"2026-12-20T12:30:28.000Z","peristiwa":"MULAI","detail":{"pid":7228,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:30:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":48,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:30:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:31:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:31:12.000Z","peristiwa":"BERHENTI","detail":{"pid":"7228","cara":"graceful"}}
+{"at":"2026-12-20T12:31:13.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 22ms (compile: 2ms, proxy.ts: 2ms, render: 18ms)  GET /api/elsa 200 in 42ms (compile: 2ms, proxy.ts: 3ms, render: 37ms)  GET /api/elsa 200 in 144ms (compile: 4ms, proxy.ts: 7ms, render: 132ms)  GET /api/elsa 200 in 59ms (compile: 2ms, pro","restart_ke":1}}
+{"at":"2026-12-20T12:31:13.000Z","peristiwa":"MULAI","detail":{"pid":8103,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:31:21.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 506ms (compile: 4ms, proxy.ts: 1815µs, render: 500ms) [?25h js_tailwind_shadcn_ts@0.2.1 dev > bash scripts/boot-penjaga.sh; next dev -p 3000 2>&1 | tee dev.log  [?25h ","restart_ke":2}}
+{"at":"2026-12-20T12:31:21.000Z","peristiwa":"MULAI","detail":{"pid":8373,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:31:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:31:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:31:51.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  GET /api/elsa 200 in 125ms (compile: 4ms, proxy.ts: 5ms, render: 116ms)  GET /api/elsa/wallstreet 200 in 292ms (compile: 23ms, proxy.ts: 5ms, render: 264ms)  GE"}}
