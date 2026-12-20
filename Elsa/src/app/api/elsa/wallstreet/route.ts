@@ -457,7 +457,7 @@ async function derivatifBybit(): Promise<DerivatifJ | null> {
 // hitung ulang di latar (single-flight); gzip + ETag/304 otomatis.
 export async function GET(req: Request) {
   try {
-    return await sajiTahanan(req, 'wallstreet', 60_000, hitungWallstreet);
+    return await sajiTahanan(req, 'wallstreet', 60_000, hitungWallstreetRute);
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
@@ -466,8 +466,9 @@ export async function GET(req: Request) {
   }
 }
 
-async function hitungWallstreet(): Promise<Record<string, unknown>> {
+async function hitungWallstreetRute(): Promise<Record<string, unknown>> {
   const gagal: string[] = [];
+  try {
     const candleRaw = baca<{ data?: { t: number; o: number; h: number; l: number; c: number; v: number }[] }>(F_CANDLE, gagal);
     const dompetRaw = baca<{
       at?: string; supplyToken: number; volume24j?: number | null;
