@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T17:42:44.098Z",
+ "at": "2026-12-20T17:44:45.451Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 11796328,
+   "pesanTotal": 11809588,
    "kejadianKoin": 0,
    "sambungUlang": 2209,
-   "atTerakhir": "2026-12-20T17:42:42.973Z"
+   "atTerakhir": "2026-12-20T17:44:42.982Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 22314,
+   "pesanTotal": 22338,
    "kejadianKoin": 1,
    "sambungUlang": 3,
    "atTerakhir": "2026-12-20T14:15:51.361Z"
   }
  },
  "kejadianKoin": 1,
- "pesanTotal": 11818642,
+ "pesanTotal": 11831926,
  "sambungUlang": 2212,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
@@ -44,10 +44,10 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.1047,
+  "hargaKini": 0.10465,
   "klasterAtas": [
    {
-    "harga": 0.106794,
+    "harga": 0.106743,
     "fuelUsd": 10,
     "n": 1,
     "nVenue": 1,
@@ -58,14 +58,14 @@
   ],
   "klasterBawah": [],
   "magnetAtas": {
-   "harga": 0.106794,
+   "harga": 0.106743,
    "jarakPct": 2,
    "fuelUsd": 10,
    "dasar": "BUKTI",
    "nVenue": 1
   },
   "magnetBawah": {
-   "harga": 0.099465,
+   "harga": 0.0994175,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
@@ -86,7 +86,7 @@
   },
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.106794,
+   "harga": 0.106743,
    "fuel": 10.46,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -104,15 +104,15 @@
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2907723.87,
-   "drop5mPct": 0.05,
+   "oiUsd": 2905217.39,
+   "drop5mPct": -0.01,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.1047,
+ "hargaKini": 0.10465,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
