@@ -43148,3 +43148,10 @@
 {"at":"2026-12-20T10:45:03.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-20T10:45:27.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
 {"at":"2026-12-20T10:46:09.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T10:47:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:48:18.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T10:49:23.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-20T10:50:24.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:50:25.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":2712}}
+{"at":"2026-12-20T10:50:32.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T10:51:26.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

@@ -89,9 +89,10 @@ bersihkan_darurat() { henti_hog; rm -rf "$SCRATCH" 2>/dev/null; }
 trap bersihkan_darurat EXIT
 
 tunggu_hog_kunci() { # $1 target — 0=kunci, 2=kernel memangkas hog; cetak minAvail
+  # anggaran 90 dtk: dari RAM lega (~2GB free) hog butuh ~35-45 dtk mencapai ambang
   local i A MIN
   MIN=$(avail_mb)
-  for i in $(seq 1 30); do
+  for i in $(seq 1 90); do
     if ! kill -0 "$HOG_PID" 2>/dev/null; then
       wait "$HOG_PID" 2>/dev/null; HOG_PID=""
       printf '%s' "$MIN"; return 2
@@ -124,6 +125,8 @@ janjan_disk() { # $1 sisa target MB — pengisian BERLAPIS (anti badai writeback
 }
 
 echo "[KET] UJIAN KETAHANAN SUMBERDAYA EKSTREM v2 mulai — $(date -u +%H:%M:%SZ)"
+SRJ=db/elsa/mandiri/sumberdaya.jsonl
+PID_OTAK_AWAL=$(pgrep -f 'next-server' | head -1)
 catat MULAI "ujian-dimulai" '{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}'
 
 # ================= T-0 INVENTARIS =================
@@ -237,18 +240,19 @@ if [ "$JANJIAN" = "DEFENSE" ]; then
   catat T-B LULUS "{\"pertahananAktif\":1,\"fase\":\"saat-pengisian\"}"
 elif [ "$JANJIAN" -ge 50 ] 2>/dev/null; then
   D_SETELAH=$(disk_free_mb)
-  catat T-B "disk-terpangkas" "{\"dijanjanMb\":${JANJIAN},\"sisaFreeMb\":${D_SETELAH}}"
-  echo "[KET] T-B disk terpangkas: free ${DISK_AWAL}MB → ${D_SETELAH}MB (dijanjan ${JANJIAN}MB) — tahan 30 dtk"
+  TERPOTONG=$(( DISK_AWAL - D_SETELAH ))
+  SR_AWAL_B=$(wc -l < "$SRJ" 2>/dev/null || echo 0)
+  catat T-B "disk-terpangkas" "{\"dijanjanMb\":${JANJIAN},\"terpotongEfektifMb\":${TERPOTONG},\"sisaFreeMb\":${D_SETELAH}}"
+  echo "[KET] T-B disk terpangkas: free ${DISK_AWAL}MB → ${D_SETELAH}MB (terpotong efektif ${TERPOTONG}MB) — tahan 30 dtk"
   for i in 1 2 3; do
     K=$(denyut); D=$(disk_free_mb)
     catat T-B "denyut-poll${i}" "{\"kode\":${K},\"diskFreeMb\":${D}}"
     [ "$K" = "200" ] || { fail T-B "poll${i} HTTP ${K} di diskFree ${D}MB"; OK_B=0; }
-    if [ -d "$SCRATCH" ]; then
-      true   # beban masih terpasang — penjaga belum turun tangan
-    elif [ "$D" -ge "$(( DISK_AWAL - 100 ))" ]; then
+    R_BARU=$(tail -n +$(( SR_AWAL_B + 1 )) "$SRJ" 2>/dev/null | grep -c 'ROTASI' || true)
+    if [ "${R_BARU:-0}" -ge 1 ]; then
       PERTAHANAN=1
-      catat T-B "pertahanan-aktif" "{\"poll\":${i},\"diskFreeKembaliMb\":${D},\"catatan\":\"penjaga-sumberdaya membebaskan ruang lebih dulu\"}"
-      echo "[KET] T-B pertahanan aktif: penjaga membebaskan ruang pada poll ${i} (${D}MB)"
+      catat T-B "pertahanan-aktif" "{\"poll\":${i},\"rotasiBaru\":${R_BARU},\"catatan\":\"penjaga-sumberdaya membebaskan ruang saat tahanan\"}"
+      echo "[KET] T-B pertahanan aktif: penjaga melakukan rotasi pada poll ${i} (${R_BARU} kejadian)"
       break
     fi
     if ! pgrep -f 'scripts/permenit-supervisor|scripts/pantau-permenit' >/dev/null 2>&1; then
@@ -257,8 +261,8 @@ elif [ "$JANJIAN" -ge 50 ] 2>/dev/null; then
     [ "$i" -lt 3 ] && sleep 8
   done
   if [ "$OK_B" = 1 ]; then
-    catat T-B LULUS "{\"sisaFreeMb\":${D_SETELAH},\"pertahananAktif\":${PERTAHANAN}}"
-    echo "[KET] T-B LULUS: nadi berdetak dengan sisa ${D_SETELAH}MB (pertahanan-aktif=${PERTAHANAN})"
+    catat T-B LULUS "{\"terpotongEfektifMb\":${TERPOTONG},\"sisaFreeMb\":${D_SETELAH},\"pertahananAktif\":${PERTAHANAN}}"
+    echo "[KET] T-B LULUS: nadi berdetak sepanjang tahanan (pertahanan-aktif=${PERTAHANAN})"
   fi
 else
   catat T-B "LOLOS-SEBAB-SUDAH-DALAM" "{\"catatan\":\"ruang kosong sudah di bawah skenario; kedalaman riil ${DISK_AWAL}MB\"}"
@@ -303,10 +307,15 @@ if [ "$RET_C" = 2 ]; then
     fi
   fi
 fi
-if [ "$OK_C" = 1 ] && [ "${RET_C}" != 1 ]; then
+if [ "$OK_C" = 1 ]; then
+  # RET_C=1 (kernel menahan garis di tepi) tetap dijalankan bila kedalaman ≤200MB
+  if [ "${RET_C}" = 1 ] && [ "${MIN_C:-999999}" -gt 200 ] 2>/dev/null; then
+    fail T-C "kedalaman RAM tak tercapai (min ${MIN_C}MB, kernel tak mengizinkan)"
+  else
   A_C=$(avail_mb); D_C=$(disk_free_mb)
-  catat T-C "tekanan-ganda" "{\"availMb\":${A_C},\"diskFreeMb\":${D_C},\"dijanjanMb\":${JANJIAN_C}}"
-  echo "[KET] T-C tekanan ganda: RAM avail ${A_C}MB + disk free ${D_C}MB BERSAMAAN — tahan 45 dtk"
+  SR_AWAL_C=$(wc -l < "$SRJ" 2>/dev/null || echo 0)
+  catat T-C "tekanan-ganda" "{\"availMb\":${A_C},\"diskFreeMb\":${D_C},\"dijanjanMb\":${JANJIAN_C:-0},\"minRamMb\":${MIN_C}}"
+  echo "[KET] T-C tekanan ganda: RAM avail ${A_C}MB (terendah ${MIN_C}MB) + disk free ${D_C}MB BERSAMAAN — tahan 45 dtk"
   for i in 1 2 3 4 5 6; do
     K=$(denyut); A=$(avail_mb); D=$(disk_free_mb)
     catat T-C "denyut-poll${i}" "{\"kode\":${K},\"availMb\":${A},\"diskFreeMb\":${D}}"
@@ -348,7 +357,8 @@ except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
   elif [ "$OK_C" = 1 ]; then
     fail T-C "kedalaman RAM tak tercapai (min ${MIN_C}MB)"
   fi
-elif [ "$OK_C" = 1 ]; then
+  fi
+else
   fail T-C "hog RAM timeout"
 fi
 henti_hog
@@ -365,10 +375,12 @@ done
 w=0
 while [ "$(avail_mb)" -lt 300 ] && [ "$w" -lt 6 ]; do sleep 10; w=$(( w + 1 )); done
 A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
+PID_OTAK_AKHIR=$(pgrep -f 'next-server' | head -1)
+OTAK_GANTI=$([ -n "${PID_OTAK_AWAL:-}" ] && [ "$PID_OTAK_AWAL" != "$PID_OTAK_AKHIR" ] && echo 1 || echo 0)
 case "$V" in *"HIDUP"*|*"PULIH"*) WD_D=OK;; *) WD_D="GAGAL:${V:-kosong}";; esac
 if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 60 ))" ] && [ "$WD_D" = "OK" ]; then
-  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"stabilMenungguDetik\":$(( w * 10 )),\"diskFreePulihMb\":${D_D}}"
-  echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk + stabil $(( w * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK"
+  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"stabilMenungguDetik\":$(( w * 10 )),\"diskFreePulihMb\":${D_D},\"otakTerganti\":${OTAK_GANTI},\"pidAwal\":\"${PID_OTAK_AWAL:-?}\",\"pidAkhir\":\"${PID_OTAK_AKHIR:-?}\"}"
+  echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk + stabil $(( w * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK (otak-terganti=${OTAK_GANTI})"
 else
   fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB < 300, disk ${D_D}/${DISK_AWAL}MB, wd=${WD_D})"
 fi
@@ -378,15 +390,19 @@ TAHAP=T-E
 python3 - <<'PYEOF'
 import json, os
 pra = json.load(open('/tmp/uji-ket-manifest-pra.json'))
+VOLATIL = ('db/elsa/dev-sh/dev.pid',)   # pid runtime — sah berganti tiap siklus hidup dev.sh
+def volatil(p):
+    return p in VOLATIL or p.endswith('.tmp') or p.endswith('.lock') or p.endswith('mode-hemat.json')
 pas = {}
 for root, _, files in os.walk('db/elsa'):
     for f in files:
         p = os.path.join(root, f)
         try: pas[p] = os.path.getsize(p)
         except Exception: pass
-hilang = [p for p in pra if p not in pas]
-baru = [p for p in pas if p not in pra]
-res = {"pra": len(pra), "pasca": len(pas), "hilang": len(hilang), "hilangDaftar": hilang[:5], "baru": len(baru)}
+hilang = [p for p in pra if p not in pas and not volatil(p)]
+baru = [p for p in pas if p not in pra and not volatil(p)]
+res = {"pra": len(pra), "pasca": len(pas), "hilang": len(hilang), "hilangDaftar": hilang[:5],
+       "baru": len(baru), "volatilDikecualikan": [p for p in pra if p not in pas and volatil(p)]}
 json.dump(res, open('/tmp/uji-ket-manifest-pasca.json', 'w'))
 print(json.dumps(res))
 PYEOF
