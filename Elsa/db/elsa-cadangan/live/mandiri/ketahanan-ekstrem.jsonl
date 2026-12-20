@@ -283,3 +283,29 @@
 {"at":"2026-12-20T11:27:32.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":471,"diskFreeMb":2933}}
 {"at":"2026-12-20T11:27:32.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":2933}}
 {"at":"2026-12-20T11:27:35.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:28:51.000Z","tahap":"T-C","kejadian":"analisis-tertunda-swap-otak","detail":{"percobaan":5,"catatan":"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D"}}
+{"at":"2026-12-20T11:28:58.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":146,"diskFreeMb":2955}}
+{"at":"2026-12-20T11:28:58.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":4,"diskFreeKembaliMb":2955}}
+{"at":"2026-12-20T11:30:00.000Z","tahap":"T-C","kejadian":"jeda-kebangkitan","detail":{"detik":65,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:30:00.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":1873,"diskFreeMb":2956}}
+{"at":"2026-12-20T11:30:00.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":5,"diskFreeKembaliMb":2956}}
+{"at":"2026-12-20T11:30:07.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1830,"diskFreeMb":2952}}
+{"at":"2026-12-20T11:30:07.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":2952}}
+{"at":"2026-12-20T11:30:07.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":114,"diskFreeMb":2960,"korpusKernel":0,"pertahananAktif":1,"flap":0}}
+{"at":"2026-12-20T11:30:51.000Z","tahap":"T-D","kejadian":"GAGAL","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 910MB vs ≥300, disk 2952MB vs ≥2672, wd=OK, analisis=rusak)"}}
+{"at":"2026-12-20T11:30:51.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":246,"hilang":0}}
+{"at":"2026-12-20T11:32:07.000Z","tahap":"MULAI","kejadian":"ujian-dimulai","detail":{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}}
+{"at":"2026-12-20T11:32:07.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":347,"ramAvailPct":8,"diskFreeMb":2925,"anggaranRam20Mb":808,"rssOtakMb":1781}}
+{"at":"2026-12-20T11:32:07.000Z","tahap":"T-A0","kejadian":"LULUS","detail":{"kode":200,"kedalamanRamPct":8,"anggaranSkenario20Mb":808}}
+{"at":"2026-12-20T11:32:11.000Z","tahap":"T-A1","kejadian":"ambang-terkunci","detail":{"percobaan":1,"availMb":160,"dariMb":339}}
+{"at":"2026-12-20T11:32:11.000Z","tahap":"T-A1","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":140}}
+{"at":"2026-12-20T11:32:18.000Z","tahap":"T-A1","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":317}}
+{"at":"2026-12-20T11:32:25.000Z","tahap":"T-A1","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":137}}
+{"at":"2026-12-20T11:32:27.000Z","tahap":"T-A1","kejadian":"watchdog-di-tekanan","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:32:46.000Z","tahap":"T-A1","kejadian":"jeda-kebangkitan","detail":{"detik":21,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:32:46.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1947}}
+{"at":"2026-12-20T11:32:53.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":1747}}
+{"at":"2026-12-20T11:33:00.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":940}}
+{"at":"2026-12-20T11:33:00.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":940,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:33:00.000Z","tahap":"T-A1","kejadian":"LULUS","detail":{"minAvailMb":160,"korpusKernel":0,"ambangTerkunci":1,"jeda":0}}
+{"at":"2026-12-20T11:33:13.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2320,"terpotongEfektifMb":2309,"sisaFreeMb":616}}

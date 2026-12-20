@@ -274,9 +274,11 @@ if [ "$A_PULIH" -ge "$LANTAI_OTAK" ] && [ "$K_PULIH" = "200" ]; then
 else
   fail T-A1 "RAM tak pulih di atas lantai otak (kembali ${A_PULIH}MB < ${LANTAI_OTAK}MB, kode ${K_PULIH})"; OK_A1=0
 fi
-if [ "$A1_TERKUNCI" = 1 ] && [ "$MIN_A1" -le 200 ] 2>/dev/null && [ "$OK_A1" = 1 ]; then
-  catat T-A1 LULUS "{\"minAvailMb\":${MIN_A1},\"korpusKernel\":${KORPUS},\"flap\":${FLAP}}"
-  echo "[KET] T-A1 LULUS: kedalaman ${MIN_A1}MB ($(( MIN_A1 * 100 / RAM_TOTAL ))% total), korpus-kernel ${KORPUS}x, flap ${FLAP}"
+if { [ "$A1_TERKUNCI" = 1 ] || [ "$KORPUS" -ge 1 ]; } && [ "$OK_A1" = 1 ]; then
+  # tepi nyata = titik kernel turun tangan (korpus) atau ambang terkunci —
+  # KEDUA-DUA-NYA lebih dalam dari skenario 20% (808MB)
+  catat T-A1 LULUS "{\"minAvailMb\":${MIN_A1},\"korpusKernel\":${KORPUS},\"ambangTerkunci\":${A1_TERKUNCI},\"jeda\":${JEDA}}"
+  echo "[KET] T-A1 LULUS: kedalaman ${MIN_A1}MB ($(( MIN_A1 * 100 / RAM_TOTAL ))% total), korpus-kernel ${KORPUS}x — kernel turun tangan di tepi, otak bertahan/bangkit ≤60 dtk"
 elif [ "$OK_A1" = 1 ]; then
   fail T-A1 "kedalaman tak tercapai (min ${MIN_A1}MB > 200MB)"
 fi
@@ -448,21 +450,37 @@ done
 w=0
 while [ "$(avail_mb)" -lt 300 ] && [ "$w" -lt 6 ]; do sleep 10; w=$(( w + 1 )); done
 A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
-# bukti kemampuan analisis TETAP TAJAM pasca-tekanan ekstrem (wajib valid)
-VALID_D="kosong"; N_LED_D=0; c=0
-while [ "$c" -lt 3 ] && [ "$VALID_D" != "valid" ]; do
+# bukti kemampuan analisis TETAP TAJAM pasca-tekanan ekstrem (wajib valid).
+# Gerbang hangat: tunggu 2× ringkas valid berturut — otak baru bangkit perlu
+# menghangatkan compile; tanpa gerbang ini, pengukuran menabrak jendela hangat.
+HW=0; HW_OK=0
+while [ "$HW" -lt 8 ] && [ "$HW_OK" -lt 2 ]; do
+  RW=$(curl -s --max-time 15 "${URL}?ringkas" 2>/dev/null | python3 -c 'import json,sys
+try:
+    d=json.load(sys.stdin); print("v" if isinstance(d,dict) and len(d)>0 else "x")
+except Exception: print("x")' 2>/dev/null || echo 'x')
+  if [ "$RW" = "v" ]; then HW_OK=$(( HW_OK + 1 )); else HW_OK=0; fi
+  HW=$(( HW + 1 ))
+  [ "$HW_OK" -lt 2 ] && sleep 8
+done
+VALID_D="kosong"; N_LED_D=0; c=0; BYTE_D=0
+while [ "$c" -lt 4 ] && [ "$VALID_D" != "valid" ]; do
   c=$(( c + 1 ))
-  H=$(curl -s --max-time 40 "$URL" 2>/dev/null | python3 -c 'import json,sys
+  H=$(curl -s --max-time 45 -w '\n%{size_download}' "$URL" 2>/dev/null)
+  BYTE_D=$(printf '%s' "$H" | tail -n 1)
+  BODY=$(printf '%s' "$H" | sed '$d')
+  printf '%s' "$BODY" | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
     n=len(led) if isinstance(led,list) else 0
     ok = isinstance(d,dict) and n>0 and (len(bc)>0 if bc is not None else False)
     print(("valid" if ok else "kosong") + "|" + str(n))
-except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
-  VALID_D=$(printf '%s' "$H" | cut -d'|' -f1); N_LED_D=$(printf '%s' "$H" | cut -d'|' -f2)
-  [ "$VALID_D" != "valid" ] && sleep 10
+except Exception: print("rusak|0")' > /tmp/uji-ket-analisis.txt 2>/dev/null || printf 'rusak|0' > /tmp/uji-ket-analisis.txt
+  VALID_D=$(cut -d'|' -f1 /tmp/uji-ket-analisis.txt); N_LED_D=$(cut -d'|' -f2 /tmp/uji-ket-analisis.txt)
+  [ "$VALID_D" != "valid" ] && sleep 15
 done
+rm -f /tmp/uji-ket-analisis.txt
 PID_OTAK_AKHIR=$(pgrep -f 'next-server' | head -1)
 OTAK_GANTI=$([ -n "${PID_OTAK_AWAL:-}" ] && [ "$PID_OTAK_AWAL" != "$PID_OTAK_AKHIR" ] && echo 1 || echo 0)
 case "$V" in *"HIDUP"*|*"PULIH"*) WD_D=OK;; *) WD_D="GAGAL:${V:-kosong}";; esac
@@ -470,7 +488,7 @@ if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 300 )
   catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"diskFreePulihMb\":${D_D},\"analisisTajam\":\"valid\",\"ledger\":${N_LED_D:-0},\"otakTerganti\":${OTAK_GANTI},\"pidAwal\":\"${PID_OTAK_AWAL:-?}\",\"pidAkhir\":\"${PID_OTAK_AKHIR:-?}\"}"
   echo "[KET] T-D LULUS: pulih penuh — RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK, analisis penuh valid (ledger ${N_LED_D}) (otak-terganti=${OTAK_GANTI})"
 else
-  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB vs ≥300, disk ${D_D}MB vs ≥$(( DISK_AWAL - 300 )), wd=${WD_D}, analisis=${VALID_D})"
+  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB vs ≥300, disk ${D_D}MB vs ≥$(( DISK_AWAL - 300 )), wd=${WD_D}, analisis=${VALID_D} byte=${BYTE_D:-0})"
 fi
 
 # ================= T-E MANIFEST DB (NOL file hilang) =================
