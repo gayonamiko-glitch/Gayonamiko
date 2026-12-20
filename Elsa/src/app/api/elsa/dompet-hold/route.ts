@@ -13,6 +13,7 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import { hitungSikap } from '@/lib/elsa/dompet-sikap';
 import { hitungArus, type BarisRiwayat } from '@/lib/elsa/dompet-arus';
 
@@ -66,8 +67,24 @@ async function hargaVenue() {
   return sumber;
 }
 
-export async function GET() {
+// SAJI-SWR (mandat kecepatan 2026-12-20): hitung sikap+arus 100 dompet
+// + ticker venue terukur 0,3s per klik, payload ~230KB mentah — kini
+// segar <45 dtk langsung memori; basi = saji seketika + hitung ulang
+// di latar; gzip + ETag/304 (klik ulang tab sama = 0 byte).
+export async function GET(req: Request) {
   try {
+    return await sajiTahanan(req, 'dompet-hold', 45_000, async () => {
+      return await hitungDompetHold();
+    });
+  } catch (e) {
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : 'dompet-hold gagal — penambang belum menulis cache' },
+      { status: 503 },
+    );
+  }
+}
+
+async function hitungDompetHold(): Promise<Record<string, unknown>> {
     const raw = fs.readFileSync(DB, 'utf8');
     const cache = JSON.parse(raw) as {
       at: string; kontrak: string; rantai: string; hargaKini?: number | null; hargaSumber: string;
@@ -117,7 +134,7 @@ export async function GET() {
       };
     });
     const nilaiTotal = wallets.reduce((s, w) => s + (w.nilaiUsd ?? 0), 0);
-    return NextResponse.json({
+    return {
       at: cache.at, disegarkan: new Date().toISOString(),
       simbol: 'ELSAUSDT', kontrak: cache.kontrak, rantai: cache.rantai,
       hargaKini, hargaSumber,
@@ -131,11 +148,6 @@ export async function GET() {
       sikap,
       arus,
       wallets: walletsSikap, kejujuran: cache.kejujuran,
-    });
-  } catch (e) {
-    return NextResponse.json(
-      { error: e instanceof Error ? e.message : 'dompet-hold gagal — penambang belum menulis cache' },
-      { status: 503 },
-    );
-  }
+    } as Record<string, unknown>;
 }
+

@@ -35,6 +35,7 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import { hitungSikap, type DompetBaku } from '@/lib/elsa/dompet-sikap';
 import { hitungWallstreet, type CandleJ, type DompetRingkas, type PrintTape, type LevelDinding, type NarasiJadwal, type DerivatifJ } from '@/lib/elsa/wallstreet';
 import { hitungOps } from '@/lib/elsa/wallstreet-ops';
@@ -451,9 +452,22 @@ async function derivatifBybit(): Promise<DerivatifJ | null> {
   }
 }
 
-export async function GET() {
+// SAJI-SWR (mandat kecepatan 2026-12-20): sintesis penuh terukur 0,6-1,3s
+// per klik — kini segar <60 dtk langsung memori; basi = saji seketika +
+// hitung ulang di latar (single-flight); gzip + ETag/304 otomatis.
+export async function GET(req: Request) {
   try {
-    const gagal: string[] = [];
+    return await sajiTahanan(req, 'wallstreet', 60_000, hitungWallstreet);
+  } catch (e) {
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
+      { status: 503 },
+    );
+  }
+}
+
+async function hitungWallstreet(): Promise<Record<string, unknown>> {
+  const gagal: string[] = [];
     const candleRaw = baca<{ data?: { t: number; o: number; h: number; l: number; c: number; v: number }[] }>(F_CANDLE, gagal);
     const dompetRaw = baca<{
       at?: string; supplyToken: number; volume24j?: number | null;
@@ -600,11 +614,8 @@ export async function GET() {
       ambangCetakanUsd: 2000,
     });
 
-    return NextResponse.json({ ...d, ops, tempur, sensor, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null });
+    return { ...d, ops, tempur, sensor, candleSumber, sumberLemah: gagal.length ? `file tak terbaca: ${gagal.join(', ')}` : null } as Record<string, unknown>;
   } catch (e) {
-    return NextResponse.json(
-      { error: e instanceof Error ? e.message : 'wallstreet gagal — data belum siap' },
-      { status: 503 },
-    );
+    throw e instanceof Error ? e : new Error(String(e));
   }
 }

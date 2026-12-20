@@ -26,15 +26,13 @@ import {
   type MasukanBissbol, type BarisRekamB, type BissbolData, type LemparanKunciB, type SumberTambang,
 } from '@/lib/elsa/bissbol';
 import { panenTambang } from '@/lib/elsa/bissbol-tambang';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 
 export const dynamic = 'force-dynamic';
 
 const BASE = 'http://127.0.0.1:3000';
 const F_GUDANG = '/home/z/my-project/db/elsa/bissbol/lemparan.json';
 const F_SNAP = '/home/z/my-project/db/elsa/bissbol/kesan-terakhir.json';
-
-const cacheTTL = new Map<string, { at: number; val: unknown }>();
-const TTL = 45_000;
 
 function bacaJson<T>(fp: string): T | null {
   try {
@@ -139,10 +137,24 @@ type RosoPayload = {
 type Gudang = { rantai: BarisRekamB[]; terbuka: BarisRekamB | null };
 
 // ============================================================
-export async function GET() {
-  const hit = cacheTTL.get('bissbol');
-  if (hit && Date.now() - hit.at < TTL) return NextResponse.json(hit.val as BissbolData);
+// SAJI-SWR (mandat kecepatan 2026-12-20): sintesis penuh (3 self-fetch
+// + panen tambang 12 sumber + candle venue) terukur 0,6-2,1s per klik —
+// kini segar <45 dtk langsung memori; basi = saji seketika + sintesis
+// ulang DI LATAR (single-flight); gzip + ETag/304 otomatis.
+export async function GET(req: Request) {
+  try {
+    return await sajiTahanan(req, 'bissbol', 45_000, hitungPenuh);
+  } catch (e) {
+    return sajiSnapshotGagal(e); // dingin + sumber mati total → snapshot usang, bukan layar kosong
+  }
+}
 
+// ANTI-MATI jalur darurat (kompatibel pemanggil lama): POST = minta snapshot terakhir
+export async function POST() {
+  return sajiSnapshotGagal(null);
+}
+
+async function hitungPenuh(): Promise<BissbolData> {
   const sekarang = new Date().toISOString();
   const gagalSumber: string[] = [];
 
@@ -341,25 +353,24 @@ export async function GET() {
     }
   }
 
-  // ---- 6. snapshot anti-mati + cache ----
+  // ---- 6. snapshot anti-mati ----
   try {
     fs.mkdirSync('/home/z/my-project/db/elsa/bissbol', { recursive: true });
     fs.writeFileSync(F_SNAP, JSON.stringify({ at: fusion.at, payload: fusion }, null, 1));
   } catch { /* abai */ }
 
-  cacheTTL.set('bissbol', { at: Date.now(), val: fusion });
-  return NextResponse.json(fusion);
+  return fusion;
 }
 
-// ANTI-MATI total: sumber tidak menjawab sama sekali — sajikan snapshot usang
-export async function POST() {
+// ---- ANTI-MATI: hitung gagal total → snapshot usang disajikan jujur ----
+function sajiSnapshotGagal(e: unknown): NextResponse {
   const snap = bacaJson<{ payload: BissbolData }>(F_SNAP);
   if (snap?.payload) {
     const umurMnt = Math.round((Date.now() - new Date(snap.payload.at).getTime()) / 60000);
     return NextResponse.json({
       ...snap.payload,
       mode: 'DEGRADED',
-      modeTeks: `snapshot usang ${umurMnt} menit — sumber hidup menolak; sinar tetap mengalir dari wasiat datanya (hukum 43)`,
+      modeTeks: `snapshot usang ${umurMnt} menit — sumber hidup menolak kini (${e instanceof Error ? e.message.slice(0, 80) : 'kesalahan'}); sinar tetap mengalir dari wasiat datanya (hukum 43)`,
     });
   }
   return NextResponse.json({ error: 'bissbol belum punya snapshot' }, { status: 503 });
