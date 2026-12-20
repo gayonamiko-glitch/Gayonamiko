@@ -1,22 +1,22 @@
 {
- "at": "2026-12-20T04:34:27.602Z",
+ "at": "2026-12-20T04:36:15.754Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.10424,
- "hargaSumber": "bybit $0.10424 · gate $0.10436 · mexc $0.10422",
+ "hargaSumber": "bybit $0.10424 · gate $0.10445 · mexc $0.10423",
  "supplyToken": 1000000000,
  "holdersTotal": 69480,
  "volume24j": 8156215,
  "nDompetTertambah": 100,
- "tercakupPctSupply": 101.39111187872236,
- "nilaiTotalTerpantau": 105690095.0223802,
+ "tercakupPctSupply": 101.39137440388362,
+ "nilaiTotalTerpantau": 105690368.67860828,
  "top10PctSupply": 90.5282968834384,
  "nAvgBuy": 15,
  "nUntung": 15,
  "nRugi": 0,
- "holderUmur": 435606,
- "costUmur": -3601,
+ "holderUmur": 539627,
+ "costUmur": -4541,
  "wallets": [
   {
    "peringkat": 1,
@@ -390,8 +390,8 @@
    "avgBuy": 0.04836000790498774,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 115.34322369136594,
-   "costAt": 1797740497856,
+   "uPnlPct": 115.550006122412,
+   "costAt": 1797741331903,
    "netTransferTerlihat": {
     "masuk": 6666677,
     "keluar": 0
@@ -406,7 +406,7 @@
    "pertamaElsaAt": 1783961157000,
    "pertamaElsaNilai": 10,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1797740497856
+   "flowAt": 1797741331903
   },
   {
    "peringkat": 14,
@@ -450,8 +450,8 @@
    "avgBuy": 0.05537000000000001,
    "avgBuyN": 4,
    "avgBuySumber": "estimasi 4 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 88.0801878273433,
-   "costAt": 1797740404987,
+   "uPnlPct": 88.26079104208051,
+   "costAt": 1797741330418,
    "netTransferTerlihat": {
     "masuk": 6666667,
     "keluar": 6666667
@@ -466,7 +466,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-10-05 (≤150 transfer terakhir) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797740404987
+   "flowAt": 1797741330418
   },
   {
    "peringkat": 16,
@@ -574,7 +574,7 @@
    "masuk7h": 108798.92426934397,
    "keluar7h": 591285.7699026066,
    "flowSumber": "jendela transfer terbaca hingga 2026-11-26 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797739512476
+   "flowAt": 1797741335674
   },
   {
    "peringkat": 18,
@@ -664,9 +664,9 @@
    "alamatPendek": "0x83f3ac…c97ccf",
    "label": "PancakeV3Pool",
    "jenis": "KONTRAK",
-   "holding": 3153679.121708034,
-   "pctSupply": 0.3153679121708034,
-   "nilaiUsd": 328739.5116468455,
+   "holding": 3156304.373320454,
+   "pctSupply": 0.3156304373320454,
+   "nilaiUsd": 329013.1678749241,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -1026,7 +1026,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-11-29 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797739511033
+   "flowAt": 1797741334209
   },
   {
    "peringkat": 39,
@@ -1048,7 +1048,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-11-04 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797739514525
+   "flowAt": 1797741337843
   },
   {
    "peringkat": 38,
@@ -1928,7 +1928,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1797739961531
+   "flowAt": 1797741375152
   },
   {
    "peringkat": 80,
@@ -2080,7 +2080,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1797739922071,
+   "flowAt": 1797741358160,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2214,7 +2214,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-10-18 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797739515725
+   "flowAt": 1797741339113
   },
   {
    "peringkat": 96,
