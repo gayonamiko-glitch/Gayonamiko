@@ -88424,3 +88424,6 @@
 {"at":"2026-12-20T12:17:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-20T12:17:42.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/lmcf 200 in 438ms (compile: 399ms, proxy.ts: 29ms, render: 9ms)  GET /api/elsa 200 in 96ms (compile: 22ms, proxy.ts: 37ms, render: 37ms)  GET /api/elsa/wallstreet 200 in 1112ms (compile: 586ms, proxy.ts: 6ms, render: 520ms)  GET /api/elsa/nadi 2","restart_ke":2}}
 {"at":"2026-12-20T12:17:42.000Z","peristiwa":"MULAI","detail":{"pid":26664,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:18:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:18:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:18:24.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  POST /api/elsa/briefing 200 in 22ms (compile: 4ms, proxy.ts: 3ms, render: 15ms)  GET /api/elsa 200 in 22ms (compile: 2ms, prox"}}
