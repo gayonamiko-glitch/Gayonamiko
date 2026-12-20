@@ -43166,3 +43166,11 @@
 {"at":"2026-12-20T10:56:53.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
 {"at":"2026-12-20T10:56:53.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" GET /api/elsa/wallstreet 200 in 458ms (compile: 94ms, proxy.ts: 35ms, render: 330ms)  GET /api/elsa/lmcf 200 in 2.6s (compile: 858ms, proxy.ts: 2ms, render: 1691ms)  GET /api/elsa/wallstreet 200 in 507ms (compile: 74ms, proxy.ts: 8ms, render: 424ms)  GET /api"}}
 {"at":"2026-12-20T10:56:56.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-20T10:57:04.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-20T10:58:07.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T10:58:08.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:59:10.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:00:14.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:00:51.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T11:01:16.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:02:05.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}

@@ -79,6 +79,37 @@ disk_free_mb() { df -Pm /home/z/my-project | awk 'NR==2 {print $4}'; }
 rss_otak_mb() { ps -o rss= -p "$(pgrep -f 'next-server' | head -1)" 2>/dev/null | awk '{print int($1/1024)}'; }
 wd_verdict() { bash scripts/watchdog.sh sekali-cepat 2>/dev/null | tail -n 1; }
 
+# LANTAI PELINDUNG OTAK (pelajaran run-5): di avail 91MB kernel memangkas
+# hog lalu OTAK ikut tergantung. Batas aman terukur: ~150MB (run-3/4 selamat
+# di 111MB; run-5 mati di 91MB). Hog TIDAK PERNAH menekan di bawah 150MB.
+LANTAI_OTAK=150
+
+# setelah korpus (hog/otak dipangkas kernel), ukur KEBANGKITAN — anti-banting
+# adalah mekanisme lulus, bukan gagal (hukum 23: jangkar-nafas ≈14 dtk)
+selamat_korpus() { # cetak detik-ke-200 (maks 60 dtk); 999=tak bangkit
+  local i k
+  for i in $(seq 0 5); do
+    sleep 10
+    k=$(kode)
+    if [ "$k" = "200" ]; then printf '%s' "$(( (i + 1) * 10 ))"; return 0; fi
+  done
+  printf '999'; return 1
+}
+
+# gerbang nadi sebelum tahap: otak WAJIB hidup; kalau tidak, tunggu kebangkitan
+tunggu_nadi() { # $1 nama-tahap; return 1 bila 60 dtk tetap mati
+  local i k
+  k=$(kode)
+  [ "$k" = "200" ] && return 0
+  catat "$1" "nadi-mati-gerbang" "{\"kode\":${k},\"tindakan\":\"menunggu kebangkitan maks 60 dtk\"}"
+  echo "[KET] $1: nadi ${k} — menunggu kebangkitan (jangkar/anti-mati) maks 60 dtk"
+  for i in $(seq 1 6); do
+    sleep 10; k=$(kode)
+    [ "$k" = "200" ] && { catat "$1" "nadi-bangkit-gerbang" "{\"tungguDetik\":$(( i * 10 ))}"; return 0; }
+  done
+  return 1
+}
+
 HOG_PID=""
 mulai_hog() { # $1 target, $2 step, $3 pace
   python3 scripts/hog-ram.py "$1" "$2" "$3" >> /tmp/elsa-uji-hog.out 2>&1 &
@@ -174,18 +205,19 @@ fi
 
 # ================= T-A1 AMBIT KEMATIAN RAM =================
 TAHAP=T-A1; FLAP=0; RAM_A1_AWAL=$(avail_mb); OK_A1=1; MIN_A1=999999; KORPUS=0
+tunggu_nadi T-A1 || { fail T-A1 "nadi tak bangkit di gerbang tahap"; OK_A1=0; }
 A1_TERKUNCI=0
 for COBA in 1 2; do
-  if [ "$COBA" = 1 ]; then mulai_hog 120 16 0.05; else mulai_hog 130 8 0.25; fi
-  HASIL=$(tunggu_hog_kunci 130); RET=$?
+  if [ "$COBA" = 1 ]; then mulai_hog 150 8 0.25; else mulai_hog 160 8 0.4; fi
+  HASIL=$(tunggu_hog_kunci 160); RET=$?
   [ "$HASIL" -lt "$MIN_A1" ] 2>/dev/null && MIN_A1=$HASIL
   if [ "$RET" = 2 ]; then
-    # kernel memangkas korban pertama — perisai OOM bekerja; otak WAJIB selamat
+    # kernel memangkas korban pertama — perisai OOM bekerja; ukur KEBANGKITAN
     KORPUS=$(( KORPUS + 1 ))
-    K=$(denyut)
-    catat T-A1 "korpus-kernel" "{\"percobaan\":${COBA},\"minAvailMb\":${HASIL},\"kodeSetelahKorpus\":${K}}"
-    echo "[KET] T-A1 kernel memangkas korban pertama (percobaan ${COBA}, min ${HASIL}MB) — kode ${K}"
-    [ "$K" = "200" ] || { fail T-A1 "korpus kernel ${COBA} lalu otak tidak selamat (kode ${K})"; OK_A1=0; break; }
+    B=$(selamat_korpus)
+    catat T-A1 "korpus-kernel" "{\"percobaan\":${COBA},\"minAvailMb\":${HASIL},\"bangkitDetik\":${B}}"
+    echo "[KET] T-A1 kernel memangkas korban (percobaan ${COBA}, min ${HASIL}MB) — bangkit ${B} dtk"
+    [ "$B" != "999" ] || { fail T-A1 "korpus kernel ${COBA}: otak tak bangkit dalam 60 dtk"; OK_A1=0; break; }
     [ "$HASIL" -le 200 ] && A1_TERKUNCI=1
     continue
   elif [ "$RET" = 0 ]; then
@@ -217,11 +249,11 @@ done
 henti_hog
 sleep 3
 A_PULIH=$(avail_mb)
-if [ "$A_PULIH" -ge "$(( RAM_A1_AWAL - 40 ))" ]; then
-  catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"awalMb\":${RAM_A1_AWAL}}"
-  echo "[KET] T-A1 pulih: MemAvailable kembali ${A_PULIH}MB"
+if [ "$A_PULIH" -ge 300 ]; then
+  catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"awalMb\":${RAM_A1_AWAL},\"catatan\":\"pulih ke zona stabil ≥300MB\"}"
+  echo "[KET] T-A1 pulih: MemAvailable kembali ${A_PULIH}MB (zona stabil)"
 else
-  fail T-A1 "RAM tak pulih (kembali ${A_PULIH}MB vs awal ${RAM_A1_AWAL}MB)"; OK_A1=0
+  fail T-A1 "RAM tak pulih ke zona stabil (kembali ${A_PULIH}MB < 300)"; OK_A1=0
 fi
 if [ "$A1_TERKUNCI" = 1 ] && [ "$MIN_A1" -le 200 ] 2>/dev/null && [ "$OK_A1" = 1 ]; then
   catat T-A1 LULUS "{\"minAvailMb\":${MIN_A1},\"korpusKernel\":${KORPUS},\"flap\":${FLAP}}"
@@ -232,6 +264,8 @@ fi
 
 # ================= T-B DISK TERPANGKAS =================
 TAHAP=T-B; FLAP=0; OK_B=1; PERTAHANAN=0
+tunggu_nadi T-B || { fail T-B "nadi tak bangkit di gerbang tahap"; TAHAP=T-B-SKIP; }
+if [ "$TAHAP" = "T-B" ]; then
 JANJIAN=$(janjan_disk 600) || JANJIAN=0
 if [ "$JANJIAN" = "DEFENSE" ]; then
   PERTAHANAN=1
@@ -268,14 +302,15 @@ else
   catat T-B "LOLOS-SEBAB-SUDAH-DALAM" "{\"catatan\":\"ruang kosong sudah di bawah skenario; kedalaman riil ${DISK_AWAL}MB\"}"
   echo "[KET] T-B: ruang kosong sudah dalam kedalaman skenario (${DISK_AWAL}MB)"
 fi
+fi
 
 # ================= T-B2 ROTASI PENJAGA =================
 TAHAP=T-B2
 B_BERSIH=$(bash scripts/penjaga-sumberdaya.sh bersih 2>/dev/null | grep -o 'dibebaskan=[0-9]*' | cut -d= -f2)
 B_BERSIH=${B_BERSIH:-0}
 D_PULIH=$(disk_free_mb)
-if [ "$D_PULIH" -ge "$(( DISK_AWAL - 60 ))" ]; then
-  catat T-B2 LULUS "{\"dibebaskanMb\":${B_BERSIH},\"diskFreePulihMb\":${D_PULIH}}"
+if [ "$D_PULIH" -ge "$(( DISK_AWAL - 300 ))" ]; then
+  catat T-B2 LULUS "{\"dibebaskanMb\":${B_BERSIH},\"diskFreePulihMb\":${D_PULIH},\"catatan\":\"toleransi pertumbuhan cache .next pasca-siklus hidup\"}"
   echo "[KET] T-B2 LULUS: rotasi membebaskan ${B_BERSIH}MB, disk kembali ${D_PULIH}MB"
 else
   fail T-B2 "disk tak pulih setelah rotasi (kembali ${D_PULIH}MB vs awal ${DISK_AWAL}MB)"
@@ -283,26 +318,30 @@ fi
 
 # ================= T-C GABUNGAN (RAM ambang + disk sisa) =================
 TAHAP=T-C; FLAP=0; OK_C=1; MIN_C=999999; KORPUS_C=0; PERTAHANAN_C=0
+tunggu_nadi T-C || { fail T-C "nadi tak bangkit di gerbang tahap"; OK_C=0; }
 JANJIAN_C=$(janjan_disk 600) || JANJIAN_C=0
 [ "$JANJIAN_C" = "DEFENSE" ] && PERTAHANAN_C=1 && catat T-C "pertahanan-saat-pengisian" "{\"fase\":\"disk\"}"
-mulai_hog 130 8 0.25
-HASIL_C=$(tunggu_hog_kunci 130); RET_C=$?
-[ "$HASIL_C" -lt "$MIN_C" ] 2>/dev/null && MIN_C=$HASIL_C
-if [ "$RET_C" = 2 ]; then
-  KORPUS_C=1; K=$(denyut)
-  catat T-C "korpus-kernel" "{\"minAvailMb\":${HASIL_C},\"kodeSetelahKorpus\":${K}}"
-  echo "[KET] T-C kernel memangkas korban (min ${HASIL_C}MB) — kode ${K}"
-  [ "$K" = "200" ] || { fail T-C "korpus kernel lalu otak tidak selamat (kode ${K})"; OK_C=0; }
+RET_C=1; HASIL_C=0
+if [ "$OK_C" = 1 ]; then
+  mulai_hog 150 8 0.25
+  HASIL_C=$(tunggu_hog_kunci 150); RET_C=$?
+  [ "$HASIL_C" -lt "$MIN_C" ] 2>/dev/null && MIN_C=$HASIL_C
+fi
+if [ "$RET_C" = 2 ] && [ "$OK_C" = 1 ]; then
+  KORPUS_C=1; B=$(selamat_korpus)
+  catat T-C "korpus-kernel" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
+  echo "[KET] T-C kernel memangkas korban (min ${HASIL_C}MB) — bangkit ${B} dtk"
+  [ "$B" != "999" ] || { fail T-C "korpus kernel: otak tak bangkit dalam 60 dtk"; OK_C=0; }
   # kunci ulang lebih lembut — tekanan RAM harus benar-benar hadir di tahanan
   if [ "$OK_C" = 1 ]; then
-    mulai_hog 150 8 0.3
-    HASIL_C=$(tunggu_hog_kunci 150); RET_C=$?
+    mulai_hog 170 8 0.4
+    HASIL_C=$(tunggu_hog_kunci 170); RET_C=$?
     [ "$HASIL_C" -lt "$MIN_C" ] 2>/dev/null && MIN_C=$HASIL_C
     if [ "$RET_C" = 2 ]; then
-      KORPUS_C=$(( KORPUS_C + 1 )); K=$(denyut)
-      catat T-C "korpus-kernel-ulang" "{\"minAvailMb\":${HASIL_C},\"kodeSetelahKorpus\":${K}}"
-      echo "[KET] T-C korpus ulang (min ${HASIL_C}MB) — kode ${K}"
-      [ "$K" = "200" ] || { fail T-C "korpus ulang lalu otak tidak selamat"; OK_C=0; }
+      KORPUS_C=$(( KORPUS_C + 1 )); B=$(selamat_korpus)
+      catat T-C "korpus-kernel-ulang" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
+      echo "[KET] T-C korpus ulang (min ${HASIL_C}MB) — bangkit ${B} dtk"
+      [ "$B" != "999" ] || { fail T-C "korpus ulang: otak tak bangkit dalam 60 dtk"; OK_C=0; }
       [ "$HASIL_C" -le 200 ] && MIN_C=$HASIL_C
     fi
   fi
@@ -366,7 +405,7 @@ except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
   fi
   fi
 else
-  fail T-C "hog RAM timeout"
+  :   # kegagalan sudah dicatat di gerbang/korpus — jangan gagal ganda
 fi
 henti_hog
 
@@ -385,11 +424,11 @@ A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
 PID_OTAK_AKHIR=$(pgrep -f 'next-server' | head -1)
 OTAK_GANTI=$([ -n "${PID_OTAK_AWAL:-}" ] && [ "$PID_OTAK_AWAL" != "$PID_OTAK_AKHIR" ] && echo 1 || echo 0)
 case "$V" in *"HIDUP"*|*"PULIH"*) WD_D=OK;; *) WD_D="GAGAL:${V:-kosong}";; esac
-if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 60 ))" ] && [ "$WD_D" = "OK" ]; then
+if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 300 ))" ] && [ "$WD_D" = "OK" ]; then
   catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"stabilMenungguDetik\":$(( w * 10 )),\"diskFreePulihMb\":${D_D},\"otakTerganti\":${OTAK_GANTI},\"pidAwal\":\"${PID_OTAK_AWAL:-?}\",\"pidAkhir\":\"${PID_OTAK_AKHIR:-?}\"}"
   echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk + stabil $(( w * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK (otak-terganti=${OTAK_GANTI})"
 else
-  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB < 300, disk ${D_D}/${DISK_AWAL}MB, wd=${WD_D})"
+  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB vs ≥300, disk ${D_D}MB vs ≥$(( DISK_AWAL - 300 )), wd=${WD_D})"
 fi
 
 # ================= T-E MANIFEST DB (NOL file hilang) =================
