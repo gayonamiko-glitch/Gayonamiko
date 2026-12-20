@@ -1,40 +1,28 @@
- GET /api/elsa 200 in 26ms (compile: 2ms, proxy.ts: 3ms, render: 20ms)
- GET /api/elsa 200 in 46ms (compile: 2ms, proxy.ts: 4ms, render: 40ms)
- POST /api/elsa/persilangan 200 in 100ms (compile: 4ms, proxy.ts: 3ms, render: 93ms)
- GET /api/elsa 200 in 59ms (compile: 3ms, proxy.ts: 3ms, render: 53ms)
- GET /api/elsa 200 in 52ms (compile: 2ms, proxy.ts: 3ms, render: 47ms)
- GET /api/elsa 200 in 56ms (compile: 1902µs, proxy.ts: 3ms, render: 51ms)
-[guru-latar] sumber guru: SUMBER GURU 6/6 HIDUP — berita 48 tajuk (ELSA 13) · kalender otomatis 3 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:377:17)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
-  341 |     try {
-  342 |       const zai = await ZAI.create();
-> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
- GET /api/elsa 200 in 56ms (compile: 2ms, proxy.ts: 3ms, render: 51ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:377:17)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
-  341 |     try {
-  342 |       const zai = await ZAI.create();
-> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
- GET /api/elsa 200 in 27ms (compile: 3ms, proxy.ts: 2ms, render: 22ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 2ms, render: 20ms)
- GET /api/elsa/bissbol 200 in 10ms (compile: 3ms, proxy.ts: 2ms, render: 5ms)
- GET /api/elsa 200 in 33ms (compile: 3ms, proxy.ts: 2ms, render: 28ms)
- GET /api/elsa/radar-roso 200 in 12ms (compile: 3ms, proxy.ts: 5ms, render: 5ms)
- GET /api/elsa/bissbol 200 in 36ms (compile: 26ms, proxy.ts: 3ms, render: 6ms)
- GET /api/elsa/radar-roso 200 in 23ms (compile: 17ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 679ms (compile: 3ms, proxy.ts: 1927µs, render: 674ms)
- GET /api/elsa/wallstreet 200 in 676ms (compile: 1647µs, proxy.ts: 1766µs, render: 673ms)
- GET /api/elsa/nadi 200 in 70ms (compile: 4ms, proxy.ts: 2ms, render: 64ms)
+⚠ Invalid next.config.ts options detected: 
+⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.9.27:3000
+- Environments: .env
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 5.2s
+ GET /api/elsa 200 in 2.5s (compile: 2.3s, proxy.ts: 110ms, render: 62ms)
+ GET /api/elsa 200 in 2.5s (compile: 2.3s, proxy.ts: 109ms, render: 124ms)
+ GET /api/elsa 200 in 2.5s (compile: 2.3s, proxy.ts: 112ms, render: 90ms)
+ GET /api/elsa 200 in 60ms (compile: 8ms, proxy.ts: 5ms, render: 47ms)
+ GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 3ms, render: 19ms)
+ GET /api/elsa 200 in 1139ms (compile: 1063ms, proxy.ts: 6ms, render: 69ms)
+ GET /api/elsa 200 in 323ms (compile: 232ms, proxy.ts: 4ms, render: 87ms)
+○ Compiling / ...
+ GET /api/elsa 200 in 2.2s (compile: 2.1s, proxy.ts: 9ms, render: 60ms)
+ GET /api/elsa 200 in 2.3s (compile: 2.2s, proxy.ts: 2ms, render: 60ms)
+ GET /api/elsa 200 in 1987ms (compile: 1885ms, proxy.ts: 2ms, render: 99ms)
+✓ Finished filesystem cache database compaction in 10.0s
+ GET /api/elsa 200 in 726ms (compile: 268ms, proxy.ts: 33ms, render: 426ms)
+ GET /api/elsa 200 in 410ms (compile: 67ms, proxy.ts: 3ms, render: 340ms)
+ GET /api/elsa 200 in 361ms (compile: 156ms, proxy.ts: 5ms, render: 201ms)
+ GET /api/elsa 200 in 280ms (compile: 44ms, proxy.ts: 87ms, render: 149ms)
+ POST /api/elsa/briefing 200 in 287ms (compile: 213ms, proxy.ts: 13ms, render: 60ms)
