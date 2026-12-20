@@ -43140,3 +43140,11 @@
 {"at":"2026-12-20T10:39:47.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-20T10:40:37.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
 {"at":"2026-12-20T10:40:49.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:41:13.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T10:41:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:42:55.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:43:14.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T10:43:57.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T10:45:03.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T10:45:27.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T10:46:09.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}

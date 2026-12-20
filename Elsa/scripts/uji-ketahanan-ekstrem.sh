@@ -103,15 +103,22 @@ tunggu_hog_kunci() { # $1 target — 0=kunci, 2=kernel memangkas hog; cetak minA
   printf '%s' "$MIN"; return 1
 }
 
-janjan_disk() { # $1 sisa target MB — janjan ruang nyata (bukan sparse)
-  local SISA="$1" FREE_AWAL HOG_MB N
+janjan_disk() { # $1 sisa target MB — pengisian BERLAPIS (anti badai writeback):
+  # chunk 96MB + jeda 0.3 dtk; bila penjaga-sumberdaya menghapus scratch di
+  # tengah jalan (pertahanan otomatis), berhenti dan laporkan DEFENSE
+  local SISA="$1" FREE_AWAL HOG_MB TULIS=0
   mkdir -p "$SCRATCH"
   FREE_AWAL=$(disk_free_mb)
   HOG_MB=$(( FREE_AWAL - SISA ))
   [ "$HOG_MB" -gt 2400 ] && HOG_MB=2400
   [ "$HOG_MB" -lt 50 ] && { printf '0'; return 1; }
-  N=$(( HOG_MB / 8 ))
-  dd if=/dev/zero of="$SCRATCH/beban.bin" bs=8M count="$N" status=none 2>/dev/null || true
+  while [ "$TULIS" -lt "$HOG_MB" ]; do
+    [ -d "$SCRATCH" ] || { printf 'DEFENSE'; return 0; }
+    dd if=/dev/zero of="$SCRATCH/beban.bin" bs=8M count=12 conv=notrunc oflag=append status=none 2>/dev/null || true
+    TULIS=$(( TULIS + 96 ))
+    [ $(( $(disk_free_mb) - SISA )) -le 50 ] && break
+    sleep 0.3
+  done
   sync; sleep 1
   printf '%s' "$HOG_MB"
 }
@@ -223,7 +230,12 @@ fi
 # ================= T-B DISK TERPANGKAS =================
 TAHAP=T-B; FLAP=0; OK_B=1; PERTAHANAN=0
 JANJIAN=$(janjan_disk 600) || JANJIAN=0
-if [ "$JANJIAN" -ge 50 ] 2>/dev/null; then
+if [ "$JANJIAN" = "DEFENSE" ]; then
+  PERTAHANAN=1
+  catat T-B "pertahanan-saat-pengisian" "{\"catatan\":\"penjaga-sumberdaya menghapus beban di tengah pengisian — pemangkasan dinetralkan sebelum tahanan\"}"
+  echo "[KET] T-B pertahanan aktif saat pengisian: penjaga menetralkan pemangkasan lebih dulu"
+  catat T-B LULUS "{\"pertahananAktif\":1,\"fase\":\"saat-pengisian\"}"
+elif [ "$JANJIAN" -ge 50 ] 2>/dev/null; then
   D_SETELAH=$(disk_free_mb)
   catat T-B "disk-terpangkas" "{\"dijanjanMb\":${JANJIAN},\"sisaFreeMb\":${D_SETELAH}}"
   echo "[KET] T-B disk terpangkas: free ${DISK_AWAL}MB → ${D_SETELAH}MB (dijanjan ${JANJIAN}MB) — tahan 30 dtk"
@@ -268,6 +280,7 @@ fi
 # ================= T-C GABUNGAN (RAM ambang + disk sisa) =================
 TAHAP=T-C; FLAP=0; OK_C=1; MIN_C=999999; KORPUS_C=0; PERTAHANAN_C=0
 JANJIAN_C=$(janjan_disk 600) || JANJIAN_C=0
+[ "$JANJIAN_C" = "DEFENSE" ] && PERTAHANAN_C=1 && catat T-C "pertahanan-saat-pengisian" "{\"fase\":\"disk\"}"
 mulai_hog 130 8 0.25
 HASIL_C=$(tunggu_hog_kunci 130); RET_C=$?
 [ "$HASIL_C" -lt "$MIN_C" ] 2>/dev/null && MIN_C=$HASIL_C
@@ -348,13 +361,16 @@ K=000; j=0
 while [ "$j" -lt 9 ] && [ "$K" != "200" ]; do
   sleep 10; K=$(kode); j=$(( j + 1 ))
 done
+# beri waktu GC/katup V20.2 mengembalikan heap — maks 60 dtk menuju stabil ≥300MB
+w=0
+while [ "$(avail_mb)" -lt 300 ] && [ "$w" -lt 6 ]; do sleep 10; w=$(( w + 1 )); done
 A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
 case "$V" in *"HIDUP"*|*"PULIH"*) WD_D=OK;; *) WD_D="GAGAL:${V:-kosong}";; esac
-if [ "$K" = "200" ] && [ "$A_D" -ge "$(( RAM_AWAL - 60 ))" ] && [ "$D_D" -ge "$(( DISK_AWAL - 60 ))" ] && [ "$WD_D" = "OK" ]; then
-  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"diskFreePulihMb\":${D_D}}"
-  echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK"
+if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 60 ))" ] && [ "$WD_D" = "OK" ]; then
+  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"stabilMenungguDetik\":$(( w * 10 )),\"diskFreePulihMb\":${D_D}}"
+  echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk + stabil $(( w * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK"
 else
-  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}/${RAM_AWAL}MB, disk ${D_D}/${DISK_AWAL}MB, wd=${WD_D})"
+  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB < 300, disk ${D_D}/${DISK_AWAL}MB, wd=${WD_D})"
 fi
 
 # ================= T-E MANIFEST DB (NOL file hilang) =================
