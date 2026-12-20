@@ -1,78 +1,78 @@
 {
- "at": "2026-12-20T08:28:40.364Z",
- "median": 0.10266,
- "divergensiPct": 0.20455873758035065,
+ "at": "2026-12-20T08:34:06.816Z",
+ "median": 0.10261,
+ "divergensiPct": 0.20465841535911503,
  "hidup": 7,
  "mati": 1,
  "venues": [
   {
-   "venue": "gate",
-   "jenis": "SPOT",
+   "venue": "bybit",
+   "jenis": "FUTURES",
    "status": "HIDUP",
    "harga": 0.10275,
-   "divergensiPct": 0.08766803039157692,
-   "funding": null,
-   "ms": 317,
-   "catatan": "ticker spot venue"
+   "divergensiPct": 0.13643894357273886,
+   "funding": 0.00005,
+   "ms": 94,
+   "catatan": "ticker linear perp + fundingRate venue"
   },
   {
    "venue": "bingx",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.10275,
-   "divergensiPct": 0.08766803039157692,
-   "funding": 0.00005,
-   "ms": 91,
+   "harga": 0.1027,
+   "divergensiPct": 0.0877107494396188,
+   "funding": 0.000059,
+   "ms": 74,
    "catatan": "mark price perp + funding venue"
   },
   {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.10274,
-   "divergensiPct": 0.07792713812584914,
-   "funding": 0.00006119,
-   "ms": 113,
-   "catatan": "ticker linear perp + fundingRate venue"
-  },
-  {
-   "venue": "bybit",
+   "venue": "gate",
    "jenis": "SPOT",
    "status": "HIDUP",
    "harga": 0.10266,
-   "divergensiPct": 0,
+   "divergensiPct": 0.04872819413312005,
    "funding": null,
-   "ms": 110,
+   "ms": 296,
    "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.10265,
-   "divergensiPct": -0.009740892265727765,
-   "funding": 0.00005,
-   "ms": 252,
-   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "bitget",
    "jenis": "FUTURES",
    "status": "HIDUP",
    "harga": 0.10261,
-   "divergensiPct": -0.04870446132865234,
-   "funding": 0.000055,
-   "ms": 107,
+   "divergensiPct": 0,
+   "funding": 0.000063,
+   "ms": 88,
    "catatan": "ticker perp mix + fundingRate venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.10255,
+   "divergensiPct": -0.05847383295975489,
+   "funding": null,
+   "ms": 95,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.10254,
+   "divergensiPct": -0.06821947178637619,
+   "funding": 0.00005,
+   "ms": 256,
+   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
    "harga": 0.10254,
-   "divergensiPct": -0.11689070718877373,
+   "divergensiPct": -0.06821947178637619,
    "funding": null,
-   "ms": 113,
+   "ms": 54,
    "catatan": "ticker spot venue"
   },
   {
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 121,
+   "ms": 70,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "7 venue hidup · median $0.10266 · divergensi antar-panggung 0.20% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0050% · bitget 0.0055% · bybit 0.0061% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.10261 · divergensi antar-panggung 0.20% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0059% · bitget 0.0063% · bybit 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
