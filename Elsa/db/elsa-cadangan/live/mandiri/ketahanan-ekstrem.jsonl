@@ -236,3 +236,14 @@
 {"at":"2026-12-20T11:14:35.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll5 HTTP 000 di avail 2668MB"}}
 {"at":"2026-12-20T11:14:47.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":000,"availMb":2671}}
 {"at":"2026-12-20T11:14:47.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll6 HTTP 000 di avail 2671MB"}}
+{"at":"2026-12-20T11:15:39.000Z","tahap":"T-A1","kejadian":"otak-terpangkas-di-tepi","detail":{"availSetelahHogMb":1869,"bangkitDetik":50}}
+{"at":"2026-12-20T11:15:39.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":1869,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:15:51.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2383,"terpotongEfektifMb":330,"sisaFreeMb":2791}}
+{"at":"2026-12-20T11:15:52.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":2791}}
+{"at":"2026-12-20T11:16:00.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2788}}
+{"at":"2026-12-20T11:16:13.000Z","tahap":"T-B","kejadian":"denyut-poll3","detail":{"kode":000,"diskFreeMb":2783}}
+{"at":"2026-12-20T11:16:13.000Z","tahap":"T-B","kejadian":"GAGAL","detail":{"alasan":"poll3 HTTP 000 di diskFree 2783MB"}}
+{"at":"2026-12-20T11:16:13.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":193,"diskFreePulihMb":2975,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-20T11:16:13.000Z","tahap":"T-C","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 60 dtk"}}
+{"at":"2026-12-20T11:16:45.000Z","tahap":"T-C","kejadian":"nadi-bangkit-gerbang","detail":{"tungguDetik":30}}
+{"at":"2026-12-20T11:17:20.000Z","tahap":"T-C","kejadian":"korpus-kernel","detail":{"minAvailMb":206,"bangkitDetik":10}}

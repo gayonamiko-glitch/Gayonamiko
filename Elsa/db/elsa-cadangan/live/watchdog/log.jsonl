@@ -43192,3 +43192,5 @@
 {"at":"2026-12-20T11:13:50.000Z","peristiwa":"PULIHKAN-CEPAT","detail":{"kode":000,"cara":"dev.sh"}}
 {"at":"2026-12-20T11:14:10.000Z","peristiwa":"VERIFIKASI-CEPAT","detail":{"kode_sebelum":000,"kode_setelah":000,"lulus":0}}
 {"at":"2026-12-20T11:14:36.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T11:15:40.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:16:48.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

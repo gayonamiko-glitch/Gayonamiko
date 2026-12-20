@@ -103,3 +103,13 @@
 {"at":"2026-12-20T11:11:38.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2674,"ramPct":66,"diskFreeMb":3019}}
 {"at":"2026-12-20T11:13:09.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":316,"ramPct":7,"diskFreeMb":2982}}
 {"at":"2026-12-20T11:13:19.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2256,"ramPct":55,"diskFreeMb":2982}}
+{"at":"2026-12-20T11:15:49.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":1131,"ramPct":27,"diskFreeMb":775}}
+{"at":"2026-12-20T11:15:49.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2209,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
+{"at":"2026-12-20T11:15:49.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":2209,"diskFreeMb":2887}}
+{"at":"2026-12-20T11:16:10.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2642,"ramPct":65,"diskFreeMb":3157}}
+{"at":"2026-12-20T11:16:13.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":193,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
+{"at":"2026-12-20T11:17:00.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":749,"ramPct":18,"diskFreeMb":571}}
+{"at":"2026-12-20T11:17:00.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2401,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
+{"at":"2026-12-20T11:17:01.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":2401,"diskFreeMb":2971}}
+{"at":"2026-12-20T11:17:11.000Z","kejadian":"PULIH","detail":{"ramAvailMb":502,"ramPct":12,"diskFreeMb":2971}}
+{"at":"2026-12-20T11:17:21.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":323,"ramPct":7,"diskFreeMb":2971}}
