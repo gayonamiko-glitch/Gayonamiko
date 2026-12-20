@@ -1,3 +1,15 @@
+ GET /api/elsa/wallstreet 200 in 2.3s (compile: 60ms, proxy.ts: 6ms, render: 2.2s)
+ GET /api/elsa/nadi 200 in 148ms (compile: 43ms, proxy.ts: 6ms, render: 99ms)
+ GET / 200 in 21.6s (compile: 21.2s, render: 384ms)
+ GET /api/elsa/ujian-mandiri 200 in 11.2s (compile: 1574ms, proxy.ts: 2ms, render: 9.6s)
+ GET /api/elsa/bissbol 200 in 11.7s (compile: 2.3s, proxy.ts: 10ms, render: 9.4s)
+ GET /api/elsa 200 in 51ms (compile: 4ms, proxy.ts: 4ms, render: 44ms)
+ GET /api/elsa 200 in 51ms (compile: 4ms, proxy.ts: 4ms, render: 43ms)
+ GET /api/elsa 200 in 44ms (compile: 2ms, proxy.ts: 3ms, render: 39ms)
+ GET /api/elsa/ujian-mandiri 200 in 57ms (compile: 4ms, proxy.ts: 3ms, render: 50ms)
+ GET /api/elsa 200 in 42ms (compile: 2ms, proxy.ts: 2ms, render: 37ms)
+ GET /api/elsa/ujian-mandiri 200 in 173ms (compile: 10ms, proxy.ts: 6ms, render: 157ms)
+ POST /api/elsa 200 in 825ms (compile: 2ms, proxy.ts: 3ms, render: 819ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:343:22)
     at async panenBerita (src/lib/elsa/guru.ts:377:17)
@@ -11,18 +23,8 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   344 |       return hasil.map((r) => {
   345 |         const o = rec(r);
   346 |         return {
- GET /api/elsa 200 in 36ms (compile: 2ms, proxy.ts: 2ms, render: 31ms)
- GET /api/elsa 200 in 26ms (compile: 6ms, proxy.ts: 3ms, render: 17ms)
- GET /api/elsa 200 in 44ms (compile: 2ms, proxy.ts: 3ms, render: 38ms)
- GET /api/elsa/bissbol 200 in 3.5s (compile: 118ms, proxy.ts: 5ms, render: 3.4s)
- GET /api/elsa/radar-roso 200 in 9ms (compile: 4ms, proxy.ts: 1944µs, render: 3ms)
- GET /api/elsa/bissbol 200 in 3.6s (compile: 148ms, proxy.ts: 1988µs, render: 3.5s)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 1983µs, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 201ms (compile: 3ms, proxy.ts: 3ms, render: 194ms)
- GET /api/elsa/wallstreet 200 in 192ms (compile: 1881µs, proxy.ts: 1963µs, render: 189ms)
- GET /api/elsa/nadi 200 in 136ms (compile: 80ms, proxy.ts: 1992µs, render: 54ms)
- GET /api/elsa 200 in 183ms (compile: 5ms, proxy.ts: 2ms, render: 176ms)
- GET /api/elsa/nadi 200 in 45ms (compile: 4ms, proxy.ts: 3ms, render: 38ms)
+ GET /api/elsa 200 in 202ms (compile: 57ms, proxy.ts: 6ms, render: 139ms)
+ GET /api/elsa 200 in 350ms (compile: 167ms, proxy.ts: 35ms, render: 148ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:343:22)
     at async panenBerita (src/lib/elsa/guru.ts:377:17)
@@ -36,5 +38,3 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   344 |       return hasil.map((r) => {
   345 |         const o = rec(r);
   346 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-[?25h
