@@ -88572,3 +88572,12 @@
 {"at":"2026-12-20T13:23:31.000Z","peristiwa":"MULAI","detail":{"pid":28493,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T13:23:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-20T13:24:07.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 107ms (compile: 9ms, proxy.ts: 2ms, render: 96ms)  GET /api/elsa 200 in 116ms (compile: 44ms, proxy.ts: 2ms, render: 70ms)  GET /api/elsa/bissbol 200 in 8ms (compile: 4ms, proxy.ts: 1588µs, render: 3ms)  GET /api/elsa/bissbol 200 in 8ms "}}
+{"at":"2026-12-20T13:29:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 107ms (compile: 9ms, proxy.ts: 2ms, render: 96ms)  GET /api/elsa 200 in 116ms (compile: 44ms, proxy.ts: 2ms, render: 70ms)  GET /api/elsa/bissbol 200 in 8ms (compile: 4ms, proxy.ts: 1588µs, render: 3ms)  GET /api/elsa/bissbol 200 in 8ms ","restart_ke":0}}
+{"at":"2026-12-20T13:29:07.000Z","peristiwa":"MULAI","detail":{"pid":1183,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:29:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:29:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:29:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 30ms (compile: 3ms, proxy.ts: 3ms, render: 25ms)  GET /api/elsa/bissbol 200 in 8.8s (compile: 1088ms, proxy.ts: 7ms, render: 7.7s)  GET /api/elsa 200 in 71ms (compile: 3ms, proxy.ts: 4ms, render: 65ms)  GET /api/elsa 200 in 42ms (compile:","restart_ke":1}}
+{"at":"2026-12-20T13:29:46.000Z","peristiwa":"MULAI","detail":{"pid":1827,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:30:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:30:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 49ms (compile: 3ms, proxy.ts: 2ms, render: 44ms)  GET /api/elsa/bissbol 200 in 29ms (compile: 23ms, proxy.ts: 3ms, render: 3ms)  POST /api/elsa/briefing 200 in 341ms (compile: 239ms, proxy.ts: 39ms, render: 63ms)  GET /api/elsa 200 in 286","restart_ke":2}}
+{"at":"2026-12-20T13:30:16.000Z","peristiwa":"MULAI","detail":{"pid":2234,"heap_cap_mb":1024,"port":3000}}
