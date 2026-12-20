@@ -55,6 +55,14 @@ satu_pemeriksaan() {
     log "JANGKAR-DIPASANG" '{"oleh":"lapis-60dtk"}'
   fi
 
+  # V26 — penjaga-sumberdaya dijaga lapis 60 dtk (hukum 26, mandat 2026-12-20:
+  # "80% RAM & penyimpanan dipangkas platform pun sistem tetap hidup tanpa
+  # penurunan kemampuan sedikit pun" — mati = dihidupkan lagi)
+  if ! pgrep -f 'bash .*scripts/penjaga-sumberdaya\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/penjaga-sumberdaya.sh >> /tmp/elsa-sumberdaya.out 2>&1 &)
+    log "SUMBERDAYA-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
+  fi
+
   # hukum 42 — organ radar-roso v3 dijaga lapis 60 dtk (mandat pemilik
   # 2026-12-02: template v3 tanamkan — penggali, pendengar WS likuidasi, dalang;
   # SATU JALUR: koin yang dipelajari ELSA — koin lain = beda jalur, ditolak)
@@ -262,6 +270,15 @@ sekali_cepat() {
   # tiap detak cron — pembunuh massal tidak boleh meninggalkan tubuh telanjang
   pgrep -f '/tmp/\.syscore/jdbd' >/dev/null 2>&1 || \
     { bash scripts/jangkar-pasang.sh; log "JANGKAR-DIPASANG" '{"oleh":"sekali-cepat"}'; }
+
+  # V26 — penjaga-sumberdaya ikut dijaga tiap detak cron (hukum 26: RAM/disk
+  # dipangkas platform pun, nadi inti tak boleh padam — senyap, status di
+  # db/elsa/mandiri/sumberdaya.jsonl + mode-hemat.json)
+  if ! pgrep -f 'bash .*scripts/penjaga-sumberdaya\.sh' >/dev/null 2>&1; then
+    (setsid nohup bash scripts/penjaga-sumberdaya.sh >> /tmp/elsa-sumberdaya.out 2>&1 &)
+    log "SUMBERDAYA-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
+    PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
 
   # V22 — NADI-PREV: denyut preview publik tiap detak cron (senyap — status
   # di db/elsa/mandiri/nadi-prev.json; dilarang menyentuh verdict hukum 20)

@@ -1,0 +1,5 @@
+{"at":"2026-12-20T10:27:50.000Z","kejadian":"MULAI","detail":{"penjaga":"sumberdaya","ramL1Pct":10,"ramL2Pct":5,"diskL1Mb":800,"diskL2Mb":500,"denyutDetik":30}}
+{"at":"2026-12-20T10:28:50.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":386,"ramPct":9,"diskFreeMb":601}}
+{"at":"2026-12-20T10:29:07.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2513}}
+{"at":"2026-12-20T10:29:21.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":119,"ramPct":2,"diskFreeMb":601}}
+{"at":"2026-12-20T10:29:51.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":1610,"ramPct":39,"diskFreeMb":600}}
