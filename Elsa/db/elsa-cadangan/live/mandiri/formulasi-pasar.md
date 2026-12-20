@@ -1,10 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-20T09:16:41Z
-- **Pasar**: Harga 0.10150 (-4.21% 24j). Vonis SELL/TURUN kepastian 76. OI 1618752 (+0.55% 24j), funding 0.0050%, loncih long 37% vs whale top-share 51% (delta +0.50%). Monte Carlo pTarget 45% vs pStop 54% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $204.15 (-79.6% dari bibit $1000). Posisi SHORT PnL $+5.52 ROE +2.85% — status SELARAS. Jarak ke TP: sisa 0.34% harga. Tonggak berikut: $1000 (perlu +389.8%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-12-20T09:17:09Z
 - **Pasar**: Harga 0.10150 (-4.21% 24j). Vonis SELL/TURUN kepastian 76. OI 1618752 (+0.55% 24j), funding 0.0050%, loncih long 37% vs whale top-share 51% (delta +0.50%). Monte Carlo pTarget 45% vs pStop 54% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $204.15 (-79.6% dari bibit $1000). Posisi SHORT PnL $+5.52 ROE +2.85% — status SELARAS. Jarak ke TP: sisa 0.34% harga. Tonggak berikut: $1000 (perlu +389.8%).
@@ -300,4 +296,8 @@
 ### Penyelaman 2026-12-20T10:12:01Z
 - **Pasar**: Harga 0.10115 (-4.47% 24j). Vonis SELL/TURUN kepastian 88. OI 1623112 (+0.84% 24j), funding 0.0050%, loncih long 38% vs whale top-share 51% (delta -0.09%). Monte Carlo pTarget 45% vs pStop 55% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $199.10 (-80.1% dari bibit $1000). Posisi SHORT PnL $-0.32 ROE -0.16% — status SELARAS. Jarak ke TP: sisa 1.72% harga. Tonggak berikut: $1000 (perlu +402.2%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-20T10:14:42Z
+- **Pasar**: Harga 0.10080 (-4.54% 24j). Vonis SELL/TURUN kepastian 87. OI 1623112 (+0.84% 24j), funding 0.0050%, loncih long 38% vs whale top-share 51% (delta -0.09%). Monte Carlo pTarget 46% vs pStop 55% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $199.80 (-80.0% dari bibit $1000). Posisi SHORT PnL $+0.38 ROE +0.19% — status SELARAS. Jarak ke TP: sisa 1.38% harga. Tonggak berikut: $1000 (perlu +400.5%).
 - **Putusan siklus ini**: PANTAUAN-KETAT

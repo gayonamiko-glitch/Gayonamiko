@@ -1,8 +1,8 @@
 {
- "at": "2026-12-20T10:12:02.626Z",
- "atTerakhir": "2026-12-20T10:12:02.626Z",
- "detakKe": 102845,
- "aksiTeks": "runtime #1 · sasaran [kerja-dalam] briefing · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 26%",
+ "at": "2026-12-20T10:14:43.347Z",
+ "atTerakhir": "2026-12-20T10:14:43.347Z",
+ "detakKe": 102847,
+ "aksiTeks": "runtime #1 · sasaran [kerja-dalam] briefing · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 21%",
  "sasaran": "Otak Kasus",
  "kategori": "ORGAN-BAHAYA",
  "detail": "IDLE 17419 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
@@ -11,7 +11,7 @@
  "kerjaBukti": "TULIS-BARU",
  "kodeHttp": 200,
  "ujianHttp": 200,
- "umurPushJam": "0.1",
+ "umurPushJam": "0.0",
  "push": "TIDAK",
  "sumber": "RUNTIME-V14",
  "ramKetat": false
