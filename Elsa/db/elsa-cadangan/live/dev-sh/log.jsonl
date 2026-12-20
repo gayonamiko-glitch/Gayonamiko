@@ -88472,3 +88472,9 @@
 {"at":"2026-12-20T12:38:41.000Z","peristiwa":"MULAI","detail":{"pid":16036,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T12:39:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
 {"at":"2026-12-20T12:39:12.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"} ○ Compiling / ...  GET /ap"}}
+{"at":"2026-12-20T12:44:12.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"} ○ Compiling / ...  GET /ap","restart_ke":0}}
+{"at":"2026-12-20T12:44:12.000Z","peristiwa":"MULAI","detail":{"pid":21624,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:44:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":50,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:44:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:44:48.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 391ms (compile: 111ms, proxy.ts: 10ms, render: 270ms)  GET /api/elsa/lmcf 200 in 1363ms (compile: 611ms, proxy.ts: 57ms, render: 696ms)  GET /api/elsa 200 in 70ms (compile: 2ms, proxy.ts: 27ms, render: 41ms)  GET /api/elsa 200 ","restart_ke":1}}
+{"at":"2026-12-20T12:44:48.000Z","peristiwa":"MULAI","detail":{"pid":22412,"heap_cap_mb":1024,"port":3000}}
