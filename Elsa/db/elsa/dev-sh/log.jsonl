@@ -87981,3 +87981,9 @@
 {"at":"2026-12-20T09:08:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":13331,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:09:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":13361,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:09:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":13391,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:10:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":13422,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:10:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":13453,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:10:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":13471,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:10:59.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-20T09:10:59.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/nadi 200 in 690ms (compile: 528ms, render: 163ms)  GET /api/elsa/wallstreet 200 in 1404ms (compile: 1050ms, render: 354ms)  GET /api/elsa/nadi 200 in 376ms (compile: 205ms, render: 171ms)  GET /api/elsa 200 in 278ms (compile: 182ms, render: 96ms","restart_ke":1}}
+{"at":"2026-12-20T09:10:59.000Z","peristiwa":"MULAI","detail":{"pid":25773,"heap_cap_mb":1024,"port":3000}}
