@@ -265,3 +265,21 @@
 {"at":"2026-12-20T11:24:24.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":1682,"ramAvailPct":41,"diskFreeMb":2972,"anggaranRam20Mb":808,"rssOtakMb":1093}}
 {"at":"2026-12-20T11:24:24.000Z","tahap":"T-A0","kejadian":"LULUS","detail":{"kode":200,"kedalamanRamPct":41,"anggaranSkenario20Mb":808}}
 {"at":"2026-12-20T11:24:50.000Z","tahap":"T-A1","kejadian":"korpus-kernel","detail":{"percobaan":1,"minAvailMb":266,"bangkitDetik":10}}
+{"at":"2026-12-20T11:25:29.000Z","tahap":"T-A1","kejadian":"korpus-kernel","detail":{"percobaan":2,"minAvailMb":234,"bangkitDetik":10}}
+{"at":"2026-12-20T11:25:30.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":1886,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:25:30.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"kedalaman tak tercapai (min 234MB > 200MB)"}}
+{"at":"2026-12-20T11:25:46.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2360,"terpotongEfektifMb":2412,"sisaFreeMb":560}}
+{"at":"2026-12-20T11:25:49.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":560}}
+{"at":"2026-12-20T11:26:58.000Z","tahap":"T-B","kejadian":"jeda-kebangkitan","detail":{"detik":70,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:26:58.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2960}}
+{"at":"2026-12-20T11:26:58.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":2,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
+{"at":"2026-12-20T11:26:58.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2412,"sisaFreeMb":560,"pertahananAktif":1}}
+{"at":"2026-12-20T11:26:58.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":2960,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-20T11:27:18.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":129,"diskFreeMb":2960,"dijanjanMb":2360,"minRamMb":133}}
+{"at":"2026-12-20T11:27:18.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":114,"diskFreeMb":2960}}
+{"at":"2026-12-20T11:27:18.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":2960}}
+{"at":"2026-12-20T11:27:25.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":182,"diskFreeMb":2960}}
+{"at":"2026-12-20T11:27:25.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":2960}}
+{"at":"2026-12-20T11:27:32.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":471,"diskFreeMb":2933}}
+{"at":"2026-12-20T11:27:32.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":2933}}
+{"at":"2026-12-20T11:27:35.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}

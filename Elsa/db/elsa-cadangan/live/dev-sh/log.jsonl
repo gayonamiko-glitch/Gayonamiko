@@ -88299,3 +88299,12 @@
 {"at":"2026-12-20T11:24:07.000Z","peristiwa":"MULAI","detail":{"pid":780,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T11:24:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
 {"at":"2026-12-20T11:24:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T11:24:40.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" POST /api/elsa/briefing 200 in 70ms (compile: 8ms, proxy.ts: 11ms, render: 51ms)  GET /api/elsa 200 in 29ms (compile: 2ms, proxy.ts: 8ms, render: 19ms)  GET /api/elsa 200 in 41ms (compile: 3ms, proxy.ts: 2ms, render: 36ms)  GET /api/elsa/wallstreet 200 in 162","restart_ke":1}}
+{"at":"2026-12-20T11:24:40.000Z","peristiwa":"MULAI","detail":{"pid":1512,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T11:25:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T11:25:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T11:25:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 604ms (compile: 186ms, proxy.ts: 8ms, render: 410ms)  GET /api/elsa/radar-roso 200 in 2.3s (compile: 405ms, proxy.ts: 8ms, render: 1910ms)  GET /api/elsa/radar-roso 200 in 3.4s (compile: 462ms, proxy.ts: 22ms, render: 2.9s)  GET /api/elsa","restart_ke":2}}
+{"at":"2026-12-20T11:25:16.000Z","peristiwa":"MULAI","detail":{"pid":2170,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T11:25:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T11:25:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T11:25:57.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 2.7s (compile: 2.5s, proxy.ts: 11ms, render: 135ms)  GET /api/elsa 200 in 2.0s (compile: 1893ms, proxy.ts: 25ms, render: 82ms)  GET /api/elsa 200 in 1891ms (compile: 1769ms, proxy.ts: 15ms, render: 107ms)  GET /api/elsa 200 in 1311ms (com"}}
