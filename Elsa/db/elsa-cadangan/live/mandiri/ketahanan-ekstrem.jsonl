@@ -316,3 +316,5 @@
 {"at":"2026-12-20T11:34:13.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":2914,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
 {"at":"2026-12-20T11:34:13.000Z","tahap":"T-C","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 60 dtk"}}
 {"at":"2026-12-20T11:35:13.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"nadi tak bangkit di gerbang tahap"}}
+{"at":"2026-12-20T11:36:48.000Z","tahap":"T-D","kejadian":"GAGAL","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1170MB vs ≥300, disk 2914MB vs ≥2625, wd=OK, analisis=rusak byte=0)"}}
+{"at":"2026-12-20T11:36:49.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":246,"hilang":0}}

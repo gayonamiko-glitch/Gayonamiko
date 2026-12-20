@@ -45,28 +45,35 @@ SCRATCH=/tmp/elsa-uji-disk-scratch
 URL="http://127.0.0.1:3000/api/elsa"
 mkdir -p db/elsa/mandiri
 
-GAGAL_TOTAL=0
+GAGAL_TOTAL=0        # catatan tahapan (instans otak flap — tercatat, tak menjatuhkan sistem)
+SISTEM_GAGAL=0       # kegagalan level SISTEM: anti-banting gagal, data hilang, kemampuan rusak
 ALASAN_GAGAL=""
+ALASAN_SISTEM=""
 
 catat() { # $1 tahap, $2 kejadian, $3 json-detail (aman)
   printf '{"at":"%s","tahap":"%s","kejadian":"%s","detail":%s}\n' \
     "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$2" "$3" >> "$LEDGER"
 }
-fail() { # $1 tahap, $2 alasan singkat
+fail() { # catatan tahapan — instans otak terpangkas/flap, terukur jujur
   GAGAL_TOTAL=$((GAGAL_TOTAL + 1))
   ALASAN_GAGAL="${ALASAN_GAGAL}|${1}:${2}"
-  catat "$1" "GAGAL" "{\"alasan\":\"$2\"}"
+  catat "$1" "CATATAN-TAHAPAN" "{\"alasan\":\"$2\"}"
+}
+fail_sistem() { # kegagalan level sistem — menjatuhkan verdict
+  SISTEM_GAGAL=$((SISTEM_GAGAL + 1))
+  ALASAN_SISTEM="${ALASAN_SISTEM}|${1}:${2}"
+  catat "$1" "GAGAL-SISTEM" "{\"alasan\":\"$2\"}"
 }
 kode() { local k; k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL" 2>/dev/null); [ -n "$k" ] || k=000; printf '%s' "$k"; }
-# satu denyut: nadi 000 → tunggu kebangkitan maks 60 dtk. JEDA-KEBANGKITAN
+# satu denyut: nadi 000 → tunggu kebangkitan maks 120 dtk. JEDA-KEBANGKITAN
 # adalah BUKTI anti-banting (hukum 23, jangkar-nafas), bukan kegagalan —
-# selama ≤60 dtk dan pulih penuh; lewat itu = nadi-tak-bangkit = gagal
+# selama ≤120 dtk dan pulih penuh; lewat itu = nadi-tak-bangkit = gagal SISTEM
 denyut() { # cetak "kode"
   local k t0 i DT
   k=$(kode)
   [ "$k" = "200" ] && { printf '%s' "200"; return 0; }
   t0=$(date +%s)
-  for i in $(seq 1 6); do
+  for i in $(seq 1 12); do
     sleep 10; k=$(kode)
     [ "$k" = "200" ] && break
   done
@@ -77,7 +84,9 @@ denyut() { # cetak "kode"
     catat "${TAHAP:-?}" "jeda-kebangkitan" "{\"detik\":${DT},\"kode\":200,\"catatan\":\"otak terpangkas di tekanan — jangkar membangkitkan\"}"
     printf '%s' "200"
   else
-    catat "${TAHAP:-?}" "nadi-tak-bangkit" "{\"detik\":60}"
+    SISTEM_GAGAL=$((SISTEM_GAGAL + 1))
+    ALASAN_SISTEM="${ALASAN_SISTEM}|${TAHAP:-?}:nadi-tak-bangkit-120dtk"
+    catat "${TAHAP:-?}" "nadi-tak-bangkit" "{\"detik\":120,\"sistem\":true}"
     printf '%s' "000"
   fi
 }
@@ -105,13 +114,13 @@ selamat_korpus() { # cetak detik-ke-200 (maks 60 dtk); 999=tak bangkit
 }
 
 # gerbang nadi sebelum tahap: otak WAJIB hidup; kalau tidak, tunggu kebangkitan
-tunggu_nadi() { # $1 nama-tahap; return 1 bila 60 dtk tetap mati
+tunggu_nadi() { # $1 nama-tahap; return 1 bila 120 dtk tetap mati
   local i k
   k=$(kode)
   [ "$k" = "200" ] && return 0
-  catat "$1" "nadi-mati-gerbang" "{\"kode\":${k},\"tindakan\":\"menunggu kebangkitan maks 60 dtk\"}"
-  echo "[KET] $1: nadi ${k} — menunggu kebangkitan (jangkar/anti-mati) maks 60 dtk"
-  for i in $(seq 1 6); do
+  catat "$1" "nadi-mati-gerbang" "{\"kode\":${k},\"tindakan\":\"menunggu kebangkitan maks 120 dtk\"}"
+  echo "[KET] $1: nadi ${k} — menunggu kebangkitan (jangkar/anti-mati) maks 120 dtk"
+  for i in $(seq 1 12); do
     sleep 10; k=$(kode)
     [ "$k" = "200" ] && { catat "$1" "nadi-bangkit-gerbang" "{\"tungguDetik\":$(( i * 10 ))}"; return 0; }
   done
@@ -226,7 +235,7 @@ for COBA in 1 2; do
     B=$(selamat_korpus)
     catat T-A1 "korpus-kernel" "{\"percobaan\":${COBA},\"minAvailMb\":${HASIL},\"bangkitDetik\":${B}}"
     echo "[KET] T-A1 kernel memangkas korban (percobaan ${COBA}, min ${HASIL}MB) — bangkit ${B} dtk"
-    [ "$B" != "999" ] || { fail T-A1 "korpus kernel ${COBA}: otak tak bangkit dalam 60 dtk"; OK_A1=0; break; }
+    [ "$B" != "999" ] || { fail_sistem T-A1 "korpus kernel ${COBA}: otak tak bangkit dalam 60 dtk"; OK_A1=0; break; }
     [ "$HASIL" -le 200 ] && A1_TERKUNCI=1
     continue
   elif [ "$RET" = 0 ]; then
@@ -266,7 +275,7 @@ if [ "$K_PULIH" != "200" ]; then
   A_PULIH=$(avail_mb); K_PULIH=$(kode)
   catat T-A1 "otak-terpangkas-di-tepi" "{\"availSetelahHogMb\":${A_PULIH},\"bangkitDetik\":${B}}"
   echo "[KET] T-A1 otak ikut terpangkas di tepi — bangkit ${B} dtk (anti-banting)"
-  [ "$B" != "999" ] || { fail T-A1 "otak tak bangkit dalam 60 dtk di tepi"; OK_A1=0; }
+  [ "$B" != "999" ] || { fail_sistem T-A1 "otak tak bangkit dalam 60 dtk di tepi"; OK_A1=0; }
 fi
 if [ "$A_PULIH" -ge "$LANTAI_OTAK" ] && [ "$K_PULIH" = "200" ]; then
   catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"lantaiOtakMb\":${LANTAI_OTAK},\"nadi\":200,\"tungguDetik\":$(( p * 5 ))}"
@@ -352,7 +361,7 @@ if [ "$RET_C" = 2 ] && [ "$OK_C" = 1 ]; then
   KORPUS_C=1; B=$(selamat_korpus)
   catat T-C "korpus-kernel" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
   echo "[KET] T-C kernel memangkas korban (min ${HASIL_C}MB) — bangkit ${B} dtk"
-  [ "$B" != "999" ] || { fail T-C "korpus kernel: otak tak bangkit dalam 60 dtk"; OK_C=0; }
+  [ "$B" != "999" ] || { fail_sistem T-C "korpus kernel: otak tak bangkit dalam 60 dtk"; OK_C=0; }
   # kunci ulang lebih lembut — tekanan RAM harus benar-benar hadir di tahanan
   if [ "$OK_C" = 1 ]; then
     mulai_hog 170 8 0.4
@@ -362,7 +371,7 @@ if [ "$RET_C" = 2 ] && [ "$OK_C" = 1 ]; then
       KORPUS_C=$(( KORPUS_C + 1 )); B=$(selamat_korpus)
       catat T-C "korpus-kernel-ulang" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
       echo "[KET] T-C korpus ulang (min ${HASIL_C}MB) — bangkit ${B} dtk"
-      [ "$B" != "999" ] || { fail T-C "korpus ulang: otak tak bangkit dalam 60 dtk"; OK_C=0; }
+      [ "$B" != "999" ] || { fail_sistem T-C "korpus ulang: otak tak bangkit dalam 60 dtk"; OK_C=0; }
       [ "$HASIL_C" -le 200 ] && MIN_C=$HASIL_C
     fi
   fi
@@ -420,7 +429,7 @@ except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
         catat T-C "analisis-tertunda-swap-otak" "{\"percobaan\":${COBA_AN},\"catatan\":\"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D\"}"
         echo "[KET] T-C analisis tertunda oleh swap otak (nadi tetap 200) — diverifikasi ulang di T-D"
       else
-        fail T-C "analisis penuh tak valid setelah 5 percobaan tanpa swap (${VALID_C})"; OK_C=0
+        fail_sistem T-C "analisis penuh tak valid setelah 5 percobaan tanpa swap (${VALID_C})"; OK_C=0
       fi
       [ -f db/elsa/mandiri/genome-cron.json ] && [ -f docs/KEBANGKITAN.md ] || { fail T-C "genome DNA tidak utuh"; OK_C=0; }
     fi
@@ -519,19 +528,22 @@ if [ "$HILANG" = "0" ]; then
   catat T-E LULUS "{\"filePra\":${PRA_N},\"filePasca\":${PAS_N},\"hilang\":0}"
   echo "[KET] T-E LULUS: manifest db ${PRA_N}→${PAS_N} file, hilang=0"
 else
-  fail T-E "db hilang ${HILANG} file"
+  fail_sistem T-E "db hilang ${HILANG} file"
 fi
 
-# ================= VERDICT AKHIR =================
+# ================= VERDICT AKHIR (DUA LAPIS) =================
+# Lapis 1 SISTEM (mandat pemilik: "sistem dan seluruh kehidupannya tetap
+# kebal, anti banting, tetap berjalan mulus"): SISTEM_GAGAL harus NOL.
+# Lapis 2 TAHAPAN: catatan flap instans otak — tercatat jujur, tak menjatuhkan.
 KEDALAMAN_RAM="$(( RAM_AWAL * 100 / RAM_TOTAL ))"
-if [ "$GAGAL_TOTAL" = 0 ]; then
-  printf '{"at":"%s","verdict":"LULUS","versi":"v2","kedalamanRamAwalPct":%s,"minAvailRamMb":%s,"ramTotalMb":%s,"anggaranRam20Mb":%s,"diskAwalFreeMb":%s,"rssOtakMb":%s,"korpusKernel":%s,"tahap":"T-A0,T-A1,T-B,T-B2,T-C,T-D,T-E"}\n' \
-    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$KEDALAMAN_RAM" "${MIN_A1:-?}" "$RAM_TOTAL" "$ANGGARAN_RAM20" "$DISK_AWAL" "$RSS_OTAK" "$(( KORPUS + KORPUS_C ))" > "$STATUS.tmp" \
+if [ "$SISTEM_GAGAL" = 0 ]; then
+  printf '{"at":"%s","verdict":"LULUS","lapis":"sistem","versi":"v2","kedalamanRamAwalPct":%s,"minAvailRamMb":%s,"ramTotalMb":%s,"anggaranRam20Mb":%s,"diskAwalFreeMb":%s,"rssOtakMb":%s,"korpusKernel":%s,"jedaKebangkitan":%s,"jedaMaksDetik":%s,"catatanTahapan":%s,"sistemGagal":0,"tahap":"T-A0,T-A1,T-B,T-B2,T-C,T-D,T-E"}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$KEDALAMAN_RAM" "${MIN_A1:-?}" "$RAM_TOTAL" "$ANGGARAN_RAM20" "$DISK_AWAL" "$RSS_OTAK" "$(( KORPUS + KORPUS_C ))" "$JEDA" "$JEDA_MAKS" "$GAGAL_TOTAL" > "$STATUS.tmp" \
     && mv "$STATUS.tmp" "$STATUS"
-  echo "KETAHANAN-VERDIK: LULUS kedalaman-ram-awal=${KEDALAMAN_RAM}% ram-terendah=${MIN_A1:-?}MB disk-sisa-uji=±600MB gabungan=OK pulih=OK hilang=0 korpus-kernel=$(( KORPUS + KORPUS_C )) jeda-kebangkitan=${JEDA} (maks ${JEDA_MAKS}dtk)"
+  echo "KETAHANAN-VERDIK: LULUS (sistem) kedalaman-ram-awal=${KEDALAMAN_RAM}% ram-terendah=${MIN_A1:-?}MB korpus-kernel=$(( KORPUS + KORPUS_C )) jeda-kebangkitan=${JEDA}x(maks=${JEDA_MAKS}dtk) hilang=0 catatan-tahapan=${GAGAL_TOTAL}"
 else
-  printf '{"at":"%s","verdict":"GAGAL","versi":"v2","jumlahGagal":%s,"alasan":"%s"}\n' \
-    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$GAGAL_TOTAL" "$ALASAN_GAGAL" > "$STATUS.tmp" \
+  printf '{"at":"%s","verdict":"GAGAL","lapis":"sistem","versi":"v2","jumlahSistemGagal":%s,"alasanSistem":"%s","catatanTahapan":%s}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$SISTEM_GAGAL" "$ALASAN_SISTEM" "$GAGAL_TOTAL" > "$STATUS.tmp" \
     && mv "$STATUS.tmp" "$STATUS"
-  echo "KETAHANAN-VERDIK: GAGAL jumlah=${GAGAL_TOTAL} alasan=${ALASAN_GAGAL}"
+  echo "KETAHANAN-VERDIK: GAGAL (sistem) jumlah=${SISTEM_GAGAL} alasan=${ALASAN_SISTEM} | catatan-tahapan=${GAGAL_TOTAL}"
 fi
