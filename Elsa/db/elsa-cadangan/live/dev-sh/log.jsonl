@@ -88029,3 +88029,8 @@
 {"at":"2026-12-20T09:28:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":144,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:28:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":175,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:29:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":205,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:29:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":235,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:30:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":266,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:30:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":296,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:31:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":327,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:31:25.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 120ms (compile: 5ms, render: 115ms)  GET /api/shell 404 in 101ms (compile: 68ms, render: 34ms)  GET /api/at 404 in 164ms (compile: 159ms, render: 5ms)  GET /api/bluai 404 in 5ms (compile: 3ms, render: 2ms)  GET /api/hemi 404 in 8ms (compi"}}
