@@ -248,7 +248,9 @@ export async function register() {
             .catch(() => null);
         };
         // 1) halaman utama — kompilasi terbesar dibayar SEBELUM pengguna datang
+        //    (+ pintu darurat /bertahan — hukum 35, wajib siap kapan pun)
         setTimeout(() => panaskan('/'), 10_000);
+        setTimeout(() => panaskan('/bertahan'), 25_000);
         // 2) semua rute API — berurutan 3 dtk jarak (anti badai RAM)
         RUTE_API.forEach((rute, i) => { setTimeout(() => panaskan(rute), 35_000 + i * 3_000); });
         // 3) sorot ulang halaman + seluruh rute tiap 5 mnt — cache tetap hangat
