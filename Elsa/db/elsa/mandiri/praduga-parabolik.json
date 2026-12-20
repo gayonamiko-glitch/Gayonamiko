@@ -1,8 +1,8 @@
 {
- "at": "2026-12-20T00:55:03Z",
+ "at": "2026-12-20T01:00:13Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 50.5,
+ "masihNaikSkor": 47.4,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
  "harga": 0.10397,
@@ -22,19 +22,19 @@
   }
  ],
  "bukti": [
-  "momen5m +0.25%, 12/15 menit positif",
+  "momen5m +0.25%, 8/15 menit positif",
   "puncak 24j 1035 mnt lalu, harga 4.6% di bawahnya",
   "tarik-balik 4.6% dari puncak",
   "imbang beli -59%",
   "perubahan 24j -3.11%",
   "funding 0.005% — dingin",
-  "ritme menit naik 12/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-20T00:55:03Z",
+  "at": "2026-12-20T01:00:13Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-19T23:54:52Z",
+  "prediksiAt": "2026-12-19T23:58:59Z",
   "prediksi": "BUKA-CAMPUR",
   "harga0": 0.10417,
   "harga60m": 0.10397,
@@ -42,7 +42,7 @@
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-20T00:55:03Z",
+  "at": "2026-12-20T01:00:13Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.49M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.22% / Dropstab +22.63%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313489609,
+  "modelBeredar": 313491751,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.22,
    "vsDropstabPct": 22.63,
