@@ -373,3 +373,19 @@
 {"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"jeda-kebangkitan","detail":{"detik":30,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
 {"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":1838,"diskFreeMb":2861}}
 {"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":2861}}
+{"at":"2026-12-20T11:50:02.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":1763,"diskFreeMb":3031}}
+{"at":"2026-12-20T11:50:02.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":3031}}
+{"at":"2026-12-20T11:50:10.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":1274,"diskFreeMb":2851}}
+{"at":"2026-12-20T11:50:10.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":2851}}
+{"at":"2026-12-20T11:50:17.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:51:32.000Z","tahap":"T-C","kejadian":"analisis-tertunda-swap-otak","detail":{"percobaan":5,"catatan":"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D"}}
+{"at":"2026-12-20T11:53:00.000Z","tahap":"T-C","kejadian":"jeda-kebangkitan","detail":{"detik":91,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:53:00.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1791,"diskFreeMb":3117}}
+{"at":"2026-12-20T11:53:00.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":4,"diskFreeKembaliMb":3117}}
+{"at":"2026-12-20T11:53:10.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":995,"diskFreeMb":3113}}
+{"at":"2026-12-20T11:53:10.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":5,"diskFreeKembaliMb":3113}}
+{"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":732,"diskFreeMb":3113}}
+{"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":3113}}
+{"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":163,"diskFreeMb":2861,"korpusKernel":0,"pertahananAktif":1,"flap":0}}
+{"at":"2026-12-20T11:54:53.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1943MB vs ≥300, disk 3113MB vs ≥2610, wd=OK, analisis=kosong byte=1114331)"}}
+{"at":"2026-12-20T11:54:53.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":247,"hilang":0}}
