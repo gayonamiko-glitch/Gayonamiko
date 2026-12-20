@@ -88584,3 +88584,11 @@
 {"at":"2026-12-20T13:30:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-20T13:30:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T13:30:58.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"      |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  GET /api/elsa 200 in 45ms (compile: 4ms, proxy.ts: 3ms, render: 38ms)  GET /api/elsa 200 in 56ms (compile: 3ms, proxy.ts: 13ms, r"}}
+{"at":"2026-12-20T13:35:59.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  GET /api/elsa 200 in 45ms (compile: 4ms, proxy.ts: 3ms, render: 38ms)  GET /api/elsa 200 in 56ms (compile: 3ms, proxy.ts: 13ms, r","restart_ke":0}}
+{"at":"2026-12-20T13:35:59.000Z","peristiwa":"MULAI","detail":{"pid":8092,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:36:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:36:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:36:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:36:40.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 101ms (compile: 3ms, proxy.ts: 2ms, render: 96ms)  GET /api/elsa/wallstreet 200 in 576ms (compile: 2ms, proxy.ts: 2ms, render: 572ms)  GET /api/elsa/wallstreet 200 in 759ms (compile: 1980µs, proxy.ts: 1920µs, render: 755ms)  GET /api/el","restart_ke":1}}
+{"at":"2026-12-20T13:36:40.000Z","peristiwa":"MULAI","detail":{"pid":8841,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:37:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
