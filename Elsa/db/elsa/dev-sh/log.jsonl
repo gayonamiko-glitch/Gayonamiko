@@ -88090,3 +88090,9 @@
 {"at":"2026-12-20T09:59:54.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
 {"at":"2026-12-20T09:59:54.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 416ms (compile: 215ms, proxy.ts: 9ms, render: 192ms)  GET /api/elsa 200 in 1185ms (compile: 168ms, proxy.ts: 9ms, render: 1008ms)  GET /api/elsa 200 in 1193ms (compile: 96ms, proxy.ts: 10ms, render: 1087ms)  GET /api/elsa 200 in 1193ms (c","restart_ke":1}}
 {"at":"2026-12-20T09:59:54.000Z","peristiwa":"MULAI","detail":{"pid":13290,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T10:00:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T10:00:31.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 3.8s (compile: 158ms, proxy.ts: 36ms, render: 3.6s)  GET /api/elsa/wallstreet 200 in 4.5s (compile: 481ms, proxy.ts: 17ms, render: 4.0s)  POST /api/elsa/briefing 200 in 201ms (compile: 170ms, proxy.ts: 5ms, render: 27ms)  GET /","restart_ke":2}}
+{"at":"2026-12-20T10:00:31.000Z","peristiwa":"MULAI","detail":{"pid":14094,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T10:00:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T10:01:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T10:01:10.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa/dompet-hold 2"}}
