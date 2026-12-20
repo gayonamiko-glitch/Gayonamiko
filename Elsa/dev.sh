@@ -21,7 +21,11 @@ ROOT="$(pwd)"
 LOG="$ROOT/db/elsa/dev-sh/log.jsonl"
 CRASH="$ROOT/db/elsa/dev-sh/crash-terakhir.txt"
 PIDFILE="$ROOT/db/elsa/dev-sh/dev.pid"
-HEAP_MB="${ELSA_HEAP_MB:-1536}"
+HEAP_MB="${ELSA_HEAP_MB:-1024}"
+# V20.2 — 1024 BUKAN 1536 (bukti 2026-12-20T10:05Z: heap 1536 melepas rem GC
+# → next-server RSS membengkak 2,2 GB → RAM sisa 116 MB → ras OOM kembali).
+# Konfigurasi stabil lama: heap 1024 + turbopackMemoryLimit 900MB (next.config)
+# = dua katup GC yang memaksa dev server membuang memori sebelum kernel menembak.
 PORT="${PORT:-3000}"
 
 mkdir -p "$(dirname "$LOG")"
