@@ -56,5 +56,17 @@ server.log
 /tool-results/
 /upload/
 
+# V21 — GUDANG RUNTIME DISENSUS DARI WATCHER (keluhan pemilik 2026-12-20:
+# "paling crash besar, load delay lama untuk masuk ke laman utama").
+# Bukti: organ menulis db/elsa/** berkali-kali tiap detik (denyut, organ
+# jsonl, mirror cadangan) — watcher Turbopack (menghormati .gitignore)
+# menerima banjir event fs → graf modul dinilai ulang → halaman utama
+# terukur dikompilasi DUA kali tiap boot (18,5s + 9,1s) dan kompilasi API
+# terus berosilasi. Dengan /db/ diabaikan, watcher tenang, cache persisten
+# bertahan, entri hangat 22-330ms. Perilaku git tak berubah: file yang
+# sudah ter-track tetap ter-track — hanya daftar amatan watcher yang
+# menyusut. Baca runtime lewat fs (route API) tidak tersentuh.
+/db/
+
 # Deployment mirror internal (GitHub folder Elsa/)
 /.git-deploy/

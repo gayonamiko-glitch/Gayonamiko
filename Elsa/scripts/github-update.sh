@@ -29,6 +29,12 @@ fi
 
 # 1) Commit di sejarah utama (lokal, struktur datar)
 git add -A
+# V21 — /db/ kini di .gitignore (menenangkan watcher Turbopack: baca
+# komentar .gitignore 2026-12-20). add -A tidak menyentuh file db BARU
+# yang ter-ignore — padahal buku bukti (ledger jsonl) lahir terus di sana.
+# Baris ini memulihkan perilaku lama PERSIS: seluruh db/ di-force-add,
+# file lama ter-track tetap ter-commit, file bukti baru ikut mendorong.
+git add -f db/ >/dev/null 2>&1 || true
 if git diff --cached --quiet; then
   echo "(lokal: tidak ada perubahan baru untuk commit)"
 else

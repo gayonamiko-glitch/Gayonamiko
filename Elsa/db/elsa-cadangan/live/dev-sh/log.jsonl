@@ -88673,3 +88673,4 @@
 {"at":"2026-12-20T14:08:11.000Z","peristiwa":"MULAI","detail":{"pid":9037,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T14:08:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T14:08:35.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 13.1s (compile: 12.2s, proxy.ts: 108ms, render: 755ms)  GET /api/elsa 200 in 13.1s (compile: 12.1s, proxy.ts: 106ms, render: 842ms)  GET /api/elsa 200 in 11.5s (compile: 11.0s, proxy.ts: 4ms, render: 493ms)  GET /api/elsa 200 in 402ms (co"}}
+{"at":"2026-12-20T14:13:14.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
