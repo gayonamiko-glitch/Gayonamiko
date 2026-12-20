@@ -309,3 +309,10 @@
 {"at":"2026-12-20T11:33:00.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":940,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
 {"at":"2026-12-20T11:33:00.000Z","tahap":"T-A1","kejadian":"LULUS","detail":{"minAvailMb":160,"korpusKernel":0,"ambangTerkunci":1,"jeda":0}}
 {"at":"2026-12-20T11:33:13.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2320,"terpotongEfektifMb":2309,"sisaFreeMb":616}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-B","kejadian":"nadi-tak-bangkit","detail":{"detik":60}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":000,"diskFreeMb":2914}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-B","kejadian":"GAGAL","detail":{"alasan":"poll1 HTTP 000 di diskFree 2914MB"}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":1,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":2914,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-20T11:34:13.000Z","tahap":"T-C","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 60 dtk"}}
+{"at":"2026-12-20T11:35:13.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"nadi tak bangkit di gerbang tahap"}}
