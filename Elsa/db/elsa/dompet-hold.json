@@ -1,22 +1,22 @@
 {
- "at": "2026-12-20T04:47:23.638Z",
+ "at": "2026-12-20T04:50:43.907Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.10443,
- "hargaSumber": "bybit $0.10443 · gate $0.10462 · mexc $0.1044",
+ "hargaSumber": "bybit $0.10443 · gate $0.10462 · mexc $0.10442",
  "supplyToken": 1000000000,
  "holdersTotal": 69480,
  "volume24j": 9169584,
  "nDompetTertambah": 100,
- "tercakupPctSupply": 101.39143436040865,
- "nilaiTotalTerpantau": 105883074.90257473,
+ "tercakupPctSupply": 101.39116425211824,
+ "nilaiTotalTerpantau": 105882792.82848707,
  "top10PctSupply": 90.5282968834384,
  "nAvgBuy": 15,
- "nUntung": 15,
- "nRugi": 0,
- "holderUmur": 577316,
- "costUmur": -4494,
+ "nUntung": 14,
+ "nRugi": 1,
+ "holderUmur": 667888,
+ "costUmur": -114679,
  "wallets": [
   {
    "peringkat": 1,
@@ -357,18 +357,18 @@
    "holding": 6820470.099187513,
    "pctSupply": 0.6820470099187512,
    "nilaiUsd": 712261.692458152,
-   "avgBuy": 0.10414,
+   "avgBuy": 0.10443000000000001,
    "avgBuyN": 3,
    "avgBuySumber": "estimasi 3 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 0,
-   "costAt": 1797741014698,
+   "uPnlPct": -1.3289081497476256e-14,
+   "costAt": 1797742216779,
    "firstAt": 1797416605362,
    "masuk24j": null,
    "keluar24j": null,
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": "jendela transfer terbaca hingga 2026-12-20 (≤150 transfer terakhir) — jendela parsial (NULL jujur)",
-   "flowAt": 1797741014698,
+   "flowAt": 1797742216779,
    "pertamaAktivitasAt": 1797384581000,
    "pertamaElsaBawah": 1797399761000,
    "pertamaElsaNilai": 214577.126,
@@ -420,8 +420,8 @@
    "avgBuy": 0.09943,
    "avgBuyN": 2,
    "avgBuySumber": "estimasi 2 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
-   "uPnlPct": 4.847631499547411,
-   "costAt": 1797741129893,
+   "uPnlPct": 5.0286633812732475,
+   "costAt": 1797742217949,
    "netTransferTerlihat": {
     "masuk": 6666667,
     "keluar": 0
@@ -436,7 +436,7 @@
    "pertamaElsaAt": 1795453751000,
    "pertamaElsaNilai": 2,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1797741129893
+   "flowAt": 1797742217949
   },
   {
    "peringkat": 15,
@@ -664,9 +664,9 @@
    "alamatPendek": "0x83f3ac…c97ccf",
    "label": "PancakeV3Pool",
    "jenis": "KONTRAK",
-   "holding": 3156903.938570766,
-   "pctSupply": 0.3156903938570766,
-   "nilaiUsd": 329675.47830494505,
+   "holding": 3154202.85566679,
+   "pctSupply": 0.315420285566679,
+   "nilaiUsd": 329393.4042172829,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -786,7 +786,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": "jendela transfer terbaca hingga 2026-12-15 (sweep arus 100 transfer terbaru) — 24 jam tertutup penuh",
-   "flowAt": 1797740201802
+   "flowAt": 1797742224186
   },
   {
    "peringkat": 30,
@@ -912,7 +912,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-12-01 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797740203735
+   "flowAt": 1797742226426
   },
   {
    "peringkat": 48,
@@ -1378,7 +1378,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1797740526194
+   "flowAt": 1797742242393
   },
   {
    "peringkat": 53,
@@ -1532,7 +1532,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-07-16 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797740040411
+   "flowAt": 1797742222730
   },
   {
    "peringkat": 65,
@@ -1750,7 +1750,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": "jendela transfer terbaca hingga 2026-12-19 (sweep arus 300 transfer terbaru) — jendela parsial (NULL jujur)",
-   "flowAt": 1797740527107,
+   "flowAt": 1797742243306,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2388,7 +2388,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-02-02 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1797740202815,
+   "flowAt": 1797742225507,
    "costAt": 0,
    "firstAt": 0
   },
