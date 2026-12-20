@@ -88633,3 +88633,13 @@
 {"at":"2026-12-20T13:52:34.000Z","peristiwa":"MULAI","detail":{"pid":24472,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T13:52:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-20T13:53:06.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"✓ Finished filesystem cache database compaction in 10.0s  GET /api/elsa 200 in 726ms (compile: 268ms, proxy.ts: 33ms, render: 426ms)  GET /api/elsa 200 in 410ms (compile: 67ms, proxy.ts: 3ms, render: 340ms)  GET /api/elsa 200 in 361ms (compile: 156ms, proxy."}}
+{"at":"2026-12-20T13:58:06.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"✓ Finished filesystem cache database compaction in 10.0s  GET /api/elsa 200 in 726ms (compile: 268ms, proxy.ts: 33ms, render: 426ms)  GET /api/elsa 200 in 410ms (compile: 67ms, proxy.ts: 3ms, render: 340ms)  GET /api/elsa 200 in 361ms (compile: 156ms, proxy.","restart_ke":0}}
+{"at":"2026-12-20T13:58:06.000Z","peristiwa":"MULAI","detail":{"pid":30410,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:58:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":51,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:58:31.000Z","peristiwa":"BERHENTI","detail":{"pid":"30410","cara":"graceful"}}
+{"at":"2026-12-20T13:58:33.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 1255ms (compile: 817ms, proxy.ts: 6ms, render: 433ms) ○ Compiling / ...  GET /api/elsa 200 in 243ms (compile: 163ms, proxy.ts: 3ms, render: 77ms)  GET /api/elsa 200 in 1131ms (compile: 1062ms, proxy.ts: 1880µs, render: 67ms)","restart_ke":1}}
+{"at":"2026-12-20T13:58:33.000Z","peristiwa":"MULAI","detail":{"pid":31000,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:58:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":57,"node_rss_mb":0,"uptime_detik":11,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:59:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:59:09.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET / 200 in 6.9s (compile: 6.9s, render: 55ms)  GET / 200 in 17.6s (compile: 17.1s, render: 508ms)  GET / 200 in 32ms (compile: 2ms, render: 30ms)  GET /api/elsa 200 in 29ms (compile: 4ms, proxy.ts: 7ms, render: 19ms)  GET /api/elsa 200 in 33ms (compile: 199","restart_ke":2}}
+{"at":"2026-12-20T13:59:09.000Z","peristiwa":"MULAI","detail":{"pid":31529,"heap_cap_mb":1024,"port":3000}}

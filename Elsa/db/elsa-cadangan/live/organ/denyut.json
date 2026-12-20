@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T13:55:14.153Z",
+ "at": "2026-12-20T13:59:16.474Z",
  "organ": [
   {
    "id": "arena",
@@ -11,19 +11,19 @@
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
-   "atMulai": "2026-12-20T13:55:14.138Z",
-   "atTerakhirCoba": "2026-12-20T13:55:14.138Z",
-   "atBerhasilTerakhir": "2026-12-20T13:55:14.138Z",
-   "durMsTerakhir": 15,
-   "durMsRata": 15,
+   "atMulai": "2026-12-20T13:59:16.457Z",
+   "atTerakhirCoba": "2026-12-20T13:59:16.457Z",
+   "atBerhasilTerakhir": "2026-12-20T13:59:16.457Z",
+   "durMsTerakhir": 16,
+   "durMsRata": 16,
    "intervalAktualMsTerakhir": null,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
     "catatan": "payload penuh dibangun ulang (cache dilumpuhkan) — modal & lintasan ikut terhitung",
-    "harga": 0.10329,
+    "harga": 0.10223,
     "arah": "SELL",
-    "keyakinan": 52,
+    "keyakinan": 68,
     "lintasanAda": true,
     "modalAda": true,
     "pradugaAda": true
