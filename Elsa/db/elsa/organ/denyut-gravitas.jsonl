@@ -753,3 +753,5 @@
 {"at":"2026-12-20T12:37:07.194Z","id":"gravitas","ok":true,"durMs":2186,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
 {"at":"2026-12-20T12:37:53.794Z","id":"gravitas","ok":true,"durMs":2115,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
 {"at":"2026-12-20T12:38:26.908Z","id":"gravitas","ok":true,"durMs":5512,"intervalAktualMs":null,"catatan":"gravitas: payload identik panen sebelumnya — duplikat tercatat (bukan pembaruan informasi)"}
+{"at":"2026-12-20T12:40:13.325Z","id":"gravitas","ok":true,"durMs":4179,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
+{"at":"2026-12-20T12:43:17.037Z","id":"gravitas","ok":true,"durMs":834,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
