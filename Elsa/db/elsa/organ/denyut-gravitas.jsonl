@@ -749,3 +749,7 @@
 {"at":"2026-12-20T12:23:51.774Z","id":"gravitas","ok":true,"durMs":1389,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
 {"at":"2026-12-20T12:28:12.219Z","id":"gravitas","ok":true,"durMs":3854,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
 {"at":"2026-12-20T12:30:55.272Z","id":"gravitas","ok":true,"durMs":2122,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
+{"at":"2026-12-20T12:34:04.165Z","id":"gravitas","ok":true,"durMs":4753,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
+{"at":"2026-12-20T12:37:07.194Z","id":"gravitas","ok":true,"durMs":2186,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
+{"at":"2026-12-20T12:37:53.794Z","id":"gravitas","ok":true,"durMs":2115,"intervalAktualMs":null,"catatan":"gravitas konsistensi OK + snapshot anti-mati ditulis segar"}
+{"at":"2026-12-20T12:38:26.908Z","id":"gravitas","ok":true,"durMs":5512,"intervalAktualMs":null,"catatan":"gravitas: payload identik panen sebelumnya — duplikat tercatat (bukan pembaruan informasi)"}
