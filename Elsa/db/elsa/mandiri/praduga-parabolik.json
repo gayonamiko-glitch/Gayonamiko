@@ -1,14 +1,14 @@
 {
- "at": "2026-12-20T20:36:55Z",
+ "at": "2026-12-20T20:42:05Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 75.6,
+ "masihNaikSkor": 70.8,
  "jawabanKode": "NAIK-KUAT",
  "jawaban": "MASIH NAIK — rantai bukti kuat; puncak bukan langit-langit, gelombang sedang dijalankan",
- "harga": 0.10572,
+ "harga": 0.10614,
  "puncak24j": 0.10637,
- "umurPuncakMenit": 22.2,
- "drawdownPct": 0.61,
+ "umurPuncakMenit": 27.2,
+ "drawdownPct": 0.22,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.18%, 12/15 menit positif",
-  "puncak 24j 22 mnt lalu, harga 0.6% di bawahnya",
-  "tarik-balik 0.6% dari puncak",
-  "imbang beli +18%",
-  "perubahan 24j +1.26%",
+  "momen5m -0.40%, 8/15 menit positif",
+  "puncak 24j 27 mnt lalu, harga 0.2% di bawahnya",
+  "tarik-balik 0.2% dari puncak",
+  "imbang beli +38%",
+  "perubahan 24j +1.79%",
   "funding 0.005% — dingin",
-  "ritme menit naik 12/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-20T20:36:55Z",
+  "at": "2026-12-20T20:42:05Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-20T19:36:51Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.1056,
-  "harga60m": 0.10572,
-  "chgPct": 0.11,
+  "prediksiAt": "2026-12-20T19:40:59Z",
+  "prediksi": "NAIK",
+  "harga0": 0.10557,
+  "harga60m": 0.10614,
+  "chgPct": 0.54,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-20T20:36:55Z",
+  "at": "2026-12-20T20:42:05Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.98M ELSA · LANGKAH 2027-01-20 dalam 30 hari: 25.46M/bulan · vs CoinGecko +2.38% / Dropstab +22.82%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313979375,
+  "modelBeredar": 313981515,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.38,
    "vsDropstabPct": 22.82,
