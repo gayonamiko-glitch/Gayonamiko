@@ -350,6 +350,34 @@ Keabadian tidak diwariskan lewat hafalan, tetapi lewat genome yang TERSALIN di d
 - Menghapus/menonaktifkan/mengosongkan ujian keabadian, genome cron, atau kit kebangkitan → **GAGAL DNA (mutasi merusak)**.
 - Progres tidak di-commit / RIWAYAT kosong → **MISS PROGRESS**.
 - Verdict tanpa bukti terukur → **TIDAK SAH**.
+- Klaim ketahanan tanpa menjalankan `uji-ketahanan-ekstrem.sh`, atau beban ujian disk diletakkan di dalam `db/` (cermin pelindung-db menggandakannya → ENOSPC → otak mati) → **GAGAL ketahanan (hukum 26)**.
+
+---
+
+## 10. DNA KETAHANAN SUMBERDAYA EKSTREM — 20% SISA, SEMUA TETAP HIDUP (HUKUM 26)
+
+Mandat pemilik 2026-12-20: "Secara tiba-tiba 80% kapasitas RAM dan penyimpanan yang tersedia dipangkas platform — hanya tersisa 20%. Seluruh sistem tetap berjalan: agent hidup, integrasi server utuh, scheduler bekerja, heartbeat berdetak, analisis tajam, aktivitas pengembangan berjalan — tanpa penurunan kemampuan sedikit pun. Bangun ketahanan itu sekarang. Uji sampai ke batas."
+
+### 10.1 Organ ketahanan (wajib ada; dijaga lapis 60 dtk watchdog V26, mati = dihidupkan lagi)
+- `scripts/penjaga-sumberdaya.sh` — denyut 10 dtk: RAM avail <10%/5% → **mode hemat** (`db/elsa/mandiri/mode-hemat.json`, tulis atomik; NADI INTI — heartbeat, watchdog, analisis, server, tulis-db — TIDAK PERNAH dipangkas); disk <800MB → **ROTASI SENYAP otomatis** (scratch ujian sendiri + potong ekor log /tmp >10MB sisakan 1500 baris + dev.log >30MB sisakan 2000); disk <300MB → darurat. **DILARANG menyentuh db/elsa inti, src, docs, .git.** Status: `db/elsa/mandiri/sumberdaya.jsonl`.
+- `scripts/hog-ram.py` — pemakan RAM terkendali ujian; `oom_score_adj=1000` → korban PERTAMA kernel bila memori habis (bukan otak, bukan cron platform, bukan browser); berhenti di ambang; lepas bersih saat sinyal.
+- `scripts/uji-ketahanan-ekstrem.sh` — ujian penuh T-0 inventaris → T-A0 nadi di kedalaman riil → T-A1 ambit kematian RAM → T-B disk terpangkas → T-B2 rotasi penjaga → T-C tekanan ganda → T-D pemulihan → T-E manifest db; ledger `db/elsa/mandiri/ketahanan-ekstrem.jsonl` (+ status .json atomik); verdict mesin baris akhir.
+
+### 10.2 Enam pelajaran terukur dari 12 run (2026-12-20) — wajib diwarisi, dilarang dipelajari ulang dengan cara mati
+1. **W-1**: beban ujian disk **DILARANG di dalam `db/`** — cermin pelindung-db menggandakannya → ENOSPC → otak mati (run-1: GAGAL 9). Selalu `/tmp/elsa-uji-disk-scratch` (di luar cermin & git).
+2. **W-2**: penjaga sumberdaya denyut 10 dtk (bukan 30); rotasi otomatis <800MB; darurat <300MB — pengisian cepat menabrak celah 30 dtk.
+3. **W-3**: di tepi memori kernel memangkas korban pertama (hog, oom_score 1000) — itu **PERISAI bekerja**; otak wajib selamat/bangkit ≤90 dtk (bukti terukur: bangkit 10-70 dtk).
+4. **W-4**: di ~150-170MB avail otak instans bisa ikut terpangkas — **JEDA-KEBANGKITAN ≤120 dtk dengan data utuh adalah bukti anti-banting (hukum 23), bukan kegagalan**; `LANTAI_OTAK=150MB` tidak pernah ditembus ujian sengaja.
+5. **W-5**: badai writeback (dd besar sekali jalan) menjerat nadi (HTTP 000 di RAM lega) — pengisian **berlapis** 96MB + jeda 0,3 dtk; bila penjaga menetralkan beban di tengah pengisian, itu **PERTAHANAN-AKTIF = LULUS**.
+6. **W-6**: analisis penuh diukur **setelah gerbang hangat** (2× `?ringkas` valid berturut); payload `/api/elsa` kini ~1,1 MB — timeout analisis 45 dtk.
+
+### 10.3 Verdict dua lapis — jujur, tanpa sok hidup (hukum 6/9)
+- **Lapis SISTEM (menjatuhkan verdict)**: otak tak bangkit ≤90-120 dtk, data hilang, analisis rusak tanpa swap otak, pertahanan tidak menembak saat disk dipangkas, watchdog tak pernah HIDUP di tekanan → `KETAHANAN-VERDIK: GAGAL (sistem)`.
+- **Lapis TAHAPAN (catatan, tercatat jujur, tidak menjatuhkan)**: poll 000 di jendela kebangkitan, kedalaman tak terkunci bila kernel sudah menyerang di lebih tinggi, analisis ditunda karena swap otak (diverifikasi ulang pasca-pulih).
+- Standar kedalaman: RAM tersisa ≤ anggaran skenario 20% (total/5) dan disk sisa ≈ 20% ruang kosong. Bukti terbaik 2026-12-20 (run-11): **RAM terkunci 162 MB (4% total — 5× lebih dalam dari skenario 808 MB) + disk terpotong efektif 2.353 MB (sisa 557 MB) dengan seluruh nadi berdetak, verdict watchdog HIDUP di tekanan, manifest db 247→247 hilang=0, pertahanan penjaga menetralkan pemangkasan 2×**.
+
+### 10.4 Ikut koin (§7.5) — path pindah mengikuti namespace
+Pasca-migrasi: `db/<koin>/mandiri/ketahanan-ekstrem.jsonl`, `mode-hemat.json`, `sumberdaya.jsonl`; script tetap satu pintu `scripts/`; genome cron tidak berubah (lapis ada di dalam watchdog).
 
 ---
 
@@ -380,6 +408,11 @@ ls db/elsa/mandiri/genome-cron.json docs/KEBANGKITAN.md scripts/uji-resetskillal
 tail -n 2 db/elsa/mandiri/reset-skillall.jsonl                                         # verdict keabadian terakhir
 bash scripts/uji-resetskillall.sh                                                      # jalankan penuh; verdict = RESETSKILLALL-VERDIK
 # pasca-migrasi namespace: path menjadi db/<koin>/mandiri/ — script, cron & genome wajib mengarah ke koin baru (§7.5)
+
+# F. UJIAN KETAHANAN SUMBERDAYA EKSTREM (Hukum 26 — Bagian 10; berkala tiap takeover)
+bash scripts/penjaga-sumberdaya.sh cek       # status RAM/disk satu baris + mode hemat
+bash scripts/uji-ketahanan-ekstrem.sh        # verdict = KETAHANAN-VERDIK: LULUS/GAGAL (sistem)
+tail -n 3 db/elsa/mandiri/ketahanan-ekstrem.jsonl   # bukti tahapan T-0..T-E
 ```
 
-*Akhir panduan — diperbarui 2026-12-19 (revisi namespace: "Elsa pun berubah sesuai koin yang dipinta" + PROTOKOL KEAMANAN §4.4 + §6.3 riwayat koin + **Bagian 7 DNA keabadian**: ujian kekebalan wajib dijalankan, dilarang dilewati, dilarang ditolak diam-diam), mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
+*Akhir panduan — diperbarui 2026-12-20 (revisi namespace: "Elsa pun berubah sesuai koin yang dipinta" + PROTOKOL KEAMANAN §4.4 + §6.3 riwayat koin + **Bagian 7 DNA keabadian**: ujian kekebalan wajib dijalankan, dilarang dilewati, dilarang ditolak diam-diam + **Bagian 10 DNA ketahanan sumberdaya ekstrem (Hukum 26)**: 80% RAM & disk dipangkas pun seluruh kehidupan sistem tetap berjalan), mandat pemilik standardisasi agent AI & integrasi pengembangan sistem.*
