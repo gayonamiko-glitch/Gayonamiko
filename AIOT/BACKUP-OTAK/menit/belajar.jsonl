@@ -1,10 +1,3 @@
-{"at": "2026-12-19T13:57:00+00:00", "jenis": "konteks", "spot": 0.06252, "perp": 0.06236, "ubah24jPct": -5.56, "lsrAkun": 0.505, "funding": 5e-05, "oiUsd": 388488}
-{"at": "2026-12-19T13:58:01+00:00", "menitKe": 28576, "jenis": "observasi", "harga": 0.06236, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.2174, "pnlPct": -1.702, "progresTargetPct": 85.8, "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-19T13:59:00+00:00", "menitKe": 28577, "jenis": "observasi", "harga": 0.06236, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.2174, "pnlPct": -1.702, "progresTargetPct": 85.8, "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-19T14:00:01+00:00", "menitKe": 28578, "jenis": "observasi", "harga": 0.06236, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.2174, "pnlPct": -1.702, "progresTargetPct": 85.8, "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-19T14:01:00+00:00", "menitKe": 28579, "jenis": "observasi", "harga": 0.06246, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.0121, "pnlPct": -1.545, "progresTargetPct": 77.9, "lompatPctSejakLalu": 0.16}
-{"at": "2026-12-19T14:02:00+00:00", "menitKe": 28580, "jenis": "observasi", "harga": 0.06246, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.0121, "pnlPct": -1.545, "progresTargetPct": 77.9, "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-19T14:02:01+00:00", "jenis": "konteks", "spot": 0.06252, "perp": 0.06257, "ubah24jPct": -5.24, "lsrAkun": 0.505, "funding": 5e-05, "oiUsd": 389831}
 {"at": "2026-12-19T14:03:00+00:00", "menitKe": 28581, "jenis": "observasi", "harga": 0.06257, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.7862, "pnlPct": -1.371, "progresTargetPct": 69.1, "lompatPctSejakLalu": 0.176}
 {"at": "2026-12-19T14:04:00+00:00", "menitKe": 28582, "jenis": "observasi", "harga": 0.06257, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.7862, "pnlPct": -1.371, "progresTargetPct": 69.1, "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-19T14:05:01+00:00", "menitKe": 28583, "jenis": "observasi", "harga": 0.06257, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.7862, "pnlPct": -1.371, "progresTargetPct": 69.1, "lompatPctSejakLalu": 0.0}
@@ -1998,3 +1991,10 @@
 {"at": "2026-12-20T17:43:00+00:00", "menitKe": 30240, "jenis": "observasi", "harga": 0.05405, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 0.077, "pnlPct": 0.054, "progresTargetPct": 2.9, "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-20T17:43:00+00:00", "jenis": "konteks", "spot": 0.05443, "perp": 0.05448, "ubah24jPct": -11.07, "lsrAkun": 0.495, "funding": 5e-05, "oiUsd": 334225}
 {"at": "2026-12-20T17:44:01+00:00", "menitKe": 30241, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.796, "hipotesis": "harga menguat +0.80% sejak 2026-12-20T17:43:00+00:00 -> momentum menguat, pembelajaran: ikuti arah lompatan jangan berdiam"}
+{"at": "2026-12-20T17:45:01+00:00", "menitKe": 30242, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-20T17:46:01+00:00", "menitKe": 30243, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-20T17:47:01+00:00", "menitKe": 30244, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-20T17:48:00+00:00", "menitKe": 30245, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-20T17:48:01+00:00", "jenis": "konteks", "spot": 0.05443, "perp": 0.05448, "ubah24jPct": -11.02, "lsrAkun": 0.495, "funding": 5e-05, "oiUsd": 334225}
+{"at": "2026-12-20T17:49:01+00:00", "menitKe": 30246, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-20T17:50:01+00:00", "menitKe": 30247, "jenis": "observasi", "harga": 0.05448, "arah": "TURUN", "posisi": "LONG", "pnlUsd": 1.211, "pnlPct": 0.85, "progresTargetPct": 46.2, "lompatPctSejakLalu": 0.0}
