@@ -1,14 +1,14 @@
 {
- "at": "2026-12-20T05:47:44Z",
+ "at": "2026-12-20T05:52:55Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 53.2,
+ "masihNaikSkor": 44.5,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10262,
+ "harga": 0.10267,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 1328.8,
- "drawdownPct": 5.8,
+ "umurPuncakMenit": 1333.8,
+ "drawdownPct": 5.76,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.17%, 8/15 menit positif",
-  "puncak 24j 1329 mnt lalu, harga 5.8% di bawahnya",
+  "momen5m -0.02%, 7/15 menit positif",
+  "puncak 24j 1334 mnt lalu, harga 5.8% di bawahnya",
   "tarik-balik 5.8% dari puncak",
-  "imbang beli +66%",
-  "perubahan 24j -2.91%",
+  "imbang beli +59%",
+  "perubahan 24j -2.87%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
+  "ritme menit naik 7/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-20T05:47:44Z",
+  "at": "2026-12-20T05:52:55Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-20T04:47:42Z",
+  "prediksiAt": "2026-12-20T04:52:52Z",
   "prediksi": "NAIK",
-  "harga0": 0.1047,
-  "harga60m": 0.10262,
-  "chgPct": -1.99,
+  "harga0": 0.10468,
+  "harga60m": 0.10267,
+  "chgPct": -1.92,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-20T05:47:44Z",
+  "at": "2026-12-20T05:52:55Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.61M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.26% / Dropstab +22.67%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313610897,
+  "modelBeredar": 313613042,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.26,
    "vsDropstabPct": 22.67,
