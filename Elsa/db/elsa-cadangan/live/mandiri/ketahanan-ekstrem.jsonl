@@ -247,3 +247,17 @@
 {"at":"2026-12-20T11:16:13.000Z","tahap":"T-C","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 60 dtk"}}
 {"at":"2026-12-20T11:16:45.000Z","tahap":"T-C","kejadian":"nadi-bangkit-gerbang","detail":{"tungguDetik":30}}
 {"at":"2026-12-20T11:17:20.000Z","tahap":"T-C","kejadian":"korpus-kernel","detail":{"minAvailMb":206,"bangkitDetik":10}}
+{"at":"2026-12-20T11:17:37.000Z","tahap":"T-C","kejadian":"korpus-kernel-ulang","detail":{"minAvailMb":247,"bangkitDetik":10}}
+{"at":"2026-12-20T11:17:37.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":137,"diskFreeMb":2948,"dijanjanMb":2375,"minRamMb":206}}
+{"at":"2026-12-20T11:17:37.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":134,"diskFreeMb":2948}}
+{"at":"2026-12-20T11:17:48.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":2023,"diskFreeMb":2948}}
+{"at":"2026-12-20T11:17:55.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":1837,"diskFreeMb":2945}}
+{"at":"2026-12-20T11:18:01.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:19:28.000Z","tahap":"T-C","kejadian":"analisis-tertunda-swap-otak","detail":{"percobaan":5,"catatan":"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D"}}
+{"at":"2026-12-20T11:19:40.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":000,"availMb":2666,"diskFreeMb":2986}}
+{"at":"2026-12-20T11:19:40.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"poll4 HTTP 000"}}
+{"at":"2026-12-20T11:19:52.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":000,"availMb":2645,"diskFreeMb":2986}}
+{"at":"2026-12-20T11:19:52.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"poll5 HTTP 000"}}
+{"at":"2026-12-20T11:20:01.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1945,"diskFreeMb":2986}}
+{"at":"2026-12-20T11:20:47.000Z","tahap":"T-D","kejadian":"GAGAL","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1264MB vs ≥300, disk 2986MB vs ≥2821, wd=OK, analisis=rusak)"}}
+{"at":"2026-12-20T11:20:47.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":246,"filePasca":246,"hilang":0}}
