@@ -88823,3 +88823,5 @@
 {"at":"2026-12-20T15:21:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":2314,"mode":"dev.sh"}}
 {"at":"2026-12-20T15:22:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":2344,"mode":"dev.sh"}}
 {"at":"2026-12-20T15:23:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":2375,"mode":"dev.sh"}}
+{"at":"2026-12-20T15:23:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":2405,"mode":"dev.sh"}}
+{"at":"2026-12-20T15:24:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":2435,"mode":"dev.sh"}}
