@@ -140,7 +140,7 @@ export async function register() {
       const { denyutGuruLatar } = await import('./lib/elsa/guru');
       const g = globalThis as unknown as { __elsaGuruLatarTimer?: NodeJS.Timeout };
       if (!g.__elsaGuruLatarTimer) {
-        setTimeout(() => { void denyutGuruLatar(); }, 45_000); // denyut pertama
+        setTimeout(() => { void denyutGuruLatar(); }, 90_000); // denyut pertama — V21c: ditunda agar boot ramping (RAM kotak 4GB) — interval tetap 30 mnt
         g.__elsaGuruLatarTimer = setInterval(() => { void denyutGuruLatar(); }, 30 * 60 * 1000);
       }
     } catch {
@@ -238,7 +238,7 @@ export async function register() {
             tulisLaporan(data);
           } catch { /* denyut kalah satu beat — beat berikutnya mencoba; snapshot anti-mati tetap tersaji */ }
         };
-        setTimeout(() => { void denyutMossad(); }, 20_000); // denyut pertama setelah organ sekitar hangat
+        setTimeout(() => { void denyutMossad(); }, 45_000); // denyut pertama — V21c: ditunda agar badai boot (kompilasi + pemanas) selesai dulu, RAM tak menjunam di detik rapuh
         g.__elsaMossadTimer = setInterval(() => { void denyutMossad(); }, 3 * 60 * 1000);
       }
     } catch {

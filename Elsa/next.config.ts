@@ -19,23 +19,19 @@ const nextConfig: NextConfig = {
   // membuat kompilasi besar jarang; batas 600MB hanya membuat GC lebih rajin
   // saat kompilasi — kualitas analisis nol sentuhan.
   turbopackMemoryLimit: 600 * 1024 * 1024,
-  // V21 — CACHE KOMPILASI PERSISTEN (keluhan pemilik 2026-12-20 sore: "paling
-  // crash besar, load delay lama untuk masuk ke laman utama"). Bukti dev.log:
-  //   GET / 200 in 15.4s (compile: 15.1s) · 19.1s (18.9s) · 9.5s (9.4s)
-  // — render hanya 70-284ms; sisanya SEMUA kompilasi dingin. Sandbox ELSA
-  // didaur ulang antar aktivitas: SEMUA proses mati, platform boot ulang
-  // `next dev` tanpa cache → setiap daur ulang pengguna pertama menanggung
-  // 9-19 dtk kompilasi halaman 13.318 baris, lalu saat RAM ketat (bukti
-  // 13:52Z: RSS server 1.639 MB, RAM sisa 444 MB) proses mati di tengah
-  // kompilasi → 502 → lingkaran mati yang sama berulang.
-  // Fix resmi Next 16.1.1 (config-schema.js:299): cache kompilasi dev
-  // ditulis ke disk (.next) dan dipakai ulang antar proses — daur ulang
-  // berikutnya menyaji halaman dalam hitungan detik, bukan puluhan detik.
-  // Spike RSS kompilasi ikut turun → jendela mati mengecil. Analisis tidak
-  // disentuh sama sekali: nol perubahan logika, nol penurunan kualitas.
-  experimental: {
-    turbopackFileSystemCacheForDev: true,
-  },
+  // V21c — CACHE PERSISTEN DILEPAS (uji A/B terukur 2026-12-20 14:06-14:15Z):
+  // dengan flag ON, tiap boot turbopack menjalankan "filesystem cache
+  // database compaction in 10.0s" — badai IO+RAM di detik-detik paling rapuh
+  // — dan kompilasi "/" TETAP 17.4s tiap boot (cache lintas-proses tak
+  // mempercepat rute raksasa; hanya rute kecil yang pulih ke 1.8µs). Hasil:
+  // RAM menyentuh 94% saat boot, kernel menembak server SEHAT (bukti:
+  // dev.log hangat 8-28ms lalu proses lenyap tanpa galat). Netto negatif di
+  // kotak 4GB → flag dilepas, cache 2.0GB dibuang, boot kembali ramping.
+  // Pemanas halaman (instrumentation V20) tetap membayar satu-satunya
+  // kompilasi saat kotak sepi; entri hangat tetap 22-330ms.
+  // (Bukti awal V21: GET / 200 in 15.4s compile 15.1s · 19.1s · 9.5s;
+  // dua kompilasi per boot 18.5s+9.1s ditertakkan lewat /db/ di .gitignore
+  // — watcher tak lagi banjir event tulisan organ.)
 };
 
 export default nextConfig;

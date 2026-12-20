@@ -1,18 +1,1 @@
-{
- "at": "2026-12-20T14:14:50.095Z",
- "atTerakhir": "2026-12-20T14:14:50.095Z",
- "detakKe": 103158,
- "aksiTeks": "runtime #1 · sasaran [kerja-dalam] briefing · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 22%",
- "sasaran": "pasal 6 SELF-MAINTENANCE — PEMELIHARAAN DIRI",
- "kategori": "PASAL-WASIAT",
- "detail": "Kenali penurunan performa sebelum menjadi kerusakan; perbaiki kelemahan sebelum menjadi kegagalan.",
- "kerjaDalam": "briefing",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-20T14:20:25.514Z", "atTerakhir": "2026-12-20T14:20:25.514Z", "detakKe": 103161, "aksiTeks": "sasaran [BERBURU] gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih) · kerja dalam briefing/SENYAP (http 000000) · ujian 500 · push TIDAK · kode 500 · umur push 0.0j", "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)", "kategori": "BERBURU", "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi", "kerjaDalam": "briefing", "kerjaHttp": "000000", "kerjaBukti": "SENYAP", "kodeHttp": "500", "ujianHttp": "500", "umurPushJam": "0.0", "push": "TIDAK"}
