@@ -220,3 +220,24 @@
 {"at":"2026-12-20T11:11:08.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":153,"diskFreeMb":3025,"korpusKernel":1,"pertahananAktif":1,"flap":0}}
 {"at":"2026-12-20T11:11:52.000Z","tahap":"T-D","kejadian":"GAGAL","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 818MB vs ≥300, disk 3019MB vs ≥2697, wd=OK, analisis=rusak)"}}
 {"at":"2026-12-20T11:11:52.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":246,"filePasca":246,"hilang":0}}
+{"at":"2026-12-20T11:13:06.000Z","tahap":"MULAI","kejadian":"ujian-dimulai","detail":{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}}
+{"at":"2026-12-20T11:13:07.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":223,"ramAvailPct":5,"diskFreeMb":3121,"anggaranRam20Mb":808,"rssOtakMb":1870}}
+{"at":"2026-12-20T11:13:07.000Z","tahap":"T-A0","kejadian":"LULUS","detail":{"kode":200,"kedalamanRamPct":5,"anggaranSkenario20Mb":808}}
+{"at":"2026-12-20T11:13:12.000Z","tahap":"T-A1","kejadian":"ambang-terkunci","detail":{"percobaan":1,"availMb":165,"dariMb":238}}
+{"at":"2026-12-20T11:13:12.000Z","tahap":"T-A1","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":162}}
+{"at":"2026-12-20T11:13:24.000Z","tahap":"T-A1","kejadian":"denyut-poll2","detail":{"kode":000,"availMb":2518}}
+{"at":"2026-12-20T11:13:24.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll2 HTTP 000 di avail 2518MB"}}
+{"at":"2026-12-20T11:13:36.000Z","tahap":"T-A1","kejadian":"denyut-poll3","detail":{"kode":000,"availMb":2661}}
+{"at":"2026-12-20T11:13:36.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll3 HTTP 000 di avail 2660MB"}}
+{"at":"2026-12-20T11:14:11.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"watchdog verdict tak terbaca: WD-VERDIK: GAGAL kode=000 penjaga=0"}}
+{"at":"2026-12-20T11:14:23.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":000,"availMb":2672}}
+{"at":"2026-12-20T11:14:23.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll4 HTTP 000 di avail 2672MB"}}
+{"at":"2026-12-20T11:14:35.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":000,"availMb":2667}}
+{"at":"2026-12-20T11:14:35.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll5 HTTP 000 di avail 2668MB"}}
+{"at":"2026-12-20T11:14:47.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":000,"availMb":2671}}
+{"at":"2026-12-20T11:14:47.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"poll6 HTTP 000 di avail 2671MB"}}
+{"at":"2026-12-20T11:15:39.000Z","tahap":"T-A1","kejadian":"otak-terpangkas-di-tepi","detail":{"availSetelahHogMb":1869,"bangkitDetik":50}}
+{"at":"2026-12-20T11:15:39.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":1869,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:15:51.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2383,"terpotongEfektifMb":330,"sisaFreeMb":2791}}
+{"at":"2026-12-20T11:15:52.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":2791}}
+{"at":"2026-12-20T11:16:00.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2788}}

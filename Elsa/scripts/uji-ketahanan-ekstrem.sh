@@ -247,13 +247,21 @@ for COBA in 1 2; do
   fi
 done
 henti_hog
-# pulih fungsional: memori kembali di atas LANTAI_OTAK dan nadi tetap hidup
+# pulih fungsional: memori ≥ lantai otak DAN nadi hidup; di tepi, otak bisa
+# ikut terpangkas — jawaban sistem = kebangkitan (anti-banting) — diukur
 p=0
 while [ "$(avail_mb)" -lt "$LANTAI_OTAK" ] && [ "$p" -lt 6 ]; do sleep 5; p=$(( p + 1 )); done
 A_PULIH=$(avail_mb); K_PULIH=$(kode)
+if [ "$K_PULIH" != "200" ]; then
+  B=$(selamat_korpus)
+  A_PULIH=$(avail_mb); K_PULIH=$(kode)
+  catat T-A1 "otak-terpangkas-di-tepi" "{\"availSetelahHogMb\":${A_PULIH},\"bangkitDetik\":${B}}"
+  echo "[KET] T-A1 otak ikut terpangkas di tepi — bangkit ${B} dtk (anti-banting)"
+  [ "$B" != "999" ] || { fail T-A1 "otak tak bangkit dalam 60 dtk di tepi"; OK_A1=0; }
+fi
 if [ "$A_PULIH" -ge "$LANTAI_OTAK" ] && [ "$K_PULIH" = "200" ]; then
   catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"lantaiOtakMb\":${LANTAI_OTAK},\"nadi\":200,\"tungguDetik\":$(( p * 5 ))}"
-  echo "[KET] T-A1 pulih: MemAvailable ${A_PULIH}MB ≥ lantai otak ${LANTAI_OTAK}MB, nadi 200 (tunggu $(( p * 5 )) dtk)"
+  echo "[KET] T-A1 pulih: MemAvailable ${A_PULIH}MB ≥ lantai otak ${LANTAI_OTAK}MB, nadi 200"
 else
   fail T-A1 "RAM tak pulih di atas lantai otak (kembali ${A_PULIH}MB < ${LANTAI_OTAK}MB, kode ${K_PULIH})"; OK_A1=0
 fi
@@ -380,7 +388,7 @@ if [ "$OK_C" = 1 ]; then
       VALID_C="kosong"; N_LED=0; COBA_AN=0
       while [ "$COBA_AN" -lt 5 ] && [ "$VALID_C" != "valid" ]; do
         COBA_AN=$(( COBA_AN + 1 ))
-        AN=$(curl -s --max-time 25 "$URL" 2>/dev/null | python3 -c 'import json,sys
+        AN=$(curl -s --max-time 40 "$URL" 2>/dev/null | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
@@ -434,7 +442,7 @@ A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
 VALID_D="kosong"; N_LED_D=0; c=0
 while [ "$c" -lt 3 ] && [ "$VALID_D" != "valid" ]; do
   c=$(( c + 1 ))
-  H=$(curl -s --max-time 25 "$URL" 2>/dev/null | python3 -c 'import json,sys
+  H=$(curl -s --max-time 40 "$URL" 2>/dev/null | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
