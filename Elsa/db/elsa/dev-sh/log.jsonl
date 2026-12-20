@@ -88333,3 +88333,5 @@
 {"at":"2026-12-20T11:39:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T11:39:26.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET / 200 in 11.4s (compile: 10.0s, render: 1351ms)  GET / 200 in 18.0s (compile: 16.6s, render: 1342ms)  GET /api/elsa/wallstreet 200 in 3.3s (compile: 9ms, proxy.ts: 3ms, render: 3.3s)  POST /api/elsa/briefing 200 in 214ms (compile: 197ms, proxy.ts: 3ms, re","restart_ke":2}}
 {"at":"2026-12-20T11:39:26.000Z","peristiwa":"MULAI","detail":{"pid":17148,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T11:39:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T11:39:59.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"- Environments: .env  ✓ Starting... ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy ✓ Ready in 6.2s ○ Compiling /api/elsa ... "}}

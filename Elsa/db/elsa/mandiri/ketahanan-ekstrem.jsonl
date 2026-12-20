@@ -321,3 +321,30 @@
 {"at":"2026-12-20T11:39:06.000Z","tahap":"MULAI","kejadian":"ujian-dimulai","detail":{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}}
 {"at":"2026-12-20T11:39:06.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":1797,"ramAvailPct":44,"diskFreeMb":2930,"anggaranRam20Mb":808,"rssOtakMb":1135}}
 {"at":"2026-12-20T11:39:06.000Z","tahap":"T-A0","kejadian":"LULUS","detail":{"kode":200,"kedalamanRamPct":44,"anggaranSkenario20Mb":808}}
+{"at":"2026-12-20T11:40:28.000Z","tahap":"T-A1","kejadian":"korpus-kernel","detail":{"percobaan":1,"minAvailMb":189,"bangkitDetik":999}}
+{"at":"2026-12-20T11:40:28.000Z","tahap":"T-A1","kejadian":"GAGAL-SISTEM","detail":{"alasan":"korpus kernel 1: otak tak bangkit dalam 60 dtk"}}
+{"at":"2026-12-20T11:41:24.000Z","tahap":"T-A1","kejadian":"otak-terpangkas-di-tepi","detail":{"availSetelahHogMb":1870,"bangkitDetik":50}}
+{"at":"2026-12-20T11:41:24.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":1870,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:41:35.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2319,"terpotongEfektifMb":2316,"sisaFreeMb":614}}
+{"at":"2026-12-20T11:41:37.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":614}}
+{"at":"2026-12-20T11:41:45.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2918}}
+{"at":"2026-12-20T11:41:45.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":2,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
+{"at":"2026-12-20T11:41:45.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2316,"sisaFreeMb":614,"pertahananAktif":1}}
+{"at":"2026-12-20T11:41:45.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":2918,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-20T11:42:05.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":144,"diskFreeMb":2891,"dijanjanMb":2318,"minRamMb":145}}
+{"at":"2026-12-20T11:42:05.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":140,"diskFreeMb":2891}}
+{"at":"2026-12-20T11:42:05.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":2891}}
+{"at":"2026-12-20T11:42:12.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":275,"diskFreeMb":2891}}
+{"at":"2026-12-20T11:42:12.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":2891}}
+{"at":"2026-12-20T11:42:19.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":228,"diskFreeMb":2891}}
+{"at":"2026-12-20T11:42:19.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":2891}}
+{"at":"2026-12-20T11:42:21.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:43:36.000Z","tahap":"T-C","kejadian":"analisis-tertunda-swap-otak","detail":{"percobaan":5,"catatan":"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D"}}
+{"at":"2026-12-20T11:44:27.000Z","tahap":"T-C","kejadian":"jeda-kebangkitan","detail":{"detik":54,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:44:27.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1906,"diskFreeMb":2887}}
+{"at":"2026-12-20T11:44:27.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":4,"diskFreeKembaliMb":2887}}
+{"at":"2026-12-20T11:44:34.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":1783,"diskFreeMb":2887}}
+{"at":"2026-12-20T11:44:34.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":5,"diskFreeKembaliMb":2887}}
+{"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1183,"diskFreeMb":2887}}
+{"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":2887}}
+{"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":140,"diskFreeMb":2891,"korpusKernel":0,"pertahananAktif":1,"flap":0}}

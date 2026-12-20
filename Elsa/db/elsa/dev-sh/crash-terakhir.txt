@@ -1,40 +1,12 @@
- GET /api/elsa 200 in 103ms (compile: 40ms, proxy.ts: 42ms, render: 21ms)
- GET /api/elsa 200 in 118ms (compile: 10ms, proxy.ts: 3ms, render: 105ms)
- GET /api/elsa 200 in 201ms (compile: 30ms, proxy.ts: 5ms, render: 166ms)
- GET /api/elsa 200 in 205ms (compile: 104ms, proxy.ts: 8ms, render: 92ms)
- GET /api/elsa 200 in 153ms (compile: 96ms, proxy.ts: 3ms, render: 55ms)
- GET /api/elsa/radar-roso 200 in 1275ms (compile: 502ms, proxy.ts: 3ms, render: 770ms)
- GET /api/elsa/radar-roso 200 in 1421ms (compile: 487ms, proxy.ts: 6ms, render: 928ms)
- GET /api/elsa 200 in 88ms (compile: 3ms, proxy.ts: 3ms, render: 82ms)
- GET /api/elsa/wallstreet 200 in 2.3s (compile: 316ms, proxy.ts: 9ms, render: 1928ms)
- GET /api/elsa 200 in 102ms (compile: 11ms, proxy.ts: 3ms, render: 87ms)
- GET /api/elsa/wallstreet 200 in 2.6s (compile: 546ms, proxy.ts: 7ms, render: 2.1s)
- GET /api/elsa/praduga 200 in 83ms (compile: 77ms, proxy.ts: 1948µs, render: 4ms)
- GET /api/elsa/tokenomik 200 in 428ms (compile: 418ms, proxy.ts: 2ms, render: 7ms)
- GET /api/elsa/jalur 200 in 577ms (compile: 406ms, proxy.ts: 27ms, render: 144ms)
- GET /api/elsa/wallstreet 200 in 236ms (compile: 8ms, proxy.ts: 30ms, render: 198ms)
- GET /api/elsa/lmcf 200 in 957ms (compile: 530ms, proxy.ts: 2ms, render: 425ms)
- GET /api/elsa/wallstreet 200 in 288ms (compile: 2ms, proxy.ts: 1816µs, render: 284ms)
- GET /api/elsa/lmcf 200 in 349ms (compile: 16ms, proxy.ts: 4ms, render: 330ms)
- GET /api/elsa/gravitas 200 in 1110ms (compile: 520ms, proxy.ts: 6ms, render: 583ms)
- GET /api/elsa/bissbol 200 in 4.7s (compile: 687ms, proxy.ts: 9ms, render: 4.0s)
- GET /api/elsa/bissbol 200 in 4.7s (compile: 744ms, proxy.ts: 24ms, render: 4.0s)
- GET /api/elsa/radar-roso 200 in 9ms (compile: 4ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/radar-roso 200 in 11ms (compile: 5ms, proxy.ts: 3ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 830ms (compile: 3ms, proxy.ts: 1878µs, render: 826ms)
- GET /api/elsa/bissbol 200 in 296ms (compile: 277ms, proxy.ts: 15ms, render: 5ms)
- GET /api/elsa/mossad 200 in 2.4s (compile: 332ms, proxy.ts: 3ms, render: 2.0s)
- GET /api/elsa/wallstreet 200 in 1414ms (compile: 2ms, proxy.ts: 1716µs, render: 1410ms)
- GET /api/elsa/nadi 200 in 493ms (compile: 267ms, proxy.ts: 162ms, render: 64ms)
- GET /api/elsa 200 in 175ms (compile: 108ms, proxy.ts: 11ms, render: 56ms)
- GET /api/elsa/lmcf 200 in 92ms (compile: 75ms, proxy.ts: 10ms, render: 7ms)
- GET /api/elsa 200 in 1128ms (compile: 209ms, proxy.ts: 15ms, render: 904ms)
- GET /api/elsa/wallstreet 200 in 1177ms (compile: 285ms, proxy.ts: 15ms, render: 877ms)
- GET /api/elsa/nadi 200 in 273ms (compile: 80ms, proxy.ts: 7ms, render: 186ms)
- GET / 200 in 18.7s (compile: 16.9s, render: 1770ms)
- GET / 200 in 11.4s (compile: 10.0s, render: 1351ms)
- GET / 200 in 18.0s (compile: 16.6s, render: 1342ms)
- GET /api/elsa/wallstreet 200 in 3.3s (compile: 9ms, proxy.ts: 3ms, render: 3.3s)
- POST /api/elsa/briefing 200 in 214ms (compile: 197ms, proxy.ts: 3ms, render: 13ms)
- GET /api/elsa 200 in 48ms (compile: 3ms, proxy.ts: 2ms, render: 43ms)
- GET /api/elsa 200 in 22ms (compile: 1849µs, proxy.ts: 2ms, render: 18ms)
+⚠ Invalid next.config.ts options detected: 
+⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.9.27:3000
+- Environments: .env
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 6.2s
+○ Compiling /api/elsa ...

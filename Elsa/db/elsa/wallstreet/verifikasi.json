@@ -1,6 +1,6 @@
 {
- "at": "2026-12-20T11:39:24.098Z",
- "atPayload": "2026-12-20T11:39:24.032Z",
+ "at": "2026-12-20T11:44:46.897Z",
+ "atPayload": "2026-12-20T11:44:46.770Z",
  "umurPayloadDetik": 0,
  "strukturValid": "8/8",
  "rincian": [
@@ -40,7 +40,7 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.10247,
+  "hargaKini": 0.10231,
   "fase": "FASE 3 · RETAIL MASUK — uang kerja keras mengalir, harga naik karena permintaan",
   "nBendera": 5
  },
