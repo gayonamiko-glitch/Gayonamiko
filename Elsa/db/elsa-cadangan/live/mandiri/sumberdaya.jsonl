@@ -49,3 +49,6 @@
 {"at":"2026-12-20T10:50:51.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":345,"ramPct":8,"diskFreeMb":3047}}
 {"at":"2026-12-20T10:51:12.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2401,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
 {"at":"2026-12-20T10:51:12.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":2401,"diskFreeMb":3040}}
+{"at":"2026-12-20T10:51:32.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2401,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
+{"at":"2026-12-20T10:51:32.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":2401,"diskFreeMb":3028}}
+{"at":"2026-12-20T10:51:42.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2687,"ramPct":66,"diskFreeMb":3017}}

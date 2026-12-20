@@ -99,3 +99,14 @@
 {"at":"2026-12-20T10:51:17.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":2,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
 {"at":"2026-12-20T10:51:17.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2421,"sisaFreeMb":640,"pertahananAktif":1}}
 {"at":"2026-12-20T10:51:17.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":3040}}
+{"at":"2026-12-20T10:51:32.000Z","tahap":"T-C","kejadian":"korpus-kernel","detail":{"minAvailMb":232,"kodeSetelahKorpus":200}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":154,"diskFreeMb":3020,"dijanjanMb":2400,"minRamMb":153}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":154,"diskFreeMb":3020}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":3020}}
+{"at":"2026-12-20T10:51:56.000Z","tahap":"T-C","kejadian":"flap-terpulih","detail":{"kodeAwal":000,"pulihDetik":5}}
+{"at":"2026-12-20T10:51:57.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":1568,"diskFreeMb":3017}}
+{"at":"2026-12-20T10:51:57.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":3017}}
+{"at":"2026-12-20T10:52:08.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":1170,"diskFreeMb":3013}}
+{"at":"2026-12-20T10:52:08.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":3013}}
+{"at":"2026-12-20T10:52:13.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T10:52:14.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"analisis penuh rusak (kosong)"}}

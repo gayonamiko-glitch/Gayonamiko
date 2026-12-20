@@ -100,3 +100,21 @@
 {"at":"2026-12-20T10:51:17.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2421,"sisaFreeMb":640,"pertahananAktif":1}}
 {"at":"2026-12-20T10:51:17.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":3040}}
 {"at":"2026-12-20T10:51:32.000Z","tahap":"T-C","kejadian":"korpus-kernel","detail":{"minAvailMb":232,"kodeSetelahKorpus":200}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":154,"diskFreeMb":3020,"dijanjanMb":2400,"minRamMb":153}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":154,"diskFreeMb":3020}}
+{"at":"2026-12-20T10:51:36.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":3020}}
+{"at":"2026-12-20T10:51:56.000Z","tahap":"T-C","kejadian":"flap-terpulih","detail":{"kodeAwal":000,"pulihDetik":5}}
+{"at":"2026-12-20T10:51:57.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":1568,"diskFreeMb":3017}}
+{"at":"2026-12-20T10:51:57.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":2,"diskFreeKembaliMb":3017}}
+{"at":"2026-12-20T10:52:08.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":1170,"diskFreeMb":3013}}
+{"at":"2026-12-20T10:52:08.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":3,"diskFreeKembaliMb":3013}}
+{"at":"2026-12-20T10:52:13.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T10:52:14.000Z","tahap":"T-C","kejadian":"GAGAL","detail":{"alasan":"analisis penuh rusak (kosong)"}}
+{"at":"2026-12-20T10:52:22.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":412,"diskFreeMb":3076}}
+{"at":"2026-12-20T10:52:22.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":4,"diskFreeKembaliMb":3076}}
+{"at":"2026-12-20T10:52:29.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":364,"diskFreeMb":3076}}
+{"at":"2026-12-20T10:52:29.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":5,"diskFreeKembaliMb":3076}}
+{"at":"2026-12-20T10:52:36.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":472,"diskFreeMb":3076}}
+{"at":"2026-12-20T10:52:36.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":3076}}
+{"at":"2026-12-20T10:52:48.000Z","tahap":"T-D","kejadian":"LULUS","detail":{"kode":200,"tungguDetik":10,"availPulihMb":332,"stabilMenungguDetik":0,"diskFreePulihMb":3052,"otakTerganti":1,"pidAwal":"28457","pidAkhir":"31113"}}
+{"at":"2026-12-20T10:52:48.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":247,"hilang":0}}
