@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Panduan Mode Mandiri ELSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@page { size: 794px 1123px; margin: 0; }
+:root {
+  --bg: #0a1628;
+  --bg-deep: #06101f;
+  --card: rgba(77, 168, 218, 0.07);
+  --card-strong: rgba(77, 168, 218, 0.12);
+  --border: rgba(77, 168, 218, 0.22);
+  --border-soft: rgba(77, 168, 218, 0.14);
+  --text: #dbe7f3;
+  --text-bright: #e8f0f8;
+  --muted: #7a9bb8;
+  --accent: #4da8da;
+  --accent-2: #2d7ab3;
+  --header-fill: #1a4a7a;
+}
+html, body {
+  margin: 0; padding: 0;
+  width: 794px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', 'Noto Sans SC', 'Liberation Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media screen {
+  html {
+    height: auto;
+    display: flex;
+    justify-content: center;
+    background: #0a1628;
+  }
+  body {
+    transform-origin: top center;
+    scale: min(1, calc(100vw / 794));
+    margin: 0 auto;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+  }
+}
+p, td, li {
+  line-break: strict;
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+/* ---------- SAMPUL (Template 07 Crystal Blue) ---------- */
+.cover {
+  width: 794px; height: 1123px;
+  position: relative;
+  box-sizing: border-box;
+  break-after: page;
+  overflow: hidden;
+}
+.cover .glow-a {
+  position: absolute; left: 0; top: 0; width: 420px; height: 420px;
+  background: radial-gradient(circle at 30% 30%, rgba(45, 122, 179, 0.16), rgba(45, 122, 179, 0) 68%);
+}
+.cover .glow-b {
+  position: absolute; right: 0; bottom: 0; width: 480px; height: 480px;
+  background: radial-gradient(circle at 72% 74%, rgba(45, 122, 179, 0.14), rgba(45, 122, 179, 0) 66%);
+}
+.cover .frame {
+  position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--accent);
+}
+.cover .kicker {
+  position: absolute; left: 104px; top: 148px;
+  font-size: 11pt; font-weight: 300; letter-spacing: 5px;
+  text-transform: uppercase; color: var(--accent);
+}
+.cover .hero {
+  position: absolute; left: 104px; top: 226px;
+  font-size: 50pt; font-weight: 900; line-height: 1.12;
+  color: var(--text-bright); max-width: 600px;
+  text-shadow: 0 0 24px rgba(77, 168, 218, 0.35);
+}
+.cover .hero-sub {
+  position: absolute; left: 104px; top: 462px;
+  font-size: 15pt; font-weight: 500; color: var(--accent);
+  letter-spacing: 0.5px;
+}
+.cover .summary {
+  position: absolute; left: 104px; top: 540px;
+  font-size: 15px; line-height: 1.75; color: var(--muted);
+  max-width: 540px; text-align: left;
+}
+.cover .org {
+  position: absolute; left: 104px; top: 760px;
+  font-size: 18px; font-weight: 700; color: var(--text-bright);
+}
+.cover .org-sub {
+  position: absolute; left: 104px; top: 794px;
+  font-size: 12px; color: var(--muted); letter-spacing: 1px;
+}
+.cover .chips {
+  position: absolute; left: 104px; top: 868px;
+  display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px;
+}
+.cover .chip {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10.5px; letter-spacing: 1px;
+  padding: 6px 12px; border-radius: 999px;
+}
+.cover .date {
+  position: absolute; left: 104px; bottom: 108px;
+  font-size: 10pt; color: var(--muted); letter-spacing: 3px;
+  text-transform: uppercase;
+}
+/* ---------- ISI ---------- */
+.main-content {
+  padding: 54px 64px 44px 64px;
+}
+.chapter-header {
+  break-after: avoid;
+  break-inside: avoid;
+  margin-top: 26px;
+  margin-bottom: 14px;
+}
+.section-tag {
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.section-title {
+  font-size: 24px; font-weight: 800; line-height: 1.2;
+  color: var(--text-bright); margin-bottom: 10px;
+}
+.divider {
+  height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), rgba(77, 168, 218, 0));
+  margin-bottom: 14px;
+}
+h3.sub {
+  font-size: 17px; font-weight: 700; color: var(--text-bright);
+  margin: 18px 0 8px 0; break-after: avoid;
+}
+p.body-text { margin: 0 0 12px 0; }
+.lead { color: var(--text); }
+.small-note {
+  font-size: 12px; color: var(--muted); margin-top: 4px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  break-inside: avoid;
+  margin-bottom: 13px;
+}
+.card .q {
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 6px;
+}
+.card .a-title {
+  font-size: 16px; font-weight: 700; color: var(--text-bright);
+  margin-bottom: 6px;
+}
+.callout {
+  border-left: 3px solid var(--accent);
+  background: var(--card-strong);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  break-inside: avoid;
+  margin: 12px 0 14px 0;
+}
+.callout .c-title {
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 5px;
+}
+code {
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 0.92em;
+  background: rgba(77, 168, 218, 0.10);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #9cc3e8;
+}
+pre {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 11.5px; line-height: 1.6;
+  color: #9cc3e8;
+  white-space: pre-wrap;
+  word-break: break-all;
+  text-align: left;
+  break-inside: avoid;
+  margin: 8px 0 14px 0;
+}
+pre .cm { color: #5a7a96; }
+.step-head {
+  break-after: avoid;
+  font-size: 13.5px; font-weight: 700; color: var(--text-bright);
+  margin: 14px 0 4px 0;
+}
+.step-head .n {
+  display: inline-block;
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 11px; color: var(--bg);
+  background: var(--accent);
+  border-radius: 5px;
+  padding: 1px 8px;
+  margin-right: 8px;
+  font-weight: 700;
+}
+/* ---------- DIAGRAM 3 LAPIS ---------- */
+.diagram { break-inside: avoid; margin: 14px 0 16px 0; }
+.band {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 12px 16px;
+  break-inside: avoid;
+}
+.band .b-title {
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.band .b-note { font-size: 12px; color: var(--muted); margin-top: 8px; text-align: left; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.chip-row .item {
+  flex: 0 1 auto;
+  min-width: 60px; max-width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  background: rgba(10, 22, 40, 0.65);
+  padding: 6px 11px;
+  font-size: 12px; color: var(--text);
+  overflow-wrap: break-word;
+}
+.link-line {
+  width: 2px; height: 22px;
+  background: rgba(77, 168, 218, 0.45);
+  margin: 6px auto;
+}
+.link-label {
+  text-align: center;
+  font-family: 'JetBrains Mono', 'Liberation Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; color: var(--muted);
+  text-transform: uppercase;
+  margin: 2px 0 6px 0;
+}
+/* ---------- TABEL ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin: 10px 0 16px 0;
+}
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th {
+  background: var(--header-fill);
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 10px;
+  font-size: 12px;
+}
+td {
+  border-bottom: 1px solid var(--border-soft);
+  padding: 8px 10px;
+  vertical-align: top;
+  color: var(--text);
+}
+tbody tr:nth-child(odd) { background: rgba(77, 168, 218, 0.045); }
+.keep-table { break-inside: avoid; }
+/* ---------- STATUS DUA BARIS ---------- */
+.duo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; max-width: 100%; }
+.duo .st {
+  flex: 1 1 45%;
+  min-width: 180px;
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12px;
+  background: rgba(10, 22, 40, 0.6);
+}
+.duo .st b { color: var(--text-bright); font-family: 'JetBrains Mono', 'Liberation Mono', monospace; font-size: 10.5px; letter-spacing: 1px; }
+.duo .st .ok { color: var(--accent); font-weight: 700; }
+/* ---------- PENUTUP ---------- */
+.ending {
+  width: 794px; height: 1123px;
+  box-sizing: border-box;
+  break-before: page;
+  overflow: hidden;
+  position: relative;
+}
+.ending .frame {
+  position: absolute; left: 60px; right: 60px; top: 80px; bottom: 80px;
+  border: 2px solid var(--accent);
+}
+.ending .glow-a {
+  position: absolute; left: 0; top: 0; width: 520px; height: 520px;
+  background: radial-gradient(circle at 26% 24%, rgba(45, 122, 179, 0.15), rgba(45, 122, 179, 0) 68%);
+}
+.ending .big-text {
+  position: absolute; left: 104px; right: 104px; top: 300px;
+  font-size: 30pt; font-weight: 900; line-height: 1.25;
+  color: var(--text-bright);
+  text-shadow: 0 0 24px rgba(77, 168, 218, 0.3);
+}
+.ending .end-body {
+  position: absolute; left: 104px; right: 130px; top: 560px;
+  font-size: 14.5px; line-height: 1.8; color: var(--muted);
+}
+.ending .sig {
+  position: absolute; left: 104px; bottom: 108px;
+}
+.ending .sig .s1 { font-size: 15px; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+.ending .sig .s2 { font-size: 10pt; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
+.ending .sig .s3 { font-size: 10pt; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ================= SAMPUL ================= -->
+<div class="cover">
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="frame"></div>
+  <div class="kicker">Panduan Teknis · Golden Elsa</div>
+  <div class="hero">MODE<br>MANDIRI</div>
+  <div class="hero-sub">Hape jadi server · otak z.ai wajib? · sama canggih atau tumpul?</div>
+  <div class="summary">
+    Jawaban jujur dan panduan lengkap untuk menjalankan ELSA sendiri: dari GitHub
+    ke dalam hape lewat Termux, ke VPS pribadi 24/7, sampai opsi otak lokal offline.
+    Berbasis fakta repo asli — bukan teori: pemetaan ketergantungan z.ai, verdict
+    kejujuran canggih-atau-tumpul per jalur, perintah siap-tempel, risiko, dan tabel
+    keputusan memilih jalur.
+  </div>
+  <div class="org">GOLDEN ELSA · MICAPROFITA</div>
+  <div class="org-sub">SISTEM TRADING OTONOM ELSA/USDT — SATU PAIR, SATU TUJUAN</div>
+  <div class="chips">
+    <span class="chip">TERMUX</span>
+    <span class="chip">VPS + SYSTEMD</span>
+    <span class="chip">LLAMA.CPP</span>
+    <span class="chip">GITHUB SINKRON</span>
+    <span class="chip">JANTUNG-DALAM</span>
+  </div>
+  <div class="date">20 Desember 2026 · Edisi Pertama</div>
+</div>
+
+<!-- ================= ISI ================= -->
+<div class="main-content">
+
+<!-- ============ BAGIAN 01 ============ -->
+<div class="chapter-header">
+  <div class="section-tag">Bagian 01 · Jawaban Langsung</div>
+  <div class="section-title">Ringkasan Jawaban: Bisa, Tidak Lebih Mudah, dan Bisa</div>
+  <div class="divider"></div>
+</div>
+
+<p class="body-text lead">
+Pertanyaan pemilik menyentuh tiga hal sekaligus: apakah user lain yang mengetahui
+repo GitHub ELSA bisa langsung mengintegrasikannya di dalam hapenya; apakah jalur
+itu justru lebih mudah, atau justru mustahil karena sistem disangka mesti menempel
+ke server otak z.ai; dan jika hape boleh dijadikan server itu sendiri, apakah versi
+mandiri kelak sama canggihnya atau malah menjadi lebih bodoh dan tumpul. Ketiganya
+punya jawaban tegas, dan semua jawaban di bawah ini diambil langsung dari fakta kode
+di dalam repo — bukan dari perkiraan.
+</p>
+
+<div class="card">
+  <div class="q">Pertanyaan 1</div>
+  <div class="a-title">Bisa: ELSA sudah berada di GitHub dan bisa dijalankan di mana saja</div>
+  <p class="body-text">
+  Repo ini bukan sekadar "ada di sandbox". <code>scripts/github-update.sh</code>
+  men-mirror seluruh proyek ke dalam folder <code>Elsa/</code> di cabang
+  <code>main</code> GitHub, lengkap dengan workflow denyut
+  <code>.github/workflows/denyut-actions.yml</code> yang hidup di luar sandbox.
+  Artinya, siapa pun yang punya akses ke repo tinggal <code>git clone</code>, lalu
+  menjalankannya di PC, di VPS, atau di dalam hape lewat Termux. ELSA dibangun
+  sebagai aplikasi Next.js biasa dengan database SQLite lokal — tidak ada satu
+  pun komponen yang "hanya bisa hidup di server tertentu".
+  </p>
+</div>
+
+<div class="card">
+  <div class="q">Pertanyaan 2</div>
+  <div class="a-title">Jujur: tidak lebih mudah — yang dibeli adalah kendali, bukan kemudahan</div>
+  <p class="body-text">
+  Versi yang sekarang dipakai adalah yang paling mudah: buka tautan, masukkan kode,
+  selesai — di belakangnya <code>dev.sh</code> (penjaga proses anti-OOM),
+  <code>watchdog.sh</code>, <code>siklus-mandiri.sh</code>,
+  <code>jantung-dalam</code>, dan GitHub Actions sudah saling menjaga tanpa
+  disentuh siapa pun. Versi mandiri membalik tanggung jawab itu: pemilik sendiri
+  yang memasang, mengamankan kunci, meng-update, dan menghidupkan kembali saat
+  mati. Yang hilang dari kemudahan, diganti dengan kendali penuh atas kode, data,
+  riwayat ujian, dan biaya.
+  </p>
+</div>
+
+<div class="card">
+  <div class="q">Pertanyaan 3</div>
+  <div class="a-title">Hape bisa menjadi server-nya sendiri — lewat Termux</div>
+  <p class="body-text">
+  Termux menjalankan Node.js asli di dalam Android tanpa root. Hasilnya: ELSA hidup
+  di <code>localhost:3000</code> di browser hape itu juga, SQLite menyimpan seluruh
+  riwayat di dalam hape, dan hape adalah server sekaligus panel. Jalur ini nyata dan
+  panduan lengkapnya ada di Bagian 04 — termasuk tiga batas jujurnya: RAM saat build,
+  Android yang suka mematikan proses latar (Doze), dan jalur portabilitas kecil yang
+  perlu disetel karena sebagian jalur folder bawaan kode menunjuk
+  <code>/home/z/my-project</code>.
+  </p>
+</div>
+
+<div class="keep-table">
+<table>
+  <thead>
+    <tr><th style="width:38%">Pertanyaan</th><th style="width:44%">Jawaban satu kalimat</th><th>Detail</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Integrasi dari GitHub ke hape, bisa?</td><td><b>Bisa.</b> Seluruh proyek sudah dimirror ke folder <code>Elsa/</code> di GitHub; clone lalu jalankan.</td><td>Bagian 04</td></tr>
+    <tr><td>Lebih mudah daripada versi sekarang?</td><td><b>Tidak.</b> Kemudahan dikembalikan dengan kendali, privasi, dan pekerjaan rawat sendiri.</td><td>Bagian 01, 07</td></tr>
+    <tr><td>Hape jadi server-nya sendiri?</td><td><b>Bisa</b> lewat Termux; nyata untuk belajar hingga operasi ringan, VPS tetap rekomendasi 24/7.</td><td>Bagian 04, 05</td></tr>
+    <tr><td>Mesti ke server otak z.ai?</td><td><b>Tidak.</b> z.ai hanya menyentuh Ruang Guru (2 titik panggil); seluruh organ trading jalan tanpa z.ai.</td><td>Bagian 02</td></tr>
+    <tr><td>Versi mandiri sama canggih atau tumpul?</td><td>Organ trading <b>tetap sama canggih</b>; kedalaman Guru bergantung otak yang dipilih (lihat 4 skenario).</td><td>Bagian 03, 06</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============ BAGIAN 02 ============ -->
+<div class="chapter-header">
+  <div class="section-tag">Bagian 02 · Anatomi Ketergantungan</div>
+  <div class="section-title">Otak vs Tubuh: Apa yang Benar-Benar Butuh z.ai</div>
+  <div class="divider"></div>
+</div>
+
+<p class="body-text">
+Kekhawatiran "mesti ke server otak z.ai" perlu dibongkar dengan bukti kode, karena
+jawabannya jauh lebih sehat dari sangkaan. Seluruh <code>z-ai-web-dev-sdk</code>
+hanya diimpor oleh <b>satu modul</b>: <code>src/lib/elsa/guru.ts</code>. Di dalamnya
+hanya ada <b>dua titik panggil</b> ke z.ai —
+<code>zai.functions.invoke('web_search')</code> untuk memanen berita segar, dan
+<code>zai.chat.completions.create()</code> untuk pemahaman serta tanya-jawab Ruang
+Guru. Sisanya — mesin vonis, radar paus, ujian, dompet, penjaga — adalah matematika
+murni dan data pasar publik yang tidak mengetahui keberadaan z.ai.
+</p>
+
+<p class="body-text">
+Lebih penting lagi: sistem ini sudah pernah dikejutkan dengan mandat
+"anti-lumpuh" pada 2026-12-18. Sejak itu <code>guru-sumber.ts</code> memanen berita
+dan kalender listing/unlock dari lima sumber RSS plus katalog pengumuman resmi
+Binance CMS — <b>tanpa menyentuh SDK sama sekali</b>, lengkap dengan verifikasi
+silang tanggal dan status acara (BARU, DIKONFIRMASI, BERUBAH, TERLAKSANA). Jadi
+kalau otak z.ai tidak tersambung sama sekali, Guru tetap makan berita segar; yang
+hilang hanyalah percakapan dan pemahaman naratifnya sampai otak pengganti
+dipasang.
+</p>
+
+<div class="diagram">
+  <div class="band">
+    <div class="b-title">Lapis 1 — Tubuh: hidup penuh di dalam server/hape, tanpa z.ai</div>
+    <div class="chip-row">
+      <span class="item">Mesin vonis (arah, kompleks, selarasa)</span>
+      <span class="item">Radar paus + jiwa + predator</span>
+      <span class="item">Ujian, dompet, buku bukti</span>
+      <span class="item">Indikator + visi candle</span>
+      <span class="item">SQLite lokal (db/)</span>
+      <span class="item">Penjaga: dev.sh, watchdog, jantung-dalam</span>
+    </div>
+  </div>
+  <div class="link-line"></div>
+  <div class="link-label">mengambil data</div>
+  <div class="band">
+    <div class="b-title">Lapis 2 — Internet publik: tetap tanpa z.ai</div>
+    <div class="chip-row">
+      <span class="item">Bybit: kline, orderbook, kerumunan, WS likuidasi</span>
+      <span class="item">Google News RSS (id + en)</span>
+      <span class="item">Cointelegraph · Decrypt · Bitcoin.com RSS</span>
+      <span class="item">Binance CMS listing</span>
+      <span class="item">Etherscan / CryptoPanic (kunci opsional)</span>
+    </div>
+  </div>
+  <div class="link-line"></div>
+  <div class="link-label">satu-satunya titik z.ai</div>
+  <div class="band">
+    <div class="b-title">Lapis 3 — Otak AI: hanya Ruang Guru (guru.ts, 2 titik panggil)</div>
+    <div class="chip-row">
+      <span class="item">web_search — berita fresh tiap ±30 menit</span>
+      <span class="item">chat.completions — pemahaman &amp; tanya-jawab</span>
+    </div>
+    <div class="b-note">Kalau lapis ini mati: berita tetap mengalir dari Lapis 2 (RSS), sistem verdict tetap utuh. Lapis ini bisa diganti otak lain (Bagian 03 dan 06).</div>
+  </div>
+</div>
+
+<div class="keep-table">
+<table>
+  <thead>
+    <tr><th style="width:34%">Komponen</th><th style="width:33%">Butuh apa</th><th>Kalau itu hilang</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Mesin vonis &amp; kompleks</td><td>Data pasar publik Bybit</td><td>Tetap jalan 100%</td></tr>
+    <tr><td>Radar paus, jiwa, predator</td><td>Orderbook + kerumunan 3 venue</td><td>Tetap jalan 100%</td></tr>
+    <tr><td>Ujian, dompet, riwayat, wasiat</td><td>SQLite lokal (db/custom.db + db/elsa)</td><td>Tetap jalan 100%</td></tr>
+    <tr><td>Mata per-menit + semua penjaga</td><td>OS + internet biasa</td><td>Tetap jalan 100%</td></tr>
+    <tr><td>Berita &amp; kalender Guru</td><td>RSS 5 sumber + Binance CMS (tanpa SDK)</td><td>Tetap jalan (anti-lumpuh)</td></tr>
+    <tr><td>Pencarian web SDK + tanya-jawab Guru</td><td>Kunci otak AI (z.ai / GLM API / penyedia lain)</td><td>Ditanggung RSS; percakapan buntu sampai otak pengganti dipasang</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 class="sub">Variabel lingkungan yang dikenal sistem</h3>
+<div class="keep-table">
+<table>
+  <thead>
+    <tr><th style="width:30%">Variabel</th><th style="width:22%">Status</th><th>Fungsi</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>DATABASE_URL</code></td><td>Wajib</td><td>Lokasi SQLite lokal (satu-satunya variabel yang kini terisi di .env).</td></tr>
+    <tr><td><code>ELSA_DB_DIR</code></td><td>Opsional</td><td>Mengarahkan gudang db/ ke jalur lain — kunci portabilitas di Termux/VPS.</td></tr>
+    <tr><td><code>ELSA_HEAP_MB</code></td><td>Opsional</td><td>Batas heap Node (bawaan 1024 MB) — dipakai dev.sh dan siklus runtime.</td></tr>
+    <tr><td><code>ETHERSCAN_KEY</code> · <code>CRYPTOPANIC_KEY</code> · <code>CC_KEY</code></td><td>Opsional</td><td>Perkaya sadap on-chain dan berita; sistem tetap hidup tanpa ketiganya.</td></tr>
+    <tr><td>Kunci otak AI</td><td>Untuk Guru saja</td><td>Hanya jika ingin pemahaman naratif + pencarian web SDK di jalur mandiri.</td></tr>
+  </tbody>
+</table>
+</div>
+<!--PART2-->
+</div>
+</body>
+</html>
