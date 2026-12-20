@@ -88374,3 +88374,13 @@
 {"at":"2026-12-20T12:00:19.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 596ms (compile: 272ms, proxy.ts: 1808µs, render: 322ms) ✓ Finished filesystem cache database compaction in 13.4s  GET /api/elsa 200 in 140ms (compile: 73ms, proxy.ts: 2ms, render: 65ms)  GET /api/elsa 200 in 88ms (compile: 3","restart_ke":0}}
 {"at":"2026-12-20T12:00:19.000Z","peristiwa":"MULAI","detail":{"pid":6979,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T12:00:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:00:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:01:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":42,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:01:14.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  342 |       const zai = await ZAI.create(); > 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         con","restart_ke":1}}
+{"at":"2026-12-20T12:01:14.000Z","peristiwa":"MULAI","detail":{"pid":8146,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:01:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:01:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:01:53.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 505ms (compile: 176ms, proxy.ts: 12ms, render: 317ms)  GET /api/elsa 200 in 505ms (compile: 200ms, proxy.ts: 9ms, render: 297ms)  GET /api/elsa/radar-roso 200 in 1522ms (compile: 391ms, proxy.ts: 25ms, render: 1107ms)  GET /api/elsa/radar","restart_ke":2}}
+{"at":"2026-12-20T12:01:53.000Z","peristiwa":"MULAI","detail":{"pid":9134,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:02:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:02:29.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  342 |       const zai = await ZAI.create(); > 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         con"}}
