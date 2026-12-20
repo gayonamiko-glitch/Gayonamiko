@@ -1,9 +1,9 @@
 {
- "at": "2026-12-20T19:20:26Z",
+ "at": "2026-12-20T19:25:10Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.10414,
-  "ubah24jPct": 0.07,
+  "harga": 0.10444,
+  "ubah24jPct": 0.02,
   "oi": 0,
   "oiD24Pct": 0.0,
   "fundingPct": 0.0,
@@ -13,14 +13,14 @@
   "takerImbMa3": 0.0,
   "vonis": "BUY",
   "arah": "NAIK",
-  "kepastian": 53,
+  "kepastian": 54,
   "aksiKl": "WAIT",
   "poolSide": "BAWAH",
   "poolLevel": 0.10507,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 46.4,
-  "pStopPct": 64.1,
-  "edgeMC": -17.7,
+  "pTargetPct": 46.7,
+  "pStopPct": 63.9,
+  "edgeMC": -17.2,
   "takut": 41.0,
   "organHidup": 56,
   "organBahaya": 7
@@ -31,24 +31,24 @@
   "qty": 3661.07,
   "entry": 0.104548,
   "tp": 0.10670702,
-  "hargaKini": 0.10414,
-  "pnlMengambangUsd": -1.49,
-  "roePct": -0.39,
-  "ekuitasHidupUsd": 380.76,
+  "hargaKini": 0.10444,
+  "pnlMengambangUsd": -0.4,
+  "roePct": -0.1,
+  "ekuitasHidupUsd": 381.85,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.10414 (+0.07% 24j). Vonis BUY/NAIK kepastian 53. OI 0 (+0.00% 24j), funding 0.0000%, loncih long 0% vs whale top-share 0% (delta +0.00%). Monte Carlo pTarget 46% vs pStop 64% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $380.76 (-61.9% dari bibit $1000). Posisi LONG PnL $-1.49 ROE -0.39% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +162.6%).",
+  "bacaan": "Harga 0.10444 (+0.02% 24j). Vonis BUY/NAIK kepastian 54. OI 0 (+0.00% 24j), funding 0.0000%, loncih long 0% vs whale top-share 0% (delta +0.00%). Monte Carlo pTarget 47% vs pStop 64% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $381.85 (-61.8% dari bibit $1000). Posisi LONG PnL $-0.40 ROE -0.10% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +161.9%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 380.76,
+  "ekuitas": 381.85,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 162.64,
-  "cuanTotalPct": -61.92,
+  "persenKeTonggak": 161.88,
+  "cuanTotalPct": -61.81,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
