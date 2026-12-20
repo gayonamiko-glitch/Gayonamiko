@@ -387,3 +387,19 @@
 {"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":732,"diskFreeMb":3113}}
 {"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":3113}}
 {"at":"2026-12-20T11:53:18.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":163,"diskFreeMb":2861,"korpusKernel":0,"pertahananAktif":1,"flap":0}}
+{"at":"2026-12-20T11:54:53.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1943MB vs ≥300, disk 3113MB vs ≥2610, wd=OK, analisis=kosong byte=1114331)"}}
+{"at":"2026-12-20T11:54:53.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":247,"hilang":0}}
+{"at":"2026-12-20T11:56:33.000Z","tahap":"MULAI","kejadian":"ujian-dimulai","detail":{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}}
+{"at":"2026-12-20T11:56:33.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":2638,"ramAvailPct":65,"diskFreeMb":3149,"anggaranRam20Mb":808,"rssOtakMb":0}}
+{"at":"2026-12-20T11:58:33.000Z","tahap":"T-A0","kejadian":"nadi-tak-bangkit","detail":{"detik":120,"sistem":true}}
+{"at":"2026-12-20T11:58:33.000Z","tahap":"T-A0","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"HTTP 000"}}
+{"at":"2026-12-20T11:58:33.000Z","tahap":"T-A1","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 120 dtk"}}
+{"at":"2026-12-20T11:59:06.000Z","tahap":"T-A1","kejadian":"nadi-bangkit-gerbang","detail":{"tungguDetik":30}}
+{"at":"2026-12-20T11:59:25.000Z","tahap":"T-A1","kejadian":"ambang-terkunci","detail":{"percobaan":1,"availMb":120,"dariMb":2651}}
+{"at":"2026-12-20T11:59:25.000Z","tahap":"T-A1","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":113}}
+{"at":"2026-12-20T11:59:32.000Z","tahap":"T-A1","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":103}}
+{"at":"2026-12-20T12:00:29.000Z","tahap":"T-A1","kejadian":"jeda-kebangkitan","detail":{"detik":60,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T12:00:29.000Z","tahap":"T-A1","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":1930}}
+{"at":"2026-12-20T12:00:31.000Z","tahap":"T-A1","kejadian":"watchdog-di-tekanan","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T12:00:39.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1062}}
+{"at":"2026-12-20T12:00:46.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":763}}

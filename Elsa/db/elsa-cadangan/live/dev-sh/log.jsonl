@@ -88368,3 +88368,9 @@
 {"at":"2026-12-20T11:54:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T11:54:42.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa 200 in 41ms (","restart_ke":2}}
 {"at":"2026-12-20T11:54:42.000Z","peristiwa":"MULAI","detail":{"pid":1184,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T11:55:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T11:55:19.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 596ms (compile: 272ms, proxy.ts: 1808µs, render: 322ms) ✓ Finished filesystem cache database compaction in 13.4s  GET /api/elsa 200 in 140ms (compile: 73ms, proxy.ts: 2ms, render: 65ms)  GET /api/elsa 200 in 88ms (compile: 3"}}
+{"at":"2026-12-20T11:59:46.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-20T12:00:19.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 596ms (compile: 272ms, proxy.ts: 1808µs, render: 322ms) ✓ Finished filesystem cache database compaction in 13.4s  GET /api/elsa 200 in 140ms (compile: 73ms, proxy.ts: 2ms, render: 65ms)  GET /api/elsa 200 in 88ms (compile: 3","restart_ke":0}}
+{"at":"2026-12-20T12:00:19.000Z","peristiwa":"MULAI","detail":{"pid":6979,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:00:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
