@@ -88560,3 +88560,15 @@
 {"at":"2026-12-20T13:21:36.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-12-20T13:21:41.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
 {"at":"2026-12-20T13:21:46.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-20T13:21:51.000Z","peristiwa":"MULAI","detail":{"pid":26975,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:21:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:22:27.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 58ms (compile: 2ms, proxy.ts: 2ms, render: 53ms)  GET /api/elsa 200 in 76ms (compile: 3ms, proxy.ts: 4ms, render: 69ms)  GET /api/elsa 200 in 121ms (compile: 3ms, proxy.ts: 3ms, render: 115ms)  GET /api/elsa 200 in 168ms (compile: 13ms, p","restart_ke":1}}
+{"at":"2026-12-20T13:22:27.000Z","peristiwa":"MULAI","detail":{"pid":27671,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:22:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:23:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":35,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:23:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":47,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:23:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":57,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:23:31.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/elsa/mossad 200 in 2.2s (compile: 581ms, proxy.ts: 8ms, render: 1636ms)  GET /api/elsa 200 i","restart_ke":2}}
+{"at":"2026-12-20T13:23:31.000Z","peristiwa":"MULAI","detail":{"pid":28493,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:23:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:24:07.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 107ms (compile: 9ms, proxy.ts: 2ms, render: 96ms)  GET /api/elsa 200 in 116ms (compile: 44ms, proxy.ts: 2ms, render: 70ms)  GET /api/elsa/bissbol 200 in 8ms (compile: 4ms, proxy.ts: 1588µs, render: 3ms)  GET /api/elsa/bissbol 200 in 8ms "}}
