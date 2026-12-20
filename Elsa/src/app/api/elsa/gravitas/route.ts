@@ -17,25 +17,27 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import { hitungGravitas, type GravitasData } from '@/lib/elsa/gravitas';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import fs from 'node:fs';
 
 export const dynamic = 'force-dynamic';
 
 const F_SNAPSHOT = '/home/z/my-project/db/elsa/gravitas/kesan-terakhir.json';
-const TTL_MS = 60_000;
-let cache: { at: number; val: GravitasData } | null = null;
 
-export async function GET() {
-  if (cache && Date.now() - cache.at < TTL_MS) return NextResponse.json(cache.val);
+// SAJI-SWR (mandat kecepatan 2026-12-20): segar <60 dtk langsung memori;
+// basi = saji seketika + hitung ulang di latar (single-flight) — klik tak
+// pernah menunggu; gzip + ETag/304 otomatis.
+export async function GET(req: Request) {
   try {
-    const data = await hitungGravitas();
-    cache = { at: Date.now(), val: data };
-    try {
-      fs.mkdirSync('/home/z/my-project/db/elsa/gravitas', { recursive: true });
-      fs.writeFileSync(`${F_SNAPSHOT}.tmp`, JSON.stringify({ at: data.at, payload: data }));
-      fs.renameSync(`${F_SNAPSHOT}.tmp`, F_SNAPSHOT);
-    } catch { /* snapshot gagal — respons tetap keluar */ }
-    return NextResponse.json(data);
+    return await sajiTahanan(req, 'gravitas', 60_000, async () => {
+      const data = await hitungGravitas();
+      try {
+        fs.mkdirSync('/home/z/my-project/db/elsa/gravitas', { recursive: true });
+        fs.writeFileSync(`${F_SNAPSHOT}.tmp`, JSON.stringify({ at: data.at, payload: data }));
+        fs.renameSync(`${F_SNAPSHOT}.tmp`, F_SNAPSHOT);
+      } catch { /* snapshot gagal — respons tetap keluar */ }
+      return data;
+    });
   } catch (e) {
     // anti-mati: sajikan payload terakhir (DEGRADED) — dilarang mati diam
     try {

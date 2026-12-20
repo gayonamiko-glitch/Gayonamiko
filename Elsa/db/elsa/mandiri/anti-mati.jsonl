@@ -2460,3 +2460,15 @@
 {"at":"2026-12-20T14:20:24.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
 {"at":"2026-12-20T14:20:24.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
 {"at":"2026-12-20T14:22:44.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-20T14:35:23.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":26126,"rss_mb":1719,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-12-20T14:35:23.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-20T14:35:23.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":26126,"rss_mb":1766}}
+{"at":"2026-12-20T14:35:36.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
+{"at":"2026-12-20T14:36:05.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":1261,"umur_detik":29,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-20T14:36:25.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":378,"rss_server_mb":1277}}
+{"at":"2026-12-20T14:36:34.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":1261,"umur_detik":58,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-20T14:37:02.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":1261,"umur_detik":86,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-20T14:37:30.000Z","kejadian":"GESTASI-DIJAGA","detail":{"pid":1261,"umur_detik":114,"kode30":"500","alasan":"baru dilahirkan — tidak dibunuh saat gestasi"}}
+{"at":"2026-12-20T14:37:58.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-20T14:37:58.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-20T14:38:08.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}

@@ -1,9 +1,9 @@
 {
- "at": "2026-12-20T14:34:19.643Z",
+ "at": "2026-12-20T14:34:42.467Z",
  "payload": {
-  "at": "2026-12-20T14:34:19.643Z",
+  "at": "2026-12-20T14:34:42.467Z",
   "mode": "PENUH",
-  "modeTeks": "sinar menyala: 5/5 laporan hidup + tambang 18/18 (umur laporan REZIM:0m · ARENA:0m · PETA:1m · WALLSTREET:0m · RADAR_ROSO:1m) · LABEL TERKUNCI v5: tayangan mengikuti bola L-1797775868997 (TURUN → $0.10270, umur 23 mnt) · bola masih di udara — menunggu candle menit berjalan",
+  "modeTeks": "sinar menyala: 5/5 laporan hidup + tambang 18/18 (umur laporan REZIM:0m · ARENA:0m · PETA:1m · WALLSTREET:0m · RADAR_ROSO:0m) · LABEL TERKUNCI v5: tayangan mengikuti bola L-1797775868997 (TURUN → $0.10270, umur 24 mnt) · bola masih di udara — menunggu candle menit berjalan",
   "harga": 0.10371,
   "sumber": [
    {
@@ -91,7 +91,7 @@
     "bobot": 0.26,
     "bobotEfektif": 0.26,
     "kehidupan": "HIDUP",
-    "umurMenit": 1,
+    "umurMenit": 0,
     "dasar": "BUKTI",
     "zona": {
      "dari": 0.09875,
@@ -124,7 +124,7 @@
     "arah": "NETRAL",
     "kekuatan": 13,
     "dasar": "BUKTI",
-    "detail": "bid $20627 vs ask $21440 dalam ±2% (Bybit spot orderbook) → imbalance -1.9% · dinding terberat: ask $0.10555 / bid $0.10181",
+    "detail": "bid $20757 vs ask $21500 dalam ±2% (Bybit spot orderbook) → imbalance -1.8% · dinding terberat: ask $0.10555 / bid $0.10181",
     "levelBawah": 0.10181,
     "levelAtas": 0.10555,
     "gagal": null
@@ -137,7 +137,7 @@
     "arah": "NETRAL",
     "kekuatan": 19,
     "dasar": "BUKTI",
-    "detail": "OI 7172939 unit · funding +0.0122%/8h (Bitget perp (Bybit menolak)) — funding wajar — turunan tidak menekan arah",
+    "detail": "OI 7174165 unit · funding +0.0122%/8h (Bitget perp (Bybit menolak)) — funding wajar — turunan tidak menekan arah",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -330,9 +330,9 @@
     "keluarga": "IKLIM",
     "bobot": 0.07,
     "arah": "NETRAL",
-    "kekuatan": 24,
+    "kekuatan": 34,
     "dasar": "BUKTI",
-    "detail": "tebar venue: Bybit $0.10364 vs MEXC spot (Bybit menolak) $0.10365 → spread -0.010% — harga tersebar rapat antar venue: tidak ada venue memimpin tekanan",
+    "detail": "tebar venue: Bybit $0.10364 vs MEXC spot (Bybit menolak) $0.10371 → spread -0.068% — harga tersebar rapat antar venue: tidak ada venue memimpin tekanan",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -771,8 +771,8 @@
     "id": "L-1797775868997",
     "waktuKunci": "2026-12-20T14:11:08.997Z",
     "hargaKunci": 0.1037,
-    "umurMenit": 23,
-    "sisaMenit": 37
+    "umurMenit": 24,
+    "sisaMenit": 36
    },
    "proyeksiBerikutnya": {
     "aktif": true,
@@ -1034,7 +1034,7 @@
    ]
   },
   "keputusanFinal": {
-   "vonis": "LEMPARAN FINAL TERKUNCI: TURUN menuju $0.10270 — bola di udara 23 menit (sisa 37 mnt) · kepastian saat kunci 66% → kini 65% (TERUKUR) · jenis KNUCKLEBALL · zona strike $0.10260–$0.10530 · zona marah NAIK sampai $0.10510 · HUKUM LABEL TERKUNCI v5: label TIDAK diubah oleh re-sintesis",
+   "vonis": "LEMPARAN FINAL TERKUNCI: TURUN menuju $0.10270 — bola di udara 24 menit (sisa 36 mnt) · kepastian saat kunci 66% → kini 65% (TERUKUR) · jenis KNUCKLEBALL · zona strike $0.10260–$0.10530 · zona marah NAIK sampai $0.10510 · HUKUM LABEL TERKUNCI v5: label TIDAK diubah oleh re-sintesis",
    "maka": [
     "bola TERKUNCI TURUN menuju $0.10270 (jarak kini 0.97%) — dikunci 21.11.08 WIB pada harga $0.10370; label TIDAK berubah selama bola di udara (hukum label terkunci v5)",
     "babak 1 (0–15 mnt): KACAU DUA SISI: bentrokan sumber tinggi — harga berayun tanpa komitmen di sekitar $0.10330; kepastian turun jujur (62%), zona tetap dijawab, pagar tetap dipasang",

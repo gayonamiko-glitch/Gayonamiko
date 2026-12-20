@@ -1,40 +1,40 @@
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 38ms (compile: 1895µs, proxy.ts: 1912µs, render: 34ms)
- GET /api/elsa/ujian-mandiri 200 in 44ms (compile: 4ms, proxy.ts: 2ms, render: 38ms)
- GET /api/elsa 200 in 57ms (compile: 6ms, proxy.ts: 3ms, render: 47ms)
- POST /api/elsa/guru 500 in 2.0s (compile: 2ms, proxy.ts: 2ms, render: 1998ms)
- GET /api/elsa 200 in 38ms (compile: 1878µs, proxy.ts: 2ms, render: 34ms)
- POST /api/elsa/persilangan 200 in 20ms (compile: 2ms, proxy.ts: 3ms, render: 15ms)
- GET /api/elsa/ujian-mandiri 200 in 78ms (compile: 2ms, proxy.ts: 2ms, render: 73ms)
- POST /api/elsa/persilangan 200 in 17ms (compile: 2ms, proxy.ts: 3ms, render: 12ms)
- GET /api/elsa 200 in 36ms (compile: 1553µs, proxy.ts: 1763µs, render: 33ms)
- GET /api/elsa 200 in 38ms (compile: 2ms, proxy.ts: 2ms, render: 33ms)
- GET /api/elsa 200 in 37ms (compile: 1766µs, proxy.ts: 2ms, render: 33ms)
- GET /api/elsa 200 in 25ms (compile: 1958µs, proxy.ts: 2ms, render: 20ms)
- GET /api/elsa 200 in 52ms (compile: 2ms, proxy.ts: 2ms, render: 47ms)
- GET /api/elsa 200 in 44ms (compile: 6ms, proxy.ts: 2ms, render: 36ms)
- GET /api/elsa 200 in 40ms (compile: 1929µs, proxy.ts: 2ms, render: 36ms)
- POST /api/elsa/persilangan 200 in 27ms (compile: 2ms, proxy.ts: 3ms, render: 22ms)
- GET /api/elsa 200 in 43ms (compile: 4ms, proxy.ts: 3ms, render: 36ms)
- GET /api/elsa 200 in 43ms (compile: 2ms, proxy.ts: 1803µs, render: 39ms)
- GET /api/elsa/radar-roso 200 in 45ms (compile: 39ms, proxy.ts: 4ms, render: 3ms)
- GET /api/elsa 200 in 157ms (compile: 9ms, proxy.ts: 2ms, render: 146ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 2ms, render: 20ms)
- GET /api/elsa/wallstreet 200 in 856ms (compile: 24ms, proxy.ts: 1716µs, render: 830ms)
- GET /api/elsa/ujian-mandiri 200 in 2.5s (compile: 3ms, proxy.ts: 15ms, render: 2.4s)
- GET /api/elsa 200 in 26ms (compile: 1917µs, proxy.ts: 1923µs, render: 22ms)
- GET /api/elsa/radar-roso 200 in 40ms (compile: 31ms, proxy.ts: 5ms, render: 3ms)
- GET /api/elsa/bissbol 200 in 1598ms (compile: 4ms, proxy.ts: 2ms, render: 1592ms)
- GET /api/elsa/bissbol 200 in 98ms (compile: 3ms, proxy.ts: 3ms, render: 92ms)
- GET /api/elsa/wallstreet 200 in 87ms (compile: 24ms, proxy.ts: 29ms, render: 34ms)
- GET /api/elsa 200 in 89ms (compile: 6ms, proxy.ts: 29ms, render: 54ms)
+ [90m 620 |[39m   }
+ [90m 621 |[39m }[0m
+
+Expected a semicolon
+
+
+ GET /api/elsa/lmcf 500 in 113ms (compile: 69ms, proxy.ts: 5ms, render: 39ms)
+ GET /api/elsa/wallstreet 500 in 111ms (compile: 71ms, proxy.ts: 5ms, render: 35ms)
+ GET /api/elsa/tokenomik 500 in 110ms (compile: 78ms, proxy.ts: 5ms, render: 27ms)
+ GET /api/elsa/mossad 500 in 110ms (compile: 82ms, proxy.ts: 6ms, render: 22ms)
+ GET /api/elsa/jalur 500 in 121ms (compile: 109ms, proxy.ts: 5ms, render: 7ms)
+ GET /api/elsa/gravitas 500 in 120ms (compile: 112ms, proxy.ts: 5ms, render: 4ms)
+ GET /api/elsa 500 in 16ms (compile: 11ms, proxy.ts: 1637µs, render: 4ms)
+ GET /api/elsa 500 in 16ms (compile: 10ms, proxy.ts: 1688µs, render: 4ms)
+ GET /api/elsa 500 in 15ms (compile: 10ms, proxy.ts: 1681µs, render: 4ms)
+ GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 2ms, render: 4ms)
+ GET /api/elsa 500 in 15ms (compile: 10ms, proxy.ts: 1701µs, render: 4ms)
+ GET /api/elsa 500 in 18ms (compile: 11ms, proxy.ts: 2ms, render: 5ms)
+ GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 1971µs, render: 4ms)
+ GET /api/elsa 500 in 16ms (compile: 10ms, proxy.ts: 1611µs, render: 4ms)
+ GET /api/elsa 500 in 16ms (compile: 10ms, proxy.ts: 1687µs, render: 4ms)
+ GET /api/elsa 500 in 20ms (compile: 13ms, proxy.ts: 2ms, render: 5ms)
+ GET /api/elsa 500 in 17ms (compile: 10ms, proxy.ts: 3ms, render: 4ms)
+ GET /api/elsa 500 in 21ms (compile: 13ms, proxy.ts: 2ms, render: 5ms)
+ GET /api/elsa 500 in 20ms (compile: 15ms, proxy.ts: 1528µs, render: 4ms)
+ GET /api/elsa 500 in 33ms (compile: 25ms, proxy.ts: 2ms, render: 6ms)
+ GET /api/elsa 500 in 35ms (compile: 29ms, proxy.ts: 2ms, render: 4ms)
+ GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 1533µs, render: 5ms)
+ GET /api/elsa 500 in 24ms (compile: 16ms, proxy.ts: 1899µs, render: 6ms)
+ GET /api/elsa 500 in 22ms (compile: 13ms, proxy.ts: 1746µs, render: 7ms)
+ GET /api/elsa 500 in 27ms (compile: 14ms, proxy.ts: 7ms, render: 6ms)
+ GET /api/elsa 500 in 26ms (compile: 15ms, proxy.ts: 2ms, render: 9ms)
+ GET /api/elsa 500 in 16ms (compile: 10ms, proxy.ts: 1647µs, render: 4ms)
+ GET /api/elsa 500 in 15ms (compile: 10ms, proxy.ts: 1713µs, render: 4ms)
+ GET /api/elsa 500 in 19ms (compile: 14ms, proxy.ts: 1640µs, render: 4ms)
+ GET /api/elsa 500 in 18ms (compile: 12ms, proxy.ts: 2ms, render: 4ms)
+ GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 1875µs, render: 4ms)
+ GET /api/elsa 500 in 22ms (compile: 15ms, proxy.ts: 1817µs, render: 5ms)
+ GET /api/elsa 500 in 15ms (compile: 10ms, proxy.ts: 1533µs, render: 4ms)
+[?25h

@@ -9,7 +9,7 @@
 // Respons lewat balasTahanan (gzip + ETag).
 // ============================================================
 import fs from 'node:fs';
-import { balasTahanan } from '@/lib/elsa/balas-tahanan';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import { infoSandi } from '@/lib/elsa/sandi';
 
 export const dynamic = 'force-dynamic';
@@ -32,7 +32,13 @@ function bacaFile(jalur: string): { ada: boolean; umurDetik: number | null; isi?
   }
 }
 
+// SAJI-SWR (mandat kecepatan 2026-12-20): pembacaan berkas denyut 0,41s
+// dingin — segar <15 dtk langsung memori; basi = saji + ukur ulang di latar.
 export async function GET(req: Request): Promise<Response> {
+  return await sajiTahanan(req, 'kesehatan', 15_000, hitungKesehatan);
+}
+
+async function hitungKesehatan(): Promise<Record<string, unknown>> {
   const kini = Date.now();
 
   // 1) Registri organ (9 denyut E12/V19) — status per organ + umur beat terakhir
@@ -84,5 +90,5 @@ export async function GET(req: Request): Promise<Response> {
     arenaSandi: { ...arenaSandi, keterangan: 'payload arena penuh hasil hitung terakhir — disajikan seketika saat cache kedaluwarsa/proses baru; umur >30 mnt tak dipercaya' },
     catatan: 'Setiap angka diukur langsung dari berkas denyut — bukan status dekoratif. Organ bukan HIDUP atau beat >2× interval target = layak dicurigai dan dilaporkan apa adanya.',
   };
-  return balasTahanan(req, payload);
+  return payload;
 }

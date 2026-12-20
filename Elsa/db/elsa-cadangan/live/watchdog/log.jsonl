@@ -43378,3 +43378,8 @@
 {"at":"2026-12-20T14:32:07.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-20T14:33:10.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-20T14:34:12.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T14:35:18.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T14:36:25.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":2,"ambang":3}}
+{"at":"2026-12-20T14:37:31.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":3,"ambang":3}}
+{"at":"2026-12-20T14:37:31.000Z","peristiwa":"PULIHKAN","detail":{"kode":500,"sebab":" GET /api/elsa 500 in 35ms (compile: 29ms, proxy.ts: 2ms, render: 4ms)  GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 1533µs, render: 5ms)  GET /api/elsa 500 in 24ms (compile: 16ms, proxy.ts: 1899µs, render: 6ms)  GET /api/elsa 500 in 22ms (compile: 13"}}
+{"at":"2026-12-20T14:37:34.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}

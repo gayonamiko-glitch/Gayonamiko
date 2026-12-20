@@ -6,13 +6,15 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import { getSinapsData } from '@/lib/elsa/sinaps';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+// SAJI-SWR (mandat kecepatan 2026-12-20): pemetaan organ dingin terukur
+// 0,3s — segar <30 dtk langsung memori; basi = saji + refresh latar.
+export async function GET(req: Request) {
   try {
-    const data = await getSinapsData();
-    return NextResponse.json(data);
+    return await sajiTahanan(req, 'sinaps', 30_000, async () => getSinapsData());
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'bus sinaps gagal — coba lagi' },

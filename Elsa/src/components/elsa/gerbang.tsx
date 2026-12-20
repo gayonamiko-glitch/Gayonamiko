@@ -158,10 +158,13 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     if (!bersih) return;
     if (bersih === 'MICAPROFITA') {
       // kata kunci pertama — huruf besar semua → pindah tab ke laman resmi
+      // V22 (mandat kecepatan 2026-12-20): animasi pindah tab 1100ms terlalu
+      // lama di mata pemilik — 420ms tetap terasa seperti pindah tab browser,
+      // tanpa jeda yang menggantung.
       setAktif('micaprofita');
       setTahap('pindah');
       if (timerPindah.current) clearTimeout(timerPindah.current);
-      timerPindah.current = setTimeout(() => setTahap('kunci'), 1100);
+      timerPindah.current = setTimeout(() => setTahap('kunci'), 420);
       return;
     }
     // pencarian biasa — layaknya penjelajah umum

@@ -8,27 +8,29 @@
 // MOSSAD LAIN (lebih tinggi/sejajar) + AKSI TIBA-TIBA + WHALE=BUDAK.
 // TTL 60 dtk + snapshot anti-mati db/elsa/mossad/laporan.json
 // (route mati → payload terakhir tetap tersaji mode DEGRADED — hukum 22).
+// SAJI-SWR (mandat kecepatan 2026-12-20): hitung dingin terukur 1,46s —
+// basi tak lagi membuat klik menunggu: saji seketika + hitung ulang di
+// latar (single-flight); gzip + ETag/304 otomatis.
 // Organ di domain sendiri: menulis laporan.json + kasus.jsonl di
 // db/elsa/mossad/ SAJA; TIDAK menyentuh wasit arena (dua pagar fatal
 // arena tetap suci). KOIN TUNGGAL ELSA/USDT (hukum 15).
 // ============================================================
 import { NextResponse } from 'next/server';
 import { hitungMossad, tulisLaporan, type MossadData } from '@/lib/elsa/mossad';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import fs from 'node:fs';
 
 export const dynamic = 'force-dynamic';
 
 const F_SNAPSHOT = '/home/z/my-project/db/elsa/mossad/laporan.json';
-const TTL_MS = 60_000;
-let cache: { at: number; val: MossadData } | null = null;
 
-export async function GET() {
-  if (cache && Date.now() - cache.at < TTL_MS) return NextResponse.json(cache.val);
+export async function GET(req: Request) {
   try {
-    const data = await hitungMossad();
-    cache = { at: Date.now(), val: data };
-    try { tulisLaporan(data); } catch { /* snapshot gagal — respons tetap keluar */ }
-    return NextResponse.json(data);
+    return await sajiTahanan(req, 'mossad', 60_000, async () => {
+      const data = await hitungMossad();
+      try { tulisLaporan(data); } catch { /* snapshot gagal — respons tetap keluar */ }
+      return data;
+    });
   } catch (e) {
     // anti-mati: sajikan payload terakhir (DEGRADED) — dilarang mati diam
     try {

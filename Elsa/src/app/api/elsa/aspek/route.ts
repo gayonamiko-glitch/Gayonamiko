@@ -10,6 +10,7 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import { aspekPasar } from '@/lib/elsa/aspek-pasar';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,13 +39,17 @@ async function hargaVenue() {
   return sumber;
 }
 
-export async function GET() {
+// SAJI-SWR (mandat kecepatan 2026-12-20): harga venue + struktur aspek
+// terukur 0,19-0,25s per klik — kini segar <60 dtk langsung memori;
+// basi = saji seketika + hitung ulang di latar; gzip + ETag/304.
+export async function GET(req: Request) {
   try {
-    const sumber = await hargaVenue();
-    const hargaLive = sumber.length ? sumber[0].harga : null;
-    const sumberStr = sumber.length ? sumber.map((s) => `${s.nama} $${s.harga}`).join(' · ') : null;
-    const a = aspekPasar(hargaLive, sumberStr);
-    return NextResponse.json(a);
+    return await sajiTahanan(req, 'aspek', 60_000, async () => {
+      const sumber = await hargaVenue();
+      const hargaLive = sumber.length ? sumber[0].harga : null;
+      const sumberStr = sumber.length ? sumber.map((s) => `${s.nama} $${s.harga}`).join(' · ') : null;
+      return aspekPasar(hargaLive, sumberStr);
+    });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'aspek-pasar gagal dihitung' },

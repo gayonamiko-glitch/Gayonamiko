@@ -9,17 +9,19 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import { getPraduga } from '@/lib/elsa/praduga';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: Request) {
   // SATU JALUR keras (kemurnian v3): satu-satunya koin di jagat sistem ELSA.
   // getPraduga dulu generik multi-koin — pintu itu ditutup di gerbang sekarang,
   // bukan hanya di UI: kunci legacy "BTCUSDT"/"BTWUSDT" di gudang adalah luka
   // jalur ini (sudah disapu berih-majemuk.ts + uji v3.1 menjaga permanen).
+  // SAJI-SWR (mandat kecepatan 2026-12-20): segar <60 dtk langsung memori;
+  // basi = saji seketika + hitung ulang di latar.
   try {
-    const data = await getPraduga('ELSAUSDT');
-    return NextResponse.json(data);
+    return await sajiTahanan(req, 'praduga', 60_000, async () => getPraduga('ELSAUSDT'));
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'praduga gagal' }, { status: 500 });
   }

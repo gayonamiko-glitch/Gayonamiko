@@ -191,27 +191,71 @@ export async function register() {
     } catch {
       /* warm-up gagal — muat pertama tetap membangun payload */
     }
-    // V20 — PEMANAS HALAMAN (keluhan pemilik 2026-12-20: buka halaman delay
-    // lama — "kecepatan dan ketanggapan akurasi itu sangat penting"). Di dev
-    // mode halaman "/" dikompilasi SAAT KUNJUNGAN PERTAMA (terukur: 18+ dtk
-    // menatap layar). Watchdog hanya memompa /api/elsa — kompilasi halaman
-    // tak pernah dibayar lebih dulu. Kini otak membayar sendiri: 10 dtk
-    // setelah hidup, GET / dipanggil (kompilasi tuntas saat belum ada
-    // pengunjung), lalu dipanaskan ulang tiap 5 mnt — jendela mati/restart
-    // tak pernah lagi meninggalkan pengunjung pertama menatap compile.
+    // V22 — PEMANAS TOTAL (keluhan pemilik 2026-12-20: "paling crash besar
+    // load delay lama untuk masuk ke laman utama… setiap tab yang di klik
+    // sama DEMIKIAN — PASAR ITU PERGERAKAN CEPAT, KALAU KITA KALAH CEPAT
+    // KITA YANG MATI"). Diagnosa terukur scripts/ukur-tab-latensi.sh:
+    // kompilasi tak lagi musuh utama — RENDER API yang membeku (ujian-
+    // mandiri 21,3s · sadap 15,1s · kemurnian 2,65s TIAP klik · bissbol
+    // 0,6-2,1s). Maka pemanas kini membayar SEMUanya lebih dulu:
+    //   1. halaman "/" (+10 dtk — kompilasi terbesar, seperti V20);
+    //   2. SEMUA rute /api/elsa/* digosok berurutan mulai +35 dtk, 3 dtk
+    //      jarak (RAM tak dikepung: satu permintaan dalam penerbangan) —
+    //      kompilasi tiap rute + cache SWR terisi — klik pertama pengguna
+    //      di tab mana pun = bahan siap saji, bukan layar menunggu;
+    //   3. sorotan ulang tiap 5 mnt — cache hangat terjaga walau lama
+    //      sepi; rute basi disegarkan tanpa menggantungkan siapa pun.
     try {
       const g = globalThis as unknown as { __elsaPemanasHalaman?: NodeJS.Timeout };
       if (!g.__elsaPemanasHalaman) {
-        const panaskan = () => {
-          void fetch('http://127.0.0.1:3000/', {
+        const RUTE_API = [
+          '/api/elsa',            // arena — payload menu utama
+          '/api/elsa/nadi-harga', // polsa harga — tab teringan, paling sering
+          '/api/elsa/wallstreet',
+          '/api/elsa/radar-roso',
+          '/api/elsa/dompet-hold', // strip harga gerbang juga memanggil ini
+          '/api/elsa/modal',
+          '/api/elsa/praduga',
+          '/api/elsa/lmcf',
+          '/api/elsa/jalur',
+          '/api/elsa/bissbol',
+          '/api/elsa/gravitas',
+          '/api/elsa/mossad',
+          '/api/elsa/aspek',
+          '/api/elsa/ujian-mandiri',
+          '/api/elsa/nadi',
+          '/api/elsa/sinaps',
+          '/api/elsa/briefing',
+          '/api/elsa/pertumbuhan',
+          '/api/elsa/persilangan',
+          '/api/elsa/guru',
+          '/api/elsa/kesegaran',
+          '/api/elsa/organ',
+          '/api/elsa/automata',
+          '/api/elsa/permenit',
+          '/api/elsa/kesehatan',
+          '/api/elsa/rantai',
+          '/api/elsa/tokenomik',
+          '/api/elsa/kemurnian',  // sapu gudang 2,6s — di akhir
+          '/api/elsa/sadap',      // panen 6 kanal 15s — paling akhir
+        ];
+        const panaskan = (jalur: string) => {
+          void fetch(`http://127.0.0.1:3000${jalur}`, {
             headers: { 'x-elsa-pemanas': '1' },
-            signal: AbortSignal.timeout(90_000),
+            signal: AbortSignal.timeout(120_000),
           })
             .then((r) => { void r.arrayBuffer(); })
             .catch(() => null);
         };
-        setTimeout(panaskan, 10_000);
-        g.__elsaPemanasHalaman = setInterval(panaskan, 5 * 60 * 1000);
+        // 1) halaman utama — kompilasi terbesar dibayar SEBELUM pengguna datang
+        setTimeout(() => panaskan('/'), 10_000);
+        // 2) semua rute API — berurutan 3 dtk jarak (anti badai RAM)
+        RUTE_API.forEach((rute, i) => { setTimeout(() => panaskan(rute), 35_000 + i * 3_000); });
+        // 3) sorot ulang halaman + seluruh rute tiap 5 mnt — cache tetap hangat
+        g.__elsaPemanasHalaman = setInterval(() => {
+          panaskan('/');
+          RUTE_API.forEach((rute, i) => { setTimeout(() => panaskan(rute), i * 1_500); });
+        }, 5 * 60 * 1000);
       }
     } catch {
       /* pemanas gagal pasang — kunjungan pertama tetap bisa mengompilasi */

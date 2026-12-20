@@ -8,13 +8,17 @@
 // ============================================================
 import { NextResponse } from 'next/server';
 import { bacaNadiGudang, denyutNadi } from '@/lib/elsa/nadi';
+import { sajiTahanan } from '@/lib/elsa/saji-swr';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+// SAJI-SWR (mandat kecepatan 2026-12-20): galian penuh 3MB mentah —
+// mode dev tak mengompresi, klik tab menanggung unduhan penuh. Kini
+// segar <30 dtk langsung memori + gzip (~85% lebih ramping) + ETag/304
+// (pantau berdenyut = 0 byte saat tak berubah); basi = saji + gali ulang latar.
+export async function GET(req: Request) {
   try {
-    const data = bacaNadiGudang();
-    return NextResponse.json(data);
+    return await sajiTahanan(req, 'nadi', 30_000, async () => bacaNadiGudang());
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : 'nadi gagal dibaca — coba lagi' },
