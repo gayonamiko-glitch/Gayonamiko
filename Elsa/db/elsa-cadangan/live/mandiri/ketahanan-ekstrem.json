@@ -1,1 +1,1 @@
-{"at":"2026-12-20T11:36:49.000Z","verdict":"GAGAL","versi":"v2","jumlahGagal":3,"alasan":"|T-B:poll1 HTTP 000 di diskFree 2914MB|T-C:nadi tak bangkit di gerbang tahap|T-D:pulih tak penuh (kode 200 setelah 10 dtk, RAM 1170MB vs ≥300, disk 2914MB vs ≥2625, wd=OK, analisis=rusak byte=0)"}
+{"at":"2026-12-20T11:46:26.000Z","verdict":"GAGAL","lapis":"sistem","versi":"v2","jumlahSistemGagal":1,"alasanSistem":"|T-A1:korpus kernel 1: otak tak bangkit dalam 60 dtk","catatanTahapan":1}

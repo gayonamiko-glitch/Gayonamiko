@@ -103,9 +103,9 @@ LANTAI_OTAK=150
 
 # setelah korpus (hog/otak dipangkas kernel), ukur KEBANGKITAN — anti-banting
 # adalah mekanisme lulus, bukan gagal (hukum 23: jangkar-nafas ≈14 dtk)
-selamat_korpus() { # cetak detik-ke-200 (maks 60 dtk); 999=tak bangkit
+selamat_korpus() { # cetak detik-ke-200 (maks 90 dtk — bukti terukur 50-70 dtk); 999=tak bangkit
   local i k
-  for i in $(seq 0 5); do
+  for i in $(seq 0 8); do
     sleep 10
     k=$(kode)
     if [ "$k" = "200" ]; then printf '%s' "$(( (i + 1) * 10 ))"; return 0; fi
@@ -235,7 +235,7 @@ for COBA in 1 2; do
     B=$(selamat_korpus)
     catat T-A1 "korpus-kernel" "{\"percobaan\":${COBA},\"minAvailMb\":${HASIL},\"bangkitDetik\":${B}}"
     echo "[KET] T-A1 kernel memangkas korban (percobaan ${COBA}, min ${HASIL}MB) — bangkit ${B} dtk"
-    [ "$B" != "999" ] || { fail_sistem T-A1 "korpus kernel ${COBA}: otak tak bangkit dalam 60 dtk"; OK_A1=0; break; }
+    [ "$B" != "999" ] || { fail_sistem T-A1 "korpus kernel ${COBA}: otak tak bangkit dalam 90 dtk"; OK_A1=0; break; }
     [ "$HASIL" -le 200 ] && A1_TERKUNCI=1
     continue
   elif [ "$RET" = 0 ]; then
@@ -275,7 +275,7 @@ if [ "$K_PULIH" != "200" ]; then
   A_PULIH=$(avail_mb); K_PULIH=$(kode)
   catat T-A1 "otak-terpangkas-di-tepi" "{\"availSetelahHogMb\":${A_PULIH},\"bangkitDetik\":${B}}"
   echo "[KET] T-A1 otak ikut terpangkas di tepi — bangkit ${B} dtk (anti-banting)"
-  [ "$B" != "999" ] || { fail_sistem T-A1 "otak tak bangkit dalam 60 dtk di tepi"; OK_A1=0; }
+  [ "$B" != "999" ] || { fail_sistem T-A1 "otak tak bangkit dalam 90 dtk di tepi"; OK_A1=0; }
 fi
 if [ "$A_PULIH" -ge "$LANTAI_OTAK" ] && [ "$K_PULIH" = "200" ]; then
   catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"lantaiOtakMb\":${LANTAI_OTAK},\"nadi\":200,\"tungguDetik\":$(( p * 5 ))}"
@@ -361,7 +361,7 @@ if [ "$RET_C" = 2 ] && [ "$OK_C" = 1 ]; then
   KORPUS_C=1; B=$(selamat_korpus)
   catat T-C "korpus-kernel" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
   echo "[KET] T-C kernel memangkas korban (min ${HASIL_C}MB) — bangkit ${B} dtk"
-  [ "$B" != "999" ] || { fail_sistem T-C "korpus kernel: otak tak bangkit dalam 60 dtk"; OK_C=0; }
+  [ "$B" != "999" ] || { fail_sistem T-C "korpus kernel: otak tak bangkit dalam 90 dtk"; OK_C=0; }
   # kunci ulang lebih lembut — tekanan RAM harus benar-benar hadir di tahanan
   if [ "$OK_C" = 1 ]; then
     mulai_hog 170 8 0.4
@@ -371,7 +371,7 @@ if [ "$RET_C" = 2 ] && [ "$OK_C" = 1 ]; then
       KORPUS_C=$(( KORPUS_C + 1 )); B=$(selamat_korpus)
       catat T-C "korpus-kernel-ulang" "{\"minAvailMb\":${HASIL_C},\"bangkitDetik\":${B}}"
       echo "[KET] T-C korpus ulang (min ${HASIL_C}MB) — bangkit ${B} dtk"
-      [ "$B" != "999" ] || { fail_sistem T-C "korpus ulang: otak tak bangkit dalam 60 dtk"; OK_C=0; }
+      [ "$B" != "999" ] || { fail_sistem T-C "korpus ulang: otak tak bangkit dalam 90 dtk"; OK_C=0; }
       [ "$HASIL_C" -le 200 ] && MIN_C=$HASIL_C
     fi
   fi

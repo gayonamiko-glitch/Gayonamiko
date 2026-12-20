@@ -348,3 +348,28 @@
 {"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1183,"diskFreeMb":2887}}
 {"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":6,"diskFreeKembaliMb":2887}}
 {"at":"2026-12-20T11:44:42.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":140,"diskFreeMb":2891,"korpusKernel":0,"pertahananAktif":1,"flap":0}}
+{"at":"2026-12-20T11:46:25.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 358MB vs ≥300, disk 2878MB vs ≥2630, wd=OK, analisis=kosong byte=1124386)"}}
+{"at":"2026-12-20T11:46:26.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":247,"filePasca":247,"hilang":0}}
+{"at":"2026-12-20T11:46:50.000Z","tahap":"MULAI","kejadian":"ujian-dimulai","detail":{"versi":"v2","skenario":"80% RAM+disk dipangkas platform, sisa 20% — semua nadi tetap berdetak","database":"dilarang disentuh","pelajaranRun1":"scratch keluar dari db/elsa (W-1), penjaga 10 dtk (W-2), korpus kernel = perisai (W-3), jendela kebangkitan 90 dtk (W-4)"}}
+{"at":"2026-12-20T11:46:51.000Z","tahap":"T-0","kejadian":"inventaris","detail":{"ramTotalMb":4041,"ramAvailMb":1870,"ramAvailPct":46,"diskFreeMb":2910,"anggaranRam20Mb":808,"rssOtakMb":929}}
+{"at":"2026-12-20T11:46:51.000Z","tahap":"T-A0","kejadian":"LULUS","detail":{"kode":200,"kedalamanRamPct":46,"anggaranSkenario20Mb":808}}
+{"at":"2026-12-20T11:47:07.000Z","tahap":"T-A1","kejadian":"ambang-terkunci","detail":{"percobaan":1,"availMb":162,"dariMb":1857}}
+{"at":"2026-12-20T11:47:08.000Z","tahap":"T-A1","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":114}}
+{"at":"2026-12-20T11:47:15.000Z","tahap":"T-A1","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":398}}
+{"at":"2026-12-20T11:47:22.000Z","tahap":"T-A1","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":454}}
+{"at":"2026-12-20T11:47:24.000Z","tahap":"T-A1","kejadian":"watchdog-di-tekanan","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:47:31.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":224}}
+{"at":"2026-12-20T11:47:38.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":393}}
+{"at":"2026-12-20T11:47:45.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":314}}
+{"at":"2026-12-20T11:47:46.000Z","tahap":"T-A1","kejadian":"pulih-ram","detail":{"availKembaliMb":308,"lantaiOtakMb":150,"nadi":200,"tungguDetik":0}}
+{"at":"2026-12-20T11:47:46.000Z","tahap":"T-A1","kejadian":"LULUS","detail":{"minAvailMb":162,"korpusKernel":0,"ambangTerkunci":1,"jeda":0}}
+{"at":"2026-12-20T11:47:57.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2273,"terpotongEfektifMb":2353,"sisaFreeMb":557}}
+{"at":"2026-12-20T11:47:57.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":557}}
+{"at":"2026-12-20T11:48:05.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2861}}
+{"at":"2026-12-20T11:48:05.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":2,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
+{"at":"2026-12-20T11:48:05.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2353,"sisaFreeMb":557,"pertahananAktif":1}}
+{"at":"2026-12-20T11:48:05.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":2861,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-20T11:49:35.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":163,"diskFreeMb":2861,"dijanjanMb":2261,"minRamMb":163}}
+{"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"jeda-kebangkitan","detail":{"detik":30,"kode":200,"catatan":"otak terpangkas di tekanan — jangkar membangkitkan"}}
+{"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":1838,"diskFreeMb":2861}}
+{"at":"2026-12-20T11:49:55.000Z","tahap":"T-C","kejadian":"pertahanan-aktif","detail":{"poll":1,"diskFreeKembaliMb":2861}}
