@@ -187,3 +187,17 @@
 {"at":"2026-12-20T11:05:16.000Z","tahap":"T-A1","kejadian":"ambang-terkunci","detail":{"percobaan":2,"availMb":169,"dariMb":498}}
 {"at":"2026-12-20T11:05:16.000Z","tahap":"T-A1","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":150}}
 {"at":"2026-12-20T11:05:23.000Z","tahap":"T-A1","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":253}}
+{"at":"2026-12-20T11:05:30.000Z","tahap":"T-A1","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":306}}
+{"at":"2026-12-20T11:05:32.000Z","tahap":"T-A1","kejadian":"watchdog-di-tekanan","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-20T11:05:39.000Z","tahap":"T-A1","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":278}}
+{"at":"2026-12-20T11:05:46.000Z","tahap":"T-A1","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":177}}
+{"at":"2026-12-20T11:05:53.000Z","tahap":"T-A1","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":119}}
+{"at":"2026-12-20T11:05:58.000Z","tahap":"T-A1","kejadian":"GAGAL","detail":{"alasan":"RAM tak pulih di atas lantai otak (kembali 2658MB < 150MB, kode 000)"}}
+{"at":"2026-12-20T11:05:58.000Z","tahap":"T-B","kejadian":"nadi-mati-gerbang","detail":{"kode":000,"tindakan":"menunggu kebangkitan maks 60 dtk"}}
+{"at":"2026-12-20T11:07:01.000Z","tahap":"T-B","kejadian":"nadi-bangkit-gerbang","detail":{"tungguDetik":60}}
+{"at":"2026-12-20T11:07:13.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2400,"terpotongEfektifMb":2366,"sisaFreeMb":631}}
+{"at":"2026-12-20T11:07:15.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":631}}
+{"at":"2026-12-20T11:07:23.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":3030}}
+{"at":"2026-12-20T11:07:23.000Z","tahap":"T-B","kejadian":"pertahanan-aktif","detail":{"poll":2,"rotasiBaru":2,"catatan":"penjaga-sumberdaya membebaskan ruang saat tahanan"}}
+{"at":"2026-12-20T11:07:23.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2366,"sisaFreeMb":631,"pertahananAktif":1}}
+{"at":"2026-12-20T11:07:23.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":0,"diskFreePulihMb":3030,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
