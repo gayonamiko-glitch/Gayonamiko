@@ -88013,3 +88013,19 @@
 {"at":"2026-12-20T09:23:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":726,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:23:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":756,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:24:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":786,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:24:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":817,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:24:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":835,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:25:08.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-20T09:25:08.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}  GET /api/prom 404 in 6ms (c","restart_ke":1}}
+{"at":"2026-12-20T09:25:08.000Z","peristiwa":"MULAI","detail":{"pid":8482,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T09:25:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:25:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:25:48.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 1889ms (compile: 99ms, render: 1791ms)  GET /api/blur 404 in 139ms (compile: 136ms, render: 3ms)  GET /api/elsa/lmcf 200 in 24.4s (compile: 18.9s, render: 5.5s)  GET /api/elsa/wallstreet 200 in 1568ms (compile: 50ms, render: 15","restart_ke":2}}
+{"at":"2026-12-20T09:25:48.000Z","peristiwa":"MULAI","detail":{"pid":9314,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T09:26:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:26:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":53,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:27:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":83,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:27:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":114,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:28:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":144,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:28:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":175,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:29:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":205,"mode":"dev.sh"}}
