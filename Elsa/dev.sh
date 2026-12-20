@@ -21,7 +21,7 @@ ROOT="$(pwd)"
 LOG="$ROOT/db/elsa/dev-sh/log.jsonl"
 CRASH="$ROOT/db/elsa/dev-sh/crash-terakhir.txt"
 PIDFILE="$ROOT/db/elsa/dev-sh/dev.pid"
-HEAP_MB="${ELSA_HEAP_MB:-1024}"
+HEAP_MB="${ELSA_HEAP_MB:-1536}"
 PORT="${PORT:-3000}"
 
 mkdir -p "$(dirname "$LOG")"

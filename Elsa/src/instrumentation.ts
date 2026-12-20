@@ -191,6 +191,31 @@ export async function register() {
     } catch {
       /* warm-up gagal — muat pertama tetap membangun payload */
     }
+    // V20 — PEMANAS HALAMAN (keluhan pemilik 2026-12-20: buka halaman delay
+    // lama — "kecepatan dan ketanggapan akurasi itu sangat penting"). Di dev
+    // mode halaman "/" dikompilasi SAAT KUNJUNGAN PERTAMA (terukur: 18+ dtk
+    // menatap layar). Watchdog hanya memompa /api/elsa — kompilasi halaman
+    // tak pernah dibayar lebih dulu. Kini otak membayar sendiri: 10 dtk
+    // setelah hidup, GET / dipanggil (kompilasi tuntas saat belum ada
+    // pengunjung), lalu dipanaskan ulang tiap 5 mnt — jendela mati/restart
+    // tak pernah lagi meninggalkan pengunjung pertama menatap compile.
+    try {
+      const g = globalThis as unknown as { __elsaPemanasHalaman?: NodeJS.Timeout };
+      if (!g.__elsaPemanasHalaman) {
+        const panaskan = () => {
+          void fetch('http://127.0.0.1:3000/', {
+            headers: { 'x-elsa-pemanas': '1' },
+            signal: AbortSignal.timeout(90_000),
+          })
+            .then((r) => { void r.arrayBuffer(); })
+            .catch(() => null);
+        };
+        setTimeout(panaskan, 10_000);
+        g.__elsaPemanasHalaman = setInterval(panaskan, 5 * 60 * 1000);
+      }
+    } catch {
+      /* pemanas gagal pasang — kunjungan pertama tetap bisa mengompilasi */
+    }
     // V16 — MOSSAD NADI (doktrin negara 2026-12-17, perintah pemilik
     // "lanjutkan yang harus dilanjutkan" — penutup kelemahan jujur yang
     // tercatat di buku agentic): laporan intelijen dulu hanya segar bila tab
