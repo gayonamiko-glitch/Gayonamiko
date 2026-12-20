@@ -88581,3 +88581,6 @@
 {"at":"2026-12-20T13:30:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
 {"at":"2026-12-20T13:30:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 49ms (compile: 3ms, proxy.ts: 2ms, render: 44ms)  GET /api/elsa/bissbol 200 in 29ms (compile: 23ms, proxy.ts: 3ms, render: 3ms)  POST /api/elsa/briefing 200 in 341ms (compile: 239ms, proxy.ts: 39ms, render: 63ms)  GET /api/elsa 200 in 286","restart_ke":2}}
 {"at":"2026-12-20T13:30:16.000Z","peristiwa":"MULAI","detail":{"pid":2234,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:30:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:30:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":36,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:30:58.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"      |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return {  GET /api/elsa 200 in 45ms (compile: 4ms, proxy.ts: 3ms, render: 38ms)  GET /api/elsa 200 in 56ms (compile: 3ms, proxy.ts: 13ms, r"}}
