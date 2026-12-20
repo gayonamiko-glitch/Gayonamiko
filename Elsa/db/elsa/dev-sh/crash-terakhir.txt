@@ -1,17 +1,13 @@
- GET /api/elsa 200 in 68ms (compile: 1642µs, proxy.ts: 3ms, render: 63ms)
- GET /api/elsa/wallstreet 200 in 192ms (compile: 20ms, proxy.ts: 3ms, render: 169ms)
- GET /api/elsa/nadi 200 in 87ms (compile: 43ms, proxy.ts: 1924µs, render: 42ms)
- GET /api/elsa/wallstreet 200 in 306ms (compile: 28ms, proxy.ts: 3ms, render: 275ms)
- GET /api/elsa 200 in 52ms (compile: 31ms, proxy.ts: 2ms, render: 19ms)
- GET /api/elsa/ujian-mandiri 200 in 47ms (compile: 4ms, proxy.ts: 2ms, render: 40ms)
- GET /api/elsa/nadi 200 in 83ms (compile: 3ms, proxy.ts: 42ms, render: 38ms)
- POST /api/elsa/briefing 200 in 102ms (compile: 86ms, proxy.ts: 3ms, render: 12ms)
+ GET /api/elsa 200 in 35ms (compile: 3ms, proxy.ts: 2ms, render: 30ms)
+ GET /api/elsa 200 in 53ms (compile: 1864µs, proxy.ts: 1920µs, render: 50ms)
+ GET /api/elsa 200 in 69ms (compile: 2ms, proxy.ts: 5ms, render: 62ms)
+ POST /api/elsa/persilangan 200 in 51ms (compile: 3ms, proxy.ts: 3ms, render: 46ms)
+ GET /api/elsa 200 in 45ms (compile: 2ms, proxy.ts: 3ms, render: 40ms)
+[guru-latar] sumber guru: SUMBER GURU 6/6 HIDUP — berita 48 tajuk (ELSA 13) · kalender otomatis 3 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:343:22)
     at async panenBerita (src/lib/elsa/guru.ts:377:17)
-    at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
-    at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
-    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
   341 |     try {
   342 |       const zai = await ZAI.create();
 > 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
@@ -19,22 +15,26 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   344 |       return hasil.map((r) => {
   345 |         const o = rec(r);
   346 |         return {
-[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-○ Compiling / ...
- GET /api/elsa 200 in 4.7s (compile: 4.7s, proxy.ts: 3ms, render: 26ms)
- GET /api/elsa 200 in 3.7s (compile: 3.6s, proxy.ts: 3ms, render: 48ms)
- GET /api/elsa 200 in 1844ms (compile: 1240ms, proxy.ts: 3ms, render: 601ms)
- GET /api/elsa 200 in 1628ms (compile: 1384ms, proxy.ts: 4ms, render: 240ms)
- GET /api/elsa 200 in 1827ms (compile: 1604ms, proxy.ts: 2ms, render: 221ms)
- GET /api/elsa 200 in 667ms (compile: 463ms, proxy.ts: 4ms, render: 201ms)
- GET /api/elsa 200 in 871ms (compile: 755ms, proxy.ts: 34ms, render: 83ms)
- GET /api/elsa/bissbol 200 in 963ms (compile: 947ms, proxy.ts: 12ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 1235ms (compile: 1014ms, proxy.ts: 3ms, render: 218ms)
- POST /api/elsa/briefing 200 in 571ms (compile: 551ms, proxy.ts: 3ms, render: 16ms)
- GET /api/elsa/ujian-mandiri 200 in 699ms (compile: 514ms, proxy.ts: 3ms, render: 182ms)
- GET /api/elsa 200 in 824ms (compile: 740ms, proxy.ts: 3ms, render: 82ms)
- GET /api/elsa 200 in 472ms (compile: 413ms, proxy.ts: 3ms, render: 56ms)
- GET /api/elsa 200 in 65ms (compile: 20ms, proxy.ts: 3ms, render: 42ms)
- POST /api/elsa/persilangan 200 in 3.2s (compile: 3.1s, proxy.ts: 15ms, render: 91ms)
- GET /api/elsa/wallstreet 200 in 457ms (compile: 5ms, proxy.ts: 19ms, render: 433ms)
- GET /api/elsa/lmcf 200 in 6.2s (compile: 5.2s, proxy.ts: 2ms, render: 979ms)
+ GET /api/elsa 200 in 51ms (compile: 2ms, proxy.ts: 3ms, render: 46ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:377:17)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:619:33)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 89ms (compile: 27ms, proxy.ts: 3ms, render: 59ms)
+ GET /api/elsa 200 in 109ms (compile: 5ms, proxy.ts: 3ms, render: 101ms)
+ GET /api/elsa/ujian-mandiri 200 in 6.2s (compile: 6ms, proxy.ts: 22ms, render: 6.2s)
+ GET /api/elsa 200 in 46ms (compile: 2ms, proxy.ts: 3ms, render: 41ms)
+ GET /api/elsa 200 in 35ms (compile: 8ms, proxy.ts: 3ms, render: 24ms)
+ GET /api/elsa/bissbol 200 in 10ms (compile: 5ms, proxy.ts: 1721µs, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 10ms (compile: 3ms, proxy.ts: 1696µs, render: 5ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/bissbol 200 in 6ms (compile: 1714µs, proxy.ts: 1762µs, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 6ms (compile: 1716µs, proxy.ts: 1614µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 674ms (compile: 3ms, proxy.ts: 1862µs, render: 670ms)

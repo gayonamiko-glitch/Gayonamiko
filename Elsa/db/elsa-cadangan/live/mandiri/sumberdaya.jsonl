@@ -225,3 +225,9 @@
 {"at":"2026-12-20T12:37:31.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2354,"ramPct":58,"diskFreeMb":2993}}
 {"at":"2026-12-20T12:44:42.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":146,"ramPct":3,"diskFreeMb":3026}}
 {"at":"2026-12-20T12:44:53.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2436,"ramPct":60,"diskFreeMb":3026}}
+{"at":"2026-12-20T12:45:23.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":125,"ramPct":3,"diskFreeMb":3022}}
+{"at":"2026-12-20T12:45:33.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2084,"ramPct":51,"diskFreeMb":3023}}
+{"at":"2026-12-20T12:46:03.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":295,"ramPct":7,"diskFreeMb":3011}}
+{"at":"2026-12-20T12:46:13.000Z","kejadian":"PULIH","detail":{"ramAvailMb":433,"ramPct":10,"diskFreeMb":2984}}
+{"at":"2026-12-20T12:48:44.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":291,"ramPct":7,"diskFreeMb":2976}}
+{"at":"2026-12-20T12:48:54.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":198,"ramPct":4,"diskFreeMb":2955}}
