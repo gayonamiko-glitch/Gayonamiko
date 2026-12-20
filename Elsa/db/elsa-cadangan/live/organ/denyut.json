@@ -1,5 +1,5 @@
 {
- "at": "2026-12-20T07:11:59.659Z",
+ "at": "2026-12-20T07:12:16.488Z",
  "organ": [
   {
    "id": "arena",
@@ -116,17 +116,17 @@
    "label": "GRAVITAS",
    "intervalTargetMs": 300000,
    "catatan": "mandat E12.4 — timestamp/duplikat/stale/NaN teruji",
-   "denyutKe": 21,
-   "nOk": 21,
+   "denyutKe": 22,
+   "nOk": 22,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-20T05:26:54.668Z",
-   "atTerakhirCoba": "2026-12-20T07:07:16.165Z",
-   "atBerhasilTerakhir": "2026-12-20T07:07:16.165Z",
-   "durMsTerakhir": 110,
-   "durMsRata": 267,
-   "intervalAktualMsTerakhir": 300042,
+   "atTerakhirCoba": "2026-12-20T07:12:16.204Z",
+   "atBerhasilTerakhir": "2026-12-20T07:12:16.204Z",
+   "durMsTerakhir": 284,
+   "durMsRata": 272,
+   "intervalAktualMsTerakhir": 300039,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
