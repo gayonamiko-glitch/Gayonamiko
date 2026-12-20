@@ -1,48 +1,48 @@
 {
- "at": "2026-12-20T06:54:58Z",
- "fase": "AKUMULASI-SENYAP",
- "skorFase": 0.6,
- "masihNaikSkor": 48.3,
+ "at": "2026-12-20T06:57:01Z",
+ "fase": "NETRAL",
+ "skorFase": 0.3,
+ "masihNaikSkor": 43.6,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.10268,
+ "harga": 0.10228,
  "puncak24j": 0.10894,
- "umurPuncakMenit": 1396.5,
- "drawdownPct": 5.75,
+ "umurPuncakMenit": 1398.5,
+ "drawdownPct": 6.11,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 13.6
   },
   {
    "kasus": "MELONJAK +11.9% (2026-12-07 14:40 UTC)",
-   "skor": 0.6,
+   "skor": 0.25,
    "ruangHistorisSetelahIgnisiPct": 17.7
   }
  ],
  "bukti": [
-  "momen5m +0.45%, 8/15 menit positif",
-  "puncak 24j 1396 mnt lalu, harga 5.8% di bawahnya",
-  "tarik-balik 5.8% dari puncak",
-  "imbang beli -84%",
-  "perubahan 24j -4.47%",
+  "momen5m +0.18%, 9/15 menit positif",
+  "puncak 24j 1398 mnt lalu, harga 6.1% di bawahnya",
+  "tarik-balik 6.1% dari puncak",
+  "imbang beli +11%",
+  "perubahan 24j -4.94%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
-  "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
+  "ritme menit naik 9/15",
+  "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-20T06:54:57Z",
+  "at": "2026-12-20T06:57:01Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-20T05:53:56Z",
+  "prediksiAt": "2026-12-20T05:56:00Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.1027,
-  "harga60m": 0.10268,
-  "chgPct": -0.02,
+  "harga0": 0.10273,
+  "harga60m": 0.10228,
+  "chgPct": -0.44,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-20T06:54:58Z",
+  "at": "2026-12-20T06:57:01Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 313.64M ELSA · LANGKAH 2027-01-20 dalam 31 hari: 25.46M/bulan · vs CoinGecko +2.27% / Dropstab +22.68%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 313638754,
+  "modelBeredar": 313639607,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.27,
    "vsDropstabPct": 22.68,
