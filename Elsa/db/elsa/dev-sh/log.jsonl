@@ -88486,3 +88486,20 @@
 {"at":"2026-12-20T12:46:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":45,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T12:46:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":57,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T12:46:25.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/bissbol 200 in 10ms (compile: 5ms, proxy.ts: 1721µs, render: 3ms)  GET /api/elsa/radar-roso 200 in 10ms (compile: 3ms, proxy.ts: 1696µs, render: 5ms)  GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)  GET /api/elsa/bissbol"}}
+{"at":"2026-12-20T12:51:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/bissbol 200 in 10ms (compile: 5ms, proxy.ts: 1721µs, render: 3ms)  GET /api/elsa/radar-roso 200 in 10ms (compile: 3ms, proxy.ts: 1696µs, render: 5ms)  GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)  GET /api/elsa/bissbol","restart_ke":0}}
+{"at":"2026-12-20T12:51:25.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-20T12:51:29.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-20T12:51:30.000Z","peristiwa":"MULAI","detail":{"pid":29077,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:51:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":58,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-20T12:51:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:52:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:52:15.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  346 |         return {  GET /api/elsa 200 in 39ms (compile: 1988µs, proxy.ts: 2ms, render: 34ms)  POST /api/elsa/persilangan 200 in 21ms (compile: 3ms, proxy.ts: 2ms, render: 15ms)  GET /api/elsa 200 in 42ms (compile: 2ms, proxy.ts: 3ms, render: 36ms)  GET ","restart_ke":1}}
+{"at":"2026-12-20T12:52:15.000Z","peristiwa":"MULAI","detail":{"pid":29880,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:52:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:52:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":35,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:52:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 1612ms (compile: 1604µs, proxy.ts: 1550µs, render: 1608ms)  GET /api/elsa/wallstreet 200 in 1641ms (compile: 1557µs, proxy.ts: 1722µs, render: 1638ms)  GET /api/elsa/nadi 200 in 45ms (compile: 3ms, proxy.ts: 2ms, render: 40","restart_ke":2}}
+{"at":"2026-12-20T12:52:57.000Z","peristiwa":"MULAI","detail":{"pid":30488,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T12:53:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T12:53:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:53:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T12:53:52.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 39ms (compile: 2ms, proxy.ts: 2ms, render: 34ms)  GET /api/elsa 200 in 58ms (compile: 3ms, proxy.ts: 5ms, render: 50ms)  GET /api/elsa 200 in 62ms (compile: 14ms, proxy.ts: 11ms, render: 37ms)  GET /api/elsa 200 in 30ms (compile: 5ms, pro"}}

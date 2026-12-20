@@ -43287,3 +43287,7 @@
 {"at":"2026-12-20T12:41:29.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
 {"at":"2026-12-20T12:41:29.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":" GET /api/elsa 200 in 57ms (compile: 4ms, proxy.ts: 3ms, render: 50ms)  POST /api/elsa/briefing 200 in 2.2s (compile: 2.1s, proxy.ts: 3ms, render: 55ms)  GET /api/elsa/nadi 200 in 7.1s (compile: 6.6s, proxy.ts: 1946µs, render: 511ms)  GET /api/elsa/nadi 200 i"}}
 {"at":"2026-12-20T12:41:29.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-12-20T12:51:32.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-20T12:51:40.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-12-20T12:52:44.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T12:53:47.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
