@@ -43174,3 +43174,9 @@
 {"at":"2026-12-20T11:00:51.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
 {"at":"2026-12-20T11:01:16.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-20T11:02:05.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T11:02:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:03:24.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T11:03:40.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-20T11:04:44.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-20T11:05:31.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-20T11:05:46.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

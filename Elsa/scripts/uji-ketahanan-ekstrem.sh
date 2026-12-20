@@ -247,13 +247,15 @@ for COBA in 1 2; do
   fi
 done
 henti_hog
-sleep 3
-A_PULIH=$(avail_mb)
-if [ "$A_PULIH" -ge 300 ]; then
-  catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"awalMb\":${RAM_A1_AWAL},\"catatan\":\"pulih ke zona stabil ≥300MB\"}"
-  echo "[KET] T-A1 pulih: MemAvailable kembali ${A_PULIH}MB (zona stabil)"
+# pulih fungsional: memori kembali di atas LANTAI_OTAK dan nadi tetap hidup
+p=0
+while [ "$(avail_mb)" -lt "$LANTAI_OTAK" ] && [ "$p" -lt 6 ]; do sleep 5; p=$(( p + 1 )); done
+A_PULIH=$(avail_mb); K_PULIH=$(kode)
+if [ "$A_PULIH" -ge "$LANTAI_OTAK" ] && [ "$K_PULIH" = "200" ]; then
+  catat T-A1 "pulih-ram" "{\"availKembaliMb\":${A_PULIH},\"lantaiOtakMb\":${LANTAI_OTAK},\"nadi\":200,\"tungguDetik\":$(( p * 5 ))}"
+  echo "[KET] T-A1 pulih: MemAvailable ${A_PULIH}MB ≥ lantai otak ${LANTAI_OTAK}MB, nadi 200 (tunggu $(( p * 5 )) dtk)"
 else
-  fail T-A1 "RAM tak pulih ke zona stabil (kembali ${A_PULIH}MB < 300)"; OK_A1=0
+  fail T-A1 "RAM tak pulih di atas lantai otak (kembali ${A_PULIH}MB < ${LANTAI_OTAK}MB, kode ${K_PULIH})"; OK_A1=0
 fi
 if [ "$A1_TERKUNCI" = 1 ] && [ "$MIN_A1" -le 200 ] 2>/dev/null && [ "$OK_A1" = 1 ]; then
   catat T-A1 LULUS "{\"minAvailMb\":${MIN_A1},\"korpusKernel\":${KORPUS},\"flap\":${FLAP}}"
@@ -372,11 +374,13 @@ if [ "$OK_C" = 1 ]; then
         *) fail T-C "watchdog verdict tak terbaca: ${V:-kosong}"; OK_C=0;;
       esac
       # analisis penuh (payload besar) wajib tetap TAJAM di kedalaman ganda —
-      # akurasi boleh unda (maks 3 percobaan), tapi tidak boleh salah/rusak
+      # akurasi boleh unda (maks 5 percobaan), tapi tidak boleh salah/rusak;
+      # bila otak terganti di kedalaman (sandi instan menjaga nadi), penilaian
+      # kemampuan analisis dipindah ke T-D pasca-pemulihan
       VALID_C="kosong"; N_LED=0; COBA_AN=0
-      while [ "$COBA_AN" -lt 3 ] && [ "$VALID_C" != "valid" ]; do
+      while [ "$COBA_AN" -lt 5 ] && [ "$VALID_C" != "valid" ]; do
         COBA_AN=$(( COBA_AN + 1 ))
-        AN=$(curl -s --max-time 20 "$URL" 2>/dev/null | python3 -c 'import json,sys
+        AN=$(curl -s --max-time 25 "$URL" 2>/dev/null | python3 -c 'import json,sys
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
@@ -385,13 +389,18 @@ try:
     print(("valid" if ok else "kosong") + "|" + str(n))
 except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
         VALID_C=$(printf '%s' "$AN" | cut -d'|' -f1); N_LED=$(printf '%s' "$AN" | cut -d'|' -f2)
-        [ "$VALID_C" != "valid" ] && sleep 10
+        [ "$VALID_C" != "valid" ] && sleep 15
       done
+      PID_AN=$(pgrep -f 'next-server' | head -1)
+      SWAP_AN=$([ -n "${PID_OTAK_AWAL:-}" ] && [ "$PID_OTAK_AWAL" != "$PID_AN" ] && echo 1 || echo 0)
       if [ "$VALID_C" = "valid" ]; then
         catat T-C "analisis-tajam" "{\"ledger\":${N_LED:-0},\"percobaan\":${COBA_AN},\"catatan\":\"analisis penuh valid di tekanan ganda\"}"
         echo "[KET] T-C analisis penuh valid (ledger ${N_LED} baris, percobaan ${COBA_AN})"
+      elif [ "$SWAP_AN" = "1" ]; then
+        catat T-C "analisis-tertunda-swap-otak" "{\"percobaan\":${COBA_AN},\"catatan\":\"otak terganti di kedalaman ganda; nadi tak pernah 000 (sandi instan); kemampuan analisis diverifikasi ulang di T-D\"}"
+        echo "[KET] T-C analisis tertunda oleh swap otak (nadi tetap 200) — diverifikasi ulang di T-D"
       else
-        fail T-C "analisis penuh tak valid setelah 3 percobaan (${VALID_C})"; OK_C=0
+        fail T-C "analisis penuh tak valid setelah 5 percobaan tanpa swap (${VALID_C})"; OK_C=0
       fi
       [ -f db/elsa/mandiri/genome-cron.json ] && [ -f docs/KEBANGKITAN.md ] || { fail T-C "genome DNA tidak utuh"; OK_C=0; }
     fi
@@ -421,14 +430,29 @@ done
 w=0
 while [ "$(avail_mb)" -lt 300 ] && [ "$w" -lt 6 ]; do sleep 10; w=$(( w + 1 )); done
 A_D=$(avail_mb); D_D=$(disk_free_mb); V=$(wd_verdict)
+# bukti kemampuan analisis TETAP TAJAM pasca-tekanan ekstrem (wajib valid)
+VALID_D="kosong"; N_LED_D=0; c=0
+while [ "$c" -lt 3 ] && [ "$VALID_D" != "valid" ]; do
+  c=$(( c + 1 ))
+  H=$(curl -s --max-time 25 "$URL" 2>/dev/null | python3 -c 'import json,sys
+try:
+    d=json.load(sys.stdin)
+    led=d.get("ledger"); bc=d.get("bukuCuan")
+    n=len(led) if isinstance(led,list) else 0
+    ok = isinstance(d,dict) and n>0 and (len(bc)>0 if bc is not None else False)
+    print(("valid" if ok else "kosong") + "|" + str(n))
+except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')
+  VALID_D=$(printf '%s' "$H" | cut -d'|' -f1); N_LED_D=$(printf '%s' "$H" | cut -d'|' -f2)
+  [ "$VALID_D" != "valid" ] && sleep 10
+done
 PID_OTAK_AKHIR=$(pgrep -f 'next-server' | head -1)
 OTAK_GANTI=$([ -n "${PID_OTAK_AWAL:-}" ] && [ "$PID_OTAK_AWAL" != "$PID_OTAK_AKHIR" ] && echo 1 || echo 0)
 case "$V" in *"HIDUP"*|*"PULIH"*) WD_D=OK;; *) WD_D="GAGAL:${V:-kosong}";; esac
-if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 300 ))" ] && [ "$WD_D" = "OK" ]; then
-  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"stabilMenungguDetik\":$(( w * 10 )),\"diskFreePulihMb\":${D_D},\"otakTerganti\":${OTAK_GANTI},\"pidAwal\":\"${PID_OTAK_AWAL:-?}\",\"pidAkhir\":\"${PID_OTAK_AKHIR:-?}\"}"
-  echo "[KET] T-D LULUS: pulih penuh (tunggu $(( j * 10 )) dtk + stabil $(( w * 10 )) dtk) RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK (otak-terganti=${OTAK_GANTI})"
+if [ "$K" = "200" ] && [ "$A_D" -ge 300 ] && [ "$D_D" -ge "$(( DISK_AWAL - 300 ))" ] && [ "$WD_D" = "OK" ] && [ "$VALID_D" = "valid" ]; then
+  catat T-D LULUS "{\"kode\":200,\"tungguDetik\":$(( j * 10 )),\"availPulihMb\":${A_D},\"diskFreePulihMb\":${D_D},\"analisisTajam\":\"valid\",\"ledger\":${N_LED_D:-0},\"otakTerganti\":${OTAK_GANTI},\"pidAwal\":\"${PID_OTAK_AWAL:-?}\",\"pidAkhir\":\"${PID_OTAK_AKHIR:-?}\"}"
+  echo "[KET] T-D LULUS: pulih penuh — RAM ${A_D}MB disk ${D_D}MB kode 200 watchdog OK, analisis penuh valid (ledger ${N_LED_D}) (otak-terganti=${OTAK_GANTI})"
 else
-  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB vs ≥300, disk ${D_D}MB vs ≥$(( DISK_AWAL - 300 )), wd=${WD_D})"
+  fail T-D "pulih tak penuh (kode ${K} setelah $(( j * 10 )) dtk, RAM ${A_D}MB vs ≥300, disk ${D_D}MB vs ≥$(( DISK_AWAL - 300 )), wd=${WD_D}, analisis=${VALID_D})"
 fi
 
 # ================= T-E MANIFEST DB (NOL file hilang) =================

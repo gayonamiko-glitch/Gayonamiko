@@ -82,3 +82,8 @@
 {"at":"2026-12-20T11:01:55.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":157,"ramPct":3,"diskFreeMb":608}}
 {"at":"2026-12-20T11:01:55.000Z","kejadian":"ROTASI-SCRATCH","detail":{"mb":2401,"lokasi":"/tmp/elsa-uji-disk-scratch"}}
 {"at":"2026-12-20T11:01:55.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":2401,"diskFreeMb":3008}}
+{"at":"2026-12-20T11:02:15.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2527,"ramPct":62,"diskFreeMb":3152}}
+{"at":"2026-12-20T11:05:16.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":159,"ramPct":3,"diskFreeMb":2756}}
+{"at":"2026-12-20T11:05:36.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":290,"ramPct":7,"diskFreeMb":3038}}
+{"at":"2026-12-20T11:05:46.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":174,"ramPct":4,"diskFreeMb":3038}}
+{"at":"2026-12-20T11:05:56.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2658,"ramPct":65,"diskFreeMb":3039}}
