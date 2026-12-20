@@ -88530,3 +88530,22 @@
 {"at":"2026-12-20T13:07:41.000Z","peristiwa":"MULAI","detail":{"pid":12637,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-20T13:08:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-20T13:08:10.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 94ms (compile: 51ms, proxy.ts: 6ms, render: 38ms)  GET /api/elsa 200 in 73ms (compile: 3ms, proxy.ts: 2ms, render: 68ms)  GET /api/elsa 200 in 72ms (compile: 2ms, proxy.ts: 3ms, render: 66ms)  GET /api/elsa/bissbol 200 in 25ms (compile: 1"}}
+{"at":"2026-12-20T13:11:13.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-20T13:13:11.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 94ms (compile: 51ms, proxy.ts: 6ms, render: 38ms)  GET /api/elsa 200 in 73ms (compile: 3ms, proxy.ts: 2ms, render: 68ms)  GET /api/elsa 200 in 72ms (compile: 2ms, proxy.ts: 3ms, render: 66ms)  GET /api/elsa/bissbol 200 in 25ms (compile: 1","restart_ke":0}}
+{"at":"2026-12-20T13:13:11.000Z","peristiwa":"MULAI","detail":{"pid":18068,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:13:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":49,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:13:41.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 234ms (compile: 5ms, proxy.ts: 21ms, render: 208ms)  GET /api/elsa 200 in 225ms (compile: 107ms, proxy.ts: 12ms, render: 106ms)  GET /api/elsa/lmcf 200 in 29ms (compile: 12ms, proxy.ts: 13ms, render: 4ms)  GET /api/elsa/wallstreet 200 in ","restart_ke":1}}
+{"at":"2026-12-20T13:13:41.000Z","peristiwa":"MULAI","detail":{"pid":18690,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:13:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":47,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:14:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":29,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:14:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:14:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:14:35.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 42ms (compile: 2ms, proxy.ts: 2ms, render: 37ms)  GET /api/elsa 200 in 41ms (compile: 2ms, proxy.ts: 3ms, render: 36ms)  GET /api/elsa 200 in 22ms (compile: 1951µs, proxy.ts: 2ms, render: 18ms)  GET /api/elsa 200 in 40ms (compile: 1886µ","restart_ke":2}}
+{"at":"2026-12-20T13:14:35.000Z","peristiwa":"MULAI","detail":{"pid":19591,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-20T13:15:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-20T13:15:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:15:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:15:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":63,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:15:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":75,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:16:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":84,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T13:16:06.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"      |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}}
