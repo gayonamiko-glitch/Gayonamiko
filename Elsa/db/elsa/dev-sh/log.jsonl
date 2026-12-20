@@ -88063,3 +88063,10 @@
 {"at":"2026-12-20T09:46:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-12-20T09:46:52.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 60ms (compile: 3ms, proxy.ts: 3ms, render: 54ms)  GET /api/elsa 200 in 44ms (compile: 4ms, proxy.ts: 4ms, render: 37ms)  GET /api/elsa 200 in 39ms (compile: 2ms, proxy.ts: 3ms, render: 34ms)  POST /api/elsa/persilangan 200 in 17ms (compil","restart_ke":1}}
 {"at":"2026-12-20T09:46:52.000Z","peristiwa":"MULAI","detail":{"pid":607,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T09:47:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:47:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":46,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:47:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 4.1s (compile: 3.8s, proxy.ts: 14ms, render: 310ms)  GET /api/elsa 200 in 668ms (compile: 606ms, proxy.ts: 4ms, render: 59ms)  GET /api/elsa 200 in 437ms (compile: 327ms, proxy.ts: 4ms, render: 106ms)  GET /api/elsa 200 in 183ms (compile:","restart_ke":2}}
+{"at":"2026-12-20T09:47:46.000Z","peristiwa":"MULAI","detail":{"pid":1563,"heap_cap_mb":1536,"port":3000}}
+{"at":"2026-12-20T09:48:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-20T09:48:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":33,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-20T09:48:29.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 1849ms (compile: 1741ms, proxy.ts: 12ms, render: 96ms)  GET /api/elsa 200 in 2.2s (compile: 2.0s, proxy.ts: 39ms, render: 101ms)  GET /api/elsa 200 in 790ms (compile: 496ms, proxy.ts: 3ms, render: 291ms)  GET /api/elsa 200 in 789ms (compi"}}
