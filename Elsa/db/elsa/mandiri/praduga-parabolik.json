@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T02:39:24Z",
+ "at": "2026-12-21T02:40:26Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 65.0,
@@ -32,17 +32,17 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-21T02:39:24Z",
+  "at": "2026-12-21T02:40:26Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-21T01:39:21Z",
+  "prediksiAt": "2026-12-21T01:40:22Z",
   "prediksi": "NAIK",
-  "harga0": 0.10587,
+  "harga0": 0.10592,
   "harga60m": 0.10437,
-  "chgPct": -1.42,
+  "chgPct": -1.46,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-21T02:39:24Z",
+  "at": "2026-12-21T02:40:26Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 314.13M ELSA · LANGKAH 2027-01-20 dalam 30 hari: 25.46M/bulan · vs CoinGecko +2.43% / Dropstab +22.88%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 314129593,
+  "modelBeredar": 314130020,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.43,
    "vsDropstabPct": 22.88,
