@@ -1,0 +1,384 @@
+
+----------------------------------------------------------------
+PESAN 15 — TAB 11: WALLSTREET
+----------------------------------------------------------------
+Transfer kekayaan itu negative-sum. Yang menang tidak menciptakan uang —
+mereka memindahkan uang dari tangan yang telat ke tangan yang dini.
+Tab ini membuka tabir prosesnya.
+
+ASPEK: 7 pilar skor 0-100 (P1 Positioning Advantage sampai P7 Cost
+Structure), mesin pemburu 5 tahap (positioning dini -> narasi -> retail
+inflow -> distribusi -> capitulation), dashboard smart-vs-dumb money per
+kelompok holder, timeline narasi dengan lag terukur, jadwal unlock, Exit
+Liquidity & Asymmetry Score, kejutan PUMP/DUMP dan nasib yang menunggu
+kelompok DISTRIBUSI/BERTAHAN.
+
+SUMBER DAYA: /api/elsa/wallstreet (bundel ops/sensor/tempur). BUKTI dari
+dompet-hold.json, riwayat_jam.json, paus/tape.json, dinding-senyap.json.
+Yang belum bisa dibuktikan ditulis ASUMSI — berlabel, tidak menyaru bukti.
+
+PROSPEK: kamu tahu di tahap mana kamu berdiri. Retail inflow = pintu
+distribusi orang lain; kalau kamu tidak tahu itu, kamu adalah barangnya.
+
+FORMULA: pilar 0-100, tahap 5, lag narasi terukur dari data — tidak ada
+pilar yang dinilai dari selera. Asymmetry Score menimbang siapa lebih
+mungkin jadi exit liquidity.
+
+CEKLISH TIM: ✓ 7 pilar terisi ✓ tahap mesin pemburu terlihat ✓ BUKTI vs
+ASUMSI terpisah jelas ✓ unlock terjadwal.
+
+----------------------------------------------------------------
+PESAN 16 — TAB 12: RADAR ROSO
+----------------------------------------------------------------
+Pembunuhan berencana tidak berpindah tempat — ia berpindah pemandu.
+Radar roso membaca agenda yang tidak ditulis di mana-mana: fake
+liquidation yang dijadwalkan seperti jam.
+
+ASPEK: INDEKS AGENDA /100 = jumlah (bobot x nilai), tangga vonis TENANG
+-> BISIK -> MERENCANAKAN -> BAHAN_BAKAR_SIAP -> SEROK. Formula terbuka
+DORONG/SERET (fuelAhead, holdWall, absorpsi, bait, arusAkum; skor -100
+sampai +100; arah mulai bekerja di >= +/-10). Target dalang: TARGET
+LEPAS / SEROK / BAIT / PROFIT. Siklus FAKE_LONG berbobot.
+
+SUMBER DAYA: /api/elsa/radar-roso + /api/elsa/nadi-harga (3 detik).
+Panggung lintas venue: bybit/gate/mexc/bitget/bingx + funding. V3 LAPISAN
+KOINMU: 12 sumber, term F1-F5, vonis dalang, playbook.
+
+PROSPEK: melihat agenda dalang berarti tidak pernah lagi jadi korban
+panggilan. Bahan bakar siap = waktu kita memilih posisi; SEROK = waktu
+kita memastikan tidak berdiri di jalur serokan.
+
+FORMULA: indeks /100 dengan bobot terbuka; DORONG/SERET +/-100; 12 sumber
+masuk lapisan koinmu. Formula terbuka berarti bisa diadili — formula
+tertutup hanya menghasilkan setan yang tidak bisa dipecat.
+
+CEKLISH TIM: ✓ indeks agenda tampil ✓ tangga vonis hidup ✓ DORONG/SERET
+dengan ambang +/-10 ✓ 12 sumber + term F1-F5.
+
+----------------------------------------------------------------
+PESAN 17 — TAB 13: BISSBOL ARENA
+----------------------------------------------------------------
+Prediksi yang tidak diadili adalah karangan. BISSBOL mengunci prediksi
+sebelum harga bergerak — hash-chain, tidak bisa disuntik mundur — lalu
+menunggu candle menit mengadilinya.
+
+ASPEK: sinar pra-kejadian. 5 laporan (arena/peta waktu, wallstreet,
+radar-roso) + 18 sumber tambang disintesis jadi 23 voter / 7 keluarga
+(kepala-berbobot). Satu lemparan DIKUNCI hash-chain sebelum harga
+bergerak, lalu DIADILI candle menit: STRIKE / FOUL / WILD_PITCH /
+HOMERUN / BALL.
+
+SUMBER DAYA: /api/elsa/bissbol (self-fetch internal) + nadi-harga. Zona
+marah + jalur 2 tahap: menyusup di bawah pagar masih sah — contoh pemilik:
+label turun $0.0090 saat harga $0.00985. Siren pengawas dua sisi: AMAN /
+WASPADA / SIAGA / RETAK.
+
+PROSPEK: WILD_PITCH = pagar lawan tembus = paling fatal — dan justru
+karena diadili, kita tahu lemparan mana yang sedang mematikan kita.
+Akurasi yang diadili candle adalah akurasi; sisanya disebut motivasi.
+
+FORMULA: 23 voter / 7 keluarga berbobot; penguncian hash-chain; vonis
+5 mata; jalur 2 tahap di bawah pagar tetap sah. Rekaman lemparan tidak
+bisa diedit — itulah bedanya arena dengan cermin.
+
+CEKLISH TIM: ✓ lemparan dikunci sebelum harga bergerak ✓ adu candle menit
+tampil ✓ 23 voter/7 keluarga ✓ siren dua sisi hidup.
+
+----------------------------------------------------------------
+PESAN 18 — TAB 14: MOSSAD
+----------------------------------------------------------------
+Agen intelijen pemain-tak-terlihat. Tidak netral. Tidak pernah netral.
+Vonis dua arah wajib: NAIK = BELI, TURUN = JUAL. Netral adalah posisi
+bersembunyi di balik rambu.
+
+ASPEK: keyakinan 35 + 13 x sinyal hidup; arketipe musuh (PENGEMUDI,
+PENJAGA GERBANG, PENGGERUS, OPERATOR MEDAN, BERKAMUFLASE); perintah
+lapangan PL-xx dengan TTL; peta goyangan — digoyang ke mana, diapakan.
+
+SUMBER DAYA: /api/elsa/mossad. Lima mata: OPRES (vonis dibukukan &
+diadili), lintas venue 26 CEX+DEX, dompet budak on-chain (delta per jam),
+TERI=BUDAK, mata intelijen (umur sensor membatasi keyakinan).
+
+PROSPEK: musuh tidak terlihat bukan berarti tidak ada — berarti radar
+kamu kurang mata. Mossad punya lima. Umur sensor yang membatasi keyakinan
+= sistem tidak pernah percaya mata yang sudah buram.
+
+FORMULA: keyakinan = 35 + 13 x sinyal hidup, dibatasi umur sensor; vonis
+dua arah wajib; perintah PL punya TTL — perintah yang kedaluwarsa mati
+sendiri, tidak boleh hidup jadi kesalahpahaman.
+
+CEKLISH TIM: ✓ vonis dua arah selalu ada ✓ 5 mata semua hidup ✓ arketipe
+musuh teridentifikasi ✓ perintah PL ada TTL.
+
+----------------------------------------------------------------
+PESAN 19 — TAB 15: KEPASTIAN ARAH
+----------------------------------------------------------------
+Tab vonis final. Semua dewan bicara, semua bukti ditimbang, lalu satu
+kata keluar: BUY atau SELL dengan tingkat kepastian. Yang tidak berani
+vonis tidak boleh duduk di dewan.
+
+ASPEK: BUY/SELL + kepastian + skor arah + konsensus dewan %. Naluri
+pra-kejadian AR-L10: insting BOHONG / BERBALIK / JUJUR dengan tekanan %,
+rekam jejaknya diadili candle 3 hari. Kartu bukti dewan lengkap
+(kekuatan x bobot). Tracker episode 5-aspek: stop hunt, false breakout,
+pump&dump, bear/bull trap + pool/grab/gauntlet lilin menipu.
+
+SUMBER DAYA: data.vonis + data.naluri + data.kl dari /api/elsa.
+Certifikasi lab v237-v240.
+
+PROSPEK: inilah dasar eksekusi slot tempur. Naluri yang punya rekam jejak
+= insting yang bisa dipercaya; naluri tanpa rekam jejak hanya firasat
+berlumur emas.
+
+FORMULA: insting diadili candle 3 hari — BOHONG berkurang, JUJUR
+diperkuat. Konsensus dewan % dari kekuatan x bobot per bukti. Episode
+5-aspek dicatat sebagai pengalaman nyawa, bukan cerita hiburan.
+
+CEKLISH TIM: ✓ vonis + kepastian tampil ✓ naluri AR-L10 punya rekam jejak
+✓ kartu bukti dewan lengkap ✓ episode lilin menipu terlacak.
+
+----------------------------------------------------------------
+PESAN 20 — TAB 16: FUNDAMEN MODAL
+----------------------------------------------------------------
+Di bawah harga ada dana; di bawah dana ada posisi; di bawah posisi ada
+korban yang sedang dijadwalkan. Tab ini menghitung semuanya — termasuk
+siapa yang akan bunuh siapa.
+
+ASPEK: vonis PUMP_NYATA / SHORT_SQUEEZE / JEBAKAN_BULL / JEBAKAN_BEAR /
+AKUMULASI / DISTRIBUSI / BUNUH_SHORT / BUNUH_LONG + skor /100 + pedang.
+Delta OI 1j/4j/24j, portal likuidasi (korban long/short + prob 24 jam).
+PanelModalGanas: nafsu bertarung 0-100.
+
+SUMBER DAYA: /api/elsa/modal (TTL 60 detik) + jiwaV9.modalGanas.
+Kalibrasi diadili candle perp 1 jam: DITEPATI / GAGAL / MELEWAT.
+
+PROSPEK: portal likuidasi menunjukkan korban dan probabilitas 24 jam.
+Kamu bisa jadi eksekutor perhitungan atau korban perhitungan — tab ini
+yang menentukan kamu tahu di baris mana kamu berdiri.
+
+FORMULA: keyakinan terbuka — K = clamp(0.30 + 0.22 x |skor-50|/50 +
+0.18 x konsistensi + 0.15 x akurasi-aturan + 0.08 x kesegaran + 0.07 x
+bukti-nyata, 0, 0.95). Setiap komponen bisa diaudit. Kalibrasi vs perp
+1j menghasilkan DITEPATI/GAGAL/MELEWAT — sistem mengadili dirinya di
+tab ini juga.
+
+CEKLISH TIM: ✓ vonis modal + skor /100 ✓ delta OI 3 horizon ✓ portal
+likuidasi + prob 24j ✓ kalibrasi DITEPATI/GAGAL/MELEWAT hidup.
+
+----------------------------------------------------------------
+PESAN 21 — TAB 17: ALIRAN & UJIAN 500
+----------------------------------------------------------------
+Model kaskade logistik per-regime yang dilatih dari data kontrak nyata,
+lalu diuji 500 soal dan uji buta 3504 korban. Model yang tidak lolos
+ujian tidak masuk produksi — apapun cantiknya di kertas.
+
+ASPEK: siapa korban likuidasi 6 jam berikutnya — SHORT atau LONG, skor,
+level alarm, bias arah pArah. Bukti teruji: 500 soal x ronde + uji buta
+3504 korban. Ujian kekeringan: bar kering vol z <= -0.9, tekanan fee +
+slippage.
+
+SUMBER DAYA: aliran.ts dari payload utama; model_prod6.json (dilatih
+dari Gate contract_stats). Daftar akun long/short Gate & whale top.
+PanelPaham: OTAK PAHAM — vonis diadili candle + likuidasi 6 jam nyata.
+
+PROSPEK: likuidasi bukan kecelakaan — itu makanan yang dijadwalkan.
+Tab ini menunjukkan meja makan dan siapa yang dijadwalkan makan.
+
+FORMULA: korban diprediksi 6 jam di depan dan DIADILI 6 jam kemudian.
+Uji kekeringan dengan ambang z <= -0.9. PanelPaham hanya boleh bilang
+PAHAM kalau adu candle + likuidasi mengizinkan.
+
+CEKLISH TIM: ✓ korban 6j diprediksi & diadili ✓ 500-soal + uji buta
+tercatat ✓ uji kekeringan hidup ✓ OTAK PAHAM tidak bisa bohong.
+
+----------------------------------------------------------------
+PESAN 22 — TAB 18: RADAR PAUS
+----------------------------------------------------------------
+Paus tidak bersembunyi — jejaknya ada di tape. Yang tidak punya radar
+hanya tidak mau repot-repot melihat. Repot-repot itulah yang dibayar
+mahal.
+
+ASPEK: forensik cetakan paus: spot vs futures, sisi taker, niat dari
+delta OI per jam (LONG_BARU / SHORT_BARU / TUTUP; beli spot + short
+futures = hedged, ditandai MERAH). Deteksi senyap skor /100 (>= 40
+merah, >= 15 amber) menutup kecolongan TWAP/iceberg + sweep BingX/
+Toobit/MEXC.
+
+SUMBER DAYA: data.paus dari /api/elsa (Bybit spot+linear trades, Gate
+contract_stats, orderbook +/-2%, paus-onchain.ts Blockscout). Jiwa paus:
+identitas PAUS-xx via sidik ukuran >= $2000 dan >= 15x median. Dinding
+paus: lahir / gigit / PATAH / MUNDUR.
+
+PROSPEK: dinding paus yang patah adalah dinding yang mengangkat kamu.
+Dinding yang masih tegak adalah tembok yang membantumu. Radar ini yang
+memberitahu mana yang mana — sebelum kamu menabraknya sendiri.
+
+FORMULA: ambang paus dinamis; sidik >= $2000 & >= 15x median; senyap
+/100 dengan batas 40 merah dan 15 amber; rekam jejak duel paus ->
+demosi. Paus yang gagal diadili tidak dipromosikan jadi legenda.
+
+CEKLISH TIM: ✓ niat dari delta OI/jam ✓ senyap /100 hidup ✓ sidik PAUS-xx
+✓ dinding lahir/gigit/PATAH/MUNDUR tercatat.
+
+----------------------------------------------------------------
+PESAN 23 — TAB 19: MATRIKS SUMBER
+----------------------------------------------------------------
+Sumber mati yang masih dipercaya adalah racun berpakaian pelayan. Tab
+ini membuat setiap sumber lapor baris per baris — hidup atau mati,
+berapa latensinya, berapa ronda ia gagal.
+
+ASPEK: denyut per sumber (HIDUP/MATI, latensi, riwayat 18 ronda, gagal
+berturut), suara & kesaksian NAIK/TURUN/NETRAL yang masuk dewan AR-E9,
+bentrokan validasi silang (harga Bybit vs CoinGecko dst.), jadwal unlock.
+Lapisan kotor skor /100: WASH-CHURN, VENUE-MENCURIGAKAN, SPOOFING,
+PINDAH-KANDANG.
+
+SUMBER DAYA: CoinGecko, CMC, DEXScreener, GeckoTerminal, CoinGlass,
+bybit.ts; sumber-kotor.ts. Racun kesaksian memotong persen kekuatan
+suara sumber yang kotor.
+
+PROSPEK: inilah jawabannya soal "gak ada yang kehilangan sumber dayanya":
+tidak ada sumber yang dipecat saat sakit — dia diberi tanda MATI, diberi
+latensi, diberi riwayat ronda, dan saat sembuh suaranya kembali penuh.
+Yang dihukum bukan sumbernya, tapi kesaksiannya yang terbukti kotor.
+
+FORMULA: racun kesaksian memotong % kekuatan suara sesuai skor lapisan
+kotor. Validasi silang mengadukan satu sumber ke sumber lain — tidak ada
+yang dipercaya sendirian, termasuk sumber kesayangan.
+
+CEKLISH TIM: ✓ denyut per sumber + ronda ✓ lapisan kotor /100 ✓ racun
+kesaksian aktif ✓ bentrokan validasi silang tampil.
+
+----------------------------------------------------------------
+PESAN 24 — TAB 20: UJIAN MANDIRI
+----------------------------------------------------------------
+Ujian harian yang hidup — bukan ujian yang disimpan untuk hari tamu
+datang. Setiap candle tutup, seluruh ujian berlaga ulang. Setiap hari
+daftar bertambah satu baris sejak listing.
+
+ASPEK: jantung denyut tiap +/- 60 detik; filter BENAR/MELESET;
+PanelUjianLuka V9 — luka persisten SOMBONG ANGKA / LUKA DALAM / MELESET;
+uji sandaran TANPA-ANGIN, STRUKTUR-KONFLIK, SETELUK, FEE KASAR 2x.
+
+SUMBER DAYA: data.ujian + /api/elsa/ujian-mandiri (riwayatSemua,
+sesiUjianElsa, daftarSemua) + denyut/paham/luka.
+
+PROSPEK: luka yang dicatat jadi rumus; luka yang disembunyikan jadi
+kebiasaan. Tab ini memaksa setiap meleset punya nama, tanggal, dan
+penyebab — supaya luka yang sama tidak boleh membunuh dua kali.
+
+FORMULA: denyut 60 detik; ujian diulang tiap candle tutup; uji sandaran
+mengetes sistem di kondisi sengaja dirusak (tanpa angin, konflik
+struktur, seteluk, fee kasar 2x) — kalau sandaran patah, sandaran itu
+dibuang sebelum dipakai medan.
+
+CEKLISH TIM: ✓ denyut hidup ✓ daftar bertambah per hari ✓ luka persisten
+bertanda ✓ uji sandaran 4 kondisi.
+
+----------------------------------------------------------------
+PESAN 25 — TAB 21: UJIAN ELSA 100
+----------------------------------------------------------------
+Bank soal dari riwayat nyata sejak listing Bybit. 100 soal, bertambah
+satu tiap candle tutup. Walk-forward tanpa bocor masa depan. LULUS hanya
+kalau net > 0 after-fee 0.4%. Satu gagal = diulang. Tanpa berhenti.
+Sampai nol kesalahan.
+
+ASPEK: walk-forward tanpa bocor masa depan; status LULUS_SEMPURNA atau
+MASIH_DITEMPA; auto-retry tanpa tombol. PanelAmigdala100 V10: darah yang
+dibayar, harga kesalahan per soal, jurang antara kertas dan lapangan,
+kontrak metamorfosis yang membekukan genome saat sedang ditempa.
+
+SUMBER DAYA: data.ujianElsa (ujian.ts), POST runUjianElsa.
+
+PROSPEK: jurang kertas-lapangan inilah pembunuh diam-diam semua sistem
+trading. Tab ini mengukurnya per soal. Yang tidak pernah kekalah di
+ujian tidak akan sanggup kekalah di medan — maka tempa di ujian, bukan
+di medan.
+
+FORMULA: net > 0 after-fee 0.4% = LULUS; satu gagal = ulang tanpa
+berhenti sampai nol kesalahan; kontrak metamorfosis membekukan genome
+selama penempaan — tidak ada upgrade yang boleh lolos dari pintu samping.
+
+CEKLISH TIM: ✓ 100+ soal dari riwayat nyata ✓ walk-forward tanpa bocor ✓
+LULUS hanya net>0 after-fee ✓ auto-retry sampai nol kesalahan.
+
+----------------------------------------------------------------
+PESAN 26 — TAB 22: PERTUMBUHAN
+----------------------------------------------------------------
+AGI% 0-10 dari tiga dimensi: P kepastian, G luas, A akurasi. Pertumbuhan
+yang tidak bisa diukur adalah delusi yang dimakamkan jadi slogan.
+
+ASPEK: skala AGI 0-10, peringkat, kurikulum pertumbuhan (+pp potensi),
+ekuitas model majemuk after-fee 0.4%. PertumbuhanHidup: snapshot tiap
+15 menit + delta jujur — perubahan diklasifikasi ORGANIK / PAKSA /
+UNTUNG / MENTAH / MUNDUR.
+
+SUMBER DAYA: data.pertumbuhan + /api/elsa/pertumbuhan. Direktif lahir
+dari dimensi kelemahan terendah.
+
+PROSPEK: anti kebocoran AGI — untung yang datang dari pasar yang sedang
+gila tidak boleh dihitung jadi kecerdasan. Delta jujur memisahkan
+kepintaran dari keberuntungan, karena keberuntungan yang menyaru
+kepintaran akan membunuh kamu tepat saat keberuntungan itu habis.
+
+FORMULA: snapshot 15 menit; klasifikasi delta 5 jenis (ORGANIK/PAKSA/
+UNTUNG/MENTAH/MUNDUR); ekuitas dihitung after-fee 0.4%; kurikulum
+ditembak ke kelemahan terendah, bukan ke kekuatan yang sudah berkilau.
+
+CEKLISH TIM: ✓ AGI tiga dimensi tampil ✓ delta 5 klasifikasi ✓ snapshot
+15 menit ✓ direktif dari kelemahan terendah.
+
+----------------------------------------------------------------
+PESAN 27 — TAB 23: BRIEFING GURU
+----------------------------------------------------------------
+Briefing hidup tiap 20 menit. Monolog otomatis yang 100% barisnya bicara
+ELSA/USDT — hukum kemurnian, nol koin lain. Dan briefing ini dibuka
+selalu dengan LUKA SESI LALU: saran lama diadili harga, ego guru ikut
+diadili.
+
+ASPEK: 7 bagian (medan, vonis+sikap guru, radar, modal hidup, kasus,
+pertumbuhan, perintah). Sikap guru SEPAKAT / MELAWAN / BERBEDA-PENDAPAT-
+SEBAGIAN / BUTUH-BUKTI — dihitung dari konflik data nyata (modal melawan
+vonis, unlock dekat, squeeze aktif).
+
+SUMBER DAYA: /api/elsa/briefing tiap 20 menit; kartu teks harian statis
+dari meta/vonis/rencana.
+
+PROSPEK: guru yang tidak pernah mengaku salah sesi lalu adalah guru yang
+sedang mengajarkan kesalahan yang sama untuk besok. LUKA SESI LALU
+membuat setiap briefing mulai dari rasa sakit, bukan dari puji-puji.
+
+FORMULA: 20 menit per briefing; kemurnian 100% ELSA/USDT diadili per
+baris; sikap guru dari konflik data, bukan dari selera; ditutup "perintah
+hari ini" — briefing tanpa perintah hanya sinyal ikan hiu yang menyala.
+
+CEKLISH TIM: ✓ denyut 20 menit ✓ 7 bagian lengkap ✓ LUKA SESI LALU diadili
+✓ kemurnian 100% ELSA/USDT.
+
+----------------------------------------------------------------
+PESAN 28 — TAB 24: UJIAN & UPGRADE
+----------------------------------------------------------------
+Rantai domino: ujian menempa -> pelajaran konteks v0-v3 difus jadi neuron
+index -> validasi 100 soal TANPA buku kasus -> knob hidup dipakai
+keputusan -> hasil ditutup dicatat domino.json. Dan di V10: neuron baru
+wajib MENANG DUEL melawan neuron lama. Kalah = direstorasi mati.
+
+ASPEK: rantai tempa lengkap; validasi tanpa buku kasus (menghafal buku
+kasus bukan belajar — itu curang yang mencuri kunci ujian); knob hidup
+yang dipakai keputusan (konflik = penalti keyakinan; seselaras = adopsi
+target/stop terbukti); duel kecerdasan baru vs lama.
+
+SUMBER DAYA: data.upgrade/domino/genome dari /api/elsa (upgrade.ts,
+neuron.json db/elsa/upgrade/).
+
+PROSPEK: sistem yang bisa belajar tapi tidak bisa menguji dirinya adalah
+mahasiswa yang membocorkan kunci jawaban sendiri. Rantai domino ini
+menutup pintu bocor itu sampai ke sekrup terakhir — dan duel menjamin
+kecerdasan baru tidak masuk karena nama bagus.
+
+FORMULA: validasi 100 soal tanpa buku kasus; knob konflik = penalti
+keyakinan; duel wajib menang; kalah direstorasi mati — tidak ada neuron
+veteran yang digantikan neuron magang tanpa pertarungan.
+
+CEKLISH TIM: ✓ domino tercatat ✓ validasi tanpa buku kasus ✓ knob hidup
+dipakai ✓ duel V12 jalan.
