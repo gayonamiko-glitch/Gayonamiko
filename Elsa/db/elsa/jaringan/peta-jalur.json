@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T17:05:36.443Z",
+ "at": "2026-12-21T17:20:37.276Z",
  "kemampuan": [
   {
    "id": "candle-1d",
@@ -7,13 +7,13 @@
    "nJalur": 3,
    "nHidup": 3,
    "hidup": [
-    "bybit(58ms)",
-    "gate(315ms)",
-    "mexc(93ms)"
+    "bybit(78ms)",
+    "gate(259ms)",
+    "mexc(112ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 315
+   "detikTerakhir": 259
   },
   {
    "id": "candle-1h",
@@ -22,12 +22,12 @@
    "nHidup": 3,
    "hidup": [
     "bybit(46ms)",
-    "gate(127ms)",
-    "mexc(80ms)"
+    "gate(160ms)",
+    "mexc(77ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 127
+   "detikTerakhir": 160
   },
   {
    "id": "candle-1m",
@@ -35,12 +35,12 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "bybit(45ms)",
-    "mexc(93ms)"
+    "bybit(42ms)",
+    "mexc(75ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 93
+   "detikTerakhir": 75
   },
   {
    "id": "ticker",
@@ -48,13 +48,13 @@
    "nJalur": 3,
    "nHidup": 3,
    "hidup": [
-    "bybit(62ms)",
-    "gate(137ms)",
-    "mexc(86ms)"
+    "bybit(66ms)",
+    "gate(94ms)",
+    "mexc(95ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 137
+   "detikTerakhir": 95
   },
   {
    "id": "funding",
@@ -62,12 +62,12 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "bybit(47ms)",
-    "bingx(228ms)"
+    "bybit(50ms)",
+    "bingx(82ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 228
+   "detikTerakhir": 82
   },
   {
    "id": "open-interest",
@@ -75,12 +75,12 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "bybit(44ms)",
-    "gate(59ms)"
+    "bybit(43ms)",
+    "gate(60ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 59
+   "detikTerakhir": 60
   },
   {
    "id": "lsr",
@@ -88,11 +88,11 @@
    "nJalur": 1,
    "nHidup": 1,
    "hidup": [
-    "bybit(45ms)"
+    "bybit(44ms)"
    ],
    "mati": [],
    "status": "GENTING",
-   "detikTerakhir": 45
+   "detikTerakhir": 44
   },
   {
    "id": "likuidasi-rest",
@@ -100,11 +100,11 @@
    "nJalur": 1,
    "nHidup": 1,
    "hidup": [
-    "gate(67ms)"
+    "gate(74ms)"
    ],
    "mati": [],
    "status": "GENTING",
-   "detikTerakhir": 67
+   "detikTerakhir": 74
   },
   {
    "id": "pengumuman",
@@ -112,7 +112,7 @@
    "nJalur": 2,
    "nHidup": 1,
    "hidup": [
-    "bybit-announcements(52ms)"
+    "bybit-announcements(53ms)"
    ],
    "mati": [
     {
@@ -121,7 +121,7 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 168
+   "detikTerakhir": 70
   },
   {
    "id": "harga-agregat",
@@ -129,7 +129,7 @@
    "nJalur": 2,
    "nHidup": 1,
    "hidup": [
-    "llama(966ms)"
+    "llama(906ms)"
    ],
    "mati": [
     {
@@ -138,7 +138,7 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 966
+   "detikTerakhir": 906
   },
   {
    "id": "onchain-base",
@@ -147,11 +147,11 @@
    "nHidup": 2,
    "hidup": [
     "blockscout-token(233ms)",
-    "blockscout-holders(452ms)"
+    "blockscout-holders(1719ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 452
+   "detikTerakhir": 1719
   },
   {
    "id": "berita",
@@ -159,13 +159,13 @@
    "nJalur": 3,
    "nHidup": 3,
    "hidup": [
-    "google-news-elsa(812ms)",
-    "cointelegraph(80ms)",
-    "decrypt(31ms)"
+    "google-news-elsa(263ms)",
+    "cointelegraph(45ms)",
+    "decrypt(27ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 812
+   "detikTerakhir": 263
   },
   {
    "id": "makro",
@@ -173,35 +173,35 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "alternative-me-fng(640ms)",
-    "llama-chains(26ms)"
+    "alternative-me-fng(820ms)",
+    "llama-chains(18ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 640
+   "detikTerakhir": 820
   }
  ],
  "alarm": [
   {
-   "at": "2026-12-21T17:05:33.133Z",
+   "at": "2026-12-21T17:20:33.231Z",
    "kemampuan": "lsr",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal bybit hidup;  mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-21T17:05:33.200Z",
+   "at": "2026-12-21T17:20:33.305Z",
    "kemampuan": "likuidasi-rest",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal gate hidup;  mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-21T17:05:33.369Z",
+   "at": "2026-12-21T17:20:33.375Z",
    "kemampuan": "pengumuman",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal bybit-announcements hidup; binance-cms mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-21T17:05:34.336Z",
+   "at": "2026-12-21T17:20:34.282Z",
    "kemampuan": "harga-agregat",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal llama hidup; paprika mati — satu perubahan alamat lagi = kebutaan"

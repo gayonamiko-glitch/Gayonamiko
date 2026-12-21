@@ -1,5 +1,5 @@
 {
- "at": "2026-12-21T17:18:20.763Z",
+ "at": "2026-12-21T17:23:23.928Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 21565545,
+   "pesanTotal": 21603045,
    "kejadianKoin": 0,
    "sambungUlang": 2499,
-   "atTerakhir": "2026-12-21T17:18:20.649Z"
+   "atTerakhir": "2026-12-21T17:23:20.684Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 46995,
+   "pesanTotal": 47085,
    "kejadianKoin": 5,
    "sambungUlang": 5,
    "atTerakhir": "2026-12-21T12:45:13.360Z"
   }
  },
  "kejadianKoin": 5,
- "pesanTotal": 21612540,
+ "pesanTotal": 21650130,
  "sambungUlang": 2504,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
@@ -80,10 +80,10 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.09916,
+  "hargaKini": 0.09909,
   "klasterAtas": [
    {
-    "harga": 0.101143,
+    "harga": 0.101072,
     "fuelUsd": 126,
     "n": 1,
     "nVenue": 1,
@@ -92,7 +92,7 @@
     }
    },
    {
-    "harga": 0.102631,
+    "harga": 0.102558,
     "fuelUsd": 280,
     "n": 1,
     "nVenue": 1,
@@ -101,7 +101,7 @@
     }
    },
    {
-    "harga": 0.10858,
+    "harga": 0.108999,
     "fuelUsd": 106,
     "n": 1,
     "nVenue": 1,
@@ -112,7 +112,7 @@
   ],
   "klasterBawah": [
    {
-    "harga": 0.0971768,
+    "harga": 0.0971082,
     "fuelUsd": 49,
     "n": 1,
     "nVenue": 1,
@@ -122,14 +122,14 @@
    }
   ],
   "magnetAtas": {
-   "harga": 0.102631,
+   "harga": 0.102558,
    "jarakPct": 3.5,
    "fuelUsd": 280,
    "dasar": "BUKTI",
    "nVenue": 1
   },
   "magnetBawah": {
-   "harga": 0.0971768,
+   "harga": 0.0971082,
    "jarakPct": -2,
    "fuelUsd": 49,
    "dasar": "BUKTI",
@@ -152,7 +152,7 @@
   },
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.10263059999999999,
+   "harga": 0.10255814999999999,
    "fuel": 512.37,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -165,20 +165,20 @@
  },
  "oiCliff": {
   "gate": {
-   "oiUsd": 1631657.841,
-   "drop5mPct": -0.16,
+   "oiUsd": 1628859.114,
+   "drop5mPct": -0.17,
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2717702.28,
-   "drop5mPct": -0.09,
+   "oiUsd": 2716569.56,
+   "drop5mPct": -0.04,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.09916,
+ "hargaKini": 0.09909,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
