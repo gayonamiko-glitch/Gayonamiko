@@ -1,724 +1,3 @@
-{"at":"2026-12-20T09:56:18.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T09:57:23.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T09:58:29.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:09:46.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:10:52.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:11:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.463796,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:13:01.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:14:07.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:15:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271775,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:16:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.311320,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:17:18.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:18:24.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:19:29.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:29:45.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:30:21.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:30:49.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:31:56.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:32:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.287725,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:33:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.338566,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:35:06.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:36:12.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:37:18.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:38:40.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:39:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.329294,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:39:47.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:40:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.280697,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:40:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.277415,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:41:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.636336,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:41:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.331542,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:42:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224439,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:43:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.291183,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:43:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227100,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:45:03.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:45:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.416523,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:46:09.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:47:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212685,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:48:17.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:49:23.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:50:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.313706,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:50:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.268756,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:51:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.282145,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:52:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.309540,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:52:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235613,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:52:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.277790,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:53:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.907307,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:54:14.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:54:42.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:55:48.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:56:53.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T10:58:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.387618,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:58:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.443025,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T10:59:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224980,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:00:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.905329,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:00:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256532,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:01:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243174,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:02:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.373202,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:02:32.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:03:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.028170,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:03:39.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:04:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.659531,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:05:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225513,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:05:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270225,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:07:02.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:08:09.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:09:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.281940,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:09:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.253498,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:10:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250012,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:11:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.788662,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:11:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.388915,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:12:24.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:13:30.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:13:42.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:14:35.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:15:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.242281,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:16:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.981467,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:17:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226055,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:17:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.408876,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:18:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.736985,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:20:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.372486,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:20:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.239252,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:21:10.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:22:15.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:23:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.748243,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:24:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.262894,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:25:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.605243,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:26:39.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:27:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.456016,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:27:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229782,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:28:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.318258,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:29:49.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:30:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.280328,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:30:55.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:31:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.646872,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:32:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219073,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:33:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.365425,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:34:09.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:35:15.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:35:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.780647,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:36:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.626309,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:37:23.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:38:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286965,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:39:58.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"000000","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:41:04.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:42:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.346961,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:42:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224559,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:43:13.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:44:18.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:44:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270651,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:45:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.416237,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:46:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.489294,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:47:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314472,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:47:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216153,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:48:47.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:49:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231258,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:50:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.033833,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:51:02.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:52:08.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:53:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.289168,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:53:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256824,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:54:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.829855,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:55:27.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:56:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.406525,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T11:57:34.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:58:40.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T11:59:46.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:00:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.199284,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:00:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.437633,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:02:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.331073,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:03:10.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:04:15.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:04:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.021204,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:05:22.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:06:27.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:07:37.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:08:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.405445,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:09:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.618010,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:10:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.447617,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:12:04.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:13:10.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:14:15.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:15:40.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:16:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.322059,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:17:54.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:19:00.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:20:06.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:21:11.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:32:34.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:33:47.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:34:54.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:35:59.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:37:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.352509,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:38:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.265730,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:39:17.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:40:24.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:41:29.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:52:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.709480,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:53:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.325645,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:54:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.091314,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:56:03.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:57:08.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T12:58:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.332512,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T12:59:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.437539,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:00:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.292204,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:01:28.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:02:33.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:03:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.814107,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:04:44.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:05:49.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:06:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.281003,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:07:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.523368,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:09:01.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:10:07.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:11:13.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:12:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255476,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:13:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216403,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:14:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226524,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:15:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225831,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:16:38.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:17:43.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:18:49.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:20:05.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:21:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.927123,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:22:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.122518,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:23:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.324157,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:24:27.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:25:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.375985,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:26:36.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:27:41.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:28:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.282757,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:29:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.084982,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:30:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.937234,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:31:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.401029,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:33:00.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:34:05.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:35:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.301381,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:36:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.294483,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:37:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.291976,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:38:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":2.936573,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:39:29.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:40:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.697947,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:41:39.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:42:45.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:43:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.344588,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:45:14.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T13:46:20.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:47:25.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:48:31.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T13:59:55.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:01:03.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:02:09.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:03:14.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:14:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.306072,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:15:07.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:15:35.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:16:40.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:27:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197469,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:29:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":6.225940,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:30:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.355191,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:31:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286690,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:32:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.570360,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:33:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.189087,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:34:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238496,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:35:18.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"500","kode_lokal":"500","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:36:25.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"500","kode_lokal":"500","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:37:31.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"500","kode_lokal":"500","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:38:48.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"500","kode_lokal":"500","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:39:54.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"502","kode_lokal":"000000","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:40:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221136,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:42:03.000Z","kejadian":"PADAM-TOTAL","detail":{"kode_publik":"500","kode_lokal":"500","pesan":"tubuh dan nadi publik padam — pembangkangan tubuh (anti-mati) berjalan"}}
-{"at":"2026-12-20T14:43:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.467519,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:44:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203837,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:45:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193010,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:46:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259878,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:47:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.196973,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:48:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.277700,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:49:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.336563,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:50:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.201526,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:51:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.172012,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:52:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257745,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:53:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206879,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:54:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.199009,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:55:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.214999,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:56:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.209057,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:57:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227171,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:58:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218422,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T14:59:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.189265,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:00:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.275148,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:01:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240333,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:02:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.254254,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:03:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247455,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:04:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227611,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:05:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.315394,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:06:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.209680,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:07:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.295241,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:08:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224292,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:09:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.253635,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:11:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.273564,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:12:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215708,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:13:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.292545,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:14:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194728,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:15:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243170,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:16:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.211293,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:17:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.342031,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:18:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194796,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:19:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.278145,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:20:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.237447,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:21:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227797,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:22:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.280536,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:23:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.248967,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:24:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221787,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:25:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.410183,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:26:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.341172,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:27:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.265083,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:28:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194725,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:29:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238914,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:30:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.377342,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:31:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.389125,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:32:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252225,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:33:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255828,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:34:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.276724,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:35:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231044,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:36:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246554,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:37:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217015,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:38:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.186457,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:39:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195566,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:41:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221913,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:42:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.198705,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:43:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226742,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:44:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212928,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:45:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.174865,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:46:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290876,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:47:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240147,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:48:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205105,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:49:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193475,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:50:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.313402,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:51:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241121,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:52:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260000,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:53:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.284569,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:54:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238216,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:55:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.276078,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:56:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195386,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:57:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222696,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:58:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200674,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T15:59:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197331,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:00:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290081,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:01:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.285947,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:02:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.208680,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:03:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.514720,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:04:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200493,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:05:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213731,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:06:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":4.365523,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:06:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.419473,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:07:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261588,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:08:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200468,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:09:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.156767,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:11:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236285,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:11:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241373,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:12:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.244742,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:13:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219053,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:14:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241643,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:15:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.446980,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:16:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.294466,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:17:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.266613,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:18:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224251,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:19:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.315725,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:20:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.175123,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:21:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255673,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:22:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.320167,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:23:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213875,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:24:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.274043,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:25:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191566,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:26:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252100,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:27:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314634,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:28:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241424,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:29:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235032,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:30:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235593,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:31:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.309251,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:32:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.209227,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:33:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204238,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:34:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233705,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:35:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.266121,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:36:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.245427,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:37:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.297279,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:38:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.251620,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:39:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240796,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:41:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213293,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:42:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.199470,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:43:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.304233,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:44:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224891,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:45:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.358030,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:46:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213460,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:47:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.287737,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:48:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252616,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:49:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234617,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:50:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.190517,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:51:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236835,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:52:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314512,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:53:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.174625,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:54:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250746,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:55:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.188339,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:56:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217680,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:57:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235967,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:58:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246811,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T16:59:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234192,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:00:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216650,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:01:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.263041,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:02:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222370,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:03:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195305,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:04:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.273616,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:05:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.282933,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:06:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193318,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:07:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225452,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:08:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259972,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:09:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193342,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:10:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.185418,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:12:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.320254,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:13:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270890,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:14:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.208354,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:15:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.182300,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:16:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.249850,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:17:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193097,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:18:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224494,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:19:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.183898,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:20:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.298409,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:21:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229672,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:22:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238810,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:23:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.184548,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:24:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286119,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:25:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.284196,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:26:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212230,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:27:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232145,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:28:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271376,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:29:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.198848,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:30:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204024,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:31:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.272108,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:32:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.318924,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:33:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228217,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:34:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195949,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:35:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.181349,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:36:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200669,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:37:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.305122,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:38:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210926,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:39:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243157,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:40:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260983,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:41:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255149,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:43:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.340581,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:44:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.493485,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:45:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.258144,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:46:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.299926,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:47:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221718,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:48:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.269792,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:49:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215506,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:50:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314146,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:51:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210083,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:52:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213353,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:53:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.323128,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:54:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205480,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:55:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.187353,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:56:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231249,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:57:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261420,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:58:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.310611,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T17:59:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.273278,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:00:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217014,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:01:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.267640,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:02:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.171974,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:03:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.356153,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:04:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.214190,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:05:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228871,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:06:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241225,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:07:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.275722,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:08:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.297446,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:09:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.223442,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:10:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259148,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:11:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204830,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:13:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205381,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:14:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260657,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:15:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.303199,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:16:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218649,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:17:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200226,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:18:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.230668,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:19:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229724,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:20:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290669,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:21:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.182918,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:22:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250691,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:23:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205022,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:24:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.297004,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:25:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231238,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:26:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.244946,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:27:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204534,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:28:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227795,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:29:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213531,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:30:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.319865,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:31:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.245261,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:32:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.292039,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:33:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.150139,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:34:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193156,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:35:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.192339,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:36:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216937,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:37:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241570,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:38:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.202842,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:39:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.220868,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:40:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.258189,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:41:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246602,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:43:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.264725,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:44:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243836,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:45:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197520,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:46:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.269248,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:47:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.468809,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:48:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247525,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:49:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243868,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:50:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240872,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:51:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.211528,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:52:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.289704,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:53:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.208068,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:54:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235501,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:55:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.296516,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:56:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.192418,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:57:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239692,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:58:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255617,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T18:59:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218445,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:00:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.251538,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:01:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221726,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:02:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234884,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:03:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233033,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:04:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.251244,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:05:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261967,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:06:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.176723,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:07:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246598,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:08:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210232,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:09:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.262346,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:11:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257740,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:12:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205161,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:13:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.551128,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:14:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.209726,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:15:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.313347,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:16:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238868,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:17:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231402,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:18:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.282675,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:19:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232285,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:20:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259022,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:21:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195717,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:22:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247381,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:23:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.244656,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:24:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233820,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:25:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255618,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:26:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239753,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:27:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.294263,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:28:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.664244,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:29:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227022,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:30:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231201,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:31:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243312,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:32:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.186655,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:33:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.230224,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:34:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212939,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:35:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205664,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:36:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.187880,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:37:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261075,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:38:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.187396,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:39:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215423,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:40:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.179146,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:42:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.446208,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:43:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.342508,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:44:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256569,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:45:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215538,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:46:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286199,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:47:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260159,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:48:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.258462,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:49:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213899,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:50:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215662,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:51:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215451,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:52:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224282,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:53:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271806,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:54:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212842,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:55:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.321983,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:56:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.304012,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:57:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261171,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:58:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228525,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T19:59:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226442,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:00:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261758,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:01:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235485,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:02:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206627,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:03:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.211393,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:04:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.310579,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:05:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222462,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:06:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212787,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:07:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257040,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:08:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203178,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:09:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218631,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:11:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240027,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:12:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259820,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:13:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.291847,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:14:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.244548,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:15:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.201149,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:16:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.178270,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:17:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191363,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:18:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228140,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:19:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256091,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:20:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225276,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:21:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.258147,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:22:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.199733,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:23:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261020,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:24:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.297689,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:25:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233937,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:26:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229570,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:27:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204800,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:28:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216218,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:29:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241069,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:30:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.325934,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:31:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222464,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:32:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.731073,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:33:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.300498,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:34:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.220399,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:35:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236250,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:36:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.272498,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:37:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.385025,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:38:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.249673,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:40:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239899,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:41:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216721,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:42:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221755,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:43:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221811,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:44:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.169238,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:45:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.244589,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:46:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247865,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:47:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.377584,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:48:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228021,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:49:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.202678,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:50:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227957,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:51:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.272932,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:52:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.266116,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:53:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226780,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:54:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.253640,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:55:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218587,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:56:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225310,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:57:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238142,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:58:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226233,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T20:59:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.201152,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:00:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.292568,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:01:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.167268,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:02:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236691,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:03:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.265099,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:04:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222076,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:05:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210279,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:06:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252573,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:07:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228021,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:08:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219663,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:10:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270189,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:11:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.354530,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:12:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206597,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:13:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236384,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:14:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.248884,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:15:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215988,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:16:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.251474,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:17:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259945,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:18:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229764,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:19:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255185,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:20:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252402,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:21:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.186416,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:22:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270948,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:23:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.192950,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:24:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.273884,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:25:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217746,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:26:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232453,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:27:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236599,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:28:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286266,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:29:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227685,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:30:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194491,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:31:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215063,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:32:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":1.632623,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:33:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.211215,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:34:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.207661,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:35:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.360680,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:37:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.211104,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:38:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.288410,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:39:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239353,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:40:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232264,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:41:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212633,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:42:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.207286,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:43:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255938,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:44:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.303739,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:45:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233108,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:46:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.350747,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:47:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.268526,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:48:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.394593,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:49:35.000Z","kejadian":"BANGKIT-PUBLIK","detail":{"kode_awal":"502","kode_bangkit":"200","padam_dtk":5,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:50:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191884,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:51:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256114,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:52:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252873,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:53:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.331978,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:54:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217598,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:55:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270379,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:56:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250564,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:57:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.237428,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:58:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215729,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T21:59:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.330289,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:00:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228910,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:01:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.281050,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:03:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.251380,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:04:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216514,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:05:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.198755,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:06:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.258591,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:07:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193973,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:08:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.280657,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:09:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218837,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:10:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.269460,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:11:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.189527,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:12:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.281378,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:13:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.279097,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:14:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191304,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:15:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271337,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:16:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250389,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:17:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.195137,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:18:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203410,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:19:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.264049,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:20:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.185928,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:21:37.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225548,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:22:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.196333,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:23:40.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.154003,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:24:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221824,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:25:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.199051,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:26:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.178402,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:27:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.265356,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:28:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235598,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:29:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.248069,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:30:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235836,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:31:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.263824,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:32:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241295,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:33:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.215029,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:35:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.263236,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:36:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233885,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:37:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243661,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:38:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217720,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:39:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.329346,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:40:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":6.103761,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:41:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.276099,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:42:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194044,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:43:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.245531,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:44:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206560,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:45:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221170,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:46:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206124,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:47:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.209417,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:48:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.279560,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:49:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203649,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:50:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243933,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:51:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.294683,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:52:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286703,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:53:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.278766,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:54:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229608,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:55:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213070,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:56:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222431,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:57:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.248447,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:58:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271414,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T22:59:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.167278,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:00:59.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218215,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:02:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216413,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:03:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.270037,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:04:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225184,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:05:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217522,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:06:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222224,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:07:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.201520,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:08:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.276820,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
-{"at":"2026-12-20T23:09:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212803,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-20T23:10:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.182144,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-20T23:11:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.254309,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-20T23:12:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221687,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
@@ -1297,3 +576,175 @@
 {"at":"2026-12-21T09:05:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.236471,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-21T09:06:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191364,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
 {"at":"2026-12-21T09:07:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232606,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:08:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.285029,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:09:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.179793,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:10:39.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218568,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:11:41.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.315411,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:12:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222052,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:13:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314922,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:14:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226742,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:15:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.208169,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:16:51.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261685,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:17:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.407281,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:18:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.358650,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:19:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.231949,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:21:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.177846,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:22:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.254038,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:23:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227452,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:24:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213039,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:25:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.184069,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:26:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.190672,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:27:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.259844,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:28:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.262504,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:29:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.365948,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:30:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238598,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:31:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314665,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:32:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.212062,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:33:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.394427,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:34:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233477,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:35:27.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200077,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:36:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.434741,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:37:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239347,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:38:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241183,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:39:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216352,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:40:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.325287,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:41:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197343,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:42:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205546,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:43:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221563,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:44:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.283510,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:45:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.275590,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:46:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203950,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:47:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210153,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:48:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.235052,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:50:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.232192,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:51:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221459,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:52:04.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240558,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:53:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.183250,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:54:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.173988,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:55:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.252697,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:56:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257817,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:57:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229875,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:58:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191199,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T09:59:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.239268,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:00:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.294011,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:01:21.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.206914,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:02:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218354,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:03:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247992,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:04:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260622,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:05:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.309168,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:06:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.223988,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:07:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219825,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:08:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217611,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:09:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197114,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:10:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.418582,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:11:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.233484,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:12:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.210180,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:13:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.193946,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:14:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228574,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:15:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.260145,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:16:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.178107,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:17:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.237240,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:18:57.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238338,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:20:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191190,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:21:01.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246525,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:22:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205123,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:23:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226443,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:24:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197318,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:25:09.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.296269,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:26:11.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.242704,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:27:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225995,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:28:14.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241823,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:29:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213756,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:30:19.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250475,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:31:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.319261,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:32:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.356901,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:33:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.310096,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:34:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224230,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:35:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.217205,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:36:31.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.254183,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:37:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257405,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:38:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.245252,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:39:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.253830,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:40:43.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.208485,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:41:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.277490,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:42:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250827,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:43:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.345680,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:44:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.169342,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:45:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.317868,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:46:54.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.273414,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:47:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.263789,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:48:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.263264,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:50:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.257938,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:51:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.204034,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:52:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.218432,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:53:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.242080,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:54:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234546,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:55:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.286176,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:56:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.238944,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:57:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194370,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:58:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.188105,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T10:59:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.256639,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:00:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.213472,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:01:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.229501,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:02:24.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234192,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:03:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.200797,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:04:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.315661,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:05:29.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.192937,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:06:33.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.335134,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:07:35.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.194930,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:08:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.184837,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:09:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.205243,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:10:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.242679,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:11:45.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.230914,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:12:47.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.230370,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:13:49.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.397910,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:14:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.268960,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:15:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222643,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:16:55.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255043,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:17:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234381,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:18:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.314134,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:20:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.182682,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:21:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.223492,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:22:05.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.278892,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:23:07.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246451,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:24:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.249993,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:25:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.191119,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:26:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221724,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:27:15.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.228945,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:28:17.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.226006,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:29:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261436,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:30:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.220693,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:31:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.227153,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:32:25.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.187900,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:33:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.247485,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:34:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.246358,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:35:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290360,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:36:32.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.203841,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:37:34.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.202021,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:38:36.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.181171,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:39:38.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.241495,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:40:42.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.268702,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:41:44.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.243270,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:42:46.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.186127,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:43:48.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.207187,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:44:50.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.214500,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:45:52.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.302904,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:46:53.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240368,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:47:56.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.219501,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:48:58.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.224030,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:50:00.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250810,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:51:02.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.290387,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:52:03.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.250709,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:53:06.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.538466,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:54:08.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.221206,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:55:10.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.255128,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:56:12.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.216738,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:57:13.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.271646,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:58:16.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.225114,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T11:59:18.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.240173,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:00:20.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.261884,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:01:22.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.396365,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:02:23.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.197755,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:03:26.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.234124,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:04:28.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.222561,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
+{"at":"2026-12-21T12:05:30.000Z","kejadian":"NYALA","detail":{"kode":200,"latensi_dtk":0.223209,"base":"https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai"}}
