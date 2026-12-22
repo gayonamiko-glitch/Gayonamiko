@@ -619,3 +619,20 @@
 {"at":"2026-12-21T11:45:48.712Z","alamat":"0xbaed383ede0e5d9d72430661f3285daa77e9439f","holding":5789451,"delta":-48975,"label":"Bybit: Hot Wallet 6 | Exchange | note_0 | Bybit","jenisLabel":"TERVERIFIKASI","hargaRef":0.09934}
 {"at":"2026-12-21T14:26:31.489Z","alamat":"0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c","holding":76287180,"delta":4287171,"label":"tanpa label — dugaan pola","jenisLabel":"POLA","hargaRef":0.09914}
 {"at":"2026-12-21T15:05:31.415Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6802163,"delta":-4986,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.09837}
+{"at":"2026-12-21T21:15:05.924Z","alamat":"0x4b47008aa59f98b735afcc904d78d3dabe1175f1","holding":5317910,"delta":4749,"label":"tanpa label — dugaan pola","jenisLabel":"POLA","hargaRef":0.09828}
+{"at":"2026-12-21T23:16:21.137Z","alamat":"0x4b47008aa59f98b735afcc904d78d3dabe1175f1","holding":5319814,"delta":1904,"label":"tanpa label — dugaan pola","jenisLabel":"POLA","hargaRef":0.0979}
+{"at":"2026-12-22T03:40:23.582Z","alamat":"0x4b47008aa59f98b735afcc904d78d3dabe1175f1","holding":5104648,"delta":-215166,"label":"tanpa label — dugaan pola","jenisLabel":"POLA","hargaRef":0.09615}
+{"at":"2026-12-22T04:35:24.559Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32794775,"delta":455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09551}
+{"at":"2026-12-22T04:40:05.875Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32339061,"delta":-455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09525}
+{"at":"2026-12-22T04:46:23.951Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32794775,"delta":455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09548}
+{"at":"2026-12-22T04:55:24.306Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32339061,"delta":-455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09473}
+{"at":"2026-12-22T05:06:19.779Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32794775,"delta":455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09519}
+{"at":"2026-12-22T05:11:10.471Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32339061,"delta":-455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.0955}
+{"at":"2026-12-22T05:16:21.659Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32794775,"delta":455714,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09569}
+{"at":"2026-12-22T10:55:26.920Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6802109,"delta":-54,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08793}
+{"at":"2026-12-22T10:55:26.920Z","alamat":"0x4e3ae00e8323558fa5cac04b152238924aa31b60","holding":6426459,"delta":3739,"label":"MEXC 15 | Exchange | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08793}
+{"at":"2026-12-22T11:05:21.881Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6802163,"delta":54,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08866}
+{"at":"2026-12-22T11:05:21.881Z","alamat":"0x4e3ae00e8323558fa5cac04b152238924aa31b60","holding":6422720,"delta":-3739,"label":"MEXC 15 | Exchange | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08866}
+{"at":"2026-12-22T11:21:07.027Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6802109,"delta":-54,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08818}
+{"at":"2026-12-22T11:40:19.860Z","alamat":"0x4e3ae00e8323558fa5cac04b152238924aa31b60","holding":6426459,"delta":3739,"label":"MEXC 15 | Exchange | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08811}
+{"at":"2026-12-22T15:00:54.231Z","alamat":"0x4e3ae00e8323558fa5cac04b152238924aa31b60","holding":6427026,"delta":567,"label":"MEXC 15 | Exchange | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.0889}
