@@ -1,5 +1,5 @@
 {
- "at": "2026-12-22T16:36:53Z",
+ "at": "2026-12-22T16:37:50Z",
  "kode": 200,
  "pasar": {
   "harga": 0.0881,
@@ -23,7 +23,7 @@
   "edgeMC": -13.0,
   "takut": 24.0,
   "organHidup": 55,
-  "organBahaya": 6
+  "organBahaya": 7
  },
  "posisi": {
   "ada": false,
