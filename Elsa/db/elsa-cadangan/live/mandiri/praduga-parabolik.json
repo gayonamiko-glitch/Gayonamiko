@@ -1,14 +1,14 @@
 {
- "at": "2026-12-22T16:53:00Z",
+ "at": "2026-12-22T16:54:02Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 35.7,
+ "masihNaikSkor": 34.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam",
- "harga": 0.0882,
+ "harga": 0.08831,
  "puncak24j": 0.09957,
- "umurPuncakMenit": 1425.3,
- "drawdownPct": 11.42,
+ "umurPuncakMenit": 1426.3,
+ "drawdownPct": 11.31,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.15%, 9/15 menit positif",
-  "puncak 24j 1425 mnt lalu, harga 11.4% di bawahnya",
-  "tarik-balik 11.4% dari puncak",
-  "imbang beli +12%",
-  "perubahan 24j -11.08%",
+  "momen5m -0.10%, 8/15 menit positif",
+  "puncak 24j 1426 mnt lalu, harga 11.3% di bawahnya",
+  "tarik-balik 11.3% dari puncak",
+  "imbang beli +13%",
+  "perubahan 24j -10.97%",
   "funding 0.010% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-22T16:53:00Z",
+  "at": "2026-12-22T16:54:02Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-22T15:52:53Z",
+  "prediksiAt": "2026-12-22T15:53:55Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08977,
-  "harga60m": 0.0882,
-  "chgPct": -1.75,
+  "harga0": 0.08967,
+  "harga60m": 0.08831,
+  "chgPct": -1.52,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-22T16:53:00Z",
+  "at": "2026-12-22T16:54:02Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 315.08M ELSA · LANGKAH 2027-01-20 dalam 28 hari: 25.46M/bulan · vs CoinGecko +2.74% / Dropstab +23.25%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 315080069,
+  "modelBeredar": 315080497,
   "adilanSilang": {
    "vsCoinGeckoPct": 2.74,
    "vsDropstabPct": 23.25,
