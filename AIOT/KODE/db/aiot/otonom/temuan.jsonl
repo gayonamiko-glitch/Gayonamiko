@@ -4952,3 +4952,365 @@
 {"at":"2026-12-22T02:58:48+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-3029 — penjaga jiwa dipanggil"}
 {"at":"2026-12-22T08:09:24+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-3330 — penjaga jiwa dipanggil"}
 {"at":"2026-12-22T08:09:34+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-3330 (surat aman, tidak dihapus)"}
+{"at":"2026-12-22T11:38:07+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-3532 — penjaga jiwa dipanggil"}
+{"at":"2026-12-22T11:38:08+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-3532 (surat aman, tidak dihapus)"}
+{"at":"2026-12-22T11:39:08+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-3533 — penjaga jiwa dipanggil"}
+{"at":"2026-12-22T11:39:09+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-3533 (surat aman, tidak dihapus)"}
+{"at":"2026-12-22T11:40:09+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-3534 — penjaga jiwa dipanggil"}
+{"at":"2026-12-22T11:40:10+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-3534 (surat aman, tidak dihapus)"}
+{"at": "2026-12-22T11:41:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"27mnt\"}"}
+{"at": "2026-12-22T11:42:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"28mnt\"}"}
+{"at": "2026-12-22T11:43:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"29mnt\"}"}
+{"at": "2026-12-22T11:44:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"30mnt\"}"}
+{"at": "2026-12-22T11:45:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"31mnt\"}"}
+{"at": "2026-12-22T11:46:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"32mnt\"}"}
+{"at": "2026-12-22T11:47:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"33mnt\"}"}
+{"at": "2026-12-22T11:48:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"34mnt\"}"}
+{"at": "2026-12-22T11:49:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"35mnt\"}"}
+{"at": "2026-12-22T11:50:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"36mnt\"}"}
+{"at": "2026-12-22T11:51:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"37mnt\"}"}
+{"at": "2026-12-22T11:52:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"38mnt\"}"}
+{"at": "2026-12-22T11:53:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"39mnt\"}"}
+{"at": "2026-12-22T11:54:33+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"40mnt\"}"}
+{"at": "2026-12-22T11:55:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"41mnt\"}"}
+{"at": "2026-12-22T11:56:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"42mnt\"}"}
+{"at": "2026-12-22T11:57:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"44mnt\"}"}
+{"at": "2026-12-22T11:58:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"45mnt\"}"}
+{"at": "2026-12-22T11:59:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"46mnt\"}"}
+{"at": "2026-12-22T12:00:43+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"47mnt\"}"}
+{"at": "2026-12-22T12:01:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"48mnt\"}"}
+{"at": "2026-12-22T12:02:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"49mnt\"}"}
+{"at": "2026-12-22T12:03:48+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"50mnt\"}"}
+{"at": "2026-12-22T12:04:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"51mnt\"}"}
+{"at": "2026-12-22T12:05:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"52mnt\"}"}
+{"at": "2026-12-22T12:06:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"53mnt\"}"}
+{"at": "2026-12-22T12:07:55+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"54mnt\"}"}
+{"at": "2026-12-22T12:08:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"55mnt\"}"}
+{"at": "2026-12-22T12:09:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"56mnt\"}"}
+{"at": "2026-12-22T12:11:02+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"57mnt\"}"}
+{"at": "2026-12-22T12:12:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"58mnt\"}"}
+{"at": "2026-12-22T12:13:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"59mnt\"}"}
+{"at": "2026-12-22T12:14:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"60mnt\"}"}
+{"at": "2026-12-22T12:15:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"61mnt\"}"}
+{"at": "2026-12-22T12:16:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"62mnt\"}"}
+{"at": "2026-12-22T12:17:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"63mnt\"}"}
+{"at": "2026-12-22T12:18:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"64mnt\"}"}
+{"at": "2026-12-22T12:19:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"65mnt\"}"}
+{"at": "2026-12-22T12:20:19+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"66mnt\"}"}
+{"at": "2026-12-22T12:21:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"67mnt\"}"}
+{"at": "2026-12-22T12:22:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"68mnt\"}"}
+{"at": "2026-12-22T12:23:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"69mnt\"}"}
+{"at": "2026-12-22T12:24:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"70mnt\"}"}
+{"at": "2026-12-22T12:25:27+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"71mnt\"}"}
+{"at": "2026-12-22T12:26:29+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"72mnt\"}"}
+{"at": "2026-12-22T12:27:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"73mnt\"}"}
+{"at": "2026-12-22T12:28:32+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"74mnt\"}"}
+{"at": "2026-12-22T12:29:33+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"75mnt\"}"}
+{"at": "2026-12-22T12:30:35+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"76mnt\"}"}
+{"at": "2026-12-22T12:31:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"78mnt\"}"}
+{"at": "2026-12-22T12:32:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"79mnt\"}"}
+{"at": "2026-12-22T12:33:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"80mnt\"}"}
+{"at": "2026-12-22T12:34:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"81mnt\"}"}
+{"at": "2026-12-22T12:35:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"82mnt\"}"}
+{"at": "2026-12-22T12:36:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"83mnt\"}"}
+{"at": "2026-12-22T12:37:47+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"84mnt\"}"}
+{"at": "2026-12-22T12:38:48+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"85mnt\"}"}
+{"at": "2026-12-22T12:39:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"86mnt\"}"}
+{"at": "2026-12-22T12:40:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"87mnt\"}"}
+{"at": "2026-12-22T12:41:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"88mnt\"}"}
+{"at": "2026-12-22T12:42:55+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"89mnt\"}"}
+{"at": "2026-12-22T12:43:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"90mnt\"}"}
+{"at": "2026-12-22T12:44:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.5jam"}
+{"at": "2026-12-22T12:44:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.5jam\"}"}
+{"at": "2026-12-22T12:46:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.5jam"}
+{"at": "2026-12-22T12:46:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.5jam\"}"}
+{"at": "2026-12-22T12:47:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.5jam"}
+{"at": "2026-12-22T12:47:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.5jam\"}"}
+{"at": "2026-12-22T12:48:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.6jam"}
+{"at": "2026-12-22T12:48:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.6jam\"}"}
+{"at": "2026-12-22T12:49:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.6jam"}
+{"at": "2026-12-22T12:49:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.6jam\"}"}
+{"at": "2026-12-22T12:50:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.6jam"}
+{"at": "2026-12-22T12:50:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.6jam\"}"}
+{"at": "2026-12-22T12:51:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.6jam"}
+{"at": "2026-12-22T12:51:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.6jam\"}"}
+{"at": "2026-12-22T12:52:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.6jam"}
+{"at": "2026-12-22T12:52:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.6jam\"}"}
+{"at": "2026-12-22T12:53:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:53:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:54:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:54:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:55:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:55:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:56:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:56:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:57:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:57:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:58:24+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.7jam"}
+{"at": "2026-12-22T12:58:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.7jam\"}"}
+{"at": "2026-12-22T12:59:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T12:59:27+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:00:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T13:00:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:01:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T13:01:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:02:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T13:02:32+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:03:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T13:03:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:04:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.8jam"}
+{"at": "2026-12-22T13:04:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.8jam\"}"}
+{"at": "2026-12-22T13:05:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:05:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:06:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:06:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:07:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:07:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:08:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:08:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:09:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:09:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:10:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 1.9jam"}
+{"at": "2026-12-22T13:10:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"1.9jam\"}"}
+{"at": "2026-12-22T13:11:47+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:11:47+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:12:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:12:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:13:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:13:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:14:53+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:14:53+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:15:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:15:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:16:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.0jam"}
+{"at": "2026-12-22T13:16:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.0jam\"}"}
+{"at": "2026-12-22T13:17:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:17:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:19:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:19:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:20:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:20:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:21:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:21:03+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:22:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:22:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:23:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.1jam"}
+{"at": "2026-12-22T13:23:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.1jam\"}"}
+{"at": "2026-12-22T13:24:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.2jam"}
+{"at": "2026-12-22T13:24:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.2jam\"}"}
+{"at": "2026-12-22T13:25:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.2jam"}
+{"at": "2026-12-22T13:25:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.2jam\"}"}
+{"at": "2026-12-22T13:26:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.2jam"}
+{"at": "2026-12-22T13:26:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.2jam\"}"}
+{"at": "2026-12-22T13:27:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.2jam"}
+{"at": "2026-12-22T13:27:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.2jam\"}"}
+{"at": "2026-12-22T13:28:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.2jam"}
+{"at": "2026-12-22T13:28:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.2jam\"}"}
+{"at": "2026-12-22T13:29:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:29:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:30:19+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:30:19+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:31:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:31:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:32:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:32:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:33:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:33:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:34:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.3jam"}
+{"at": "2026-12-22T13:34:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.3jam\"}"}
+{"at": "2026-12-22T13:35:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:35:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:36:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:36:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:37:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:37:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:38:33+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:38:33+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:39:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:39:35+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:40:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.4jam"}
+{"at": "2026-12-22T13:40:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.4jam\"}"}
+{"at": "2026-12-22T13:41:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:41:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:42:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:42:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:43:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:43:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:44:44+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:44:44+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:45:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:45:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:46:47+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.5jam"}
+{"at": "2026-12-22T13:46:47+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.5jam\"}"}
+{"at": "2026-12-22T13:47:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:47:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:48:50+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:48:50+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:49:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:49:52+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:50:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:50:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:51:55+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:51:55+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:52:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.6jam"}
+{"at": "2026-12-22T13:52:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.6jam\"}"}
+{"at": "2026-12-22T13:53:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.7jam"}
+{"at": "2026-12-22T13:53:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.7jam\"}"}
+{"at": "2026-12-22T13:55:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.7jam"}
+{"at": "2026-12-22T13:55:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.7jam\"}"}
+{"at": "2026-12-22T13:56:02+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.7jam"}
+{"at": "2026-12-22T13:56:02+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.7jam\"}"}
+{"at": "2026-12-22T13:57:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.7jam"}
+{"at": "2026-12-22T13:57:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.7jam\"}"}
+{"at": "2026-12-22T13:58:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.7jam"}
+{"at": "2026-12-22T13:58:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.7jam\"}"}
+{"at": "2026-12-22T13:59:07+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T13:59:07+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:00:09+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T14:00:09+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:01:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T14:01:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:02:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T14:02:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:03:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T14:03:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:04:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.8jam"}
+{"at": "2026-12-22T14:04:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.8jam\"}"}
+{"at": "2026-12-22T14:05:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:05:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:06:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:06:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:07:22+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:07:22+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:08:24+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:08:24+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:09:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:09:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:10:27+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 2.9jam"}
+{"at": "2026-12-22T14:10:27+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"2.9jam\"}"}
+{"at": "2026-12-22T14:11:29+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:11:29+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:12:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:12:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:13:32+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:13:32+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:14:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:14:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:15:35+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:15:35+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:16:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.0jam"}
+{"at": "2026-12-22T14:16:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.0jam\"}"}
+{"at": "2026-12-22T14:17:39+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:17:39+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:18:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:18:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:19:42+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:19:42+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:20:46+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:20:46+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:21:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:21:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:22:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.1jam"}
+{"at": "2026-12-22T14:22:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.1jam\"}"}
+{"at": "2026-12-22T14:23:52+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:23:52+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:24:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:24:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:25:56+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:25:56+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:26:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:26:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:27:59+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:27:59+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:29:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.2jam"}
+{"at": "2026-12-22T14:29:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.2jam\"}"}
+{"at": "2026-12-22T14:30:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.3jam"}
+{"at": "2026-12-22T14:30:03+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-22T14:31:04+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.3jam"}
+{"at": "2026-12-22T14:31:04+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-22T14:32:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.3jam"}
+{"at": "2026-12-22T14:32:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-22T14:33:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.3jam"}
+{"at": "2026-12-22T14:33:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-22T14:34:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.3jam"}
+{"at": "2026-12-22T14:34:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.3jam\"}"}
+{"at": "2026-12-22T14:35:11+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:35:11+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:36:13+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:36:13+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:37:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:37:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:38:16+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:38:16+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:39:18+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:39:18+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:40:20+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.4jam"}
+{"at": "2026-12-22T14:40:20+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.4jam\"}"}
+{"at": "2026-12-22T14:41:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:41:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:42:23+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:42:23+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:43:25+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:43:25+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:44:26+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:44:26+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:45:28+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:45:28+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:46:30+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.5jam"}
+{"at": "2026-12-22T14:46:30+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.5jam\"}"}
+{"at": "2026-12-22T14:47:31+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:47:31+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:48:34+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:48:34+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:49:36+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:49:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:50:38+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:50:38+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:51:40+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:51:40+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:52:41+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.6jam"}
+{"at": "2026-12-22T14:52:41+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.6jam\"}"}
+{"at": "2026-12-22T14:53:43+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:53:43+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:54:45+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:54:45+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:55:47+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:55:47+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:56:49+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:56:49+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:57:51+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:57:51+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:58:54+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.7jam"}
+{"at": "2026-12-22T14:58:54+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.7jam\"}"}
+{"at": "2026-12-22T14:59:55+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T14:59:55+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:00:57+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T15:00:57+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:01:58+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T15:01:58+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:03:00+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T15:03:00+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:04:01+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T15:04:01+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:05:03+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.8jam"}
+{"at": "2026-12-22T15:05:03+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.8jam\"}"}
+{"at": "2026-12-22T15:06:05+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.9jam"}
+{"at": "2026-12-22T15:06:05+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-22T15:07:06+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.9jam"}
+{"at": "2026-12-22T15:07:06+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-22T15:08:08+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.9jam"}
+{"at": "2026-12-22T15:08:08+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-22T15:09:10+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.9jam"}
+{"at": "2026-12-22T15:09:10+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-22T15:10:12+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 3.9jam"}
+{"at": "2026-12-22T15:10:12+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"3.9jam\"}"}
+{"at": "2026-12-22T15:11:14+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 4.0jam"}
+{"at": "2026-12-22T15:11:14+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-22T15:12:15+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 4.0jam"}
+{"at": "2026-12-22T15:12:15+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-22T15:13:17+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 4.0jam"}
+{"at": "2026-12-22T15:13:17+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-22T15:14:19+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 4.0jam"}
+{"at": "2026-12-22T15:14:19+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"4.0jam\"}"}
+{"at": "2026-12-22T15:15:21+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Radar Paus (3m) diam 4.0jam"}
+{"at": "2026-12-22T15:15:21+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Radar Paus (3m)\", \"diam\": \"4.0jam\"}"}
