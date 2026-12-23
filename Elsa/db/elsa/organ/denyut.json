@@ -1,22 +1,22 @@
 {
- "at": "2026-12-23T18:58:44.816Z",
+ "at": "2026-12-23T18:59:59.360Z",
  "organ": [
   {
    "id": "arena",
    "label": "ARENA V17 (payload induk)",
    "intervalTargetMs": 180000,
    "catatan": "mandat E12.1 — denyut 3 mnt terbukti, bukan deklaratif",
-   "denyutKe": 14,
-   "nOk": 14,
+   "denyutKe": 15,
+   "nOk": 15,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-23T18:17:58.731Z",
-   "atTerakhirCoba": "2026-12-23T18:56:59.314Z",
-   "atBerhasilTerakhir": "2026-12-23T18:56:59.314Z",
+   "atTerakhirCoba": "2026-12-23T18:59:59.351Z",
+   "atBerhasilTerakhir": "2026-12-23T18:59:59.351Z",
    "durMsTerakhir": 9,
    "durMsRata": 10,
-   "intervalAktualMsTerakhir": 180005,
+   "intervalAktualMsTerakhir": 180037,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
