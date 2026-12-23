@@ -47720,3 +47720,8 @@
 {"at":"2026-12-23T16:03:28.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-23T16:04:28.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-23T16:05:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-23T16:06:35.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-23T16:07:38.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-23T16:08:40.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-23T16:09:42.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-23T16:10:44.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
