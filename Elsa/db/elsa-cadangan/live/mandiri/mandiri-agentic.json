@@ -1,65 +1,65 @@
 {
- "at": "2026-12-22T17:24:10Z",
- "detakKe": 3324,
+ "at": "2026-12-23T15:13:51Z",
+ "detakKe": 3576,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 939,
-   "teruji": 915,
-   "rata_maju5m": -0.043,
+   "kejadian": 901,
+   "teruji": 874,
+   "rata_maju5m": -0.0009,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 471,
-   "teruji": 464,
-   "rata_maju5m": -0.0357,
-   "putusan": "VALID"
+   "kejadian": 400,
+   "teruji": 399,
+   "rata_maju5m": -0.011,
+   "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 160,
-   "teruji": 154,
-   "rata_maju5m": -0.0732,
-   "putusan": "VALID"
+   "kejadian": 204,
+   "teruji": 198,
+   "rata_maju5m": 0.005,
+   "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 148,
-   "teruji": 146,
-   "rata_maju5m": -0.1197,
+   "kejadian": 88,
+   "teruji": 87,
+   "rata_maju5m": -0.0311,
    "putusan": "LEMAH"
   },
   "funding_panas": {
-   "kejadian": 12,
-   "teruji": 7,
-   "rata_maju5m": -0.0692,
-   "putusan": "VALID"
+   "kejadian": 569,
+   "teruji": 555,
+   "rata_maju5m": 0.0086,
+   "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1430,
-   "kejadian": 11,
-   "rasio": 0.008
+   "banding": 1401,
+   "kejadian": 1,
+   "rasio": 0.001
   },
   "jam_terbaik": [
    {
-    "jam": "10",
-    "n": 51,
-    "rata_maju5m": 0.2332
+    "jam": "22",
+    "n": 59,
+    "rata_maju5m": 0.2134
    }
   ],
   "jam_terburuk": [
    {
-    "jam": "09",
-    "n": 53,
-    "rata_maju5m": -0.5473
+    "jam": "13",
+    "n": 56,
+    "rata_maju5m": -0.1892
    }
   ]
  },
- "rumusTerkonfirmasi": [
-  "momentum turun teruji 464x: rata maju-5m -0.036% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 154x: rata maju-5m -0.073% — pertahankan sebagai sinyal turun"
- ],
+ "rumusTerkonfirmasi": [],
  "pelajaranLemah": [
   "flip_momentum_naik",
-  "tape_berat_beli"
+  "flip_momentum_turun",
+  "tape_berat_jual",
+  "tape_berat_beli",
+  "funding_panas"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }
