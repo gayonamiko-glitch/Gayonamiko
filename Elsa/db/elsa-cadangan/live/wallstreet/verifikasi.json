@@ -1,7 +1,7 @@
 {
- "at": "2026-12-23T20:35:46.416Z",
- "atPayload": "2026-12-23T20:35:28.827Z",
- "umurPayloadDetik": 18,
+ "at": "2026-12-23T20:40:50.914Z",
+ "atPayload": "2026-12-23T20:39:56.993Z",
+ "umurPayloadDetik": 54,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,8 +40,8 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.08756,
-  "fase": "FASE 4 · EXIT BESAR — pihak besar menjual ke permintaan retail",
+  "hargaKini": 0.08725,
+  "fase": "FASE 5 · HASIL AKHIR — yang duluan untung, yang telat stuck",
   "nBendera": 5
  },
  "catatan": "alur proses utuh: payload → validasi struktur → pengolahan → keluaran"
