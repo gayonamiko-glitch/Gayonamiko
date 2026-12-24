@@ -153,7 +153,7 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
       nAvgBuy: wallets.filter((w) => w.avgBuy).length,
       nUntung: wallets.filter((w) => (w.uPnlPct ?? 0) >= 0 && w.avgBuy).length,
       nRugi: wallets.filter((w) => (w.uPnlPct ?? 0) < 0 && w.avgBuy).length,
-      holderUmur: cache.holderUmur, costUmur: cache.costUmur,
+      costUmur: cache.costUmur,
       sikap,
       arus,
       wallets: walletsSikap, kejujuran: cache.kejujuran,

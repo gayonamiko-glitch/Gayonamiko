@@ -121,8 +121,17 @@ async function hargaVenue() {
   };
   await ambil('bybit', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => parseFloat(j?.result?.list?.[0]?.lastPrice ?? 0));
   await ambil('gate', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => parseFloat(Array.isArray(j) ? j?.[0]?.last ?? 0 : 0));
-  await ambil('mexc', 'https://api.mexc.com/api/v3/ticker/price?symbol=ELSAUSDT', (j) => parseFloat(j?.price ?? 0));
+  await ambil('mexc', 'https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT', (j) => parseFloat(j?.lastPrice ?? j?.price ?? 0));
   return sumber;
+}
+
+// MEDIAN (pintu-depan-v1, perintah pemilik 2026-12-24): dulu sumber[0]
+// = bybit menang sendirian — tidak ada satu sumber dipercaya sendirian.
+function median(xs) {
+  const v = xs.filter((x) => Number.isFinite(x) && x > 0).sort((a, b) => a - b);
+  if (!v.length) return 0;
+  const m = Math.floor(v.length / 2);
+  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 }
 
 // candle harian venue utk harga lampau
@@ -346,16 +355,49 @@ async function tambangHolderBasescan() {
   } catch { return null; }
 }
 
-// ---------------- volume venue (cadangan berlabel saat volume on-chain tak terbaca) ----------------
-async function volumeVenue24j() {
-  try {
-    const r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', { signal: AbortSignal.timeout(12000) });
-    const j = await r.json();
+// ---------------- volume multi-sumber (cadangan berlabel saat volume on-chain tak terbaca) ----------------
+// PINTU DEPAN v1 (perintah pemilik 2026-12-24): dulu bybit SAJA — satu
+// pihak cacat = pintu depan robek. Kini semua venue diaduk lalu
+// diformulakan (dijumlah) + DEX on-chain per kontrak ELSA asli
+// (DexScreener; harga pasangan ±3% median venue = kembar tidak lolos).
+async function volumeMultiSumber(medianHarga) {
+  const bagian = [];
+  const ambil = async (nama, url, pilih) => {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      const j = await r.json();
+      const v = pilih(j);
+      if (v > 0) bagian.push({ nama, volume: v });
+    } catch { /* sumber gagal — berikutnya */ }
+  };
+  await ambil('venue bybit', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => {
     const t = j?.result?.list?.[0] ?? {};
-    // spot bybit: turnover24h = nilai tukar 24 jam (USD); linear: volume_24h_quote
-    const v = parseFloat(t.turnover24h ?? '0') || parseFloat(t.volume_24h_quote ?? '0') || 0;
-    return v > 0 ? v : null;
-  } catch { return null; }
+    return parseFloat(t.turnover24h ?? t.volume_24h_quote ?? '0') || 0;
+  });
+  await ambil('venue gate', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => {
+    const t = Array.isArray(j) ? j[0] : null;
+    return parseFloat(t?.quote_volume ?? '0') || 0;
+  });
+  await ambil('venue mexc', 'https://api.mexc.com/api/v3/ticker/24hr?symbol=ELSAUSDT', (j) => parseFloat(j?.quoteVolume ?? '0') || 0);
+  // DEX on-chain Base per KONTRAK (alamat kontrak = identitas tak bisa palsu)
+  try {
+    const r = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${C}`, { signal: AbortSignal.timeout(12000) });
+    const j = await r.json();
+    let dexTotal = 0, nPas = 0, dexNama = new Set();
+    for (const p of (j?.pairs ?? [])) {
+      if (p.chainId !== 'base') continue;
+      const q = String(p?.quoteToken?.symbol ?? '').toUpperCase();
+      if (!['USDC', 'USDT', 'WETH', 'ETH'].includes(q)) continue;
+      const h = parseFloat(p.priceUsd ?? '0');
+      const v = p.volume?.h24 ?? 0;
+      if (!(h > 0) || !(v > 0)) continue;
+      if (medianHarga && Math.abs(h - medianHarga) / medianHarga > 0.03) continue; // kembar tidak lolos
+      dexTotal += v; nPas++; dexNama.add(p.dexId ?? 'dex');
+    }
+    if (dexTotal > 0) bagian.push({ nama: `DEX on-chain Base (${[...dexNama].join(', ')}, ${nPas} pasangan)`, volume: dexTotal });
+  } catch { /* dex gagal — venue tetap bicara */ }
+  const total = bagian.reduce((s, b) => s + b.volume, 0);
+  return { total: total > 0 ? total : null, rincian: bagian };
 }
 
 function catatHolder(kini, total, sumber) {
@@ -493,7 +535,7 @@ let hargaKini = 0, hargaSumber = '-';
 
 async function siklus() {
   const sumber = await hargaVenue();
-  if (sumber.length) { hargaKini = sumber[0].harga; hargaSumber = sumber.map((s) => `${s.nama} $${s.harga}`).join(' · '); }
+  if (sumber.length) { hargaKini = median(sumber.map((s) => s.harga)); hargaSumber = sumber.map((s) => `${s.nama} $${s.harga}`).join(' · '); }
   const kini = Date.now();
 
   // ---- V3.2: pembaharuan holder TIDAK lagi all-or-nothing (pintu depan
@@ -536,16 +578,17 @@ async function siklus() {
     if (totalDiperbarui && keadaan.holdersTotal != null) catatHolder(kini, keadaan.holdersTotal, keadaan.holdersSumber ?? '?');
   }
 
-  // volume 24j cadangan berlabel: saat volume on-chain usang/mati, pakai volume
-  // venue bybit — DIBERI LABEL, tidak menyamar on-chain (pintu depan jujur)
+  // volume 24j cadangan berlabel: saat volume on-chain usang/mati, pakai
+  // jumlah multi-sumber (venue ×3 + DEX on-chain per kontrak) — DIBERI
+  // LABEL, tidak menyamar on-chain (pintu depan jujur; dulu bybit saja)
   const volUsang = keadaan.volume24j == null || keadaan.volumeAt == 0 || kini - keadaan.volumeAt > TTL_HOLDER;
   if (volUsang) {
-    const vv = await volumeVenue24j();
-    if (vv != null) {
-      keadaan.volume24j = vv;
-      keadaan.volumeSumber = 'venue bybit (cadangan — volume on-chain tertunda)';
+    const vm = await volumeMultiSumber(hargaKini || null);
+    if (vm.total != null) {
+      keadaan.volume24j = vm.total;
+      keadaan.volumeSumber = `multi-sumber: ${vm.rincian.map((b) => `${b.nama} $${Math.round(b.volume).toLocaleString('en-US')}`).join(' · ')} (cadangan — volume on-chain blockscout tertunda)`;
       keadaan.volumeAt = kini;
-      console.log('[penambang] volume 24j dari cadangan venue (on-chain tertunda)');
+      console.log(`[penambang] volume 24j multi-sumber: $${Math.round(vm.total).toLocaleString('en-US')} dari ${vm.rincian.length} sumber (on-chain tertunda)`);
     }
   }
 
