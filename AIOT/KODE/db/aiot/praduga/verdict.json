@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T00:15:01.578Z",
+ "at": "2026-12-24T00:45:02.371Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
@@ -8,24 +8,24 @@
  "fase": "MENIKA",
  "hidup": false,
  "umurJam": 29,
- "lompatanPct": 12.35,
- "rokJam": -2.8,
+ "lompatanPct": 12.18,
+ "rokJam": -2.95,
  "analog": null,
  "bukti": [
-  "lompatan +12.35% dari dasar 0.0398300 dalam 29 jam",
-  "ROC 6j -2.8% · kaki percepatan 16 · puncak tinggi beruntun 0",
+  "lompatan +12.18% dari dasar 0.0398300 dalam 29 jam",
+  "ROC 6j -2.95% · kaki percepatan 16 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 273 kejadian parabolik riwayat (median +7.74%, p90 +21.16%, median umur 24 jam)",
   "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j +5.17% (dibaca tanpa filter ketakutan)"
+  "konteks kini: perubahan 24j +4.78% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
    "dari": "OTAK-PARABOLIK:MENIKA",
    "vote": "TURUN",
    "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 12.35% / 29 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 12.18% / 29 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-12-24T00:25:01.578Z"
+ "kedaluwarsa": "2026-12-24T00:55:02.371Z"
 }
