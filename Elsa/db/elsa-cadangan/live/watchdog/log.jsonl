@@ -49485,3 +49485,8 @@
 {"at":"2026-12-24T21:56:44.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-24T21:57:45.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-24T21:58:47.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-24T21:59:50.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-24T22:00:52.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-24T22:01:54.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-24T22:02:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-24T22:03:57.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
