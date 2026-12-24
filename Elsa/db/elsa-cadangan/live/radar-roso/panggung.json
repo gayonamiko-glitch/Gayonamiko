@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T11:12:40.073Z",
+ "at": "2026-12-24T11:13:41.602Z",
  "median": 0.08586,
  "divergensiPct": 0.18634987188447164,
  "hidup": 7,
@@ -19,10 +19,10 @@
    "venue": "bybit",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.08588,
-   "divergensiPct": 0.02329373398554885,
+   "harga": 0.08589,
+   "divergensiPct": 0.03494060097832328,
    "funding": 0.00005088,
-   "ms": 89,
+   "ms": 108,
    "catatan": "ticker linear perp + fundingRate venue"
   },
   {
@@ -32,37 +32,37 @@
    "harga": 0.08588,
    "divergensiPct": 0.02329373398554885,
    "funding": 0.000051,
-   "ms": 62,
+   "ms": 95,
    "catatan": "mark price perp + funding venue"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.08586,
-   "divergensiPct": 0,
-   "funding": null,
-   "ms": 93,
-   "catatan": "ticker spot venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
+   "harga": 0.08586,
+   "divergensiPct": 0,
+   "funding": null,
+   "ms": 67,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
    "harga": 0.08584,
    "divergensiPct": -0.023293733985565016,
    "funding": null,
-   "ms": 115,
+   "ms": 112,
    "catatan": "ticker spot venue"
   },
   {
    "venue": "gate",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08582,
-   "divergensiPct": -0.04658746797113003,
+   "harga": 0.0858,
+   "divergensiPct": -0.06988120195667889,
    "funding": null,
-   "ms": 239,
+   "ms": 320,
    "catatan": "ticker spot venue"
   },
   {
@@ -72,7 +72,7 @@
    "harga": 0.08574,
    "divergensiPct": -0.13976240391335779,
    "funding": 0.00005,
-   "ms": 241,
+   "ms": 253,
    "catatan": "mark price perp + funding_rate venue"
   },
   {
@@ -82,7 +82,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 92,
+   "ms": 116,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
