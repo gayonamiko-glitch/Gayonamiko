@@ -103956,3 +103956,9 @@
 {"at":"2026-12-24T20:45:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":5779,"mode":"dev.sh"}}
 {"at":"2026-12-24T20:45:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":5809,"mode":"dev.sh"}}
 {"at":"2026-12-24T20:46:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":5839,"mode":"dev.sh"}}
+{"at":"2026-12-24T20:46:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5851,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-24T20:47:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":5882,"mode":"dev.sh"}}
+{"at":"2026-12-24T20:47:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5912,"mode":"dev.sh"}}
+{"at":"2026-12-24T20:48:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":5943,"mode":"dev.sh"}}
+{"at":"2026-12-24T20:48:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5973,"mode":"dev.sh"}}
+{"at":"2026-12-24T20:49:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":6003,"mode":"dev.sh"}}
