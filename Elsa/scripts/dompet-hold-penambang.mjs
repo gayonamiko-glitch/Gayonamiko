@@ -21,6 +21,14 @@
 //     paling usang jendelanya digali cepat (1-2 halaman transfer) →
 //     seluruh 100 dompet jendelanya segar ≤ ~17 mnt; flowAt dicap per
 //     dompet; jendela >24 jam dianggap BASI → NULL jujur, bukan nol.
+//   · V3.2 (perintah pemilik 2026-12-24 — "holder on-chain kenapa beku"\n//     pintu depan tidak boleh robek): dulu pembaharuan holder ALL-OR-NOTHING
+//     — /holders gagal (Blockscout 503) → holdersTotal & volume24j ikut beku
+//     berjam-jam di pintu depan tanpa label umur. Kini total holder, daftar
+//     100 dompet, dan volume 24j diambil TERPISAH (yang satu mati tidak
+//     membekukan yang lain); sumber cadangan BaseScan menyala saat
+//     Blockscout mati total; volume venue jadi cadangan berlabel; umur
+//     tiap angka dicap (holderUmur/volumeUmur) dan RIWAYAT HOLDER dicatat
+//     ke holder-riwayat.jsonl — angka beku tidak menyamar hidup lagi.
 //
 // SUMBER (digali lintas medan, hukum 27):
 //   · Blockscout Base (base.blockscout.com) — dibaca lewat sesi browser
@@ -42,6 +50,8 @@ const BASE = 'https://base.blockscout.com';
 const DB = '/home/z/my-project/db/elsa/dompet-hold.json';
 const RIWAYAT_DIR = '/home/z/my-project/db/elsa/dompet-hold';
 const RIWAYAT = `${RIWAYAT_DIR}/riwayat-saldo.jsonl`;
+const RIWAYAT_HOLDER = `${RIWAYAT_DIR}/holder-riwayat.jsonl`; // sejarah total holder (bukti bergerak/tidak)
+const BASESCAN = 'https://basescan.org';
 const CANDLE = '/home/z/my-project/db/elsa_cache_ELSAUSDT_D_400.json';
 const MAX_HALAMAN_HOLDER = 2;      // 2×50 = 100 dompet teratas
 const MAX_DOMPET_COST = 15;        // estimasi harga beli utk 15 dompet teratas
@@ -49,6 +59,7 @@ const MAX_DOMPET_PERTAMA = 30;     // "sejak kapan" utk 30 dompet teratas (rotas
 const TRANSFER_HALAMAN_MAKS = 3;   // ≤150 transfer per dompet
 const DUST_TOKEN = 1e-4;           // ambang perubahan saldo yang dicatat (anti-noise)
 const TTL_HOLDER = 10 * 60e3;
+const TTL_STATUS = 15 * 60e3;      // umur > 15 mnt = USANG (diberi label jujur di pintu depan)
 const TTL_COST = 60 * 60e3;
 const TTL_HARGA = 60e3;
 const TTL_FLOW = 30 * 60e3;        // jendela arus > 30 mnt → digali ulang (sweep)
@@ -268,23 +279,25 @@ async function tambangHolder(hargaKini) {
     if (!next) break;
     await tidur(1200);
   }
-  if (!halaman.length) return null;
-
-  // info token (supply + rate cadangan)
+  // V3.2: info token + counters TETAP digali walau daftar 100 dompet gagal —
+  // total holder & volume 24j tidak boleh ikut beku hanya karena satu halaman mati
   const info = await bsFetch(`/api/v2/tokens/${C}`);
-  let supplyToken = 1e9;
+  let supplyToken = null;
   let holdersTotal = null;
   try {
     const ts = info?.isi?.total_supply;
     if (ts) supplyToken = parseFloat(ts) / WEI;
-  } catch { /* supply default dari Gate: 1 miliar */ }
+  } catch { /* supply dari galian sebelumnya */ }
   try {
     const ctr = await bsFetch(`/api/v2/tokens/${C}/counters`);
     holdersTotal = ctr?.isi?.token_holders_count ?? ctr?.isi?.holders_count ?? null;
     if (holdersTotal) holdersTotal = parseInt(holdersTotal, 10);
   } catch { holdersTotal = null; }
 
-  const wallets = halaman.map((x, i) => {
+  if (!halaman.length && holdersTotal == null && !info?.isi) return null; // mati total di sumber utama
+
+  const supply = supplyToken ?? keadaanRef.supplyToken ?? 1e9;
+  const wallets = halaman.length ? halaman.map((x, i) => {
     const a = x.address ?? {};
     const alamat = addrOf(a);
     const holding = parseFloat(x.value ?? '0') / WEI;
@@ -293,12 +306,60 @@ async function tambangHolder(hargaKini) {
     const burn = alamat === '0x000000000000000000000000000000000000dead' || alamat === '0x0000000000000000000000000000000000000000';
     return {
       peringkat: i + 1, alamat, alamatPendek: short(alamat), label: nm, jenis: burn ? 'BAKAR' : isKontrak ? 'KONTRAK' : 'DOMPET',
-      holding, pctSupply: supplyToken > 0 ? (holding / supplyToken) * 100 : null,
+      holding, pctSupply: supply > 0 ? (holding / supply) * 100 : null,
       nilaiUsd: hargaKini > 0 ? holding * hargaKini : null,
       avgBuy: null, avgBuyN: 0, avgBuySumber: 'menunggu galian transfer', uPnlPct: null,
     };
   });
-  return { wallets, supplyToken, holdersTotal, volume24j: (() => { try { return parseFloat(info?.isi?.volume_24h ?? 0) || null; } catch { return null; } })() };
+  return { wallets, supplyToken: supply, holdersTotal, volume24j: (() => { try { return parseFloat(info?.isi?.volume_24h ?? 0) || null; } catch { return null; } })() };
+}
+
+// ---------------- sumber cadangan: BaseScan (keluarga Etherscan, rantai Base) ----------------
+// Blockscout bisa mati total (API 503 + halaman rusak, terjadi 2026-12-24 berjam-jam
+// → holderTotal beku di pintu depan). Saat itu total holder digali dari halaman
+// token BaseScan lewat sesi browser juga — DIBERI LABEL cadangan, bukan menyamar
+// sebagai sumber utama.
+let browserHidupBS = false;
+async function pastikanBrowserBaseScan() {
+  if (browserHidupBS) return true;
+  const r = spawnSync('agent-browser', ['open', `${BASESCAN}/token/${C}`], { encoding: 'utf8', timeout: 90000 });
+  browserHidupBS = !r.error && r.status === 0;
+  if (!browserHidupBS) console.log('[penambang] basescan gagal dibuka:', r.error?.message ?? r.stderr?.slice(0, 200));
+  else await tidur(10000); // beri waktu CF + render halaman
+  return browserHidupBS;
+}
+
+async function tambangHolderBasescan() {
+  if (!(await pastikanBrowserBaseScan())) return null;
+  const js = `(function(){try{const t=document.body.innerText;const m=t.match(/Holders?\\s*[\\n\\s:]*([\\d][\\d,.\\s]{3,})/i);return m?m[1].trim():null}catch(e){return null}})()`;
+  const r = spawnSync('agent-browser', ['eval', js, '--json'], { encoding: 'utf8', timeout: 45000 });
+  if (r.error || r.status !== 0) { browserHidupBS = false; return null; }
+  try {
+    let out = r.stdout.trim();
+    let hasil = null;
+    try { const k = JSON.parse(out); hasil = k?.data?.result ?? k?.result ?? k?.data ?? k; } catch { hasil = out; }
+    if (typeof hasil === 'string') hasil = hasil.replace(/^"|"$/g, '');
+    if (!hasil || hasil === 'null' || hasil === 'undefined') return null;
+    const n = parseInt(String(hasil).replace(/[^\d]/g, ''), 10);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  } catch { return null; }
+}
+
+// ---------------- volume venue (cadangan berlabel saat volume on-chain tak terbaca) ----------------
+async function volumeVenue24j() {
+  try {
+    const r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', { signal: AbortSignal.timeout(12000) });
+    const j = await r.json();
+    const v = parseFloat(j?.result?.list?.[0]?.volume_24h_quote ?? '0');
+    return v > 0 ? v : null;
+  } catch { return null; }
+}
+
+function catatHolder(kini, total, sumber) {
+  try {
+    fs.mkdirSync(RIWAYAT_DIR, { recursive: true });
+    fs.appendFileSync(RIWAYAT_HOLDER, JSON.stringify({ at: kini, total, sumber }) + '\n');
+  } catch (e) { console.log('[penambang] catat holder-riwayat gagal:', e?.message ?? e); }
 }
 
 async function galiCostBasis(wallet, hargaKini) {
