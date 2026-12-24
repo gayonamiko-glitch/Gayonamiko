@@ -104093,3 +104093,13 @@
 {"at":"2026-12-24T21:53:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":9860,"mode":"dev.sh"}}
 {"at":"2026-12-24T21:53:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":9890,"mode":"dev.sh"}}
 {"at":"2026-12-24T21:54:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":9920,"mode":"dev.sh"}}
+{"at":"2026-12-24T21:54:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":9951,"mode":"dev.sh"}}
+{"at":"2026-12-24T21:55:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":9967,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-24T21:55:25.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-24T21:55:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  465 |       const pilihan = arr(c?.choices);   466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   467 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 2.1s (compile: 3ms, proxy.ts: 3ms, render: 2.1s","restart_ke":1}}
+{"at":"2026-12-24T21:55:25.000Z","peristiwa":"MULAI","detail":{"pid":25275,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-24T21:55:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-24T21:55:52.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 1893ms (compile: 1878ms, proxy.ts: 2ms, render: 13ms)  GET /api/elsa/radar-roso 200 in 1918ms (compile: 1905ms, proxy.ts: 5ms, render: 9ms) ○ Compiling / ...  GET /api/elsa/wallstreet 200 in 995ms (compile: 950ms, proxy.ts: 3","restart_ke":2}}
+{"at":"2026-12-24T21:55:53.000Z","peristiwa":"MULAI","detail":{"pid":25731,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-24T21:56:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-24T21:56:23.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/ujian-mandiri 200 in 423ms (compile: 37ms, proxy.ts: 3ms, render: 383ms)  POST /api/elsa/briefing 200 in 69ms (compile: 18ms, proxy.ts: 8ms, render: 43ms)  GET /api/elsa/wallstreet 200 in 101ms (compile: 18ms, proxy.ts: 2ms, render: 81ms)  GET /"}}
