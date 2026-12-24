@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T20:12:41.897Z",
+ "at": "2026-12-24T20:14:52.490Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
@@ -7,11 +7,11 @@
  "hargaSumber": "bybit $0.0893 · gate $0.08945 · mexc $0.08934",
  "supplyToken": 1000000000,
  "holdersTotal": 69490,
- "volume24j": 2139871.5028910004,
+ "volume24j": 2138740.4975610003,
  "holdersSumber": "basescan (cadangan)",
  "holdersStatus": "HIDUP",
- "volumeSumber": "multi-sumber: venue bybit $350,385 · venue gate $81,280 · venue mexc $60,859 · DEX on-chain Base (pancakeswap, uniswap, aero, 7 pasangan) $1,647,348 (cadangan — volume on-chain blockscout tertunda)",
- "volumeUmur": 531804,
+ "volumeSumber": "multi-sumber: venue bybit $350,386 · venue gate $82,075 · venue mexc $61,078 · DEX on-chain Base (pancakeswap, uniswap, aero, 7 pasangan) $1,645,202 (cadangan — volume on-chain blockscout tertunda)",
+ "volumeUmur": 0,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.37666108108318,
  "nilaiTotalTerpantau": 90569909.00983971,
@@ -19,8 +19,8 @@
  "nAvgBuy": 15,
  "nUntung": 11,
  "nRugi": 4,
- "holderUmur": 531804,
- "costUmur": -2290,
+ "holderUmur": 0,
+ "costUmur": -3061,
  "wallets": [
   {
    "peringkat": 1,
@@ -275,7 +275,7 @@
    "avgBuyN": 13,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 52.64252295962575,
-   "costAt": 1798142754539,
+   "costAt": 1798143289038,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -290,7 +290,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798142754539
+   "flowAt": 1798143289038
   },
   {
    "peringkat": 10,
@@ -305,7 +305,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 20.820189274447948,
-   "costAt": 1798142817883,
+   "costAt": 1798143290053,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -320,7 +320,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798142817883
+   "flowAt": 1798143290053
   },
   {
    "peringkat": 11,
@@ -395,7 +395,7 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": -12.440913205270045,
-   "costAt": 1798142753525,
+   "costAt": 1798143223864,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -410,7 +410,7 @@
    "pertamaElsaAt": 1795453751000,
    "pertamaElsaNilai": 2,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798142753525
+   "flowAt": 1798143223864
   },
   {
    "peringkat": 15,
@@ -455,14 +455,14 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 0,
-   "costAt": 1798142690192,
+   "costAt": 1798143222850,
    "firstAt": 1797416605362,
    "masuk24j": null,
    "keluar24j": null,
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798142690192,
+   "flowAt": 1798143222850,
    "pertamaAktivitasAt": 1797384581000,
    "pertamaElsaBawah": 1797399761000,
    "pertamaElsaNilai": 214577.126,
@@ -1096,7 +1096,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798141524299
+   "flowAt": 1798143291082
   },
   {
    "peringkat": 42,
@@ -1754,7 +1754,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798141525111,
+   "flowAt": 1798143291889,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1820,7 +1820,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798141460792,
+   "flowAt": 1798143226642,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2040,7 +2040,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798141396417,
+   "flowAt": 1798143225025,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2194,7 +2194,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798141459973,
+   "flowAt": 1798143225831,
    "costAt": 0,
    "firstAt": 0
   },
