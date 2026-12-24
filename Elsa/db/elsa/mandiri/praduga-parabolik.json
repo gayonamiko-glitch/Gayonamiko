@@ -1,14 +1,14 @@
 {
- "at": "2026-12-24T19:30:32Z",
+ "at": "2026-12-24T19:32:36Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 68.8,
+ "masihNaikSkor": 64.1,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.08992,
+ "harga": 0.0897,
  "puncak24j": 0.09232,
- "umurPuncakMenit": 180.9,
- "drawdownPct": 2.6,
+ "umurPuncakMenit": 182.9,
+ "drawdownPct": 2.84,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.16%, 11/15 menit positif",
-  "puncak 24j 181 mnt lalu, harga 2.6% di bawahnya",
-  "tarik-balik 2.6% dari puncak",
-  "imbang beli +29%",
-  "perubahan 24j +3.80%",
+  "momen5m +0.06%, 13/15 menit positif",
+  "puncak 24j 183 mnt lalu, harga 2.8% di bawahnya",
+  "tarik-balik 2.8% dari puncak",
+  "imbang beli +1%",
+  "perubahan 24j +3.75%",
   "funding 0.010% — dingin",
-  "ritme menit naik 11/15",
+  "ritme menit naik 13/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-24T19:30:32Z",
+  "at": "2026-12-24T19:32:36Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-24T18:30:23Z",
+  "prediksiAt": "2026-12-24T18:32:27Z",
   "prediksi": "NAIK",
-  "harga0": 0.08988,
-  "harga60m": 0.08992,
-  "chgPct": 0.04,
+  "harga0": 0.0899,
+  "harga60m": 0.0897,
+  "chgPct": -0.22,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-24T19:30:32Z",
+  "at": "2026-12-24T19:32:36Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.34M ELSA · LANGKAH 2027-01-20 dalam 26 hari: 25.46M/bulan · vs CoinGecko +3.15% / Dropstab +23.74%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 316338838,
+  "modelBeredar": 316339691,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.15,
    "vsDropstabPct": 23.74,
