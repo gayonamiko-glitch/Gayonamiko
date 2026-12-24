@@ -1,14 +1,14 @@
 {
- "at": "2026-12-24T14:19:40Z",
+ "at": "2026-12-24T14:24:50Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 60.2,
+ "masihNaikSkor": 55.5,
  "jawabanKode": "NAIK",
  "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
- "harga": 0.08609,
+ "harga": 0.08597,
  "puncak24j": 0.0889,
- "umurPuncakMenit": 849.7,
- "drawdownPct": 3.16,
+ "umurPuncakMenit": 854.8,
+ "drawdownPct": 3.3,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.01%, 10/15 menit positif",
-  "puncak 24j 850 mnt lalu, harga 3.2% di bawahnya",
-  "tarik-balik 3.2% dari puncak",
-  "imbang beli +23%",
-  "perubahan 24j -1.25%",
+  "momen5m +0.19%, 12/15 menit positif",
+  "puncak 24j 855 mnt lalu, harga 3.3% di bawahnya",
+  "tarik-balik 3.3% dari puncak",
+  "imbang beli +5%",
+  "perubahan 24j -1.50%",
   "funding 0.005% — dingin",
-  "ritme menit naik 10/15",
+  "ritme menit naik 12/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-24T14:19:40Z",
+  "at": "2026-12-24T14:24:50Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-24T13:19:35Z",
-  "prediksi": "NAIK",
-  "harga0": 0.08621,
-  "harga60m": 0.08609,
-  "chgPct": -0.14,
-  "verdict": "SISI"
+  "prediksiAt": "2026-12-24T13:24:44Z",
+  "prediksi": "BUKA-CAMPUR",
+  "harga0": 0.08587,
+  "harga60m": 0.08597,
+  "chgPct": 0.12,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-24T14:19:40Z",
+  "at": "2026-12-24T14:24:50Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.21M ELSA · LANGKAH 2027-01-20 dalam 26 hari: 25.46M/bulan · vs CoinGecko +3.11% / Dropstab +23.69%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 316210009,
+  "modelBeredar": 316212150,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.11,
    "vsDropstabPct": 23.69,
