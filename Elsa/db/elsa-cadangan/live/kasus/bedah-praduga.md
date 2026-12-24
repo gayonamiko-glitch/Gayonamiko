@@ -1,6 +1,6 @@
 # BEDAH PRADUGA — ORGAN TANPA PLAFON (hukum 25)
 
-Diperbarui: 2026-12-23T19:31:32Z · Sumber: pantau-permenit.jsonl (1414 detik), kejar-cuan.json, kasus.json.
+Diperbarui: 2026-12-24T07:32:44Z · Sumber: pantau-permenit.jsonl (1428 detik), kejar-cuan.json, kasus.json.
 
 ## 1. MAYAT — DUA KASUS TANDA TANGAN
 - **KASUS-001 MELONJAK +41.7% (11-26 03:16Z)**: AKUMULASI SENYAP 145 mnt → IGNISI 13 mnt (+12.7%, volume 9.9× baseline) → KONVERSI ke 0.1176. Vonis saat itu "BUNUH_LONG — tanpa pola besar"; jantung SHORT 0.1140 di puncak akumulasi → harga melanjutkan +41.7%.
@@ -18,13 +18,13 @@ Diperbarui: 2026-12-23T19:31:32Z · Sumber: pantau-permenit.jsonl (1414 detik), 
 - 2026-12-02T21:38: 1011→500 (-51%)
 
 ## 3. KEADAAN SEKARANG (organ membaca, tanpa plafon)
-- Harga 0.08663 · puncak 24j 0.09300 (1216 mnt lalu) · tarik-balik 6.8% · naik dari dasar 1.4%
-- Fase: **NETRAL** · Skor MASIH-NAIK: **28.4/100**
-- Jawaban: BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah
-- Kecocokan kasus: [{"kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": -11.1}, {"kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": 13.6}]
+- Harga 0.08587 · puncak 24j 0.09094 (1396 mnt lalu) · tarik-balik 5.6% · naik dari dasar 0.8%
+- Fase: **AKUMULASI-SENYAP** · Skor MASIH-NAIK: **58.1/100**
+- Jawaban: MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas
+- Kecocokan kasus: [{"kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)", "skor": 0.6, "ruangHistorisSetelahIgnisiPct": -11.1}, {"kasus": "MELONJAK +10.3% (2026-12-07 15:10 UTC)", "skor": 0.6, "ruangHistorisSetelahIgnisiPct": 13.6}]
 
 ## 4. KALENDER TOKENOMIK RESMI (tanggal keras, bukan tebakan)
-- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 315.74M ELSA · LANGKAH 2027-01-20 dalam 27 hari: 25.46M/bulan · vs CoinGecko +2.95% / Dropstab +23.51%
+- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.04M ELSA · LANGKAH 2027-01-20 dalam 27 hari: 25.46M/bulan · vs CoinGecko +3.05% / Dropstab +23.62%
 - 2027-01-20 (dalam 27 hari) [VESTING·PERKIRAAN]: AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan — 175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan) (sumber: https://docs.heyelsa.ai/elsa-white-paper/heyelsa-mica-whitepaper)
 
 ## 5. HUKUM ORGAN

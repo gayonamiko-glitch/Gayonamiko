@@ -585,3 +585,12 @@
 {"at": "2026-12-23T19:22:14Z", "detakKe": 3624, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
 {"at": "2026-12-23T20:24:19Z", "detakKe": 3636, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
 {"at": "2026-12-23T21:26:26Z", "detakKe": 3648, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli", "funding_panas"]}
+{"at": "2026-12-23T22:28:34Z", "detakKe": 3660, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-23T23:30:42Z", "detakKe": 3672, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_jual"]}
+{"at": "2026-12-24T00:32:47Z", "detakKe": 3684, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T01:34:52Z", "detakKe": 3696, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T02:36:56Z", "detakKe": 3708, "rumus": 2, "lemah": ["flip_momentum_naik", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T03:39:00Z", "detakKe": 3720, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T04:41:05Z", "detakKe": 3732, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T05:43:06Z", "detakKe": 3744, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
+{"at": "2026-12-24T06:45:10Z", "detakKe": 3756, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
