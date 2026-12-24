@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T18:57:21.469Z",
+ "at": "2026-12-24T18:58:29.299Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
@@ -7,11 +7,11 @@
  "hargaSumber": "bybit $0.08982 · gate $0.08989 · mexc $0.0898",
  "supplyToken": 1000000000,
  "holdersTotal": 69490,
- "volume24j": 2085378.522743,
+ "volume24j": 2082482.7390199997,
  "holdersSumber": "basescan (cadangan)",
  "holdersStatus": "HIDUP",
- "volumeSumber": "multi-sumber: venue bybit $348,312 · venue gate $78,955 · venue mexc $60,666 · DEX on-chain Base (pancakeswap, uniswap, aero, 7 pasangan) $1,597,446 (cadangan — volume on-chain blockscout tertunda)",
- "volumeUmur": 583961,
+ "volumeSumber": "multi-sumber: venue bybit $346,034 · venue gate $79,047 · venue mexc $60,579 · DEX on-chain Base (pancakeswap, uniswap, aero, 7 pasangan) $1,596,823 (cadangan — volume on-chain blockscout tertunda)",
+ "volumeUmur": 0,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.37666108108318,
  "nilaiTotalTerpantau": 91056516.9830289,
@@ -19,8 +19,8 @@
  "nAvgBuy": 15,
  "nUntung": 11,
  "nRugi": 4,
- "holderUmur": 583961,
- "costUmur": -2246,
+ "holderUmur": 0,
+ "costUmur": -3253,
  "wallets": [
   {
    "peringkat": 1,
@@ -155,7 +155,7 @@
    "avgBuyN": 138,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 20.215764110199114,
-   "costAt": 1798138184922,
+   "costAt": 1798138703367,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -170,7 +170,7 @@
    "pertamaElsaBawah": 1793843761000,
    "pertamaElsaNilai": 10010.98159999,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-11-05 → umur posisi ≥ 40 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798138184922
+   "flowAt": 1798138703367
   },
   {
    "peringkat": 7,
@@ -185,7 +185,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 20.298998765601397,
-   "costAt": 1798138248276,
+   "costAt": 1798138704372,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -200,7 +200,7 @@
    "pertamaElsaAt": 1792745815000,
    "pertamaElsaNilai": 6,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798138248276
+   "flowAt": 1798138704372
   },
   {
    "peringkat": 8,
@@ -1864,7 +1864,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798136942006,
+   "flowAt": 1798138708700,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1996,7 +1996,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798136876727,
+   "flowAt": 1798138706285,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2062,7 +2062,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798136941180,
+   "flowAt": 1798138707895,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2128,7 +2128,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798136877540,
+   "flowAt": 1798138707090,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2150,7 +2150,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798136875913,
+   "flowAt": 1798138705391,
    "costAt": 0,
    "firstAt": 0
   },
