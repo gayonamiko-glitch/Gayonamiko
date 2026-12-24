@@ -102886,3 +102886,8 @@
 {"at":"2026-12-24T11:57:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":809,"mode":"dev.sh"}}
 {"at":"2026-12-24T11:58:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":839,"mode":"dev.sh"}}
 {"at":"2026-12-24T11:58:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":870,"mode":"dev.sh"}}
+{"at":"2026-12-24T11:59:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":900,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-24T11:59:18.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-24T11:59:18.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 246ms (compile: 234ms, proxy.ts: 3ms, render: 8ms)  GET /api/elsa/nadi 200 in 331ms (compile: 11ms, proxy.ts: 30ms, render: 290ms)  GET /api/elsa/nadi 200 in 101ms (compile: 2ms, proxy.ts: 1902µs, render: 97ms)  GET /api/elsa ","restart_ke":1}}
+{"at":"2026-12-24T11:59:18.000Z","peristiwa":"MULAI","detail":{"pid":11292,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-24T11:59:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
