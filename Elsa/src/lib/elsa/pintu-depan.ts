@@ -154,8 +154,10 @@ function median(xs: number[]): number | null {
 async function ambilJson(url: string, timeoutMs = 8000): Promise<unknown | null> {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { accept: 'application/json' } });
-    if (!r.ok) return null;
-    return await r.json();
+    const teks = await r.text();
+    // body JSON tetap dibaca walau status non-200 — penolakan simbol
+    // ("Invalid symbol" binance = HTTP 400) adalah JAWABAN, bukan kegagalan
+    try { return JSON.parse(teks); } catch { return null; }
   } catch { return null; }
 }
 
