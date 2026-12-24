@@ -255,6 +255,19 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     const gerakLine = p?.holder.gerak && p.holder.gerak !== 'TIDAK-DIKETAHUI'
       ? `gerak 24j: ${p.holder.gerak} ${p.holder.gerakDelta != null && p.holder.gerakDelta !== 0 ? (p.holder.gerakDelta > 0 ? '+' : '') + p.holder.gerakDelta.toLocaleString('id-ID') : '0'}`
       : p?.holder.penjelajah ? 'penjelajah on-chain mati — angka cache ditahan jujur' : null;
+    const bekuFlag = p?.holder.bekuAudit?.dicurigai ? ' · AUDIT: BEKU' : '';
+    // akumulasi ledger (formula kedua, trace 1a2a7d5f5a3d492d): rekam volume yang jelas
+    const akum = p?.volume.akumulasi ?? null;
+    const akumulasiLine = akum
+      ? `akumulasi ledger 24j (formula kedua): ${akum.est24j != null ? `$${Math.round(akum.est24j).toLocaleString('en-US')}` : 'belum terbentuk — butuh ≥2 catatan rentang ≥5 mnt'} · ${akum.nCatatan} catatan${akum.pctDariRerata != null ? ` · kini ${akum.pctDariRerata > 0 ? '+' : ''}${akum.pctDariRerata.toFixed(1)}% vs rerata ${akum.arah}` : ''}`
+      : null;
+    // peta koin (trace 1a2a7d5f5a3d492d): "kita harus tau koin ini dimana — bukan sekedar di exchange"
+    const reg = p?.volume.registry ?? [];
+    const regHidup = reg.filter((r) => r.status === 'HIDUP');
+    const regLain = reg.filter((r) => r.status !== 'HIDUP' && r.status !== 'SAKSI');
+    const petaLine = reg.length
+      ? `peta koin: ${regHidup.map((r) => r.nama).join('·')} HIDUP (${regHidup.length}) · ${regLain.map((r) => `${r.nama}=${r.status}`).join(' · ')} · saksi: CG/CGT`
+      : null;
     return (
       <div className="mt-6 w-full max-w-3xl rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-[11px] text-neutral-300">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -271,13 +284,15 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
           </span>
           <span>
             holder on-chain <strong className="text-amber-300">{pasar?.holder ? pasar.holder.toLocaleString('id-ID') : '—'}</strong>
-            <span className={`ml-1 ${warnaStatus(p?.holder.status)}`}>{gerakLine ?? ''}</span>
+            <span className={`ml-1 ${warnaStatus(p?.holder.status)}`}>{gerakLine ?? ''}{bekuFlag}</span>
             {chipUmur(p?.holder.umurMs, p?.holder.sumber, p?.holder.status)}
           </span>
         </div>
         {volumeRincian && (
           <div className="mt-1 text-[10px] text-neutral-500">rincian volume: {volumeRincian}{p?.volume.saksiCoinGecko?.venueTakTerverifikasi.length ? ` · saksi CG punya ${p.volume.saksiCoinGecko.venueTakTerverifikasi.length} venue belum terverifikasi identitasnya (venue kembar — tidak ikut formulasi)` : ''}</div>
         )}
+        {akumulasiLine && <div className="mt-0.5 text-[10px] text-neutral-500">{akumulasiLine}</div>}
+        {petaLine && <div className="mt-0.5 text-[10px] text-neutral-500">{petaLine}</div>}
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[10px]">
           {kesegaranLine && (
             <span>kesegaran: {p!.kesegaran.map((k, i) => (

@@ -1,79 +1,79 @@
 {
- "at": "2026-12-24T11:47:32.353Z",
- "median": 0.08541,
- "divergensiPct": 0.12879053974944266,
+ "at": "2026-12-24T11:52:43.050Z",
+ "median": 0.0857,
+ "divergensiPct": 0.28004667444572956,
  "hidup": 7,
  "mati": 1,
  "venues": [
   {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08545,
-   "divergensiPct": 0.046832923545250406,
-   "funding": 0.00005088,
-   "ms": 108,
-   "catatan": "ticker linear perp + fundingRate venue"
-  },
-  {
-   "venue": "bingx",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08545,
-   "divergensiPct": 0.046832923545250406,
-   "funding": 0.000051,
-   "ms": 68,
-   "catatan": "mark price perp + funding venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.08543,
-   "divergensiPct": 0.023416461772633325,
-   "funding": null,
-   "ms": 314,
-   "catatan": "ticker spot venue"
-  },
-  {
    "venue": "bitget",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.08541,
-   "divergensiPct": 0,
-   "funding": 0.00005,
-   "ms": 105,
+   "harga": 0.08578,
+   "divergensiPct": 0.09334889148190985,
+   "funding": 0.000054,
+   "ms": 151,
    "catatan": "ticker perp mix + fundingRate venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.0854,
-   "divergensiPct": -0.011708230886308539,
-   "funding": 0.00005,
-   "ms": 280,
-   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08534,
-   "divergensiPct": -0.08195761620419227,
+   "harga": 0.08574,
+   "divergensiPct": 0.046674445740954924,
    "funding": null,
-   "ms": 136,
+   "ms": 19,
    "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.08573,
+   "divergensiPct": 0.03500583430572024,
+   "funding": null,
+   "ms": 158,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bingx",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.0857,
+   "divergensiPct": 0,
+   "funding": 0.000051,
+   "ms": 149,
+   "catatan": "mark price perp + funding venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08569,
+   "divergensiPct": -0.011668611435234684,
+   "funding": 0.00005088,
+   "ms": 153,
+   "catatan": "ticker linear perp + fundingRate venue"
   },
   {
    "venue": "bybit",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08534,
-   "divergensiPct": -0.08195761620419227,
+   "harga": 0.08565,
+   "divergensiPct": -0.05834305717618961,
    "funding": null,
-   "ms": 113,
+   "ms": 153,
    "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08554,
+   "divergensiPct": -0.1866977829638197,
+   "funding": 0.00005,
+   "ms": 149,
+   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "bitget",
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 105,
+   "ms": 152,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "7 venue hidup · median $0.08541 · divergensi antar-panggung 0.13% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0051% · bybit 0.0051% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.08570 · divergensi antar-panggung 0.28% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: gate 0.0050% · bingx 0.0051% · bybit 0.0051% · bitget 0.0054% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
