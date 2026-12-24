@@ -603,3 +603,4 @@
 {"at": "2026-12-24T13:59:55Z", "detakKe": 3840, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-24T15:02:17Z", "detakKe": 3852, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2026-12-24T16:04:25Z", "detakKe": 3864, "rumus": 2, "lemah": ["flip_momentum_turun", "tape_berat_jual"]}
+{"at": "2026-12-24T17:06:34Z", "detakKe": 3876, "rumus": 2, "lemah": ["flip_momentum_turun", "tape_berat_jual", "funding_panas"]}
