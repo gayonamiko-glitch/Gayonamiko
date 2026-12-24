@@ -1,9 +1,9 @@
 {
- "at": "2026-12-24T12:02:57Z",
+ "at": "2026-12-24T12:06:47Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08595,
-  "ubah24jPct": -3.31,
+  "harga": 0.086,
+  "ubah24jPct": -3.79,
   "oi": 1710916,
   "oiD24Pct": 2.33,
   "fundingPct": 0.005,
@@ -13,7 +13,7 @@
   "takerImbMa3": 0.0646,
   "vonis": "SELL",
   "arah": "TURUN",
-  "kepastian": 88,
+  "kepastian": 87,
   "aksiKl": "ENTRY",
   "poolSide": "BAWAH",
   "poolLevel": 0.08809,
@@ -31,24 +31,24 @@
   "qty": 4421.29,
   "entry": 0.086045,
   "tp": 0.082176,
-  "hargaKini": 0.08595,
-  "pnlMengambangUsd": 0.42,
-  "roePct": 0.11,
-  "ekuitasHidupUsd": 380.85,
-  "sisaMenujuTpPct": 4.39,
+  "hargaKini": 0.086,
+  "pnlMengambangUsd": 0.2,
+  "roePct": 0.05,
+  "ekuitasHidupUsd": 380.63,
+  "sisaMenujuTpPct": 4.45,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08595 (-3.31% 24j). Vonis SELL/TURUN kepastian 88. OI 1710916 (+2.33% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.02%). Monte Carlo pTarget 50% vs pStop 57% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $380.85 (-61.9% dari bibit $1000). Posisi SHORT PnL $+0.42 ROE +0.11% — status SELARAS. Jarak ke TP: sisa 4.39% harga. Tonggak berikut: $1000 (perlu +162.6%).",
+  "bacaan": "Harga 0.08600 (-3.79% 24j). Vonis SELL/TURUN kepastian 87. OI 1710916 (+2.33% 24j), funding 0.0050%, loncih long 43% vs whale top-share 51% (delta +0.02%). Monte Carlo pTarget 50% vs pStop 57% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $380.63 (-61.9% dari bibit $1000). Posisi SHORT PnL $+0.20 ROE +0.05% — status SELARAS. Jarak ke TP: sisa 4.45% harga. Tonggak berikut: $1000 (perlu +162.7%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 380.85,
+  "ekuitas": 380.63,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 162.57,
-  "cuanTotalPct": -61.91,
+  "persenKeTonggak": 162.72,
+  "cuanTotalPct": -61.94,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
