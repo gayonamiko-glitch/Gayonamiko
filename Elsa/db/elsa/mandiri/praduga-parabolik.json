@@ -1,14 +1,14 @@
 {
- "at": "2026-12-24T13:16:28Z",
+ "at": "2026-12-24T13:19:35Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 51.5,
- "jawabanKode": "BUKA-CAMPUR",
- "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.08613,
+ "masihNaikSkor": 60.2,
+ "jawabanKode": "NAIK",
+ "jawaban": "MASIH NAIK — bukti sedang; jalan tetap terbuka, jaga stop ikut jalan, jangan memandang tinggi sebagai batas",
+ "harga": 0.08621,
  "puncak24j": 0.08978,
- "umurPuncakMenit": 1424.0,
- "drawdownPct": 4.07,
+ "umurPuncakMenit": 1427.1,
+ "drawdownPct": 3.98,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -22,28 +22,28 @@
   }
  ],
  "bukti": [
-  "momen5m -0.15%, 9/15 menit positif",
-  "puncak 24j 1424 mnt lalu, harga 4.1% di bawahnya",
-  "tarik-balik 4.1% dari puncak",
-  "imbang beli +71%",
-  "perubahan 24j -3.99%",
+  "momen5m +0.21%, 10/15 menit positif",
+  "puncak 24j 1427 mnt lalu, harga 4.0% di bawahnya",
+  "tarik-balik 4.0% dari puncak",
+  "imbang beli +32%",
+  "perubahan 24j -3.74%",
   "funding 0.005% — dingin",
-  "ritme menit naik 9/15",
+  "ritme menit naik 10/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-24T13:16:28Z",
+  "at": "2026-12-24T13:19:35Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-24T12:16:19Z",
+  "prediksiAt": "2026-12-24T12:19:24Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08611,
-  "harga60m": 0.08613,
-  "chgPct": 0.02,
+  "harga0": 0.0861,
+  "harga60m": 0.08621,
+  "chgPct": 0.13,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-24T13:16:28Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.18M ELSA · LANGKAH 2027-01-20 dalam 26 hari: 25.46M/bulan · vs CoinGecko +3.10% / Dropstab +23.68%",
+  "at": "2026-12-24T13:19:35Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.19M ELSA · LANGKAH 2027-01-20 dalam 26 hari: 25.46M/bulan · vs CoinGecko +3.10% / Dropstab +23.68%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 316183822,
+  "modelBeredar": 316185110,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.1,
    "vsDropstabPct": 23.68,
