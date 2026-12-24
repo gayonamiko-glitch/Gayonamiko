@@ -1,17 +1,17 @@
 {
- "at": "2026-12-24T10:37:33.282Z",
+ "at": "2026-12-24T10:39:35.364Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.08601,
- "hargaSumber": "bybit $0.08591 · gate $0.08601 · mexc $0.08602",
+ "hargaSumber": "bybit $0.08591 · gate $0.08601 · mexc $0.08604",
  "supplyToken": 1000000000,
  "holdersTotal": 69471,
  "volume24j": 235829.115726,
  "holdersSumber": null,
  "holdersStatus": "USANG",
  "volumeSumber": "venue bybit (cadangan — volume on-chain tertunda)",
- "volumeUmur": 476295,
+ "volumeUmur": 542105,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.3957114183135,
  "nilaiTotalTerpantau": 87210451.39089145,
@@ -19,8 +19,8 @@
  "nAvgBuy": 15,
  "nUntung": 12,
  "nRugi": 3,
- "holderUmur": 14041335,
- "costUmur": -1638,
+ "holderUmur": 14107145,
+ "costUmur": -56600,
  "wallets": [
   {
    "peringkat": 1,
@@ -215,7 +215,7 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": -12.83314894900936,
-   "costAt": 1798107411976,
+   "costAt": 1798108768600,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -230,7 +230,7 @@
    "pertamaElsaAt": 1795455140000,
    "pertamaElsaNilai": 4,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798107411976
+   "flowAt": 1798108768600
   },
   {
    "peringkat": 9,
@@ -455,14 +455,14 @@
    "avgBuyN": 2,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 0,
-   "costAt": 1798107475961,
+   "costAt": 1798108769614,
    "firstAt": 1797416605362,
    "masuk24j": null,
    "keluar24j": null,
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798107475961,
+   "flowAt": 1798108769614,
    "pertamaAktivitasAt": 1797384581000,
    "pertamaElsaBawah": 1797399761000,
    "pertamaElsaNilai": 214577.126,
@@ -496,7 +496,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106359174
+   "flowAt": 1798108773950
   },
   {
    "peringkat": 19,
@@ -600,7 +600,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106292433
+   "flowAt": 1798108770627
   },
   {
    "peringkat": 12,
@@ -916,7 +916,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106359994
+   "flowAt": 1798108774763
   },
   {
    "peringkat": 23,
@@ -960,7 +960,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106293248
+   "flowAt": 1798108771475
   },
   {
    "peringkat": 21,
@@ -1030,7 +1030,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106294075
+   "flowAt": 1798108772293
   },
   {
    "peringkat": 38,
@@ -2084,7 +2084,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106358347,
+   "flowAt": 1798108773107,
    "costAt": 0,
    "firstAt": 0
   },
