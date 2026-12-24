@@ -104,9 +104,10 @@ const CATATAN_SIKAP = 'indeks suhu & umur diskusi = bacaan editorial halaman ini
 // sumber cadangan selalu berlabel — angka beku tidak menyamar hidup.
 function chipUmur(umurMs: number | null | undefined, sumber: string | null | undefined, status: string | null | undefined) {
   if (umurMs == null || umurMs <= 0) return null;
-  const m = Math.max(1, Math.round(umurMs / 60000));
-  const label = m >= 60 ? `${Math.floor(m / 60)}j${m % 60}m` : `${m}m`;
-  const usang = (status ?? (umurMs > 15 * 60000 ? 'USANG' : 'HIDUP')) === 'USANG';
+  // <60 dtk tampil DETIK (dulu bulat ke menit = umur 1 dtk terpajang "1m")
+  const label = umurMs < 60e3 ? `${Math.max(1, Math.round(umurMs / 1000))}dtk` : (() => { const m = Math.max(1, Math.round(umurMs / 60000)); return m >= 60 ? `${Math.floor(m / 60)}j${m % 60}m` : `${m}m`; })();
+  // USANG/BEKU/MATI = satu kubu merah — beku tidak menyamar hidup
+  const usang = ['USANG', 'BEKU', 'MATI'].includes(status ?? (umurMs > 15 * 60000 ? 'USANG' : 'HIDUP'));
   const cadangan = !!sumber && /cadangan|tertunda/i.test(sumber);
   const sumberPendek = /basescan/i.test(sumber ?? '') ? 'sumber cadangan: basescan' : /venue/i.test(sumber ?? '') ? 'venue bybit' : null;
   return (
@@ -285,7 +286,7 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
           )}
         </div>
         {silangLine && <div className="mt-0.5 text-[10px] text-neutral-500">adu silang: {silangLine}</div>}
-        <div className="mt-0.5 text-[10px] text-neutral-600">data galian {pasar?.atData ? `${pasar.atData.slice(11, 16)} UTC` : '—'} · strip disegarkan {pasar?.at ?? '—'} · poll 60 dtk · tidak ada satu sumber dipercaya sendirian</div>
+        <div className="mt-0.5 text-[10px] text-neutral-600">angka formulasi multi-sumber {p?.at ? `${p.at.slice(11, 16)} UTC` : '—'} · dompet digali {pasar?.atData ? `${pasar.atData.slice(11, 16)} UTC` : '—'} · strip poll 60 dtk · tidak ada satu sumber dipercaya sendirian</div>
       </div>
     );
   })();
