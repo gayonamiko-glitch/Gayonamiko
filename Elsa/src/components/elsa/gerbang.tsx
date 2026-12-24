@@ -24,6 +24,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { RangkaIsi } from './rangka';
+import type { PintuDepan } from '@/lib/elsa/pintu-depan';
 
 type Tahap = 'memuat' | 'browser' | 'pindah' | 'kunci' | 'lolos';
 
@@ -130,7 +131,12 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
   const [sandi, setSandi] = useState('');
   const [gagalN, setGagalN] = useState(0);
   const [goyang, setGoyang] = useState(false);
-  const [pasar, setPasar] = useState<{ harga: number | null; volume: number | null; holder: number | null; at: string; atData: string; holderUmur: number | null; holdersStatus: string | null; holdersSumber: string | null; volumeUmur: number | null; volumeSumber: string | null } | null>(null);
+  const [pasar, setPasar] = useState<{
+    harga: number | null; volume: number | null; holder: number | null; at: string; atData: string;
+    holderUmur: number | null; holdersStatus: string | null; holdersSumber: string | null;
+    volumeUmur: number | null; volumeSumber: string | null;
+    pintu: PintuDepan | null;
+  } | null>(null);
   const timerPindah = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // pulihkan sesi: tab yang sama yang pernah lolos = langsung masuk
@@ -175,6 +181,7 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
               holdersSumber: j.holdersSumber ?? null,
               volumeUmur: j.volumeUmur ?? null,
               volumeSumber: j.volumeSumber ?? null,
+              pintu: (j.pintuDepan as PintuDepan | null) ?? null,
             });
           }
         })
@@ -229,15 +236,59 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     ? SITUS.filter((s) => (s.nama + ' ' + s.ringkas + ' ' + s.diskusi.join(' ')).toLowerCase().includes(terakhir.toLowerCase()))
     : [];
 
-  const stripPasar = (
-    <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-[11px] text-neutral-300">
-      <span className="font-black text-neutral-100">ELSA / USDT</span>
-      <span>harga kini <strong className="text-emerald-300">{pasar?.harga ? `$${pasar.harga}` : '—'}</strong></span>
-      <span>volume 24j <strong className="text-cyan-300">{pasar?.volume ? `$${Math.round(pasar.volume).toLocaleString('en-US')}` : '—'}</strong>{chipUmur(pasar?.volumeUmur, pasar?.volumeSumber, null)}</span>
-      <span>holder on-chain <strong className="text-amber-300">{pasar?.holder ? pasar.holder.toLocaleString('id-ID') : '—'}</strong>{chipUmur(pasar?.holderUmur, pasar?.holdersSumber, pasar?.holdersStatus)}</span>
-      <span className="text-neutral-500">data galian {pasar?.atData ? `${pasar.atData.slice(11, 16)} UTC` : '—'} · strip disegarkan {pasar?.at ?? '—'} · poll 60 dtk</span>
-    </div>
-  );
+  const stripPasar = (() => {
+    const p = pasar?.pintu ?? null;
+    const warnaStatus = (s: string | null | undefined) =>
+      s === 'SEHAT' ? 'text-emerald-300' : s === 'WASPADA' ? 'text-amber-300' : s === 'BEKU' || s === 'MATI' ? 'text-rose-300' : 'text-neutral-400';
+    // volume: rincian tiap sumber — "dikumpulkan dari banyak sumber" dipertunjukkan, bukan diklaim
+    const volumeRincian = p?.volume.sumber
+      .map((s) => {
+        const pendek = s.nama.startsWith('venue') ? s.nama.replace('venue ', '')
+          : s.jenis === 'dex' ? 'dex on-chain'
+          : s.nama.toLowerCase().includes('blockscout') ? 'blockscout' : s.nama;
+        return `${pendek} ${s.nilai ? `$${Math.round(s.nilai / 1000)}k` : '—'}`;
+      })
+      .join(' · ') ?? null;
+    const silangLine = p?.silang.map((s) => `${s.pasangan} ${s.hasil}${s.selisihPct != null ? ` ${s.selisihPct.toFixed(1)}%` : ''}`).join(' · ') ?? null;
+    const kesegaranLine = p?.kesegaran.map((k) => `${k.organ} ${k.status}`).join(' · ') ?? null;
+    const gerakLine = p?.holder.gerak && p.holder.gerak !== 'TIDAK-DIKETAHUI'
+      ? `gerak 24j: ${p.holder.gerak} ${p.holder.gerakDelta != null && p.holder.gerakDelta !== 0 ? (p.holder.gerakDelta > 0 ? '+' : '') + p.holder.gerakDelta.toLocaleString('id-ID') : '0'}`
+      : p?.holder.penjelajah ? 'penjelajah on-chain mati — angka cache ditahan jujur' : null;
+    return (
+      <div className="mt-6 w-full max-w-3xl rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-[11px] text-neutral-300">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="font-black text-neutral-100">ELSA / USDT</span>
+          <span>
+            harga kini <strong className="text-emerald-300">{pasar?.harga ? `$${pasar.harga.toFixed(4).replace(/0+$/, '').replace(/\.$/, '')}` : '—'}</strong>
+            <span className="ml-1 text-neutral-500">median {p?.harga.sumber.filter((s) => s.terverifikasi).length ?? 0} venue live{p?.harga.sebaranPct != null ? ` · selaras ${p.harga.sebaranPct.toFixed(2)}%` : ''}{p?.harga.saksiCoinGecko ? ` · saksi CG` : ''}</span>
+            {chipUmur(p?.harga.umurMs, 'venue', p?.harga.status)}
+          </span>
+          <span>
+            volume 24j <strong className="text-cyan-300">{pasar?.volume ? `$${Math.round(pasar.volume).toLocaleString('en-US')}` : '—'}</strong>
+            <span className="ml-1 text-neutral-500">jumlah {p?.volume.sumber.filter((s) => s.terverifikasi && s.nilai).length ?? 0} sumber terverifikasi{p?.volume.saksiCoinGecko?.total ? ` · saksi CG $${Math.round(p.volume.saksiCoinGecko.total / 1e6 * 10) / 10}jt` : ''}</span>
+            {chipUmur(p?.volume.umurMs, 'multi-sumber', p?.volume.status)}
+          </span>
+          <span>
+            holder on-chain <strong className="text-amber-300">{pasar?.holder ? pasar.holder.toLocaleString('id-ID') : '—'}</strong>
+            <span className={`ml-1 ${warnaStatus(p?.holder.status)}`}>{gerakLine ?? ''}</span>
+            {chipUmur(p?.holder.umurMs, p?.holder.sumber, p?.holder.status)}
+          </span>
+        </div>
+        {volumeRincian && (
+          <div className="mt-1 text-[10px] text-neutral-500">rincian volume: {volumeRincian}{p?.volume.saksiCoinGecko?.venueTakTerverifikasi.length ? ` · saksi CG punya ${p.volume.saksiCoinGecko.venueTakTerverifikasi.length} venue belum terverifikasi identitasnya (venue kembar — tidak ikut formulasi)` : ''}</div>
+        )}
+        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[10px]">
+          {kesegaranLine && (
+            <span>kesegaran: {p!.kesegaran.map((k, i) => (
+              <span key={i} className="ml-1">{k.organ.split(' ')[0]} <strong className={warnaStatus(k.status)}>{k.status}</strong></span>
+            ))}</span>
+          )}
+        </div>
+        {silangLine && <div className="mt-0.5 text-[10px] text-neutral-500">adu silang: {silangLine}</div>}
+        <div className="mt-0.5 text-[10px] text-neutral-600">data galian {pasar?.atData ? `${pasar.atData.slice(11, 16)} UTC` : '—'} · strip disegarkan {pasar?.at ?? '—'} · poll 60 dtk · tidak ada satu sumber dipercaya sendirian</div>
+      </div>
+    );
+  })();
 
   const halamanSitus = (s: Situs) => (
     <div key={s.kunci} className="p-6">

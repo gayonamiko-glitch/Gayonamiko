@@ -9,13 +9,22 @@
 //   perubahan 60 dtk + anchor 24 jam; tanpa interpolasi, tanpa karangan).
 // Sumber: penambang (scripts/dompet-hold-penambang.mjs) menambang
 // Blockscout lewat sesi browser → db/elsa/dompet-hold.json; route ini
-// menghitung ulang VALUE dengan harga ticker venue SEKARANG (fresh selalu).
+// menghitung ulang VALUE dengan harga venue SEKARANG (fresh selalu).
+// PINTU DEPAN MULTI-SUMBER (pintu-depan-v1, perintah pemilik
+// 2026-12-24): dulu harga = venue pertama (bybit menang sendirian),
+// volume 24j = satu pihak (bybit cadangan / blockscout mati) → pintu
+// depan robek saat satu pihak cacat. Kini harga = median venue live
+// + saksi, volume = jumlah semua sumber terverifikasi (venue ×3 +
+// DEX on-chain per kontrak) + saksi CoinGecko, holder = sumber ganda
+// + ledger gerak — semua diadu silang, umur tampil, tidak ada satu
+// sumber dipercaya sendirian. Rincian di src/lib/elsa/pintu-depan.ts.
 // ============================================================
 import { NextResponse } from 'next/server';
 import fs from 'node:fs';
 import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import { hitungSikap } from '@/lib/elsa/dompet-sikap';
 import { hitungArus, type BarisRiwayat } from '@/lib/elsa/dompet-arus';
+import { himpunPintuDepan, type PintuDepan } from '@/lib/elsa/pintu-depan';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,30 +51,8 @@ function bacaRiwayat(): BarisRiwayat[] {
   } catch { return []; }
 }
 
-async function hargaVenue() {
-  const sumber: { nama: string; harga: number }[] = [];
-  const ambil = async (nama: string, url: string, pilih: (j: unknown) => number) => {
-    try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
-      const j = await r.json();
-      const p = pilih(j);
-      if (p > 0) sumber.push({ nama, harga: p });
-    } catch { /* venue gagal — berikutnya */ }
-  };
-  await ambil('bybit', 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', (j) => {
-    const k = j as { result?: { list?: { lastPrice?: string }[] } };
-    return parseFloat(k?.result?.list?.[0]?.lastPrice ?? '0');
-  });
-  await ambil('gate', 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=ELSA_USDT', (j) => {
-    const k = j as { last?: string }[];
-    return parseFloat(Array.isArray(k) ? k[0]?.last ?? '0' : '0');
-  });
-  await ambil('mexc', 'https://api.mexc.com/api/v3/ticker/price?symbol=ELSAUSDT', (j) => {
-    const k = j as { price?: string };
-    return parseFloat(k?.price ?? '0');
-  });
-  return sumber;
-}
+// (hargaVenue lama dihapus — kini hidup di src/lib/elsa/pintu-depan.ts:
+//  median 3 venue + volume multi-sumber + DEX on-chain + saksi CG)
 
 // SAJI-SWR (mandat kecepatan 2026-12-20): hitung sikap+arus 100 dompet
 // + ticker venue terukur 0,3s per klik, payload ~230KB mentah — kini
@@ -104,21 +91,33 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
         flowSumber?: string | null;
       }[];
     };
-    const sumber = await hargaVenue();
-    const hargaKini = sumber.length ? sumber[0].harga : cache.hargaKini ?? null;
+    // PINTU DEPAN MULTI-SUMBER: harga = median venue live (bukan venue
+    // pertama menang), volume = jumlah sumber terverifikasi, semua
+    // diadu silang. Gagal total → jatuh ke cache penambang BERLABEL.
+    let pintu: PintuDepan | null = null;
+    try { pintu = await himpunPintuDepan(); } catch { /* pintu gagal → cache berlabel */ }
+    const sumber = pintu?.harga.sumber.filter((s) => s.terverifikasi && s.nilai != null) ?? [];
+    const hargaKini = pintu?.harga.kini ?? (sumber.length ? sumber[0].nilai! : cache.hargaKini ?? null);
     const hargaSumber = sumber.length
-      ? sumber.map((s) => `${s.nama} $${s.harga}`).join(' · ')
-      : (cache.hargaSumber ?? 'harga cache penambang');
+      ? sumber.map((s) => `${s.nama} $${s.nilai}`).join(' · ')
+        + (pintu?.harga.sebaranPct != null ? ` — selaras ${pintu.harga.sebaranPct.toFixed(2)}%` : '')
+        + (pintu?.harga.saksiCoinGecko ? ` · saksi coingecko $${pintu.harga.saksiCoinGecko}` : '')
+      : (cache.hargaSumber ?? 'harga cache penambang (venue live tak terbaca)');
+    const volumeAgg = pintu?.volume.totalTerverifikasi ?? null;
+    const volumeLabel = pintu
+      ? `multi-sumber: ${pintu.volume.sumber.map((s) => `${s.nama} ${s.nilai ? '$' + Math.round(s.nilai).toLocaleString('en-US') : '—'}`).join(' · ')}`
+      : cache.volumeSumber ?? null;
 
     const wallets = cache.wallets.map((w) => {
       const nilai = hargaKini ? w.holding * hargaKini : w.nilaiUsd;
       const pnl = w.avgBuy && hargaKini ? ((hargaKini - w.avgBuy) / w.avgBuy) * 100 : w.uPnlPct;
       return { ...w, nilaiUsd: nilai, uPnlPct: pnl };
     });
+    const volumeUntukOtak = volumeAgg ?? cache.volume24j ?? null;
     // OTAK SIKAP HOLDER (dompet-sikap-v1, hukum 28) — dihitung ulang tiap permintaan
-    const sikap = hitungSikap(wallets, hargaKini, cache.volume24j ?? null, cache.supplyToken);
+    const sikap = hitungSikap(wallets, hargaKini, volumeUntukOtak, cache.supplyToken);
     // OTAK ARUS DOMPET (dompet-arus-v1, 2026-12-15) — pola waktu akumulasi/distribusi
-    const arus = hitungArus(bacaRiwayat(), wallets, cache.supplyToken, cache.volume24j ?? null);
+    const arus = hitungArus(bacaRiwayat(), wallets, cache.supplyToken, volumeUntukOtak);
     const walletsSikap = wallets.map((w) => {
       const s = sikap.perDompet[w.alamat.toLowerCase()];
       const t = arus.perDompet[w.alamat.toLowerCase()];
@@ -144,10 +143,11 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
       at: cache.at, disegarkan: new Date().toISOString(),
       simbol: 'ELSAUSDT', kontrak: cache.kontrak, rantai: cache.rantai,
       hargaKini, hargaSumber,
-      supplyToken: cache.supplyToken, holdersTotal: cache.holdersTotal, volume24j: cache.volume24j,
+      supplyToken: cache.supplyToken, holdersTotal: cache.holdersTotal, volume24j: volumeAgg ?? cache.volume24j,
       holdersSumber: cache.holdersSumber ?? null, holdersStatus,
       holderUmur: holderUmurMs,
-      volumeSumber: cache.volumeSumber ?? null, volumeUmur: cache.volumeUmur ?? holderUmurMs,
+      volumeSumber: volumeLabel, volumeUmur: volumeAgg ? (pintu?.volume.umurMs ?? 0) : (cache.volumeUmur ?? holderUmurMs),
+      pintuDepan: pintu,
       nDompetTertambah: cache.nDompetTertambah, tercakupPctSupply: cache.tercakupPctSupply,
       top10PctSupply: cache.top10PctSupply, nilaiTotalTerpantau: nilaiTotal,
       nAvgBuy: wallets.filter((w) => w.avgBuy).length,
