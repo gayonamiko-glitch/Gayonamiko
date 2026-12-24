@@ -534,7 +534,7 @@ export async function himpunPintuDepan(): Promise<PintuDepan> {
   for (const v of venue.filter((x) => !lolos(x.harga))) {
     hargaSumber.push({
       nama: `venue ${v.nama}`, jenis: 'venue', nilai: v.harga, umurMs: v.ms, status: 'WASPADA',
-      terverifikasi: false, catatan: `harga menyimpang >3% dari median anchor — tidak dipercaya sendirian, tidak ikut median`,
+      terverifikasi: false, catatan: `GAGAL gerbang identitas (${(((v.harga - (medianHarga ?? v.harga)) / (medianHarga ?? v.harga)) * 100).toFixed(1)}% dari median anchor) — tidak ikut median, tidak dipercaya sendirian`,
     });
   }
   if (cgd?.harga && medianHarga && Math.abs(cgd.harga - medianHarga) / medianHarga <= 0.03) {
@@ -550,11 +550,11 @@ export async function himpunPintuDepan(): Promise<PintuDepan> {
   // ---- VOLUME (semua sumber → diformulakan) ----
   const volumeSumber: SumberAngka[] = venue.map((v) => ({
     nama: `venue ${v.nama}`, jenis: 'venue', nilai: v.volume || null, umurMs: v.ms,
-    status: v.volume > 0 ? statusDariUmur(v.ms) : 'MATI',
+    status: !lolos(v.harga) ? 'WASPADA' : v.volume > 0 ? statusDariUmur(v.ms) : 'MATI',
     terverifikasi: lolos(v.harga),
     catatan: lolos(v.harga)
       ? `turnover 24 jam venue sendiri (${v.pasangan}${v.nama === 'upbit' ? ', konversi KRW' : ''})`
-      : 'tidak ikut formulasi — harga melewati gerbang identitas',
+      : `GAGAL gerbang identitas — harga ${(((v.harga - (medianHarga ?? v.harga)) / (medianHarga ?? v.harga)) * 100).toFixed(1)}% dari median anchor; volume TIDAK dihitung siklus ini (twin-guard), venue tetap dipantau`,
   }));
   const dexTotal = dexPairs.reduce((s, p) => s + p.volume24, 0);
   if (dexTotal > 0) {
