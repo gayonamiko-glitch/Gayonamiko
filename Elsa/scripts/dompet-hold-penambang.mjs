@@ -704,6 +704,23 @@ async function siklus() {
 muatCandle();
 muatKeadaan();
 muatRiwayat();
+
+// LEDGER BOOTSTRAP (pintu-depan-v1 2026-12-24): v3.2 baru mencatat ledger
+// setelahnya — galian lama belum pernah tercatat (file kosong → otak gerak
+// "TIDAK-DIKETAHUI"). Catat galian TERAKHIR yang benar-benar terjadi:
+// at = waktu gali asli (kini - holderUmur), sumber = label aslinya.
+// Bukan karangan — ini catatan telat atas peristiwa galian nyata.
+try {
+  if (keadaan.holdersTotal != null) {
+    const sudah = fs.existsSync(RIWAYAT_HOLDER) && fs.readFileSync(RIWAYAT_HOLDER, 'utf8').trim().length > 0;
+    if (!sudah) {
+      // muatKeadaan() sudah memulihkan holderAt = waktu gali asli (kini - holderUmur cache)
+      const atGali = keadaan.holderAt || Date.now();
+      catatHolder(atGali, keadaan.holdersTotal, `${keadaan.holdersSumber ?? 'blockscout'} (catatan telat — bootstrap ledger)`);
+      console.log(`[penambang] ledger holder di-bootstrap dari galian nyata: ${keadaan.holdersTotal.toLocaleString('id-ID')} @ ${new Date(atGali).toISOString()}`);
+    }
+  }
+} catch (e) { console.log('[penambang] bootstrap ledger gagal:', e?.message ?? e); }
 if (SUKU) {
   await siklus();
 } else {

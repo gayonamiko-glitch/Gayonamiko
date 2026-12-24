@@ -192,23 +192,33 @@ async function ambilDex(medianHarga: number | null): Promise<DexPair[]> {
 
 type CoinGecko = { harga: number | null; total: number | null; umurMs: number | null; tickers: { nama: string; nilai: number; harga: number | null }[] };
 
+// SAKSI CG DENGAN INGATAN (429 — kuota gratis dibagi satu IP): hasil
+// sukses diingat 10 menit — saat 429, saksi terakhir dipakai dengan
+// umur ASLI-nya (jujur: umur saksi tampil, tidak disamar segar).
+let cgIngatan: { nilai: CoinGecko; at: number } | null = null;
+
 async function ambilCoinGecko(medianHarga: number | null): Promise<CoinGecko | null> {
-  const j = await ambilJson('https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=true&market_data=true&community_data=false&developer_data=false', 12000) as {
-    market_data?: { current_price?: Record<string, number>; total_volume?: Record<string, number>; last_updated?: string };
-    tickers?: { market?: { name?: string }; converted_volume?: { usd?: number }; converted_last?: { usd?: number } }[];
-  } | null;
-  if (!j) return null;
-  const md = j.market_data ?? {};
-  const umur = md.last_updated ? Math.max(0, Date.now() - Date.parse(md.last_updated)) : null;
-  const tickers = (j.tickers ?? [])
-    .map((t) => ({ nama: t.market?.name ?? '?', nilai: t.converted_volume?.usd ?? 0, harga: t.converted_last?.usd ?? null }))
-    .filter((t) => t.nilai > 0);
-  return {
-    harga: md.current_price?.usd ?? null,
-    total: md.total_volume?.usd ?? null,
-    umurMs: umur,
-    tickers,
+  const parse = (j: unknown): CoinGecko | null => {
+    const k = j as {
+      market_data?: { current_price?: Record<string, number>; total_volume?: Record<string, number>; last_updated?: string };
+      tickers?: { market?: { name?: string }; converted_volume?: { usd?: number }; converted_last?: { usd?: number } }[];
+    } | null;
+    if (!k) return null;
+    const md = k.market_data ?? {};
+    const umur = md.last_updated ? Math.max(0, Date.now() - Date.parse(md.last_updated)) : null;
+    const tickers = (k.tickers ?? [])
+      .map((t) => ({ nama: t.market?.name ?? '?', nilai: t.converted_volume?.usd ?? 0, harga: t.converted_last?.usd ?? null }))
+      .filter((t) => t.nilai > 0);
+    return { harga: md.current_price?.usd ?? null, total: md.total_volume?.usd ?? null, umurMs: umur, tickers };
   };
+  if (cgIngatan && Date.now() - cgIngatan.at < 10 * 60e3) return cgIngatan.nilai;
+  const url = 'https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=true&market_data=true&community_data=false&developer_data=false';
+  let j = await ambilJson(url, 12000);
+  if (!j) { await new Promise((r) => setTimeout(r, 2500)); j = await ambilJson(url, 12000); } // 429/timeout → satu mundur
+  const hasil = parse(j);
+  if (hasil) cgIngatan = { nilai: hasil, at: Date.now() };
+  else if (cgIngatan) return { ...cgIngatan.nilai, umurMs: cgIngatan.nilai.umurMs == null ? null : Math.max(cgIngatan.nilai.umurMs, Date.now() - cgIngatan.at + cgIngatan.nilai.umurMs) };
+  return hasil;
 }
 
 // ---------------- formulasi utama ----------------
@@ -266,7 +276,9 @@ export async function himpunPintuDepan(): Promise<PintuDepan> {
   const cache = bacaCacheHolder();
   const holderUmur = typeof cache?.holderUmur === 'number' ? cache.holderUmur : null;
   const holderTotal = cache?.holdersTotal ?? null;
-  const holderSumberCache = cache?.holdersSumber ?? null;
+  // Galian sebelum v3.2 tidak berlabel sumber — cache holdersSumber null.
+  // Label jujur dari rantai cache ('base (Blockscout)'): galian prapenandaan.
+  const holderSumberCache = cache?.holdersSumber ?? (cache?.holdersTotal != null ? 'blockscout (galian sebelum penandaan sumber v3.2)' : null);
   const sejarah = bacaLedgerHolder();
   const jendela = sejarah.filter((s) => kini - s.at <= 24 * 3600e3);
   const gerakDelta = jendela.length >= 2 ? jendela[jendela.length - 1].total - jendela[0].total : null;
