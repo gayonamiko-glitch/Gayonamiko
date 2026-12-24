@@ -1,17 +1,17 @@
 {
- "at": "2026-12-24T10:11:29.337Z",
+ "at": "2026-12-24T10:12:34.347Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.08597,
- "hargaSumber": "bybit $0.08597 · gate $0.08598 · mexc $0.08595",
+ "hargaSumber": "bybit $0.08597 · gate $0.08598 · mexc $0.08602",
  "supplyToken": 1000000000,
  "holdersTotal": 69471,
  "volume24j": 234121.129336,
  "holdersSumber": null,
  "holdersStatus": "USANG",
  "volumeSumber": "venue bybit (cadangan — volume on-chain tertunda)",
- "volumeUmur": 396625,
+ "volumeUmur": 461570,
  "nDompetTertambah": 100,
  "tercakupPctSupply": 101.3957114183135,
  "nilaiTotalTerpantau": 87169893.10632412,
@@ -19,8 +19,8 @@
  "nAvgBuy": 15,
  "nUntung": 12,
  "nRugi": 3,
- "holderUmur": 13303722,
- "costUmur": -2849,
+ "holderUmur": 13368667,
+ "costUmur": -2919,
  "wallets": [
   {
    "peringkat": 1,
@@ -365,7 +365,7 @@
    "avgBuyN": 3,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 79.239011230724,
-   "costAt": 1798106689391,
+   "costAt": 1798107151913,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -380,7 +380,7 @@
    "pertamaElsaAt": 1783961157000,
    "pertamaElsaNilai": 10,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798106689391
+   "flowAt": 1798107151913
   },
   {
    "peringkat": 14,
@@ -425,7 +425,7 @@
    "avgBuyN": 4,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 55.06592017337907,
-   "costAt": 1798106625338,
+   "costAt": 1798107150895,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -440,7 +440,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798106625338
+   "flowAt": 1798107150895
   },
   {
    "peringkat": 33,
@@ -1096,7 +1096,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798105372234
+   "flowAt": 1798107152928
   },
   {
    "peringkat": 42,
@@ -2414,7 +2414,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798105373060,
+   "flowAt": 1798107153746,
    "costAt": 0,
    "firstAt": 0
   }
