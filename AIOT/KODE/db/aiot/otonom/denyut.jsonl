@@ -5635,13 +5635,4 @@
 {"at":"2026-12-24T21:31:40+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6875: server=hidup, langkah=rutin"}
 {"at":"2026-12-24T21:32:42+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6876: server=hidup, langkah=rutin"}
 {"at":"2026-12-24T21:33:43+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6877: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:34:45+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6878: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:35:47+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6879: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:36:49+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6880: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:37:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6881: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:38:52+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6882: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:39:53+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6883: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:40:55+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6884: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:41:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6885: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:42:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6886: server=hidup, langkah=rutin"}
-{"at":"2026-12-24T21:44:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-6887: server=hidup, langkah=rutin"}
+{"at":"2026-12-24T22:13:32+00:00","jenis":"OTONOM-LAHIR","pesan":"denyut otonom menyala (interval 60dtk) — mandiri tanpa aba-aba"}
