@@ -21,7 +21,8 @@
 //     paling usang jendelanya digali cepat (1-2 halaman transfer) →
 //     seluruh 100 dompet jendelanya segar ≤ ~17 mnt; flowAt dicap per
 //     dompet; jendela >24 jam dianggap BASI → NULL jujur, bukan nol.
-//   · V3.2 (perintah pemilik 2026-12-24 — "holder on-chain kenapa beku"\n//     pintu depan tidak boleh robek): dulu pembaharuan holder ALL-OR-NOTHING
+//   · V3.2 (perintah pemilik 2026-12-24 — "holder on-chain kenapa beku",
+//     pintu depan tidak boleh robek): dulu pembaharuan holder ALL-OR-NOTHING
 //     — /holders gagal (Blockscout 503) → holdersTotal & volume24j ikut beku
 //     berjam-jam di pintu depan tanpa label umur. Kini total holder, daftar
 //     100 dompet, dan volume 24j diambil TERPISAH (yang satu mati tidak
@@ -296,7 +297,7 @@ async function tambangHolder(hargaKini) {
 
   if (!halaman.length && holdersTotal == null && !info?.isi) return null; // mati total di sumber utama
 
-  const supply = supplyToken ?? keadaanRef.supplyToken ?? 1e9;
+  const supply = supplyToken ?? keadaan.supplyToken ?? 1e9;
   const wallets = halaman.length ? halaman.map((x, i) => {
     const a = x.address ?? {};
     const alamat = addrOf(a);
@@ -310,7 +311,7 @@ async function tambangHolder(hargaKini) {
       nilaiUsd: hargaKini > 0 ? holding * hargaKini : null,
       avgBuy: null, avgBuyN: 0, avgBuySumber: 'menunggu galian transfer', uPnlPct: null,
     };
-  });
+  }) : null;
   return { wallets, supplyToken: supply, holdersTotal, volume24j: (() => { try { return parseFloat(info?.isi?.volume_24h ?? 0) || null; } catch { return null; } })() };
 }
 
@@ -463,7 +464,7 @@ async function galiArusCepat(wallet, halamanMaks = ARUS_HALAMAN_CEPAT) {
 }
 
 // ---------------- siklus ----------------
-let keadaan = { wallets: [], supplyToken: 1e9, holdersTotal: null, volume24j: null, holderAt: 0, costAt: 0, costIdx: 0 };
+let keadaan = { wallets: [], supplyToken: 1e9, holdersTotal: null, volume24j: null, holderAt: 0, costAt: 0, costIdx: 0, holdersSumber: null, volumeSumber: null, volumeAt: 0 };
 
 // muat galian lama agar rotasi cost basis & pertamaElsa lanjut lintas restart (karya tidak boleh hilang)
 function muatKeadaan() {
@@ -474,6 +475,9 @@ function muatKeadaan() {
       keadaan.supplyToken = j.supplyToken ?? 1e9;
       keadaan.holdersTotal = j.holdersTotal ?? null;
       keadaan.volume24j = j.volume24j ?? null;
+      keadaan.holdersSumber = j.holdersSumber ?? null;
+      keadaan.volumeSumber = j.volumeSumber ?? null;
+      keadaan.volumeAt = j.volumeUmur !== undefined ? Date.now() - j.volumeUmur : 0;
       keadaan.holderAt = j.holderUmur !== undefined ? Date.now() - j.holderUmur : 0;
       keadaan.costAt = j.costUmur !== undefined ? Date.now() - j.costUmur : 0;
       keadaan.costIdx = 0;
@@ -489,20 +493,57 @@ async function siklus() {
   if (sumber.length) { hargaKini = sumber[0].harga; hargaSumber = sumber.map((s) => `${s.nama} $${s.harga}`).join(' · '); }
   const kini = Date.now();
 
+  // ---- V3.2: pembaharuan holder TIDAK lagi all-or-nothing (pintu depan
+  // tidak boleh robek — perintah pemilik 2026-12-24). Dulu: /holders gagal
+  // (Blockscout 503) → seluruh tambang batal → holdersTotal & volume24j
+  // beku berjam-jam tanpa label umur. Kini: daftar 100 dompet, total holder,
+  // dan volume 24j diambil TERPISAH; sumber cadangan BaseScan menyala saat
+  // Blockscout mati total; volume venue jadi cadangan berlabel; umur tiap
+  // angka dicap jujur.
+  let totalDiperbarui = false;
   if (!keadaan.wallets.length || kini - keadaan.holderAt > TTL_HOLDER) {
     const h = await tambangHolder(hargaKini);
-    if (h && h.wallets.length) {
+    if (h && h.wallets && h.wallets.length) {
       const lama = new Map(keadaan.wallets.map((w) => [w.alamat, w]));
       keadaan.wallets = h.wallets.map((w) => {
         const l = lama.get(w.alamat);
         return l ? { ...l, holding: w.holding, pctSupply: w.pctSupply, label: w.label, jenis: w.jenis } : w;
       });
-      keadaan.supplyToken = h.supplyToken;
-      keadaan.holdersTotal = h.holdersTotal;
-      keadaan.volume24j = h.volume24j;
+      if (h.supplyToken) keadaan.supplyToken = h.supplyToken;
+      if (h.holdersTotal != null) { keadaan.holdersTotal = h.holdersTotal; keadaan.holdersSumber = 'blockscout'; totalDiperbarui = true; }
+      if (h.volume24j != null) { keadaan.volume24j = h.volume24j; keadaan.volumeSumber = 'on-chain (Blockscout)'; keadaan.volumeAt = kini; }
       keadaan.holderAt = kini;
-      console.log(`[penambang] holder diperbarui: ${h.wallets.length} dompet · supply ${h.supplyToken.toPrecision(10)} · holderTotal ${h.holdersTotal ?? '?'}`);
-    } else console.log('[penambang] holder gagal — pakai cache lama');
+      console.log(`[penambang] holder diperbarui: ${h.wallets.length} dompet · supply ${keadaan.supplyToken.toPrecision(10)} · holderTotal ${keadaan.holdersTotal ?? '?'} (blockscout)`);
+    } else if (h && h.holdersTotal != null) {
+      // daftar 100 dompet gagal, tapi total holder segar → total jalan terus, daftar menunggu siklus depan
+      keadaan.holdersTotal = h.holdersTotal; keadaan.holdersSumber = 'blockscout';
+      if (h.volume24j != null) { keadaan.volume24j = h.volume24j; keadaan.volumeSumber = 'on-chain (Blockscout)'; keadaan.volumeAt = kini; }
+      if (h.supplyToken) keadaan.supplyToken = h.supplyToken;
+      keadaan.holderAt = kini; totalDiperbarui = true;
+      console.log(`[penambang] holder total diperbarui (daftar tertunda): ${keadaan.holdersTotal.toLocaleString('id-ID')}`);
+    } else {
+      // Blockscout mati total → sumber cadangan: halaman BaseScan
+      const bs = await tambangHolderBasescan();
+      if (bs != null) {
+        keadaan.holdersTotal = bs; keadaan.holdersSumber = 'basescan (cadangan)';
+        keadaan.holderAt = kini; totalDiperbarui = true;
+        console.log(`[penambang] holder diperbarui dari cadangan BaseScan: ${bs.toLocaleString('id-ID')}`);
+      } else console.log('[penambang] holder gagal (blockscout + cadangan basescan) — cache lama dipakai, UMUR DICAP JUJUR');
+    }
+    if (totalDiperbarui && keadaan.holdersTotal != null) catatHolder(kini, keadaan.holdersTotal, keadaan.holdersSumber ?? '?');
+  }
+
+  // volume 24j cadangan berlabel: saat volume on-chain usang/mati, pakai volume
+  // venue bybit — DIBERI LABEL, tidak menyamar on-chain (pintu depan jujur)
+  const volUsang = keadaan.volume24j == null || keadaan.volumeAt == 0 || kini - keadaan.volumeAt > TTL_HOLDER;
+  if (volUsang) {
+    const vv = await volumeVenue24j();
+    if (vv != null) {
+      keadaan.volume24j = vv;
+      keadaan.volumeSumber = 'venue bybit (cadangan — volume on-chain tertunda)';
+      keadaan.volumeAt = kini;
+      console.log('[penambang] volume 24j dari cadangan venue (on-chain tertunda)');
+    }
   }
 
   // segarkan cepat: halaman-1 holder (50 teratas) tiap siklus — perubahan saldo hidup dalam 60 dtk
@@ -584,6 +625,10 @@ async function siklus() {
     at: new Date().toISOString(), kontrak: C, rantai: 'base (Blockscout)',
     simbol: 'ELSAUSDT', hargaKini, hargaSumber,
     supplyToken: keadaan.supplyToken, holdersTotal: keadaan.holdersTotal, volume24j: keadaan.volume24j,
+    holdersSumber: keadaan.holdersSumber,
+    holdersStatus: keadaan.holdersTotal != null ? ((kini - keadaan.holderAt) <= TTL_STATUS ? 'HIDUP' : 'USANG') : 'NULL',
+    volumeSumber: keadaan.volumeSumber,
+    volumeUmur: keadaan.volumeAt ? kini - keadaan.volumeAt : null,
     nDompetTertambah: keadaan.wallets.length,
     tercakupPctSupply: keadaan.supplyToken > 0 ? (terpantau / keadaan.supplyToken) * 100 : null,
     nilaiTotalTerpantau: terpantau * (hargaKini || 0),
@@ -599,6 +644,9 @@ async function siklus() {
       'riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit',
       'sweep arus v3: setiap siklus 6 dompet jendelanya paling usang digali ulang (1-2 halaman transfer) — jendela seluruh dompet segar ≤ ~17 mnt; jendela >24 jam = BASI → NULL jujur (arus tak terbaca ≠ arus nol); jendela parsial (dompet sangat aktif) juga NULL jujur — nol tidak pernah dikarang',
       'sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata',
+      'umur angka dicap jujur (holderUmur/volumeUmur) dan status HIDUP/USANG ikut payload — angka beku TIDAK menyamar hidup; pintu depan wajib menampilkan umurnya (pintu depan tidak boleh robek, perintah pemilik 2026-12-24)',
+      'sumber cadangan berlabel: Blockscout mati total → total holder dari halaman BaseScan (keluarga Etherscan); volume 24j on-chain usang → volume venue bybit berlabel cadangan — tidak ada angka tanpa sumber, tidak ada sumber tanpa nama',
+      'sejarah total holder dicatat db/elsa/dompet-hold/holder-riwayat.jsonl — bukti angka bergerak atau tidak, tidak bisa dipalsukan mundur',
     ],
   };
   const tmp = `${DB}.tmp`;
@@ -613,7 +661,7 @@ muatRiwayat();
 if (SUKU) {
   await siklus();
 } else {
-  console.log('[penambang] DOMPET HOLD TOKEN v2 hidup — siklus 60 dtk: saldo cepat + cost basis + sejak-kapan + riwayat arus; holder penuh 10 mnt');
+  console.log('[penambang] DOMPET HOLD TOKEN v3.2 hidup — siklus 60 dtk: saldo cepat + cost basis + sejak-kapan + riwayat arus; holder penuh 10 mnt; total/volume terpisah + cadangan berlabel + umur jujur (pintu depan tidak boleh robek)');
   for (;;) {
     try { await siklus(); } catch (e) { console.log('[penambang] siklus gagal:', e?.message ?? e); }
     await tidur(60000);

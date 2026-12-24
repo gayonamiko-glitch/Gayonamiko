@@ -98,6 +98,24 @@ const SITUS: Situs[] = [
 
 const CATATAN_SIKAP = 'indeks suhu & umur diskusi = bacaan editorial halaman ini, bukan angka rantai.';
 
+// PINTU DEPAN JUJUR (perintah pemilik 2026-12-24): setiap angka punya umur
+// dan sumber. HIDUP ≤15 mnt → "umur Xm" netral; lebih tua → "cache Xm" merah;
+// sumber cadangan selalu berlabel — angka beku tidak menyamar hidup.
+function chipUmur(umurMs: number | null | undefined, sumber: string | null | undefined, status: string | null | undefined) {
+  if (umurMs == null || umurMs <= 0) return null;
+  const m = Math.max(1, Math.round(umurMs / 60000));
+  const label = m >= 60 ? `${Math.floor(m / 60)}j${m % 60}m` : `${m}m`;
+  const usang = (status ?? (umurMs > 15 * 60000 ? 'USANG' : 'HIDUP')) === 'USANG';
+  const cadangan = !!sumber && /cadangan|tertunda/i.test(sumber);
+  const sumberPendek = /basescan/i.test(sumber ?? '') ? 'sumber cadangan: basescan' : /venue/i.test(sumber ?? '') ? 'venue bybit' : null;
+  return (
+    <span className={`ml-1 whitespace-nowrap rounded px-1 text-[10px] ${usang ? 'text-rose-300' : 'text-neutral-400'}`}>
+      {usang ? `cache ${label}` : `umur ${label}`}
+      {cadangan && sumberPendek ? ` · ${sumberPendek}` : ''}
+    </span>
+  );
+}
+
 export function Gerbang({ children }: { children: React.ReactNode }) {
   // automata-v1 (hukum 35): PINTU BERTAHAN — /bertahan dilewati gerbang
   // tanpa syarat: pintu darurat hanya membawa informasi (tanpa satu pun
@@ -112,7 +130,7 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
   const [sandi, setSandi] = useState('');
   const [gagalN, setGagalN] = useState(0);
   const [goyang, setGoyang] = useState(false);
-  const [pasar, setPasar] = useState<{ harga: number | null; volume: number | null; holder: number | null; at: string } | null>(null);
+  const [pasar, setPasar] = useState<{ harga: number | null; volume: number | null; holder: number | null; at: string; atData: string; holderUmur: number | null; holdersStatus: string | null; holdersSumber: string | null; volumeUmur: number | null; volumeSumber: string | null } | null>(null);
   const timerPindah = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // pulihkan sesi: tab yang sama yang pernah lolos = langsung masuk
@@ -136,21 +154,35 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     : 'Tab Baru';
 
   // strip pasar hidup untuk halaman mulai & tab venue (API publik organ)
+  // PINTU DEPAN TIDAK BOLEH BEKU (perintah pemilik 2026-12-24): poll 60 dtk —
+  // dulu di-fetch SEKALI lalu diam, angka basi menyamar hidup di pintu depan;
+  // umur tiap angka kini tampil jujur (umur/cache) + sumber cadangan berlabel.
   useEffect(() => {
     if (tahap !== 'browser') return;
-    fetch('/api/elsa/dompet-hold')
-      .then((r) => r.json())
-      .then((j) => {
-        if (j && !j.error) {
-          setPasar({
-            harga: j.hargaKini ?? null,
-            volume: j.volume24j ?? null,
-            holder: j.holdersTotal ?? null,
-            at: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-          });
-        }
-      })
-      .catch(() => { /* strip pasar hanya pelengkap — gagal diam */ });
+    const muat = () => {
+      fetch('/api/elsa/dompet-hold')
+        .then((r) => r.json())
+        .then((j) => {
+          if (j && !j.error) {
+            setPasar({
+              harga: j.hargaKini ?? null,
+              volume: j.volume24j ?? null,
+              holder: j.holdersTotal ?? null,
+              at: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+              atData: j.at ?? '',
+              holderUmur: j.holderUmur ?? null,
+              holdersStatus: j.holdersStatus ?? null,
+              holdersSumber: j.holdersSumber ?? null,
+              volumeUmur: j.volumeUmur ?? null,
+              volumeSumber: j.volumeSumber ?? null,
+            });
+          }
+        })
+        .catch(() => { /* strip pasar hanya pelengkap — gagal diam */ });
+    };
+    muat();
+    const iv = setInterval(muat, 60_000);
+    return () => clearInterval(iv);
   }, [tahap]);
 
   const jalankanPencarian = (q: string) => {
@@ -201,9 +233,9 @@ export function Gerbang({ children }: { children: React.ReactNode }) {
     <div className="mt-6 flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-black/30 px-4 py-2.5 text-[11px] text-neutral-300">
       <span className="font-black text-neutral-100">ELSA / USDT</span>
       <span>harga kini <strong className="text-emerald-300">{pasar?.harga ? `$${pasar.harga}` : '—'}</strong></span>
-      <span>volume 24j <strong className="text-cyan-300">{pasar?.volume ? `$${Math.round(pasar.volume).toLocaleString('en-US')}` : '—'}</strong></span>
-      <span>holder on-chain <strong className="text-amber-300">{pasar?.holder ? pasar.holder.toLocaleString('id-ID') : '—'}</strong></span>
-      <span className="text-neutral-500">diperbarui {pasar?.at ?? '—'}</span>
+      <span>volume 24j <strong className="text-cyan-300">{pasar?.volume ? `$${Math.round(pasar.volume).toLocaleString('en-US')}` : '—'}</strong>{chipUmur(pasar?.volumeUmur, pasar?.volumeSumber, null)}</span>
+      <span>holder on-chain <strong className="text-amber-300">{pasar?.holder ? pasar.holder.toLocaleString('id-ID') : '—'}</strong>{chipUmur(pasar?.holderUmur, pasar?.holdersSumber, pasar?.holdersStatus)}</span>
+      <span className="text-neutral-500">data galian {pasar?.atData ? `${pasar.atData.slice(11, 16)} UTC` : '—'} · strip disegarkan {pasar?.at ?? '—'} · poll 60 dtk</span>
     </div>
   );
 

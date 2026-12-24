@@ -89,6 +89,8 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
     const cache = JSON.parse(raw) as {
       at: string; kontrak: string; rantai: string; hargaKini?: number | null; hargaSumber: string;
       supplyToken: number; holdersTotal: number | null; volume24j: number | null;
+      holdersSumber?: string | null; holdersStatus?: string | null;
+      volumeSumber?: string | null; volumeUmur?: number | null;
       nDompetTertambah: number; tercakupPctSupply: number | null; nilaiTotalTerpantau: number;
       top10PctSupply: number; nAvgBuy: number; nUntung: number; nRugi: number;
       holderUmur: number; costUmur: number; kejujuran: string[];
@@ -134,11 +136,18 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
       };
     });
     const nilaiTotal = wallets.reduce((s, w) => s + (w.nilaiUsd ?? 0), 0);
+    // PINTU DEPAN JUJUR (perintah pemilik 2026-12-24): umur & sumber tiap angka
+    // ikut payload — angka beku tidak boleh menyamar hidup di gerbang.
+    const holderUmurMs = cache.holderUmur ?? 0;
+    const holdersStatus = cache.holdersStatus ?? (holderUmurMs > 0 && holderUmurMs <= 15 * 60e3 ? 'HIDUP' : holderUmurMs > 0 ? 'USANG' : 'NULL');
     return {
       at: cache.at, disegarkan: new Date().toISOString(),
       simbol: 'ELSAUSDT', kontrak: cache.kontrak, rantai: cache.rantai,
       hargaKini, hargaSumber,
       supplyToken: cache.supplyToken, holdersTotal: cache.holdersTotal, volume24j: cache.volume24j,
+      holdersSumber: cache.holdersSumber ?? null, holdersStatus,
+      holderUmur: holderUmurMs,
+      volumeSumber: cache.volumeSumber ?? null, volumeUmur: cache.volumeUmur ?? holderUmurMs,
       nDompetTertambah: cache.nDompetTertambah, tercakupPctSupply: cache.tercakupPctSupply,
       top10PctSupply: cache.top10PctSupply, nilaiTotalTerpantau: nilaiTotal,
       nAvgBuy: wallets.filter((w) => w.avgBuy).length,
