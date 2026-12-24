@@ -424,3 +424,12 @@
 {"at":"2026-12-24T11:46:46.046Z","agenda":43,"skor":13,"dorong":38,"seret":25,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04686}
 {"at":"2026-12-24T11:51:48.289Z","agenda":43,"skor":17,"dorong":38,"seret":21,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04682}
 {"at":"2026-12-24T11:56:50.102Z","agenda":43,"skor":18,"dorong":38,"seret":20,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04683}
+{"at":"2026-12-24T12:01:51.694Z","agenda":43,"skor":4,"dorong":38,"seret":34,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04714}
+{"at":"2026-12-24T12:06:53.457Z","agenda":43,"skor":-11,"dorong":38,"seret":49,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04707}
+{"at":"2026-12-24T12:11:55.210Z","agenda":43,"skor":-12,"dorong":38,"seret":50,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04713}
+{"at":"2026-12-24T12:16:56.793Z","agenda":43,"skor":-12,"dorong":38,"seret":50,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04718}
+{"at":"2026-12-24T12:21:58.406Z","agenda":43,"skor":-3,"dorong":38,"seret":41,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.0472}
+{"at":"2026-12-24T12:27:00.123Z","agenda":43,"skor":-2,"dorong":38,"seret":40,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.0472}
+{"at":"2026-12-24T12:32:01.693Z","agenda":43,"skor":3,"dorong":38,"seret":35,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04728}
+{"at":"2026-12-24T12:37:03.614Z","agenda":43,"skor":5,"dorong":38,"seret":33,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04726}
+{"at":"2026-12-24T12:42:05.351Z","agenda":43,"skor":4,"dorong":38,"seret":34,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04734}
