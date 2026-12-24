@@ -1,43 +1,7 @@
 {
- "at": "2026-12-24T09:21:05.669Z",
- "sig": "SELL|89|0.08652|0.0846166|0.0887695",
+ "at": "2026-12-24T09:26:21.736Z",
+ "sig": "SELL|88|0.08667|0.0847633|0.0889234",
  "riwayat": [
-  {
-   "at": "2026-12-24T08:35:12.452Z",
-   "sig": "SELL|92|0.0859|0.0840102|0.0881334",
-   "arah": "SELL",
-   "keyakinan": 92,
-   "guard": "EKSEKUSI",
-   "entry": 0.0859,
-   "target": 0.0840102,
-   "targetPct": 2.2,
-   "stop": 0.0881334,
-   "stopPct": 2.6
-  },
-  {
-   "at": "2026-12-24T08:36:49.694Z",
-   "sig": "SELL|92|0.08584|0.0839515|0.0880718",
-   "arah": "SELL",
-   "keyakinan": 92,
-   "guard": "EKSEKUSI",
-   "entry": 0.08584,
-   "target": 0.0839515,
-   "targetPct": 2.2,
-   "stop": 0.0880718,
-   "stopPct": 2.6
-  },
-  {
-   "at": "2026-12-24T08:39:55.412Z",
-   "sig": "SELL|92|0.08575|0.0838635|0.0879795",
-   "arah": "SELL",
-   "keyakinan": 92,
-   "guard": "EKSEKUSI",
-   "entry": 0.08575,
-   "target": 0.0838635,
-   "targetPct": 2.2,
-   "stop": 0.0879795,
-   "stopPct": 2.6
-  },
   {
    "at": "2026-12-24T08:41:30.719Z",
    "sig": "SELL|92|0.08579|0.0839026|0.0880205",
@@ -480,6 +444,42 @@
    "target": 0.0846166,
    "targetPct": 2.2,
    "stop": 0.0887695,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-24T09:22:38.666Z",
+   "sig": "SELL|89|0.08654|0.0846361|0.08879",
+   "arah": "SELL",
+   "keyakinan": 89,
+   "guard": "EKSEKUSI",
+   "entry": 0.08654,
+   "target": 0.0846361,
+   "targetPct": 2.2,
+   "stop": 0.08879,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-24T09:25:40.694Z",
+   "sig": "SELL|87|0.08654|0.0846361|0.08879",
+   "arah": "SELL",
+   "keyakinan": 87,
+   "guard": "EKSEKUSI",
+   "entry": 0.08654,
+   "target": 0.0846361,
+   "targetPct": 2.2,
+   "stop": 0.08879,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-24T09:26:21.736Z",
+   "sig": "SELL|88|0.08667|0.0847633|0.0889234",
+   "arah": "SELL",
+   "keyakinan": 88,
+   "guard": "EKSEKUSI",
+   "entry": 0.08667,
+   "target": 0.0847633,
+   "targetPct": 2.2,
+   "stop": 0.0889234,
    "stopPct": 2.6
   }
  ]
