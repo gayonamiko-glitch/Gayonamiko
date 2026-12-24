@@ -102700,3 +102700,4 @@
 {"at":"2026-12-24T10:37:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 437ms (compile: 140ms, proxy.ts: 142ms, render: 155ms)  GET / 200 in 302ms (compile: 64ms, render: 238ms)  GET /api/elsa 200 in 82ms (compile: 2ms, proxy.ts: 7ms, render: 72ms)  GET /api/elsa/nadi-harga 200 in 14ms (compile: 4ms, proxy.ts","restart_ke":1}}
 {"at":"2026-12-24T10:37:07.000Z","peristiwa":"MULAI","detail":{"pid":14294,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-24T10:37:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-24T10:37:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":35,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
