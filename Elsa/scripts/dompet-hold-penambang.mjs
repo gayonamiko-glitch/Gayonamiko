@@ -479,7 +479,8 @@ function muatKeadaan() {
       keadaan.volume24j = j.volume24j ?? null;
       keadaan.holdersSumber = j.holdersSumber ?? null;
       keadaan.volumeSumber = j.volumeSumber ?? null;
-      keadaan.volumeAt = j.volumeUmur !== undefined ? Date.now() - j.volumeUmur : 0;
+      // null/undefined volumeUmur = umur tak diketahui = 0 (USANG) — bukan segar palsu
+      keadaan.volumeAt = (typeof j.volumeUmur === 'number' && j.volumeUmur >= 0) ? Date.now() - j.volumeUmur : 0;
       keadaan.holderAt = j.holderUmur !== undefined ? Date.now() - j.holderUmur : 0;
       keadaan.costAt = j.costUmur !== undefined ? Date.now() - j.costUmur : 0;
       keadaan.costIdx = 0;
