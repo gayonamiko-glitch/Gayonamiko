@@ -103752,3 +103752,5 @@
 {"at":"2026-12-24T19:05:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":7044,"mode":"dev.sh"}}
 {"at":"2026-12-24T19:05:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":7074,"mode":"dev.sh"}}
 {"at":"2026-12-24T19:06:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":7104,"mode":"dev.sh"}}
+{"at":"2026-12-24T19:06:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":7135,"mode":"dev.sh"}}
+{"at":"2026-12-24T19:07:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":7165,"mode":"dev.sh"}}
