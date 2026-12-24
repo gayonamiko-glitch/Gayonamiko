@@ -351,7 +351,9 @@ async function volumeVenue24j() {
   try {
     const r = await fetch('https://api.bybit.com/v5/market/tickers?category=spot&symbol=ELSAUSDT', { signal: AbortSignal.timeout(12000) });
     const j = await r.json();
-    const v = parseFloat(j?.result?.list?.[0]?.volume_24h_quote ?? '0');
+    const t = j?.result?.list?.[0] ?? {};
+    // spot bybit: turnover24h = nilai tukar 24 jam (USD); linear: volume_24h_quote
+    const v = parseFloat(t.turnover24h ?? '0') || parseFloat(t.volume_24h_quote ?? '0') || 0;
     return v > 0 ? v : null;
   } catch { return null; }
 }
