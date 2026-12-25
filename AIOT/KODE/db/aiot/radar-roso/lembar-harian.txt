@@ -1,9 +1,9 @@
-=== RADAR ROSO — 2026-12-25 21:51 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-25 22:36 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.03985     MODE: PENUH
+HARGA KINI      : 0.04093     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : BUTA  (funding 0.00005% · OI 7d -0.4% · magnet<=6%: BUTA)
+BBT /0.25       : BUTA  (funding 0.00005% · OI 7d -0.2% · magnet<=6%: BUTA)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 1)
 SPW /0.20       : 88  (dompet tahan: 15 = 30.81% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 0  (kandel absorpsi 14h: 0)
@@ -13,15 +13,15 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 29  (fuelAhead 0 · holdWall 100 · absorpsi 0 · bait 17)
-SERET           : 56  (fuelBelow 100 · panenAktif 50 · trappedLong 34 · tekananJual BUTA)
-SKOR            : -27 → ARAH: SERET_KE_BAWAH
-ZONA SEROK      : dari 0.03985 ke 0.03941  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 30  (fuelBelow 32 · panenAktif 50 · trappedLong 24 · tekananJual BUTA)
+SKOR            : -1 → ARAH: SEIMBANG (cenderung TURUN tipis -1)
+ZONA SEROK      : dari 0.04093 ke 0.04059  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.05971 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.03985 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.03985 → 0.03941
+DOMPET TUA      : 0x71db8df0… · lepas 0.06150 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.04093 → BUTA
+SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.04093 → 0.04059
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
@@ -31,7 +31,7 @@ TANGGA          : pompa [hidup] · puncak [mati] · turunkan [hidup] · serok [h
 ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding naik ke 50 (kini 50).
 
 --- VERDICT & PEMICU ---
-VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
+VERDICT         : TENANG (target tangga: TENANG)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.03985 · 24j -5.7% · funding 0.00005% · OI 7d -0.4%
-YANG DICURIGAI  : skor -27 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
+YANG TERLIHAT   : harga 0.04093 · 24j -4.1% · funding 0.00005% · OI 7d -0.2%
+YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
