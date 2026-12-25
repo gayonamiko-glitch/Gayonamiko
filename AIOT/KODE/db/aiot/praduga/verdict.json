@@ -1,31 +1,36 @@
 {
- "at": "2026-12-25T07:00:01.658Z",
+ "at": "2026-12-25T11:30:01.435Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 59,
- "lompatanPct": 6.03,
- "rokJam": -0.85,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 64,
+ "lompatanPct": 10.04,
+ "rokJam": 3.94,
+ "analog": {
+  "nAnalog": 237,
+  "pctLanjut": 85.2,
+  "medianAkhirPct": 7.95,
+  "umurJam": 4
+ },
  "bukti": [
-  "lompatan +6.03% dari dasar 0.0398300 dalam 59 jam",
-  "ROC 6j -0.85% · kaki percepatan 29 · puncak tinggi beruntun 0",
+  "lompatan +10.04% dari dasar 0.0398300 dalam 64 jam",
+  "ROC 6j +3.94% · kaki percepatan 31 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 273 kejadian parabolik riwayat (median +7.75%, p90 +21.16%, median umur 24 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -11.33% (dibaca tanpa filter ketakutan)"
+  "analog umur 4j (n=237): 85.2% terbukti TERUS NAIK — total akhir median +7.95% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -5.80% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 6.03% / 59 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 10.04% dalam 64 jam, ROC 6j 3.94%, kaki 31, volume datar; 85.2% analog terbukti terus melaju (median akhir +7.95%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-25T07:10:01.658Z"
+ "kedaluwarsa": "2026-12-25T11:40:01.435Z"
 }
