@@ -225,8 +225,10 @@ export function dompetTraektori(): DompetTraektori {
       const alasan = w.flowSumber
         ? w.flowSumber.includes('BASI')
           ? `jendela arus basi (diukur >24 jam lalu) — arus tak terbaca, TAHAN/menambah TIDAK diklaim`
-          : `jendela arus parsial (dompet sangat aktif — transfer terbaca tak mencapai batas 24j) — arus tak terbaca, klasifikasi arus ditahan`
-        : `jendela arus belum digali penambang (sweep rotasi belum sampai) — arus tak terbaca, bukan arus nol`;
+          : w.flowSumber.startsWith('RPC langsung') || w.flowSumber.startsWith('pendatang')
+            ? `jendela RPC langsung baru menyala (pendatang) — arus penuh menyala siklus berikut`
+            : `jendela arus parsial (dompet sangat aktif — transfer explorer tak mencapai batas 24j) — arus tak terbaca, klasifikasi arus ditahan`
+        : `jendela arus belum digali (arteri RPC langsung Base & sweep explorer belum menyala untuk dompet ini) — arus tak terbaca, bukan arus nol`;
       return { k: 'ARUS-TAK-TERBACA', dasar: `${alasan} · holding ${hold.toLocaleString('id-ID')} dipantau via saldo & jejak harian` };
     }
     if (jenis === 'KONTRAK') {
@@ -324,13 +326,13 @@ export function dompetTraektori(): DompetTraektori {
 
   const dompetAktif = nMenambah + nDistribusi + nPanen + nTahan + nBaru;
   const klausBasi = nArusTakTerbaca > 0
-    ? ` ⚠ ${nArusTakTerbaca}/${ws.length} entitas arusnya TAK TERBACA (jendela belum digali/parsial/basi — sweep penambang mengejar tiap siklus): arus nol pada baris itu BUKAN bukti diam, klasifikasinya ditahan jujur.`
+    ? ` ⚠ ${nArusTakTerbaca}/${ws.length} entitas arusnya TAK TERBACA (jendela belum digali/parsial/basi — arteri RPC langsung Base & sweep explorer mengejar tiap siklus): arus nol pada baris itu BUKAN bukti diam, klasifikasinya ditahan jujur.`
     : '';
   const teks = ws.length === 0
     ? `TRAEKTORI DOMPET: BUKTI KURANG — dompet-hold.json tak terbaca; angka tidak dikarang (V1)`
     : dompetAktif === 0 && nArusTakTerbaca >= ws.length
-      ? `TRAEKTORI DOMPET: BUKTI KURANG — ${ws.length} wallet terbaca tapi jendela arus belum digali (sweep penambang jalan); nol tidak dikarang (V1)`
-      : `TRAEKTORI ${nDompet} dompet besar + ${nKontrak} kontrak (harga on-chain Blockscout, arus nyata): ` +
+      ? `TRAEKTORI DOMPET: BUKTI KURANG — ${ws.length} wallet terbaca tapi jendela arus tak terbaca (arteri RPC langsung Base & sweep explorer dua-duanya belum menyala — diperiksa ulang tiap siklus); nol tidak dikarang (V1)`
+      : `TRAEKTORI ${nDompet} dompet besar + ${nKontrak} kontrak (arus nyata RPC langsung Base + Blockscout): ` +
         `${nMenambah} MENAMBAH-AMUNISI (Σ +${Math.round(amunisiMasuk24j).toLocaleString('id-ID')} ELSA/24j) · ` +
         `${nDistribusi} DISTRIBUSI-PERLAHAN + ${nPanen} PANEN-KELUAR (Σ −${Math.round(panenKeluar24j).toLocaleString('id-ID')} ELSA/24j) · ` +
         `${nTahan} TAHAN · ${nBaru} posisi baru · kontrak menyalurkan ${Math.round(kontrakMenyalurkan24j).toLocaleString('id-ID')} ELSA/24j (vesting). ` +
@@ -342,7 +344,7 @@ export function dompetTraektori(): DompetTraektori {
 
   return {
     at: new Date(kiniMs).toISOString(),
-    sumber: `db/elsa/dompet-hold.json @ ${d?.at ?? '—'} (on-chain Base Blockscout, ${d?.hargaSumber ?? 'harga —'})`,
+    sumber: `db/elsa/dompet-hold.json @ ${d?.at ?? '—'} (on-chain Base: ARUS = RPC langsung eth_getLogs jendela 24j tertutup penuh + Blockscout arteri kedua; harga ${d?.hargaSumber ?? '—'})`,
     ringkas: {
       nDompet, nKontrak, nMenambah, nDistribusi, nPanen, nTahan, nBaru, nKontrakMenyalurkan,
       nArusTakTerbaca,
