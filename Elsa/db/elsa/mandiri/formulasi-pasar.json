@@ -1,16 +1,16 @@
 {
- "at": "2026-12-25T05:59:51Z",
+ "at": "2026-12-25T06:05:06Z",
  "kode": 200,
  "pasar": {
   "harga": 0.08813,
-  "ubah24jPct": 1.06,
-  "oi": 1755548,
-  "oiD24Pct": 3.05,
+  "ubah24jPct": 1.03,
+  "oi": 1755658,
+  "oiD24Pct": 2.96,
   "fundingPct": 0.005,
   "rasioLongPct": 43.8,
   "whaleTopSharePct": 50.5,
-  "whaleDeltaPct": -0.02,
-  "takerImbMa3": 0.6044,
+  "whaleDeltaPct": -0.01,
+  "takerImbMa3": 0.2714,
   "vonis": "SELL",
   "arah": "TURUN",
   "kepastian": 87,
@@ -22,7 +22,7 @@
   "pStopPct": 54.5,
   "edgeMC": -9.5,
   "takut": 27.0,
-  "organHidup": 56,
+  "organHidup": 57,
   "organBahaya": 6
  },
  "posisi": {
@@ -39,7 +39,7 @@
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08813 (+1.06% 24j). Vonis SELL/TURUN kepastian 87. OI 1755548 (+3.05% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.02%). Monte Carlo pTarget 45% vs pStop 55% → biji BAHAYA.",
+  "bacaan": "Harga 0.08813 (+1.03% 24j). Vonis SELL/TURUN kepastian 87. OI 1755658 (+2.96% 24j), funding 0.0050%, loncih long 44% vs whale top-share 51% (delta -0.01%). Monte Carlo pTarget 45% vs pStop 55% → biji BAHAYA.",
   "kuasa": "Ekuitas hidup $374.00 (-62.6% dari bibit $1000). Posisi SHORT PnL $+5.76 ROE +1.56% — status SELARAS. Jarak ke TP: sisa 3.67% harga. Tonggak berikut: $1000 (perlu +167.4%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
