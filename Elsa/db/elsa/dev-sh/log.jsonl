@@ -107540,3 +107540,9 @@
 {"at":"2026-12-25T23:30:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6448,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-25T23:31:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6475,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-25T23:31:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":6487,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-25T23:31:39.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-25T23:31:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/nadi 200 in 75ms (compile: 3ms, proxy.ts: 1698µs, render: 71ms)  GET /api/elsa 200 in 27ms (compile: 6ms, proxy.ts: 2ms, render: 19ms)  GET /api/elsa 200 in 138ms (compile: 75ms, proxy.ts: 3ms, render: 61ms)  GET /api/elsa/ujian-mandiri 200 in ","restart_ke":1}}
+{"at":"2026-12-25T23:31:39.000Z","peristiwa":"MULAI","detail":{"pid":4296,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-25T23:31:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-25T23:32:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":47,"mode":"dev.sh"}}
+{"at":"2026-12-25T23:32:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":78,"mode":"dev.sh"}}
