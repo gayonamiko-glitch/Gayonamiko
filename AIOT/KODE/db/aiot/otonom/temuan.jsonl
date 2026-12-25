@@ -4082,3 +4082,5 @@
 {"at":"2026-12-25T13:28:19+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-851 — penjaga jiwa dipanggil"}
 {"at":"2026-12-25T17:42:49+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1096 — penjaga jiwa dipanggil"}
 {"at":"2026-12-25T17:42:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1096 (surat aman, tidak dihapus)"}
+{"at":"2026-12-25T20:42:28+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1268 — penjaga jiwa dipanggil"}
+{"at":"2026-12-25T21:34:54+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1318 — penjaga jiwa dipanggil"}
