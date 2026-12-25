@@ -409,3 +409,13 @@
 {"at":"2026-12-25T04:10:51.450Z","agenda":36,"skor":-19,"dorong":31,"seret":50,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04273}
 {"at":"2026-12-25T04:15:53.072Z","agenda":36,"skor":-19,"dorong":31,"seret":50,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04269}
 {"at":"2026-12-25T04:20:54.704Z","agenda":36,"skor":-20,"dorong":31,"seret":51,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04266}
+{"at":"2026-12-25T04:25:56.334Z","agenda":36,"skor":-31,"dorong":31,"seret":62,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04269}
+{"at":"2026-12-25T04:30:58.108Z","agenda":36,"skor":-22,"dorong":31,"seret":53,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04244}
+{"at":"2026-12-25T04:35:59.929Z","agenda":36,"skor":-10,"dorong":31,"seret":41,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04209}
+{"at":"2026-12-25T04:41:02.479Z","agenda":36,"skor":-11,"dorong":31,"seret":42,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04204}
+{"at":"2026-12-25T04:46:04.292Z","agenda":36,"skor":-15,"dorong":31,"seret":46,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04192}
+{"at":"2026-12-25T04:51:05.939Z","agenda":36,"skor":-11,"dorong":31,"seret":42,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04201}
+{"at":"2026-12-25T04:56:07.831Z","agenda":36,"skor":-15,"dorong":31,"seret":46,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04224}
+{"at":"2026-12-25T05:01:09.772Z","agenda":36,"skor":-24,"dorong":31,"seret":55,"fakeLong":50,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04253}
+{"at":"2026-12-25T05:06:11.844Z","agenda":35,"skor":5,"dorong":31,"seret":26,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.23,"harga":0.04259}
+{"at":"2026-12-25T05:11:13.441Z","agenda":35,"skor":-18,"dorong":31,"seret":49,"fakeLong":42,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.23,"harga":0.04272}
