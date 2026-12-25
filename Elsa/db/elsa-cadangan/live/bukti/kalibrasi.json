@@ -1,16 +1,16 @@
 {
- "at": "2026-12-25T14:25:54.832Z",
+ "at": "2026-12-25T14:35:59.397Z",
  "sumberHarga": "Bybit 1h spot (BUKTI venue)",
  "hargaKini": 0.08982,
  "perJenis": {
   "LINTASAN-POLA": {
-   "n": 4,
-   "benar": 1,
+   "n": 5,
+   "benar": 2,
    "gagal": 3,
    "lewat": 0,
-   "akurasi": 25,
+   "akurasi": 40,
    "rataDeviasiTargetPct": null,
-   "rataSelisihArahPct": -2.25
+   "rataSelisihArahPct": -0.26
   }
  },
  "catatan": "akurasi dihitung DARI harga pasar aktual (candle 1j), bukan keyakinan internal; prediksi tidak pernah diubah (anti-repaint)"
