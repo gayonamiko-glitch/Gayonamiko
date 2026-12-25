@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T06:29:26.774Z",
+ "at": "2026-12-25T06:34:33.098Z",
  "median": 0.08828,
  "divergensiPct": 0.16991391028545239,
  "hidup": 7,
@@ -12,27 +12,27 @@
    "harga": 0.08836,
    "divergensiPct": 0.09062075215223916,
    "funding": null,
-   "ms": 509,
+   "ms": 259,
    "catatan": "ticker spot venue"
   },
   {
    "venue": "bingx",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.0883,
-   "divergensiPct": 0.022655188038067653,
+   "harga": 0.08832,
+   "divergensiPct": 0.04531037607611958,
    "funding": 0.00005,
-   "ms": 104,
+   "ms": 58,
    "catatan": "mark price perp + funding venue"
   },
   {
    "venue": "bybit",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.08829,
-   "divergensiPct": 0.011327594019025968,
+   "harga": 0.08831,
+   "divergensiPct": 0.03398278205709362,
    "funding": 0.00005,
-   "ms": 117,
+   "ms": 70,
    "catatan": "ticker linear perp + fundingRate venue"
   },
   {
@@ -42,17 +42,7 @@
    "harga": 0.08828,
    "divergensiPct": 0,
    "funding": null,
-   "ms": 192,
-   "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.08828,
-   "divergensiPct": 0,
-   "funding": null,
-   "ms": 123,
+   "ms": 46,
    "catatan": "ticker spot venue"
   },
   {
@@ -62,8 +52,18 @@
    "harga": 0.08826,
    "divergensiPct": -0.022655188038051936,
    "funding": 0.00005,
-   "ms": 126,
+   "ms": 77,
    "catatan": "ticker perp mix + fundingRate venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.08822,
+   "divergensiPct": -0.06796556411417151,
+   "funding": null,
+   "ms": 69,
+   "catatan": "ticker spot venue"
   },
   {
    "venue": "gate",
@@ -72,7 +72,7 @@
    "harga": 0.08821,
    "divergensiPct": -0.0792931581332132,
    "funding": 0.00005,
-   "ms": 279,
+   "ms": 256,
    "catatan": "mark price perp + funding_rate venue"
   },
   {
@@ -82,7 +82,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 152,
+   "ms": 68,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
