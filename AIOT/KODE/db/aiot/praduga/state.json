@@ -1,20 +1,20 @@
 {
  "versi": "PP-v1",
- "at": "2026-12-25T21:35:04.041Z",
+ "at": "2026-12-25T21:55:01.614Z",
  "hidup": false,
  "fase": "SUNYI",
  "arahParabola": "NAIK",
  "umurJam": 3,
- "lompatanPct": 2.75,
- "rokJam": -3.52,
+ "lompatanPct": 2.34,
+ "rokJam": -3.9,
  "kaki": 3,
  "streakHigh": 1,
  "volEkspansi": false,
  "vetoLawan": false,
  "sisaRuang": null,
  "bukti": [
-  "lompatan +2.75% dari dasar 0.0389600 dalam 3 jam",
-  "ROC 6j -3.52% · kaki percepatan 3 · puncak tinggi beruntun 1",
+  "lompatan +2.34% dari dasar 0.0389600 dalam 3 jam",
+  "ROC 6j -3.9% · kaki percepatan 3 · puncak tinggi beruntun 1",
   "volume tidak mengembang",
   "pelacak: 274 kejadian parabolik riwayat (median +7.75%, p90 +21.16%, median umur 24 jam)"
  ]
