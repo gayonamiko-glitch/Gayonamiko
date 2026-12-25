@@ -674,3 +674,5 @@
 {"at":"2026-12-23T10:40:58.626Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6650741,"delta":-2254,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08909}
 {"at":"2026-12-23T10:50:43.450Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6625548,"delta":-25193,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08868}
 {"at":"2026-12-24T04:35:37.617Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32977714,"delta":182939,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.08765}
+{"at":"2026-12-25T15:15:25.856Z","alamat":"0x9d7440be4ada17bb1d4793fc6be15f618c5bff98","holding":14726228,"delta":211439,"label":"tanpa label — dugaan pola","jenisLabel":"POLA","hargaRef":0.08976}
+{"at":"2026-12-25T15:15:25.856Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6619495,"delta":-6053,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.08976}
