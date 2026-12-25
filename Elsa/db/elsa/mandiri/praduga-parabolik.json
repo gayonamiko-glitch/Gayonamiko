@@ -1,13 +1,13 @@
 {
- "at": "2026-12-25T19:41:19Z",
+ "at": "2026-12-25T19:46:35Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 46.4,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.09194,
- "puncak24j": 0.09194,
- "umurPuncakMenit": 26.1,
+ "harga": 0.09195,
+ "puncak24j": 0.09195,
+ "umurPuncakMenit": 1.0,
  "drawdownPct": 0.0,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 26 mnt lalu, harga 0.0% di bawahnya",
+  "puncak 24j 1 mnt lalu, harga 0.0% di bawahnya",
   "tarik-balik 0.0% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-25T19:41:19Z",
+  "at": "2026-12-25T19:46:35Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-25T18:41:19Z",
+  "prediksiAt": "2026-12-25T18:46:29Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.0918,
-  "harga60m": 0.09194,
-  "chgPct": 0.15,
+  "harga0": 0.09163,
+  "harga60m": 0.09195,
+  "chgPct": 0.35,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-25T19:41:19Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.94M ELSA · LANGKAH 2027-01-20 dalam 25 hari: 25.46M/bulan · vs CoinGecko +3.34% / Dropstab +23.98%",
+  "at": "2026-12-25T19:46:35Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.94M ELSA · LANGKAH 2027-01-20 dalam 25 hari: 25.46M/bulan · vs CoinGecko +3.35% / Dropstab +23.98%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 316940046,
+  "modelBeredar": 316942230,
   "adilanSilang": {
-   "vsCoinGeckoPct": 3.34,
+   "vsCoinGeckoPct": 3.35,
    "vsDropstabPct": 23.98,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },

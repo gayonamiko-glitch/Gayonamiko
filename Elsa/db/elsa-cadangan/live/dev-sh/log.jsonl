@@ -106918,3 +106918,14 @@
 {"at":"2026-12-25T19:39:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":7366,"mode":"dev.sh"}}
 {"at":"2026-12-25T19:40:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":7397,"mode":"dev.sh"}}
 {"at":"2026-12-25T19:40:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":7427,"mode":"dev.sh"}}
+{"at":"2026-12-25T19:41:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":7457,"mode":"dev.sh"}}
+{"at":"2026-12-25T19:41:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":7482,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-25T19:41:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":7494,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-25T19:41:57.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-25T19:41:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 115ms (compile: 2ms, proxy.ts: 1555µs, render: 111ms) [bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (340 candle)  GET /api/elsa 200 in 99ms (compile: 7ms, proxy.ts: 3ms, render: 88ms)  G","restart_ke":1}}
+{"at":"2026-12-25T19:41:57.000Z","peristiwa":"MULAI","detail":{"pid":544,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-25T19:42:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-25T19:42:24.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 938ms (compile: 849ms, proxy.ts: 17ms, render: 72ms)  GET /api/elsa 200 in 1214ms (compile: 1125ms, proxy.ts: 2ms, render: 87ms)  GET /api/elsa 200 in 965ms (compile: 847ms, proxy.ts: 17ms, render: 101ms)  GET /api/elsa 200 in 834ms (comp","restart_ke":2}}
+{"at":"2026-12-25T19:42:24.000Z","peristiwa":"MULAI","detail":{"pid":1242,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-25T19:42:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-25T19:42:52.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 83ms (compile: 4ms, proxy.ts: 3ms, render: 76ms)  GET /api/elsa 200 in 1463ms (compile: 1387ms, proxy.ts: 3ms, render: 73ms) ○ Compiling / ...  GET /api/elsa 200 in 1003ms (compile: 927ms, proxy.ts: 35ms, render: 41ms)  GET /api/elsa 20"}}
