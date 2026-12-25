@@ -1,59 +1,79 @@
 {
- "at": "2026-12-25T14:49:24.030Z",
- "median": 0.08986,
- "divergensiPct": 0.14466948586689432,
- "hidup": 5,
- "mati": 3,
+ "at": "2026-12-25T14:54:30.260Z",
+ "median": 0.09033,
+ "divergensiPct": 0.2767629801837709,
+ "hidup": 7,
+ "mati": 1,
  "venues": [
   {
-   "venue": "gate",
-   "jenis": "SPOT",
+   "venue": "bybit",
+   "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.0899,
-   "divergensiPct": 0.044513687959045596,
-   "funding": null,
-   "ms": 250,
-   "catatan": "ticker spot venue"
+   "harga": 0.09048,
+   "divergensiPct": 0.16605778811027483,
+   "funding": 0.00005,
+   "ms": 83,
+   "catatan": "ticker linear perp + fundingRate venue"
   },
   {
    "venue": "bingx",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.0899,
-   "divergensiPct": 0.044513687959045596,
-   "funding": 0.000239,
-   "ms": 73,
+   "harga": 0.09043,
+   "divergensiPct": 0.11070519207351141,
+   "funding": 0.000231,
+   "ms": 55,
    "catatan": "mark price perp + funding venue"
-  },
-  {
-   "venue": "bitget",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08986,
-   "divergensiPct": 0,
-   "funding": 0.000244,
-   "ms": 98,
-   "catatan": "ticker perp mix + fundingRate venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08983,
-   "divergensiPct": -0.03338526596928806,
+   "harga": 0.09035,
+   "divergensiPct": 0.02214103841470843,
    "funding": null,
-   "ms": 116,
+   "ms": 29,
    "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.09033,
+   "divergensiPct": 0,
+   "funding": null,
+   "ms": 166,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bitget",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.09031,
+   "divergensiPct": -0.022141038414693066,
+   "funding": 0.000246,
+   "ms": 98,
+   "catatan": "ticker perp mix + fundingRate venue"
   },
   {
    "venue": "gate",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.08977,
-   "divergensiPct": -0.10015579790784873,
+   "harga": 0.09026,
+   "divergensiPct": -0.0774936344514411,
    "funding": 0.00005,
-   "ms": 245,
+   "ms": 65,
    "catatan": "mark price perp + funding_rate venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.09023,
+   "divergensiPct": -0.11070519207349606,
+   "funding": null,
+   "ms": 86,
+   "catatan": "ticker spot venue"
   },
   {
    "venue": "bitget",
@@ -62,30 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 106,
+   "ms": 89,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "SPOT",
-   "status": "MATI",
-   "harga": null,
-   "divergensiPct": null,
-   "funding": null,
-   "ms": 52,
-   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "MATI",
-   "harga": null,
-   "divergensiPct": null,
-   "funding": null,
-   "ms": 46,
-   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "5 venue hidup · median $0.08986 · divergensi antar-panggung 0.14% · 3 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0239% · bitget 0.0244% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.09033 · divergensi antar-panggung 0.28% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0231% · gate 0.0050% · bybit 0.0050% · bitget 0.0246% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
