@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:11:25Z",
+ "at": "2026-12-25T14:14:09Z",
  "kode": 200,
  "pasar": {
   "harga": 0.08965,
@@ -16,7 +16,7 @@
   "kepastian": 51,
   "aksiKl": "WAIT",
   "poolSide": "BAWAH",
-  "poolLevel": 0.09073,
+  "poolLevel": 0.09072,
   "bijiMC": "BAHAYA",
   "pTargetPct": 43.4,
   "pStopPct": 66.9,
