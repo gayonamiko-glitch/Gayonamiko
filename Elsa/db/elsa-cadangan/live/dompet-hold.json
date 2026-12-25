@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T08:28:26.094Z",
+ "at": "2026-12-25T08:30:37.559Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
@@ -7,22 +7,22 @@
  "hargaSumber": "bybit $0.08891 · gate $0.08894 · mexc $0.08885",
  "supplyToken": 1000000000,
  "holdersTotal": 69490,
- "volume24j": 19739752.145332333,
+ "volume24j": 19718736.01900154,
  "holdersSumber": "basescan (cadangan)",
  "holdersStatus": "USANG",
- "volumeSumber": "on-chain Base (RPC langsung, Σ 9416 transfer ELSA/24j — arus token penuh)",
- "volumeUmur": -9502,
+ "volumeSumber": "on-chain Base (RPC langsung, Σ 9405 transfer ELSA/24j — arus token penuh)",
+ "volumeUmur": -9356,
  "nDompetTertambah": 102,
- "tercakupPctSupply": 96.23644481658296,
- "nilaiTotalTerpantau": 85563823.08642392,
+ "tercakupPctSupply": 96.23668636462742,
+ "nilaiTotalTerpantau": 85564037.84679024,
  "top10PctSupply": 89.97879958024942,
  "nAvgBuy": 15,
  "nUntung": 11,
  "nRugi": 4,
- "holderUmur": 28320922,
- "costUmur": -13978,
+ "holderUmur": 28397194,
+ "costUmur": -69170,
  "arusSumber": "RPC langsung Base (eth_getLogs)",
- "arusUmur": -9502,
+ "arusUmur": -9356,
  "wallets": [
   {
    "peringkat": 1,
@@ -47,12 +47,12 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1791303199000,
    "pertamaElsaBawah": 1792670611000,
    "pertamaElsaNilai": 6666667,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-10-22 → umur posisi ≥ 54 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 2,
@@ -77,12 +77,12 @@
    "keluar24j": 0,
    "masuk7h": 4521562.22422271,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1759752831000,
    "pertamaElsaAt": 1794618513000,
    "pertamaElsaNilai": 55000000,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 3,
@@ -107,12 +107,12 @@
    "keluar24j": 0,
    "masuk7h": 558536.0686870965,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1792110851000,
    "pertamaElsaBawah": 1792110851000,
    "pertamaElsaNilai": 66984.9093891,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-10-16 → umur posisi ≥ 60 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 4,
@@ -137,12 +137,12 @@
    "keluar24j": 0,
    "masuk7h": 1020109.8490105045,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1796272827000,
    "pertamaElsaBawah": 1796358353000,
    "pertamaElsaNilai": 1307946.0658569445,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-12-04 → umur posisi ≥ 11 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 5,
@@ -167,12 +167,12 @@
    "keluar24j": 0,
    "masuk7h": 117466.34582674,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1793843761000,
    "pertamaElsaBawah": 1793843761000,
    "pertamaElsaNilai": 10010.98159999,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-11-05 → umur posisi ≥ 40 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 6,
@@ -197,12 +197,12 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1795455140000,
    "pertamaElsaAt": 1795455140000,
    "pertamaElsaNilai": 4,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 7,
@@ -231,8 +231,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 8,
@@ -256,13 +256,13 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "firstAt": 1797324710372,
    "pertamaAktivitasAt": 1783961157000,
    "pertamaElsaAt": 1783961157000,
    "pertamaElsaNilai": 10,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 9,
@@ -287,12 +287,12 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1795453751000,
    "pertamaElsaAt": 1795453751000,
    "pertamaElsaNilai": 2,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 10,
@@ -313,8 +313,8 @@
    "keluar24j": 6052.3,
    "masuk7h": 3.29,
    "keluar7h": 302413.01000000007,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "pertamaAktivitasAt": 1797384581000,
    "pertamaElsaBawah": 1797399761000,
    "pertamaElsaNilai": 214577.126,
@@ -347,8 +347,8 @@
    "keluar24j": 0,
    "masuk7h": 14299.55500249078,
    "keluar7h": 10038.14,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 12,
@@ -363,7 +363,7 @@
    "avgBuyN": 0,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": null,
-   "costAt": 1798186770323,
+   "costAt": 1798187433910,
    "firstAt": 1797322843899,
    "pertamaAktivitasAt": 1792766405000,
    "pertamaElsaAt": 1792766405000,
@@ -373,8 +373,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 13,
@@ -389,7 +389,7 @@
    "avgBuyN": 0,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": null,
-   "costAt": 1798186845580,
+   "costAt": 1798187434932,
    "firstAt": 1797325030805,
    "pertamaAktivitasAt": 1788282399000,
    "pertamaElsaBawah": 1792807243000,
@@ -399,8 +399,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 14,
@@ -425,8 +425,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 15,
@@ -451,8 +451,8 @@
    "keluar24j": 0,
    "masuk7h": 8478.227657756728,
    "keluar7h": 416596.9691211388,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 16,
@@ -477,12 +477,12 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1790493173000,
    "pertamaElsaBawah": 1792580443000,
    "pertamaElsaNilai": 210690.17809223145,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-10-21 → umur posisi ≥ 55 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 17,
@@ -490,9 +490,9 @@
    "alamatPendek": "0x83f3ac…c97ccf",
    "label": "PancakeV3Pool",
    "jenis": "KONTRAK",
-   "holding": 3701682.619147786,
-   "pctSupply": 0.3701682619147786,
-   "nilaiUsd": 329116.6016684297,
+   "holding": 3712773.0814719372,
+   "pctSupply": 0.37127730814719373,
+   "nilaiUsd": 330102.65467366995,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
@@ -503,12 +503,12 @@
    "pertamaElsaBawah": 1797321711000,
    "pertamaElsaNilai": 113.36880993404168,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-12-15 → umur posisi ≥ 0 hari (bisa lebih tua, galian lanjut)",
-   "masuk24j": 7885896.406069345,
-   "keluar24j": 8158695.979207895,
-   "masuk7h": 49955777.23877881,
-   "keluar7h": 49381089.352722615,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "masuk24j": 7878226.735757121,
+   "keluar24j": 8145349.523189321,
+   "masuk7h": 49896035.98126068,
+   "keluar7h": 49316724.34249799,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 18,
@@ -531,10 +531,10 @@
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-12-15 → umur posisi ≥ 0 hari (bisa lebih tua, galian lanjut)",
    "masuk24j": 165498.23220187466,
    "keluar24j": 174361.44463592998,
-   "masuk7h": 454843.1183838189,
+   "masuk7h": 443742.0666869485,
    "keluar7h": 345542.3823048101,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 19,
@@ -559,8 +559,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 20,
@@ -582,8 +582,8 @@
    "keluar24j": 0,
    "masuk7h": 372.51836613897547,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "pertamaElsaBawah": 1797612825000,
    "pertamaElsaNilai": 372.51836613897547,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-12-18 → umur posisi ≥ 0 hari (bisa lebih tua, galian lanjut)"
@@ -611,8 +611,8 @@
    "keluar24j": 0,
    "masuk7h": 37772.6639153,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 22,
@@ -637,8 +637,8 @@
    "keluar24j": 0,
    "masuk7h": 1317495.3974442503,
    "keluar7h": 1485400.4646021063,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 23,
@@ -659,8 +659,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "pertamaAktivitasAt": 1788882329000,
    "pertamaElsaBawah": 1793184319000,
    "pertamaElsaNilai": 222810.28830000001,
@@ -689,12 +689,12 @@
    "keluar24j": 507310.03712923,
    "masuk7h": 1926863.358051681,
    "keluar7h": 7636972.904828408,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1797300057000,
    "pertamaElsaBawah": 1797301911000,
    "pertamaElsaNilai": 9528.97278824,
    "pertamaElsaSumber": "paginasi 6 halaman belum sampai dasar — transfer ELSA tertua terbaca 2026-12-15 → umur posisi ≥ 0 hari (bisa lebih tua, galian lanjut)",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 25,
@@ -719,8 +719,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 26,
@@ -741,8 +741,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 27,
@@ -763,8 +763,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 28,
@@ -780,13 +780,13 @@
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
    "costAt": 0,
-   "firstAt": 1798187227898,
+   "firstAt": 1798187435948,
    "masuk24j": 0,
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 29,
@@ -811,8 +811,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 30,
@@ -828,13 +828,13 @@
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
    "costAt": 0,
-   "firstAt": 1798187228825,
+   "firstAt": 1798187436858,
    "masuk24j": 0,
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 31,
@@ -855,8 +855,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 32,
@@ -877,8 +877,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 33,
@@ -899,8 +899,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 34,
@@ -921,8 +921,8 @@
    "keluar24j": 8729.874767028829,
    "masuk7h": 0,
    "keluar7h": 545547.6708550866,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 35,
@@ -943,8 +943,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 36,
@@ -965,8 +965,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 37,
@@ -987,8 +987,8 @@
    "keluar24j": 0,
    "masuk7h": 77188.60000000003,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 38,
@@ -1009,8 +1009,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 39,
@@ -1031,8 +1031,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 40,
@@ -1053,8 +1053,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 41,
@@ -1075,8 +1075,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 42,
@@ -1097,8 +1097,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 43,
@@ -1119,8 +1119,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 8478.227657756728,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 44,
@@ -1139,8 +1139,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1161,8 +1161,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1183,8 +1183,8 @@
    "keluar24j": 4842.6822223399995,
    "masuk7h": 251675.69941318376,
    "keluar7h": 164486.13571357328,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1205,8 +1205,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1225,10 +1225,10 @@
    "uPnlPct": null,
    "masuk24j": 126583.66437106386,
    "keluar24j": 816.316,
-   "masuk7h": 912570.9967139967,
+   "masuk7h": 931027.7944014966,
    "keluar7h": 1064148.4477355047,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "pertamaAktivitasAt": null,
    "pertamaElsaSumber": "pendatang — galian sejak-kapan menunggu",
    "costAt": 0,
@@ -1250,9 +1250,9 @@
    "masuk24j": 24158.03230502909,
    "keluar24j": 27885.93594747799,
    "masuk7h": 265387.8822441868,
-   "keluar7h": 222951.6467368241,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "keluar7h": 219611.9663756919,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1273,8 +1273,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1295,8 +1295,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 9260.41581744,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1317,8 +1317,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1339,8 +1339,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1361,8 +1361,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1383,8 +1383,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1405,8 +1405,8 @@
    "keluar24j": 0,
    "masuk7h": 101438.90000000001,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1427,8 +1427,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1449,8 +1449,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1471,8 +1471,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1493,8 +1493,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1513,10 +1513,10 @@
    "uPnlPct": null,
    "masuk24j": 187224.42983993384,
    "keluar24j": 97138.71717881071,
-   "masuk7h": 644354.8172686883,
-   "keluar7h": 552063.0759015741,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "masuk7h": 641189.4218638137,
+   "keluar7h": 554269.1046075646,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "pertamaAktivitasAt": null,
    "pertamaElsaSumber": "pendatang — galian sejak-kapan menunggu",
    "costAt": 0,
@@ -1539,8 +1539,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1561,8 +1561,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 30000,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1583,8 +1583,8 @@
    "keluar24j": 44011.41932054437,
    "masuk7h": 636910.9598278571,
    "keluar7h": 621658.1557337238,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1594,19 +1594,19 @@
    "alamatPendek": "0xe4a425…50c827",
    "label": null,
    "jenis": "KONTRAK",
-   "holding": 74182.6324208031,
-   "pctSupply": 0.00741826324208031,
-   "nilaiUsd": 6595.577848533604,
+   "holding": 75067.81000613776,
+   "pctSupply": 0.007506781000613776,
+   "nilaiUsd": 6674.278987645709,
    "avgBuy": null,
    "avgBuyN": 0,
    "avgBuySumber": "menunggu galian transfer",
    "uPnlPct": null,
-   "masuk24j": 197033.8727971109,
+   "masuk24j": 197919.05038244557,
    "keluar24j": 187425.6393882903,
-   "masuk7h": 767931.7456182807,
-   "keluar7h": 767957.612954865,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "masuk7h": 775904.415498914,
+   "keluar7h": 766364.2364343124,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1627,8 +1627,8 @@
    "keluar24j": 0,
    "masuk7h": 25000.561455166033,
    "keluar7h": 52981.947059819904,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1649,8 +1649,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1671,8 +1671,8 @@
    "keluar24j": 6080.4694303100005,
    "masuk7h": 64861.56739744838,
    "keluar7h": 50172.9174983,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1693,8 +1693,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1715,8 +1715,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1737,13 +1737,35 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
   {
    "peringkat": 72,
+   "alamat": "0xb6f640892e679b64be5279b6e864e62b84f34897",
+   "alamatPendek": "0xb6f640…f34897",
+   "label": null,
+   "jenis": "KONTRAK",
+   "holding": 58638.4428760059,
+   "pctSupply": 0.005863844287600591,
+   "nilaiUsd": 5213.543956105685,
+   "avgBuy": null,
+   "avgBuyN": 0,
+   "avgBuySumber": "menunggu galian transfer",
+   "uPnlPct": null,
+   "masuk24j": 1428661.3623140778,
+   "keluar24j": 1414881.8559569316,
+   "masuk7h": 8824884.894275667,
+   "keluar7h": 8815771.113611884,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
+   "costAt": 0,
+   "firstAt": 0
+  },
+  {
+   "peringkat": 73,
    "alamat": "0xcd39d886e9c3d595ca4a5beb2c5c25d1420703b3",
    "alamatPendek": "0xcd39d8…0703b3",
    "label": null,
@@ -1759,30 +1781,8 @@
    "keluar24j": 24000,
    "masuk7h": 143862.5432,
    "keluar7h": 85500,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
-   "costAt": 0,
-   "firstAt": 0
-  },
-  {
-   "peringkat": 73,
-   "alamat": "0xb6f640892e679b64be5279b6e864e62b84f34897",
-   "alamatPendek": "0xb6f640…f34897",
-   "label": null,
-   "jenis": "KONTRAK",
-   "holding": 56820.4428760059,
-   "pctSupply": 0.00568204428760059,
-   "nilaiUsd": 5051.905576105685,
-   "avgBuy": null,
-   "avgBuyN": 0,
-   "avgBuySumber": "menunggu galian transfer",
-   "uPnlPct": null,
-   "masuk24j": 1430207.408910365,
-   "keluar24j": 1416849.8559569297,
-   "masuk7h": 8825061.26794757,
-   "keluar7h": 8813835.34451808,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1803,8 +1803,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1825,8 +1825,8 @@
    "keluar24j": 119268.70474300894,
    "masuk7h": 178802.33984442017,
    "keluar7h": 202328.53883063074,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1847,35 +1847,13 @@
    "keluar24j": 10637,
    "masuk7h": 51508.14933882657,
    "keluar7h": 55699.233409485394,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
   {
    "peringkat": 77,
-   "alamat": "0xf57acca13240c0cc4189cbbe7d21a54ee2a2b11c",
-   "alamatPendek": "0xf57acc…a2b11c",
-   "label": null,
-   "jenis": "KONTRAK",
-   "holding": 13798.956811369359,
-   "pctSupply": 0.001379895681136936,
-   "nilaiUsd": 1226.8652500988496,
-   "avgBuy": null,
-   "avgBuyN": 0,
-   "avgBuySumber": "menunggu galian transfer",
-   "uPnlPct": null,
-   "masuk24j": 2910859.9226393667,
-   "keluar24j": 2913907.841202267,
-   "masuk7h": 11120181.050793774,
-   "keluar7h": 11099817.731351595,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
-   "costAt": 0,
-   "firstAt": 0
-  },
-  {
-   "peringkat": 78,
    "alamat": "0x2086475e5c7acc9fc8b82be1fabfda8d8bc51657",
    "alamatPendek": "0x208647…c51657",
    "label": null,
@@ -1891,8 +1869,30 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
+   "costAt": 0,
+   "firstAt": 0
+  },
+  {
+   "peringkat": 78,
+   "alamat": "0xf57acca13240c0cc4189cbbe7d21a54ee2a2b11c",
+   "alamatPendek": "0xf57acc…a2b11c",
+   "label": null,
+   "jenis": "KONTRAK",
+   "holding": 2420.79734641808,
+   "pctSupply": 0.000242079734641808,
+   "nilaiUsd": 215.2330920700315,
+   "avgBuy": null,
+   "avgBuyN": 0,
+   "avgBuySumber": "menunggu galian transfer",
+   "uPnlPct": null,
+   "masuk24j": 2905188.992368911,
+   "keluar24j": 2908206.170890041,
+   "masuk7h": 11147716.492514383,
+   "keluar7h": 11133917.53570303,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -1919,12 +1919,12 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "pertamaAktivitasAt": 1792745815000,
    "pertamaElsaAt": 1792745815000,
    "pertamaElsaNilai": 6,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 80,
@@ -1948,13 +1948,13 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
    "firstAt": 1797322226760,
    "pertamaAktivitasAt": 1768515183000,
    "pertamaElsaAt": 1768515183000,
    "pertamaElsaNilai": 1000,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798187299792
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 81,
@@ -1983,8 +1983,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 82,
@@ -2013,8 +2013,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 83,
@@ -2043,8 +2043,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 84,
@@ -2069,8 +2069,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918
   },
   {
    "peringkat": 85,
@@ -2089,8 +2089,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2111,8 +2111,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2133,8 +2133,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2155,8 +2155,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2177,8 +2177,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2199,8 +2199,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2221,8 +2221,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2243,8 +2243,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2265,8 +2265,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2287,8 +2287,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2309,8 +2309,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2331,8 +2331,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2353,8 +2353,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2375,8 +2375,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2397,8 +2397,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2419,8 +2419,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2441,8 +2441,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2463,8 +2463,8 @@
    "keluar24j": 0,
    "masuk7h": 0,
    "keluar7h": 0,
-   "flowSumber": "RPC langsung Base eth_getLogs blok 74552582–74984578 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9416 transfer ELSA diaduk dari rantai)",
-   "flowAt": 1798187299792,
+   "flowSumber": "RPC langsung Base eth_getLogs blok 74552962–74984959 @ base-rpc.publicnode.com — jendela 24 jam TERTUTUP PENUH (9405 transfer ELSA diaduk dari rantai)",
+   "flowAt": 1798187375918,
    "costAt": 0,
    "firstAt": 0
   }
