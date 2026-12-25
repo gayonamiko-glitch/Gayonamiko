@@ -1,12 +1,12 @@
 {
- "at": "2026-12-25T15:43:57Z",
+ "at": "2026-12-25T15:49:07Z",
  "detakKe": 4092,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 794,
-   "teruji": 718,
-   "rata_maju5m": 0.0113,
+   "kejadian": 792,
+   "teruji": 713,
+   "rata_maju5m": 0.0097,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
@@ -41,8 +41,8 @@
   "jam_terbaik": [
    {
     "jam": "15",
-    "n": 31,
-    "rata_maju5m": 0.2544
+    "n": 26,
+    "rata_maju5m": 0.2583
    }
   ],
   "jam_terburuk": [
