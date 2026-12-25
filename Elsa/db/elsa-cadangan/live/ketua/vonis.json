@@ -1,43 +1,7 @@
 {
- "at": "2026-12-25T05:47:31.617Z",
- "sig": "SELL|90|0.08828|0.0863378|0.0905753",
+ "at": "2026-12-25T05:52:16.721Z",
+ "sig": "SELL|87|0.08832|0.086377|0.0906163",
  "riwayat": [
-  {
-   "at": "2026-12-25T04:10:23.451Z",
-   "sig": "SELL|90|0.08827|0.0863281|0.090565",
-   "arah": "SELL",
-   "keyakinan": 90,
-   "guard": "EKSEKUSI",
-   "entry": 0.08827,
-   "target": 0.0863281,
-   "targetPct": 2.2,
-   "stop": 0.090565,
-   "stopPct": 2.6
-  },
-  {
-   "at": "2026-12-25T04:11:27.656Z",
-   "sig": "SELL|87|0.08827|0.0863281|0.090565",
-   "arah": "SELL",
-   "keyakinan": 87,
-   "guard": "EKSEKUSI",
-   "entry": 0.08827,
-   "target": 0.0863281,
-   "targetPct": 2.2,
-   "stop": 0.090565,
-   "stopPct": 2.6
-  },
-  {
-   "at": "2026-12-25T04:11:58.558Z",
-   "sig": "SELL|87|0.08836|0.0864161|0.0906574",
-   "arah": "SELL",
-   "keyakinan": 87,
-   "guard": "EKSEKUSI",
-   "entry": 0.08836,
-   "target": 0.0864161,
-   "targetPct": 2.2,
-   "stop": 0.0906574,
-   "stopPct": 2.6
-  },
   {
    "at": "2026-12-25T04:13:34.738Z",
    "sig": "SELL|87|0.08839|0.0864454|0.0906881",
@@ -480,6 +444,42 @@
    "target": 0.0863378,
    "targetPct": 2.2,
    "stop": 0.0905753,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-25T05:50:40.957Z",
+   "sig": "SELL|90|0.08841|0.086465|0.0907087",
+   "arah": "SELL",
+   "keyakinan": 90,
+   "guard": "EKSEKUSI",
+   "entry": 0.08841,
+   "target": 0.086465,
+   "targetPct": 2.2,
+   "stop": 0.0907087,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-25T05:51:09.192Z",
+   "sig": "SELL|87|0.08841|0.086465|0.0907087",
+   "arah": "SELL",
+   "keyakinan": 87,
+   "guard": "EKSEKUSI",
+   "entry": 0.08841,
+   "target": 0.086465,
+   "targetPct": 2.2,
+   "stop": 0.0907087,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-25T05:52:16.721Z",
+   "sig": "SELL|87|0.08832|0.086377|0.0906163",
+   "arah": "SELL",
+   "keyakinan": 87,
+   "guard": "EKSEKUSI",
+   "entry": 0.08832,
+   "target": 0.086377,
+   "targetPct": 2.2,
+   "stop": 0.0906163,
    "stopPct": 2.6
   }
  ]
