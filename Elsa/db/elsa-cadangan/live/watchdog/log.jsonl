@@ -50770,3 +50770,8 @@
 {"at":"2026-12-25T19:43:30.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
 {"at":"2026-12-25T19:44:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-25T19:45:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-25T19:46:35.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-25T19:47:37.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-25T19:48:39.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-25T19:49:42.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-25T19:50:43.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
