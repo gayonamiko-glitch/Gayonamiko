@@ -1,14 +1,14 @@
 {
- "at": "2026-12-25T08:06:25Z",
+ "at": "2026-12-25T08:10:32Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 49.0,
+ "masihNaikSkor": 52.0,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.0887,
+ "harga": 0.08856,
  "puncak24j": 0.09232,
- "umurPuncakMenit": 936.7,
- "drawdownPct": 3.92,
+ "umurPuncakMenit": 940.7,
+ "drawdownPct": 4.07,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.11%, 6/15 menit positif",
-  "puncak 24j 937 mnt lalu, harga 3.9% di bawahnya",
-  "tarik-balik 3.9% dari puncak",
-  "imbang beli -67%",
-  "perubahan 24j +3.10%",
+  "momen5m +0.15%, 10/15 menit positif",
+  "puncak 24j 941 mnt lalu, harga 4.1% di bawahnya",
+  "tarik-balik 4.1% dari puncak",
+  "imbang beli -75%",
+  "perubahan 24j +3.12%",
   "funding 0.005% — dingin",
-  "ritme menit naik 6/15",
+  "ritme menit naik 10/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-25T08:06:25Z",
+  "at": "2026-12-25T08:10:32Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-25T07:06:21Z",
+  "prediksiAt": "2026-12-25T07:10:29Z",
   "prediksi": "NAIK",
-  "harga0": 0.0883,
-  "harga60m": 0.0887,
-  "chgPct": 0.45,
-  "verdict": "TEPAT"
+  "harga0": 0.08838,
+  "harga60m": 0.08856,
+  "chgPct": 0.2,
+  "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-25T08:06:25Z",
+  "at": "2026-12-25T08:10:32Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 316.65M ELSA · LANGKAH 2027-01-20 dalam 26 hari: 25.46M/bulan · vs CoinGecko +3.25% / Dropstab +23.86%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 316652074,
+  "modelBeredar": 316653780,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.25,
    "vsDropstabPct": 23.86,
