@@ -30,6 +30,21 @@
 //     Blockscout mati total; volume venue jadi cadangan berlabel; umur
 //     tiap angka dicap (holderUmur/volumeUmur) dan RIWAYAT HOLDER dicatat
 //     ke holder-riwayat.jsonl — angka beku tidak menyamar hidup lagi.
+//   · V4 ARTERI LANGSUNG (perintah pemilik 2026-12-25 — "gravitas kenapa nol?
+//     kan pasti tiap hari selalu ada arus?"): akar kebutaan ditemukan — organ
+//     arus bergantung pada SATU penjelajah (Blockscout) dan Blockscout 503
+//     total 2026-12-24→25 → seluruh 100 dompet ARUS-TAK-TERBACA, 8 counter
+//     nol, "BUKTI KURANG". Padahal rantainya sendiri bicara: 672+ transfer
+//     ELSA/24j terbaca LANGSUNG dari RPC Base (eth_getLogs). Kini arteri
+//     utama = RPC langsung Base (publicnode → base.org → tenderly, rotasi):
+//     jendela 24j TERTUTUP PENUH by construction (Σ transfer rantai diaduk,
+//     bukan paginasi explorer), jendela 7 hari cache 30 mnt, volume on-chain
+//     24j = Σ transfer nyata (berlabel arus token, bukan hanya perdagangan),
+//     saldo 100 dompet hidup via balanceOf paralel tiap siklus, pendatang
+//     besar digali dari transfer 24j (daftar tidak beku saat Blockscout mati),
+//     ledger arus append-only db/elsa/dompet-hold/arus-rpc.jsonl. Blockscout
+//     jadi arteri KEDUA (sejak-kapan, cost basis, label kontrak) — dua arteri,
+//     satu mati tidak membutakan organ (tidak ada satu sumber dipercaya sendirian).
 //
 // SUMBER (digali lintas medan, hukum 27):
 //   · Blockscout Base (base.blockscout.com) — dibaca lewat sesi browser
@@ -155,6 +170,247 @@ const short = (a) => `${a.slice(0, 8)}…${a.slice(-6)}`;
 // Blockscout v2 memakai address_hash (baru) atau hash (lama) — dua-duanya didukung
 const addrOf = (o) => String(o?.hash ?? o?.address_hash ?? '').toLowerCase();
 const tokOf = (e) => String((e.token ?? {}).address_hash ?? (e.token ?? {}).address ?? '').toLowerCase();
+
+// ============================================================
+// ARTERI RPC LANGSUNG BASE (v4) — rantai dibaca langsung, tanpa penjelajah
+// ============================================================
+const RPC_ENDPOINTS = [
+  'https://base-rpc.publicnode.com',
+  'https://mainnet.base.org',
+  'https://gateway.tenderly.co/public/base',
+];
+const TOPIC_TRANSFER = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef'; // keccak Transfer(address,address,uint256)
+const RPC_LEDGER = `${RIWAYAT_DIR}/arus-rpc.jsonl`; // rekam volume yang jelas — append-only
+let rpcIdx = 0;
+let arus7At = 0; // jendela 7 hari terakhir digali (cache 30 mnt)
+
+// JSON-RPC dengan rotasi endpoint: satu endpoint tersandung → berikutnya menyala.
+// Error RANGE tidak memutar endpoint (semua punya batas rentang — pemanggil kecilkan potongan).
+async function rpcCall(method, params, percobaanMaks = 3) {
+  for (let i = 0; i < percobaanMaks; i++) {
+    const ep = RPC_ENDPOINTS[rpcIdx % RPC_ENDPOINTS.length];
+    try {
+      const r = await fetch(ep, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+        signal: AbortSignal.timeout(40000),
+      });
+      const j = await r.json();
+      if (j.result !== undefined) return { ok: true, hasil: j.result, ep };
+      const pesan = JSON.stringify(j.error ?? {}).slice(0, 140);
+      if (/block range|blocks are not supported|limited to .*blocks|maximum block range|range too large/i.test(pesan)) {
+        return { ok: false, range: true, pesan };
+      }
+      console.log(`[penambang] rpc ${method} gagal di ${ep.replace('https://', '')}: ${pesan}`);
+    } catch (e) {
+      console.log(`[penambang] rpc ${method} transport gagal di ${ep.replace('https://', '')}: ${String(e?.message ?? e).slice(0, 100)}`);
+    }
+    rpcIdx++; // endpoint berikutnya
+    await tidur(300);
+  }
+  return { ok: false };
+}
+
+// blok terbaru yang timestamp-nya ≤ now − detikLalu (binary search — tidak percaya
+// konstanta blok-per-detik; Base bisa 2s bisa 0.25s)
+async function blokBatas(latest, detikLalu) {
+  const target = Date.now() - detikLalu * 1000;
+  let lo = Math.max(1, latest - Math.ceil(detikLalu / 0.2)); // 0.2s = blok tercepat mungkin → lo pasti lebih tua
+  let hi = latest;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const b = await rpcCall('eth_getBlockByNumber', ['0x' + mid.toString(16), false], 2);
+    if (!b.ok || !b.hasil?.timestamp) return null;
+    const ts = parseInt(b.hasil.timestamp, 16) * 1000;
+    if (ts >= target) hi = mid; else lo = mid + 1;
+  }
+  const b = await rpcCall('eth_getBlockByNumber', ['0x' + lo.toString(16), false], 2);
+  if (!b.ok || !b.hasil?.timestamp) return null;
+  return { blok: lo, ts: parseInt(b.hasil.timestamp, 16) * 1000 };
+}
+
+// gali SEMUA log Transfer ELSA dalam rentang blok — potongan adaptif
+// (endpoint menolak rentang → potongan dibelah; sukses → potongan tumbuh)
+async function galiLogsRentang(dariBlok, keBlok) {
+  const log = [];
+  let dari = dariBlok;
+  let potong = 50000;
+  let gagalBerturut = 0;
+  while (dari <= keBlok) {
+    const ke = Math.min(keBlok, dari + potong - 1);
+    const r = await rpcCall('eth_getLogs', [{
+      address: C, topics: [TOPIC_TRANSFER],
+      fromBlock: '0x' + dari.toString(16), toBlock: '0x' + ke.toString(16),
+    }]);
+    if (r.ok) {
+      log.push(...(r.hasil ?? []));
+      dari = ke + 1;
+      potong = Math.min(50000, Math.round(potong * 1.5));
+      gagalBerturut = 0;
+      await tidur(200);
+      continue;
+    }
+    if (r.range) { potong = Math.floor(potong / 2); if (potong < 50) return null; continue; }
+    gagalBerturut++;
+    if (gagalBerturut >= 3) return null;
+    await tidur(1000);
+  }
+  return log;
+}
+
+// aduk log Transfer → gerak per alamat { masuk, keluar } + total token berpindah
+function gerakDariLogs(logs) {
+  const g = new Map();
+  let totalToken = 0;
+  for (const l of logs) {
+    const t = l.topics ?? [];
+    if (t.length < 3) continue;
+    let v = 0;
+    try { v = Number(BigInt(l.data ?? '0x0')) / WEI; } catch { continue; }
+    if (!(v > 0)) continue;
+    const dari = '0x' + t[1].slice(26).toLowerCase();
+    const ke = '0x' + t[2].slice(26).toLowerCase();
+    totalToken += v;
+    for (const [a, arah] of [[dari, 'keluar'], [ke, 'masuk']]) {
+      let e = g.get(a);
+      if (!e) { e = { masuk: 0, keluar: 0 }; g.set(a, e); }
+      e[arah] += v;
+    }
+  }
+  return { g, totalToken, n: logs.length };
+}
+
+// saldo hidup: balanceOf 100 dompet paralel langsung ke rantai (kelompok 20)
+async function segarkanSaldoRPC(hargaKini, kini) {
+  const ws = keadaan.wallets.filter((w) => w.alamat && w.jenis !== 'BAKAR');
+  let ubah = 0;
+  const GRUP = 20;
+  for (let i = 0; i < ws.length; i += GRUP) {
+    const pot = ws.slice(i, i + GRUP);
+    const hasil = await Promise.all(pot.map(async (w) => {
+      const r = await rpcCall('eth_call', [{ to: C, data: '70a08231' + w.alamat.replace(/^0x/, '').padStart(64, '0') }, 'latest'], 2);
+      if (!r.ok || typeof r.hasil !== 'string' || r.hasil === '0x') return null;
+      try { return Number(BigInt(r.hasil)) / WEI; } catch { return null; }
+    }));
+    for (let j = 0; j < pot.length; j++) {
+      const v = hasil[j], w = pot[j];
+      if (v == null || !(v >= 0)) continue;
+      if (Math.abs(v - w.holding) > Math.max(DUST_TOKEN, Math.abs(w.holding) * 1e-9)) {
+        w.holding = v;
+        w.pctSupply = keadaan.supplyToken > 0 ? (v / keadaan.supplyToken) * 100 : null;
+        ubah++;
+      }
+      w.nilaiUsd = hargaKini > 0 ? v * hargaKini : w.nilaiUsd;
+    }
+    await tidur(120);
+  }
+  if (ubah) console.log(`[penambang] saldo RPC langsung: ${ubah} dompet bergeser (balanceOf on-chain, tanpa penjelajah)`);
+  return ubah;
+}
+
+// pendatang besar dari transfer 24j — daftar 100 tidak beku saat Blockscout mati
+async function peliharaDaftar(g24, hargaKini) {
+  const ada = new Set(keadaan.wallets.map((w) => w.alamat));
+  const kini = Date.now();
+  const kandidat = [];
+  for (const [a, e] of g24.g) {
+    if (ada.has(a) || a === C || a === '0x0000000000000000000000000000000000000000' || a === '0x000000000000000000000000000000000000dead') continue;
+    if (Math.max(e.masuk, e.keluar) < keadaan.supplyToken * 0.0001) continue; // dust — bukan pemain
+    kandidat.push(a);
+  }
+  let nMasuk = 0;
+  for (const a of kandidat.slice(0, 10)) {
+    const r = await rpcCall('eth_call', [{ to: C, data: '70a08231' + a.replace(/^0x/, '').padStart(64, '0') }, 'latest'], 2);
+    if (!r.ok || typeof r.hasil !== 'string' || r.hasil === '0x') continue;
+    let saldo = 0;
+    try { saldo = Number(BigInt(r.hasil)) / WEI; } catch { continue; }
+    if (!(saldo > keadaan.supplyToken * 0.00005)) continue; // ambang masuk daftar: ≥0.005% supply
+    const kode = await rpcCall('eth_getCode', [a, 'latest'], 2);
+    const kontrak = kode.ok && typeof kode.hasil === 'string' && kode.hasil !== '0x';
+    keadaan.wallets.push({
+      peringkat: keadaan.wallets.length + 1, alamat: a, alamatPendek: short(a),
+      label: null, jenis: kontrak ? 'KONTRAK' : 'DOMPET',
+      holding: saldo, pctSupply: keadaan.supplyToken > 0 ? (saldo / keadaan.supplyToken) * 100 : null,
+      nilaiUsd: hargaKini > 0 ? saldo * hargaKini : null,
+      avgBuy: null, avgBuyN: 0, avgBuySumber: 'pendatang — menunggu galian transfer', uPnlPct: null,
+      masuk24j: (g24.g.get(a) ?? {}).masuk ?? null, keluar24j: (g24.g.get(a) ?? {}).keluar ?? null,
+      masuk7h: null, keluar7h: null,
+      flowSumber: `pendatang terbaca dari aduk transfer 24j RPC langsung — jendela penuh menyala siklus berikut`,
+      flowAt: kini, pertamaAktivitasAt: null, pertamaElsaSumber: 'pendatang — galian sejak-kapan menunggu',
+    });
+    nMasuk++;
+    console.log(`[penambang] pendatang besar masuk daftar: ${short(a)} saldo ${Math.round(saldo).toLocaleString('id-ID')} ELSA (${kontrak ? 'kontrak' : 'dompet'})`);
+    if (keadaan.wallets.length >= 120) break; // plafon daftar — Blockscout akan menata ulang saat sehat
+  }
+  return nMasuk;
+}
+
+// ARTERI UTAMA v4: jendela arus 24j TERTUTUP PENUH dari aduk log rantai.
+// Semua dompet pasang angka NYATA (boleh nol bila benar-benar diam — jendela
+// tertutup penuh, bukan kebutaan). Gagal total → null (sweep explorer menyala).
+async function galiArusRPC(hargaKini) {
+  const t0 = Date.now();
+  const b = await rpcCall('eth_blockNumber', []);
+  if (!b.ok) return null;
+  const latest = parseInt(b.hasil, 16);
+  const batas24 = await blokBatas(latest, 86400);
+  if (!batas24) return null;
+  const logs24 = await galiLogsRentang(batas24.blok, latest);
+  if (logs24 === null) return null;
+  const g24 = gerakDariLogs(logs24);
+  const kini = Date.now();
+  const epNama = RPC_ENDPOINTS[rpcIdx % RPC_ENDPOINTS.length].replace('https://', '');
+  let nDipasang = 0;
+  for (const w of keadaan.wallets) {
+    if (w.jenis === 'BAKAR' || !w.alamat) continue;
+    const e = g24.g.get(w.alamat) ?? { masuk: 0, keluar: 0 };
+    w.masuk24j = e.masuk;
+    w.keluar24j = e.keluar;
+    w.flowSumber = `RPC langsung Base eth_getLogs blok ${batas24.blok}–${latest} @ ${epNama} — jendela 24 jam TERTUTUP PENUH (${g24.n} transfer ELSA diaduk dari rantai)`;
+    w.flowAt = kini;
+    nDipasang++;
+  }
+  // jendela 7 hari — berat, digali berputar tiap 30 mnt
+  if (kini - arus7At > 30 * 60e3) {
+    const batas7 = await blokBatas(latest, 7 * 86400);
+    if (batas7) {
+      const logs7 = await galiLogsRentang(batas7.blok, latest);
+      if (logs7 !== null) {
+        const g7 = gerakDariLogs(logs7);
+        for (const w of keadaan.wallets) {
+          if (w.jenis === 'BAKAR' || !w.alamat) continue;
+          const e = g7.g.get(w.alamat) ?? { masuk: 0, keluar: 0 };
+          w.masuk7h = e.masuk;
+          w.keluar7h = e.keluar;
+        }
+        arus7At = kini;
+        console.log(`[penambang] arus 7 hari RPC: ${logs7.length} transfer digali — jendela terbuka sejak ${new Date(batas7.ts).toISOString().slice(0, 16).replace('T', ' ')} UTC`);
+      }
+    }
+  }
+  // volume on-chain 24j dari Σ transfer nyata — berlabel jujur (arus token, bukan hanya perdagangan)
+  if (g24.totalToken > 0) {
+    keadaan.volume24j = g24.totalToken;
+    keadaan.volumeSumber = `on-chain Base (RPC langsung, Σ ${g24.n} transfer ELSA/24j — arus token penuh)`;
+    keadaan.volumeAt = kini;
+  }
+  // ledger arus — rekam volume yang jelas, append-only, tak pernah dihapus
+  try {
+    fs.mkdirSync(RIWAYAT_DIR, { recursive: true });
+    fs.appendFileSync(RPC_LEDGER, JSON.stringify({
+      at: kini, blokAwal: batas24.blok, blokAkhir: latest,
+      nTransfer: g24.n, totalToken: Math.round(g24.totalToken * 1000) / 1000,
+      hargaKini, volumeUsd24j: Math.round(g24.totalToken * (hargaKini || 0)),
+      rpc: epNama, dompetDipasang: nDipasang,
+    }) + '\n');
+  } catch { /* ledger gagal — organ tetap jalan */ }
+  // pendatang + saldo hidup
+  const nPendatang = await peliharaDaftar(g24, hargaKini);
+  await segarkanSaldoRPC(hargaKini, kini);
+  console.log(`[penambang] ARUS RPC LANGSUNG: ${g24.n} transfer/24j · Σ ${Math.round(g24.totalToken).toLocaleString('id-ID')} ELSA berpindah · ${nDipasang} dompet jendela tertutup penuh${nPendatang ? ` · ${nPendatang} pendatang` : ''} (${Date.now() - t0} ms)`);
+  return { ok: true };
+}
 
 // ---------------- riwayat saldo (otak waktu dompet-arus) ----------------
 let riwayatFold = new Map();   // alamat → saldo terakhir yang sudah dicatat
@@ -454,13 +710,18 @@ async function galiCostBasis(wallet, hargaKini) {
       ? `tidak cukup transfer ELSA berharga (dilihat ${dilihat}${praCandle ? `, ${praCandle} pra-candle` : ''}) — NULL jujur`
       : 'transfer ELSA tidak terbaca — NULL jujur';
   }
-  wallet.netTransferTerlihat = { masuk: masukV, keluar: keluarV };
+  if (dilihat > 0) wallet.netTransferTerlihat = { masuk: masukV, keluar: keluarV }; // v4: tanpa data → jangan klaim 0/0
   pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, `≤${TRANSFER_HALAMAN_MAKS * 50} transfer terakhir`);
 }
 
 // pasang jendela arus + cap flowAt (dipakai galiCostBasis & galiArusCepat)
 // jendela hanya diklaim penuh bila transfer terbaca mencapai lebih tua dari batas jendela
+// v4: arteri RPC langsung MENANG — galian explorer TIDAK boleh menimpa jendela
+// RPC yang segar (jendela RPC tertutup penuh by construction; explorer parsial
+// lebih lemah — menimpanya = mundur kebutaan).
 function pasangJendelaArus(wallet, tertua, masuk24, keluar24, masuk7, keluar7, sumberTeks) {
+  if (wallet.flowAt && Date.now() - wallet.flowAt < TTL_FLOW
+    && String(wallet.flowSumber ?? '').startsWith('RPC langsung')) return;
   const batas24 = Date.now() - 24 * 3600e3;
   const batas7 = Date.now() - 7 * 86400e3;
   wallet.masuk24j = tertua != null && tertua <= batas24 ? masuk24 : null;
@@ -593,8 +854,20 @@ async function siklus() {
   }
 
   // segarkan cepat: halaman-1 holder (50 teratas) tiap siklus — perubahan saldo hidup dalam 60 dtk
+  // (juga satu-satunya jalur penemuan dompet baru dari Blockscout — peliharaDaftar RPC menutup sisanya)
   const nUbah = await segarkanCepat(hargaKini);
   if (nUbah > 0) console.log(`[penambang] segarkan cepat: ${nUbah} dompet saldo bergeser (60 dtk)`);
+
+  // ARTERI UTAMA v4 (2026-12-25): RPC langsung Base — jendela arus 24j TERTUTUP
+  // PENUH utk SELURUH dompet + volume on-chain + saldo hidup + pendatang, tanpa
+  // penjelajah, tanpa Cloudflare. Gagal → sweep explorer lama menyala sebagai
+  // arteri kedua (tidak ada satu sumber dipercaya sendirian).
+  let arusRpcOk = false;
+  try {
+    const rArus = await galiArusRPC(hargaKini);
+    arusRpcOk = !!(rArus && rArus.ok);
+  } catch (e) { console.log('[penambang] arteri RPC gagal:', e?.message ?? e); }
+  if (!arusRpcOk) console.log('[penambang] arteri RPC mati → sweep explorer (Blockscout) menyala sebagai arteri kedua');
 
   // gali cost basis: 2 dompet dgn penggalian paling tua dulu (rotasi antar-restart)
   const kandidat = keadaan.wallets.slice(0, MAX_DOMPET_COST)
@@ -615,10 +888,9 @@ async function siklus() {
     await tidur(700);
   }
 
-  // SWEEP ARUS (v3): 4 dompet dgn jendela paling usang dulu — flowAt > 30 mnt
-  // = digali ulang; tanpa ini arus dompet ke-16..100 tak pernah terbaca
-  // (NULL dibias 0 → "semua TAHAN" palsu) dan jendela yang ada membeku usang.
-  const usang = keadaan.wallets
+  // SWEEP ARUS (v3, kini arteri KEDUA): hanya menyala saat arteri RPC langsung
+  // mati — 4 dompet dgn jendela paling usang digali via Blockscout.
+  const usang = arusRpcOk ? [] : keadaan.wallets
     .filter((w) => w.jenis !== 'BAKAR' && w.alamat)
     .filter((w) => !w.flowAt || kini - w.flowAt > TTL_FLOW)
     .sort((a, b) => (a.flowAt ?? 0) - (b.flowAt ?? 0));
@@ -630,10 +902,9 @@ async function siklus() {
   }
   if (nArus) console.log(`[penambang] sweep arus: ${nArus} dompet jendela segar (sisa usang: ${usang.length - nArus})`);
 
-  // MENDALAM PARSIAL (v3.1): hot wallet yang 100 transfer tak mencapai batas 24j
-  // digali lebih dalam (6 halaman) — mereka justru pembuat gerak terbesar;
-  // kalau tetap tak kecapai → NULL jujur (dibaca ulang tiap siklus).
-  const parsial = keadaan.wallets
+  // MENDALAM PARSIAL (v3.1, arteri kedua): hanya saat RPC mati — hot wallet yang
+  // 100 transfer Blockscout tak mencapai batas 24j digali lebih dalam (6 halaman).
+  const parsial = arusRpcOk ? [] : keadaan.wallets
     .filter((w) => w.jenis !== 'BAKAR' && w.alamat && w.flowAt && w.masuk24j === null)
     .sort((a, b) => (a.flowAt ?? 0) - (b.flowAt ?? 0));
   let nDalam = 0;
@@ -649,6 +920,11 @@ async function siklus() {
 
   // nilai selalu dihitung ulang dari harga segar
   for (const w of keadaan.wallets) w.nilaiUsd = hargaKini > 0 ? w.holding * hargaKini : null;
+
+  // v4: peringkat = saldo nyata (pendatang RPC masuk daftar tanpa menunggu Blockscout)
+  keadaan.wallets.slice().sort((a, b) => (b.holding ?? 0) - (a.holding ?? 0))
+    .forEach((w, i) => { w.peringkat = i + 1; });
+  keadaan.wallets.sort((a, b) => (a.peringkat ?? 9e9) - (b.peringkat ?? 9e9));
 
   // CAP BASI (v3): jendela diukur > 24 jam = basi — NULL jujur, dilarang
   // menyamar jadi nol. Sweep rotasi mengejar ulang; sampai digali, otak
@@ -681,6 +957,18 @@ async function siklus() {
     top10PctSupply: top10Pct,
     nAvgBuy: dgnAvg.length, nUntung: untung, nRugi: dgnAvg.length - untung,
     holderUmur: kini - keadaan.holderAt, costUmur: kini - keadaan.costAt,
+    arusSumber: (() => {
+      const w0 = keadaan.wallets.find((w) => w.flowSumber);
+      if (!w0) return 'tak-terbaca';
+      const s = String(w0.flowSumber);
+      if (s.startsWith('RPC langsung')) return 'RPC langsung Base (eth_getLogs)';
+      if (s.startsWith('pendatang')) return 'RPC langsung Base (pendatang 24j)';
+      return 'sweep explorer (Blockscout)';
+    })(),
+    arusUmur: (() => {
+      const fa = keadaan.wallets.map((w) => w.flowAt).filter(Boolean);
+      return fa.length ? kini - Math.min(...fa) : null;
+    })(),
     wallets: keadaan.wallets.map(({ __costAt, __firstAt, ...w }) => ({ ...w, costAt: __costAt ?? 0, firstAt: __firstAt ?? 0 })),
     kejujuran: [
       'on-chain Base saja: dompet yang duduk DI DALAM venue terpusat (hot/cold wallet exchange) tak terlihat per pemilik — tersatukan sebagai alamat exchange bila Blockscout beri label',
@@ -688,11 +976,13 @@ async function siklus() {
       'value = holding × harga ticker venue SEKARANG — selalu segar; daftar holder segar maks 10 menit, saldo teratas digerakkan ulang tiap 60 dtk',
       'sejak kapan = paginasi transfer ELSA per dompet sampai dasar list; dompet berat yang belum sampai dasar → batas bawah jujur (≥), bukan tanggal karangan',
       'riwayat saldo hidup di db/elsa/dompet-hold/riwayat-saldo.jsonl (tiap perubahan 60 dtk + anchor 24 jam) — bahan otak arus: pola akumulasi & pelepasan sedikit demi sedikit',
-      'sweep arus v3: setiap siklus 6 dompet jendelanya paling usang digali ulang (1-2 halaman transfer) — jendela seluruh dompet segar ≤ ~17 mnt; jendela >24 jam = BASI → NULL jujur (arus tak terbaca ≠ arus nol); jendela parsial (dompet sangat aktif) juga NULL jujur — nol tidak pernah dikarang',
+      'sweep arus v3→v4 (2026-12-25): ARTERI UTAMA kini RPC langsung Base — eth_getLogs Transfer ELSA diaduk langsung dari rantai, jendela 24 jam TERTUTUP PENUH untuk SELURUH dompet (nol = benar-benar diam, kebutaan tidak ada lagi); jendela 7 hari cache 30 mnt; volume on-chain = Σ transfer nyata; Blockscout menyala sebagai arteri KEDUA saat RPC mati (sweep rotasi lama) — tidak ada satu sumber dipercaya sendirian',
       'sumber digali lintas medan: Blockscout Base lewat sesi browser (Cloudflare menolak curl) + ticker bybit/gate/mexc — semua angka dari rantai & venue nyata',
       'umur angka dicap jujur (holderUmur/volumeUmur) dan status HIDUP/USANG ikut payload — angka beku TIDAK menyamar hidup; pintu depan wajib menampilkan umurnya (pintu depan tidak boleh robek, perintah pemilik 2026-12-24)',
       'sumber cadangan berlabel: Blockscout mati total → total holder dari halaman BaseScan (keluarga Etherscan); volume 24j on-chain usang → volume venue bybit berlabel cadangan — tidak ada angka tanpa sumber, tidak ada sumber tanpa nama',
       'sejarah total holder dicatat db/elsa/dompet-hold/holder-riwayat.jsonl — bukti angka bergerak atau tidak, tidak bisa dipalsukan mundur',
+      'ledger arus append-only db/elsa/dompet-hold/arus-rpc.jsonl tiap siklus (blok awal-akhir, jumlah transfer, Σ token, $USD) — rekam volume yang jelas, tak bisa dipalsukan mundur (perintah pemilik 2026-12-25)',
+      'pendatang besar (≥0.005% supply) yang bergerak di transfer 24j langsung masuk daftar dari RPC — daftar tidak beku menunggu Blockscout; saldo 100 dompet dibaca balanceOf langsung ke rantai tiap siklus',
     ],
   };
   const tmp = `${DB}.tmp`;
@@ -724,7 +1014,7 @@ try {
 if (SUKU) {
   await siklus();
 } else {
-  console.log('[penambang] DOMPET HOLD TOKEN v3.2 hidup — siklus 60 dtk: saldo cepat + cost basis + sejak-kapan + riwayat arus; holder penuh 10 mnt; total/volume terpisah + cadangan berlabel + umur jujur (pintu depan tidak boleh robek)');
+  console.log('[penambang] DOMPET HOLD TOKEN v4 hidup — siklus 60 dtk: ARTERI RPC LANGSUNG (arus 24j penuh + volume + saldo + pendatang) + Blockscout arteri kedua (cost basis, sejak-kapan, label); holder penuh 10 mnt; umur jujur (pintu depan tidak boleh robek)');
   for (;;) {
     try { await siklus(); } catch (e) { console.log('[penambang] siklus gagal:', e?.message ?? e); }
     await tidur(60000);
