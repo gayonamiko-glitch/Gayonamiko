@@ -4079,3 +4079,4 @@
 {"at": "2026-12-25T00:16:36+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
 {"at": "2026-12-25T00:17:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 3.4jam"}
 {"at": "2026-12-25T00:17:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"3.4jam\"}"}
+{"at":"2026-12-25T13:28:19+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-851 — penjaga jiwa dipanggil"}
