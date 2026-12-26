@@ -1,14 +1,14 @@
 {
- "at": "2026-12-26T01:48:09Z",
+ "at": "2026-12-26T01:53:21Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 29.3,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tape-searah, denyut-teratur",
- "harga": 0.08933,
+ "harga": 0.08923,
  "puncak24j": 0.09275,
- "umurPuncakMenit": 325.9,
- "drawdownPct": 3.69,
+ "umurPuncakMenit": 330.9,
+ "drawdownPct": 3.8,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,8 +23,8 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 326 mnt lalu, harga 3.7% di bawahnya",
-  "tarik-balik 3.7% dari puncak",
+  "puncak 24j 331 mnt lalu, harga 3.8% di bawahnya",
+  "tarik-balik 3.8% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
   "funding 0.000% — dingin",
@@ -32,17 +32,17 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-26T01:48:09Z",
+  "at": "2026-12-26T01:53:21Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-26T00:48:07Z",
+  "prediksiAt": "2026-12-26T00:53:17Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08987,
-  "harga60m": 0.08933,
-  "chgPct": -0.6,
+  "harga0": 0.08992,
+  "harga60m": 0.08923,
+  "chgPct": -0.77,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-26T01:48:09Z",
+  "at": "2026-12-26T01:53:21Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.09M ELSA · LANGKAH 2027-01-20 dalam 25 hari: 25.46M/bulan · vs CoinGecko +3.39% / Dropstab +24.04%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 317092066,
+  "modelBeredar": 317094215,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.39,
    "vsDropstabPct": 24.04,
