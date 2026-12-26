@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:50:01.178Z",
+ "at": "2026-12-26T21:40:01.394Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
@@ -7,30 +7,30 @@
  "arahParabola": "NAIK",
  "fase": "BANGKIT",
  "hidup": true,
- "umurJam": 2,
- "lompatanPct": 4.48,
- "rokJam": -3.77,
+ "umurJam": 6,
+ "lompatanPct": 5.83,
+ "rokJam": 2.33,
  "analog": {
-  "nAnalog": 239,
-  "pctLanjut": 85.4,
-  "medianAkhirPct": 7.95,
-  "umurJam": 4
+  "nAnalog": 221,
+  "pctLanjut": 81.4,
+  "medianAkhirPct": 8.08,
+  "umurJam": 8
  },
  "bukti": [
-  "lompatan +4.48% dari dasar 0.0368600 dalam 2 jam",
-  "ROC 6j -3.77% · kaki percepatan 2 · puncak tinggi beruntun 1",
+  "lompatan +5.83% dari dasar 0.0368600 dalam 6 jam",
+  "ROC 6j +2.33% · kaki percepatan 4 · puncak tinggi beruntun 1",
   "volume tidak mengembang",
-  "pelacak: 275 kejadian parabolik riwayat (median +7.75%, p90 +21.16%, median umur 24 jam)",
-  "analog umur 4j (n=239): 85.4% terbukti TERUS NAIK — total akhir median +7.95% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -1.63% (dibaca tanpa filter ketakutan)"
+  "pelacak: 276 kejadian parabolik riwayat (median +7.75%, p90 +21.16%, median umur 23.5 jam)",
+  "analog umur 8j (n=221): 81.4% terbukti TERUS NAIK — total akhir median +8.08% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -2.76% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
    "dari": "OTAK-PARABOLIK:BANGKIT",
    "vote": "NAIK",
    "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 4.48% dalam 2 jam, ROC 6j -3.77%, kaki 2, volume datar; 85.4% analog terbukti terus melaju (median akhir +7.95%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 5.83% dalam 6 jam, ROC 6j 2.33%, kaki 4, volume datar; 81.4% analog terbukti terus melaju (median akhir +8.08%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-26T18:00:01.178Z"
+ "kedaluwarsa": "2026-12-26T21:50:01.394Z"
 }
