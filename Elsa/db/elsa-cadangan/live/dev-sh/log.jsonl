@@ -110789,3 +110789,15 @@
 {"at":"2026-12-26T17:52:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6188,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-26T17:53:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":6218,"mode":"dev.sh"}}
 {"at":"2026-12-26T17:53:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":6249,"mode":"dev.sh"}}
+{"at":"2026-12-26T17:54:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":6279,"mode":"dev.sh"}}
+{"at":"2026-12-26T17:54:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":6309,"mode":"dev.sh"}}
+{"at":"2026-12-26T17:54:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6321,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T17:55:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":6334,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T17:55:16.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-26T17:55:16.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" POST /api/elsa/pertumbuhan 200 in 451ms (compile: 64ms, proxy.ts: 11ms, render: 375ms)  GET /api/elsa/kesegaran 200 in 13ms (compile: 5ms, proxy.ts: 1698µs, render: 6ms)  GET /api/elsa/organ 200 in 113ms (compile: 45ms, proxy.ts: 23ms, render: 45ms)  GET /ap","restart_ke":1}}
+{"at":"2026-12-26T17:55:16.000Z","peristiwa":"MULAI","detail":{"pid":18970,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-26T17:55:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T17:55:43.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"○ Compiling / ...  GET /api/elsa 200 in 3.1s (compile: 2.6s, proxy.ts: 3ms, render: 524ms)  GET /api/elsa 200 in 3.1s (compile: 2.6s, proxy.ts: 4ms, render: 504ms)  GET /api/elsa 200 in 222ms (compile: 187ms, proxy.ts: 2ms, render: 33ms)  GET /api/elsa 200 i","restart_ke":2}}
+{"at":"2026-12-26T17:55:43.000Z","peristiwa":"MULAI","detail":{"pid":19560,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-26T17:56:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T17:56:11.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" POST /api/elsa/guru 200 in 7.5s (compile: 221ms, proxy.ts: 77ms, render: 7.2s)  GET /api/elsa 200 in 1990ms (compile: 1899ms, proxy.ts: 23ms, render: 68ms)  GET /api/elsa 200 in 2.5s (compile: 1787ms, proxy.ts: 59ms, render: 615ms)  GET /api/elsa 200 in 2.5s "}}
