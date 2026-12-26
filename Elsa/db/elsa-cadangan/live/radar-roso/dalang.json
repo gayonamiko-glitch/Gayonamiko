@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:19:14.465Z",
+ "at": "2026-12-26T06:24:15.097Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -15,7 +15,7 @@
   "bukti": [
    "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
    "LSR akun 0.6828 — ritel membidik short ke arah kuat (FAKTA Gate)",
-   "dinding ask spot imbalanced -0.47 — distribusi ke atas (FAKTA order book)",
+   "dinding ask spot imbalanced -0.58 — distribusi ke atas (FAKTA order book)",
    "fuel magnet $75 @ 0.0863 (-2.00%) — sisi yang ditembak berikutnya (BUKTI WS)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
@@ -58,7 +58,7 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "-0.468",
+    "nilaiKini": "-0.579",
     "status": "SENJATA",
     "arah": "TURUN"
    }
@@ -239,7 +239,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 531,
+   "ms": 466,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -272,14 +272,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-26T06:19:14.465Z"
+   "at": "2026-12-26T06:24:15.097Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "DORONG NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 DORONG NAIK skor 28.1 (BBM 38, kepercayaan 76%) — funding +0.005% vs rata +0.005%, delta OI 12j +0.7%, LSR akun 0.68, imbalance -0.47; target serok 0.08630 (-2.00%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 DORONG NAIK skor 25.3 (BBM 41, kepercayaan 77%) — funding +0.005% vs rata +0.005%, delta OI 12j +0.7%, LSR akun 0.68, imbalance -0.58; target serok 0.08630 (-2.00%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "BAWAH",
    "harga": 0.0862988,
@@ -335,7 +335,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah BAWAH · pemicu senjata 3 (koinsiden 1) | split 2 masuk @ zona 0.08793 — 0.09057 (FAKTA harga kini 0.08793) | target serok 0.08630 = -2.00% dari harga; fuel $75 | invalidasi di 0.09090 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 38/100 · kepercayaan 76% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah BAWAH · pemicu senjata 3 (koinsiden 1) | split 2 masuk @ zona 0.08806 — 0.09070 (FAKTA harga kini 0.08806) | target serok 0.08630 = -2.00% dari harga; fuel $75 | invalidasi di 0.09090 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 41/100 · kepercayaan 77% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=3 · deltaOI=1 · lsr=1 · takerSkew=1 · likuidasiRiil=1 · serokOnchain=7 · momentum=2 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)",
