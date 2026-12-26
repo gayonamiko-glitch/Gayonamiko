@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:40:54.589Z",
+ "at": "2026-12-26T19:45:55.124Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -58,7 +58,7 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "-0.598",
+    "nilaiKini": "-0.605",
     "status": "SENJATA",
     "arah": "TURUN"
    }
@@ -239,7 +239,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 431,
+   "ms": 523,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -272,7 +272,7 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-26T19:40:54.591Z"
+   "at": "2026-12-26T19:45:55.125Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
