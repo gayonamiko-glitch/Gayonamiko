@@ -1840,3 +1840,9 @@
 {"at":"2026-12-26T03:07:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":481,"rss_server_mb":1659}}
 {"at":"2026-12-26T03:08:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":488,"rss_server_mb":1651}}
 {"at":"2026-12-26T03:08:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":496,"rss_server_mb":1635}}
+{"at":"2026-12-26T03:09:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":465,"rss_server_mb":1662}}
+{"at":"2026-12-26T03:09:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":434,"rss_server_mb":1667}}
+{"at":"2026-12-26T03:10:50.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-26T03:10:50.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-26T03:11:16.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-26T03:11:22.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}

@@ -1,40 +1,24 @@
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/wallstreet 200 in 7ms (compile: 1556µs, proxy.ts: 1727µs, render: 3ms)
- GET /api/elsa/nadi 200 in 55ms (compile: 1672µs, proxy.ts: 1663µs, render: 52ms)
- GET /api/elsa 200 in 24ms (compile: 1924µs, proxy.ts: 1931µs, render: 20ms)
- GET /api/elsa/nadi-harga 200 in 11ms (compile: 3ms, proxy.ts: 2ms, render: 6ms)
-[guru-latar] denyut gagal: API request failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa/wallstreet 200 in 11ms (compile: 2ms, proxy.ts: 1823µs, render: 7ms)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 2ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/dompet-hold 200 in 26ms (compile: 3ms, proxy.ts: 1807µs, render: 21ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, proxy.ts: 2ms, render: 18ms)
- GET /api/elsa/modal 200 in 25ms (compile: 3ms, proxy.ts: 1953µs, render: 20ms)
- GET /api/elsa/praduga 200 in 7ms (compile: 2ms, proxy.ts: 1503µs, render: 3ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
- GET /api/elsa/lmcf 200 in 8ms (compile: 2ms, proxy.ts: 1668µs, render: 4ms)
- GET /api/elsa/jalur 200 in 14ms (compile: 5ms, proxy.ts: 3ms, render: 6ms)
- GET /api/elsa 200 in 57ms (compile: 15ms, proxy.ts: 17ms, render: 25ms)
- GET /api/elsa/bissbol 200 in 24ms (compile: 3ms, proxy.ts: 2ms, render: 18ms)
- GET /api/elsa/radar-roso 200 in 108ms (compile: 100ms, proxy.ts: 5ms, render: 3ms)
- GET /api/elsa/wallstreet 200 in 148ms (compile: 83ms, proxy.ts: 3ms, render: 63ms)
- GET /api/elsa 200 in 161ms (compile: 43ms, proxy.ts: 1836µs, render: 116ms)
- GET /api/elsa/gravitas 200 in 52ms (compile: 28ms, proxy.ts: 7ms, render: 18ms)
- GET /api/elsa/mossad 200 in 15ms (compile: 6ms, proxy.ts: 2ms, render: 6ms)
- GET /api/elsa/lmcf 200 in 35ms (compile: 27ms, proxy.ts: 3ms, render: 4ms)
- GET /api/elsa 200 in 80ms (compile: 6ms, proxy.ts: 3ms, render: 72ms)
- GET /api/elsa/ujian-mandiri 200 in 117ms (compile: 3ms, proxy.ts: 1780µs, render: 112ms)
- POST /api/elsa/briefing 200 in 24ms (compile: 3ms, proxy.ts: 7ms, render: 15ms)
- GET /api/elsa/aspek 200 in 15ms (compile: 4ms, proxy.ts: 4ms, render: 7ms)
- GET /api/elsa 200 in 32ms (compile: 3ms, proxy.ts: 3ms, render: 26ms)
- GET /api/elsa/bissbol 200 in 8ms (compile: 2ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa 200 in 63ms (compile: 24ms, proxy.ts: 2ms, render: 37ms)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 2ms, proxy.ts: 1798µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 9ms (compile: 2ms, proxy.ts: 1724µs, render: 5ms)
- GET /api/elsa/nadi 200 in 127ms (compile: 3ms, proxy.ts: 1740µs, render: 122ms)
- GET /api/elsa 200 in 47ms (compile: 2ms, proxy.ts: 1802µs, render: 43ms)
- GET /api/elsa 200 in 81ms (compile: 4ms, proxy.ts: 6ms, render: 71ms)
- GET /api/elsa/ujian-mandiri 200 in 196ms (compile: 3ms, proxy.ts: 1858µs, render: 191ms)
-[bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (341 candle)
-[bybit-cadangan] ELSAUSDT D — Bybit menolak (bybit 403 ELSAUSDT D), pakai venue cadangan SEGAR (341 candle)
+⚠ Invalid next.config.ts options detected: 
+⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.9.27:3000
+- Environments: .env
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 4.5s
+ GET /api/elsa 200 in 3.0s (compile: 3.0s, proxy.ts: 11ms, render: 40ms)
+ GET /api/elsa 200 in 42ms (compile: 10ms, proxy.ts: 8ms, render: 24ms)
+ GET /api/elsa 200 in 3.5s (compile: 2.8s, proxy.ts: 5ms, render: 789ms)
+ GET /api/elsa/ujian-mandiri 200 in 442ms (compile: 156ms, proxy.ts: 3ms, render: 283ms)
+ GET /api/elsa 200 in 52ms (compile: 5ms, proxy.ts: 30ms, render: 17ms)
+ POST /api/elsa/pertumbuhan 200 in 456ms (compile: 79ms, proxy.ts: 5ms, render: 372ms)
+ GET /api/elsa 200 in 155ms (compile: 48ms, proxy.ts: 6ms, render: 100ms)
+ GET /api/elsa 200 in 120ms (compile: 52ms, proxy.ts: 12ms, render: 56ms)
+ GET /api/elsa 200 in 911ms (compile: 821ms, proxy.ts: 16ms, render: 75ms)
+○ Compiling / ...
+ GET /api/elsa 200 in 2.2s (compile: 2.0s, proxy.ts: 9ms, render: 163ms)
+ GET /api/elsa 200 in 144ms (compile: 69ms, proxy.ts: 3ms, render: 72ms)
+ GET /api/elsa/ujian-mandiri 200 in 308ms (compile: 163ms, proxy.ts: 13ms, render: 132ms)
