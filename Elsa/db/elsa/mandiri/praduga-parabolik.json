@@ -1,14 +1,14 @@
 {
- "at": "2026-12-26T22:46:44Z",
+ "at": "2026-12-26T22:51:54Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.08567,
+ "harga": 0.08571,
  "puncak24j": 0.09117,
- "umurPuncakMenit": 1436.1,
- "drawdownPct": 6.03,
+ "umurPuncakMenit": 1422.1,
+ "drawdownPct": 5.99,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 1436 mnt lalu, harga 6.0% di bawahnya",
+  "puncak 24j 1422 mnt lalu, harga 6.0% di bawahnya",
   "tarik-balik 6.0% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-26T22:46:44Z",
+  "at": "2026-12-26T22:51:54Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-26T21:46:35Z",
+  "prediksiAt": "2026-12-26T21:51:45Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08608,
-  "harga60m": 0.08567,
-  "chgPct": -0.48,
+  "harga0": 0.08615,
+  "harga60m": 0.08571,
+  "chgPct": -0.51,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-26T22:46:44Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.61M ELSA · LANGKAH 2027-01-20 dalam 24 hari: 25.46M/bulan · vs CoinGecko +3.56% / Dropstab +24.24%",
+  "at": "2026-12-26T22:51:54Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.62M ELSA · LANGKAH 2027-01-20 dalam 24 hari: 25.46M/bulan · vs CoinGecko +3.56% / Dropstab +24.24%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 317613627,
+  "modelBeredar": 317615770,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.56,
    "vsDropstabPct": 24.24,
