@@ -1,22 +1,22 @@
 {
- "at": "2026-12-26T15:55:27Z",
- "detakKe": 1476,
+ "at": "2026-12-26T16:57:40Z",
+ "detakKe": 1488,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 9,
-   "teruji": 5,
-   "rata_maju5m": -0.0638,
-   "putusan": "LEMAH"
+   "kejadian": 0,
+   "teruji": 0,
+   "rata_maju5m": null,
+   "putusan": "BELUM-CUKUP-BUKTI"
   },
   "flip_momentum_turun": {
-   "kejadian": 1,
+   "kejadian": 0,
    "teruji": 0,
    "rata_maju5m": null,
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "tape_berat_jual": {
-   "kejadian": 2,
+   "kejadian": 0,
    "teruji": 0,
    "rata_maju5m": null,
    "putusan": "BELUM-CUKUP-BUKTI"
@@ -54,8 +54,6 @@
   ]
  },
  "rumusTerkonfirmasi": [],
- "pelajaranLemah": [
-  "flip_momentum_naik"
- ],
+ "pelajaranLemah": [],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }
