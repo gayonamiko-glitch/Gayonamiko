@@ -1055,3 +1055,4 @@
 {"at":"2026-12-26T22:47:36.353Z","ringkas":{"nKemampuan":13,"nLengkap":5,"nGenting":5,"nPadam":3,"nJalurHidup":16},"genting":["candle-1m","funding","open-interest","lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
 {"at":"2026-12-26T23:03:25.576Z","ringkas":{"nKemampuan":13,"nLengkap":5,"nGenting":5,"nPadam":3,"nJalurHidup":16},"genting":["candle-1m","funding","open-interest","lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
 {"at":"2026-12-26T23:18:29.531Z","ringkas":{"nKemampuan":13,"nLengkap":5,"nGenting":5,"nPadam":3,"nJalurHidup":16},"genting":["candle-1m","funding","open-interest","lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
+{"at":"2026-12-26T23:33:30.412Z","ringkas":{"nKemampuan":13,"nLengkap":3,"nGenting":6,"nPadam":4,"nJalurHidup":13},"genting":["candle-1d","candle-1h","candle-1m","ticker","funding","open-interest","lsr","likuidasi-rest","pengumuman","onchain-base"]}
