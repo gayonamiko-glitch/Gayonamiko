@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T06:49:17.704Z",
+ "at": "2026-12-26T06:52:20.003Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 99634873,
+   "pesanTotal": 99679621,
    "kejadianKoin": 0,
    "sambungUlang": 4971,
-   "atTerakhir": "2026-12-26T06:49:01.901Z"
+   "atTerakhir": "2026-12-26T06:52:01.949Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 256586,
+   "pesanTotal": 256694,
    "kejadianKoin": 10,
    "sambungUlang": 11,
    "atTerakhir": "2026-12-26T04:49:06.361Z"
   }
  },
  "kejadianKoin": 10,
- "pesanTotal": 99891459,
+ "pesanTotal": 99936315,
  "sambungUlang": 4982,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
@@ -125,11 +125,11 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.08767,
+  "hargaKini": 0.08772,
   "klasterAtas": [],
   "klasterBawah": [
    {
-    "harga": 0.0863549,
+    "harga": 0.0864042,
     "fuelUsd": 52,
     "n": 1,
     "nVenue": 1,
@@ -138,7 +138,7 @@
     }
    },
    {
-    "harga": 0.0854782,
+    "harga": 0.085527,
     "fuelUsd": 23,
     "n": 1,
     "nVenue": 1,
@@ -149,13 +149,13 @@
   ],
   "magnetAtas": {
    "harga": 0.0895,
-   "jarakPct": 2.09,
+   "jarakPct": 2.03,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.0863549,
+   "harga": 0.0864042,
    "jarakPct": -1.5,
    "fuelUsd": 52,
    "dasar": "BUKTI",
@@ -176,7 +176,7 @@
   },
   "targetSerok": {
    "arah": "BAWAH",
-   "harga": 0.08635495,
+   "harga": 0.0864042,
    "fuel": 75.48,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -202,7 +202,7 @@
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.08767,
+ "hargaKini": 0.08772,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
