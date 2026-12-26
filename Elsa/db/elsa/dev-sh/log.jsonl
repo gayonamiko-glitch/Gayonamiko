@@ -108473,3 +108473,14 @@
 {"at":"2026-12-26T04:54:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5804,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-26T04:54:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5819,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-26T04:54:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5843,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T04:55:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":5874,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:55:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":5904,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:56:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":5934,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:56:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":5946,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T04:57:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":5977,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:57:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":6007,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:57:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6025,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-26T04:58:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":6056,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:58:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":6086,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:59:28.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":6117,"mode":"dev.sh"}}
+{"at":"2026-12-26T04:59:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":6147,"mode":"dev.sh"}}
