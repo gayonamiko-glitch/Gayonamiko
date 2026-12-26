@@ -353,3 +353,4 @@
 {"id":"HILAL|0.40042|2026-12-26","at":"2026-12-26T00:02:03.265Z","jenis":"HILAL","hargaTarget":0.40042,"hargaEmit":0.08991,"anchor":"leg $0.05517→$0.12744","anchorHarga":0.05517,"status":"BELUM","atAdili":null}
 {"id":"HILAL|0.43505|2026-12-26","at":"2026-12-26T00:02:03.265Z","jenis":"HILAL","hargaTarget":0.43505,"hargaEmit":0.08991,"anchor":"leg $0.05517→$0.12744","anchorHarga":0.05517,"status":"BELUM","atAdili":null}
 {"id":"LANTAI|0.08048|2026-12-26","at":"2026-12-26T00:41:57.041Z","jenis":"LANTAI","hargaTarget":0.08048,"hargaEmit":0.08996,"anchor":"leg $0.05517→$0.12744","anchorHarga":0.12744,"status":"BELUM","atAdili":null}
+{"id":"LANTAI|0.08036|2026-12-26","at":"2026-12-26T05:43:47.460Z","jenis":"LANTAI","hargaTarget":0.08036,"hargaEmit":0.08766,"anchor":"leg $0.05517→$0.12744","anchorHarga":0.12744,"status":"BELUM","atAdili":null}
