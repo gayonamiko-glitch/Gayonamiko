@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:20:19Z",
+ "at": "2026-12-26T08:25:19Z",
  "kode": 200,
  "pasar": {
   "harga": 0.08733,
@@ -18,8 +18,8 @@
   "poolSide": "BAWAH",
   "poolLevel": 0.09073,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 41.8,
-  "pStopPct": 64.8,
+  "pTargetPct": 41.9,
+  "pStopPct": 64.9,
   "edgeMC": -23.0,
   "takut": 41.0,
   "organHidup": 56,
