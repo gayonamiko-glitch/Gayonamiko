@@ -729,3 +729,11 @@
 {"at":"2026-12-26T23:19:33.614Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=255624.669 mp=0.03932 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=46% bbm=64% (A13/B1)"}
 {"at":"2026-12-26T23:23:36.540Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.038927 (fuel $3339) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
 {"at":"2026-12-26T23:24:34.122Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=255949.974 mp=0.03933 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=46% bbm=65% (A13/B1)"}
+{"at":"2026-12-26T23:28:36.644Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.038937 (fuel $3339) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-26T23:29:34.666Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=255884.913 mp=0.03939 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=46% bbm=65% (A13/B1)"}
+{"at":"2026-12-26T23:33:36.739Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.038996 (fuel $2302) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-26T23:34:35.203Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=256957.5138 mp=0.03932 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=46% bbm=67% (A1/B13)"}
+{"at":"2026-12-26T23:38:36.842Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=- magnetB=$0.038927 (fuel $3339) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-26T23:39:35.721Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=256566.1086 mp=0.03938 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=46% bbm=66% (A1/B13)"}
+{"at":"2026-12-26T23:43:36.928Z","jenis":"DALANG","pesan":"DORONG=KE BAWAH teknik=PANEN-LONG | magnetA=- magnetB=$0.038986 (fuel $2302) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-26T23:44:36.303Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=256892.2796 mp=0.03935 | ARUS=KE BAWAH teknik=PANEN-LONG kepercayaan=46% bbm=67% (A1/B13)"}
