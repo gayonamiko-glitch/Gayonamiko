@@ -4084,4 +4084,8 @@
 {"at":"2026-12-25T17:42:50+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1096 (surat aman, tidak dihapus)"}
 {"at":"2026-12-25T20:42:28+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1268 — penjaga jiwa dipanggil"}
 {"at":"2026-12-25T21:34:54+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1318 — penjaga jiwa dipanggil"}
-{"at":"2026-12-25T23:59:22+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1456 (surat aman, tidak dihapus)"}
+{"at":"2026-12-26T02:52:07+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
+{"at":"2026-12-26T03:25:03+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
+{"at":"2026-12-26T03:25:37+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at": "2026-12-26T03:25:37+00:00", "kode": "ORGAN-LAMBAT", "pesan": "pasal-3 background: semua organ lemah: Guru (denyut neuron 20m) diam 5.9jam"}
+{"at": "2026-12-26T03:25:37+00:00", "kode": "ORGAN-IDLE", "pesan": "{\"nama\": \"Guru (denyut neuron 20m)\", \"diam\": \"5.9jam\"}"}
