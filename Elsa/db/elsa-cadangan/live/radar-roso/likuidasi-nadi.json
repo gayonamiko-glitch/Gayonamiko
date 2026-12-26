@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:33:44.293Z",
+ "at": "2026-12-26T17:36:46.001Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 109245749,
+   "pesanTotal": 109290497,
    "kejadianKoin": 0,
    "sambungUlang": 4971,
-   "atTerakhir": "2026-12-26T17:33:42.477Z"
+   "atTerakhir": "2026-12-26T17:36:42.583Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 279782,
+   "pesanTotal": 279890,
    "kejadianKoin": 10,
    "sambungUlang": 11,
    "atTerakhir": "2026-12-26T04:49:06.361Z"
   }
  },
  "kejadianKoin": 10,
- "pesanTotal": 109525531,
+ "pesanTotal": 109570387,
  "sambungUlang": 4982,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
@@ -125,10 +125,10 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.08624,
+  "hargaKini": 0.08618,
   "klasterAtas": [
    {
-    "harga": 0.0866712,
+    "harga": 0.0866109,
     "fuelUsd": 52,
     "n": 1,
     "nVenue": 1,
@@ -139,7 +139,7 @@
   ],
   "klasterBawah": [
    {
-    "harga": 0.0853776,
+    "harga": 0.0853182,
     "fuelUsd": 23,
     "n": 1,
     "nVenue": 1,
@@ -149,14 +149,14 @@
    }
   ],
   "magnetAtas": {
-   "harga": 0.0866712,
+   "harga": 0.0866109,
    "jarakPct": 0.5,
    "fuelUsd": 52,
    "dasar": "BUKTI",
    "nVenue": 1
   },
   "magnetBawah": {
-   "harga": 0.0853776,
+   "harga": 0.0853182,
    "jarakPct": -1,
    "fuelUsd": 23,
    "dasar": "BUKTI",
@@ -179,7 +179,7 @@
   },
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.08667119999999999,
+   "harga": 0.08661089999999999,
    "fuel": 52.42,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -205,7 +205,7 @@
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.08624,
+ "hargaKini": 0.08618,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
