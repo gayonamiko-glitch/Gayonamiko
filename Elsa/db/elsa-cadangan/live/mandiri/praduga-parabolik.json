@@ -1,14 +1,14 @@
 {
- "at": "2026-12-26T07:04:18Z",
+ "at": "2026-12-26T07:09:27Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.08782,
+ "harga": 0.08783,
  "puncak24j": 0.09275,
- "umurPuncakMenit": 641.9,
- "drawdownPct": 5.32,
+ "umurPuncakMenit": 646.9,
+ "drawdownPct": 5.3,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 642 mnt lalu, harga 5.3% di bawahnya",
+  "puncak 24j 647 mnt lalu, harga 5.3% di bawahnya",
   "tarik-balik 5.3% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-26T07:04:18Z",
+  "at": "2026-12-26T07:09:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-26T06:04:17Z",
+  "prediksiAt": "2026-12-26T06:09:27Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08778,
-  "harga60m": 0.08782,
-  "chgPct": 0.05,
+  "harga0": 0.08784,
+  "harga60m": 0.08783,
+  "chgPct": -0.01,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-26T07:04:18Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.22M ELSA · LANGKAH 2027-01-20 dalam 25 hari: 25.46M/bulan · vs CoinGecko +3.44% / Dropstab +24.09%",
+  "at": "2026-12-26T07:09:27Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.23M ELSA · LANGKAH 2027-01-20 dalam 25 hari: 25.46M/bulan · vs CoinGecko +3.44% / Dropstab +24.09%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 317223076,
+  "modelBeredar": 317225213,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.44,
    "vsDropstabPct": 24.09,
