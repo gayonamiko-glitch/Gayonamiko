@@ -1,8 +1,8 @@
 {
- "at": "2026-12-26T17:23:45Z",
+ "at": "2026-12-26T17:28:45Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08647,
+  "harga": 0.08633,
   "ubah24jPct": 0.0,
   "oi": 1783182,
   "oiD24Pct": 1.05,
@@ -18,9 +18,9 @@
   "poolSide": "BAWAH",
   "poolLevel": 0.09073,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 43.5,
+  "pTargetPct": 43.6,
   "pStopPct": 65.7,
-  "edgeMC": -22.2,
+  "edgeMC": -22.1,
   "takut": 41.0,
   "organHidup": 57,
   "organBahaya": 7
@@ -31,24 +31,24 @@
   "qty": 3883.51,
   "entry": 0.0865155,
   "tp": 0.08828036,
-  "hargaKini": 0.08647,
-  "pnlMengambangUsd": -0.18,
-  "roePct": -0.05,
-  "ekuitasHidupUsd": 335.28,
+  "hargaKini": 0.08633,
+  "pnlMengambangUsd": -0.72,
+  "roePct": -0.21,
+  "ekuitasHidupUsd": 334.74,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08647 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1783182 (+1.05% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta -0.03%). Monte Carlo pTarget 44% vs pStop 66% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $335.28 (-66.5% dari bibit $1000). Posisi LONG PnL $-0.18 ROE -0.05% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +198.3%).",
+  "bacaan": "Harga 0.08633 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1783182 (+1.05% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta -0.03%). Monte Carlo pTarget 44% vs pStop 66% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $334.74 (-66.5% dari bibit $1000). Posisi LONG PnL $-0.72 ROE -0.21% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +198.7%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 335.28,
+  "ekuitas": 334.74,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 198.26,
-  "cuanTotalPct": -66.47,
+  "persenKeTonggak": 198.74,
+  "cuanTotalPct": -66.53,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
