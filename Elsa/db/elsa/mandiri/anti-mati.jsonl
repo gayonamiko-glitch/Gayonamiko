@@ -2590,3 +2590,10 @@
 {"at":"2026-12-27T09:23:32.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
 {"at":"2026-12-27T09:25:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":447,"rss_server_mb":1704}}
 {"at":"2026-12-27T09:25:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":447,"rss_server_mb":1727}}
+{"at":"2026-12-27T09:27:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":494,"rss_server_mb":1568}}
+{"at":"2026-12-27T09:27:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":474,"rss_server_mb":1585}}
+{"at":"2026-12-27T09:28:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":453,"rss_server_mb":1602}}
+{"at":"2026-12-27T09:28:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":428,"rss_server_mb":1621}}
+{"at":"2026-12-27T09:28:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":387,"rss_server_mb":1658}}
+{"at":"2026-12-27T09:29:15.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":499,"rss_server_mb":1607}}
+{"at":"2026-12-27T09:29:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":476,"rss_server_mb":1649}}
