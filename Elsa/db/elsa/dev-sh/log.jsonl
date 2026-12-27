@@ -112222,3 +112222,5 @@
 {"at":"2026-12-27T01:52:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1123,"mode":"dev.sh"}}
 {"at":"2026-12-27T01:52:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1153,"mode":"dev.sh"}}
 {"at":"2026-12-27T01:53:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":1184,"mode":"dev.sh"}}
+{"at":"2026-12-27T01:53:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":1214,"mode":"dev.sh"}}
+{"at":"2026-12-27T01:54:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":1244,"mode":"dev.sh"}}
