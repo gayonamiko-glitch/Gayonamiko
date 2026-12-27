@@ -1,27 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1798129542489",
-   "waktuKunci": "2026-12-24T16:25:42.489Z",
-   "hargaKunci": 0.08903,
-   "arah": "NAIK",
-   "jenis": "KNUCKLEBALL",
-   "targetUtama": 0.0895,
-   "targetJauh": null,
-   "zonaBawah": 0.088,
-   "zonaAtas": 0.0896,
-   "pagarLawan": 0.0878,
-   "pagarMelampaui": 0.0904,
-   "kepastian": 68,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "BUKTI",
-   "hash": "9b7ca4256a095a4f609bf2d89b696835465bbf74c7ee010990b4934d9ab20957",
-   "prev": "65d0762fc11262a10e087ce15fb5b0a0d64e1799e5710c681309164902f19e4b",
-   "waktuAdili": "2026-12-24T16:26:43.963Z",
-   "hasil": "HOMERUN",
-   "catatan": "target kena lalu harga MELONJAK melampaui pagar $0.09040 — fatal yang diperingatkan: saat kena wajib cekat; lemparan terlalu pendek — Bybit 1m fresh 240 candle (BUKTI venue)"
-  },
-  {
    "id": "L-1798129603966",
    "waktuKunci": "2026-12-24T16:26:43.966Z",
    "hargaKunci": 0.09045,
@@ -2614,6 +2593,7 @@
   "prev": "497b61c077d885a7a7be5babce013a526d938a9fa9d40c40154100f07bc8d1ed",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 2
  }
 }
