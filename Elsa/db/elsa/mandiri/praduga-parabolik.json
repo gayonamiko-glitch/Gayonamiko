@@ -1,14 +1,14 @@
 {
- "at": "2026-12-27T16:54:09Z",
+ "at": "2026-12-27T16:58:16Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.5,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
- "harga": 0.08667,
+ "harga": 0.08669,
  "puncak24j": 0.08813,
- "umurPuncakMenit": 292.0,
- "drawdownPct": 1.66,
+ "umurPuncakMenit": 297.1,
+ "drawdownPct": 1.63,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,8 +23,8 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 292 mnt lalu, harga 1.7% di bawahnya",
-  "tarik-balik 1.7% dari puncak",
+  "puncak 24j 297 mnt lalu, harga 1.6% di bawahnya",
+  "tarik-balik 1.6% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
   "funding 0.000% — dingin",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-27T16:54:09Z",
+  "at": "2026-12-27T16:58:16Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-27T15:54:07Z",
+  "prediksiAt": "2026-12-27T15:58:15Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08686,
-  "harga60m": 0.08667,
-  "chgPct": -0.22,
+  "harga0": 0.08685,
+  "harga60m": 0.08669,
+  "chgPct": -0.18,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-27T16:54:09Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.06M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.71% / Dropstab +24.42%",
+  "at": "2026-12-27T16:58:16Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.07M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.71% / Dropstab +24.42%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318064253,
+  "modelBeredar": 318065962,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.71,
    "vsDropstabPct": 24.42,
