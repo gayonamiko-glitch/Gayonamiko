@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T19:45:43.304Z",
+ "at": "2026-12-27T19:50:46.075Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ1",
  "klaim": "MEKANIK DALANG — koin ELSA (koin yang dipelajari — satu jalur) (Base) kontrak 0x29cC30f9D113B356Ce408667aa6433589CeCBDcA",
@@ -7,155 +7,155 @@
   {
    "nama": "1. Gate futures kontrak (funding, OI, mark)",
    "status": "HIDUP",
-   "ms": 241,
-   "hasil": "mark 0.08656 · index 0.08657 · funding indicative -0.0006% · komisi long 140 / short 178 user — sumber Gate v4 ditarik 2026-12-27T19:45:43.304Z (241ms)",
-   "at": "2026-12-27T19:45:43.304Z"
+   "ms": 247,
+   "hasil": "mark 0.08657 · index 0.08658 · funding indicative -0.0005% · komisi long 140 / short 178 user — sumber Gate v4 ditarik 2026-12-27T19:50:46.075Z (247ms)",
+   "at": "2026-12-27T19:50:46.075Z"
   },
   {
    "nama": "2. Gate contract_stats 5m (OI, LSR, likuidasi)",
    "status": "HIDUP",
-   "ms": 249,
-   "hasil": "OI 1806568.0000 koin / $1.56jt · lsr_taker 0.71 · lsr_akun 0.787 · top L/S 875799.0000 / 858713.0000 · liq L/S $0/$0 — ditarik 2026-12-27T19:45:43.545Z",
-   "at": "2026-12-27T19:45:43.545Z"
+   "ms": 260,
+   "hasil": "OI 1806568.0000 koin / $1.56jt · lsr_taker 0.71 · lsr_akun 0.787 · top L/S 875799.0000 / 858713.0000 · liq L/S $0/$0 — ditarik 2026-12-27T19:50:46.322Z",
+   "at": "2026-12-27T19:50:46.322Z"
   },
   {
    "nama": "3. Gate contract_stats 1h (riwayat panjang)",
    "status": "HIDUP",
-   "ms": 66,
-   "hasil": "14 titik 1j · OI 1805380.0000 · delta 12j +0.7% — ditarik 2026-12-27T19:45:43.794Z",
-   "at": "2026-12-27T19:45:43.794Z"
+   "ms": 70,
+   "hasil": "14 titik 1j · OI 1805380.0000 · delta 12j +0.7% — ditarik 2026-12-27T19:50:46.582Z",
+   "at": "2026-12-27T19:50:46.582Z"
   },
   {
    "nama": "4. Gate funding history (100 titik)",
    "status": "HIDUP",
-   "ms": 66,
-   "hasil": "100 titik · kini +0.0001% · rata +0.0049% — ditarik 2026-12-27T19:45:43.860Z",
-   "at": "2026-12-27T19:45:43.860Z"
+   "ms": 67,
+   "hasil": "100 titik · kini +0.0001% · rata +0.0049% — ditarik 2026-12-27T19:50:46.652Z",
+   "at": "2026-12-27T19:50:46.652Z"
   },
   {
    "nama": "5. Gate spot order book (dinding, imbalance)",
    "status": "HIDUP",
-   "ms": 74,
-   "hasil": "bid $198 vs ask $1.2rb · imbalance -0.719 — ditarik 2026-12-27T19:45:43.926Z",
-   "at": "2026-12-27T19:45:43.926Z"
+   "ms": 99,
+   "hasil": "bid $308 vs ask $1.1rb · imbalance -0.549 — ditarik 2026-12-27T19:50:46.719Z",
+   "at": "2026-12-27T19:50:46.719Z"
   },
   {
    "nama": "6. Gate spot ticker (harga acuan)",
    "status": "HIDUP",
-   "ms": 121,
-   "hasil": "last 0.08665 · 24j +0.17% · hi/lo 0.08876/0.08322 · vol $69.2rb — ditarik 2026-12-27T19:45:44.000Z",
-   "at": "2026-12-27T19:45:44.000Z"
+   "ms": 154,
+   "hasil": "last 0.08665 · 24j +0.17% · hi/lo 0.08876/0.08322 · vol $69.2rb — ditarik 2026-12-27T19:50:46.818Z",
+   "at": "2026-12-27T19:50:46.818Z"
   },
   {
    "nama": "7. BingX perp OI (premium lintas venue)",
    "status": "HIDUP",
-   "ms": 135,
-   "hasil": "mark 0.08659 (premium spot -0.07%) · OI 24731 koin · funding +0.0181% — ditarik 2026-12-27T19:45:44.121Z",
-   "at": "2026-12-27T19:45:44.121Z"
+   "ms": 140,
+   "hasil": "mark 0.08660 (premium spot -0.06%) · OI 24764 koin · funding +0.0165% — ditarik 2026-12-27T19:50:46.972Z",
+   "at": "2026-12-27T19:50:46.972Z"
   },
   {
    "nama": "8. MEXC spot (premium lintas venue)",
    "status": "MATI",
-   "ms": 26,
+   "ms": 27,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:44.256Z"
+   "at": "2026-12-27T19:50:47.112Z"
   },
   {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 155,
-   "hasil": "kontrak hidup di Base · totalSupply 1.00M ELSA (FAKTA rantai) · dompet tua 6 terdaftar — 2026-12-27T19:45:44.437Z",
-   "at": "2026-12-27T19:45:44.282Z"
+   "ms": 150,
+   "hasil": "kontrak hidup di Base · totalSupply 1.00M ELSA (FAKTA rantai) · dompet tua 6 terdaftar — 2026-12-27T19:50:47.289Z",
+   "at": "2026-12-27T19:50:47.139Z"
   },
   {
    "nama": "10. On-chain tanpa kunci (DexScreener arus DEX + holder BscScan bila key)",
    "status": "HIDUP",
-   "ms": 34,
-   "hasil": "2 pasangan DEX (likuid >= $5rb) · arus beli/jual 24j: pancakeswap-base 3710/4032 liq $573.0rb @ 0.08641 | uniswap-base 24/36 liq $16.3rb @ 0.08613 · holder per-key masih NULL jujur — pintu DexScreener cukup untuk jalan — ditarik 2026-12-27T19:45:44.437Z",
-   "at": "2026-12-27T19:45:44.437Z"
+   "ms": 244,
+   "hasil": "2 pasangan DEX (likuid >= $5rb) · arus beli/jual 24j: pancakeswap-base 3703/4019 liq $573.1rb @ 0.08642 | uniswap-base 24/36 liq $16.3rb @ 0.08613 · holder per-key masih NULL jujur — pintu DexScreener cukup untuk jalan — ditarik 2026-12-27T19:50:47.289Z",
+   "at": "2026-12-27T19:50:47.289Z"
   },
   {
    "nama": "11. Pendengar WS likuidasi multi-venue (Gate + Bybit allLiquidation)",
    "status": "HIDUP",
-   "ms": 2,
-   "hasil": "venue hidup 1/2 (gate MENDENGAR · bybit PUTUS) · kejadian gate 0 + bybit 10 · 132969599 pesan · sambung ulang 15472 · klaster terakhir LONG $52 @ 0.08650 (bybit/FAKTA-venue) · OI cliff gate -0.01% bybit 0%",
-   "at": "2026-12-27T19:45:44.471Z"
+   "ms": 0,
+   "hasil": "venue hidup 1/2 (gate MENDENGAR · bybit PUTUS) · kejadian gate 0 + bybit 10 · 133044179 pesan · sambung ulang 15510 · klaster terakhir LONG $52 @ 0.08650 (bybit/FAKTA-venue) · OI cliff gate 0.01% bybit 0%",
+   "at": "2026-12-27T19:50:47.533Z"
   },
   {
    "nama": "12. Sumber gelap terjadwal (lapisan-4 blog/mirror)",
    "status": "HIDUP",
-   "ms": 834,
+   "ms": 295,
    "hasil": "Yuyanaka-Buyoka (blogspot perintah): HTTP 200 (HIDUP) · lapisan-4 mirror gelap: URL kosong — NULL jujur",
-   "at": "2026-12-27T19:45:44.473Z"
+   "at": "2026-12-27T19:50:47.533Z"
   },
   {
    "nama": "13. Bybit funding history (multi-venue)",
    "status": "MATI",
    "ms": 21,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.307Z"
+   "at": "2026-12-27T19:50:47.828Z"
   },
   {
    "nama": "14. Bybit OI history 1h (delta 12 jam)",
    "status": "MATI",
-   "ms": 22,
+   "ms": 23,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.328Z"
+   "at": "2026-12-27T19:50:47.849Z"
   },
   {
    "nama": "15. Bybit long-short account ratio (satuan resmi)",
    "status": "MATI",
-   "ms": 5,
+   "ms": 6,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.350Z"
+   "at": "2026-12-27T19:50:47.872Z"
   },
   {
    "nama": "16. Bybit recent-trade linear (taker sungguhan)",
    "status": "MATI",
    "ms": 8,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.355Z"
+   "at": "2026-12-27T19:50:47.878Z"
   },
   {
    "nama": "17. Bybit ticker spot+futures (chg24j, mark)",
    "status": "MATI",
    "ms": 5,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.363Z"
+   "at": "2026-12-27T19:50:47.886Z"
   },
   {
    "nama": "18. Bybit spot order book (imbalance)",
    "status": "MATI",
-   "ms": 7,
+   "ms": 8,
    "hasil": "ditolak: HTTP 403 — dicatat, bukan disembunyikan",
-   "at": "2026-12-27T19:45:45.368Z"
+   "at": "2026-12-27T19:50:47.891Z"
   },
   {
    "nama": "19. Bitget funding history + OI (multi-venue)",
    "status": "HIDUP",
-   "ms": 140,
-   "hasil": "20 titik funding · deviasi vs rata -0.0082% · OI 6830835 koin — ditarik 2026-12-27T19:45:45.375Z",
-   "at": "2026-12-27T19:45:45.375Z"
+   "ms": 157,
+   "hasil": "20 titik funding · deviasi vs rata -0.0082% · OI 6830835 koin — ditarik 2026-12-27T19:50:47.899Z",
+   "at": "2026-12-27T19:50:47.899Z"
   },
   {
    "nama": "20. Bitget futures order book + ticker (imbalance, chg24j)",
    "status": "HIDUP",
-   "ms": 274,
-   "hasil": "bid $36.0rb vs ask $44.9rb · imbalance -0.111 (book futures) · chg24j +0.28% — ditarik 2026-12-27T19:45:45.515Z",
-   "at": "2026-12-27T19:45:45.515Z"
+   "ms": 156,
+   "hasil": "bid $37.2rb vs ask $44.1rb · imbalance -0.084 (book futures) · chg24j +0.05% — ditarik 2026-12-27T19:50:48.056Z",
+   "at": "2026-12-27T19:50:48.056Z"
   },
   {
    "nama": "21. BingX funding history (multi-venue)",
    "status": "HIDUP",
-   "ms": 50,
-   "hasil": "32 titik · deviasi vs rata -0.0080% — ditarik 2026-12-27T19:45:45.789Z",
-   "at": "2026-12-27T19:45:45.789Z"
+   "ms": 49,
+   "hasil": "32 titik · deviasi vs rata -0.0080% — ditarik 2026-12-27T19:50:48.212Z",
+   "at": "2026-12-27T19:50:48.212Z"
   }
  ],
  "strip": {
   "hargaSpotTerakhir": 0.08665,
   "chg24j": 0.17,
-  "markFutures": 0.08659,
+  "markFutures": 0.0866,
   "oiKoin": 1805380,
   "oiUsd": 1563098.004,
   "fundingKini": 0.000001,
@@ -167,8 +167,8 @@
   "topTraderShort": 858416,
   "deltaOI12j": 0.7410300764466269,
   "takerSkew1j": 0.7106109324758842,
-  "bidImbalance": -0.7193111794752732,
-  "premiumFuturesPct": -0.06924408540104385,
+  "bidImbalance": -0.5486999658665539,
+  "premiumFuturesPct": -0.05770340450087521,
   "liqLong24jUsd": 0,
   "liqShort24jUsd": 0,
   "fundingSampel": [
@@ -208,17 +208,17 @@
   "imbSampel": [
    {
     "venue": "bitget-futures",
-    "v": -0.11057927553825869
+    "v": -0.08440539068919908
    },
    {
     "venue": "gate",
-    "v": -0.7193111794752732
+    "v": -0.5486999658665539
    }
   ],
   "premiumSampel": [
    {
     "venue": "bingx-mark",
-    "v": -0.06924408540104385
+    "v": -0.05770340450087521
    },
    {
     "venue": "mexc",
@@ -232,7 +232,7 @@
   "momentumSampel": [
    {
     "venue": "bitget",
-    "v": 0.27699999999999997
+    "v": 0.046
    },
    {
     "venue": "gate",
@@ -242,7 +242,7 @@
   "dexSampel": [
    {
     "venue": "dex-pancakeswap-base",
-    "v": -0.04159132007233273
+    "v": -0.04092204092204092
    },
    {
     "venue": "dex-uniswap-base",
@@ -253,11 +253,11 @@
    {
     "dex": "pancakeswap",
     "rantai": "base",
-    "liqUsd": 573030,
-    "priceUsd": 0.08641,
-    "buys24h": 3710,
-    "sells24h": 4032,
-    "flowImb": -0.042
+    "liqUsd": 573061,
+    "priceUsd": 0.08642,
+    "buys24h": 3703,
+    "sells24h": 4019,
+    "flowImb": -0.041
    },
    {
     "dex": "uniswap",
@@ -276,13 +276,13 @@
    "bitgetOiKoin": 6830835,
    "mexcHarga": 0.08652
   },
-  "sumberWaktu": "2026-12-27T19:45:45.900Z"
+  "sumberWaktu": "2026-12-27T19:50:48.330Z"
  },
  "f1": {
-  "skor": 7.1,
+  "skor": 6.8,
   "arah": "CONDONG-NAIK",
-  "kepercayaan": 61,
-  "bbm": 21,
+  "kepercayaan": 60,
+  "bbm": 22,
   "tekananAtas": 4,
   "tekananBawah": 1,
   "terms": [
@@ -334,19 +334,19 @@
    {
     "kunci": "serokOnchain",
     "nama": "Serok/onchain (dinding bid + premium + arus DEX, median venue)",
-    "term": -0.47907417861342266,
+    "term": -0.490481003683533,
     "w": 0.15,
     "dasar": "BUKTI",
-    "rumus": "term = 0.5×median-imb(2 venue: -0.415) + 0.3×(-median-premium/3 venue: -0.069%) + 0.2×median-dex-flow/2 pasangan: -0.121 (beli-jual 24j on-chain)",
+    "rumus": "term = 0.5×median-imb(2 venue: -0.317) + 0.3×(-median-premium/3 venue: -0.058%) + 0.2×median-dex-flow/2 pasangan: -0.120 (beli-jual 24j on-chain)",
     "nVenue": 7
    },
    {
     "kunci": "momentum",
     "nama": "Momentum 24 jam (median venue)",
-    "term": 0.027937499999999997,
+    "term": 0.013500000000000002,
     "w": 0.1,
     "dasar": "BUKTI",
-    "rumus": "term = median(chg24j)/8 = 0.028 (2 venue: bitget 0.277 · gate 0.170)",
+    "rumus": "term = median(chg24j)/8 = 0.014 (2 venue: bitget 0.046 · gate 0.170)",
     "nVenue": 2
    }
   ],
@@ -354,7 +354,7 @@
  },
  "poc": {
   "harga": 0.086405,
-  "usd": 9246.220132250999
+  "usd": 9247.218725843499
  },
  "catatanJujur": [
   "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=3 · deltaOI=1 · lsr=1 · takerSkew=1 · likuidasiRiil=0 · serokOnchain=7 · momentum=2 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
