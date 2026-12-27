@@ -1,14 +1,14 @@
 {
- "at": "2026-12-27T16:27:16Z",
+ "at": "2026-12-27T16:32:27Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.5,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
- "harga": 0.08686,
+ "harga": 0.08688,
  "puncak24j": 0.08813,
- "umurPuncakMenit": 265.9,
- "drawdownPct": 1.44,
+ "umurPuncakMenit": 270.9,
+ "drawdownPct": 1.42,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 266 mnt lalu, harga 1.4% di bawahnya",
+  "puncak 24j 271 mnt lalu, harga 1.4% di bawahnya",
   "tarik-balik 1.4% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-27T16:27:16Z",
+  "at": "2026-12-27T16:32:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-27T15:26:16Z",
+  "prediksiAt": "2026-12-27T15:32:27Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08668,
-  "harga60m": 0.08686,
-  "chgPct": 0.21,
-  "verdict": "SISI"
+  "harga0": 0.08624,
+  "harga60m": 0.08688,
+  "chgPct": 0.74,
+  "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-27T16:27:16Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.05M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.71% / Dropstab +24.41%",
+  "at": "2026-12-27T16:32:27Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.06M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.71% / Dropstab +24.41%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318053114,
+  "modelBeredar": 318055263,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.71,
    "vsDropstabPct": 24.41,
