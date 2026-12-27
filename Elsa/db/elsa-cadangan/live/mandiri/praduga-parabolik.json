@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T09:35:12Z",
+ "at": "2026-12-27T09:40:23Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 29.3,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tape-searah, denyut-teratur",
  "harga": 0.08396,
  "puncak24j": 0.08738,
- "umurPuncakMenit": 1079.5,
+ "umurPuncakMenit": 1085.5,
  "drawdownPct": 3.91,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 1080 mnt lalu, harga 3.9% di bawahnya",
+  "puncak 24j 1086 mnt lalu, harga 3.9% di bawahnya",
   "tarik-balik 3.9% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-27T09:35:12Z",
+  "at": "2026-12-27T09:40:23Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-27T08:34:59Z",
+  "prediksiAt": "2026-12-27T08:40:10Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08392,
+  "harga0": 0.08396,
   "harga60m": 0.08396,
-  "chgPct": 0.05,
+  "chgPct": 0.0,
   "verdict": "SISI"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-27T09:35:12Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.88M ELSA · LANGKAH 2027-01-20 dalam 24 hari: 25.46M/bulan · vs CoinGecko +3.65% / Dropstab +24.34%",
+  "at": "2026-12-27T09:40:23Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 317.88M ELSA · LANGKAH 2027-01-20 dalam 24 hari: 25.46M/bulan · vs CoinGecko +3.65% / Dropstab +24.35%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,10 +65,10 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 317882356,
+  "modelBeredar": 317884497,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.65,
-   "vsDropstabPct": 24.34,
+   "vsDropstabPct": 24.35,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
   "peristiwaDatang": [
