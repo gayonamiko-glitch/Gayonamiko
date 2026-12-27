@@ -53247,3 +53247,8 @@
 {"at":"2026-12-27T13:40:36.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-27T13:41:39.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-27T13:42:41.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-27T13:43:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-27T13:44:54.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-27T13:45:55.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-27T13:47:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-27T13:48:04.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
