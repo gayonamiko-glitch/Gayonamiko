@@ -1,10 +1,20 @@
 {
- "at": "2026-12-27T11:11:06.231Z",
+ "at": "2026-12-27T11:14:09.951Z",
  "median": 0.08407,
  "divergensiPct": 0.1427381943618355,
  "hidup": 5,
  "mati": 3,
  "venues": [
+  {
+   "venue": "bingx",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08412,
+   "divergensiPct": 0.05947424765076066,
+   "funding": 0.00005,
+   "ms": 48,
+   "catatan": "mark price perp + funding venue"
+  },
   {
    "venue": "bitget",
    "jenis": "FUTURES",
@@ -12,18 +22,8 @@
    "harga": 0.0841,
    "divergensiPct": 0.035684548590446494,
    "funding": 0.00005,
-   "ms": 68,
+   "ms": 81,
    "catatan": "ticker perp mix + fundingRate venue"
-  },
-  {
-   "venue": "bingx",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08409,
-   "divergensiPct": 0.023789699060297664,
-   "funding": 0.00005,
-   "ms": 56,
-   "catatan": "mark price perp + funding venue"
   },
   {
    "venue": "gate",
@@ -32,27 +32,27 @@
    "harga": 0.08407,
    "divergensiPct": 0,
    "funding": null,
-   "ms": 226,
+   "ms": 396,
    "catatan": "ticker spot venue"
   },
   {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08404,
-   "divergensiPct": -0.035684548590463,
+   "harga": 0.08405,
+   "divergensiPct": -0.02378969906031417,
    "funding": null,
-   "ms": 20,
+   "ms": 22,
    "catatan": "ticker spot venue"
   },
   {
    "venue": "gate",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.08398,
-   "divergensiPct": -0.107053645771389,
+   "harga": 0.084,
+   "divergensiPct": -0.08326394671107483,
    "funding": 0.00005,
-   "ms": 240,
+   "ms": 236,
    "catatan": "mark price perp + funding_rate venue"
   },
   {
@@ -62,7 +62,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 68,
+   "ms": 67,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   },
   {
@@ -72,7 +72,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 14,
+   "ms": 16,
    "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   },
   {
