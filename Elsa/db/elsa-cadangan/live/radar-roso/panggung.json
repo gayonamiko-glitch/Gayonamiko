@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T08:37:44.031Z",
+ "at": "2026-12-27T08:39:47.898Z",
  "median": 0.08396,
  "divergensiPct": 0.11910433539781189,
  "hidup": 4,
@@ -12,7 +12,7 @@
    "harga": 0.08398,
    "divergensiPct": 0.02382086707955246,
    "funding": 0.00005,
-   "ms": 69,
+   "ms": 156,
    "catatan": "mark price perp + funding venue"
   },
   {
@@ -22,7 +22,7 @@
    "harga": 0.08396,
    "divergensiPct": 0,
    "funding": null,
-   "ms": 256,
+   "ms": 327,
    "catatan": "ticker spot venue"
   },
   {
@@ -32,7 +32,7 @@
    "harga": 0.08392,
    "divergensiPct": -0.04764173415913798,
    "funding": 0.00005,
-   "ms": 93,
+   "ms": 159,
    "catatan": "ticker perp mix + fundingRate venue"
   },
   {
@@ -42,7 +42,7 @@
    "harga": 0.08388,
    "divergensiPct": -0.09528346831825941,
    "funding": 0.00005,
-   "ms": 237,
+   "ms": 280,
    "catatan": "mark price perp + funding_rate venue"
   },
   {
@@ -52,7 +52,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 86,
+   "ms": 162,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   },
   {
@@ -62,17 +62,7 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 48,
-   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "MATI",
-   "harga": null,
-   "divergensiPct": null,
-   "funding": null,
-   "ms": 42,
+   "ms": 62,
    "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   },
   {
@@ -82,7 +72,17 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 40,
+   "ms": 55,
+   "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "MATI",
+   "harga": null,
+   "divergensiPct": null,
+   "funding": null,
+   "ms": 49,
    "catatan": "ditolak: HTTP 403 — dilaporkan, bukan disembunyikan"
   }
  ],
