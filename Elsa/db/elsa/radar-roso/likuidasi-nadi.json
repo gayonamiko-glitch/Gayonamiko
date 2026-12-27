@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T07:50:14.576Z",
+ "at": "2026-12-27T07:51:15.155Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,22 +7,22 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 122018817,
+   "pesanTotal": 122033733,
    "kejadianKoin": 0,
    "sambungUlang": 4971,
-   "atTerakhir": "2026-12-27T07:50:08.791Z"
+   "atTerakhir": "2026-12-27T07:51:08.791Z"
   },
   "bybit": {
    "koneksi": "PUTUS",
    "pesanTotal": 285842,
    "kejadianKoin": 10,
-   "sambungUlang": 5154,
+   "sambungUlang": 5162,
    "atTerakhir": "2026-12-26T04:49:06.361Z"
   }
  },
  "kejadianKoin": 10,
- "pesanTotal": 122304659,
- "sambungUlang": 10125,
+ "pesanTotal": 122319575,
+ "sambungUlang": 10133,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
   "venue": "bybit",
