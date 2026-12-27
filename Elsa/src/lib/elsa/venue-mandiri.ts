@@ -139,14 +139,24 @@ const ALIAS: Record<string, string> = {
   // kembaran nama agregator vs venue asli — satu venue HARUS satu baris
   pancakeswapv3: 'pancakeswap', pancakeswapv2: 'pancakeswap',
   uniswapv3: 'uniswap', uniswapv2: 'uniswap',
-  aerodromefinance: 'aerodrome', sushiswap: 'sushiswap',
+  aerodromefinance: 'aerodrome', aeroslipstream: 'aerodrome', aerodromeslipstream: 'aerodrome',
+  sushiswap: 'sushiswap',
+  hotcoinglobal: 'hotcoin', hotcoinglobalcom: 'hotcoin',
   bybitspot: 'bybit', kucoinspot: 'kucoin', mexcspot: 'mexc',
 };
 export function kunciVenue(nama: string): string {
   // buang penjelasan dalam kurung dulu: "Bybit (Spot)" == "Bybit", "Pancakeswap V3 (Base)" == "Pancakeswap V3"
   const dasar = nama.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const k = ALIAS[dasar] ?? dasar;
-  return ALIAS[k] ?? k;
+  // buang akhiran jaringan/versi dari penamaan penambang pool: "pancakeswapv3base"
+  // == "pancakeswap" — TAPI jangan sampai memenggal nama pendek ("coinbase" tetap coinbase)
+  let k = dasar;
+  while (/(v\d+|base|chain)$/.test(k) && k.length > 8) {
+    const dipotong = k.replace(/(v\d+|base|chain)$/, '');
+    if (dipotong.length < 6) break;
+    k = dipotong;
+  }
+  const a1 = ALIAS[k] ?? k;
+  return ALIAS[a1] ?? a1;
 }
 
 // pengenal DEX — agregator kadang salah menandai pool DEX sebagai "exchange":
@@ -292,6 +302,10 @@ function catatTemuan(
 
 // ---------- throttle: sweep tak boleh dobelt dalam 90 detik ----------
 let cacheSweep: { at: number; data: VenueMandiriData } | null = null;
+// Paprika: kuota bulanan kaku (25k/bulan) — markets polseks di-TTL panjang +
+// mundur 30 menit bila payment_required, agar peta tak membakar kuota organ lain
+let cachePaprika: { at: number; data: PMarket[] | null; mundurSampai: number } | null = null;
+type PMarket = { exchange_name?: string; exchange_id?: string; pair?: string; category?: string; market_url?: string; quotes?: { USD?: { price?: number; volume_24h?: number } } };
 
 export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandiriData> {
   const now = Date.now();
@@ -317,10 +331,23 @@ export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandir
   }
 
   // ---- kanal 2: CoinPaprika markets (agregator independen — id elsa-heyelsa) ----
-  try {
-    type PMarket = { exchange_name?: string; exchange_id?: string; pair?: string; category?: string; market_url?: string; quotes?: { USD?: { price?: number; volume_24h?: number } } };
+  // TTL 20 menit + mundur 30 menit saat kuota habis (payment_required) —
+  // kuota bulanan Paprika kaku, jangan dibakar setiap sweep
+  if (cachePaprika && Date.now() < cachePaprika.mundurSampai && cachePaprika.data) {
+    for (const m of cachePaprika.data) {
+      const nama = m.exchange_name; const harga = m.quotes?.USD?.price ?? null;
+      if (!nama || !harga || harga <= 0) continue;
+      const idDex = POLA_DEX.test(m.exchange_id ?? '') || POLA_DEX.test(nama);
+      catatTemuan(temuan, nama, m.category === 'dex' || idDex ? 'DEX' : 'CEX', m.pair ?? null, 'paprika', harga, m.quotes?.USD?.volume_24h ?? null,
+        m.market_url ?? null, m.market_url ? 'pasangan' : null, m.market_url ? 'paprika-market-url' : null, 5);
+    }
+    gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'HIDUP', ditemukan: cachePaprika.data.length, ket: 'cache 20 menit (hemat kuota bulanan)' });
+  } else if (cachePaprika && Date.now() < cachePaprika.mundurSampai) {
+    gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'MATI', ditemukan: 0, ket: 'kuota habis — mundur 30 menit, mencoba lagi otomatis' });
+  } else try {
     const j = (await ambilJson('https://api.coinpaprika.com/v1/coins/elsa-heyelsa/markets')) as PMarket[];
     if (!Array.isArray(j) || !j.length) throw new Error('paprika: daftar kosong');
+    cachePaprika = { at: Date.now(), data: j, mundurSampai: 0 };
     let n = 0;
     for (const m of j) {
       const nama = m.exchange_name; const harga = m.quotes?.USD?.price ?? null;
@@ -335,7 +362,13 @@ export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandir
     }
     gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'HIDUP', ditemukan: n, ket: 'market_url resmi per pasangan' });
   } catch (e) {
-    gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'MATI', ditemukan: 0, ket: `gagal: ${(e as Error).message}` });
+    const pesan = (e as Error).message;
+    if (pesan.includes('402') || pesan.includes('Payment') || pesan.includes('429')) {
+      cachePaprika = { at: Date.now(), data: null, mundurSampai: Date.now() + 30 * 60_000 };
+      gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'MATI', ditemukan: 0, ket: `kuota/limit (${pesan}) — mundur 30 menit, mencoba lagi otomatis` });
+    } else {
+      gali.push({ id: 'paprika', label: 'CoinPaprika markets', status: 'MATI', ditemukan: 0, ket: `gagal: ${pesan}` });
+    }
   }
 
   // ---- kanal 3: DEXScreener pools (DEX on-chain Base) ----
