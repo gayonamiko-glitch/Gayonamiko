@@ -6086,6 +6086,48 @@ function TabPeta({ p, l }: { p: PetaWaktuData; l: LintasanJiwa | null }) {
         <p className="mt-1 text-[11px] text-neutral-500">harga saat peta digambar ${fmtHarga(p.harga)} · margin bensin {p.marginArah > 0 ? '+' : ''}{p.marginArah} poin</p>
       </Kartu>
 
+      {/* ===== KOORDINAT TEMPUR — lapisan coordinat trading di peta waktu (mandat pemilik 2026-12-27) ===== */}
+      {p.koordinat && (() => {
+        const k = p.koordinat;
+        const toneKuadran = (kode: string) => kode === 'KONFI-DEN' ? 'hijau' as const : kode === 'AKUMULASI-DARAH' ? 'amber' as const : (kode === 'PANEN-PROFIT' || kode === 'KAPITULASI') ? 'merah' as const : 'netral' as const;
+        const tglKo = (ms: number | null) => ms === null ? 'garis berjalan' : `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+        const titikPeta = k.titik.filter((t) => t.jenis !== 'KINI');
+        return (
+          <Kartu className="border-fuchsia-400/40">
+            <JudulKecil warna="text-fuchsia-300">KOORDINAT TEMPUR — peta waktu kini punya ALAMAT: tiap pemain = titik (kapan × di harga berapa) — paus on-chain masuk kapan &amp; di berapa, garis biaya armada, posisi ELSA sendiri, rentang 24j; ETA ke setiap titik pakai kecepatan terukur yang sama dengan peta — dengan koordinat &amp; track, pasar yang jadi budak, bukan kita</JudulKecil>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+              <Badge tone={toneKuadran(k.kuadran.kode)}>kuadran medan {k.kuadran.kode}</Badge>
+              <Badge tone={k.biayaPaus.pnlPctPaus !== null ? (k.biayaPaus.pnlPctPaus >= 0 ? 'hijau' : 'merah') : 'netral'}>harga {k.biayaPaus.pnlPctPaus !== null ? `${k.biayaPaus.pnlPctPaus >= 0 ? '+' : ''}${k.biayaPaus.pnlPctPaus}%` : '—'} vs garis biaya paus ${k.biayaPaus.rataTertimbang?.toFixed(5) ?? '—'}</Badge>
+              <Badge tone={k.arusPaus24j.net > 0 ? 'hijau' : k.arusPaus24j.net < 0 ? 'merah' : 'netral'}>arus paus {k.arusPaus24j.net >= 0 ? '+' : ''}{k.arusPaus24j.net.toLocaleString('id-ID')} ELSA/24j</Badge>
+              <Badge tone="netral">ETA @ v = {k.kecepatan.medPctHari ?? '—'}%/hari terukur</Badge>
+            </div>
+            <p className="mt-1.5 text-[10.5px] leading-snug text-neutral-300">{k.kuadran.teks}</p>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full text-[10.5px] text-neutral-300">
+                <thead>
+                  <tr className="border-b border-white/10 text-left text-neutral-500">
+                    <th className="py-1 pr-2">titik</th><th className="py-1 pr-2">kapan</th><th className="py-1 pr-2">di harga</th><th className="py-1 pr-2">jarak</th><th className="py-1 pr-2">ETA terukur</th><th className="py-1">bukti</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {titikPeta.slice(0, 12).map((t) => (
+                    <tr key={t.id} className="border-b border-white/5">
+                      <td className="py-1 pr-2 text-neutral-200">{t.label}</td>
+                      <td className="py-1 pr-2 font-mono text-neutral-400">{tglKo(t.t)}</td>
+                      <td className="py-1 pr-2 font-mono font-bold text-neutral-100">${fmtHarga(t.p)}</td>
+                      <td className={`py-1 pr-2 font-mono font-bold ${(t.jarakPct ?? 0) > 0 ? 'text-emerald-300' : (t.jarakPct ?? 0) < 0 ? 'text-rose-300' : 'text-neutral-400'}`}>{t.jarakPct === null ? '—' : `${t.jarakPct >= 0 ? '+' : ''}${t.jarakPct}%`}</td>
+                      <td className="py-1 pr-2 font-mono text-amber-200">{t.etaHari === null ? '—' : `${t.etaHari} hari`}</td>
+                      <td className="py-1 text-[9.5px] leading-snug text-neutral-500">{t.bukti}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-[9.5px] text-neutral-600">{k.jejak.sumber}{k.jejak.pertama ? ` · titik pertama $${k.jejak.pertama.p.toFixed(5)} — harga kini ${k.jejak.dSejakPertamaPct !== null ? `${k.jejak.dSejakPertamaPct >= 0 ? '+' : ''}${k.jejak.dSejakPertamaPct}% sejak titik pertama` : '—'} · kuadran berganti ${k.jejak.perubahanKuadran}×` : ' — track mulai dicatat sekarang'}</p>
+          </Kartu>
+        );
+      })()}
+
       {/* ===== ROOT-FIX PILAR 2 — fatamorgana vs arus nyata (2026-12-15) ===== */}
       <Kartu className={p.fatamorgana.verdict === 'FATAMORGANA' ? 'border-amber-400/50 bg-amber-500/5' : p.fatamorgana.verdict === 'ARUS_NYATA' ? 'border-emerald-400/40' : ''}>
         <JudulKecil warna={p.fatamorgana.verdict === 'FATAMORGANA' ? 'text-amber-300' : p.fatamorgana.verdict === 'ARUS_NYATA' ? 'text-emerald-300' : 'text-neutral-300'}>
@@ -8001,6 +8043,66 @@ function TabGravitas() {
         </div>
         <p className="mt-2 text-[9.5px] text-neutral-600">{g.dompetTraektori.sumber} · {g.dompetTraektori.jejakSumber}</p>
       </Kartu>
+
+      {/* ===== KOORDINAT TEMPUR — coordinat trading (mandat pemilik 2026-12-27:
+           "pasar itu budak kita … jikalau kita tak punya informasi track dan
+           coordinate trading sudah jelas kita masih diperbudak pasar") ===== */}
+      {g.koordinat && (() => {
+        const k = g.koordinat;
+        const toneKuadran = (kode: string) => kode === 'KONFI-DEN' ? 'hijau' as const : kode === 'AKUMULASI-DARAH' ? 'amber' as const : (kode === 'PANEN-PROFIT' || kode === 'KAPITULASI') ? 'merah' as const : 'netral' as const;
+        const toneJenisTitik = (j: string) => j === 'ELSA-ENTRY' || j === 'ELSA-TARGET' ? 'hijau' as const : j === 'ELSA-STOP' ? 'merah' as const : j === 'BIAYA-PAUS' ? 'amber' as const : j === 'PAUS-MASUK' ? 'netral' as const : 'ungu' as const;
+        const tglKo = (ms: number | null) => ms === null ? 'garis berjalan' : `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+        return (
+          <Kartu className="border-fuchsia-400/40">
+            <JudulKecil warna="text-fuchsia-300">KOORDINAT TEMPUR — COORDINAT TRADING: setiap pemain penting = titik (KAPAN × DI HARGA BERAPA) di ruang waktu×harga — paus on-chain (pertamaAktivitasAt × avgBuy), harga kini multi-venue, posisi ELSA sendiri, rentang 24j — jarak &amp; WAKTU tempuh dihitung dari kecepatan TERUKUR koin sendiri, kuadran medan menyatakan siapa yang sedang menguasai, jejak koordinat abadi mencatat SEJAK KAPAN medan berubah — tanpa track &amp; koordinat kita diperbudak pasar; pasar itu bisa membunuh</JudulKecil>
+            <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-200">{k.teks}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+              <Badge tone={toneKuadran(k.kuadran.kode)}>kuadran {k.kuadran.kode}</Badge>
+              <Badge tone="netral">garis biaya paus ${k.biayaPaus.rataTertimbang?.toFixed(5) ?? '—'} (median ${k.biayaPaus.median?.toFixed(5) ?? '—'} · {k.biayaPaus.nPausBerbiaya} paus berbiaya · {k.biayaPaus.holdingBerbiaya.toLocaleString('id-ID')} ELSA)</Badge>
+              <Badge tone={k.biayaPaus.pnlPctPaus !== null ? (k.biayaPaus.pnlPctPaus >= 0 ? 'hijau' : 'merah') : 'netral'}>armada {k.biayaPaus.pnlPctPaus !== null ? `${k.biayaPaus.pnlPctPaus >= 0 ? '+' : ''}${k.biayaPaus.pnlPctPaus}%` : 'pnl —'}</Badge>
+              <Badge tone={k.arusPaus24j.net > 0 ? 'hijau' : k.arusPaus24j.net < 0 ? 'merah' : 'netral'}>arus paus net {k.arusPaus24j.net >= 0 ? '+' : ''}{k.arusPaus24j.net.toLocaleString('id-ID')} ELSA/24j (lantang {k.arusPaus24j.lantang?.toLocaleString('id-ID') ?? '—'})</Badge>
+              <Badge tone="netral">v = {k.kecepatan.medPctHari ?? '—'}%/hari (n={k.kecepatan.n})</Badge>
+              <Badge tone="hijau">jejak {k.jejak.nTitik} titik · kuadran berganti {k.jejak.perubahanKuadran}×</Badge>
+            </div>
+            <p className="mt-1 text-[9.5px] leading-snug text-neutral-500">sumbu X — {k.kuadran.sumbuX} · sumbu Y — {k.kuadran.sumbuY}</p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-[10.5px] text-neutral-300">
+                <thead>
+                  <tr className="border-b border-white/10 text-left text-neutral-500">
+                    <th className="py-1 pr-2">titik</th><th className="py-1 pr-2">kapan (t)</th><th className="py-1 pr-2">di harga (p)</th><th className="py-1 pr-2">jarak kini</th><th className="py-1 pr-2">ETA terukur</th><th className="py-1 pr-2">bobot</th><th className="py-1">bukti</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {k.titik.map((t) => (
+                    <tr key={t.id} className="border-b border-white/5">
+                      <td className="py-1 pr-2"><Badge tone={toneJenisTitik(t.jenis)}>{t.jenis}</Badge> <span className="ml-1 text-neutral-200">{t.label}</span></td>
+                      <td className="py-1 pr-2 font-mono text-neutral-400">{tglKo(t.t)}</td>
+                      <td className="py-1 pr-2 font-mono font-bold text-neutral-100">${fmtHarga(t.p)}</td>
+                      <td className={`py-1 pr-2 font-mono font-bold ${(t.jarakPct ?? 0) > 0 ? 'text-emerald-300' : (t.jarakPct ?? 0) < 0 ? 'text-rose-300' : 'text-neutral-400'}`}>{t.jarakPct === null ? '—' : `${t.jarakPct >= 0 ? '+' : ''}${t.jarakPct}%`}</td>
+                      <td className="py-1 pr-2 font-mono text-amber-200">{t.etaHari === null ? '—' : `${t.etaHari} hari`}</td>
+                      <td className="py-1 pr-2 font-mono text-neutral-400">{t.bobotUsd === null ? '—' : `$${Math.round(t.bobotUsd).toLocaleString('id-ID')}`}</td>
+                      <td className="py-1 text-[9.5px] leading-snug text-neutral-500">{t.bukti}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-3 grid gap-1.5 md:grid-cols-2">
+              {k.rumus.map((r) => (
+                <div key={r.nama} className="rounded border border-white/10 bg-black/30 p-2">
+                  <div className="text-[10px] font-black text-fuchsia-200">{r.nama}</div>
+                  <div className="mt-0.5 font-mono text-[9.5px] leading-snug text-neutral-300">{r.rumus}</div>
+                  <div className="mt-0.5 text-[9.5px] leading-snug text-neutral-500">{r.arti}</div>
+                </div>
+              ))}
+            </div>
+            {k.jejak.pertama && (
+              <p className="mt-2 text-[9.5px] text-neutral-500">jejak koordinat: titik pertama ${k.jejak.pertama.p.toFixed(5)} @ {tglKo(new Date(k.jejak.pertama.at).getTime())} — harga kini {k.jejak.dSejakPertamaPct !== null ? `${k.jejak.dSejakPertamaPct >= 0 ? '+' : ''}${k.jejak.dSejakPertamaPct}% sejak titik pertama` : '—'}{k.jejak.kuadranLalu ? ` · kuadran sebelumnya ${k.jejak.kuadranLalu} @ ${k.jejak.kuadranLaluAt ? tglKo(new Date(k.jejak.kuadranLaluAt).getTime()) : '—'}` : ''}</p>
+            )}
+            <p className="mt-1 text-[9.5px] text-neutral-600">{k.kini.sumber} · {k.biayaPaus.sumber} · {k.jejak.sumber}</p>
+          </Kartu>
+        );
+      })()}
 
       {/* ===== v3 ORGAN LINTAS EXCHANGE — perbedaan perlakuan antar venue + amunisi ===== */}
       <Kartu className="border-orange-400/40">

@@ -115237,3 +115237,11 @@
 {"at":"2026-12-27T22:13:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":3434,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-27T22:14:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":3444,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-27T22:14:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":3456,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-27T22:14:29.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-27T22:14:29.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/bissbol 200 in 12ms (compile: 5ms, proxy.ts: 3ms, render: 4ms)  GET /api/elsa/radar-roso 200 in 39ms (compile: 3ms, proxy.ts: 2ms, render: 33ms)  GET /api/elsa/wallstreet 200 in 11ms (compile: 3ms, proxy.ts: 3ms, render: 5ms)  GET /api/elsa/nadi","restart_ke":1}}
+{"at":"2026-12-27T22:14:29.000Z","peristiwa":"MULAI","detail":{"pid":13083,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-27T22:14:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-27T22:15:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":32,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-27T22:15:08.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 63ms (compile: 51ms, proxy.ts: 5ms, render: 8ms)  GET /api/elsa/lmcf 200 in 311ms (compile: 111ms, proxy.ts: 3ms, render: 197ms)  GET /api/elsa 200 in 22ms (compile: 2ms, proxy.ts: 2ms, render: 18ms)  GET /api/elsa/lmcf 200 in ","restart_ke":2}}
+{"at":"2026-12-27T22:15:08.000Z","peristiwa":"MULAI","detail":{"pid":13694,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-27T22:15:26.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/bissbol 200 in 4.9s (compile: 183ms, proxy.ts: 5ms, render: 4.8s) ○ Compiling / ...  GET /api/elsa/radar-roso 200 in 1678ms (compile: 1656ms, proxy.ts: 3ms, render: 19ms)  GET /api/elsa/radar-roso 200 in 1704ms (compile: 1686ms, proxy.ts: 14ms"}}
