@@ -1,55 +1,7 @@
 {
- "at": "2026-12-27T00:26:16.824Z",
- "sig": "SELL|89|0.08501|0.0831398|0.0872203",
+ "at": "2026-12-27T00:30:59.110Z",
+ "sig": "SELL|91|0.08496|0.0830909|0.087169",
  "riwayat": [
-  {
-   "at": "2026-12-26T23:24:06.112Z",
-   "sig": "BUY|51|0.08576|0.0876467|0.0842163",
-   "arah": "BUY",
-   "keyakinan": 51,
-   "guard": "EKSEKUSI",
-   "entry": 0.08576,
-   "target": 0.0876467,
-   "targetPct": 2.2,
-   "stop": 0.0842163,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-26T23:25:40.751Z",
-   "sig": "BUY|51|0.08575|0.0876365|0.0842065",
-   "arah": "BUY",
-   "keyakinan": 51,
-   "guard": "EKSEKUSI",
-   "entry": 0.08575,
-   "target": 0.0876365,
-   "targetPct": 2.2,
-   "stop": 0.0842065,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-26T23:27:15.864Z",
-   "sig": "SELL|54|0.0854|0.0835212|0.087108",
-   "arah": "SELL",
-   "keyakinan": 54,
-   "guard": "EKSEKUSI",
-   "entry": 0.0854,
-   "target": 0.0835212,
-   "targetPct": 2.2,
-   "stop": 0.087108,
-   "stopPct": 2
-  },
-  {
-   "at": "2026-12-26T23:34:41.752Z",
-   "sig": "SELL|55|0.0854|0.0835212|0.087108",
-   "arah": "SELL",
-   "keyakinan": 55,
-   "guard": "EKSEKUSI",
-   "entry": 0.0854,
-   "target": 0.0835212,
-   "targetPct": 2.2,
-   "stop": 0.087108,
-   "stopPct": 2
-  },
   {
    "at": "2026-12-26T23:36:45.442Z",
    "sig": "BUY|51|0.08579|0.0876774|0.0842458",
@@ -480,6 +432,54 @@
    "target": 0.0831398,
    "targetPct": 2.2,
    "stop": 0.0872203,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-27T00:27:50.020Z",
+   "sig": "SELL|89|0.08499|0.0831202|0.0871997",
+   "arah": "SELL",
+   "keyakinan": 89,
+   "guard": "EKSEKUSI",
+   "entry": 0.08499,
+   "target": 0.0831202,
+   "targetPct": 2.2,
+   "stop": 0.0871997,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-27T00:28:55.553Z",
+   "sig": "SELL|91|0.08499|0.0831202|0.0871997",
+   "arah": "SELL",
+   "keyakinan": 91,
+   "guard": "EKSEKUSI",
+   "entry": 0.08499,
+   "target": 0.0831202,
+   "targetPct": 2.2,
+   "stop": 0.0871997,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-27T00:29:26.793Z",
+   "sig": "SELL|91|0.08498|0.0831104|0.0871895",
+   "arah": "SELL",
+   "keyakinan": 91,
+   "guard": "EKSEKUSI",
+   "entry": 0.08498,
+   "target": 0.0831104,
+   "targetPct": 2.2,
+   "stop": 0.0871895,
+   "stopPct": 2.6
+  },
+  {
+   "at": "2026-12-27T00:30:59.110Z",
+   "sig": "SELL|91|0.08496|0.0830909|0.087169",
+   "arah": "SELL",
+   "keyakinan": 91,
+   "guard": "EKSEKUSI",
+   "entry": 0.08496,
+   "target": 0.0830909,
+   "targetPct": 2.2,
+   "stop": 0.087169,
    "stopPct": 2.6
   }
  ]
