@@ -1837,3 +1837,8 @@
 {"at":"2026-12-27T22:16:29.000Z","kejadian":"BANGKIT","detail":{"detik":36,"kode":200}}
 {"at":"2026-12-27T22:18:09.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":473,"rss_server_mb":1674}}
 {"at":"2026-12-27T22:18:29.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":293,"rss_server_mb":1838}}
+{"at":"2026-12-27T22:18:49.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":438,"rss_server_mb":1577}}
+{"at":"2026-12-27T22:19:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":304,"rss_server_mb":1749}}
+{"at":"2026-12-27T22:19:30.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":324,"rss_server_mb":1744}}
+{"at":"2026-12-27T22:19:50.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":470,"rss_server_mb":1588}}
+{"at":"2026-12-27T22:20:10.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":197,"rss_server_mb":1665}}
