@@ -114829,3 +114829,9 @@
 {"at":"2026-12-27T18:57:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6431,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-27T18:57:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":6461,"mode":"dev.sh"}}
 {"at":"2026-12-27T18:58:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6473,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-27T18:58:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":6497,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-27T18:58:39.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-27T18:58:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 27ms (compile: 3ms, proxy.ts: 2ms, render: 22ms)  GET /api/elsa/bissbol 200 in 9ms (compile: 4ms, proxy.ts: 1938µs, render: 4ms)  GET /api/elsa/radar-roso 200 in 9ms (compile: 3ms, proxy.ts: 1783µs, render: 3ms)  GET /api/elsa/wallstree","restart_ke":1}}
+{"at":"2026-12-27T18:58:39.000Z","peristiwa":"MULAI","detail":{"pid":809,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-27T18:58:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-27T18:59:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
