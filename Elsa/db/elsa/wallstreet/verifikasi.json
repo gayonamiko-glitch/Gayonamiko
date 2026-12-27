@@ -1,7 +1,7 @@
 {
- "at": "2026-12-27T17:46:02.011Z",
- "atPayload": "2026-12-27T17:45:03.430Z",
- "umurPayloadDetik": 59,
+ "at": "2026-12-27T17:51:05.196Z",
+ "atPayload": "2026-12-27T17:50:51.141Z",
+ "umurPayloadDetik": 14,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,7 +40,7 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.08655,
+  "hargaKini": 0.086615,
   "fase": "FASE 5 · HASIL AKHIR — yang duluan untung, yang telat stuck",
   "nBendera": 5
  },
