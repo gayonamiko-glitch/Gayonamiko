@@ -38,6 +38,7 @@ import { denyutKotor, type KotorData } from './sumber-kotor';
 import { berihKemurnian } from './kemurnian';
 import { getRantai } from './rantai';
 import { ambilJaringan } from './jaringan';
+import { denyutVenueMandiri, type VenueMandiriData } from './venue-mandiri';
 
 const KONTRAK_BASE = '0x29cC30f9D113B356Ce408667aa6433589CeCBDcA';
 
@@ -80,10 +81,12 @@ export type CexDexData = { cexUsd: number | null; dexUsd: number | null; dexShar
 export type TickerVenue = {
   venue: string; pasangan: string; harga: number; deviasiPct: number; vol24Usd: number;
   sharePct: number; trust: string; anomali: boolean;
+  url: string | null; // tautan nyata ke halaman pasangan di venue TERSEBUT (mandat venue mandiri 2026-12-28)
 };
 export type DeksPair = {
   dex: string; pasangan: string; harga: number; likuidasiUsd: number; vol24Usd: number;
   beli: number; jual: number; tekananBeliPct: number | null; dibuat: string | null;
+  url: string | null; // tautan nyata ke halaman pool di DEX TERSEBUT
 };
 export type SumberData = {
   at: string;
@@ -107,6 +110,7 @@ export type SumberData = {
   bentrokan: BentrokanSumber[]; // validasi silang antar sumber
   votoMasukVonis: { aktif: boolean; teks: string }; // bukti sumber dipakai verdict
   kotor: KotorData | null; // LAPISAN KOTOR: wash/spoof/pindah-kandang — data "rapi" dibongkar
+  venueMandiri: VenueMandiriData; // PETA VENUE MANDIRI — ledger gali exchange sendiri (trace 1a2b9c6a5d5be99d)
 };
 
 // ---------------- cache 5 menit ----------------
@@ -188,9 +192,13 @@ function bangunDenyut(store: DenyutStore, id: string, label: string): DenyutSumb
 }
 
 // ---------------- fetcher 1: CoinGecko (tickers per venue + market data) ----------------
-type CGTicker = { market?: { name?: string }; coin_id?: string; base?: string; target?: string; converted_volume?: { usd?: number }; converted_last?: { usd?: number }; trust_score?: string; is_anomaly?: boolean };
+// VENUE MANDIRI: tickers MENTAH (tanpa saring volume) dioper ke denyutVenueMandiri —
+// venue kecil pun venue; trade_url per pasangan jadi tautan klik venue
+// (mandat pemilik 2026-12-28 trace 1a2b9c6a5d5be99d: "saat di klik venue
+// exchange nya itu dapat mengarahkan ke link website exchange TERSEBUT")
+type CGTicker = { market?: { name?: string }; coin_id?: string; base?: string; target?: string; converted_volume?: { usd?: number }; converted_last?: { usd?: number }; trust_score?: string; is_anomaly?: boolean; trade_url?: string };
 type CGCoin = { market_data?: Record<string, unknown>; tickers?: CGTicker[] };
-async function ambilCoinGecko(): Promise<{ supply: SupplyData; tickers: TickerVenue[] }> {
+async function ambilCoinGecko(): Promise<{ supply: SupplyData; tickers: TickerVenue[]; mentah: CGTicker[] }> {
   const j = (await getJson('https://api.coingecko.com/api/v3/coins/elsa?localization=false&tickers=true&market_data=true&community_data=false&developer_data=false')) as CGCoin;
   if (!j?.market_data) throw new Error('coingecko: market_data kosong');
   const md = j.market_data ?? {};
@@ -219,11 +227,12 @@ async function ambilCoinGecko(): Promise<{ supply: SupplyData; tickers: TickerVe
         vol24Usd: num(t.converted_volume?.usd) ?? 0,
         sharePct: totalVol > 0 ? ((num(t.converted_volume?.usd) ?? 0) / totalVol) * 100 : 0,
         trust: t.trust_score ?? '—', anomali: !!t.is_anomaly,
+        url: t.trade_url ?? null,
       };
     })
     .sort((a, b) => b.vol24Usd - a.vol24Usd)
     .slice(0, 12);
-  return { supply, tickers };
+  return { supply, tickers, mentah: (j.tickers ?? []) as CGTicker[] };
 }
 
 // ---------------- fetcher 2: CMC data-api (unlock schedule — padanan Tokenomist) ----------------
@@ -270,7 +279,7 @@ async function ambilCMC(): Promise<{ unlock: UnlockData; cexDex: CexDexData; sup
 }
 
 // ---------------- fetcher 3: DEXScreener (aktivitas DEX on-chain) ----------------
-type DSPair = { dexId?: string; baseToken?: { symbol?: string }; quoteToken?: { symbol?: string }; priceUsd?: string; liquidity?: { usd?: number }; volume?: { h24?: number }; txns?: { h24?: { buys?: number; sells?: number } }; pairCreatedAt?: number };
+type DSPair = { dexId?: string; baseToken?: { symbol?: string }; quoteToken?: { symbol?: string }; priceUsd?: string; liquidity?: { usd?: number }; volume?: { h24?: number }; txns?: { h24?: { buys?: number; sells?: number } }; pairCreatedAt?: number; url?: string };
 async function ambilDexScreener(): Promise<DeksPair[]> {
   const j = (await getJson(`https://api.dexscreener.com/tokens/v1/base/${KONTRAK_BASE}`)) as DSPair[];
   if (!Array.isArray(j)) throw new Error('dexscreener: respons bukan daftar');
@@ -286,13 +295,14 @@ async function ambilDexScreener(): Promise<DeksPair[]> {
         vol24Usd: num(p.volume?.h24) ?? 0, beli, jual,
         tekananBeliPct: beli + jual > 0 ? (beli / (beli + jual)) * 100 : null,
         dibuat: p.pairCreatedAt ? new Date(p.pairCreatedAt).toISOString().slice(0, 10) : null,
+        url: p.url ?? null,
       };
     });
 }
 
 // ---------------- fetcher 4: GeckoTerminal (kedalaman likuiditas DEX) ----------------
-type GTPool = { id?: string; attributes?: { name?: string; reserve_in_usd?: string; volume_usd?: { h24?: string } } };
-async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: number; vol24Usd: number }[]> {
+type GTPool = { id?: string; attributes?: { name?: string; address?: string; reserve_in_usd?: string; volume_usd?: { h24?: string } } };
+async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: number; vol24Usd: number; url: string | null }[]> {
   const j = (await getJson(`https://api.geckoterminal.com/api/v2/networks/base/tokens/${KONTRAK_BASE}/pools?sort=h24_volume_usd_liquidity_desc`)) as { data?: GTPool[] };
   const arr = Array.isArray(j.data) ? j.data : [];
   if (!arr.length) throw new Error('geckoterminal: daftar pool kosong');
@@ -300,6 +310,7 @@ async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: numbe
     nama: p.attributes?.name ?? '—',
     likuidasiUsd: num(p.attributes?.reserve_in_usd) ?? 0,
     vol24Usd: num(p.attributes?.volume_usd?.h24) ?? 0,
+    url: p.attributes?.address ? `https://www.geckoterminal.com/base/pools/${p.attributes.address}` : null,
   }));
 }
 
@@ -508,6 +519,13 @@ export async function getSumberData(): Promise<SumberData> {
   const totBeli = dexPairs.reduce((s, p) => s + p.beli, 0);
   const totJual = dexPairs.reduce((s, p) => s + p.jual, 0);
   const deksTekananBeliPct = totBeli + totJual > 0 ? (totBeli / (totBeli + totJual)) * 100 : null;
+  // ===== PETA VENUE MANDIRI (mandat pemilik 2026-12-28 trace 1a2b9c6a5d5be99d:
+  // "apakah otomatis mandiri bertambah atau senantiasa saya harus hubungi anda
+  // untuk update venue itu untuk tambah gali exchange? ... Selayaknya harus
+  // mampu mandiri") — sweep 5 kanal gali + 14 probe venue langsung, merge
+  // ledger persisten, kejadian BARU/KEMBALI/HILANG. Berdenyut ikut jantung
+  // sumber ini (tiap 5 menit dari instrumentation — tanpa panel dibuka).
+  const venueMandiri = await denyutVenueMandiri({ cgMentah: cg?.mentah ?? null, ds, gt });
   // ===== RUH: suara — apa yang tiap sumber LIHAT sekarang =====
   const now = new Date().toISOString();
   const suara: SuaraSumber[] = [];
@@ -516,6 +534,7 @@ export async function getSumberData(): Promise<SumberData> {
   if (cmc) suara.push({ dari: 'CMC data-api', at: now, teks: (() => { const u = cmc.unlock.berikutnya; const cd = cmc.cexDex; return `${u ? `unlock berikutnya ${u.tanggal}: ${Math.round(u.token).toLocaleString('id-ID')} ELSA (${u.pctVsBeredar.toFixed(1)}% dari beredar, ~$${fmtId(Math.round(u.usd))}, ${u.hariDariSekarang} hari lagi)` : 'jadwal unlock tidak terbaca'}; volume 24j CEX $${fmtId(Math.round(cd.cexUsd ?? 0))} vs DEX $${fmtId(Math.round(cd.dexUsd ?? 0))} (porsi DEX ${cd.dexSharePct !== null ? `${cd.dexSharePct.toFixed(1)}%` : '—'})`; })() });
   if (ds && ds.length) suara.push({ dari: 'DEXScreener', at: now, teks: `pool terbesar ${ds[0].pasangan} di ${ds[0].dex}: likuiditas $${fmtId(Math.round(ds[0].likuidasiUsd))}, vol 24j $${fmtId(Math.round(ds[0].vol24Usd))}${deksTekananBeliPct !== null ? `; tekanan beli on-chain agregat ${deksTekananBeliPct.toFixed(0)}%` : ''}` });
   if (gt && gt.length) suara.push({ dari: 'GeckoTerminal', at: now, teks: `kedalaman ${gt.length} pool terbesar total $${fmtId(Math.round(gt.reduce((s, x) => s + x.likuidasiUsd, 0)))}; pool terdalam ${gt[0].nama} $${fmtId(Math.round(gt[0].likuidasiUsd))}` });
+  suara.push({ dari: 'PETA VENUE MANDIRI', at: now, teks: `${venueMandiri.jumlahTotal} venue terpetakan otomatis (${venueMandiri.jumlahCex} CEX + ${venueMandiri.jumlahDex} DEX) dari ${venueMandiri.gali.length} kanal gali — sweep ke-${venueMandiri.sweepKe} tiap 5 menit, exchange baru menambah dirinya sendiri tanpa perintah manusia${venueMandiri.jumlahBaru24j ? `; ${venueMandiri.jumlahBaru24j} venue BARU dalam 24 jam` : ''}${venueMandiri.kejadian[0] ? `; kejadian terakhir: ${venueMandiri.kejadian[0].jenis} ${venueMandiri.kejadian[0].venue}` : ''}` });
   if (rantai.status === 'HIDUP') suara.push({ dari: 'Rantai-Base (RPC publik)', at: now, teks: `supply on-chain ${rantai.supplyBase?.toLocaleString('id-ID')} ELSA (Base) / ${rantai.supplyMantle === null ? 'Mantle gagal' : rantai.supplyMantle.toLocaleString('id-ID') + ' (Mantle)'}; SablierLockup ${(rantai.sablier?.pct ?? 0).toFixed(2)}% supply; ${rantai.aliran?.nTransfer ?? 0} transfer dalam ${rantai.aliran?.windowJam ?? '?'} jam (ambang besar 250rb ELSA)${rantai.aliran?.sablierKeluar ? `; VESTING CAIR ${rantai.aliran.sablierKeluar.toLocaleString('id-ID')} ELSA keluar Sablier` : ''}` });
   suara.push(...jaringan.suara); // jaringan v2: FNG/paprika/llama/blockscout/RSS/TVL bicara
   // ===== RUH: kesaksian → dewan bukti AR-E9 =====
@@ -574,7 +593,10 @@ export async function getSumberData(): Promise<SumberData> {
       });
     }
   }
-  const matriks = bangunMatriks({ cg: !!cg, cmc: !!cmc, ds: !!ds, gt: !!gt, rantai: rantai.status }).concat(jaringan.matriks);
+  const matriks = bangunMatriks({ cg: !!cg, cmc: !!cmc, ds: !!ds, gt: !!gt, rantai: rantai.status }).concat(jaringan.matriks, [
+    { kategori: 'HARGA-VOLUME', sumber: 'PETA VENUE MANDIRI (5 kanal gali + 14 probe venue langsung)', status: venueMandiri.jumlahTotal > 0 ? 'HIDUP' : 'MATI', apa: `ledger venue ELSA menambah dirinya sendiri: ${venueMandiri.jumlahTotal} venue (${venueMandiri.jumlahCex} CEX + ${venueMandiri.jumlahDex} DEX), sweep ke-${venueMandiri.sweepKe} tiap 5 menit`,
+      catatan: 'exchange baru yang memasangkan ELSA masuk OTOMATIS ≤5 menit tanpa perintah manusia — probe ticker langsung menangkap listing sebelum agregator mengindeks; kejadian BARU/KEMBALI/HILANG tercatat db/elsa/venue-mandiri/kejadian.jsonl; tiap venue punya tautan ke website aslinya (klik venue = menuju venue itu)' },
+  ]);
   bentrokan.push(...jaringan.bentrokan); // jaringan v2: bentrokan harga/volume antar penyedia
   const catatanJujur: string[] = [];
   if (cmc?.unlock.berikutnya) {
@@ -589,6 +611,7 @@ export async function getSumberData(): Promise<SumberData> {
   if (dislokasi !== null) catatanJujur.push(`dislokasi harga lintas venue ${dislokasi.toFixed(2)}% (termahal vs termurah) — venue dengan harga tertinggi memancing jual, terendah memancing beli; arah biasanya ditentukan venue bervolume terbesar (${venueMemimpin ?? '—'})`);
   if (kotor) catatanJujur.push(`LAPISAN KOTOR (skor ${kotor.skor}/100): ${kotor.temuan.length} aliran silang terbaca (wash-churn/spoofing/pindah-kandang/harga-ditali) — sumber tercemar dipotong kepercayaannya SEBELUM masuk dewan; data yang "terlihat logis" justru diuji lebih dulu`);
   catatanJujur.push(...jaringan.catatan); // jaringan v2: sumber baru + ditolak jujur + pemulihan otomatis
+  catatanJujur.push(`PETA VENUE MANDIRI (trace 1a2b9c6a5d5be99d): ${venueMandiri.jumlahTotal} venue (${venueMandiri.jumlahCex} CEX + ${venueMandiri.jumlahDex} DEX) terpetakan dari ${venueMandiri.gali.filter((g) => g.status === 'HIDUP').length}/${venueMandiri.gali.length} kanal gali hidup — exchange baru yang memasangkan ELSA masuk SENDIRI ≤5 menit, tidak perlu hubungi siapa pun; ${venueMandiri.jumlahBaru24j} BARU 24j · ${venueMandiri.jumlahHilang} HILANG; tiap venue bisa diklik ke website venue itu`);
   catatanJujur.push('titik buta yang diakui: label dompet otomatis penuh (Arkham/Nansen), graf dompet Bubblemaps resmi, dan pasar OTC — masih buta. YANG KINI HIDUP tanpa kunci: totalSupply, saldo dompet kunci (Sablier + dompet raksasa), saldo pool DEX, aliran Transfer besar (RPC publik Base & Mantle — penambang rantai buatan sendiri) + jumlah holder & top-holder berlabel (Blockscout Base, jaringan v2) + sentimen FNG + aggregator independen (CoinPaprika/DeFiLlama) + berita RSS publik');
   const denyut = [
     bangunDenyut(store, 'bybit', 'Bybit v5 (venue eksekusi)'),
@@ -615,6 +638,7 @@ export async function getSumberData(): Promise<SumberData> {
     ubah24jBybit: bt?.perubahan24jPct ?? null,
     denyut, suara, kesaksian, bentrokan,
     kotor,
+    venueMandiri,
     votoMasukVonis: { aktif: kesaksian.length > 0, teks: kesaksian.length ? `kesaksian ${kesaksian.length} sumber hidup dikirim ke dewan bukti AR-E9 arahVonis (bobot 0.08) — sumber ikut memutuskan, bukan pajangan` : 'tidak ada sumber bersuara kali ini — dewan arah berjalan dari candle saja' },
   };
   cache = { at: Date.now(), data };
