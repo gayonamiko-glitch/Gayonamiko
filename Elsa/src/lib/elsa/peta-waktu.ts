@@ -26,6 +26,7 @@ import type { SumberData } from './sumber';
 import type { AliranData } from './aliran';
 import { hitungZonaGelap, type ZonaGelapData } from './jiwa-v9'; // V9 — zona gelap peta
 import { getRantai, type RantaiData } from './rantai'; // ON-CHAIN ASLI — penambang rantai (RPC publik)
+import { hitungKoordinat, type KoordinatTempur } from './koordinat'; // KOORDINAT TEMPUR — mandat pemilik 2026-12-27 (coordinat trading)
 
 // ---------------- tipe publik ----------------
 export type KomponenBensin = { k: string; v: number; sumber: string };
@@ -84,6 +85,7 @@ export type PetaWaktuData = {
   fatamorgana: Fatamorgana;    // ROOT-FIX pilar 2 — pemisah fatamorgana vs arus nyata
   rumus: RumusPeta[];          // ROOT-FIX pilar 3 — seluruh rumus peta eksplisit, nol kotak hitam
   rantai: RantaiRingkas | null; // ON-CHAIN ASLI — tembok vesting nyata + aliran dompet raksasa dari rantai
+  koordinat: KoordinatTempur | null; // KOORDINAT TEMPUR — titik (t,p) paus/ELSA/rentang + kuadran medan + jejak abadi (lapisan lama) — null jujur bila hitung gagal
   metode: string;
   kejujuran: string[];
 };
@@ -529,6 +531,10 @@ export async function getPetaWaktu(
   if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
   const rantai = await getRantai().catch(() => null); // on-chain asli — penambang rantai
   const harga = cs[cs.length - 1].c;
+  // KOORDINAT TEMPUR — lapisan koordinat trading di atas peta: titik paus on-chain
+  // (kapan masuk × di harga berapa), koordinat ELSA sendiri, rentang 24j, kuadran medan,
+  // jejak koordinat abadi. Gagal = null JUJUR (peta tetap hidup, bukan mati).
+  const koordinat = await hitungKoordinat(cs, harga, []).catch(() => null);
   const bensin = hitungBensin(modal, sumber, aliran, cs, vonisArah, vonisKepastian, rantai);
   const kecepatan = modelKecepatan(cs, modal, bensin.naik.skor, bensin.turun.skor);
   const atr = atrPct(cs);
@@ -764,7 +770,8 @@ export async function getPetaWaktu(
           catatan: rantai.catatan,
         }
       : null,
-    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · ROOT-FIX v4: ARUS antar-level M1/M2/M3 (distribusi rute LANGSUNG/DETOUR/ISTIRAHAT/TEMBAK, bukan garis lurus) + FATAMORGANA vs arus nyata (indeks FM 6 komponen) + RUMUS eksplisit per-kotak',
+    koordinat,
+    metode: 'waypoint = magnet likuidasi (OI×tier) + portal waktu + resistensi 90 hari + level bulat + tangga praduga (leg ≥2x, hukum 25) · tanggal = jarak ÷ kecepatan harian terukur (median 30 candle × multiplier bensin) · ROOT-FIX v4: ARUS antar-level M1/M2/M3 (distribusi rute LANGSUNG/DETOUR/ISTIRAHAT/TEMBAK, bukan garis lurus) + FATAMORGANA vs arus nyata (indeks FM 6 komponen) + RUMUS eksplisit per-kotak · LAPISAN KOORDINAT TEMPUR: tiap pemain = titik (t,p) — paus masuk kapan×di-berapa (on-chain), garis biaya armada, kuadran medan (arus paus × harga-vs-biaya), ETA pakai kecepatan terukur yang sama',
     kejujuran: [
       'tanggal kedatangan adalah ESTIMASI probabilistik dari kecepatan terukur, bukan janji — yang dijanjikan adalah jalur, sumbernya, dan peluangnya',
       'uji mundur memakai MODE CANDLE-SAJA (OI/funding/whale historis tidak tersedia) — akurasi di tabel adalah akurasi terburuk, mode penuh live lebih kaya sumber',
