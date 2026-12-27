@@ -1,4 +1,3 @@
-{"at":"2026-12-24T13:19:13.317Z","arah":"NETRAL","nilai":0,"vonis":"NETRAL — tak ada sinyal dari bukti lebar","gate":"PANIK","nHidup":"A11/B5/C2/D4/E2/F2"}
 {"at":"2026-12-24T13:25:58.715Z","arah":"NETRAL","nilai":0,"vonis":"NETRAL — tak ada sinyal dari bukti lebar","gate":"PANIK","nHidup":"A12/B5/C2/D4/E2/F3"}
 {"at":"2026-12-24T13:31:13.326Z","arah":"NAIK","nilai":0.441,"vonis":"SINYAL LEMAH NAIK","gate":"PANIK","nHidup":"A12/B5/C2/D4/E2/F2"}
 {"at":"2026-12-24T13:40:58.541Z","arah":"NETRAL","nilai":0,"vonis":"NETRAL — tak ada sinyal dari bukti lebar","gate":"PANIK","nHidup":"A11/B5/C2/D4/E2/F2"}
@@ -798,3 +797,4 @@
 {"at":"2026-12-27T18:56:05.005Z","arah":"TURUN","nilai":-0.61,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A9/B2/C2/D4/E1/F0"}
 {"at":"2026-12-27T18:58:17.085Z","arah":"TURUN","nilai":-0.61,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A9/B2/C3/D4/E2/F0"}
 {"at":"2026-12-27T18:58:44.604Z","arah":"TURUN","nilai":-0.63,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A9/B2/C2/D4/E1/F0"}
+{"at":"2026-12-27T19:00:45.301Z","arah":"TURUN","nilai":-0.68,"vonis":"SINYAL LEMAH TURUN","gate":"PANIK","nHidup":"A9/B2/C2/D4/E1/F0"}
