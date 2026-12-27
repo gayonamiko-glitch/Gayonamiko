@@ -1,18 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-27T19:23:20Z
-- **Pasar**: Harga 0.08655 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $342.48 (-65.8% dari bibit $1000). Posisi LONG PnL $+4.28 ROE +1.29% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +192.0%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-12-27T19:23:35Z
-- **Pasar**: Harga 0.08655 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $342.48 (-65.8% dari bibit $1000). Posisi LONG PnL $+4.28 ROE +1.29% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +192.0%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-12-27T19:23:37Z
-- **Pasar**: Harga 0.08655 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $342.48 (-65.8% dari bibit $1000). Posisi LONG PnL $+4.28 ROE +1.29% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +192.0%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-12-27T19:24:04Z
 - **Pasar**: Harga 0.08655 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $342.48 (-65.8% dari bibit $1000). Posisi LONG PnL $+4.28 ROE +1.29% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +192.0%).
@@ -301,3 +289,15 @@
 - **Pasar**: Harga 0.08661 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $342.71 (-65.7% dari bibit $1000). Posisi LONG PnL $+4.51 ROE +1.36% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +191.8%).
 - **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-27T19:45:05Z
+- **Pasar**: Harga 0.08661 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 41% vs pStop 64% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $342.71 (-65.7% dari bibit $1000). Posisi LONG PnL $+4.51 ROE +1.36% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +191.8%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-27T19:45:33Z
+- **Pasar**: Harga 0.08661 (+0.00% 24j). Vonis SELL/TURUN kepastian 71. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 53% vs pStop 68% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $342.71 (-65.7% dari bibit $1000). Posisi LONG PnL $+4.51 ROE +1.36% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +191.8%).
+- **Putusan siklus ini**: KENCENGBAN-TUTUP
+### Penyelaman 2026-12-27T19:45:54Z
+- **Pasar**: Harga 0.08661 (+0.00% 24j). Vonis SELL/TURUN kepastian 71. OI 1805380 (+1.22% 24j), funding -0.0018%, loncih long 44% vs whale top-share 50% (delta -0.04%). Monte Carlo pTarget 53% vs pStop 68% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $342.71 (-65.7% dari bibit $1000). Posisi LONG PnL $+4.51 ROE +1.36% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +191.8%).
+- **Putusan siklus ini**: KENCENGBAN-TUTUP
