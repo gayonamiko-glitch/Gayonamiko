@@ -46,6 +46,7 @@ const F_JEJAK = process.env.KRT_F_JEJAK || `${DIR_G}/koordinat-jejak.jsonl`;
 // ---------------- util ----------------
 type Angka = number | null;
 const r2 = (v: number) => Math.round(v * 100) / 100;
+const r5 = (v: number) => Math.round(v * 100000) / 100000; // harga WAJIB 5 desimal — koin $0.08: r2 = distorsi ±6% (dosa angka)
 const BULAN_S = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 function tglID(ms: number): string {
   const d = new Date(ms);
@@ -170,6 +171,7 @@ type DompetElsaJson = {
 type BarisJejakKoordinat = {
   at: string; p: number; kuadran: string;
   biayaPaus: Angka; pnlPctPaus: Angka; netPaus24j: Angka;
+  ket?: string; // basis harga baris itu — campuran basis dilabel, tak dipalsukan seragam
 };
 
 // cache candle 60 mnt (rentang 24j) — 120 dtk, tak menabrak venue
@@ -241,8 +243,8 @@ export async function hitungKoordinat(
       kontrakSalur += k;
     }
   }
-  const biayaPausW = hBerbiaya > 0 ? r2(hxCost / hBerbiaya) : null;
-  const biayaPausMed = med(biayaSatuan) !== null ? r2(med(biayaSatuan) as number) : null;
+  const biayaPausW = hBerbiaya > 0 ? r5(hxCost / hBerbiaya) : null;
+  const biayaPausMed = med(biayaSatuan) !== null ? r5(med(biayaSatuan) as number) : null;
   const pnlPaus: Angka = biayaPausW !== null && hargaKini !== null
     ? Math.round(((hargaKini - biayaPausW) / biayaPausW) * 10000) / 100
     : null;
@@ -261,7 +263,7 @@ export async function hitungKoordinat(
   ) => {
     if (!(p > 0)) return;
     const jarak: Angka = hargaKini !== null ? Math.round(((hargaKini - p) / p) * 10000) / 100 : null;
-    titik.push({ id, jenis, t, p: r2(p), label, bukti, jarakPct: jarak, etaHari: etaDari(jarak), bobotUsd });
+    titik.push({ id, jenis, t, p: r5(p), label, bukti, jarakPct: jarak, etaHari: etaDari(jarak), bobotUsd });
   };
 
   // titik KINI — harga medan
@@ -318,9 +320,10 @@ export async function hitungKoordinat(
   // ---- 5) JEJAK ABADI (track) — tulis + baca balik ----
   const barisJejakBaru: BarisJejakKoordinat = {
     at: new Date(kiniMs).toISOString(),
-    p: hargaKini !== null ? r2(hargaKini) : 0,
+    p: hargaKini !== null ? r5(hargaKini) : 0,
     kuadran: kuadran.kode,
     biayaPaus: biayaPausW, pnlPctPaus: pnlPaus, netPaus24j: hargaKini !== null ? Math.round(net) : null,
+    ket: venues.length ? 'median venue' : 'tutup candle harian',
   };
   const jejakDitulis = hargaKini !== null
     ? tulisJejakTerjadwal(F_JEJAK, barisJejakBaru, 60)
