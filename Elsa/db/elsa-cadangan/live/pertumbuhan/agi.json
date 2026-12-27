@@ -1,37 +1,7 @@
 {
- "at": "2026-12-27T22:55:07.948Z",
- "sig": "5.86|KOMPETEN-NARROW",
+ "at": "2026-12-27T23:01:02.202Z",
+ "sig": "5.97|KOMPETEN-NARROW",
  "riwayat": [
-  {
-   "at": "2026-12-27T17:20:38.745Z",
-   "sig": "5.69|KOMPETEN-NARROW",
-   "AGI": 5.69,
-   "P": 38,
-   "G": 99,
-   "A": 40,
-   "rank": "KOMPETEN-NARROW",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
-  {
-   "at": "2026-12-27T17:27:32.956Z",
-   "sig": "5.24|KOMPETEN-NARROW",
-   "AGI": 5.24,
-   "P": 38,
-   "G": 84,
-   "A": 40,
-   "rank": "KOMPETEN-NARROW",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
-  {
-   "at": "2026-12-27T17:29:08.286Z",
-   "sig": "5.69|KOMPETEN-NARROW",
-   "AGI": 5.69,
-   "P": 38,
-   "G": 99,
-   "A": 40,
-   "rank": "KOMPETEN-NARROW",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
   {
    "at": "2026-12-27T17:40:13.528Z",
    "sig": "5.69|KOMPETEN-NARROW",
@@ -399,6 +369,36 @@
    "P": 40,
    "G": 99,
    "A": 43,
+   "rank": "KOMPETEN-NARROW",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-27T22:59:57.716Z",
+   "sig": "6.35|SPESIALIS-APATIS",
+   "AGI": 6.35,
+   "P": 47,
+   "G": 99,
+   "A": 50,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-27T23:00:17.987Z",
+   "sig": "5.86|KOMPETEN-NARROW",
+   "AGI": 5.86,
+   "P": 40,
+   "G": 99,
+   "A": 43,
+   "rank": "KOMPETEN-NARROW",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-27T23:01:02.202Z",
+   "sig": "5.97|KOMPETEN-NARROW",
+   "AGI": 5.97,
+   "P": 42,
+   "G": 99,
+   "A": 44,
    "rank": "KOMPETEN-NARROW",
    "kurikulum": "Kalibrasi radar anti-kecolongan"
   }
