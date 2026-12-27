@@ -301,8 +301,16 @@ async function ambilDexScreener(): Promise<DeksPair[]> {
 }
 
 // ---------------- fetcher 4: GeckoTerminal (kedalaman likuiditas DEX) ----------------
-type GTPool = { id?: string; attributes?: { name?: string; address?: string; reserve_in_usd?: string; volume_usd?: { h24?: string } } };
-async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: number; vol24Usd: number; url: string | null }[]> {
+// nama DEX asli diekstrak dari relationships.dex.data.id (mis. "base_pancakeswap-v3")
+// — GeckoTerminal adalah pengintai, bukan venue: venue yang dilaporkan harus DEX-nya
+type GTPool = { id?: string; attributes?: { name?: string; address?: string; reserve_in_usd?: string; volume_usd?: { h24?: string } }; relationships?: { dex?: { data?: { id?: string } } } };
+function namaDexDariGT(id: string | undefined): string | null {
+  if (!id) return null;
+  const tanpaNet = id.includes('_') ? id.split('_').slice(1).join('_') : id;
+  if (!tanpaNet) return null;
+  return tanpaNet.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: number; vol24Usd: number; url: string | null; dex: string | null }[]> {
   const j = (await getJson(`https://api.geckoterminal.com/api/v2/networks/base/tokens/${KONTRAK_BASE}/pools?sort=h24_volume_usd_liquidity_desc`)) as { data?: GTPool[] };
   const arr = Array.isArray(j.data) ? j.data : [];
   if (!arr.length) throw new Error('geckoterminal: daftar pool kosong');
@@ -311,6 +319,7 @@ async function ambilGeckoTerminal(): Promise<{ nama: string; likuidasiUsd: numbe
     likuidasiUsd: num(p.attributes?.reserve_in_usd) ?? 0,
     vol24Usd: num(p.attributes?.volume_usd?.h24) ?? 0,
     url: p.attributes?.address ? `https://www.geckoterminal.com/base/pools/${p.attributes.address}` : null,
+    dex: namaDexDariGT(p.relationships?.dex?.data?.id),
   }));
 }
 

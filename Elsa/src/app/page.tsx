@@ -5732,7 +5732,16 @@ const fmtToken = (v: number): string => {
 
 function TabSumber({ s }: { s: SumberData }) {
   const u = s.unlock?.berikutnya ?? null;
+  const vm = s.venueMandiri; // PETA VENUE MANDIRI (trace 1a2b9c6a5d5be99d)
   const katOrder: SumberData['matriks'][number]['kategori'][] = ['DERIVATIF', 'ON-CHAIN', 'HARGA-VOLUME', 'GELAP'];
+  const umurPendek = (iso: string | null): string => {
+    if (!iso) return '—';
+    const ms = Date.now() - Date.parse(iso);
+    if (!Number.isFinite(ms) || ms < 0) return '—';
+    if (ms < 3_600_000) return `${Math.max(1, Math.round(ms / 60_000))} mnt lalu`;
+    if (ms < 86_400_000) return `${Math.round(ms / 3_600_000)} jam lalu`;
+    return `${Math.floor(ms / 86_400_000)} hari lalu`;
+  };
   return (
     <div className="space-y-4">
       {/* ===== RUH MATRIKS v2 — denyut: setiap sumber diperiksa hidup/mati tiap ronda ===== */}
@@ -5946,7 +5955,7 @@ function TabSumber({ s }: { s: SumberData }) {
             <tbody className="font-mono">
               {s.tickers.map((t, i) => (
                 <tr key={i} className="border-t border-white/5">
-                  <td className="px-2 py-1.5 text-neutral-200">{t.venue}{t.anomali ? ' ⚠' : ''}</td>
+                  <td className="px-2 py-1.5 text-neutral-200">{t.url ? <a href={t.url} target="_blank" rel="noopener noreferrer" className="font-bold text-cyan-200 underline decoration-dotted underline-offset-2 hover:text-cyan-100" title={`${t.venue} → ${t.url}`}>{t.venue} ↗</a> : t.venue}{t.anomali ? ' ⚠' : ''}</td>
                   <td className="text-neutral-400">{t.pasangan}</td>
                   <td className="text-neutral-200">${fmtHarga(t.harga)}</td>
                   <td className={t.deviasiPct >= 0.2 ? 'text-emerald-300' : t.deviasiPct <= -0.2 ? 'text-rose-300' : 'text-neutral-400'}>{pct(t.deviasiPct, 2)}</td>
@@ -5959,7 +5968,76 @@ function TabSumber({ s }: { s: SumberData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-neutral-500">harga venue termahal memancing jual, termurah memancing beli — arah biasanya ditentukan venue bervolume terbesar. Sumber: CoinGecko tickers.</p>
+        <p className="mt-2 text-[11px] text-neutral-500">harga venue termahal memancing jual, termurah memancing beli — arah biasanya ditentukan venue bervolume terbesar. Sumber: CoinGecko tickers. Klik nama venue (↗) = buka halaman pasangan di website venue itu.</p>
+      </Kartu>
+
+      {/* ===== PETA VENUE MANDIRI — organ yang menggali exchange sendiri (mandat pemilik 2026-12-28, trace 1a2b9c6a5d5be99d: "apakah otomatis mandiri bertambah atau senantiasa saya harus hubungi anda untuk update venue itu untuk tambah gali exchange? ... Selayaknya harus mampu mandiri") ===== */}
+      <Kartu className="border-amber-400/30 bg-amber-500/5">
+        <JudulKecil warna="text-amber-300">venue mandiri — peta menggali exchange SENDIRI, exchange baru menambah dirinya (sweep ke-{vm.sweepKe} · tiap {Math.round(vm.intervalDetik / 60)} menit · {vm.at ? umurPendek(vm.at) : '—'})</JudulKecil>
+        <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">
+          <b className="text-amber-300">Tidak perlu hubungi siapa pun.</b> Setiap denyut jantung sumber (5 menit, dari dalam server — walau panel tak dibuka) peta venue menggali {vm.gali.length} kanal sekaligus. Exchange baru yang memasangkan ELSA terbaca OTOMATIS — probe ticker langsung menangkap listing baru bahkan SEBELUM agregator mengindeksnya — lalu masuk ledger, diberi tautan ke website exchange itu, dan diumumkan di feed kejadian. Nol venue dikarang: hanya didaftar bila kanal gali MELIHATNYA hidup.
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-center sm:grid-cols-5">
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-lg font-black text-amber-300">{vm.jumlahTotal}</div><div className="text-[10px] text-neutral-400">venue aktif terpetakan</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-lg font-black text-emerald-300">{vm.jumlahCex}</div><div className="text-[10px] text-neutral-400">CEX (spot/perp)</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-lg font-black text-teal-300">{vm.jumlahDex}</div><div className="text-[10px] text-neutral-400">DEX on-chain</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-lg font-black text-cyan-300">{vm.jumlahBaru24j}</div><div className="text-[10px] text-neutral-400">BARU 24 jam terakhir</div></div>
+          <div className="rounded-lg border border-white/10 bg-black/30 p-2"><div className="text-lg font-black text-rose-300">{vm.jumlahHilang}</div><div className="text-[10px] text-neutral-400">HILANG (kandidat delisting)</div></div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {vm.gali.map((g) => (
+            <span key={g.id} title={g.ket} className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold ${g.status === 'HIDUP' ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-200' : 'border-rose-400/30 bg-rose-500/10 text-rose-200'}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${g.status === 'HIDUP' ? 'bg-emerald-400' : 'bg-rose-400'}`} />
+              {g.label}: {g.ditemukan} venue
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 max-h-96 overflow-y-auto rounded-lg border border-white/10">
+          <table className="w-full min-w-[760px] text-left text-[11px]">
+            <thead className="bg-white/5 text-neutral-300 sticky top-0">
+              <tr><th className="px-2 py-1.5">venue — klik → website venue itu</th><th>jenis</th><th>pasangan</th><th>harga</th><th>vol 24j</th><th>digali dari</th><th>jenis tautan</th><th>pertama dilihat</th><th>status</th></tr>
+            </thead>
+            <tbody className="font-mono">
+              {vm.ledger.map((v, i) => (
+                <tr key={`${v.nama}-${i}`} className="border-t border-white/5">
+                  <td className="px-2 py-1.5">{v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer" className="font-bold text-amber-200 underline decoration-dotted underline-offset-2 hover:text-amber-100" title={`${v.nama} → ${v.url}`}>{v.nama} ↗</a> : <span className="font-bold text-neutral-200">{v.nama}</span>}</td>
+                  <td><Badge tone={v.jenis === 'DEX' ? 'hijau' : 'ungu'}>{v.jenis}</Badge></td>
+                  <td className="text-neutral-400">{v.pasangan.join(' · ') || '—'}</td>
+                  <td className="text-neutral-200">{v.harga !== null ? `$${fmtHarga(v.harga)}` : '—'}</td>
+                  <td className="text-neutral-300">{v.vol24Usd !== null ? `$${fmtToken(v.vol24Usd)}` : '—'}</td>
+                  <td className="text-[10px] text-neutral-400">{v.galiDari.join(' · ')}</td>
+                  <td className="text-[10px] text-neutral-500">{v.url ? (v.urlJenis === 'pasangan' ? `halaman pasangan (${v.urlAsal ?? 'kanal gali'})` : 'beranda venue — berlabel jujur') : 'venue tak mempublikasi URL — jujur, bukan link mati'}</td>
+                  <td className="text-neutral-500">{umurPendek(v.pertamaDilihat)}</td>
+                  <td>
+                    {v.status === 'BARU' && <span className="rounded-full bg-cyan-500/15 px-2 py-0.5 text-[9.5px] font-black text-cyan-300">BARU</span>}
+                    {v.status === 'AKTIF' && <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9.5px] font-black text-emerald-300">AKTIF</span>}
+                    {v.status === 'HILANG' && <span className="rounded-full bg-rose-500/15 px-2 py-0.5 text-[9.5px] font-black text-rose-300">HILANG {v.sweepsHilang}×sweep</span>}
+                  </td>
+                </tr>
+              ))}
+              {vm.ledger.length === 0 && <tr><td colSpan={9} className="px-2 py-3 text-neutral-500">ledger masih kosong — sweep sedang menggali; venue hanya didaftar bila kanal gali MELIHATNYA hidup (nol karangan)</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        {vm.kejadian.length > 0 && (
+          <div className="mt-3 rounded-lg border border-white/10 bg-black/30 p-2">
+            <div className="text-[10px] font-bold uppercase tracking-wide text-neutral-400">feed kejadian peta — bukti mandiri (tanpa satu pun masukan manusia)</div>
+            <div className="mt-1 space-y-0.5 font-mono text-[10.5px]">
+              {vm.kejadian.slice(0, 8).map((k, i) => (
+                <div key={i}>
+                  <span className="text-neutral-500">{k.at.slice(5, 16).replace('T', ' ')}</span>{' '}
+                  <span className={`font-black ${k.jenis === 'BARU' ? 'text-cyan-300' : k.jenis === 'KEMBALI' ? 'text-emerald-300' : 'text-rose-300'}`}>{k.jenis}</span>{' '}
+                  <span className="font-bold text-neutral-100">{k.venue}</span>{' '}
+                  <span className="text-neutral-500">({k.jenisVenue}{k.pasangan ? ` · ${k.pasangan}` : ''} · dari {k.dari.join('/')})</span>
+                  {k.url && <a href={k.url} target="_blank" rel="noopener noreferrer" className="ml-1 text-amber-300 underline decoration-dotted">buka ↗</a>}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+        <ul className="mt-3 space-y-0.5 text-[10.5px] text-neutral-500">
+          {vm.catatan.map((c, i) => <li key={i}>— {c}</li>)}
+        </ul>
       </Kartu>
 
       {/* ===== DEX pairs ===== */}
@@ -5973,7 +6051,7 @@ function TabSumber({ s }: { s: SumberData }) {
             <tbody className="font-mono">
               {s.dexPairs.map((p, i) => (
                 <tr key={i} className="border-t border-white/5">
-                  <td className="px-2 py-1.5 text-neutral-200">{p.dex}</td>
+                  <td className="px-2 py-1.5 text-neutral-200">{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-teal-200 underline decoration-dotted underline-offset-2 hover:text-teal-100" title={`${p.dex} → ${p.url}`}>{p.dex} ↗</a> : p.dex}</td>
                   <td className="text-neutral-400">{p.pasangan}</td>
                   <td className="text-neutral-300">${fmtToken(p.likuidasiUsd)}</td>
                   <td className="text-neutral-300">${fmtToken(p.vol24Usd)}</td>
@@ -5986,7 +6064,7 @@ function TabSumber({ s }: { s: SumberData }) {
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-neutral-500">Sumber: DEXScreener + GeckoTerminal (kontrak {s.dexPairs.length ? '0x29cC…DcA di Base' : '—'}).</p>
+        <p className="mt-2 text-[11px] text-neutral-500">Sumber: DEXScreener + GeckoTerminal (kontrak {s.dexPairs.length ? '0x29cC…DcA di Base' : '—'}). Klik nama DEX (↗) = buka halaman pool di website DEX itu.</p>
       </Kartu>
 
       {/* ===== matriks sumber ===== */}

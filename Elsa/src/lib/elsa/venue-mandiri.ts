@@ -80,7 +80,7 @@ export type TemuanDS = {
   dex?: string; pasangan?: string; url?: string | null;
   harga?: number | null; vol24Usd?: number | null;
 };
-export type TemuanGT = { nama?: string; url?: string | null; vol24Usd?: number | null };
+export type TemuanGT = { nama?: string; dex?: string | null; url?: string | null; vol24Usd?: number | null };
 export type RambuSweep = {
   cgMentah: TemuanCG[] | null;
   ds: TemuanDS[] | null;
@@ -136,11 +136,22 @@ const ALIAS: Record<string, string> = {
   lbankinfo: 'lbank', 'bitmart2': 'bitmart', htxcom: 'htx',
   kcexcom: 'kcex', nonkycio: 'nonkyc', 'ourbitcom': 'ourbit',
   whitebitcom: 'whitebit', 'xtcom': 'xt', toobitcom: 'toobit',
+  // kembaran nama agregator vs venue asli — satu venue HARUS satu baris
+  pancakeswapv3: 'pancakeswap', pancakeswapv2: 'pancakeswap',
+  uniswapv3: 'uniswap', uniswapv2: 'uniswap',
+  aerodromefinance: 'aerodrome', sushiswap: 'sushiswap',
+  bybitspot: 'bybit', kucoinspot: 'kucoin', mexcspot: 'mexc',
 };
 export function kunciVenue(nama: string): string {
-  const k = nama.toLowerCase().replace(/[^a-z0-9]/g, '');
+  // buang penjelasan dalam kurung dulu: "Bybit (Spot)" == "Bybit", "Pancakeswap V3 (Base)" == "Pancakeswap V3"
+  const dasar = nama.replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const k = ALIAS[dasar] ?? dasar;
   return ALIAS[k] ?? k;
 }
+
+// pengenal DEX — agregator kadang salah menandai pool DEX sebagai "exchange":
+// Pancakeswap V3 (Base) dari Paprika diberi category "exchange" — padahal ia pool DEX
+const POLA_DEX = /swap|dex|aerodrome|velodrome|curve|balancer|camelot|raydium|orca|kyber|dodo|maverick|solidly|equalizer|swapsicle|osmosis|thorchain|uniswap|pancake|sushi|baseswap|aerodrome|clipper|oogo|zyberswap|baseswap/i;
 
 // ---------- peta URL cadangan (hanya beranda resmi, BERLABEL) ----------
 // Dipakai HANYA bila kanal gali tidak memberi tautan pasangan —
@@ -157,7 +168,6 @@ const PETA_URL: Record<string, { url: string; jenis: 'pasangan' | 'beranda' }> =
   bitget: { url: 'https://www.bitget.com', jenis: 'beranda' },
   bingx: { url: 'https://bingx.com', jenis: 'beranda' },
   toobit: { url: 'https://www.toobit.com', jenis: 'beranda' },
-  xt: { url: 'https://www.xt.com', jenis: 'beranda' },
   ourbit: { url: 'https://www.ourbit.com', jenis: 'beranda' },
   whitebit: { url: 'https://whitebit.com', jenis: 'beranda' },
   upbit: { url: 'https://upbit.com', jenis: 'beranda' },
@@ -172,6 +182,11 @@ const PETA_URL: Record<string, { url: string; jenis: 'pasangan' | 'beranda' }> =
   coinw: { url: 'https://www.coinw.com', jenis: 'beranda' },
   p2b: { url: 'https://p2b.com', jenis: 'beranda' },
   bitvenus: { url: 'https://www.bitvenus.com', jenis: 'beranda' },
+  bitunix: { url: 'https://www.bitunix.com', jenis: 'beranda' },
+  aerodrome: { url: 'https://aerodrome.finance', jenis: 'beranda' },
+  pancakeswap: { url: 'https://pancakeswap.finance', jenis: 'beranda' },
+  uniswap: { url: 'https://app.uniswap.org', jenis: 'beranda' },
+  xt: { url: 'https://www.xt.com/trade/elsa_usdt', jenis: 'pasangan' },
   dexscreener: { url: 'https://dexscreener.com/base/0x29cc30f9d113b356ce408667aa6433589cecbdca', jenis: 'pasangan' },
   geckoterminal: { url: 'https://www.geckoterminal.com/base/tokens/0x29cc30f9d113b356ce408667aa6433589cecbdca', jenis: 'pasangan' },
 };
@@ -303,14 +318,17 @@ export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandir
 
   // ---- kanal 2: CoinPaprika markets (agregator independen — id elsa-heyelsa) ----
   try {
-    type PMarket = { exchange_name?: string; pair?: string; category?: string; market_url?: string; quotes?: { USD?: { price?: number; volume_24h?: number } } };
+    type PMarket = { exchange_name?: string; exchange_id?: string; pair?: string; category?: string; market_url?: string; quotes?: { USD?: { price?: number; volume_24h?: number } } };
     const j = (await ambilJson('https://api.coinpaprika.com/v1/coins/elsa-heyelsa/markets')) as PMarket[];
     if (!Array.isArray(j) || !j.length) throw new Error('paprika: daftar kosong');
     let n = 0;
     for (const m of j) {
       const nama = m.exchange_name; const harga = m.quotes?.USD?.price ?? null;
       if (!nama || !harga || harga <= 0) continue;
-      const jenis: VenueJenis = m.category === 'dex' ? 'DEX' : 'CEX';
+      // klasifikasi jujur: category resmi + pola nama DEX (paprika kadang salah
+      // menandai pool DEX sebagai "exchange" — Pancakeswap V3 (Base) contohnya)
+      const idDex = POLA_DEX.test(m.exchange_id ?? '') || POLA_DEX.test(nama);
+      const jenis: VenueJenis = m.category === 'dex' || idDex ? 'DEX' : 'CEX';
       catatTemuan(temuan, nama, jenis, m.pair ?? null, 'paprika', harga, m.quotes?.USD?.volume_24h ?? null,
         m.market_url ?? null, m.market_url ? 'pasangan' : null, m.market_url ? 'paprika-market-url' : null, 5);
       n++;
@@ -332,13 +350,15 @@ export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandir
     gali.push({ id: 'dexscreener', label: 'DEXScreener pools', status: 'MATI', ditemukan: 0, ket: 'tidak terbaca sweep ini' });
   }
 
-  // ---- kanal 4: GeckoTerminal pools (DEX on-chain Base) ----
+  // ---- kanal 4: GeckoTerminal pools (DEX on-chain Base) — nama DEX asli diekstrak
+  // dari relationships.dex (mis. "base_pancakeswap-v3" → "Pancakeswap V3"), bukan
+  // memakai nama agregator sendiri — GeckoTerminal bukan venue, ia pengintai ----
   if (rambu.gt && rambu.gt.length) {
     for (const p of rambu.gt) {
-      catatTemuan(temuan, 'GeckoTerminal', 'DEX', p.nama ?? null, 'geckoterminal',
+      catatTemuan(temuan, p.dex ?? 'GeckoTerminal', 'DEX', p.nama ?? null, 'geckoterminal',
         null, p.vol24Usd ?? null, p.url ?? null, p.url ? 'pasangan' : null, p.url ? 'geckoterminal-pool' : null, 3);
     }
-    gali.push({ id: 'geckoterminal', label: 'GeckoTerminal pools', status: 'HIDUP', ditemukan: rambu.gt.length, ket: 'kedalaman pool DEX — halaman pool resmi GT' });
+    gali.push({ id: 'geckoterminal', label: 'GeckoTerminal pools', status: 'HIDUP', ditemukan: rambu.gt.length, ket: 'pool DEX Base — nama DEX asli dari relasi pool, klik menuju halaman pool' });
   } else {
     gali.push({ id: 'geckoterminal', label: 'GeckoTerminal pools', status: 'MATI', ditemukan: 0, ket: 'tidak terbaca sweep ini' });
   }
@@ -397,6 +417,12 @@ export async function denyutVenueMandiri(rambu: RambuSweep): Promise<VenueMandir
     }
   }
   for (const [k, e] of Object.entries(ledger.entri)) {
+    // tautan cadangan berlabel: kanal gali tak memberi URL → peta beranda/pasangan resmi
+    // (urlJenis 'beranda' jelas menandai ini bukan link pasangan — hukum fallback berlabel)
+    if (!e.url) {
+      const cad = PETA_URL[k];
+      if (cad) { e.url = cad.url; e.urlJenis = cad.jenis; e.urlAsal = 'peta-cadangan'; }
+    }
     if (kunciTerlihat.has(k)) continue;
     e.sweepsHilang++;
     if (e.sweepsHilang === 3) { // tepat di ambang — event HILANG hanya sekali
