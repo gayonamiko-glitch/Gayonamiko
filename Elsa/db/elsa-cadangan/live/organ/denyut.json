@@ -1,32 +1,32 @@
 {
- "at": "2026-12-27T05:53:55.993Z",
+ "at": "2026-12-27T05:54:35.809Z",
  "organ": [
   {
    "id": "arena",
    "label": "ARENA V17 (payload induk)",
    "intervalTargetMs": 180000,
    "catatan": "mandat E12.1 — denyut 3 mnt terbukti, bukan deklaratif",
-   "denyutKe": 2,
-   "nOk": 2,
+   "denyutKe": 3,
+   "nOk": 3,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-27T05:48:35.466Z",
-   "atTerakhirCoba": "2026-12-27T05:51:35.688Z",
-   "atBerhasilTerakhir": "2026-12-27T05:51:35.688Z",
-   "durMsTerakhir": 10,
-   "durMsRata": 14,
-   "intervalAktualMsTerakhir": 180222,
+   "atTerakhirCoba": "2026-12-27T05:54:35.800Z",
+   "atBerhasilTerakhir": "2026-12-27T05:54:35.800Z",
+   "durMsTerakhir": 9,
+   "durMsRata": 12,
+   "intervalAktualMsTerakhir": 180112,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
     "catatan": "payload penuh dibangun ulang (cache dilumpuhkan) — modal & lintasan ikut terhitung",
-    "harga": 0.08463,
+    "harga": 0.08384,
     "arah": "SELL",
-    "keyakinan": 59,
+    "keyakinan": 57,
     "lintasanAda": true,
     "modalAda": true,
-    "pradugaAda": false
+    "pradugaAda": true
    }
   },
   {
