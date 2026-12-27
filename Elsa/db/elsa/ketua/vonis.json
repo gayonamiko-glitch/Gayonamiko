@@ -1,43 +1,7 @@
 {
- "at": "2026-12-27T11:46:08.468Z",
- "sig": "SELL|71|0.08322|0.0813892|0.0848844",
+ "at": "2026-12-27T11:49:53.452Z",
+ "sig": "SELL|73|0.08322|0.0813892|0.0848844",
  "riwayat": [
-  {
-   "at": "2026-12-27T10:11:23.251Z",
-   "sig": "BUY|51|0.0837|0.0855414|0.0821934",
-   "arah": "BUY",
-   "keyakinan": 51,
-   "guard": "EKSEKUSI",
-   "entry": 0.0837,
-   "target": 0.0855414,
-   "targetPct": 2.2,
-   "stop": 0.0821934,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-27T10:12:57.747Z",
-   "sig": "BUY|51|0.08367|0.0855107|0.0821639",
-   "arah": "BUY",
-   "keyakinan": 51,
-   "guard": "EKSEKUSI",
-   "entry": 0.08367,
-   "target": 0.0855107,
-   "targetPct": 2.2,
-   "stop": 0.0821639,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-27T10:14:54.335Z",
-   "sig": "BUY|51|0.08369|0.0855312|0.0821836",
-   "arah": "BUY",
-   "keyakinan": 51,
-   "guard": "EKSEKUSI",
-   "entry": 0.08369,
-   "target": 0.0855312,
-   "targetPct": 2.2,
-   "stop": 0.0821836,
-   "stopPct": 1.8
-  },
   {
    "at": "2026-12-27T10:16:42.830Z",
    "sig": "SELL|71|0.08322|0.0813892|0.0848844",
@@ -475,6 +439,42 @@
    "sig": "SELL|71|0.08322|0.0813892|0.0848844",
    "arah": "SELL",
    "keyakinan": 71,
+   "guard": "EKSEKUSI",
+   "entry": 0.08322,
+   "target": 0.0813892,
+   "targetPct": 2.2,
+   "stop": 0.0848844,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-27T11:48:48.794Z",
+   "sig": "SELL|70|0.08322|0.0813892|0.0848844",
+   "arah": "SELL",
+   "keyakinan": 70,
+   "guard": "EKSEKUSI",
+   "entry": 0.08322,
+   "target": 0.0813892,
+   "targetPct": 2.2,
+   "stop": 0.0848844,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-27T11:49:18.092Z",
+   "sig": "SELL|69|0.08322|0.0813892|0.0848844",
+   "arah": "SELL",
+   "keyakinan": 69,
+   "guard": "EKSEKUSI",
+   "entry": 0.08322,
+   "target": 0.0813892,
+   "targetPct": 2.2,
+   "stop": 0.0848844,
+   "stopPct": 2
+  },
+  {
+   "at": "2026-12-27T11:49:53.452Z",
+   "sig": "SELL|73|0.08322|0.0813892|0.0848844",
+   "arah": "SELL",
+   "keyakinan": 73,
    "guard": "EKSEKUSI",
    "entry": 0.08322,
    "target": 0.0813892,
