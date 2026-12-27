@@ -5972,7 +5972,7 @@ function TabSumber({ s }: { s: SumberData }) {
       </Kartu>
 
       {/* ===== PETA VENUE MANDIRI — organ yang menggali exchange sendiri (mandat pemilik 2026-12-28, trace 1a2b9c6a5d5be99d: "apakah otomatis mandiri bertambah atau senantiasa saya harus hubungi anda untuk update venue itu untuk tambah gali exchange? ... Selayaknya harus mampu mandiri") ===== */}
-      <Kartu className="border-amber-400/30 bg-amber-500/5">
+      {vm && <Kartu className="border-amber-400/30 bg-amber-500/5">
         <JudulKecil warna="text-amber-300">venue mandiri — peta menggali exchange SENDIRI, exchange baru menambah dirinya (sweep ke-{vm.sweepKe} · tiap {Math.round(vm.intervalDetik / 60)} menit · {vm.at ? umurPendek(vm.at) : '—'})</JudulKecil>
         <p className="mt-1 text-[12px] leading-relaxed text-neutral-300">
           <b className="text-amber-300">Tidak perlu hubungi siapa pun.</b> Setiap denyut jantung sumber (5 menit, dari dalam server — walau panel tak dibuka) peta venue menggali {vm.gali.length} kanal sekaligus. Exchange baru yang memasangkan ELSA terbaca OTOMATIS — probe ticker langsung menangkap listing baru bahkan SEBELUM agregator mengindeksnya — lalu masuk ledger, diberi tautan ke website exchange itu, dan diumumkan di feed kejadian. Nol venue dikarang: hanya didaftar bila kanal gali MELIHATNYA hidup.
@@ -6038,7 +6038,7 @@ function TabSumber({ s }: { s: SumberData }) {
         <ul className="mt-3 space-y-0.5 text-[10.5px] text-neutral-500">
           {vm.catatan.map((c, i) => <li key={i}>— {c}</li>)}
         </ul>
-      </Kartu>
+      </Kartu>}
 
       {/* ===== DEX pairs ===== */}
       <Kartu>
