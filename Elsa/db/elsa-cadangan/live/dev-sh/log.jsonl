@@ -117100,3 +117100,19 @@
 {"at":"2026-12-28T09:45:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":5947,"mode":"dev.sh"}}
 {"at":"2026-12-28T09:46:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":5977,"mode":"dev.sh"}}
 {"at":"2026-12-28T09:46:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":6008,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:47:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":6029,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T09:47:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":6042,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T09:47:25.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-28T09:47:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 55ms (compile: 18ms, proxy.ts: 1754µs, render: 35ms)  GET /api/elsa/wallstreet 200 in 33ms (compile: 9ms, proxy.ts: 5ms, render: 18ms)  GET /api/elsa/nadi 200 in 580ms (compile: 13ms, proxy.ts: 3ms, render: 564ms)  GET /api/el","restart_ke":1}}
+{"at":"2026-12-28T09:47:25.000Z","peristiwa":"MULAI","detail":{"pid":771,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-28T09:47:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T09:47:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T09:47:59.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/bissbol 200 in 9.9s (compile: 311ms, proxy.ts: 3ms, render: 9.6s)  GET /api/elsa/gravitas 200 in 12.1s (compile: 925ms, proxy.ts: 4ms, render: 11.2s)  GET /api/elsa/radar-roso 200 in 1056ms (compile: 1041ms, proxy.ts: 11ms, render: 4ms)  GET /ap","restart_ke":2}}
+{"at":"2026-12-28T09:47:59.000Z","peristiwa":"MULAI","detail":{"pid":1380,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-28T09:48:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T09:48:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":54,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:49:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":85,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:49:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":115,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:50:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":146,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:50:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":176,"mode":"dev.sh"}}
+{"at":"2026-12-28T09:51:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":206,"mode":"dev.sh"}}
