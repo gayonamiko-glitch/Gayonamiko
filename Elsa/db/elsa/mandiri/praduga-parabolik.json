@@ -1,14 +1,14 @@
 {
- "at": "2026-12-28T11:57:30Z",
+ "at": "2026-12-28T12:02:40Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.09216,
+ "harga": 0.09221,
  "puncak24j": 0.10217,
- "umurPuncakMenit": 197.2,
- "drawdownPct": 9.8,
+ "umurPuncakMenit": 202.3,
+ "drawdownPct": 9.75,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 197 mnt lalu, harga 9.8% di bawahnya",
+  "puncak 24j 202 mnt lalu, harga 9.8% di bawahnya",
   "tarik-balik 9.8% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-28T11:57:30Z",
+  "at": "2026-12-28T12:02:40Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-28T10:56:29Z",
+  "prediksiAt": "2026-12-28T11:01:39Z",
   "prediksi": "LEMAH",
-  "harga0": 0.09255,
-  "harga60m": 0.09216,
-  "chgPct": -0.42,
+  "harga0": 0.0931,
+  "harga60m": 0.09221,
+  "chgPct": -0.96,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-28T11:57:30Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.54M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.87% / Dropstab +24.60%",
+  "at": "2026-12-28T12:02:40Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.54M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +3.87% / Dropstab +24.60%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318538067,
+  "modelBeredar": 318540206,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.87,
    "vsDropstabPct": 24.6,
@@ -74,7 +74,7 @@
   "peristiwaDatang": [
    {
     "tgl": "2027-01-20",
-    "hari": 23,
+    "hari": 22,
     "tipe": "VESTING",
     "kejadian": "AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan",
     "jumlah": "175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan)",
