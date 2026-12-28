@@ -1,18 +1,1 @@
-{
- "at": "2026-12-28T10:53:55.608Z",
- "atTerakhir": "2026-12-28T10:53:55.608Z",
- "detakKe": 142258,
- "aksiTeks": "runtime #203 · sasaran [kerja-dalam] pertumbuhan · kerja TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · heap 38%",
- "sasaran": "Neuron Guru (LLM)",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 885 mnt (batas 120 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "pertumbuhan",
- "kerjaHttp": 200,
- "kerjaBukti": "TULIS-BARU",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.1",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-28T10:57:04.104Z", "atTerakhir": "2026-12-28T10:57:04.104Z", "detakKe": 142270, "aksiTeks": "sasaran [ORGAN-BAHAYA] Neuron Guru (LLM) · kerja dalam upgrade/TULIS-BARU (http 200) · ujian 200 · push TIDAK · kode 200 · umur push 0.0j", "sasaran": "Neuron Guru (LLM)", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 889 mnt (batas 120 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "upgrade", "kerjaHttp": "200", "kerjaBukti": "TULIS-BARU", "kodeHttp": "200", "ujianHttp": "200", "umurPushJam": "0.0", "push": "TIDAK"}
