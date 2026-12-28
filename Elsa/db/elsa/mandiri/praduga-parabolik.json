@@ -1,14 +1,14 @@
 {
- "at": "2026-12-28T01:42:47Z",
+ "at": "2026-12-28T01:47:58Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.08307,
+ "harga": 0.08308,
  "puncak24j": 0.08813,
- "umurPuncakMenit": 820.9,
- "drawdownPct": 5.74,
+ "umurPuncakMenit": 825.9,
+ "drawdownPct": 5.73,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK 11.2% (2026-12-22 08:48 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 821 mnt lalu, harga 5.7% di bawahnya",
+  "puncak 24j 826 mnt lalu, harga 5.7% di bawahnya",
   "tarik-balik 5.7% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-28T01:42:47Z",
+  "at": "2026-12-28T01:47:58Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-28T00:41:49Z",
+  "prediksiAt": "2026-12-28T00:46:58Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08416,
-  "harga60m": 0.08307,
-  "chgPct": -1.3,
+  "harga0": 0.08347,
+  "harga60m": 0.08308,
+  "chgPct": -0.47,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-28T01:42:47Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.28M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.78% / Dropstab +24.50%",
+  "at": "2026-12-28T01:47:58Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.29M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.78% / Dropstab +24.50%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318283325,
+  "modelBeredar": 318285473,
   "adilanSilang": {
    "vsCoinGeckoPct": 3.78,
    "vsDropstabPct": 24.5,
