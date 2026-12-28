@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T10:09:02.390Z",
+ "at": "2026-12-28T10:19:02.076Z",
  "besar": [
   {
    "hash": "0xe915909b3e337437cbe5fbb44bfb4604f053bcac85084b071c8e323951e55baa",
@@ -18,24 +18,6 @@
    "usd": null,
    "waktu": "2026-12-28T10:07:32.000Z",
    "blok": 76310385
-  },
-  {
-   "hash": "0x31862ced7b3ee44a774cba728d18f631150e25dc92e5e5883b2e462ac92090f1",
-   "dari": "0x31f34c1b049aa0bd91d25a2508c4cf533bdf502b",
-   "ke": "0x0da800862633e6b10a295c16accde5b7f01bbdd8",
-   "elsa": 466467,
-   "usd": null,
-   "waktu": "2026-12-28T09:59:55.000Z",
-   "blok": 76308097
-  },
-  {
-   "hash": "0x5d6ae5d08003df19d150db4349da008032974c533cf6713f6e62c1d057c14eb1",
-   "dari": "0x340b4bbcb7e307d4831521d3570a217c58cb7257",
-   "ke": "0x31f34c1b049aa0bd91d25a2508c4cf533bdf502b",
-   "elsa": 292878,
-   "usd": null,
-   "waktu": "2026-12-28T09:53:57.000Z",
-   "blok": 76306311
   }
  ]
 }
