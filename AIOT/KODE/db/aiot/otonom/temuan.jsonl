@@ -75,3 +75,4 @@
 {"at":"2026-12-28T09:11:19+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-16 — penjaga jiwa dipanggil"}
 {"at":"2026-12-28T09:11:28+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-16 (surat aman, tidak dihapus)"}
 {"at":"2026-12-28T09:11:37+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-22 — penjaga jiwa dipanggil"}
+{"at":"2026-12-28T09:11:49+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-22 (surat aman, tidak dihapus)"}
