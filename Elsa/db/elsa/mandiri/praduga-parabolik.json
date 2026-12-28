@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T19:15:32Z",
+ "at": "2026-12-28T19:18:37Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
  "harga": 0.08801,
  "puncak24j": 0.10217,
- "umurPuncakMenit": 635.2,
+ "umurPuncakMenit": 638.2,
  "drawdownPct": 13.86,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 635 mnt lalu, harga 13.9% di bawahnya",
+  "puncak 24j 638 mnt lalu, harga 13.9% di bawahnya",
   "tarik-balik 13.9% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-28T19:15:32Z",
+  "at": "2026-12-28T19:18:37Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-28T18:15:31Z",
+  "prediksiAt": "2026-12-28T18:17:36Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08845,
+  "harga0": 0.08847,
   "harga60m": 0.08801,
-  "chgPct": -0.5,
+  "chgPct": -0.52,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-28T19:15:32Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.72M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +3.92% / Dropstab +24.67%",
+  "at": "2026-12-28T19:18:37Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.72M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +3.93% / Dropstab +24.67%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318719585,
+  "modelBeredar": 318720867,
   "adilanSilang": {
-   "vsCoinGeckoPct": 3.92,
+   "vsCoinGeckoPct": 3.93,
    "vsDropstabPct": 24.67,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
