@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T09:01:20.650Z",
+ "at": "2026-12-28T09:04:22.538Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,22 +7,22 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 144556893,
+   "pesanTotal": 144601641,
    "kejadianKoin": 0,
    "sambungUlang": 4971,
-   "atTerakhir": "2026-12-28T09:01:10.938Z"
+   "atTerakhir": "2026-12-28T09:04:10.938Z"
   },
   "bybit": {
    "koneksi": "PUTUS",
    "pesanTotal": 285842,
    "kejadianKoin": 10,
-   "sambungUlang": 16453,
+   "sambungUlang": 16476,
    "atTerakhir": "2026-12-26T04:49:06.361Z"
   }
  },
  "kejadianKoin": 10,
- "pesanTotal": 144842735,
- "sambungUlang": 21424,
+ "pesanTotal": 144887483,
+ "sambungUlang": 21447,
  "sejakLahir": "2026-12-18T02:54:50.711Z",
  "klasterTerakhir": {
   "venue": "bybit",
@@ -125,18 +125,18 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.09182,
+  "hargaKini": 0.09214,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
-   "harga": 0.093,
-   "jarakPct": 1.29,
+   "harga": 0.0935,
+   "jarakPct": 1.48,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.087229,
+   "harga": 0.087533,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
@@ -155,19 +155,19 @@
   },
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.093,
+   "harga": 0.0935,
    "fuel": 0,
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 1.29
+   "jarakPct": 1.48
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
  "oiCliff": {
   "gate": {
-   "oiUsd": 1765146.7808,
-   "drop5mPct": -2.16,
+   "oiUsd": 1756900.7682,
+   "drop5mPct": -0.47,
    "nSampel": 30
   },
   "bybit": {
@@ -175,11 +175,11 @@
    "drop5mPct": 0,
    "nSampel": 30
   },
-  "bakarMassal": true,
+  "bakarMassal": false,
   "dasar": "INDIKASI",
-  "bukti": "OI turun mendadak (Gate -2.16% · Bybit 0.00% dalam 5m) — bakar massal tersiar walau per-order WS senyap; INDIKASI (posisi juga bisa ditutup sukarela)"
+  "bukti": null
  },
- "hargaKini": 0.09182,
+ "hargaKini": 0.09214,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
