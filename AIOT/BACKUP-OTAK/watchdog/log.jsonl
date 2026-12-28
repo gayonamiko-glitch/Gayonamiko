@@ -1,9 +1,3 @@
-{"at":"2026-12-28T08:57:52+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
-{"at":"2026-12-28T08:57:54+00:00","jenis":"ZOMBIE","pesan":"pid 28240 hidup tapi denyut beku 2220729dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-28T08:57:54+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-28T08:57:54+00:00","jenis":"ZOMBIE","pesan":"pid 28240 hidup tapi denyut beku 2220729dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
-{"at":"2026-12-28T08:57:54+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
-{"at":"2026-12-28T08:58:42+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
 {"at":"2026-12-28T08:58:42+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
 {"at":"2026-12-28T08:58:44+00:00","jenis":"ZOMBIE","pesan":"pid 28817 hidup tapi denyut beku 2221011dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2026-12-28T08:58:44+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
@@ -198,3 +192,9 @@
 {"at":"2026-12-28T09:09:54+00:00","jenis":"PREVIEW-PADAM","pesan":""}
 {"at":"2026-12-28T09:12:22+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
 {"at":"2026-12-28T09:12:22+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-28T09:15:29+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-28T09:15:29+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-28T09:16:32+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
+{"at":"2026-12-28T09:16:32+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
+{"at":"2026-12-28T09:18:49+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-28T09:18:49+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
