@@ -2246,3 +2246,4 @@
 {"at":"2026-12-28T05:22:12.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-28T05:22:19.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
 {"at":"2026-12-28T05:22:19.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-28T05:26:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":497,"rss_server_mb":1817}}
