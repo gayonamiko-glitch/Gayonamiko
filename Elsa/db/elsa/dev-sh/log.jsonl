@@ -115555,3 +115555,5 @@
 {"at":"2026-12-28T00:16:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1719,"mode":"dev.sh"}}
 {"at":"2026-12-28T00:16:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1749,"mode":"dev.sh"}}
 {"at":"2026-12-28T00:17:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1780,"mode":"dev.sh"}}
+{"at":"2026-12-28T00:17:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":1807,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T00:18:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":1837,"mode":"dev.sh"}}
