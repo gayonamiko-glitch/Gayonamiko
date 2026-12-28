@@ -1,6 +1,6 @@
 # BEDAH PRADUGA — ORGAN TANPA PLAFON (hukum 25)
 
-Diperbarui: 2026-12-28T07:41:55Z · Sumber: pantau-permenit.jsonl (1419 detik), kejar-cuan.json, kasus.json.
+Diperbarui: 2026-12-28T13:42:09Z · Sumber: pantau-permenit.jsonl (1384 detik), kejar-cuan.json, kasus.json.
 
 ## 1. MAYAT — DUA KASUS TANDA TANGAN
 - **KASUS-001 MELONJAK +41.7% (11-26 03:16Z)**: AKUMULASI SENYAP 145 mnt → IGNISI 13 mnt (+12.7%, volume 9.9× baseline) → KONVERSI ke 0.1176. Vonis saat itu "BUNUH_LONG — tanpa pola besar"; jantung SHORT 0.1140 di puncak akumulasi → harga melanjutkan +41.7%.
@@ -8,24 +8,24 @@ Diperbarui: 2026-12-28T07:41:55Z · Sumber: pantau-permenit.jsonl (1419 detik), 
 - **AKAR BERSAMA**: peta arah berhenti terlalu dini ("sudah cukup") padahal rantai gelombang masih hidup.
 
 ## 2. SIKLUS EKUITAS TERBUANG (bukti luka, dari kejar-cuan)
-- 2026-12-01T10:57: 1312→654 (-50%)
-- 2026-12-01T11:36: 1207→598 (-50%)
-- 2026-12-02T01:22: 1215→600 (-51%)
-- 2026-12-02T05:41: 1186→582 (-51%)
-- 2026-12-02T11:42: 1095→541 (-51%)
 - 2026-12-02T13:47: 1065→528 (-50%)
 - 2026-12-02T14:26: 1043→515 (-51%)
 - 2026-12-02T21:38: 1011→500 (-51%)
+- 2026-12-28T08:30: 1173→582 (-50%)
+- 2026-12-28T08:39: 1166→580 (-50%)
+- 2026-12-28T08:54: 1114→520 (-53%)
+- 2026-12-28T09:21: 1034→511 (-51%)
+- 2026-12-28T11:51: 1011→500 (-51%)
 
 ## 3. KEADAAN SEKARANG (organ membaca, tanpa plafon)
-- Harga 0.09174 · puncak 24j 0.09302 (55 mnt lalu) · tarik-balik 1.4% · naik dari dasar 14.4%
-- Fase: **NETRAL** · Skor MASIH-NAIK: **39.5/100**
-- Jawaban: BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur
+- Harga 0.09006 · puncak 24j 0.10217 (302 mnt lalu) · tarik-balik 11.8% · naik dari dasar 12.3%
+- Fase: **NETRAL** · Skor MASIH-NAIK: **23.9/100**
+- Jawaban: BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur
 - Kecocokan kasus: [{"kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": 16.9}, {"kasus": "MELONJAK +11.3% (2026-12-28 05:01 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": 11.3}]
 
 ## 4. KALENDER TOKENOMIK RESMI (tanggal keras, bukan tebakan)
-- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.43M ELSA · LANGKAH 2027-01-20 dalam 23 hari: 25.46M/bulan · vs CoinGecko +3.83% / Dropstab +24.56%
-- 2027-01-20 (dalam 23 hari) [VESTING·PERKIRAAN]: AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan — 175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan) (sumber: https://docs.heyelsa.ai/elsa-white-paper/heyelsa-mica-whitepaper)
+- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.58M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +3.88% / Dropstab +24.62%
+- 2027-01-20 (dalam 22 hari) [VESTING·PERKIRAAN]: AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan — 175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan) (sumber: https://docs.heyelsa.ai/elsa-white-paper/heyelsa-mica-whitepaper)
 
 ## 5. HUKUM ORGAN
 1. Tinggi DILARANG menjadi alasan berhenti — tidak ada "terlalu jauh".
