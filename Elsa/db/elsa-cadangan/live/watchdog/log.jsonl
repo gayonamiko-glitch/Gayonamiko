@@ -54807,3 +54807,6 @@
 {"at":"2026-12-28T16:01:59.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-28T16:03:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-28T16:04:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-28T16:05:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-28T16:05:48.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-28T16:06:07.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
