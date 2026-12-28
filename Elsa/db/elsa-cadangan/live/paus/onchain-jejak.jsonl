@@ -722,3 +722,5 @@
 {"at":"2026-12-28T08:00:05.077Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6077946,"delta":-34388,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.09399}
 {"at":"2026-12-28T08:10:06.425Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6064229,"delta":-13717,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.09382}
 {"at":"2026-12-28T08:15:42.088Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":6023720,"delta":-40509,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.096655}
+{"at":"2026-12-28T08:30:20.020Z","alamat":"0xc882b111a75c0c657fc507c04fbfcd2cc984f071","holding":32258261,"delta":-1035089,"label":"Gate 5 | Exchange | Gate","jenisLabel":"TERVERIFIKASI","hargaRef":0.09907}
+{"at":"2026-12-28T08:30:20.020Z","alamat":"0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f","holding":5849401,"delta":-174319,"label":"Exchange | KuCoin 57 | note_0","jenisLabel":"TERVERIFIKASI","hargaRef":0.09907}
