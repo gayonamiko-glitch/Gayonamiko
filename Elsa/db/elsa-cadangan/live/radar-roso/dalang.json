@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T15:51:55.037Z",
+ "at": "2026-12-28T15:56:55.650Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -8,13 +8,14 @@
   "skor": {
    "korbanShort": 2,
    "untungShort": 0,
-   "korbanLong": 0,
+   "korbanLong": 1,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
    "funding tipis vs rata (+0.000%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "LSR akun 0.8039 — ritel membidik short ke arah kuat (FAKTA Gate)"
+   "LSR akun 0.8137 — ritel membidik short ke arah kuat (FAKTA Gate)",
+   "dinding ask spot imbalanced -0.19 — distribusi ke atas (FAKTA order book)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -40,7 +41,7 @@
     "nama": "LSR-PANCING",
     "kondisi": "LSR akun ritel terlalu satu sisi (umpan terpasang)",
     "ambang": "naik <0.85 · turun >1.5",
-    "nilaiKini": "0.8039",
+    "nilaiKini": "0.8137",
     "status": "SENJATA",
     "arah": "NAIK"
    },
@@ -48,7 +49,7 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.09000 (+1.26%)",
+    "nilaiKini": "0.09000 (+1.16%)",
     "status": "SENJATA",
     "arah": "ATAS"
    },
@@ -56,15 +57,16 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.039",
-    "status": "DINGIN",
-    "arah": "NULL"
+    "nilaiKini": "-0.186",
+    "status": "SENJATA",
+    "arah": "TURUN"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
    "LSR-PANCING",
-   "SEROK-MAGNET"
+   "SEROK-MAGNET",
+   "SPOT-ABSORPSI"
   ],
   "koinsidenTangga": 1,
   "arahKoinsiden": "NAIK"
@@ -86,11 +88,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -111,11 +113,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -136,11 +138,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -161,11 +163,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -186,11 +188,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -211,11 +213,11 @@
      },
      {
       "k": null,
-      "harga": 0.0905
+      "harga": 0.091
      },
      {
       "k": null,
-      "harga": 0.091
+      "harga": 0.0915
      }
     ],
     "targetSerok": 0.09,
@@ -225,8 +227,8 @@
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
   "jangkar": [
    0.09,
-   0.0905,
    0.091,
+   0.0915,
    0.0935,
    0.098,
    0.1,
@@ -236,7 +238,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 510,
+   "ms": 495,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -269,14 +271,14 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-28T15:51:55.038Z"
+   "at": "2026-12-28T15:56:55.651Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "DORONG NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 DORONG NAIK skor 29.2 (BBM 32, kepercayaan 63%) — funding +0.005% vs rata +0.005%, delta OI 12j +7.7%, LSR akun 0.80, imbalance 0.04; target serok 0.09000 (+1.26%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 DORONG NAIK skor 27.6 (BBM 33, kepercayaan 66%) — funding +0.005% vs rata +0.005%, delta OI 12j +7.7%, LSR akun 0.81, imbalance -0.19; target serok 0.09000 (+1.16%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
    "harga": 0.09,
@@ -284,7 +286,7 @@
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 1.26
+   "jarakPct": 1.16
   },
   "kejujuran": [
    "F1 dasar sumber: 5/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -330,7 +332,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.08600 — 0.08866 (FAKTA harga kini 0.08866) | target serok 0.09000 = +1.26% dari harga; fuel $0 | invalidasi di 0.08359 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 32/100 · kepercayaan 63% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah ATAS · pemicu senjata 3 (koinsiden 1) | split 2 masuk @ zona 0.08618 — 0.08885 (FAKTA harga kini 0.08885) | target serok 0.09000 = +1.16% dari harga; fuel $0 | invalidasi di 0.08368 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 33/100 · kepercayaan 66% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=3 · deltaOI=1 · lsr=1 · takerSkew=1 · likuidasiRiil=0 · serokOnchain=7 · momentum=2 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)",

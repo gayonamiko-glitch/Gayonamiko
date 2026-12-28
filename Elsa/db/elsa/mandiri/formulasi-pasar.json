@@ -1,8 +1,8 @@
 {
- "at": "2026-12-28T15:54:12Z",
+ "at": "2026-12-28T15:58:51Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08881,
+  "harga": 0.08896,
   "ubah24jPct": 0.0,
   "oi": 1962566,
   "oiD24Pct": 8.64,
@@ -18,9 +18,9 @@
   "poolSide": "ATAS",
   "poolLevel": 0.09073,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 44.0,
+  "pTargetPct": 43.8,
   "pStopPct": 74.9,
-  "edgeMC": -30.9,
+  "edgeMC": -31.1,
   "takut": 41.0,
   "organHidup": 56,
   "organBahaya": 7
@@ -31,24 +31,24 @@
   "qty": 5462.04,
   "entry": 0.0920145,
   "tp": 0.0955344,
-  "hargaKini": 0.08881,
-  "pnlMengambangUsd": -17.5,
-  "roePct": -3.48,
-  "ekuitasHidupUsd": 485.59,
+  "hargaKini": 0.08896,
+  "pnlMengambangUsd": -16.68,
+  "roePct": -3.32,
+  "ekuitasHidupUsd": 486.41,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08881 (+0.00% 24j). Vonis BUY/NAIK kepastian 78. OI 1962566 (+8.64% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta -0.24%). Monte Carlo pTarget 44% vs pStop 75% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $485.59 (-51.4% dari bibit $1000). Posisi LONG PnL $-17.50 ROE -3.48% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +105.9%).",
+  "bacaan": "Harga 0.08896 (+0.00% 24j). Vonis BUY/NAIK kepastian 78. OI 1962566 (+8.64% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta -0.24%). Monte Carlo pTarget 44% vs pStop 75% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $486.41 (-51.4% dari bibit $1000). Posisi LONG PnL $-16.68 ROE -3.32% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +105.6%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 485.59,
+  "ekuitas": 486.41,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 105.94,
-  "cuanTotalPct": -51.44,
+  "persenKeTonggak": 105.59,
+  "cuanTotalPct": -51.36,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
