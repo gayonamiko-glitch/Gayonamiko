@@ -448,3 +448,12 @@
 {"at":"2026-12-28T02:53:12.339Z","agenda":53,"skor":0,"dorong":74,"seret":74,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05628}
 {"at":"2026-12-28T02:58:14.267Z","agenda":53,"skor":0,"dorong":74,"seret":74,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05691}
 {"at":"2026-12-28T03:03:15.693Z","agenda":53,"skor":-2,"dorong":73,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05684}
+{"at":"2026-12-28T03:08:17.276Z","agenda":51,"skor":-5,"dorong":70,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05647}
+{"at":"2026-12-28T03:13:18.806Z","agenda":51,"skor":-7,"dorong":68,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05687}
+{"at":"2026-12-28T03:18:20.363Z","agenda":50,"skor":-7,"dorong":68,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05679}
+{"at":"2026-12-28T03:23:21.884Z","agenda":50,"skor":-8,"dorong":67,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.0573}
+{"at":"2026-12-28T03:33:24.967Z","agenda":51,"skor":-6,"dorong":69,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05695}
+{"at":"2026-12-28T03:38:26.445Z","agenda":49,"skor":-11,"dorong":64,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05724}
+{"at":"2026-12-28T03:43:28.020Z","agenda":48,"skor":-12,"dorong":63,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05731}
+{"at":"2026-12-28T03:48:30.058Z","agenda":48,"skor":-12,"dorong":63,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05721}
+{"at":"2026-12-28T03:53:31.761Z","agenda":49,"skor":-10,"dorong":65,"seret":75,"fakeLong":64,"fase":"TURUNKAN_LIKU_LONG_PALSU","verdict":"BAHAN_BAKAR_SIAP","zz":4.1,"harga":0.05662}
