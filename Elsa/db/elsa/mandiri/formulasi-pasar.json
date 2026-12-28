@@ -1,8 +1,8 @@
 {
- "at": "2026-12-28T03:38:44Z",
+ "at": "2026-12-28T03:43:56Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08227,
+  "harga": 0.08241,
   "ubah24jPct": 0.0,
   "oi": 1821580,
   "oiD24Pct": 1.89,
@@ -11,16 +11,16 @@
   "whaleTopSharePct": 50.7,
   "whaleDeltaPct": 0.13,
   "takerImbMa3": 0.0643,
-  "vonis": "SELL",
-  "arah": "TURUN",
-  "kepastian": 68,
-  "aksiKl": "SKIP",
-  "poolSide": "TAK-JELAS",
-  "poolLevel": 0,
+  "vonis": "BUY",
+  "arah": "NAIK",
+  "kepastian": 51,
+  "aksiKl": "WAIT",
+  "poolSide": "BAWAH",
+  "poolLevel": 0.09073,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 50.4,
-  "pStopPct": 64.2,
-  "edgeMC": -13.8,
+  "pTargetPct": 38.0,
+  "pStopPct": 63.7,
+  "edgeMC": -25.7,
   "takut": 24.0,
   "organHidup": 60,
   "organBahaya": 4
@@ -31,24 +31,24 @@
   "qty": 3957.45,
   "entry": 0.082049,
   "tp": 0.08350762,
-  "hargaKini": 0.08227,
-  "pnlMengambangUsd": 0.87,
-  "roePct": 0.27,
-  "ekuitasHidupUsd": 324.23,
+  "hargaKini": 0.08241,
+  "pnlMengambangUsd": 1.43,
+  "roePct": 0.44,
+  "ekuitasHidupUsd": 324.79,
   "sisaMenujuTpPct": 0.0,
-  "statusVsVonis": "LAWAN-VONIS"
+  "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08227 (+0.00% 24j). Vonis SELL/TURUN kepastian 68. OI 1821580 (+1.89% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta +0.13%). Monte Carlo pTarget 50% vs pStop 64% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $324.23 (-67.6% dari bibit $1000). Posisi LONG PnL $+0.87 ROE +0.27% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +208.4%).",
-  "putusan": "KENCENGBAN-TUTUP",
+  "bacaan": "Harga 0.08241 (+0.00% 24j). Vonis BUY/NAIK kepastian 51. OI 1821580 (+1.89% 24j), funding 0.0050%, loncih long 42% vs whale top-share 51% (delta +0.13%). Monte Carlo pTarget 38% vs pStop 64% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $324.79 (-67.5% dari bibit $1000). Posisi LONG PnL $+1.43 ROE +0.44% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +207.9%).",
+  "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 324.23,
+  "ekuitas": 324.79,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 208.42,
-  "cuanTotalPct": -67.58,
+  "persenKeTonggak": 207.89,
+  "cuanTotalPct": -67.52,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
