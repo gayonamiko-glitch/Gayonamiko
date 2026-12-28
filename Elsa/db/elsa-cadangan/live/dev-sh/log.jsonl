@@ -116270,3 +116270,8 @@
 {"at":"2026-12-28T05:08:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":124,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-28T05:09:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":136,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-28T05:09:07.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 25ms (compile: 2ms, proxy.ts: 1805µs, render: 21ms)  GET /api/elsa 200 in 33ms (compile: 5ms, proxy.ts: 3ms, render: 25ms)  GET /api/elsa 200 in 87ms (compile: 3ms, proxy.ts: 2ms, render: 81ms)  GET /api/elsa/ujian-mandiri 200 in 94ms (c"}}
+{"at":"2026-12-28T05:14:08.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 25ms (compile: 2ms, proxy.ts: 1805µs, render: 21ms)  GET /api/elsa 200 in 33ms (compile: 5ms, proxy.ts: 3ms, render: 25ms)  GET /api/elsa 200 in 87ms (compile: 3ms, proxy.ts: 2ms, render: 81ms)  GET /api/elsa/ujian-mandiri 200 in 94ms (c","restart_ke":0}}
+{"at":"2026-12-28T05:14:08.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-28T05:14:13.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-28T05:14:18.000Z","peristiwa":"MULAI","detail":{"pid":27397,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-28T05:14:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}

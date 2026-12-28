@@ -54160,3 +54160,7 @@
 {"at":"2026-12-28T05:06:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-28T05:07:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-28T05:09:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-28T05:10:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-28T05:11:13.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-28T05:12:20.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-28T05:13:21.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
