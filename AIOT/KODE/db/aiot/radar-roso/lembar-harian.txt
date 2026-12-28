@@ -1,31 +1,31 @@
-=== RADAR ROSO — 2026-12-28 04:13 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-28 05:03 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05551     MODE: PENUH
+HARGA KINI      : 0.05494     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : 92  (funding -0.00062% · OI 7d 18.1% · magnet<=6%: 100)
+BBT /0.25       : 96  (funding -0.00016% · OI 7d 22.0% · magnet<=6%: 100)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 2)
 SPW /0.20       : 88  (dompet tahan: 15 = 30.81% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 25  (kandel absorpsi 14h: 1)
-FRV /0.10       : 100  (katup funding -0.00062% — |anomali|≥0.03% = katup terbuka · taker jual BUTA%)
+FRV /0.10       : 52  (katup funding -0.00016% — |anomali|≥0.03% = katup terbuka · taker jual BUTA%)
 SRC /0.05       : 83  (terang+gelap: 5/6 hidup)
-AGENDA          : 59/100
+AGENDA          : 55/100
 
 --- v2 ARAH (hukum 37) ---
-DORONG          : 66  (fuelAhead 38 · holdWall 100 · absorpsi 25 · bait 100)
-SERET           : 60  (fuelBelow 100 · panenAktif 100 · trappedLong 0 · tekananJual 0)
-SKOR            : +6 → ARAH: SEIMBANG (cenderung NAIK tipis +6)
-ZONA SEROK      : dari 0.05551 ke 0.05627  (dasar: CAMPURAN — klaster magnet fuel nyata)
+DORONG          : 54  (fuelAhead 38 · holdWall 100 · absorpsi 25 · bait 52)
+SERET           : 75  (fuelBelow 100 · panenAktif 100 · trappedLong 0 · tekananJual 98)
+SKOR            : -21 → ARAH: SERET_KE_BAWAH
+ZONA SEROK      : dari 0.05494 ke 0.05394  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08357 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05551 → 0.05627
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05551 → 0.05404
-GOLONGAN        : BAIT — golongan korban dominan (150/100) — senjata menyapu klaster mereka lebih dulu
+DOMPET TUA      : 0x71db8df0… · lepas 0.08256 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05494 → 0.05614
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05494 → 0.05394
+GOLONGAN        : BAIT — golongan korban dominan (125/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
-FAKE_LONG       : 56/100
+FAKE_LONG       : 64/100
 FASE            : TURUNKAN_LIKU_LONG_PALSU (TANGGA)
 TANGGA          : pompa [hidup] · puncak [mati] · turunkan [hidup] · serok [hidup]
 ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding naik ke 50 (kini 63).
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05551 · 24j 37.6% · funding -0.00062% · OI 7d 18.1%
-YANG DICURIGAI  : agenda 59/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
+YANG TERLIHAT   : harga 0.05494 · 24j 35.5% · funding -0.00016% · OI 7d 22.0%
+YANG DICURIGAI  : skor -21 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
