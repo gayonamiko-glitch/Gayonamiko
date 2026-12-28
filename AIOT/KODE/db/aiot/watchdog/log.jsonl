@@ -1417,3 +1417,29 @@
 {"at":"2026-12-28T08:53:21+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
 {"at":"2026-12-28T08:53:30+00:00","jenis":"PULIH","pesan":"aplikasi hidup kembali dalam 5dtk (jalur langsung watchdog)"}
 {"at":"2026-12-28T08:53:30+00:00","jenis":"PULIH","pesan":"aplikasi hidup kembali dalam 5dtk (jalur langsung watchdog)"}
+{"at":"2026-12-28T08:54:15+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-12-28T08:54:15+00:00","jenis":"PREVIEW-MENYALA","pesan":"web preview menyala kembali — denyut hidup terlihat publik, kematian ditolak"}
+{"at":"2026-12-28T08:54:16+00:00","jenis":"ZOMBIE","pesan":"pid 20043 hidup tapi denyut beku 2220743dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:16+00:00","jenis":"ZOMBIE","pesan":"pid 20043 hidup tapi denyut beku 2220743dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:16+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:16+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"ZOMBIE","pesan":"pid 24609 hidup tapi denyut beku 2220745dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"ZOMBIE","pesan":"pid 24609 hidup tapi denyut beku 2220745dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"ZOMBIE","pesan":"pid 20068 hidup tapi denyut beku 2239141dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"ZOMBIE","pesan":"pid 20068 hidup tapi denyut beku 2239141dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:18+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"ZOMBIE","pesan":"pid 24755 hidup tapi denyut beku 2239143dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"ZOMBIE","pesan":"pid 24755 hidup tapi denyut beku 2239143dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"ZOMBIE","pesan":"pid 20111 hidup tapi denyut beku 2220515dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"ZOMBIE","pesan":"pid 20111 hidup tapi denyut beku 2220515dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:20+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2026-12-28T08:54:22+00:00","jenis":"ZOMBIE","pesan":"pid 24896 hidup tapi denyut beku 2220517dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:22+00:00","jenis":"ZOMBIE","pesan":"pid 24896 hidup tapi denyut beku 2220517dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2026-12-28T08:54:22+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2026-12-28T08:54:22+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
