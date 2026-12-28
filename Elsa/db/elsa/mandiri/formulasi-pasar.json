@@ -1,8 +1,8 @@
 {
- "at": "2026-12-28T17:44:51Z",
+ "at": "2026-12-28T17:49:44Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08818,
+  "harga": 0.08845,
   "ubah24jPct": 0.0,
   "oi": 1961572,
   "oiD24Pct": 8.69,
@@ -18,9 +18,9 @@
   "poolSide": "ATAS",
   "poolLevel": 0.09073,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 43.0,
+  "pTargetPct": 42.1,
   "pStopPct": 75.0,
-  "edgeMC": -32.0,
+  "edgeMC": -32.9,
   "takut": 41.0,
   "organHidup": 59,
   "organBahaya": 5
@@ -31,24 +31,24 @@
   "qty": 5425.79,
   "entry": 0.0886854,
   "tp": 0.09197759999999999,
-  "hargaKini": 0.08818,
-  "pnlMengambangUsd": -2.74,
-  "roePct": -0.57,
-  "ekuitasHidupUsd": 476.95,
+  "hargaKini": 0.08845,
+  "pnlMengambangUsd": -1.28,
+  "roePct": -0.27,
+  "ekuitasHidupUsd": 478.41,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08818 (+0.00% 24j). Vonis BUY/NAIK kepastian 78. OI 1961572 (+8.69% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.07%). Monte Carlo pTarget 43% vs pStop 75% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $476.95 (-52.3% dari bibit $1000). Posisi LONG PnL $-2.74 ROE -0.57% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +109.7%).",
+  "bacaan": "Harga 0.08845 (+0.00% 24j). Vonis BUY/NAIK kepastian 78. OI 1961572 (+8.69% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.07%). Monte Carlo pTarget 42% vs pStop 75% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $478.41 (-52.2% dari bibit $1000). Posisi LONG PnL $-1.28 ROE -0.27% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +109.0%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 476.95,
+  "ekuitas": 478.41,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 109.67,
-  "cuanTotalPct": -52.31,
+  "persenKeTonggak": 109.02,
+  "cuanTotalPct": -52.16,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
