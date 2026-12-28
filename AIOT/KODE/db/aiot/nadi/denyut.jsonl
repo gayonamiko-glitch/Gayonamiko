@@ -1911,3 +1911,13 @@
 {"at":"2026-12-28T08:55:00+00:00","denyutKe":8108,"status":"HIDUP","app":"HIDUP","menit":40588,"otonom":7,"harga":0.06459,"ujian":"MASIH_DITEMPA"}
 {"at": "2026-12-28T08:55:00+00:00", "denyutKe": 8116, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 79, "fase": "MELEDAK", "sumber": "nadi-5menit"}
 {"at":"2026-12-28T08:55:00+00:00","denyutKe":8116,"status":"HIDUP","app":"HIDUP","menit":40589,"otonom":7,"harga":0.06459,"ujian":"MASIH_DITEMPA"}
+{"at": "2026-12-28T09:00:00+00:00", "denyutKe": 8117, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 79, "fase": "MELEDAK", "sumber": "nadi-5menit"}
+{"at":"2026-12-28T09:00:00+00:00","denyutKe":8117,"status":"HIDUP","app":"HIDUP","menit":40593,"otonom":6,"harga":0.06533,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-28T09:00:00+00:00","denyutKe":8109,"status":"HIDUP","app":"HIDUP","menit":40593,"otonom":6,"harga":0.06533,"ujian":"MASIH_DITEMPA"}
+{"at": "2026-12-28T09:05:00+00:00", "denyutKe": 8110, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 58, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at": "2026-12-28T09:05:00+00:00", "denyutKe": 8118, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 58, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-28T09:05:00+00:00","denyutKe":8110,"status":"HIDUP","app":"HIDUP","menit":40599,"otonom":11,"harga":0.06323,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-28T09:05:00+00:00","denyutKe":8118,"status":"HIDUP","app":"HIDUP","menit":40599,"otonom":11,"harga":0.06323,"ujian":"MASIH_DITEMPA"}
+{"at": "2026-12-28T09:10:00+00:00", "denyutKe": 8119, "jenis": "PRADUGA-PARABOLIK", "jawaban": "YA — MOMENTUM MASIH HIDUP", "keyakinan": 58, "fase": "BANGKIT", "sumber": "nadi-5menit"}
+{"at":"2026-12-28T09:10:00+00:00","denyutKe":8119,"status":"HIDUP","app":"HIDUP","menit":40603,"otonom":14,"harga":0.0622,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-28T09:10:00+00:00","denyutKe":8111,"status":"HIDUP","app":"HIDUP","menit":40603,"otonom":14,"harga":0.0622,"ujian":"MASIH_DITEMPA"}

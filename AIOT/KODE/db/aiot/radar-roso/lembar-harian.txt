@@ -1,9 +1,9 @@
-=== RADAR ROSO — 2026-12-28 08:51 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-28 09:11 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.06546     MODE: PENUH
+HARGA KINI      : 0.06301     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : 100  (funding 0.00005% · OI 7d 36.2% · magnet<=6%: 100)
+BBT /0.25       : 100  (funding 0.00005% · OI 7d 34.6% · magnet<=6%: 100)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 2)
 SPW /0.20       : 90  (dompet tahan: 15 = 31.39% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 25  (kandel absorpsi 14h: 1)
@@ -13,19 +13,19 @@ AGENDA          : 53/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 64  (fuelAhead 100 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 64  (fuelBelow 97 · panenAktif 100 · trappedLong 0 · tekananJual 36)
-SKOR            : +0 → ARAH: SEIMBANG (cenderung NAIK tipis +0)
-ZONA SEROK      : dari 0.06546 ke 0.06632  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 70  (fuelBelow 100 · panenAktif 100 · trappedLong 0 · tekananJual 64)
+SKOR            : -6 → ARAH: SEIMBANG (cenderung TURUN tipis -6)
+ZONA SEROK      : dari 0.06301 ke 0.06014  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.09849 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : SIAP_TEMBAK pemicu 0.06546 → 0.06632
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.06546 → 0.06238
+DOMPET TUA      : 0x71db8df0… · lepas 0.09398 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : SIAP_TEMBAK pemicu 0.06301 → 0.06453
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.06301 → 0.06014
 GOLONGAN        : DUA_GOLONGAN — dua golongan sekuatannya (75 vs 75) — tunggu satu sisi lebih gemuk
 
 --- v4 SIKLUS (hukum 41) ---
-FAKE_LONG       : 64/100
+FAKE_LONG       : 65/100
 FASE            : TURUNKAN_LIKU_LONG_PALSU (TANGGA)
 TANGGA          : pompa [hidup] · puncak [mati] · turunkan [hidup] · serok [hidup]
 ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding naik ke 50 (kini 63).
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.06546 · 24j 53.0% · funding 0.00005% · OI 7d 36.2%
+YANG TERLIHAT   : harga 0.06301 · 24j 42.5% · funding 0.00005% · OI 7d 34.6%
 YANG DICURIGAI  : agenda 53/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
