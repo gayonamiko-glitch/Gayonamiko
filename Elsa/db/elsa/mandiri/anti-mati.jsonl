@@ -2790,3 +2790,4 @@
 {"at":"2026-12-28T19:06:11.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}
 {"at":"2026-12-28T20:36:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":453,"rss_server_mb":1562}}
 {"at":"2026-12-28T20:56:27.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":199,"rss_server_mb":1626}}
+{"at":"2026-12-28T21:45:26.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":490,"rss_server_mb":1738}}
