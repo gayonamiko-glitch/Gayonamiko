@@ -1,14 +1,14 @@
 {
  "versi": "automata-keadaan-v1",
- "at": "2026-12-28T08:48:49.213Z",
+ "at": "2026-12-28T08:53:55.301Z",
  "server": {
-  "api": 0,
-  "hidup": false
+  "api": 200,
+  "hidup": true
  },
  "denyut": {
-  "denyutKe": 40582,
-  "at": "2026-12-28T08:48:00+00:00",
-  "umurDetik": 49
+  "denyutKe": 40587,
+  "at": "2026-12-28T08:53:00+00:00",
+  "umurDetik": 55
  },
  "organ": [
   {
@@ -20,7 +20,7 @@
    "toleransiDataDetik": 1800,
    "pid": 2348,
    "hidup": true,
-   "umurDataDetik": 9,
+   "umurDataDetik": 25,
    "dataTelat": false
   },
   {
@@ -32,7 +32,7 @@
    "toleransiDataDetik": 900,
    "pid": 2344,
    "hidup": true,
-   "umurDataDetik": 29,
+   "umurDataDetik": 25,
    "dataTelat": false
   },
   {
@@ -44,7 +44,7 @@
    "toleransiDataDetik": 3600,
    "pid": 2342,
    "hidup": true,
-   "umurDataDetik": 230,
+   "umurDataDetik": 2,
    "dataTelat": false
   },
   {
@@ -56,7 +56,7 @@
    "toleransiDataDetik": 900,
    "pid": 3159,
    "hidup": true,
-   "umurDataDetik": 48,
+   "umurDataDetik": 55,
    "dataTelat": false
   },
   {
@@ -68,7 +68,7 @@
    "toleransiDataDetik": 3600,
    "pid": 3228,
    "hidup": true,
-   "umurDataDetik": 228,
+   "umurDataDetik": 234,
    "dataTelat": false
   },
   {
@@ -80,7 +80,7 @@
    "toleransiDataDetik": 3600,
    "pid": 20043,
    "hidup": true,
-   "umurDataDetik": 2220416,
+   "umurDataDetik": 2220722,
    "dataTelat": true
   },
   {
@@ -92,7 +92,7 @@
    "toleransiDataDetik": 7200,
    "pid": 1776,
    "hidup": true,
-   "umurDataDetik": 604,
+   "umurDataDetik": 910,
    "dataTelat": false
   },
   {
@@ -104,7 +104,7 @@
    "toleransiDataDetik": 9900,
    "pid": 1824,
    "hidup": true,
-   "umurDataDetik": 1799,
+   "umurDataDetik": 2105,
    "dataTelat": false
   },
   {
@@ -116,7 +116,7 @@
    "toleransiDataDetik": 25200,
    "pid": 20068,
    "hidup": true,
-   "umurDataDetik": 2238812,
+   "umurDataDetik": 2239118,
    "dataTelat": true
   },
   {
@@ -128,7 +128,7 @@
    "toleransiDataDetik": 1800,
    "pid": 6574,
    "hidup": true,
-   "umurDataDetik": 155,
+   "umurDataDetik": 159,
    "dataTelat": false
   },
   {
@@ -140,7 +140,7 @@
    "toleransiDataDetik": 2700,
    "pid": 3624,
    "hidup": true,
-   "umurDataDetik": 65,
+   "umurDataDetik": 372,
    "dataTelat": false
   },
   {
@@ -152,7 +152,7 @@
    "toleransiDataDetik": 2700,
    "pid": 20111,
    "hidup": true,
-   "umurDataDetik": 2220184,
+   "umurDataDetik": 2220490,
    "dataTelat": true
   },
   {
@@ -164,7 +164,7 @@
    "toleransiDataDetik": 2700,
    "pid": 2064,
    "hidup": true,
-   "umurDataDetik": 777,
+   "umurDataDetik": 1083,
    "dataTelat": false
   },
   {
@@ -176,7 +176,7 @@
    "toleransiDataDetik": 1800,
    "pid": 2136,
    "hidup": true,
-   "umurDataDetik": 6,
+   "umurDataDetik": 306,
    "dataTelat": false
   },
   {
@@ -188,7 +188,7 @@
    "toleransiDataDetik": 1800,
    "pid": 2168,
    "hidup": true,
-   "umurDataDetik": 198,
+   "umurDataDetik": 256,
    "dataTelat": false
   },
   {
@@ -200,7 +200,7 @@
    "toleransiDataDetik": 2400,
    "pid": 2190,
    "hidup": true,
-   "umurDataDetik": 171,
+   "umurDataDetik": 177,
    "dataTelat": false
   },
   {
@@ -212,7 +212,7 @@
    "toleransiDataDetik": 900,
    "pid": 2210,
    "hidup": true,
-   "umurDataDetik": 53,
+   "umurDataDetik": 59,
    "dataTelat": false
   },
   {
@@ -224,7 +224,7 @@
    "toleransiDataDetik": 2400,
    "pid": 2231,
    "hidup": true,
-   "umurDataDetik": 173,
+   "umurDataDetik": 179,
    "dataTelat": false
   },
   {
@@ -236,21 +236,19 @@
    "toleransiDataDetik": 2400,
    "pid": 2259,
    "hidup": true,
-   "umurDataDetik": 160,
+   "umurDataDetik": 164,
    "dataTelat": false
   }
  ],
  "organHidup": 19,
  "organTotal": 19,
  "dataTelatDaftar": [
-  "dompet-hold-sapu:37007mnt",
-  "dompet-hold-usia:37314mnt",
-  "wallstreet-paus:37003mnt"
+  "dompet-hold-sapu:37012mnt",
+  "dompet-hold-usia:37319mnt",
+  "wallstreet-paus:37008mnt"
  ],
  "dataTelatJumlah": 3,
- "perbaikan": [
-  "server-tak-jawab"
- ],
+ "perbaikan": [],
  "wajibBaca": [
   "db/aiot/automata/WASIAT-ABADI.md",
   "db/aiot/automata/keadaan.json"
