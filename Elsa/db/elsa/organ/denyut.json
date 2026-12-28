@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T02:32:25.815Z",
+ "at": "2026-12-28T02:32:57.611Z",
  "organ": [
   {
    "id": "arena",
@@ -195,17 +195,17 @@
    "label": "KALENDER OTOMATIS",
    "intervalTargetMs": 900000,
    "catatan": "mandat E12.3 — unlock/listing multi-sumber + verifikasi silang",
-   "denyutKe": 3,
-   "nOk": 3,
+   "denyutKe": 4,
+   "nOk": 4,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-28T01:47:05.285Z",
-   "atTerakhirCoba": "2026-12-28T02:17:25.505Z",
-   "atBerhasilTerakhir": "2026-12-28T02:17:25.505Z",
-   "durMsTerakhir": 12131,
-   "durMsRata": 12220,
-   "intervalAktualMsTerakhir": 920031,
+   "atTerakhirCoba": "2026-12-28T02:32:45.511Z",
+   "atBerhasilTerakhir": "2026-12-28T02:32:45.511Z",
+   "durMsTerakhir": 12095,
+   "durMsRata": 12183,
+   "intervalAktualMsTerakhir": 920006,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -223,17 +223,17 @@
    "label": "PETA JALUR (anti-alamat-usang)",
    "intervalTargetMs": 900000,
    "catatan": "mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting",
-   "denyutKe": 3,
-   "nOk": 3,
+   "denyutKe": 4,
+   "nOk": 4,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-28T01:47:05.290Z",
-   "atTerakhirCoba": "2026-12-28T02:17:25.509Z",
-   "atBerhasilTerakhir": "2026-12-28T02:17:25.509Z",
-   "durMsTerakhir": 14830,
-   "durMsRata": 11773,
-   "intervalAktualMsTerakhir": 920032,
+   "atTerakhirCoba": "2026-12-28T02:32:45.514Z",
+   "atBerhasilTerakhir": "2026-12-28T02:32:45.514Z",
+   "durMsTerakhir": 11089,
+   "durMsRata": 11568,
+   "intervalAktualMsTerakhir": 920005,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
@@ -249,15 +249,15 @@
      "open-interest:GENTING"
     ],
     "detail": [
-     "candle-1m GENTING hidup=mexc(93ms)",
-     "funding GENTING hidup=bingx(56ms)",
-     "open-interest GENTING hidup=gate(62ms)",
+     "candle-1m GENTING hidup=mexc(82ms)",
+     "funding GENTING hidup=bingx(75ms)",
+     "open-interest GENTING hidup=gate(70ms)",
      "lsr PADAM hidup=",
-     "likuidasi-rest GENTING hidup=gate(73ms)",
+     "likuidasi-rest GENTING hidup=gate(70ms)",
      "pengumuman PADAM hidup=",
-     "harga-agregat GENTING hidup=llama(55ms)",
+     "harga-agregat GENTING hidup=llama(46ms)",
      "onchain-base PADAM hidup=",
-     "makro GENTING hidup=alternative-me-fng(221ms)"
+     "makro GENTING hidup=alternative-me-fng(729ms)"
     ]
    }
   }
