@@ -1,47 +1,7 @@
 {
- "at": "2026-12-28T07:24:11.785Z",
+ "at": "2026-12-28T07:29:55.686Z",
  "sig": "6.21|SPESIALIS-APATIS",
  "riwayat": [
-  {
-   "at": "2026-12-28T06:20:12.494Z",
-   "sig": "6.91|SPESIALIS-APATIS",
-   "AGI": 6.91,
-   "P": 55,
-   "G": 99,
-   "A": 58,
-   "rank": "SPESIALIS-APATIS",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
-  {
-   "at": "2026-12-28T06:21:46.646Z",
-   "sig": "6.7|SPESIALIS-APATIS",
-   "AGI": 6.7,
-   "P": 52,
-   "G": 99,
-   "A": 55,
-   "rank": "SPESIALIS-APATIS",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
-  {
-   "at": "2026-12-28T06:22:45.723Z",
-   "sig": "6.6|SPESIALIS-APATIS",
-   "AGI": 6.6,
-   "P": 51,
-   "G": 99,
-   "A": 53,
-   "rank": "SPESIALIS-APATIS",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
-  {
-   "at": "2026-12-28T06:23:22.423Z",
-   "sig": "6.53|SPESIALIS-APATIS",
-   "AGI": 6.53,
-   "P": 50,
-   "G": 99,
-   "A": 52,
-   "rank": "SPESIALIS-APATIS",
-   "kurikulum": "Kalibrasi radar anti-kecolongan"
-  },
   {
    "at": "2026-12-28T06:25:40.309Z",
    "sig": "6.6|SPESIALIS-APATIS",
@@ -394,6 +354,46 @@
   },
   {
    "at": "2026-12-28T07:24:11.785Z",
+   "sig": "6.21|SPESIALIS-APATIS",
+   "AGI": 6.21,
+   "P": 45,
+   "G": 99,
+   "A": 48,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-28T07:26:51.153Z",
+   "sig": "6.07|SPESIALIS-APATIS",
+   "AGI": 6.07,
+   "P": 43,
+   "G": 99,
+   "A": 46,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-28T07:27:16.026Z",
+   "sig": "6.21|SPESIALIS-APATIS",
+   "AGI": 6.21,
+   "P": 45,
+   "G": 99,
+   "A": 48,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-28T07:29:53.611Z",
+   "sig": "6.07|SPESIALIS-APATIS",
+   "AGI": 6.07,
+   "P": 43,
+   "G": 99,
+   "A": 46,
+   "rank": "SPESIALIS-APATIS",
+   "kurikulum": "Kalibrasi radar anti-kecolongan"
+  },
+  {
+   "at": "2026-12-28T07:29:55.686Z",
    "sig": "6.21|SPESIALIS-APATIS",
    "AGI": 6.21,
    "P": 45,
