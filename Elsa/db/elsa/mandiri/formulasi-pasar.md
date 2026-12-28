@@ -1,18 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-28T11:06:20Z
-- **Pasar**: Harga 0.09481 (+0.00% 24j). Vonis BUY/NAIK kepastian 72. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 62% vs pStop 72% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $522.00 (-47.8% dari bibit $1000). Posisi LONG PnL $+5.63 ROE +1.09% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +91.6%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-12-28T11:06:35Z
-- **Pasar**: Harga 0.09395 (+0.00% 24j). Vonis BUY/NAIK kepastian 72. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 62% vs pStop 72% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $517.27 (-48.3% dari bibit $1000). Posisi LONG PnL $+0.90 ROE +0.17% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +93.3%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
-### Penyelaman 2026-12-28T11:07:04Z
-- **Pasar**: Harga 0.09391 (+0.00% 24j). Vonis BUY/NAIK kepastian 72. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 59% vs pStop 71% → biji BAHAYA.
-- **Kuasa**: Ekuitas hidup $517.05 (-48.3% dari bibit $1000). Posisi LONG PnL $+0.68 ROE +0.13% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +93.4%).
-- **Putusan siklus ini**: PANTAUAN-KETAT
 ### Penyelaman 2026-12-28T11:07:21Z
 - **Pasar**: Harga 0.09391 (+0.00% 24j). Vonis BUY/NAIK kepastian 72. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 59% vs pStop 71% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $517.05 (-48.3% dari bibit $1000). Posisi LONG PnL $+0.68 ROE +0.13% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +93.4%).
@@ -301,3 +289,15 @@
 - **Pasar**: Harga 0.09460 (+0.00% 24j). Vonis BUY/NAIK kepastian 64. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 60% vs pStop 71% → biji BAHAYA.
 - **Kuasa**: Ekuitas hidup $520.84 (-47.9% dari bibit $1000). Posisi LONG PnL $+4.47 ROE +0.87% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +92.0%).
 - **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-28T11:27:53Z
+- **Pasar**: Harga 0.09447 (+0.00% 24j). Vonis BUY/NAIK kepastian 64. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 60% vs pStop 71% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $520.13 (-48.0% dari bibit $1000). Posisi LONG PnL $+3.76 ROE +0.73% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +92.3%).
+- **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-28T11:28:09Z
+- **Pasar**: Harga 0.09479 (+0.00% 24j). Vonis SELL/TURUN kepastian 74. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 52% vs pStop 66% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $521.89 (-47.8% dari bibit $1000). Posisi LONG PnL $+5.52 ROE +1.07% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +91.6%).
+- **Putusan siklus ini**: KENCENGBAN-TUTUP
+### Penyelaman 2026-12-28T11:28:32Z
+- **Pasar**: Harga 0.09479 (+0.00% 24j). Vonis SELL/TURUN kepastian 74. OI 1932688 (+6.77% 24j), funding 0.0050%, loncih long 40% vs whale top-share 50% (delta -0.59%). Monte Carlo pTarget 52% vs pStop 66% → biji BAHAYA.
+- **Kuasa**: Ekuitas hidup $521.89 (-47.8% dari bibit $1000). Posisi LONG PnL $+5.52 ROE +1.07% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +91.6%).
+- **Putusan siklus ini**: KENCENGBAN-TUTUP
