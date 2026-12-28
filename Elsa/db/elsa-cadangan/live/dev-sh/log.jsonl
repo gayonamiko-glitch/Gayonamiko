@@ -118647,3 +118647,14 @@
 {"at":"2026-12-28T22:04:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":4037,"mode":"dev.sh"}}
 {"at":"2026-12-28T22:04:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":4067,"mode":"dev.sh"}}
 {"at":"2026-12-28T22:05:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":4097,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:05:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":4128,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:06:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":4158,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:06:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":4177,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T22:07:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":4207,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:07:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":4238,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:08:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":4268,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:08:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":4298,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:09:16.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":4329,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:09:46.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":4359,"mode":"dev.sh"}}
+{"at":"2026-12-28T22:10:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":4383,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-28T22:10:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":4414,"mode":"dev.sh"}}
