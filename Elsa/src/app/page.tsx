@@ -297,6 +297,115 @@ function StripKesegaran() {
 }
 
 // ============================================================
+// OBSERVASI MANDIRI PER-TAB (keluhan pemilik 2026-12-30): "SETIAP TAB
+// WAJIB MILIKI INDEPENDENCE OBSERVASI, BUKAN SATU MODEL YANG DI-
+// SAMARATAKAN — kemampuan observasi SELARAS DENGAN TAB YANG DIMILIKI.
+// Saat BOM (wallet muncul dadakan) tab tetap CAUTION tidur?? GAK ADA
+// PASAR GAK ADA TIDURNYA!! Kalau observasi diabaikan justru BUNUH KITA."
+// Strip ini tampil di SEMUA tab, tapi ISI-nya mandiri per tab:
+//   · kanal yang diawasi SELARAS domain tab (Paus mengawasi dompet,
+//     Gravitas mengawasi wick, Roso mengawasi displacement, dst) —
+//     bukan satu model disamaratakan;
+//   · tiap BOM nyata (dompet dadakan, displacement, ignisi, wick,
+//     likuidasi, funding) dibaca lewat LENSA tab sendiri;
+//   · skor observasi 0-100 terukur: kanal hidup 40 + mata segar 30 +
+//     reaksi atas bom 30 — tab yang tak menghitung ulang setelah bom
+//     ditandai TIDUR-SAAT-BOM, terpampang di muka tabnya sendiri.
+// Penyapu berdenyut tiap 60 dtk DARI SERVER (instrumentation V23) —
+// pasar tidak tidur, pengamat juga tidak.
+// ============================================================
+type ObsKanal = { jenis: string; umurDetik: number | null; hidup: boolean };
+type ObsBom = { id: string; jenis: string; at: string; gravity: number; teks: string; angka: Record<string, string | number>; bacaan: string | null };
+type ObsTabDetail = {
+  tab: string; label: string; skor: number; verdik: string;
+  kanal: ObsKanal[];
+  mata: { jalur: string; label: string; umurDetik: number | null; mati: boolean }[];
+  reaksi: { teruji: boolean; reacted: boolean; latensiDetik: number | null; bomAt: string | null; bomJenis: string | null };
+  tidurSaatBom: boolean; bom24j: number; catatan: string[]; bom: ObsBom[];
+};
+type ObsData = {
+  at: string; bom24j: number;
+  perTab: { tab: string; label: string; skor: number; verdik: string; kanalHidup: number; kanalTotal: number; bom24j: number; tidurSaatBom: boolean }[];
+  tab: ObsTabDetail | null;
+};
+
+function StripObservasi({ tabId }: { tabId: string }) {
+  const [o, setO] = useState<ObsData | null>(null);
+  const [terbuka, setTerbuka] = useState(true);
+  useEffect(() => {
+    let hidup = true;
+    const muat = () => {
+      fetch(`/api/elsa/observasi?tab=${tabId}`, { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((j: ObsData) => { if (hidup) setO(j); })
+        .catch(() => null);
+    };
+    muat();
+    const iv = setInterval(muat, 30_000);
+    return () => { hidup = false; clearInterval(iv); };
+  }, [tabId]);
+  if (!o || !o.tab) return null;
+  const t = o.tab;
+  const label = TABS.find((x) => x.id === tabId)?.label ?? tabId;
+  const toneV: 'hijau' | 'amber' | 'merah' = t.verdik === 'MELESAWAN' || t.verdik === 'HIDUP' ? 'hijau' : t.verdik === 'MENGANTUK' ? 'amber' : 'merah';
+  const toneBorder = t.tidurSaatBom ? 'border-rose-500/60' : toneV === 'hijau' ? 'border-emerald-400/30' : toneV === 'amber' ? 'border-amber-400/40' : 'border-rose-500/50';
+  const melesawan = o.perTab.filter((p) => p.verdik === 'MELESAWAN').length;
+  const mengantuk = o.perTab.filter((p) => p.verdik === 'MENGANTUK').length;
+  const tidur = o.perTab.filter((p) => p.verdik === 'TIDUR').length;
+  const tidurBom = o.perTab.filter((p) => p.tidurSaatBom).length;
+  const jam = (iso: string) => new Date(iso).toLocaleTimeString('id-ID', { hour12: false });
+  return (
+    <div className={`mb-4 rounded-xl border bg-black/30 p-3 ${toneBorder}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <strong className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">observasi mandiri · {label}</strong>
+        <Badge tone={toneV}>{t.verdik} {t.skor}/100</Badge>
+        <Badge tone={t.bom24j > 0 ? 'merah' : 'netral'}>{o.bom24j} bom 24 j</Badge>
+        <span className="text-[10.5px] text-neutral-500">kanal {t.kanalHidup}/{t.kanalTotal} hidup · mata {t.mata.filter((m) => !m.mati).length}/{t.mata.length}</span>
+        <button onClick={() => setTerbuka(!terbuka)} className="ml-auto text-[10.5px] text-neutral-400 hover:text-neutral-200">{terbuka ? 'tutup rincian' : 'buka rincian'}</button>
+      </div>
+      {t.tidurSaatBom && (
+        <div className="mt-2 rounded-lg border border-rose-500/60 bg-rose-500/10 px-2.5 py-1.5 text-[11.5px] font-semibold text-rose-300">
+          ALARM TIDUR-SAAT-BOM: {t.reaksi.bomJenis} terjadi {t.reaksi.bomAt ? jam(t.reaksi.bomAt) : '—'} dan TIDAK ada organ tab ini yang menghitung ulang sesudahnya — GAK ADA PASAR GAK ADA TIDUR. Vonis lama tab ini = vonis sebelum bom, jangan dipercaya buta.
+        </div>
+      )}
+      {terbuka && (
+        <>
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {t.kanal.map((c, i) => (
+              <span key={i} className={`rounded border px-1.5 py-0.5 font-mono text-[10px] ${c.hidup ? 'border-emerald-400/40 text-emerald-300' : 'border-rose-400/40 text-rose-300'}`}>
+                {c.jenis} {c.umurDetik != null ? `${c.umurDetik}s` : 'BEKU'}
+              </span>
+            ))}
+          </div>
+          <div className="mt-2 space-y-1.5">
+            {t.bom.length === 0 && <p className="text-[11px] text-neutral-500">belum ada bom di kanal tab ini dalam 24 jam — penyapu tetap berdenyut tiap 60 dtk dari server (pasar tidur pun mata tetap buka).</p>}
+            {t.bom.slice(0, 4).map((b) => (
+              <div key={b.id} className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-mono text-[10px] text-amber-300">{'●'.repeat(Math.max(1, Math.min(5, b.gravity)))}{'○'.repeat(5 - Math.max(1, Math.min(5, b.gravity)))}</span>
+                  <strong className="text-[11px] font-bold text-neutral-100">{b.jenis}</strong>
+                  <span className="font-mono text-[10px] text-neutral-500">{jam(b.at)}</span>
+                </div>
+                <p className="mt-0.5 text-[11px] leading-snug text-neutral-300">{b.teks}</p>
+                {b.bacaan && <p className="mt-0.5 text-[11px] leading-snug text-amber-200/90"><b>bacaan {label}:</b> {b.bacaan}</p>}
+              </div>
+            ))}
+          </div>
+          {t.reaksi.teruji && (
+            <p className="mt-1.5 text-[10.5px] text-neutral-400">
+              reaksi atas bom terakhir ({t.reaksi.bomJenis}): {t.reaksi.reacted ? `bereaksi ${t.reaksi.latensiDetik} dtk setelah bom` : 'BELUM menghitung ulang sejak bom'} · bom 24 j di kanal tab: {t.bom24j}
+            </p>
+          )}
+          <p className="mt-1.5 text-[10.5px] text-neutral-500">
+            28 pengamat mandiri: {melesawan} melesawan · {o.perTab.length - melesawan - mengantuk - tidur} hidup · {mengantuk} mengantuk · {tidur} tidur{tidurBom > 0 ? ` — ${tidurBom} TIDUR-SAAT-BOM (terpampang di tabnya)` : ''} · sapu {jam(o.at)}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ============================================================
 // V12 — TAB WIKI (permintaan pemilik 27-11-2026): "label deskripsi kita
 // terkesan mengganggu dan penjelasannya sulit dipahami — buatkan dalam
 // Wikipedia tab, karena kalau tampilannya tidak profesional terkesan
@@ -1029,6 +1138,9 @@ function AplikasiUtama() {
                   </button>
                 ))}
               </nav>
+
+              {/* OBSERVASI MANDIRI PER-TAB — tampil di SEMUA tab, isi selaras domain tab aktif */}
+              <StripObservasi tabId={tab} />
 
               {modulDipilih && (
                 <Kartu className="mb-4 border-amber-400/30">
