@@ -1,8 +1,8 @@
 {
- "at": "2026-12-29T02:17:46Z",
+ "at": "2026-12-29T02:22:55Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.08856,
+  "harga": 0.08875,
   "ubah24jPct": 0.0,
   "oi": 1973826,
   "oiD24Pct": 8.36,
@@ -18,9 +18,9 @@
   "poolSide": "BAWAH",
   "poolLevel": 0.08341,
   "bijiMC": "BAHAYA",
-  "pTargetPct": 45.2,
+  "pTargetPct": 45.4,
   "pStopPct": 54.4,
-  "edgeMC": -9.2,
+  "edgeMC": -9.0,
   "takut": 41.0,
   "organHidup": 60,
   "organBahaya": 3
@@ -31,24 +31,24 @@
   "qty": 5425.79,
   "entry": 0.0886854,
   "tp": 0.09197759999999999,
-  "hargaKini": 0.08856,
-  "pnlMengambangUsd": -0.68,
-  "roePct": -0.14,
-  "ekuitasHidupUsd": 480.91,
+  "hargaKini": 0.08875,
+  "pnlMengambangUsd": 0.35,
+  "roePct": 0.07,
+  "ekuitasHidupUsd": 481.94,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.08856 (+0.00% 24j). Vonis SELL/TURUN kepastian 58. OI 1973826 (+8.36% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.05%). Monte Carlo pTarget 45% vs pStop 54% → biji BAHAYA.",
-  "kuasa": "Ekuitas hidup $480.91 (-51.9% dari bibit $1000). Posisi LONG PnL $-0.68 ROE -0.14% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +107.9%).",
+  "bacaan": "Harga 0.08875 (+0.00% 24j). Vonis SELL/TURUN kepastian 58. OI 1973826 (+8.36% 24j), funding 0.0050%, loncih long 46% vs whale top-share 50% (delta -0.05%). Monte Carlo pTarget 45% vs pStop 54% → biji BAHAYA.",
+  "kuasa": "Ekuitas hidup $481.94 (-51.8% dari bibit $1000). Posisi LONG PnL $+0.35 ROE +0.07% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +107.5%).",
   "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 480.91,
+  "ekuitas": 481.94,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 107.94,
-  "cuanTotalPct": -51.91,
+  "persenKeTonggak": 107.49,
+  "cuanTotalPct": -51.81,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
