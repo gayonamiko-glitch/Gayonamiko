@@ -1,30 +1,30 @@
 {
- "at": "2026-12-29T07:14:59Z",
- "detakKe": 2076,
+ "at": "2026-12-29T08:17:06Z",
+ "detakKe": 2088,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 659,
-   "teruji": 651,
-   "rata_maju5m": 0.008,
+   "kejadian": 616,
+   "teruji": 608,
+   "rata_maju5m": 0.0112,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 330,
-   "teruji": 328,
-   "rata_maju5m": -0.0044,
+   "kejadian": 311,
+   "teruji": 309,
+   "rata_maju5m": -0.0004,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 213,
-   "teruji": 209,
-   "rata_maju5m": 0.0471,
+   "kejadian": 195,
+   "teruji": 191,
+   "rata_maju5m": 0.051,
    "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 88,
-   "teruji": 88,
-   "rata_maju5m": 0.0412,
+   "kejadian": 87,
+   "teruji": 87,
+   "rata_maju5m": 0.0387,
    "putusan": "VALID"
   },
   "funding_panas": {
@@ -40,9 +40,9 @@
   },
   "jam_terbaik": [
    {
-    "jam": "03",
-    "n": 59,
-    "rata_maju5m": 0.1253
+    "jam": "07",
+    "n": 67,
+    "rata_maju5m": 0.3011
    }
   ],
   "jam_terburuk": [
@@ -54,7 +54,7 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "tape beli berat teruji 88x: rata maju-5m +0.041% — pertahankan sebagai sinyal naik"
+  "tape beli berat teruji 87x: rata maju-5m +0.039% — pertahankan sebagai sinyal naik"
  ],
  "pelajaranLemah": [
   "flip_momentum_naik",

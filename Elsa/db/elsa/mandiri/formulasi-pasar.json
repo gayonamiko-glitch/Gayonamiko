@@ -1,8 +1,8 @@
 {
- "at": "2026-12-29T08:15:33Z",
+ "at": "2026-12-29T08:20:31Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09262,
+  "harga": 0.09248,
   "ubah24jPct": 0.0,
   "oi": 1991800,
   "oiD24Pct": 4.83,
@@ -18,9 +18,9 @@
   "poolSide": "BAWAH",
   "poolLevel": 0.08341,
   "bijiMC": "IMPAS",
-  "pTargetPct": 53.8,
+  "pTargetPct": 53.7,
   "pStopPct": 57.2,
-  "edgeMC": -3.4,
+  "edgeMC": -3.5,
   "takut": 27.0,
   "organHidup": 59,
   "organBahaya": 5
@@ -31,24 +31,24 @@
   "qty": 4449.16,
   "entry": 0.0881442,
   "tp": 0.09711520000000001,
-  "hargaKini": 0.09262,
-  "pnlMengambangUsd": 19.91,
-  "roePct": 5.07,
-  "ekuitasHidupUsd": 434.75,
+  "hargaKini": 0.09248,
+  "pnlMengambangUsd": 19.29,
+  "roePct": 4.91,
+  "ekuitasHidupUsd": 434.13,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09262 (+0.00% 24j). Vonis BUY/NAIK kepastian 73. OI 1991800 (+4.83% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.05%). Monte Carlo pTarget 54% vs pStop 57% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $434.75 (-56.5% dari bibit $1000). Posisi LONG PnL $+19.91 ROE +5.07% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +130.0%).",
+  "bacaan": "Harga 0.09248 (+0.00% 24j). Vonis BUY/NAIK kepastian 73. OI 1991800 (+4.83% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.05%). Monte Carlo pTarget 54% vs pStop 57% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $434.13 (-56.6% dari bibit $1000). Posisi LONG PnL $+19.29 ROE +4.91% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +130.3%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 434.75,
+  "ekuitas": 434.13,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 130.02,
-  "cuanTotalPct": -56.52,
+  "persenKeTonggak": 130.35,
+  "cuanTotalPct": -56.59,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
