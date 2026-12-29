@@ -1,8 +1,8 @@
 {
- "at": "2026-12-29T05:18:36Z",
+ "at": "2026-12-29T05:23:37Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09018,
+  "harga": 0.08984,
   "ubah24jPct": 0.0,
   "oi": 1980876,
   "oiD24Pct": 7.52,
@@ -11,18 +11,18 @@
   "whaleTopSharePct": 50.1,
   "whaleDeltaPct": 0.0,
   "takerImbMa3": 0.2269,
-  "vonis": "BUY",
-  "arah": "NAIK",
-  "kepastian": 66,
+  "vonis": "SELL",
+  "arah": "TURUN",
+  "kepastian": 47,
   "aksiKl": "SKIP",
   "poolSide": "TAK-JELAS",
   "poolLevel": 0,
   "bijiMC": "MENANG",
-  "pTargetPct": 68.8,
-  "pStopPct": 64.5,
-  "edgeMC": 4.3,
+  "pTargetPct": 68.6,
+  "pStopPct": 64.8,
+  "edgeMC": 3.8,
   "takut": 27.0,
-  "organHidup": 58,
+  "organHidup": 57,
   "organBahaya": 6
  },
  "posisi": {
@@ -31,24 +31,24 @@
   "qty": 4449.16,
   "entry": 0.0881442,
   "tp": 0.0939016,
-  "hargaKini": 0.09018,
-  "pnlMengambangUsd": 9.06,
-  "roePct": 2.31,
-  "ekuitasHidupUsd": 401.62,
+  "hargaKini": 0.08984,
+  "pnlMengambangUsd": 7.54,
+  "roePct": 1.92,
+  "ekuitasHidupUsd": 400.1,
   "sisaMenujuTpPct": 0.0,
-  "statusVsVonis": "SELARAS"
+  "statusVsVonis": "LAWAN-VONIS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09018 (+0.00% 24j). Vonis BUY/NAIK kepastian 66. OI 1980876 (+7.52% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta +0.00%). Monte Carlo pTarget 69% vs pStop 64% → biji MENANG.",
-  "kuasa": "Ekuitas hidup $401.62 (-59.8% dari bibit $1000). Posisi LONG PnL $+9.06 ROE +2.31% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +149.0%).",
-  "putusan": "SABAR-PELIHARA",
+  "bacaan": "Harga 0.08984 (+0.00% 24j). Vonis SELL/TURUN kepastian 47. OI 1980876 (+7.52% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta +0.00%). Monte Carlo pTarget 69% vs pStop 65% → biji MENANG.",
+  "kuasa": "Ekuitas hidup $400.10 (-60.0% dari bibit $1000). Posisi LONG PnL $+7.54 ROE +1.92% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +149.9%).",
+  "putusan": "PANTAUAN-KETAT",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 401.62,
+  "ekuitas": 400.1,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 148.99,
-  "cuanTotalPct": -59.84,
+  "persenKeTonggak": 149.93,
+  "cuanTotalPct": -59.99,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
