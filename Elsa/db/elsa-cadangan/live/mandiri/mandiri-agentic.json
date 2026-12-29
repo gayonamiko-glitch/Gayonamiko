@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T15:38:32Z",
+ "at": "2026-12-29T15:43:47Z",
  "detakKe": 2172,
  "menitDianalisis": 1440,
  "evaluasi": {
@@ -10,9 +10,9 @@
    "putusan": "VALID"
   },
   "flip_momentum_turun": {
-   "kejadian": 216,
-   "teruji": 215,
-   "rata_maju5m": -0.0013,
+   "kejadian": 211,
+   "teruji": 210,
+   "rata_maju5m": 0.0135,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
