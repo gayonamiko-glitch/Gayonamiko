@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T05:48:06Z",
+ "at": "2026-12-29T05:53:15Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.5,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
  "harga": 0.089,
  "puncak24j": 0.0907,
- "umurPuncakMenit": 94.5,
+ "umurPuncakMenit": 99.5,
  "drawdownPct": 1.87,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 94 mnt lalu, harga 1.9% di bawahnya",
+  "puncak 24j 100 mnt lalu, harga 1.9% di bawahnya",
   "tarik-balik 1.9% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-29T05:48:06Z",
+  "at": "2026-12-29T05:53:15Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-29T04:48:04Z",
+  "prediksiAt": "2026-12-29T04:53:13Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08961,
+  "harga0": 0.08959,
   "harga60m": 0.089,
-  "chgPct": -0.68,
+  "chgPct": -0.66,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-29T05:48:06Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.98M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.01% / Dropstab +24.77%",
+  "at": "2026-12-29T05:53:15Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.98M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.01% / Dropstab +24.78%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,10 +65,10 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318981722,
+  "modelBeredar": 318983861,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.01,
-   "vsDropstabPct": 24.77,
+   "vsDropstabPct": 24.78,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
   "peristiwaDatang": [

@@ -1,14 +1,14 @@
 {
- "at": "2026-12-29T05:49:07Z",
+ "at": "2026-12-29T05:54:17Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.5,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
- "harga": 0.089,
+ "harga": 0.08899,
  "puncak24j": 0.0907,
- "umurPuncakMenit": 95.5,
- "drawdownPct": 1.87,
+ "umurPuncakMenit": 100.5,
+ "drawdownPct": 1.89,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 96 mnt lalu, harga 1.9% di bawahnya",
+  "puncak 24j 100 mnt lalu, harga 1.9% di bawahnya",
   "tarik-balik 1.9% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-29T05:49:07Z",
+  "at": "2026-12-29T05:54:17Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-29T04:49:05Z",
+  "prediksiAt": "2026-12-29T04:54:15Z",
   "prediksi": "LEMAH",
-  "harga0": 0.08963,
-  "harga60m": 0.089,
-  "chgPct": -0.7,
+  "harga0": 0.08961,
+  "harga60m": 0.08899,
+  "chgPct": -0.69,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-29T05:49:07Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.98M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.01% / Dropstab +24.77%",
+  "at": "2026-12-29T05:54:17Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 318.98M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.01% / Dropstab +24.78%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,10 +65,10 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318982149,
+  "modelBeredar": 318984288,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.01,
-   "vsDropstabPct": 24.77,
+   "vsDropstabPct": 24.78,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
   "peristiwaDatang": [
