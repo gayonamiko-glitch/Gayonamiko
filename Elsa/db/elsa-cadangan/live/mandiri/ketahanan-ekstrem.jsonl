@@ -513,3 +513,5 @@
 {"at":"2026-12-29T09:18:34.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":1199,"diskFreeMb":2019}}
 {"at":"2026-12-29T09:18:41.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1071,"diskFreeMb":2019}}
 {"at":"2026-12-29T09:18:41.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":123,"diskFreeMb":2019,"korpusKernel":0,"pertahananAktif":0,"flap":0}}
+{"at":"2026-12-29T09:20:02.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1082MB vs ≥300, disk 4419MB vs ≥3793, wd=OK, analisis=kosong byte=1235892)"}}
+{"at":"2026-12-29T09:20:02.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":253,"filePasca":253,"hilang":0}}
