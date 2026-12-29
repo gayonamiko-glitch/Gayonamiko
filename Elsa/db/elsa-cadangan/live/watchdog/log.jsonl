@@ -55402,3 +55402,8 @@
 {"at":"2026-12-29T02:05:09.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-29T02:06:12.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-29T02:07:22.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-29T02:08:29.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-29T02:09:30.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-29T02:10:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-29T02:11:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-29T02:12:37.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

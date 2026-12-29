@@ -119177,3 +119177,7 @@
 {"at":"2026-12-29T02:07:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":27,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-29T02:08:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":40,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-29T02:08:12.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 5.6s (compile: 1566ms, proxy.ts: 7ms, render: 4.1s)  GET /api/elsa/nadi 200 in 281ms (compile: 90ms, proxy.ts: 3ms, render: 188ms)  GET /api/elsa/wallstreet 200 in 5.9s (compile: 611ms, proxy.ts: 16ms, render: 5.3s)  GET /api/e"}}
+{"at":"2026-12-29T02:13:12.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 5.6s (compile: 1566ms, proxy.ts: 7ms, render: 4.1s)  GET /api/elsa/nadi 200 in 281ms (compile: 90ms, proxy.ts: 3ms, render: 188ms)  GET /api/elsa/wallstreet 200 in 5.9s (compile: 611ms, proxy.ts: 16ms, render: 5.3s)  GET /api/e","restart_ke":0}}
+{"at":"2026-12-29T02:13:12.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T02:13:17.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T02:13:22.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
