@@ -319,6 +319,7 @@ type ObsBom = { id: string; jenis: string; at: string; gravity: number; teks: st
 type ObsTabDetail = {
   tab: string; label: string; skor: number; verdik: string;
   kanal: ObsKanal[];
+  kanalHidup: number; kanalTotal: number;
   mata: { jalur: string; label: string; umurDetik: number | null; mati: boolean }[];
   reaksi: { teruji: boolean; reacted: boolean; latensiDetik: number | null; bomAt: string | null; bomJenis: string | null };
   tidurSaatBom: boolean; bom24j: number; catatan: string[]; bom: ObsBom[];
