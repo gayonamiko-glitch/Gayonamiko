@@ -1,15 +1,15 @@
 {
- "at": "2026-12-29T15:32:43.847Z",
- "atData": "2026-12-29T15:32:43.838Z",
+ "at": "2026-12-29T15:37:43.821Z",
+ "atData": "2026-12-29T15:37:43.817Z",
  "umurDetik": 0,
  "nKunci": 26,
- "sig": "103090|{\"simbol\":\"ELSAUSDT\",\"mode\":\"PENUH\",\"modeTeks\":\"GRAVITAS PENUH — fisika medan sendiri + pasal LMCF (mesin LMCF hidup (GE",
+ "sig": "103241|{\"simbol\":\"ELSAUSDT\",\"mode\":\"PENUH\",\"modeTeks\":\"GRAVITAS PENUH — fisika medan sendiri + pasal LMCF (mesin LMCF hidup (GE",
  "adaNaN": false,
  "duplikatDenganSebelumnya": false,
  "masalah": [],
  "massa": {
   "cm30": 0.10236,
-  "gpct": 3.64,
+  "gpct": 3.77,
   "arahTarikan": "NETRAL-ORBIT",
   "sumber": "Σ(v·c)/Σ(v) 30 hari terakhir",
   "bukti": [
@@ -49,7 +49,7 @@
     "win10Pct": 59.18
    }
   ],
-  "teks": "Harga berada dekat pusat massa $0.10236 (3.64%) — orbit tengah, gravitasi netral; arah ditentukan pemicu orbit, bukan massa."
+  "teks": "Harga berada dekat pusat massa $0.10236 (3.77%) — orbit tengah, gravitasi netral; arah ditentukan pemicu orbit, bukan massa."
  },
  "catatan": "konsistensi OK: timestamp sah, atribut lengkap, tanpa duplikat, tanpa stale"
 }
