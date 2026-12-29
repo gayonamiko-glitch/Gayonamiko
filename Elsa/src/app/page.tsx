@@ -8125,6 +8125,53 @@ function TabGravitas() {
       {/* ===== KOORDINAT TEMPUR — coordinat trading (mandat pemilik 2026-12-27:
            "pasar itu budak kita … jikalau kita tak punya informasi track dan
            coordinate trading sudah jelas kita masih diperbudak pasar") ===== */}
+      {/* ===== ORGAN WICK — sumbu dibaca sebagai peristiwa (tamparan pemilik 2026-12-29: "semua tab buta wick") ===== */}
+      {g.wick && (() => {
+        const w = g.wick;
+        const toneWick = (klas: string) => klas === 'SEROK-ATAS' ? 'hijau' as const : klas === 'PANEN-BAWAH' ? 'ungu' as const : klas.startsWith('PENOLAKAN') ? 'merah' as const : 'netral' as const;
+        const tglW = (iso: string) => iso.slice(0, 16).replace('T', ' ');
+        return (
+          <Kartu className="border-rose-400/40">
+            <JudulKecil warna="text-rose-300">WICK — SUMBU DIBACA SEBAGAI PERISTIWA: harga menembus lalu ditolak (serok atas = likuidasi short dimakan) · diseret lalu dikembalikan (panen bawah = likuidasi long dipanen) · sumbu besar tapi tutup di pihak lawan = penolakan (tekanan belum selesai) — close saja memang buta: close tak pernah menyebut harga pernah ke mana</JudulKecil>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+              <Badge tone="hijau">{w.nHarian} candle harian</Badge>
+              <Badge tone="hijau">{w.nJam} candle 1 jam</Badge>
+              <Badge tone="netral">ambang wick ≥ {w.ambang.wickPct}% · range harian ≥ {w.ambang.rangeHarianPct}% · jam ≥ {w.ambang.rangeJamPct}%</Badge>
+            </div>
+            <p className="mt-2 text-[11.5px] leading-relaxed text-neutral-200">{w.teks}</p>
+            {w.terakhir && (
+              <div className="mt-2 rounded border border-white/10 bg-black/20 p-2">
+                <div className="flex flex-wrap items-center gap-2 text-[10.5px]">
+                  <Badge tone={toneWick(w.terakhir.klasifikasi)}>{w.terakhir.klasifikasi}</Badge>
+                  <span className="text-neutral-400">{tglW(w.terakhir.t)} UTC · {w.terakhir.tf}</span>
+                  <span className="font-bold text-neutral-100">O {w.terakhir.o.toFixed(5)} · H {w.terakhir.h.toFixed(5)} · L {w.terakhir.l.toFixed(5)} · C {w.terakhir.c.toFixed(5)}</span>
+                  <span className="text-neutral-400">range {w.terakhir.rangePct}% · sumbu atas {w.terakhir.wickAtasPct}% · bawah {w.terakhir.wickBawahPct}% · badan {w.terakhir.badanPct}%</span>
+                </div>
+                <p className="mt-1 text-[10.5px] leading-snug text-neutral-300">{w.terakhir.vonis}</p>
+              </div>
+            )}
+            {w.daftar.length > 0 && (
+              <div className="mt-2 overflow-x-auto">
+                <table className="w-full text-left text-[10px]">
+                  <thead><tr className="text-neutral-500"><th className="py-1 pr-2 font-semibold">waktu</th><th className="py-1 pr-2 font-semibold">tf</th><th className="py-1 pr-2 font-semibold">klasifikasi</th><th className="py-1 pr-2 font-semibold text-right">range</th><th className="py-1 pr-2 font-semibold text-right">sumbu atas</th><th className="py-1 pr-2 font-semibold text-right">sumbu bawah</th><th className="py-1 font-semibold">vonis</th></tr></thead>
+                  <tbody>{w.daftar.slice(0, 8).map((x, i) => (
+                    <tr key={i} className="border-t border-white/5">
+                      <td className="py-1 pr-2 whitespace-nowrap text-neutral-300">{tglW(x.t)}</td>
+                      <td className="py-1 pr-2 text-neutral-400">{x.tf}</td>
+                      <td className="py-1 pr-2"><Badge tone={toneWick(x.klasifikasi)}>{x.klasifikasi}</Badge></td>
+                      <td className="py-1 pr-2 text-right text-neutral-300">{x.rangePct}%</td>
+                      <td className="py-1 pr-2 text-right text-neutral-300">{x.wickAtasPct}%</td>
+                      <td className="py-1 pr-2 text-right text-neutral-300">{x.wickBawahPct}%</td>
+                      <td className="py-1 text-neutral-400">{x.vonis}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+            <p className="mt-2 text-[9.5px] text-neutral-500">{w.sumber} · ambang terukur: {w.ambang.dasar}</p>
+          </Kartu>
+        );
+      })()}
       {g.koordinat && (() => {
         const k = g.koordinat;
         const toneKuadran = (kode: string) => kode === 'KONFI-DEN' ? 'hijau' as const : kode === 'AKUMULASI-DARAH' ? 'amber' as const : (kode === 'PANEN-PROFIT' || kode === 'KAPITULASI') ? 'merah' as const : 'netral' as const;

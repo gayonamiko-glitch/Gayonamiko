@@ -102732,3 +102732,9 @@
 {"at":"2026-12-29T14:37:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":85,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:37:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":115,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:38:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":146,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:38:10.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         const o = rec(r);   346 |         return { [bybit","restart_ke":1}}
+{"at":"2026-12-29T14:38:10.000Z","peristiwa":"MULAI","detail":{"pid":3518,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T14:38:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:39:04.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":61,"node_rss_mb":0,"uptime_detik":54,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:39:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":84,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:40:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":115,"mode":"dev.sh"}}
