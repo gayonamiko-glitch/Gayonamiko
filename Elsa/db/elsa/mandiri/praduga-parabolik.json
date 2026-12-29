@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T06:24:17Z",
+ "at": "2026-12-29T06:29:27Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 34.1,
@@ -7,7 +7,7 @@
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
  "harga": 0.08865,
  "puncak24j": 0.0907,
- "umurPuncakMenit": 130.8,
+ "umurPuncakMenit": 135.8,
  "drawdownPct": 2.26,
  "kecocokanKasus": [
   {
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 131 mnt lalu, harga 2.3% di bawahnya",
+  "puncak 24j 136 mnt lalu, harga 2.3% di bawahnya",
   "tarik-balik 2.3% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-29T06:24:17Z",
+  "at": "2026-12-29T06:29:27Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-29T05:24:17Z",
-  "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08985,
+  "prediksiAt": "2026-12-29T05:29:27Z",
+  "prediksi": "LEMAH",
+  "harga0": 0.08975,
   "harga60m": 0.08865,
-  "chgPct": -1.34,
-  "verdict": "MELESET"
+  "chgPct": -1.23,
+  "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-29T06:24:17Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.00M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.01% / Dropstab +24.78%",
+  "at": "2026-12-29T06:29:27Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.00M ELSA · LANGKAH 2027-01-20 dalam 22 hari: 25.46M/bulan · vs CoinGecko +4.02% / Dropstab +24.78%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 318996720,
+  "modelBeredar": 318998860,
   "adilanSilang": {
-   "vsCoinGeckoPct": 4.01,
+   "vsCoinGeckoPct": 4.02,
    "vsDropstabPct": 24.78,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
