@@ -1,7 +1,7 @@
 {
- "at": "2026-12-29T15:12:36.715Z",
- "atPayload": "2026-12-29T15:11:54.251Z",
- "umurPayloadDetik": 42,
+ "at": "2026-12-29T15:17:40.082Z",
+ "atPayload": "2026-12-29T15:16:20.387Z",
+ "umurPayloadDetik": 80,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,8 +40,8 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.09867000000000001,
-  "fase": "FASE 3 · RETAIL MASUK — uang kerja keras mengalir, harga naik karena permintaan",
+  "hargaKini": 0.09845999999999999,
+  "fase": "FASE 2 · NARASI & PROMOSI — cerita dibangun sampai publik mendengar",
   "nBendera": 5
  },
  "catatan": "alur proses utuh: payload → validasi struktur → pengolahan → keluaran"
