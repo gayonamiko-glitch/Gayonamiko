@@ -100,6 +100,18 @@ export async function register() {
     } catch {
       /* otak kasus gagal menyala saat boot — denyut berikutnya mencoba */
     }
+    // V23 — OBSERVASI MANDIRI PER-TAB (keluhan pemilik 2026-12-30: "SETIAP
+    // TAB WAJIB MILIKI INDEPENDENCE OBSERVASI… saat BOM (wallet muncul
+    // dadakan) tab tetap CAUTION tidur?? GAK ADA PASAR GAK ADA TIDURNYA!!"):
+    // penyapu kejadian (bom) berdenyut tiap 60 dtk DARI SERVER — dompet
+    // muncul dadakan, displacement, ignisi, wick, likuidasi, funding —
+    // tanpa menunggu UI dibuka. Pasar tidak tidur, penyapu juga tidak.
+    try {
+      const { mulaiPenyapuKejadian } = await import('./lib/elsa/observasi');
+      mulaiPenyapuKejadian();
+    } catch {
+      /* penyapu kejadian gagal menyala saat boot — denyut berikutnya mencoba */
+    }
     // V6 — BUS PERSILANGAN (keluhan pemilik 2026-11-26: "neuron saling
     // mencerdaskan bukannya malah saling cuek!"): tiap 15 menit neuron
     // bertukar kiriman bertanda tangan + reaksi wajib penerima.
