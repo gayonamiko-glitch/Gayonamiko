@@ -1,12 +1,12 @@
 {
- "at": "2026-12-29T14:31:08Z",
+ "at": "2026-12-29T14:36:23Z",
  "detakKe": 2160,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 430,
-   "teruji": 428,
-   "rata_maju5m": 0.0131,
+   "kejadian": 427,
+   "teruji": 425,
+   "rata_maju5m": 0.0135,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
@@ -34,7 +34,7 @@
    "putusan": "BELUM-CUKUP-BUKTI"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1427,
+   "banding": 1424,
    "kejadian": 3,
    "rasio": 0.002
   },
