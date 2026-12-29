@@ -499,3 +499,19 @@
 {"at":"2026-12-29T09:16:57.000Z","tahap":"T-A1","kejadian":"LULUS","detail":{"minAvailMb":154,"korpusKernel":0,"ambangTerkunci":1,"jeda":0}}
 {"at":"2026-12-29T09:17:08.000Z","tahap":"T-B","kejadian":"disk-terpangkas","detail":{"dijanjanMb":2400,"terpotongEfektifMb":2065,"sisaFreeMb":2028}}
 {"at":"2026-12-29T09:17:08.000Z","tahap":"T-B","kejadian":"denyut-poll1","detail":{"kode":200,"diskFreeMb":2028}}
+{"at":"2026-12-29T09:17:16.000Z","tahap":"T-B","kejadian":"denyut-poll2","detail":{"kode":200,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:17:24.000Z","tahap":"T-B","kejadian":"denyut-poll3","detail":{"kode":200,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:17:24.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2065,"sisaFreeMb":2028,"pertahananAktif":0}}
+{"at":"2026-12-29T09:17:24.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":2401,"diskFreePulihMb":4419,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-29T09:18:04.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":145,"diskFreeMb":2019,"dijanjanMb":2400,"minRamMb":145}}
+{"at":"2026-12-29T09:18:04.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":142,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:11.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":123,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:18.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":908,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:20.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-29T09:18:20.000Z","tahap":"T-C","kejadian":"analisis-tajam","detail":{"ledger":171,"percobaan":1,"catatan":"analisis penuh valid di tekanan ganda"}}
+{"at":"2026-12-29T09:18:27.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":995,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:34.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":1199,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:41.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":1071,"diskFreeMb":2019}}
+{"at":"2026-12-29T09:18:41.000Z","tahap":"T-C","kejadian":"LULUS","detail":{"minAvailMb":123,"diskFreeMb":2019,"korpusKernel":0,"pertahananAktif":0,"flap":0}}
+{"at":"2026-12-29T09:20:02.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1082MB vs ≥300, disk 4419MB vs ≥3793, wd=OK, analisis=kosong byte=1235892)"}}
+{"at":"2026-12-29T09:20:02.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":253,"filePasca":253,"hilang":0}}
