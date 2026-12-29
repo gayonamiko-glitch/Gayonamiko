@@ -102710,3 +102710,22 @@
 {"at":"2026-12-29T14:28:39.000Z","peristiwa":"MULAI","detail":{"pid":26843,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-29T14:28:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:29:26.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"[WICK-DIAG] {"nHarian":343,"nJam":48,"ambW":42.7,"ambRJ":2.25,"jamSumber":"candle 1H resmi (venue + cadangan) — 48 candle"}  GET /api/elsa/gravitas 200 in 619ms (compile: 169ms, proxy.ts: 2ms, render: 447ms)  GET /api/elsa/nadi-harga 200 in 560ms (compile: 1"}}
+{"at":"2026-12-29T14:34:27.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"[WICK-DIAG] {"nHarian":343,"nJam":48,"ambW":42.7,"ambRJ":2.25,"jamSumber":"candle 1H resmi (venue + cadangan) — 48 candle"}  GET /api/elsa/gravitas 200 in 619ms (compile: 169ms, proxy.ts: 2ms, render: 447ms)  GET /api/elsa/nadi-harga 200 in 560ms (compile: 1","restart_ke":0}}
+{"at":"2026-12-29T14:34:27.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:32.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:37.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:42.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:47.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:52.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:34:57.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:02.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:07.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:12.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:17.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:22.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:27.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:32.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-29T14:35:37.000Z","peristiwa":"MULAI","detail":{"pid":980,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T14:35:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:36:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T14:36:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":54,"mode":"dev.sh"}}
