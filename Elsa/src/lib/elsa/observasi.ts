@@ -62,12 +62,13 @@ type Wadah = {
   tercatat: Map<string, number>;   // id → epoch ms terakhir dicatat
   bomSebelum: Map<string, number>; // alamat → saldo sebelumnya (untuk delta berikutnya)
   saldoCache: { mtime: number; size: number } | null; // ledger tenang = tak diurai ulang
+  sapuanTerakhir: Sapuan | null;    // hasil sapuan nyata terakhir — cabang cache TIDAK mengarang null
   memori: Kejadian[];              // kejadian terakhir (cap 300), dimuat dari file
 };
 function wadah(): Wadah {
   const g = globalThis as unknown as { __elsaObservasi?: Wadah };
   if (!g.__elsaObservasi) {
-    g.__elsaObservasi = { sapuTerakhir: 0, berjalan: null, medianTerakhir: null, wickCache: null, tercatat: new Map(), bomSebelum: new Map(), saldoCache: null, memori: [] };
+    g.__elsaObservasi = { sapuTerakhir: 0, berjalan: null, medianTerakhir: null, wickCache: null, tercatat: new Map(), bomSebelum: new Map(), saldoCache: null, sapuanTerakhir: null, memori: [] };
     // muat memori kejadian dari file — penyapu tidak amnesia saat proses bangkit
     try {
       const baris = fs.readFileSync(FILE_KEJADIAN, 'utf8').trim().split('\n').filter(Boolean);
@@ -321,15 +322,12 @@ async function sapuInti(): Promise<Sapuan> {
 export function sapuKejadian(): Promise<Sapuan> {
   const w = wadah();
   if (w.berjalan) return w.berjalan;
-  if (kini() - w.sapuTerakhir < JEDA_SAPU_MS && w.memori.length) return Promise.resolve({ at: new Date(w.sapuTerakhir).toISOString(), baru: 0, kanalUmur: umurKosong(), catatan: ['baru disapu <20 dtk — hasil cache'], totalTerrekam: w.memori.length });
-  const p = sapuInti().then((s) => { w.sapuTerakhir = Date.now(); w.berjalan = null; return s; }).catch((e) => { w.berjalan = null; throw e; });
+  if (kini() - w.sapuTerakhir < JEDA_SAPU_MS && w.sapuanTerakhir) return Promise.resolve({ ...w.sapuanTerakhir, catatan: [...w.sapuanTerakhir.catatan, 'baru disapu <20 dtk — hasil sapuan nyata terakhir (bukan null karangan)'] });
+  const p = sapuInti().then((s) => { w.sapuTerakhir = Date.now(); w.sapuanTerakhir = s; w.berjalan = null; return s; }).catch((e) => { w.berjalan = null; throw e; });
   w.berjalan = p;
   return p;
 }
 const kini = () => Date.now();
-function umurKosong(): Record<JenisKejadian, number | null> {
-  return { 'BOM-DOMPET': null, IGNISI: null, WICK: null, LIKUIDASI: null, FUNDING: null, DISPLACE: null };
-}
 
 /** Jantung penyapu — dipasang instrumentation: pasar tidak tidur, penyapu juga tidak. */
 export function mulaiPenyapuKejadian(): void {
