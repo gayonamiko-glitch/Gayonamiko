@@ -102700,3 +102700,13 @@
 {"at":"2026-12-29T14:25:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":281,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:26:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":312,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:26:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":342,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:27:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":372,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:27:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":400,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T14:27:38.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  342 |       const zai = await ZAI.create(); > 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];       |                      ^   344 |       return hasil.map((r) => {   345 |         con","restart_ke":1}}
+{"at":"2026-12-29T14:27:38.000Z","peristiwa":"MULAI","detail":{"pid":25654,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T14:27:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T14:28:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":60,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:28:39.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"      1: Unable to open static sorted file referenced from 00001197.meta       2: Unable to open static sorted file 00001195.sst       3: No such file or directory (os error 2)     at <unknown> (TurbopackInternalError: Failed to restore task data (corrupted da","restart_ke":2}}
+{"at":"2026-12-29T14:28:39.000Z","peristiwa":"MULAI","detail":{"pid":26843,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T14:28:59.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":69,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:29:26.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"[WICK-DIAG] {"nHarian":343,"nJam":48,"ambW":42.7,"ambRJ":2.25,"jamSumber":"candle 1H resmi (venue + cadangan) — 48 candle"}  GET /api/elsa/gravitas 200 in 619ms (compile: 169ms, proxy.ts: 2ms, render: 447ms)  GET /api/elsa/nadi-harga 200 in 560ms (compile: 1"}}

@@ -197,6 +197,7 @@ export async function hitungWick(): Promise<WickData> {
   const ambRJ = jam ? ambangRange(jam.candle) : { rangePct: 0, dasar: 'jejak jam tak tersedia' };
   const barisHarian = harian.map((x) => nilaiWick(x, '1D', ambW.wickPct, ambRH.rangePct)).filter((x): x is WickBaris => !!x);
   const barisJam = (jam?.candle ?? []).map((x) => nilaiWick(x, '1H', ambW.wickPct, ambRJ.rangePct)).filter((x): x is WickBaris => !!x);
+  try { const contoh = (jam?.candle ?? []).slice(-3).map((x) => ({ x, v: nilaiWick(x, '1H', ambW.wickPct, ambRJ.rangePct) })); fs.writeFileSync('/tmp/wick-row-debug.json', JSON.stringify({ ambW: ambW.wickPct, ambRJ: ambRJ.rangePct, contoh })); } catch { /* diag */ }
   console.log('[WICK-DIAG]', JSON.stringify({ nHarian: barisHarian.length, nJam: barisJam.length, ambW: ambW.wickPct, ambRJ: ambRJ.rangePct, jamSumber: jam?.sumber ?? null }));
   try { fs.writeFileSync('/tmp/wick-debug.json', JSON.stringify({ at: new Date().toISOString(), nHarian: barisHarian.length, nJam: barisJam.length, ambW: ambW.wickPct, ambRJ: ambRJ.rangePct, sumberJam: jam?.sumber ?? null, contoh: (jam?.candle ?? []).slice(-2) })); } catch { /* diagnostik */ }
   const semua = [...barisHarian, ...barisJam];
