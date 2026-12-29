@@ -17,3 +17,4 @@
 {"at":"2026-12-29T14:16:33.000Z","uji":"A","korban":"next-server pid=8465","cara":"SIGKILL (simulasi OOM/kill eksternal)","detikBangkit":38,"status":"BANGKIT","bukti":{"penyelam":"dev.sh-supervisor/anti-mati","kode":"200"}}
 {"at":"2026-12-29T14:18:13.000Z","uji":"A","korban":"next-server pid=15363","cara":"SIGKILL (simulasi OOM/kill eksternal)","detikBangkit":52,"status":"BANGKIT","bukti":{"penyelam":"dev.sh-supervisor/anti-mati","kode":"200"}}
 {"at":"2026-12-29T14:21:00.000Z","uji":"A","korban":"next-server pid=17394","cara":"SIGKILL (simulasi OOM/kill eksternal)","detikBangkit":12,"status":"BANGKIT","bukti":{"penyelam":"dev.sh-supervisor/anti-mati","kode":"200"}}
+{"at":"2026-12-29T14:30:24.000Z","uji":"A","korban":"next-server pid=26962","cara":"SIGKILL (simulasi OOM/kill eksternal)","detikBangkit":56,"status":"BANGKIT","bukti":{"penyelam":"dev.sh-supervisor/anti-mati","kode":"200"}}
