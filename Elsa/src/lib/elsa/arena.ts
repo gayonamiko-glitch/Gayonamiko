@@ -1015,7 +1015,17 @@ let antrePayload: Promise<unknown> | null = null;
 // berat (Bybit + seluruh analisa): bahan baik terakhir dari disk disajikan SEKETIKA,
 // pembangunan ulang jalan satu-penerbangan di latar. Sumber luar mati pun pengguna
 // tetap menerima data valid terakhir — bukan layar kosong, bukan 500.
-const SANDI_BATAS_SERAH_MS = 30 * 60 * 1000; // sandi >30 menit tak dipercaya mewakili payload
+//
+// TEMPERING UJI KETAHANAN EKSTREM 2026-12-29 (temuan T-C, tekanan ganda RAM 132MB
+// + disk terpangkas): batas 30 menit dulu membuat sandi tua DITOLAK dan pelayan
+// memaksa menunggu hitung ulang penuh — di tekanan ekstrem hitung ulang melebihi
+// timeout → body kosong → "analisis tak valid". Mandat pemilik: "tanpa penurunan
+// kemampuan, tanpa penurunan kualitas, sedikit pun tidak boleh." Maka: sandi
+// disajikan SEKETIKA berapa pun umurnya, dengan umur jujur di header x-elsa-sandi.
+// Data tua berlabel jujur SELALU lebih baik daripada tubuh kosong. Sandi muda
+// (<30 mnt) = segar penuh; sandi tua = darurat berlabel — keduanya TIDAK menunggu.
+const SANDI_BATAS_SERAH_MS = 30 * 60 * 1000; // batas label "segar" (bukan lagi pintu penolakan)
+const SANDI_TUNGGU_HITUNG_MS = 10_000; // tanpa sandi pun: tunggu hitung ulang maks 10 dtk
 let umurSandiDisajikan: number | null = null; // telemetri pelayan untuk header x-elsa-sandi
 
 export function sandiDisajikanUmurDetik(): number | null { return umurSandiDisajikan; }
@@ -1034,9 +1044,10 @@ export function getArenaPayload(): Promise<Record<string, unknown>> {
       .then((p) => { tulisSandiAman(p); return p; })
       .finally(() => { antrePayload = null; });
   }
-  if (sandi && sandi.umurMs <= SANDI_BATAS_SERAH_MS) {
-    // pengguna dilayani sandi SEKARANG; janji bangun diikat catch agar tak ada
-    // unhandledRejection — sandi terakhir tetap hidup walau sumber luar mati
+  if (sandi) {
+    // pengguna dilayani sandi SEKARANG — muda maupun TUA (tempering 2026-12-29);
+    // janji bangun diikat catch agar tak ada unhandledRejection — sandi tetap hidup
+    // walau sumber luar mati / hitung ulang lambat di tekanan ekstrem.
     umurSandiDisajikan = Math.round(sandi.umurMs / 1000);
     void (antrePayload as Promise<Record<string, unknown>>).catch((e) => {
       // pasal 7: kegagalan tidak mati diam — sebab dicatat, sandi tetap disajikan
@@ -1044,8 +1055,27 @@ export function getArenaPayload(): Promise<Record<string, unknown>> {
     });
     return Promise.resolve(sandi.payload);
   }
+  // TANPA SANDI (proses baru / disk kosong): tunggu hitung ulang MAKS 10 dtk —
+  // lebih dari itu sajikan payload darurat JUJUR (bukan 500, bukan gantung).
   umurSandiDisajikan = null;
-  return antrePayload as Promise<Record<string, unknown>>;
+  const hitung = antrePayload as Promise<Record<string, unknown>>;
+  return Promise.race([
+    hitung.catch(() => payloadDarurat('hitung-ulang-gagal')),
+    new Promise<Record<string, unknown>>((resolve) => {
+      setTimeout(() => resolve(payloadDarurat('hitung-ulang-berjalan')), SANDI_TUNGGU_HITUNG_MS);
+    }),
+  ]);
+}
+
+// PAYLOAD DARURAT — jujur: belum ada data, hitung ulang sedang berjalan.
+// Tidak mengarang ledger/bukuCuan (hukum sumber: nol tidak dikarang).
+function payloadDarurat(alasan: string): Record<string, unknown> {
+  return {
+    darurat: true,
+    alasan,
+    at: new Date().toISOString(),
+    catatan: 'sandi disk belum tersedia — hitung ulang berjalan di latar; muat ulang untuk data penuh',
+  };
 }
 
 async function bangunPayload(): Promise<Record<string, unknown>> {
