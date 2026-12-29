@@ -1,1 +1,1 @@
-{"at":"2026-12-20T11:54:53.000Z","verdict":"LULUS","lapis":"sistem","versi":"v2","kedalamanRamAwalPct":46,"minAvailRamMb":162,"ramTotalMb":4041,"anggaranRam20Mb":808,"diskAwalFreeMb":2910,"rssOtakMb":929,"korpusKernel":0,"jedaKebangkitan":0,"jedaMaksDetik":0,"catatanTahapan":1,"sistemGagal":0,"tahap":"T-A0,T-A1,T-B,T-B2,T-C,T-D,T-E"}
+{"at":"2026-12-29T08:54:18.000Z","verdict":"GAGAL","lapis":"sistem","versi":"v2","jumlahSistemGagal":1,"alasanSistem":"|T-C:analisis penuh tak valid setelah 5 percobaan tanpa swap (kosong)","catatanTahapan":1}

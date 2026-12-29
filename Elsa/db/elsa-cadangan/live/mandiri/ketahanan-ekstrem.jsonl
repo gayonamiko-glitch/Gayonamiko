@@ -442,3 +442,14 @@
 {"at":"2026-12-29T08:50:27.000Z","tahap":"T-B","kejadian":"denyut-poll3","detail":{"kode":200,"diskFreeMb":1808}}
 {"at":"2026-12-29T08:50:27.000Z","tahap":"T-B","kejadian":"LULUS","detail":{"terpotongEfektifMb":2399,"sisaFreeMb":1808,"pertahananAktif":0}}
 {"at":"2026-12-29T08:50:27.000Z","tahap":"T-B2","kejadian":"LULUS","detail":{"dibebaskanMb":2401,"diskFreePulihMb":4208,"catatan":"toleransi pertumbuhan cache .next pasca-siklus hidup"}}
+{"at":"2026-12-29T08:51:06.000Z","tahap":"T-C","kejadian":"tekanan-ganda","detail":{"availMb":158,"diskFreeMb":1797,"dijanjanMb":2400,"minRamMb":158}}
+{"at":"2026-12-29T08:51:06.000Z","tahap":"T-C","kejadian":"denyut-poll1","detail":{"kode":200,"availMb":155,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:51:13.000Z","tahap":"T-C","kejadian":"denyut-poll2","detail":{"kode":200,"availMb":132,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:51:20.000Z","tahap":"T-C","kejadian":"denyut-poll3","detail":{"kode":200,"availMb":214,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:51:21.000Z","tahap":"T-C","kejadian":"watchdog-di-tekanan-ganda","detail":{"verdict":"WD-VERDIK: HIDUP kode=200 penjaga=0"}}
+{"at":"2026-12-29T08:52:37.000Z","tahap":"T-C","kejadian":"GAGAL-SISTEM","detail":{"alasan":"analisis penuh tak valid setelah 5 percobaan tanpa swap (kosong)"}}
+{"at":"2026-12-29T08:52:44.000Z","tahap":"T-C","kejadian":"denyut-poll4","detail":{"kode":200,"availMb":1019,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:52:51.000Z","tahap":"T-C","kejadian":"denyut-poll5","detail":{"kode":200,"availMb":896,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:52:58.000Z","tahap":"T-C","kejadian":"denyut-poll6","detail":{"kode":200,"availMb":901,"diskFreeMb":1797}}
+{"at":"2026-12-29T08:54:18.000Z","tahap":"T-D","kejadian":"CATATAN-TAHAPAN","detail":{"alasan":"pulih tak penuh (kode 200 setelah 10 dtk, RAM 1098MB vs ≥300, disk 4197MB vs ≥3907, wd=OK, analisis=kosong byte=1233144)"}}
+{"at":"2026-12-29T08:54:18.000Z","tahap":"T-E","kejadian":"LULUS","detail":{"filePra":253,"filePasca":253,"hilang":0}}
