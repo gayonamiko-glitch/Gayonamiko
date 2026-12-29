@@ -1,14 +1,14 @@
 {
- "at": "2026-12-29T21:59:50Z",
+ "at": "2026-12-29T22:03:58Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 39.5,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, tape-searah, denyut-teratur",
- "harga": 0.09711,
+ "harga": 0.09736,
  "puncak24j": 0.09868,
- "umurPuncakMenit": 384.3,
- "drawdownPct": 1.59,
+ "umurPuncakMenit": 388.3,
+ "drawdownPct": 1.34,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -23,8 +23,8 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 384 mnt lalu, harga 1.6% di bawahnya",
-  "tarik-balik 1.6% dari puncak",
+  "puncak 24j 388 mnt lalu, harga 1.3% di bawahnya",
+  "tarik-balik 1.3% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
   "funding 0.000% — dingin",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-29T21:59:50Z",
+  "at": "2026-12-29T22:03:58Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-29T20:59:49Z",
+  "prediksiAt": "2026-12-29T21:03:58Z",
   "prediksi": "LEMAH",
-  "harga0": 0.09642,
-  "harga60m": 0.09711,
-  "chgPct": 0.72,
+  "harga0": 0.09651,
+  "harga60m": 0.09736,
+  "chgPct": 0.88,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-29T21:59:50Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.38M ELSA · LANGKAH 2027-01-20 dalam 21 hari: 25.46M/bulan · vs CoinGecko +4.14% / Dropstab +24.93%",
+  "at": "2026-12-29T22:03:58Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.39M ELSA · LANGKAH 2027-01-20 dalam 21 hari: 25.46M/bulan · vs CoinGecko +4.14% / Dropstab +24.93%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 319384417,
+  "modelBeredar": 319386131,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.14,
    "vsDropstabPct": 24.93,
