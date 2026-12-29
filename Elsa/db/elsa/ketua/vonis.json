@@ -1,91 +1,7 @@
 {
- "at": "2026-12-29T07:50:11.867Z",
- "sig": "SELL|72|0.09308|0.0910322|0.0949416",
+ "at": "2026-12-29T07:54:55.053Z",
+ "sig": "BUY|74|0.09279|0.0948314|0.0911198",
  "riwayat": [
-  {
-   "at": "2026-12-29T07:12:39.626Z",
-   "sig": "BUY|70|0.09055|0.0925421|0.0889201",
-   "arah": "BUY",
-   "keyakinan": 70,
-   "guard": "EKSEKUSI",
-   "entry": 0.09055,
-   "target": 0.0925421,
-   "targetPct": 2.2,
-   "stop": 0.0889201,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:13:14.757Z",
-   "sig": "BUY|71|0.09111|0.0931144|0.08947",
-   "arah": "BUY",
-   "keyakinan": 71,
-   "guard": "EKSEKUSI",
-   "entry": 0.09111,
-   "target": 0.0931144,
-   "targetPct": 2.2,
-   "stop": 0.08947,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:13:41.879Z",
-   "sig": "BUY|70|0.09111|0.0931144|0.08947",
-   "arah": "BUY",
-   "keyakinan": 70,
-   "guard": "EKSEKUSI",
-   "entry": 0.09111,
-   "target": 0.0931144,
-   "targetPct": 2.2,
-   "stop": 0.08947,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:14:47.251Z",
-   "sig": "BUY|70|0.09075|0.0927465|0.0891165",
-   "arah": "BUY",
-   "keyakinan": 70,
-   "guard": "EKSEKUSI",
-   "entry": 0.09075,
-   "target": 0.0927465,
-   "targetPct": 2.2,
-   "stop": 0.0891165,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:16:18.406Z",
-   "sig": "BUY|70|0.09029|0.0922764|0.0886648",
-   "arah": "BUY",
-   "keyakinan": 70,
-   "guard": "EKSEKUSI",
-   "entry": 0.09029,
-   "target": 0.0922764,
-   "targetPct": 2.2,
-   "stop": 0.0886648,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:16:39.102Z",
-   "sig": "BUY|71|0.09029|0.0922764|0.0886648",
-   "arah": "BUY",
-   "keyakinan": 71,
-   "guard": "EKSEKUSI",
-   "entry": 0.09029,
-   "target": 0.0922764,
-   "targetPct": 2.2,
-   "stop": 0.0886648,
-   "stopPct": 1.8
-  },
-  {
-   "at": "2026-12-29T07:17:53.343Z",
-   "sig": "SELL|49|0.08778|0.0858488|0.0895356",
-   "arah": "SELL",
-   "keyakinan": 49,
-   "guard": "EKSEKUSI",
-   "entry": 0.08778,
-   "target": 0.0858488,
-   "targetPct": 2.2,
-   "stop": 0.0895356,
-   "stopPct": 2
-  },
   {
    "at": "2026-12-29T07:18:59.893Z",
    "sig": "SELL|48|0.08778|0.0858488|0.0895356",
@@ -481,6 +397,90 @@
    "targetPct": 2.2,
    "stop": 0.0949416,
    "stopPct": 2
+  },
+  {
+   "at": "2026-12-29T07:51:19.390Z",
+   "sig": "BUY|73|0.09308|0.0951278|0.0914046",
+   "arah": "BUY",
+   "keyakinan": 73,
+   "guard": "EKSEKUSI",
+   "entry": 0.09308,
+   "target": 0.0951278,
+   "targetPct": 2.2,
+   "stop": 0.0914046,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:51:46.680Z",
+   "sig": "BUY|74|0.09327|0.0953219|0.0915911",
+   "arah": "BUY",
+   "keyakinan": 74,
+   "guard": "EKSEKUSI",
+   "entry": 0.09327,
+   "target": 0.0953219,
+   "targetPct": 2.2,
+   "stop": 0.0915911,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:52:41.967Z",
+   "sig": "BUY|73|0.09327|0.0953219|0.0915911",
+   "arah": "BUY",
+   "keyakinan": 73,
+   "guard": "EKSEKUSI",
+   "entry": 0.09327,
+   "target": 0.0953219,
+   "targetPct": 2.2,
+   "stop": 0.0915911,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:53:07.651Z",
+   "sig": "BUY|74|0.09327|0.0953219|0.0915911",
+   "arah": "BUY",
+   "keyakinan": 74,
+   "guard": "EKSEKUSI",
+   "entry": 0.09327,
+   "target": 0.0953219,
+   "targetPct": 2.2,
+   "stop": 0.0915911,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:53:21.278Z",
+   "sig": "BUY|74|0.0932|0.0952504|0.0915224",
+   "arah": "BUY",
+   "keyakinan": 74,
+   "guard": "EKSEKUSI",
+   "entry": 0.0932,
+   "target": 0.0952504,
+   "targetPct": 2.2,
+   "stop": 0.0915224,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:54:25.408Z",
+   "sig": "BUY|73|0.0932|0.0952504|0.0915224",
+   "arah": "BUY",
+   "keyakinan": 73,
+   "guard": "EKSEKUSI",
+   "entry": 0.0932,
+   "target": 0.0952504,
+   "targetPct": 2.2,
+   "stop": 0.0915224,
+   "stopPct": 1.8
+  },
+  {
+   "at": "2026-12-29T07:54:55.053Z",
+   "sig": "BUY|74|0.09279|0.0948314|0.0911198",
+   "arah": "BUY",
+   "keyakinan": 74,
+   "guard": "EKSEKUSI",
+   "entry": 0.09279,
+   "target": 0.0948314,
+   "targetPct": 2.2,
+   "stop": 0.0911198,
+   "stopPct": 1.8
   }
  ]
 }
