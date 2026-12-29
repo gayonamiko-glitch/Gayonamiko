@@ -44,6 +44,7 @@ import { zigzag, type Candle, type Pivot } from './aspek-pasar';
 import type { LMCFData } from './lmcf';
 import { bacaPanen } from './sadap-tertinggi';
 import { hitungKoordinat, type KoordinatTempur } from './koordinat'; // KOORDINAT TEMPUR — mandat pemilik 2026-12-27 (coordinat trading)
+import { hitungWick, type WickData } from './wick'; // ORGAN WICK — mandat pemilik 2026-12-29 ("semua tab buta wick")
 
 // ---------------- konstanta & path ----------------
 const ROOT = '/home/z/my-project';
@@ -205,6 +206,7 @@ export type GravitasData = {
   lintasExchange: LintasExchange;   // v3 — perbedaan perlakuan antar venue + delist/listing
   amunisi: AmunisiMedan;            // v3 — jalur beli/likuiditas/manipulasi bermuara ELSA (kemurnian v3)
   koordinat: KoordinatTempur;       // v3 — KOORDINAT TEMPUR: titik (t,p) tiap pemain + kuadran medan + jejak abadi
+  wick: WickData;                   // ORGAN WICK (tamparan pemilik 2026-12-29): sumbu = peristiwa, bukan hiasan
   pasal: Pasal[];
   gagal: { kode: string; nama: string; rumus: string; ambang: string; ujiHidup: string; aksi: string }[];
   akurasi: {
@@ -1402,7 +1404,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       hargaKini: null, sumberHarga: null, hargaCandle: 0,
       hargaVenues: [],
       sumberCandle: 'TIDAK-ADA', nCandle: 0, rentangHari: { dari: '—', ke: '—' }, fase: 'TIDAK-DIKETAHUI',
-      dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koordKosong,
+      dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koordKosong, wick: await hitungWick(),
       medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
       pasal: [], gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
       medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT },
@@ -1421,6 +1423,10 @@ export async function hitungGravitas(): Promise<GravitasData> {
   // KOORDINAT TEMPUR — titik (t,p) tiap pemain (paus on-chain · ELSA sendiri · rentang 24j)
   // + kuadran medan (arus paus × garis biaya) + jejak koordinat abadi (mandat pemilik 2026-12-27)
   const koord = await hitungKoordinat(c as Candle[], hargaKini, live.venues);
+
+  // ORGAN WICK — sumbu candle dibaca sebagai peristiwa (serok/panen/penolakan)
+  // di dua timeframe: harian resmi + jam dari jejak harga per-menit.
+  const wick = await hitungWick();
 
   // fisika
   const massa = pasarMassa(c, hargaKini);
@@ -1488,7 +1494,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
     rentangHari: { dari: ISO(c[0].t), ke: ISO(c[c.length - 1].t) },
     fase: lmcf?.kondisi?.fase ?? 'TIDAK-DIKETAHUI',
     medan, pasal: pasalLengkap, gagal,
-    dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koord,
+    dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koord, wick,
     akurasi: {
       nLahir: hasilLedger.skor.total, nTepat: hasilLedger.skor.tepat, nTembus: hasilLedger.skor.tembus,
       nMeleset: hasilLedger.skor.meleset, nKewaluarsa: hasilLedger.skor.kewaluarsa, nGagalArah: hasilLedger.skor.meleset,
@@ -1514,6 +1520,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'GRAVITAS-KOORDINAT': `K = (t,p) · jarak d = (p_kini−p)/p×100 · eta = |d|÷v (v = median |Δ tutup harian|% n=${koord.kecepatan.n}, terukur ${koord.kecepatan.medPctHari ?? '—'}%/hari) · B = Σ(holding×avgBuy)/Σ(holding) = $${koord.biayaPaus.rataTertimbang?.toFixed(5) ?? '—'} · kuadran = (arus paus vs lantang)×(harga vs B) = ${koord.kuadran.kode} · jejak koordinat-jejak.jsonl append-only (${koord.jejak.nTitik} titik) — mandar pemilik 2026-12-27: pasar itu budak kita, bukan sebaliknya`,
       'GRAVITAS-LINTAS-DEV': `deviasi venue = (harga ternormalisasi − median konsensus)/median × 100; pasangan KRW dibagi rate ${lintas.rateKrw ?? '—'}; pasangan DEX dienali dari alamat quote; ambang ekstrem = max(0.3%, p75|deviasi jejak| × 1.5) = ${lintas.ambangDevPct ?? '—'}%`,
       'GRAVITAS-AMUNISI': 'jalur bermuara ELSA disebut nama (USDT venue, USDC Base DEX, KRW, likuiditas DEXScreener, funding/OI, buku order) — kemurnian v3: yang tak berhubungan tidak muncul; landasan bayar bukan koin lain',
+      'GRAVITAS-WICK': `sumbu = peristiwa: wickAtas=(h−max(o,c))/range · wickBawah=(min(o,c)−l)/range · ambang ${wick.ambang.wickPct}% (${wick.ambang.dasar}) · range wajib ≥ ${wick.ambang.rangeHarianPct}% harian / ${wick.ambang.rangeJamPct}% jam — serok atas = likuidasi short dimakan & tanah dipertahankan · panen bawah = likuidasi long dipanen · penolakan = sumbu besar tapi tutup di pihak lawan (tekanan belum selesai) · ${wick.sumber}`,
     },
     kejujuran: [
       'Semua pasal memakai candle harian nyata (sumber & rentang dicantumkan) — nol angka karangan (G1).',
