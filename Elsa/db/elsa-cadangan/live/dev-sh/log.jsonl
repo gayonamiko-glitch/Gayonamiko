@@ -102686,3 +102686,8 @@
 {"at":"2026-12-29T14:14:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":417,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:15:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":448,"mode":"dev.sh"}}
 {"at":"2026-12-29T14:15:54.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 23ms (compile: 1817µs, proxy.ts: 1719µs, render: 20ms)  GET /api/elsa/bissbol 200 in 6ms (compile: 1585µs, proxy.ts: 2ms, render: 3ms)  GET /api/elsa/radar-roso 200 in 5ms (compile: 1388µs, proxy.ts: 1501µs, render: 2ms)  GET /api/el"}}
+{"at":"2026-12-29T14:20:55.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 23ms (compile: 1817µs, proxy.ts: 1719µs, render: 20ms)  GET /api/elsa/bissbol 200 in 6ms (compile: 1585µs, proxy.ts: 2ms, render: 3ms)  GET /api/elsa/radar-roso 200 in 5ms (compile: 1388µs, proxy.ts: 1501µs, render: 2ms)  GET /api/el","restart_ke":0}}
+{"at":"2026-12-29T14:20:55.000Z","peristiwa":"MULAI","detail":{"pid":19041,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T14:21:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":54,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:21:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh"}}
+{"at":"2026-12-29T14:22:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":68,"mode":"dev.sh"}}
