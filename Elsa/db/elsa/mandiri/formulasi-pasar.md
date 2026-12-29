@@ -1,18 +1,6 @@
 # FORMULASI PASAR — bukti penyelaman tiap siklus
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
 (tiap denyut daemon menyelam payload hidup /api/elsa dan memformulasikan pasar — gali perdalam, tidak berdiam)
-### Penyelaman 2026-12-29T14:09:46Z
-- **Pasar**: Harga 0.09612 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 63% vs pStop 62% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $460.16 (-54.0% dari bibit $1000). Posisi LONG PnL $+35.49 ROE +9.04% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +117.3%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-29T14:10:05Z
-- **Pasar**: Harga 0.09612 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 63% vs pStop 62% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $460.16 (-54.0% dari bibit $1000). Posisi LONG PnL $+35.49 ROE +9.04% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +117.3%).
-- **Putusan siklus ini**: SABAR-PELIHARA
-### Penyelaman 2026-12-29T14:10:21Z
-- **Pasar**: Harga 0.09670 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 63% vs pStop 62% → biji MENANG.
-- **Kuasa**: Ekuitas hidup $462.74 (-53.7% dari bibit $1000). Posisi LONG PnL $+38.07 ROE +9.70% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +116.1%).
-- **Putusan siklus ini**: SABAR-PELIHARA
 ### Penyelaman 2026-12-29T14:10:37Z
 - **Pasar**: Harga 0.09684 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 63% vs pStop 62% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $463.36 (-53.7% dari bibit $1000). Posisi LONG PnL $+38.69 ROE +9.86% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +115.8%).
@@ -301,3 +289,15 @@
 - **Pasar**: Harga 0.09683 (+0.00% 24j). Vonis SELL/TURUN kepastian 48. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 69% vs pStop 65% → biji MENANG.
 - **Kuasa**: Ekuitas hidup $426.10 (-57.4% dari bibit $1000). Posisi LONG PnL $-2.83 ROE -0.66% — status LAWAN-VONIS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +134.7%).
 - **Putusan siklus ini**: PANTAUAN-KETAT
+### Penyelaman 2026-12-29T14:38:37Z
+- **Pasar**: Harga 0.09654 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 64% vs pStop 62% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $424.82 (-57.5% dari bibit $1000). Posisi LONG PnL $-4.11 ROE -0.95% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +135.4%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-29T14:38:53Z
+- **Pasar**: Harga 0.09654 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 64% vs pStop 62% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $424.82 (-57.5% dari bibit $1000). Posisi LONG PnL $-4.11 ROE -0.95% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +135.4%).
+- **Putusan siklus ini**: SABAR-PELIHARA
+### Penyelaman 2026-12-29T14:38:54Z
+- **Pasar**: Harga 0.09654 (+0.00% 24j). Vonis BUY/NAIK kepastian 74. OI 1999372 (+1.88% 24j), funding 0.0050%, loncih long 44% vs whale top-share 50% (delta +0.15%). Monte Carlo pTarget 64% vs pStop 62% → biji MENANG.
+- **Kuasa**: Ekuitas hidup $424.82 (-57.5% dari bibit $1000). Posisi LONG PnL $-4.11 ROE -0.95% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +135.4%).
+- **Putusan siklus ini**: SABAR-PELIHARA

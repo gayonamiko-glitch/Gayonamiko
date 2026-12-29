@@ -163,6 +163,34 @@ export async function perpKlinesCadangan(interval: '60' | 'D', limit: number, sy
 }
 
 // ---------------- KLINE SPOT (pengganti klineBybit spot) ----------------
+// PARSER KANDLE TERVERIFIKASI (temper wick 2026-12-29): venue cadangan punya
+// urutan field BERBEDA (Gate.io = [t, volume, close, high, low, open]; MEXC =
+// [t, open, high, low, close, volume]). Membaca asumsi satu format menggeser
+// field — open berisi volume, high < low → range negatif → wick 1 jam mustahil
+// dihitung (inilah kebutaan wick yang pemilih adukan). Maka: setiap baris
+// diuji sah (h ≥ l, open & close di dalam [l,h], semua > 0); bila urutan
+// baku gagal, permutasi field dicoba — yang lolos uji yang dipakai, bukan tebakan.
+function parseKlineSah(r: unknown): Candle | null {
+  if (!Array.isArray(r)) return null;
+  const n = (v: unknown) => { const x = Number(v); return Number.isFinite(x) ? x : NaN; };
+  const t = n(r[0]);
+  if (!Number.isFinite(t) || t <= 0) return null;
+  const angka = r.slice(1).map(n).filter((x) => Number.isFinite(x));
+  if (angka.length < 5) return null;
+  const kandidat = [
+    { o: angka[0], h: angka[1], l: angka[2], c: angka[3], v: angka[4] ?? 0 }, // [t,o,h,l,c,v]
+    { v: angka[0], c: angka[1], h: angka[2], l: angka[3], o: angka[4] ?? 0 }, // Gate: [t,v,c,h,l,o]
+    { o: angka[0], c: angka[1], h: angka[2], l: angka[3], v: angka[4] ?? 0 }, // [t,o,c,h,l,v]
+  ];
+  for (const k of kandidat) {
+    const { o, h, l, c } = k;
+    if ([o, h, l, c].every((x) => Number.isFinite(x) && x > 0) && h >= l && h >= Math.max(o, c) && l <= Math.min(o, c)) {
+      return { t: t < 1e12 ? t * 1000 : t, o, h, l, c, v: Number.isFinite(k.v) ? k.v : 0 };
+    }
+  }
+  return null;
+}
+
 export async function spotKlinesCadangan(interval: 'D' | '240' | '60', limit: number, symbol = 'ELSAUSDT'): Promise<Candle[]> {
   const mexcInterval = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
   const gateInterval = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
@@ -170,19 +198,14 @@ export async function spotKlinesCadangan(interval: 'D' | '240' | '60', limit: nu
   // MEXC spot (limit besar)
   try {
     const j = await getJson<string[][]>(`https://api.mexc.com/api/v3/klines?symbol=${symbol}&interval=${mexcInterval}&limit=${limit}`);
-    const cs = (Array.isArray(j) ? j : []).map((r) => ({ t: Number(r[0]), o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }))
-      .filter((c) => c.c > 0).sort((a, b) => a.t - b.t);
+    const cs = (Array.isArray(j) ? j : []).map(parseKlineSah).filter((c): c is Candle => !!c).sort((a, b) => a.t - b.t);
     if (cs.length >= Math.min(30, limit)) return cs;
     throw new Error(`mexc kline kurang (${cs.length})`);
   } catch { /* lanjut gate */ }
   // Gate spot
   try {
     const j = await getJson<string[][]>(`https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${pair}&interval=${gateInterval}&limit=${Math.min(limit, 500)}`);
-    // Gate v4: [{ t, o, h, l, c, v ... }] objek atau [t, o, h, l, c, v]
-    const cs = (Array.isArray(j) ? j : []).map((r) => Array.isArray(r)
-      ? { t: Number(r[0]) * 1000, o: Number(r[1]), h: Number(r[2]), l: Number(r[3]), c: Number(r[4]), v: Number(r[5]) }
-      : { t: Number((r as Record<string, string>).t) * 1000, o: Number((r as Record<string, string>).o), h: Number((r as Record<string, string>).h), l: Number((r as Record<string, string>).l), c: Number((r as Record<string, string>).c), v: Number((r as Record<string, string>).v ?? (r as Record<string, string>).quote_volume ?? 0) })
-      .filter((c) => c.c > 0).sort((a, b) => a.t - b.t);
+    const cs = (Array.isArray(j) ? j : []).map(parseKlineSah).filter((c): c is Candle => !!c).sort((a, b) => a.t - b.t);
     if (cs.length) return cs;
     throw new Error('gate kline kosong');
   } catch { /* lanjut toobit */ }
@@ -190,8 +213,10 @@ export async function spotKlinesCadangan(interval: 'D' | '240' | '60', limit: nu
   try {
     const tInterval = interval === 'D' ? '1d' : interval === '240' ? '4h' : '1h';
     const j = await getJson<Record<string, string>[]>(`https://api.toobit.com/quote/v1/klines?symbol=${symbol}&interval=${tInterval}&limit=${Math.min(limit, 48)}`);
-    const cs = (Array.isArray(j) ? j : []).map((r) => ({ t: Number(r.t ?? (r as unknown as string[])[0]), o: Number(r.o ?? (r as unknown as string[])[1]), h: Number(r.h ?? (r as unknown as string[])[2]), l: Number(r.l ?? (r as unknown as string[])[3]), c: Number(r.c ?? (r as unknown as string[])[4]), v: Number(r.v ?? (r as unknown as string[])[5]) }))
-      .filter((c) => c.c > 0).sort((a, b) => a.t - b.t);
+    const cs = (Array.isArray(j) ? j : []).map((r) => {
+      const arr = [Number(r.t ?? (r as unknown as string[])[0]), Number(r.o ?? (r as unknown as string[])[1]), Number(r.h ?? (r as unknown as string[])[2]), Number(r.l ?? (r as unknown as string[])[3]), Number(r.c ?? (r as unknown as string[])[4]), Number(r.v ?? (r as unknown as string[])[5])];
+      return parseKlineSah(arr);
+    }).filter((c): c is Candle => !!c).sort((a, b) => a.t - b.t);
     if (cs.length) return cs;
     throw new Error('toobit kline kosong');
   } catch { /* habis */ }
