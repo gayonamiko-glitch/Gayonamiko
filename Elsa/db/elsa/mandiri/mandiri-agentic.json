@@ -1,59 +1,66 @@
 {
- "at": "2026-12-28T15:27:49Z",
- "detakKe": 2016,
+ "at": "2026-12-29T03:06:39Z",
+ "detakKe": 2028,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 0,
-   "teruji": 0,
-   "rata_maju5m": null,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 821,
+   "teruji": 812,
+   "rata_maju5m": 0.0081,
+   "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 0,
-   "teruji": 0,
-   "rata_maju5m": null,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 414,
+   "teruji": 412,
+   "rata_maju5m": -0.0251,
+   "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 0,
-   "teruji": 0,
-   "rata_maju5m": null,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 262,
+   "teruji": 258,
+   "rata_maju5m": 0.0272,
+   "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 0,
-   "teruji": 0,
-   "rata_maju5m": null,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 94,
+   "teruji": 94,
+   "rata_maju5m": 0.0227,
+   "putusan": "VALID"
   },
   "funding_panas": {
-   "kejadian": 0,
-   "teruji": 0,
-   "rata_maju5m": null,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 178,
+   "teruji": 173,
+   "rata_maju5m": -0.0152,
+   "putusan": "LEMAH"
   },
   "volatilitas_ayun_pnl_gt5": {
-   "banding": 1422,
-   "kejadian": 26,
-   "rasio": 0.018
+   "banding": 1419,
+   "kejadian": 2,
+   "rasio": 0.001
   },
   "jam_terbaik": [
    {
-    "jam": "05",
-    "n": 47,
-    "rata_maju5m": 1.0155
+    "jam": "02",
+    "n": 63,
+    "rata_maju5m": 0.1577
    }
   ],
   "jam_terburuk": [
    {
-    "jam": "12",
-    "n": 59,
-    "rata_maju5m": -0.2608
+    "jam": "13",
+    "n": 56,
+    "rata_maju5m": -0.1892
    }
   ]
  },
- "rumusTerkonfirmasi": [],
- "pelajaranLemah": [],
+ "rumusTerkonfirmasi": [
+  "momentum turun teruji 412x: rata maju-5m -0.025% — pertahankan sebagai sinyal turun",
+  "tape beli berat teruji 94x: rata maju-5m +0.023% — pertahankan sebagai sinyal naik"
+ ],
+ "pelajaranLemah": [
+  "flip_momentum_naik",
+  "tape_berat_jual",
+  "funding_panas"
+ ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
 }
