@@ -147,6 +147,7 @@ async function bacaJam(): Promise<{ candle: Candle[]; sumber: string } | null> {
   try {
     const { getCandles } = await import('./bybit');
     const resmi = await getCandles('ELSAUSDT', '60', 200);
+    try { fs.writeFileSync('/tmp/wick-jam-debug.json', JSON.stringify({ at: new Date().toISOString(), n: resmi.length, dua: resmi.slice(-2) })); } catch { /* diag */ }
     if (resmi.length >= 24) {
       return { candle: resmi.map((x) => ({ t: x.t, o: x.o, h: x.h, l: x.l, c: x.c })), sumber: `candle 1H resmi (venue + cadangan) — ${resmi.length} candle` };
     }
