@@ -298,13 +298,19 @@ async function sapuInti(): Promise<Sapuan> {
   const umurFile = (p: string): number | null => { try { return Math.round((kini - fs.statSync(p).mtimeMs) / 1000); } catch { return null; } };
   const ig = bacaIgnisi();
   const kej = bacaKejadianRiil();
+  const kolektor = bacaKolektorLikuidasi();
+  const venueHidupLiq = Object.values(kolektor.venue).filter((v) => v.status === 'HIDUP').length;
+  const umurDenyutLiq = kolektor.at ? Math.round((kini - Date.parse(kolektor.at)) / 1000) : null;
   const kanalUmur: Record<JenisKejadian, number | null> = {
     // detak kanal dompet = detak PENULIS ledger (log penambang). Ledger hanya
     // menulis saat saldo berubah — ledger tenang ≠ penulis mati.
     'BOM-DOMPET': umurFile(FILE_PENAMBANG_LOG) ?? umurFile(FILE_SALDO),
     IGNISI: ig?.at ? Math.round((kini - Date.parse(ig.at)) / 1000) : null,
     WICK: w.wickCache ? Math.round((kini - w.wickCache.at) / 1000) : null,
-    LIKUIDASI: kej.length ? Math.round((kini - Math.max(...kej.map((x) => x.atMs))) / 1000) : null,
+    // likuidasi: denyut kolektor = kanal hidup; tak ada kejadian ≠ mati
+    LIKUIDASI: kej.length
+      ? Math.round((kini - Math.max(...kej.map((x) => x.atMs))) / 1000)
+      : (venueHidupLiq > 0 ? umurDenyutLiq : null),
     FUNDING: w.medianTerakhir ? Math.round((kini - w.medianTerakhir.at) / 1000) : null,
     DISPLACE: w.medianTerakhir ? Math.round((kini - w.medianTerakhir.at) / 1000) : null,
   };
@@ -428,8 +434,30 @@ export type NilaiTab = {
   catatan: string[];
 };
 
+function umurJalur(jalur: string): number | null {
+  try {
+    const st = fs.statSync(jalur);
+    if (!st.isDirectory()) return Math.round((Date.now() - st.mtimeMs) / 1000);
+    // FOLDER: mtime folder TIDAK berubah saat isi file ditimpa — mata jujur
+    // = tulisan TERBARU di dalam folder (kedalaman ≤2), bukan mtime folder
+    let terbaru = st.mtimeMs;
+    const telusuri = (d: string, kedalaman: number): void => {
+      if (kedalaman > 2) return;
+      let ent: fs.Dirent[];
+      try { ent = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
+      for (const e of ent) {
+        const p = `${d}/${e.name}`;
+        if (e.isDirectory()) { telusuri(p, kedalaman + 1); continue; }
+        try { const s = fs.statSync(p); if (s.mtimeMs > terbaru) terbaru = s.mtimeMs; } catch { /* dilewati */ }
+      }
+    };
+    telusuri(jalur, 0);
+    return Math.round((Date.now() - terbaru) / 1000);
+  } catch { return null; }
+}
+
 function umurMata(m: Mata): number | null {
-  try { return Math.round((Date.now() - fs.statSync(m.jalur).mtimeMs) / 1000); } catch { return null; }
+  return umurJalur(m.jalur);
 }
 
 export function nilaiObservasi(tab: string, kanalUmur: Record<JenisKejadian, number | null>): NilaiTab {

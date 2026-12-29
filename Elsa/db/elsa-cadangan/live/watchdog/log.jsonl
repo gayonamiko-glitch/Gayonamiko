@@ -49315,3 +49315,5 @@
 {"at":"2026-12-29T18:36:50.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-29T18:37:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-29T18:39:02.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-29T18:39:34.000Z","peristiwa":"HTTP-OK","detail":{"mode":"sekali-cepat","kode":200}}
+{"at":"2026-12-29T18:40:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
