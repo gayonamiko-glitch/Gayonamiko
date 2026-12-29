@@ -413,7 +413,13 @@ if [ "$OK_C" = 1 ]; then
 try:
     d=json.load(sys.stdin)
     led=d.get("ledger"); bc=d.get("bukuCuan")
-    n=len(led) if isinstance(led,list) else 0
+    # bentuk ledger sekarang: dict {jumlah, verifikasi, terakhir} (bukan list).
+    # jumlah = bukti isi nyata; bila 0, hitung entri terakhir — tidak dikarang.
+    if isinstance(led,list): n=len(led)
+    elif isinstance(led,dict):
+        n=led.get("jumlah") if isinstance(led.get("jumlah"),int) else 0
+        if n<=0: n=len(led.get("terakhir") or [])
+    else: n=0
     ok = isinstance(d,dict) and n>0 and (len(bc)>0 if bc is not None else False)
     print(("valid" if ok else "kosong") + "|" + str(n))
 except Exception: print("rusak|0")' 2>/dev/null || echo 'rusak|0')

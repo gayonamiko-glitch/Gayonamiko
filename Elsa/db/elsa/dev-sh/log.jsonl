@@ -102040,3 +102040,11 @@
 {"at":"2026-12-29T09:14:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":523,"mode":"dev.sh"}}
 {"at":"2026-12-29T09:14:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":536,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-29T09:15:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":548,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T09:15:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":579,"mode":"dev.sh"}}
+{"at":"2026-12-29T09:15:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":588,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T09:15:44.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 70ms (compile: 3ms, proxy.ts: 2ms, render: 65ms)  GET /api/elsa/ujian-mandiri 200 in 93ms (compile: 3ms, proxy.ts: 1826µs, render: 88ms)  POST /api/elsa/pertumbuhan 200 in 329ms (compile: 3ms, proxy.ts: 2ms, render: 323ms)  GET /api/elsa","restart_ke":2}}
+{"at":"2026-12-29T09:15:44.000Z","peristiwa":"MULAI","detail":{"pid":24904,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-29T09:16:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":26,"mode":"dev.sh"}}
+{"at":"2026-12-29T09:16:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T09:16:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":96,"node_rss_mb":0,"uptime_detik":51,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-29T09:16:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":63,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
