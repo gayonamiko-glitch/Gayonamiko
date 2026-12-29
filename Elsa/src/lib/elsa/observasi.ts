@@ -45,12 +45,13 @@ export type Kejadian = {
 const DIR_MANDIRI = '/home/z/my-project/db/elsa/mandiri';
 const FILE_KEJADIAN = `${DIR_MANDIRI}/kejadian.jsonl`;
 const FILE_SALDO = '/home/z/my-project/db/elsa/dompet-hold/riwayat-saldo.jsonl';
+const FILE_PENAMBANG_LOG = `${DIR_MANDIRI}/dompet-hold-penambang.log`; // detak penulis ledger
 const AMBANG_BOM_TOKEN = 100_000;      // dompet ≥100k ELSA yang muncul dadakan = BOM
 const AMBANG_FUNDING = 0.003;          // |funding| ≥ 0,3%/interval = ekstrem
 const AMBANG_DISPLACE_PCT = 0.5;       // median venue geser ≥0,5% antar sapu = displacement
 const JEDA_SAPU_MS = 20_000;           // dedupe antar pemicu (cron 60 dtk + API poll)
 const AMBANG_KANAL_DETIK: Record<JenisKejadian, number> = {
-  'BOM-DOMPET': 300, IGNISI: 900, WICK: 900, LIKUIDASI: 300, FUNDING: 120, DISPLACE: 120,
+  'BOM-DOMPET': 900, IGNISI: 900, WICK: 900, LIKUIDASI: 300, FUNDING: 120, DISPLACE: 120,
 };
 
 type Wadah = {
@@ -60,12 +61,13 @@ type Wadah = {
   wickCache: { at: number; data: import('./wick').WickData } | null;
   tercatat: Map<string, number>;   // id → epoch ms terakhir dicatat
   bomSebelum: Map<string, number>; // alamat → saldo sebelumnya (untuk delta berikutnya)
+  saldoCache: { mtime: number; size: number } | null; // ledger tenang = tak diurai ulang
   memori: Kejadian[];              // kejadian terakhir (cap 300), dimuat dari file
 };
 function wadah(): Wadah {
   const g = globalThis as unknown as { __elsaObservasi?: Wadah };
   if (!g.__elsaObservasi) {
-    g.__elsaObservasi = { sapuTerakhir: 0, berjalan: null, medianTerakhir: null, wickCache: null, tercatat: new Map(), bomSebelum: new Map(), memori: [] };
+    g.__elsaObservasi = { sapuTerakhir: 0, berjalan: null, medianTerakhir: null, wickCache: null, tercatat: new Map(), bomSebelum: new Map(), saldoCache: null, memori: [] };
     // muat memori kejadian dari file — penyapu tidak amnesia saat proses bangkit
     try {
       const baris = fs.readFileSync(FILE_KEJADIAN, 'utf8').trim().split('\n').filter(Boolean);
@@ -105,46 +107,74 @@ function catat(w: Wadah, k: Omit<Kejadian, 'at'>, atMs: number): boolean {
   return true;
 }
 
-// 1) BOM-DOMPET — wallet muncul dadakan: saldo nyata sekarang vs snapshot ≥30 mnt lalu
+// 1) BOM-DOMPET — wallet muncul dadakan: saldo nyata sekarang vs SERIKAT
+//    SELURUH SEJARAH ledger (bukan satu baris snapshot — baris bisa jarang
+//    hanya memuat 1-14 alamat; dompet lama yang keluar papan jangan
+//    dituduh bom). Serikat = saldo terakhir yang TAHU tiap alamat dari
+//    seluruh file. Ledger tenang (file tak berubah) = tak ada bom baru.
 function sapuDompet(w: Wadah, kini: number): string[] {
   const catatan: string[] = [];
-  let baris: string[] = [];
-  try { baris = fs.readFileSync(FILE_SALDO, 'utf8').trim().split('\n').filter(Boolean).slice(-400); } catch {
+  let st: fs.Stats;
+  try { st = fs.statSync(FILE_SALDO); } catch {
     catatan.push('riwayat-saldo.jsonl tak terbaca — kanal dompet JUJUR BEKU, tidak mengarang bom');
     return catatan;
   }
-  if (baris.length < 2) { catatan.push('snapshot dompet <2 — kanal BOM-DOMPET belum bisa mengadili'); return catatan; }
+  // detak penulis ledger: penambang hidup? (ledger hanya menulis SAAT SALDO BERUBAH)
+  const umurLog = (() => { try { return kini - fs.statSync(FILE_PENAMBANG_LOG).mtimeMs; } catch { return null; } })();
+  const umurLedgerMenit = Math.round((kini - st.mtimeMs) / 60_000);
+  if (w.saldoCache && w.saldoCache.mtime === st.mtimeMs && w.saldoCache.size === st.size) {
+    catatan.push(`ledger dompet tenang ${umurLedgerMenit} mnt tanpa perubahan saldo${umurLog != null ? ` — penulis tetap berdenyut (detak ${Math.round(umurLog / 1000)} dtk lalu), bukan mati` : ''}`);
+    return catatan;
+  }
+  let baris: string[] = [];
+  try { baris = fs.readFileSync(FILE_SALDO, 'utf8').trim().split('\n').filter(Boolean); } catch {
+    catatan.push('riwayat-saldo.jsonl tak terbaca saat diurai — kanal dompet jujur BEKU');
+    return catatan;
+  }
+  if (baris.length < 2) { w.saldoCache = { mtime: st.mtimeMs, size: st.size }; catatan.push('snapshot dompet <2 — kanal BOM-DOMPET belum bisa mengadili'); return catatan; }
   const terurai = (b: string): { at: number; f: Record<string, number> } | null => {
-    try { const j = JSON.parse(b) as { at: number; f?: Record<string, number>; c?: Record<string, number> }; return { at: Number(j.at) || 0, f: j.f ?? j.c ?? {} }; } catch { return null; }
+    try { const j = JSON.parse(b) as { at: number; f?: Record<string, number>; c?: Record<string, number> }; const f = j.f && Object.keys(j.f).length ? j.f : (j.c ?? {}); return { at: Number(j.at) || 0, f }; } catch { return null; }
   };
   const terkini = terurai(baris[baris.length - 1]);
   if (!terkini || !terkini.at) return catatan;
-  let lama: { at: number; f: Record<string, number> } | null = null;
+  // SERIKAT: dari terbaru mundur, saldo pertama yang terlihat per alamat
+  // (≥30 mnt lebih tua dari snapshot kini) = saldo terakhir yang diketahui
+  const serikat = new Map<string, number>();
+  let lamaAt: number | null = null;
   for (let i = baris.length - 2; i >= 0; i--) {
     const x = terurai(baris[i]);
-    if (x && x.at && terkini.at - x.at >= 30 * 60_000) { lama = x; break; }
+    if (!x || !x.at) continue;
+    const umurMs = terkini.at - x.at;
+    if (umurMs < 30 * 60_000) continue;
+    if (lamaAt == null) lamaAt = x.at;
+    for (const [a, b] of Object.entries(x.f)) if (!serikat.has(a)) serikat.set(a, b);
   }
-  if (!lama) { catatan.push('jendela ≥30 mnt belum tertutup antar snapshot — bom dompet menunggu jendela nyata'); return catatan; }
-  const jendelaJam = R2((terkini.at - lama.at) / 3600_000);
+  w.saldoCache = { mtime: st.mtimeMs, size: st.size };
+  if (lamaAt == null) { catatan.push('jendela ≥30 mnt belum tertutup antar snapshot — bom dompet menunggu jendela nyata'); return catatan; }
+  const jendelaJam = R2((terkini.at - lamaAt) / 3600_000);
   const naik: { alamat: string; sekarang: number; sebelum: number }[] = [];
   for (const [a, b] of Object.entries(terkini.f)) {
-    if (b >= AMBANG_BOM_TOKEN) {
-      const dulu = w.bomSebelum.get(a) ?? lama.f[a] ?? 0;
-      if (dulu < b * 0.2) naik.push({ alamat: a, sekarang: b, sebelum: dulu });
-    }
+    if (b < AMBANG_BOM_TOKEN) continue;
+    const dulu = w.bomSebelum.get(a) ?? serikat.get(a) ?? 0;
+    if (dulu < b * 0.2) naik.push({ alamat: a, sekarang: b, sebelum: dulu });
   }
   naik.sort((x, y) => y.sekarang - x.sekarang);
   for (const n of naik.slice(0, 5)) {
-    w.bomSebelum.set(n.alamat, n.sekarang);
     const gravity = n.sekarang >= 1_000_000 ? 5 : n.sekarang >= 300_000 ? 4 : 3;
+    const teks = n.sebelum <= 0
+      ? `DOMPET MUNCUL DADAKAN ${alamatPendek(n.alamat)}: tak pernah terpantau sebelumnya → ${Math.round(n.sekarang).toLocaleString('id-ID')} ELSA (serikat sejarah ${serikat.size} alamat tak mengenalnya; ambang bom ${AMBANG_BOM_TOKEN.toLocaleString('id-ID')})`
+      : `DOMPET MEBLEMAK ${alamatPendek(n.alamat)}: ${Math.round(n.sebelum).toLocaleString('id-ID')} → ${Math.round(n.sekarang).toLocaleString('id-ID')} ELSA (≥5× lipat dalam jendela ${jendelaJam} jam)`;
     catat(w, {
       id: `BOM-DOMPET:${n.alamat}:${terkini.at}`,
       jenis: 'BOM-DOMPET', gravity,
       angka: { alamat: alamatPendek(n.alamat), token: Math.round(n.sekarang), sebelum: Math.round(n.sebelum), jendelaJam },
-      teks: `DOMPET MUNCUL DADAKAN ${alamatPendek(n.alamat)}: ${Math.round(n.sebelum).toLocaleString('id-ID')} → ${Math.round(n.sekarang).toLocaleString('id-ID')} ELSA dalam ${jendelaJam} jam (ambang bom ${AMBANG_BOM_TOKEN.toLocaleString('id-ID')})`,
+      teks,
       sumber: 'db/elsa/dompet-hold/riwayat-saldo.jsonl',
     }, terkini.at);
   }
+  // SEMUA dompet besar kini tercatat di memori runtime — sapuan berikut jujur
+  for (const [a, b] of Object.entries(terkini.f)) if (b >= AMBANG_BOM_TOKEN && !w.bomSebelum.has(a)) w.bomSebelum.set(a, b);
+  if (!naik.length && serikat.size > 0) catatan.push(`tidak ada dompet baru ≥${AMBANG_BOM_TOKEN.toLocaleString('id-ID')} ELSA — ${Object.keys(terkini.f).length} alamat terpantau vs serikat sejarah ${serikat.size} alamat`);
   return catatan;
 }
 
@@ -269,7 +299,9 @@ async function sapuInti(): Promise<Sapuan> {
   const ig = bacaIgnisi();
   const kej = bacaKejadianRiil();
   const kanalUmur: Record<JenisKejadian, number | null> = {
-    'BOM-DOMPET': umurFile(FILE_SALDO),
+    // detak kanal dompet = detak PENULIS ledger (log penambang). Ledger hanya
+    // menulis saat saldo berubah — ledger tenang ≠ penulis mati.
+    'BOM-DOMPET': umurFile(FILE_PENAMBANG_LOG) ?? umurFile(FILE_SALDO),
     IGNISI: ig?.at ? Math.round((kini - Date.parse(ig.at)) / 1000) : null,
     WICK: w.wickCache ? Math.round((kini - w.wickCache.at) / 1000) : null,
     LIKUIDASI: kej.length ? Math.round((kini - Math.max(...kej.map((x) => x.atMs))) / 1000) : null,
@@ -342,6 +374,10 @@ export const REGISTRY: Record<string, TabObserver> = {
 // selaras domainnya (bukan satu model disamaratakan)
 // ------------------------------------------------------------------
 export function bacaanTab(tab: string, k: Kejadian): string {
+  const obs = REGISTRY[tab];
+  if (!obs || !obs.kanal.includes(k.jenis)) {
+    return `kejadian ${k.jenis} di luar kanal wajib tab ini (kanal wajib: ${obs?.kanal.join(', ') ?? '—'}) — dicatat, tidak diadili di sini`;
+  }
   const a = k.angka;
   switch (tab) {
     case 'arena':      return k.jenis === 'BOM-DOMPET' ? `rencana entry hari ini harus menghitung ulang: dompet ${a.alamat} masuk ${a.token} ELSA — likuiditas & arah short-term bisa berubah` : k.jenis === 'DISPLACE' ? `arena diadili ulang: median geser ${a.geserPct}% (${a.perMenitPct}%/mnt) — vonis lama bukan vonis sekarang` : k.jenis === 'WICK' ? `${a.klasifikasi} ${a.tf}: tempat entry/TP diuji pasokan — level ${a.h}/${a.l} dicatat` : k.jenis === 'LIKUIDASI' ? `$${a.totalUsd} likuidasi jadi bahan bakar lanjutan/berbalik — arena menilai ulang momentum` : `ignisi ${a.negara}: arena menilai ulang keberanian hari ini`;
