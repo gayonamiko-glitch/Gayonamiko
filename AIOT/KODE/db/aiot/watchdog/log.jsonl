@@ -1719,3 +1719,9 @@
 {"at":"2026-12-30T18:52:43+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
 {"at":"2026-12-30T18:54:48+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
 {"at":"2026-12-30T18:54:55+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
+{"at":"2026-12-30T18:57:28+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-30T18:57:35+00:00","jenis":"TUMBANG","pesan":"layanan tak responsif 3 detak beruntun — memulihkan"}
+{"at":"2026-12-30T19:00:46+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-30T19:00:53+00:00","jenis":"LANGSUNG","pesan":"supervisor belum berhasil — watchdog menyalakan dev server langsung"}
+{"at":"2026-12-30T19:02:58+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
+{"at":"2026-12-30T19:03:05+00:00","jenis":"GAGAL-PULIH","pesan":"dua jalur pemulihan gagal — kegagalan dicatat, siklus berlanjut mengawasi"}
