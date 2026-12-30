@@ -1,10 +1,10 @@
 {
  "versi": "dompet-hold-pendalaman-v1",
- "at": "2026-12-30T04:17:49.414Z",
+ "at": "2026-12-30T05:50:35.896Z",
  "sumber": "OKLink transfer page DOM (paginasi) + candle Gate.io + profil on-chain",
  "alamat": {
   "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c": {
-   "at": "2026-12-30T04:16:03.991Z",
+   "at": "2026-12-30T05:48:48.324Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -18,7 +18,7 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 57148
+   "durasiMs": 57079
   },
   "0xe6908e9a94a1c6cd71583832734703521577cdbd": {
    "at": "2026-12-08T06:22:01.348Z",
@@ -38,7 +38,7 @@
    "durasiMs": 54564
   },
   "0xdfc551421725c663edff9cf331318ab31df7851c": {
-   "at": "2026-12-30T04:17:49.414Z",
+   "at": "2026-12-30T05:50:35.896Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -52,10 +52,10 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 51147
+   "durasiMs": 51092
   },
   "0x3a10a6d9d2d03cb9b91455dcfd83246b02b76d51": {
-   "at": "2026-12-30T04:16:56.765Z",
+   "at": "2026-12-30T05:49:43.302Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -69,7 +69,7 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 51271
+   "durasiMs": 53476
   }
  }
 }
