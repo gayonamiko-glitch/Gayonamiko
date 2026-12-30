@@ -975,22 +975,29 @@ function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, bela
 // arah pasal ini satu per satu — pasal bereaksi saat wick pump / curam mendadak
 // / bom dompet terjadi, bukan tidur di atas cache. WICK sejenis (klasifikasi+tf
 // sama) digabung satu baris berhitung — terbaca, tidak duplikat.
-function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
+function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[], wick: WickData): ReaksiPasal[] {
   const naik = p.jenis === 'DINAIKKAN';
   const kiniMs = Date.now();
   const out: ReaksiPasal[] = [];
-  const wickHitung = new Map<string, { n: number; at: string; dukungNaik: boolean; teks: string }>();
+  // WICK diambil dari organ wick SEGAR (hitungWick kini) — otoritatif, kebal
+  // terhadap duplikat historis di file kejadian; dedupe per klasifikasi+tf.
+  const wickHitung = new Map<string, { n: number; at: string; klas: string; tf: string; wickPct: number; rangePct: number }>();
+  for (const b of wick.daftar) {
+    if (b.klasifikasi === 'NETRAL' || !Number.isFinite(Date.parse(b.t))) continue;
+    if (kiniMs - Date.parse(b.t) > 24 * 3600_000) continue;
+    const kunciW = `${b.klasifikasi}|${b.tf}`;
+    const ada = wickHitung.get(kunciW);
+    if (ada) { ada.n += 1; if (Date.parse(b.t) > Date.parse(ada.at)) ada.at = b.t; }
+    else wickHitung.set(kunciW, { n: 1, at: b.t, klas: b.klasifikasi, tf: b.tf, wickPct: Math.max(b.wickAtasPct, b.wickBawahPct), rangePct: b.rangePct });
+  }
+  for (const kunciW of wickHitung.keys()) {
+    const w = wickHitung.get(kunciW)!;
+    const dukungNaik = w.klas === 'SEROK-ATAS' || w.klas === 'PENOLAKAN-BAWAH';
+    out.push({ at: w.at, jenis: `WICK ${w.klas} ${w.tf}${w.n > 1 ? ` ×${w.n} dalam 24 jam` : ''}`, sisi: (naik ? dukungNaik : !dukungNaik) ? 'MENDUKUNG' : 'MENOLAK', teks: `peristiwa wick segar: sumbu ${r2(w.wickPct)}% · range ${r2(w.rangePct)}% @ ${w.at.slice(5, 16).replace('T', ' ')} UTC${w.n > 1 ? ` (sejenis ${w.n} candle dalam 24 jam)` : ''}` });
+  }
   for (const k of kejadian) {
     if (kiniMs - Date.parse(k.at) > 24 * 3600_000) continue;
-    if (k.jenis === 'WICK') {
-      const kl = String(k.angka.klasifikasi ?? '');
-      if (!kl || kl === 'NETRAL') continue;
-      const kunciW = `${kl}|${k.angka.tf ?? ''}`;
-      const dukungNaik = kl === 'SEROK-ATAS' || kl === 'PENOLAKAN-BAWAH';
-      const ada = wickHitung.get(kunciW);
-      if (ada) { ada.n += 1; if (Date.parse(k.at) > Date.parse(ada.at)) ada.at = k.at; }
-      else wickHitung.set(kunciW, { n: 1, at: k.at, dukungNaik, teks: k.teks });
-    } else if (k.jenis === 'DISPLACE') {
+    if (k.jenis === 'DISPLACE') {
       const geser = num(Number(k.angka.geserPct ?? 0));
       if (geser === null || geser === 0) continue;
       out.push({ at: k.at, jenis: 'DISPLACE', sisi: (geser > 0) === naik ? 'MENDUKUNG' : 'MENOLAK', teks: k.teks });
@@ -1007,8 +1014,6 @@ function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
       out.push({ at: k.at, jenis: 'BOM-DOMPET', sisi: 'MENGUSIK', teks: `${k.teks} — arah belum teradili: supply dadakan bisa jadi bensin naik atau tekanan jual; dilarang menyimpulkan arah dari bom saja` });
     }
   }
-  for (const [kunciW, w] of wickHitung)
-    out.push({ at: w.at, jenis: `WICK ${kunciW.replace('|', ' ')}${w.n > 1 ? ` ×${w.n} dalam 24 jam` : ''}`, sisi: (naik ? w.dukungNaik : !w.dukungNaik) ? 'MENDUKUNG' : 'MENOLAK', teks: w.teks });
   return out.slice(0, 6);
 }
 
@@ -1110,7 +1115,7 @@ function lengkapiKejelasan(
       vonisKini = `STATUS LEDGER ${p.status} — klaim sudah diadili harga; angka di bawah tetap terukur untuk audit, bukan janji baru.`;
     // ---- JALAN KE TARGET + REAKSI KEJADIAN + BUKTI KURANG + UMUR SUMBER
     const jalan = bangunJalanKeTarget(p, hargaKini, medan, belanja);
-    const reaksiKej = bangunReaksiPasal(p, kejadian);
+    const reaksiKej = bangunReaksiPasal(p, kejadian, wick);
     const buktiKurang = p.status === 'BELUM' && p.peluangPct !== null && p.n < 5;
     const pernyataanBukti = buktiKurang
       ? `PELUANG ${p.peluangPct}% lahir dari n=${p.n} kasus — DI BAWAH SYARAT BUKTI (G1, n≥5): angka ini boleh jadi pertimbangan, DILARANG jadi dasar eksekusi. Yang sah: peluang jalur A/B (scan penuh histori, n≥5) atau konfirmasi pemicu F1.`

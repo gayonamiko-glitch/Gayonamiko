@@ -3580,3 +3580,5 @@
 {"at":"2026-12-30T12:29:50.674Z","id":"bissbol","ok":true,"durMs":35,"intervalAktualMs":300111,"catatan":"sintesis + pengadilan bola + kunci lemparan berjalan dari denyut mandiri; M4 membaca gudang segar"}
 {"at":"2026-12-30T12:34:50.926Z","id":"bissbol","ok":true,"durMs":71,"intervalAktualMs":300252,"catatan":"sintesis + pengadilan bola + kunci lemparan berjalan dari denyut mandiri; M4 membaca gudang segar"}
 {"at":"2026-12-30T12:36:00.705Z","id":"bissbol","ok":true,"durMs":114,"intervalAktualMs":null,"catatan":"sintesis + pengadilan bola + kunci lemparan berjalan dari denyut mandiri; M4 membaca gudang segar"}
+{"at":"2026-12-30T12:41:00.893Z","id":"bissbol","ok":false,"durMs":105,"intervalAktualMs":300188,"catatan":"HTTP 500 /api/elsa/bissbol"}
+{"at":"2026-12-30T12:41:41.220Z","id":"bissbol","ok":true,"durMs":134,"intervalAktualMs":null,"catatan":"sintesis + pengadilan bola + kunci lemparan berjalan dari denyut mandiri; M4 membaca gudang segar"}

@@ -50367,3 +50367,5 @@
 {"at":"2026-12-30T12:36:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-30T12:37:58.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-30T12:39:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-30T12:40:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-30T12:41:10.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
