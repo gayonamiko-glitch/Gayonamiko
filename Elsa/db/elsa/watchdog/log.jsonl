@@ -50443,3 +50443,5 @@
 {"at":"2026-12-30T13:53:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-30T13:54:35.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-30T13:55:37.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-30T13:57:48.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":500,"beruntun":1,"ambang":3}}
+{"at":"2026-12-30T13:58:48.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

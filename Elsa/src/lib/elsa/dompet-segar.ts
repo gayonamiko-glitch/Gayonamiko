@@ -141,8 +141,19 @@ async function kerjakanVerifikasi(): Promise<DompetSegar> {
   const ms = Date.now() - t0;
   if (!hidup) return kosong(`semua eth_call gagal: ${nGagalPanggil}/${walletTop.length} saldo + totalSupply — ${RPCS.length} RPC dites`, ms);
   const koreksiAktif = nBeda > 0;
+  // potongan teks dibangun terpisah — template bersarang tiga lapis bikin parser gagal
+  const barisBedaTeks = (b: BarisBeda) => {
+    const nasib = b.rantai === 0 ? 'KOSONG di rantai — cache MENYESATKAN' : `+${b.bedaPct}%`;
+    return `${b.alamatPendek} cache ${b.cache.toLocaleString('id-ID')} → rantai ${b.rantai.toLocaleString('id-ID')} (${nasib})`;
+  };
+  const teksBeda = koreksiAktif
+    ? ` dan saldo RANTAI mengalahkan cache di route (perpindahan nyata): ${bedaList.slice(0, 3).map(barisBedaTeks).join(' · ')}`
+    : '';
+  const teksSupply = supplyBedaPct !== null
+    ? ` · totalSupply rantai ${supplyRantai !== null ? Math.round(supplyRantai).toLocaleString('id-ID') : '—'} (beda ${supplyBedaPct}%)`
+    : '';
   const catatan = hidup
-    ? `HOLD ON CHAIN TERBACA SEGAR DARI RANTAI: ${nCocok + nBeda}/${walletTop.length} dompet top via eth_call balanceOf (${rpcHidup ?? 'rpc'} · ${ms}ms) — ${nCocok} cocok dengan cache penambang (toleransi ${TOL_BEDA_PCT}%), ${nBeda} BERBEDA${koreksiAktif ? ` dan saldo RANTAI mengalahkan cache di route (perpindahan nyata): ${bedaList.slice(0, 3).map((b) => `${b.alamatPendek} cache ${b.cache.toLocaleString('id-ID')} → rantai ${b.rantai.toLocaleString('id-ID')} (${b.rantai === 0 ? 'KOSONG di rantai — cache MENYESATKAN' : `+${b.bedaPct}%`)}`).join(' · ')}` : ''}${supplyBedaPct !== null ? ` · totalSupply rantai ${supplyRantai !== null ? Math.round(supplyRantai).toLocaleString('id-ID') : '—'} (beda ${supplyBedaPct}%)` : ''} — cache TIDAK LAGI tulang punggung hold-on-chain`
+    ? `HOLD ON CHAIN TERBACA SEGAR DARI RANTAI: ${nCocok + nBeda}/${walletTop.length} dompet top via eth_call balanceOf (${rpcHidup ?? 'rpc'} · ${ms}ms) — ${nCocok} cocok dengan cache penambang (toleransi ${TOL_BEDA_PCT}%), ${nBeda} BERBEDA${teksBeda}${teksSupply} — cache TIDAK LAGI tulang punggung hold-on-chain`
     : 'tidak terverifikasi';
   return {
     hidup, rpc: rpcHidup, ms, nDicek: walletTop.length, nCocok, nBeda, bedaList,

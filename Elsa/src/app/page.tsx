@@ -8457,7 +8457,7 @@ function TabGravitas() {
                 {p.peluangPct !== null && <Badge tone={p.buktiKurang ? 'amber' : 'netral'}>peluang {p.peluangPct}% (n={p.n})</Badge>}
                 {p.jalurAktif && <Badge tone="hijau">JALUR {p.jalurAktif} AKTIF</Badge>}
                 {(p.saingan ?? []).map((s, k) => (
-                  <Badge key={k} tone={s.vonisArbiter === 'MENANG' ? 'hijau' : 'merah'}>SAINGAN: P{s.nomor ?? '?'} {s.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} ${fmtHarga(s.harga)} · jendela tumpang {s.tumpangHari} hari · {s.vonisArbiter} (rasio lawan {s.rasioBuktiPct}%)</Badge>
+                  <Badge key={k} tone={s.vonisArbiter === 'DIPATAHKAN' ? 'hijau' : 'merah'}>SAINGAN: P{s.nomor ?? '?'} {s.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} ${fmtHarga(s.harga)} · tumpang {s.tumpangHari} hari · {s.vonisArbiter === 'DIPATAHKAN' ? 'PASAL INI MENANG — saingan dipatahkan' : 'SAINGAN INI MENANG — pasal ini dipatahkan'} (rasio saingan {s.rasioBuktiPct}%)</Badge>
                 ))}
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-200">{p.pernyataan}</p>

@@ -105568,3 +105568,14 @@
 {"at":"2026-12-30T13:54:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":114,"mode":"dev.sh"}}
 {"at":"2026-12-30T13:54:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":145,"mode":"dev.sh"}}
 {"at":"2026-12-30T13:55:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":175,"mode":"dev.sh"}}
+{"at":"2026-12-30T13:55:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":205,"mode":"dev.sh"}}
+{"at":"2026-12-30T13:57:25.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:29.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-30T13:57:32.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:35.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:38.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:41.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:44.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:47.000Z","peristiwa":"HIDUP-KOMPILASI","detail":{"alasan":"port terikat + proses next ada — server sedang mengompilasi, tidak dihakimi mati"}}
+{"at":"2026-12-30T13:57:51.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/aspek 500 in 491ms (compile: 448ms, proxy.ts: 6ms, render: 37ms)  GET /api/elsa 500 in 422ms (compile: 415ms, proxy.ts: 2ms, render: 5ms)  GET /api/elsa 500 in 444ms (compile: 407ms, proxy.ts: 1905µs, render: 35ms)  GET /api/elsa 500 in 12ms (c"}}
