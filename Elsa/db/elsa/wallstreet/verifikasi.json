@@ -1,7 +1,7 @@
 {
- "at": "2026-12-30T01:07:11.056Z",
- "atPayload": "2026-12-30T01:06:20.215Z",
- "umurPayloadDetik": 51,
+ "at": "2026-12-30T01:12:11.215Z",
+ "atPayload": "2026-12-30T01:12:07.153Z",
+ "umurPayloadDetik": 4,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,8 +40,8 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.095765,
-  "fase": "FASE 2 · NARASI & PROMOSI — cerita dibangun sampai publik mendengar",
+  "hargaKini": 0.09536,
+  "fase": "FASE 4 · EXIT BESAR — pihak besar menjual ke permintaan retail",
   "nBendera": 5
  },
  "catatan": "alur proses utuh: payload → validasi struktur → pengolahan → keluaran"
