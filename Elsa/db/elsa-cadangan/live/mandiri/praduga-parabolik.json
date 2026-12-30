@@ -1,14 +1,14 @@
 {
- "at": "2026-12-30T20:36:54Z",
+ "at": "2026-12-30T20:42:04Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.09239,
+ "harga": 0.09236,
  "puncak24j": 0.09757,
- "umurPuncakMenit": 1351.4,
- "drawdownPct": 5.31,
+ "umurPuncakMenit": 1356.5,
+ "drawdownPct": 5.34,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -23,7 +23,7 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 1351 mnt lalu, harga 5.3% di bawahnya",
+  "puncak 24j 1356 mnt lalu, harga 5.3% di bawahnya",
   "tarik-balik 5.3% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-30T20:36:54Z",
+  "at": "2026-12-30T20:42:04Z",
   "jenis": "adili",
-  "prediksiAt": "2026-12-30T19:36:52Z",
+  "prediksiAt": "2026-12-30T19:42:02Z",
   "prediksi": "LEMAH",
-  "harga0": 0.09152,
-  "harga60m": 0.09239,
-  "chgPct": 0.95,
+  "harga0": 0.09174,
+  "harga60m": 0.09236,
+  "chgPct": 0.68,
   "verdict": "MELESET"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-30T20:36:54Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.95M ELSA · LANGKAH 2027-01-20 dalam 20 hari: 25.46M/bulan · vs CoinGecko +4.32% / Dropstab +25.15%",
+  "at": "2026-12-30T20:42:04Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.95M ELSA · LANGKAH 2027-01-20 dalam 20 hari: 25.46M/bulan · vs CoinGecko +4.33% / Dropstab +25.15%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,9 +65,9 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 319946789,
+  "modelBeredar": 319948932,
   "adilanSilang": {
-   "vsCoinGeckoPct": 4.32,
+   "vsCoinGeckoPct": 4.33,
    "vsDropstabPct": 25.15,
    "catatan": "agregator tak sepakat — kedua angka dinyatakan (kalender.json pasokan.catatanKonflik)"
   },
