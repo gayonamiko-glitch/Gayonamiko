@@ -1148,6 +1148,7 @@ function lengkapiKejelasan(
     // ---- JALAN KE TARGET + REAKSI KEJADIAN + BUKTI KURANG + UMUR SUMBER
     const jalan = bangunJalanKeTarget(p, hargaKini, medan, belanja);
     const reaksiKej = bangunReaksiPasal(p, kejadian, wick);
+    const beban: BebanBukti = jalan.beban;
     const buktiKurang = p.status === 'BELUM' && p.peluangPct !== null && p.n < 5;
     const pernyataanBukti = buktiKurang
       ? `PELUANG ${p.peluangPct}% lahir dari n=${p.n} kasus — DI BAWAH SYARAT BUKTI (G1, n≥5): angka ini boleh jadi pertimbangan, DILARANG jadi dasar eksekusi. Yang sah: peluang jalur A/B (scan penuh histori, n≥5) atau konfirmasi pemicu F1.`
@@ -1173,9 +1174,71 @@ function lengkapiKejelasan(
     }
     return { ...p, pendukung: aduan.pendukung, penolak: aduan.penolak, vonisAduan: aduan.vonis, jalur: jalurB ? [jalurA, jalurB] : [jalurA], jalurAktif: aktif, hariTersisa, kejelasan,
       statusKini, vonisKini, skorAduan: { pendukung: r2(skorS), penolak: r2(skorT) },
-      jalanKeTarget: jalan.titik, sisaJalanPct: jalan.sisaPct, teksJalan: jalan.teks,
+      jalanKeTarget: jalan.titik, sisaJalanPct: jalan.sisaPct, teksJalan: jalan.teks, bebanBukti: beban,
       reaksi: reaksiKej, buktiKurang, pernyataanBukti, umurSumber };
   });
+}
+
+// ARBITER SAINGAN v4 (tamparan pemilik 2026-12-30) — DUA pasal hidup arah
+// BERTOLAK BELAKANG dengan jendela TUMPANG-TINDIH TIDAK BOLEH duduk sejajar
+// tanpa vonis: dua-duanya hidup di jendela sama = ambigu, bukti cermin diadili
+// dua-duanya tanpa keputusan = mati. Aturan arbiter:
+//  · rasio bukti = skorPendukung / (pendukung + penolak) — pasal lebih berbukti MENANG;
+//  · seri rasio → skor pendukung absolut; masih seri → yang punya jalur aktif;
+//    tetap seri → jendela lebih dekat (tglTengah lebih awal);
+//  · PENGIRIS (saingan lebih berbukti) dipatahkan: statusKini dipaksa TERTAHAN
+//    (dilarang jadi dasar eksekusi) — pasal TETAP HIDUP di ledger dan dibangunkan
+//    seketika bila pemicu F1 membalik aduan atau bukti wick/likuidasi baru masuk;
+//  · skor aduan pasal saingan adalah CERMIN — satu pasar dibaca dua arah: bukti
+//    NAIK jadi pendukung pasal NAIK dan penolak pasal TURUN. Ini DISEBUT TERANG,
+//    bukan dibiarkan terlihat seperti bukti dipakai dua pihak sembarangan.
+function adiliSaingan(pasal: Pasal[]): { nPutusan: number; teks: string } {
+  const hidup = pasal.filter((p) => p.statusKini !== 'SEJARAH-LEDGER' && p.statusKini !== undefined);
+  const akhir = (p: Pasal) => p.tglAkhir ?? p.tglTengah;
+  const awal = (p: Pasal) => p.tglAwal ?? p.tglTengah;
+  let nPutusan = 0;
+  const putusanTeks: string[] = [];
+  for (let i = 0; i < hidup.length; i++) {
+    for (let j = i + 1; j < hidup.length; j++) {
+      const a = hidup[i], b = hidup[j];
+      if (a.jenis === b.jenis) continue;
+      const aA = awal(a), aAkhir = akhir(a);
+      const bA = awal(b), bAkhir = akhir(b);
+      if (!aA || !bA || !aAkhir || !bAkhir) continue;
+      const tMulai = Math.max(Date.parse(aA + 'T00:00:00Z'), Date.parse(bA + 'T00:00:00Z'));
+      const tAkhir = Math.min(Date.parse(aAkhir + 'T23:59:59Z'), Date.parse(bAkhir + 'T23:59:59Z'));
+      if (!(tAkhir >= tMulai)) continue;
+      const tumpangHari = Math.max(0, Math.round((tAkhir - tMulai) / HARI_MS));
+      // PASAL SAINGAN TERDETEKSI — adili
+      const sA = a.skorAduan ?? { pendukung: 0, penolak: 0 };
+      const sB = b.skorAduan ?? { pendukung: 0, penolak: 0 };
+      const rasio = (s: { pendukung: number; penolak: number }) => (s.pendukung + s.penolak > 0 ? s.pendukung / (s.pendukung + s.penolak) : 0.5);
+      const rA = rasio(sA), rB = rasio(sB);
+      let menang = a, kalah = b, rM = rA, rK = rB;
+      if (rB > rA + 1e-9) { menang = b; kalah = a; rM = rB; rK = rA; }
+      else if (Math.abs(rB - rA) <= 1e-9) {
+        // seri rasio → skor pendukung absolut → jalur aktif → jendela lebih dekat
+        const jA = a.jalurAktif !== null && a.jalurAktif !== undefined ? 1 : 0;
+        const jB = b.jalurAktif !== null && b.jalurAktif !== undefined ? 1 : 0;
+        if (sB.pendukung > sA.pendukung + 1e-9 || (Math.abs(sB.pendukung - sA.pendukung) <= 1e-9 && (jB > jA || (jB === jA && (b.tglTengah ?? '9999') < (a.tglTengah ?? '9999'))))) { menang = b; kalah = a; rM = rB; rK = rA; }
+      }
+      const pemicuKalah = kalah.pemicu.find((f) => f.kode === 'F1');
+      const label = (p: Pasal) => `P${p.nomor ?? '?'} ${p.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} $${p.harga.toFixed(5)}`;
+      const jendelaTeks = `${awal(menang)} → ${akhir(menang)}`;
+      // kalah dipatahkan — dilarang jadi dasar eksekusi
+      if (kalah.statusKini === 'HIDUP' || kalah.statusKini === 'ADUAN-KENCANG') kalah.statusKini = 'TERTAHAN';
+      kalah.saingan = [{ id: menang.id, nomor: menang.nomor ?? null, jenis: menang.jenis, harga: menang.harga, jendela: `${awal(menang)} → ${akhir(menang)}`, tumpangHari, rasioBuktiPct: r2(rM * 100), vonisArbiter: 'MENANG' }];
+      menang.saingan = [{ id: kalah.id, nomor: kalah.nomor ?? null, jenis: kalah.jenis, harga: kalah.harga, jendela: `${awal(kalah)} → ${akhir(kalah)}`, tumpangHari, rasioBuktiPct: r2(rK * 100), vonisArbiter: 'DIPATAHKAN' }];
+      kalah.arbiterTeks = `ARBITER SAINGAN: jendela ini TUMPANG-TINDIH ${tumpangHari} hari dengan ${label(menang)} (${menang.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'}) — dua klaim bertolak belakang tidak bisa dua-duanya menang di jendela yang sama, dan VONISNYA SUDAH KELUAR: ${label(menang)} lebih berbukti (rasio bukti ${r2(rM * 100)}% vs ${r2(rK * 100)}%). Skor aduan ${r2(kalah.skorAduan?.pendukung ?? 0)} / penolak ${r2(kalah.skorAduan?.penolak ?? 0)} di pasal ini adalah CERMIN dari bukti lawan — SATU PASAR dibaca dua arah, bukan bukti dipakai ganda. PASAL INI DILARANG JADI DASAR EKSEKUSI di jendela itu${pemicuKalah ? `; bangun seketika bila pemicu F1 balik: ${pemicuKalah.ambang}` : ''}.`;
+      menang.arbiterTeks = `ARBITER SAINGAN: sistem memegang KLAIM INI di jendela tumpang-tindih ${tumpangHari} hari vs ${label(kalah)} (rasio bukti ${r2(rM * 100)}% vs ${r2(rK * 100)}%) — hanya SATU pasal yang dipegang per jendela; lawannya dipatahkan & dibangunkan otomatis bila pemicu F1-nya balik. Aduan tetap diadili harga tiap hitungan: bukti wick/displacement/likuidasi baru mengubah rasio dan vonis arbiter ikut berubah.`;
+      nPutusan++;
+      putusanTeks.push(`ARBITER jendela ${jendelaTeks} (tumpang ${tumpangHari} hari): ${label(menang)} MENANG (rasio ${r2(rM * 100)}%) vs ${label(kalah)} DIPATAHKAN (rasio ${r2(rK * 100)}%)`);
+    }
+  }
+  const teks = nPutusan > 0
+    ? `ARBITER SAINGAN ${nPutusan} putusan: ${putusanTeks.join(' · ')} — DILARANG dua pasal bertolak belakang hidup sejajar di jendela sama tanpa vonis; yang dipatahkan TETAP di ledger & dibangunkan bila pemicu F1 balik.`
+    : '';
+  return { nPutusan, teks };
 }
 
 // ============================================================
@@ -1698,6 +1761,12 @@ export async function hitungGravitas(): Promise<GravitasData> {
   const pasalUrutSrv = [...pasalLengkap].sort((a, b) => (a.tglTengah ?? '9999').localeCompare(b.tglTengah ?? '9999'));
   pasalUrutSrv.forEach((p, i) => { p.nomor = i + 1; });
   const labelPasal = (p: Pasal) => `P${p.nomor} ${p.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} $${p.harga.toFixed(5)}`;
+  // ARBITER SAINGAN v4 — jendela tumpang-tindih arah bertolak belakang WAJIB punya
+  // vonis satu pemenang (mandat pemilik 2026-12-30: P1 TURUN vs P2 NAIK di jendela
+  // sama + skor cermin = ambigu, aspek mati). Dijalankan SETELAH penomoran supaya
+  // putusan memakai nomor P yang konsisten server/UI.
+  const arbiter = adiliSaingan(pasalUrutSrv);
+  if (arbiter.teks) kejujuran.push(arbiter.teks);
   const kelompok = (s: StatusKini) => pasalUrutSrv.filter((p) => p.statusKini === s).map(labelPasal);
   // rantai LMCF yang sama: kaki-kaki satu cabang — jelaskan supaya tidak dianggap kontradiksi
   const rantai = new Map<string, Pasal[]>();
@@ -1720,7 +1789,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
   const nHidup = kelompok('HIDUP').length, nTertahan = kelompok('TERTAHAN').length, nKencang = kelompok('ADUAN-KENCANG').length;
   const pasalKeadaan: PasalKeadaan = {
     hidup: kelompok('HIDUP'), tertahan: kelompok('TERTAHAN'), kencang: kelompok('ADUAN-KENCANG'), sejarah: kelompok('SEJARAH-LEDGER'),
-    teks: `KEADAAN SAAT INI $${hargaKini?.toFixed(5) ?? '—'} dari ${pasalUrutSrv.length} pasal: HIDUP ${nHidup} (${kelompok('HIDUP').join(' · ') || '—'}) · TERTAHAN ${nTertahan} (${kelompok('TERTAHAN').join(' · ') || '—'}) · ADUAN-KENCANG ${nKencang} (${kelompok('ADUAN-KENCANG').join(' · ') || '—'})${kelompok('SEJARAH-LEDGER').length ? ` · SEJARAH-LEDGER ${kelompok('SEJARAH-LEDGER').join(' · ')}` : ''}. ${teksRantai ? `RANTAI: ${teksRantai}. ` : ''}${teksWick} Umur data: LMCF ${umur.lmcfDetik === null ? '—' : `${umur.lmcfDetik} dtk`} (${lmcfSrc.sumber}) · candle harian ${umurHarianDetik === null ? '—' : `${umurHarianDetik} dtk`} — umur sumber TERPAMPANG per pasal, cache tidak disembunyikan.`,
+    teks: `KEADAAN SAAT INI $${hargaKini?.toFixed(5) ?? '—'} dari ${pasalUrutSrv.length} pasal: HIDUP ${nHidup} (${kelompok('HIDUP').join(' · ') || '—'}) · TERTAHAN ${nTertahan} (${kelompok('TERTAHAN').join(' · ') || '—'}) · ADUAN-KENCANG ${nKencang} (${kelompok('ADUAN-KENCANG').join(' · ') || '—'})${kelompok('SEJARAH-LEDGER').length ? ` · SEJARAH-LEDGER ${kelompok('SEJARAH-LEDGER').join(' · ')}` : ''}. ${arbiter.teks ? `${arbiter.teks} ` : ''}${teksRantai ? `RANTAI: ${teksRantai}. ` : ''}${teksWick} Umur data: LMCF ${umur.lmcfDetik === null ? '—' : `${umur.lmcfDetik} dtk`} (${lmcfSrc.sumber}) · candle harian ${umurHarianDetik === null ? '—' : `${umurHarianDetik} dtk`} — umur sumber TERPAMPANG per pasal, cache tidak disembunyikan.`,
   };
 
   // F1-F4 hidup (uji dengan angka kini)
@@ -1783,6 +1852,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'GRAVITAS-LINTAS-DEV': `deviasi venue = (harga ternormalisasi − median konsensus)/median × 100; pasangan KRW dibagi rate ${lintas.rateKrw ?? '—'}; pasangan DEX dienali dari alamat quote; ambang ekstrem = max(0.3%, p75|deviasi jejak| × 1.5) = ${lintas.ambangDevPct ?? '—'}%`,
       'GRAVITAS-AMUNISI': 'jalur bermuara ELSA disebut nama (USDT venue, USDC Base DEX, KRW, likuiditas DEXScreener, funding/OI, buku order) — kemurnian v3: yang tak berhubungan tidak muncul; landasan bayar bukan koin lain',
       'GRAVITAS-WICK': `sumbu = peristiwa: wickAtas=(h−max(o,c))/range · wickBawah=(min(o,c)−l)/range · ambang ${wick.ambang.wickPct}% (${wick.ambang.dasar}) · range wajib ≥ ${wick.ambang.rangeHarianPct}% harian / ${wick.ambang.rangeJamPct}% jam — serok atas = likuidasi short dimakan & tanah dipertahankan · panen bawah = likuidasi long dipanen · penolakan = sumbu besar tapi tutup di pihak lawan (tekanan belum selesai) · ${wick.sumber}`,
+      'GRAVITAS-ARBITER': `rasio bukti = pendukung/(pendukung+penolak) · jendela tumpang = overlap(tglAwal..tglAkhir) ≥ 0 hari & arah bertolak belakang → wajib vonis: rasio tertinggi menang, seri → pendukung absolut → jalur aktif → jendela lebih dekat · yang dipatahkan status TERTAHAN + dibangunkan bila F1 balik — ${arbiter.nPutusan} putusan kini`,
     },
     kejujuran: [
       'Semua pasal memakai candle harian nyata (sumber & rentang dicantumkan) — nol angka karangan (G1).',
@@ -1796,6 +1866,8 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'KEJELASAN v2 (G8): faktor pendukung dan penolak DIPISAH menjadi dua daftar berangka per pasal — tidak lagi dicampur satu paragraf yang memicu keraguan (jawaban kritik pemilik 2026-12-04).',
       'PASAL HIDUP v3 (tamparan pemilik 2026-12-30 — "aspek ini terasa mati; klaim turun ke sekian naik ke sekian tapi bukti akannya sampai ke sana mana?"): tiap pasal kini punya STATUS KINI (HIDUP/TERTAHAN/ADUAN-KENCANG) + pembacaan saat ini yang jujur + JALAN KE TARGET (struktur terukur orbit/CM/zona/lantai di jalur, sisa jalan tanpa struktur diumumkan) + REAKSI atas kejadian 24 jam (wick/displacement/likuidasi/bom diadili ke arah pasal) + peluang n<5 diberangus BUKTI KURANG (dilarang dasar eksekusi) + umur sumber data terpampang — pasal TIDAK BOLEH tidur saat wick pump atau curam mendadak terjadi.',
       'PASAL SATU KAKI RANTAI: pasal TURUN dan NAIK dari rantai LMCF sama tampil bersebelahan TANPA kontradiksi — kaki #1 (turun ke zona) dan kaki #2 (naik ke target) adalah urutan satu cerita; arbiter pasalKeadaan menyatakan rantai mana sedang jalan dan pemicu apa yang membaliknya.',
+      'ARBITER SAINGAN (tamparan pemilik 2026-12-30 — "P1 TURUN jendela sama P2 NAIK = ambigu; skor cermin 6.34 penolak di satu, pendukung di satu"): dua pasal hidup arah bertolak belakang dengan jendela tumpang-tindih WAJIB diadili — satu pemenang dipegang sistem, lawannya dipatahkan ke TERTAHAN + dibangunkan bila pemicu F1 balik; skor aduan pasal saingan disebut TERANG sebagai cermin satu pasar (bukan bukti dipakai ganda).',
+      'BEBAN BUKTI SAMPAI TARGET (jawaban "bukti akannya sampai ke sana mana?"): tiap pasal menyatakan progres perjalanan sejak lahir + TITIK WAJIB BERIKUT dengan syarat eksplisit (tutup harian menembus) — bukti klaim = titik-titik jalan yang ditembus BERURUTAN, bukan angka target sendirian.',
       'Jalur per pasal diukur dari SELURUH histori koin (scan penuh hari berharga serupa ±5%, bukan segelintir): jalur A langsung vs jalur B turun-dulu-ke-zona-emas — peluang, n, median hari tuntas dicantumkan; jalur yang sedang berjalan dinyatakan eksplisit.',
       'Nol angka karangan infrastruktur: pita band & pagar F1 memakai pengukuran koin sendiri (median |Δ tutup 10-hari|) bila pita LMCF tak tersedia — fallback magic 15% dihapus dari GRAVITAS.',
       'v3 HIDUP: harga kini = median multi-venue (bybit/gate/mexc di-fetch serentak) — venue pertama yang menjawab tidak lagi menang semua; venue mati dilaporkan jujur, bukan ditutupi.',
