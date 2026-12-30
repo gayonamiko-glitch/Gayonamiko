@@ -105913,3 +105913,16 @@
 {"at":"2026-12-30T16:35:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":1959,"mode":"dev.sh"}}
 {"at":"2026-12-30T16:36:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":1989,"mode":"dev.sh"}}
 {"at":"2026-12-30T16:36:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":2019,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:37:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":2050,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:37:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":2080,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:38:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":2110,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:38:25.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-30T16:38:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"    ./src/lib/elsa/bybit.ts     ./src/lib/elsa/dompet.ts     ./src/app/api/elsa/route.ts    GET /api/elsa 500 in 17ms (compile: 11ms, proxy.ts: 1923µs, render: 4ms) ","restart_ke":1}}
+{"at":"2026-12-30T16:38:25.000Z","peristiwa":"MULAI","detail":{"pid":23913,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-30T16:38:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:39:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":47,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:39:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":70,"node_rss_mb":0,"uptime_detik":77,"mode":"dev.sh"}}
+{"at":"2026-12-30T16:40:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":96,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-30T16:40:26.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 500 in 11ms (compile: 7ms, proxy.ts: 1113µs, render: 3ms)  GET /api/elsa 500 in 8ms (compile: 5ms, proxy.ts: 1075µs, render: 2ms)  GET /api/elsa 500 in 9ms (compile: 5ms, proxy.ts: 1275µs, render: 3ms)  GET /api/elsa 500 in 9ms (compile: 5ms,","restart_ke":2}}
+{"at":"2026-12-30T16:40:26.000Z","peristiwa":"MULAI","detail":{"pid":27020,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-30T16:40:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":59,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}

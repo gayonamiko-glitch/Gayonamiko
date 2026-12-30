@@ -188,24 +188,29 @@ export function ujiSumberBasi(jalur: string, domain: DomainSumber, label: string
   // konten tertanam — mtime segar tidak menyelamatkan konten basi
   let umurKonten: number | null = null;
   try {
-    const isi = fs.readFileSync(jalur, 'utf8');
-    const trimmed = isi.trim();
-    if (!trimmed) {
-      umurKonten = umurMtime;
-      alasan.push('konten kosong — file ada tapi tanpa isi');
-    } else if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-      const j = JSON.parse(trimmed) as unknown;
-      const ts = tsDariKonten(j);
-      if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
-    } else {
-      // jsonl — baris terakhir
-      const baris = trimmed.split('\n').filter((b) => b.trim()).pop();
-      if (baris) {
-        try {
-          const j = JSON.parse(baris) as unknown;
-          const ts = tsDariKonten(j);
-          if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
-        } catch { /* baris terakhir bukan json — biarkan mtime bicara */ }
+    const st2 = fs.statSync(jalur);
+    if (st2.isDirectory()) {
+      // folder: mata = tulisan terbaru di dalamnya — uji konten dibiarkan ke pemanggil spesifik
+    } else if (st2.size <= 2_000_000) { // ≤2MB: konten diadili; file raksasa cukup mtime (hemat RAM, hukum anti-tekanan)
+      const isi = fs.readFileSync(jalur, 'utf8');
+      const trimmed = isi.trim();
+      if (!trimmed) {
+        umurKonten = umurMtime;
+        alasan.push('konten kosong — file ada tapi tanpa isi');
+      } else if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        const j = JSON.parse(trimmed) as unknown;
+        const ts = tsDariKonten(j);
+        if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
+      } else {
+        // jsonl — baris terakhir
+        const baris = trimmed.split('\n').filter((b) => b.trim()).pop();
+        if (baris) {
+          try {
+            const j = JSON.parse(baris) as unknown;
+            const ts = tsDariKonten(j);
+            if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
+          } catch { /* baris terakhir bukan json — biarkan mtime bicara */ }
+        }
       }
     }
   } catch { /* konten tak terbaca sebagai teks — mtime bicara */ }

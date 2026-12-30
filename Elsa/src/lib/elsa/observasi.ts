@@ -25,6 +25,10 @@
 //      tidak diberi nilai gratis.
 // ============================================================
 import fs from 'node:fs';
+// DETEKTOR BASI 2026-12-31 (perintah pemilik: "semua tab pastikan mereka
+// cakap akan sumber informasi terbarukan bukan malah makan basi!!") —
+// tiap mata diadili ISI + UMURNYA: sumber basi menyala di tab yang makannya.
+import { ujiSumberBasi, domainDariJalur, type BasiVonis } from './basi';
 import { bacaIgnisi } from './ignisi';
 import { hitungWick } from './wick';
 import { bacaKejadianRiil, bacaKolektorLikuidasi } from './likuidasi-ws';
@@ -445,6 +449,12 @@ export type NilaiTab = {
   reaksi: ReaksiTab;
   tidurSaatBom: boolean;
   bom24j: number;
+  // DETEKTOR BASI — tab WAJIB cakap umur sumbernya: yang makan basi dinyatakan
+  basi: {
+    vonis: BasiVonis; nBasi: number; nMerana: number;
+    terburuk: { objek: string; umurDetik: number | null; ambangBasiDetik: number | null; alasan: string } | null;
+    teks: string;
+  };
   catatan: string[];
 };
 
@@ -478,7 +488,7 @@ export function nilaiObservasi(tab: string, kanalUmur: Record<JenisKejadian, num
   const obs = REGISTRY[tab];
   const catatan: string[] = [];
   if (!obs) {
-    return { tab, label: tab, skor: 0, verdik: 'TIDUR', kanal: [], kanalHidup: 0, kanalTotal: 0, mata: [], reaksi: { teruji: false, reacted: false, latensiDetik: null, bomAt: null, bomJenis: null }, tidurSaatBom: false, bom24j: 0, catatan: ['tab tak terdaftar di registry pengamat'] };
+    return { tab, label: tab, skor: 0, verdik: 'TIDUR', kanal: [], kanalHidup: 0, kanalTotal: 0, mata: [], reaksi: { teruji: false, reacted: false, latensiDetik: null, bomAt: null, bomJenis: null }, tidurSaatBom: false, bom24j: 0, basi: { vonis: 'BASI', nBasi: 0, nMerana: 0, terburuk: null, teks: 'BASI-SAPU: tab tak terdaftar di registry pengamat — tanpa mata, sumber basi tak mungkin ketahuan' }, catatan: ['tab tak terdaftar di registry pengamat'] };
   }
   // kanal: hidup bila sumbernya segar (ambang per jenis)
   const kanal: KanalStatus[] = obs.kanal.map((j) => {
@@ -516,6 +526,15 @@ export function nilaiObservasi(tab: string, kanalUmur: Record<JenisKejadian, num
     else reaksiScore = 0;
   }
   const tidurSaatBom = reaksi.teruji && !reaksi.reacted && bomTerbaru != null && kiniMs - Date.parse(bomTerbaru.at) <= 6 * 3600_000;
+  // DETEKTOR BASI — tiap mata diadili: sumber basi/merana menyala di tab yang makannya
+  const basiLaporan = obs.mata.map((m) => ujiSumberBasi(m.jalur, domainDariJalur(m.jalur), m.label));
+  const nBasi = basiLaporan.filter((l) => l.vonis === 'BASI').length;
+  const nMerana = basiLaporan.filter((l) => l.vonis === 'MERANA').length;
+  const terburukL = basiLaporan.find((l) => l.vonis === 'BASI') ?? basiLaporan.find((l) => l.vonis === 'MERANA') ?? null;
+  const vonisBasi: BasiVonis = nBasi > 0 ? 'BASI' : nMerana > 0 ? 'MERANA' : 'SEGAR';
+  const teksBasi = vonisBasi === 'SEGAR'
+    ? `SUMBER TAB SEGAR: ${basiLaporan.length} mata diadili — tidak ada sumber/candle basi yang dimakan tab ini`
+    : `SUMBER ${vonisBasi}: ${nBasi} basi + ${nMerana} merana dari ${basiLaporan.length} mata — tab ini (atau sumbernya) makan basi: ${terburukL?.alasan.slice(0, 2).join(' · ') ?? '—'}`;
   // bom relevan >24 jam tapi ≤7 hari: masih diuji, tapi tak menuntut mata menetap terus
   if (!reaksi.teruji) {
     const bomMinggu = wadah().memori.filter((k) => kiniMs - Date.parse(k.at) <= 7 * 24 * 3600_000 && obs.kanal.includes(k.jenis)).length;
@@ -523,13 +542,25 @@ export function nilaiObservasi(tab: string, kanalUmur: Record<JenisKejadian, num
   }
   const pembilang = kanalScore + mataScore + reaksiScore;
   const penyebut = reaksi.teruji ? 100 : 70;
-  const skor = Math.round((pembilang / penyebut) * 100);
+  let skor = Math.round((pembilang / penyebut) * 100);
+  // penalti BASI — makan sumber basi menurunkan nilai observasi tab itu
+  const penaltiBasi = Math.min(30, nBasi * 10) + Math.min(15, nMerana * 5);
+  if (penaltiBasi > 0) skor = Math.max(0, skor - penaltiBasi);
   let verdik: NilaiTab['verdik'] = skor >= 75 ? 'MELESAWAN' : skor >= 50 ? 'HIDUP' : skor >= 30 ? 'MENGANTUK' : 'TIDUR';
   if (tidurSaatBom && verdik !== 'TIDUR') verdik = 'MENGANTUK'; // bom lalu tak menghitung ulang = minimal mengantuk
+  if (vonisBasi === 'BASI' && verdik === 'MELESAWAN') verdik = 'HIDUP'; // sumber basi = tak mungkin melesawan
   if (terbaru == null) catatan.push('semua mata MATI (organ tak menulis apa pun) — observasi tab ini nol');
+  if (vonisBasi !== 'SEGAR') catatan.push(`DETEKTOR BASI: ${teksBasi}`);
   if (bomTerbaru && reaksi.reacted) catatan.push(`bereaksi ${reaksi.latensiDetik ?? '?'} dtk setelah bom ${bomTerbaru.jenis}`);
   if (tidurSaatBom) catatan.push(`TIDUR-SAAT-BOM: ${bomTerbaru?.jenis} @ ${bomTerbaru?.at} dan TIDAK ada organ tab ini yang menghitung ulang sesudahnya`);
-  return { tab: obs.tab, label: obs.label, skor, verdik, kanal, kanalHidup, kanalTotal: obs.kanal.length, mata, reaksi, tidurSaatBom, bom24j: bomRelevan.length, catatan };
+  return {
+    tab: obs.tab, label: obs.label, skor, verdik, kanal, kanalHidup, kanalTotal: obs.kanal.length, mata, reaksi, tidurSaatBom, bom24j: bomRelevan.length, catatan,
+    basi: {
+      vonis: vonisBasi, nBasi, nMerana,
+      terburuk: terburukL ? { objek: terburukL.objek, umurDetik: terburukL.umurDetik, ambangBasiDetik: terburukL.ambangBasiDetik, alasan: terburukL.alasan.join(' · ') } : null,
+      teks: teksBasi,
+    },
+  };
 }
 
 export function bacaKejadianTerbaru(n = 15): Kejadian[] {

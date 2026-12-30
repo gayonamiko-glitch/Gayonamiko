@@ -7,6 +7,7 @@
 import { Candle } from './indicators';
 import { spotKlinesCadangan, spotTickerCadangan } from './pasar-cadangan';
 import { catatKesegaran } from './kesegaran';
+import { ujiCandleBasi, catatBasi } from './basi'; // DETEKTOR BASI 2026-12-31: isi candle diadili, bukan cuma waktu ambil
 
 export const SIMBOL = 'ELSAUSDT';
 export const SIMBOL_LABEL = 'ELSA/USDT';
@@ -14,6 +15,19 @@ export const SIMBOL_LABEL = 'ELSA/USDT';
 type CacheEntry = { at: number; data: Candle[] };
 const memCache = new Map<string, CacheEntry>();
 const TTL_MS = 90_000; // 90 detik
+
+const IV_DETIK: Record<string, number> = { '60': 3600, '240': 14400, 'D': 86400 };
+
+// DETEKTOR BASI — adili ISI candle saat di sumber (perintah pemilik 2026-12-31:
+// "apakah sumber sumber kita makan sumber basi atau candle basi??"). Vonis dicatat
+// ke registry basi + terpampang via API; yang BASI JANGAN pura-pura segar.
+function adiliCandleBasi(data: Candle[], interval: string, venue: string): void {
+  const iv = IV_DETIK[interval] ?? 3600;
+  const l = ujiCandleBasi(data, iv, `candle ${interval} via ${venue}`);
+  catatBasi(l);
+  if (l.vonis === 'BASI') console.warn(`[basi] candle ${interval} via ${venue}: ${l.alasan.join(' · ')}`);
+  else if (l.vonis === 'MERANA') console.warn(`[basi] candle ${interval} via ${venue} MERANA: ${l.alasan.join(' · ')}`);
+}
 
 function fileCachePath(key: string) {
   return `${process.env.ELSA_DB_DIR ?? '/home/z/my-project/db'}/elsa_cache_${key.replace(/[^A-Z0-9]/gi, '_')}.json`; // env override khusus uji sandbox
@@ -57,6 +71,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
   }
   try {
     const data = await klineBybit('spot', symbol, interval, limit);
+    adiliCandleBasi(data, interval, 'bybit'); // DETEKTOR BASI: isi diadili sebelum disajikan
     memCache.set(key, { at: Date.now(), data });
     catatKesegaran(organ, 'bybit', 'SEGAR', Date.now(), data.length); // bukti anti-beku
     try {
@@ -76,6 +91,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
       const segar = await spotKlinesCadangan(interval, limit, symbol);
       if (segar.length) {
         console.warn(`[bybit-cadangan] ${symbol} ${interval} — Bybit menolak (${e instanceof Error ? e.message : String(e)}), pakai venue cadangan SEGAR (${segar.length} candle)`);
+        adiliCandleBasi(segar, interval, 'venue-cadangan'); // DETEKTOR BASI: venue cadangan pun diadili
         memCache.set(key, { at: Date.now(), data: segar });
         catatKesegaran(organ, 'venue-cadangan', 'CADANGAN', Date.now(), segar.length); // jujur: bukan venue utama
         try {
@@ -100,6 +116,7 @@ export async function getCandles(symbol: string, interval: 'D' | '240' | '60', l
         const j = JSON.parse(fs.readFileSync(fp, 'utf8')) as CacheEntry;
         console.warn(`[bybit-anti-mati] ${symbol} ${interval} gagal (${e instanceof Error ? e.message : String(e)}) — pakai cache usang ${Math.round((Date.now() - j.at) / 60000)} mnt`);
         catatKesegaran(organ, 'cache-usang', 'USANG', j.at, j.data.length); // beku DITANDAI — tak disembunyikan
+        adiliCandleBasi(j.data, interval, 'cache-usang'); // DETEKTOR BASI: cache usang DIADILI BILAMANA DIMAKAN
         return j.data;
       }
     } catch {

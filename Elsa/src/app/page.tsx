@@ -297,6 +297,54 @@ function StripKesegaran() {
 }
 
 // ============================================================
+// DETEKTOR BASI — STRIP GLOBAL (perintah pemilik 2026-12-31: "kita tak
+// ada pendeteksi bahwa apakah sumber sumber kita makan sumber basi atau
+// candle basi?? … Ingat semua tab pastikan mereka cakap akan sumber
+// informasi terbarukan bukan malah makan basi!!") — sapuan ISI sumber:
+// candle tak bergerak, feed beku, file mati, konten tua di balik mtime
+// segar. Vonis BASI/MERANA menyala di header — tidak bisa disembunyikan.
+// ============================================================
+type BasiStripData = {
+  at: string;
+  vonis: 'SEGAR' | 'MERANA' | 'BASI';
+  nObjek: number; nBasi: number; nMerana: number;
+  teks: string;
+  terburuk: { objek: string; jenis: string; vonis: string; umurDetik: number | null; ambangBasiDetik: number | null; alasan: string[] } | null;
+  laporan: { objek: string; jenis: string; vonis: string; umurDetik: number | null; alasan: string[] }[];
+};
+function StripBasi() {
+  const [k, setK] = useState<BasiStripData | null>(null);
+  useEffect(() => {
+    const muat = () => {
+      fetch('/api/elsa/basi', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((j: BasiStripData) => setK(j))
+        .catch(() => null);
+    };
+    muat();
+    const iv = setInterval(muat, 30_000);
+    return () => clearInterval(iv);
+  }, []);
+  if (!k) return null;
+  const tone = k.vonis === 'SEGAR' ? 'border-emerald-400/40 text-emerald-300' : k.vonis === 'MERANA' ? 'border-amber-400/40 text-amber-300' : 'border-rose-400/60 text-rose-300 bg-rose-500/10';
+  const buruk = k.laporan.filter((l) => l.vonis !== 'SEGAR').slice(0, 8);
+  return (
+    <div className={`mt-2 flex flex-wrap items-center gap-2 rounded-lg border bg-black/30 px-2.5 py-1.5 text-[11px] ${tone}`}>
+      <strong className="uppercase tracking-widest">detektor basi: {k.vonis}</strong>
+      <Badge tone={k.nBasi > 0 ? 'merah' : 'netral'}>{k.nBasi} basi</Badge>
+      <Badge tone={k.nMerana > 0 ? 'amber' : 'netral'}>{k.nMerana} merana</Badge>
+      {k.nObjek === 0 && <span className="text-neutral-400">belum ada sumber terbaca — detektor buta = bahaya</span>}
+      {buruk.map((l, i) => (
+        <span key={i} className={`rounded border px-1.5 py-0.5 font-mono ${l.vonis === 'BASI' ? 'border-rose-400/50 text-rose-300' : 'border-amber-400/40 text-amber-300'}`}>
+          {l.objek} · {l.vonis}{l.umurDetik != null ? ` · ${l.umurDetik}s` : ''}
+        </span>
+      ))}
+      <span className="text-neutral-500">candle basi & sumber basi diadili dari ISI datanya — yang makannya wajib cakap basi, bukan pura-pura segar</span>
+    </div>
+  );
+}
+
+// ============================================================
 // OBSERVASI MANDIRI PER-TAB (keluhan pemilik 2026-12-30): "SETIAP TAB
 // WAJIB MILIKI INDEPENDENCE OBSERVASI, BUKAN SATU MODEL YANG DI-
 // SAMARATAKAN — kemampuan observasi SELARAS DENGAN TAB YANG DIMILIKI.
@@ -323,11 +371,13 @@ type ObsTabDetail = {
   mata: { jalur: string; label: string; umurDetik: number | null; mati: boolean }[];
   reaksi: { teruji: boolean; reacted: boolean; latensiDetik: number | null; bomAt: string | null; bomJenis: string | null };
   tidurSaatBom: boolean; bom24j: number; catatan: string[]; bom: ObsBom[];
+  basi: { vonis: string; nBasi: number; nMerana: number; terburuk: { objek: string; umurDetik: number | null; ambangBasiDetik: number | null; alasan: string } | null; teks: string };
 };
 type ObsData = {
   at: string; bom24j: number;
-  perTab: { tab: string; label: string; skor: number; verdik: string; kanalHidup: number; kanalTotal: number; bom24j: number; tidurSaatBom: boolean }[];
+  perTab: { tab: string; label: string; skor: number; verdik: string; kanalHidup: number; kanalTotal: number; bom24j: number; tidurSaatBom: boolean; basi: { vonis: string; nBasi: number; nMerana: number } }[];
   tab: ObsTabDetail | null;
+  basi: { vonis: string; nObjek: number; nBasi: number; nMerana: number; teks: string };
 };
 
 function StripObservasi({ tabId }: { tabId: string }) {
@@ -354,12 +404,16 @@ function StripObservasi({ tabId }: { tabId: string }) {
   const mengantuk = o.perTab.filter((p) => p.verdik === 'MENGANTUK').length;
   const tidur = o.perTab.filter((p) => p.verdik === 'TIDUR').length;
   const tidurBom = o.perTab.filter((p) => p.tidurSaatBom).length;
+  const sumberBasi = o.perTab.filter((p) => p.basi?.vonis === 'BASI').length;
+  const sumberMerana = o.perTab.filter((p) => p.basi?.vonis === 'MERANA').length;
   const jam = (iso: string) => new Date(iso).toLocaleTimeString('id-ID', { hour12: false });
+  const toneBasi = t.basi?.vonis === 'BASI' ? 'merah' : t.basi?.vonis === 'MERANA' ? 'amber' : 'hijau';
   return (
     <div className={`mb-4 rounded-xl border bg-black/30 p-3 ${toneBorder}`}>
       <div className="flex flex-wrap items-center gap-2">
         <strong className="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">observasi mandiri · {label}</strong>
         <Badge tone={toneV}>{t.verdik} {t.skor}/100</Badge>
+        <Badge tone={toneBasi}>sumber {t.basi?.vonis ?? '—'}</Badge>
         <Badge tone={t.bom24j > 0 ? 'merah' : 'netral'}>{o.bom24j} bom 24 j</Badge>
         <span className="text-[10.5px] text-neutral-500">kanal {t.kanalHidup}/{t.kanalTotal} hidup · mata {t.mata.filter((m) => !m.mati).length}/{t.mata.length}</span>
         <button onClick={() => setTerbuka(!terbuka)} className="ml-auto text-[10.5px] text-neutral-400 hover:text-neutral-200">{terbuka ? 'tutup rincian' : 'buka rincian'}</button>
@@ -367,6 +421,12 @@ function StripObservasi({ tabId }: { tabId: string }) {
       {t.tidurSaatBom && (
         <div className="mt-2 rounded-lg border border-rose-500/60 bg-rose-500/10 px-2.5 py-1.5 text-[11.5px] font-semibold text-rose-300">
           ALARM TIDUR-SAAT-BOM: {t.reaksi.bomJenis} terjadi {t.reaksi.bomAt ? jam(t.reaksi.bomAt) : '—'} dan TIDAK ada organ tab ini yang menghitung ulang sesudahnya — GAK ADA PASAR GAK ADA TIDUR. Vonis lama tab ini = vonis sebelum bom, jangan dipercaya buta.
+        </div>
+      )}
+      {t.basi && t.basi.vonis !== 'SEGAR' && (
+        <div className={`mt-2 rounded-lg border px-2.5 py-1.5 text-[11.5px] font-semibold ${t.basi.vonis === 'BASI' ? 'border-rose-500/60 bg-rose-500/10 text-rose-300' : 'border-amber-400/50 bg-amber-400/10 text-amber-300'}`}>
+          DETEKTOR BASI — {t.basi.teks}
+          {t.basi.terburuk && <span className="block font-normal text-[10.5px] opacity-90">terburuk: {t.basi.terburuk.objek} · umur {t.basi.terburuk.umurDetik ?? '—'} dtk · ambang basi {t.basi.terburuk.ambangBasiDetik ?? '—'} dtk — tab ini WAJIB cakap sumbernya basi, bukan pura-pura segar</span>}
         </div>
       )}
       {terbuka && (
@@ -400,6 +460,11 @@ function StripObservasi({ tabId }: { tabId: string }) {
           <p className="mt-1.5 text-[10.5px] text-neutral-500">
             28 pengamat mandiri: {melesawan} melesawan · {o.perTab.length - melesawan - mengantuk - tidur} hidup · {mengantuk} mengantuk · {tidur} tidur{tidurBom > 0 ? ` — ${tidurBom} TIDUR-SAAT-BOM (terpampang di tabnya)` : ''} · sapu {jam(o.at)}
           </p>
+          {o.basi && (
+            <p className={`mt-1 text-[10.5px] ${o.basi.vonis === 'SEGAR' ? 'text-emerald-400/90' : o.basi.vonis === 'MERANA' ? 'text-amber-300' : 'text-rose-300'}`}>
+              detektor basi global: {o.basi.vonis} · {o.basi.nBasi} basi / {o.basi.nMerana} merana dari {o.basi.nObjek} sumber{sumberBasi > 0 || sumberMerana > 0 ? ` · tab pengan basi: ${sumberBasi} basi + ${sumberMerana} merana (terpampang di tabnya masing-masing)` : ''}
+            </p>
+          )}
         </>
       )}
     </div>
@@ -1114,6 +1179,7 @@ function AplikasiUtama() {
               ) : 'Menyiapkan arena…'}
             </p>
             <StripKesegaran />
+            <StripBasi />
           </header>
 
           {err && <div className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 p-3 text-sm text-rose-300">Error: {err}</div>}

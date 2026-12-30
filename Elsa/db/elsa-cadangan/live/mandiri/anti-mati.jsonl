@@ -1757,3 +1757,11 @@
 {"at":"2026-12-30T13:57:49.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":2718,"rss_mb":1852}}
 {"at":"2026-12-30T13:58:16.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-30T13:58:22.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
+{"at":"2026-12-30T16:38:23.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":29991,"rss_mb":1905,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-12-30T16:38:23.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-30T16:38:23.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":29991,"rss_mb":1955}}
+{"at":"2026-12-30T16:39:56.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"500"}}
+{"at":"2026-12-30T16:40:24.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":24032,"rss_mb":1322,"kode1":"500","kode2":"500","kode30":"500","recv_q":"0"}}
+{"at":"2026-12-30T16:40:24.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-30T16:40:24.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":24032,"rss_mb":1325}}
+{"at":"2026-12-30T16:40:33.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
