@@ -1,31 +1,36 @@
 {
- "at": "2026-12-30T17:35:39.951Z",
+ "at": "2026-12-30T20:10:04.537Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 5,
- "lompatanPct": 7.61,
- "rokJam": 3.38,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 8,
+ "lompatanPct": 8.53,
+ "rokJam": -1.01,
+ "analog": {
+  "nAnalog": 224,
+  "pctLanjut": 81.7,
+  "medianAkhirPct": 8.09,
+  "umurJam": 8
+ },
  "bukti": [
-  "lompatan +7.61% dari dasar 0.0476900 dalam 5 jam",
-  "ROC 6j +3.38% · kaki percepatan 3 · puncak tinggi beruntun 0",
+  "lompatan +8.53% dari dasar 0.0476900 dalam 8 jam",
+  "ROC 6j -1.01% · kaki percepatan 4 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
-  "pelacak: 275 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -4.57% (dibaca tanpa filter ketakutan)"
+  "pelacak: 281 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 22 jam)",
+  "analog umur 8j (n=224): 81.7% terbukti TERUS NAIK — total akhir median +8.09% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -1.13% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 7.61% / 5 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 8.53% dalam 8 jam, ROC 6j -1.01%, kaki 4, volume datar; 81.7% analog terbukti terus melaju (median akhir +8.09%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-30T17:45:39.951Z"
+ "kedaluwarsa": "2026-12-30T20:20:04.537Z"
 }

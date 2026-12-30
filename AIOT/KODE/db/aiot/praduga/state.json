@@ -1,22 +1,27 @@
 {
  "versi": "PP-v1",
- "at": "2026-12-30T17:35:39.951Z",
- "hidup": false,
- "fase": "MENIKA",
+ "at": "2026-12-30T20:10:04.528Z",
+ "hidup": true,
+ "fase": "BANGKIT",
  "arahParabola": "NAIK",
- "umurJam": 5,
- "lompatanPct": 7.61,
- "rokJam": 3.38,
- "kaki": 3,
+ "umurJam": 8,
+ "lompatanPct": 8.53,
+ "rokJam": -1.01,
+ "kaki": 4,
  "streakHigh": 0,
  "volEkspansi": false,
- "vetoLawan": false,
- "sisaRuang": null,
+ "vetoLawan": true,
+ "sisaRuang": {
+  "pctLanjut": 81.7,
+  "medianAkhirPct": 8.09,
+  "nAnalog": 224,
+  "umurJam": 8
+ },
  "bukti": [
-  "lompatan +7.61% dari dasar 0.0476900 dalam 5 jam",
-  "ROC 6j +3.38% · kaki percepatan 3 · puncak tinggi beruntun 0",
+  "lompatan +8.53% dari dasar 0.0476900 dalam 8 jam",
+  "ROC 6j -1.01% · kaki percepatan 4 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
-  "pelacak: 275 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti"
+  "pelacak: 281 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 22 jam)",
+  "analog umur 8j (n=224): 81.7% terbukti TERUS NAIK — total akhir median +8.09% (TANPA PLAFON)"
  ]
 }

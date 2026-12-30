@@ -1,1 +1,1 @@
-{"at":"2026-12-30T19:02:02+00:00","status":"SAKIT","pid":null,"memMb":926,"uptimeDetik":4514,"restartTotal":26,"dugaanBocor":0,"alasanTerakhir":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM"}
+{"at":"2026-12-30T20:10:09+00:00","status":"HIDUP","pid":17633,"memMb":1125,"uptimeDetik":2646,"restartTotal":2,"dugaanBocor":0,"alasanTerakhir":"memori keras 1402MB >= 1400MB (OOM prevention)"}
