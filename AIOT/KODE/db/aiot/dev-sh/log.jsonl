@@ -10282,3 +10282,4 @@
 {"at":"2026-12-30T18:53:50+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
 {"at":"2026-12-30T18:55:26+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527,28231,28232,28233) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":962,"uptimeDetik":1551}
 {"at":"2026-12-30T18:55:29+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:56:23+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
