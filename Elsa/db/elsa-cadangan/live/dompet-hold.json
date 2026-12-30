@@ -1,10 +1,10 @@
 {
- "at": "2026-12-30T00:35:32.522Z",
+ "at": "2026-12-30T00:41:12.714Z",
  "kontrak": "0x29cc30f9d113b356ce408667aa6433589cecbdca",
  "rantai": "base (Blockscout)",
  "simbol": "ELSAUSDT",
  "hargaKini": 0.09495,
- "hargaSumber": "gate $0.09495 · mexc $0.09495",
+ "hargaSumber": "gate $0.09495 · mexc $0.09488",
  "supplyToken": 1000000000,
  "holdersTotal": 69535,
  "volume24j": 10764729,
@@ -15,8 +15,8 @@
  "nAvgBuy": 17,
  "nUntung": 12,
  "nRugi": 5,
- "holderUmur": 33056474,
- "costUmur": -160067,
+ "holderUmur": 33306378,
+ "costUmur": -205201,
  "wallets": [
   {
    "peringkat": 1,
@@ -301,7 +301,7 @@
    "avgBuyN": 13,
    "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": 69.24276555189746,
-   "costAt": 1798589095903,
+   "costAt": 1798591197350,
    "netTransferTerlihat": {
     "masuk": 0,
     "keluar": 0
@@ -316,7 +316,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798589095903
+   "flowAt": 1798591197350
   },
   {
    "peringkat": 10,
@@ -449,24 +449,24 @@
    "nilaiUsd": 633000.03165,
    "avgBuy": 0.09943,
    "avgBuyN": 2,
-   "avgBuySumber": "estimasi 2 transfer ELSA (≤150 terakhir) · harga lampau = close candle harian venue",
+   "avgBuySumber": "transfer ELSA tidak terbaca — NULL jujur",
    "uPnlPct": -3.5401790204163825,
-   "costAt": 1798588810900,
+   "costAt": 1798591145640,
    "netTransferTerlihat": {
-    "masuk": 6666667,
+    "masuk": 0,
     "keluar": 0
    },
    "firstAt": 1797322549552,
-   "masuk24j": 0,
-   "keluar24j": 0,
-   "masuk7h": 0,
-   "keluar7h": 0,
-   "flowSumber": "jendela transfer terbaca hingga 2026-11-23 (≤150 transfer terakhir) — 24 jam & 7 hari tertutup penuh",
+   "masuk24j": null,
+   "keluar24j": null,
+   "masuk7h": null,
+   "keluar7h": null,
+   "flowSumber": null,
    "pertamaAktivitasAt": 1795453751000,
    "pertamaElsaAt": 1795453751000,
    "pertamaElsaNilai": 2,
    "pertamaElsaSumber": "paginasi transfer sampai dasar — inilah transfer ELSA PERTAMA dompet ini (bukti eksak \"sejak kapan\")",
-   "flowAt": 1798588810900
+   "flowAt": 1798591145640
   },
   {
    "peringkat": 15,
@@ -915,12 +915,12 @@
    "uPnlPct": null,
    "costAt": 0,
    "firstAt": 1797421309643,
-   "masuk24j": null,
-   "keluar24j": null,
-   "masuk7h": null,
-   "keluar7h": null,
-   "flowSumber": "jendela transfer terbaca hingga 2026-12-29 (sweep arus 100 transfer terbaru) — jendela parsial (NULL jujur)",
-   "flowAt": 1798587310977,
+   "masuk24j": 0,
+   "keluar24j": 240380.42,
+   "masuk7h": 0,
+   "keluar7h": 240380.42,
+   "flowSumber": "jendela transfer terbaca hingga 2026-10-28 (sweep arus 300 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
+   "flowAt": 1798591214744,
    "pertamaAktivitasAt": 1788882329000,
    "pertamaElsaBawah": 1793184319000,
    "pertamaElsaNilai": 222810.28830000001,
@@ -1722,7 +1722,7 @@
    "masuk7h": null,
    "keluar7h": null,
    "flowSumber": null,
-   "flowAt": 1798587323845,
+   "flowAt": 1798591272113,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2338,7 +2338,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-02-18 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1798586705217,
+   "flowAt": 1798591204227,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2360,7 +2360,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-01-22 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1798586709556,
+   "flowAt": 1798591207601,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2382,7 +2382,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-08-28 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1798586710999,
+   "flowAt": 1798591209024,
    "costAt": 0,
    "firstAt": 0
   },
@@ -2404,7 +2404,7 @@
    "masuk7h": 0,
    "keluar7h": 0,
    "flowSumber": "jendela transfer terbaca hingga 2026-01-22 (sweep arus 100 transfer terbaru) — 24 jam & 7 hari tertutup penuh",
-   "flowAt": 1798587003116,
+   "flowAt": 1798591210399,
    "costAt": 0,
    "firstAt": 0
   },
