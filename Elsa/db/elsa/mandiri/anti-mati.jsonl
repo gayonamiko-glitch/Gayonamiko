@@ -1766,3 +1766,8 @@
 {"at":"2026-12-30T16:40:24.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":24032,"rss_mb":1325}}
 {"at":"2026-12-30T16:40:33.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
 {"at":"2026-12-30T16:41:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":456,"rss_server_mb":1959}}
+{"at":"2026-12-30T16:42:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":175,"rss_server_mb":2016}}
+{"at":"2026-12-30T16:42:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":203,"rss_server_mb":2191}}
+{"at":"2026-12-30T16:42:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":450,"rss_server_mb":1954}}
+{"at":"2026-12-30T16:43:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":458,"rss_server_mb":1943}}
+{"at":"2026-12-30T16:43:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":439,"rss_server_mb":1961}}
