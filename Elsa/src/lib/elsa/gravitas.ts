@@ -973,18 +973,23 @@ function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, bela
 
 // PASAL HIDUP v3 — REAKSI: kejadian 24 jam dari penyapu observasi, diadili ke
 // arah pasal ini satu per satu — pasal bereaksi saat wick pump / curam mendadak
-// / bom dompet terjadi, bukan tidur di atas cache.
+// / bom dompet terjadi, bukan tidur di atas cache. WICK sejenis (klasifikasi+tf
+// sama) digabung satu baris berhitung — terbaca, tidak duplikat.
 function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
   const naik = p.jenis === 'DINAIKKAN';
   const kiniMs = Date.now();
   const out: ReaksiPasal[] = [];
+  const wickHitung = new Map<string, { n: number; at: string; dukungNaik: boolean; teks: string }>();
   for (const k of kejadian) {
     if (kiniMs - Date.parse(k.at) > 24 * 3600_000) continue;
     if (k.jenis === 'WICK') {
       const kl = String(k.angka.klasifikasi ?? '');
       if (!kl || kl === 'NETRAL') continue;
+      const kunciW = `${kl}|${k.angka.tf ?? ''}`;
       const dukungNaik = kl === 'SEROK-ATAS' || kl === 'PENOLAKAN-BAWAH';
-      out.push({ at: k.at, jenis: `WICK ${kl} ${k.angka.tf ?? ''}`.trim(), sisi: (naik ? dukungNaik : !dukungNaik) ? 'MENDUKUNG' : 'MENOLAK', teks: k.teks });
+      const ada = wickHitung.get(kunciW);
+      if (ada) { ada.n += 1; if (Date.parse(k.at) > Date.parse(ada.at)) ada.at = k.at; }
+      else wickHitung.set(kunciW, { n: 1, at: k.at, dukungNaik, teks: k.teks });
     } else if (k.jenis === 'DISPLACE') {
       const geser = num(Number(k.angka.geserPct ?? 0));
       if (geser === null || geser === 0) continue;
@@ -1002,7 +1007,9 @@ function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
       out.push({ at: k.at, jenis: 'BOM-DOMPET', sisi: 'MENGUSIK', teks: `${k.teks} — arah belum teradili: supply dadakan bisa jadi bensin naik atau tekanan jual; dilarang menyimpulkan arah dari bom saja` });
     }
   }
-  return out.slice(0, 5);
+  for (const [kunciW, w] of wickHitung)
+    out.push({ at: w.at, jenis: `WICK ${kunciW.replace('|', ' ')}${w.n > 1 ? ` ×${w.n} dalam 24 jam` : ''}`, sisi: (naik ? w.dukungNaik : !w.dukungNaik) ? 'MENDUKUNG' : 'MENOLAK', teks: w.teks });
+  return out.slice(0, 6);
 }
 
 // K2+K3+K4 — lengkapi setiap pasal: jalur A/B terukur, jalur aktif, aduan, kejelasan.
@@ -1586,7 +1593,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       hargaVenues: [],
       sumberCandle: 'TIDAK-ADA', nCandle: 0, rentangHari: { dari: '—', ke: '—' }, fase: 'TIDAK-DIKETAHUI',
       dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koordKosong, wick: await hitungWick(),
-      medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
+      medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, medHariPantulan: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
       pasal: [], pasalKeadaan: { hidup: [], tertahan: [], kencang: [], sejarah: [], teks: 'BUKTI KURANG — candle harian mati; pasal tidak dikarang (G1)' }, gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
       medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT },
       belanja: { zona: null, kandidat: [], ujiLesu: [], hilalAcuan: null, tangga: [], perbandingan: null, rencana: [], planB: 'BUKTI KURANG', teks: 'BUKTI KURANG' },
@@ -1668,7 +1675,8 @@ export async function hitungGravitas(): Promise<GravitasData> {
     const kaki = ps.map((p) => `P${p.nomor} (${p.pernyataan.includes('KAKI') ? (/#(\d+) \((TURUN|NAIK)\)/.exec(p.pernyataan)?.slice(1, 3) ?? []).join(' ') : 'kaki'})`).join(' → ');
     return `P${ps[0].nomor} dan P${ps[ps.length - 1].nomor} satu rantai "${k}" — urutan kaki: ${kaki}; kaki akhir hanya jalan bila kaki sebelumnya terkonfirmasi, kalau kaki awal dibantah (F1) rantai mati dan pasal lain yang diuji`;
   }).join(' · ');
-  const wickT = wick.terakhir;
+  const wickNonNetral = wick.daftar.filter((b) => b.klasifikasi !== 'NETRAL' && Number.isFinite(Date.parse(b.t)) && Date.now() - Date.parse(b.t) <= 24 * 3600_000);
+  const wickT = wickNonNetral[0] ?? null; // kejadian non-NETRAL TERBARU — bukan candle terakhir yang bisa NETRAL
   const teksWick = wickT && wickT.klasifikasi !== 'NETRAL'
     ? `WICK TERAKHIR ${wickT.klasifikasi} ${wickT.tf} (sumbu ${r2(Math.max(wickT.wickAtasPct, wickT.wickBawahPct))}% · range ${r2(wickT.rangePct)}%) sudah masuk aduan tiap pasal di atas — wick pump mendadak atau curam mendadak TIDAK lagi diabaikan: kejadian baru mengubah skor pendukung/penolak pada hitungan berikutnya.`
     : 'tidak ada wick 24 jam terakhir — aduan pasal murni dari fisika medan';
