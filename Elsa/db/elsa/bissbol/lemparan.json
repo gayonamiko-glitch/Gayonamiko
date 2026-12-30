@@ -1,27 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1798441276269",
-   "waktuKunci": "2026-12-28T07:01:16.269Z",
-   "hargaKunci": 0.09228,
-   "arah": "NAIK",
-   "jenis": "CURVEBALL",
-   "targetUtama": 0.0932,
-   "targetJauh": null,
-   "zonaBawah": 0.0915,
-   "zonaAtas": 0.0933,
-   "pagarLawan": 0.0914,
-   "pagarMelampaui": 0.0942,
-   "kepastian": 97,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "BUKTI",
-   "hash": "e894c3ad1c177174b2a251f8ca3ee7838920bf6e7ab96e90a505e8603f425d09",
-   "prev": "952079bb6dfee661d5a1d7b055f0825f5914cd074ef518e0d0bdc52cd6ea0551",
-   "waktuAdili": "2026-12-28T07:10:01.814Z",
-   "hasil": "WILD_PITCH",
-   "catatan": "PALING FATAL: harga MARAH TURUN menembus pagar lawan $0.09140 SEBELUM target $0.09320 — klaim NAIK DIBANTAH aksi; lemparan salah arah total, bola mati — LAPISAN CADANGAN MEXC 1m fresh 240 candle (Bybit ditolak)"
-  },
-  {
    "id": "L-1798441801817",
    "waktuKunci": "2026-12-28T07:10:01.817Z",
    "hargaKunci": 0.091335,
@@ -2608,6 +2587,7 @@
   "prev": "5d42fa3cc8088f1e48312c581b6686636017b3a19dcf8027c0560734a7af2311",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 3
  }
 }
