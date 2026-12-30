@@ -117,6 +117,10 @@ export type Jalur = {
   berjalanKini: boolean;
   buktiBerjalan: string;
 };
+export type TitikJalan = { nama: string; harga: number; jarakPct: number; dasar: string };
+export type ReaksiPasal = { at: string; jenis: string; sisi: 'MENDUKUNG' | 'MENOLAK' | 'MENGUSIK'; teks: string };
+export type StatusKini = 'HIDUP' | 'TERTAHAN' | 'ADUAN-KENCANG' | 'SEJARAH-LEDGER';
+export type PasalKeadaan = { hidup: string[]; tertahan: string[]; kencang: string[]; sejarah: string[]; teks: string };
 export type Pasal = {
   id: string;
   jenis: 'DITURUNKAN' | 'DINAIKKAN';
@@ -142,6 +146,19 @@ export type Pasal = {
   jalurAktif?: 'A' | 'B' | null;
   hariTersisa?: Angka;
   kejelasan?: string;
+  // --- PASAL HIDUP v3 (tamparan pemilik 2026-12-30: "aspek ini terasa mati —
+  // klaim turun ke sekian naik ke sekian, tapi bukti akannya sampai ke sana mana?")
+  nomor?: number;                  // nomor tampil P1..P9 — konsisten server & UI
+  statusKini?: StatusKini;         // HIDUP / TERTAHAN / ADUAN-KENCANG / SEJARAH-LEDGER
+  vonisKini?: string;              // pembacaan SAAT INI satu kalimat jujur — bukan teka-teki
+  skorAduan?: { pendukung: number; penolak: number };
+  jalanKeTarget?: TitikJalan[];    // struktur TERUKUR antara harga kini dan target
+  sisaJalanPct?: Angka;            // % perjalanan TANPA dijaga struktur terukur
+  teksJalan?: string;
+  reaksi?: ReaksiPasal[];          // kejadian hidup 24 jam (wick/displace/likuidasi/bom) diadili ke pasal ini
+  buktiKurang?: boolean;           // peluang n<5 — dilarang jadi dasar eksekusi (G1)
+  pernyataanBukti?: string;
+  umurSumber?: { sumber: string; umurDetik: number | null }; // anti-cache: umur data di belakang pasal, terpampang
 };
 export type MedanData = {
   massa: {
@@ -154,7 +171,7 @@ export type MedanData = {
     nBreakout: number; fakePct: Angka; volRatioReal: Angka; volRatioFake: Angka; ambangLolos: Angka; teks: string;
   };
   horizon: { harga: number; sentuhan: number; kebalPct: Angka; terakhir: string; teks: string }[];
-  elastisitas: { medE: Angka; p25E: Angka; p75E: Angka; n: number; medPenPct: Angka; llSharePct: Angka; teks: string };
+  elastisitas: { medE: Angka; p25E: Angka; p75E: Angka; n: number; medPenPct: Angka; llSharePct: Angka; medHariPantulan: Angka; teks: string };
   irama: { tgl: string; hari: string; medJt: Angka; p25Jt: Angka; p75Jt: Angka; n: number }[];
   kecepatan: { medPctPerHari: Angka; p25: Angka; p75: Angka; n: number; teks: string };
 };
@@ -202,6 +219,7 @@ export type GravitasData = {
   sumberCandle: string; nCandle: number; rentangHari: { dari: string; ke: string };
   fase: string;
   medan: MedanData;
+  pasalKeadaan: PasalKeadaan;      // PASAL HIDUP v3 — arbiter atas: skenario mana HIDUP/TERTAHAN/KENCANG saat ini + makna rantai P1..Pn
   dompetTraektori: DompetTraektori; // v3 — sejak kapan + masih menambah amunisi / distribusi perlahan
   lintasExchange: LintasExchange;   // v3 — perbedaan perlakuan antar venue + delist/listing
   amunisi: AmunisiMedan;            // v3 — jalur beli/likuiditas/manipulasi bermuara ELSA (kemurnian v3)
@@ -273,10 +291,10 @@ async function hargaLive(): Promise<HargaHasil> {
   return hasilAkhir;
 }
 
-type LmcfSumber = { data: LMCFData | null; sumber: string };
+type LmcfSumber = { data: LMCFData | null; sumber: string; umurDetik: number | null };
 let lmcfCache: { at: number; val: LmcfSumber } | null = null;
 async function ambilLmcf(): Promise<LmcfSumber> {
-  if (lmcfCache && Date.now() - lmcfCache.at < 300_000) return lmcfCache.val;
+  if (lmcfCache && Date.now() - lmcfCache.at < 300_000) return { ...lmcfCache.val, umurDetik: lmcfCache.val.data && typeof (lmcfCache.val.data as { at?: string }).at === 'string' ? Math.round((Date.now() - Date.parse((lmcfCache.val.data as { at: string }).at)) / 1000) : Math.round((Date.now() - lmcfCache.at) / 1000) };
   try {
     const ctl = new AbortController();
     const to = setTimeout(() => ctl.abort(), 10_000);
@@ -284,7 +302,8 @@ async function ambilLmcf(): Promise<LmcfSumber> {
     clearTimeout(to);
     if (res.ok) {
       const j = (await res.json()) as LMCFData;
-      const val: LmcfSumber = { data: j, sumber: 'mesin LMCF hidup (GET internal, cache 300 dtk)' };
+      const umurDetik = typeof (j as { at?: string }).at === 'string' ? Math.round((Date.now() - Date.parse((j as { at: string }).at)) / 1000) : 0;
+      const val: LmcfSumber = { data: j, sumber: 'mesin LMCF hidup (GET internal, cache 300 dtk)', umurDetik };
       lmcfCache = { at: Date.now(), val };
       return val;
     }
@@ -292,11 +311,11 @@ async function ambilLmcf(): Promise<LmcfSumber> {
   const snap = bacaJson<{ at: string; payload: LMCFData }>(F_LMCF_SNAP);
   if (snap?.payload) {
     const umur = Math.round((Date.now() - new Date(snap.at).getTime()) / 60000);
-    const val: LmcfSumber = { data: snap.payload, sumber: `snapshot LMCF read-only (${umur} mnt lalu) — mesin tak merespons, mode DEGRADED` };
+    const val: LmcfSumber = { data: snap.payload, sumber: `snapshot LMCF read-only (${umur} mnt lalu) — mesin tak merespons, mode DEGRADED`, umurDetik: umur * 60 };
     lmcfCache = { at: Date.now(), val };
     return val;
   }
-  return { data: null, sumber: 'LMCF tidak tersedia — pasal hanya dari medan sendiri' };
+  return { data: null, sumber: 'LMCF tidak tersedia — pasal hanya dari medan sendiri', umurDetik: null };
 }
 
 // ============================================================
@@ -432,9 +451,19 @@ function elastisitasPantulan(pivots: Pivot[]) {
   }
   const llShare = lantais.length > 1 ? (pens.length / (lantais.length - 1)) * 100 : null;
   const medEV = med(Es);
+  // PASAL HIDUP v3: durasi pantulan terukur (LANTAI→PUNCAK berikut) — jendela
+  // pasal REBOUND lahir dari distribusi koin sendiri, BUKAN jendela kosong (G2)
+  const durasiPantulan: number[] = [];
+  for (let i = 0; i < pivots.length - 2; i++) {
+    const a = pivots[i], b = pivots[i + 1], cNext = pivots[i + 2];
+    if (a.tipe !== 'PUNCAK' || b.tipe !== 'LANTAI' || cNext.tipe !== 'PUNCAK') continue;
+    const d = (cNext.t - b.t) / HARI_MS;
+    if (d > 0 && d <= 120) durasiPantulan.push(d);
+  }
   return {
     medE: medEV === null ? null : r2(medEV), p25E: pctile(Es, 0.25) === null ? null : r2(pctile(Es, 0.25)!), p75E: pctile(Es, 0.75) === null ? null : r2(pctile(Es, 0.75)!), n: Es.length,
     medPenPct: med(pens) === null ? null : r2(med(pens)!), llSharePct: llShare === null ? null : r2(llShare),
+    medHariPantulan: med(durasiPantulan) === null ? null : r2(med(durasiPantulan)!),
     teks: Es.length < 3 ? `Hanya ${Es.length} leg lengkap destruksi→pantulan — BUKTI KURANG; elastisitas NULL jujur.` :
       `E = amp/kedalaman per leg: median ${medEV?.toFixed(2)}× (p25 ${pctile(Es, 0.25)?.toFixed(2)}× / p75 ${pctile(Es, 0.75)?.toFixed(2)}×, n=${Es.length}). Penetrasi lantai-lama: ${pens.length} dari ${lantais.length - 1} leg menembus lantai sebelumnya (LL) — median kedalaman ${pens.length ? r2(med(pens) ?? 0) : '—'}% → toleransi overshoot F2 memakai angka ini.`,
   };
@@ -806,7 +835,8 @@ type KalenderItem = { kejadian: string; tgl: string | null };
 function aduanPasal(
   p: Pasal, medan: MedanData, hargaKini: number, suara: SuaraMedan[],
   ujiLesu: BelanjaEmas['ujiLesu'], kalender: KalenderItem[], arusDepanJt: Angka, qvMedJt: Angka,
-): { pendukung: Faktor[]; penolak: Faktor[]; vonis: string } {
+  wick: WickData, kejadian: Kejadian[],
+): { pendukung: Faktor[]; penolak: Faktor[]; vonis: string; skorS: number; skorT: number } {
   const pendukung: Faktor[] = [];
   const penolak: Faktor[] = [];
   const naik = p.jenis === 'DINAIKKAN';
@@ -860,12 +890,118 @@ function aduanPasal(
   // 8 ELASTISITAS — pasal REBOUND lahir dari E terukur
   if (p.asal === 'GRAVITAS-medan:elastisitas' && medan.elastisitas.medE !== null)
     push(true, 'ELASTISITAS PANTULAN', `E median ${medan.elastisitas.medE}× (n=${medan.elastisitas.n})`, 2, 'pasal ini lahir dari pantulan terukur leg destruksi→pantulan koin sendiri');
+  // 9 WICK HIDUP — peristiwa wick 24 jam diadili ke arah pasal (tamparan pemilik
+  // 2026-12-30: "pasar lakukan wick — pasal diam = dua akan mati"). Matriks organ
+  // wick: SEROK-ATAS & PENOLAKAN-BAWAH → bensin NAIK; PANEN-BAWAH & PENOLAKAN-ATAS
+  // → tekanan TURUN. Angka yang masuk aduan = angka wick NYATA, bukan opini.
+  const kiniAduanMs = Date.now();
+  const wick24 = wick.daftar
+    .filter((b) => b.klasifikasi !== 'NETRAL' && Number.isFinite(Date.parse(b.t)) && kiniAduanMs - Date.parse(b.t) <= 24 * 3600_000)
+    .slice(0, 2);
+  for (const b of wick24) {
+    const dukungNaik = b.klasifikasi === 'SEROK-ATAS' || b.klasifikasi === 'PENOLAKAN-BAWAH';
+    const searah = naik ? dukungNaik : !dukungNaik;
+    const wickPct = Math.max(b.wickAtasPct, b.wickBawahPct);
+    push(searah, `WICK ${b.klasifikasi} ${b.tf}`, `sumbu ${r2(wickPct)}% · range ${r2(b.rangePct)}% @ ${b.t.slice(5, 16).replace('T', ' ')} UTC`, Math.min(2.5, 1.2 + wickPct / (b.tf === '1D' ? 15 : 8)), b.vonis);
+  }
+  // 10 KEJADIAN HIDUP 24 JAM dari penyapu observasi (displacement / likuidasi /
+  // ignisi / bom dompet) — pasal TIDAK BOLEH tidur saat pasar menyemburkan kejadian
+  const kej24 = kejadian.filter((k) => kiniAduanMs - Date.parse(k.at) <= 24 * 3600_000).slice(0, 4);
+  for (const k of kej24) {
+    if (k.jenis === 'DISPLACE') {
+      const geser = num(Number(k.angka.geserPct ?? 0));
+      if (geser === null || geser === 0) continue;
+      push((geser > 0) === naik, 'DISPLACEMENT HARGA', `median geser ${geser > 0 ? '+' : ''}${geser}% (${k.angka.perMenitPct ?? '—'}%/mnt)`, Math.min(3, 1 + Math.abs(geser)), 'harga benar-benar bergeser antar-sapu — arah hidup terukur, bukan opini');
+    } else if (k.jenis === 'LIKUIDASI') {
+      const longU = num(Number(k.angka.longUsd ?? 0)); const totU = num(Number(k.angka.totalUsd ?? 0));
+      if (longU === null || totU === null || totU <= 0) continue;
+      const tekananTurun = longU > totU / 2;
+      push(naik ? !tekananTurun : tekananTurun, 'GELOMBANG LIKUIDASI', `$${Math.round(totU).toLocaleString('id-ID')} (long $${Math.round(longU).toLocaleString('id-ID')} / short $${Math.round(totU - longU).toLocaleString('id-ID')})`, Math.min(2.5, 1 + totU / 30_000), 'sisi yang dibantai likuidasi menunjukkan arah tekanan nyata');
+    } else if (k.jenis === 'IGNISI') {
+      const arahIg = String(k.angka.arah ?? '');
+      if (arahIg !== 'NAIK' && arahIg !== 'TURUN') continue;
+      const key = num(Number(k.angka.keyakinan ?? 0)) ?? 0;
+      push((arahIg === 'NAIK') === naik, 'RADAR IGNISI MENYALA', `${k.angka.negara} arah ${arahIg} keyakinan ${key}%`, Math.min(2, 0.8 + key / 50), 'radar ledakan menyala searah/melawan klaim — kesaksian lapisan masuk aduan');
+    } else if (k.jenis === 'BOM-DOMPET' && (num(Number(k.angka.token ?? 0)) ?? 0) >= 300_000) {
+      push(!naik, 'BOM DOMPET BESAR', `${k.angka.token} ELSA muncul dadakan`, 1.5, 'supply dadakan ukuran besar menambah tekanan jual potensial — arah akhir menunggu distribusi, bukan ditebak');
+    }
+  }
   const skorS = pendukung.reduce((a, f) => a + f.bobot, 0);
   const skorT = penolak.reduce((a, f) => a + f.bobot, 0);
   const vonis = skorS > 0 && skorS >= skorT * 1.5 ? `PENDUKUNG DOMINAN — skor pendukung ${r2(skorS)} vs penolak ${r2(skorT)}` :
     skorT > 0 && skorT >= skorS * 1.5 ? `PENOLAK DOMINAN — skor penolak ${r2(skorT)} vs pendukung ${r2(skorS)}` :
     `ADUAN KENCANG — pendukung ${r2(skorS)} vs penolak ${r2(skorT)} (baca dua daftar sebelum bertindak)`;
-  return { pendukung, penolak, vonis };
+  return { pendukung, penolak, vonis, skorS, skorT };
+}
+
+// PASAL HIDUP v3 — JALAN KE TARGET: jawab "bukti akannya sampai ke sana mana?"
+// dengan struktur TERUKUR (orbit, pusat massa, zona emas, lantai kebal) yang
+// berdiri di antara harga kini dan target; sisa perjalanan tanpa struktur
+// diumumkan apa adanya — bagian gelap tempat klaim paling sering mati.
+function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, belanja: BelanjaEmas): { titik: TitikJalan[]; sisaPct: Angka; teks: string } {
+  const naik = p.jenis === 'DINAIKKAN';
+  const target = p.harga;
+  if (!target || !Number.isFinite(target) || target === hargaKini) return { titik: [], sisaPct: null, teks: 'target tak terukur' };
+  const total = Math.abs(target - hargaKini);
+  const kandidat: TitikJalan[] = [];
+  const dorong = (nama: string, h: Angka, dasar: string) => {
+    if (h === null || !Number.isFinite(h)) return;
+    const diJalan = naik ? h > hargaKini && h < target : h < hargaKini && h > target;
+    if (!diJalan) return;
+    kandidat.push({ nama, harga: r5(h), jarakPct: r2(((h - hargaKini) / hargaKini) * 100), dasar });
+  };
+  if (naik) {
+    dorong('ATAP ORBIT 20-HARI', medan.orbit.atas, 'orbit = [min low, max high] 20 hari terakhir');
+    dorong('PUSAT MASSA CM30', medan.massa.cm30, 'CM = Σ(v·c)/Σ(v) 30 hari — magnet volume');
+    dorong('TENGAH ZONA EMAS', belanja.zona?.tengah ?? null, 'klaster konfluensi EMA/CM/lantai/FIB');
+  } else {
+    dorong('PUSAT MASSA CM30', medan.massa.cm30, 'CM = Σ(v·c)/Σ(v) 30 hari — magnet volume');
+    dorong('TENGAH ZONA EMAS', belanja.zona?.tengah ?? null, 'klaster konfluensi di bawah harga');
+    dorong('LANTAI ORBIT 20-HARI', medan.orbit.bawah, 'orbit bawah 20 hari');
+    for (const h of medan.horizon) dorong(`LANTAI KEBAL $${r5(h.harga)} (kebal ${h.kebalPct ?? '—'}%)`, h.harga, `zigzag LANTAI × ${h.sentuhan} sentuhan`);
+  }
+  kandidat.sort((a, b) => (naik ? a.harga - b.harga : b.harga - a.harga));
+  const terakhir = kandidat.length ? kandidat[kandidat.length - 1].harga : hargaKini;
+  const sisa = total > 0 ? r2((Math.abs(target - terakhir) / total) * 100) : null;
+  const daftarTeks = kandidat.length
+    ? kandidat.map((t, i) => `[${i + 1}] ${t.nama} $${t.harga.toFixed(5)} (${t.jarakPct > 0 ? '+' : ''}${t.jarakPct}%)`).join(' ; ')
+    : 'TIDAK ADA SATU PUN struktur terukur di jalur';
+  const teks = `JALAN KE TARGET $${target.toFixed(5)} dari $${hargaKini.toFixed(5)} (${naik ? '+' : '−'}${r2((total / hargaKini) * 100)}%): ${daftarTeks}. ${kandidat.length ? `SISA JALAN ${sisa}% dari perjalanan` : 'SELURUH JALAN'} TIDAK DIJAGA struktur terukur apa pun${p.n < 5 ? ` — hanya klaim ${p.asal.startsWith('LMCF') ? 'LMCF' : 'medan'} (n=${p.n}); bagian gelap inilah tempat klaim paling sering mati` : ''}.`;
+  return { titik: kandidat, sisaPct: sisa, teks };
+}
+
+// PASAL HIDUP v3 — REAKSI: kejadian 24 jam dari penyapu observasi, diadili ke
+// arah pasal ini satu per satu — pasal bereaksi saat wick pump / curam mendadak
+// / bom dompet terjadi, bukan tidur di atas cache.
+function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
+  const naik = p.jenis === 'DINAIKKAN';
+  const kiniMs = Date.now();
+  const out: ReaksiPasal[] = [];
+  for (const k of kejadian) {
+    if (kiniMs - Date.parse(k.at) > 24 * 3600_000) continue;
+    if (k.jenis === 'WICK') {
+      const kl = String(k.angka.klasifikasi ?? '');
+      if (!kl || kl === 'NETRAL') continue;
+      const dukungNaik = kl === 'SEROK-ATAS' || kl === 'PENOLAKAN-BAWAH';
+      out.push({ at: k.at, jenis: `WICK ${kl} ${k.angka.tf ?? ''}`.trim(), sisi: (naik ? dukungNaik : !dukungNaik) ? 'MENDUKUNG' : 'MENOLAK', teks: k.teks });
+    } else if (k.jenis === 'DISPLACE') {
+      const geser = num(Number(k.angka.geserPct ?? 0));
+      if (geser === null || geser === 0) continue;
+      out.push({ at: k.at, jenis: 'DISPLACE', sisi: (geser > 0) === naik ? 'MENDUKUNG' : 'MENOLAK', teks: k.teks });
+    } else if (k.jenis === 'LIKUIDASI') {
+      const longU = num(Number(k.angka.longUsd ?? 0)); const totU = num(Number(k.angka.totalUsd ?? 0));
+      if (longU === null || totU === null || totU <= 0) continue;
+      const tekananTurun = longU > totU / 2;
+      out.push({ at: k.at, jenis: 'LIKUIDASI', sisi: naik ? (tekananTurun ? 'MENOLAK' : 'MENDUKUNG') : (tekananTurun ? 'MENDUKUNG' : 'MENOLAK'), teks: k.teks });
+    } else if (k.jenis === 'IGNISI') {
+      const arah = String(k.angka.arah ?? '');
+      if (arah !== 'NAIK' && arah !== 'TURUN') continue;
+      out.push({ at: k.at, jenis: 'IGNISI', sisi: (arah === 'NAIK') === naik ? 'MENDUKUNG' : 'MENOLAK', teks: k.teks });
+    } else if (k.jenis === 'BOM-DOMPET') {
+      out.push({ at: k.at, jenis: 'BOM-DOMPET', sisi: 'MENGUSIK', teks: `${k.teks} — arah belum teradili: supply dadakan bisa jadi bensin naik atau tekanan jual; dilarang menyimpulkan arah dari bom saja` });
+    }
+  }
+  return out.slice(0, 5);
 }
 
 // K2+K3+K4 — lengkapi setiap pasal: jalur A/B terukur, jalur aktif, aduan, kejelasan.
