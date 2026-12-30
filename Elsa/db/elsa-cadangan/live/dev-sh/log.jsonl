@@ -106002,3 +106002,15 @@
 {"at":"2026-12-30T17:05:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":77,"node_rss_mb":0,"uptime_detik":736,"mode":"dev.sh"}}
 {"at":"2026-12-30T17:06:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":766,"mode":"dev.sh"}}
 {"at":"2026-12-30T17:06:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":797,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:07:06.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":827,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:07:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":858,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:07:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":871,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-30T17:08:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":883,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-30T17:08:11.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 87ms (compile: 2ms, proxy.ts: 2ms, render: 82ms)  GET /api/elsa/ujian-mandiri 200 in 102ms (compile: 1658µs, proxy.ts: 1869µs, render: 98ms)  GET /api/elsa 200 in 49ms (compile: 2ms, proxy.ts: 3ms, render: 45ms)  POST /api/elsa/guru 200","restart_ke":1}}
+{"at":"2026-12-30T17:08:11.000Z","peristiwa":"MULAI","detail":{"pid":15705,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-30T17:08:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:08:42.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 862ms (compile: 549ms, proxy.ts: 53ms, render: 260ms)  GET /api/elsa 200 in 511ms (compile: 236ms, proxy.ts: 3ms, render: 273ms)  GET /api/elsa/bissbol 200 in 1795ms (compile: 582ms, proxy.ts: 10ms, render: 1203ms)  GET /api/elsa/radar-ro","restart_ke":2}}
+{"at":"2026-12-30T17:08:42.000Z","peristiwa":"MULAI","detail":{"pid":16268,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-30T17:09:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:09:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":67,"node_rss_mb":0,"uptime_detik":50,"mode":"dev.sh"}}
+{"at":"2026-12-30T17:10:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":75,"node_rss_mb":0,"uptime_detik":81,"mode":"dev.sh"}}
