@@ -5227,3 +5227,4 @@
 {"at":"2026-12-30T00:15:42+00:00","kode":"LAHAN-HILANG","pesan":"folder AIOT/ tidak ada (recycle sandbox) — re-clone dari GitHub (sumber kebenaran)"}
 {"at":"2026-12-30T00:57:38+00:00","kode":"LAHAN-PULIH-GAGAL","pesan":"re-clone lahan gagal — dicoba lagi denyut berikutnya"}
 {"at":"2026-12-30T00:58:39+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1 (surat aman, tidak dihapus)"}
+{"at":"2026-12-30T01:59:07+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-59 — penjaga jiwa dipanggil"}
