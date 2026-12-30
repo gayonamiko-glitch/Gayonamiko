@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T05:49:19.997Z",
+ "at": "2026-12-30T05:52:21.895Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,38 +7,38 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 4862,
+   "pesanTotal": 4871,
    "kejadianKoin": 0,
    "sambungUlang": 0,
-   "atTerakhir": "2026-12-30T05:49:13.760Z"
+   "atTerakhir": "2026-12-30T05:52:13.760Z"
   },
   "bybit": {
    "koneksi": "PUTUS",
    "pesanTotal": 0,
    "kejadianKoin": 0,
-   "sambungUlang": 12118,
+   "sambungUlang": 12140,
    "atTerakhir": null
   }
  },
  "kejadianKoin": 0,
- "pesanTotal": 4862,
- "sambungUlang": 12118,
+ "pesanTotal": 4871,
+ "sambungUlang": 12140,
  "sejakLahir": "2026-12-29T02:49:12.046Z",
  "klasterTerakhir": null,
  "kejadian": [],
  "f2": {
-  "hargaKini": 0.09662,
+  "hargaKini": 0.09657,
   "klasterAtas": [],
   "klasterBawah": [],
   "magnetAtas": {
    "harga": 0.099,
-   "jarakPct": 2.46,
+   "jarakPct": 2.52,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.091789,
+   "harga": 0.0917415,
    "jarakPct": -5,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
@@ -62,14 +62,14 @@
    "dasar": "PERKIRAAN",
    "nVenue": 0,
    "venue": [],
-   "jarakPct": 2.46
+   "jarakPct": 2.52
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
  "oiCliff": {
   "gate": {
    "oiUsd": 1949389.0596,
-   "drop5mPct": -0.12,
+   "drop5mPct": 0,
    "nSampel": 30
   },
   "bybit": {
@@ -81,7 +81,7 @@
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.09662,
+ "hargaKini": 0.09657,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
