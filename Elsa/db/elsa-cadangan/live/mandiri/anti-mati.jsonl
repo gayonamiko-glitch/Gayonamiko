@@ -1769,3 +1769,17 @@
 {"at":"2026-12-30T16:42:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":175,"rss_server_mb":2016}}
 {"at":"2026-12-30T16:42:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":203,"rss_server_mb":2191}}
 {"at":"2026-12-30T16:42:53.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":450,"rss_server_mb":1954}}
+{"at":"2026-12-30T16:43:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":458,"rss_server_mb":1943}}
+{"at":"2026-12-30T16:43:33.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":439,"rss_server_mb":1961}}
+{"at":"2026-12-30T16:43:54.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":423,"rss_server_mb":1945}}
+{"at":"2026-12-30T16:44:14.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":446,"rss_server_mb":1936}}
+{"at":"2026-12-30T16:44:34.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":368,"rss_server_mb":2007}}
+{"at":"2026-12-30T16:44:54.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":447,"rss_server_mb":1940}}
+{"at":"2026-12-30T16:45:15.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":391,"rss_server_mb":1984}}
+{"at":"2026-12-30T16:45:35.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":246,"rss_server_mb":2166}}
+{"at":"2026-12-30T16:45:55.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":259,"rss_server_mb":2129}}
+{"at":"2026-12-30T16:46:23.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-30T16:46:23.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-30T16:46:49.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-30T16:46:55.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
+{"at":"2026-12-30T16:46:55.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}

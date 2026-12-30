@@ -97,7 +97,11 @@ export function ujiCandleBasi(bars: BarMinimum[], intervalDetik: number, label: 
   const sah = bar.filter((b) =>
     Number.isFinite(b.t) && Number.isFinite(b.o) && Number.isFinite(b.h) && Number.isFinite(b.l) && Number.isFinite(b.c)
     && b.h >= b.l && b.o > 0 && b.h > 0 && b.l > 0 && b.c > 0);
-  if (sah.length < bar.length) alasan.push(`${bar.length - sah.length} bar tidak sah (h<l / nol / bukan angka)`);
+  if (sah.length < bar.length) {
+    // korupsi data — feed tak bisa dipercaya penuh: minimal MERANA (bukan basa-basi)
+    vonisList.push('MERANA');
+    alasan.push(`${bar.length - sah.length} bar tidak sah (h<l / nol / NaN) — korupsi data: sumber tak bisa dipercaya penuh`);
+  }
   if (sah.length === 0) {
     basis.vonis = 'BASI';
     alasan.push('tidak ada satu bar pun sah');
@@ -198,9 +202,23 @@ export function ujiSumberBasi(jalur: string, domain: DomainSumber, label: string
         umurKonten = umurMtime;
         alasan.push('konten kosong — file ada tapi tanpa isi');
       } else if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
-        const j = JSON.parse(trimmed) as unknown;
-        const ts = tsDariKonten(j);
-        if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
+        let terbaca = false;
+        try {
+          const j = JSON.parse(trimmed) as unknown;
+          const ts = tsDariKonten(j);
+          if (ts != null) { umurKonten = Math.round((kini - ts) / 1000); terbaca = true; }
+        } catch { terbaca = false; }
+        if (!terbaca) {
+          // jsonl — keseluruhan bukan satu objek json: adili BARIS TERAKHIR
+          const baris = trimmed.split('\n').filter((b) => b.trim()).pop();
+          if (baris) {
+            try {
+              const j = JSON.parse(baris) as unknown;
+              const ts = tsDariKonten(j);
+              if (ts != null) umurKonten = Math.round((kini - ts) / 1000);
+            } catch { /* baris terakhir bukan json — biarkan mtime bicara */ }
+          }
+        }
       } else {
         // jsonl — baris terakhir
         const baris = trimmed.split('\n').filter((b) => b.trim()).pop();
