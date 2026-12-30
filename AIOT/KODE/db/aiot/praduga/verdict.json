@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T20:10:04.537Z",
+ "at": "2026-12-30T23:30:01.528Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
@@ -7,30 +7,30 @@
  "arahParabola": "NAIK",
  "fase": "BANGKIT",
  "hidup": true,
- "umurJam": 8,
- "lompatanPct": 8.53,
- "rokJam": -1.01,
+ "umurJam": 11,
+ "lompatanPct": 11.83,
+ "rokJam": 4.08,
  "analog": {
-  "nAnalog": 224,
-  "pctLanjut": 81.7,
+  "nAnalog": 200,
+  "pctLanjut": 78.5,
   "medianAkhirPct": 8.09,
-  "umurJam": 8
+  "umurJam": 12
  },
  "bukti": [
-  "lompatan +8.53% dari dasar 0.0476900 dalam 8 jam",
-  "ROC 6j -1.01% · kaki percepatan 4 · puncak tinggi beruntun 0",
+  "lompatan +11.83% dari dasar 0.0476900 dalam 11 jam",
+  "ROC 6j +4.08% · kaki percepatan 5 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
-  "pelacak: 281 kejadian parabolik riwayat (median +7.78%, p90 +21.8%, median umur 22 jam)",
-  "analog umur 8j (n=224): 81.7% terbukti TERUS NAIK — total akhir median +8.09% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -1.13% (dibaca tanpa filter ketakutan)"
+  "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 22 jam)",
+  "analog umur 12j (n=200): 78.5% terbukti TERUS NAIK — total akhir median +8.09% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j +4.07% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
    "dari": "OTAK-PARABOLIK:BANGKIT",
    "vote": "NAIK",
    "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 8.53% dalam 8 jam, ROC 6j -1.01%, kaki 4, volume datar; 81.7% analog terbukti terus melaju (median akhir +8.09%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 11.83% dalam 11 jam, ROC 6j 4.08%, kaki 5, volume datar; 78.5% analog terbukti terus melaju (median akhir +8.09%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-30T20:20:04.537Z"
+ "kedaluwarsa": "2026-12-30T23:40:01.528Z"
 }
