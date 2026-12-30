@@ -1,14 +1,14 @@
 {
- "at": "2026-12-30T14:54:40Z",
+ "at": "2026-12-30T14:55:47Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
  "masihNaikSkor": 23.9,
  "jawabanKode": "LEMAH",
  "jawaban": "BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam, tape-searah, denyut-teratur",
- "harga": 0.09152,
+ "harga": 0.09155,
  "puncak24j": 0.09868,
- "umurPuncakMenit": 1399.3,
- "drawdownPct": 7.26,
+ "umurPuncakMenit": 1400.3,
+ "drawdownPct": 7.23,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -23,8 +23,8 @@
  ],
  "bukti": [
   "momen5m +0.00%, 0/15 menit positif",
-  "puncak 24j 1399 mnt lalu, harga 7.3% di bawahnya",
-  "tarik-balik 7.3% dari puncak",
+  "puncak 24j 1400 mnt lalu, harga 7.2% di bawahnya",
+  "tarik-balik 7.2% dari puncak",
   "imbang beli +0%",
   "perubahan 24j +0.00%",
   "funding 0.000% — dingin",
@@ -32,18 +32,18 @@
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2026-12-30T14:54:40Z",
+  "at": "2026-12-30T14:55:47Z",
   "jenis": "adili",
   "prediksiAt": "2026-12-30T13:38:00Z",
   "prediksi": "LEMAH",
   "harga0": 0.09325,
-  "harga60m": 0.09152,
-  "chgPct": -1.86,
+  "harga60m": 0.09155,
+  "chgPct": -1.82,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2026-12-30T14:54:40Z",
-  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.80M ELSA · LANGKAH 2027-01-20 dalam 20 hari: 25.46M/bulan · vs CoinGecko +4.28% / Dropstab +25.10%",
+  "at": "2026-12-30T14:55:47Z",
+  "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 319.81M ELSA · LANGKAH 2027-01-20 dalam 20 hari: 25.46M/bulan · vs CoinGecko +4.28% / Dropstab +25.10%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
   "komponenAktif": [
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 319804965,
+  "modelBeredar": 319805428,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.28,
    "vsDropstabPct": 25.1,
