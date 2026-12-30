@@ -122,6 +122,20 @@ export type TitikJalan = { nama: string; harga: number; jarakPct: number; dasar:
 export type ReaksiPasal = { at: string; jenis: string; sisi: 'MENDUKUNG' | 'MENOLAK' | 'MENGUSIK'; teks: string };
 export type StatusKini = 'HIDUP' | 'TERTAHAN' | 'ADUAN-KENCANG' | 'SEJARAH-LEDGER';
 export type PasalKeadaan = { hidup: string[]; tertahan: string[]; kencang: string[]; sejarah: string[]; teks: string };
+// ARBITER SAINGAN (tamparan pemilik 2026-12-30: "P1 TURUN jendela sama P2 NAIK —
+// ambigu; skor 6.34 jadi penolak di P1 pendukung di P2 — bukti dipakai dua
+// pihak lawan"): dua pasal hidup dengan arah BERTOLAK BELAKANG dan jendela
+// TUMPANG-TINDIH wajib diadili arbiter — satu pemenang satu dipatahkan.
+export type SainganPasal = {
+  id: string; nomor: number | null; jenis: string; harga: number;
+  jendela: string; tumpangHari: number; rasioBuktiPct: number; vonisArbiter: 'MENANG' | 'DIPATAHKAN';
+};
+export type BebanBukti = {
+  dariHarga: Angka;                  // harga lahir pasal
+  progresPct: Angka;                 // % perjalanan sudah ditempuh sejak lahir
+  titikBerikut: { nama: string; harga: number; jarakPct: number; syarat: string } | null;
+  teks: string;
+};
 export type Pasal = {
   id: string;
   jenis: 'DITURUNKAN' | 'DINAIKKAN';
@@ -160,6 +174,10 @@ export type Pasal = {
   buktiKurang?: boolean;           // peluang n<5 — dilarang jadi dasar eksekusi (G1)
   pernyataanBukti?: string;
   umurSumber?: { sumber: string; umurDetik: number | null }; // anti-cache: umur data di belakang pasal, terpampang
+  // --- ARBITER SAINGAN v4 (tamparan pemilik 2026-12-30) — diisi adiliSaingan() ---
+  saingan?: SainganPasal[];        // pasal lawan yang jendelanya tumpang-tindih
+  arbiterTeks?: string;            // vonis arbiter: siapa dipegang sistem di jendela itu
+  bebanBukti?: BebanBukti;         // jawaban "bukti akannya sampai ke sana mana?" — progres + titik wajib ditembus
 };
 export type MedanData = {
   massa: {
@@ -939,10 +957,10 @@ function aduanPasal(
 // dengan struktur TERUKUR (orbit, pusat massa, zona emas, lantai kebal) yang
 // berdiri di antara harga kini dan target; sisa perjalanan tanpa struktur
 // diumumkan apa adanya — bagian gelap tempat klaim paling sering mati.
-function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, belanja: BelanjaEmas): { titik: TitikJalan[]; sisaPct: Angka; teks: string } {
+function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, belanja: BelanjaEmas): { titik: TitikJalan[]; sisaPct: Angka; teks: string; beban: BebanBukti } {
   const naik = p.jenis === 'DINAIKKAN';
   const target = p.harga;
-  if (!target || !Number.isFinite(target) || target === hargaKini) return { titik: [], sisaPct: null, teks: 'target tak terukur' };
+  if (!target || !Number.isFinite(target) || target === hargaKini) return { titik: [], sisaPct: null, teks: 'target tak terukur', beban: { dariHarga: null, progresPct: null, titikBerikut: null, teks: 'BEBAN BUKTI: tidak terukur — target tak valid dari harga kini.' } };
   const total = Math.abs(target - hargaKini);
   const kandidat: TitikJalan[] = [];
   const dorong = (nama: string, h: Angka, dasar: string) => {
@@ -967,8 +985,22 @@ function bangunJalanKeTarget(p: Pasal, hargaKini: number, medan: MedanData, bela
   const daftarTeks = kandidat.length
     ? kandidat.map((t, i) => `[${i + 1}] ${t.nama} $${t.harga.toFixed(5)} (${t.jarakPct > 0 ? '+' : ''}${t.jarakPct}%)`).join(' ; ')
     : 'TIDAK ADA SATU PUN struktur terukur di jalur';
-  const teks = `JALAN KE TARGET $${target.toFixed(5)} dari $${hargaKini.toFixed(5)} (${naik ? '+' : '−'}${r2((total / hargaKini) * 100)}%): ${daftarTeks}. ${kandidat.length ? `SISA JALAN ${sisa}% dari perjalanan` : 'SELURUH JALAN'} TIDAK DIJAGA struktur terukur apa pun${p.n < 5 ? ` — hanya klaim ${p.asal.startsWith('LMCF') ? 'LMCF' : 'medan'} (n=${p.n}); bagian gelap inilah tempat klaim paling sering mati` : ''}.`;
-  return { titik: kandidat, sisaPct: sisa, teks };
+  // BEBAN BUKTI (tamparan pemilik 2026-12-30: "bukti akannya sampai ke sana mana?")
+  // jawaban: klaim ini berjalan SAH bila harga menembus titik-titik jalan BERURUTAN.
+  // progres = (kini − lahir)/(target − lahir) × 100; titik berikut = struktur pertama
+  // di depan harga kini; syaratnya EXPLISIT (tutup harian menembus) — bukan anggapan.
+  const emit = p.hargaEmit > 0 && Number.isFinite(p.hargaEmit) ? p.hargaEmit : null;
+  const denomin = emit !== null ? target - emit : null;
+  const progresPct = emit !== null && denomin !== null && Math.abs(denomin) > 0 && emit !== target
+    ? Math.max(0, Math.min(100, r2(((hargaKini - emit) / denomin) * 100)))
+    : null;
+  const titikDepan = kandidat.find((t) => (naik ? t.harga > hargaKini : t.harga < hargaKini)) ?? null;
+  const syarat = titikDepan ? (naik ? `tutup harian > $${titikDepan.harga.toFixed(5)}` : `tutup harian < $${titikDepan.harga.toFixed(5)}`) : null;
+  const bebanTeks = kandidat.length
+    ? `BEBAN BUKTI: bukti "sampai ke sana" = harga menembus ${kandidat.length} titik jalan BERURUTAN${emit !== null && progresPct !== null ? ` — jejak sejak lahir $${emit.toFixed(5)} → $${hargaKini.toFixed(5)} sudah ${progresPct}% perjalanan` : ''}. ${titikDepan ? `TITIK WAJIB BERIKUT: ${titikDepan.nama} $${titikDepan.harga.toFixed(5)} (${titikDepan.jarakPct > 0 ? '+' : ''}${titikDepan.jarakPct}%) — syarat: ${syarat}; DITEMBUS = jejak hidup lanjut ke titik berikutnya, DITOLAK = pasal menghadap pemicu F1.` : 'seluruh titik jalan SUDAH ditembus — target di depan, tak ada struktur lagi di antara.'}`
+    : `BEBAN BUKTI: TIDAK ADA struktur terukur di jalur — bukti "sampai ke sana" hanya bisa lahir dari tenaga nyata: kebutuhan ${(Math.abs((target - hargaKini) / hargaKini) * 100).toFixed(1)}% pergerakan${emit !== null && progresPct !== null ? `, jejak sejak lahir baru ${progresPct}%` : ''}; tanpa titik, klaim ini hipotesis — perlakukan sebagaimana adanya.`;
+  const teks = `JALAN KE TARGET $${target.toFixed(5)} dari $${hargaKini.toFixed(5)} (${naik ? '+' : '−'}${r2((total / hargaKini) * 100)}%): ${daftarTeks}. ${kandidat.length ? `SISA JALAN ${sisa}% dari perjalanan` : 'SELURUH JALAN'} TIDAK DIJAGA struktur terukur apa pun${p.n < 5 ? ` — hanya klaim ${p.asal.startsWith('LMCF') ? 'LMCF' : 'medan'} (n=${p.n}); bagian gelap inilah tempat klaim paling sering mati` : ''}. ${bebanTeks}`;
+  return { titik: kandidat, sisaPct: sisa, teks, beban: { dariHarga: emit, progresPct, titikBerikut: titikDepan ? { nama: titikDepan.nama, harga: r5(titikDepan.harga), jarakPct: titikDepan.jarakPct, syarat: syarat ?? '—' } : null, teks: bebanTeks } };
 }
 
 // PASAL HIDUP v3 — REAKSI: kejadian 24 jam dari penyapu observasi, diadili ke
