@@ -149,6 +149,24 @@ export function ujiCandleBasi(bars: BarMinimum[], intervalDetik: number, label: 
   return basis;
 }
 
+// tulisan terbaru di dalam folder (kedalaman ≤2) — fallback mtime folder
+function tulisanTerbaruFolder(d: string, fallbackMs: number): number {
+  const fs = require('fs') as typeof import('fs');
+  let terbaru = fallbackMs;
+  const telusuri = (dir: string, kedalaman: number): void => {
+    if (kedalaman > 2) return;
+    let ent: fs.Dirent[];
+    try { ent = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const e of ent) {
+      const p = `${dir}/${e.name}`;
+      if (e.isDirectory()) { telusuri(p, kedalaman + 1); continue; }
+      try { const s = fs.statSync(p); if (s.mtimeMs > terbaru) terbaru = s.mtimeMs; } catch { /* dilewati */ }
+    }
+  };
+  telusuri(d, 0);
+  return terbaru;
+}
+
 // ---------- DETEKTOR SUMBER BASI ----------
 const KUNCI_WAKTU = ['atMs', 'at', 'terakhir', 'terakhirAmbil', 'ditulis', 'updateAt', 'lastAt'] as const;
 
@@ -182,7 +200,13 @@ export function ujiSumberBasi(jalur: string, domain: DomainSumber, label: string
   let umurMtime: number | null = null;
   try {
     const st = fs.statSync(jalur);
-    umurMtime = Math.round((kini - st.mtimeMs) / 1000);
+    if (st.isDirectory()) {
+      // FOLDER: mtime folder TIDAK berubah saat isi ditimpa — mata jujur =
+      // tulisan TERBARU di dalam folder (kedalaman ≤2), bukan mtime folder.
+      umurMtime = Math.round((kini - tulisanTerbaruFolder(jalur, st.mtimeMs)) / 1000);
+    } else {
+      umurMtime = Math.round((kini - st.mtimeMs) / 1000);
+    }
   } catch {
     basis.vonis = 'BASI';
     basis.umurDetik = null;
