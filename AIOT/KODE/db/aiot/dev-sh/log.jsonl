@@ -10211,3 +10211,17 @@
 {"at":"2026-12-30T17:42:49+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
 {"at":"2026-12-30T17:43:02+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15186,15188,15189,15202) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":962,"uptimeDetik":1551}
 {"at":"2026-12-30T17:43:05+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:45:25+00:00","jenis":"DIAGNOSA","pesan":"","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:45:55+00:00","jenis":"PULIHKAN","pesan":"","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:47:05+00:00","jenis":"GAGAL_PULIH","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:49:48+00:00","jenis":"DIAGNOSA","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:50:18+00:00","jenis":"PULIHKAN","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:50:25+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:53:34+00:00","jenis":"DIAGNOSA","pesan":"","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:54:11+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:54:49+00:00","jenis":"GAGAL_PULIH","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:57:55+00:00","jenis":"DIAGNOSA","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T17:58:12+00:00","jenis":"GAGAL_PULIH","pesan":"","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T17:58:25+00:00","jenis":"PULIHKAN","pesan":"","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:01:01+00:00","jenis":"DIAGNOSA","pesan":"","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:01:28+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}

@@ -1930,3 +1930,11 @@
 {"at":"2026-12-30T17:35:00+00:00","denyutKe":8478,"status":"HIDUP","app":"HIDUP","menit":42400,"otonom":18,"harga":0.05147,"ujian":"MASIH_DITEMPA"}
 {"at":"2026-12-30T17:40:00+00:00","denyutKe":1173,"status":"SETENGAH","app":"MATI","menit":42403,"otonom":20,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
 {"at":"2026-12-30T17:40:00+00:00","denyutKe":8479,"status":"SETENGAH","app":"MATI","menit":42403,"otonom":20,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-30T17:45:00+00:00","denyutKe":8480,"status":"SETENGAH","app":"MATI","menit":,"otonom":,"harga":,"ujian":""}
+{"at":"2026-12-30T17:45:00+00:00","denyutKe":1174,"status":"SETENGAH","app":"MATI","menit":,"otonom":,"harga":,"ujian":""}
+{"at":"2026-12-30T17:50:00+00:00","denyutKe":8481,"status":"SETENGAH","app":"MATI","menit":42411,"otonom":24,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-30T17:50:00+00:00","denyutKe":1175,"status":"SETENGAH","app":"MATI","menit":42411,"otonom":24,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-30T17:55:00+00:00","denyutKe":8482,"status":"SETENGAH","app":"MATI","menit":,"otonom":,"harga":,"ujian":""}
+{"at":"2026-12-30T17:55:00+00:00","denyutKe":1176,"status":"SETENGAH","app":"MATI","menit":,"otonom":,"harga":,"ujian":""}
+{"at":"2026-12-30T18:00:00+00:00","denyutKe":8483,"status":"SETENGAH","app":"MATI","menit":null,"otonom":27,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
+{"at":"2026-12-30T18:00:00+00:00","denyutKe":1177,"status":"SETENGAH","app":"MATI","menit":null,"otonom":27,"harga":0.05151,"ujian":"MASIH_DITEMPA"}
