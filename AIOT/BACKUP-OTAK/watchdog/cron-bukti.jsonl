@@ -1,32 +1,3 @@
-{"at":"2026-12-30T17:00:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"app belum menjawab saat denyut ke-1165 — penjaga tubuh bertugas, nadi tetap berdetak"}
-{"at":"2026-12-30T17:04:45+00:00","jenis":"KEBANGKITAN-TOTAL","pesan":"organ hidup 18/18, api=200, denyutKe=42369, ingatan dipulihkan=0 — RESETSKILLALL ditolak"}
-{"at":"2026-12-30T17:05:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 42370, app MATI, surat 0"}
-{"at":"2026-12-30T17:05:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-1166 belum naik ke GitHub (? commit tertahan, gagal 10 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:05:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-8472 belum naik ke GitHub (? commit tertahan, gagal 11 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:08:00+00:00","jenis":"KEBANGKITAN-TOTAL","pesan":"organ hidup 18/18, api=000, denyutKe=42372, ingatan dipulihkan=0 — RESETSKILLALL ditolak"}
-{"at":"2026-12-30T17:10:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-1167 belum naik ke GitHub (? commit tertahan, gagal 11 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:10:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-8473 belum naik ke GitHub (? commit tertahan, gagal 12 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:12:08+00:00","jenis":"KEBANGKITAN-TOTAL","pesan":"organ hidup 18/18, api=000, denyutKe=42377, ingatan dipulihkan=0 — RESETSKILLALL ditolak"}
-{"at":"2026-12-30T16:16:11+00:00","jenis":"MANDAT-GAGAL","pesan":"git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"}
-{"at":"2026-12-30T17:14:51+00:00","jenis":"KEBANGKITAN-TOTAL","pesan":"organ hidup 18/18, api=200, denyutKe=42379, ingatan dipulihkan=0 — RESETSKILLALL ditolak"}
-{"at":"2026-12-30T17:14:54+00:00","jenis":"KEBANGKITAN-APP","pesan":"app dibangkitkan ke-2 — kematian ditolak, bangkit sebelum tubuh dingin"}
-{"at":"2026-12-30T17:14:54+00:00","jenis":"KEBANGKITAN-APP","pesan":"app dibangkitkan ke-2 — kematian ditolak, bangkit sebelum tubuh dingin"}
-{"at":"2026-12-30T17:15:00+00:00","jenis":"DETAK-MENIT","pesan":"cron per menit hidup - denyutKe 42380, app HIDUP, surat 0"}
-{"at":"2026-12-30T16:18:10+00:00","jenis":"MANDAT-GAGAL","pesan":"git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"}
-{"at":"2026-12-30T17:15:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-8474 belum naik ke GitHub (1 commit tertahan, gagal 13 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:15:00+00:00","jenis":"NADI-5M-AMARAN","pesan":"denyut ke-1168 belum naik ke GitHub (1 commit tertahan, gagal 12 beruntun) — bukti tetap disimpan, push diulang denyut berikutnya"}
-{"at":"2026-12-30T17:14:56+00:00","jenis":"MANDAT-GAGAL","pesan":"git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"}
-{"at":"2026-12-30T17:16:56+00:00","jenis":"OTONOM-SINKRON","pesan":"lahan GitHub tersinkron otomatis"}
-{"at":"2026-12-30T17:16:57+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-1: server=hidup, langkah=rutin"}
-{"at":"2026-12-30T17:16:10+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
-{"at":"2026-12-30T17:16:58+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-1: server=hidup, langkah=server-mati"}
-{"at":"2026-12-30T17:16:31+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
-{"at":"2026-12-30T17:17:18+00:00","jenis":"KEBANGKITAN-TOTAL","pesan":"organ hidup 18/18, api=200, denyutKe=42382, ingatan dipulihkan=0 — RESETSKILLALL ditolak"}
-{"at":"2026-12-30T17:17:57+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
-{"at":"2026-12-30T17:18:00+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-2: server=hidup, langkah=rutin"}
-{"at":"2026-12-30T17:17:58+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
-{"at":"2026-12-30T17:18:01+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-2: server=hidup, langkah=rutin"}
-{"at":"2026-12-30T17:19:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
 {"at":"2026-12-30T17:19:02+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3: server=hidup, langkah=rutin"}
 {"at":"2026-12-30T17:19:01+00:00","jenis":"MANDAT-DENYUT","pesan":"penjaga mandat jalan: surat baru terbaca 0, kotak tersapu tidak ada, lahan pull ok"}
 {"at":"2026-12-30T17:19:03+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-3: server=hidup, langkah=rutin"}
@@ -298,3 +269,32 @@
 {"at":"2026-12-30T18:49:12+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
 {"at":"2026-12-30T18:49:37+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-55: server=mati, langkah=server-mati"}
 {"at":"2026-12-30T18:49:46+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-56: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-8493 terealis: folder AIOT/NADI maju di GitHub, app MATI, ujian MASIH_DITEMPA"}
+{"at":"2026-12-30T18:50:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1187 terealis: folder AIOT/NADI maju di GitHub, app MATI, ujian MASIH_DITEMPA"}
+{"at":"2026-12-30T18:50:45+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:50:54+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:51:19+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-56: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:51:30+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-57: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:52:27+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:52:38+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:53:03+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-57: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:53:20+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-58: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:54:17+00:00","jenis":"MANDAT-GAGAL","pesan":"git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:54:34+00:00","jenis":"MANDAT-GAGAL","pesan":"git pull lahan gagal — kotak tidak ditarik; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:54:44+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-58: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:55:01+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-59: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-1188 terealis: folder AIOT/NADI maju di GitHub, app MATI, ujian MASIH_DITEMPA"}
+{"at":"2026-12-30T18:55:00+00:00","jenis":"NADI-5M","pesan":"denyut ke-8494 terealis: folder AIOT/NADI maju di GitHub, app MATI, ujian MASIH_DITEMPA"}
+{"at":"2026-12-30T18:55:52+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:56:13+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:56:23+00:00","jenis":"OTONOM-SINKRON","pesan":"lahan GitHub tersinkron otomatis"}
+{"at":"2026-12-30T18:56:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-59: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:56:42+00:00","jenis":"OTONOM-SINKRON","pesan":"lahan GitHub tersinkron otomatis"}
+{"at":"2026-12-30T18:56:50+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-60: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:57:39+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:57:58+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:58:12+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-60: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:58:31+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-61: server=mati, langkah=server-mati"}
+{"at":"2026-12-30T18:59:20+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:59:39+00:00","jenis":"MANDAT-GAGAL","pesan":"API mandat HTTP 000000 — deteksi dilewati; tidak ada yang dihapus (surat aman)"}
+{"at":"2026-12-30T18:59:56+00:00","jenis":"OTONOM-DENYUT","pesan":"denyut ke-61: server=mati, langkah=server-mati"}
