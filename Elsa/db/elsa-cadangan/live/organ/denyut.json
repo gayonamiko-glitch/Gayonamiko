@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T04:57:20.844Z",
+ "at": "2026-12-30T04:57:22.174Z",
  "organ": [
   {
    "id": "arena",
@@ -223,39 +223,41 @@
    "label": "PETA JALUR (anti-alamat-usang)",
    "intervalTargetMs": 900000,
    "catatan": "mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting",
-   "denyutKe": 8,
-   "nOk": 8,
+   "denyutKe": 9,
+   "nOk": 9,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-30T02:56:51.690Z",
-   "atTerakhirCoba": "2026-12-30T04:42:19.754Z",
-   "atBerhasilTerakhir": "2026-12-30T04:42:19.754Z",
-   "durMsTerakhir": 1676,
-   "durMsRata": 2058,
-   "intervalAktualMsTerakhir": 919982,
+   "atTerakhirCoba": "2026-12-30T04:57:20.177Z",
+   "atBerhasilTerakhir": "2026-12-30T04:57:20.177Z",
+   "durMsTerakhir": 1996,
+   "durMsRata": 2039,
+   "intervalAktualMsTerakhir": 900423,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
-    "catatan": "5 kemampuan GENTING + 3 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus",
+    "catatan": "7 kemampuan GENTING + 3 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus",
     "nKemampuan": 13,
-    "nLengkap": 5,
-    "nGenting": 5,
+    "nLengkap": 3,
+    "nGenting": 7,
     "nPadam": 3,
-    "nJalurHidup": 16,
+    "nJalurHidup": 14,
     "alarm": [
-     "candle-1m:GENTING",
-     "funding:GENTING",
-     "open-interest:GENTING"
+     "candle-1d:GENTING",
+     "candle-1h:GENTING",
+     "candle-1m:GENTING"
     ],
     "detail": [
-     "candle-1m GENTING hidup=mexc(72ms)",
-     "funding GENTING hidup=bingx(54ms)",
-     "open-interest GENTING hidup=gate(57ms)",
+     "candle-1d GENTING hidup=mexc(316ms)",
+     "candle-1h GENTING hidup=mexc(154ms)",
+     "candle-1m GENTING hidup=mexc(76ms)",
+     "funding GENTING hidup=bingx(53ms)",
+     "open-interest GENTING hidup=gate(60ms)",
      "lsr PADAM hidup=",
-     "likuidasi-rest GENTING hidup=gate(67ms)",
+     "likuidasi-rest GENTING hidup=gate(71ms)",
      "pengumuman PADAM hidup=",
-     "harga-agregat GENTING hidup=llama(48ms)",
+     "harga-agregat GENTING hidup=llama(37ms)",
      "onchain-base PADAM hidup="
     ]
    }
