@@ -1,31 +1,36 @@
 {
- "at": "2026-12-30T13:40:01.558Z",
+ "at": "2026-12-30T14:50:06.064Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 1,
- "lompatanPct": 5.03,
- "rokJam": -9.68,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 2,
+ "lompatanPct": 5.89,
+ "rokJam": -8.37,
+ "analog": {
+  "nAnalog": 243,
+  "pctLanjut": 84.8,
+  "medianAkhirPct": 8.04,
+  "umurJam": 4
+ },
  "bukti": [
-  "lompatan +5.03% dari dasar 0.0476900 dalam 1 jam",
-  "ROC 6j -9.68% · kaki percepatan 1 · puncak tinggi beruntun 0",
+  "lompatan +5.89% dari dasar 0.0476900 dalam 2 jam",
+  "ROC 6j -8.37% · kaki percepatan 1 · puncak tinggi beruntun 2",
   "volume tidak mengembang",
   "pelacak: 280 kejadian parabolik riwayat (median +7.84%, p90 +22.56%, median umur 22.5 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -0.59% (dibaca tanpa filter ketakutan)"
+  "analog umur 4j (n=243): 84.8% terbukti TERUS NAIK — total akhir median +8.04% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -3.18% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 5.03% / 1 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 5.89% dalam 2 jam, ROC 6j -8.37%, kaki 1, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.04%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-30T13:50:01.558Z"
+ "kedaluwarsa": "2026-12-30T15:00:06.064Z"
 }
