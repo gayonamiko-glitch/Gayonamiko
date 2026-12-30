@@ -8438,6 +8438,7 @@ function TabGravitas() {
                 <span key={j.id} className={j.berjalanKini ? 'font-bold text-emerald-300' : 'text-neutral-400'}> · J{j.id} {j.probPct === null ? `bukti kurang (n=${j.n})` : `${j.probPct}%`}{j.berjalanKini ? ' ← BERJALAN KINI' : ''}</span>
               ))}
               {p.vonisAduan && <span className="text-violet-300"> · {p.vonisAduan}</span>}
+              {p.arbiterTeks && <span className="font-bold text-amber-300"> · ARBITER SAINGAN ✔</span>}
             </div>
           ))}
         </div>
@@ -8455,6 +8456,9 @@ function TabGravitas() {
                 {p.hariTersisa != null && <Badge tone={p.hariTersisa <= 3 ? 'amber' : 'netral'}>sisa {p.hariTersisa} hari</Badge>}
                 {p.peluangPct !== null && <Badge tone={p.buktiKurang ? 'amber' : 'netral'}>peluang {p.peluangPct}% (n={p.n})</Badge>}
                 {p.jalurAktif && <Badge tone="hijau">JALUR {p.jalurAktif} AKTIF</Badge>}
+                {(p.saingan ?? []).map((s, k) => (
+                  <Badge key={k} tone={s.vonisArbiter === 'MENANG' ? 'hijau' : 'merah'}>SAINGAN: P{s.nomor ?? '?'} {s.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} ${fmtHarga(s.harga)} · jendela tumpang {s.tumpangHari} hari · {s.vonisArbiter} (rasio lawan {s.rasioBuktiPct}%)</Badge>
+                ))}
               </div>
               <p className="mt-2 text-[12.5px] leading-relaxed text-neutral-200">{p.pernyataan}</p>
               {/* PASAL HIDUP v3 — PEMBACAAN SAAT INI: vonis jujur, bukan teka-teki */}
@@ -8462,6 +8466,12 @@ function TabGravitas() {
                 <div className={`mt-2 rounded border p-2.5 ${p.statusKini === 'HIDUP' ? 'border-emerald-400/40 bg-emerald-500/[0.06]' : p.statusKini === 'TERTAHAN' ? 'border-rose-400/40 bg-rose-500/[0.06]' : p.statusKini === 'ADUAN-KENCANG' ? 'border-amber-400/40 bg-amber-500/[0.06]' : 'border-white/10 bg-black/20'}`}>
                   <div className="text-[10px] font-black tracking-wide text-neutral-200">PEMBACAAN SAAT INI — vonis pasal hidup (mandat pemilik 2026-12-30: pasal mati/malas-malasan = menunggu kita digantung dulu)</div>
                   <p className="mt-1 text-[11.5px] leading-relaxed text-neutral-100">{p.vonisKini}</p>
+                </div>
+              )}
+              {p.arbiterTeks && (
+                <div className="mt-2 rounded border border-amber-400/50 bg-amber-500/[0.08] p-2.5">
+                  <div className="text-[10px] font-black tracking-wide text-amber-200">ARBITER SAINGAN — dua klaim bertolak belakang di jendela yang sama WAJIB punya satu vonis (mandat pemilik 2026-12-30: dilarang ambigu)</div>
+                  <p className="mt-1 text-[11.5px] leading-relaxed text-amber-50">{p.arbiterTeks}</p>
                 </div>
               )}
               {p.pernyataanBukti && <div className="mt-2 rounded border border-rose-400/50 bg-rose-500/[0.08] p-2 text-[11px] font-bold leading-relaxed text-rose-200">BUKTI KURANG: {p.pernyataanBukti}</div>}
@@ -8503,6 +8513,17 @@ function TabGravitas() {
                     </div>
                   )}
                   {p.sisaJalanPct !== null && p.sisaJalanPct !== undefined && <div className="mt-1.5 text-[10.5px] font-bold text-amber-200">SISA JALAN TANPA STRUKTUR TERUKUR: {p.sisaJalanPct}%{p.sisaJalanPct >= 60 ? ' — bagian gelap, klaim paling rapuh di sini; perlakukan target sebagai hipotesis, bukan rencana' : ''}</div>}
+                  {p.bebanBukti && (
+                    <div className="mt-2 rounded border border-sky-400/40 bg-black/30 p-2">
+                      <div className="text-[10px] font-black tracking-wide text-sky-200">BEBAN BUKTI — progres perjalanan + titik wajib berikut (bukti "sampai ke sana" = titik jalan DITEMBUS BERURUTAN)</div>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px]">
+                        <span className="font-black text-sky-100">progres sejak lahir: {p.bebanBukti.progresPct === null ? '—' : `${p.bebanBukti.progresPct}%`}</span>
+                        {p.bebanBukti.titikBerikut ? (
+                          <span className="text-neutral-100">titik wajib berikut: <span className="font-bold text-amber-200">{p.bebanBukti.titikBerikut.nama} ${fmtHarga(p.bebanBukti.titikBerikut.harga)}</span> ({p.bebanBukti.titikBerikut.jarakPct > 0 ? '+' : ''}{p.bebanBukti.titikBerikut.jarakPct}%) — syarat: <span className="font-bold text-sky-200">{p.bebanBukti.titikBerikut.syarat}</span></span>
+                        ) : <span className="text-neutral-300">tidak ada titik struktur di depan — klaim berdiri di bagian gelap</span>}
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
               {(p.reaksi ?? []).length > 0 && (
@@ -9861,6 +9882,12 @@ type DompetHoldData = {
   holderUmur: number; costUmur: number; kejujuran: string[];
   sikap?: SikapHolder;
   arus?: ArusDompet;
+  onchainSegar?: {
+    hidup: boolean; rpc: string | null; ms: number; nDicek: number; nCocok: number; nBeda: number;
+    bedaList: { alamatPendek: string; cache: number; rantai: number; bedaPct: number }[];
+    totalSupplyRantai: number | null; supplyBedaPct: number | null; terkoreksi: boolean;
+    gagal: string | null; at: string; catatan: string;
+  };
   wallets: {
     peringkat: number; alamat: string; alamatPendek: string; label: string | null; jenis: string;
     holding: number; pctSupply: number | null; nilaiUsd: number | null;
@@ -9875,6 +9902,7 @@ type DompetHoldData = {
     jendelaArus?: string | null; jendelaArusHari?: number | null;
     nTurunBerturut?: number; bleed?: boolean; arusAlasan?: string | null;
     umurPertamaHari?: number | null; umurPertamaBawahHari?: number | null; umurAktivitasHari?: number | null;
+    onchainSegar?: boolean; onchainCache?: number;
   }[];
 };
 
@@ -10122,6 +10150,21 @@ function TabDompetHold() {
     <div className="space-y-4">
       <Kartu>
         <JudulKecil warna="text-emerald-300">dompet hold token ELSA (HeyElsa · Base) — daftar wallet dari holding TERTINGGI ke TERENDAH · price · holding · value · dia beli di harga berapa</JudulKecil>
+        {d?.onchainSegar && (
+          <div className={`mt-2 rounded border p-2 ${d.onchainSegar.hidup ? 'border-emerald-400/40 bg-emerald-500/[0.06]' : 'border-rose-400/40 bg-rose-500/[0.06]'}`}>
+            <div className="text-[10px] font-black tracking-wide text-neutral-200">VERIFIKASI RANTAI SEGAR — anti-cache hold on chain (mandat pemilik 2026-12-30: hold TIDAK BOLEH andalin cache)</div>
+            <p className={`mt-1 text-[11px] leading-relaxed ${d.onchainSegar.hidup ? 'text-emerald-100' : 'text-rose-100'}`}>
+              {d.onchainSegar.hidup ? '◉' : '✗'} {d.onchainSegar.catatan}
+            </p>
+            {d.onchainSegar.bedaList.length > 0 && (
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {d.onchainSegar.bedaList.map((b, i) => (
+                  <span key={i} className="rounded border border-amber-400/40 bg-black/30 px-1.5 py-0.5 text-[10px] text-amber-100">{b.alamatPendek}: cache {b.cache.toLocaleString('id-ID')} → rantai <span className="font-bold">{b.rantai.toLocaleString('id-ID')}</span> ({b.bedaPct > 0 ? '+' : ''}{b.bedaPct}%) — SALDO RANTAI MENANG</span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
         <div className="mt-2 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <div className="rounded-lg border border-white/10 bg-black/30 p-3">
             <div className="text-[11px] text-neutral-400">price kini (venue)</div>
@@ -10283,6 +10326,7 @@ function TabDompetHold() {
                   <td>
                     <a href={`https://base.blockscout.com/address/${w.alamat}`} target="_blank" rel="noreferrer" className="font-bold text-neutral-100 hover:text-cyan-300">{w.alamatPendek}</a>
                     {w.label && <span className="ml-1.5 font-sans text-[10px] text-cyan-300">· {w.label}</span>}
+                    {w.onchainSegar && <span className="ml-1.5 font-sans text-[9.5px] font-bold text-amber-300" title={`saldo dibaca LANGSUNG dari rantai: cache ${w.onchainCache?.toLocaleString('id-ID')} → rantai ${w.holding.toLocaleString('id-ID')}`}>◉ rantai</span>}
                   </td>
                   <td><Badge tone={jenisBadge(w.jenis).tone}>{w.jenis}</Badge></td>
                   <td>{w.sikap ? <Badge tone={sikapBadge(w.sikap)}>{w.sikapNama}</Badge> : <span className="text-neutral-500">—</span>}</td>

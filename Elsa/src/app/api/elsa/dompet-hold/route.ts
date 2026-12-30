@@ -25,6 +25,7 @@ import { sajiTahanan } from '@/lib/elsa/saji-swr';
 import { hitungSikap } from '@/lib/elsa/dompet-sikap';
 import { hitungArus, type BarisRiwayat } from '@/lib/elsa/dompet-arus';
 import { himpunPintuDepan, type PintuDepan } from '@/lib/elsa/pintu-depan';
+import { verifikasiDompetOnchain, type DompetSegar } from '@/lib/elsa/dompet-segar';
 
 export const dynamic = 'force-dynamic';
 
@@ -96,6 +97,21 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
     // diadu silang. Gagal total → jatuh ke cache penambang BERLABEL.
     let pintu: PintuDepan | null = null;
     try { pintu = await himpunPintuDepan(); } catch { /* pintu gagal → cache berlabel */ }
+    // ANTI-CACHE HOLD-ON-CHAIN (tamparan pemilik 2026-12-30: "paling parah
+    // adalah hold on chain seringkali andalin cache !!"): saldo top-8 dompet
+    // DIBACA LANGSUNG dari rantai Base (eth_call balanceOf) tiap ≤30 dtk —
+    // selisih >0.5% = saldo RANTAI mengalahkan cache; cache hanya jatuh
+    // belakang berlabel. Gagal verifikasi = cache tetap disajikan DENGAN
+    // label jujur, hold tidak boleh mati gara-gara verifikator.
+    const segar: DompetSegar = await verifikasiDompetOnchain().catch((e) => ({
+      hidup: false, rpc: null, ms: 0, nDicek: 0, nCocok: 0, nBeda: 0, bedaList: [],
+      totalSupplyRantai: null, supplyBedaPct: null, terkoreksi: false,
+      gagal: e instanceof Error ? e.message : 'verifikasi gagal', at: new Date().toISOString(),
+      catatan: 'verifikator tak terpanggil — cache penambang BERLABEL jujur disajikan',
+    } as DompetSegar));
+    // koreksi saldo: rantai mengalahkan cache bila selisih > toleransi
+    const koreksiMap = new Map<string, number>();
+    for (const b of segar.bedaList) koreksiMap.set(b.alamatPendek, b.rantai);
     const sumber = pintu?.harga.sumber.filter((s) => s.terverifikasi && s.nilai != null) ?? [];
     const hargaKini = pintu?.harga.kini ?? (sumber.length ? sumber[0].nilai! : cache.hargaKini ?? null);
     const hargaSumber = sumber.length
@@ -109,9 +125,13 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
       : cache.volumeSumber ?? null;
 
     const wallets = cache.wallets.map((w) => {
-      const nilai = hargaKini ? w.holding * hargaKini : w.nilaiUsd;
+      // ANTI-CACHE: saldo on-chain segar mengalahkan cache penambang bila berbeda
+      const rantaiBaru = segar.hidup ? koreksiMap.get(w.alamatPendek) : undefined;
+      const holding = rantaiBaru !== undefined ? rantaiBaru : w.holding;
+      const nilai = hargaKini ? holding * hargaKini : w.nilaiUsd;
       const pnl = w.avgBuy && hargaKini ? ((hargaKini - w.avgBuy) / w.avgBuy) * 100 : w.uPnlPct;
-      return { ...w, nilaiUsd: nilai, uPnlPct: pnl };
+      return { ...w, holding, nilaiUsd: nilai, uPnlPct: pnl,
+        onchainSegar: rantaiBaru !== undefined, onchainCache: w.holding };
     });
     const volumeUntukOtak = volumeAgg ?? cache.volume24j ?? null;
     // OTAK SIKAP HOLDER (dompet-sikap-v1, hukum 28) — dihitung ulang tiap permintaan
@@ -156,6 +176,7 @@ async function hitungDompetHold(): Promise<Record<string, unknown>> {
       costUmur: cache.costUmur,
       sikap,
       arus,
+      onchainSegar: segar, // v1 anti-cache: bukti saldo dibaca LANGSUNG dari rantai (atau kegagalannya — jujur)
       wallets: walletsSikap, kejujuran: cache.kejujuran,
     } as Record<string, unknown>;
 }

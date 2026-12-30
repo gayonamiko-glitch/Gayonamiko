@@ -1751,3 +1751,4 @@
 {"at":"2026-12-30T12:41:12.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":6102,"rss_mb":1656}}
 {"at":"2026-12-30T12:41:23.000Z","kejadian":"BANGKIT","detail":{"detik":6,"kode":200}}
 {"at":"2026-12-30T13:10:51.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":264,"rss_server_mb":1469}}
+{"at":"2026-12-30T13:51:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":497,"rss_server_mb":1848}}
