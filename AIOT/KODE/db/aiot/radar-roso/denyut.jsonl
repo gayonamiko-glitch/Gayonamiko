@@ -576,3 +576,11 @@
 {"at":"2026-12-30T17:55:33.269Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=365963.2536 mp=0.0512 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=69% bbm=47% (A35/B1)"}
 {"at":"2026-12-30T17:57:27.806Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.050688 (fuel $5831) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
 {"at":"2026-12-30T18:00:34.056Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=365675.52 mp=0.05131 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=69% bbm=47% (A35/B1)"}
+{"at":"2026-12-30T18:02:27.890Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.050797 (fuel $5666) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-30T18:05:34.571Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=366173.4162 mp=0.0511 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=69% bbm=47% (A36/B1)"}
+{"at":"2026-12-30T18:07:27.970Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.050589 (fuel $5831) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-30T18:10:35.094Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=365386.3344 mp=0.05135 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=68% bbm=47% (A35/B1)"}
+{"at":"2026-12-30T18:12:28.070Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.050836 (fuel $5666) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-30T18:15:35.610Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=366904.3904 mp=0.05138 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=65% bbm=44% (A34/B2)"}
+{"at":"2026-12-30T18:17:28.146Z","jenis":"DALANG","pesan":"DORONG=KE ATAS teknik=PANEN-SHORT | magnetA=- magnetB=$0.050866 (fuel $5666) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2026-12-30T18:20:36.152Z","jenis":"RADAR-ROSO","pesan":"CAMPURAN skor=45 bakarBahan=tidak kejadian24j=2 serok=1 oiUsd=369738.5856 mp=0.05136 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=39% bbm=27% (A23/B4)"}
