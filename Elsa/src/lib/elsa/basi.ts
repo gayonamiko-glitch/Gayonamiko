@@ -58,7 +58,7 @@ export function domainDariJalur(jalur: string): DomainSumber {
   const p = jalur.toLowerCase();
   if (/(candle|elsa_cache|ticker)/.test(p)) return 'PASAR';
   if (/(sandi|kesan-terakhir|formulasi|analisis|arena\/perang)/.test(p)) return 'ANALISIS';
-  if (/(jsonl|riwayat|jejak|ledger)/.test(p)) return 'LEDGER';
+  if (/(jsonl|riwayat|jejak|ledger|kasus)/.test(p)) return 'LEDGER';
   return 'MINER';
 }
 
@@ -155,7 +155,7 @@ function tulisanTerbaruFolder(d: string, fallbackMs: number): number {
   let terbaru = fallbackMs;
   const telusuri = (dir: string, kedalaman: number): void => {
     if (kedalaman > 2) return;
-    let ent: fs.Dirent[];
+    let ent: Array<{ isDirectory(): boolean; name: string }>;
     try { ent = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
     for (const e of ent) {
       const p = `${dir}/${e.name}`;

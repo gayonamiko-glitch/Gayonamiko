@@ -363,7 +363,7 @@ type Mata = { jalur: string; label: string };
 type TabObserver = { tab: string; label: string; kanal: JenisKejadian[]; mata: Mata[] };
 
 export const REGISTRY: Record<string, TabObserver> = {
-  arena:      { tab: 'arena', label: 'Arena Hari Ini', kanal: ['DISPLACE', 'IGNISI', 'WICK', 'LIKUIDASI'], mata: [{ jalur: '/home/z/my-project/db/elsa/arena', label: 'otak arena' }, { jalur: '/home/z/my-project/db/elsa/mandiri/sandi.json', label: 'sandi payload' }] },
+  arena:      { tab: 'arena', label: 'Arena Hari Ini', kanal: ['DISPLACE', 'IGNISI', 'WICK', 'LIKUIDASI'], mata: [{ jalur: '/home/z/my-project/db/elsa/arena', label: 'otak arena' }, { jalur: '/home/z/my-project/db/elsa/arena/sandi-terakhir.json', label: 'sandi payload' }] },
   wiki:       { tab: 'wiki', label: 'Wiki', kanal: ['BOM-DOMPET', 'IGNISI', 'LIKUIDASI'], mata: [{ jalur: '/home/z/my-project/db/elsa/kasus', label: 'berkas kasus' }] },
   wasiat:     { tab: 'wasiat', label: 'WASIAT', kanal: ['DISPLACE', 'BOM-DOMPET'], mata: [{ jalur: '/home/z/my-project/db/elsa/wasiat', label: 'wasiat' }] },
   automata:   { tab: 'automata', label: 'AUTOMATA REPAIR', kanal: ['FUNDING', 'DISPLACE'], mata: [{ jalur: '/home/z/my-project/db/elsa/automata', label: 'perbaikan' }] },
