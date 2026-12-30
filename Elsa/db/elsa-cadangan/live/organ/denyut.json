@@ -1,27 +1,27 @@
 {
- "at": "2026-12-30T14:05:19.659Z",
+ "at": "2026-12-30T14:07:58.852Z",
  "organ": [
   {
    "id": "arena",
    "label": "ARENA V17 (payload induk)",
    "intervalTargetMs": 180000,
    "catatan": "mandat E12.1 — denyut 3 mnt terbukti, bukan deklaratif",
-   "denyutKe": 1,
-   "nOk": 1,
+   "denyutKe": 2,
+   "nOk": 2,
    "nGagal": 0,
    "nGagalBeruntun": 0,
    "status": "HIDUP",
    "atMulai": "2026-12-30T14:04:58.753Z",
-   "atTerakhirCoba": "2026-12-30T14:04:58.753Z",
-   "atBerhasilTerakhir": "2026-12-30T14:04:58.753Z",
-   "durMsTerakhir": 14,
-   "durMsRata": 14,
-   "intervalAktualMsTerakhir": null,
+   "atTerakhirCoba": "2026-12-30T14:07:58.841Z",
+   "atBerhasilTerakhir": "2026-12-30T14:07:58.841Z",
+   "durMsTerakhir": 11,
+   "durMsRata": 13,
+   "intervalAktualMsTerakhir": 180088,
    "errorTerakhir": null,
    "pemulihan": [],
    "ringkasTerakhir": {
     "catatan": "payload penuh dibangun ulang (cache dilumpuhkan) — modal & lintasan ikut terhitung",
-    "harga": 0.09272,
+    "harga": 0.09271,
     "arah": "SELL",
     "keyakinan": 20,
     "lintasanAda": true,
@@ -223,20 +223,41 @@
    "label": "PETA JALUR (anti-alamat-usang)",
    "intervalTargetMs": 900000,
    "catatan": "mandat RESETSKILLALL — probe semua jalur endpoint 15 mnt + alarm jalur genting",
-   "denyutKe": 0,
-   "nOk": 0,
+   "denyutKe": 1,
+   "nOk": 1,
    "nGagal": 0,
    "nGagalBeruntun": 0,
-   "status": "BARU",
+   "status": "HIDUP",
    "atMulai": "2026-12-30T14:05:18.838Z",
-   "atTerakhirCoba": null,
-   "atBerhasilTerakhir": null,
-   "durMsTerakhir": null,
-   "durMsRata": null,
+   "atTerakhirCoba": "2026-12-30T14:05:18.838Z",
+   "atBerhasilTerakhir": "2026-12-30T14:05:18.838Z",
+   "durMsTerakhir": 2402,
+   "durMsRata": 2402,
    "intervalAktualMsTerakhir": null,
    "errorTerakhir": null,
    "pemulihan": [],
-   "ringkasTerakhir": null
+   "ringkasTerakhir": {
+    "catatan": "5 kemampuan GENTING + 2 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus",
+    "nKemampuan": 13,
+    "nLengkap": 6,
+    "nGenting": 5,
+    "nPadam": 2,
+    "nJalurHidup": 18,
+    "alarm": [
+     "candle-1m:GENTING",
+     "funding:GENTING",
+     "open-interest:GENTING"
+    ],
+    "detail": [
+     "candle-1m GENTING hidup=mexc(69ms)",
+     "funding GENTING hidup=bingx(231ms)",
+     "open-interest GENTING hidup=gate(57ms)",
+     "lsr PADAM hidup=",
+     "likuidasi-rest GENTING hidup=gate(66ms)",
+     "pengumuman PADAM hidup=",
+     "harga-agregat GENTING hidup=llama(35ms)"
+    ]
+   }
   }
  ]
 }
