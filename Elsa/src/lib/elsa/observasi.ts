@@ -69,14 +69,18 @@ function wadah(): Wadah {
   const g = globalThis as unknown as { __elsaObservasi?: Wadah };
   if (!g.__elsaObservasi) {
     g.__elsaObservasi = { sapuTerakhir: 0, berjalan: null, medianTerakhir: null, wickCache: null, tercatat: new Map(), bomSebelum: new Map(), saldoCache: null, sapuanTerakhir: null, memori: [] };
-    // muat memori kejadian dari file — penyapu tidak amnesia saat proses bangkit
+    // muat memori kejadian dari file — penyapu tidak amnesia saat proses bangkit;
+    // DEDUPE by id (file bisa tercemar duplikat lintas proses — tampilan jujur)
     try {
       const baris = fs.readFileSync(FILE_KEJADIAN, 'utf8').trim().split('\n').filter(Boolean);
-      const n = Math.min(baris.length, 300);
+      const n = Math.min(baris.length, 600);
+      const unikFile = new Map<string, Kejadian>();
       for (let i = baris.length - n; i < baris.length; i++) {
-        try { g.__elsaObservasi.memori.push(JSON.parse(baris[i]) as Kejadian); } catch { /* korup dilewati */ }
+        try { const k = JSON.parse(baris[i]) as Kejadian; if (!unikFile.has(k.id) || Date.parse(String(k.at)) > Date.parse(String(unikFile.get(k.id)!.at))) unikFile.set(k.id, k); } catch { /* korup dilewati */ }
       }
-      for (const k of g.__elsaObservasi.memori) g.__elsaObservasi.tercatat.set(k.id, Date.parse(k.at));
+      const daftarUnik = [...unikFile.values()].sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 300);
+      g.__elsaObservasi.memori = daftarUnik;
+      for (const k of daftarUnik) if (!g.__elsaObservasi.tercatat.has(k.id)) g.__elsaObservasi.tercatat.set(k.id, Date.parse(k.at));
     } catch { /* belum ada file — sapuan pertama melahirkan */ }
   }
   return g.__elsaObservasi;
@@ -93,6 +97,18 @@ function catat(w: Wadah, k: Omit<Kejadian, 'at'>, atMs: number): boolean {
   const kunci = k.id;
   const ada = w.tercatat.get(kunci);
   if (ada && Date.now() - ada < 6 * 3600_000) return false; // kejadian sama — jangan spam
+  // PENGAWAS EKOR FILE — dedupe LINTAS PROSES: cron 60 dtk + API + instrumentation
+  // punya wadah sendiri; tanpa ini file jsonl tercemar duplikat id yang sama dan
+  // pasal menghitung kejadian palsu berkali-kali.
+  try {
+    const st = fs.statSync(FILE_KEJADIAN);
+    const ukuranBaca = Math.min(st.size, 131_072);
+    const fd = fs.openSync(FILE_KEJADIAN, 'r');
+    const buf = Buffer.alloc(ukuranBaca);
+    fs.readSync(fd, buf, 0, ukuranBaca, st.size - ukuranBaca);
+    fs.closeSync(fd);
+    if (buf.toString('utf8').includes(`"id":"${kunci}"`)) { w.tercatat.set(kunci, atMs); return false; }
+  } catch { /* file belum ada — lanjut */ }
   w.tercatat.set(kunci, atMs);
   if (w.tercatat.size > 2500) { // cap memori dedupe — FIFO
     const pertama = w.tercatat.keys().next().value;
