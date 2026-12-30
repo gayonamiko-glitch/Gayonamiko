@@ -10247,3 +10247,39 @@
 {"at":"2026-12-30T18:21:30+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527,21732,21733,21734) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":962,"uptimeDetik":1551}
 {"at":"2026-12-30T18:21:33+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
 {"at":"2026-12-30T18:22:26+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:24:02+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:24:05+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:25:33+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:27:09+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:27:12+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:28:06+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:29:42+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:29:45+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:31:12+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:32:48+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 55%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:32:51+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:33:45+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:35:21+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:35:24+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:36:52+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:38:28+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: Warning: Failed to load CA certificates off thread: resource temporarily unavailable  | jejakOom: 0 | disk: 56%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:38:31+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:39:25+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:41:01+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:41:04+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:42:31+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:44:07+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527,25998,26000,26001) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:44:10+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:45:04+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:46:40+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:46:43+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:48:11+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:49:47+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:49:50+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:50:43+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:52:19+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog:     at onErrorNT (node:internal/child_process:554:16)     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {   errno: -11,   code: 'EAGAIN',   syscall: 'spawn /usr/bin/node',   path: '/usr/bin/node',   spawnargs: [     '/home/z/my-project/node_modules/next/dist/server/lib/start-server.js'   ] }  Node.js v24.24.0  | jejakOom: 0 | disk: 56%","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:52:22+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":926,"uptimeDetik":4514}
+{"at":"2026-12-30T18:53:50+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:55:26+00:00","jenis":"DIAGNOSA","pesan":"proses ada (14700,15202,16150,17527,28231,28232,28233) tapi tak menjawab HTTP — dugaan macet/OOM | ekorLog: kosong | jejakOom: 0 | disk: 56%","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:55:29+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: server tidak hidup)","memMb":962,"uptimeDetik":1551}
+{"at":"2026-12-30T18:56:23+00:00","jenis":"GAGAL_PULIH","pesan":"server tak merespons 120dtk setelah restart — anjing penjaga akan mengambil alih","memMb":926,"uptimeDetik":4514}
