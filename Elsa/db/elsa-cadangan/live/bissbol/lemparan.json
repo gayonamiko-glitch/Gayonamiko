@@ -1,27 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1798444057620",
-   "waktuKunci": "2026-12-28T07:47:37.620Z",
-   "hargaKunci": 0.09279499999999999,
-   "arah": "NAIK",
-   "jenis": "CURVEBALL",
-   "targetUtama": 0.0932,
-   "targetJauh": null,
-   "zonaBawah": 0.0916,
-   "zonaAtas": 0.0933,
-   "pagarLawan": 0.0914,
-   "pagarMelampaui": 0.0941,
-   "kepastian": 97,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "BUKTI",
-   "hash": "d73e19caf4f617b2441544114983c5f8b79fab66d8df0bcefebf8ada49492fdf",
-   "prev": "e1c790a23cead28ef6fa1729932ec812da92c208824c3a6057b402ab0eeb5091",
-   "waktuAdili": "2026-12-28T07:51:25.530Z",
-   "hasil": "HOMERUN",
-   "catatan": "target kena lalu harga MELONJAK melampaui pagar $0.09410 — fatal yang diperingatkan: saat kena wajib cekat; lemparan terlalu pendek — LAPISAN CADANGAN MEXC 1m fresh 240 candle (Bybit ditolak)"
-  },
-  {
    "id": "L-1798444285562",
    "waktuKunci": "2026-12-28T07:51:25.562Z",
    "hargaKunci": 0.093035,
@@ -2610,6 +2589,7 @@
   "prev": "3132a6c0251e4b805e3b9a3b97e9cb977ae286b19b41f6741f213a4eb77fe063",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 1
  }
 }
