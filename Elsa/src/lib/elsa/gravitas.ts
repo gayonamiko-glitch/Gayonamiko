@@ -45,6 +45,7 @@ import type { LMCFData } from './lmcf';
 import { bacaPanen } from './sadap-tertinggi';
 import { hitungKoordinat, type KoordinatTempur } from './koordinat'; // KOORDINAT TEMPUR — mandat pemilik 2026-12-27 (coordinat trading)
 import { hitungWick, type WickData } from './wick'; // ORGAN WICK — mandat pemilik 2026-12-29 ("semua tab buta wick")
+import { bacaKejadianTerbaru, type Kejadian } from './observasi'; // PASAL HIDUP v3 — pasal bereaksi atas kejadian nyata, bukan tidur di cache
 
 // ---------------- konstanta & path ----------------
 const ROOT = '/home/z/my-project';
@@ -1005,9 +1006,14 @@ function bangunReaksiPasal(p: Pasal, kejadian: Kejadian[]): ReaksiPasal[] {
 }
 
 // K2+K3+K4 — lengkapi setiap pasal: jalur A/B terukur, jalur aktif, aduan, kejelasan.
+// PASAL HIDUP v3: + statusKini (arbiter per pasal) · vonisKini (jawaban jujur satu
+// kalimat) · jalanKeTarget (bukti perjalanan) · reaksi kejadian 24 jam ·
+// buktiKurang (n<5 dilarang eksekusi) · umurSumber (anti-cache terpampang).
 function lengkapiKejelasan(
   pasal: Pasal[], c: CandleQv[], medan: MedanData, hargaKini: number,
   suara: SuaraMedan[], belanja: BelanjaEmas, hariKiniMs: number,
+  wick: WickData, kejadian: Kejadian[],
+  umur: { lmcfSumber: string; lmcfDetik: number | null; harianDetik: number | null },
 ): Pasal[] {
   const kalender: KalenderItem[] = belanja.rencana.map((r) => ({ kejadian: r.kejadian, tgl: r.tgl }));
   const qvArr = c.map((k) => num(k.qv)).filter((x): x is number => x !== null && x > 0).map((x) => x / 1e6);
@@ -1074,8 +1080,37 @@ function lengkapiKejelasan(
       jalurB.berjalanKini = true;
       jalurB.buktiBerjalan = `harga menempel lantai orbit (${medan.orbit.posisiPct}%) — pantulan dulu ke orbit atas lebih dulu sebelum jatuh ke target`;
     }
-    // ---- ADUAN PENDUKUNG vs PENOLAK (dipisah)
-    const aduan = aduanPasal(p, medan, hargaKini, suara, belanja.ujiLesu, kalender, arusDepanJt, qvMedJt);
+    // ---- ADUAN PENDUKUNG vs PENOLAK (dipisah) — kini dengan WICK + KEJADIAN HIDUP
+    const aduan = aduanPasal(p, medan, hargaKini, suara, belanja.ujiLesu, kalender, arusDepanJt, qvMedJt, wick, kejadian);
+    // ---- PASAL HIDUP v3 — arbiter per pasal + jawaban jujur saat ini
+    const skorS = aduan.skorS, skorT = aduan.skorT;
+    let statusKini: StatusKini;
+    if (p.status !== 'BELUM') statusKini = 'SEJARAH-LEDGER';
+    else if ((aktif && skorS >= skorT) || (!aktif && skorS >= skorT * 1.5)) statusKini = 'HIDUP';
+    else if (skorT >= skorS * 1.5) statusKini = 'TERTAHAN';
+    else statusKini = 'ADUAN-KENCANG';
+    const terkuatP = [...aduan.pendukung].sort((a, b) => b.bobot - a.bobot)[0];
+    const terkuatT = [...aduan.penolak].sort((a, b) => b.bobot - a.bobot)[0];
+    const pemicuF1 = p.pemicu.find((f) => f.kode === 'F1');
+    let vonisKini: string;
+    if (statusKini === 'HIDUP')
+      vonisKini = `SAAT INI SKENARIO INI HIDUP (pendukung ${r2(skorS)} vs penolak ${r2(skorT)}${aktif ? `, jalur ${aktif} sedang berjalan` : ''}) — faktor terkuat: ${terkuatP ? `${terkuatP.nama} [${terkuatP.angka}]` : '—'}. Tetap bersenjata: bila harga membalik menolak klaim (${pemicuF1 ? `pemicu F1: ${pemicuF1.ambang}` : 'pemicu pagar lahir'}), pasal otomatis diadili GAGAL-ARAH — tidak dihapus, masuk akurasi terbukti.`;
+    else if (statusKini === 'TERTAHAN')
+      vonisKini = `SAAT INI DILARANG EKSEKUSI DARI PASAL INI (penolak ${r2(skorT)} vs pendukung ${r2(skorS)}) — penolak terkuat: ${terkuatT ? `${terkuatT.nama} [${terkuatT.angka}]` : '—'}. Pasal ini baru menjadi hidup bila (1) pemicu balik terjadi${pemicuF1 ? ` — ${pemicuF1.ambang}` : ''}, atau (2) faktor penolak terkuat berbalik sisi (wick/displacement/likuidasi baru akan langsung diadili di daftar di bawah).`;
+    else if (statusKini === 'ADUAN-KENCANG')
+      vonisKini = `SAAT INI DUA ARAH MASIH TARIK-MENARIK (pendukung ${r2(skorS)} vs penolak ${r2(skorT)}) — pasal ini BUKAN izin beli/jual: wajib menunggu konfirmasi${pemicuF1 ? ` (${pemicuF1.kode}: ${pemicuF1.ambang})` : ''} atau jalur aktif dinyatakan. Yang bertindak tanpa konfirmasi membayar pasar penuh.`;
+    else
+      vonisKini = `STATUS LEDGER ${p.status} — klaim sudah diadili harga; angka di bawah tetap terukur untuk audit, bukan janji baru.`;
+    // ---- JALAN KE TARGET + REAKSI KEJADIAN + BUKTI KURANG + UMUR SUMBER
+    const jalan = bangunJalanKeTarget(p, hargaKini, medan, belanja);
+    const reaksiKej = bangunReaksiPasal(p, kejadian);
+    const buktiKurang = p.status === 'BELUM' && p.peluangPct !== null && p.n < 5;
+    const pernyataanBukti = buktiKurang
+      ? `PELUANG ${p.peluangPct}% lahir dari n=${p.n} kasus — DI BAWAH SYARAT BUKTI (G1, n≥5): angka ini boleh jadi pertimbangan, DILARANG jadi dasar eksekusi. Yang sah: peluang jalur A/B (scan penuh histori, n≥5) atau konfirmasi pemicu F1.`
+      : undefined;
+    const umurSumber = p.asal.startsWith('LMCF')
+      ? { sumber: `LMCF — ${umur.lmcfSumber}`, umurDetik: umur.lmcfDetik }
+      : { sumber: 'fisika GRAVITAS atas candle harian koin sendiri (riwayat_harian.json)', umurDetik: umur.harianDetik };
     // ---- KEJELASAN — jawaban langsung tanpa teka-teki
     let kejelasan: string;
     if (p.status !== 'BELUM') {
@@ -1092,7 +1127,10 @@ function lengkapiKejelasan(
         : 'pasar BELUM memilih jalur (transisi) — pantau pemicu: uji tenaga & orbit';
       kejelasan = `JAWABAN LANGSUNG: klaim ${naik ? 'NAIK' : 'TURUN'} ke $${p.harga.toFixed(5)} — jendela ${p.tglAwal ?? '—'} → ${p.tglAkhir ?? p.tglTengah ?? '—'}${hariTersisa !== null ? ` (sisa ${hariTersisa} hari)` : ''}. JALUR A langsung: ${jA}. JALUR B ${naik ? 'turun-dulu-ke-zona-emas' : 'naik-dulu-ke-orbit-atas'}: ${jB}. SAAT INI: ${aktifTeks}. ADUAN FAKTOR: ${aduan.vonis}.`;
     }
-    return { ...p, pendukung: aduan.pendukung, penolak: aduan.penolak, vonisAduan: aduan.vonis, jalur: jalurB ? [jalurA, jalurB] : [jalurA], jalurAktif: aktif, hariTersisa, kejelasan };
+    return { ...p, pendukung: aduan.pendukung, penolak: aduan.penolak, vonisAduan: aduan.vonis, jalur: jalurB ? [jalurA, jalurB] : [jalurA], jalurAktif: aktif, hariTersisa, kejelasan,
+      statusKini, vonisKini, skorAduan: { pendukung: r2(skorS), penolak: r2(skorT) },
+      jalanKeTarget: jalan.titik, sisaJalanPct: jalan.sisaPct, teksJalan: jalan.teks,
+      reaksi: reaksiKej, buktiKurang, pernyataanBukti, umurSumber };
   });
 }
 
@@ -1128,6 +1166,7 @@ function bangunPasal(
   hargaKini: Angka,
   hariKiniMs: number,
   pita: number,
+  c: CandleQv[],
 ): Pasal[] {
   const pasal: Pasal[] = [];
   const tolOvershoot = medan.elastisitas.medPenPct;
@@ -1146,7 +1185,7 @@ function bangunPasal(
         pasal.push({
           id: `GRT|JALUR|${cabUtama.id}|${t.harga.toFixed(5)}|${t.tglTengah ?? 'n'}`,
           jenis,
-          pernyataan: `Harga akan ${jenis === 'DITURUNKAN' ? 'DITURUNKAN ke' : 'DINAIKKAN ke'} $${t.harga.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}) sekitar ${t.tglTengah ? tglID(new Date(t.tglTengah + 'T00:00:00Z').getTime()) : '—'} (jendela ${t.tglAwal ?? '—'} s.d. ${t.tglAkhir ?? '—'}) — jalur ${cabUtama.label} peluang ${cabUtama.peluangPct ?? '—'}%.`,
+          pernyataan: `Harga akan ${jenis === 'DITURUNKAN' ? 'DITURUNKAN ke' : 'DINAIKKAN ke'} $${t.harga.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}) sekitar ${t.tglTengah ? tglID(new Date(t.tglTengah + 'T00:00:00Z').getTime()) : '—'} (jendela ${t.tglAwal ?? '—'} s.d. ${t.tglAkhir ?? '—'}) — KAKI #${t.langkah} (${t.arah}) dari cabang "${cabUtama.label}" peluang rantai ${cabUtama.peluangPct ?? '—'}%. PASAL INI SATU KAKI RANTAI, BUKAN KESELURUHAN CERITA: kaki sebelum/sesudahnya adalah pasal berbeda — kaki TURUN dan kaki NAIK dari rantai sama BOLEH tampil bersebelahan tanpa kontradiksi: yang menentukan kaki mana jalan = konfirmasi harga (pemicu F1), bukan keinginan.`,
           harga: t.harga, hargaEmit, band,
           peluangPct: t.peluangJalurPct ?? cabUtama.peluangPct, n: 1,
           tglTengah: t.tglTengah, tglAwal: t.tglAwal, tglAkhir: t.tglAkhir,
@@ -1232,16 +1271,22 @@ function bangunPasal(
     const lantai = [...medan.horizon].filter((h) => h.harga < kini * 0.98).sort((a, b) => b.harga - a.harga)[0];
     if (lantai) {
       const kedalaman = ((kini - lantai.harga) / kini) * 100;
-      const tgt = lantai.harga * (1 + (medan.elastisitas.medE * kedalaman) / 100);
+      const tgt = r5(lantai.harga * (1 + (medan.elastisitas.medE * kedalaman) / 100));
       const jenis = 'DINAIKKAN' as const;
       const band = bandDari(tgt, pita);
+      // PASAL HIDUP v3: REBOUND tidak lagi tanpa jendela — jendela = distribusi
+      // durasi pantulan koin sendiri (median LANTAI→PUNCAK), peluang sentuh
+      // diukur dari histori (G1/G2 — nol tanggal kosong).
+      const medHari = medan.elastisitas.medHariPantulan;
+      const jend = medHari !== null ? Math.max(3, Math.round(medHari)) : null;
+      const sentuh = jend !== null ? peluangTersentuh(c, tgt, Math.max(5, jend * 2), 0) : null;
       pasal.push({
         id: `GRT|REBOUND|${lantai.harga.toFixed(5)}|${tgt.toFixed(5)}`,
         jenis,
-        pernyataan: `PASCA-LANTAI: bila harga DITURUNKAN ke lantai $${lantai.harga.toFixed(5)} (${lantai.kebalPct === null ? `kebal belum terukur, ${lantai.sentuhan} sentuhan` : `kebal ${lantai.kebalPct}%, ${lantai.sentuhan} sentuhan`}), elastisitas historis E=${medan.elastisitas.medE?.toFixed(2)}× kedalaman ${kedalaman.toFixed(1)}% → pantulan DINAIKKAN ke $${tgt.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}).`,
+        pernyataan: `PASCA-LANTAI: bila harga DITURUNKAN ke lantai $${lantai.harga.toFixed(5)} (${lantai.kebalPct === null ? `kebal belum terukur, ${lantai.sentuhan} sentuhan` : `kebal ${lantai.kebalPct}%, ${lantai.sentuhan} sentuhan`}), elastisitas historis E=${medan.elastisitas.medE?.toFixed(2)}× kedalaman ${kedalaman.toFixed(1)}% → pantulan DINAIKKAN ke $${tgt.toFixed(5)} (band $${band[0].toFixed(5)}–$${band[1].toFixed(5)}), jendela pantulan median ${jend ?? '—'} hari terukur dari ${medan.elastisitas.n} leg${sentuh ? ` — peluang tersentuh ${sentuh.pct}% (n=${sentuh.n} hari serupa, scan penuh histori)` : ''}.`,
         harga: tgt, hargaEmit, band,
-        peluangPct: null, n: medan.elastisitas.n,
-        tglTengah: null, tglAwal: null, tglAkhir: null,
+        peluangPct: sentuh?.pct ?? null, n: sentuh?.n ?? medan.elastisitas.n,
+        tglTengah: jend !== null ? plus(jend) : null, tglAwal: jend !== null ? plus(Math.max(2, Math.round(jend * 0.5))) : null, tglAkhir: jend !== null ? plus(Math.round(jend * 2)) : null,
         derivasi: [
           { langkah: 'lantai kebal', rumus: 'horizon lantai (pivot LANTAI, uji 5-hari)', nilai: `$${lantai.harga.toFixed(5)} — kebal ${lantai.kebalPct ?? '—'}% × ${lantai.sentuhan}` },
           { langkah: 'elastisitas', rumus: 'E = amp pantulan / kedalaman (median per leg)', nilai: `${medan.elastisitas.medE?.toFixed(2)}× × kedalaman ${kedalaman.toFixed(1)}% (n=${medan.elastisitas.n})` },
@@ -1542,7 +1587,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
       sumberCandle: 'TIDAK-ADA', nCandle: 0, rentangHari: { dari: '—', ke: '—' }, fase: 'TIDAK-DIKETAHUI',
       dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koordKosong, wick: await hitungWick(),
       medan: { massa: { cm30: null, gpct: null, arahTarikan: 'NETRAL-ORBIT', sumber: '—', bukti: [], teks: 'BUKTI KURANG' }, orbit: { atas: null, bawah: null, posisiPct: null, status: 'TIDAK-DIKETAHUI', volRatioKini: null, nBreakout: 0, fakePct: null, volRatioReal: null, volRatioFake: null, ambangLolos: null, teks: 'BUKTI KURANG' }, horizon: [], elastisitas: { medE: null, p25E: null, p75E: null, n: 0, medPenPct: null, llSharePct: null, teks: 'BUKTI KURANG' }, irama: [], kecepatan: { medPctPerHari: null, p25: null, p75: null, n: 0, teks: 'BUKTI KURANG' } },
-      pasal: [], gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
+      pasal: [], pasalKeadaan: { hidup: [], tertahan: [], kencang: [], sejarah: [], teks: 'BUKTI KURANG — candle harian mati; pasal tidak dikarang (G1)' }, gagal: [], akurasi: { nLahir: 0, nTepat: 0, nTembus: 0, nMeleset: 0, nKewaluarsa: 0, nGagalArah: 0, nBelum: 0, akurasiPct: null, teks: 'BUKTI KURANG', ledger: [], aksi: [] },
       medanTersatu: { suara: [], vonis: 'BUKTI KURANG', perbedaan: [], audit: AUDIT },
       belanja: { zona: null, kandidat: [], ujiLesu: [], hilalAcuan: null, tangga: [], perbandingan: null, rencana: [], planB: 'BUKTI KURANG', teks: 'BUKTI KURANG' },
       formula: {}, kejujuran,
@@ -1583,7 +1628,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
   const pitaku = pitaTerukur(c);
   const pita = lmcf?.salahJalan?.pitaPct ?? pitaku.pct;
   if (pita === null) kejujuran.push('pita band tidak terukur (LMCF mati + candle < 11) — pasal ditahan, GRAVITAS menolak mengarang band (G1)');
-  const pasalMentah = pita !== null ? bangunPasal(lmcf, medan, hargaKini, hariKiniMs, pita) : [];
+  const pasalMentah = pita !== null ? bangunPasal(lmcf, medan, hargaKini, hariKiniMs, pita, c) : [];
   const hasilLedger = adiliLedger(pasalMentah, c, hariKiniMs, pita ?? 0);
   const pasal = sinkronStatus(pasalMentah, hasilLedger.baris);
 
@@ -1595,7 +1640,43 @@ export async function hitungGravitas(): Promise<GravitasData> {
 
   // KEJELASAN v2 (G8) — jalur A/B terukur dari histori penuh + pendukung/penolak
   // DIPISAH berangka + jalur aktif dinyatakan + jawaban langsung per pasal
-  const pasalLengkap = hargaKini ? lengkapiKejelasan(pasal, c, medan, hargaKini, medanSuara.suara, belanja, hariKiniMs) : pasal;
+  // PASAL HIDUP v3 (tamparan pemilik 2026-12-30) — pasal makan mata hidup:
+  // wick + kejadian 24 jam (bom/displace/likuidasi/ignisi) masuk aduan;
+  // umur sumber LMCF/candle terpampang per pasal — cache TIDAK disembunyikan.
+  const kejadianHidup = bacaKejadianTerbaru(60);
+  const umurHarianDetik = (() => { try { return Math.round((Date.now() - fs.statSync(F_HARIAN).mtimeMs) / 1000); } catch { return null; } })();
+  const umur = { lmcfSumber: lmcfSrc.sumber, lmcfDetik: lmcfSrc.umurDetik, harianDetik: umurHarianDetik };
+  const pasalLengkap = hargaKini ? lengkapiKejelasan(pasal, c, medan, hargaKini, medanSuara.suara, belanja, hariKiniMs, wick, kejadianHidup, umur) : pasal;
+
+  // PASAL HIDUP v3 — ARBITER ATAS: nomor P1..Pn konsisten server/UI (urut tanggal
+  // seperti UI), lalu kelompokkan status kini + jelaskan makna rantai — JAWABAN
+  // SATU PARAGRAF untuk "maksud P1 apa P2 apa, mana yang jalan sekarang".
+  const pasalUrutSrv = [...pasalLengkap].sort((a, b) => (a.tglTengah ?? '9999').localeCompare(b.tglTengah ?? '9999'));
+  pasalUrutSrv.forEach((p, i) => { p.nomor = i + 1; });
+  const labelPasal = (p: Pasal) => `P${p.nomor} ${p.jenis === 'DINAIKKAN' ? 'NAIK' : 'TURUN'} $${p.harga.toFixed(5)}`;
+  const kelompok = (s: StatusKini) => pasalUrutSrv.filter((p) => p.statusKini === s).map(labelPasal);
+  // rantai LMCF yang sama: kaki-kaki satu cabang — jelaskan supaya tidak dianggap kontradiksi
+  const rantai = new Map<string, Pasal[]>();
+  for (const p of pasalUrutSrv) {
+    const m = /^LMCF-jalur:([^|]+)/.exec(p.asal);
+    if (!m) continue;
+    const k = m[1];
+    if (!rantai.has(k)) rantai.set(k, []);
+    rantai.get(k)!.push(p);
+  }
+  const teksRantai = [...rantai.entries()].filter(([, ps]) => ps.length > 1).map(([k, ps]) => {
+    const kaki = ps.map((p) => `P${p.nomor} (${p.pernyataan.includes('KAKI') ? (/#(\d+) \((TURUN|NAIK)\)/.exec(p.pernyataan)?.slice(1, 3) ?? []).join(' ') : 'kaki'})`).join(' → ');
+    return `P${ps[0].nomor} dan P${ps[ps.length - 1].nomor} satu rantai "${k}" — urutan kaki: ${kaki}; kaki akhir hanya jalan bila kaki sebelumnya terkonfirmasi, kalau kaki awal dibantah (F1) rantai mati dan pasal lain yang diuji`;
+  }).join(' · ');
+  const wickT = wick.terakhir;
+  const teksWick = wickT && wickT.klasifikasi !== 'NETRAL'
+    ? `WICK TERAKHIR ${wickT.klasifikasi} ${wickT.tf} (sumbu ${r2(Math.max(wickT.wickAtasPct, wickT.wickBawahPct))}% · range ${r2(wickT.rangePct)}%) sudah masuk aduan tiap pasal di atas — wick pump mendadak atau curam mendadak TIDAK lagi diabaikan: kejadian baru mengubah skor pendukung/penolak pada hitungan berikutnya.`
+    : 'tidak ada wick 24 jam terakhir — aduan pasal murni dari fisika medan';
+  const nHidup = kelompok('HIDUP').length, nTertahan = kelompok('TERTAHAN').length, nKencang = kelompok('ADUAN-KENCANG').length;
+  const pasalKeadaan: PasalKeadaan = {
+    hidup: kelompok('HIDUP'), tertahan: kelompok('TERTAHAN'), kencang: kelompok('ADUAN-KENCANG'), sejarah: kelompok('SEJARAH-LEDGER'),
+    teks: `KEADAAN SAAT INI $${hargaKini?.toFixed(5) ?? '—'} dari ${pasalUrutSrv.length} pasal: HIDUP ${nHidup} (${kelompok('HIDUP').join(' · ') || '—'}) · TERTAHAN ${nTertahan} (${kelompok('TERTAHAN').join(' · ') || '—'}) · ADUAN-KENCANG ${nKencang} (${kelompok('ADUAN-KENCANG').join(' · ') || '—'})${kelompok('SEJARAH-LEDGER').length ? ` · SEJARAH-LEDGER ${kelompok('SEJARAH-LEDGER').join(' · ')}` : ''}. ${teksRantai ? `RANTAI: ${teksRantai}. ` : ''}${teksWick} Umur data: LMCF ${umur.lmcfDetik === null ? '—' : `${umur.lmcfDetik} dtk`} (${lmcfSrc.sumber}) · candle harian ${umurHarianDetik === null ? '—' : `${umurHarianDetik} dtk`} — umur sumber TERPAMPANG per pasal, cache tidak disembunyikan.`,
+  };
 
   // F1-F4 hidup (uji dengan angka kini)
   const tol = elast.medPenPct;
@@ -1629,7 +1710,7 @@ export async function hitungGravitas(): Promise<GravitasData> {
     sumberCandle: harian.sumber, nCandle: c.length,
     rentangHari: { dari: ISO(c[0].t), ke: ISO(c[c.length - 1].t) },
     fase: lmcf?.kondisi?.fase ?? 'TIDAK-DIKETAHUI',
-    medan, pasal: pasalLengkap, gagal,
+    medan, pasal: pasalUrutSrv, pasalKeadaan, gagal,
     dompetTraektori: traektori, lintasExchange: lintas, amunisi: amun, koordinat: koord, wick,
     akurasi: {
       nLahir: hasilLedger.skor.total, nTepat: hasilLedger.skor.tepat, nTembus: hasilLedger.skor.tembus,
@@ -1668,6 +1749,8 @@ export async function hitungGravitas(): Promise<GravitasData> {
       'Pasal NAIK wajib lolos uji tenaga: bila butuh melebihi p75 kecepatan koin sendiri → diadili LESU, jalur emasnya lewat zona belanja — klaim tanpa jalan adalah titik buta yang ditolak.',
       'Zona emas & peluang sentuh = konfluensi + pengukuran histori koin ini sendiri; bukan janji, bukan tanggal karangan (G1/G2).',
       'KEJELASAN v2 (G8): faktor pendukung dan penolak DIPISAH menjadi dua daftar berangka per pasal — tidak lagi dicampur satu paragraf yang memicu keraguan (jawaban kritik pemilik 2026-12-04).',
+      'PASAL HIDUP v3 (tamparan pemilik 2026-12-30 — "aspek ini terasa mati; klaim turun ke sekian naik ke sekian tapi bukti akannya sampai ke sana mana?"): tiap pasal kini punya STATUS KINI (HIDUP/TERTAHAN/ADUAN-KENCANG) + pembacaan saat ini yang jujur + JALAN KE TARGET (struktur terukur orbit/CM/zona/lantai di jalur, sisa jalan tanpa struktur diumumkan) + REAKSI atas kejadian 24 jam (wick/displacement/likuidasi/bom diadili ke arah pasal) + peluang n<5 diberangus BUKTI KURANG (dilarang dasar eksekusi) + umur sumber data terpampang — pasal TIDAK BOLEH tidur saat wick pump atau curam mendadak terjadi.',
+      'PASAL SATU KAKI RANTAI: pasal TURUN dan NAIK dari rantai LMCF sama tampil bersebelahan TANPA kontradiksi — kaki #1 (turun ke zona) dan kaki #2 (naik ke target) adalah urutan satu cerita; arbiter pasalKeadaan menyatakan rantai mana sedang jalan dan pemicu apa yang membaliknya.',
       'Jalur per pasal diukur dari SELURUH histori koin (scan penuh hari berharga serupa ±5%, bukan segelintir): jalur A langsung vs jalur B turun-dulu-ke-zona-emas — peluang, n, median hari tuntas dicantumkan; jalur yang sedang berjalan dinyatakan eksplisit.',
       'Nol angka karangan infrastruktur: pita band & pagar F1 memakai pengukuran koin sendiri (median |Δ tutup 10-hari|) bila pita LMCF tak tersedia — fallback magic 15% dihapus dari GRAVITAS.',
       'v3 HIDUP: harga kini = median multi-venue (bybit/gate/mexc di-fetch serentak) — venue pertama yang menjawab tidak lagi menang semua; venue mati dilaporkan jujur, bukan ditutupi.',
