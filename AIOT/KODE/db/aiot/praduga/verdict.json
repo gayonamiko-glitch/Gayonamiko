@@ -1,36 +1,31 @@
 {
- "at": "2026-12-30T08:10:01.667Z",
+ "at": "2026-12-30T11:20:01.513Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 77,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
+ "fase": "MENIKA",
+ "hidup": false,
  "umurJam": 71,
- "lompatanPct": 29.49,
- "rokJam": 12.26,
- "analog": {
-  "nAnalog": 243,
-  "pctLanjut": 84.8,
-  "medianAkhirPct": 8.04,
-  "umurJam": 4
- },
+ "lompatanPct": 11.36,
+ "rokJam": -1.53,
+ "analog": null,
  "bukti": [
-  "lompatan +29.49% dari dasar 0.0431400 dalam 71 jam",
-  "ROC 6j +12.26% · kaki percepatan 35 · puncak tinggi beruntun 4",
+  "lompatan +11.36% dari dasar 0.0455900 dalam 71 jam",
+  "ROC 6j -1.53% · kaki percepatan 38 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 280 kejadian parabolik riwayat (median +7.84%, p90 +22.56%, median umur 22.5 jam)",
-  "analog umur 4j (n=243): 84.8% terbukti TERUS NAIK — total akhir median +8.04% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +9.80% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j -6.29% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 29.49% dalam 71 jam, ROC 6j 12.26%, kaki 35, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.04%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 11.36% / 71 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-12-30T08:20:01.667Z"
+ "kedaluwarsa": "2026-12-30T11:30:01.513Z"
 }
