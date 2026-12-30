@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T05:13:37.744Z",
+ "at": "2026-12-30T05:28:37.435Z",
  "kemampuan": [
   {
    "id": "candle-1d",
@@ -7,26 +7,8 @@
    "nJalur": 3,
    "nHidup": 2,
    "hidup": [
-    "gate(749ms)",
-    "mexc(283ms)"
-   ],
-   "mati": [
-    {
-     "nama": "bybit",
-     "catatan": "HTTP 403"
-    }
-   ],
-   "status": "LENGKAP",
-   "detikTerakhir": 749
-  },
-  {
-   "id": "candle-1h",
-   "label": "candle 1 jam (verifikasi hasil/lintasan)",
-   "nJalur": 3,
-   "nHidup": 2,
-   "hidup": [
-    "gate(69ms)",
-    "mexc(99ms)"
+    "gate(99ms)",
+    "mexc(81ms)"
    ],
    "mati": [
     {
@@ -38,30 +20,13 @@
    "detikTerakhir": 99
   },
   {
-   "id": "candle-1m",
-   "label": "candle menit (bissbol pengadilan bola)",
-   "nJalur": 2,
-   "nHidup": 1,
-   "hidup": [
-    "mexc(130ms)"
-   ],
-   "mati": [
-    {
-     "nama": "bybit",
-     "catatan": "HTTP 403"
-    }
-   ],
-   "status": "GENTING",
-   "detikTerakhir": 130
-  },
-  {
-   "id": "ticker",
-   "label": "harga hidup (median lintas venue)",
+   "id": "candle-1h",
+   "label": "candle 1 jam (verifikasi hasil/lintasan)",
    "nJalur": 3,
    "nHidup": 2,
    "hidup": [
-    "gate(67ms)",
-    "mexc(126ms)"
+    "gate(159ms)",
+    "mexc(90ms)"
    ],
    "mati": [
     {
@@ -70,7 +35,42 @@
     }
    ],
    "status": "LENGKAP",
-   "detikTerakhir": 126
+   "detikTerakhir": 159
+  },
+  {
+   "id": "candle-1m",
+   "label": "candle menit (bissbol pengadilan bola)",
+   "nJalur": 2,
+   "nHidup": 1,
+   "hidup": [
+    "mexc(103ms)"
+   ],
+   "mati": [
+    {
+     "nama": "bybit",
+     "catatan": "HTTP 403"
+    }
+   ],
+   "status": "GENTING",
+   "detikTerakhir": 103
+  },
+  {
+   "id": "ticker",
+   "label": "harga hidup (median lintas venue)",
+   "nJalur": 3,
+   "nHidup": 2,
+   "hidup": [
+    "gate(61ms)",
+    "mexc(100ms)"
+   ],
+   "mati": [
+    {
+     "nama": "bybit",
+     "catatan": "HTTP 403"
+    }
+   ],
+   "status": "LENGKAP",
+   "detikTerakhir": 100
   },
   {
    "id": "funding",
@@ -78,7 +78,7 @@
    "nJalur": 2,
    "nHidup": 1,
    "hidup": [
-    "bingx(67ms)"
+    "bingx(71ms)"
    ],
    "mati": [
     {
@@ -87,7 +87,7 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 67
+   "detikTerakhir": 71
   },
   {
    "id": "open-interest",
@@ -95,7 +95,7 @@
    "nJalur": 2,
    "nHidup": 1,
    "hidup": [
-    "gate(59ms)"
+    "gate(87ms)"
    ],
    "mati": [
     {
@@ -104,7 +104,7 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 59
+   "detikTerakhir": 87
   },
   {
    "id": "lsr",
@@ -119,7 +119,7 @@
     }
    ],
    "status": "PADAM",
-   "detikTerakhir": 8
+   "detikTerakhir": 4
   },
   {
    "id": "likuidasi-rest",
@@ -127,11 +127,11 @@
    "nJalur": 1,
    "nHidup": 1,
    "hidup": [
-    "gate(173ms)"
+    "gate(68ms)"
    ],
    "mati": [],
    "status": "GENTING",
-   "detikTerakhir": 173
+   "detikTerakhir": 68
   },
   {
    "id": "pengumuman",
@@ -150,7 +150,7 @@
     }
    ],
    "status": "PADAM",
-   "detikTerakhir": 89
+   "detikTerakhir": 61
   },
   {
    "id": "harga-agregat",
@@ -167,7 +167,7 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 44
+   "detikTerakhir": 79
   },
   {
    "id": "onchain-base",
@@ -186,7 +186,7 @@
     }
    ],
    "status": "PADAM",
-   "detikTerakhir": 230
+   "detikTerakhir": 234
   },
   {
    "id": "berita",
@@ -194,13 +194,13 @@
    "nJalur": 3,
    "nHidup": 3,
    "hidup": [
-    "google-news-elsa(65ms)",
-    "cointelegraph(44ms)",
-    "decrypt(34ms)"
+    "google-news-elsa(241ms)",
+    "cointelegraph(43ms)",
+    "decrypt(47ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 65
+   "detikTerakhir": 241
   },
   {
    "id": "makro",
@@ -208,59 +208,59 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "alternative-me-fng(655ms)",
-    "llama-chains(15ms)"
+    "alternative-me-fng(824ms)",
+    "llama-chains(28ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 655
+   "detikTerakhir": 824
   }
  ],
  "alarm": [
   {
-   "at": "2026-12-30T05:13:36.177Z",
+   "at": "2026-12-30T05:28:35.657Z",
    "kemampuan": "candle-1m",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal mexc hidup; bybit mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-30T05:13:36.407Z",
+   "at": "2026-12-30T05:28:35.831Z",
    "kemampuan": "funding",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal bingx hidup; bybit mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-30T05:13:36.467Z",
+   "at": "2026-12-30T05:28:35.919Z",
    "kemampuan": "open-interest",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal gate hidup; bybit mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-30T05:13:36.475Z",
+   "at": "2026-12-30T05:28:35.924Z",
    "kemampuan": "lsr",
    "status": "PADAM",
    "teks": "KEMAMPUAN PADAM — semua 1 jalur menolak: bybit: HTTP 403 — operan lain wajib membangun jalur pengganti SEKARANG"
   },
   {
-   "at": "2026-12-30T05:13:36.649Z",
+   "at": "2026-12-30T05:28:35.992Z",
    "kemampuan": "likuidasi-rest",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal gate hidup;  mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-30T05:13:36.738Z",
+   "at": "2026-12-30T05:28:36.054Z",
    "kemampuan": "pengumuman",
    "status": "PADAM",
    "teks": "KEMAMPUAN PADAM — semua 2 jalur menolak: bybit-announcements: HTTP 403 · binance-cms: HTTP 400 — operan lain wajib membangun jalur pengganti SEKARANG"
   },
   {
-   "at": "2026-12-30T05:13:36.783Z",
+   "at": "2026-12-30T05:28:36.134Z",
    "kemampuan": "harga-agregat",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal llama hidup; paprika mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2026-12-30T05:13:37.013Z",
+   "at": "2026-12-30T05:28:36.368Z",
    "kemampuan": "onchain-base",
    "status": "PADAM",
    "teks": "KEMAMPUAN PADAM — semua 2 jalur menolak: blockscout-token: HTTP 429 · blockscout-holders: HTTP 429 — operan lain wajib membangun jalur pengganti SEKARANG"
