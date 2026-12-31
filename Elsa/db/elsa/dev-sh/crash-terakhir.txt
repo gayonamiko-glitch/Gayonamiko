@@ -1,29 +1,40 @@
-⚠ Invalid next.config.ts options detected: 
-⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
-⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
-▲ Next.js 16.1.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://21.0.4.108:3000
-- Environments: .env
-
-✓ Starting...
-Attention: Next.js now collects completely anonymous telemetry regarding usage.
-This information is used to shape Next.js' roadmap and prioritize features.
-You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
-https://nextjs.org/telemetry
-
-Error: ENOSPC: no space left on device, mkdir '/home/z/my-project/.next/dev/logs'
-    at ignore-listed frames {
-  errno: -28,
-  code: 'ENOSPC',
-  syscall: 'mkdir',
-  path: '/home/z/my-project/.next/dev/logs'
-}
-[Error: Failed to open database
-
-Caused by:
-    0: Creating and initializing persistence directory failed
-    1: No space left on device (os error 28)] {
-  code: 'GenericFailure'
-}
+ POST /api/elsa/briefing 200 in 19ms (compile: 3ms, proxy.ts: 3ms, render: 12ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 22ms (compile: 2ms, proxy.ts: 2ms, render: 18ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 19ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:385:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:385:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 2ms, render: 19ms)
+[?25h
+nctions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 2ms, render: 19ms)
 [?25h

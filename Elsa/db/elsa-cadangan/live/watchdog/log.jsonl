@@ -51414,3 +51414,7 @@
 {"at":"2026-12-31T05:53:42.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
 {"at":"2026-12-31T05:53:42.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"[Error: Failed to open database  Caused by:     0: Creating and initializing persistence directory failed     1: No space left on device (os error 28)] {   code: 'GenericFailure' } [?25h "}}
 {"at":"2026-12-31T05:53:42.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-12-31T06:03:45.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-31T06:03:54.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":200,"lulus":true}}
+{"at":"2026-12-31T06:04:54.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:05:01.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
