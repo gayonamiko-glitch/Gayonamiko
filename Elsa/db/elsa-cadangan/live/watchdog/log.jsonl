@@ -51095,12 +51095,11 @@
 {"at":"2026-12-31T00:57:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-31T00:58:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-31T00:59:34.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"SIKLUS-DIHIDUPKAN","detail":{"pesan":"daemon siklus mandiri tidak ditemukan — dihidupkan kembali (mandat 2026-11-27: selesai update lanjutkan lagi)"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"ANTI-MATI-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"PELINDUNG-DB-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"SUMBERDAYA-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"ROSO-O1-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:07.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
-{"at":"2026-12-31T06:35:36.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T06:36:04.000Z","peristiwa":"ANTI-MATI-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:04.000Z","peristiwa":"PELINDUNG-DB-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:04.000Z","peristiwa":"JANGKAR-DIPASANG","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:05.000Z","peristiwa":"SUMBERDAYA-DIHIDUPKAN","detail":{"oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:05.000Z","peristiwa":"ROSO-O1-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:05.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:05.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:36:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
