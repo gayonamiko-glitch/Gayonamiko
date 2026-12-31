@@ -1,15 +1,15 @@
 {
- "at": "2026-12-31T07:09:51.019Z",
- "atData": "2026-12-31T07:09:50.970Z",
+ "at": "2026-12-31T07:20:52.756Z",
+ "atData": "2026-12-31T07:20:52.749Z",
  "umurDetik": 0,
  "nKunci": 27,
- "sig": "141934|{\"simbol\":\"ELSAUSDT\",\"mode\":\"PENUH\",\"modeTeks\":\"GRAVITAS PENUH — fisika medan sendiri + pasal LMCF (mesin LMCF hidup (GE",
+ "sig": "142391|{\"simbol\":\"ELSAUSDT\",\"mode\":\"PENUH\",\"modeTeks\":\"GRAVITAS PENUH — fisika medan sendiri + pasal LMCF (mesin LMCF hidup (GE",
  "adaNaN": false,
  "duplikatDenganSebelumnya": false,
  "masalah": [],
  "massa": {
   "cm30": 0.09921,
-  "gpct": 9.42,
+  "gpct": 9.43,
   "arahTarikan": "NARIK-ATAS",
   "sumber": "Σ(v·c)/Σ(v) 30 hari terakhir",
   "bukti": [
@@ -49,7 +49,7 @@
     "win10Pct": 59.18
    }
   ],
-  "teks": "Harga $0.09067 berada 9.42% DI BAWAH pusat massanya $0.09921 — tarikan gravitasi ke ATAS (massa di atas menarik harga naik ke arahnya)."
+  "teks": "Harga $0.09066 berada 9.43% DI BAWAH pusat massanya $0.09921 — tarikan gravitasi ke ATAS (massa di atas menarik harga naik ke arahnya)."
  },
  "catatan": "konsistensi OK: timestamp sah, atribut lengkap, tanpa duplikat, tanpa stale"
 }

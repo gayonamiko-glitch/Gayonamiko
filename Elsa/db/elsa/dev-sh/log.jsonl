@@ -107092,3 +107092,13 @@
 {"at":"2026-12-31T07:10:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":27,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-12-31T07:10:24.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or"}}
 {"at":"2026-12-31T07:10:38.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful","pemanggil_pid":20273,"pemanggil":"bash scripts/uji-gesekan-node-killer.sh "}}
+{"at":"2026-12-31T07:15:24.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or","restart_ke":0}}
+{"at":"2026-12-31T07:15:24.000Z","peristiwa":"MULAI","detail":{"pid":2256,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T07:15:33.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":28,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T07:15:33.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"    '/home/z/my-project/node_modules/next/dist/server/require-hook.js',     '/home/z/my-project/node_modules/next/dist/bin/next'   ] }  Node.js v24.24.0 ","restart_ke":1}}
+{"at":"2026-12-31T07:15:33.000Z","peristiwa":"MULAI","detail":{"pid":2685,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T07:15:41.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"    '/home/z/my-project/node_modules/next/dist/server/require-hook.js',     '/home/z/my-project/node_modules/next/dist/bin/next'   ] }  Node.js v24.24.0 ","restart_ke":2}}
+{"at":"2026-12-31T07:15:41.000Z","peristiwa":"MULAI","detail":{"pid":3106,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T07:15:49.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"    '/home/z/my-project/node_modules/next/dist/server/require-hook.js',     '/home/z/my-project/node_modules/next/dist/bin/next'   ] }  Node.js v24.24.0 "}}
+{"at":"2026-12-31T07:20:49.000Z","peristiwa":"IKAT-SETELAH-TAHAN","detail":{"pesan":"server sudah hidup sebelum peluncuran — dipeluk, tidak diluncurkan"}}
+{"at":"2026-12-31T07:20:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}

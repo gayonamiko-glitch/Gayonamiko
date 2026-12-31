@@ -71,21 +71,28 @@ indeks_n() { # jumlah paket tercatat di indeks (0 bila tak ada)
 }
 
 # ---------- kesehatan dependensi ----------
-# sehat = jumlah paket ≥ MIN_PAKET_PCT% indeks DAN next & react ada DAN
-#         .bin/next dapat dijalankan (bukan cuma ada).
+# sehat = jumlah paket SAMA PERSIS dengan indeks (bila indeks ada) DAN
+#         next & react ada DAN .bin/next ada. Uji asap next_jalan() dipakai
+#         setelah pemulihan (bukan tiap denyut — hemat 1 dtk/detak).
 deps_sehat() {
   local N IDX_N
   N=$(hitung_paket); N=${N:-0}
   IDX_N=$(indeks_n)
   [ "$N" -gt 0 ] || return 1
   if [ "$IDX_N" -gt 0 ]; then
-    [ $(( N * 100 )) -ge $(( IDX_N * MIN_PAKET_PCT )) ] || return 1
+    # PELAJARAN 07:12Z: ambang 50% membuat ekstraksi setengah jalan (715/797)
+    # dianggap sehat selamanya — next tak jalan, supervisor tak bangkit.
+    # Bila indeks ada, jumlah paket WAJIB sama persis.
+    [ "$N" -eq "$IDX_N" ] || return 1
   fi
   [ -f "$NM/next/package.json" ] || return 1
   [ -f "$NM/react/package.json" ] || return 1
   [ -e "$NM/.bin/next" ] || return 1
   return 0
 }
+
+# uji asap: next benar-benar berjalan (bukan cuma berkasnya ada)
+next_jalan() { "$NM/.bin/next" --version >/dev/null 2>&1; }
 
 # ---------- .bin: symlink → shim (anti blokir symlink) ----------
 # Peta .bin tersimpan di indeks: {"next": "../next/dist/bin/next", ...}
@@ -251,12 +258,31 @@ pastikan_deps() {
       tar -I gzip -xf "$TAR" -C "$ROOT" 2>/tmp/pd-tar-ex.err || true
       local HASIL_BIN
       HASIL_BIN=$(perbaiki_bin)
-      if deps_sehat; then
+      # ekstraksi setengah jalan (ruang habis di tengah) → buang, minta ruang
+      # lebih besar, ekstrak ulang SEKALI. Jangan pernah menyembah pohon setengah.
+      if [ "$(hitung_paket)" -ne "${IDX_N}" ] && [ "$IDX_N" -gt 0 ]; then
+        log "SALINAN-SETENGAH" "{\"paket\":$(hitung_paket),\"indeks\":${IDX_N},\"aksi\":\"buang + ruang lebih besar + ekstrak ulang\"}"
+        echo "PERAWATAN: SALINAN-SETENGAH paket=$(hitung_paket)/${IDX_N} → ekstrak ulang dengan ruang lebih besar"
+        rm -rf "$NM"
+        bebaskan_darurat $(( ${UK_ASLI:-0} + ${NAPAS_MB:-600} + 400 ))
+        tar -I gzip -xf "$TAR" -C "$ROOT" 2>/tmp/pd-tar-ex2.err || true
+        HASIL_BIN=$(perbaiki_bin)
+      fi
+      if deps_sehat && next_jalan; then
         local N1 DTK
         N1=$(hitung_paket); DTK=$(( $(date +%s) - T0 ))
-        log "DEPS-PULIH" "{\"cara\":\"salinan-lokal\",\"paket\":${N1},\"indeks\":${IDX_N},\"durasi_dtk\":${DTK},\"bin\":${HASIL_BIN}}"
-        echo "PERAWATAN: DEPS-PULIH cara=salinan-lokal paket=${N1}/${IDX_N} durasi_dtk=${DTK} bin=${HASIL_BIN}"
+        log "DEPS-PULIH" "{\"cara\":\"salinan-lokal\",\"paket\":${N1},\"indeks\":${IDX_N},\"durasi_dtk\":${DTK},\"bin\":${HASIL_BIN},\"next_jalan\":true}"
+        echo "PERAWATAN: DEPS-PULIH cara=salinan-lokal paket=${N1}/${IDX_N} durasi_dtk=${DTK} bin=${HASIL_BIN} next_jalan=true"
         return 0
+      fi
+      if deps_sehat && ! next_jalan; then
+        log "NEXT-TAK-JALAN" "{\"paket\":$(hitung_paket),\"pesan\":\"paket lengkap tapi next gagal — ekstrak ulang\"}"
+        rm -rf "$NM"; tar -I gzip -xf "$TAR" -C "$ROOT" 2>/dev/null || true; perbaiki_bin >/dev/null
+        if deps_sehat && next_jalan; then
+          log "DEPS-PULIH" "{\"cara\":\"salinan-lokal-ekstrak-ulang\",\"paket\":$(hitung_paket),\"indeks\":${IDX_N},\"durasi_dtk\":$(( $(date +%s) - T0 ))}"
+          echo "PERAWATAN: DEPS-PULIH cara=ekstrak-ulang paket=$(hitung_paket)/${IDX_N}"
+          return 0
+        fi
       fi
       log "SALINAN-KURANG" "{\"paket\":$(hitung_paket),\"indeks\":${IDX_N},\"bin\":${HASIL_BIN},\"tar_err\":\"$(head -c 160 /tmp/pd-tar-ex.err 2>/dev/null | tr '\n' ' ')\"}"
       echo "PERAWATAN: SALINAN-KURANG → fallback bun install"
@@ -269,7 +295,7 @@ pastikan_deps() {
   if command -v bun >/dev/null 2>&1; then
     if bun install --frozen-lockfile >/tmp/pd-bun.out 2>&1; then
       perbaiki_bin >/dev/null
-      if deps_sehat; then
+      if deps_sehat && next_jalan; then
         local DTK=$(( $(date +%s) - T0 ))
         log "DEPS-PULIH" "{\"cara\":\"bun-install\",\"paket\":$(hitung_paket),\"indeks\":${IDX_N},\"durasi_dtk\":${DTK}}"
         echo "PERAWATAN: DEPS-PULIH cara=bun-install paket=$(hitung_paket)/${IDX_N} durasi_dtk=${DTK}"
@@ -346,10 +372,18 @@ bebaskan_darurat() { # $1 = MB yang dibutuhkan
     log "DARURAT-HAPUS" '{"target":"cache-bun","alasan":"ruang ekstraksi tidak cukup"}'
   fi
   [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
-  # snapshot cermin tertua (simpan 1) — cermin live/ dan db/elsa TIDAK disentuh
+  # snapshot cermin tertua (simpan 1) — db/elsa TIDAK pernah disentuh
   if [ -d "$ROOT/db/elsa-cadangan/snap" ]; then
     ls -1d "$ROOT"/db/elsa-cadangan/snap/* 2>/dev/null | sort | head -n -1 | while read -r l; do rm -rf "$l"; done
     log "DARURAT-HAPUS" '{"target":"snapshot-cermin-tertua","alasan":"ruang ekstraksi tidak cukup"}'
+  fi
+  [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
+  # palung terakhir: cermin live/ adalah SALINAN TURUNAN db/elsa (dibangun
+  # ulang oleh pelindung-db tiap denyut dari db/elsa yang utuh) — aman dibuang
+  # saat krisis ruang; db/elsa sebagai sumber kebenaran tetap utuh.
+  if [ -d "$ROOT/db/elsa-cadangan/live" ]; then
+    rm -rf "$ROOT/db/elsa-cadangan/live"
+    log "DARURAT-HAPUS" '{"target":"cermin-live","alasan":"ruang ekstraksi tidak cukup (cermin dibangun ulang dari db/elsa)"}'
   fi
   [ "$(disk_avail_mb)" -ge "$PERLU" ]
 }

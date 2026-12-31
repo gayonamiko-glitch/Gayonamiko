@@ -53,9 +53,12 @@ read -r SHA_HARAP _ < "$TAR.sha256" 2>/dev/null && [ "$SHA_HARAP" = "$(sha256sum
 echo "[0] prasyarat: server=$SRV0 paket=$N0 indeks=$IDX_N salinan_sha_ok=$SHA_OK"
 catat 0-prasyarat "{\"server\":\"$SRV0\",\"paket\":$N0,\"indeks\":$IDX_N,\"sha_ok\":$SHA_OK}"
 
-# ---------- Fase 1: GESEK ----------
+# ---------- Fase 1: GESEK (penghapusan SUNGGUHAN seperti wiper — bukan mv) ----------
+# Pelajaran 07:12Z: mv menahan 1,2 GB bangkai di disk saat pemulihan → uji
+# lebih kejam dari wiper asli (yang justru MELEPAS ruang). rm = setia pada
+# musuh; salinan tar adalah satu-satunya jalan pulang.
 T_GESEK=$(date +%s)
-mv "$NM" "$GESEK" || { echo "GESEK GAGAL: tidak bisa memindahkan node_modules"; exit 2; }
+rm -rf "$NM" || { echo "GESEK GAGAL: tidak bisa menghapus node_modules"; exit 2; }
 N1=$(n_paket)
 BIN_NEXT=ada; [ -e "$NM/.bin/next" ] || BIN_NEXT=lenyap
 echo "[1] GESEK: node_modules → 0 paket (terbaca $N1), .bin/next=$BIN_NEXT"
@@ -70,8 +73,9 @@ echo "[2] AMATI 15 dtk: api awal=$K_AWAL → 15 dtk=$K_15 · halaman /=$K_ROOT"
 catat 2-amati "{\"api_awal\":\"$K_AWAL\",\"api_15dtk\":\"$K_15\",\"root\":\"$K_ROOT\"}"
 
 # ---------- Fase 2.5: DISK DIRATAS (kiamat gabungan: 0 paket + disk nyaris penuh) ----------
-# Filler di folder uji sendiri; sisakan 900 MB — kurang dari 1206+600 MB yang
-# dibutuhkan pemulih → pemulih WAJIB membebaskan ruang sendiri lebih dulu.
+# Filler di folder uji sendiri; sisakan 900 MB SETELAH penghapusan — kurang
+# dari 1206+600 MB yang dibutuhkan pemulih → pemulih WAJIB membebaskan
+# ruang sendiri lebih dulu (cache → .next → cache bun → snapshot → cermin).
 FILLER="$UJI/disk-penuh.filler"
 S0=$(sisa_mb); FILL=$(( S0 - 900 )); [ "$FILL" -gt 50 ] || FILL=0
 [ "$FILL" -gt 0 ] && head -c $(( FILL * 1048576 )) /dev/zero > "$FILLER" 2>/dev/null
@@ -166,9 +170,9 @@ rm -f dev.log.uji-junk .next/cache/uji/junk.bin /tmp/elsa-uji-junk.out
 cp -f dev.log.asli-sebelum-uji dev.log 2>/dev/null || true; rm -f dev.log.asli-sebelum-uji
 rmdir .next/cache/uji 2>/dev/null || true
 
-# ---------- Fase 8: bersihkan bangkai gesekan + filler ----------
-rm -rf "$GESEK" "$FILLER"
-echo "[8] bangkai gesekan dihapus; salinan tetap di db/elsa/mandiri/cadangan/"
+# ---------- Fase 8: bersihkan filler ----------
+rm -rf "$FILLER"
+echo "[8] filler dihapus; salinan tetap di db/elsa/mandiri/cadangan/"
 
 # ---------- VERDICT ----------
 LULUS=1; ALASAN=""
