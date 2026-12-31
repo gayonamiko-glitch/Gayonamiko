@@ -1,18 +1,1 @@
-{
- "at": "2026-12-31T21:22:03.540Z",
- "atTerakhir": "2026-12-31T21:22:03.540Z",
- "detakKe": 153770,
- "aksiTeks": "runtime #120 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push YA-denyut10 · kode 200 · heap 43%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 5194 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "guru",
- "kerjaHttp": 500,
- "kerjaBukti": "SENYAP",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "YA-denyut10",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-31T21:22:16.722Z", "atTerakhir": "2026-12-31T21:22:16.722Z", "detakKe": 153771, "aksiTeks": "sasaran [ORGAN-BAHAYA] Otak Kasus · kerja dalam guru/SENYAP (http 403) · ujian 403 · push YA-denyut10 · kode 200 · umur push 0.1j", "sasaran": "Otak Kasus", "kategori": "ORGAN-BAHAYA", "detail": "IDLE 5195 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh", "kerjaDalam": "guru", "kerjaHttp": "403", "kerjaBukti": "SENYAP", "kodeHttp": "200", "ujianHttp": "403", "umurPushJam": "0.1", "push": "YA-denyut10"}
