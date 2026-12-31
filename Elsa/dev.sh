@@ -82,6 +82,9 @@ mulai_server() {
   # V19.1 — 7>&-: KUNCI JANGAN DIWARISI — anak yang diluncurkan supervisor
   # tidak boleh mewarisi fd 7 (flock); bukti 2026-11-29: penjaga-penjaga
   # mewarisi kunci, siap menjebak supervisor penerus mati senyap (exit 0)
+  # HUKUM PERAWATAN DIRI (2026-12-31): pastikan node_modules hidup sebelum
+  # meluncurkan otak — 0 paket = next tak bisa baca modul = server mati.
+  bash "$ROOT/scripts/perawatan-diri.sh" pastikan-deps >> /tmp/elsa-perawatan.out 2>&1 || true
   NODE_OPTIONS="--max-old-space-size=${HEAP_MB}" nohup npm run dev 7>&- >> "$ROOT/dev.log" 2>&1 &
   echo $! > "$PIDFILE"
   log "MULAI" "{\"pid\":$(cat "$PIDFILE"),\"heap_cap_mb\":${HEAP_MB},\"port\":${PORT}}"

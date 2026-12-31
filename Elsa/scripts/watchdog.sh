@@ -63,6 +63,14 @@ satu_pemeriksaan() {
     log "SUMBERDAYA-DIHIDUPKAN" '{"oleh":"lapis-60dtk"}'
   fi
 
+  # HUKUM PERAWATAN DIRI (mandat 2026-12-31, GESEKAN NODE KILLER) — node_modules
+  # dihanguskan / disk penuh = pulih MANDIRI: salinan lokal → shim .bin (anti
+  # blokir symlink) → bun install; disk ≥ ambang = bersihkan. Gagal = jujur.
+  bash scripts/perawatan-diri.sh jaga-disk >> /tmp/elsa-perawatan.out 2>&1 || true
+  if ! bash scripts/perawatan-diri.sh pastikan-deps >> /tmp/elsa-perawatan.out 2>&1; then
+    log "PERAWATAN-DEPS-GAGAL" '{"pesan":"node_modules rusak dan belum berhasil dipulihkan — server berisiko mati"}'
+  fi
+
   # hukum 42 — organ radar-roso v3 dijaga lapis 60 dtk (mandat pemilik
   # 2026-12-02: template v3 tanamkan — penggali, pendengar WS likuidasi, dalang;
   # SATU JALUR: koin yang dipelajari ELSA — koin lain = beda jalur, ditolak)
@@ -278,6 +286,12 @@ sekali_cepat() {
     (setsid nohup bash scripts/penjaga-sumberdaya.sh >> /tmp/elsa-sumberdaya.out 2>&1 &)
     log "SUMBERDAYA-DIHIDUPKAN" '{"oleh":"sekali-cepat"}'
     PENJAGA_BANGKIT=$(( PENJAGA_BANGKIT + 1 ))
+  fi
+
+  # HUKUM PERAWATAN DIRI (2026-12-31) — jalur detak cron: deps + disk
+  bash scripts/perawatan-diri.sh jaga-disk >> /tmp/elsa-perawatan.out 2>&1 || true
+  if ! bash scripts/perawatan-diri.sh pastikan-deps >> /tmp/elsa-perawatan.out 2>&1; then
+    log "PERAWATAN-DEPS-GAGAL" '{"pesan":"node_modules rusak dan belum berhasil dipulihkan (detak cron)","oleh":"sekali-cepat"}'
   fi
 
   # V22 — NADI-PREV: denyut preview publik tiap detak cron (senyap — status
