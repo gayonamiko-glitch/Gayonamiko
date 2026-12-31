@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T02:50:44.943Z",
+ "at": "2026-12-31T00:59:46.443Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -201,8 +201,8 @@
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 1721770.3699239732,
-    "pctSupply": 0.017217703699239733,
+    "saldo": 1559373.3380548432,
+    "pctSupply": 0.015593733380548432,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -238,7 +238,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 977,
+   "ms": 608,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -257,7 +257,7 @@
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 1721770.3699239732,
+     "saldo": 1559373.3380548432,
      "status": "AKUMULASI"
     },
     {
@@ -271,7 +271,7 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-31T02:50:44.952Z"
+   "at": "2026-12-31T00:59:46.444Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
