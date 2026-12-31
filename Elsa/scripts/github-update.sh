@@ -37,7 +37,11 @@ git add -A
 # HUKUM PERAWATAN DIRI (2026-12-31): cadangan deps (tar 346 MB) dan bangkai
 # uji (node_modules 1,2 GB) DILARANG masuk git — bukti 06:42Z: keduanya
 # tertelan → objek git membengkak → disk 100% → ENOSPC → server mati.
-git add -f -- db/ ':(exclude)db/elsa/mandiri/cadangan' ':(exclude)db/elsa/mandiri/uji' >/dev/null 2>&1 || true
+# Cermin live/ + snap/ juga dikeluarkan: itu salinan turunan db/elsa (yang
+# sudah ter-track langsung); melacaknya = tiap denyut menyimpan data yang
+# sama 2-5x (bukti: .git 2,4 GB). Lapis 3 GitHub tetap pulih dari Elsa/db/elsa.
+git add -f -- db/ ':(exclude)db/elsa/mandiri/cadangan' ':(exclude)db/elsa/mandiri/uji' \
+  ':(exclude)db/elsa-cadangan/live' ':(exclude)db/elsa-cadangan/snap' >/dev/null 2>&1 || true
 if git diff --cached --quiet; then
   echo "(lokal: tidak ada perubahan baru untuk commit)"
 else
