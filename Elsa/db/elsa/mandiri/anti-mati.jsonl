@@ -1978,3 +1978,5 @@
 {"at":"2026-12-31T07:29:26.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
 {"at":"2026-12-31T07:56:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":482,"rss_server_mb":2179}}
 {"at":"2026-12-31T07:57:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":479,"rss_server_mb":2310}}
+{"at":"2026-12-31T07:57:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":493,"rss_server_mb":2286}}
+{"at":"2026-12-31T07:57:51.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":458,"rss_server_mb":2332}}

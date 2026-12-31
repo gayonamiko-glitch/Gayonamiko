@@ -67,10 +67,22 @@ PORT="${PORT:-3000}"
 URL_LOKAL="http://127.0.0.1:${PORT}/api/elsa"
 
 # HUKUM PERAWATAN DIRI (2026-12-31, "preview jangan delay"): halaman utama
-# dijaga HANGAT — kompilasi dingin halaman 13 ribu baris = puluhan detik
+# DIJAGGA HANGAT — kompilasi dingin halaman 13 ribu baris = puluhan detik
 # layar beku di mata pemilik. Tiap denyut (60 dtk) halaman / disalakan di
 # latar belakang; gagal = diam (denyut utama di bawah yang melapor).
 ( curl -s -o /dev/null --max-time 40 "http://127.0.0.1:${PORT}/" 2>/dev/null & ) || true
+# HANGATKAN SEMUA RUTE TAB (bukti 07:57Z: tubuh 24 ms, delay datang dari relay
+# platform — rute dingin menambah puluhan detik di atasnya). Tiap endpoint
+# yang difetch halaman disalakan berurutan di latar; yang sudah hangat = ms.
+(
+  for P in '/api/elsa' '/api/elsa/nadi' '/api/elsa/nadi-harga' '/api/elsa/briefing' \
+           '/api/elsa/kesegaran' '/api/elsa/basi' '/api/elsa/observasi?tab=gravitas' \
+           '/api/elsa/observasi?tab=arena' '/api/elsa/ujian-mandiri' '/api/elsa/guru' \
+           '/api/elsa/organ' '/api/elsa/kesehatan' '/api/elsa/permenit'; do
+    curl -s -o /dev/null --max-time 30 "http://127.0.0.1:${PORT}${P}" 2>/dev/null
+  done
+) >/dev/null 2>&1 &
+disown 2>/dev/null || true
 
 # versi tanpa path untuk status (agar URL API tidak bocor penuh di riwayat)
 BASE_AKTIF=$(printf '%s' "$URL_AKTIF" | sed 's#/api/elsa.*##')
