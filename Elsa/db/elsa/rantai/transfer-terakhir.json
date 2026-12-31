@@ -1,32 +1,4 @@
 {
- "at": "2026-12-31T02:39:22.675Z",
- "besar": [
-  {
-   "hash": "0x2bd5f980cab0bc21e314cf283737681bb5987e7b50d12b3019d5b4b60ce39b45",
-   "dari": "0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f",
-   "ke": "0x2677c4c8757da1857cc7cc4071e0e0dd32ccb975",
-   "elsa": 2067871,
-   "usd": null,
-   "waktu": "2026-12-31T02:24:42.000Z",
-   "blok": 77467533
-  },
-  {
-   "hash": "0x50c6f59de6eabba2fac4e33398da07fe9b22c82bd52bf586d71759dcde296e75",
-   "dari": "0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f",
-   "ke": "0xb8e6d31e7b212b2b7250ee9c26c56cebbfbe6b23",
-   "elsa": 1076512,
-   "usd": null,
-   "waktu": "2026-12-31T02:24:41.000Z",
-   "blok": 77467531
-  },
-  {
-   "hash": "0xaa2eb112d14cc0bd9ce2a81de85c9494c3f18ec6c13711dd826f71de596f9e7c",
-   "dari": "0x18b0f4547a89fe4c5fe84f258bea3601fa281e9f",
-   "ke": "0x17a30350771d02409046a683b18fe1c13ccfc4a8",
-   "elsa": 1035903,
-   "usd": null,
-   "waktu": "2026-12-31T02:24:42.000Z",
-   "blok": 77467532
-  }
- ]
+ "at": "2026-12-31T02:50:15.540Z",
+ "besar": []
 }
