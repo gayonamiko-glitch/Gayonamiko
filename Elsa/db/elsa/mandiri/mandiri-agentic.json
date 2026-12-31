@@ -1,30 +1,30 @@
 {
- "at": "2026-12-31T12:53:50Z",
- "detakKe": 2460,
+ "at": "2026-12-31T14:00:43Z",
+ "detakKe": 2472,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 70,
-   "teruji": 69,
-   "rata_maju5m": -0.0092,
+   "kejadian": 110,
+   "teruji": 106,
+   "rata_maju5m": -0.0029,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 53,
-   "teruji": 49,
-   "rata_maju5m": 0.1934,
+   "kejadian": 79,
+   "teruji": 78,
+   "rata_maju5m": 0.1137,
    "putusan": "LEMAH"
   },
   "tape_berat_jual": {
-   "kejadian": 4,
-   "teruji": 4,
-   "rata_maju5m": -0.1049,
-   "putusan": "BELUM-CUKUP-BUKTI"
+   "kejadian": 5,
+   "teruji": 5,
+   "rata_maju5m": 0.0167,
+   "putusan": "LEMAH"
   },
   "tape_berat_beli": {
-   "kejadian": 39,
-   "teruji": 37,
-   "rata_maju5m": -0.0346,
+   "kejadian": 83,
+   "teruji": 83,
+   "rata_maju5m": -0.0035,
    "putusan": "LEMAH"
   },
   "funding_panas": {
@@ -57,6 +57,7 @@
  "pelajaranLemah": [
   "flip_momentum_naik",
   "flip_momentum_turun",
+  "tape_berat_jual",
   "tape_berat_beli"
  ],
  "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
