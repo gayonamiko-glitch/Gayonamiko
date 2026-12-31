@@ -1,6 +1,6 @@
 {
- "at": "2026-12-31T03:24:09Z",
- "detakKe": 2400,
+ "at": "2026-12-31T04:30:56Z",
+ "detakKe": 2412,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
@@ -47,9 +47,9 @@
   ],
   "jam_terburuk": [
    {
-    "jam": "15",
-    "n": 58,
-    "rata_maju5m": -0.1216
+    "jam": "04",
+    "n": 26,
+    "rata_maju5m": -0.158
    }
   ]
  },
