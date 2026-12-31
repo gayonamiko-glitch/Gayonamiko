@@ -107102,3 +107102,4 @@
 {"at":"2026-12-31T07:15:49.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"    '/home/z/my-project/node_modules/next/dist/server/require-hook.js',     '/home/z/my-project/node_modules/next/dist/bin/next'   ] }  Node.js v24.24.0 "}}
 {"at":"2026-12-31T07:20:49.000Z","peristiwa":"IKAT-SETELAH-TAHAN","detail":{"pesan":"server sudah hidup sebelum peluncuran — dipeluk, tidak diluncurkan"}}
 {"at":"2026-12-31T07:20:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-31T07:21:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
