@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOLDEN ELSA · Jendela Pratinjau — ELSA/USDT</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#08080a; color:#e5e5e5; font-family: ui-sans-serif, system-ui, sans-serif; height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:10px; padding:8px 14px; background:#101014; border-bottom:1px solid #26262c; font-size:13px; flex:0 0 auto; }
+  header b { letter-spacing:.12em; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#555; flex:0 0 auto; }
+  .hidup { background:#34d399; box-shadow:0 0 8px #34d39988; }
+  .padam { background:#f43f5e; box-shadow:0 0 8px #f43f5e88; }
+  .cek { background:#f59e0b; }
+  #status { color:#a1a1aa; }
+  header .kanan { margin-left:auto; display:flex; gap:8px; }
+  a.btn { color:#111; background:#e5e5e5; border-radius:999px; padding:4px 12px; font-weight:800; font-size:12px; text-decoration:none; }
+  a.btn.ghost { color:#e5e5e5; background:#26262c; }
+  #jendela { flex:1 1 auto; border:0; width:100%; background:#0b0b0d; }
+  #katup { position:fixed; inset:0; background:#08080a; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; }
+  #katup.hidden { display:none; }
+  .kartu { max-width:640px; border:1px solid #26262c; border-radius:16px; padding:22px 26px; background:#101014; }
+  .kartu h1 { font-size:18px; letter-spacing:.08em; margin:0 0 6px; color:#fbbf24; }
+  .kartu p { margin:6px 0; font-size:13.5px; color:#c4c4cd; line-height:1.55; }
+  .kartu code { background:#1c1c22; padding:1px 6px; border-radius:6px; font-size:12px; }
+  .kartu .tombol { display:inline-block; margin-top:10px; }
+  small.dim { color:#71717a; }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot cek" id="dot"></span>
+  <b>GOLDEN&nbsp;ELSA</b> <span style="color:#fbbf24">ELSA/USDT</span>
+  <span id="status">memeriksa jendela…</span>
+  <div class="kanan">
+    <a class="btn ghost" href="https://github.com/gayonamiko-glitch/Gayonamiko" target="_blank" rel="noopener">Gudang (privat)</a>
+    <a class="btn" id="bukaLangsung" href="https://preview-chat-9173f3db-5966-4263-81cb-38d18258349e.space-z.ai/" target="_blank" rel="noopener">Buka langsung</a>
+  </div>
+</header>
+
+<iframe id="jendela" src="https://preview-chat-9173f3db-5966-4263-81cb-38d18258349e.space-z.ai/" title="GOLDEN ELSA — ELSA/USDT" allow="fullscreen"></iframe>
+
+<div id="katup">
+  <div class="kartu">
+    <h1>GOLDEN ELSA — JENDELA PRATINJAU</h1>
+    <p>Halaman ini hanyalah <b>jendela</b>: yang tampil di dalamnya adalah sistem yang <b>hidup di sandbox z.ai</b> — otak, data, dan seluruh organ tetap satu dan tetap di sana (aturan pemilik: sistem wajib di space z.ai). Tampilannya persis sama dengan membuka panel preview di sandbox.</p>
+    <p>Kalau kotak di bawah terasa kosong atau menampilkan galat, sandbox sedang bangkit atau sedang padam — tekan <b>Buka langsung</b>, atau buka lagi beberapa saat kemudian (sistem punya penjaga yang membangkitkannya sendiri).</p>
+    <p>Seperti di sandbox, pintu masuknya dua-langkah: ketik <code>MICAPROFITA</code> di bilah alamat penjelajah, ikuti ke halaman resminya, lalu masukkan kata sandi kedua. Sesi per-tab browser.</p>
+    <a class="btn tombol" href="#" onclick="document.getElementById('katup').classList.add('hidden');return false;">Tampilkan jendela</a>
+    <p><small class="dim">status jendela diperiksa otomatis — indikator titik di kiri atas.</small></p>
+  </div>
+</div>
+
+<script>
+  const URL_SAND = "https://preview-chat-9173f3db-5966-4263-81cb-38d18258349e.space-z.ai/";
+  const dot = document.getElementById("dot");
+  const st = document.getElementById("status");
+  function tandai(cls, teks) { dot.className = "dot " + cls; st.textContent = teks; }
+  async function periksa() {
+    tandai("cek", "memeriksa jendela…");
+    const t0 = performance.now();
+    try {
+      await fetch(URL_SAND, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(12000) });
+      const ms = Math.round(performance.now() - t0);
+      tandai("hidup", "jendela menjawab · " + ms + " ms · sumber hidup: sandbox z.ai");
+    } catch (e) {
+      tandai("padam", "jendela tidak terjangkau dari sini — sandbox kemungkinan sedang bangkit/padam; coba 'Buka langsung'");
+    }
+  }
+  periksa();
+  setInterval(periksa, 60000);
+</script>
+</body>
+</html>
