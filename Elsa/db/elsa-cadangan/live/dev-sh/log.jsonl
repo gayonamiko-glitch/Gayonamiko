@@ -107035,3 +107035,9 @@
 {"at":"2026-12-31T03:07:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-31T03:07:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-31T03:08:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-31T03:08:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T03:08:47.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2026-12-31T03:08:47.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (240 candle)  GET /api/elsa 200 in 78ms (compile: 3ms, proxy.ts: 3ms, render: 73ms)  GET /api/elsa 200 in 85ms (compile: 3ms, proxy.ts: 3ms, render: 79ms)  GET /","restart_ke":1}}
+{"at":"2026-12-31T03:08:47.000Z","peristiwa":"MULAI","detail":{"pid":16168,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T03:09:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T03:09:18.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"○ Compiling / ...  GET /api/elsa/radar-roso 200 in 243ms (compile: 221ms, proxy.ts: 19ms, render: 3ms)  GET /api/elsa/radar-roso 200 in 280ms (compile: 224ms, proxy.ts: 7ms, render: 49ms)  GET /api/elsa/wallstreet 200 in 2.4s (compile: 2.4s, proxy.ts: 10ms, ","restart_ke":2}}
