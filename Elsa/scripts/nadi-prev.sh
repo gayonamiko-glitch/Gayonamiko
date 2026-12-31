@@ -108,10 +108,14 @@ fi
 if [ "$KODE_LOKAL" = "200" ]; then
   # tubuh hidup, nadi publik terganggu — jaga hangat, jangan panik,
   # jangan mengarang URL baru (penurunan URL hanya lewat genome resmi)
-  catat PRAMATI-PUBLIK "{\"kode_publik\":\"${KODE2}\",\"kode_lokal\":200,\"pesan\":\"server hidup — link platform terganggu; tubuh dijaga hangat\",\"base\":\"${BASE_AKTIF}\"}"
-  printf '{"at":"%s","urlAktif":"%s","status":"PRAMATI-PUBLIK","kodePublik":"%s","kodeLokal":"200","padamBeruntun":1}\n' \
-    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$URL_AKTIF" "$KODE2" > "${STATUS}.tmp" && mv "${STATUS}.tmp" "$STATUS"
-  echo "NADI-PREV: PRAMATI-PUBLIK kode=${KODE2} lokal=200 base=${BASE_AKTIF}"
+  # HUKUM PERAWATAN DIRI (2026-12-31): potongan balasan platform ikut
+  # dicatat — "forbidden: preview traffic cannot access control plane"
+  # (403 di lapisan platform, sebelum sampai sandbox) berbeda dari 502/000.
+  BALASAN=$(curl -s --max-time 10 "$URL_AKTIF" 2>/dev/null | tr '\n' ' ' | tr -d '"' | cut -c1-120)
+  catat PRAMATI-PUBLIK "{\"kode_publik\":\"${KODE2}\",\"kode_lokal\":200,\"pesan\":\"server hidup — link platform terganggu; tubuh dijaga hangat\",\"balasan_publik\":\"${BALASAN}\",\"base\":\"${BASE_AKTIF}\"}"
+  printf '{"at":"%s","urlAktif":"%s","status":"PRAMATI-PUBLIK","kodePublik":"%s","kodeLokal":"200","balasanPublik":"%s","padamBeruntun":1}\n' \
+    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$URL_AKTIF" "$KODE2" "$BALASAN" > "${STATUS}.tmp" && mv "${STATUS}.tmp" "$STATUS"
+  echo "NADI-PREV: PRAMATI-PUBLIK kode=${KODE2} lokal=200 base=${BASE_AKTIF} balasan=${BALASAN}"
   exit 0
 fi
 
