@@ -1,10 +1,3 @@
-{"at": "2026-12-28T23:41:00+00:00", "jenis": "konteks", "spot": 0.05846, "perp": 0.05857, "ubah24jPct": 5.66, "lsrAkun": 0.456, "funding": 5e-05, "oiUsd": 466634}
-{"at": "2026-12-28T23:42:01+00:00", "menitKe": 41326, "jenis": "observasi", "harga": 0.05856, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": -0.051}
-{"at": "2026-12-28T23:43:00+00:00", "menitKe": 41327, "jenis": "observasi", "harga": 0.05856, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-28T23:44:01+00:00", "menitKe": 41328, "jenis": "observasi", "harga": 0.05861, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.085}
-{"at": "2026-12-28T23:45:01+00:00", "menitKe": 41329, "jenis": "observasi", "harga": 0.05876, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.256}
-{"at": "2026-12-28T23:46:01+00:00", "menitKe": 41330, "jenis": "observasi", "harga": 0.05876, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-28T23:46:01+00:00", "jenis": "konteks", "spot": 0.05864, "perp": 0.0588, "ubah24jPct": 6.23, "lsrAkun": 0.47, "funding": 5e-05, "oiUsd": 464544}
 {"at": "2026-12-28T23:47:00+00:00", "menitKe": 41331, "jenis": "observasi", "harga": 0.05876, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-28T23:48:00+00:00", "menitKe": 41332, "jenis": "observasi", "harga": 0.05876, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-28T23:49:00+00:00", "menitKe": 41333, "jenis": "observasi", "harga": 0.05855, "arah": "TURUN", "posisi": "null", "lompatPctSejakLalu": -0.357, "hipotesis": "harga melemah -0.36% sejak 2026-12-28T23:48:00+00:00 -> momentum melemah, pembelajaran: ikuti arah lompatan jangan berdiam"}
@@ -1998,3 +1991,10 @@
 {"at": "2026-12-31T06:33:01+00:00", "menitKe": 42990, "jenis": "observasi", "harga": 0.05439, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": 4.6608, "pnlPct": 1.468, "progresTargetPct": -68.8, "lompatPctSejakLalu": -0.165}
 {"at": "2026-12-31T06:33:01+00:00", "jenis": "konteks", "spot": 0.05424, "perp": 0.05439, "ubah24jPct": 1.78, "lsrAkun": 0.516, "funding": 5e-05, "oiUsd": 395209}
 {"at": "2026-12-31T06:34:00+00:00", "menitKe": 42991, "jenis": "observasi", "harga": 0.05439, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": 4.6608, "pnlPct": 1.468, "progresTargetPct": -68.8, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-31T06:35:01+00:00", "menitKe": 42992, "jenis": "observasi", "harga": 0.05439, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": 4.6608, "pnlPct": 1.468, "progresTargetPct": -68.8, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-31T06:36:00+00:00", "menitKe": 42993, "jenis": "observasi", "harga": 0.05439, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": 4.6608, "pnlPct": 1.468, "progresTargetPct": -68.8, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-31T06:37:01+00:00", "menitKe": 42994, "jenis": "observasi", "harga": 0.05313, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.8031, "pnlPct": -0.883, "progresTargetPct": 41.4, "lompatPctSejakLalu": -2.317, "hipotesis": "harga melemah -2.32% sejak 2026-12-31T06:36:00+00:00 -> momentum melemah, pembelajaran: ikuti arah lompatan jangan berdiam"}
+{"at": "2026-12-31T06:38:00+00:00", "menitKe": 42995, "jenis": "observasi", "harga": 0.05326, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.033, "pnlPct": -0.64, "progresTargetPct": 30.0, "lompatPctSejakLalu": 0.245}
+{"at": "2026-12-31T06:38:01+00:00", "jenis": "konteks", "spot": 0.05306, "perp": 0.05326, "ubah24jPct": -0.49, "lsrAkun": 0.5, "funding": 5e-05, "oiUsd": 385762}
+{"at": "2026-12-31T06:39:00+00:00", "menitKe": 42996, "jenis": "observasi", "harga": 0.05326, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.033, "pnlPct": -0.64, "progresTargetPct": 30.0, "lompatPctSejakLalu": 0.0}
+{"at": "2026-12-31T06:40:01+00:00", "menitKe": 42997, "jenis": "observasi", "harga": 0.05273, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -5.1726, "pnlPct": -1.629, "progresTargetPct": 76.4, "lompatPctSejakLalu": -0.995, "hipotesis": "harga melemah -1.00% sejak 2026-12-31T06:39:00+00:00 -> momentum melemah, pembelajaran: ikuti arah lompatan jangan berdiam"}
