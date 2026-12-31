@@ -1,36 +1,31 @@
 {
- "at": "2026-12-31T03:50:02.241Z",
+ "at": "2026-12-31T06:50:03.536Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 77,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 15,
- "lompatanPct": 13.27,
- "rokJam": 3.33,
- "analog": {
-  "nAnalog": 164,
-  "pctLanjut": 79.3,
-  "medianAkhirPct": 8.11,
-  "umurJam": 18
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 18,
+ "lompatanPct": 10.97,
+ "rokJam": -2.04,
+ "analog": null,
  "bukti": [
-  "lompatan +13.27% dari dasar 0.0476900 dalam 15 jam",
-  "ROC 6j +3.33% · kaki percepatan 7 · puncak tinggi beruntun 1",
+  "lompatan +10.97% dari dasar 0.0476900 dalam 18 jam",
+  "ROC 6j -2.04% · kaki percepatan 10 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 22 jam)",
-  "analog umur 18j (n=164): 79.3% terbukti TERUS NAIK — total akhir median +8.11% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +7.18% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j -1.28% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 13.27% dalam 15 jam, ROC 6j 3.33%, kaki 7, volume datar; 79.3% analog terbukti terus melaju (median akhir +8.11%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 10.97% / 18 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2026-12-31T04:00:02.241Z"
+ "kedaluwarsa": "2026-12-31T07:00:03.536Z"
 }
