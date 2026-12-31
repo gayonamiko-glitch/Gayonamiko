@@ -280,7 +280,9 @@ potong_log() { # $1 berkas, $2 maks MB — simpan ekor 3000 baris
   [ -f "$F" ] || return 0
   SZ=$(( $(stat -c %s "$F" 2>/dev/null || echo 0) / 1048576 ))
   [ "$SZ" -gt "$MAKS" ] || return 0
-  tail -n 3000 "$F" > "${F}.tmp" 2>/dev/null && mv -f "${F}.tmp" "$F" || true
+  # cp (bukan mv): inode dipertahankan agar tee/proses yang masih menulis
+  # tidak kehilangan jalur — mv akan memutus aliran log.
+  tail -n 3000 "$F" > "${F}.tmp" 2>/dev/null && cp -f "${F}.tmp" "$F" 2>/dev/null; rm -f "${F}.tmp"
 }
 
 jaga_disk() {

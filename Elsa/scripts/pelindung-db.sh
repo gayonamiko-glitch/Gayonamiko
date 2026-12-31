@@ -78,8 +78,10 @@ denyut() {
     fi
   fi
   # 1) cermin dibangun/disegarkan (lapis 1)
-  rsync -a --delete "$SUMBER/" "$CERMIN/" 2>/dev/null || \
-    { rm -rf "$CERMIN"; cp -a "$SUMBER" "$CERMIN" 2>/dev/null || true; }
+  # HUKUM PERAWATAN DIRI (2026-12-31): cadangan deps + bangkai uji DILARANG
+  # dicerminkan (1,5 GB per denyut → disk penuh → ENOSPC → server mati).
+  rsync -a --delete --exclude='mandiri/cadangan/' --exclude='mandiri/uji/' "$SUMBER/" "$CERMIN/" 2>/dev/null || \
+    { mkdir -p "$CERMIN"; tar -C "$SUMBER" --exclude='mandiri/cadangan' --exclude='mandiri/uji' -cf - . | tar -C "$CERMIN" -xf - 2>/dev/null || true; }
   # 2) snapshot berperingkat (lapis 2)
   local UJEET=0
   if [ -f "$STATUS" ]; then
@@ -89,7 +91,8 @@ denyut() {
   if [ "$UJEET" -ge "$SNAP_TIAP" ]; then
     mkdir -p "$SNAPDIR"
     local T; T=$(date -u +%Y%m%d-%H%M)
-    rm -rf "$SNAPDIR/$T"; cp -a "$SUMBER" "$SNAPDIR/$T" 2>/dev/null || true
+    rm -rf "$SNAPDIR/$T"; mkdir -p "$SNAPDIR/$T"
+    rsync -a --exclude='mandiri/cadangan/' --exclude='mandiri/uji/' "$SUMBER/" "$SNAPDIR/$T/" 2>/dev/null || true
     # simpan 3 terakhir (tertua dihapus)
     ls -1d "$SNAPDIR"/* 2>/dev/null | sort | head -n -$SNAP_SIMPAN | while read -r l; do rm -rf "$l"; done
     UJEET=0

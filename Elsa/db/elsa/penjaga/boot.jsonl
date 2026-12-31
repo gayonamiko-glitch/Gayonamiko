@@ -45092,3 +45092,979 @@
 {"at":"2026-12-31T06:35:36.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-12-31T06:35:37.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
 {"at":"2026-12-31T06:35:38.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:14.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:15.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:15.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:16.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:22.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:23.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:43:45.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:45.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:45.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:45.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:45.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:46.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:47.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:48.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:48.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:48.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:49.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:53.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:54.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:54.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:56.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:57.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:43:58.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:43:59.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:00.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:00.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:00.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:00.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:01.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:05.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:05.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:06.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:06.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:06.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:06.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:06.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:07.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:09.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:09.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:09.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:09.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:09.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:10.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:11.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:11.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:11.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:11.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:12.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:13.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:17.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:17.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:17.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:18.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:19.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:23.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:24.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:25.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:29.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:30.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:31.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:34.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:34.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:34.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:34.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:34.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:35.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:36.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:42.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:43.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:48.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:49.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:54.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:57.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:58.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:58.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:58.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:58.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:58.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:44:59.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:45:00.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:45:15.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:21.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:22.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:45:23.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:23.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:23.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:23.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:45:24.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:45:25.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:45:45.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:45:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:47.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:45:48.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:45:49.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:45:54.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:45:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:45:56.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:58.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:45:59.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:00.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:01.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:46:02.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:06.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:06.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:06.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:06.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:06.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:07.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:08.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:10.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:11.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:11.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:11.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:11.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:11.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:12.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:13.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:14.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:14.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:18.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:18.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:19.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:20.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:21.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:24.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:25.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:26.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:27.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:30.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:31.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:32.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:32.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:33.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:34.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:37.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:38.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:39.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:43.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:43.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:43.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:43.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:44.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:44.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:44.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:44.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:44.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:45.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:45.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:46.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:49.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:50.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:51.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:51.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:51.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:51.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:52.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:55.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:55.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:46:56.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:46:58.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:46:58.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:46:59.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:00.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:01.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:01.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:01.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:01.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:01.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:02.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:47:03.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:04.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:47:04.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:47:24.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:26.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:26.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:26.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:26.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:26.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:27.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:29.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:47:49.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:50.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:51.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:52.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:47:52.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:47:52.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:52.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:53.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:53.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:53.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:54.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:47:56.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:47:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:47:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:47:57.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:47:59.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:00.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:02.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:03.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:48:06.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:09.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:12.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:14.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:15.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:16.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:16.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:16.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:16.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:16.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:17.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:48:17.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:17.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:17.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:17.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:18.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:19.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:20.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:21.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:26.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:33.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:38.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:38.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:41.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:41.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:41.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:41.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:41.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:42.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:43.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:44.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:45.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:45.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:50.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:51.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:51.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:48:56.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:48:57.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:48:57.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:49:02.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:03.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:03.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:05.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:06.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:49:07.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:49:07.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:49:07.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:49:27.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:28.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:49:28.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:28.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:28.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:28.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:29.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:49:30.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:30.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:30.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:30.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:49:30.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:49:31.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:49:51.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:51.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:49:53.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:49:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:53.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:53.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:49:54.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:49:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:49:57.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:03.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:05.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:05.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:50:07.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:50:08.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:50:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:14.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:17.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:50:18.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:50:19.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:50:20.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:41.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:50:43.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:50:44.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:50:44.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:50.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:50:56.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:06.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:07.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:07.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:51:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:07.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:07.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:08.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:09.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:10.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:51:29.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:31.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:33.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:51.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:53.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:51:54.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:51:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:56.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:57.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:51:58.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:51:59.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:04.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:04.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:52:04.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:52:05.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:52:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:52:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:09.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:52:10.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:11.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:52:12.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:52:13.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:52:15.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:52:16.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:52:18.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T06:52:20.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:20.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:20.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"RANTAI-DINYALAKAN","detail":"penambang rantai bangkit — on-chain asli via RPC publik Base/Mantle tiap 10 menit (fetch sungguhan)"}
+{"at":"2026-12-31T06:52:21.000Z","peristiwa":"ROSO-LIKUIDASI-DINYALAKAN","detail":"organ 2 ELSA bangkit — pendengar WS likuidasi per-order, tulis 60s (hukum 42)"}
+{"at":"2026-12-31T06:52:23.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T06:52:25.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:27.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T06:52:28.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}

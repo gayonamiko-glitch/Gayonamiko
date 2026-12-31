@@ -34,7 +34,10 @@ git add -A
 # yang ter-ignore — padahal buku bukti (ledger jsonl) lahir terus di sana.
 # Baris ini memulihkan perilaku lama PERSIS: seluruh db/ di-force-add,
 # file lama ter-track tetap ter-commit, file bukti baru ikut mendorong.
-git add -f db/ >/dev/null 2>&1 || true
+# HUKUM PERAWATAN DIRI (2026-12-31): cadangan deps (tar 346 MB) dan bangkai
+# uji (node_modules 1,2 GB) DILARANG masuk git — bukti 06:42Z: keduanya
+# tertelan → objek git membengkak → disk 100% → ENOSPC → server mati.
+git add -f -- db/ ':(exclude)db/elsa/mandiri/cadangan' ':(exclude)db/elsa/mandiri/uji' >/dev/null 2>&1 || true
 if git diff --cached --quiet; then
   echo "(lokal: tidak ada perubahan baru untuk commit)"
 else

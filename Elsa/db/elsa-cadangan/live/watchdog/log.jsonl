@@ -51113,3 +51113,32 @@
 {"at":"2026-12-31T06:39:58.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
 {"at":"2026-12-31T06:40:03.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-31T06:41:05.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:41:13.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T06:42:15.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:42:20.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T06:43:21.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:43:27.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-31T06:44:27.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:44:32.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-31T06:45:32.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:45:38.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-31T06:45:38.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"sh: 1: next: not found "}}
+{"at":"2026-12-31T06:45:41.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-31T06:45:49.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-31T06:46:49.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:46:58.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-31T06:47:58.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-31T06:49:04.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:49:10.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-31T06:49:10.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"sh: 1: next: not found "}}
+{"at":"2026-12-31T06:49:13.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-31T06:49:21.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-31T06:50:21.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:50:26.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-31T06:51:26.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:51:32.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-31T06:52:32.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:52:38.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T06:53:39.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T06:53:45.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
