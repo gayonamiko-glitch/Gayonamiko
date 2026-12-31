@@ -51921,3 +51921,7 @@
 {"at":"2026-12-31T14:11:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-31T14:12:55.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
 {"at":"2026-12-31T14:13:00.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T14:14:01.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T14:14:07.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T14:15:08.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T14:15:14.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
