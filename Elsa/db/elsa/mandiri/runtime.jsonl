@@ -128058,3 +128058,10 @@
 {"at":"2026-12-31T14:58:01.747Z","peristiwa":"DENYUT","detak":77,"detakBersama":154078,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":47,"durasiMs":15682}
 {"at":"2026-12-31T14:58:32.328Z","peristiwa":"DENYUT","detak":78,"detakBersama":154079,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":40,"durasiMs":15581}
 {"at":"2026-12-31T14:59:15.309Z","peristiwa":"DENYUT","detak":79,"detakBersama":154080,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":40,"durasiMs":27978}
+{"at":"2026-12-31T15:00:46.653Z","peristiwa":"DENYUT","detak":80,"detakBersama":154082,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":0,"push":"YA-denyut10-sibuk","heapPct":53,"durasiMs":76344}
+{"at":"2026-12-31T15:01:17.169Z","peristiwa":"DENYUT","detak":81,"detakBersama":154083,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":52,"durasiMs":15484}
+{"at":"2026-12-31T15:01:47.604Z","peristiwa":"DENYUT","detak":82,"detakBersama":154084,"kode":200,"ujian":200,"kerja":"persilangan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":41,"durasiMs":15435}
+{"at":"2026-12-31T15:02:18.228Z","peristiwa":"DENYUT","detak":83,"detakBersama":154086,"kode":200,"ujian":200,"kerja":"pertumbuhan/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":41,"durasiMs":15620}
+{"at":"2026-12-31T15:03:01.196Z","peristiwa":"DENYUT","detak":84,"detakBersama":154087,"kode":200,"ujian":200,"kerja":"upgrade/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":43,"durasiMs":27967}
+{"at":"2026-12-31T15:03:34.639Z","peristiwa":"DENYUT","detak":85,"detakBersama":154088,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"TIDAK","heapPct":50,"durasiMs":18442}
+{"at":"2026-12-31T15:04:05.197Z","peristiwa":"DENYUT","detak":86,"detakBersama":154089,"kode":200,"ujian":200,"kerja":"briefing/TULIS-BARU","kerjaHttp":200,"push":"TIDAK","heapPct":52,"durasiMs":15558}
