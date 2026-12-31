@@ -36,19 +36,7 @@ log() { # $1=peristiwa $2=detail(json string aman)
 
 mem_sistem_pct() { free | awk 'NR==2 {printf "%d", $3*100/$2}'; }
 node_rss_kb() { # total RSS semua proses node/next
-  # V22.1 — comm "next-server (v1" mengandung spasi → kolom geser, sum jadi 0.
-  # rss di depan, comm di belakang: $1=rss, $2=kata pertama comm.
-  ps -eo rss=,comm= --no-headers 2>/dev/null | awk '$2 ~ /^node|^next/ {s+=$1} END {printf "%d", s+0}'
-}
-
-nyalakan_pemanas() { # V22.1 — ANTI-DELAY: setiap server MULAI/PULIH, pemanas eksternal
-  # menggosok "/" + seluruh rute API — kompilasi dingin dibayar SEBELUM pengguna
-  # datang (bukti akar: OOM-kill 04:51:23Z → pulih → pengguna buka preview di
-  # tengah jendela dingin 9,5–19,1 dtk = "delay kembali"). Jaring pengaman bila
-  # pemanas instrumentation V22 gagal menyala saat boot. 7>&-: jangan warisi fd
-  # kunci (pelajaran V19.1). Singleton dijaga flock pemanas sendiri.
-  (setsid nohup bash "$ROOT/scripts/pemanas-server.sh" 7>&- >> /tmp/elsa-pemanas.out 2>&1 &)
-  log "PEMANAS-DINYALAKAN" "{\"alasan\":\"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang\"}"
+  ps -eo pid,comm,rss --no-headers 2>/dev/null | awk '$2 ~ /node|next/ {s+=$3} END {printf "%d", s+0}'
 }
 
 status_ketat() { # adaptive optimization — kembalikan 1 bila RAM sistem > 88%
@@ -68,18 +56,10 @@ mulai_server() {
   # = HIDUP, bukan mayat.
   for _ in $(seq 1 24); do
     if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then break; fi
-    # V22.1 — kutipan diperbaiki: '${PORT}' dalam kutip tunggal TIDAK mengembang
-    # (pgrep mencari teks literal "${PORT}" — hanya selamat karena cadangan
-    # "next-server"), kini kutip ganda agar pola sejati dipakai.
-    if pgrep -f "next dev -p ${PORT}|next-server" >/dev/null 2>&1; then
-      # V22.1 — max-time 30→60: kompilasi dingin rute besar (sadap ~15 dtk,
-      # ujian-mandiri ~21 dtk, buku next.config V22) bisa melampaui 30 dtk →
-      # dihakimi mayat → dipeukul di tengah kompilasi → kompilasi ulang →
-      # delay berulang (bukti: PULIHKAN dobel 03:08:47Z & 03:09:18Z).
-      KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+    if pgrep -f 'next dev -p ${PORT}|next-server' >/dev/null 2>&1; then
+      KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
       if [ "$KODE_UJI" = "200" ]; then
         log "PORT-IKAT" "{\"alasan\":\"server lain hidup di port ${PORT} — dipeluk, tidak diluncurkan\"}"
-        nyalakan_pemanas
         return 0
       fi
       log "PORT-MENUNGGU" "{\"port\":${PORT},\"alasan\":\"proses hidup terlihat (pgrep) — kemungkinan sedang kompilasi, sabar\"}"
@@ -99,14 +79,6 @@ mulai_server() {
     fuser -k "${PORT}/tcp" 2>/dev/null || pkill -KILL -f 'next-server' 2>/dev/null || true
     sleep 3
   fi
-  # V22.1 — PASTI-DEPS: node_modules bisa lenyap (bukti 05:38-05:42Z —
-  # wiper luar menghapus 835 paket berulang, server mati di tengah kompilasi).
-  # Supervisor yang survivable memasang sendiri sebelum meluncurkan otak —
-  # pemulihan mandiri, tanpa menunggu tangan luar.
-  if [ ! -f "$ROOT/node_modules/.bin/next" ]; then
-    log "DEPS-PASANG" "{\"alasan\":\"node_modules tidak ada — bun install otomatis sebelum luncur\"}"
-    (cd "$ROOT" && bun install --no-progress >> /tmp/elsa-deps-install.out 2>&1) || true
-  fi
   # V19.1 — 7>&-: KUNCI JANGAN DIWARISI — anak yang diluncurkan supervisor
   # tidak boleh mewarisi fd 7 (flock); bukti 2026-11-29: penjaga-penjaga
   # mewarisi kunci, siap menjebak supervisor penerus mati senyap (exit 0)
@@ -114,7 +86,6 @@ mulai_server() {
   echo $! > "$PIDFILE"
   log "MULAI" "{\"pid\":$(cat "$PIDFILE"),\"heap_cap_mb\":${HEAP_MB},\"port\":${PORT}}"
   echo "[dev.sh] server mulai — pid $(cat "$PIDFILE") · heap cap ${HEAP_MB} MB · port ${PORT}"
-  nyalakan_pemanas
 }
 
 graceful_stop() {
@@ -171,9 +142,7 @@ while true; do
     # V14.2 — max-time 30 dtk: server sehat bisa sibuk cold-compile pasca boot
     # (bukti 2026-11-27T07:10Z: next-server hidup tapi balasan >8 dtk → salah
     # dianggap mati → restart balapan dengan server boot platform). IKAT harus sabar.
-    # V22.1 — max-time 30→60 (seirama mulai_server: server yang sedang
-    # mengompilasi rute besar tidak dihakimi mayat sebelum 60 dtk).
-    KODE_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
+    KODE_HTTP=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
     if [ "$KODE_HTTP" = "200" ]; then HIDUP=1; IKAT=1; fi
   fi
   # V20.1 — server yang sedang MENGOMPILASI (port terikat TCP + proses next

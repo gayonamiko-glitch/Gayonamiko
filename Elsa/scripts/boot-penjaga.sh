@@ -26,20 +26,6 @@ mkdir -p "$(dirname "$LOG")"
 
 log() { printf '{"at":"%s","peristiwa":"%s","detail":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$(echo "$2" | tr '"' "'")" >> "$LOG"; }
 
-# ---------- 0.0 V22.1 PASTI-DEPS SINKRON: deps WAJIB ada sebelum next dev ----------
-# Bukti 2026-12-31: node_modules dihapus aktor luar berulang (platform python
-# pid 1052 → su z bash, bukti /tmp/wiper-bukti2.txt); platform boot menjalankan
-# `next dev` telanjang → "next: not found" → driver melihat anaknya gagal →
-# preview dianggap mati → trafik preview jatuh ke control-plane (403 forbidden).
-# FIX: pasang deps SINKRON di sini (±10-15 dtk bun) SEBELUM next dev — boot
-# platform sukses langsung, driver melihat anaknya hidup.
-if [ ! -f "$ROOT/node_modules/.bin/next" ]; then
-  log "PASTI-DEPS" "node_modules tidak ada — bun install sinkron sebelum next dev (V22.1)"
-  (cd "$ROOT" && bun install --no-progress >> /tmp/elsa-deps-install.out 2>&1) \
-    || (cd "$ROOT" && npm install --no-audit --no-fund >> /tmp/elsa-deps-install.out 2>&1) \
-    || log "PASTI-DEPS-GAGAL" "bun+npm install gagal — lihat /tmp/elsa-deps-install.out"
-fi
-
 # ---------- 0. RSK-1 LUNCUR-LANGSUNG (UJIAN RESETSKILLALL 2026-11-29) ----------
 # Temuan UJIAN RESETSKILLALL: boot-penjaga LAMA TIDAK PERNAH meluncurkan
 # server — hanya menunggu 200 / TUNDA. Bila otak + supervisor dibunuh

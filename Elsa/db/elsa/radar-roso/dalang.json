@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T00:59:46.443Z",
+ "at": "2026-12-31T06:35:07.734Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -101,8 +101,8 @@
    {
     "siapa": "0x4e19698c… (dompet-hold #3 (4.50%))",
     "alamat": "0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c",
-    "saldo": 75695077.95114158,
-    "pctSupply": 0.7569507795114159,
+    "saldo": 63285110.17721458,
+    "pctSupply": 0.6328511017721459,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -121,7 +121,7 @@
      }
     ],
     "targetSerok": 0.093,
-    "statusPerilaku": "KOKOH"
+    "statusPerilaku": "DISTRIBUSI"
    },
    {
     "siapa": "0x0da80086… (dompet-hold #2 (4.95%))",
@@ -201,8 +201,8 @@
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 1559373.3380548432,
-    "pctSupply": 0.015593733380548432,
+    "saldo": 1461528.198400973,
+    "pctSupply": 0.014615281984009732,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
@@ -221,7 +221,7 @@
      }
     ],
     "targetSerok": 0.093,
-    "statusPerilaku": "AKUMULASI"
+    "statusPerilaku": "DISTRIBUSI"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
@@ -238,7 +238,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 608,
+   "ms": 1054,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -252,13 +252,13 @@
     },
     {
      "alamat": "0x4e19698c366f7dcd1cfad4d7f621b4d275bb1a6c",
-     "saldo": 75695077.95114158,
-     "status": "KOKOH"
+     "saldo": 63285110.17721458,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 1559373.3380548432,
-     "status": "AKUMULASI"
+     "saldo": 1461528.198400973,
+     "status": "DISTRIBUSI"
     },
     {
      "alamat": "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
@@ -271,7 +271,7 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2026-12-31T00:59:46.444Z"
+   "at": "2026-12-31T06:35:07.748Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },

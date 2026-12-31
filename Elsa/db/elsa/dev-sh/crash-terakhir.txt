@@ -1,10 +1,3 @@
- POST /api/elsa/briefing 200 in 19ms (compile: 3ms, proxy.ts: 3ms, render: 12ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 2ms, render: 20ms)
- GET /api/elsa 200 in 22ms (compile: 2ms, proxy.ts: 2ms, render: 18ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 19ms)
-Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
-    at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:385:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -15,10 +8,15 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   344 |       return hasil.map((r) => {
   345 |         const o = rec(r);
   346 |         return {
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/nadi-harga 200 in 16ms (compile: 3ms, proxy.ts: 3ms, render: 10ms)
+ GET /api/elsa/wallstreet 200 in 12ms (compile: 2ms, proxy.ts: 2ms, render: 8ms)
+ GET /api/elsa 200 in 34ms (compile: 6ms, proxy.ts: 3ms, render: 26ms)
+ GET /api/elsa/radar-roso 200 in 8ms (compile: 2ms, proxy.ts: 2ms, render: 3ms)
+[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (48 candle)
+ GET /api/elsa 200 in 54ms (compile: 7ms, proxy.ts: 6ms, render: 40ms)
 Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
     at async searchSatu (src/lib/elsa/guru.ts:343:22)
-    at async panenBerita (src/lib/elsa/guru.ts:385:17)
+    at async panenBerita (src/lib/elsa/guru.ts:381:17)
     at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
     at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
     at async POST (src/app/api/elsa/guru/route.ts:43:17)
@@ -29,12 +27,14 @@ Failed to invoke remote function: Error: Function invoke failed with status 429:
   344 |       return hasil.map((r) => {
   345 |         const o = rec(r);
   346 |         return {
- GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 2ms, render: 19ms)
-[?25h
-nctions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
-      |                      ^
-  344 |       return hasil.map((r) => {
-  345 |         const o = rec(r);
-  346 |         return {
- GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 2ms, render: 19ms)
-[?25h
+[guru] web_search gagal (3 percobaan): Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa/dompet-hold 200 in 103ms (compile: 3ms, proxy.ts: 2ms, render: 98ms)
+[bybit-cadangan] ELSAUSDT 60 — Bybit menolak (bybit 403 ELSAUSDT 60), pakai venue cadangan SEGAR (240 candle)
+ GET /api/elsa 200 in 68ms (compile: 18ms, proxy.ts: 11ms, render: 38ms)
+ GET /api/elsa/modal 200 in 97ms (compile: 19ms, proxy.ts: 30ms, render: 48ms)
+ GET /api/elsa/bissbol 200 in 23ms (compile: 14ms, proxy.ts: 2ms, render: 6ms)
+ GET /api/elsa/radar-roso 200 in 7ms (compile: 2ms, proxy.ts: 1938µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 12ms (compile: 2ms, proxy.ts: 1713µs, render: 8ms)
+ GET /api/elsa/nadi 200 in 198ms (compile: 13ms, proxy.ts: 9ms, render: 177ms)
+ GET /api/elsa 200 in 290ms (compile: 4ms, proxy.ts: 1798µs, render: 285ms)
+ GET /api/elsa/praduga 200 in 24ms (compile: 16ms, proxy.ts: 4ms, render: 5ms)
