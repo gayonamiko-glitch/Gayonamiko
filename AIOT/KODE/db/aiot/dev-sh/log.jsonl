@@ -71994,3 +71994,12 @@
 {"at":"2026-12-31T11:29:29+00:00","jenis":"TEKANAN","pesan":"memori 1184MB >= warn 800MB — mode hemat aktif","memMb":1184,"uptimeDetik":57698}
 {"at":"2026-12-31T11:30:04+00:00","jenis":"TEKANAN","pesan":"memori 1327MB >= warn 800MB — mode hemat aktif","memMb":1327,"uptimeDetik":57728}
 {"at":"2026-12-31T11:30:39+00:00","jenis":"TEKANAN","pesan":"memori 1201MB >= warn 800MB — mode hemat aktif","memMb":1201,"uptimeDetik":57758}
+{"at":"2026-12-31T11:31:14+00:00","jenis":"TEKANAN","pesan":"memori 1200MB >= warn 800MB — mode hemat aktif","memMb":1200,"uptimeDetik":57788}
+{"at":"2026-12-31T11:31:50+00:00","jenis":"TEKANAN","pesan":"memori 1398MB >= warn 800MB — mode hemat aktif","memMb":1398,"uptimeDetik":57818}
+{"at":"2026-12-31T11:32:25+00:00","jenis":"TEKANAN","pesan":"memori 1390MB >= warn 800MB — mode hemat aktif","memMb":1390,"uptimeDetik":57848}
+{"at":"2026-12-31T11:33:00+00:00","jenis":"TEKANAN","pesan":"memori 1279MB >= warn 800MB — mode hemat aktif","memMb":1279,"uptimeDetik":57878}
+{"at":"2026-12-31T11:33:35+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1515MB >= 1400MB (OOM prevention) | ekorLog:  GET / 200 in 28ms (compile: 1958µs, render: 26ms)  GET /api/aiot/wasiat 200 in 279ms (compile: 3ms, render: 276ms)  GET /api/aiot/modal 200 in 833ms (compile: 3ms, render: 830ms)  GET / 200 in 29ms (compile: 3ms, render: 26ms)  POST /api/aiot/mandat 200 in 9ms (compile: 4ms, render: 5ms)  GET / 200 in 27ms (compile: 4ms, render: 23ms)  GET /api/aiot/wasiat 200 in 356ms (compile: 1312µs, render: 354ms)  GET / 200 in 20ms (compile: 1791µs, render: 19ms)  GET / 200 in 23ms (compile: 1505µs, render: 21ms)  GET / 200 in 28ms (compile: 3ms, render: 26ms)  GET /api/aiot 200 in 7.4s (compile: 2ms | jejakOom: 0 | disk: 51%","memMb":1515,"uptimeDetik":57908}
+{"at":"2026-12-31T11:33:38+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1515,"uptimeDetik":57908}
+{"at":"2026-12-31T11:33:52+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 4dtk","memMb":1515,"uptimeDetik":57908}
+{"at":"2026-12-31T11:34:22+00:00","jenis":"TEKANAN","pesan":"memori 1236MB >= warn 800MB — mode hemat aktif","memMb":1236,"uptimeDetik":58252}
+{"at":"2026-12-31T11:34:57+00:00","jenis":"TEKANAN","pesan":"memori 1145MB >= warn 800MB — mode hemat aktif","memMb":1145,"uptimeDetik":58282}
