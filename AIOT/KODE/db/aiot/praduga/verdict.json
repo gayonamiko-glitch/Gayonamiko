@@ -1,31 +1,36 @@
 {
- "at": "2026-12-31T08:05:01.869Z",
+ "at": "2026-12-31T09:15:02.247Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 20,
- "lompatanPct": 11.91,
- "rokJam": 1,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 21,
+ "lompatanPct": 14.13,
+ "rokJam": 0.42,
+ "analog": {
+  "nAnalog": 139,
+  "pctLanjut": 82.7,
+  "medianAkhirPct": 8.14,
+  "umurJam": 24
+ },
  "bukti": [
-  "lompatan +11.91% dari dasar 0.0476900 dalam 20 jam",
-  "ROC 6j +1% · kaki percepatan 12 · puncak tinggi beruntun 0",
+  "lompatan +14.13% dari dasar 0.0476900 dalam 21 jam",
+  "ROC 6j +0.42% · kaki percepatan 12 · puncak tinggi beruntun 2",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 22 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -5.22% (dibaca tanpa filter ketakutan)"
+  "analog umur 24j (n=139): 82.7% terbukti TERUS NAIK — total akhir median +8.14% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -2.87% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 11.91% / 20 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 14.13% dalam 21 jam, ROC 6j 0.42%, kaki 12, volume datar; 82.7% analog terbukti terus melaju (median akhir +8.14%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2026-12-31T08:15:01.869Z"
+ "kedaluwarsa": "2026-12-31T09:25:02.247Z"
 }
