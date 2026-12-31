@@ -51396,3 +51396,11 @@
 {"at":"2026-12-31T05:26:45.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
 {"at":"2026-12-31T05:36:49.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
 {"at":"2026-12-31T05:36:57.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-31T05:37:57.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:38:03.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-31T05:39:03.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:39:09.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-31T05:40:09.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:40:14.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-31T05:40:14.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)     at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)     at node:internal/main/run_main_module:33:47 {   code: 'MODULE_NOT_FOUND',   requireStack: [] }  Node.js "}}
+{"at":"2026-12-31T05:40:14.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
