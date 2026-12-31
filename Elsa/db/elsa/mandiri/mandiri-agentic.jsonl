@@ -385,3 +385,4 @@
 {"at": "2026-12-31T09:32:50Z", "detakKe": 2424, "rumus": 0, "lemah": []}
 {"at": "2026-12-31T10:39:51Z", "detakKe": 2436, "rumus": 0, "lemah": []}
 {"at": "2026-12-31T11:46:49Z", "detakKe": 2448, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
+{"at": "2026-12-31T12:53:50Z", "detakKe": 2460, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
