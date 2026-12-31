@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 67ms (compile: 25ms, proxy.ts: 4ms, render: 38ms)
- GET /api/elsa/bissbol 200 in 15ms (compile: 5ms, proxy.ts: 4ms, render: 6ms)
- GET /api/elsa/radar-roso 200 in 33ms (compile: 12ms, proxy.ts: 6ms, render: 15ms)
- GET /api/elsa/bissbol 200 in 66ms (compile: 24ms, proxy.ts: 3ms, render: 40ms)
- GET /api/elsa/wallstreet 200 in 44ms (compile: 4ms, proxy.ts: 2ms, render: 38ms)
- GET /api/elsa/radar-roso 200 in 51ms (compile: 46ms, proxy.ts: 1985µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 55ms (compile: 49ms, proxy.ts: 1587µs, render: 4ms)
- GET /api/elsa/nadi 200 in 58ms (compile: 5ms, proxy.ts: 1917µs, render: 52ms)
- GET /api/elsa/nadi 200 in 52ms (compile: 1989µs, proxy.ts: 3ms, render: 47ms)
- GET /api/elsa/nadi-harga 200 in 532ms (compile: 235ms, proxy.ts: 2ms, render: 295ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
- GET /api/elsa/wallstreet 200 in 11ms (compile: 2ms, proxy.ts: 2ms, render: 7ms)
- GET / 200 in 57ms (compile: 3ms, render: 54ms)
- GET /api/elsa/radar-roso 200 in 8ms (compile: 3ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 19ms)
- GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 20ms)
- GET /api/elsa 200 in 26ms (compile: 4ms, proxy.ts: 3ms, render: 19ms)
- GET /api/elsa 200 in 29ms (compile: 2ms, proxy.ts: 2ms, render: 24ms)
- GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
- GET /api/elsa/dompet-hold 200 in 3.2s (compile: 133ms, proxy.ts: 3ms, render: 3.1s)
- GET /api/elsa 200 in 89ms (compile: 53ms, proxy.ts: 15ms, render: 21ms)
- GET /api/elsa/modal 200 in 312ms (compile: 281ms, proxy.ts: 18ms, render: 12ms)
-○ Compiling /api/elsa/praduga ...
-
------
-[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /tmp/next-panic-7ad3808066eae9b560cebb5b88bed9ed.log.
-
-To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Next.js%20package%20not%20found&body=Turbopack%20version%3A%20%60731ace46%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Next.js%20package%20not%20found%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
------
-
-Error: Turbopack build failed with 1 errors:
-./src/app
-Error: Next.js inferred your workspace root, but it may not be correct.
-    We couldn't find the Next.js package (next/package.json) from the project directory: /home/z/my-project/src/app
-     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.
-    Note: For security and performance reasons, files outside of the project directory will not be compiled.
-    See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
-
-    at ignore-listed frames
-[?25h
+ GET /api/elsa/nadi-harga 200 in 15ms (compile: 2ms, proxy.ts: 1519µs, render: 11ms)
+ GET /api/elsa/briefing 200 in 9ms (compile: 2ms, proxy.ts: 1540µs, render: 5ms)
+ GET /api/elsa/kesegaran 200 in 6ms (compile: 3ms, proxy.ts: 1506µs, render: 1978µs)
+ GET /api/elsa/basi 200 in 8ms (compile: 1995µs, proxy.ts: 1322µs, render: 5ms)
+ GET /api/elsa 200 in 22ms (compile: 1319µs, proxy.ts: 1389µs, render: 20ms)
+ GET /api/elsa/observasi?tab=gravitas 200 in 225ms (compile: 1995µs, proxy.ts: 1882µs, render: 221ms)
+ GET /api/elsa/observasi?tab=arena 200 in 36ms (compile: 1417µs, proxy.ts: 1575µs, render: 33ms)
+ GET /api/elsa/ujian-mandiri 200 in 46ms (compile: 1380µs, proxy.ts: 1499µs, render: 43ms)
+ GET /api/elsa/guru 200 in 7ms (compile: 2ms, proxy.ts: 1555µs, render: 4ms)
+ GET /api/elsa/organ 200 in 39ms (compile: 2ms, proxy.ts: 1399µs, render: 35ms)
+ GET /api/elsa/kesehatan 200 in 38ms (compile: 3ms, proxy.ts: 1419µs, render: 34ms)
+ GET /api/elsa/permenit 200 in 20ms (compile: 2ms, proxy.ts: 1623µs, render: 17ms)
+ GET /api/elsa 200 in 24ms (compile: 1908µs, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa 200 in 24ms (compile: 1851µs, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 25ms (compile: 1968µs, proxy.ts: 2ms, render: 21ms)
+ GET /api/elsa 200 in 23ms (compile: 1717µs, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa 200 in 24ms (compile: 1838µs, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 24ms (compile: 1730µs, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 31ms (compile: 2ms, proxy.ts: 2ms, render: 26ms)
+ GET /api/elsa 200 in 24ms (compile: 1741µs, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa/bissbol 200 in 7ms (compile: 2ms, proxy.ts: 1657µs, render: 3ms)
+ GET /api/elsa 200 in 25ms (compile: 1795µs, proxy.ts: 2ms, render: 21ms)
+ GET /api/elsa 200 in 24ms (compile: 1715µs, proxy.ts: 1843µs, render: 21ms)
+ GET /api/elsa/bissbol 200 in 6ms (compile: 1591µs, proxy.ts: 1760µs, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 392ms (compile: 1775µs, proxy.ts: 1499µs, render: 388ms)
+ GET /api/elsa/radar-roso 200 in 44ms (compile: 32ms, proxy.ts: 1795µs, render: 10ms)
+ GET /api/elsa/wallstreet 200 in 53ms (compile: 8ms, proxy.ts: 1951µs, render: 43ms)
+ GET /api/elsa/wallstreet 200 in 29ms (compile: 1852µs, proxy.ts: 1981µs, render: 25ms)
+ GET /api/elsa/nadi 200 in 224ms (compile: 11ms, proxy.ts: 8ms, render: 206ms)
+ GET /api/elsa/nadi 200 in 88ms (compile: 2ms, proxy.ts: 20ms, render: 65ms)
+ GET /api/elsa 200 in 27ms (compile: 3ms, proxy.ts: 2ms, render: 21ms)
+ GET /api/elsa 200 in 26ms (compile: 1823µs, proxy.ts: 2ms, render: 22ms)
+ GET /api/elsa 200 in 25ms (compile: 1887µs, proxy.ts: 2ms, render: 20ms)
+ GET /api/elsa 200 in 23ms (compile: 1864µs, proxy.ts: 1972µs, render: 19ms)
+ GET /api/elsa 200 in 39ms (compile: 1577µs, proxy.ts: 1759µs, render: 35ms)
+ GET /api/elsa/ujian-mandiri 200 in 77ms (compile: 3ms, proxy.ts: 1480µs, render: 73ms)
+ POST /api/elsa 200 in 394ms (compile: 1542µs, proxy.ts: 2ms, render: 390ms)
+ GET /api/elsa 200 in 29ms (compile: 4ms, proxy.ts: 2ms, render: 23ms)
+ GET /api/elsa 200 in 29ms (compile: 3ms, proxy.ts: 2ms, render: 24ms)
