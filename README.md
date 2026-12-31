@@ -14,3 +14,5 @@ yang membangkitkannya sendiri; coba lagi atau gunakan tombol **Buka langsung**.
 
 Repositori publik ini sengaja TIDAK memuat satu pun kode/ data proyek — hanya
 halaman jendela ini.
+
+- Arsip: `arsip/laman-status-2026-11-27/` — laman status era MANTRA dari commit `f1a00b1` gh-pages lama, disimpan apa adanya.

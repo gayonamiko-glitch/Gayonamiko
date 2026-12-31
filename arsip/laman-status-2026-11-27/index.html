@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANTRA — Status Hidup (kemandirian penuh)</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--green:#3fb950;--red:#f85149;--gold:#d29922}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif;padding:clamp(12px,4vw,32px)}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:clamp(1.4rem,5vw,2.2rem);margin-bottom:4px}
+.sub{color:var(--dim);font-size:clamp(.85rem,3vw,1rem);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card .label{color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.card .nilai{font-size:clamp(1.2rem,4vw,1.7rem);font-weight:700;margin-top:4px}
+.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--gold)}
+.tblwrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--dim);font-weight:600;font-size:.78rem;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700}
+.b-profit{background:rgba(63,185,80,.15);color:var(--green)}.b-loss{background:rgba(248,81,73,.15);color:var(--red)}
+.b-datar{background:rgba(139,148,158,.15);color:var(--dim)}.b-aksi{background:rgba(210,153,34,.15);color:var(--gold)}
+.note{color:var(--dim);font-size:.85rem;margin-top:16px;line-height:1.7}
+a{color:#58a6ff;text-decoration:none}
+.err{color:var(--red);font-size:.9rem}
+#stempel{color:var(--dim);font-size:.85rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🔥 MANTRA — Status Hidup</h1>
+<p class="sub">Laman kemandirian: data diambil langsung dari repo GitHub (tanpa preview platform, tanpa sandbox). Segar tiap 60 detik.</p>
+
+<div class="grid">
+  <div class="card"><div class="label">Koin Fokus</div><div class="nilai">MANTRAUSDT</div></div>
+  <div class="card"><div class="label">Ekuitas Dompet</div><div class="nilai" id="ekuitas">—</div></div>
+  <div class="card"><div class="label">PnL Bersih</div><div class="nilai" id="pnl">—</div></div>
+  <div class="card"><div class="label">Vonis Terakhir</div><div class="nilai" id="vonis">—</div></div>
+  <div class="card"><div class="label">Posisi</div><div class="nilai" id="posisi">—</div></div>
+  <div class="card"><div class="label">Aksi Otak</div><div class="nilai" id="aksi">—</div></div>
+</div>
+
+<h2 style="font-size:1.1rem;margin:18px 0 10px">Denyut Cron Otak (per-menit, in-process server)</h2>
+<div class="tblwrap"><table id="tbl">
+<thead><tr><th>Waktu</th><th>Harga</th><th>Chg 24j</th><th>Ekuitas</th><th>PnL %</th><th>Δ</th><th>Hasil</th><th>Beruntun</th><th>Aksi</th></tr></thead>
+<tbody><tr><td colspan="9" style="color:var(--dim)">memuat bukti dari repo…</td></tr></tbody>
+</table></div>
+
+<p class="note">Sumber kebenaran: <a href="https://github.com/gayonamiko-glitch/Gayonamiko/tree/main/MANTRA">MANTRA/ di repo Gayonamiko</a>.
+Bukti otak: <code>MANTRA/db/mantra/cron-otak.json</code> (300 detak terakhir). Penjaga mendorong bukti baru tiap ±15 menit.
+Jika laman ini basi, artinya penjaga di sandbox mati — bukti di repo tetap mencatat kapan terakhir hidup.</p>
+<div id="stempel">—</div>
+<div id="galat"></div>
+</div>
+
+<script>
+const RAW='https://raw.githubusercontent.com/gayonamiko-glitch/Gayonamiko/main/MANTRA/db/mantra/';
+const rp=(n,d)=>n==null?'—':(Math.round(n*d)/d).toLocaleString('id-ID');
+async function aman(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function muat(){
+ try{
+  const d=await aman(RAW+'cron-otak.json');
+  if(Array.isArray(d)&&d.length){
+   const t=d[0];
+   document.getElementById('ekuitas').textContent='$'+rp(t.ekuitas,2);
+   const p=document.getElementById('pnl');p.textContent=rp(t.pnl,2)+'%';
+   p.className='nilai '+(t.pnl>0?'up':t.pnl<0?'down':'');
+   document.getElementById('vonis').textContent=t.vonis||'—';
+   document.getElementById('posisi').textContent=t.posisi||'—';
+   const a=document.getElementById('aksi');a.textContent=t.aksi||'pantau';
+   if(t.aksi==='belajar-paksa')a.className='nilai warn';else if(t.aksi==='aspek-diperkuat')a.className='nilai up';else a.className='nilai';
+   document.getElementById('tbl').querySelector('tbody').innerHTML=d.slice(0,14).map(x=>{
+    const k=x.hasil==='PROFIT'?'b-profit':x.hasil==='LOSS'?'b-loss':'b-datar';
+    const ak=x.aksi&&x.aksi!=='pantau'?`<span class="badge b-aksi">${x.aksi}</span>`:'pantau';
+    return `<tr><td>${(x.at||'').replace('T',' ').slice(0,19)}Z</td><td>${rp(x.harga,6)}</td><td class="${(x.chg24j||0)<0?'down':'up'}">${rp(x.chg24j,2)}%</td><td>$${rp(x.ekuitas,2)}</td><td>${rp(x.pnl,2)}%</td><td>${x.delta>0?'+':''}${rp(x.delta,2)}</td><td><span class="badge ${k}">${x.hasil}</span></td><td>L${(x.beruntun||{}).loss??0}/P${(x.beruntun||{}).profit??0}</td><td>${ak}</td></tr>`;
+   }).join('');
+   document.getElementById('stempel').textContent='Data repo terbaru: '+new Date().toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB · detak tercatat: '+d.length;
+  }
+ }catch(e){document.getElementById('galat').innerHTML=`<p class="err">Bukti otak belum terdorong ke repo (${e.message}) — penjaga akan mendorongnya.</p>`}
+}
+muat();setInterval(muat,60000);
+</script>
+</body>
+</html>
