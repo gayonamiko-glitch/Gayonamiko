@@ -32,7 +32,8 @@ URL="http://127.0.0.1:${PORT}/api/elsa"
 mkdir -p "$UJI"
 export LC_ALL=C
 
-kode() { curl -s -o /dev/null -w '%{http_code}' --max-time 12 "$1" 2>/dev/null || echo 000; }
+kode() { local k; k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 12 "$1" 2>/dev/null); [ -n "$k" ] || k=000; echo "$k"; }
+sisa_mb() { df -Pk "$ROOT" | awk 'NR==2{printf "%d", $4/1024}'; }
 n_paket() { bash scripts/perawatan-diri.sh status 2>/dev/null | python3 -c "import json,sys;print(json.load(sys.stdin)['paket'])" 2>/dev/null || echo -1; }
 n_indeks() { python3 -c "import json;print(json.load(open('$IDX'))['n'])" 2>/dev/null || echo -1; }
 catat() { printf '{"at":"%s","fase":"%s","data":%s}\n' "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" "$1" "$2" >> "$UJI/gesekan-node-killer.jsonl"; }
@@ -67,6 +68,16 @@ K_15=$(kode "$URL")
 K_ROOT=$(kode "http://127.0.0.1:${PORT}/")
 echo "[2] AMATI 15 dtk: api awal=$K_AWAL → 15 dtk=$K_15 · halaman /=$K_ROOT"
 catat 2-amati "{\"api_awal\":\"$K_AWAL\",\"api_15dtk\":\"$K_15\",\"root\":\"$K_ROOT\"}"
+
+# ---------- Fase 2.5: DISK DIRATAS (kiamat gabungan: 0 paket + disk nyaris penuh) ----------
+# Filler di folder uji sendiri; sisakan 900 MB — kurang dari 1206+600 MB yang
+# dibutuhkan pemulih → pemulih WAJIB membebaskan ruang sendiri lebih dulu.
+FILLER="$UJI/disk-penuh.filler"
+S0=$(sisa_mb); FILL=$(( S0 - 900 )); [ "$FILL" -gt 50 ] || FILL=0
+[ "$FILL" -gt 0 ] && head -c $(( FILL * 1048576 )) /dev/zero > "$FILLER" 2>/dev/null
+S1=$(sisa_mb)
+echo "[2.5] DISK-DIRATAS: filler ${FILL} MB → sisa ${S1} MB (pemulih butuh ~1806 MB)"
+catat 2.5-disk-diratas "{\"filler_mb\":${FILL},\"sisa_mb\":${S1}}"
 
 # ---------- Fase 3: BUNUH total ----------
 echo "[3] BUNUH: dev.sh stop"
@@ -154,8 +165,8 @@ rm -f dev.log.uji-junk .next/cache/uji/junk.bin /tmp/elsa-uji-junk.out
 cp -f dev.log.asli-sebelum-uji dev.log 2>/dev/null || true; rm -f dev.log.asli-sebelum-uji
 rmdir .next/cache/uji 2>/dev/null || true
 
-# ---------- Fase 8: bersihkan bangkai gesekan ----------
-rm -rf "$GESEK"
+# ---------- Fase 8: bersihkan bangkai gesekan + filler ----------
+rm -rf "$GESEK" "$FILLER"
 echo "[8] bangkai gesekan dihapus; salinan tetap di db/elsa/mandiri/cadangan/"
 
 # ---------- VERDICT ----------
@@ -175,6 +186,7 @@ json.dump({
  "bangkit_dtk": $T_BANGKIT, "cara_bangkit": "$CARA_BANGKIT",
  "next_version": "$VER", "api": "$K_API", "halaman": "$K_PAGE",
  "symlink_dilarang_shim": "$VER_SHIM", "jenis_bin_next": "$JENIS",
+ "disk_diratas_filler_mb": ${FILL}, "sisa_saat_diratas_mb": ${S1}, "sisa_akhir_mb": $(sisa_mb),
  "disk_pct": [$PCT0, $PCT1], "kontrol_negatif": "$NEG",
  "catatan": "disk = simulasi terbatas (ambang dipaksa, sampah di target aman); ENOSPC literal tidak diuji karena tanpa hak mount"
 }, open("$HASIL", "w"), ensure_ascii=False, indent=1)

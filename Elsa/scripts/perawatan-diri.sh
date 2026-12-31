@@ -183,7 +183,8 @@ if os.path.isdir(b):
         jp = os.path.join(b, n)
         if os.path.islink(jp):
             binpeta[n] = os.readlink(jp)
-json.dump({"paket": pak, "bin": binpeta, "n": len(pak)},
+ukuran_mb = int(os.popen("du -sm node_modules 2>/dev/null").read().split()[0] or 0)
+json.dump({"paket": pak, "bin": binpeta, "n": len(pak), "ukuran_mb": ukuran_mb},
           open("db/elsa/mandiri/cadangan/node_modules.indeks.json.tmp", "w"))
 os.replace("db/elsa/mandiri/cadangan/node_modules.indeks.json.tmp",
            "db/elsa/mandiri/cadangan/node_modules.indeks.json")
@@ -223,6 +224,17 @@ pastikan_deps() {
   T0=$(date +%s)
   log "DEPS-RUSAK" "{\"paket\":${N0},\"indeks\":${IDX_N},\"pesan\":\"node_modules hilang/rusak — pemulihan dimulai\"}"
   echo "PERAWATAN: DEPS-RUSAK paket=${N0}/indeks=${IDX_N} → pulihkan"
+
+  # RUANG DULU (pelajaran 06:48Z: disk 100% saat digesek → tar gagal ENOSPC).
+  # Ekstraksi butuh ≈ ukuran asli node_modules + 200 MB napas.
+  local PERLU UK_ASLI
+  UK_ASLI=$(python3 -c "import json;print(json.load(open('$IDX')).get('ukuran_mb',0))" 2>/dev/null || echo 0)
+  PERLU=$(( ${UK_ASLI:-0} + ${NAPAS_MB:-600} ))   # + napas untuk kompilasi ulang
+  if [ "$(disk_avail_mb)" -lt "$PERLU" ]; then
+    log "RUANG-KURANG" "{\"sisa_mb\":$(disk_avail_mb),\"perlu_mb\":${PERLU},\"aksi\":\"bebaskan darurat sebelum ekstraksi\"}"
+    echo "PERAWATAN: RUANG-KURANG sisa=$(disk_avail_mb)MB perlu=${PERLU}MB → bebaskan darurat"
+    bebaskan_darurat "$PERLU"
+  fi
 
   # jalur 1: salinan lokal (tanpa jaringan)
   if [ -f "$TAR" ]; then
@@ -317,11 +329,36 @@ jaga_disk() {
   echo "PERAWATAN: DISK-BERSIH pct=${PCT}%→$(disk_pct)% kembali_mb=$(( SESUDAH - SEBELUM ))"
 }
 
+# ---------- bebaskan_darurat: eskalasi bila ruang < yang dibutuhkan ----------
+# Urutan: halus → kasar. Yang dikorbankan selalu yang bisa dibangun ulang:
+# cache → log → .next (build) → cache bun → snapshot cermin tertua.
+bebaskan_darurat() { # $1 = MB yang dibutuhkan
+  local PERLU="$1"
+  [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
+  rm -rf "$ROOT/.next/cache" 2>/dev/null || true
+  for f in /tmp/elsa-*.out /tmp/watchdog.out "$ROOT"/dev.log; do [ -f "$f" ] && potong_log "$f" 2; done
+  [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
+  rm -rf "$ROOT/.next" 2>/dev/null || true            # dibangun ulang saat start
+  log "DARURAT-HAPUS" '{"target":".next","alasan":"ruang ekstraksi tidak cukup"}'
+  [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
+  if command -v bun >/dev/null 2>&1; then
+    bun pm cache rm >/dev/null 2>&1 || rm -rf "$HOME/.bun/install/cache" 2>/dev/null || true
+    log "DARURAT-HAPUS" '{"target":"cache-bun","alasan":"ruang ekstraksi tidak cukup"}'
+  fi
+  [ "$(disk_avail_mb)" -ge "$PERLU" ] && return 0
+  # snapshot cermin tertua (simpan 1) — cermin live/ dan db/elsa TIDAK disentuh
+  if [ -d "$ROOT/db/elsa-cadangan/snap" ]; then
+    ls -1d "$ROOT"/db/elsa-cadangan/snap/* 2>/dev/null | sort | head -n -1 | while read -r l; do rm -rf "$l"; done
+    log "DARURAT-HAPUS" '{"target":"snapshot-cermin-tertua","alasan":"ruang ekstraksi tidak cukup"}'
+  fi
+  [ "$(disk_avail_mb)" -ge "$PERLU" ]
+}
+
 # ---------- organ: status ----------
 status() {
   local N IDX_N PCT SRV CAD_MB CAD_UMUR
   N=$(hitung_paket); IDX_N=$(indeks_n); PCT=$(disk_pct)
-  SRV=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "http://127.0.0.1:${PORT:-3000}/api/elsa" 2>/dev/null || echo 000)
+  SRV=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "http://127.0.0.1:${PORT:-3000}/api/elsa" 2>/dev/null); [ -n "$SRV" ] || SRV=000
   if [ -f "$TAR" ]; then
     CAD_MB=$(( $(stat -c %s "$TAR") / 1048576 ))
     CAD_UMUR=$(( ( $(date +%s) - $(stat -c %Y "$TAR") ) / 3600 ))

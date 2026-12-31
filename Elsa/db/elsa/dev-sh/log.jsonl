@@ -107042,3 +107042,10 @@
 {"at":"2026-12-31T06:57:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":37,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-31T06:57:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":49,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2026-12-31T06:58:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":52,"node_rss_mb":0,"uptime_detik":80,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:58:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":110,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:59:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":65,"node_rss_mb":0,"uptime_detik":140,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:59:30.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or","restart_ke":2}}
+{"at":"2026-12-31T06:59:43.000Z","peristiwa":"MULAI","detail":{"pid":10500,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T06:59:45.000Z","peristiwa":"BERHENTI","detail":{"pid":"10500","cara":"graceful"}}
+{"at":"2026-12-31T06:59:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":27,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:59:51.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":""}}
