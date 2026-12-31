@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T18:29:36.606Z",
+ "at": "2026-12-31T18:30:37.233Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 314,
+   "pesanTotal": 317,
    "kejadianKoin": 0,
    "sambungUlang": 0,
-   "atTerakhir": "2026-12-31T18:29:31.000Z"
+   "atTerakhir": "2026-12-31T18:30:31.028Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 314,
+   "pesanTotal": 317,
    "kejadianKoin": 1,
    "sambungUlang": 0,
    "atTerakhir": "2026-12-31T18:02:02.862Z"
   }
  },
  "kejadianKoin": 1,
- "pesanTotal": 628,
+ "pesanTotal": 634,
  "sambungUlang": 0,
  "sejakLahir": "2026-12-31T16:45:26.760Z",
  "klasterTerakhir": {
@@ -44,11 +44,11 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.08956,
+  "hargaKini": 0.08953,
   "klasterAtas": [],
   "klasterBawah": [
    {
-    "harga": 0.0882166,
+    "harga": 0.0881871,
     "fuelUsd": 792,
     "n": 1,
     "nVenue": 1,
@@ -58,14 +58,14 @@
    }
   ],
   "magnetAtas": {
-   "harga": 0.0905,
-   "jarakPct": 1.05,
+   "harga": 0.09,
+   "jarakPct": 0.52,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.0882166,
+   "harga": 0.0881871,
    "jarakPct": -1.5,
    "fuelUsd": 792,
    "dasar": "BUKTI",
@@ -86,7 +86,7 @@
   },
   "targetSerok": {
    "arah": "BAWAH",
-   "harga": 0.0882166,
+   "harga": 0.08818705,
    "fuel": 792.36,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -104,15 +104,15 @@
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2262676.68,
-   "drop5mPct": -0.07,
+   "oiUsd": 2263434.52,
+   "drop5mPct": -0.03,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.08956,
+ "hargaKini": 0.08953,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
