@@ -381,10 +381,3 @@
 {"at": "2026-12-30T22:22:26Z", "detakKe": 2376, "rumus": 0, "lemah": []}
 {"at": "2026-12-31T00:27:32Z", "detakKe": 2388, "rumus": 0, "lemah": []}
 {"at": "2026-12-31T07:08:55Z", "detakKe": 2400, "rumus": 0, "lemah": []}
-{"at": "2026-12-31T08:25:49Z", "detakKe": 2412, "rumus": 0, "lemah": []}
-{"at": "2026-12-31T09:32:50Z", "detakKe": 2424, "rumus": 0, "lemah": []}
-{"at": "2026-12-31T10:39:51Z", "detakKe": 2436, "rumus": 0, "lemah": []}
-{"at": "2026-12-31T11:46:49Z", "detakKe": 2448, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
-{"at": "2026-12-31T12:53:50Z", "detakKe": 2460, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}
-{"at": "2026-12-31T14:00:43Z", "detakKe": 2472, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
-{"at": "2026-12-31T15:07:39Z", "detakKe": 2484, "rumus": 1, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_beli"]}

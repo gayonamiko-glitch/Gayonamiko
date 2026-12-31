@@ -1980,18 +1980,5 @@
 {"at":"2026-12-31T07:57:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":479,"rss_server_mb":2310}}
 {"at":"2026-12-31T07:57:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":493,"rss_server_mb":2286}}
 {"at":"2026-12-31T07:57:51.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":458,"rss_server_mb":2332}}
-{"at":"2026-12-31T08:57:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":413,"rss_server_mb":2289}}
-{"at":"2026-12-31T09:02:44.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":494,"rss_server_mb":2250}}
-{"at":"2026-12-31T09:15:31.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":471,"rss_server_mb":2377}}
-{"at":"2026-12-31T09:22:52.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":451,"rss_server_mb":2284}}
-{"at":"2026-12-31T09:27:13.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":473,"rss_server_mb":2431}}
-{"at":"2026-12-31T09:31:55.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":489,"rss_server_mb":2386}}
-{"at":"2026-12-31T09:37:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":499,"rss_server_mb":2378}}
-{"at":"2026-12-31T09:39:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":468,"rss_server_mb":2386}}
-{"at":"2026-12-31T09:40:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":492,"rss_server_mb":2378}}
-{"at":"2026-12-31T09:40:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":468,"rss_server_mb":2384}}
-{"at":"2026-12-31T09:40:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":427,"rss_server_mb":2428}}
-{"at":"2026-12-31T09:41:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":478,"rss_server_mb":2377}}
-{"at":"2026-12-31T09:41:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":497,"rss_server_mb":2360}}
-{"at":"2026-12-31T09:42:46.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":424,"rss_server_mb":1479}}
-{"at":"2026-12-31T12:02:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":382,"rss_server_mb":1699}}
+{"at":"2026-12-31T16:45:26.000Z","kejadian":"NYALA","detail":{"denyut_detik":20,"ambang_rss_mb":2900,"pesan":"pembangkang kematian lahir — kematian tidak dinormalisasi, dicatat lalu dialahkan"}}
+{"at":"2026-12-31T16:45:49.000Z","kejadian":"SIBUK-KOMPILE","detail":{"kode_cepat":"000","kode_sabar30":"200","hukum":"pasal 7: diagnosis SEBELUM pukul — server sibuk bukan sekarat"}}

@@ -1,40 +1,40 @@
- GET /api/elsa/permenit 200 in 9ms (compile: 2ms, proxy.ts: 3ms, render: 5ms)
- GET /api/elsa/kesehatan 200 in 8ms (compile: 2ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa 200 in 26ms (compile: 2ms, proxy.ts: 2ms, render: 21ms)
- GET /api/elsa 200 in 25ms (compile: 1845µs, proxy.ts: 2ms, render: 21ms)
- GET /api/elsa 200 in 25ms (compile: 1824µs, proxy.ts: 2ms, render: 21ms)
- GET /api/elsa/rantai 200 in 8ms (compile: 3ms, proxy.ts: 2ms, render: 4ms)
- GET /api/elsa/tokenomik 200 in 7ms (compile: 2ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/kemurnian 200 in 9.1s (compile: 7ms, proxy.ts: 3ms, render: 9.0s)
- GET /api/elsa 200 in 195ms (compile: 94ms, proxy.ts: 7ms, render: 94ms)
- GET /api/elsa/sadap 200 in 449ms (compile: 193ms, proxy.ts: 6ms, render: 250ms)
- GET /api/elsa/bissbol 200 in 513ms (compile: 372ms, proxy.ts: 10ms, render: 132ms)
- GET /api/elsa/wallstreet 200 in 620ms (compile: 317ms, proxy.ts: 11ms, render: 292ms)
- GET /api/elsa/radar-roso 200 in 149ms (compile: 108ms, proxy.ts: 10ms, render: 31ms)
- GET /api/elsa/wallstreet 200 in 390ms (compile: 192ms, proxy.ts: 6ms, render: 192ms)
- GET /api/elsa/lmcf 200 in 299ms (compile: 208ms, proxy.ts: 10ms, render: 81ms)
- GET /api/elsa 200 in 1642ms (compile: 311ms, proxy.ts: 6ms, render: 1325ms)
- GET /api/elsa 200 in 1234ms (compile: 264ms, proxy.ts: 8ms, render: 961ms)
- GET /api/elsa/ujian-mandiri 200 in 101ms (compile: 2ms, proxy.ts: 2ms, render: 96ms)
- POST /api/elsa/briefing 200 in 15ms (compile: 2ms, proxy.ts: 3ms, render: 10ms)
- GET /api/elsa 200 in 84ms (compile: 1840µs, proxy.ts: 2ms, render: 80ms)
- GET /api/elsa 200 in 32ms (compile: 2ms, proxy.ts: 2ms, render: 28ms)
- GET /api/elsa/bissbol 200 in 33ms (compile: 1940µs, proxy.ts: 2ms, render: 29ms)
- GET /api/elsa/bissbol 200 in 6ms (compile: 1448µs, proxy.ts: 1643µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1451µs, proxy.ts: 1651µs, render: 2ms)
- GET /api/elsa/radar-roso 200 in 5ms (compile: 1334µs, proxy.ts: 1512µs, render: 2ms)
- GET /api/elsa/wallstreet 200 in 53ms (compile: 1376µs, proxy.ts: 1499µs, render: 50ms)
- GET /api/elsa/wallstreet 200 in 11ms (compile: 4ms, proxy.ts: 3ms, render: 4ms)
- GET /api/elsa/nadi 200 in 145ms (compile: 8ms, proxy.ts: 1751µs, render: 136ms)
- GET /api/elsa/nadi 200 in 96ms (compile: 28ms, proxy.ts: 2ms, render: 67ms)
- GET /api/elsa 200 in 33ms (compile: 4ms, proxy.ts: 5ms, render: 23ms)
- GET /api/elsa 200 in 68ms (compile: 2ms, proxy.ts: 2ms, render: 63ms)
- GET /api/elsa/praduga 200 in 13ms (compile: 4ms, proxy.ts: 2ms, render: 7ms)
- GET /api/elsa/lmcf 200 in 57ms (compile: 21ms, proxy.ts: 3ms, render: 33ms)
- GET /api/elsa/jalur 200 in 85ms (compile: 52ms, proxy.ts: 9ms, render: 24ms)
- GET /api/elsa/tokenomik 200 in 53ms (compile: 46ms, proxy.ts: 5ms, render: 3ms)
- GET /api/elsa/gravitas 200 in 100ms (compile: 65ms, proxy.ts: 3ms, render: 33ms)
- GET /api/elsa/wallstreet 200 in 107ms (compile: 78ms, proxy.ts: 2ms, render: 27ms)
- GET /api/elsa/mossad 200 in 85ms (compile: 44ms, proxy.ts: 5ms, render: 36ms)
- GET /api/elsa 200 in 77ms (compile: 1794µs, proxy.ts: 2ms, render: 73ms)
- GET /api/elsa 200 in 28ms (compile: 1956µs, proxy.ts: 2ms, render: 24ms)
+ GET /api/elsa 200 in 67ms (compile: 25ms, proxy.ts: 4ms, render: 38ms)
+ GET /api/elsa/bissbol 200 in 15ms (compile: 5ms, proxy.ts: 4ms, render: 6ms)
+ GET /api/elsa/radar-roso 200 in 33ms (compile: 12ms, proxy.ts: 6ms, render: 15ms)
+ GET /api/elsa/bissbol 200 in 66ms (compile: 24ms, proxy.ts: 3ms, render: 40ms)
+ GET /api/elsa/wallstreet 200 in 44ms (compile: 4ms, proxy.ts: 2ms, render: 38ms)
+ GET /api/elsa/radar-roso 200 in 51ms (compile: 46ms, proxy.ts: 1985µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 55ms (compile: 49ms, proxy.ts: 1587µs, render: 4ms)
+ GET /api/elsa/nadi 200 in 58ms (compile: 5ms, proxy.ts: 1917µs, render: 52ms)
+ GET /api/elsa/nadi 200 in 52ms (compile: 1989µs, proxy.ts: 3ms, render: 47ms)
+ GET /api/elsa/nadi-harga 200 in 532ms (compile: 235ms, proxy.ts: 2ms, render: 295ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/wallstreet 200 in 11ms (compile: 2ms, proxy.ts: 2ms, render: 7ms)
+ GET / 200 in 57ms (compile: 3ms, render: 54ms)
+ GET /api/elsa/radar-roso 200 in 8ms (compile: 3ms, proxy.ts: 2ms, render: 3ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 19ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 20ms)
+ GET /api/elsa 200 in 26ms (compile: 4ms, proxy.ts: 3ms, render: 19ms)
+ GET /api/elsa 200 in 29ms (compile: 2ms, proxy.ts: 2ms, render: 24ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/dompet-hold 200 in 3.2s (compile: 133ms, proxy.ts: 3ms, render: 3.1s)
+ GET /api/elsa 200 in 89ms (compile: 53ms, proxy.ts: 15ms, render: 21ms)
+ GET /api/elsa/modal 200 in 312ms (compile: 281ms, proxy.ts: 18ms, render: 12ms)
+○ Compiling /api/elsa/praduga ...
+
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /tmp/next-panic-7ad3808066eae9b560cebb5b88bed9ed.log.
+
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Next.js%20package%20not%20found&body=Turbopack%20version%3A%20%60731ace46%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Next.js%20package%20not%20found%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+Error: Turbopack build failed with 1 errors:
+./src/app
+Error: Next.js inferred your workspace root, but it may not be correct.
+    We couldn't find the Next.js package (next/package.json) from the project directory: /home/z/my-project/src/app
+     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.
+    Note: For security and performance reasons, files outside of the project directory will not be compiled.
+    See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+
+    at ignore-listed frames
+[?25h
