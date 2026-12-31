@@ -107049,3 +107049,9 @@
 {"at":"2026-12-31T06:59:45.000Z","peristiwa":"BERHENTI","detail":{"pid":"10500","cara":"graceful"}}
 {"at":"2026-12-31T06:59:51.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":27,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
 {"at":"2026-12-31T06:59:51.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":""}}
+{"at":"2026-12-31T07:04:51.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"","restart_ke":0}}
+{"at":"2026-12-31T07:04:51.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-31T07:04:56.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-31T07:05:01.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-31T07:05:06.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}
+{"at":"2026-12-31T07:05:11.000Z","peristiwa":"PORT-MENUNGGU","detail":{"port":3000,"alasan":"proses lama sekarat masih pegang port"}}

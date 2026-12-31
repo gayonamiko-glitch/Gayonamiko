@@ -92,9 +92,13 @@ mulai_server() {
 }
 
 graceful_stop() {
-  local pid
+  local pid pemanggil
   if [ -f "$PIDFILE" ]; then pid=$(cat "$PIDFILE"); else pid=""; fi
-  log "BERHENTI" "{\"pid\":\"${pid:-?}\",\"cara\":\"graceful\"}"
+  # HUKUM PERAWATAN DIRI (2026-12-31): bukti 06:59:45Z — server baru bangkit
+  # dimatikan "graceful" 2 dtk kemudian tanpa jejak pemanggil. Kini siapa pun
+  # yang memanggil stop wajib tercatat (pid + baris perintah induknya).
+  pemanggil="$(tr '\0' ' ' < "/proc/${PPID}/cmdline" 2>/dev/null | cut -c1-120)"
+  log "BERHENTI" "{\"pid\":\"${pid:-?}\",\"cara\":\"graceful\",\"pemanggil_pid\":${PPID},\"pemanggil\":\"${pemanggil:-?}\"}"
   if [ -n "${pid:-}" ]; then
     kill -TERM "$pid" 2>/dev/null || true
     for _ in $(seq 1 20); do kill -0 "$pid" 2>/dev/null || break; sleep 0.5; done
