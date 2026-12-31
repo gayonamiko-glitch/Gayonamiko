@@ -1976,3 +1976,5 @@
 {"at":"2026-12-31T07:27:05.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
 {"at":"2026-12-31T07:27:05.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
 {"at":"2026-12-31T07:29:26.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-31T07:56:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":482,"rss_server_mb":2179}}
+{"at":"2026-12-31T07:57:11.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":479,"rss_server_mb":2310}}
