@@ -107103,3 +107103,17 @@
 {"at":"2026-12-31T07:20:49.000Z","peristiwa":"IKAT-SETELAH-TAHAN","detail":{"pesan":"server sudah hidup sebelum peluncuran — dipeluk, tidak diluncurkan"}}
 {"at":"2026-12-31T07:20:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
 {"at":"2026-12-31T07:21:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":62,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-31T07:21:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":72,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-31T07:22:14.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-12-31T07:22:28.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or","restart_ke":1}}
+{"at":"2026-12-31T07:22:46.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful","pemanggil_pid":15141,"pemanggil":"bash scripts/uji-gesekan-node-killer.sh "}}
+{"at":"2026-12-31T07:22:50.000Z","peristiwa":"MULAI","detail":{"pid":15654,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T07:22:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":45,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-31T07:23:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":64,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh"}}
+{"at":"2026-12-31T07:23:35.000Z","peristiwa":"BERHENTI","detail":{"pid":"15654","cara":"graceful","pemanggil_pid":14141,"pemanggil":"bash /home/z/my-project/scripts/watchdog.sh "}}
+{"at":"2026-12-31T07:23:38.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"","restart_ke":2}}
+{"at":"2026-12-31T07:23:59.000Z","peristiwa":"MULAI","detail":{"pid":17326,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T07:24:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":44,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh"}}
+{"at":"2026-12-31T07:24:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":38,"mode":"dev.sh"}}
+{"at":"2026-12-31T07:25:02.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or"}}
+{"at":"2026-12-31T07:25:19.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful","pemanggil_pid":18099,"pemanggil":"bash scripts/uji-gesekan-node-killer.sh "}}

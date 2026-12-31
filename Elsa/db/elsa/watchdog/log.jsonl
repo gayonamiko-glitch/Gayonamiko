@@ -51181,3 +51181,9 @@
 {"at":"2026-12-31T07:13:35.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
 {"at":"2026-12-31T07:13:35.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"  code: 'MODULE_NOT_FOUND',   requireStack: [     '/home/z/my-project/node_modules/next/dist/server/require-hook.js',     '/home/z/my-project/node_modules/next/dist/bin/next'   ] }  Node.js v24.24.0 "}}
 {"at":"2026-12-31T07:13:35.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 pemulihan dalam 30 mnt — anti restart-loop, tidur 10 mnt"}}
+{"at":"2026-12-31T07:23:38.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-31T07:23:46.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-31T07:24:46.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T07:24:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T07:26:34.000Z","peristiwa":"ROSO-O2-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T07:26:40.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}

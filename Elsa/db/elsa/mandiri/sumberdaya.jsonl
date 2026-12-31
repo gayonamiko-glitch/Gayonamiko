@@ -1789,3 +1789,20 @@
 {"at":"2026-12-31T07:16:50.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":274,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
 {"at":"2026-12-31T07:16:50.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":271}}
 {"at":"2026-12-31T07:17:00.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2866,"ramPct":70,"diskFreeMb":2995}}
+{"at":"2026-12-31T07:22:50.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2874,"ramPct":71,"diskFreeMb":601}}
+{"at":"2026-12-31T07:22:50.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":601}}
+{"at":"2026-12-31T07:23:01.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":701}}
+{"at":"2026-12-31T07:23:11.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T07:23:11.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T07:23:11.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T07:23:21.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibeba{"at":"2026-12-31T07:23:31.000Z","kejadian":"PULIH","detail":{"ramAvailMb":1353,"ramPct":33,"diskFreeMb":2640}}
+{"at":"2026-12-31T07:26:11.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2888,"ramPct":71,"diskFreeMb":0}}
+{"at":"2026-12-31T07:26:11.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T07:26:11.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T07:26:11.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T07:26:21.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2887,"ramPct":71,"diskFreeMb":1309}}
+{"at":"2026-12-31T07:26:31.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2889,"ramPct":71,"diskFreeMb":691}}
+{"at":"2026-12-31T07:26:31.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":689}}
+{"at":"2026-12-31T07:26:41.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":456}}
+{"at":"2026-12-31T07:26:51.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":456}}
+{"at":"2026-12-31T07:27:02.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":456}}

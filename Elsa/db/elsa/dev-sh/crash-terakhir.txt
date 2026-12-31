@@ -1,26 +1,40 @@
-node:internal/modules/cjs/loader:1580
-  throw err;
-  ^
+ GET /api/elsa 200 in 67ms (compile: 25ms, proxy.ts: 4ms, render: 38ms)
+ GET /api/elsa/bissbol 200 in 15ms (compile: 5ms, proxy.ts: 4ms, render: 6ms)
+ GET /api/elsa/radar-roso 200 in 33ms (compile: 12ms, proxy.ts: 6ms, render: 15ms)
+ GET /api/elsa/bissbol 200 in 66ms (compile: 24ms, proxy.ts: 3ms, render: 40ms)
+ GET /api/elsa/wallstreet 200 in 44ms (compile: 4ms, proxy.ts: 2ms, render: 38ms)
+ GET /api/elsa/radar-roso 200 in 51ms (compile: 46ms, proxy.ts: 1985µs, render: 3ms)
+ GET /api/elsa/wallstreet 200 in 55ms (compile: 49ms, proxy.ts: 1587µs, render: 4ms)
+ GET /api/elsa/nadi 200 in 58ms (compile: 5ms, proxy.ts: 1917µs, render: 52ms)
+ GET /api/elsa/nadi 200 in 52ms (compile: 1989µs, proxy.ts: 3ms, render: 47ms)
+ GET /api/elsa/nadi-harga 200 in 532ms (compile: 235ms, proxy.ts: 2ms, render: 295ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/wallstreet 200 in 11ms (compile: 2ms, proxy.ts: 2ms, render: 7ms)
+ GET / 200 in 57ms (compile: 3ms, render: 54ms)
+ GET /api/elsa/radar-roso 200 in 8ms (compile: 3ms, proxy.ts: 2ms, render: 3ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 19ms)
+ GET /api/elsa 200 in 24ms (compile: 2ms, proxy.ts: 3ms, render: 20ms)
+ GET /api/elsa 200 in 26ms (compile: 4ms, proxy.ts: 3ms, render: 19ms)
+ GET /api/elsa 200 in 29ms (compile: 2ms, proxy.ts: 2ms, render: 24ms)
+ GET /api/elsa 200 in 23ms (compile: 2ms, proxy.ts: 2ms, render: 19ms)
+ GET /api/elsa/dompet-hold 200 in 3.2s (compile: 133ms, proxy.ts: 3ms, render: 3.1s)
+ GET /api/elsa 200 in 89ms (compile: 53ms, proxy.ts: 15ms, render: 21ms)
+ GET /api/elsa/modal 200 in 312ms (compile: 281ms, proxy.ts: 18ms, render: 12ms)
+○ Compiling /api/elsa/praduga ...
 
-Error: Cannot find module 'styled-jsx/package.json'
-Require stack:
-- /home/z/my-project/node_modules/next/dist/server/require-hook.js
-- /home/z/my-project/node_modules/next/dist/bin/next
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)
-    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
-    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
-    at resolve (node:internal/modules/helpers:175:31)
-    at Object.<anonymous> (/home/z/my-project/node_modules/next/dist/server/require-hook.js:39:32)
-    at Module._compile (node:internal/modules/cjs/loader:1941:14)
-    at Object..js (node:internal/modules/cjs/loader:2072:10)
-    at Module.load (node:internal/modules/cjs/loader:1663:32)
-    at Module._load (node:internal/modules/cjs/loader:1453:12)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: [
-    '/home/z/my-project/node_modules/next/dist/server/require-hook.js',
-    '/home/z/my-project/node_modules/next/dist/bin/next'
-  ]
-}
+-----
+[1m[31mFATAL[39m[0m: An unexpected Turbopack error occurred. A panic log has been written to /tmp/next-panic-7ad3808066eae9b560cebb5b88bed9ed.log.
 
-Node.js v24.24.0
+To help make Turbopack better, report this error by clicking here: https://github.com/vercel/next.js/discussions/new?category=turbopack-error-report&title=Turbopack%20Error%3A%20Next.js%20package%20not%20found&body=Turbopack%20version%3A%20%60731ace46%60%0ANext.js%20version%3A%20%600.0.0%60%0A%0AError%20message%3A%0A%60%60%60%0ATurbopack%20Error%3A%20Next.js%20package%20not%20found%0A%60%60%60&labels=Turbopack,Turbopack%20Panic%20Backtrace
+-----
+
+Error: Turbopack build failed with 1 errors:
+./src/app
+Error: Next.js inferred your workspace root, but it may not be correct.
+    We couldn't find the Next.js package (next/package.json) from the project directory: /home/z/my-project/src/app
+     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.
+    Note: For security and performance reasons, files outside of the project directory will not be compiled.
+    See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+
+    at ignore-listed frames
+[?25h

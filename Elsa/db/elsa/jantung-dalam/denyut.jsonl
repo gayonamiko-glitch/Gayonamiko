@@ -1685,3 +1685,13 @@
 {"at":"2026-12-31T07:19:04.000Z","sisi":"kanan","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
 {"at":"2026-12-31T07:19:45.000Z","sisi":"kanan","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kanan"}
 {"at":"2026-12-31T07:19:46.000Z","sisi":"kiri","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kiri"}
+{"at":"2026-12-31T07:22:32.000Z","sisi":"kanan","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:22:32.000Z","sisi":"kiri","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:23:35.000Z","sisi":"kanan","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:23:35.000Z","sisi":"kiri","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:25:01.000Z","sisi":"kanan","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:25:01.000Z","sisi":"kiri","peristiwa":"TUBUH-LEMAS","detail":"semua 5 organ bisu otak=000 bissbol=000 roso=000 wallstreet=000 nadi=000 — menunggu denyut ke-3 sebelum bangkitkan"}
+{"at":"2026-12-31T07:25:41.000Z","sisi":"kiri","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kiri"}
+{"at":"2026-12-31T07:25:42.000Z","sisi":"kanan","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kanan"}
+{"at":"2026-12-31T07:26:42.000Z","sisi":"kanan","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kanan"}
+{"at":"2026-12-31T07:26:43.000Z","sisi":"kiri","peristiwa":"TUBUH-DIBANGKITKAN","detail":"5 organ bisu 3 denyut beruntun — boot-penjaga.sh dijalankan dari serambi kiri"}

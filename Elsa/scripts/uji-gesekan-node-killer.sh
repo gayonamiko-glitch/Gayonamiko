@@ -129,6 +129,14 @@ echo "[5] BUKTI: paket=$N2 (indeks $IDX_N) · next --version=$VER · api=$K_API 
 echo "    log pemulihan: $PULIH_LOG"
 catat 5-bukti "{\"paket\":$N2,\"indeks\":$IDX_N,\"next_version\":\"$VER\",\"api\":\"$K_API\",\"halaman\":\"$K_PAGE\",\"byte_halaman\":$ISI,\"log\":$PULIH_LOG}"
 
+# ---------- Fase 5.5: lepaskan ratrasan disk ----------
+# Eskalasi ruang sudah terbukti di fase 4. Filler tetap terpasang hanya akan
+# membuat fase shim/disk berjalan di 100% (bukti 07:23Z: shim tak bisa ditulis).
+# Lepaskan = simulasi platform yang membebaskan ruang setelah krisis.
+rm -f "$FILLER"
+echo "[5.5] filler ${FILL} MB dilepas → sisa $(sisa_mb) MB"
+catat 5.5-filler-dilepas "{\"sisa_mb\":$(sisa_mb)}"
+
 # ---------- Fase 6: SYMLINK DILARANG → shim ----------
 echo "[6] SYMLINK: hapus semua symlink .bin + paksa PALANG_SYMLINK=1"
 python3 - <<'PY'
@@ -147,9 +155,8 @@ catat 6-symlink "{\"hasil\":$SHIM_HASIL,\"next_version\":\"$VER_SHIM\",\"jenis\"
 
 # ---------- Fase 7: DISK PENUH (terbatas, jujur) ----------
 echo "[7] DISK: tanam sampah di target aman (dev.log 60MB, .next/cache 300MB, /tmp 5MB)"
-mkdir -p .next/cache/uji
+if [ "$(sisa_mb)" -gt 600 ]; then mkdir -p .next/cache/uji; head -c 314572800 /dev/zero > .next/cache/uji/junk.bin 2>/dev/null || true; fi
 head -c 62914560 /dev/zero > dev.log.uji-junk 2>/dev/null || true   # tidak di target → kontrol negatif
-head -c 314572800 /dev/zero > .next/cache/uji/junk.bin 2>/dev/null || true
 head -c 5242880 /dev/zero > /tmp/elsa-uji-junk.out 2>/dev/null || true
 # dev.log asli ditambah ekor sampah agar melewati ambang rotasi
 cp dev.log dev.log.asli-sebelum-uji 2>/dev/null || true
