@@ -99,6 +99,14 @@ mulai_server() {
     fuser -k "${PORT}/tcp" 2>/dev/null || pkill -KILL -f 'next-server' 2>/dev/null || true
     sleep 3
   fi
+  # V22.1 — PASTI-DEPS: node_modules bisa lenyap (bukti 05:38-05:42Z —
+  # wiper luar menghapus 835 paket berulang, server mati di tengah kompilasi).
+  # Supervisor yang survivable memasang sendiri sebelum meluncurkan otak —
+  # pemulihan mandiri, tanpa menunggu tangan luar.
+  if [ ! -f "$ROOT/node_modules/.bin/next" ]; then
+    log "DEPS-PASANG" "{\"alasan\":\"node_modules tidak ada — bun install otomatis sebelum luncur\"}"
+    (cd "$ROOT" && bun install --no-progress >> /tmp/elsa-deps-install.out 2>&1) || true
+  fi
   # V19.1 — 7>&-: KUNCI JANGAN DIWARISI — anak yang diluncurkan supervisor
   # tidak boleh mewarisi fd 7 (flock); bukti 2026-11-29: penjaga-penjaga
   # mewarisi kunci, siap menjebak supervisor penerus mati senyap (exit 0)

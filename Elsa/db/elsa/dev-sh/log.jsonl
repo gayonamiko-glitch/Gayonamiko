@@ -107404,3 +107404,14 @@
 {"at":"2026-12-31T05:40:41.000Z","peristiwa":"MULAI","detail":{"pid":8987,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-31T05:40:41.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
 {"at":"2026-12-31T05:40:49.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-31T05:45:49.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":0}}
+{"at":"2026-12-31T05:45:49.000Z","peristiwa":"MULAI","detail":{"pid":19117,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:45:49.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:45:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T05:45:57.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":1}}
+{"at":"2026-12-31T05:45:57.000Z","peristiwa":"MULAI","detail":{"pid":19594,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:45:57.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:46:05.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
+{"at":"2026-12-31T05:46:05.000Z","peristiwa":"MULAI","detail":{"pid":20050,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:46:05.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:46:13.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}

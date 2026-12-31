@@ -93,12 +93,14 @@ if ! uji_genom; then
 fi
 echo "[kebangkitan] 1/5 genome utuh — identitas terselamatkan"
 
-# ---------- 2) node_modules hilang → npm install ----------
+# ---------- 2) node_modules hilang → install ----------
 if [ ! -d node_modules ]; then
-  echo "[kebangkitan] node_modules tidak ada — npm install (sabar, dari gudang)..."
-  npm install --no-audit --no-fund >> /tmp/elsa-kebangkitan-install.out 2>&1 \
+  echo "[kebangkitan] node_modules tidak ada — bun install (cepat ~10 dtk; V22.1: dulu npm ber menit)..."
+  bun install --no-progress >> /tmp/elsa-kebangkitan-install.out 2>&1 \
+    && echo "[kebangkitan] bun install tuntas" \
+    || { echo "[kebangkitan] bun gagal — jatuh ke npm install (sabar, dari gudang)..."; npm install --no-audit --no-fund >> /tmp/elsa-kebangkitan-install.out 2>&1 \
     && echo "[kebangkitan] npm install tuntas" \
-    || { catat INSTALL-GAGAL '{"pesan":"npm install gagal — lihat /tmp/elsa-kebangkitan-install.out"}'; echo "[kebangkitan] npm install GAGAL"; exit 1; }
+    || { catat INSTALL-GAGAL '{"pesan":"bun+npm install gagal — lihat /tmp/elsa-kebangkitan-install.out"}'; echo "[kebangkitan] install GAGAL"; exit 1; }; }
 fi
 echo "[kebangkitan] 2/5 dependensi siap"
 

@@ -1704,3 +1704,9 @@
 {"at":"2026-12-31T05:42:27.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":607}}
 {"at":"2026-12-31T05:42:37.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":597}}
 {"at":"2026-12-31T05:42:48.000Z","kejadian":"PULIH","detail":{"ramAvailMb":1287,"ramPct":31,"diskFreeMb":1657}}
+{"at":"2026-12-31T05:46:58.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2469,"ramPct":61,"diskFreeMb":721}}
+{"at":"2026-12-31T05:46:58.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":699}}
+{"at":"2026-12-31T05:47:08.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:47:08.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:47:08.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:47:18.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2747,"ramPct":67,"diskFreeMb":1200}}
