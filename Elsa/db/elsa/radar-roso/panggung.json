@@ -1,28 +1,68 @@
 {
- "at": "2026-12-31T23:43:26.834Z",
- "median": 0.08895,
- "divergensiPct": 0.168634064080957,
+ "at": "2026-12-31T23:48:40.048Z",
+ "median": 0.08907,
+ "divergensiPct": 0.2133153699337552,
  "hidup": 7,
  "mati": 1,
  "venues": [
   {
-   "venue": "bingx",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08901,
-   "divergensiPct": 0.06745362563238279,
-   "funding": 0.00005,
-   "ms": 52,
-   "catatan": "mark price perp + funding venue"
-  },
-  {
    "venue": "gate",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.089,
-   "divergensiPct": 0.05621135469364193,
+   "harga": 0.08915,
+   "divergensiPct": 0.08981699786684265,
    "funding": null,
-   "ms": 294,
+   "ms": 263,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bingx",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08912,
+   "divergensiPct": 0.056135623666788335,
+   "funding": 0.00005,
+   "ms": 83,
+   "catatan": "mark price perp + funding venue"
+  },
+  {
+   "venue": "mexc",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.08907,
+   "divergensiPct": 0,
+   "funding": null,
+   "ms": 112,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08907,
+   "divergensiPct": 0,
+   "funding": 0.00005,
+   "ms": 103,
+   "catatan": "ticker linear perp + fundingRate venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08906,
+   "divergensiPct": -0.011227124733351435,
+   "funding": 0.00005,
+   "ms": 252,
+   "catatan": "mark price perp + funding_rate venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.089,
+   "divergensiPct": -0.07858987313349121,
+   "funding": null,
+   "ms": 106,
    "catatan": "ticker spot venue"
   },
   {
@@ -30,50 +70,10 @@
    "jenis": "FUTURES",
    "status": "HIDUP",
    "harga": 0.08896,
-   "divergensiPct": 0.011242270938725265,
+   "divergensiPct": -0.12349837206691253,
    "funding": 0.00005,
-   "ms": 72,
+   "ms": 113,
    "catatan": "ticker perp mix + fundingRate venue"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08895,
-   "divergensiPct": 0,
-   "funding": 0.00005,
-   "ms": 66,
-   "catatan": "ticker linear perp + fundingRate venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08893,
-   "divergensiPct": -0.02248454187746613,
-   "funding": 0.00005,
-   "ms": 234,
-   "catatan": "mark price perp + funding_rate venue"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.08887,
-   "divergensiPct": -0.08993816750983333,
-   "funding": null,
-   "ms": 69,
-   "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "mexc",
-   "jenis": "SPOT",
-   "status": "HIDUP",
-   "harga": 0.08886,
-   "divergensiPct": -0.10118043844857419,
-   "funding": null,
-   "ms": 17,
-   "catatan": "ticker spot venue"
   },
   {
    "venue": "bitget",
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 65,
+   "ms": 105,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "7 venue hidup · median $0.08895 · divergensi antar-panggung 0.17% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0050% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.08907 · divergensi antar-panggung 0.21% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0050% · bybit 0.0050% · bitget 0.0050% · gate 0.0050% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
