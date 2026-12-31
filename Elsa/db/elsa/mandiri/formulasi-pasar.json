@@ -1,8 +1,8 @@
 {
- "at": "2026-12-31T00:35:09Z",
+ "at": "2026-12-31T00:38:43Z",
  "kode": 200,
  "pasar": {
-  "harga": 0.09199,
+  "harga": 0.09183,
   "ubah24jPct": 0.0,
   "oi": 2032058,
   "oiD24Pct": 0.46,
@@ -18,9 +18,9 @@
   "poolSide": "BAWAH",
   "poolLevel": 0.08341,
   "bijiMC": "IMPAS",
-  "pTargetPct": 57.7,
-  "pStopPct": 58.1,
-  "edgeMC": -0.4,
+  "pTargetPct": 57.4,
+  "pStopPct": 58.3,
+  "edgeMC": -0.9,
   "takut": 41.0,
   "organHidup": 59,
   "organBahaya": 4
@@ -31,24 +31,24 @@
   "qty": 3678.3,
   "entry": 0.0922303,
   "tp": 0.09395246,
-  "hargaKini": 0.09199,
-  "pnlMengambangUsd": -0.88,
-  "roePct": -0.26,
-  "ekuitasHidupUsd": 337.45,
+  "hargaKini": 0.09183,
+  "pnlMengambangUsd": -1.47,
+  "roePct": -0.43,
+  "ekuitasHidupUsd": 336.86,
   "sisaMenujuTpPct": 0.0,
   "statusVsVonis": "SELARAS"
  },
  "formulasi": {
-  "bacaan": "Harga 0.09199 (+0.00% 24j). Vonis BUY/NAIK kepastian 71. OI 2032058 (+0.46% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.01%). Monte Carlo pTarget 58% vs pStop 58% → biji IMPAS.",
-  "kuasa": "Ekuitas hidup $337.45 (-66.3% dari bibit $1000). Posisi LONG PnL $-0.88 ROE -0.26% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +196.3%).",
+  "bacaan": "Harga 0.09183 (+0.00% 24j). Vonis BUY/NAIK kepastian 71. OI 2032058 (+0.46% 24j), funding 0.0050%, loncih long 45% vs whale top-share 50% (delta -0.01%). Monte Carlo pTarget 57% vs pStop 58% → biji IMPAS.",
+  "kuasa": "Ekuitas hidup $336.86 (-66.3% dari bibit $1000). Posisi LONG PnL $-1.47 ROE -0.43% — status SELARAS. Jarak ke TP: sisa 0.00% harga. Tonggak berikut: $1000 (perlu +196.9%).",
   "putusan": "SABAR-PELIHARA",
   "pasal": "pasar adalah budak yang harus dibaca tiap denyut — bukan dewa yang ditunggu"
  },
  "tanggaCuan": {
-  "ekuitas": 337.45,
+  "ekuitas": 336.86,
   "tonggakBerikut": 1000,
-  "persenKeTonggak": 196.34,
-  "cuanTotalPct": -66.26,
+  "persenKeTonggak": 196.86,
+  "cuanTotalPct": -66.31,
   "mataUangAkhir": "100000000 (100 juta dolar — mandat mutlak)"
  }
 }
