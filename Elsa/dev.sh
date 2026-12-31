@@ -56,7 +56,10 @@ mulai_server() {
   # = HIDUP, bukan mayat.
   for _ in $(seq 1 24); do
     if ! ss -tln 2>/dev/null | grep -q ":${PORT} "; then break; fi
-    if pgrep -f 'next dev -p ${PORT}|next-server' >/dev/null 2>&1; then
+    # HUKUM PERAWATAN DIRI (2026-12-31): kutip tunggal membuat ${PORT} tidak
+    # dikembangkan → pgrep selalu gagal → server sehat dianggap mayat setelah
+    # 120 dtk lalu DIPUKUL (bukti 07:06:51Z). Kutip ganda = pola benar.
+    if pgrep -f "next dev -p ${PORT}|next-server" >/dev/null 2>&1; then
       KODE_UJI=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null || echo 000)
       if [ "$KODE_UJI" = "200" ]; then
         log "PORT-IKAT" "{\"alasan\":\"server lain hidup di port ${PORT} — dipeluk, tidak diluncurkan\"}"
@@ -218,6 +221,17 @@ while true; do
         sleep 30
       done
       RESTART_10MNT=0
+    fi
+    # HUKUM PERAWATAN DIRI (2026-12-31): bukti 07:04:51Z — habis tidur
+    # anti-loop, server yang sudah hidup kembali diluncurkan lalu dipukul
+    # (sebab kosong = tidak ada crash). Cek ulang kesehatan SEBELUM meluncur:
+    # sudah 200 = peluk (IKAT), jangan sentuh.
+    KODE_ULANG=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "http://127.0.0.1:${PORT}/api/elsa" 2>/dev/null); [ -n "$KODE_ULANG" ] || KODE_ULANG=000
+    if [ "$KODE_ULANG" = "200" ]; then
+      log "IKAT-SETELAH-TAHAN" "{\"pesan\":\"server sudah hidup sebelum peluncuran — dipeluk, tidak diluncurkan\"}"
+      RESTART_10MNT=$(( RESTART_10MNT > 0 ? RESTART_10MNT - 1 : 0 ))   # tidak diluncurkan = tidak dihitung
+      sleep 3
+      continue
     fi
     log "PULIHKAN" "{\"sebab\":\"$SEBAB\",\"restart_ke\":${RESTART_10MNT}}"
     echo "[dev.sh] proses mati — sebab: $SEBAB — pulihkan dari checkpoint (restart ke-$RESTART_10MNT)"

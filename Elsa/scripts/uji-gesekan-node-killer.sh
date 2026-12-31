@@ -155,7 +155,8 @@ AMBUJI=$(( PCT0 - 1 )); [ "$AMBUJI" -lt 1 ] && AMBUJI=1
 echo "    disk sebelum=${PCT0}% → paksa ambang ${AMBUJI}%"
 DISK_HASIL=$(AMBANG_DISK=$AMBUJI bash scripts/perawatan-diri.sh jaga-disk)
 PCT1=$(df -P "$ROOT" | awk 'NR==2{gsub("%","");print $5+0}')
-echo "[7] $DISK_HASIL · disk sesudah=${PCT1}%"
+KEMBALI=$(printf '%s' "$DISK_HASIL" | sed -n 's/.*kembali_mb=\([0-9]*\).*/\1/p'); [ -n "$KEMBALI" ] || KEMBALI=0
+echo "[7] $DISK_HASIL · disk sesudah=${PCT1}% · kembali=${KEMBALI} MB"
 catat 7-disk "{\"pct_sebelum\":$PCT0,\"pct_sesudah\":$PCT1,\"hasil\":\"$DISK_HASIL\"}"
 # kontrol negatif wajib masih ada (pembersih tidak boleh memakan berkas liar)
 NEG=ada; [ -f dev.log.uji-junk ] || NEG=lenyap
@@ -176,7 +177,8 @@ LULUS=1; ALASAN=""
 [ "$VER" != "gagal" ] || { LULUS=0; ALASAN="$ALASAN next-tak-jalan;"; }
 [ "$K_API" = "200" ] || { LULUS=0; ALASAN="$ALASAN api-bukan-200;"; }
 [ "$VER_SHIM" != "gagal" ] || { LULUS=0; ALASAN="$ALASAN shim-gagal;"; }
-[ "$PCT1" -lt "$PCT0" ] || { LULUS=0; ALASAN="$ALASAN disk-tidak-turun;"; }
+# persen integer terlalu kasar (85 MB pada 10 GB = 0,8 %) → ukur MB yang kembali
+[ "$KEMBALI" -ge 50 ] || { LULUS=0; ALASAN="$ALASAN disk-tidak-kembali;"; }
 [ "$NEG" = "ada" ] || { LULUS=0; ALASAN="$ALASAN pembersih-makan-berkas-liar;"; }
 python3 - <<PY
 import json
@@ -187,7 +189,7 @@ json.dump({
  "next_version": "$VER", "api": "$K_API", "halaman": "$K_PAGE",
  "symlink_dilarang_shim": "$VER_SHIM", "jenis_bin_next": "$JENIS",
  "disk_diratas_filler_mb": ${FILL}, "sisa_saat_diratas_mb": ${S1}, "sisa_akhir_mb": $(sisa_mb),
- "disk_pct": [$PCT0, $PCT1], "kontrol_negatif": "$NEG",
+ "disk_pct": [$PCT0, $PCT1], "disk_kembali_mb": $KEMBALI, "kontrol_negatif": "$NEG",
  "catatan": "disk = simulasi terbatas (ambang dipaksa, sampah di target aman); ENOSPC literal tidak diuji karena tanpa hak mount"
 }, open("$HASIL", "w"), ensure_ascii=False, indent=1)
 PY
