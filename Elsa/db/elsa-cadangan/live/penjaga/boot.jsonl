@@ -45143,3 +45143,530 @@
 {"at":"2026-12-31T04:51:25.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
 {"at":"2026-12-31T04:51:26.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
 {"at":"2026-12-31T04:51:32.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:04.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:05.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:08.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:08.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:08.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:08.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:08.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:09.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:10.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:12.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:13.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:32.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:32.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:32.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:32.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:32.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:34.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:36.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:37.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:42.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:43.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:46.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:47.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:48.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:49.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:53.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:54.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:17:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:17:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:56.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:17:57.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:17:57.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:57.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:58.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:58.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:17:58.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:17:59.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:00.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:01.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:06.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:07.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:12.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:14.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:18.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:19.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:20.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:21.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:21.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:21.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:21.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:21.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:22.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:23.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:24.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:26.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:30.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:31.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:32.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:36.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:37.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:37.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:37.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:37.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:38.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:42.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:43.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:43.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:44.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:45.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:45.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:45.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:45.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:45.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:46.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:18:47.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:18:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:54.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:18:55.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:18:56.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:03.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:04.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:04.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:08.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:09.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:09.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:09.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:09.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:09.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:10.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:11.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:12.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:32.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:33.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:34.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:34.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:34.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:34.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:35.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:36.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:36.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:36.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:37.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:38.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:42.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:42.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:42.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:43.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:44.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:46.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:47.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:48.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:50.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:53.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:54.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:55.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:56.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:19:57.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:19:57.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:19:58.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:19:58.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:58.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:58.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:58.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:19:59.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:00.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:01.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:02.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:07.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:08.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:13.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:14.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:19.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:20.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:21.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:22.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:22.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:22.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:22.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:22.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:23.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:24.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:25.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:26.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:31.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:32.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:37.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:38.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:43.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:44.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2026-12-31T05:20:45.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:47.000Z","peristiwa":"RSK1B-TUNDA-LUNCUR","detail":"HTTP tak 200 120 dtk — dev.sh tetap diluncurkan (dulu: TUNDA dan pergi = tubuh bisa mati tanpa peluncur)"}
+{"at":"2026-12-31T05:20:48.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2026-12-31T05:20:48.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:48.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"RSK1-LUNCUR-LANGSUNG","detail":"tubuh mati total — dev.sh diluncurkan SEKARANG tanpa menunggu 200 (hukum 24 RESETSKILLALL)"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:49.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:50.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2026-12-31T05:20:50.000Z","peristiwa":"ROSO-DALANG-DINYALAKAN","detail":"organ 3 ELSA bangkit — F3/F4/F5 + vonis dalang + playbook (hukum 42)"}
+{"at":"2026-12-31T05:20:50.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2026-12-31T05:20:50.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}

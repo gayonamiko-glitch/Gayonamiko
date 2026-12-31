@@ -1665,3 +1665,18 @@
 {"at":"2026-12-31T04:51:12.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":279,"ramPct":6,"diskFreeMb":3363}}
 {"at":"2026-12-31T04:51:22.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":164,"ramPct":4,"diskFreeMb":3363}}
 {"at":"2026-12-31T04:51:32.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2064,"ramPct":50,"diskFreeMb":3693}}
+{"at":"2026-12-31T05:16:14.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":1070,"ramPct":26,"diskFreeMb":309}}
+{"at":"2026-12-31T05:16:14.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":283}}
+{"at":"2026-12-31T05:16:24.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:24.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:16:24.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:34.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:34.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:16:34.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:44.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:44.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:16:44.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:54.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:16:54.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:16:54.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:17:04.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2783,"ramPct":68,"diskFreeMb":1242}}

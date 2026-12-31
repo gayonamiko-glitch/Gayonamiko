@@ -51362,3 +51362,20 @@
 {"at":"2026-12-31T05:12:05.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2026-12-31T05:13:06.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
 {"at":"2026-12-31T05:13:11.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T05:14:12.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:14:18.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T05:15:19.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:15:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T05:16:26.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:16:32.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2026-12-31T05:17:33.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:17:38.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2026-12-31T05:18:38.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:18:44.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":2,"ambang":3}}
+{"at":"2026-12-31T05:19:44.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":3,"ambang":3}}
+{"at":"2026-12-31T05:19:49.000Z","peristiwa":"PULIHKAN","detail":{"kode":000,"sebab":"sh: 1: next: not found  > nextjs_tailwind_shadcn_ts@0.2.1 dev > bash scripts/boot-penjaga.sh; next dev -p 3000 2>&1 | tee dev.log  "}}
+{"at":"2026-12-31T05:19:52.000Z","peristiwa":"PULIH-DIJALANKAN","detail":{"cara":"dev.sh","bukti":"pid baru dicatat db/elsa/dev-sh/dev.pid"}}
+{"at":"2026-12-31T05:20:00.000Z","peristiwa":"VERIFIKASI","detail":{"kode_setelah":000000,"lulus":false}}
+{"at":"2026-12-31T05:21:00.000Z","peristiwa":"ROSO-O3-DIHIDUPKAN","detail":{"koin":"ELSA","oleh":"lapis-60dtk"}}
+{"at":"2026-12-31T05:21:07.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}

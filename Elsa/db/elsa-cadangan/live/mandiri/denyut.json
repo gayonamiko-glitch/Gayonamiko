@@ -1,18 +1,1 @@
-{
- "at": "2026-12-31T05:12:22.822Z",
- "atTerakhir": "2026-12-31T05:12:22.822Z",
- "detakKe": 153338,
- "aksiTeks": "runtime #35 · sasaran [kerja-dalam] guru · kerja SENYAP (http 500) · ujian 200 · push TIDAK · kode 200 · heap 38%",
- "sasaran": "Otak Kasus",
- "kategori": "ORGAN-BAHAYA",
- "detail": "IDLE 4225 mnt (batas 540 mnt) — PERTANDA BAHAYA: ada masalah premature; organ ini tidak ikut andil di keputusan hidup, dan yang tidak eksekusi ikut terbunuh",
- "kerjaDalam": "guru",
- "kerjaHttp": 500,
- "kerjaBukti": "SENYAP",
- "kodeHttp": 200,
- "ujianHttp": 200,
- "umurPushJam": "0.0",
- "push": "TIDAK",
- "sumber": "RUNTIME-V14",
- "ramKetat": false
-}
+{"at": "2026-12-31T05:20:02.290Z", "atTerakhir": "2026-12-31T05:20:02.290Z", "detakKe": 153350, "aksiTeks": "sasaran [BERBURU] gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih) · kerja dalam guru/SENYAP (http 403) · ujian 403 · push TIDAK · kode 000000 · umur push 0.1j", "sasaran": "gudang digali: ujian mandiri + belajar tanpa henti (antrean bersih)", "kategori": "BERBURU", "detail": "tidak ada alarm — sasaran tetap dicari: data baru, ujian baru, kelemahan tersembunyi", "kerjaDalam": "guru", "kerjaHttp": "403", "kerjaBukti": "SENYAP", "kodeHttp": "000000", "ujianHttp": "403", "umurPushJam": "0.1", "push": "TIDAK"}
