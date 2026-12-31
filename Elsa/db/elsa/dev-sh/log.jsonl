@@ -107370,3 +107370,14 @@
 {"at":"2026-12-31T05:24:27.000Z","peristiwa":"MULAI","detail":{"pid":3706,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-31T05:24:27.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
 {"at":"2026-12-31T05:24:35.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-31T05:29:35.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":0}}
+{"at":"2026-12-31T05:29:35.000Z","peristiwa":"MULAI","detail":{"pid":15056,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:29:35.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:29:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T05:29:43.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found  > nextjs_tailwind_shadcn_ts@0.2.1 dev > bash scripts/boot-penjaga.sh; next dev -p 3000 2>&1 | tee dev.log  ","restart_ke":1}}
+{"at":"2026-12-31T05:29:43.000Z","peristiwa":"MULAI","detail":{"pid":15656,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:29:44.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:29:52.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
+{"at":"2026-12-31T05:29:52.000Z","peristiwa":"MULAI","detail":{"pid":16148,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:29:52.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:30:00.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
