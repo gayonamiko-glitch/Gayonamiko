@@ -2062,3 +2062,42 @@
 {"at":"2026-12-31T05:46:29.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 90 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
 {"at":"2026-12-31T05:46:29.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"000"}}
 {"at":"2026-12-31T05:46:29.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-31T05:48:57.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-31T05:48:57.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-31T05:49:23.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:49:29.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 30 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:49:36.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 36 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:49:42.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 42 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:49:48.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 48 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:49:54.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 54 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:00.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 60 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:06.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 66 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:12.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 72 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:18.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 78 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:24.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 84 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:30.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 90 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:50:30.000Z","kejadian":"GAGAL-BANGKIT","detail":{"detik":90,"kode_terakhir":"000"}}
+{"at":"2026-12-31T05:50:30.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-31T05:53:27.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2026-12-31T05:53:28.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-31T05:53:54.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:00.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 30 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:06.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 36 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:12.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 42 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:18.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 48 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:24.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 54 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:54:42.000Z","kejadian":"BANGKIT","detail":{"detik":66,"kode":200}}
+{"at":"2026-12-31T05:54:42.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2026-12-31T05:57:52.000Z","kejadian":"BEKU-TERDETEKSI","detail":{"pid":13584,"rss_mb":1936,"kode1":"000","kode2":"000","kode30":"000","recv_q":"103"}}
+{"at":"2026-12-31T05:57:52.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"beku-event-loop","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2026-12-31T05:57:52.000Z","kejadian":"PEMBUNUHAN-TERKENDALI","detail":{"pid_korban":13584,"rss_mb":1948}}
+{"at":"2026-12-31T05:58:18.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:24.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 30 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:31.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 36 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:37.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 42 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:43.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 48 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:49.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 54 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:58:55.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 60 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:59:01.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 66 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:59:07.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 72 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2026-12-31T05:59:28.000Z","kejadian":"BANGKIT","detail":{"detik":84,"kode":200}}

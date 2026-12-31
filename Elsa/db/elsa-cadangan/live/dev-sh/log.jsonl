@@ -107415,3 +107415,34 @@
 {"at":"2026-12-31T05:46:05.000Z","peristiwa":"MULAI","detail":{"pid":20050,"heap_cap_mb":1024,"port":3000}}
 {"at":"2026-12-31T05:46:05.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
 {"at":"2026-12-31T05:46:13.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-31T05:50:14.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful"}}
+{"at":"2026-12-31T05:51:13.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":0}}
+{"at":"2026-12-31T05:51:13.000Z","peristiwa":"MULAI","detail":{"pid":3597,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:51:13.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:51:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T05:51:21.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":1}}
+{"at":"2026-12-31T05:51:21.000Z","peristiwa":"MULAI","detail":{"pid":4075,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:51:21.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:51:29.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":2}}
+{"at":"2026-12-31T05:51:29.000Z","peristiwa":"MULAI","detail":{"pid":4673,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:51:29.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:51:37.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"sh: 1: next: not found "}}
+{"at":"2026-12-31T05:52:38.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-12-31T05:52:38.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"sh: 1: next: not found ","restart_ke":1}}
+{"at":"2026-12-31T05:52:38.000Z","peristiwa":"DEPS-PASANG","detail":{"alasan":"node_modules tidak ada — bun install otomatis sebelum luncur"}}
+{"at":"2026-12-31T05:52:52.000Z","peristiwa":"MULAI","detail":{"pid":8689,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:52:52.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:53:09.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":1727,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2026-12-31T05:53:22.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"     To fix this, set turbopack.root in your Next.js config, or ensure the Next.js package is resolvable from this directory.     Note: For security and performance reasons, files outside of the project directory will not be compiled.     See https://nextjs.or","restart_ke":2}}
+{"at":"2026-12-31T05:53:22.000Z","peristiwa":"DEPS-PASANG","detail":{"alasan":"node_modules tidak ada — bun install otomatis sebelum luncur"}}
+{"at":"2026-12-31T05:53:36.000Z","peristiwa":"MULAI","detail":{"pid":10367,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:53:36.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:53:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":32,"node_rss_mb":0,"uptime_detik":0,"mode":"dev.sh"}}
+{"at":"2026-12-31T05:53:44.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"Caused by:     0: Creating and initializing persistence directory failed     1: No space left on device (os error 28)] {   code: 'GenericFailure' } [?25h "}}
+{"at":"2026-12-31T05:58:44.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"Caused by:     0: Creating and initializing persistence directory failed     1: No space left on device (os error 28)] {   code: 'GenericFailure' } [?25h ","restart_ke":0}}
+{"at":"2026-12-31T05:58:44.000Z","peristiwa":"DEPS-PASANG","detail":{"alasan":"node_modules tidak ada — bun install otomatis sebelum luncur"}}
+{"at":"2026-12-31T05:59:19.000Z","peristiwa":"MULAI","detail":{"pid":22440,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T05:59:19.000Z","peristiwa":"PEMANAS-DINYALAKAN","detail":{"alasan":"server baru mulai/pulih — hangatkan halaman+rute sebelum pengguna datang"}}
+{"at":"2026-12-31T05:59:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":976,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T06:00:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":2104,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2026-12-31T06:00:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":1634,"uptime_detik":0,"mode":"IKAT-server-luar"}}

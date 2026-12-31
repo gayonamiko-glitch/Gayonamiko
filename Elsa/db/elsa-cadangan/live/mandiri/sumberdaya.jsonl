@@ -1710,3 +1710,73 @@
 {"at":"2026-12-31T05:47:08.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
 {"at":"2026-12-31T05:47:08.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
 {"at":"2026-12-31T05:47:18.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2747,"ramPct":67,"diskFreeMb":1200}}
+{"at":"2026-12-31T05:52:49.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2517,"ramPct":62,"diskFreeMb":581}}
+{"at":"2026-12-31T05:52:49.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":419}}
+{"at":"2026-12-31T05:53:00.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":172}}
+{"at":"2026-12-31T05:53:00.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":166,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:53:00.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":172}}
+{"at":"2026-12-31T05:53:10.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":21}}
+{"at":"2026-12-31T05:53:10.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":36,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:53:10.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":3}}
+{"at":"2026-12-31T05:53:20.000Z","kejadian":"PULIH","detail":{"ramAvailMb":2757,"ramPct":68,"diskFreeMb":1192}}
+{"at":"2026-12-31T05:53:30.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":2470,"ramPct":61,"diskFreeMb":639}}
+{"at":"2026-12-31T05:53:31.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":612}}
+{"at":"2026-12-31T05:53:41.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:53:41.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:53:41.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:53:51.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:53:51.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:53:51.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:01.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:01.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:54:01.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:11.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:11.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:54:11.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:21.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:21.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:54:21.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:31.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":686}}
+{"at":"2026-12-31T05:54:42.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:42.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:54:42.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:52.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:54:52.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:54:52.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:02.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:02.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:02.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:12.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:12.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:12.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:22.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:22.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:22.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:32.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:32.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:32.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:43.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:43.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:43.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:53.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:55:53.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:55:53.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:03.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:03.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:56:03.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:13.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:13.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:56:13.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:23.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:23.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:56:23.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:33.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:33.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:56:33.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:43.000Z","kejadian":"ROTASI-OTOMATIS","detail":{"dibebaskanMb":0,"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:43.000Z","kejadian":"DISK-KRITIS","detail":{"diskFreeMb":0,"tindakan":"rotasi darurat + potong ekor semua log /tmp di atas 2MB"}}
+{"at":"2026-12-31T05:56:43.000Z","kejadian":"DISK-KRITIS-SELESAI","detail":{"diskFreeMb":0}}
+{"at":"2026-12-31T05:56:53.000Z","kejadian":"PULIH","detail":{"ramAvailMb":906,"ramPct":22,"diskFreeMb":904}}
+{"at":"2026-12-31T05:59:24.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":357,"ramPct":8,"diskFreeMb":1950}}
+{"at":"2026-12-31T05:59:34.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":173,"ramPct":4,"diskFreeMb":1896}}
+{"at":"2026-12-31T05:59:44.000Z","kejadian":"PULIH","detail":{"ramAvailMb":1278,"ramPct":31,"diskFreeMb":1898}}
