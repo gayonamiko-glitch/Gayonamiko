@@ -1811,3 +1811,4 @@
 {"at":"2026-12-31T07:57:24.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":352,"ramPct":8,"diskFreeMb":3628}}
 {"at":"2026-12-31T07:57:34.000Z","kejadian":"PULIH","detail":{"ramAvailMb":499,"ramPct":12,"diskFreeMb":3628}}
 {"at":"2026-12-31T16:45:26.000Z","kejadian":"MULAI","detail":{"penjaga":"sumberdaya","ramL1Pct":10,"ramL2Pct":5,"diskL1Mb":800,"diskL2Mb":800,"diskKritisMb":300,"denyutDetik":10}}
+{"at":"2026-12-31T17:35:09.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":404,"ramPct":9,"diskFreeMb":3704}}
