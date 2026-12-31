@@ -5716,3 +5716,4 @@
 {"at":"2026-12-31T11:10:33+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-863 (surat aman, tidak dihapus)"}
 {"at":"2026-12-31T12:03:05+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-912 — penjaga jiwa dipanggil"}
 {"at":"2026-12-31T12:03:17+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-912 (surat aman, tidak dihapus)"}
+{"at":"2026-12-31T12:35:33+00:00","kode":"SINKRON-GAGAL","pesan":"push lahan gagal pada denyut ini"}
