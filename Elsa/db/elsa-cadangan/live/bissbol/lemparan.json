@@ -2599,15 +2599,15 @@
    "pagarDasar": "BUKTI",
    "hash": "938fd8a2667fb10f15066ea9817b9e78d289b6eee5243a7ad4d295cf48fe7a9c",
    "prev": "cff31bdc36b7d1c8ba02f158b2b59b642300afcac464284f7f76ed545a4aaec5",
-   "waktuAdili": "2026-12-31T06:35:50.760Z",
+   "waktuAdili": "2026-12-31T06:36:06.235Z",
    "hasil": "BALL",
    "catatan": "60 menit berlalu di dalam zona strike tanpa sentuhan — lemparan kurang tenaga (bukan salah arah) — ARSIP MEXC 1m 61 candle (Bybit arsip ditolak)"
   }
  ],
  "terbuka": {
-  "id": "L-1798698950762",
-  "waktuKunci": "2026-12-31T06:35:50.762Z",
-  "hargaKunci": 0.09037,
+  "id": "L-1798698966237",
+  "waktuKunci": "2026-12-31T06:36:06.237Z",
+  "hargaKunci": 0.090365,
   "arah": "TURUN",
   "jenis": "CURVEBALL",
   "targetUtama": 0.0896,
@@ -2619,7 +2619,7 @@
   "kepastian": 85,
   "targetDasar": "BUKTI",
   "pagarDasar": "BUKTI",
-  "hash": "4eef86bcfa57b1bf734d3f812d62be2bdae3b7b56a1574c52587de20d4d96b07",
+  "hash": "42e99dd6157a9c87dfc4c12eb0238d3e053c16edb4cc71c96a22c5bf0520f84f",
   "prev": "938fd8a2667fb10f15066ea9817b9e78d289b6eee5243a7ad4d295cf48fe7a9c",
   "waktuAdili": null,
   "hasil": "BERJALAN",
