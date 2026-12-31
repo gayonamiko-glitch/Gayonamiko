@@ -66,6 +66,12 @@ fi
 PORT="${PORT:-3000}"
 URL_LOKAL="http://127.0.0.1:${PORT}/api/elsa"
 
+# HUKUM PERAWATAN DIRI (2026-12-31, "preview jangan delay"): halaman utama
+# dijaga HANGAT — kompilasi dingin halaman 13 ribu baris = puluhan detik
+# layar beku di mata pemilik. Tiap denyut (60 dtk) halaman / disalakan di
+# latar belakang; gagal = diam (denyut utama di bawah yang melapor).
+( curl -s -o /dev/null --max-time 40 "http://127.0.0.1:${PORT}/" 2>/dev/null & ) || true
+
 # versi tanpa path untuk status (agar URL API tidak bocor penuh di riwayat)
 BASE_AKTIF=$(printf '%s' "$URL_AKTIF" | sed 's#/api/elsa.*##')
 
