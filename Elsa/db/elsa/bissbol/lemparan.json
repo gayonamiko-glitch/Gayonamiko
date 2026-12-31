@@ -1,27 +1,6 @@
 {
  "rantai": [
   {
-   "id": "L-1798473165641",
-   "waktuKunci": "2026-12-28T15:52:45.641Z",
-   "hargaKunci": 0.08884,
-   "arah": "TURUN",
-   "jenis": "CURVEBALL",
-   "targetUtama": 0.0882,
-   "targetJauh": null,
-   "zonaBawah": 0.0881,
-   "zonaAtas": 0.0904,
-   "pagarLawan": 0.0902,
-   "pagarMelampaui": 0.0874,
-   "kepastian": 71,
-   "targetDasar": "BUKTI",
-   "pagarDasar": "BUKTI",
-   "hash": "2f1cd4fa250ccdcf909e3aea275d3fc6cc6aa8840bc0168090be7073bff8ab70",
-   "prev": "50ad3d7b2ddc323eb30b7c63d288353b41ecdd1406006808427315d7699a1599",
-   "waktuAdili": "2026-12-29T02:50:37.871Z",
-   "hasil": "BALL",
-   "catatan": "60 menit berlalu di dalam zona strike tanpa sentuhan — lemparan kurang tenaga (bukan salah arah) — ARSIP MEXC 1m 61 candle (Bybit arsip ditolak)"
-  },
-  {
    "id": "L-1798512637874",
    "waktuKunci": "2026-12-29T02:50:37.874Z",
    "hargaKunci": 0.08871,
@@ -2618,6 +2597,7 @@
   "prev": "9d58095bc1736ab8e5823270157e1e8753b8940148d03d5e766570e6ee56f99f",
   "waktuAdili": null,
   "hasil": "BERJALAN",
-  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)"
+  "catatan": "bola di udara — dikunci SEBELUM harga bergerak (hash + waktu kunci)",
+  "simpangan": 3
  }
 }
