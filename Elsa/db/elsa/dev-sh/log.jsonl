@@ -106996,15 +106996,22 @@
 {"at":"2026-12-31T00:58:34.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3781,"mode":"dev.sh"}}
 {"at":"2026-12-31T00:59:05.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":3812,"mode":"dev.sh"}}
 {"at":"2026-12-31T00:59:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":3842,"mode":"dev.sh"}}
-{"at":"2026-12-31T06:36:04.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
-{"at":"2026-12-31T06:36:04.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
-{"at":"2026-12-31T06:36:04.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"proses tidak ditemukan","restart_ke":1}}
-{"at":"2026-12-31T06:36:04.000Z","peristiwa":"MULAI","detail":{"pid":1563,"heap_cap_mb":1024,"port":3000}}
-{"at":"2026-12-31T06:36:36.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":68,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:37:08.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":66,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:37:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:38:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":74,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:38:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":76,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:39:12.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:39:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
-{"at":"2026-12-31T06:40:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T06:35:07.000Z","peristiwa":"AWASI-MULAI","detail":{"root":"/home/z/my-project"}}
+{"at":"2026-12-31T06:35:07.000Z","peristiwa":"PERMENIT-DIHIDUPKAN","detail":{"oleh":"dev.sh","alasan":"mata per-menit tidak ditemukan"}}
+{"at":"2026-12-31T06:35:07.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"proses tidak ditemukan","restart_ke":1}}
+{"at":"2026-12-31T06:35:07.000Z","peristiwa":"MULAI","detail":{"pid":1558,"heap_cap_mb":1024,"port":3000}}
+{"at":"2026-12-31T06:35:38.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":71,"node_rss_mb":0,"uptime_detik":30,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:35:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":43,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T06:36:00.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":52,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T06:36:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":73,"node_rss_mb":0,"uptime_detik":83,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:37:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":113,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:37:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":144,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:38:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":174,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:38:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":204,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:39:02.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":234,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:39:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":79,"node_rss_mb":0,"uptime_detik":265,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:39:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":286,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2026-12-31T06:40:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":317,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:40:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":347,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:41:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":377,"mode":"dev.sh"}}
+{"at":"2026-12-31T06:41:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":408,"mode":"dev.sh"}}
