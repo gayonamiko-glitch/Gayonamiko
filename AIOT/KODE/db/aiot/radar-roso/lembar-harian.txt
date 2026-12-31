@@ -1,9 +1,9 @@
-=== RADAR ROSO — 2026-12-31 00:56 WIB(UTC) ===
+=== RADAR ROSO — 2026-12-31 01:41 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05403     MODE: PENUH
+HARGA KINI      : 0.05295     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 21.0% · magnet<=6%: BUTA)
+BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 21.3% · magnet<=6%: BUTA)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 2)
 SPW /0.20       : 88  (dompet tahan: 15 = 30.81% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 0  (kandel absorpsi 14h: 0)
@@ -15,13 +15,13 @@ AGENDA          : BUTA/100
 DORONG          : 29  (fuelAhead 0 · holdWall 100 · absorpsi 0 · bait 17)
 SERET           : 60  (fuelBelow 100 · panenAktif 100 · trappedLong 0 · tekananJual 0)
 SKOR            : -31 → ARAH: SERET_KE_BAWAH
-ZONA SEROK      : dari 0.05403 ke 0.05241  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.05295 ke 0.05242  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08105 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05403 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05403 → 0.05241
+DOMPET TUA      : 0x71db8df0… · lepas 0.07942 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05295 → BUTA
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05295 → 0.05242
 GOLONGAN        : BAIT — golongan korban dominan (75/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05403 · 24j 5.9% · funding 0.00005% · OI 7d 21.0%
+YANG TERLIHAT   : harga 0.05295 · 24j 6.4% · funding 0.00005% · OI 7d 21.3%
 YANG DICURIGAI  : skor -31 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
