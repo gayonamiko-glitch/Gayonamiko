@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T18:38:42.202Z",
+ "at": "2026-12-31T18:40:43.528Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 341,
+   "pesanTotal": 347,
    "kejadianKoin": 0,
    "sambungUlang": 0,
-   "atTerakhir": "2026-12-31T18:38:31.234Z"
+   "atTerakhir": "2026-12-31T18:40:31.293Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 341,
+   "pesanTotal": 347,
    "kejadianKoin": 1,
    "sambungUlang": 0,
    "atTerakhir": "2026-12-31T18:02:02.862Z"
   }
  },
  "kejadianKoin": 1,
- "pesanTotal": 682,
+ "pesanTotal": 694,
  "sambungUlang": 0,
  "sejakLahir": "2026-12-31T16:45:26.760Z",
  "klasterTerakhir": {
@@ -44,11 +44,11 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.08903,
+  "hargaKini": 0.08899,
   "klasterAtas": [],
   "klasterBawah": [
    {
-    "harga": 0.0881397,
+    "harga": 0.0881001,
     "fuelUsd": 792,
     "n": 1,
     "nVenue": 1,
@@ -59,13 +59,13 @@
   ],
   "magnetAtas": {
    "harga": 0.09,
-   "jarakPct": 1.09,
+   "jarakPct": 1.13,
    "fuelUsd": null,
    "dasar": "PERKIRAAN",
    "nVenue": 0
   },
   "magnetBawah": {
-   "harga": 0.0881397,
+   "harga": 0.0881001,
    "jarakPct": -1,
    "fuelUsd": 792,
    "dasar": "BUKTI",
@@ -86,7 +86,7 @@
   },
   "targetSerok": {
    "arah": "BAWAH",
-   "harga": 0.0881397,
+   "harga": 0.0881001,
    "fuel": 792.36,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -104,15 +104,15 @@
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2241603.13,
-   "drop5mPct": -0.92,
+   "oiUsd": 2238090.3,
+   "drop5mPct": -0.27,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.08903,
+ "hargaKini": 0.08899,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
