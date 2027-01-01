@@ -111208,3 +111208,11 @@
 {"at":"2027-01-01T19:32:39.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/wallstreet 200 in 5.9s (compile: 493ms, proxy.ts: 58ms, render: 5.3s)  GET /api/elsa/wallstreet 200 in 4.4s (compile: 294ms, proxy.ts: 10ms, render: 4.1s)  GET /api/elsa/wallstreet 200 in 4.1s (compile: 160ms, proxy.ts: 33ms, render: 3.9s)  GET "}}
 {"at":"2027-01-01T19:37:39.000Z","peristiwa":"IKAT-SETELAH-TAHAN","detail":{"pesan":"server sudah hidup sebelum peluncuran — dipeluk, tidak diluncurkan"}}
 {"at":"2027-01-01T19:37:42.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:38:13.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:38:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:39:14.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:39:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:40:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:40:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:41:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
+{"at":"2027-01-01T19:41:49.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar"}}
