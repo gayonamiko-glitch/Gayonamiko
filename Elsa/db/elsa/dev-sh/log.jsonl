@@ -111394,3 +111394,7 @@
 {"at":"2027-01-01T20:52:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-01T20:52:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-01T20:52:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T20:52:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":0,"mode":"IKAT-server-luar","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T20:53:03.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 152ms (compile: 82ms, proxy.ts: 35ms, render: 35ms)  GET /api/elsa/bissbol 200 in 145ms (compile: 103ms, proxy.ts: 29ms, render: 14ms)  GET /api/elsa/wallstreet 200 in 136ms (compile: 49ms, proxy.ts: 27ms, render: 61ms)  GET /api/elsa/lmc","restart_ke":1}}
+{"at":"2027-01-01T20:53:03.000Z","peristiwa":"MULAI","detail":{"pid":7055,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-01T20:53:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":20,"mode":"dev.sh"}}
