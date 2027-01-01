@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-01 04:02 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-01 04:07 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05702     MODE: PENUH
+HARGA KINI      : 0.05714     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 24.0% · magnet<=6%: BUTA)
@@ -15,14 +15,14 @@ AGENDA          : BUTA/100
 DORONG          : 39  (fuelAhead 0 · holdWall 100 · absorpsi 50 · bait 17)
 SERET           : 31  (fuelBelow 52 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
 SKOR            : +8 → ARAH: SEIMBANG (cenderung NAIK tipis +8)
-ZONA SEROK      : dari 0.05702 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.05714 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08553 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05702 → BUTA
-SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.05702 → 0.05588
-GOLONGAN        : BAIT — golongan korban dominan (100/100) — senjata menyapu klaster mereka lebih dulu
+DOMPET TUA      : 0x71db8df0… · lepas 0.08571 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05714 → BUTA
+SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.05714 → 0.05600
+GOLONGAN        : BAIT — golongan korban dominan (150/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
 FAKE_LONG       : 52/100
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : TENANG (target tangga: TENANG)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05702 · 24j 5.0% · funding 0.00005% · OI 7d 24.0%
+YANG TERLIHAT   : harga 0.05714 · 24j 5.2% · funding 0.00005% · OI 7d 24.0%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
