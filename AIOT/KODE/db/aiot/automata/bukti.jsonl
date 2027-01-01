@@ -13484,3 +13484,5 @@
 {"at":"2027-01-01T12:34:42+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=16/19 denyutKe=43060 umurDenyut=38dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
 {"at":"2027-01-01T12:39:43+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:wallstreet-paus"}
 {"at":"2027-01-01T12:39:46+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=17/19 denyutKe=43065 umurDenyut=43dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
+{"at":"2027-01-01T12:44:47+00:00","jenis":"TERDETEKSI","pesan":"masalah: organ-mati:dompet-hold-sapu;organ-mati:dompet-hold-usia;organ-mati:wallstreet-paus"}
+{"at":"2027-01-01T12:44:51+00:00","jenis":"PERBAIKAN","pesan":"api=200 organ=16/19 denyutKe=43070 umurDenyut=47dtk — kebangkitan-total dieksekusi, kematian berpola ditolak"}
