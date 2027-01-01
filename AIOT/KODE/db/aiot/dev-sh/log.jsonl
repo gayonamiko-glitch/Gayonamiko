@@ -70925,3 +70925,11 @@
 {"at":"2027-01-01T06:24:48+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1475,"uptimeDetik":21964}
 {"at":"2027-01-01T06:24:58+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 4dtk","memMb":1475,"uptimeDetik":21964}
 {"at":"2027-01-01T06:25:28+00:00","jenis":"TEKANAN","pesan":"memori 1070MB >= warn 800MB — mode hemat aktif","memMb":1070,"uptimeDetik":22211}
+{"at":"2027-01-01T06:26:03+00:00","jenis":"TEKANAN","pesan":"memori 1129MB >= warn 800MB — mode hemat aktif","memMb":1129,"uptimeDetik":22241}
+{"at":"2027-01-01T06:26:38+00:00","jenis":"TEKANAN","pesan":"memori 1079MB >= warn 800MB — mode hemat aktif","memMb":1079,"uptimeDetik":22271}
+{"at":"2027-01-01T06:27:13+00:00","jenis":"TEKANAN","pesan":"memori 1135MB >= warn 800MB — mode hemat aktif","memMb":1135,"uptimeDetik":22301}
+{"at":"2027-01-01T06:27:49+00:00","jenis":"TEKANAN","pesan":"memori 1019MB >= warn 800MB — mode hemat aktif","memMb":1019,"uptimeDetik":22331}
+{"at":"2027-01-01T06:28:24+00:00","jenis":"TEKANAN","pesan":"memori 1127MB >= warn 800MB — mode hemat aktif","memMb":1127,"uptimeDetik":22361}
+{"at":"2027-01-01T06:28:59+00:00","jenis":"TEKANAN","pesan":"memori 1122MB >= warn 800MB — mode hemat aktif","memMb":1122,"uptimeDetik":22391}
+{"at":"2027-01-01T06:29:34+00:00","jenis":"TEKANAN","pesan":"memori 1011MB >= warn 800MB — mode hemat aktif","memMb":1011,"uptimeDetik":22421}
+{"at":"2027-01-01T06:30:09+00:00","jenis":"TEKANAN","pesan":"memori 1158MB >= warn 800MB — mode hemat aktif","memMb":1158,"uptimeDetik":22451}
