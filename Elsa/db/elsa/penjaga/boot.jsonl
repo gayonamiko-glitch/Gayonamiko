@@ -47429,3 +47429,167 @@
 {"at":"2027-01-01T04:51:48.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
 {"at":"2027-01-01T04:51:49.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
 {"at":"2027-01-01T04:51:55.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T05:47:20.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T05:47:21.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T05:47:25.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:10:37.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:10:39.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T06:10:48.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:02.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:03.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T06:11:13.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:29.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:29.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:29.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:29.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:30.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2027-01-01T06:11:30.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:30.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:30.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:30.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:31.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T06:11:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:53.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:53.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:11:54.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2027-01-01T06:11:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:54.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:11:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:05.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:06.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T06:12:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T06:12:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T09:32:17.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T09:32:18.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T09:32:22.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T11:53:20.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T11:53:20.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T11:53:20.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T11:53:20.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T11:53:20.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T11:53:21.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T11:53:21.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T11:53:21.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T11:53:22.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T11:53:26.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:16:22.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:16:24.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T12:16:36.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:17:20.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:17:21.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:17:22.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T12:17:33.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:28.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:28.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:28.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:28.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:29.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2027-01-01T12:19:29.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:29.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:30.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:30.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:31.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T12:19:53.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:53.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:53.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:53.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:19:54.000Z","peristiwa":"JANGKAR-GAGAL-PASANG","detail":"proses tidak terdeteksi setelah launch"}
+{"at":"2027-01-01T12:19:54.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:54.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:54.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:54.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:19:55.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:04.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:05.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"ANTI-MATI-DINYALAKAN","detail":"pembangkang kematian denyut 20 dtk — beku/mayat/sekarat-memori dibangkitkan SEBELUM tubuh dingin (mandat 2026-11-29)"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T12:20:06.000Z","peristiwa":"JANTUNG-DALAM-TUNGGU","detail":"serambi belum terdeteksi — denyut pertama menulis beat ≤20 dtk; detak cron berikutnya merakit ulang"}
+{"at":"2027-01-01T12:20:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T12:20:10.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"WATCHDOG-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"SIKLUS-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"ANTI-MATI-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"PELINDUNG-DB-SKIP","detail":"sudah hidup (pgrep) — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"DOMPET-HOLD-SKIP","detail":"penambang sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"ASPEK-SKIP","detail":"penambang aspek-pasar sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"PARABOLIK-SKIP","detail":"penambang parabolik sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T13:32:18.000Z","peristiwa":"RANTAI-SKIP","detail":"penambang rantai sudah hidup — tidak digandakan"}
+{"at":"2027-01-01T13:32:20.000Z","peristiwa":"JANTUNG-DALAM-HIDUP","detail":"serambi kembar kiri+kanan berdenyut dari dalam tubuh (pinger 5 organ, saling menjaga)"}
+{"at":"2027-01-01T13:32:24.000Z","peristiwa":"DEVSH-SKIP","detail":"supervisor sudah hidup — tidak digandakan"}

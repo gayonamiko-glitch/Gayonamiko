@@ -392,3 +392,14 @@
 {"at": "2027-01-01T02:02:45Z", "detakKe": 2508, "rumus": 1, "lemah": ["flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2027-01-01T03:09:33Z", "detakKe": 2520, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
 {"at": "2027-01-01T04:16:19Z", "detakKe": 2532, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T05:20:39Z", "detakKe": 2544, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T06:22:44Z", "detakKe": 2556, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T07:24:39Z", "detakKe": 2568, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T08:26:48Z", "detakKe": 2580, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T09:30:01Z", "detakKe": 2592, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T10:35:06Z", "detakKe": 2604, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T11:40:26Z", "detakKe": 2616, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T12:42:29Z", "detakKe": 2628, "rumus": 0, "lemah": ["flip_momentum_naik", "flip_momentum_turun", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T13:44:34Z", "detakKe": 2640, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T14:46:42Z", "detakKe": 2652, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
+{"at": "2027-01-01T15:48:54Z", "detakKe": 2664, "rumus": 1, "lemah": ["flip_momentum_naik", "tape_berat_jual", "tape_berat_beli"]}
