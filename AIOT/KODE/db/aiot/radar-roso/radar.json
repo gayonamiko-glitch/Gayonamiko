@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-01T04:33:17.355Z",
+ "at": "2027-01-01T04:38:17.881Z",
  "harga": {
-  "mark": 0.05687,
-  "spotLast": 0.05697,
-  "chg24Pct": 5.79,
-  "oiKoin": 416886.21,
-  "oiUsd": 416886.21,
+  "mark": 0.05688,
+  "spotLast": 0.05692,
+  "chg24Pct": 6.21,
+  "oiKoin": 416405.5522,
+  "oiUsd": 416405.5522,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1798776000
    }
   ],
-  "bingxOiKoin": 114776.87435,
-  "bingxOiUsd": 6527.3608442845
+  "bingxOiKoin": 114971.67361,
+  "bingxOiUsd": 6539.5887949368
  },
  "agenda": {
   "skor": 0,
@@ -218,14 +218,14 @@
   }
  },
  "arus": {
-  "arah": "KE ATAS",
-  "teknik": "PANEN-SHORT",
-  "narasi": "SHORT YANG DIPASANG MEMANG DIKEHENDAKI TERLIQUIDASI — likuidasi short adalah mesin pendorong harga ke atas. Sisi pendek penuh (lihat faktor), maka arus dibawa KE ATAS untuk memanen mereka.",
-  "kepercayaan": 44,
-  "bbm": 61,
-  "tekananAtas": 17,
+  "arah": "CONDONG-ATAS",
+  "teknik": "PANEN-SHORT (persiapan)",
+  "narasi": "sisi condong atas tapi BBM 54% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "kepercayaan": 37,
+  "bbm": 54,
+  "tekananAtas": 15,
   "tekananBawah": 5,
-  "totalBobot": 23,
+  "totalBobot": 20,
   "faktor": [
    {
     "nama": "FUNDING",
@@ -237,25 +237,25 @@
     "nama": "RASIO-AKUN",
     "arah": "BAWAH",
     "bobot": 5,
-    "ket": "akun long:short 1.15 (median 16.8j: 1.12) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
+    "ket": "akun long:short 1.15 (median 16.8j: 1.13) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
    },
    {
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 1,
-    "ket": "posisi top: short 363,046 vs long 354,810 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 363,063 vs long 354,831 (skew 1.02) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
     "arah": "ATAS",
-    "bobot": 12,
-    "ket": "taker jual 69% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
+    "bobot": 9,
+    "ket": "taker jual 65% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
    },
    {
     "nama": "MOMENTUM",
     "arah": "ATAS",
     "bobot": 5,
-    "ket": "harga +6.3% dalam 16.8j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis"
+    "ket": "harga +6.2% dalam 16.8j — gerakan yang sedang dipanjangkan cenderung disambung sampai klaster lawan habis"
    }
   ],
   "pemicuBalik": [
@@ -264,28 +264,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 15.00.00 WIB (+207 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 15.00.00 WIB (+202 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-01T08:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 207
+   "dalamMenit": 202
   },
   "strip": {
    "lsrAkun": 1.1521739130434783,
    "lsrTaker": 0,
-   "topLongSize": 354810,
-   "topShortSize": 363046,
-   "takerSkew1j": 0.306,
-   "mp24Pct": 6.33,
+   "topLongSize": 354831,
+   "topShortSize": 363063,
+   "takerSkew1j": 0.351,
+   "mp24Pct": 6.22,
    "spanJam": 16.8,
-   "oiPos24jPct": 68,
+   "oiPos24jPct": 67,
    "liqShort24Usd": 0,
    "liqLong24Usd": 0,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-01T04:33:17.355Z"
+  "at": "2027-01-01T04:38:17.881Z"
  },
  "kejadian": [
   {
@@ -709,12 +709,6 @@
   ],
   "m5": [
    {
-    "t": 1798763700,
-    "oi": 437502.3984,
-    "liq": 0,
-    "mp": 0.05916
-   },
-   {
     "t": 1798764000,
     "oi": 436778.9382,
     "liq": 0,
@@ -992,16 +986,26 @@
    },
    {
     "t": 1798777800,
-    "oi": 416886.21,
+    "oi": 416332.3316,
     "liq": 0,
-    "mp": 0.05694
+    "mp": 0.05686
+   },
+   {
+    "t": 1798778100,
+    "oi": 416405.5522,
+    "liq": 0,
+    "mp": 0.05687
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 65
+   "ms": 67
+  },
+  "gateFut": {
+   "status": "HIDUP",
+   "ms": 235
   },
   "gateTickerFut": {
    "status": "HIDUP",
@@ -1011,21 +1015,17 @@
    "status": "HIDUP",
    "ms": 236
   },
-  "gateFut": {
-   "status": "HIDUP",
-   "ms": 243
-  },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 263
+   "ms": 387
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 407
+   "ms": 413
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 411
+   "ms": 421
   }
  },
  "jujur": {
