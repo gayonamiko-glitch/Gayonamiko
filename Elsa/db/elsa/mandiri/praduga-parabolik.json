@@ -1,14 +1,14 @@
 {
- "at": "2027-01-01T21:06:55Z",
+ "at": "2027-01-01T21:12:11Z",
  "fase": "AKUMULASI-SENYAP",
  "skorFase": 0.6,
- "masihNaikSkor": 46.7,
+ "masihNaikSkor": 53.8,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.08687,
+ "harga": 0.08661,
  "puncak24j": 0.08989,
- "umurPuncakMenit": 1374.0,
- "drawdownPct": 3.36,
+ "umurPuncakMenit": 1379.1,
+ "drawdownPct": 3.65,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m +0.20%, 7/15 menit positif",
-  "puncak 24j 1374 mnt lalu, harga 3.4% di bawahnya",
-  "tarik-balik 3.4% dari puncak",
-  "imbang beli -20%",
-  "perubahan 24j -2.61%",
+  "momen5m +0.36%, 8/15 menit positif",
+  "puncak 24j 1379 mnt lalu, harga 3.6% di bawahnya",
+  "tarik-balik 3.6% dari puncak",
+  "imbang beli -49%",
+  "perubahan 24j -3.53%",
   "funding 0.005% — dingin",
-  "ritme menit naik 7/15",
+  "ritme menit naik 8/15",
   "fase terdeteksi AKUMULASI-SENYAP (skor bentuk 0.60)"
  ],
  "adiliTerakhir": {
-  "at": "2027-01-01T21:06:55Z",
+  "at": "2027-01-01T21:12:11Z",
   "jenis": "adili",
-  "prediksiAt": "2027-01-01T20:06:50Z",
+  "prediksiAt": "2027-01-01T20:12:00Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08682,
-  "harga60m": 0.08687,
-  "chgPct": 0.06,
+  "harga0": 0.08671,
+  "harga60m": 0.08661,
+  "chgPct": -0.12,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2027-01-01T21:06:55Z",
+  "at": "2027-01-01T21:12:11Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 321.15M ELSA · LANGKAH 2027-01-20 dalam 18 hari: 25.46M/bulan · vs CoinGecko +4.72% / Dropstab +25.62%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 321152714,
+  "modelBeredar": 321154894,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.72,
    "vsDropstabPct": 25.62,
