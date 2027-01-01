@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-01T19:15:05.133Z",
+ "at": "2027-01-01T19:20:05.670Z",
  "harga": {
-  "mark": 0.05443,
-  "spotLast": 0.05451,
-  "chg24Pct": -6.86,
-  "oiKoin": 404395.4464,
-  "oiUsd": 404395.4464,
+  "mark": 0.05429,
+  "spotLast": 0.05432,
+  "chg24Pct": -7.5,
+  "oiKoin": 403431.8942,
+  "oiUsd": 403431.8942,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1798819200
    }
   ],
-  "bingxOiKoin": 93401.45901,
-  "bingxOiUsd": 5083.841413914301
+  "bingxOiKoin": 95999.19551,
+  "bingxOiUsd": 5211.7963242379
  },
  "agenda": {
   "skor": 0,
@@ -221,8 +221,8 @@
   "arah": "KE BAWAH",
   "teknik": "PANEN-LONG",
   "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
-  "kepercayaan": 41,
-  "bbm": 47,
+  "kepercayaan": 40,
+  "bbm": 46,
   "tekananAtas": 0,
   "tekananBawah": 15,
   "totalBobot": 15,
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 03.00.00 WIB (+45 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 03.00.00 WIB (+40 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-01T20:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 45
+   "dalamMenit": 40
   },
   "strip": {
    "lsrAkun": 1.0579710144927537,
@@ -271,15 +271,15 @@
    "topLongSize": 361375,
    "topShortSize": 365725,
    "takerSkew1j": 0.991,
-   "mp24Pct": -4.96,
+   "mp24Pct": -4.79,
    "spanJam": 16.7,
-   "oiPos24jPct": 35,
+   "oiPos24jPct": 33,
    "liqShort24Usd": 0,
    "liqLong24Usd": 0,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-01T19:15:05.133Z"
+  "at": "2027-01-01T19:20:05.670Z"
  },
  "kejadian": [
   {
@@ -669,12 +669,6 @@
   ],
   "m5": [
    {
-    "t": 1798816500,
-    "oi": 401500.1718,
-    "liq": 0,
-    "mp": 0.05403
-   },
-   {
     "t": 1798816800,
     "oi": 400693.4284,
     "liq": 0,
@@ -955,37 +949,43 @@
     "oi": 404395.4464,
     "liq": 0,
     "mp": 0.05456
+   },
+   {
+    "t": 1798830900,
+    "oi": 403431.8942,
+    "liq": 0,
+    "mp": 0.05443
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 79
-  },
-  "gateFut": {
-   "status": "HIDUP",
-   "ms": 232
+   "ms": 62
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 239
-  },
-  "gateFunding": {
-   "status": "HIDUP",
-   "ms": 243
+   "ms": 229
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 246
+   "ms": 230
+  },
+  "gateFut": {
+   "status": "HIDUP",
+   "ms": 231
+  },
+  "gateFunding": {
+   "status": "HIDUP",
+   "ms": 245
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 417
+   "ms": 425
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 435
+   "ms": 431
   }
  },
  "jujur": {
