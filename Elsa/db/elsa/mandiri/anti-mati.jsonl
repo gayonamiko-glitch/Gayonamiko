@@ -1937,3 +1937,15 @@
 {"at":"2027-01-01T23:03:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":439,"rss_server_mb":1788}}
 {"at":"2027-01-01T23:03:36.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":441,"rss_server_mb":1783}}
 {"at":"2027-01-01T23:03:56.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":471,"rss_server_mb":1734}}
+{"at":"2027-01-01T23:04:16.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":430,"rss_server_mb":1727}}
+{"at":"2027-01-01T23:04:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":440,"rss_server_mb":1747}}
+{"at":"2027-01-01T23:05:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":347,"rss_server_mb":1825}}
+{"at":"2027-01-01T23:05:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":354,"rss_server_mb":1861}}
+{"at":"2027-01-01T23:05:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":368,"rss_server_mb":1841}}
+{"at":"2027-01-01T23:06:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":498,"rss_server_mb":1711}}
+{"at":"2027-01-01T23:07:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":444,"rss_server_mb":1723}}
+{"at":"2027-01-01T23:07:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":432,"rss_server_mb":1761}}
+{"at":"2027-01-01T23:07:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":430,"rss_server_mb":1768}}
+{"at":"2027-01-01T23:08:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":347,"rss_server_mb":1818}}
+{"at":"2027-01-01T23:08:39.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":390,"rss_server_mb":1817}}
+{"at":"2027-01-01T23:08:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":398,"rss_server_mb":1807}}
