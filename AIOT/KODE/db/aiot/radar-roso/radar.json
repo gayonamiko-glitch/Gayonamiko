@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-01T20:40:14.239Z",
+ "at": "2027-01-01T20:45:14.717Z",
  "harga": {
   "mark": 0.05484,
   "spotLast": 0.05484,
-  "chg24Pct": -4.87,
-  "oiKoin": 400413.0708,
-  "oiUsd": 400413.0708,
+  "chg24Pct": -4.54,
+  "oiKoin": 402247.1358,
+  "oiUsd": 402247.1358,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -220,9 +220,9 @@
  "arus": {
   "arah": "CONDONG-BAWAH",
   "teknik": "PANEN-LONG (persiapan)",
-  "narasi": "sisi condong bawah tapi BBM 19% — muatan belum penuh. JAWABAN TETAP ADA: condong BAWAH; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
-  "kepercayaan": 16,
-  "bbm": 19,
+  "narasi": "sisi condong bawah tapi BBM 22% — muatan belum penuh. JAWABAN TETAP ADA: condong BAWAH; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "kepercayaan": 17,
+  "bbm": 22,
   "tekananAtas": 0,
   "tekananBawah": 6,
   "totalBobot": 6,
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 07.00.00 WIB (+200 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 07.00.00 WIB (+195 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T00:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 200
+   "dalamMenit": 195
   },
   "strip": {
    "lsrAkun": 1.064748201438849,
@@ -271,15 +271,15 @@
    "topLongSize": 358301,
    "topShortSize": 363614,
    "takerSkew1j": 0.545,
-   "mp24Pct": -4.51,
+   "mp24Pct": -4.24,
    "spanJam": 16.7,
-   "oiPos24jPct": 24,
+   "oiPos24jPct": 32,
    "liqShort24Usd": 0,
    "liqLong24Usd": 0,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-01T20:40:14.239Z"
+  "at": "2027-01-01T20:45:14.717Z"
  },
  "kejadian": [
   {
@@ -669,12 +669,6 @@
   ],
   "m5": [
    {
-    "t": 1798821600,
-    "oi": 399391.449,
-    "liq": 0,
-    "mp": 0.05385
-   },
-   {
     "t": 1798821900,
     "oi": 399832.4076,
     "liq": 0,
@@ -955,37 +949,43 @@
     "oi": 400413.0708,
     "liq": 0,
     "mp": 0.05458
+   },
+   {
+    "t": 1798836000,
+    "oi": 402247.1358,
+    "liq": 0,
+    "mp": 0.05483
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 64
-  },
-  "gateFut": {
-   "status": "HIDUP",
-   "ms": 230
+   "ms": 85
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 236
+   "ms": 226
   },
-  "gateFunding": {
+  "gateFut": {
    "status": "HIDUP",
-   "ms": 240
+   "ms": 231
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 258
+   "ms": 242
+  },
+  "gateFunding": {
+   "status": "HIDUP",
+   "ms": 244
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 413
+   "ms": 423
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 414
+   "ms": 426
   }
  },
  "jujur": {
