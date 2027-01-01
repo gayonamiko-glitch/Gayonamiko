@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-01 06:13 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-01 06:18 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05628     MODE: PENUH
+HARGA KINI      : 0.05571     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 22.1% · magnet<=6%: BUTA)
@@ -13,15 +13,15 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 39  (fuelAhead 0 · holdWall 100 · absorpsi 50 · bait 17)
-SERET           : 31  (fuelBelow 52 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
-SKOR            : +8 → ARAH: SEIMBANG (cenderung NAIK tipis +8)
-ZONA SEROK      : dari 0.05628 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 27  (fuelBelow 42 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
+SKOR            : +12 → ARAH: DORONG_KE_ATAS
+ZONA SEROK      : dari 0.05571 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08442 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05628 → BUTA
-SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.05628 → 0.05572
+DOMPET TUA      : 0x71db8df0… · lepas 0.08357 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05571 → BUTA
+SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.05571 → 0.05460
 GOLONGAN        : PROFIT — golongan panen dominan (0/100) — ikuti arah serok mereka, jangan jadi bahan bakar
 
 --- v4 SIKLUS (hukum 41) ---
@@ -33,5 +33,5 @@ ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding na
 --- VERDICT & PEMICU ---
 VERDICT         : TENANG (target tangga: TENANG)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05628 · 24j 2.7% · funding 0.00005% · OI 7d 22.1%
+YANG TERLIHAT   : harga 0.05571 · 24j 2.1% · funding 0.00005% · OI 7d 22.1%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
