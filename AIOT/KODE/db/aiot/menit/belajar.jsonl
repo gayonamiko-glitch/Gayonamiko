@@ -1,5 +1,3 @@
-{"at": "2026-12-24T16:37:01+00:00", "menitKe": 35934, "jenis": "observasi", "harga": 0.04664, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -5.1297, "pnlPct": -0.833, "progresTargetPct": 39.3, "lompatPctSejakLalu": 0.0}
-{"at": "2026-12-24T16:38:00+00:00", "menitKe": 35935, "jenis": "observasi", "harga": 0.04664, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -5.1297, "pnlPct": -0.833, "progresTargetPct": 39.3, "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-24T16:38:00+00:00", "jenis": "konteks", "spot": 0.0468, "perp": 0.04664, "ubah24jPct": -0.77, "lsrAkun": 0.49, "funding": 5e-05, "oiUsd": 275182}
 {"at": "2026-12-24T16:39:00+00:00", "menitKe": 35936, "jenis": "observasi", "harga": 0.04664, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -5.1297, "pnlPct": -0.833, "progresTargetPct": 39.3, "lompatPctSejakLalu": 0.0}
 {"at": "2026-12-24T16:40:00+00:00", "menitKe": 35937, "jenis": "observasi", "harga": 0.04684, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -2.5105, "pnlPct": -0.408, "progresTargetPct": 19.2, "lompatPctSejakLalu": 0.429, "hipotesis": "harga menguat +0.43% sejak 2026-12-24T16:39:00+00:00 -> momentum menguat, pembelajaran: ikuti arah lompatan jangan berdiam"}
@@ -7999,3 +7997,4 @@
 {"at": "2027-01-01T04:53:00+00:00", "menitKe": 42599, "jenis": "observasi", "harga": 0.05684, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.252, "pnlPct": -0.368, "progresTargetPct": 18.5, "lompatPctSejakLalu": -0.176}
 {"at": "2027-01-01T04:54:01+00:00", "menitKe": 42600, "jenis": "observasi", "harga": 0.05684, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": -1.252, "pnlPct": -0.368, "progresTargetPct": 18.5, "lompatPctSejakLalu": 0.0}
 {"at": "2027-01-01T04:54:02+00:00", "jenis": "konteks", "spot": 0.05692, "perp": 0.05684, "ubah24jPct": 5.38, "lsrAkun": 0.537, "funding": 5e-05, "oiUsd": 416089}
+{"at": "2027-01-01T04:55:00+00:00", "menitKe": 42601, "jenis": "observasi", "harga": 0.05713, "arah": "NAIK", "posisi": "SHORT", "pnlUsd": 0.477, "pnlPct": 0.14, "progresTargetPct": -7.0, "lompatPctSejakLalu": 0.51, "hipotesis": "harga menguat +0.51% sejak 2027-01-01T04:54:01+00:00 -> momentum menguat, pembelajaran: ikuti arah lompatan jangan berdiam"}
