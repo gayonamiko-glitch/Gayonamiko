@@ -1,36 +1,31 @@
 {
- "at": "2027-01-01T21:35:01.193Z",
+ "at": "2027-01-01T21:40:01.549Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
+ "fase": "MENIKA",
+ "hidup": false,
  "umurJam": 57,
- "lompatanPct": 12.83,
- "rokJam": -0.99,
- "analog": {
-  "nAnalog": 244,
-  "pctLanjut": 84.8,
-  "medianAkhirPct": 8.06,
-  "umurJam": 4
- },
+ "lompatanPct": 12.58,
+ "rokJam": -1.21,
+ "analog": null,
  "bukti": [
-  "lompatan +12.83% dari dasar 0.0476900 dalam 57 jam",
-  "ROC 6j -0.99% · kaki percepatan 34 · puncak tinggi beruntun 0",
+  "lompatan +12.58% dari dasar 0.0476900 dalam 57 jam",
+  "ROC 6j -1.21% · kaki percepatan 34 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "analog umur 4j (n=244): 84.8% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -7.92% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j -8.85% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 12.83% dalam 57 jam, ROC 6j -0.99%, kaki 34, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 12.58% / 57 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2027-01-01T21:45:01.193Z"
+ "kedaluwarsa": "2027-01-01T21:50:01.549Z"
 }
