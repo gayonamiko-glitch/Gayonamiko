@@ -111526,3 +111526,10 @@
 {"at":"2027-01-01T21:31:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":484,"mode":"dev.sh"}}
 {"at":"2027-01-01T21:31:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":514,"mode":"dev.sh"}}
 {"at":"2027-01-01T21:32:21.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":541,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T21:32:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":569,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T21:32:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":578,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T21:33:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":591,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T21:33:17.000Z","peristiwa":"PULIHKAN","detail":{"sebab":"  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;   467 |       const teks = pesan ? str(pesan.content) : null;  POST /api/elsa/guru 500 in 2.7s (compile: 13ms, proxy.ts: 13ms, render: 2.7s)  GET /api/elsa 200 in 79ms (compile: 3ms, p","restart_ke":2}}
+{"at":"2027-01-01T21:33:17.000Z","peristiwa":"MULAI","detail":{"pid":7906,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-01T21:33:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T21:33:41.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/bissbol 200 in 6.9s (compile: 295ms, proxy.ts: 4ms, render: 6.6s)  GET /api/elsa/radar-roso 200 in 780ms (compile: 771ms, proxy.ts: 2ms, render: 6ms)  GET /api/elsa/radar-roso 200 in 802ms (compile: 787ms, proxy.ts: 8ms, render: 7ms) ○ Compili"}}

@@ -1,40 +1,33 @@
- GET /api/elsa 200 in 28ms (compile: 2ms, proxy.ts: 4ms, render: 22ms)
- GET /api/elsa 200 in 293ms (compile: 166ms, proxy.ts: 7ms, render: 120ms)
- GET / 200 in 298ms (compile: 45ms, render: 253ms)
-[guru-latar] sumber guru: SUMBER GURU 6/6 HIDUP — berita 46 tajuk (ELSA 10) · kalender otomatis 2 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.
-[guru-latar] mata pasar: cache file segar
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 65ms (compile: 12ms, proxy.ts: 3ms, render: 49ms)
- GET /api/elsa/nadi-harga 200 in 81ms (compile: 59ms, proxy.ts: 5ms, render: 16ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
-[guru-latar] denyut gagal: API request failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa/wallstreet 200 in 20ms (compile: 7ms, proxy.ts: 2ms, render: 11ms)
- GET /api/elsa 200 in 43ms (compile: 2ms, proxy.ts: 1989µs, render: 38ms)
- GET /api/elsa/ujian-mandiri 200 in 89ms (compile: 22ms, proxy.ts: 1851µs, render: 65ms)
- POST /api/elsa/persilangan 200 in 22ms (compile: 4ms, proxy.ts: 4ms, render: 14ms)
- GET /api/elsa/radar-roso 200 in 9ms (compile: 3ms, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa/dompet-hold 200 in 42ms (compile: 8ms, proxy.ts: 4ms, render: 30ms)
- GET /api/elsa/modal 200 in 23ms (compile: 9ms, proxy.ts: 4ms, render: 11ms)
- GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 1862µs, render: 20ms)
- GET /api/elsa 200 in 76ms (compile: 11ms, proxy.ts: 2ms, render: 63ms)
- GET /api/elsa/ujian-mandiri 200 in 73ms (compile: 3ms, proxy.ts: 1623µs, render: 69ms)
+⚠ Invalid next.config.ts options detected: 
+⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
+⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
+▲ Next.js 16.1.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://21.0.2.1:3000
+- Environments: .env
+
+✓ Starting...
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+✓ Ready in 4.5s
+ GET /api/elsa 200 in 2.5s (compile: 2.4s, proxy.ts: 48ms, render: 52ms)
+ GET /api/elsa 200 in 2.6s (compile: 2.3s, proxy.ts: 6ms, render: 310ms)
+ GET /api/elsa 200 in 2.9s (compile: 2.7s, proxy.ts: 178ms, render: 52ms)
+ GET /api/elsa 200 in 3.9s (compile: 2.7s, proxy.ts: 634ms, render: 604ms)
+ GET /api/elsa 200 in 879ms (compile: 606ms, proxy.ts: 77ms, render: 196ms)
+ GET /api/elsa 200 in 1393ms (compile: 115ms, proxy.ts: 5ms, render: 1273ms)
+ GET /api/elsa/ujian-mandiri 200 in 930ms (compile: 511ms, proxy.ts: 38ms, render: 381ms)
+ GET /api/elsa 200 in 1149ms (compile: 442ms, proxy.ts: 79ms, render: 628ms)
+ POST /api/elsa/briefing 200 in 187ms (compile: 124ms, proxy.ts: 37ms, render: 26ms)
+ GET /api/elsa 200 in 122ms (compile: 29ms, proxy.ts: 6ms, render: 87ms)
+ GET /api/elsa/radar-roso 200 in 1521ms (compile: 528ms, proxy.ts: 23ms, render: 970ms)
+ GET /api/elsa/radar-roso 200 in 2.5s (compile: 597ms, proxy.ts: 16ms, render: 1894ms)
+ GET /api/elsa/wallstreet 200 in 3.6s (compile: 402ms, proxy.ts: 14ms, render: 3.2s)
+ GET /api/elsa/wallstreet 200 in 3.2s (compile: 694ms, proxy.ts: 30ms, render: 2.5s)
+ GET /api/elsa 200 in 150ms (compile: 12ms, proxy.ts: 11ms, render: 127ms)
+ GET /api/elsa/bissbol 200 in 6.9s (compile: 361ms, proxy.ts: 31ms, render: 6.5s)
+ GET /api/elsa/bissbol 200 in 6.9s (compile: 295ms, proxy.ts: 4ms, render: 6.6s)
+ GET /api/elsa/radar-roso 200 in 780ms (compile: 771ms, proxy.ts: 2ms, render: 6ms)
+ GET /api/elsa/radar-roso 200 in 802ms (compile: 787ms, proxy.ts: 8ms, render: 7ms)
+○ Compiling / ...
+ GET /api/elsa/wallstreet 200 in 1519ms (compile: 1509ms, proxy.ts: 3ms, render: 7ms)
+ GET /api/elsa/wallstreet 200 in 1599ms (compile: 1539ms, proxy.ts: 10ms, render: 50ms)
