@@ -52682,3 +52682,8 @@
 {"at":"2027-01-01T18:03:31.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2027-01-01T18:04:33.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2027-01-01T18:05:35.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-01T18:06:50.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2027-01-01T18:07:51.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-01T18:08:53.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-01T18:09:55.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-01T18:10:56.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}

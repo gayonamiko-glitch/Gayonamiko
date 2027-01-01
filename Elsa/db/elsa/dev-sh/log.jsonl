@@ -111010,3 +111010,13 @@
 {"at":"2027-01-01T18:04:41.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":2655,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-01T18:05:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":2685,"mode":"dev.sh"}}
 {"at":"2027-01-01T18:05:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":2697,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T18:05:48.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":2722,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T18:06:01.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2027-01-01T18:06:01.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 923ms (compile: 2ms, proxy.ts: 1734µs, render: 919ms)  GET /api/elsa/wallstreet 200 in 21ms (compile: 1918µs, proxy.ts: 2ms, render: 16ms)  GET /api/elsa/nadi 200 in 110ms (compile: 6ms, proxy.ts: 5ms, render: 100ms)  GET /ap","restart_ke":1}}
+{"at":"2027-01-01T18:06:01.000Z","peristiwa":"MULAI","detail":{"pid":1235,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-01T18:06:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":86,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2027-01-01T18:06:29.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":27,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T18:06:32.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 2.6s (compile: 2.5s, proxy.ts: 39ms, render: 12ms)  GET /api/elsa/lmcf 200 in 6.7s (compile: 2.7s, proxy.ts: 368ms, render: 3.7s)  GET /api/elsa/gravitas 200 in 11.4s (compile: 1186ms, proxy.ts: 19ms, render: 10.2s)  GET /api/e","restart_ke":2}}
+{"at":"2027-01-01T18:06:33.000Z","peristiwa":"MULAI","detail":{"pid":1837,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-01T18:06:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":14,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T18:06:51.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"- Environments: .env  ✓ Starting... ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy ✓ Ready in 4.1s ○ Compiling / ... "}}
