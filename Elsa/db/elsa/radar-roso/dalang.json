@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T17:03:26.225Z",
+ "at": "2027-01-01T17:08:26.856Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
@@ -8,14 +8,13 @@
   "skor": {
    "korbanShort": 1,
    "untungShort": 0,
-   "korbanLong": 1,
+   "korbanLong": 0,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
    "funding tipis vs rata (-0.002%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "dinding ask spot imbalanced -0.77 — distribusi ke atas (FAKTA order book)",
-   "fuel magnet $792 @ 0.0881 (+1.00%) — sisi yang ditembak berikutnya (BUKTI WS)"
+   "fuel magnet $792 @ 0.0882 (+1.00%) — sisi yang ditembak berikutnya (BUKTI WS)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -33,7 +32,7 @@
     "nama": "OI-BERAT",
     "kondisi": "delta OI 12 jam melebihi ambang (posisi baru masuk)",
     "ambang": "senjata 8% · terbakar 15%",
-    "nilaiKini": "-0.1%",
+    "nilaiKini": "-0.2%",
     "status": "DINGIN",
     "arah": "NULL"
    },
@@ -49,7 +48,7 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.08812 (+1.00%)",
+    "nilaiKini": "0.08820 (+1.00%)",
     "status": "SENJATA",
     "arah": "ATAS"
    },
@@ -57,18 +56,17 @@
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "-0.775",
-    "status": "SENJATA",
-    "arah": "TURUN"
+    "nilaiKini": "-0.112",
+    "status": "DINGIN",
+    "arah": "NULL"
    }
   ],
   "pemicuTerbakar": [],
   "pemicuTersenjata": [
-   "SEROK-MAGNET",
-   "SPOT-ABSORPSI"
+   "SEROK-MAGNET"
   ],
-  "koinsidenTangga": 1,
-  "arahKoinsiden": "TURUN"
+  "koinsidenTangga": 0,
+  "arahKoinsiden": "NULL"
  },
  "f4": {
   "daftar": [
@@ -94,7 +92,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -119,7 +117,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -144,7 +142,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -169,7 +167,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -194,7 +192,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -219,7 +217,7 @@
       "harga": 0.092
      }
     ],
-    "targetSerok": 0.0881225,
+    "targetSerok": 0.0882033,
     "statusPerilaku": "KOKOH"
    }
   ],
@@ -237,7 +235,7 @@
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 544,
+   "ms": 477,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -270,17 +268,17 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2027-01-01T17:03:26.226Z"
+   "at": "2027-01-01T17:08:26.857Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "DORONG TURUN",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "F1 DORONG TURUN skor -24.4 (BBM 27, kepercayaan 60%) — funding +0.003% vs rata +0.005%, delta OI 12j -0.1%, LSR akun 0.87, imbalance -0.77; target serok 0.08812 (+1.00%) — niat sisi: SHORT-UMPU-LIKUIDASI",
+  "alasan": "F1 DORONG TURUN skor -23.2 (BBM 28, kepercayaan 65%) — funding +0.003% vs rata +0.005%, delta OI 12j -0.2%, LSR akun 0.87, imbalance -0.11; target serok 0.08820 (+1.00%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
    "arah": "ATAS",
-   "harga": 0.08812249999999999,
+   "harga": 0.08820330000000001,
    "fuel": 792.36,
    "dasar": "BUKTI",
    "nVenue": 1,
@@ -333,9 +331,9 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 2 (koinsiden 1) | split 2 masuk @ zona 0.08471 — 0.08733 (FAKTA harga kini 0.08733) | target serok 0.08812 = +1.00% dari harga; fuel $792 | invalidasi di 0.08206 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 27/100 · kepercayaan 60% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 1 (koinsiden 0) | split 2 masuk @ zona 0.08468 — 0.08730 (FAKTA harga kini 0.08730) | target serok 0.08820 = +1.00% dari harga; fuel $792 | invalidasi di 0.08213 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 28/100 · kepercayaan 65% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
-  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=4 · deltaOI=2 · lsr=2 · takerSkew=1 · likuidasiRiil=1 · serokOnchain=8 · momentum=3 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
+  "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=4 · deltaOI=2 · lsr=2 · takerSkew=1 · likuidasiRiil=1 · serokOnchain=6 · momentum=3 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)",
   "DexScreener (tanpa kunci) = arus on-chain DEX beli/jual 24j masuk serokOnchain bobot 0.2 — pasangan tipis harga terdistorsi (mis. Mantle +31%) TIDAK masuk median premium, cukup jadi kesaksian arus",
   "taker skew kini dari jejak trade resmi (Bybit recent-trade taker sungguhan, satuan sah) — lsr_taker Gate tinggal sampel punggungan berlabel CAMPURAN",
