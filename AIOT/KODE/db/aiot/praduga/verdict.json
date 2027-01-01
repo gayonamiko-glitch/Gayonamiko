@@ -1,36 +1,31 @@
 {
- "at": "2027-01-01T05:55:03.142Z",
+ "at": "2027-01-01T06:00:25.503Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 55,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 41,
- "lompatanPct": 16.27,
- "rokJam": -6.63,
- "analog": {
-  "nAnalog": 37,
-  "pctLanjut": 0,
-  "medianAkhirPct": 8.13,
-  "umurJam": 48
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 42,
+ "lompatanPct": 16.12,
+ "rokJam": -6.58,
+ "analog": null,
  "bukti": [
-  "lompatan +16.27% dari dasar 0.0476900 dalam 41 jam",
-  "ROC 6j -6.63% · kaki percepatan 24 · puncak tinggi beruntun 0",
+  "lompatan +16.12% dari dasar 0.0476900 dalam 42 jam",
+  "ROC 6j -6.58% · kaki percepatan 25 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "analog umur 48j (n=37): 0% terbukti TERUS NAIK — total akhir median +8.13% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +1.85% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j +0.91% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 16.27% dalam 41 jam, ROC 6j -6.63%, kaki 24, volume datar; 0% analog terbukti terus melaju (median akhir +8.13%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 16.12% / 42 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2027-01-01T06:05:03.142Z"
+ "kedaluwarsa": "2027-01-01T06:10:25.503Z"
 }
