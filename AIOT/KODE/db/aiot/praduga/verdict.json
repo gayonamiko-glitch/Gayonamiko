@@ -1,36 +1,31 @@
 {
- "at": "2027-01-01T13:55:01.759Z",
+ "at": "2027-01-01T14:00:24.470Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 49,
- "lompatanPct": 14.24,
- "rokJam": -2.17,
- "analog": {
-  "nAnalog": 244,
-  "pctLanjut": 84.8,
-  "medianAkhirPct": 8.06,
-  "umurJam": 4
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 50,
+ "lompatanPct": 14.13,
+ "rokJam": -1.47,
+ "analog": null,
  "bukti": [
-  "lompatan +14.24% dari dasar 0.0476900 dalam 49 jam",
-  "ROC 6j -2.17% · kaki percepatan 28 · puncak tinggi beruntun 0",
+  "lompatan +14.13% dari dasar 0.0476900 dalam 50 jam",
+  "ROC 6j -1.47% · kaki percepatan 29 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "analog umur 4j (n=244): 84.8% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j +1.83% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j +1.60% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 14.24% dalam 49 jam, ROC 6j -2.17%, kaki 28, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 14.13% / 50 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2027-01-01T14:05:01.759Z"
+ "kedaluwarsa": "2027-01-01T14:10:24.470Z"
 }
