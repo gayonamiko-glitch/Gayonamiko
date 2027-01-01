@@ -1,40 +1,40 @@
- GET /api/elsa 200 in 22ms (compile: 1759µs, proxy.ts: 1859µs, render: 18ms)
- GET /api/elsa/kesegaran 200 in 7ms (compile: 1926µs, proxy.ts: 2ms, render: 3ms)
- GET /api/elsa 200 in 23ms (compile: 1819µs, proxy.ts: 1948µs, render: 19ms)
- GET /api/elsa 200 in 25ms (compile: 1906µs, proxy.ts: 3ms, render: 20ms)
- GET /api/elsa/organ 200 in 8ms (compile: 1812µs, proxy.ts: 1846µs, render: 4ms)
- GET /api/elsa/automata 200 in 521ms (compile: 496ms, proxy.ts: 2ms, render: 23ms)
- GET /api/elsa 200 in 30ms (compile: 3ms, proxy.ts: 5ms, render: 22ms)
- GET /api/elsa/permenit 200 in 13ms (compile: 3ms, proxy.ts: 2ms, render: 9ms)
- GET /api/elsa 200 in 31ms (compile: 3ms, proxy.ts: 2ms, render: 26ms)
- GET /api/elsa/kesehatan 200 in 47ms (compile: 4ms, proxy.ts: 3ms, render: 40ms)
- GET /api/elsa 200 in 58ms (compile: 4ms, proxy.ts: 5ms, render: 50ms)
- GET /api/elsa/bissbol 200 in 36ms (compile: 15ms, proxy.ts: 1970µs, render: 19ms)
- GET /api/elsa/wallstreet 200 in 191ms (compile: 66ms, proxy.ts: 3ms, render: 121ms)
- GET /api/elsa/rantai 200 in 35ms (compile: 18ms, proxy.ts: 3ms, render: 14ms)
- GET /api/elsa 200 in 92ms (compile: 32ms, proxy.ts: 4ms, render: 57ms)
- GET /api/elsa 200 in 374ms (compile: 48ms, proxy.ts: 8ms, render: 319ms)
- GET /api/elsa/radar-roso 200 in 685ms (compile: 53ms, proxy.ts: 36ms, render: 596ms)
- GET /api/elsa/radar-roso 200 in 742ms (compile: 103ms, proxy.ts: 3ms, render: 637ms)
- GET /api/elsa/wallstreet 200 in 11ms (compile: 5ms, proxy.ts: 2ms, render: 4ms)
- GET /api/elsa/nadi 200 in 93ms (compile: 6ms, proxy.ts: 1808µs, render: 86ms)
- GET /api/elsa/tokenomik 200 in 14ms (compile: 5ms, proxy.ts: 4ms, render: 5ms)
- GET /api/elsa 200 in 54ms (compile: 5ms, proxy.ts: 4ms, render: 45ms)
- GET /api/elsa 200 in 24ms (compile: 3ms, proxy.ts: 3ms, render: 18ms)
- GET /api/elsa/bissbol 200 in 8ms (compile: 3ms, proxy.ts: 1748µs, render: 4ms)
- GET /api/elsa/radar-roso 200 in 7ms (compile: 2ms, proxy.ts: 1580µs, render: 3ms)
- GET /api/elsa/wallstreet 200 in 8ms (compile: 2ms, proxy.ts: 1610µs, render: 4ms)
- GET /api/elsa/nadi 200 in 68ms (compile: 2ms, proxy.ts: 1534µs, render: 65ms)
- GET /api/elsa/kemurnian 200 in 13ms (compile: 4ms, proxy.ts: 2ms, render: 6ms)
- GET /api/elsa 200 in 25ms (compile: 2ms, proxy.ts: 2ms, render: 20ms)
- GET /api/elsa 200 in 23ms (compile: 1728µs, proxy.ts: 1868µs, render: 19ms)
- GET /api/elsa 200 in 99ms (compile: 8ms, proxy.ts: 4ms, render: 88ms)
- GET /api/elsa/ujian-mandiri 200 in 95ms (compile: 3ms, proxy.ts: 1740µs, render: 91ms)
- POST /api/elsa/persilangan 200 in 59ms (compile: 3ms, proxy.ts: 3ms, render: 52ms)
- GET /api/elsa/sadap 200 in 14ms (compile: 3ms, proxy.ts: 2ms, render: 9ms)
- GET /api/elsa 200 in 152ms (compile: 82ms, proxy.ts: 35ms, render: 35ms)
- GET /api/elsa/bissbol 200 in 145ms (compile: 103ms, proxy.ts: 29ms, render: 14ms)
- GET /api/elsa/wallstreet 200 in 136ms (compile: 49ms, proxy.ts: 27ms, render: 61ms)
- GET /api/elsa/lmcf 200 in 9ms (compile: 3ms, proxy.ts: 2ms, render: 4ms)
- GET /api/elsa 200 in 98ms (compile: 3ms, proxy.ts: 3ms, render: 92ms)
- GET /api/elsa 200 in 69ms (compile: 38ms, proxy.ts: 3ms, render: 27ms)
+ GET /api/elsa 200 in 28ms (compile: 2ms, proxy.ts: 4ms, render: 22ms)
+ GET /api/elsa 200 in 293ms (compile: 166ms, proxy.ts: 7ms, render: 120ms)
+ GET / 200 in 298ms (compile: 45ms, render: 253ms)
+[guru-latar] sumber guru: SUMBER GURU 6/6 HIDUP — berita 46 tajuk (ELSA 10) · kalender otomatis 2 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.
+[guru-latar] mata pasar: cache file segar
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:464:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
+  462 |     try {
+  463 |       const zai = await ZAI.create();
+> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  465 |       const pilihan = arr(c?.choices);
+  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  467 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa 200 in 65ms (compile: 12ms, proxy.ts: 3ms, render: 49ms)
+ GET /api/elsa/nadi-harga 200 in 81ms (compile: 59ms, proxy.ts: 5ms, render: 16ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:464:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
+    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
+  462 |     try {
+  463 |       const zai = await ZAI.create();
+> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  465 |       const pilihan = arr(c?.choices);
+  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  467 |       const teks = pesan ? str(pesan.content) : null;
+[guru-latar] denyut gagal: API request failed with status 429: {"error":"Too many requests, please try again later"}
+ GET /api/elsa/wallstreet 200 in 20ms (compile: 7ms, proxy.ts: 2ms, render: 11ms)
+ GET /api/elsa 200 in 43ms (compile: 2ms, proxy.ts: 1989µs, render: 38ms)
+ GET /api/elsa/ujian-mandiri 200 in 89ms (compile: 22ms, proxy.ts: 1851µs, render: 65ms)
+ POST /api/elsa/persilangan 200 in 22ms (compile: 4ms, proxy.ts: 4ms, render: 14ms)
+ GET /api/elsa/radar-roso 200 in 9ms (compile: 3ms, proxy.ts: 2ms, render: 3ms)
+ GET /api/elsa/dompet-hold 200 in 42ms (compile: 8ms, proxy.ts: 4ms, render: 30ms)
+ GET /api/elsa/modal 200 in 23ms (compile: 9ms, proxy.ts: 4ms, render: 11ms)
+ GET /api/elsa 200 in 25ms (compile: 3ms, proxy.ts: 1862µs, render: 20ms)
+ GET /api/elsa 200 in 76ms (compile: 11ms, proxy.ts: 2ms, render: 63ms)
+ GET /api/elsa/ujian-mandiri 200 in 73ms (compile: 3ms, proxy.ts: 1623µs, render: 69ms)
