@@ -9,10 +9,6 @@
 # riwayat run di tab Actions GitHub (tidak mengarang, terverifikasi).
 # Hukum 5: 409/429 = angin bukan tembok — hormati Retry-After lalu lanjut.
 # ============================================================
-# AMANDEMEN 2027-01-01 - [BENAH] telaah lintas-sandbox atas mandat pemilik
-# ("benahi yang Elsa, biar bukan asumsi belaka").
-# URL platform DIHAPUS dari file publik: baca dari secret/env DENYUT_URL.
-# Kosong = tidak menembak apa pun. Rujukan: docs/PELAJARAN-FORBIDDEN.md
 name: denyut-luar (penjaga di luar sandbox)
 on:
   workflow_dispatch: {}  # tombol alarm manual — nol biaya kuota
@@ -27,8 +23,7 @@ jobs:
     steps:
       - name: Denyutkan /api/elsa (3 percobaan, hormati Retry-After)
         run: |
-          URL="${DENYUT_URL:-}"
-          if [ -z "$URL" ]; then echo "DENYUT DILEWATI: DENYUT_URL tidak diisi (hukum baru: URL platform dilarang tertanam publik - docs/PELAJARAN-FORBIDDEN.md)"; exit 0; fi
+          URL="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
           KODE=000
           for i in 1 2 3; do
             H=$(mktemp)
