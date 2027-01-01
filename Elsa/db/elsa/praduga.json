@@ -1,10 +1,10 @@
 {
- "at": "2027-01-01T16:08:37.222Z",
+ "at": "2027-01-01T16:14:40.532Z",
  "koin": {
   "ELSAUSDT": {
-   "at": "2027-01-01T16:08:37.222Z",
-   "venue": "bybit",
-   "hargaKini": 0.08703,
+   "at": "2027-01-01T16:14:40.532Z",
+   "venue": "mexc",
+   "hargaKini": 0.08684,
    "legRingkas": "tanpa leg ≥2x pada 14 hari",
    "vonis": "TANPA_LEG 0/100",
    "nLuka": 0,
