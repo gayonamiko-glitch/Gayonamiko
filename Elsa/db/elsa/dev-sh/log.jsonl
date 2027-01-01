@@ -111810,3 +111810,16 @@
 {"at":"2027-01-01T23:13:58.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":870,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-01T23:14:10.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":882,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-01T23:14:22.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":894,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-01T23:14:29.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2027-01-01T23:14:29.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/jalur 200 in 255ms (compile: 33ms, proxy.ts: 3ms, render: 219ms)  GET /api/elsa/tokenomik 200 in 322ms (compile: 315ms, proxy.ts: 2ms, render: 5ms)  GET /api/elsa/gravitas 200 in 515ms (compile: 132ms, proxy.ts: 1801µs, render: 381ms)  GET /api","restart_ke":1}}
+{"at":"2027-01-01T23:14:29.000Z","peristiwa":"MULAI","detail":{"pid":24148,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-01T23:14:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":23,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:15:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":53,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:15:53.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":84,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:16:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":82,"node_rss_mb":0,"uptime_detik":114,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:16:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":78,"node_rss_mb":0,"uptime_detik":144,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:17:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":175,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:17:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":205,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:18:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":235,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:18:55.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":83,"node_rss_mb":0,"uptime_detik":266,"mode":"dev.sh"}}
+{"at":"2027-01-01T23:19:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":296,"mode":"dev.sh"}}
