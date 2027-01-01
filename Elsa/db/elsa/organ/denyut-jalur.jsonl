@@ -1621,3 +1621,5 @@
 {"at":"2027-01-01T15:47:55.350Z","id":"jalur","ok":true,"durMs":2351,"intervalAktualMs":900033,"catatan":"4 kemampuan GENTING + 1 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus"}
 {"at":"2027-01-01T16:02:45.506Z","id":"jalur","ok":true,"durMs":1985,"intervalAktualMs":900091,"catatan":"4 kemampuan GENTING + 1 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus"}
 {"at":"2027-01-01T16:02:55.446Z","id":"jalur","ok":true,"durMs":11189,"intervalAktualMs":900096,"catatan":"4 kemampuan GENTING + 2 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus"}
+{"at":"2027-01-01T16:17:46.214Z","id":"jalur","ok":true,"durMs":2648,"intervalAktualMs":null,"catatan":"5 kemampuan GENTING + 3 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus"}
+{"at":"2027-01-01T16:17:55.571Z","id":"jalur","ok":true,"durMs":20437,"intervalAktualMs":900125,"catatan":"4 kemampuan GENTING + 2 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus"}

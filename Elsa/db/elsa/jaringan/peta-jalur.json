@@ -1,46 +1,58 @@
 {
- "at": "2027-01-01T16:03:06.634Z",
+ "at": "2027-01-01T16:18:16.007Z",
  "kemampuan": [
   {
    "id": "candle-1d",
    "label": "candle harian (arena/praduga/warisan)",
    "nJalur": 3,
-   "nHidup": 3,
+   "nHidup": 2,
    "hidup": [
-    "bybit(328ms)",
-    "gate(743ms)",
-    "mexc(376ms)"
+    "bybit(86ms)",
+    "gate(253ms)"
    ],
-   "mati": [],
+   "mati": [
+    {
+     "nama": "mexc",
+     "catatan": "HTTP 403"
+    }
+   ],
    "status": "LENGKAP",
-   "detikTerakhir": 743
+   "detikTerakhir": 253
   },
   {
    "id": "candle-1h",
    "label": "candle 1 jam (verifikasi hasil/lintasan)",
    "nJalur": 3,
-   "nHidup": 3,
+   "nHidup": 2,
    "hidup": [
-    "bybit(52ms)",
-    "gate(218ms)",
-    "mexc(66ms)"
+    "bybit(49ms)",
+    "gate(83ms)"
    ],
-   "mati": [],
+   "mati": [
+    {
+     "nama": "mexc",
+     "catatan": "The operation was aborted due to timeout"
+    }
+   ],
    "status": "LENGKAP",
-   "detikTerakhir": 218
+   "detikTerakhir": 9000
   },
   {
    "id": "candle-1m",
    "label": "candle menit (bissbol pengadilan bola)",
    "nJalur": 2,
-   "nHidup": 2,
+   "nHidup": 1,
    "hidup": [
-    "bybit(43ms)",
-    "mexc(68ms)"
+    "bybit(66ms)"
    ],
-   "mati": [],
-   "status": "LENGKAP",
-   "detikTerakhir": 68
+   "mati": [
+    {
+     "nama": "mexc",
+     "catatan": "The operation was aborted due to timeout"
+    }
+   ],
+   "status": "GENTING",
+   "detikTerakhir": 8999
   },
   {
    "id": "ticker",
@@ -49,12 +61,12 @@
    "nHidup": 3,
    "hidup": [
     "bybit(63ms)",
-    "gate(64ms)",
-    "mexc(64ms)"
+    "gate(88ms)",
+    "mexc(85ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 64
+   "detikTerakhir": 88
   },
   {
    "id": "funding",
@@ -62,12 +74,12 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "bybit(46ms)",
-    "bingx(65ms)"
+    "bybit(44ms)",
+    "bingx(59ms)"
    ],
    "mati": [],
    "status": "LENGKAP",
-   "detikTerakhir": 65
+   "detikTerakhir": 59
   },
   {
    "id": "open-interest",
@@ -75,7 +87,7 @@
    "nJalur": 2,
    "nHidup": 2,
    "hidup": [
-    "bybit(45ms)",
+    "bybit(43ms)",
     "gate(59ms)"
    ],
    "mati": [],
@@ -88,11 +100,11 @@
    "nJalur": 1,
    "nHidup": 1,
    "hidup": [
-    "bybit(49ms)"
+    "bybit(48ms)"
    ],
    "mati": [],
    "status": "GENTING",
-   "detikTerakhir": 49
+   "detikTerakhir": 48
   },
   {
    "id": "likuidasi-rest",
@@ -112,7 +124,7 @@
    "nJalur": 2,
    "nHidup": 1,
    "hidup": [
-    "bybit-announcements(51ms)"
+    "bybit-announcements(56ms)"
    ],
    "mati": [
     {
@@ -121,24 +133,26 @@
     }
    ],
    "status": "GENTING",
-   "detikTerakhir": 63
+   "detikTerakhir": 83
   },
   {
    "id": "harga-agregat",
    "label": "harga agregator independen (pembanding venue)",
    "nJalur": 2,
-   "nHidup": 1,
-   "hidup": [
-    "llama(49ms)"
-   ],
+   "nHidup": 0,
+   "hidup": [],
    "mati": [
     {
+     "nama": "llama",
+     "catatan": "fetch failed"
+    },
+    {
      "nama": "paprika",
-     "catatan": "HTTP 402"
+     "catatan": "fetch failed"
     }
    ],
-   "status": "GENTING",
-   "detikTerakhir": 49
+   "status": "PADAM",
+   "detikTerakhir": 503
   },
   {
    "id": "onchain-base",
@@ -157,7 +171,7 @@
     }
    ],
    "status": "PADAM",
-   "detikTerakhir": 228
+   "detikTerakhir": 232
   },
   {
    "id": "berita",
@@ -165,74 +179,68 @@
    "nJalur": 3,
    "nHidup": 2,
    "hidup": [
-    "google-news-elsa(39ms)",
-    "decrypt(287ms)"
+    "cointelegraph(35ms)",
+    "decrypt(43ms)"
    ],
    "mati": [
     {
-     "nama": "cointelegraph",
+     "nama": "google-news-elsa",
      "catatan": "fetch failed"
     }
    ],
    "status": "LENGKAP",
-   "detikTerakhir": 504
+   "detikTerakhir": 254
   },
   {
    "id": "makro",
    "label": "makro (FNG + TVL chain)",
    "nJalur": 2,
-   "nHidup": 0,
-   "hidup": [],
-   "mati": [
-    {
-     "nama": "alternative-me-fng",
-     "catatan": "The operation was aborted due to timeout"
-    },
-    {
-     "nama": "llama-chains",
-     "catatan": "fetch failed"
-    }
+   "nHidup": 2,
+   "hidup": [
+    "alternative-me-fng(780ms)",
+    "llama-chains(44ms)"
    ],
-   "status": "PADAM",
-   "detikTerakhir": 9001
+   "mati": [],
+   "status": "LENGKAP",
+   "detikTerakhir": 780
   }
  ],
  "alarm": [
   {
-   "at": "2027-01-01T16:02:56.716Z",
+   "at": "2027-01-01T16:18:13.826Z",
+   "kemampuan": "candle-1m",
+   "status": "GENTING",
+   "teks": "JALUR GENTING — tinggal bybit hidup; mexc mati — satu perubahan alamat lagi = kebutaan"
+  },
+  {
+   "at": "2027-01-01T16:18:14.083Z",
    "kemampuan": "lsr",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal bybit hidup;  mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2027-01-01T16:02:56.786Z",
+   "at": "2027-01-01T16:18:14.152Z",
    "kemampuan": "likuidasi-rest",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal gate hidup;  mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2027-01-01T16:02:56.849Z",
+   "at": "2027-01-01T16:18:14.236Z",
    "kemampuan": "pengumuman",
    "status": "GENTING",
    "teks": "JALUR GENTING — tinggal bybit-announcements hidup; binance-cms mati — satu perubahan alamat lagi = kebutaan"
   },
   {
-   "at": "2027-01-01T16:02:56.900Z",
+   "at": "2027-01-01T16:18:14.739Z",
    "kemampuan": "harga-agregat",
-   "status": "GENTING",
-   "teks": "JALUR GENTING — tinggal llama hidup; paprika mati — satu perubahan alamat lagi = kebutaan"
+   "status": "PADAM",
+   "teks": "KEMAMPUAN PADAM — semua 2 jalur menolak: llama: fetch failed · paprika: fetch failed — operan lain wajib membangun jalur pengganti SEKARANG"
   },
   {
-   "at": "2027-01-01T16:02:57.128Z",
+   "at": "2027-01-01T16:18:14.972Z",
    "kemampuan": "onchain-base",
    "status": "PADAM",
    "teks": "KEMAMPUAN PADAM — semua 2 jalur menolak: blockscout-token: HTTP 429 · blockscout-holders: HTTP 429 — operan lain wajib membangun jalur pengganti SEKARANG"
-  },
-  {
-   "at": "2027-01-01T16:03:06.634Z",
-   "kemampuan": "makro",
-   "status": "PADAM",
-   "teks": "KEMAMPUAN PADAM — semua 2 jalur menolak: alternative-me-fng: The operation was aborted due to timeout · llama-chains: fetch failed — operan lain wajib membangun jalur pengganti SEKARANG"
   }
  ],
  "ringkas": {
@@ -240,7 +248,7 @@
   "nLengkap": 7,
   "nGenting": 4,
   "nPadam": 2,
-  "nJalurHidup": 21
+  "nJalurHidup": 19
  },
  "catatan": "4 kemampuan GENTING + 2 PADAM — lihat alarm; cari penyedia pengganti tanpa kunci sebelum jalur terakhir putus",
  "ringkas2": {
@@ -249,6 +257,6 @@
   "nLengkap": 7,
   "nGenting": 4,
   "nPadam": 2,
-  "nJalurHidup": 21
+  "nJalurHidup": 19
  }
 }
