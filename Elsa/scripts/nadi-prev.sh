@@ -5,7 +5,14 @@
 # adalah salah satu nadi hidup — dilarang padam lebih dari
 # beberapa detik... atau digantikan linknya") + V23 KUNCI LINK
 # (mandat pemilik 2026-11-29: "web preview nya dilarang berubah
-# link nya harus sama dengan versi lama").
+# link nya harus sama dengan versi lama") + V24 GANTI LINK BARU
+# (mandat pemilik 2027-01-01: "karena gak mungkin lagi kita pakai
+# link preview lama kita ganti aja" — link panel lama
+# preview-chat-c3b5f2b2...space-z.ai diblokir Function Compute
+# 403 'preview traffic cannot access control plane' DI PLATFORM,
+# tak bisa dipulihkan dari dalam sandbox; izin eksplisit pemilik
+# menggantikan kunci 2026-11-29. Link baru = situs publik ZCode
+# Sites, dideploy produksi standalone: elsa-usdt-50mv.zai-ai.site).
 #
 # Tugas tiap denyut (dipanggil watchdog tiap 60 dtk / cron tiap
 # 5 mnt):
@@ -48,14 +55,16 @@ catat() { # $1 kejadian, $2 detail json siap-pakai
 # URL resmi = link lama, diturunkan dari chat_id sesi hidup ini.
 # Instance mana pun yang menaruh URL lain di status file → DITOLAK,
 # dipaksa balik ke link resmi, tercatat LINK-BERUBAH-DITOLAK.
-URL_RESMI="https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa"
+URL_RESMI="https://elsa-usdt-50mv.zai-ai.site/api/elsa"
+# Link lama (arsip, sudah diblokir platform 403 sejak 2026-12-31):
+#   https://preview-chat-c3b5f2b2-c986-494c-a24f-cf4a781efc30.space-z.ai/api/elsa
 
 URL_AKTIF="${1:-}"
 if [ -z "$URL_AKTIF" ] && [ -f "$STATUS" ]; then
   URL_AKTIF=$(python3 -c "import json;print(json.load(open('$STATUS')).get('urlAktif',''))" 2>/dev/null || echo '')
 fi
 if [ -n "$URL_AKTIF" ] && [ "$URL_AKTIF" != "$URL_RESMI" ]; then
-  catat LINK-BERUBAH-DITOLAK "{\"url_tak_sah\":\"${URL_AKTIF}\",\"dipaksa_ke\":\"resmi (link lama, chat_id sesi ini)\",\"hukum\":\"mandat pemilik 2026-11-29: link dilarang berubah dari versi lama\"}"
+  catat LINK-BERUBAH-DITOLAK "{\"url_tak_sah\":\"${URL_AKTIF}\",\"dipaksa_ke\":\"resmi (situs publik ZCode Sites, mandat pemilik 2027-01-01 'kita ganti aja')\",\"hukum\":\"mandat pemilik 2027-01-01: link resmi = elsa-usdt-50mv.zai-ai.site; link panel lama 403 platform\"}"
   URL_AKTIF="$URL_RESMI"
 fi
 if [ -z "$URL_AKTIF" ]; then

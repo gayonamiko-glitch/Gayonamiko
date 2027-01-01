@@ -70,3 +70,7 @@ server.log
 
 # Deployment mirror internal (GitHub folder Elsa/)
 /.git-deploy/
+
+# ZCode Sites stage & build salinan (skill site-deploy)
+.zcode-site/
+.zsite-build/
