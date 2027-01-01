@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-01 05:32 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-01 05:37 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05598     MODE: PENUH
+HARGA KINI      : 0.05543     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 23.4% · magnet<=6%: BUTA)
@@ -15,13 +15,13 @@ AGENDA          : BUTA/100
 DORONG          : 39  (fuelAhead 0 · holdWall 100 · absorpsi 50 · bait 17)
 SERET           : 48  (fuelBelow 100 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
 SKOR            : -9 → ARAH: SEIMBANG (cenderung TURUN tipis -9)
-ZONA SEROK      : dari 0.05598 ke 0.05430  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.05543 ke 0.05432  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08397 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05598 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05598 → 0.05430
+DOMPET TUA      : 0x71db8df0… · lepas 0.08314 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05543 → BUTA
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05543 → 0.05432
 GOLONGAN        : BAIT — golongan korban dominan (125/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
@@ -31,7 +31,7 @@ TANGGA          : pompa [hidup] · puncak [mati] · turunkan [hidup] · serok [h
 ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding naik ke 50 (kini 75).
 
 --- VERDICT & PEMICU ---
-VERDICT         : MERENCANAKAN (target tangga: BAHAN_BAKAR_SIAP)
+VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05598 · 24j 3.5% · funding 0.00005% · OI 7d 23.4%
+YANG TERLIHAT   : harga 0.05543 · 24j 2.7% · funding 0.00005% · OI 7d 23.4%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
