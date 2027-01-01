@@ -1,0 +1,64 @@
+{
+ "at": "2027-01-01T04:16:19Z",
+ "detakKe": 2532,
+ "menitDianalisis": 1440,
+ "evaluasi": {
+  "flip_momentum_naik": {
+   "kejadian": 426,
+   "teruji": 411,
+   "rata_maju5m": 0.01,
+   "putusan": "LEMAH"
+  },
+  "flip_momentum_turun": {
+   "kejadian": 245,
+   "teruji": 244,
+   "rata_maju5m": -0.0138,
+   "putusan": "LEMAH"
+  },
+  "tape_berat_jual": {
+   "kejadian": 137,
+   "teruji": 137,
+   "rata_maju5m": -0.0035,
+   "putusan": "LEMAH"
+  },
+  "tape_berat_beli": {
+   "kejadian": 42,
+   "teruji": 42,
+   "rata_maju5m": -0.1083,
+   "putusan": "LEMAH"
+  },
+  "funding_panas": {
+   "kejadian": 0,
+   "teruji": 0,
+   "rata_maju5m": null,
+   "putusan": "BELUM-CUKUP-BUKTI"
+  },
+  "volatilitas_ayun_pnl_gt5": {
+   "banding": 1389,
+   "kejadian": 4,
+   "rasio": 0.003
+  },
+  "jam_terbaik": [
+   {
+    "jam": "17",
+    "n": 119,
+    "rata_maju5m": 0.1867
+   }
+  ],
+  "jam_terburuk": [
+   {
+    "jam": "07",
+    "n": 40,
+    "rata_maju5m": -0.1614
+   }
+  ]
+ },
+ "rumusTerkonfirmasi": [],
+ "pelajaranLemah": [
+  "flip_momentum_naik",
+  "flip_momentum_turun",
+  "tape_berat_jual",
+  "tape_berat_beli"
+ ],
+ "sumber": "pantau-permenit.jsonl (uji-maju 5 mnt, tanpa angka rekaan)"
+}

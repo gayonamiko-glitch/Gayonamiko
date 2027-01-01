@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/elsa/observasi/route.js")
+R.c("server/chunks/[root-of-the-server]__186ca6d5._.js")
+R.c("server/chunks/_zsite-build_src_lib_elsa_observasi_ts_cf1a4119._.js")
+R.c("server/chunks/[root-of-the-server]__74870a8d._.js")
+R.c("server/chunks/[root-of-the-server]__8f5ebbc3._.js")
+R.c("server/chunks/_zsite-build_src_lib_elsa_ignisi_ts_c94729a1._.js")
+R.c("server/chunks/node_modules_next_1402a1da._.js")
+R.c("server/chunks/_zsite-build_src_lib_elsa_ecd2d70e._.js")
+R.c("server/chunks/_zsite-build__next-internal_server_app_api_elsa_observasi_route_actions_9a67acd0.js")
+R.m(64620)
+module.exports=R.m(64620).exports

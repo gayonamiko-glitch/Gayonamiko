@@ -1,0 +1,277 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/radar-roso/[koin]",
+      "regex": "^/api/radar\\-roso/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPkoin": "nxtPkoin"
+      },
+      "namedRegex": "^/api/radar\\-roso/(?<nxtPkoin>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/[...jalur]",
+      "regex": "^/api/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPjalur": "nxtPjalur"
+      },
+      "namedRegex": "^/api/(?<nxtPjalur>.+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/api",
+      "regex": "^/api(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api(?:/)?$"
+    },
+    {
+      "page": "/api/elsa",
+      "regex": "^/api/elsa(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/aspek",
+      "regex": "^/api/elsa/aspek(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/aspek(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/automata",
+      "regex": "^/api/elsa/automata(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/automata(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/basi",
+      "regex": "^/api/elsa/basi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/basi(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/bissbol",
+      "regex": "^/api/elsa/bissbol(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/bissbol(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/briefing",
+      "regex": "^/api/elsa/briefing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/briefing(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/dompet-hold",
+      "regex": "^/api/elsa/dompet\\-hold(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/dompet\\-hold(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/gravitas",
+      "regex": "^/api/elsa/gravitas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/gravitas(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/guru",
+      "regex": "^/api/elsa/guru(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/guru(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/jalur",
+      "regex": "^/api/elsa/jalur(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/jalur(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/kemurnian",
+      "regex": "^/api/elsa/kemurnian(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/kemurnian(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/kesegaran",
+      "regex": "^/api/elsa/kesegaran(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/kesegaran(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/kesehatan",
+      "regex": "^/api/elsa/kesehatan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/kesehatan(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/lmcf",
+      "regex": "^/api/elsa/lmcf(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/lmcf(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/modal",
+      "regex": "^/api/elsa/modal(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/modal(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/mossad",
+      "regex": "^/api/elsa/mossad(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/mossad(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/nadi",
+      "regex": "^/api/elsa/nadi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/nadi(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/nadi-harga",
+      "regex": "^/api/elsa/nadi\\-harga(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/nadi\\-harga(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/observasi",
+      "regex": "^/api/elsa/observasi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/observasi(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/organ",
+      "regex": "^/api/elsa/organ(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/organ(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/permenit",
+      "regex": "^/api/elsa/permenit(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/permenit(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/persilangan",
+      "regex": "^/api/elsa/persilangan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/persilangan(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/pertumbuhan",
+      "regex": "^/api/elsa/pertumbuhan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/pertumbuhan(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/praduga",
+      "regex": "^/api/elsa/praduga(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/praduga(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/radar-roso",
+      "regex": "^/api/elsa/radar\\-roso(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/radar\\-roso(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/rantai",
+      "regex": "^/api/elsa/rantai(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/rantai(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/sadap",
+      "regex": "^/api/elsa/sadap(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/sadap(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/sinaps",
+      "regex": "^/api/elsa/sinaps(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/sinaps(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/tokenomik",
+      "regex": "^/api/elsa/tokenomik(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/tokenomik(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/ujian-mandiri",
+      "regex": "^/api/elsa/ujian\\-mandiri(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/ujian\\-mandiri(?:/)?$"
+    },
+    {
+      "page": "/api/elsa/wallstreet",
+      "regex": "^/api/elsa/wallstreet(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/elsa/wallstreet(?:/)?$"
+    },
+    {
+      "page": "/bertahan",
+      "regex": "^/bertahan(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bertahan(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

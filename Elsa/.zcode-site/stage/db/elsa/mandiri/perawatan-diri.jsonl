@@ -1,0 +1,56 @@
+{"at":"2026-12-31T06:40:28.000Z","peristiwa":"CADANGAN-OK","detail":{"paket":797,"ukuran_mb":346,"durasi_dtk":38}}
+{"at":"2026-12-31T06:47:48.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T06:48:04.000Z","peristiwa":"SALINAN-KURANG","detail":{"paket":0,"indeks":797,"bin":,"tar_err":"tar: node_modules: Cannot mkdir: No space left on device tar: node_modules: Cannot mkdir: No space left on device tar: node_modules/preact-render-to-string: Can"}}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"BUN-INSTALL-GAGAL","detail":{"keluar":"[0.62ms] ".env" bun install v1.3.14 (0d9b296a) ENOSPC: No space left on device: could not create the "node_modules" directory (mkdir) "}}
+{"at":"2026-12-31T06:48:05.000Z","peristiwa":"DEPS-GAGAL-PULIH","detail":{"paket":0,"indeks":797}}
+{"at":"2026-12-31T06:50:05.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T06:50:08.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":100,"sisa_sebelum_mb":0,"sisa_sesudah_mb":0,"kembali_mb":0,"durasi_dtk":3}}
+{"at":"2026-12-31T06:51:45.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T06:52:12.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":27,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0}}}
+{"at":"2026-12-31T06:59:30.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T06:59:43.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":13,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0}}}
+{"at":"2026-12-31T07:00:21.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T07:00:21.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":99,"sisa_sebelum_mb":0,"sisa_sesudah_mb":184,"kembali_mb":184,"durasi_dtk":1}}
+{"at":"2026-12-31T07:09:04.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:09:16.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":12,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0}}}
+{"at":"2026-12-31T07:09:45.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T07:09:45.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":100,"sisa_sebelum_mb":0,"sisa_sesudah_mb":85,"kembali_mb":85,"durasi_dtk":1}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DISK-PENUH","detail":{"pct":93,"sisa_mb":672,"ambang":85}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":93,"pct_sesudah":93,"sisa_sebelum_mb":672,"sisa_sesudah_mb":670,"kembali_mb":-2,"durasi_dtk":0}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"RUANG-KURANG","detail":{"sisa_mb":664,"perlu_mb":1806,"aksi":"bebaskan darurat sebelum ekstraksi"}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":".next","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"cache-bun","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:11:02.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"snapshot-cermin-tertua","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:11:18.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":715,"indeks":797,"durasi_dtk":16,"bin":{"diperbaiki": 0, "gagal": ["eslint", "uvu", "prisma"], "nGagal": 3}}}
+{"at":"2026-12-31T07:12:24.000Z","peristiwa":"DISK-PENUH","detail":{"pct":95,"sisa_mb":522,"ambang":85}}
+{"at":"2026-12-31T07:12:24.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":95,"pct_sesudah":95,"sisa_sebelum_mb":522,"sisa_sesudah_mb":521,"kembali_mb":-1,"durasi_dtk":0}}
+{"at":"2026-12-31T07:13:29.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":85}}
+{"at":"2026-12-31T07:13:29.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":100,"sisa_sebelum_mb":0,"sisa_sesudah_mb":0,"kembali_mb":0,"durasi_dtk":0}}
+{"at":"2026-12-31T07:16:51.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T07:16:51.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":99,"sisa_sebelum_mb":0,"sisa_sesudah_mb":126,"kembali_mb":126,"durasi_dtk":0}}
+{"at":"2026-12-31T07:18:01.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":715,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:18:21.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":20,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0},"next_jalan":true}}
+{"at":"2026-12-31T07:22:28.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:22:50.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":22,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0},"next_jalan":true}}
+{"at":"2026-12-31T07:23:30.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T07:23:30.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":100,"sisa_sebelum_mb":0,"sisa_sesudah_mb":0,"kembali_mb":0,"durasi_dtk":0}}
+{"at":"2026-12-31T07:23:38.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":797,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:23:59.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":21,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0},"next_jalan":true}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DISK-PENUH","detail":{"pct":91,"sisa_mb":900,"ambang":85}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":91,"pct_sesudah":91,"sisa_sebelum_mb":900,"sisa_sesudah_mb":900,"kembali_mb":0,"durasi_dtk":0}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DEPS-RUSAK","detail":{"paket":0,"indeks":797,"pesan":"node_modules hilang/rusak — pemulihan dimulai"}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"RUANG-KURANG","detail":{"sisa_mb":900,"perlu_mb":1806,"aksi":"bebaskan darurat sebelum ekstraksi"}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":".next","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"cache-bun","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"snapshot-cermin-tertua","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:25:54.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"cermin-live","alasan":"ruang ekstraksi tidak cukup (cermin dibangun ulang dari db/elsa)"}}
+{"at":"2026-12-31T07:26:14.000Z","peristiwa":"SALINAN-SETENGAH","detail":{"paket":598,"indeks":797,"aksi":"buang + ruang lebih besar + ekstrak ulang"}}
+{"at":"2026-12-31T07:26:15.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":".next","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:26:15.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"cache-bun","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:26:15.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"snapshot-cermin-tertua","alasan":"ruang ekstraksi tidak cukup"}}
+{"at":"2026-12-31T07:26:15.000Z","peristiwa":"DARURAT-HAPUS","detail":{"target":"cermin-live","alasan":"ruang ekstraksi tidak cukup (cermin dibangun ulang dari db/elsa)"}}
+{"at":"2026-12-31T07:26:34.000Z","peristiwa":"DEPS-PULIH","detail":{"cara":"salinan-lokal","paket":797,"indeks":797,"durasi_dtk":40,"bin":{"diperbaiki": 0, "gagal": [], "nGagal": 0},"next_jalan":true}}
+{"at":"2026-12-31T07:27:21.000Z","peristiwa":"DISK-PENUH","detail":{"pct":100,"sisa_mb":0,"ambang":99}}
+{"at":"2026-12-31T07:27:22.000Z","peristiwa":"DISK-BERSIH","detail":{"pct_sebelum":100,"pct_sesudah":62,"sisa_sebelum_mb":0,"sisa_sesudah_mb":3634,"kembali_mb":3634,"durasi_dtk":1}}
+{"at":"2026-12-31T07:58:04.000Z","peristiwa":"CHROME-SISA-DIBUANG","detail":{"alasan":"sisa uji lama makan 549 MB — RAM dilonggarkan demi tanpa delay","oleh":"perawatan-diri"}}

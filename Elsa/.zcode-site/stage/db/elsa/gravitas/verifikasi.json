@@ -1,0 +1,55 @@
+{
+ "at": "2027-01-01T04:44:06.251Z",
+ "atData": "2027-01-01T04:44:06.232Z",
+ "umurDetik": 0,
+ "nKunci": 27,
+ "sig": "141820|{\"simbol\":\"ELSAUSDT\",\"mode\":\"PENUH\",\"modeTeks\":\"GRAVITAS PENUH — fisika medan sendiri + pasal LMCF (mesin LMCF hidup (GE",
+ "adaNaN": false,
+ "duplikatDenganSebelumnya": false,
+ "masalah": [],
+ "massa": {
+  "cm30": 0.09903,
+  "gpct": 11.64,
+  "arahTarikan": "NARIK-ATAS",
+  "sumber": "Σ(v·c)/Σ(v) 30 hari terakhir",
+  "bukti": [
+   {
+    "label": "G ≤ −10% (harga jauh di atas massa)",
+    "n": 51,
+    "medFwd5Pct": -4.908138812461171,
+    "medFwd10Pct": -7.497940126338909,
+    "win10Pct": 21.57
+   },
+   {
+    "label": "−10% < G ≤ −4%",
+    "n": 47,
+    "medFwd5Pct": -0.11895321173671647,
+    "medFwd10Pct": -1.7175953664869348,
+    "win10Pct": 44.68
+   },
+   {
+    "label": "−4% < G < 4% (orbit tengah)",
+    "n": 67,
+    "medFwd5Pct": 2.6035260352603506,
+    "medFwd10Pct": 4.3071418742259615,
+    "win10Pct": 62.69
+   },
+   {
+    "label": "4% ≤ G < 10%",
+    "n": 42,
+    "medFwd5Pct": 0.6132282084976071,
+    "medFwd10Pct": 2.577089229852536,
+    "win10Pct": 54.76
+   },
+   {
+    "label": "G ≥ 10% (harga jauh di bawah massa)",
+    "n": 98,
+    "medFwd5Pct": 1.2179689971528074,
+    "medFwd10Pct": 1.6738138055055973,
+    "win10Pct": 59.18
+   }
+  ],
+  "teks": "Harga $0.08871 berada 11.64% DI BAWAH pusat massanya $0.09903 — tarikan gravitasi ke ATAS (massa di atas menarik harga naik ke arahnya)."
+ },
+ "catatan": "konsistensi OK: timestamp sah, atribut lengkap, tanpa duplikat, tanpa stale"
+}
