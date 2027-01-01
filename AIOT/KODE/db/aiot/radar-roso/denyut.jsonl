@@ -542,3 +542,5 @@
 {"at":"2027-01-01T19:00:03.562Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=403231.4218 mp=0.05448 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=12% bbm=24% (A4/B3)"}
 {"at":"2027-01-01T19:02:12.163Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=- magnetB=$0.053935 (fuel $3144) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
 {"at":"2027-01-01T19:05:04.077Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=403720.7712 mp=0.05458 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=22% bbm=27% (A0/B7)"}
+{"at":"2027-01-01T19:07:12.269Z","jenis":"DALANG","pesan":"DORONG=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) | magnetA=- magnetB=$0.054034 (fuel $1914) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
+{"at":"2027-01-01T19:10:04.595Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=404543.6852 mp=0.05456 | ARUS=CONDONG-BAWAH teknik=PANEN-LONG (persiapan) kepercayaan=29% bbm=35% (A0/B10)"}
