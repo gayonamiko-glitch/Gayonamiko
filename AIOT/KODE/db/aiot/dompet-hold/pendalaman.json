@@ -1,6 +1,6 @@
 {
  "versi": "dompet-hold-pendalaman-v1",
- "at": "2027-01-01T13:29:44.977Z",
+ "at": "2027-01-01T13:31:30.340Z",
  "sumber": "OKLink transfer page DOM (paginasi) + candle Gate.io + profil on-chain",
  "alamat": {
   "0x71db8df0b352df93a106caa5a15fd2553bc5eb0c": {
@@ -38,7 +38,7 @@
    "durasiMs": 54564
   },
   "0xdfc551421725c663edff9cf331318ab31df7851c": {
-   "at": "2027-01-01T11:58:45.548Z",
+   "at": "2027-01-01T13:31:30.340Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -52,10 +52,10 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 51075
+   "durasiMs": 51192
   },
   "0x3a10a6d9d2d03cb9b91455dcfd83246b02b76d51": {
-   "at": "2027-01-01T11:57:52.972Z",
+   "at": "2027-01-01T13:30:37.647Z",
    "siapa": "SMART CONTRACT (tanpa nama publik)",
    "ket": "kontrak on-chain tanpa name(); jenis perkiraan dari pola saldo",
    "dariKapan": null,
@@ -69,7 +69,7 @@
    "totalKeluar": 0,
    "nBaris": 0,
    "merender": false,
-   "durasiMs": 53875
+   "durasiMs": 51168
   }
  }
 }
