@@ -72348,3 +72348,10 @@
 {"at":"2027-01-01T19:50:51+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1419MB >= 1400MB (OOM prevention) | ekorLog:  POST /api/aiot/mandat 200 in 7ms (compile: 2ms, render: 5ms)  GET / 200 in 124ms (compile: 104ms, render: 20ms)  GET /api/aiot/wasiat 200 in 289ms (compile: 1325µs, render: 288ms)  GET / 200 in 31ms (compile: 1802µs, render: 29ms)  GET / 200 in 27ms (compile: 1693µs, render: 25ms)  GET /api/aiot/wasiat 200 in 226ms (compile: 1429µs, render: 225ms)  GET /api/aiot/wasiat 200 in 256ms (compile: 1903µs, render: 254ms)  GET /api/aiot/praduga 200 in 289ms (compile: 25ms, render: 264ms)  GET / 200 in 36ms (compile: 6ms, render: 30ms)  GET / 200 in 25ms (compile: 1935µs, render: 23ms)  GET /api | jejakOom: 0 | disk: 58%","memMb":1419,"uptimeDetik":70328}
 {"at":"2027-01-01T19:50:55+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1419,"uptimeDetik":70328}
 {"at":"2027-01-01T19:51:08+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 4dtk","memMb":1419,"uptimeDetik":70328}
+{"at":"2027-01-01T19:51:38+00:00","jenis":"TEKANAN","pesan":"memori 1363MB >= warn 800MB — mode hemat aktif","memMb":1363,"uptimeDetik":70581}
+{"at":"2027-01-01T19:52:13+00:00","jenis":"TEKANAN","pesan":"memori 1026MB >= warn 800MB — mode hemat aktif","memMb":1026,"uptimeDetik":70611}
+{"at":"2027-01-01T19:52:48+00:00","jenis":"TEKANAN","pesan":"memori 1052MB >= warn 800MB — mode hemat aktif","memMb":1052,"uptimeDetik":70641}
+{"at":"2027-01-01T19:53:24+00:00","jenis":"TEKANAN","pesan":"memori 1239MB >= warn 800MB — mode hemat aktif","memMb":1239,"uptimeDetik":70671}
+{"at":"2027-01-01T19:53:59+00:00","jenis":"TEKANAN","pesan":"memori 1077MB >= warn 800MB — mode hemat aktif","memMb":1077,"uptimeDetik":70701}
+{"at":"2027-01-01T19:54:34+00:00","jenis":"TEKANAN","pesan":"memori 1155MB >= warn 800MB — mode hemat aktif","memMb":1155,"uptimeDetik":70731}
+{"at":"2027-01-01T19:55:09+00:00","jenis":"TEKANAN","pesan":"memori 1171MB >= warn 800MB — mode hemat aktif","memMb":1171,"uptimeDetik":70761}
