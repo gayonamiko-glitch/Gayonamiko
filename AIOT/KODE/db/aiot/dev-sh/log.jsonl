@@ -72073,3 +72073,14 @@
 {"at":"2027-01-01T17:14:17+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1477,"uptimeDetik":61137}
 {"at":"2027-01-01T17:14:31+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 4dtk","memMb":1477,"uptimeDetik":61137}
 {"at":"2027-01-01T17:15:01+00:00","jenis":"TEKANAN","pesan":"memori 1369MB >= warn 800MB — mode hemat aktif","memMb":1369,"uptimeDetik":61184}
+{"at":"2027-01-01T17:15:36+00:00","jenis":"TEKANAN","pesan":"memori 1062MB >= warn 800MB — mode hemat aktif","memMb":1062,"uptimeDetik":61214}
+{"at":"2027-01-01T17:16:11+00:00","jenis":"TEKANAN","pesan":"memori 1203MB >= warn 800MB — mode hemat aktif","memMb":1203,"uptimeDetik":61244}
+{"at":"2027-01-01T17:16:46+00:00","jenis":"TEKANAN","pesan":"memori 1063MB >= warn 800MB — mode hemat aktif","memMb":1063,"uptimeDetik":61274}
+{"at":"2027-01-01T17:17:21+00:00","jenis":"TEKANAN","pesan":"memori 1103MB >= warn 800MB — mode hemat aktif","memMb":1103,"uptimeDetik":61304}
+{"at":"2027-01-01T17:17:56+00:00","jenis":"TEKANAN","pesan":"memori 1108MB >= warn 800MB — mode hemat aktif","memMb":1108,"uptimeDetik":61334}
+{"at":"2027-01-01T17:18:31+00:00","jenis":"TEKANAN","pesan":"memori 1254MB >= warn 800MB — mode hemat aktif","memMb":1254,"uptimeDetik":61364}
+{"at":"2027-01-01T17:19:07+00:00","jenis":"TEKANAN","pesan":"memori 1235MB >= warn 800MB — mode hemat aktif","memMb":1235,"uptimeDetik":61394}
+{"at":"2027-01-01T17:19:42+00:00","jenis":"TEKANAN","pesan":"memori 1151MB >= warn 800MB — mode hemat aktif","memMb":1151,"uptimeDetik":61424}
+{"at":"2027-01-01T17:20:17+00:00","jenis":"TEKANAN","pesan":"memori 1122MB >= warn 800MB — mode hemat aktif","memMb":1122,"uptimeDetik":61454}
+{"at":"2027-01-01T17:20:52+00:00","jenis":"TEKANAN","pesan":"memori 1101MB >= warn 800MB — mode hemat aktif","memMb":1101,"uptimeDetik":61484}
+{"at":"2027-01-01T17:21:27+00:00","jenis":"TEKANAN","pesan":"memori 1102MB >= warn 800MB — mode hemat aktif","memMb":1102,"uptimeDetik":61514}
