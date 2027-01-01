@@ -1,14 +1,14 @@
 {
- "at": "2027-01-01T16:47:58Z",
+ "at": "2027-01-01T16:54:10Z",
  "fase": "NETRAL",
  "skorFase": 0.3,
- "masihNaikSkor": 46.6,
+ "masihNaikSkor": 43.6,
  "jawabanKode": "BUKA-CAMPUR",
  "jawaban": "RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut",
- "harga": 0.08717,
+ "harga": 0.08726,
  "puncak24j": 0.09052,
- "umurPuncakMenit": 1416.1,
- "drawdownPct": 3.7,
+ "umurPuncakMenit": 1423.0,
+ "drawdownPct": 3.6,
  "kecocokanKasus": [
   {
    "kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)",
@@ -22,27 +22,27 @@
   }
  ],
  "bukti": [
-  "momen5m -0.21%, 8/15 menit positif",
-  "puncak 24j 1416 mnt lalu, harga 3.7% di bawahnya",
-  "tarik-balik 3.7% dari puncak",
-  "imbang beli +24%",
-  "perubahan 24j -2.21%",
+  "momen5m +0.00%, 4/15 menit positif",
+  "puncak 24j 1423 mnt lalu, harga 3.6% di bawahnya",
+  "tarik-balik 3.6% dari puncak",
+  "imbang beli +33%",
+  "perubahan 24j -2.27%",
   "funding 0.005% — dingin",
-  "ritme menit naik 8/15",
+  "ritme menit naik 4/15",
   "fase terdeteksi NETRAL (skor bentuk 0.30)"
  ],
  "adiliTerakhir": {
-  "at": "2027-01-01T16:47:58Z",
+  "at": "2027-01-01T16:54:10Z",
   "jenis": "adili",
-  "prediksiAt": "2027-01-01T15:47:50Z",
+  "prediksiAt": "2027-01-01T15:54:02Z",
   "prediksi": "BUKA-CAMPUR",
-  "harga0": 0.08682,
-  "harga60m": 0.08717,
-  "chgPct": 0.4,
+  "harga0": 0.08675,
+  "harga60m": 0.08726,
+  "chgPct": 0.59,
   "verdict": "TEPAT"
  },
  "kalenderTokenomik": {
-  "at": "2027-01-01T16:47:58Z",
+  "at": "2027-01-01T16:54:10Z",
   "ringkas": "tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 321.05M ELSA · LANGKAH 2027-01-20 dalam 18 hari: 25.46M/bulan · vs CoinGecko +4.68% / Dropstab +25.58%",
   "perBulanToken": 18163333,
   "perBulanPctTotal": 1.82,
@@ -65,7 +65,7 @@
    "nama": "Insider (Team+Seed+Pre-seed) linear",
    "perBulan": 7295833.33
   },
-  "modelBeredar": 321045402,
+  "modelBeredar": 321047974,
   "adilanSilang": {
    "vsCoinGeckoPct": 4.68,
    "vsDropstabPct": 25.58,
