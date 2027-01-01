@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-01 03:47 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-01 03:52 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05704     MODE: PENUH
+HARGA KINI      : 0.05699     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 25.0% · magnet<=6%: BUTA)
@@ -13,15 +13,15 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 39  (fuelAhead 0 · holdWall 100 · absorpsi 50 · bait 17)
-SERET           : 45  (fuelBelow 93 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
-SKOR            : -6 → ARAH: SEIMBANG (cenderung TURUN tipis -6)
-ZONA SEROK      : dari 0.05704 ke 0.05419  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 31  (fuelBelow 52 · panenAktif 50 · trappedLong 0 · tekananJual BUTA)
+SKOR            : +8 → ARAH: SEIMBANG (cenderung NAIK tipis +8)
+ZONA SEROK      : dari 0.05699 ke BUTA  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08556 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05704 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05704 → 0.05419
+DOMPET TUA      : 0x71db8df0… · lepas 0.08549 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05699 → BUTA
+SENJATA TEKAN_LONG  : BAHAN_KURANG pemicu 0.05699 → 0.05585
 GOLONGAN        : BAIT — golongan korban dominan (100/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
@@ -31,7 +31,7 @@ TANGGA          : pompa [hidup] · puncak [mati] · turunkan [hidup] · serok [h
 ETA BERIKUT     : fase turunkan hidup — serok berikut saat absorpsi+dinding naik ke 50 (kini 75).
 
 --- VERDICT & PEMICU ---
-VERDICT         : BISIK (target tangga: BAHAN_BAKAR_SIAP)
+VERDICT         : TENANG (target tangga: TENANG)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05704 · 24j 5.4% · funding 0.00005% · OI 7d 25.0%
+YANG TERLIHAT   : harga 0.05699 · 24j 5.5% · funding 0.00005% · OI 7d 25.0%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda

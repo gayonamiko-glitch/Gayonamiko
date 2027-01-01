@@ -578,3 +578,5 @@
 {"at":"2027-01-01T03:43:12.226Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=40 bakarBahan=AKTIF kejadian24j=0 serok=0 oiUsd=415764.1376 mp=0.05704 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=46% bbm=61% (A18/B4)"}
 {"at":"2027-01-01T03:46:54.608Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=- magnetB=$0.054188 (fuel $2787) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=1 senjata=2"}
 {"at":"2027-01-01T03:48:12.750Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=40 bakarBahan=AKTIF kejadian24j=0 serok=0 oiUsd=417057.9648 mp=0.05699 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=46% bbm=62% (A18/B4)"}
+{"at":"2027-01-01T03:51:54.704Z","jenis":"DALANG","pesan":"DORONG=DORONG NAIK teknik=SAPU-LIKUIDASI-SHORT | magnetA=- magnetB=$0.05585 (fuel $1559) | disk=SHORT-KORBAN-TERENCANA | pemicu terbakar=1 senjata=3"}
+{"at":"2027-01-01T03:53:13.258Z","jenis":"RADAR-ROSO-ALARM","pesan":"CAMPURAN skor=40 bakarBahan=AKTIF kejadian24j=0 serok=0 oiUsd=416857.9142 mp=0.057 | ARUS=KE ATAS teknik=PANEN-SHORT kepercayaan=42% bbm=57% (A16/B4)"}
