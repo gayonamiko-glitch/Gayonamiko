@@ -1,6 +1,6 @@
 {
  "versi": "dalang-v2",
- "at": "2027-01-01T01:56:52.492Z",
+ "at": "2027-01-01T02:01:52.595Z",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton: likuidasi long menekan harga, likuidasi short mendorong harga; kedua-duanya KITA yang atur. Target lepas & serok dihitung, bukan dikarang.",
  "mark": 0.05709,
  "magnet": {
@@ -696,8 +696,8 @@
   },
   "oiDelta12jPct": 17.61,
   "mpDelta12jPct": 10.91,
-  "takerSkew1j": 0.553,
-  "oiKoin": 416394.615,
+  "takerSkew1j": 0.528,
+  "oiKoin": 420740.208,
   "bukti": [
    "spot ditampung on-chain neto +$30 sementara short ramai — pola dalang: akumulasi spot sambil menunggu short jadi bahan bakar"
   ],
@@ -724,7 +724,7 @@
    "nama": "AKUN-CONDONG-SHORT",
    "kondisi": "rasio akun L:S ≥ 1.5 → bahan bakar atas",
    "ambang": "1.5",
-   "nilai": "1.23",
+   "nilai": "1.18",
    "status": "DINGIN",
    "arah": "NAIK"
   },
@@ -770,9 +770,9 @@
   },
   {
    "nama": "JENDELA-FUNDING",
-   "kondisi": "gedor eksekusi di sekitar jendela funding (127 mnt lagi)",
+   "kondisi": "gedor eksekusi di sekitar jendela funding (122 mnt lagi)",
    "ambang": "≤30 mnt",
-   "nilai": "127 mnt",
+   "nilai": "122 mnt",
    "status": "DINGIN",
    "arah": "DUA-ARAH"
   }
@@ -791,13 +791,13 @@
   ],
   "koinsidenTangga": 0,
   "arusV1": {
-   "arah": "KE BAWAH",
-   "kepercayaan": 34,
+   "arah": "CONDONG-BAWAH",
+   "kepercayaan": 30,
    "bbm": 45,
    "tekananAtas": 1,
-   "tekananBawah": 11
+   "tekananBawah": 8
   },
-  "at": "2027-01-01T01:56:52.492Z"
+  "at": "2027-01-01T02:01:52.595Z"
  },
  "jujur": {
   "fakta": [
