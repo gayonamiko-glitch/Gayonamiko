@@ -1,23 +1,40 @@
-⚠ Invalid next.config.ts options detected: 
-⚠     Unrecognized key(s) in object: 'turbopackMemoryLimit'
-⚠ See more info here: https://nextjs.org/docs/messages/invalid-next-config
-▲ Next.js 16.1.3 (Turbopack)
-- Local:         http://localhost:3000
-- Network:       http://21.0.2.1:3000
-- Environments: .env
-
-✓ Starting...
-⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
-✓ Ready in 5.3s
- GET /api/elsa 200 in 983ms (compile: 821ms, proxy.ts: 2ms, render: 159ms)
- GET /api/elsa 200 in 1693ms (compile: 1597ms, proxy.ts: 2ms, render: 94ms)
- GET /api/elsa 200 in 1477ms (compile: 1006ms, proxy.ts: 3ms, render: 468ms)
- GET /api/elsa/ujian-mandiri 200 in 629ms (compile: 194ms, proxy.ts: 23ms, render: 412ms)
- POST /api/elsa/persilangan 200 in 132ms (compile: 93ms, proxy.ts: 5ms, render: 35ms)
- GET /api/elsa 200 in 32ms (compile: 2ms, proxy.ts: 3ms, render: 27ms)
- GET /api/elsa 200 in 43ms (compile: 3ms, proxy.ts: 9ms, render: 31ms)
- GET /api/elsa 200 in 146ms (compile: 18ms, proxy.ts: 12ms, render: 117ms)
-○ Compiling /api/elsa/wallstreet ...
- GET /api/elsa 200 in 392ms (compile: 313ms, proxy.ts: 3ms, render: 76ms)
- GET /api/elsa 200 in 647ms (compile: 565ms, proxy.ts: 3ms, render: 79ms)
- GET /api/elsa/wallstreet 200 in 6.4s (compile: 4.0s, proxy.ts: 4ms, render: 2.4s)
+    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  462 |     try {
+  463 |       const zai = await ZAI.create();
+> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  465 |       const pilihan = arr(c?.choices);
+  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  467 |       const teks = pesan ? str(pesan.content) : null;
+ GET /api/elsa/radar-roso 200 in 11ms (compile: 3ms, proxy.ts: 3ms, render: 5ms)
+Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
+    at async llm (src/lib/elsa/guru.ts:464:18)
+    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  462 |     try {
+  463 |       const zai = await ZAI.create();
+> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
+      |                  ^
+  465 |       const pilihan = arr(c?.choices);
+  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
+  467 |       const teks = pesan ? str(pesan.content) : null;
+ GET / 200 in 73ms (compile: 8ms, render: 65ms)
+ GET /api/elsa 200 in 101ms (compile: 71ms, proxy.ts: 5ms, render: 25ms)
+ GET /api/elsa/nadi 200 in 95ms (compile: 3ms, proxy.ts: 2ms, render: 89ms)
+ GET /api/elsa/nadi-harga 200 in 51ms (compile: 3ms, proxy.ts: 32ms, render: 16ms)
+ GET /api/elsa/briefing 200 in 24ms (compile: 12ms, proxy.ts: 6ms, render: 5ms)
+ GET /api/elsa/kesegaran 200 in 54ms (compile: 40ms, proxy.ts: 1616µs, render: 13ms)
+ GET /api/elsa/basi 200 in 8ms (compile: 2ms, proxy.ts: 1655µs, render: 4ms)
+ GET /api/elsa/observasi?tab=gravitas 200 in 56ms (compile: 3ms, proxy.ts: 2ms, render: 51ms)
+ GET /api/elsa/observasi?tab=arena 200 in 50ms (compile: 1657µs, proxy.ts: 1919µs, render: 46ms)
+ POST /api/elsa/guru 500 in 2.2s (compile: 3ms, proxy.ts: 3ms, render: 2.2s)
+ GET /api/elsa/ujian-mandiri 200 in 209ms (compile: 3ms, proxy.ts: 2ms, render: 204ms)
+ GET /api/elsa 200 in 97ms (compile: 59ms, proxy.ts: 8ms, render: 30ms)
+ GET /api/elsa/guru 200 in 111ms (compile: 98ms, proxy.ts: 1855µs, render: 11ms)
+ GET /api/elsa/dompet-hold 200 in 176ms (compile: 14ms, proxy.ts: 6ms, render: 156ms)
+ GET /api/elsa/organ 200 in 84ms (compile: 8ms, proxy.ts: 5ms, render: 71ms)
+ GET /api/elsa/kesehatan 200 in 161ms (compile: 5ms, proxy.ts: 4ms, render: 152ms)
+ GET /api/elsa 200 in 247ms (compile: 179ms, proxy.ts: 1993µs, render: 66ms)
+ GET /api/elsa/permenit 200 in 17ms (compile: 6ms, proxy.ts: 4ms, render: 7ms)
+ GET /api/elsa/modal 200 in 18ms (compile: 5ms, proxy.ts: 2ms, render: 11ms)
