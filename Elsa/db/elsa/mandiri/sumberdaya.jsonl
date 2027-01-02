@@ -3211,3 +3211,5 @@
 {"at":"2027-01-02T06:44:37.000Z","kejadian":"PULIH","detail":{"ramAvailMb":643,"ramPct":15,"diskFreeMb":3120}}
 {"at":"2027-01-02T06:45:07.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":403,"ramPct":9,"diskFreeMb":3131}}
 {"at":"2027-01-02T06:45:17.000Z","kejadian":"PULIH","detail":{"ramAvailMb":492,"ramPct":12,"diskFreeMb":3131}}
+{"at":"2027-01-02T06:47:17.000Z","kejadian":"TEKANAN-L2","detail":{"ramAvailMb":87,"ramPct":2,"diskFreeMb":3118}}
+{"at":"2027-01-02T06:47:27.000Z","kejadian":"PULIH","detail":{"ramAvailMb":1984,"ramPct":49,"diskFreeMb":3111}}
