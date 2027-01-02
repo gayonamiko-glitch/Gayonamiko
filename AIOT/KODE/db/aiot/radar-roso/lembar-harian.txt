@@ -1,4 +1,4 @@
-=== RADAR ROSO — 2027-01-02 13:13 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-02 13:19 WIB(UTC) ===
 ASET            : AIOT/USDT
 HARGA KINI      : 0.05389     MODE: PENUH
 
@@ -13,7 +13,7 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 39  (fuelAhead 0 · holdWall 100 · absorpsi 50 · bait 17)
-SERET           : 51  (fuelBelow 100 · panenAktif 0 · trappedLong 5 · tekananJual 100)
+SERET           : 51  (fuelBelow 100 · panenAktif 0 · trappedLong 4 · tekananJual 100)
 SKOR            : -12 → ARAH: SERET_KE_BAWAH
 ZONA SEROK      : dari 0.05389 ke 0.05335  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.12133 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05389 · 24j -0.9% · funding 0.00005% · OI 7d 15.4%
+YANG TERLIHAT   : harga 0.05389 · 24j -0.7% · funding 0.00005% · OI 7d 15.4%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
