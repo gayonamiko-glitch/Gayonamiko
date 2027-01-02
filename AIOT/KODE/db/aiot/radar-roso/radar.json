@@ -1,10 +1,10 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T09:31:51.918Z",
+ "at": "2027-01-02T09:36:52.415Z",
  "harga": {
-  "mark": 0.05412,
-  "spotLast": 0.05413,
-  "chg24Pct": -0.89,
+  "mark": 0.05401,
+  "spotLast": 0.05396,
+  "chg24Pct": -0.95,
   "oiKoin": 394208.524,
   "oiUsd": 394208.524,
   "fundingKini": 0.00005,
@@ -202,8 +202,8 @@
     "t": 1798876800
    }
   ],
-  "bingxOiKoin": 46543.40888,
-  "bingxOiUsd": 2518.9292885856003
+  "bingxOiKoin": 45229.61429,
+  "bingxOiUsd": 2442.8514678029
  },
  "agenda": {
   "skor": 0,
@@ -237,7 +237,7 @@
     "nama": "RASIO-AKUN",
     "arah": "ATAS",
     "bobot": 1,
-    "ket": "akun long:short 0.95 (median 16.8j: 1.04) — kerumunan condong SHORT: sisi yang diberanakkan untuk diperpanjang"
+    "ket": "akun long:short 0.95 (median 16.7j: 1.04) — kerumunan condong SHORT: sisi yang diberanakkan untuk diperpanjang"
    },
    {
     "nama": "TOP-TRADER",
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 19.00.00 WIB (+148 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 19.00.00 WIB (+143 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T12:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 148
+   "dalamMenit": 143
   },
   "strip": {
    "lsrAkun": 0.951048951048951,
@@ -271,15 +271,15 @@
    "topLongSize": 356373,
    "topShortSize": 360182,
    "takerSkew1j": 0.612,
-   "mp24Pct": 0.46,
-   "spanJam": 16.8,
+   "mp24Pct": 0.33,
+   "spanJam": 16.7,
    "oiPos24jPct": 43,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T09:31:51.918Z"
+  "at": "2027-01-02T09:36:52.415Z"
  },
  "kejadian": [
   {
@@ -961,31 +961,31 @@
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 69
-  },
-  "gateFut": {
-   "status": "HIDUP",
-   "ms": 234
+   "ms": 73
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 234
+   "ms": 232
   },
-  "gateSpot": {
+  "gateFut": {
    "status": "HIDUP",
-   "ms": 235
+   "ms": 236
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 240
+   "ms": 242
+  },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 243
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 408
+   "ms": 405
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 414
+   "ms": 404
   }
  },
  "jujur": {
