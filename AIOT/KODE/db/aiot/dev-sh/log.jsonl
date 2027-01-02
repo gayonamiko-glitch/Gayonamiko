@@ -74213,3 +74213,10 @@
 {"at":"2027-01-02T13:20:23+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1401MB >= 1400MB (OOM prevention) | ekorLog:  POST /api/aiot/mandat 200 in 11ms (compile: 5ms, render: 6ms)  GET / 200 in 25ms (compile: 1605µs, render: 23ms)  GET /api/aiot/wasiat 200 in 358ms (compile: 2ms, render: 356ms)  GET / 200 in 21ms (compile: 1804µs, render: 19ms)  GET / 200 in 26ms (compile: 1525µs, render: 24ms)  GET / 200 in 20ms (compile: 1986µs, render: 18ms)  GET /api/aiot 200 in 281ms (compile: 3ms, render: 278ms)  GET /api/aiot/wasiat 200 in 276ms (compile: 3ms, render: 274ms)  GET /api/aiot/wasiat 200 in 570ms (compile: 1745µs, render: 569ms)  GET /api/aiot/praduga 200 in 609ms (compile: 12ms, render: 598ms)  POST | jejakOom: 0 | disk: 60%","memMb":1401,"uptimeDetik":133336}
 {"at":"2027-01-02T13:20:26+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1401,"uptimeDetik":133336}
 {"at":"2027-01-02T13:20:50+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 6dtk","memMb":1401,"uptimeDetik":133336}
+{"at":"2027-01-02T13:21:20+00:00","jenis":"TEKANAN","pesan":"memori 1058MB >= warn 800MB — mode hemat aktif","memMb":1058,"uptimeDetik":133563}
+{"at":"2027-01-02T13:21:55+00:00","jenis":"TEKANAN","pesan":"memori 1061MB >= warn 800MB — mode hemat aktif","memMb":1061,"uptimeDetik":133593}
+{"at":"2027-01-02T13:22:30+00:00","jenis":"TEKANAN","pesan":"memori 1138MB >= warn 800MB — mode hemat aktif","memMb":1138,"uptimeDetik":133623}
+{"at":"2027-01-02T13:23:05+00:00","jenis":"TEKANAN","pesan":"memori 1195MB >= warn 800MB — mode hemat aktif","memMb":1195,"uptimeDetik":133653}
+{"at":"2027-01-02T13:23:40+00:00","jenis":"TEKANAN","pesan":"memori 1075MB >= warn 800MB — mode hemat aktif","memMb":1075,"uptimeDetik":133683}
+{"at":"2027-01-02T13:24:15+00:00","jenis":"TEKANAN","pesan":"memori 1194MB >= warn 800MB — mode hemat aktif","memMb":1194,"uptimeDetik":133713}
+{"at":"2027-01-02T13:24:51+00:00","jenis":"TEKANAN","pesan":"memori 1090MB >= warn 800MB — mode hemat aktif","memMb":1090,"uptimeDetik":133743}
