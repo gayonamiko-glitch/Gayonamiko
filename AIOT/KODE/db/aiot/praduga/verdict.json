@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T00:50:01.005Z",
+ "at": "2027-01-02T00:55:01.455Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
  "jawaban": "YA — MOMENTUM MASIH HIDUP",
@@ -8,8 +8,8 @@
  "fase": "BANGKIT",
  "hidup": true,
  "umurJam": 60,
- "lompatanPct": 11.28,
- "rokJam": -2.77,
+ "lompatanPct": 10.92,
+ "rokJam": -3.08,
  "analog": {
   "nAnalog": 244,
   "pctLanjut": 84.8,
@@ -17,20 +17,20 @@
   "umurJam": 4
  },
  "bukti": [
-  "lompatan +11.28% dari dasar 0.0476900 dalam 60 jam",
-  "ROC 6j -2.77% · kaki percepatan 34 · puncak tinggi beruntun 1",
+  "lompatan +10.92% dari dasar 0.0476900 dalam 60 jam",
+  "ROC 6j -3.08% · kaki percepatan 34 · puncak tinggi beruntun 1",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
   "analog umur 4j (n=244): 84.8% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -10.43% (dibaca tanpa filter ketakutan)"
+  "konteks kini: perubahan 24j -10.64% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
    "dari": "OTAK-PARABOLIK:BANGKIT",
    "vote": "NAIK",
    "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 11.28% dalam 60 jam, ROC 6j -2.77%, kaki 34, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 10.92% dalam 60 jam, ROC 6j -3.08%, kaki 34, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2027-01-02T01:00:01.005Z"
+ "kedaluwarsa": "2027-01-02T01:05:01.455Z"
 }
