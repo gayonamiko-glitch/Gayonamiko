@@ -1791,3 +1791,4 @@
 {"at":"2027-01-02T11:03:25.888Z","ringkas":{"nKemampuan":13,"nLengkap":8,"nGenting":4,"nPadam":1,"nJalurHidup":24},"genting":["lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
 {"at":"2027-01-02T11:09:37.434Z","ringkas":{"nKemampuan":13,"nLengkap":8,"nGenting":4,"nPadam":1,"nJalurHidup":24},"genting":["lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
 {"at":"2027-01-02T11:13:48.628Z","ringkas":{"nKemampuan":13,"nLengkap":8,"nGenting":4,"nPadam":1,"nJalurHidup":24},"genting":["lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
+{"at":"2027-01-02T11:18:26.434Z","ringkas":{"nKemampuan":13,"nLengkap":5,"nGenting":5,"nPadam":3,"nJalurHidup":16},"genting":["candle-1m","funding","open-interest","lsr","likuidasi-rest","pengumuman","harga-agregat","onchain-base"]}
