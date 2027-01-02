@@ -1,6 +1,6 @@
 # BEDAH PRADUGA — ORGAN TANPA PLAFON (hukum 25)
 
-Diperbarui: 2027-01-02T04:50:10Z · Sumber: pantau-permenit.jsonl (1440 detik), kejar-cuan.json, kasus.json.
+Diperbarui: 2027-01-02T10:50:48Z · Sumber: pantau-permenit.jsonl (1439 detik), kejar-cuan.json, kasus.json.
 
 ## 1. MAYAT — DUA KASUS TANDA TANGAN
 - **KASUS-001 MELONJAK +41.7% (11-26 03:16Z)**: AKUMULASI SENYAP 145 mnt → IGNISI 13 mnt (+12.7%, volume 9.9× baseline) → KONVERSI ke 0.1176. Vonis saat itu "BUNUH_LONG — tanpa pola besar"; jantung SHORT 0.1140 di puncak akumulasi → harga melanjutkan +41.7%.
@@ -18,13 +18,13 @@ Diperbarui: 2027-01-02T04:50:10Z · Sumber: pantau-permenit.jsonl (1440 detik), 
 - 2026-12-28T11:51: 1011→500 (-51%)
 
 ## 3. KEADAAN SEKARANG (organ membaca, tanpa plafon)
-- Harga 0.08399 · puncak 24j 0.08873 (1432 mnt lalu) · tarik-balik 5.3% · naik dari dasar 1.1%
-- Fase: **NETRAL** · Skor MASIH-NAIK: **41.9/100**
-- Jawaban: RUANG TERBUKA TAPI CAMPUR — bukan 'sudah terlalu jauh'; rantai bukti belum seragam, ukur ulang tiap denyut
+- Harga 0.08258 · puncak 24j 0.08830 (1353 mnt lalu) · tarik-balik 6.5% · naik dari dasar 0.4%
+- Fase: **NETRAL** · Skor MASIH-NAIK: **34.2/100**
+- Jawaban: BUKTI NAIK LEMAH — bukan karena tinggi; rantai yang mati: momentum-hidup, puncak-segar, tarikan-dalam
 - Kecocokan kasus: [{"kasus": "MELONJAK +15.6% (2026-12-28 05:41 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": 16.9}, {"kasus": "MELONJAK +11.3% (2026-12-28 05:01 UTC)", "skor": 0.25, "ruangHistorisSetelahIgnisiPct": 11.3}]
 
 ## 4. KALENDER TOKENOMIK RESMI (tanggal keras, bukan tebakan)
-- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 321.34M ELSA · LANGKAH 2027-01-20 dalam 18 hari: 25.46M/bulan · vs CoinGecko +4.78% / Dropstab +25.70%
+- Tekanan supply: tekanan supply 18.16M ELSA/bulan (1.82% total) · model beredar 321.49M ELSA · LANGKAH 2027-01-20 dalam 18 hari: 25.46M/bulan · vs CoinGecko +4.83% / Dropstab +25.76%
 - 2027-01-20 (dalam 18 hari) [VESTING·PERKIRAAN]: AKHIR CLIFF 12 bulan Team+Seed+Pre-seed (17.51% = 175.1M) — mulai linear 24 bulan — 175.1M ELSA selama 24 bulan (≈7.296M/bulan gabungan) (sumber: https://docs.heyelsa.ai/elsa-white-paper/heyelsa-mica-whitepaper)
 
 ## 5. HUKUM ORGAN
