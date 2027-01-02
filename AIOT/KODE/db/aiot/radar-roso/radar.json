@@ -1,10 +1,10 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T15:12:30.414Z",
+ "at": "2027-01-02T15:17:31.155Z",
  "harga": {
-  "mark": 0.0537,
-  "spotLast": 0.05393,
-  "chg24Pct": -0.4,
+  "mark": 0.05388,
+  "spotLast": 0.05383,
+  "chg24Pct": -0.35,
   "oiKoin": 392038.5096,
   "oiUsd": 392038.5096,
   "fundingKini": 0.00005,
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 42717.44,
-  "bingxOiUsd": 2293.926528
+  "bingxOiUsd": 2301.6156672
  },
  "agenda": {
   "skor": 0,
@@ -237,7 +237,7 @@
     "nama": "RASIO-AKUN",
     "arah": "BAWAH",
     "bobot": 1,
-    "ket": "akun long:short 1.04 (median 16.8j: 1.01) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
+    "ket": "akun long:short 1.04 (median 16.7j: 1.01) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
    },
    {
     "nama": "TOP-TRADER",
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 23.00.00 WIB (+47 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 23.00.00 WIB (+42 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T16:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 47
+   "dalamMenit": 42
   },
   "strip": {
    "lsrAkun": 1.0378787878787878,
@@ -271,15 +271,15 @@
    "topLongSize": 361365,
    "topShortSize": 365976,
    "takerSkew1j": 0.473,
-   "mp24Pct": -1,
-   "spanJam": 16.8,
+   "mp24Pct": -1.02,
+   "spanJam": 16.7,
    "oiPos24jPct": 35,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T15:12:30.414Z"
+  "at": "2027-01-02T15:17:31.155Z"
  },
  "kejadian": [
   {
@@ -961,31 +961,31 @@
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 76
-  },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 236
-  },
-  "gateFunding": {
-   "status": "HIDUP",
-   "ms": 235
+   "ms": 73
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 243
+   "ms": 228
+  },
+  "gateTickerFut": {
+   "status": "HIDUP",
+   "ms": 231
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 272
+   "ms": 238
+  },
+  "gateFunding": {
+   "status": "HIDUP",
+   "ms": 239
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 411
+   "ms": 430
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 414
+   "ms": 637
   }
  },
  "jujur": {
