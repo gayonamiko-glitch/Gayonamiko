@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T12:07:08.418Z",
+ "at": "2027-01-02T12:12:08.962Z",
  "harga": {
-  "mark": 0.05396,
-  "spotLast": 0.05393,
-  "chg24Pct": -2.38,
-  "oiKoin": 395962.733,
-  "oiUsd": 395962.733,
+  "mark": 0.0541,
+  "spotLast": 0.0541,
+  "chg24Pct": -1.97,
+  "oiKoin": 395468.276,
+  "oiUsd": 395468.276,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 41128.06642,
-  "bingxOiUsd": 2219.2704640232
+  "bingxOiUsd": 2225.0283933220003
  },
  "agenda": {
   "skor": 0,
@@ -220,12 +220,12 @@
  "arus": {
   "arah": "CONDONG-ATAS",
   "teknik": "PANEN-SHORT (persiapan)",
-  "narasi": "sisi condong atas tapi BBM 33% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "narasi": "sisi condong atas tapi BBM 32% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
   "kepercayaan": 20,
-  "bbm": 33,
-  "tekananAtas": 4,
+  "bbm": 32,
+  "tekananAtas": 5,
   "tekananBawah": 1,
-  "totalBobot": 5,
+  "totalBobot": 6,
   "faktor": [
    {
     "nama": "FUNDING",
@@ -243,12 +243,12 @@
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 0,
-    "ket": "posisi top: short 363,380 vs long 359,013 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 363,454 vs long 359,084 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
     "arah": "ATAS",
-    "bobot": 3,
+    "bobot": 4,
     "ket": "taker jual 56% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
    }
   ],
@@ -258,28 +258,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 23.00.00 WIB (+233 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 23.00.00 WIB (+228 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T16:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 233
+   "dalamMenit": 228
   },
   "strip": {
    "lsrAkun": 0.9782608695652174,
-   "lsrTaker": 12,
-   "topLongSize": 359013,
-   "topShortSize": 363380,
-   "takerSkew1j": 0.443,
-   "mp24Pct": -0.42,
+   "lsrTaker": 0,
+   "topLongSize": 359084,
+   "topShortSize": 363454,
+   "takerSkew1j": 0.439,
+   "mp24Pct": -0.55,
    "spanJam": 16.8,
-   "oiPos24jPct": 51,
+   "oiPos24jPct": 49,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T12:07:08.418Z"
+  "at": "2027-01-02T12:12:08.962Z"
  },
  "kejadian": [
   {
@@ -669,12 +669,6 @@
   ],
   "m5": [
    {
-    "t": 1798877400,
-    "oi": 389917.9944,
-    "liq": 0,
-    "mp": 0.05346
-   },
-   {
     "t": 1798877700,
     "oi": 387126.2408,
     "liq": 0,
@@ -952,40 +946,46 @@
    },
    {
     "t": 1798891500,
-    "oi": 395962.733,
+    "oi": 395541.538,
     "liq": 0,
-    "mp": 0.05405
+    "mp": 0.05399
+   },
+   {
+    "t": 1798891800,
+    "oi": 395468.276,
+    "liq": 0,
+    "mp": 0.05398
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 75
+   "ms": 59
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 229
+   "ms": 228
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 235
+   "ms": 239
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 241
+   "ms": 238
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 362
+   "ms": 247
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 406
+   "ms": 430
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 415
+   "ms": 438
   }
  },
  "jujur": {
