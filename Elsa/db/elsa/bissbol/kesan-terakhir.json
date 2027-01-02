@@ -1,10 +1,10 @@
 {
- "at": "2027-01-02T11:12:19.060Z",
+ "at": "2027-01-02T11:17:29.533Z",
  "payload": {
-  "at": "2027-01-02T11:12:19.060Z",
+  "at": "2027-01-02T11:17:29.533Z",
   "mode": "PENUH",
-  "modeTeks": "sinar menyala: 5/5 laporan hidup + tambang 18/18 (umur laporan REZIM:0m · ARENA:0m · PETA:1m · WALLSTREET:1m · RADAR_ROSO:1m) · LABEL TERKUNCI v5: tayangan mengikuti bola L-1798887555433 (TURUN → $0.08220, umur 13 mnt) · bola masih di udara — menunggu candle menit berjalan",
-  "harga": 0.08263,
+  "modeTeks": "sinar menyala: 5/5 laporan hidup + tambang 18/18 (umur laporan REZIM:0m · ARENA:0m · PETA:0m · WALLSTREET:1m · RADAR_ROSO:1m) · LABEL TERKUNCI v5: tayangan mengikuti bola L-1798887555433 (TURUN → $0.08220, umur 18 mnt) · bola masih di udara — menunggu candle menit berjalan",
+  "harga": 0.0826,
   "sumber": [
    {
     "kunci": "REZIM",
@@ -37,11 +37,11 @@
     "umurMenit": 0,
     "dasar": "BUKTI",
     "zona": {
-     "dari": 0.0842316,
-     "ke": 0.0807632,
-     "teks": "garis pedang: entry $0.08258 → target $0.08076 / pelindung $0.08423"
+     "dari": 0.0842214,
+     "ke": 0.0807535,
+     "teks": "garis pedang: entry $0.08257 → target $0.08075 / pelindung $0.08422"
     },
-    "suara": "dewan bukti memilih SELL (keyakinan 55%, konsensus 0.9363079203033136, guard EKSEKUSI, tekanan tim merah 2)",
+    "suara": "dewan bukti memilih SELL (keyakinan 55%, konsensus 0.9361997149576455, guard EKSEKUSI, tekanan tim merah 2)",
     "gagal": null
    },
    {
@@ -53,12 +53,12 @@
     "bobot": 0.18,
     "bobotEfektif": 0.153,
     "kehidupan": "HIDUP",
-    "umurMenit": 1,
+    "umurMenit": 0,
     "dasar": "CAMPURAN",
     "zona": {
-     "dari": 0.08258,
-     "ke": 0.0868944,
-     "teks": "kaki pertama $0.08258 → $0.08689 (peluang 60%, ~3 hari)"
+     "dari": 0.08257,
+     "ke": 0.0868313,
+     "teks": "kaki pertama $0.08257 → $0.08683 (peluang 60%, ~3 hari)"
     },
     "suara": "bensin NAIK 38 vs TURUN 32 (margin +6)",
     "gagal": null
@@ -79,7 +79,7 @@
      "ke": null,
      "teks": "dinding BID — ↔ dinding ASK — (BUKTI orderbook)"
     },
-    "suara": "tape SEIMBANG (imbalance -0.6%) · fase 2 FASE 2 · NARASI & PROMOSI — cerita dibangun sampai publik mendengar · bendera MERAH 0/KUNING 3 · biaya beli sisi pintar $0.08879",
+    "suara": "tape SEIMBANG (imbalance -0.8%) · fase 2 FASE 2 · NARASI & PROMOSI — cerita dibangun sampai publik mendengar · bendera MERAH 0/KUNING 3 · biaya beli sisi pintar $0.08879",
     "gagal": null
    },
    {
@@ -94,9 +94,9 @@
     "umurMenit": 1,
     "dasar": "BUKTI",
     "zona": {
-     "dari": 0.08025196472267536,
-     "ke": 0.08490803527732463,
-     "teks": "zona magnet roso $0.08025 ↔ $0.08491 · lepas utama $0.10432 · serok $0.06435–$0.06808"
+     "dari": 0.08024224663539968,
+     "ke": 0.08489775336460033,
+     "teks": "zona magnet roso $0.08024 ↔ $0.08490 · lepas utama $0.10432 · serok $0.06435–$0.06808"
     },
     "suara": "DORONG 13 vs SERET 25 → SKOR -12 (BISIK) · agenda 36 · golongan BAIT · senjata TEKAN_LONG",
     "gagal": null
@@ -109,9 +109,9 @@
     "keluarga": "TAPE",
     "bobot": 0.1,
     "arah": "NAIK",
-    "kekuatan": 96,
+    "kekuatan": 91,
     "dasar": "BUKTI",
-    "detail": "taker beli $632 vs taker jual $221 (38 trade, Bybit spot recent-trade) → imbalance +48.1% — uang agresor NYATA beli/jual",
+    "detail": "taker beli $593 vs taker jual $267 (42 trade, Bybit spot recent-trade) → imbalance +37.8% — uang agresor NYATA beli/jual",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -122,11 +122,11 @@
     "keluarga": "BUKU",
     "bobot": 0.11,
     "arah": "NETRAL",
-    "kekuatan": 11,
+    "kekuatan": 12,
     "dasar": "BUKTI",
-    "detail": "bid $17772 vs ask $17508 dalam ±2% (Bybit spot orderbook) → imbalance +0.7% · dinding terberat: ask $0.08410 / bid $0.08112",
-    "levelBawah": 0.08112,
-    "levelAtas": 0.0841,
+    "detail": "bid $17723 vs ask $17362 dalam ±2% (Bybit spot orderbook) → imbalance +1.0% · dinding terberat: ask $0.08408 / bid $0.08110",
+    "levelBawah": 0.0811,
+    "levelAtas": 0.08408,
     "gagal": null
    },
    {
@@ -161,9 +161,9 @@
     "keluarga": "IKLIM",
     "bobot": 0.08,
     "arah": "NETRAL",
-    "kekuatan": 19,
+    "kekuatan": 22,
     "dasar": "BUKTI",
-    "detail": "ELSA $0.08263 — EMA9 vs EMA21 -0.00% · momen 12-jam -0.10% — iklim diri datar",
+    "detail": "ELSA $0.08262 — EMA9 vs EMA21 -0.01% · momen 12-jam -0.01% — iklim diri datar",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -189,7 +189,7 @@
     "arah": "NETRAL",
     "kekuatan": 38,
     "dasar": "BUKTI",
-    "detail": "RSI14 40.7 · MACD hist +9.2e-6 (melemah, 15m) — momentum tanpa komitmen",
+    "detail": "RSI14 40.5 · MACD hist +3.6e-6 (melemah, 15m) — momentum tanpa komitmen",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -200,11 +200,11 @@
     "keluarga": "GRAVITASI",
     "bobot": 0.09,
     "arah": "TURUN",
-    "kekuatan": 27,
+    "kekuatan": 28,
     "dasar": "BUKTI",
-    "detail": "harga $0.08258 vs VWAP 4-jam $0.08314 (candle organ) → deviasi -0.67% — penjual pegang kendali nilai",
-    "levelBawah": 0.08258,
-    "levelAtas": 0.08314049461938214,
+    "detail": "harga $0.08257 vs VWAP 4-jam $0.08317 (candle organ) → deviasi -0.72% — penjual pegang kendali nilai",
+    "levelBawah": 0.08257,
+    "levelAtas": 0.08316673233315806,
     "gagal": null
    },
    {
@@ -215,8 +215,8 @@
     "arah": "NAIK",
     "kekuatan": 27,
     "dasar": "BUKTI",
-    "detail": "POC 24-jam $0.08319 vs harga $0.08258 (288 candle 5m) → deviasi -0.74% — gravitasi volume menarik harga KE ATAS menuju POC",
-    "levelBawah": 0.08258,
+    "detail": "POC 24-jam $0.08319 vs harga $0.08257 (288 candle 5m) → deviasi -0.75% — gravitasi volume menarik harga KE ATAS menuju POC",
+    "levelBawah": 0.08257,
     "levelAtas": 0.083192,
     "gagal": null
    },
@@ -228,7 +228,7 @@
     "arah": "NAIK",
     "kekuatan": 37,
     "dasar": "BUKTI",
-    "detail": "delta kumulatif 60-candle 1m +11.4% (candle organ) — aliran bersih masuk (beli menang struktur)",
+    "detail": "delta kumulatif 60-candle 1m +11.3% (candle organ) — aliran bersih masuk (beli menang struktur)",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -241,7 +241,7 @@
     "arah": "NAIK",
     "kekuatan": 80,
     "dasar": "BUKTI",
-    "detail": "posisi dalam rentang 24-jam 6% (low $0.08223 — high $0.08815, perubahan -5.33%, ticker Bybit) — menempel dasar: pantulan bensin",
+    "detail": "posisi dalam rentang 24-jam 6% (low $0.08223 — high $0.08815, perubahan -5.27%, ticker Bybit) — menempel dasar: pantulan bensin",
     "levelBawah": 0.08223,
     "levelAtas": 0.08815,
     "gagal": null
@@ -254,7 +254,7 @@
     "arah": "NETRAL",
     "kekuatan": 55,
     "dasar": "BUKTI",
-    "detail": "ATR 15m 0.56% vs ATR 1h 1.22% (rasio 0.46) — volatilitas KONTRAKSI (lemparan lebih pendek); kalibrasi jangkauan ×0.82",
+    "detail": "ATR 15m 0.52% vs ATR 1h 1.22% (rasio 0.42) — volatilitas KONTRAKSI (lemparan lebih pendek); kalibrasi jangkauan ×0.82",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
@@ -280,7 +280,7 @@
     "arah": "NAIK",
     "kekuatan": 67,
     "dasar": "BUKTI",
-    "detail": "fib 72-jam: harga $0.08258 di 3% rentang $0.08223–$0.09580 — klaster retrace 0.382 $0.08741 · 0.5 $0.08901 · 0.618 $0.09062 → gravitasi fib menarik NAIK (menempel dasar rentang)",
+    "detail": "fib 72-jam: harga $0.08257 di 3% rentang $0.08223–$0.09580 — klaster retrace 0.382 $0.08741 · 0.5 $0.08901 · 0.618 $0.09062 → gravitasi fib menarik NAIK (menempel dasar rentang)",
     "levelBawah": 0.08223,
     "levelAtas": 0.08543252,
     "gagal": null
@@ -293,9 +293,9 @@
     "arah": "TURUN",
     "kekuatan": 82,
     "dasar": "BUKTI",
-    "detail": "bollinger 15m (SMA20 ±2σ): harga $0.08258 di 34% band $0.08186–$0.08398 · slope mid -0.423%/5-bar → kanal turun (mid menurun)",
-    "levelBawah": 0.08186256424051241,
-    "levelAtas": 0.08398343575948758,
+    "detail": "bollinger 15m (SMA20 ±2σ): harga $0.08257 di 35% band $0.08188–$0.08384 · slope mid -0.413%/5-bar → kanal turun (mid menurun)",
+    "levelBawah": 0.0818790495416008,
+    "levelAtas": 0.0838369504583992,
     "gagal": null
    },
    {
@@ -304,7 +304,7 @@
     "keluarga": "TAPE",
     "bobot": 0.07,
     "arah": "NETRAL",
-    "kekuatan": 20,
+    "kekuatan": 21,
     "dasar": "BUKTI",
     "detail": "sumbu 12 candle 1h (volume-weighted): tolak bawah 49% vs tolak atas 51% → penolakan dua sisi seimbang",
     "levelBawah": null,
@@ -330,26 +330,26 @@
     "keluarga": "IKLIM",
     "bobot": 0.07,
     "arah": "NETRAL",
-    "kekuatan": 33,
+    "kekuatan": 35,
     "dasar": "BUKTI",
-    "detail": "tebar venue: Bybit $0.08258 vs MEXC spot (Bybit menolak) $0.08263 → spread -0.061% — harga tersebar rapat antar venue: tidak ada venue memimpin tekanan",
+    "detail": "tebar venue: Bybit $0.08257 vs MEXC spot (Bybit menolak) $0.08263 → spread -0.073% — harga tersebar rapat antar venue: tidak ada venue memimpin tekanan",
     "levelBawah": null,
     "levelAtas": null,
     "gagal": null
    }
   ],
   "wasit": {
-   "skor": -15.06,
-   "skorKep": -0.3284,
-   "massaKepNaik": 27.76,
-   "massaKepTurun": 54.91,
+   "skor": -15.39,
+   "skorKep": -0.3372,
+   "massaKepNaik": 27.26,
+   "massaKepTurun": 55,
    "keluarga": [
     {
      "kunci": "AKSI",
      "nama": "AKSI (uang bergerak)",
      "bobotKeluarga": 1.3,
      "arah": "NETRAL",
-     "skor": 0.0215,
+     "skor": 0.0023,
      "anggotaHidup": 6,
      "anggota": 6
     },
@@ -367,7 +367,7 @@
      "nama": "GRAVITASI (tarikan level)",
      "bobotKeluarga": 0.6,
      "arah": "NAIK",
-     "skor": 0.7123,
+     "skor": 0.7031999999999999,
      "anggotaHidup": 4,
      "anggota": 4
     },
@@ -417,19 +417,19 @@
    "voterTambangTeks": "tambang 18/18 hidup — 5 NAIK · 4 TURUN · 9 netral/mati",
    "bentrokan": [],
    "aturan": [],
-   "vonis": "WASIT memutuskan TURUN — skor kep-berbobot -33% (massa kep NAIK 28 vs TURUN 55) · skor legacy -15.1; 7/23 voter searah (tambang: 5 NAIK · 4 TURUN · 9 lain); 0 bentrokan internal diadili; keluarga: AKSI NETRAL · STRUKTUR TURUN · GRAVITASI NAIK · SINTESIS TURUN · NARASI TURUN"
+   "vonis": "WASIT memutuskan TURUN — skor kep-berbobot -34% (massa kep NAIK 27 vs TURUN 55) · skor legacy -15.4; 7/23 voter searah (tambang: 5 NAIK · 4 TURUN · 9 lain); 0 bentrokan internal diadili; keluarga: AKSI NETRAL · STRUKTUR TURUN · GRAVITASI NAIK · SINTESIS TURUN · NARASI TURUN"
   },
   "lemparan": {
    "arah": "TURUN",
    "jenis": "CURVEBALL",
    "jenisTeks": "lekuk dulu: umpan melawan arah (pemanting) SEBELUM harga ditegakkan searah lemparan — jangan ikut panik",
-   "kepastian": 83,
+   "kepastian": 84,
    "kepastianLevel": "PASTI_TERUKUR",
    "kepastianRinci": {
     "dasar": 28,
     "konsensus": {
-     "poin": 16.95,
-     "teks": "konsensus berlapis 50% diukur KINI untuk bola terkunci TURUN — massa kep NAIK 28 vs TURUN 55; keluarga: AKSI NETRAL 2% · STRUKTUR TURUN -100% · GRAVITASI NAIK 71% · SINTESIS TURUN -100% · NARASI TURUN -100%"
+     "poin": 17.38,
+     "teks": "konsensus berlapis 51% diukur KINI untuk bola terkunci TURUN — massa kep NAIK 27 vs TURUN 55; keluarga: AKSI NETRAL 0% · STRUKTUR TURUN -100% · GRAVITASI NAIK 70% · SINTESIS TURUN -100% · NARASI TURUN -100%"
     },
     "kelengkapan": {
      "poin": 14,
@@ -453,7 +453,7 @@
     },
     "jangkauan": {
      "poin": 8,
-     "teks": "jarak kini→target terkunci 0.52% vs jangkauan sejam 1.04% → tenaga +8 · lebar zona marah 0.69% (lega +6)"
+     "teks": "jarak kini→target terkunci 0.48% vs jangkauan sejam 1.04% → tenaga +8 · lebar zona marah 0.73% (lega +6)"
     },
     "penalti": {
      "poin": 0,
@@ -472,54 +472,11 @@
     "sebab": [
      {
       "faktor": "konsensus berlapis tipis",
-      "nilai": "50% — hanya +16.95 dari 34 poin",
-      "teks": "massa kep NAIK 28 vs TURUN 55; keluarga: AKSI NETRAL 2% · STRUKTUR TURUN -100% · GRAVITASI NAIK 71% · SINTESIS TURUN -100% · NARASI TURUN -100%; 11 voter netral/mati (PETA, WALLSTREET, BUKU_MENDALAM, TURUNAN_OI, LONGSHORT_5M) tidak menggalang — kepastian tinggi butuh massa arah padat"
+      "nilai": "51% — hanya +17.38 dari 34 poin",
+      "teks": "massa kep NAIK 27 vs TURUN 55; keluarga: AKSI NETRAL 0% · STRUKTUR TURUN -100% · GRAVITASI NAIK 70% · SINTESIS TURUN -100% · NARASI TURUN -100%; 11 voter netral/mati (PETA, WALLSTREET, BUKU_MENDALAM, TURUNAN_OI, LONGSHORT_5M) tidak menggalang — kepastian tinggi butuh massa arah padat"
      }
     ],
-    "injeksi": [
-     {
-      "kunci": "BUKU_MENDALAM",
-      "nama": "BUKU ORDER MENDALAM (imbalance bid/ask ±2%)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila BUKU_MENDALAM dihidupkan & searah TURUN (bobot 0.11): kepastian +1 poin — injeksi endpoint venue langsung"
-     },
-     {
-      "kunci": "TURUNAN_OI",
-      "nama": "TURUNAN — OI & FUNDING (posisi bersama)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila TURUNAN_OI dihidupkan & searah TURUN (bobot 0.08): kepastian +1 poin — injeksi endpoint venue langsung"
-     },
-     {
-      "kunci": "LONGSHORT_5M",
-      "nama": "RASIO LONG/SHORT 5-MENIT (kerumunan akun)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila LONGSHORT_5M dihidupkan & searah TURUN (bobot 0.06): kepastian +1 poin — injeksi endpoint venue langsung"
-     },
-     {
-      "kunci": "IKLIM_DIRI",
-      "nama": "IKLIM DIRI (angin medannya sendiri: EMA+momentum 12h ELSA)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila IKLIM_DIRI dihidupkan & searah TURUN (bobot 0.08): kepastian +1 poin — injeksi endpoint venue langsung"
-     },
-     {
-      "kunci": "MOMENTUM_RSI",
-      "nama": "MOMENTUM RSI+MACD (15m)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila MOMENTUM_RSI dihidupkan & searah TURUN (bobot 0.10): kepastian +1 poin — injeksi endpoint venue langsung"
-     },
-     {
-      "kunci": "KALIBRASI_ATR",
-      "nama": "KALIBRASI ATR (rejim volatilitas)",
-      "status": "NETRAL — hidup tapi tidak memilih arah",
-      "potensiPoin": 1,
-      "teks": "bila KALIBRASI_ATR dihidupkan & searah TURUN (bobot 0.05): kepastian +1 poin — injeksi endpoint venue langsung"
-     }
-    ],
+    "injeksi": [],
     "formulaKurang": []
    },
    "skenarioLawan": {
@@ -556,7 +513,7 @@
      "nama": "AKSI (uang bergerak)",
      "bobotKeluarga": 1.3,
      "arah": "NETRAL",
-     "skor": 0.0215,
+     "skor": 0.0023,
      "anggotaHidup": 6,
      "anggota": 6
     },
@@ -574,7 +531,7 @@
      "nama": "GRAVITASI (tarikan level)",
      "bobotKeluarga": 0.6,
      "arah": "NAIK",
-     "skor": 0.7123,
+     "skor": 0.7031999999999999,
      "anggotaHidup": 4,
      "anggota": 4
     },
@@ -619,9 +576,9 @@
     "arahLawan": "NAIK",
     "dari": 0.0826,
     "ke": 0.0832,
-    "lebarPct": 0.69,
+    "lebarPct": 0.73,
     "lebarAbs": 0.0006,
-    "teks": "ZONA MARAH NAIK TERUKUR: perjalanan BOLEH menyusup naik dari $0.08263 hingga pagar $0.08320 (lebar 0.69% ≈ $0.00057) — label TURUN TETAP SAH di dalam zona ini. Contoh pemilik: label TURUN ke $0.0090, harga $0.00945 menyusup dulu ke $0.00985 dengan pagar lebar $0.0010 = MASIH SAH — bukan kegagalan lemparan, jangan panik, jangan balik arah; baru MENEMBUS pagar = WILD PITCH (gugur)"
+    "teks": "ZONA MARAH NAIK TERUKUR: perjalanan BOLEH menyusup naik dari $0.08260 hingga pagar $0.08320 (lebar 0.73% ≈ $0.00060) — label TURUN TETAP SAH di dalam zona ini. Contoh pemilik: label TURUN ke $0.0090, harga $0.00945 menyusup dulu ke $0.00985 dengan pagar lebar $0.0010 = MASIH SAH — bukan kegagalan lemparan, jangan panik, jangan balik arah; baru MENEMBUS pagar = WILD PITCH (gugur)"
    },
    "jalur": {
     "tahap1": "TAHAP 1 — IZIN MARAH (menit 0–25): harga diperbolehkan menyusup ke zona marah NAIK sampai pagar $0.08320 — wasit TIDAK memvonis gugur selama harga di dalam zona; penyusupan naik dulu di bawah pagar = perjalanan SAH, bukan tanda lemparan salah — pemilik: \"kasih label turun ternyata masih naik lagi gmn — nah ini dijawab: di bawah pagar itu masih sah\"",
@@ -633,8 +590,8 @@
     {
      "babak": 1,
      "jendela": "menit 0–15",
-     "prediksi": "UMPAH DULU: harga dipanting naik ke $0.08310 (menit 2–10) — umpan jualan/belian dari dalang; jangan ikut panik, ini curveball terbaca dari golongan BAIT roso",
-     "level": 0.0831,
+     "prediksi": "UMPAH DULU: harga dipanting naik ke $0.08300 (menit 2–10) — umpan jualan/belian dari dalang; jangan ikut panik, ini curveball terbaca dari golongan BAIT roso",
+     "level": 0.083,
      "dasar": "ASUMSI",
      "tandaKalah": "lonjakan menembus pagar lawan $0.08320 sebelum menit 15 → bukan curveball, lemparan mulai gugur"
     },
@@ -657,12 +614,12 @@
    ],
    "pergejolakan": [
     {
-     "zona": "BENTENG ATAS $0.08491",
+     "zona": "BENTENG ATAS $0.08490",
      "teks": "munisi short & klaster likuidasi atas — fuelAhead 0/100 (roso ASUMSI)",
      "dasar": "BUKTI"
     },
     {
-     "zona": "BENTENG BAWAH $0.08025",
+     "zona": "BENTENG BAWAH $0.08024",
      "teks": "klaster panen long di bawah — fuelBelow 0/100 · trappedLong 0/100",
      "dasar": "BUKTI"
     },
@@ -705,34 +662,34 @@
     "hargaKunci": 0.08272,
     "pagarLawan": 0.0832,
     "pagarMelampaui": 0.0815,
-    "sisaPagarPct": 0.69,
-    "sisaLampauiPct": 1.37,
-    "veloPagarPct": -0.28,
+    "sisaPagarPct": 0.73,
+    "sisaLampauiPct": 1.33,
+    "veloPagarPct": -0.11,
     "siren": "AMAN",
     "klaimRetak": false,
-    "klaimRetakTeks": "klaim TURUN masih dijaga aksi — harga tidak menyimpang ≥40% jalan ke pagar (progres -19%)",
-    "teks": "pagar lawan $0.08320 masih jauh (sisa 0.69%) — klaim TURUN utuh, bola di udara menuju target $0.08220",
+    "klaimRetakTeks": "klaim TURUN masih dijaga aksi — harga tidak menyimpang ≥40% jalan ke pagar (progres -25%)",
+    "teks": "pagar lawan $0.08320 masih jauh (sisa 0.73%) — klaim TURUN utuh, bola di udara menuju target $0.08220",
     "dasar": "BUKTI"
    },
    "formulaTeks": "V5 — HUKUM LABEL TERKUNCI: selama bola di udara, LEMPARAN FINAL tayang = bola terkunci (arah/jenis/target/zona/pagar/waktu-kunci FIKS, hash tercatat); sintesis segar tetap dihitung untuk pengawasan dan ditayangkan sebagai PROYEKSI BOLA BERIKUTNYA — BUKAN LEMPARAN (simpangan dicatat, label TIDAK pernah diubah); arah baru hanya lewat pengadilan bola dari candle menit (STRIKE/BALL/WILD PITCH/HOMERUN); TARGET BARU WAJIB dalam jangkauan sejam (anti BALL churn — akar kedua label berbah); KEPASTIAN V5 = V4 + DUA-PILAR +5 (AKSI & STRUKTUR searah) + KALIBRASI-REKAM ±5 (strike-rate rekam nyata ≥60% dari ≥3 lemparan → +5, rate <35% → −4, WILD PITCH ≥2 → −5) + kepastianKini bola terkunci dihitung ulang tiap segarkan; kepastian saat kunci vs kini ditayangkan keduanya. Sebelumnya — V4: 23 VOTER (5 laporan + 18 tambang) dikelompokkan 7 KELUARGA (AKSI 1.30 · STRUKTUR 1.05 · SINTESIS 0.85 · NARASI 0.75 · GRAVITASI 0.60 · TURUNAN 0.60 · IKLIM 0.50). SKOR WASIT V4 = massa kep-berbobot Σ(bobot_efektif × kekuatan × ±arah) ÷ massa arah — kekuatan keyakinan ikut mengangkat suara (v3 hanya menghitung jumlah bobot); ≥+10% NAIK, ≤−10% TURUN, di luar itu tiebreak keluarga AKSI. KEPASTIAN V4 = 28 + 34×konsensus berlapis (55%×|kep-NAIK−kep-TURUN|÷massa-kep + 45%×kesepakatan antar-keluarga) + 14×kelengkapan + 8×kesegaran + 4×(setuju/23) + AKSI-memimpin 6 + level-bukti 6 + jangkauan-tenaga 8 + zona-marah-lega 6 − penalti (bentrokan internal ≤6 · KNUCKLEBALL −4 · target ASUMSI −4), clamp 5..97 — komponen penuh bisa renang 70%+; komponen yang kurang DISEBUT di panel FORMULA KURANG (pasal pemilik: di bawah 70% berarti ada formula kurang). TARGET/PAGAR = magnet/klaster/dinding/POC/VWAP/fib/swing TERDEKAT dari laporan + 18 tambang, target dipagari jangkauan sejam; jangkauan = zz 2.8% × 0.45 × kalibrasi ATR ×0.82. ZONA MARAH TERUKUR: lebar = jarak harga→pagar lawan — penyusupan ke arah lawan DI BAWAH pagar = perjalanan SAH, label tetap sah (contoh pemilik: label turun $0.0090, harga menyusup $0.00985 dengan pagar $0.0010 = masih sah); JALUR 2 TAHAP: izin marah → penyelesaian ke target; gugur hanya WILD PITCH (menembus pagar) atau BALL (60 menit macet). SKENARIO LAWAN: massa kep lawan → peluang lawan + zona jatuh/naik kedua dinyatakan SEBELUM terjadi. PENGAWAS DUA SISI v2 tetap: HOMERUN (melonjak melampaui) · WILD PITCH (marah menembus pagar) · siren · KLAIM RETAK.",
    "etaTeks": "jam kritis korban agenda historis: 15:00 UTC · 00:00 UTC (BUKTI roso 30 hari)",
    "kepastianSaatKunci": 78,
-   "kepastianKini": 83,
+   "kepastianKini": 84,
    "statusKunci": {
     "aktif": true,
     "id": "L-1798887555433",
     "waktuKunci": "2027-01-02T10:59:15.433Z",
     "hargaKunci": 0.08272,
-    "umurMenit": 13,
-    "sisaMenit": 47
+    "umurMenit": 18,
+    "sisaMenit": 42
    },
    "proyeksiBerikutnya": {
     "aktif": true,
     "arah": "TURUN",
-    "kepastian": 77,
+    "kepastian": 84,
     "searahTerkunci": true,
     "simpangan": 0,
-    "teks": "re-sintesis kini TURUN (77%) SEARAH bola terkunci TURUN — label dijaga aksi; tidak ada lemparan baru sampai bola sekarang diadili"
+    "teks": "re-sintesis kini TURUN (84%) SEARAH bola terkunci TURUN — label dijaga aksi; tidak ada lemparan baru sampai bola sekarang diadili"
    }
   },
   "rekam": {
@@ -983,10 +940,10 @@
    ]
   },
   "keputusanFinal": {
-   "vonis": "LEMPARAN FINAL TERKUNCI: TURUN menuju $0.08220 — bola di udara 13 menit (sisa 47 mnt) · kepastian saat kunci 78% → kini 83% (PASTI_TERUKUR) · jenis CURVEBALL · zona strike $0.08210–$0.08330 · zona marah NAIK sampai $0.08320 · HUKUM LABEL TERKUNCI v5: label TIDAK diubah oleh re-sintesis",
+   "vonis": "LEMPARAN FINAL TERKUNCI: TURUN menuju $0.08220 — bola di udara 18 menit (sisa 42 mnt) · kepastian saat kunci 78% → kini 84% (PASTI_TERUKUR) · jenis CURVEBALL · zona strike $0.08210–$0.08330 · zona marah NAIK sampai $0.08320 · HUKUM LABEL TERKUNCI v5: label TIDAK diubah oleh re-sintesis",
    "maka": [
-    "bola TERKUNCI TURUN menuju $0.08220 (jarak kini 0.52%) — dikunci 17.59.15 WIB pada harga $0.08272; label TIDAK berubah selama bola di udara (hukum label terkunci v5)",
-    "babak 1 (0–15 mnt): UMPAH DULU: harga dipanting naik ke $0.08310 (menit 2–10) — umpan jualan/belian dari dalang; jangan ikut panik, ini curveball terbaca dari golongan BAIT roso",
+    "bola TERKUNCI TURUN menuju $0.08220 (jarak kini 0.48%) — dikunci 17.59.15 WIB pada harga $0.08272; label TIDAK berubah selama bola di udara (hukum label terkunci v5)",
+    "babak 1 (0–15 mnt): UMPAH DULU: harga dipanting naik ke $0.08300 (menit 2–10) — umpan jualan/belian dari dalang; jangan ikut panik, ini curveball terbaca dari golongan BAIT roso",
     "babak 2 (15–30 mnt): UJI BENTENG: dukungan di $0.08230 diuji — pecah → berangkat menuju target $0.08220; bertahan → pantul ke tengah zona",
     "babak 3 (30–60 mnt): SELESAI: target $0.08220 dikejar tenaga lemparan — jam kritis historis korban agenda: 15:00 UTC · 00:00 UTC (BUKTI 30 hari roso); bila tak sampai → harga menetap dalam zona strike, lemparan diadili BALL (kurang tenaga)"
    ],
@@ -999,10 +956,10 @@
     "bila 60 menit tak terjadi apa-apa → BALL: harga kurang tenaga; lemparan baru dikunci dari pengadilan, bukan dari kejenuhan tayangan"
    ],
    "batalJika": "penguncatan otomatis DUA SISI (bola terkunci): ① harga marah NAIK menembus $0.08320 SEBELUM target $0.08220 = WILD PITCH — PALING FATAL (klaim dibantah aksi) ② harga melonjak melampaui $0.08150 = HOMERUN (fatal kedua) ③ 60 menit macet = BALL — semua diadili dari candle menit; DI LUAR tiga itu, label TURUN tetap sah walau re-sintesis berbalik",
-   "teks": "bola terkunci (hash 09c0380656 · waktu kunci 17.59.15 WIB · harga kunci $0.08272) — tampilan LEMPARAN FINAL mengikuti bola INI sampai pengadilan mematikannya; re-sintesis kini TURUN (77%) ditayangkan sebagai proyeksi bola berikutnya, bukan perubahan label"
+   "teks": "bola terkunci (hash 09c0380656 · waktu kunci 17.59.15 WIB · harga kunci $0.08272) — tampilan LEMPARAN FINAL mengikuti bola INI sampai pengadilan mematikannya; re-sintesis kini TURUN (84%) ditayangkan sebagai proyeksi bola berikutnya, bukan perubahan label"
   },
   "kejujuran": [
-   "HUKUM LABEL TERKUNCI (v5): LEMPARAN FINAL tayang = bola terkunci L-1798887555433 (TURUN → $0.08220, dikunci 17.59.15 WIB pada $0.08272) — re-sintesis kini TURUN (77%) searah: label dijaga aksi"
+   "HUKUM LABEL TERKUNCI (v5): LEMPARAN FINAL tayang = bola terkunci L-1798887555433 (TURUN → $0.08220, dikunci 17.59.15 WIB pada $0.08272) — re-sintesis kini TURUN (84%) searah: label dijaga aksi"
   ]
  }
 }
