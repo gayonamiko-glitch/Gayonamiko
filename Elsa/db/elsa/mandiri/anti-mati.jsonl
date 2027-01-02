@@ -2847,3 +2847,8 @@
 {"at":"2027-01-02T09:04:00.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
 {"at":"2027-01-02T09:06:20.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":399,"rss_server_mb":1532}}
 {"at":"2027-01-02T09:06:20.000Z","kejadian":"MUNDUR-TERDISIPLIN","detail":{"alasan":"≥3 pembangkangan dalam 10 mnt — mundur 120 dtk agar tidak membabi buta"}}
+{"at":"2027-01-02T09:11:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":485,"rss_server_mb":1624}}
+{"at":"2027-01-02T09:12:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":488,"rss_server_mb":1655}}
+{"at":"2027-01-02T09:13:03.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":499,"rss_server_mb":1636}}
+{"at":"2027-01-02T09:14:23.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":483,"rss_server_mb":1627}}
+{"at":"2027-01-02T09:14:43.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":484,"rss_server_mb":1648}}
