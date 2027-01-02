@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T03:00:55.722Z",
+ "at": "2027-01-02T03:05:56.255Z",
  "harga": {
-  "mark": 0.05313,
-  "spotLast": 0.05324,
-  "chg24Pct": -6.13,
-  "oiKoin": 392344.9992,
-  "oiUsd": 392344.9992,
+  "mark": 0.05295,
+  "spotLast": 0.0529,
+  "chg24Pct": -7.45,
+  "oiKoin": 391902.588,
+  "oiUsd": 391902.588,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1798848000
    }
   ],
-  "bingxOiKoin": 53663.88953,
-  "bingxOiUsd": 2851.1624507289
+  "bingxOiKoin": 54221.5669,
+  "bingxOiUsd": 2871.031967355
  },
  "agenda": {
   "skor": 0,
@@ -212,17 +212,17 @@
   "kejadianUtama": null,
   "bakarBahan": {
    "aktif": false,
-   "oiDelta12jPct": -2.6,
-   "hargaDelta12jPct": -2.01,
-   "ket": "OI -2.6% / harga -2.0% dalam 12 jam — tanpa pola bakar-bahan"
+   "oiDelta12jPct": -2.71,
+   "hargaDelta12jPct": -2.08,
+   "ket": "OI -2.7% / harga -2.1% dalam 12 jam — tanpa pola bakar-bahan"
   }
  },
  "arus": {
   "arah": "CONDONG-ATAS",
   "teknik": "PANEN-SHORT (persiapan)",
-  "narasi": "sisi condong atas tapi BBM 13% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "narasi": "sisi condong atas tapi BBM 12% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
   "kepercayaan": 7,
-  "bbm": 13,
+  "bbm": 12,
   "tekananAtas": 2,
   "tekananBawah": 1,
   "totalBobot": 3,
@@ -258,12 +258,12 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 11.00.00 WIB (+59 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 11.00.00 WIB (+54 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T04:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 59
+   "dalamMenit": 54
   },
   "strip": {
    "lsrAkun": 0.9928057553956835,
@@ -271,15 +271,15 @@
    "topLongSize": 360694,
    "topShortSize": 365602,
    "takerSkew1j": 0.481,
-   "mp24Pct": -1.74,
+   "mp24Pct": -1.88,
    "spanJam": 16.7,
-   "oiPos24jPct": 19,
+   "oiPos24jPct": 17,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T03:00:55.722Z"
+  "at": "2027-01-02T03:05:56.255Z"
  },
  "kejadian": [
   {
@@ -412,12 +412,6 @@
  },
  "deret": {
   "h1": [
-   {
-    "t": 1798686000,
-    "oi": 393394.0416,
-    "liq": 0,
-    "mp": 0.05424
-   },
    {
     "t": 1798689600,
     "oi": 390946.517,
@@ -696,18 +690,18 @@
    },
    {
     "t": 1798855200,
-    "oi": 392711.5448,
+    "oi": 392344.9992,
     "liq": 0,
-    "mp": 0.05326
+    "mp": 0.05321
+   },
+   {
+    "t": 1798858800,
+    "oi": 391902.588,
+    "liq": 0,
+    "mp": 0.05315
    }
   ],
   "m5": [
-   {
-    "t": 1798844400,
-    "oi": 390329.4772,
-    "liq": 0,
-    "mp": 0.05317
-   },
    {
     "t": 1798844700,
     "oi": 388392.858,
@@ -989,37 +983,43 @@
     "oi": 392344.9992,
     "liq": 0,
     "mp": 0.05321
+   },
+   {
+    "t": 1798858800,
+    "oi": 391902.588,
+    "liq": 0,
+    "mp": 0.05315
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 69
+   "ms": 61
+  },
+  "gateTickerFut": {
+   "status": "HIDUP",
+   "ms": 226
   },
   "gateFut": {
    "status": "HIDUP",
    "ms": 232
   },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 237
-  },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 250
-  },
-  "gateSpot": {
-   "status": "HIDUP",
-   "ms": 278
-  },
-  "gateStats5m": {
-   "status": "HIDUP",
-   "ms": 415
+   "ms": 232
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 416
+   "ms": 401
+  },
+  "gateStats5m": {
+   "status": "HIDUP",
+   "ms": 422
+  },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 429
   }
  },
  "jujur": {
