@@ -133121,3 +133121,5 @@
 {"at":"2027-01-02T04:27:00.881Z","peristiwa":"DENYUT","detak":4502,"detakBersama":159216,"kode":200,"ujian":200,"kerja":"persilangan/SENYAP","kerjaHttp":200,"push":"YA-3jam-sibuk","heapPct":11,"durasiMs":226}
 {"at":"2027-01-02T04:27:16.240Z","peristiwa":"DENYUT","detak":4503,"detakBersama":159217,"kode":200,"ujian":200,"kerja":"pertumbuhan/SENYAP","kerjaHttp":200,"push":"YA-3jam-sibuk","heapPct":14,"durasiMs":359}
 {"at":"2027-01-02T04:27:44.673Z","peristiwa":"DENYUT","detak":4504,"detakBersama":159218,"kode":200,"ujian":200,"kerja":"upgrade/SENYAP","kerjaHttp":200,"push":"YA-3jam-sibuk","heapPct":11,"durasiMs":13432}
+{"at":"2027-01-02T04:28:02.127Z","peristiwa":"DENYUT","detak":4505,"detakBersama":159219,"kode":200,"ujian":200,"kerja":"guru/SENYAP","kerjaHttp":500,"push":"YA-3jam-sibuk","heapPct":11,"durasiMs":2420}
+{"at":"2027-01-02T04:28:17.392Z","peristiwa":"DENYUT","detak":4506,"detakBersama":159220,"kode":200,"ujian":200,"kerja":"briefing/SENYAP","kerjaHttp":200,"push":"YA-3jam-sibuk","heapPct":11,"durasiMs":263}
