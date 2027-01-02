@@ -1,6 +1,6 @@
 {
  "versi": "dalang-v2",
- "at": "2027-01-02T01:52:20.178Z",
+ "at": "2027-01-02T01:57:20.268Z",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton: likuidasi long menekan harga, likuidasi short mendorong harga; kedua-duanya KITA yang atur. Target lepas & serok dihitung, bukan dikarang.",
  "mark": 0.0533,
  "magnet": {
@@ -696,8 +696,8 @@
   },
   "oiDelta12jPct": -1.64,
   "mpDelta12jPct": -2.61,
-  "takerSkew1j": 0.669,
-  "oiKoin": 392880.525,
+  "takerSkew1j": 0.666,
+  "oiKoin": 393301.4232,
   "bukti": [],
   "teknik": "OBSERVASI"
  },
@@ -722,7 +722,7 @@
    "nama": "AKUN-CONDONG-SHORT",
    "kondisi": "rasio akun L:S ≥ 1.5 → bahan bakar atas",
    "ambang": "1.5",
-   "nilai": "1.01",
+   "nilai": "1.00",
    "status": "DINGIN",
    "arah": "NAIK"
   },
@@ -768,9 +768,9 @@
   },
   {
    "nama": "JENDELA-FUNDING",
-   "kondisi": "gedor eksekusi di sekitar jendela funding (129 mnt lagi)",
+   "kondisi": "gedor eksekusi di sekitar jendela funding (124 mnt lagi)",
    "ambang": "≤30 mnt",
-   "nilai": "129 mnt",
+   "nilai": "124 mnt",
    "status": "DINGIN",
    "arah": "DUA-ARAH"
   }
@@ -794,11 +794,11 @@
   "arusV1": {
    "arah": "KE BAWAH",
    "kepercayaan": 31,
-   "bbm": 36,
+   "bbm": 37,
    "tekananAtas": 0,
    "tekananBawah": 11
   },
-  "at": "2027-01-02T01:52:20.178Z"
+  "at": "2027-01-02T01:57:20.268Z"
  },
  "jujur": {
   "fakta": [
