@@ -1,7 +1,7 @@
 {
- "at": "2027-01-02T01:58:00.029Z",
- "atPayload": "2027-01-02T01:57:42.964Z",
- "umurPayloadDetik": 17,
+ "at": "2027-01-02T02:02:59.695Z",
+ "atPayload": "2027-01-02T02:02:51.250Z",
+ "umurPayloadDetik": 8,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,7 +40,7 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.08432,
+  "hargaKini": 0.08431,
   "fase": "FASE 4 · EXIT BESAR — pihak besar menjual ke permintaan retail",
   "nBendera": 5
  },
