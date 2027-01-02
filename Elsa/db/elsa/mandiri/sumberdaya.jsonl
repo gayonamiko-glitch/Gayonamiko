@@ -3043,3 +3043,4 @@
 {"at":"2027-01-02T04:57:36.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":386,"ramPct":9,"diskFreeMb":3357}}
 {"at":"2027-01-02T04:57:46.000Z","kejadian":"PULIH","detail":{"ramAvailMb":436,"ramPct":10,"diskFreeMb":3357}}
 {"at":"2027-01-02T04:57:56.000Z","kejadian":"TEKANAN-L1","detail":{"ramAvailMb":241,"ramPct":5,"diskFreeMb":3355}}
+{"at":"2027-01-02T04:58:06.000Z","kejadian":"PULIH","detail":{"ramAvailMb":1504,"ramPct":34,"diskFreeMb":3720}}
