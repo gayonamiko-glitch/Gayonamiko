@@ -112263,3 +112263,9 @@
 {"at":"2027-01-02T02:14:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":199,"mode":"dev.sh"}}
 {"at":"2027-01-02T02:15:24.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":81,"node_rss_mb":0,"uptime_detik":229,"mode":"dev.sh"}}
 {"at":"2027-01-02T02:15:54.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":259,"mode":"dev.sh"}}
+{"at":"2027-01-02T02:16:25.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":290,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T02:16:38.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/wallstreet 200 in 9ms (compile: 3ms, proxy.ts: 1768µs, render: 4ms)  GET /api/elsa/nadi 200 in 136ms (compile: 3ms, proxy.ts: 1765µs, render: 131ms)  GET /api/elsa 200 in 81ms (compile: 6ms, proxy.ts: 2ms, render: 73ms)  GET /api/elsa/ujian-ma","restart_ke":2}}
+{"at":"2027-01-02T02:16:38.000Z","peristiwa":"MULAI","detail":{"pid":8510,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T02:16:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":84,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh"}}
+{"at":"2027-01-02T02:17:05.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa 200 in 43ms (compile: 3ms, proxy.ts: 9ms, render: 31ms)  GET /api/elsa 200 in 146ms (compile: 18ms, proxy.ts: 12ms, render: 117ms) ○ Compiling /api/elsa/wallstreet ...  GET /api/elsa 200 in 392ms (compile: 313ms, proxy.ts: 3ms, render: 76ms)  "}}
+{"at":"2027-01-02T02:18:42.000Z","peristiwa":"BERHENTI","detail":{"pid":"?","cara":"graceful","pemanggil_pid":1454,"pemanggil":"bash /home/z/my-project/scripts/watchdog.sh "}}
