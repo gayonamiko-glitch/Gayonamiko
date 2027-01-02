@@ -1,7 +1,7 @@
 {
- "at": "2027-01-02T07:24:30.866Z",
- "atPayload": "2027-01-02T07:23:35.071Z",
- "umurPayloadDetik": 56,
+ "at": "2027-01-02T07:29:30.967Z",
+ "atPayload": "2027-01-02T07:29:03.893Z",
+ "umurPayloadDetik": 27,
  "strukturValid": "8/8",
  "rincian": [
   {
@@ -40,7 +40,7 @@
  "stale": false,
  "duplikat": false,
  "keluaran": {
-  "hargaKini": 0.08255,
+  "hargaKini": 0.08264,
   "fase": "FASE 2 · NARASI & PROMOSI — cerita dibangun sampai publik mendengar",
   "nBendera": 5
  },
