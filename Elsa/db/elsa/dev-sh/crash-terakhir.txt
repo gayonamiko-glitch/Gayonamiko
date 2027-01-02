@@ -1,40 +1,40 @@
-[guru-latar] sumber guru: SUMBER GURU 6/6 HIDUP — berita 46 tajuk (ELSA 10) · kalender otomatis 2 event (0 DIKONFIRMASI) — SDK web_search TIDAK lagi satu-satunya jalur.
-[guru-latar] mata pasar: cache file segar
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa 200 in 70ms (compile: 4ms, proxy.ts: 20ms, render: 45ms)
- GET /api/elsa/ujian-mandiri 200 in 67ms (compile: 2ms, proxy.ts: 1569µs, render: 63ms)
- POST /api/elsa 200 in 647ms (compile: 1807µs, proxy.ts: 2ms, render: 643ms)
- GET /api/elsa 200 in 180ms (compile: 3ms, proxy.ts: 3ms, render: 174ms)
-Failed to make API request: Error: API request failed with status 429: {"error":"Too many requests, please try again later"}
-    at async llm (src/lib/elsa/guru.ts:464:18)
-    at async denyutNeuron (src/lib/elsa/guru.ts:529:16)
-    at async denyutGuruLatar (src/lib/elsa/guru.ts:621:15)
-  462 |     try {
-  463 |       const zai = await ZAI.create();
-> 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;
-      |                  ^
-  465 |       const pilihan = arr(c?.choices);
-  466 |       const pesan = pilihan ? rec(rec(pilihan[0])?.message) : null;
-  467 |       const teks = pesan ? str(pesan.content) : null;
- GET /api/elsa/ujian-mandiri 200 in 80ms (compile: 3ms, proxy.ts: 1880µs, render: 76ms)
- POST /api/elsa/persilangan 200 in 16ms (compile: 3ms, proxy.ts: 2ms, render: 11ms)
- GET /api/elsa/nadi-harga 200 in 10ms (compile: 3ms, proxy.ts: 1787µs, render: 5ms)
-[guru-latar] denyut gagal: API request failed with status 429: {"error":"Too many requests, please try again later"}
- GET /api/elsa/wallstreet 200 in 14ms (compile: 4ms, proxy.ts: 3ms, render: 8ms)
- GET / 200 in 111ms (compile: 11ms, render: 101ms)
- GET /api/elsa 200 in 119ms (compile: 77ms, proxy.ts: 3ms, render: 39ms)
- GET /api/elsa/nadi 200 in 92ms (compile: 3ms, proxy.ts: 2ms, render: 87ms)
- GET /api/elsa/nadi-harga 200 in 8ms (compile: 3ms, proxy.ts: 1929µs, render: 3ms)
- GET /api/elsa/radar-roso 200 in 14ms (compile: 6ms, proxy.ts: 2ms, render: 5ms)
- GET /api/elsa/briefing 200 in 28ms (compile: 18ms, proxy.ts: 2ms, render: 8ms)
- GET /api/elsa/kesegaran 200 in 15ms (compile: 9ms, proxy.ts: 3ms, render: 3ms)
+ GET /api/elsa/radar-roso 200 in 17ms (compile: 5ms, proxy.ts: 3ms, render: 9ms)
+ GET /api/elsa/nadi 200 in 329ms (compile: 10ms, proxy.ts: 3ms, render: 316ms)
+ GET /api/elsa/wallstreet 200 in 80ms (compile: 29ms, proxy.ts: 40ms, render: 11ms)
+ GET /api/elsa/nadi 200 in 55ms (compile: 1767µs, proxy.ts: 2ms, render: 51ms)
+ GET /api/elsa 200 in 65ms (compile: 7ms, proxy.ts: 39ms, render: 20ms)
+ GET /api/elsa 200 in 231ms (compile: 25ms, proxy.ts: 14ms, render: 192ms)
+ GET /api/elsa/ujian-mandiri 200 in 99ms (compile: 3ms, proxy.ts: 3ms, render: 93ms)
+ POST /api/elsa/persilangan 200 in 79ms (compile: 3ms, proxy.ts: 3ms, render: 73ms)
+ GET /api/elsa 200 in 135ms (compile: 38ms, proxy.ts: 36ms, render: 62ms)
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:385:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+Failed to invoke remote function: Error: Function invoke failed with status 429: {"error":"Too many requests, please try again later"}
+    at async searchSatu (src/lib/elsa/guru.ts:343:22)
+    at async panenBerita (src/lib/elsa/guru.ts:385:17)
+    at async bangunPengajaran (src/lib/elsa/guru.ts:480:31)
+    at async denyutNeuron (src/lib/elsa/guru.ts:508:31)
+    at async POST (src/app/api/elsa/guru/route.ts:43:17)
+  341 |     try {
+  342 |       const zai = await ZAI.create();
+> 343 |       const hasil = (await zai.functions.invoke('web_search', { query, num, recency_days: recency })) as unknown[];
+      |                      ^
+  344 |       return hasil.map((r) => {
+  345 |         const o = rec(r);
+  346 |         return {
+ GET /api/elsa 200 in 305ms (compile: 60ms, proxy.ts: 3ms, render: 242ms)
+ GET / 200 in 357ms (compile: 6ms, render: 351ms)
+ GET /api/elsa/nadi-harga 200 in 32ms (compile: 6ms, proxy.ts: 3ms, render: 23ms)
+ GET /api/elsa/wallstreet 200 in 14ms (compile: 3ms, proxy.ts: 2ms, render: 9ms)
+ GET /api/elsa 200 in 79ms (compile: 3ms, proxy.ts: 5ms, render: 72ms)
