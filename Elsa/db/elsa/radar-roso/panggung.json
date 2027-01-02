@@ -1,79 +1,79 @@
 {
- "at": "2027-01-02T07:54:34.007Z",
- "median": 0.08236,
- "divergensiPct": 0.13355998057309248,
+ "at": "2027-01-02T07:59:42.378Z",
+ "median": 0.08233,
+ "divergensiPct": 0.08502368516944081,
  "hidup": 7,
  "mati": 1,
  "venues": [
   {
-   "venue": "gate",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08241,
-   "divergensiPct": 0.06070908207867228,
-   "funding": 0.0000157,
-   "ms": 238,
-   "catatan": "mark price perp + funding_rate venue"
-  },
-  {
-   "venue": "bitget",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.08239,
-   "divergensiPct": 0.036425449247210105,
-   "funding": 0.00005,
-   "ms": 123,
-   "catatan": "ticker perp mix + fundingRate venue"
-  },
-  {
    "venue": "mexc",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08238,
-   "divergensiPct": 0.024283632831462173,
-   "funding": null,
-   "ms": 151,
-   "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "gate",
-   "jenis": "SPOT",
-   "status": "HIDUP",
    "harga": 0.08236,
-   "divergensiPct": 0,
+   "divergensiPct": 0.03643872221547704,
    "funding": null,
-   "ms": 431,
+   "ms": 123,
    "catatan": "ticker spot venue"
   },
   {
    "venue": "bybit",
    "jenis": "SPOT",
    "status": "HIDUP",
-   "harga": 0.08231,
-   "divergensiPct": -0.060709082078689136,
+   "harga": 0.08234,
+   "divergensiPct": 0.012146240738486727,
    "funding": null,
-   "ms": 95,
+   "ms": 91,
    "catatan": "ticker spot venue"
-  },
-  {
-   "venue": "bybit",
-   "jenis": "FUTURES",
-   "status": "HIDUP",
-   "harga": 0.0823,
-   "divergensiPct": -0.07285089849442021,
-   "funding": 0.00005,
-   "ms": 190,
-   "catatan": "ticker linear perp + fundingRate venue"
   },
   {
    "venue": "bingx",
    "jenis": "FUTURES",
    "status": "HIDUP",
-   "harga": 0.0823,
-   "divergensiPct": -0.07285089849442021,
+   "harga": 0.08234,
+   "divergensiPct": 0.012146240738486727,
    "funding": 0.00005,
-   "ms": 76,
+   "ms": 75,
    "catatan": "mark price perp + funding venue"
+  },
+  {
+   "venue": "bitget",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08233,
+   "divergensiPct": 0,
+   "funding": 0.00005,
+   "ms": 97,
+   "catatan": "ticker perp mix + fundingRate venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "SPOT",
+   "status": "HIDUP",
+   "harga": 0.08232,
+   "divergensiPct": -0.012146240738486727,
+   "funding": null,
+   "ms": 240,
+   "catatan": "ticker spot venue"
+  },
+  {
+   "venue": "bybit",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08231,
+   "divergensiPct": -0.024292481476990313,
+   "funding": 0.00005,
+   "ms": 85,
+   "catatan": "ticker linear perp + fundingRate venue"
+  },
+  {
+   "venue": "gate",
+   "jenis": "FUTURES",
+   "status": "HIDUP",
+   "harga": 0.08229,
+   "divergensiPct": -0.048584962953963765,
+   "funding": -0.0000055,
+   "ms": 231,
+   "catatan": "mark price perp + funding_rate venue"
   },
   {
    "venue": "bitget",
@@ -82,10 +82,10 @@
    "harga": null,
    "divergensiPct": null,
    "funding": null,
-   "ms": 118,
+   "ms": 92,
    "catatan": "ditolak: HTTP 400 — dilaporkan, bukan disembunyikan"
   }
  ],
  "dasar": "BUKTI",
- "vonis": "7 venue hidup · median $0.08236 · divergensi antar-panggung 0.13% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0050% · bitget 0.0050% · bybit 0.0050% · gate 0.0016% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
+ "vonis": "7 venue hidup · median $0.08233 · divergensi antar-panggung 0.09% · 1 venue MATI dilaporkan — satu koin bisa dihapus di satu platform tapi tetap berjalan di lain; keduanya fakta yang dibaca, bukan dipilih. harga saling terkunci rapat — panggung sependapat, tidak ada celah arbitrase yang menyala. funding lintas venue: bingx 0.0050% · bybit 0.0050% · bitget 0.0050% · gate -0.0006% — tanda-tangan leverage tiap panggung DIBACA SEMUA, bukan satu."
 }
