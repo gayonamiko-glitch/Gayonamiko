@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T07:16:36.251Z",
+ "at": "2027-01-02T07:21:36.769Z",
  "harga": {
-  "mark": 0.05271,
+  "mark": 0.05265,
   "spotLast": 0.05282,
-  "chg24Pct": -5.52,
-  "oiKoin": 385622.545,
-  "oiUsd": 385622.545,
+  "chg24Pct": -5.66,
+  "oiKoin": 385549.4412,
+  "oiUsd": 385549.4412,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 48585.50862,
-  "bingxOiUsd": 2560.9421593602
+  "bingxOiUsd": 2558.027028843
  },
  "agenda": {
   "skor": 0,
@@ -218,14 +218,14 @@
   }
  },
  "arus": {
-  "arah": "CONDONG-ATAS",
-  "teknik": "PANEN-SHORT (persiapan)",
-  "narasi": "sisi condong atas tapi BBM 14% — muatan belum penuh. JAWABAN TETAP ADA: condong ATAS; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
-  "kepercayaan": 9,
-  "bbm": 14,
-  "tekananAtas": 5,
+  "arah": "CONDONG-BAWAH",
+  "teknik": "PANEN-LONG (persiapan)",
+  "narasi": "sisi condong bawah tapi BBM 7% — muatan belum penuh. JAWABAN TETAP ADA: condong BAWAH; berpindah penuh begitu BBM >55 atau pemicu balik menyala.",
+  "kepercayaan": 4,
+  "bbm": 7,
+  "tekananAtas": 2,
   "tekananBawah": 2,
-  "totalBobot": 7,
+  "totalBobot": 4,
   "faktor": [
    {
     "nama": "FUNDING",
@@ -248,8 +248,8 @@
    {
     "nama": "SERAPAN-TAKER",
     "arah": "ATAS",
-    "bobot": 4,
-    "ket": "taker jual 57% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
+    "bobot": 2,
+    "ket": "taker jual 53% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
    }
   ],
   "pemicuBalik": [
@@ -258,28 +258,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 15.00.00 WIB (+43 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 15.00.00 WIB (+38 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T08:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 43
+   "dalamMenit": 38
   },
   "strip": {
    "lsrAkun": 1.0514705882352942,
    "lsrTaker": 0,
    "topLongSize": 357317,
    "topShortSize": 362827,
-   "takerSkew1j": 0.432,
-   "mp24Pct": -3.03,
+   "takerSkew1j": 0.475,
+   "mp24Pct": -3.39,
    "spanJam": 16.7,
-   "oiPos24jPct": 5,
+   "oiPos24jPct": 4,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T07:16:36.251Z"
+  "at": "2027-01-02T07:21:36.769Z"
  },
  "kejadian": [
   {
@@ -669,12 +669,6 @@
   ],
   "m5": [
    {
-    "t": 1798859700,
-    "oi": 391869.183,
-    "liq": 0,
-    "mp": 0.05295
-   },
-   {
     "t": 1798860000,
     "oi": 391721.1682,
     "liq": 0,
@@ -955,37 +949,43 @@
     "oi": 385622.545,
     "liq": 0,
     "mp": 0.05275
+   },
+   {
+    "t": 1798874100,
+    "oi": 385549.4412,
+    "liq": 0,
+    "mp": 0.05274
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 66
-  },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 235
+   "ms": 68
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 236
+   "ms": 235
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 246
+   "ms": 236
+  },
+  "gateTickerFut": {
+   "status": "HIDUP",
+   "ms": 241
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 282
-  },
-  "gateStats5m": {
-   "status": "HIDUP",
-   "ms": 406
+   "ms": 382
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 415
+   "ms": 422
+  },
+  "gateStats5m": {
+   "status": "HIDUP",
+   "ms": 431
   }
  },
  "jujur": {
