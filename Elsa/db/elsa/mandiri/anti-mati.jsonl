@@ -1605,3 +1605,13 @@
 {"at":"2027-01-02T11:00:59.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":486,"rss_server_mb":1658}}
 {"at":"2027-01-02T11:01:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":494,"rss_server_mb":1648}}
 {"at":"2027-01-02T11:02:19.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":323,"rss_server_mb":1695}}
+{"at":"2027-01-02T11:07:41.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":454,"rss_server_mb":1523}}
+{"at":"2027-01-02T11:08:45.000Z","kejadian":"MAYAT-TERDETEKSI","detail":{"kode1":"000","kode2":"000","pid":"tidak-ada"}}
+{"at":"2027-01-02T11:08:45.000Z","kejadian":"PEMBANGKANGAN","detail":{"sebab":"mayat","aksi":"bunuh terkontrol + dev.sh + verifikasi ≤90 dtk; supervisor tidur anti-loop pun TIDAK menunggu izin"}}
+{"at":"2027-01-02T11:09:11.000Z","kejadian":"LUNCAK-SENDIRI","detail":{"alasan":"port bebas 24 dtk tanpa pendengar — tidak menunggu supervisor anti-loop","cara":"npm run dev heap 1024MB"}}
+{"at":"2027-01-02T11:09:17.000Z","kejadian":"BANGKIT","detail":{"detik":30,"kode":200}}
+{"at":"2027-01-02T11:10:57.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":422,"rss_server_mb":1746}}
+{"at":"2027-01-02T11:11:17.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":389,"rss_server_mb":1739}}
+{"at":"2027-01-02T11:11:37.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":309,"rss_server_mb":1699}}
+{"at":"2027-01-02T11:11:58.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":410,"rss_server_mb":1599}}
+{"at":"2027-01-02T11:12:18.000Z","kejadian":"TEKANAN-MEMORI","detail":{"available_mb":361,"rss_server_mb":1614}}
