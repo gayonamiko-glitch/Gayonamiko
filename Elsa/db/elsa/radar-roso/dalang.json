@@ -1,22 +1,22 @@
 {
- "at": "2027-01-02T13:05:52.693Z",
+ "at": "2027-01-02T16:01:15.039Z",
  "koin": "ELSA",
  "organ": "radar-roso-v3-organ3",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton. Likuidasi long menekan turun, likuidasi short menekan naik — kedua likuidasi itu yang kita atur.",
  "f3": {
   "jenisVonisSisi": "SHORT-UMPU-LIKUIDASI",
   "skor": {
-   "korbanShort": 3,
+   "korbanShort": 2,
    "untungShort": 0,
-   "korbanLong": 0,
+   "korbanLong": 1,
    "untungLong": 0
   },
   "teknikJawab": "IKUTI-BERUANG-ASLI",
   "bukti": [
    "funding tipis vs rata (-0.008%) — short diciptakan TANPA biaya berat, tanda dipasang, bukan panik (FAKTA Gate funding history)",
-   "LSR akun 0.7849 — ritel membidik short ke arah kuat (FAKTA Gate)",
-   "dinding bid spot imbalanced 0.48 — dompet besar menampung di bawah (FAKTA order book)",
-   "fuel magnet $43 @ 0.0834 (+2.00%) — sisi yang ditembak berikutnya (BUKTI WS)"
+   "LSR akun 0.7943 — ritel membidik short ke arah kuat (FAKTA Gate)",
+   "dinding ask spot imbalanced -0.57 — distribusi ke atas (FAKTA order book)",
+   "fuel magnet $34 @ 0.0837 (-1.00%) — sisi yang ditembak berikutnya (BUKTI WS)"
   ],
   "pembedaTeks": "short UMPU diciptakan saat dompet besar akumulasi spot (funding tipis, OI naik saat harga datar). short UNTUNG lahir saat harga sudah jatuh deras (funding dalam, panik). Nah, beda!"
  },
@@ -34,7 +34,7 @@
     "nama": "OI-BERAT",
     "kondisi": "delta OI 12 jam melebihi ambang (posisi baru masuk)",
     "ambang": "senjata 8% · terbakar 15%",
-    "nilaiKini": "+0.2%",
+    "nilaiKini": "+0.6%",
     "status": "DINGIN",
     "arah": "NAIK"
    },
@@ -42,7 +42,7 @@
     "nama": "LSR-PANCING",
     "kondisi": "LSR akun ritel terlalu satu sisi (umpan terpasang)",
     "ambang": "naik <0.85 · turun >1.5",
-    "nilaiKini": "0.7849",
+    "nilaiKini": "0.7943",
     "status": "SENJATA",
     "arah": "NAIK"
    },
@@ -50,17 +50,17 @@
     "nama": "SEROK-MAGNET",
     "kondisi": "jarak ke magnet dominan menipis (sumbu dekat)",
     "ambang": "senjata 3% · terbakar 0.5%",
-    "nilaiKini": "0.08345 (+2.00%)",
+    "nilaiKini": "0.08366 (-1.00%)",
     "status": "SENJATA",
-    "arah": "ATAS"
+    "arah": "BAWAH"
    },
    {
     "nama": "SPOT-ABSORPSI",
     "kondisi": "imbalance order book spot (penampung diam)",
     "ambang": "naik >0.15 · turun <-0.15",
-    "nilaiKini": "0.476",
+    "nilaiKini": "-0.568",
     "status": "SENJATA",
-    "arah": "NAIK"
+    "arah": "TURUN"
    }
   ],
   "pemicuTerbakar": [],
@@ -69,7 +69,7 @@
    "SEROK-MAGNET",
    "SPOT-ABSORPSI"
   ],
-  "koinsidenTangga": 2,
+  "koinsidenTangga": 1,
   "arahKoinsiden": "NAIK"
  },
  "f4": {
@@ -85,18 +85,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -110,18 +110,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -135,18 +135,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -160,18 +160,18 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    },
    {
@@ -185,61 +185,61 @@
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    },
    {
     "siapa": "0xbaed383e… (dompet-hold #4 (2.32%))",
     "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-    "saldo": 1063167.595391019,
-    "pctSupply": 0.01063167595391019,
+    "saldo": 1112142.595391019,
+    "pctSupply": 0.011121425953910191,
     "dariKapan": null,
     "hargaBeli": null,
     "jenisLabel": "PERKIRAAN",
     "targetLepas": [
      {
       "k": null,
-      "harga": 0.0825
+      "harga": 0.08650000000000001
      },
      {
       "k": null,
-      "harga": 0.0835
+      "harga": 0.08700000000000001
      },
      {
       "k": null,
-      "harga": 0.084
+      "harga": 0.089
      }
     ],
-    "targetSerok": 0.0834462,
+    "targetSerok": 0.083655,
     "statusPerilaku": "KOKOH"
    }
   ],
   "jenisTangga": "PERKIRAAN-JANGKAR-PSIKOLOGIS",
   "jangkar": [
-   0.0825,
-   0.0835,
-   0.084,
-   0.088,
+   0.08650000000000001,
+   0.08700000000000001,
+   0.089,
    0.09,
-   0.094,
+   0.0915,
+   0.0935,
    0.1,
    0.105
   ],
   "sumber": {
    "nama": "9. Rantai Base (saldo & usia dompet)",
    "status": "HIDUP",
-   "ms": 460,
+   "ms": 1143,
    "hasil": [
     {
      "alamat": "0xe261b366f231b12fcb58d6bbd71e57faee82431d",
@@ -258,7 +258,7 @@
     },
     {
      "alamat": "0xbaed383ede0e5d9d72430661f3285daa77e9439f",
-     "saldo": 1063167.595391019,
+     "saldo": 1112142.595391019,
      "status": "KOKOH"
     },
     {
@@ -272,24 +272,24 @@
      "status": "KOKOH"
     }
    ],
-   "at": "2027-01-02T13:05:52.694Z"
+   "at": "2027-01-02T16:01:15.041Z"
   },
   "catatan": "usia dompet (dari kapan) NULL jujur — penggalian getLogs usia menyusul; harga beli dari konfig.avgBuy pemilik"
  },
  "vonis": {
   "dorong": "CONDONG-NAIK",
   "teknik": "IKUTI-BERUANG-ASLI",
-  "alasan": "papan pemicu koinsiden 2 ke arah NAIK (LSR-PANCING, SEROK-MAGNET, SPOT-ABSORPSI) melawan arus F1 DORONG TURUN (skor -16.3, BBM 31) — vonis condong mengikuti pemicu, masuk penuh menunggu pemicu 3",
+  "alasan": "F1 CONDONG-NAIK skor 7.4 (BBM 32, kepercayaan 68%) — funding -0.003% vs rata +0.005%, delta OI 12j +0.6%, LSR akun 0.79, imbalance -0.57; target serok 0.08366 (-1.00%) — niat sisi: SHORT-UMPU-LIKUIDASI",
   "targetSerok": {
-   "arah": "ATAS",
-   "harga": 0.0834462,
-   "fuel": 43.42,
+   "arah": "BAWAH",
+   "harga": 0.08365500000000001,
+   "fuel": 33.79,
    "dasar": "BUKTI",
    "nVenue": 1,
    "venue": [
     "bybit"
    ],
-   "jarakPct": 2
+   "jarakPct": -1
   },
   "kejujuran": [
    "F1 dasar sumber: 7/7 term BUKTI — sisanya ASUMSI/CAMPURAN dilabel",
@@ -299,7 +299,7 @@
   ]
  },
  "tahapan": {
-  "tahapKini": "MENYIAPKAN",
+  "tahapKini": "MEREDAH",
   "tangga": [
    {
     "tahap": "MEREDAH",
@@ -335,7 +335,7 @@
   "ruteNaik": "short orang dipasang -> jadikan korban -> akumulasi spot otomatis -> harga naik -> serok di magnet atas.",
   "ruteTurun": "long orang ramai -> buat likuidasi long palsu -> harga ditekan -> serok di magnet bawah."
  },
- "aksiHariIni": "tahap MENYIAPKAN · arah ATAS · pemicu senjata 3 (koinsiden 2) | split 2 masuk @ zona 0.07923 — 0.08168 (FAKTA harga kini 0.08168) | target serok 0.08345 = +2.00% dari harga; fuel $43 | invalidasi di 0.07694 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 31/100 · kepercayaan 62% — bila fuel tipis, sikap tunggu sebelum sumbu",
+ "aksiHariIni": "tahap MEREDAH · arah BAWAH · pemicu senjata 3 (koinsiden 1) | split 2 masuk @ zona 0.08466 — 0.08720 (FAKTA harga kini 0.08466) | target serok 0.08366 = -1.00% dari harga; fuel $34 | invalidasi di 0.08736 (menembus klaster lawan = tekanan menang) | ekspektasi terukur: BBM 32/100 · kepercayaan 68% — bila fuel tipis, sikap tunggu sebelum sumbu",
  "kejujuranRadar": [
   "F1 v5 MULTI-VENUE (perintah pemilik 2026-12-18 — \"semakin banyak venue, semakin kecil ruang blind spot\"): setiap term = MEDIAN sampel lintas venue, liputan venue funding=4 · deltaOI=2 · lsr=2 · takerSkew=1 · likuidasiRiil=1 · serokOnchain=8 · momentum=3 — satu venue disekat/429/digiring TIDAK lagi bisa memutar radar",
   "sampel di-reset tiap siklus — median membaca strip KINI, bukan campuran basi antar-siklus (perbaikan bug v5)",
