@@ -1,31 +1,36 @@
 {
- "at": "2027-01-02T08:00:01.096Z",
+ "at": "2027-01-02T08:05:01.187Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
- "keyakinan": 72,
+ "jawaban": "YA — MOMENTUM MASIH HIDUP",
+ "keyakinan": 74,
  "arahParabola": "NAIK",
- "fase": "MENIKA",
- "hidup": false,
- "umurJam": 67,
- "lompatanPct": 9.92,
- "rokJam": -1.56,
- "analog": null,
+ "fase": "BANGKIT",
+ "hidup": true,
+ "umurJam": 68,
+ "lompatanPct": 11.66,
+ "rokJam": 0.02,
+ "analog": {
+  "nAnalog": 244,
+  "pctLanjut": 84.8,
+  "medianAkhirPct": 8.06,
+  "umurJam": 4
+ },
  "bukti": [
-  "lompatan +9.92% dari dasar 0.0476900 dalam 67 jam",
-  "ROC 6j -1.56% · kaki percepatan 40 · puncak tinggi beruntun 0",
+  "lompatan +11.66% dari dasar 0.0476900 dalam 68 jam",
+  "ROC 6j +0.02% · kaki percepatan 41 · puncak tinggi beruntun 1",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
-  "konteks kini: perubahan 24j -5.99% (dibaca tanpa filter ketakutan)"
+  "analog umur 4j (n=244): 84.8% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
+  "konteks kini: perubahan 24j -4.89% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:MENIKA",
-   "vote": "TURUN",
-   "kekuatan": 0.5,
-   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 9.92% / 67 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
+   "dari": "OTAK-PARABOLIK:BANGKIT",
+   "vote": "NAIK",
+   "kekuatan": 0.6,
+   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 11.66% dalam 68 jam, ROC 6j 0.02%, kaki 41, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
   }
  ],
- "kedaluwarsa": "2027-01-02T08:10:01.096Z"
+ "kedaluwarsa": "2027-01-02T08:15:01.187Z"
 }
