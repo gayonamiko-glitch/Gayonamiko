@@ -73081,3 +73081,14 @@
 {"at":"2027-01-02T02:44:11+00:00","jenis":"TEKANAN","pesan":"memori 1272MB >= warn 800MB — mode hemat aktif","memMb":1272,"uptimeDetik":95083}
 {"at":"2027-01-02T02:44:46+00:00","jenis":"TEKANAN","pesan":"memori 1194MB >= warn 800MB — mode hemat aktif","memMb":1194,"uptimeDetik":95113}
 {"at":"2027-01-02T02:45:21+00:00","jenis":"TEKANAN","pesan":"memori 1218MB >= warn 800MB — mode hemat aktif","memMb":1218,"uptimeDetik":95143}
+{"at":"2027-01-02T02:45:56+00:00","jenis":"TEKANAN","pesan":"memori 1289MB >= warn 800MB — mode hemat aktif","memMb":1289,"uptimeDetik":95173}
+{"at":"2027-01-02T02:46:32+00:00","jenis":"TEKANAN","pesan":"memori 1210MB >= warn 800MB — mode hemat aktif","memMb":1210,"uptimeDetik":95203}
+{"at":"2027-01-02T02:47:07+00:00","jenis":"TEKANAN","pesan":"memori 1193MB >= warn 800MB — mode hemat aktif","memMb":1193,"uptimeDetik":95233}
+{"at":"2027-01-02T02:47:42+00:00","jenis":"TEKANAN","pesan":"memori 1211MB >= warn 800MB — mode hemat aktif","memMb":1211,"uptimeDetik":95263}
+{"at":"2027-01-02T02:48:17+00:00","jenis":"TEKANAN","pesan":"memori 1287MB >= warn 800MB — mode hemat aktif","memMb":1287,"uptimeDetik":95293}
+{"at":"2027-01-02T02:48:52+00:00","jenis":"TEKANAN","pesan":"memori 1343MB >= warn 800MB — mode hemat aktif","memMb":1343,"uptimeDetik":95323}
+{"at":"2027-01-02T02:49:27+00:00","jenis":"TEKANAN","pesan":"memori 1261MB >= warn 800MB — mode hemat aktif","memMb":1261,"uptimeDetik":95353}
+{"at":"2027-01-02T02:50:02+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1485MB >= 1400MB (OOM prevention) | ekorLog:  GET /api/aiot 200 in 333ms (compile: 3ms, render: 330ms)  POST /api/aiot/mandat 200 in 8ms (compile: 3ms, render: 6ms)  GET / 200 in 30ms (compile: 4ms, render: 26ms)  GET /api/aiot/wasiat 200 in 479ms (compile: 1803µs, render: 477ms)  POST /api/aiot/mandat 200 in 14ms (compile: 6ms, render: 8ms)  GET / 200 in 57ms (compile: 4ms, render: 53ms)  GET /api/aiot/wasiat 200 in 316ms (compile: 1817µs, render: 314ms)  GET / 200 in 23ms (compile: 4ms, render: 20ms)  GET / 200 in 22ms (compile: 3ms, render: 19ms)  GET /api/aiot/praduga 200 in 574ms (compile: 5ms, render: 569ms)  GET /api/aiot/wasiat | jejakOom: 0 | disk: 57%","memMb":1485,"uptimeDetik":95383}
+{"at":"2027-01-02T02:50:05+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1485,"uptimeDetik":95383}
+{"at":"2027-01-02T02:50:25+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 6dtk","memMb":1485,"uptimeDetik":95383}
+{"at":"2027-01-02T02:50:55+00:00","jenis":"TEKANAN","pesan":"memori 1210MB >= warn 800MB — mode hemat aktif","memMb":1210,"uptimeDetik":95738}
