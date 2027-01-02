@@ -1,24 +1,24 @@
 {
- "at": "2027-01-02T02:14:37Z",
- "detakKe": 2784,
+ "at": "2027-01-02T03:16:47Z",
+ "detakKe": 2796,
  "menitDianalisis": 1440,
  "evaluasi": {
   "flip_momentum_naik": {
-   "kejadian": 939,
-   "teruji": 938,
-   "rata_maju5m": -0.0079,
+   "kejadian": 925,
+   "teruji": 923,
+   "rata_maju5m": -0.0057,
    "putusan": "LEMAH"
   },
   "flip_momentum_turun": {
-   "kejadian": 481,
-   "teruji": 477,
-   "rata_maju5m": -0.0508,
+   "kejadian": 490,
+   "teruji": 487,
+   "rata_maju5m": -0.0521,
    "putusan": "VALID"
   },
   "tape_berat_jual": {
-   "kejadian": 117,
-   "teruji": 117,
-   "rata_maju5m": -0.0459,
+   "kejadian": 114,
+   "teruji": 114,
+   "rata_maju5m": -0.0268,
    "putusan": "VALID"
   },
   "tape_berat_beli": {
@@ -41,8 +41,8 @@
   "jam_terbaik": [
    {
     "jam": "01",
-    "n": 66,
-    "rata_maju5m": 0.0542
+    "n": 59,
+    "rata_maju5m": 0.0533
    }
   ],
   "jam_terburuk": [
@@ -54,8 +54,8 @@
   ]
  },
  "rumusTerkonfirmasi": [
-  "momentum turun teruji 477x: rata maju-5m -0.051% — pertahankan sebagai sinyal turun",
-  "tape jual berat teruji 117x: rata maju-5m -0.046% — pertahankan sebagai sinyal turun"
+  "momentum turun teruji 487x: rata maju-5m -0.052% — pertahankan sebagai sinyal turun",
+  "tape jual berat teruji 114x: rata maju-5m -0.027% — pertahankan sebagai sinyal turun"
  ],
  "pelajaranLemah": [
   "flip_momentum_naik",
