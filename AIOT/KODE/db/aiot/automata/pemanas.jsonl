@@ -341,3 +341,5 @@
 {"at":"2027-01-02T11:17:44+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
 {"at":"2027-01-02T11:21:53+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
 {"at":"2027-01-02T11:26:02+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2027-01-02T11:30:11+00:00","jenis":"PEMANAS","ok":"4/4","gagal":""}
+{"at":"2027-01-02T11:34:19+00:00","jenis":"PEMANAS","ok":"0/4","gagal":"/=000000 /api/aiot/wasiat=000000 /api/aiot/nadi-mini=000000 /api/aiot/wallstreet=000000"}
