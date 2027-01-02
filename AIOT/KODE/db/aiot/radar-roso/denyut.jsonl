@@ -731,3 +731,5 @@
 {"at":"2027-01-02T02:52:21.364Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=- magnetB=$0.052609 (fuel $6356) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
 {"at":"2027-01-02T02:55:55.195Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=391755.1176 mp=0.05317 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=7% bbm=12% (A2/B1)"}
 {"at":"2027-01-02T02:57:21.468Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=- magnetB=$0.052638 (fuel $6356) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=1"}
+{"at":"2027-01-02T03:00:55.722Z","jenis":"RADAR-ROSO","pesan":"KECELAKAAN skor=0 bakarBahan=tidak kejadian24j=0 serok=0 oiUsd=392344.9992 mp=0.05313 | ARUS=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) kepercayaan=7% bbm=13% (A2/B1)"}
+{"at":"2027-01-02T03:02:21.572Z","jenis":"DALANG","pesan":"DORONG=CONDONG-ATAS teknik=PANEN-SHORT (persiapan) | magnetA=- magnetB=$0.052599 (fuel $5617) | disk=TANPA-EPISODE | pemicu terbakar=0 senjata=2"}
