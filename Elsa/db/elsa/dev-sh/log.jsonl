@@ -113497,3 +113497,25 @@
 {"at":"2027-01-02T08:49:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":512,"mode":"dev.sh"}}
 {"at":"2027-01-02T08:49:31.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":536,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-02T08:50:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":566,"mode":"dev.sh"}}
+{"at":"2027-01-02T08:50:20.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":585,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:50:32.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":597,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:50:44.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":609,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:50:56.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":621,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:51:26.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":651,"mode":"dev.sh"}}
+{"at":"2027-01-02T08:51:57.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":88,"node_rss_mb":0,"uptime_detik":682,"mode":"dev.sh"}}
+{"at":"2027-01-02T08:52:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":700,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:52:27.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":712,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:52:39.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":724,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:53:07.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":751,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:53:19.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":97,"node_rss_mb":0,"uptime_detik":764,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:53:22.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2027-01-02T08:53:22.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/ujian-mandiri 200 in 103ms (compile: 5ms, proxy.ts: 3ms, render: 96ms)  POST /api/elsa/briefing 200 in 23ms (compile: 3ms, proxy.ts: 3ms, render: 17ms)  GET /api/elsa 200 in 118ms (compile: 38ms, proxy.ts: 5ms, render: 76ms)  GET /api/elsa/ujian","restart_ke":1}}
+{"at":"2027-01-02T08:53:22.000Z","peristiwa":"MULAI","detail":{"pid":5782,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T08:53:37.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":14,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:53:43.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" POST /api/elsa/pertumbuhan 200 in 498ms (compile: 91ms, proxy.ts: 10ms, render: 398ms)  GET /api/elsa/radar-roso 200 in 2.4s (compile: 457ms, proxy.ts: 5ms, render: 1912ms)  GET /api/elsa/radar-roso 200 in 2.4s (compile: 350ms, proxy.ts: 37ms, render: 2.0s)  ","restart_ke":2}}
+{"at":"2027-01-02T08:53:44.000Z","peristiwa":"MULAI","detail":{"pid":6348,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T08:53:52.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":8,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:54:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":80,"node_rss_mb":0,"uptime_detik":39,"mode":"dev.sh"}}
+{"at":"2027-01-02T08:54:50.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":66,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:55:03.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":92,"node_rss_mb":0,"uptime_detik":78,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T08:55:09.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":" GET /api/elsa/ujian-mandiri 200 in 211ms (compile: 2ms, proxy.ts: 1751µs, render: 206ms)  POST /api/elsa/persilangan 200 in 142ms (compile: 10ms, proxy.ts: 12ms, render: 119ms)  GET /api/elsa/mossad 200 in 22ms (compile: 6ms, proxy.ts: 3ms, render: 14ms)  GE"}}
