@@ -1,7 +1,7 @@
 {
- "at": "2027-01-02T08:41:00.542Z",
+ "at": "2027-01-02T08:48:22.891Z",
  "sumberHarga": "Bybit 1h spot (BUKTI venue)",
- "hargaKini": 0.08382,
+ "hargaKini": 0.08408,
  "perJenis": {},
  "catatan": "akurasi dihitung DARI harga pasar aktual (candle 1j), bukan keyakinan internal; prediksi tidak pernah diubah (anti-repaint)"
 }
