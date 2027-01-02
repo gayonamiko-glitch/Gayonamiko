@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-02 09:42 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-02 09:47 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05399     MODE: PENUH
+HARGA KINI      : 0.05398     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 13.8% · magnet<=6%: BUTA)
@@ -13,15 +13,15 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 34  (fuelAhead 0 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 37  (fuelBelow 100 · panenAktif 0 · trappedLong 6 · tekananJual 0)
+SERET           : 37  (fuelBelow 100 · panenAktif 0 · trappedLong 7 · tekananJual 0)
 SKOR            : -3 → ARAH: SEIMBANG (cenderung TURUN tipis -3)
-ZONA SEROK      : dari 0.05399 ke 0.05345  (dasar: CAMPURAN — klaster magnet fuel nyata)
+ZONA SEROK      : dari 0.05398 ke 0.05344  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08099 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05399 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05399 → 0.05345
+DOMPET TUA      : 0x71db8df0… · lepas 0.08097 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05398 → BUTA
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05398 → 0.05344
 GOLONGAN        : BAIT — golongan korban dominan (75/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.12133 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05399 · 24j -1.0% · funding 0.00005% · OI 7d 13.8%
+YANG TERLIHAT   : harga 0.05398 · 24j -1.2% · funding 0.00005% · OI 7d 13.8%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
