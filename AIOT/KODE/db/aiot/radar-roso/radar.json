@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T01:20:44.817Z",
+ "at": "2027-01-02T01:25:45.333Z",
  "harga": {
-  "mark": 0.0532,
-  "spotLast": 0.05315,
-  "chg24Pct": -9.25,
-  "oiKoin": 390736.71,
-  "oiUsd": 390736.71,
+  "mark": 0.05321,
+  "spotLast": 0.05331,
+  "chg24Pct": -9.08,
+  "oiKoin": 391734.2636,
+  "oiUsd": 391734.2636,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -203,7 +203,7 @@
    }
   ],
   "bingxOiKoin": 65871.54039,
-  "bingxOiUsd": 3504.3659487479995
+  "bingxOiUsd": 3505.0246641518997
  },
  "agenda": {
   "skor": 0,
@@ -224,8 +224,8 @@
   "kepercayaan": 25,
   "bbm": 28,
   "tekananAtas": 0,
-  "tekananBawah": 10,
-  "totalBobot": 10,
+  "tekananBawah": 9,
+  "totalBobot": 9,
   "faktor": [
    {
     "nama": "FUNDING",
@@ -235,21 +235,21 @@
    },
    {
     "nama": "RASIO-AKUN",
-    "arah": "NETRAL",
+    "arah": "BAWAH",
     "bobot": 0,
-    "ket": "akun long:short 1.00 (median 16.7j: 1.06) — seimbang"
+    "ket": "akun long:short 1.01 (median 16.7j: 1.06) — kerumunan condong LONG: sisi yang diberanakkan untuk diredah"
    },
    {
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 0,
-    "ket": "posisi top: short 364,666 vs long 360,406 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 364,656 vs long 360,457 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
     "arah": "BAWAH",
-    "bobot": 9,
-    "ket": "taker beli 65% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
+    "bobot": 8,
+    "ket": "taker beli 63% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
    }
   ],
   "pemicuBalik": [
@@ -258,28 +258,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 11.00.00 WIB (+159 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 11.00.00 WIB (+154 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T04:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 159
+   "dalamMenit": 154
   },
   "strip": {
-   "lsrAkun": 1,
+   "lsrAkun": 1.0072463768115942,
    "lsrTaker": 0,
-   "topLongSize": 360406,
-   "topShortSize": 364666,
-   "takerSkew1j": 0.645,
-   "mp24Pct": -4.59,
+   "topLongSize": 360457,
+   "topShortSize": 364656,
+   "takerSkew1j": 0.633,
+   "mp24Pct": -4.17,
    "spanJam": 16.7,
-   "oiPos24jPct": 11,
+   "oiPos24jPct": 16,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T01:20:44.817Z"
+  "at": "2027-01-02T01:25:45.333Z"
  },
  "kejadian": [
   {
@@ -703,12 +703,6 @@
   ],
   "m5": [
    {
-    "t": 1798838400,
-    "oi": 397930.9028,
-    "liq": 0,
-    "mp": 0.05426
-   },
-   {
     "t": 1798838700,
     "oi": 396375.14,
     "liq": 0,
@@ -986,9 +980,15 @@
    },
    {
     "t": 1798852500,
-    "oi": 390736.71,
+    "oi": 391774.65,
     "liq": 0,
-    "mp": 0.05301
+    "mp": 0.05314
+   },
+   {
+    "t": 1798852800,
+    "oi": 391734.2636,
+    "liq": 0,
+    "mp": 0.05314
    }
   ]
  },
@@ -997,29 +997,29 @@
    "status": "HIDUP",
    "ms": 63
   },
+  "gateSpot": {
+   "status": "HIDUP",
+   "ms": 228
+  },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 232
-  },
-  "gateTickerFut": {
-   "status": "HIDUP",
-   "ms": 239
+   "ms": 234
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 247
+   "ms": 235
   },
-  "gateSpot": {
+  "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 306
+   "ms": 238
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 414
+   "ms": 411
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 663
+   "ms": 418
   }
  },
  "jujur": {
