@@ -441,3 +441,4 @@
 {"at":"2027-01-02T08:42:18.244Z","agenda":null,"skor":10,"dorong":34,"seret":24,"fakeLong":43,"fase":"POMPA_BAHAN_BAKAR","verdict":"MERENCANAKAN","zz":4.06,"harga":0.05477}
 {"at":"2027-01-02T08:47:19.820Z","agenda":null,"skor":9,"dorong":34,"seret":25,"fakeLong":43,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.06,"harga":0.05468}
 {"at":"2027-01-02T08:52:21.834Z","agenda":null,"skor":10,"dorong":34,"seret":24,"fakeLong":43,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.06,"harga":0.05489}
+{"at":"2027-01-02T08:57:23.500Z","agenda":null,"skor":-1,"dorong":34,"seret":35,"fakeLong":43,"fase":"POMPA_BAHAN_BAKAR","verdict":"BAHAN_BAKAR_SIAP","zz":4.06,"harga":0.05525}
