@@ -1,36 +1,31 @@
 {
- "at": "2027-01-02T07:00:02.270Z",
+ "at": "2027-01-02T07:05:16.727Z",
  "versi": "PP-v1",
  "pertanyaan": "Apakah masih akan naik?",
- "jawaban": "YA — MOMENTUM MASIH HIDUP",
- "keyakinan": 74,
+ "jawaban": "TIDAK — MOMENTUM SUDAH MATI",
+ "keyakinan": 72,
  "arahParabola": "NAIK",
- "fase": "BANGKIT",
- "hidup": true,
- "umurJam": 66,
- "lompatanPct": 10.57,
- "rokJam": -0.7,
- "analog": {
-  "nAnalog": 244,
-  "pctLanjut": 84.8,
-  "medianAkhirPct": 8.06,
-  "umurJam": 4
- },
+ "fase": "MENIKA",
+ "hidup": false,
+ "umurJam": 67,
+ "lompatanPct": 10.15,
+ "rokJam": -1.35,
+ "analog": null,
  "bukti": [
-  "lompatan +10.57% dari dasar 0.0476900 dalam 66 jam",
-  "ROC 6j -0.7% · kaki percepatan 39 · puncak tinggi beruntun 0",
+  "lompatan +10.15% dari dasar 0.0476900 dalam 67 jam",
+  "ROC 6j -1.35% · kaki percepatan 40 · puncak tinggi beruntun 0",
   "volume tidak mengembang",
   "pelacak: 281 kejadian parabolik riwayat (median +7.9%, p90 +21.8%, median umur 23 jam)",
-  "analog umur 4j (n=244): 84.8% terbukti TERUS NAIK — total akhir median +8.06% (TANPA PLAFON)",
-  "konteks kini: perubahan 24j -5.45% (dibaca tanpa filter ketakutan)"
+  "momentum MENIKA: ROC 3j mengikis melawan arah + close menembus EMA8 masa lari — kematian diakui dari bukti",
+  "konteks kini: perubahan 24j -5.60% (dibaca tanpa filter ketakutan)"
  ],
  "kesaksianE13": [
   {
-   "dari": "OTAK-PARABOLIK:BANGKIT",
-   "vote": "NAIK",
-   "kekuatan": 0.6,
-   "cara": "momentum parabolik NAIK MASIH HIDUP — lompatan 10.57% dalam 66 jam, ROC 6j -0.7%, kaki 39, volume datar; 84.8% analog terbukti terus melaju (median akhir +8.06%) — peta TIDAK boleh berhenti sebelum momentum mati dari bukti (PP-v1)"
+   "dari": "OTAK-PARABOLIK:MENIKA",
+   "vote": "TURUN",
+   "kekuatan": 0.5,
+   "cara": "momentum parabolik NAIK SUDAH MATI dari bukti (ROC 3j mengikis 10.15% / 67 jam + close tembus EMA8) — pembalikan diperkenankan, prudensi memangku arah baru"
   }
  ],
- "kedaluwarsa": "2027-01-02T07:10:02.270Z"
+ "kedaluwarsa": "2027-01-02T07:15:16.727Z"
 }
