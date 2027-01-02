@@ -1,6 +1,6 @@
 {
  "versi": "dalang-v2",
- "at": "2027-01-02T07:47:27.151Z",
+ "at": "2027-01-02T07:52:27.256Z",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton: likuidasi long menekan harga, likuidasi short mendorong harga; kedua-duanya KITA yang atur. Target lepas & serok dihitung, bukan dikarang.",
  "mark": 0.05256,
  "magnet": {
@@ -696,8 +696,8 @@
   },
   "oiDelta12jPct": -2.94,
   "mpDelta12jPct": -2.48,
-  "takerSkew1j": 0.634,
-  "oiKoin": 383698.4184,
+  "takerSkew1j": 0.64,
+  "oiKoin": 384502.8176,
   "bukti": [],
   "teknik": "OBSERVASI"
  },
@@ -768,16 +768,16 @@
   },
   {
    "nama": "JENDELA-FUNDING",
-   "kondisi": "gedor eksekusi di sekitar jendela funding (13 mnt lagi)",
+   "kondisi": "gedor eksekusi di sekitar jendela funding (8 mnt lagi)",
    "ambang": "≤30 mnt",
-   "nilai": "13 mnt",
+   "nilai": "8 mnt",
    "status": "MENDEKAT",
    "arah": "DUA-ARAH"
   }
  ],
  "vonis": {
-  "dorong": "CONDONG-BAWAH",
-  "teknik": "PANEN-LONG (persiapan)",
+  "dorong": "KE BAWAH",
+  "teknik": "PANEN-LONG",
   "alasan": "belum ada episode diskriminasi — vonis mengikuti mesin arah v1; pemicu di bawah yang membaca kapan muatan dirakit.",
   "targetSerok": {
    "harga": 0.052034,
@@ -793,13 +793,13 @@
   ],
   "koinsidenTangga": 0,
   "arusV1": {
-   "arah": "CONDONG-BAWAH",
-   "kepercayaan": 24,
-   "bbm": 22,
+   "arah": "KE BAWAH",
+   "kepercayaan": 25,
+   "bbm": 24,
    "tekananAtas": 0,
-   "tekananBawah": 10
+   "tekananBawah": 11
   },
-  "at": "2027-01-02T07:47:27.151Z"
+  "at": "2027-01-02T07:52:27.256Z"
  },
  "jujur": {
   "fakta": [
