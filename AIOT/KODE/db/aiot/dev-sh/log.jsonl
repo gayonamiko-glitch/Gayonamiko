@@ -74456,3 +74456,12 @@
 {"at":"2027-01-02T15:35:16+00:00","jenis":"DIAGNOSA","pesan":"memori keras 1402MB >= 1400MB (OOM prevention) | ekorLog:  GET / 200 in 22ms (compile: 3ms, render: 20ms)  GET /api/aiot 200 in 2.2s (compile: 2ms, render: 2.2s)  GET / 200 in 27ms (compile: 5ms, render: 22ms)  GET /api/aiot/wasiat 200 in 531ms (compile: 4ms, render: 527ms)  GET /api/aiot/wasiat 200 in 623ms (compile: 5ms, render: 618ms)  GET /api/aiot/wasiat 200 in 359ms (compile: 3ms, render: 355ms)  GET /api/aiot/wasiat 200 in 351ms (compile: 3ms, render: 348ms)  GET /api/aiot/wasiat 200 in 314ms (compile: 9ms, render: 305ms)  GET /api/aiot/wasiat 200 in 338ms (compile: 3ms, render: 336ms)  GET /api/aiot/praduga 200 in 257ms (compile: 3ms, render: | jejakOom: 0 | disk: 59%","memMb":1402,"uptimeDetik":141517}
 {"at":"2027-01-02T15:35:20+00:00","jenis":"PULIHKAN","pesan":"menyalakan ulang dev server (batas memori 1400MB, alasan: memori keras)","memMb":1402,"uptimeDetik":141517}
 {"at":"2027-01-02T15:35:39+00:00","jenis":"PULIH","pesan":"server hidup kembali dalam 6dtk","memMb":1402,"uptimeDetik":141517}
+{"at":"2027-01-02T15:36:09+00:00","jenis":"TEKANAN","pesan":"memori 1191MB >= warn 800MB — mode hemat aktif","memMb":1191,"uptimeDetik":141652}
+{"at":"2027-01-02T15:36:45+00:00","jenis":"TEKANAN","pesan":"memori 1178MB >= warn 800MB — mode hemat aktif","memMb":1178,"uptimeDetik":141682}
+{"at":"2027-01-02T15:37:20+00:00","jenis":"TEKANAN","pesan":"memori 1202MB >= warn 800MB — mode hemat aktif","memMb":1202,"uptimeDetik":141712}
+{"at":"2027-01-02T15:37:55+00:00","jenis":"TEKANAN","pesan":"memori 1291MB >= warn 800MB — mode hemat aktif","memMb":1291,"uptimeDetik":141742}
+{"at":"2027-01-02T15:38:30+00:00","jenis":"TEKANAN","pesan":"memori 1140MB >= warn 800MB — mode hemat aktif","memMb":1140,"uptimeDetik":141772}
+{"at":"2027-01-02T15:39:05+00:00","jenis":"TEKANAN","pesan":"memori 1176MB >= warn 800MB — mode hemat aktif","memMb":1176,"uptimeDetik":141802}
+{"at":"2027-01-02T15:39:41+00:00","jenis":"TEKANAN","pesan":"memori 1121MB >= warn 800MB — mode hemat aktif","memMb":1121,"uptimeDetik":141832}
+{"at":"2027-01-02T15:40:16+00:00","jenis":"TEKANAN","pesan":"memori 1139MB >= warn 800MB — mode hemat aktif","memMb":1139,"uptimeDetik":141862}
+{"at":"2027-01-02T15:40:51+00:00","jenis":"TEKANAN","pesan":"memori 1148MB >= warn 800MB — mode hemat aktif","memMb":1148,"uptimeDetik":141892}
