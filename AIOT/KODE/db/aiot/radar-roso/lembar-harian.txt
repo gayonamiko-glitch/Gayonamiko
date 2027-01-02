@@ -1,6 +1,6 @@
-=== RADAR ROSO — 2027-01-02 12:53 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-02 12:58 WIB(UTC) ===
 ASET            : AIOT/USDT
-HARGA KINI      : 0.05341     MODE: PENUH
+HARGA KINI      : 0.05340     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
 BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 15.1% · magnet<=6%: BUTA)
@@ -13,16 +13,16 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 34  (fuelAhead 0 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 55  (fuelBelow 100 · panenAktif 0 · trappedLong 18 · tekananJual 100)
-SKOR            : -21 → ARAH: SERET_KE_BAWAH
-ZONA SEROK      : dari 0.05341 ke 0.05288  (dasar: CAMPURAN — klaster magnet fuel nyata)
+SERET           : 54  (fuelBelow 100 · panenAktif 0 · trappedLong 16 · tekananJual 100)
+SKOR            : -20 → ARAH: SERET_KE_BAWAH
+ZONA SEROK      : dari 0.05340 ke 0.05287  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : PASTI_TERUKUR · komponen lengkap
 
 --- v3 DALANG (hukum 39) ---
-DOMPET TUA      : 0x71db8df0… · lepas 0.08012 (+50%) · label CAMPURAN
-SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05341 → BUTA
-SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05341 → 0.05288
-GOLONGAN        : BAIT — golongan korban dominan (75/100) — senjata menyapu klaster mereka lebih dulu
+DOMPET TUA      : 0x71db8df0… · lepas 0.08010 (+50%) · label CAMPURAN
+SENJATA SERET_SHORT : BAHAN_KURANG pemicu 0.05340 → BUTA
+SENJATA TEKAN_LONG  : SIAP_TEMBAK pemicu 0.05340 → 0.05287
+GOLONGAN        : BAIT — golongan korban dominan (100/100) — senjata menyapu klaster mereka lebih dulu
 
 --- v4 SIKLUS (hukum 41) ---
 FAKE_LONG       : 51/100
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.12133 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05341 · 24j -3.0% · funding 0.00005% · OI 7d 15.1%
-YANG DICURIGAI  : skor -21 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
+YANG TERLIHAT   : harga 0.05340 · 24j -2.7% · funding 0.00005% · OI 7d 15.1%
+YANG DICURIGAI  : skor -20 — bahan bakar menumpuk di bawah, panggung disusun tanpa korek
