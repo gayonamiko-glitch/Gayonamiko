@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T03:41:00.033Z",
+ "at": "2027-01-02T03:46:00.511Z",
  "harga": {
-  "mark": 0.05299,
-  "spotLast": 0.05296,
-  "chg24Pct": -7.13,
-  "oiKoin": 392165.2126,
-  "oiUsd": 392165.2126,
+  "mark": 0.05312,
+  "spotLast": 0.0531,
+  "chg24Pct": -6.85,
+  "oiKoin": 392091.2052,
+  "oiUsd": 392091.2052,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1798848000
    }
   ],
-  "bingxOiKoin": 53386.75297,
-  "bingxOiUsd": 2828.9640398803003
+  "bingxOiKoin": 53271.86984,
+  "bingxOiUsd": 2829.8017259008
  },
  "agenda": {
   "skor": 0,
@@ -249,7 +249,7 @@
     "nama": "SERAPAN-TAKER",
     "arah": "ATAS",
     "bobot": 12,
-    "ket": "taker jual 92% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
+    "ket": "taker jual 91% dalam 1 jam sementara OI ditahan — arus jual DITERIMA diam-diam: ada yang menampung untuk menyeret harga atas"
    }
   ],
   "pemicuBalik": [
@@ -258,20 +258,20 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 11.00.00 WIB (+19 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 11.00.00 WIB (+14 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T04:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 19
+   "dalamMenit": 14
   },
   "strip": {
    "lsrAkun": 1,
    "lsrTaker": 0,
    "topLongSize": 362127,
    "topShortSize": 366821,
-   "takerSkew1j": 0.081,
-   "mp24Pct": -1.92,
+   "takerSkew1j": 0.087,
+   "mp24Pct": -1.98,
    "spanJam": 16.7,
    "oiPos24jPct": 18,
    "liqShort24Usd": 0,
@@ -279,7 +279,7 @@
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T03:41:00.033Z"
+  "at": "2027-01-02T03:46:00.511Z"
  },
  "kejadian": [
   {
@@ -703,12 +703,6 @@
   ],
   "m5": [
    {
-    "t": 1798846800,
-    "oi": 395210.4112,
-    "liq": 0,
-    "mp": 0.05368
-   },
-   {
     "t": 1798847100,
     "oi": 395210.4112,
     "liq": 0,
@@ -989,37 +983,43 @@
     "oi": 392165.2126,
     "liq": 0,
     "mp": 0.05299
+   },
+   {
+    "t": 1798861200,
+    "oi": 392091.2052,
+    "liq": 0,
+    "mp": 0.05298
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 67
+   "ms": 63
   },
   "gateFut": {
    "status": "HIDUP",
-   "ms": 235
-  },
-  "gateFunding": {
-   "status": "HIDUP",
-   "ms": 235
+   "ms": 231
   },
   "gateTickerFut": {
    "status": "HIDUP",
-   "ms": 236
+   "ms": 239
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 237
+   "ms": 243
+  },
+  "gateFunding": {
+   "status": "HIDUP",
+   "ms": 245
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 421
+   "ms": 406
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 424
+   "ms": 412
   }
  },
  "jujur": {
