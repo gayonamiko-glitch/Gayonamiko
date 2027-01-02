@@ -112612,3 +112612,9 @@
 {"at":"2027-01-02T04:17:17.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":256,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-02T04:17:45.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":283,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-02T04:18:15.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":85,"node_rss_mb":0,"uptime_detik":314,"mode":"dev.sh"}}
+{"at":"2027-01-02T04:18:30.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":89,"node_rss_mb":0,"uptime_detik":329,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T04:18:40.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":338,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T04:18:46.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 237ms (compile: 4ms, proxy.ts: 3ms, render: 230ms)  GET /api/elsa/ujian-mandiri 200 in 261ms (compile: 37ms, proxy.ts: 1902µs, render: 221ms)  POST /api/elsa/briefing 200 in 65ms (compile: 9ms, proxy.ts: 4ms, render: 52ms)  GET /api/elsa","restart_ke":2}}
+{"at":"2027-01-02T04:18:47.000Z","peristiwa":"MULAI","detail":{"pid":10533,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T04:19:01.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":94,"node_rss_mb":0,"uptime_detik":14,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T04:19:08.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"✓ Starting... ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy ✓ Ready in 4.3s ○ Compiling / ...  GET /api/elsa 200 in 10.9s (compile: 10.3s, proxy.ts: 223ms,"}}
