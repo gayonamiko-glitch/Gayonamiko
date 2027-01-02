@@ -1,12 +1,12 @@
 {
  "versi": "radar-roso-v1",
- "at": "2027-01-02T05:16:17.257Z",
+ "at": "2027-01-02T05:21:17.772Z",
  "harga": {
-  "mark": 0.05366,
-  "spotLast": 0.05357,
-  "chg24Pct": -5.38,
-  "oiKoin": 395825.968,
-  "oiUsd": 395825.968,
+  "mark": 0.05363,
+  "spotLast": 0.05363,
+  "chg24Pct": -5.24,
+  "oiKoin": 395218.038,
+  "oiUsd": 395218.038,
   "fundingKini": 0.00005,
   "fundingRiwayat": [
    {
@@ -202,8 +202,8 @@
     "t": 1798862400
    }
   ],
-  "bingxOiKoin": 53338.81699,
-  "bingxOiUsd": 2862.1609196834
+  "bingxOiKoin": 53165.37348,
+  "bingxOiUsd": 2851.2589797324
  },
  "agenda": {
   "skor": 0,
@@ -222,7 +222,7 @@
   "teknik": "PANEN-LONG",
   "narasi": "LONG DIRAKIT Sambil HARGA DITAHAN, lalu arus dibawa KE BAWAH untuk memanen sisi panjang — sapuan sekaligus pengisi dompet serok di harga murah.",
   "kepercayaan": 38,
-  "bbm": 47,
+  "bbm": 46,
   "tekananAtas": 0,
   "tekananBawah": 13,
   "totalBobot": 13,
@@ -243,13 +243,13 @@
     "nama": "TOP-TRADER",
     "arah": "ATAS",
     "bobot": 0,
-    "ket": "posisi top: short 364,547 vs long 359,878 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
+    "ket": "posisi top: short 364,581 vs long 360,143 (skew 1.01) — tangan besar menyimpan sisi pendek: persiapan panen atas"
    },
    {
     "nama": "SERAPAN-TAKER",
     "arah": "BAWAH",
     "bobot": 12,
-    "ket": "taker beli 88% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
+    "ket": "taker beli 75% dalam 1 jam — kerumunan mengejar panjang: makanan yang ditunggu penekan"
    }
   ],
   "pemicuBalik": [
@@ -258,28 +258,28 @@
    "top long menembus 1.25× top short → sisi penuh pindah ke atas → waspadai tekanan BAWAH",
    "dompet serok mulai cair bersamaan (keluar neto) → panen selesai: jangan ikut arah lama",
    "OI rontok >5% dalam 1 jam sambil harga diam → muatan dicabut, agenda ditunda",
-   "jendela funding berikutnya 15.00.00 WIB (+164 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
+   "jendela funding berikutnya 15.00.00 WIB (+159 mnt) — tekanan eksekusi biasanya menggedor di sekitar jendela ini"
   ],
   "jendelaFunding": {
    "at": "2027-01-02T08:00:00.000Z",
    "intervalJam": 4,
-   "dalamMenit": 164
+   "dalamMenit": 159
   },
   "strip": {
    "lsrAkun": 1,
    "lsrTaker": 0,
-   "topLongSize": 359878,
-   "topShortSize": 364547,
-   "takerSkew1j": 0.881,
-   "mp24Pct": -1.86,
+   "topLongSize": 360143,
+   "topShortSize": 364581,
+   "takerSkew1j": 0.755,
+   "mp24Pct": -2.17,
    "spanJam": 16.7,
-   "oiPos24jPct": 35,
+   "oiPos24jPct": 32,
    "liqShort24Usd": 0,
    "liqLong24Usd": 11,
    "wsKejadian": 0
   },
   "jenis": "PERKIRAAN-TERKENDALI — input FAKTA sumber nyata, bobot diungkap; arah = lawan sisi ramai (FAKE LIQUIDATION AGENDA)",
-  "at": "2027-01-02T05:16:17.257Z"
+  "at": "2027-01-02T05:21:17.772Z"
  },
  "kejadian": [
   {
@@ -703,12 +703,6 @@
   ],
   "m5": [
    {
-    "t": 1798852500,
-    "oi": 391774.65,
-    "liq": 0,
-    "mp": 0.05314
-   },
-   {
     "t": 1798852800,
     "oi": 391734.2636,
     "liq": 0,
@@ -986,16 +980,22 @@
    },
    {
     "t": 1798866600,
-    "oi": 395825.968,
+    "oi": 395572.5312,
     "liq": 0,
-    "mp": 0.0538
+    "mp": 0.05376
+   },
+   {
+    "t": 1798866900,
+    "oi": 395218.038,
+    "liq": 0,
+    "mp": 0.0537
    }
   ]
  },
  "sumber": {
   "bingxOi": {
    "status": "HIDUP",
-   "ms": 67
+   "ms": 76
   },
   "gateFut": {
    "status": "HIDUP",
@@ -1007,19 +1007,19 @@
   },
   "gateFunding": {
    "status": "HIDUP",
-   "ms": 234
+   "ms": 242
   },
   "gateSpot": {
    "status": "HIDUP",
-   "ms": 239
+   "ms": 246
   },
   "gateStats1h": {
    "status": "HIDUP",
-   "ms": 414
+   "ms": 388
   },
   "gateStats5m": {
    "status": "HIDUP",
-   "ms": 439
+   "ms": 434
   }
  },
  "jujur": {
