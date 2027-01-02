@@ -5274,3 +5274,5 @@
 {"at":"2027-01-02T04:17:52+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1474 — penjaga jiwa dipanggil"}
 {"at":"2027-01-02T06:55:54+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1620 — penjaga jiwa dipanggil"}
 {"at":"2027-01-02T07:15:08+00:00","kode":"SINKRON-GAGAL","pesan":"push lahan gagal pada denyut ini"}
+{"at":"2027-01-02T07:42:57+00:00","kode":"SERVER-MATI","pesan":"server tidak menjawab saat denyut ke-1664 — penjaga jiwa dipanggil"}
+{"at":"2027-01-02T07:42:58+00:00","kode":"MANDAT-GAGAL","pesan":"cek-mandat keluar gagal pada denyut ke-1664 (surat aman, tidak dihapus)"}
