@@ -1,9 +1,9 @@
-=== RADAR ROSO — 2027-01-02 06:01 WIB(UTC) ===
+=== RADAR ROSO — 2027-01-02 06:06 WIB(UTC) ===
 ASET            : AIOT/USDT
 HARGA KINI      : 0.05306     MODE: PENUH
 
 --- v1 AGENDA (hukum 36) ---
-BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 19.6% · magnet<=6%: BUTA)
+BBT /0.25       : BUTA  (funding 0.00005% · OI 7d 16.0% · magnet<=6%: BUTA)
 TTM /0.25       : 0  (sweep<=3jam 72j: atas 0 · bawah 0)
 SPW /0.20       : 88  (dompet tahan: 15 = 30.81% supply · untung-jual-tahan 0.00%)
 EXS /0.15       : 25  (kandel absorpsi 14h: 1)
@@ -13,8 +13,8 @@ AGENDA          : BUTA/100
 
 --- v2 ARAH (hukum 37) ---
 DORONG          : 34  (fuelAhead 0 · holdWall 100 · absorpsi 25 · bait 17)
-SERET           : 39  (fuelBelow 95 · panenAktif 0 · trappedLong 23 · tekananJual BUTA)
-SKOR            : -5 → ARAH: SEIMBANG (cenderung TURUN tipis -5)
+SERET           : 40  (fuelBelow 95 · panenAktif 0 · trappedLong 27 · tekananJual BUTA)
+SKOR            : -6 → ARAH: SEIMBANG (cenderung TURUN tipis -6)
 ZONA SEROK      : dari 0.05306 ke 0.05253  (dasar: CAMPURAN — klaster magnet fuel nyata)
 KONDISI/ETA     : TERUKUR · tekananJual BUTA — dihitung 0 agar tetap menjawab, bukan dikarang
 
@@ -33,5 +33,5 @@ ETA BERIKUT     : menuju TURUNKAN bila harga -15% dari puncak 0.12133 — sisa 0
 --- VERDICT & PEMICU ---
 VERDICT         : BAHAN_BAKAR_SIAP (target tangga: BAHAN_BAKAR_SIAP)
 PEMICU HIDUP    : TIDAK — candle terakhir tanpa sweep yang tertelan
-YANG TERLIHAT   : harga 0.05306 · 24j -3.9% · funding 0.00005% · OI 7d 19.6%
+YANG TERLIHAT   : harga 0.05306 · 24j -4.4% · funding 0.00005% · OI 7d 16.0%
 YANG DICURIGAI  : agenda BUTA/100 — likuidasi belum tersusun; yang ramai hari ini bukan korban agenda
