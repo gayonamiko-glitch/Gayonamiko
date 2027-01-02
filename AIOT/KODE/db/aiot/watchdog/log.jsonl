@@ -254588,3 +254588,44 @@
 {"at":"2027-01-02T12:15:31+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
 {"at":"2027-01-02T12:15:33+00:00","jenis":"ZOMBIE","pesan":"pid 602 hidup tapi denyut beku 1320092dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
 {"at":"2027-01-02T12:15:33+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:16:19+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:16:21+00:00","jenis":"ZOMBIE","pesan":"pid 1002 hidup tapi denyut beku 1591071dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:16:21+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:16:21+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:16:23+00:00","jenis":"ZOMBIE","pesan":"pid 1067 hidup tapi denyut beku 1574529dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:16:23+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:16:23+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:16:25+00:00","jenis":"ZOMBIE","pesan":"pid 1148 hidup tapi denyut beku 1320144dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:16:25+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:17:17+00:00","jenis":"DETAK","pesan":"jantung hidup (detak ke-2410) — aplikasi & API menjawab"}
+{"at":"2027-01-02T12:17:17+00:00","jenis":"ZOMBIE","pesan":"pid 1252 hidup tapi denyut beku 1591127dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:17+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:17:19+00:00","jenis":"ZOMBIE","pesan":"pid 1752 hidup tapi denyut beku 1591129dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:19+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:17:19+00:00","jenis":"ZOMBIE","pesan":"pid 1364 hidup tapi denyut beku 1574585dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:19+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:17:21+00:00","jenis":"ZOMBIE","pesan":"pid 1837 hidup tapi denyut beku 1574587dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:21+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:17:21+00:00","jenis":"ZOMBIE","pesan":"pid 1393 hidup tapi denyut beku 1320200dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:21+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:17:23+00:00","jenis":"ZOMBIE","pesan":"pid 1914 hidup tapi denyut beku 1320202dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:17:23+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:18:09+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:18:11+00:00","jenis":"ZOMBIE","pesan":"pid 2312 hidup tapi denyut beku 1591181dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:18:11+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:18:11+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:18:13+00:00","jenis":"ZOMBIE","pesan":"pid 2395 hidup tapi denyut beku 1574639dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:18:13+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:18:13+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:18:15+00:00","jenis":"ZOMBIE","pesan":"pid 2460 hidup tapi denyut beku 1320254dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:18:15+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:19:58+00:00","jenis":"SEMBUH","pesan":"jantung kembali berdenyut setelah 1 detak gagal"}
+{"at":"2027-01-02T12:19:58+00:00","jenis":"DH","pesan":"sapu dompet hold mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:20:00+00:00","jenis":"ZOMBIE","pesan":"pid 3006 hidup tapi denyut beku 1591290dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:20:00+00:00","jenis":"DH-GAGAL","pesan":"sapu dompet hold tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:20:00+00:00","jenis":"DHU","pesan":"organ usia rantai mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:20:02+00:00","jenis":"ZOMBIE","pesan":"pid 3100 hidup tapi denyut beku 1574748dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:20:02+00:00","jenis":"DHU-GAGAL","pesan":"organ usia rantai tak mau menyala — dicoba lagi siklus depan"}
+{"at":"2027-01-02T12:20:02+00:00","jenis":"PA","pesan":"radar paus on-chain mati — menyalakan ulang secara independen"}
+{"at":"2027-01-02T12:20:04+00:00","jenis":"ZOMBIE","pesan":"pid 3248 hidup tapi denyut beku 1320363dtk — dibunuh, kunci usang dipatahkan, kelak dibangkitkan"}
+{"at":"2027-01-02T12:20:04+00:00","jenis":"PA-GAGAL","pesan":"radar paus on-chain tak mau menyala — dicoba lagi siklus depan"}

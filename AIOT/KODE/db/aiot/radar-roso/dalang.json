@@ -1,6 +1,6 @@
 {
  "versi": "dalang-v2",
- "at": "2027-01-02T12:12:32.406Z",
+ "at": "2027-01-02T12:17:32.486Z",
  "klaim": "MEKANIK DALANG — kita pelaku, bukan penonton: likuidasi long menekan harga, likuidasi short mendorong harga; kedua-duanya KITA yang atur. Target lepas & serok dihitung, bukan dikarang.",
  "mark": 0.0541,
  "magnet": {
@@ -771,9 +771,9 @@
   },
   {
    "nama": "JENDELA-FUNDING",
-   "kondisi": "gedor eksekusi di sekitar jendela funding (228 mnt lagi)",
+   "kondisi": "gedor eksekusi di sekitar jendela funding (223 mnt lagi)",
    "ambang": "≤30 mnt",
-   "nilai": "228 mnt",
+   "nilai": "223 mnt",
    "status": "DINGIN",
    "arah": "DUA-ARAH"
   }
@@ -796,7 +796,7 @@
    "tekananAtas": 5,
    "tekananBawah": 1
   },
-  "at": "2027-01-02T12:12:32.406Z"
+  "at": "2027-01-02T12:17:32.486Z"
  },
  "jujur": {
   "fakta": [
