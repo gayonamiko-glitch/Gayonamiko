@@ -1,6 +1,3 @@
-{"at":"2027-01-02T06:18:00.697Z","detakKe":159564,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-denyut10-sibuk","heapPct":11}
-{"at":"2027-01-02T06:18:16.339Z","detakKe":159565,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":11}
-{"at":"2027-01-02T06:18:31.540Z","detakKe":159566,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":12}
 {"at":"2027-01-02T06:18:46.949Z","detakKe":159567,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":11}
 {"at":"2027-01-02T06:19:14.678Z","detakKe":159568,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":11}
 {"at":"2027-01-02T06:19:31.862Z","detakKe":159569,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":11}
@@ -497,3 +494,6 @@
 {"at":"2027-01-02T08:54:41.938Z","detakKe":160060,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":12}
 {"at":"2027-01-02T08:54:57.461Z","detakKe":160061,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"persilangan","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":12}
 {"at":"2027-01-02T08:55:27.521Z","detakKe":160062,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"pertumbuhan","kerja":"SENYAP","kode":0,"ujian":0,"push":"TIDAK","heapPct":12}
+{"at":"2027-01-02T08:56:17.075Z","detakKe":160063,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"upgrade","kerja":"SENYAP","kode":0,"ujian":200,"push":"TIDAK","heapPct":11}
+{"at":"2027-01-02T08:56:47.159Z","detakKe":160064,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"guru","kerja":"SENYAP","kode":0,"ujian":0,"push":"TIDAK","heapPct":21}
+{"at":"2027-01-02T08:57:20.663Z","detakKe":160065,"sumber":"RUNTIME","kategori":"KERJA-DALAM","sasaran":"briefing","kerja":"SENYAP","kode":200,"ujian":200,"push":"YA-3jam-sibuk","heapPct":11}
