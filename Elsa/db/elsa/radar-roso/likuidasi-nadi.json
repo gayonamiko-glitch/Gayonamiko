@@ -1,5 +1,5 @@
 {
- "at": "2027-01-02T05:33:08.226Z",
+ "at": "2027-01-02T05:38:11.648Z",
  "koin": "ELSA",
  "organ": "radar-roso-v4-organ2",
  "koneksi": "MENDENGAR",
@@ -7,21 +7,21 @@
  "venue": {
   "gate": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 8955,
+   "pesanTotal": 8985,
    "kejadianKoin": 0,
    "sambungUlang": 1,
-   "atTerakhir": "2027-01-02T05:32:59.539Z"
+   "atTerakhir": "2027-01-02T05:37:59.690Z"
   },
   "bybit": {
    "koneksi": "MENDENGAR",
-   "pesanTotal": 6625,
+   "pesanTotal": 6640,
    "kejadianKoin": 5,
    "sambungUlang": 0,
    "atTerakhir": "2027-01-02T00:02:14.361Z"
   }
  },
  "kejadianKoin": 5,
- "pesanTotal": 15580,
+ "pesanTotal": 15625,
  "sambungUlang": 1,
  "sejakLahir": "2026-12-31T16:45:26.760Z",
  "klasterTerakhir": {
@@ -80,10 +80,10 @@
   }
  ],
  "f2": {
-  "hargaKini": 0.08396,
+  "hargaKini": 0.08409,
   "klasterAtas": [
    {
-    "harga": 0.0843798,
+    "harga": 0.0845104,
     "fuelUsd": 10,
     "n": 1,
     "nVenue": 1,
@@ -94,25 +94,16 @@
   ],
   "klasterBawah": [
    {
-    "harga": 0.0835402,
+    "harga": 0.0832491,
     "fuelUsd": 26,
-    "n": 1,
+    "n": 2,
     "nVenue": 1,
     "venue": {
-     "bybit": 1
+     "bybit": 2
     }
    },
    {
-    "harga": 0.0831204,
-    "fuelUsd": 0,
-    "n": 1,
-    "nVenue": 1,
-    "venue": {
-     "bybit": 1
-    }
-   },
-   {
-    "harga": 0.0822808,
+    "harga": 0.0824082,
     "fuelUsd": 8,
     "n": 1,
     "nVenue": 1,
@@ -122,15 +113,15 @@
    }
   ],
   "magnetAtas": {
-   "harga": 0.0843798,
+   "harga": 0.0845104,
    "jarakPct": 0.5,
    "fuelUsd": 10,
    "dasar": "BUKTI",
    "nVenue": 1
   },
   "magnetBawah": {
-   "harga": 0.0835402,
-   "jarakPct": -0.5,
+   "harga": 0.0832491,
+   "jarakPct": -1,
    "fuelUsd": 26,
    "dasar": "BUKTI",
    "nVenue": 1
@@ -152,33 +143,33 @@
   },
   "targetSerok": {
    "arah": "BAWAH",
-   "harga": 0.08354020000000001,
+   "harga": 0.08324909999999999,
    "fuel": 33.79,
    "dasar": "BUKTI",
    "nVenue": 1,
    "venue": [
     "bybit"
    ],
-   "jarakPct": -0.5
+   "jarakPct": -1
   },
   "rumusTeks": "magnet = klaster likuidasi (rak 0.5% dari kejadian WS nyata, lintas venue Gate+Bybit) dengan fuel USD terbesar yang paling dekat dari harga kini; sisi bersaksi ≥2 venue = konfirmasi lintas pintu; senyap = jangkar psikologis PERKIRAAN (diakui)"
  },
  "oiCliff": {
   "gate": {
-   "oiUsd": 1770161.58,
-   "drop5mPct": -0.38,
+   "oiUsd": 1773859.3886,
+   "drop5mPct": 0.21,
    "nSampel": 30
   },
   "bybit": {
-   "oiUsd": 2092787.93,
-   "drop5mPct": 0.16,
+   "oiUsd": 2096313.77,
+   "drop5mPct": 0.17,
    "nSampel": 30
   },
   "bakarMassal": false,
   "dasar": "INDIKASI",
   "bukti": null
  },
- "hargaKini": 0.08396,
+ "hargaKini": 0.08409,
  "catatanJujur": [
   "sisi kejadian Gate ditentukan dari harga vs mark (PERKIRAAN) — Gate tidak menandai sisi; sisi kejadian Bybit = FAKTA venue (S=Buy → long dilikuidasi)",
   "usd Bybit = size×bankruptcy price (linear perp, size koin); usd Gate = size×quanto×harga",
