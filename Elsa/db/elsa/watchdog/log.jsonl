@@ -53349,3 +53349,7 @@
 {"at":"2027-01-02T05:21:15.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
 {"at":"2027-01-02T05:21:16.000Z","peristiwa":"AGENTIC-UPGRADE","detail":{"detakKe":2820}}
 {"at":"2027-01-02T05:22:17.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-02T05:23:21.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-02T05:24:22.000Z","peristiwa":"HTTP-GAGAL","detail":{"kode":000,"beruntun":1,"ambang":3}}
+{"at":"2027-01-02T05:25:23.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
+{"at":"2027-01-02T05:26:25.000Z","peristiwa":"HTTP-OK","detail":{"kode":200}}
