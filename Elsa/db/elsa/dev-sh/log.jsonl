@@ -112165,3 +112165,12 @@
 {"at":"2027-01-02T01:35:11.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":3578,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-02T01:35:23.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":91,"node_rss_mb":0,"uptime_detik":3590,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
 {"at":"2027-01-02T01:35:35.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":90,"node_rss_mb":0,"uptime_detik":3602,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T01:35:47.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":93,"node_rss_mb":0,"uptime_detik":3614,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T01:35:54.000Z","peristiwa":"COUNTER-RESET","detail":{"alasan":"server hidup sehat ≥10 mnt sejak restart terakhir"}}
+{"at":"2027-01-02T01:35:54.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa 200 in 25ms (compile: 2ms, proxy.ts: 2ms, render: 20ms)  GET /api/elsa/dompet-hold 200 in 34ms (compile: 3ms, proxy.ts: 3ms, render: 27ms)  GET /api/elsa/modal 200 in 14ms (compile: 3ms, proxy.ts: 3ms, render: 8ms)  GET /api/elsa 200 in 32ms (co","restart_ke":1}}
+{"at":"2027-01-02T01:35:54.000Z","peristiwa":"MULAI","detail":{"pid":8253,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T01:36:18.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":87,"node_rss_mb":0,"uptime_detik":24,"mode":"dev.sh"}}
+{"at":"2027-01-02T01:36:25.000Z","peristiwa":"PULIHKAN","detail":{"sebab":" GET /api/elsa/radar-roso 200 in 2.7s (compile: 2.6s, proxy.ts: 69ms, render: 5ms)  GET /api/elsa 200 in 3.2s (compile: 3.1s, proxy.ts: 33ms, render: 98ms)  GET /api/elsa 200 in 3.6s (compile: 2.9s, proxy.ts: 38ms, render: 712ms)  GET /api/elsa/wallstreet 200 ","restart_ke":2}}
+{"at":"2027-01-02T01:36:26.000Z","peristiwa":"MULAI","detail":{"pid":8870,"heap_cap_mb":1024,"port":3000}}
+{"at":"2027-01-02T01:36:43.000Z","peristiwa":"SAMPEL","detail":{"ram_pct":95,"node_rss_mb":0,"uptime_detik":17,"mode":"dev.sh","tekanan":"RAM_KETAT — kurangi pekerjaan nonprioritas"}}
+{"at":"2027-01-02T01:36:47.000Z","peristiwa":"RESTART-DITAHAN","detail":{"alasan":"3 restart dalam jendela pendek — anti restart-loop","sebab_terakhir":"  463 |       const zai = await ZAI.create(); > 464 |       const c = (await zai.chat.completions.create({ messages, thinking: { type: 'disabled' } })) as AnyRec;       |                  ^   465 |       const pilihan = arr(c?.choices);   466 |       const pes"}}
